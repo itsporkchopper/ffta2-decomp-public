@@ -1,0 +1,36 @@
+func	func_020e8ce8	Graphics_GetDisplayResourceNode	keep	Returns the indexed 0x3c-byte display-resource node after the header-specified offset, preserving the 0xffff sentinel.
+func	func_020e8d64	Graphics_FindDisplayInstanceNode	keep	Recursively searches runtime display nodes through their child and sibling links for the requested ID.
+func	func_020e8d94	Graphics_CalculateDisplayTreeStorageSize	keep	Sums recursive display-node and maximum per-node working-buffer storage with the existing header-exclusion parameter.
+func	func_020e8ea4	Graphics_CalculateDisplayInstanceStorageSize	keep	Adds the 0x20-byte instance header to the recursive display-tree storage calculation with node headers included.
+func	func_020e8ebc	Graphics_BuildDisplayInstanceTree	keep	Builds and clears runtime nodes and their working buffers while linking resource, child, parent and sibling relationships.
+func	func_020e9060	Graphics_InitializeDisplayInstance	keep	Installs both display resources and graphics offsets, queues their uploads through the original ABI and builds the runtime tree.
+func	func_020ea930	Graphics_DrawDisplayInstance	keep	Passes the instance tree to the display renderer with its fixed textured-quad callback and original render arguments.
+func	func_020eaaa8	MenuGraphics_ApplySubBgTilemapVariant	keep	Copies the chosen pair of precomputed sub-background tilemap patches to their two destination rows.
+func	func_020ebc14	MenuGraphics_ClearSceneTaskTextObjects	keep	Sets the scene cleanup gates and destroys the four tile-text objects registered by the scene-display task.
+func	func_020ec85c	BattleVisual_IsPresentationTaskIdle	keep	Tests the presentation-task handle that func_020ec7d4 clears after the full presentation routine returns.
+func	func_020ec984	EventAudio_IsTemporarySoundEffectPlayerLoaded	keep	Tests the temporary player handle published only after its sound-effect archive finishes loading.
+func	func_020ec9dc	EventAudio_IsTemporarySoundEffectPlayerTaskIdle	keep	Tests the temporary audio-task handle cleared after archive unload and any required common-bank restoration.
+func	func_020eca28	BattleVisual_GetArrowDirectionBetweenPoints	keep	Subtracts the two point coordinates and passes the fixed-point vector to BattleVisual_GetArrowDirectionFromVector.
+func	func_020ee894	BattleVisual_CreateNumericDisplayInstance	keep	Creates a numeric display, formats the absolute value into digit nodes and positions their parent according to the visible digit count.
+func	func_020ee9d4	BattleVisual_FindActiveDisplayByKey	keep	Searches the active-display head for the requested key while requiring elapsed display time to precede its end time.
+func	func_020ee9e4	BattleVisual_FindNextActiveDisplayByKey	keep	Continues that timed active-display search from the node successor using the current node's byte key.
+func	func_020eea60	BattleVisual_FindActiveNumericDisplayByKey	keep	Walks matching active displays until it finds numeric kind zero or one, preserving the same key and lifetime guards.
+func	func_020eeae0	BattleVisual_CreatePositionedResourceDisplay	keep	Loads the selected display resource, creates an instance, applies overlap-adjusted coordinates and installs its resource-node callbacks.
+func	func_020f0078	Unit_GetStockRecordItemAtIndex	keep	Returns one of the four item IDs from the selected eight-byte stock record, preserving physical forwarding of its record argument.
+func	func_020f1234	Inventory_GetEntryArrayForItem	keep	Selects the saved entry array and capacity by item range, with original instructions confirming the first-range return preserves the base pointer in r0.
+func	func_020f1a50	Inventory_GetOwnedEntryByOrdinal	keep	Returns the requested ordinal among all saved entries with a nonzero item ID and positive signed owned count.
+func	func_020f65f8	Text_SetEntryDetailSubstitutions	keep	Updates the scalar, item-label and quantity substitution globals consumed by Text_ResolveSubstitution, retaining the original deficit and fallback arithmetic.
+func	func_020fbcb8	BattleMapObject_SetAllAuxPlaybackEnabled	keep	Applies auxiliary playback enablement to every map-object entry and requests mirroring of the Boolean into its tile data.
+func	func_020fbd34	BattleMapObject_RefreshAuxPlayback	keep	Recomputes each map-object auxiliary playback state from its tile predicate while passing zero to preserve the saved tile flag.
+func	func_020fc330	SaveData_AdjustSelectedByteCounter	keep	Dispatches to one of the four bounded saved-byte adjustments and compares the selected byte before and after.
+func	func_021010a0	MenuGraphics_StartSceneTaskAndClearRestartGate	keep	Creates the task selected by the current scene descriptor when present and then unconditionally clears the restart gate.
+func	func_02101304	MenuGraphics_StopSceneTask	keep	Invokes the selected scene task's cleanup callback, marks its task killed and performs the extra cleanup for class three.
+func	func_0210137c	MenuGraphics_StartSceneTask	keep	Creates the task selected by the current scene descriptor without modifying the restart gate.
+func	func_0210414c	MenuGraphics_UpdateSubTilemapSectionMasks	keep	Clears inactive table-defined sub-tilemap rectangles and masks the selected section's palette bits under the original display-mode guards.
+func	func_0210a828	ItemMenu_RetainEquipmentItemState	keep	Increments the six-bit temporary item reference count and records which applicable item-state flags it clears during equipment selection.
+func	func_0210a8b8	ItemMenu_ReleaseEquipmentItemState	keep	Decrements the temporary reference count and restores recorded item-state flags only on the final release, retaining the original byte arithmetic.
+func	func_0210aa94	ItemMenu_AdjustEquipmentCostTotal	keep	Adds the adjustment to the unsigned equipment-cost total with its existing cap, starts the numeric-window check task and returns the previous total.
+func	func_0210aac8	ItemMenu_AnimateEquipmentCostAdjustment	keep	Updates the equipment-cost total and forwards the actual resulting delta to the animated numeric-window adjustment.
+func	func_0210ab00	ItemMenu_ApplyEquipmentCostAdjustment	keep	Updates the equipment-cost total and forwards the actual resulting delta to the direct numeric-window adjustment.
+func	func_0210cf7c	SaveMenu_NextEncodingByte	keep	Advances and returns the byte-sized multiply-by-five-plus-one sequence used by save-directory validation and secondary-block encoding.
+func	func_02113d8c	Sleep_ProcessPendingRequest	keep	Prepares requested sleep by pausing active audio, waits for the readiness predicate and calls PM_GoSleepMode with the existing fixed arguments.

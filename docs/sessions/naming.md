@@ -23,11 +23,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first eight bulk landings covered 1060 verified aliases. The ninth
-adds 160 functions across three main packs and one overlay 11 pack.
-The tree has 5901/9968 global names and 11755 scoped bindings. The
+The first nine bulk landings covered 1220 verified aliases. The tenth
+adds 177 functions across three main packs and two overlay packs.
+The tree has 6078/9968 global names and 11755 scoped bindings. The
 verdict tables are under docs/research/names/.
 
-The active proposal wave is in bulk_body_09/. Smaller unscreened packs
+The active proposal wave is in bulk_body_10/, including 127 earlier low
+rows with at least two newly named references. Smaller unscreened packs
 remain in earlier body-ranked directories. Check stale status before
 reusing a pack directory.

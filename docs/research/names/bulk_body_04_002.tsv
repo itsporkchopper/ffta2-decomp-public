@@ -1,0 +1,18 @@
+func	func_ov011_021346bc	PartyMenu_EnsureAndClearWindowStorage	keep	Allocates absent window storage using the absolute requested size and clears it with the original unmodified byte count.
+func	func_ov011_02134bec	PartyMenu_ShowBankedItemMessagePanel	keep	The banked-item preparation shows panel 0x49 unless already shown and disables its palette flash.
+func	func_ov011_02134e98	PartyMenu_BuildEquipmentSlotRows	keep	Builds the selected unit's five equipment-slot records and special sixth action record, with view-dependent visible list sizing.
+func	func_ov011_02135068	PartyMenu_ApplyEquipmentSlotRemoval	keep	Clears the selected equipment slot, preserves alternate-view snapshot accounting and refreshes and dispatches through the configured callbacks.
+func	func_ov011_02135960	PartyMenu_UpdateEquipmentSlotRow	keep	Updates the equipment row's selection marker, item text, changed-slot color, special-row offsets and staged icon graphics.
+func	func_ov011_02135ba8	PartyMenu_BuildAbilityCategoryRows	keep	Builds the unit's configured ability-category records and configures the category list's count, scroll and window size.
+func	func_ov011_02136088	PartyMenu_ProcessAbilityCategorySelection	keep	Records category selection and return-view state, handles the three first-use message gates and hides linked windows when proceeding.
+func	func_ov011_02136528	PartyMenu_UpdateAbilityCategoryRow	keep	Updates the configured ability-category row's text, availability flags, color and special icon and palette variants.
+func	func_ov011_02136648	PartyMenu_BuildUnitFlagRows	keep	Collects the selected unit's set flags into labelled rows, resets list selection and sizes the list to the resulting count.
+func	func_ov011_021367a4	PartyMenu_UpdateUnitFlagRow	keep	The row callback paired with the unit-flag builder updates its selection marker and installs the corresponding row text.
+func	func_ov011_021380fc	PartyMenu_UpdateAbilityListRow	keep	Updates ability-row text, progress number and bar, dimming and marker flags using the first configured element layout.
+func	func_ov011_02138254	PartyMenu_UpdateAlternateAbilityListRow	keep	Updates the same ability-row data through the alternate preview list's distinct text, number, bar and marker elements.
+func	func_ov011_021393a4	PartyMenu_UpdateBankedItemSelectionPreview	keep	Maintains the special bank-row position and refreshes item help, comparison, equipment preview and visible icons for the selected row.
+func	func_ov011_021394a0	PartyMenu_EquipSelectedBankedItem	keep	Clears replacement equipment and any additional conflicting slot, installs the chosen item and refreshes ItemInfo before hiding the list.
+func	func_ov011_021399fc	PartyMenu_UpdateBankedItemRow	keep	Updates the selected bank's row text, signed descriptor numbers, availability flags and staged icon texture and palette.
+func	func_ov011_0213b710	PartyMenu_UpdateAbilityGroupRow	keep	Updates ability-group row text, eligibility color, percentage bar and marker flags while hiding the extra number element.
+func	func_ov011_0213c674	PartyMenu_UpdateUnitTypeRow	keep	Updates the row produced by PartyMenu_BuildUnitTypeRows with its text, availability or highlight color, learning bar and marker flags.
+func	func_ov011_021429fc	MenuUnitSprite_ReleaseEntryAnimation	keep	Detaches and releases the entry animation and clears its pointer while preserving the original mode and unit-flag guards on the later flag clear.

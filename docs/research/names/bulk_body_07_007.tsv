@@ -1,0 +1,3 @@
+func	func_ov007_02132fc0	ClanPub_BeginEntryResourceLoads	keep	The OV007 caller loads its selected entry's nonzero table-10 key through the paired resource loader in mode 7, while same-address main graph edges remain overlay-ambiguous.
+func	func_ov007_021333f4	ClanPub_ClassifyUnitEvaluationGroupMatch	keep	The classifier tests four entry evaluation-group keys in priority order and returns 1 for the first pair, 2 for the second, 0 for no match, or 4 for missing inputs.
+func	func_ov007_02141d7c	MenuWidget_RequestGridObjectTreeClose	keep	The close request respects existing close flags, recursively requests all seven composite-grid children, hides the detail panel, and leaves destruction to the closed-object lifecycle.

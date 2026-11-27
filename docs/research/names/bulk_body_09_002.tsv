@@ -1,0 +1,63 @@
+func	func_0209e984	EventScript_OpSetUnitVisualTaskAndWait	keep	Resolves the unit, creates or stops its keyed visual task and installs the phase-completion continuation with that unit key.
+func	func_0209ede8	EventScript_OpConfigureMainScreenFadeAndWait	keep	Configures the main-screen fade from the command operands and installs its completion continuation only while it remains active.
+func	func_020a5970	MenuGraphics_FindUnitResourceSlot	keep	Searches three resource records for the matching key and returns the record or null without testing its used flag.
+func	func_020a5b6c	MenuGraphics_FindUnitTransferSlot	keep	Searches nine unit-keyed transfer destination records, returning the matching slot or null with the original null-key guard.
+func	func_020a5bb4	MenuGraphics_FindUnitResourceBufferIndex	keep	Searches twenty-four unit-resource buffers and preserves zero as both the first index and the not-found fallback.
+func	func_020a5dec	MenuGraphics_EnsureUnitStripTransfers	keep	Walks nine unit pointers and reserves and queues resource transfers for each nonzero unit lacking an occupied transfer slot.
+func	func_020a5e60	MenuGraphics_ReleaseUnitTransferSlot	keep	Clears the first matching transfer slot's used byte and key without freeing its resource buffers.
+func	func_020a5eb8	MenuGraphics_UpdateUnitAnimationAndPalettes	keep	Advances the selected unit's cached animation frames and updates and queues cached unit palettes according to their current palette-effect state.
+func	func_020a87e8	MenuGraphics_PollCachedUnitResourceLoads	keep	Polls all cached unit reads, copies and decodes completed payloads and queues their transfers when matching destinations exist.
+func	func_020a934c	MenuGraphics_BeginSharedSubResourceLoads	keep	Initializes shared sub-display descriptors and starts the mode-selected resource, sprite and position loads.
+func	func_020a9670	MenuGraphics_EnableAndLoadSharedSubResources	keep	Sets the shared sub-display active flag and begins the shared resource loads.
+func	func_020a98e0	MenuGraphics_PrepareSharedSubDisplayResources	keep	Polls sub-display preparation with mode zero and starts the shared resources only after it succeeds.
+func	func_020a9fd4	MenuGraphics_PollSharedResourceFadeIn	keep	Finishes shared uploads, starts the appropriate sub-screen fade toward normal once and reports completion after the fade ends.
+func	func_020ab68c	MenuGraphics_DrawSharedSubDisplay	keep	Applies the suppression guards before the shared renderer updates sub backgrounds and builds and queues sub OAM.
+func	func_020ac130	MenuGraphics_AppendUnitResourceLoad	keep	Claims the first empty cached-unit resource entry and starts its read when shared resources are active.
+func	func_020ac4c8	MenuGraphics_BeginUnitStripRecenter	keep	Enters the recenter motion state, initializes its scale values and clears status text while refreshing the unit transfers.
+func	func_020ac54c	MenuGraphics_RefreshUnitStripFromCachedOrder	keep	Rebuilds the strip from cached unit order while retaining selection, reconciling transfer slots and initializing motion and status icons.
+func	func_020acea4	MenuGraphics_RequestUnitSelection	keep	Finds the requested unit in the active order and requests the corresponding forward or backward shift under the original guards.
+func	func_020acfdc	MenuGraphics_RequestFirstCachedOrderUnit	keep	Requests selection of the first cached-order unit while temporarily disabling the same-selection suppression flag.
+func	func_020ad488	MenuGraphics_BeginUnitStripExit	keep	Moves the strip entries toward their exit position and enters the state that tears down the strip after motion completes.
+func	func_020ad788	MenuGraphics_ReloadCachedUnitResources	keep	Restarts idle cached-unit reads, resets matching animation slots and rebuilds strip status selections.
+func	func_020ad82c	MenuGraphics_RefreshUnitResourceAndStatusIcons	keep	Restarts an idle resource read for the requested unit, invalidates its matching animation cache and rebuilds its strip status selection.
+func	func_020ada44	MenuGraphics_RebuildStripStatusIconSelections	keep	Rebuilds status-icon selections for each of the nine strip unit records.
+func	func_020ada80	MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers	fix	Disables animation advance, resets all three animation counters and frame indices and refreshes transfers for the first and center entries.
+func	func_020adb38	MenuGraphics_EnableUnitAnimationAdvance	keep	Sets the flag that the animation updater tests before advancing cached unit animation counters, preserving the display-state guards.
+func	func_020ba37c	BattleMapObject_GetActiveTileDataByIndex	keep	Clamps the tile-data index to zero through twenty-three and returns the word only when its active bit is set.
+func	func_020bcbc8	SaveData_GetTileFlagGridState	keep	Returns the secondary-save control block whose coordinate helpers access the sixteen-by-sixteen tile-flag grid after its eight control bytes.
+func	func_020bcbdc	SaveData_OrTileFlags	keep	ORs the byte mask into the saved tile-grid cell only when both coordinates are below sixteen.
+func	func_020bcc14	SaveData_ClearTileFlags	keep	Clears the byte mask from the saved tile-grid cell only when both coordinates are below sixteen.
+func	func_020bccc8	SaveData_SetTileFlagCode	keep	Clears mask 0x78 and places the supplied low four-bit code into saved tile bits three through six.
+func	func_020bce48	Map_GetSavedAnimationStateByIndex	keep	Clamps the index to zero through sixty-three and returns the saved map visibility and geometry-animation control word.
+func	func_020bcf58	Map_ApplySavedAnimationStates	keep	Applies enabled records' visibility and either resets their geometry animation or sets its loop flag and bounded frame range.
+func	func_020bd028	Map_AreSavedAnimationWaitsSatisfied	keep	For enabled range-animation records, waits only while the runtime animation is neither looping nor complete, preserving both completion checks.
+func	func_020c00d4	BattleMenu_CopyChoiceResult	keep	Copies the four-word BattleMenu result record only when an output pointer is supplied.
+func	func_020c0dd0	Battle_FindAiAbilityUnitRecord	keep	Returns the current AI collection record whose ability ID and unit pointer match the requested pair.
+func	func_020c20f8	ScriptBuiltin_FindAiAbilityByFilter	keep	Scans the current AI ability records with the selected raw filter and stores the first matching ability ID or zero.
+func	func_020c3008	Battle_RunUnitAiScriptWorker	keep	Invokes the AI-script worker through the stack-switch helper with the runtime-provided stack, original size and callback argument.
+func	func_020c371c	Battle_QueueUnitAiScriptWorker	keep	Enqueues the AI worker after the runtime, cancellation, active-worker and capacity checks, retaining its stop callback.
+func	func_020c4b6c	Battle_CompareAiTileCandidatesBySecondaryMode	keep	Compares AI tile candidates using the secondary mode after the primary comparator ties.
+func	func_020c4b88	Battle_CompareAiTileCandidatesByPrimaryMode	keep	Compares AI tile candidates using the primary mode before the secondary comparison and final byte tie-break.
+func	func_020c95d4	Battle_FindAiActionCandidateIndex	keep	Searches from the requested candidate index for a unit key or, when that key is zero, an ability ID.
+func	func_020c9648	Battle_FindNextAiActionCandidateForUnit	keep	Searches from the following candidate index for the requested unit key with ability matching disabled.
+func	func_020c96a4	Battle_GetAiActionCandidateByIndex	keep	Walks the current AI candidate list and returns the indexed node or null without adding a negative-index guard.
+func	func_020c98f4	Battle_PromoteAiActionCandidatesForUnit	keep	Optionally normalizes existing scores and raises positive matching-unit candidates above the previous global maximum, returning their count.
+func	func_020c9ae8	Battle_BuildAiAbilityEvaluationRecords	keep	Filters ability rows, builds bounded AI evaluation records with a clamped byte value and accumulates the original raw category flags.
+func	func_020d4bb0	Scene3D_GetEnvironmentLayerColor	keep	Returns the selected environment layer's color bytes at offset twelve, or null when that layer is unavailable.
+func	func_020d9824	BattleScriptNative_SetOrResetUnitTypeFromSource	keep	Decodes target and source units and either derives the target type and learned abilities from the source or performs the guarded special-type reset.
+func	func_020d986c	BattleScriptNative_SetMapCursorModeFromBoolean	keep	Maps the decoded Boolean to cursor mode four or zero and then clears the separate map-control flag.
+func	func_020dc4f0	UiWindow_ApplySavedCounterAdjustment	keep	Applies an indexed set, add or subtract record through the corresponding bounded saved-byte counter adjustment.
+func	func_020de0cc	UiWindow_FindActiveSharedMessageWindow	keep	Finds a non-disabled shared message window of the normalized request kind within its selected pair.
+func	func_020dfe44	UiWindow_CreateSharedWindows	keep	Creates the shared message-window pairs and companion objects and acquires their shared text-panel group.
+func	func_020e02b8	UiWindow_HideSharedMessageWindow	keep	Uses the original physical lookup forwarding and hides the matching shared message window tree through the flag-zero helper.
+func	func_020e02d4	UiWindow_GetSharedMessageWindowState	keep	Returns the matching shared message window's lifecycle byte or zero while retaining the original underdeclared lookup forwarding.
+func	func_020e33d8	UiWindow_FindNumericWindowByKind	keep	Finds a numeric window with the requested kind, with kind six selecting the first existing window.
+func	func_020e639c	UiWindow_RequestDefaultNumericWindowClose	keep	Sets the default numeric window's deferred close bit, which its handler consumes after numeric animation finishes.
+func	func_020e63b4	UiWindow_RequestNumericWindowCloseByKind	keep	Finds the numeric window using the original physical forwarding and sets its deferred close-request bit when present.
+func	func_020e63cc	UiWindow_AdjustDefaultAnimatedNumber	keep	Starts the default numeric window's clamped animated adjustment with the original notification flag zero.
+func	func_020e63ec	UiWindow_AdjustAnimatedNumberByKind	keep	Finds the numeric window by kind and starts its clamped animated adjustment with notification flag zero.
+func	func_020e6448	UiWindow_IsDefaultNumberAnimationComplete	keep	Returns true when the default numeric window is absent or its remaining line-step count is nonpositive.
+func	func_020e649c	UiWindow_GetDefaultNumericWindowState	keep	Returns the default numeric window's lifecycle state or six when it is absent.
+func	func_020e64b8	UiWindow_GetNumericWindowStateByKind	keep	Returns the matching numeric window's lifecycle state or six when no window matches.
+func	func_020e6f28	UnitActor_GetStatusIconPaletteIndex	keep	Maps the status-icon animation ID to the palette index consumed by MenuGraphics_DrawSubSpriteGroup, retaining the zero fallback.
+func	func_020e7d08	MenuGraphics_PollKeyedVisualPhaseComplete	keep	Checks the matching keyed visual channels for completion and advances or stops the phase, treating an absent key as complete.

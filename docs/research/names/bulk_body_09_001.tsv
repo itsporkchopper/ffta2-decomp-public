@@ -1,0 +1,57 @@
+func	func_0201e21c	CallbackQueue_WaitForVBlanks	keep	Always yields at least once and then waits until the VBlank-incremented counter reaches the requested threshold before resetting it.
+func	func_0201e4dc	System_InitializeBackupAndCartridgeState	keep	Stores the backup-directory initialization result and initializes the cartridge compatibility flag from the maker and game codes.
+func	func_02022c08	EfxAux_DrawSharedPlaybackLists	keep	Walks both shared auxiliary playback lists and submits their positioned entries through the shared textured rendering helper.
+func	func_02024e78	EfxPool_RequestSharedEfxFadeOut	keep	With a shared handle present sets its fade-request flag, whose polling path reduces alpha and requests release at zero.
+func	func_02026088	Efx_SetCurrentResourcePositionOffset	keep	For current resource kinds one and three enables the attached-position offset flag and stores the signed XYZ offset.
+func	func_02026138	Efx_GetCurrentResourcePositionOffset	keep	For current resource kinds one and three copies the stored signed XYZ offset through non-null output pointers without adding handle validation.
+func	func_02029cf8	EfxTransform_SetSharedAttachmentOffset	keep	Stores the signed offset pair read by attached-position and attached-matrix curves, preserving the existing index normalization.
+func	func_0202bac0	EfxElementResource_RelocateByKind	keep	Dispatches element-resource pointer relocation to the selected resource-kind helper while leaving the no-op kinds unchanged.
+func	func_02036a84	Efx_ReleaseAllResourceNodes	keep	Repeatedly unlinks and destroys the resource-list head until no resource nodes remain.
+func	func_0203c0f8	Graphics_GetProjectionMatrixIfInitialized	keep	Returns the shared matrix only after its storage flag is set, and the command initializer loads it in projection mode.
+func	func_0203c118	Graphics_GetProjectionMatrixStorage	keep	Sets the shared matrix initialization flag and returns storage populated by the perspective and orthographic builders.
+func	func_020440a0	MapCursor_UpdatePositionSnapshot	keep	Copies the preceding cached tile coordinates and captures narrowed current coordinates from MapCursor_GetTilePosition.
+func	func_02044108	MapCursor_HasPositionSnapshotChanged	keep	Tests whether either current cached tile-coordinate byte differs from its preceding snapshot.
+func	func_02044158	MapCursor_GetPositionSnapshot	keep	Copies both current cached tile-coordinate bytes through the supplied output pointers.
+func	func_02045908	Dir_FindConfiguredPositionGroup	keep	Searches seven configured primary and sentinel-terminated alternate coordinate groups and returns the matching index or minus one.
+func	func_02047850	Battle_ApplyPendingUnitWindowSelections	keep	Applies the two dirty unit-window selections and the pending current-unit selection, clearing each request only along its accepted path.
+func	func_02047a68	Battle_GetBusyUnitWindowCode	keep	Returns the priority-selected busy code for three unit-window states, preserving replacement rather than bitwise accumulation.
+func	func_0204b738	Text_InitializeInlineGraphicsState	keep	Acquires the inline-graphics texture and initializes both slot arrays to empty allocation handles and buffer pointers.
+func	func_0204fcb8	Obj_SetMessageWindowText	keep	Resets the message-window text state, installs the text-operation callbacks and creates the new text object.
+func	func_0204feb4	Obj_SetMessageWindowTextVisible	keep	Applies the visibility request to three valid message-text handles while retaining the window visibility gate.
+func	func_020502c0	Obj_SetFramedWindowText	keep	Resets framed-window text state, installs its callbacks, creates the text object and configures both ten-handle arrays.
+func	func_02050748	Obj_SetFramedWindowTextVisible	keep	Applies the visibility request to ten valid framed-window text handles while retaining the original visibility gate.
+func	func_02054f48	Obj_SetWindowFrameColorPreset	keep	For the supported window type stores the preset RGB color and alpha fields consumed by Obj_DrawWindowFrame.
+func	func_0205d368	Unit_GetFootprintTiles	keep	Enumerates the unit's one-, three-, six- or nine-tile footprint using explicit coordinates or the existing tile-position sentinels.
+func	func_020610d4	Battle_AdvanceUnitOrderUntilReady	keep	Sorts the unit-order records and advances their counters until the leading record is ready, retaining one-shot flag clearing and optional unit-state writes.
+func	func_020611b8	Battle_BuildUnitOrder	keep	Collects eligible units and repeatedly advances and consumes the leading order record to fill the requested unit-order outputs.
+func	func_02068f34	ScriptBuiltin_ClearTileHighlights	keep	Clears the tile-highlight grid through func_02090640 and disables its map display bit.
+func	func_0206b674	ScriptBuiltin_RefreshUnitStatusIconSelection	keep	Marks status-icon state dirty and rebuilds the strip icon selections when the selection UI is active.
+func	func_0206c6d0	Battle_RestoreUnitWindowSelections	keep	Restores the flagged saved unit-window selections, yields until they are ready and restores the saved cursor mode.
+func	func_0206c90c	Battle_SaveAndHideUnitWindows	keep	Saves window selections and cursor state, requests both windows hidden and waits for their closure state.
+func	func_0206fd30	Battle_RunUnitCommandSelection	keep	Creates and polls the unit command-selection host until its output result code is set, retaining the special selected-unit refresh.
+func	func_020701f8	BattleCalc_IsRuntimeReady	keep	Requires the runtime resource-ready flag and an empty asynchronous-work slot before returning true.
+func	func_02070784	BattleResult_CalculateOutcomeFlags	keep	Combines the result records' outcome, flag, status and total information into the flags returned by BattleResult_GetOutcomeFlags.
+func	func_0207b9f0	Battle_GetActionUnitEntryByIndex	keep	Walks the action-associated unit-entry list through its first and next helpers and returns the indexed entry or null.
+func	func_0208338c	SaveData_ResetBlocksAndInitializeCounters	keep	Clears the save blocks and raw setup flags, then requests one increment for each of the four bounded saved-byte counters.
+func	func_02086dfc	Graphics_IsScreenFadeComplete	keep	Tests whether the requested screen brightness-fade deltas are zero, retaining immediate success for unsupported masks.
+func	func_02087b14	Graphics_IsPaletteTransformComplete	keep	Compares the elapsed palette-transform counter against its configured duration, as required by the buffer-release guard.
+func	func_02088020	Graphics_ConfigureScreenBrightnessFade	keep	Sets selected-screen brightness targets and calculated fade steps while preserving each screen's override flag behavior.
+func	func_020894a8	EventScript_GetSceneLoadParameters	keep	Returns the scene-load parameter record whose bytes feed the selected map and effect-resource requests.
+func	func_0208a324	EventScript_IsSaveTaskIdle	keep	Tests the task slot shared by the save-scene task creator and EventScript_StartSaveWriteOverlayTask for zero.
+func	func_0208a55c	Graphics_RequestScreenFadeFromFlags	keep	Decodes the fade kind and default or explicit screen mask and forwards the duration while retaining the unused surplus formal.
+func	func_0208a5bc	Graphics_IsLastRequestedScreenFadeComplete	keep	Original instructions load the saved screen mask and tail-call the adapter that returns the fade-completion predicate in r0.
+func	func_0208c50c	Map_ApplyTextureAnimationFrame	keep	Applies the requested texture-animation frame to each referenced map-model record and stores the animation's current frame index.
+func	func_0208c6f4	Map_ConfigureTextureImageParameters	keep	Encodes texture format, dimensions, transparent-color mode and address into the output parameter block or texture-image register.
+func	func_020907c0	Map_IsTextureAnimationDoneOrMissing	keep	Returns true when the map texture animation is missing or its remaining frame countdown is zero.
+func	func_02090950	Map_IsTextureAnimationLooping	keep	Returns whether the existing map texture animation header has the looping flag set, or false when absent.
+func	func_0209277c	Battle_EnqueueTileSearchRequest	keep	Appends a request to the linked queue processed by the tile-search worker before its completion callback runs.
+func	func_020927b4	Battle_IsTileSearchRequestQueued	keep	Tests membership in the tile-search queue and preserves null as the query for whether any request is queued.
+func	func_02093240	Battle_HighlightTileSearchResults	keep	Clears earlier highlights and marks search results passing the cost, bounds, passability and occupancy checks before enabling the overlay.
+func	func_0209c0d0	EventMessage_IsUnitMessageTaskAbsent	keep	Tests the unit-message task slot cleared after its message object, face resource and task-context teardown.
+func	func_0209c640	EventMessage_IsSegmentedTextPanelTaskAbsent	keep	Tests the task slot populated by segmented-panel creation and cleared by its teardown callback.
+func	func_0209d820	EventScript_OpReleaseCommonSceneResources	keep	Releases initialized common scene resources and, except in submode eight, installs the conditional menu-graphics shutdown continuation.
+func	func_0209d9b4	EventScript_OpLoadCurrentEffectResource	keep	Begins the current effect-resource load, resets selection state and installs readiness polling with conditional window-texture release.
+func	func_0209dbfc	EventScript_OpReleaseCurrentEffectResource	keep	Releases the current effect resource and conditionally requests shared window textures with their rebinding continuation.
+func	func_0209dc9c	EventScript_OpStartMapTextureAnimation	keep	Configures the selected map texture animation range and loop flag, records the saved state and waits only for an active non-looping animation.
+func	func_0209e024	EventScript_OpSetPaletteTransform	keep	Configures the palette transform and installs its completion predicate plus the optional palette-buffer release callback.
+func	func_0209e2ac	EventScript_OpApplyAuxPlaybackPositions	keep	Applies all saved auxiliary playback positions or replaces and applies one keyed position, preserving writes before the null check.
