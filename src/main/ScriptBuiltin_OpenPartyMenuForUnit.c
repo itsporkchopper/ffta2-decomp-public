@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-extern const char data_0211c64c[];
+extern const char gScriptBuiltinOpenPartyMenuForUnitArgumentFormat[];
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern void Map_GetCursorTile(u8 *, u8 *);
 extern void UiWindow_HideSharedMessageWindow(s32);
@@ -13,7 +13,7 @@ s32 ScriptBuiltin_OpenPartyMenuForUnit(S *s)
 {
     s32 a;
     u8 b1, b0;
-    ScriptVm_ReadArguments(s, data_0211c64c, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);
     Unit_GetTilePosition(a, &b1, &b0);
     Map_GetCursorTile(&b1, &b0);
     UiWindow_HideSharedMessageWindow(0);

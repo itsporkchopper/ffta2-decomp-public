@@ -28,7 +28,7 @@ extern void func_020df8fc(L *l);
 extern void func_020df94c();
 extern void func_020df968(L *l);
 extern void func_020df9b8();
-extern s32 func_02096a58(s32 a);
+extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern void func_020df9d4(L *l);
 extern void func_020dfa28();
 extern void func_020dfab8(L *l);
@@ -40,7 +40,7 @@ extern void func_020dfca4();
 extern void func_02100d90(s32 a, s32 b);
 extern void func_02100dac(s32 a, u8 *b);
 extern void func_02100e18();
-extern void func_0209570c();
+extern void EventScript_PollLowerSubDisplayMessagePresentation();
 extern void func_020af2e4();
 extern void EventScript_PollUnitPreloadAndPresentation();
 
@@ -92,7 +92,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
             if (func_020bca7c()->f12 == 0) return 0;
         }
         func_020bca7c()->f12 = 1;
-        l.a = func_02096a58(3);
+        l.a = EventScript_GetEntryDataHeaderValue(3);
         func_020df9d4(&l);
         return (void *)func_020dfa28;
     case 6:
@@ -125,7 +125,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         }
         func_020bca7c()->f13 = 1;
         data_0212ef60 = 0;
-        return (void *)func_0209570c;
+        return (void *)EventScript_PollLowerSubDisplayMessagePresentation;
     case 13:
         if (func_020bca7c()->f9 != 0) {
             if (func_020bca7c()->f8 == 0) return 0;

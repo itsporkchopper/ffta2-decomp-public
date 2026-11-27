@@ -3,7 +3,7 @@ typedef struct { u8 type; } T;
 extern T *func_020cb288(u32 id);
 extern s32 func_020f3234(u32 id);
 extern void MenuWidget_GetEntryResultValues(u32 id, void *buf, s32 n);
-extern s32 func_020f2824(void *buf);
+extern s32 MenuWidget_HasEntryResultValues(void *buf);
 u32 MenuWidget_AppendEntryPassingAdditionalFilters(u32 id, u32 flags, u16 *list, u32 n)
 {
     u8 buf[0x20];
@@ -23,7 +23,7 @@ u32 MenuWidget_AppendEntryPassingAdditionalFilters(u32 id, u32 flags, u16 *list,
         }
         if (flags & 0x8000000) {
             MenuWidget_GetEntryResultValues(id, buf, 1);
-            if (func_020f2824(buf) == 0) ok = 1;
+            if (MenuWidget_HasEntryResultValues(buf) == 0) ok = 1;
         }
         if (ok == 0) return n;
     }

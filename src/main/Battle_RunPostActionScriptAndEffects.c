@@ -5,12 +5,12 @@ extern void ScriptVm_PushArguments(u32, const void *);
 extern u32 ScriptVm_CallFunction(u32, u32, u32);
 extern s32 func_02082580(u32);
 extern void BattleVisual_RunActionListUnitEffectsWithContext(u8 *, u32);
-extern const u8 data_0211c4c8[];
+extern const u8 gBattlePostActionScriptArgumentFormat[];
 u32 Battle_RunPostActionScriptAndEffects(void)
 {
     u32 r;
     Battle_RefreshUnitOrderStripAndWait(*(u32 *)(Battle_GetContext() + 0xc90c));
-    ScriptVm_PushArguments(*(u32 *)(Battle_GetContext() + 0xc910), data_0211c4c8);
+    ScriptVm_PushArguments(*(u32 *)(Battle_GetContext() + 0xc910), gBattlePostActionScriptArgumentFormat);
     r = ScriptVm_CallFunction(*(u32 *)(Battle_GetContext() + 0xc910), 3, 1);
     if (*(u32 *)(Battle_GetContext() + 0xc91c) != 0) {
         if (func_02082580(*(u32 *)(Battle_GetContext() + 0xc91c)) != 0) {

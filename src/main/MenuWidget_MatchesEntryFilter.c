@@ -20,13 +20,13 @@ extern const B data_0211b218[];
 extern F *func_020f21b8(u32 id);
 extern C2 *func_020cb288(u32 id);
 extern s32 func_020f25b4(u32 id, S *o, u16 *src);
-extern s32 func_020f2478(u32 id, S *o);
+extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 func_020f2288(F *p);
 extern s32 func_020f2214(F *p);
 extern s32 func_020f2330(F *p);
 extern s32 func_020f513c(u32 id);
 
-#define COUNT() (src != 0 ? func_020f25b4(id, &buf, src) : func_020f2478(id, &buf))
+#define COUNT() (src != 0 ? func_020f25b4(id, &buf, src) : MenuWidget_BuildEntryGroupSummaryFromRecords(id, &buf))
 
 s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
 {

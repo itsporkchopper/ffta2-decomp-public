@@ -45,8 +45,8 @@ extern u32 func_02062e9c(u32 id, u32 k);
 extern void BattleResult_BuildUnitPresentation(u8 *g, void *out, void *arr, s32 count, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 id, u32 a11, u32 a12, u32 a13, void *a14, u32 a15);
 extern void Battle_AppendUnitStateChangeRecord(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
 extern Node *List_Remove(void *list, void *n);
-extern const u8 data_0211c8c8[];
-extern const u8 data_0211c8d0[];
+extern const u8 gBattleTileInteractionValueQueryArgumentFormat[];
+extern const u8 gBattleTileInteractionApplyOperationArgumentFormat[];
 
 void Battle_ProcessQueuedUnitTileInteractions(u32 A, u8 *B, Cx *C)
 {
@@ -95,8 +95,8 @@ body2:
         r7 = func_020634ec(n->id);
         v34 = func_02063524(n->id);
         if (r7 != 0) v34 = 0;
-        l.s74 = BattleCalc_CallFunction(B + 0x6c + 0xc400, 4, 0x4001, data_0211c8c8, n->id, BattleMapObject_GetTileData(p), 0);
-        l.s6c = BattleCalc_CallFunction(B + 0x6c + 0xc400, 0, 0x4001, data_0211c8d0, n->id, BattleMapObject_GetTileData(p), l.s74, 0);
+        l.s74 = BattleCalc_CallFunction(B + 0x6c + 0xc400, 4, 0x4001, gBattleTileInteractionValueQueryArgumentFormat, n->id, BattleMapObject_GetTileData(p), 0);
+        l.s6c = BattleCalc_CallFunction(B + 0x6c + 0xc400, 0, 0x4001, gBattleTileInteractionApplyOperationArgumentFormat, n->id, BattleMapObject_GetTileData(p), l.s74, 0);
         MI_CpuCopy8(B + 0x4c0 + 0xc000, l.b88, 0xc);
         MI_CpuCopy8(B + 0xb4 + 0xc400, l.b7c, 0xc);
         v4c = func_02062df8(n->id, 0x31f);

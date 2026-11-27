@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020f21b8();
-extern void func_020f2478(u32, void *);
+extern void MenuWidget_BuildEntryGroupSummaryFromRecords(u32, void *);
 extern void func_020f448c(u32, s32);
 void func_020f5970(u32 x)
 {
@@ -8,7 +8,7 @@ void func_020f5970(u32 x)
     s32 r;
     func_020f21b8();
     r = 0;
-    func_020f2478(x, buf);
+    MenuWidget_BuildEntryGroupSummaryFromRecords(x, buf);
     if (buf[0x18] != 2) {
         if (buf[0x18] != 3) goto no;
     }

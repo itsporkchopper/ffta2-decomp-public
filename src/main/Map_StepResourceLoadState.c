@@ -28,7 +28,7 @@ typedef struct {
 extern struct { G *p; s32 a; s32 b; } gMapControl;
 extern T *gMapControlData;
 extern s32 gMapDataArchiveIndex, gMapTextureArchiveIndex, gMapPaletteArchiveIndex;
-extern u8 gMapCtrlAsyncPath[], gMapDataIndexAsyncPath[], gMapTextureIndexAsyncPath[], gMapPaletteIndexAsyncPath[], data_0211cc68[], gMapDataArchivePath[], data_0211cc90[], data_0211cca4[], gMapTextureDataArchivePath[], data_0211cccc[], gMapPaletteDataArchivePath[];
+extern u8 gMapCtrlAsyncPath[], gMapDataIndexAsyncPath[], gMapTextureIndexAsyncPath[], gMapPaletteIndexAsyncPath[], gMapDataEntryPathFormatStorage[], gMapDataArchivePath[], gMapTextureEntryPathFormatStorage[], gMapAlternateTextureArchivePathStorage[], gMapTextureDataArchivePath[], gMapPaletteEntryPathFormatStorage[], gMapPaletteDataArchivePath[];
 extern s32 FileEntry_QueueAllocatedRead(void *, s32, s32, void *);
 extern s32 FileEntry_PollFourLoadRecords(void *);
 extern s32 FileEntry_QueuePackedAllocatedRead();
@@ -113,7 +113,7 @@ s32 Map_StepResourceLoadState(void)
             else gMapControl.p->f0 = 6;
         } else {
             r6 = gMapControl.p->fa8;
-            OS_SPrintf(b90, data_0211cc68, r6);
+            OS_SPrintf(b90, gMapDataEntryPathFormatStorage, r6);
             r5 = (s32)gMapControl.p;
             gMapControl.p->f1bc = FileEntry_QueuePackedAllocatedRead(((G *)r5)->f1c8, 6, gMapDataArchiveIndex, gMapDataArchivePath, r6, 0);
         }
@@ -131,10 +131,10 @@ s32 Map_StepResourceLoadState(void)
             r6++;
         c6:
             if (r6 < ((volatile G *)gMapControl.p)->fa8) goto l6;
-            OS_SPrintf(b50, data_0211cc90, r5);
+            OS_SPrintf(b50, gMapTextureEntryPathFormatStorage, r5);
             r6 = (s32)gMapControl.p;
             if (((G *)r6)->fl.b8 != 0) {
-                gMapControl.p->f1c0 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 5, gMapTextureArchiveIndex, data_0211cca4, r5, &vc);
+                gMapControl.p->f1c0 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 5, gMapTextureArchiveIndex, gMapAlternateTextureArchivePathStorage, r5, &vc);
             } else {
                 gMapControl.p->f1c0 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 6, gMapTextureArchiveIndex, gMapTextureDataArchivePath, r5, &vc);
             }
@@ -156,7 +156,7 @@ s32 Map_StepResourceLoadState(void)
         c7:
             if (i < ((volatile G *)gMapControl.p)->fa8) goto l7;
             if (gMapControl.p->f4 < (*(T * volatile *)&gMapControlData)->e[i].f3) r5 += gMapControl.p->f4;
-            OS_SPrintf(b10, data_0211cccc, r5);
+            OS_SPrintf(b10, gMapPaletteEntryPathFormatStorage, r5);
             r6 = (s32)gMapControl.p;
             gMapControl.p->f1c4 = FileEntry_QueuePackedAllocatedRead(((G *)r6)->f1c8, 5, gMapPaletteArchiveIndex, gMapPaletteDataArchivePath, r5, &v8);
             gMapControl.p->fe2 = v8;

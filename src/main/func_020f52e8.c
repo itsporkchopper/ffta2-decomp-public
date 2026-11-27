@@ -2,7 +2,7 @@
 extern u8 *SaveData_GetMainBlock(void);
 extern void *SystemData_GetTable(s32 n);
 extern void func_020f46b4(u32 id);
-extern void func_020f4838(u32 id);
+extern void MenuWidget_RefreshEntryConditionState(u32 id);
 void func_020f52e8(void)
 {
     u8 *p = SaveData_GetMainBlock() + 0x390 + 0x3000;
@@ -21,7 +21,7 @@ c0:
     i = 0;
     goto c1;
 b1:
-    func_020f4838((u16)i);
+    MenuWidget_RefreshEntryConditionState((u16)i);
     i++;
 c1:
     if ((s32)i < 0x200) goto b1;

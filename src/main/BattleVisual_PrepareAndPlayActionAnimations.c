@@ -75,7 +75,7 @@ extern void *ScriptVm_Create(void *a, u32 b, void *c);
 extern void OS_SPrintf(void *d, const void *s, u32 a);
 extern const u8 gBattleMburstScriptPath[];
 extern const u8 gBattleSpaScriptPathFmt[];
-extern const u8 data_0211c930[];
+extern const u8 gBattleVisualActionAnimationScriptArgumentFormat[];
 extern void BattleScript_DispatchNative(void);
 extern u16 Map_ClassifyTileHeightDifference(u32 a, u32 b, u32 c, u32 d);
 extern u32 UnitActor_PrepareWeaponAnimationLayers(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
@@ -244,7 +244,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
         u32 r5 = r->b2;
         if (ob != 0) {
             ob->f21c = BattleScript_DispatchNative;
-            ScriptVm_PushArguments(o->f8, data_0211c930, s->f38, s->b34);
+            ScriptVm_PushArguments(o->f8, gBattleVisualActionAnimationScriptArgumentFormat, s->f38, s->b34);
             {
                 s32 n = ScriptVm_CallFunction(o->f8, 0, 1);
                 if (n > 0) r5 = (u8)n;

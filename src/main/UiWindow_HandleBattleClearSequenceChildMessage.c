@@ -32,7 +32,7 @@ typedef struct {
 
 extern void UiWindow_ResetRequestState(void *o);
 extern void UiSequence_ProcessCommands(void *o);
-extern void func_020dc91c(void *o);
+extern void UiWindow_BeginBattleClearSequenceChild(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 UiWindow_HandleBattleClearSequenceChildMessage(O *o, Msg *m)
@@ -48,7 +48,7 @@ u32 UiWindow_HandleBattleClearSequenceChildMessage(O *o, Msg *m)
         o->b82 = a->b6;
         o->f98 = a->f0;
         o->fac = *c;
-        func_020dc91c(o);
+        UiWindow_BeginBattleClearSequenceChild(o);
         break;
     }
     case 8:

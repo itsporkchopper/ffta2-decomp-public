@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 Unit_ResolveSelector(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern u32 func_02096a58(u32 a);
+extern u32 EventScript_GetEntryDataHeaderValue(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_020bd1bc(u32 a);
 extern u32 EventScript_GetDirectionTowardTile(u32 a, u32 b, u32 c);
@@ -29,7 +29,7 @@ s32 EventScript_OpSelectUnitFacing(u8 *self, u8 *p) {
         s[0] = (p[4] >> 4) & 0xf;
         break;
     case 2:
-        a = (u8)func_02096a58(a);
+        a = (u8)EventScript_GetEntryDataHeaderValue(a);
         break;
     case 3:
         t = (u8)Unit_GetProperty(h, 2);

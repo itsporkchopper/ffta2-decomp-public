@@ -42,8 +42,8 @@ extern const char gBattleEffectPreviewOperationArgumentFormat[];
 extern const char gBattleEffectUnsuccessfulOperationArgumentFormat[];
 extern const char gBattleEffectPrimaryOperationArgumentFormat[];
 extern const char gBattleEffectRemainderOperationArgumentFormat[];
-extern const char data_0211c89c[];
-extern const char data_0211c8a4[];
+extern const char gBattleEffectUnitPairHookArgumentFormat[];
+extern const char gBattleEffectCompletionHookArgumentFormat[];
 
 typedef struct {
     u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1;
@@ -436,7 +436,7 @@ l197c:
     if (r5 != 0 && r10 == 0x25) {
         if (v7c == 0x60 || v7c == 0x17 || v7c == 0x13) r8->f28 |= 0x1000;
     }
-    BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, data_0211c89c, b->o1, r6);
+    BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, gBattleEffectUnitPairHookArgumentFormat, b->o1, r6);
     if (r5 == 0 && ((V40 *)v40p)->u.s.b24 != 0 && r6 != 0) {
         if (func_02062228(b->o1, r6) != 0) {
             if ((BattleResult_GetOutcomeFlags(a + r7, 1) & 7) == 2) {
@@ -461,7 +461,7 @@ lexit:
         if (func_020ec1ac(b->g + 0x94 + 0xc400, r6) != 0) G32(0xc930) |= 8;
     }
     if (r5 == 0 && b->fl.f2 == 0) {
-        BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
+        BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4006, gBattleEffectCompletionHookArgumentFormat, b->o1, r6, b->id);
     }
     if (b->o1 != 0) {
         u8 *p = (u8 *)Unit_GetProperty(b->o1, 1);

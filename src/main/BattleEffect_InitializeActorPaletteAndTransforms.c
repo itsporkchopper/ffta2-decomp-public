@@ -20,7 +20,7 @@ typedef struct {
     u8 p14[0x208];
     C e[0x12];
 } S;
-extern u32 data_0211db74;
+extern u32 gBattleEffectActorPaletteTransfersEnabled;
 extern struct {
     u8 pad[0x1ef];
     u8 n;
@@ -52,7 +52,7 @@ static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
         s->e[idx].f8 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuFill8(s->e[idx].f8, 0, s->e[idx].fc);
         s->e[idx].f10 = UnitActor_GetPaletteAddress(h);
-        if (data_0211db74 != 0) UnitActor_SetPaletteUpdatesEnabled(h, 0);
+        if (gBattleEffectActorPaletteTransfersEnabled != 0) UnitActor_SetPaletteUpdatesEnabled(h, 0);
         s->e[idx].f4 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuCopy8(tmp, s->e[idx].f4, s->e[idx].fc);
     }

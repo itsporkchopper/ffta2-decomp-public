@@ -20,7 +20,7 @@ typedef struct {
 } Self;
 
 extern void PartyMenu_SelectUnitEntry(Self *, P *);
-extern void func_ov011_02142af8(P *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
 extern void MapCursor_SetTilePosition(s32, s32);
 
 s32 PartyMenu_RestoreUnitGridAfterRecordAction(Self *self) {
@@ -33,7 +33,7 @@ s32 PartyMenu_RestoreUnitGridAfterRecordAction(Self *self) {
     b:
         self->arr[i]->b6e = i % 6;
         self->arr[i]->b6f = (i / 6) * 2 + 2;
-        func_ov011_02142af8(self->arr[i]);
+        MenuUnitSprite_UpdateWorldPositionFromTile(self->arr[i]);
         i++;
     c:
         if (i < self->cnt) goto b;

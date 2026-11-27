@@ -70,7 +70,7 @@ extern s32 MenuGraphics_PollUnitResourceSlotCleanup(u32 a);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void Battle_RunPostActionScriptAndEffects(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(void *, s32, s32);
-extern s32 func_020620c4(u32);
+extern s32 Unit_IsEligibleForCurrentOrderSelection(u32);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
@@ -504,7 +504,7 @@ fe:
     BattleVisual_PresentActionListAndUnitMessages((void *)r4, F(u32, 0xc91c), 0, 1);
     Battle_RunPostActionScriptAndEffects();
     UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x1b8 + 0x9c00, 0, 0);
-    if (func_020620c4(A0) == 0) {
+    if (Unit_IsEligibleForCurrentOrderSelection(A0) == 0) {
         F(u32, 0xc918) = 0;
     } else if (A0 != A) {
         F(u32, 0xc918) = A0;

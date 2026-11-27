@@ -1,11 +1,11 @@
 #include "types.h"
-extern s32 func_020f5e38(void);
+extern s32 MenuWidget_GetEntryResultBonusSelector(void);
 s32 UiWindow_ApplyEntryResultBonus(s32 a, s32 b)
 {
     float c;
     u32 n = 0;
     u32 fl = 0;
-    s32 f = func_020f5e38();
+    s32 f = MenuWidget_GetEntryResultBonusSelector();
     switch (b) {
     case 0:
         switch (f) {

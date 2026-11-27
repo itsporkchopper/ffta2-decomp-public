@@ -19,7 +19,7 @@ extern void UiNumber_SetValue(MenuWidgetPanelElementVisibilityAccess *o, u32 a, 
 extern u32 func_020f4f08(u32 a);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
 extern u32 func_020f5054(u32 a);
-extern u32 func_020f4f40(u32 a, u32 b);
+extern u32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
 extern void UiNumber_UpdateDigitImages(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b, u32 c, u32 d);
 extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
@@ -101,7 +101,7 @@ c2:
             numberElement = G(0x33);
             UiElement_SetVisibleWithChildren(numberElement, displayFlag);
             if (displayFlag != 0) {
-                UiNumber_SetValue(numberElement, (u32)r5, func_020f4f40(*(u16 *)(window + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
+                UiNumber_SetValue(numberElement, (u32)r5, MenuWidget_GetEntryRequiredAmount(*(u16 *)(window + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
             }
             break;
         }

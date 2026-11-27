@@ -40,7 +40,7 @@ extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern void BattleVisual_EndPresentationContext(u8 *, T *, u32, u32, u32);
 extern const u8 gBattleCrideOffScriptPath[];
 extern const u8 gBattleCrideScriptPath[];
-extern const u8 data_0211c9a0[];
+extern const u8 gBattleVisualUnitPairScriptEntryArgumentFormat[];
 void BattleVisual_RunUnitPairScriptSequence(u8 *self, T *r9, u32 r8, u32 d, u32 e)
 {
     u32 (*fa)(void) = e ? func_02024a34 : func_020249d4;
@@ -86,7 +86,7 @@ void BattleVisual_RunUnitPairScriptSequence(u8 *self, T *r9, u32 r8, u32 d, u32 
     w.f0 = (u32)task;
     w.f4 = (u32)r9;
     st.f0 = (u32)buf;
-    ScriptVm_PrepareEntryCall(buf, data_0211c9a0, r8, d, ang);
+    ScriptVm_PrepareEntryCall(buf, gBattleVisualUnitPairScriptEntryArgumentFormat, r8, d, ang);
     Task_Pause(r9);
     r9->f0c(1);
     fb(h, (u8)Unit_GetProperty(d ? d : r8, 2));

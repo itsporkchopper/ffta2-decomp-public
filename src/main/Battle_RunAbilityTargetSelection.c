@@ -21,7 +21,7 @@ extern void Battle_RemoveFirstActionCommand(u8 *a);
 extern void func_020a0798(u32 a);
 extern void ScriptVm_PushArguments(u32 a, const char *b, u32 c);
 extern void ScriptVm_CallFunction(u32 a, u32 b, u32 c);
-extern const char data_0211c8ac[];
+extern const char gBattleAbilityTargetSelectionCompletionArgumentFormat[];
 
 typedef struct { u32 w[4]; } S16;
 typedef struct { u8 pad[0xc]; S16 s; } O;
@@ -84,7 +84,7 @@ u32 Battle_RunAbilityTargetSelection(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u
     }
     func_020a0798(0);
     Battle_SetUnitSelectionEnabled(0);
-    ScriptVm_PushArguments(((W *)(b + 0xc000))->w910, data_0211c8ac, c);
+    ScriptVm_PushArguments(((W *)(b + 0xc000))->w910, gBattleAbilityTargetSelectionCompletionArgumentFormat, c);
     ScriptVm_CallFunction(((W *)(b + 0xc000))->w910, 5, 1);
     return r;
 }

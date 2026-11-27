@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const char data_0211c938[];
+extern const char gBattleVisualFindActionUnitAtTileArgumentFormat[];
 extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
 extern u32 func_0207b998(u32 a);
@@ -13,7 +13,7 @@ u32 BattleVisual_FindActionUnitAtTileNative(u32 self, u32 list)
     u8 c, d;
     s32 x, y;
     u32 *p;
-    ScriptVm_ReadArguments(self, data_0211c938, &x, &y);
+    ScriptVm_ReadArguments(self, gBattleVisualFindActionUnitAtTileArgumentFormat, &x, &y);
     p = (u32 *)func_0207b998(list);
     goto cond;
     body:

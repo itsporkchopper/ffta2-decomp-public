@@ -15,7 +15,7 @@ typedef struct {
 extern u32 (data_ov007_02142970[]);
 extern u8 *func_020cb288(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_020f4f40(u32 a, u32 b);
+extern s32 MenuWidget_GetEntryRequiredAmount(u32 a, u32 b);
 extern u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryGroupDataStorage *r);
 extern u8 *func_020bd270(void);
 extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
@@ -41,7 +41,7 @@ u32 MenuWidget_BuildEntryGroupDisplayData(u32 entryId, void *out, s32 filterForC
     entryMetadata = func_020cb288(entryId);
     MI_CpuFill8(&displayData, 0, 0x20);
     if (entryMetadata[0] == 4) displayData.f0 = 1;
-    displayData.f4 = func_020f4f40(entryId, data_ov007_02142970[1]);
+    displayData.f4 = MenuWidget_GetEntryRequiredAmount(entryId, data_ov007_02142970[1]);
     displayData.itemRequirementCount = 0;
     entryIndex = 0;
     itemIds[0] = *(u16 *)(entryMetadata + 0x14);

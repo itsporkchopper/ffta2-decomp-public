@@ -16,10 +16,10 @@ typedef struct { u32 p0 : 10; s32 f10 : 1; } F;
 
 extern u32 data_0212f28c;
 extern u32 data_0212f280;
-extern const char data_0211ce74[];
-extern const char data_0211ce80[];
-extern const char data_0211ce88[];
-extern const char data_0211ce94[];
+extern const char gEventScriptSceneLoadStatusLayoutNameStorage[];
+extern const char gEventScriptSceneLoadHelpLayoutNameStorage[];
+extern const char gEventScriptCommonLoadStatusLayoutNameStorage[];
+extern const char gEventScriptCommonLoadHelpLayoutNameStorage[];
 
 extern s32 EventScript_RunUntilYield(T *);
 extern void EventScript_DestroyTask(s32);
@@ -256,8 +256,8 @@ void EventScript_UpdateTask(A *a)
             return;
         case 2:
             if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
-            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce74, 2);
-            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce80, 2);
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(gEventScriptSceneLoadStatusLayoutNameStorage, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(gEventScriptSceneLoadHelpLayoutNameStorage, 2);
             t->fc = 3;
             return;
         case 3:
@@ -280,8 +280,8 @@ void EventScript_UpdateTask(A *a)
             return;
         case 2:
             if (Scene_FinishSharedWindowTextureRebinding() == 0) return;
-            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce88, 2);
-            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce94, 2);
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(gEventScriptCommonLoadStatusLayoutNameStorage, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(gEventScriptCommonLoadHelpLayoutNameStorage, 2);
             t->fc = 3;
             return;
         case 3:

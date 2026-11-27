@@ -30,9 +30,9 @@ typedef struct {
 extern s32 UnitSort_GetComparator(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
-extern void func_ov011_02142af8(P *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
 extern void MapCursor_SetTilePosition(s32, s32);
-extern void func_ov011_0213fd48(Self *, s32);
+extern void PartyMenu_MoveMapViewForLayout(Self *, s32);
 
 void PartyMenu_SortUnitGridEntries(Self *self, s32 idx) {
     u32 buf[24];
@@ -85,7 +85,7 @@ b4:
     r7 = self->arr[r8];
     r7->b6e = r8 % 6;
     r7->b6f = (r8 / 6) * 2 + 2;
-    func_ov011_02142af8(r7);
+    MenuUnitSprite_UpdateWorldPositionFromTile(r7);
     if (self->p6c == r7) {
         self->b609 = r8;
     }
@@ -93,5 +93,5 @@ b4:
 c4:
     if (r8 < r9) goto b4;
     MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
-    func_ov011_0213fd48(self, 3);
+    PartyMenu_MoveMapViewForLayout(self, 3);
 }

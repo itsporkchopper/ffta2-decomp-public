@@ -38,9 +38,9 @@ typedef struct {
 } O;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, void *c, s32 d);
-extern u32 func_020fc1b4(u32 a, u32 b, u32 c, s32 d);
+extern u32 UiWindow_CalculateEntryUnitGrowthGain(u32 a, u32 b, u32 c, s32 d);
 extern Cd *Unit_GetProperty(void *o, u32 a);
-extern u16 func_020fc23c(u32 a, void *b);
+extern u16 UiWindow_CalculateEntryUnitGrowthBonus(u32 a, void *b);
 extern s32 SaveData_GetByteVariable(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern Q *UiWindow_CreateUnitGrowthResult(St *s);
@@ -78,10 +78,10 @@ b1:
     p->b6 = o->b84;
     p->fc.b1 = o->f8c.b0;
     p->f10 = o->fac;
-    p->b7 = func_020fc1b4(o->b85, id, o->b84, o->f8c.b0);
+    p->b7 = UiWindow_CalculateEntryUnitGrowthGain(o->b85, id, o->b84, o->f8c.b0);
     c = Unit_GetProperty((void *)id, 1);
     if (c != 0) {
-        p->h8 = func_020fc23c(p->b7, c);
+        p->h8 = UiWindow_CalculateEntryUnitGrowthBonus(p->b7, c);
         c->b1c = 0;
         c->bc = 0;
     }

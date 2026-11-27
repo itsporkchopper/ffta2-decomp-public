@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_02096a58(s32 c);
+extern u32 EventScript_GetEntryDataHeaderValue(s32 c);
 extern s32 Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 Map_IsTileCellValid(u32 a, u32 b);
 extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
@@ -18,7 +18,7 @@ s32 Battle_ReadAndValidatePlacementTile(s32 c, u8 *a, u8 *b)
     } else if (c > 7) {
         c = 7;
     }
-    v = (u16)func_02096a58(c);
+    v = (u16)EventScript_GetEntryDataHeaderValue(c);
     hi = (s32)v >> 8;
     lo = v;
     if (a != 0) {

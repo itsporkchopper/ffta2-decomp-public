@@ -22,8 +22,8 @@ extern void func_02063574(u32 id);
 extern void Battle_QueueUnitTileInteractions(void *g, u32 a, u32 id);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *p, u32 e, u32 id, u32 d, u32 a, u32 b, u32 c, s32 f);
 extern void func_0208317c(void *p);
-extern const u8 data_0211c8dc[];
-extern const u8 data_0211c8e4[];
+extern const u8 gBattleHeightChangeValueQueryArgumentFormat[];
+extern const u8 gBattleHeightChangeApplyValueArgumentFormat[];
 
 typedef struct { u8 t; u8 op; s16 v; } Sub;
 typedef struct {
@@ -122,7 +122,7 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
             r4 = Map_GetMovementSurfaceHeight(bx, by, f24);
             r4 = abs(r4 - Map_GetMovementSurfaceHeight(ax, cy, f24));
             flag = (Map_GetMaskedTileFlags(ux, uy) & 2) ? 1 : 0;
-            ent->h14e = BattleCalc_CallFunction(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
+            ent->h14e = BattleCalc_CallFunction(g + 0x6c + 0xc400, 4, 0x4000, gBattleHeightChangeValueQueryArgumentFormat, id, r4 / 16, flag);
             if (ent->h14e != 0) {
                 rr = Unit_TestFlagSafe(id, 1);
                 ent->h144 |= 1;
@@ -131,7 +131,7 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
                 ent->b14c = 1;
                 MI_CpuFill8(g + 0x4c0 + 0xc000, 0, 0xc);
                 MI_CpuFill8(g + 0xb4 + 0xc400, 0, 0xc);
-                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x4002, data_0211c8e4, id, ent->h14e, a9);
+                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x4002, gBattleHeightChangeApplyValueArgumentFormat, id, ent->h14e, a9);
                 MI_CpuCopy8(g + 0xb4 + 0xc400, ent->c15c, 0xc);
                 MI_CpuCopy8(g + 0x4c0 + 0xc000, ent->c168, 0xc);
                 flag = 0;

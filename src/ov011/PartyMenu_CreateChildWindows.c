@@ -15,7 +15,7 @@ extern void PartyMenu_BuildAbilityCategoryRows(void);
 extern void PartyMenu_PrepareAbilityCategoryWindow(void);
 extern void PartyMenu_UpdateAbilityCategoryAndHelp(void);
 extern void PartyMenu_ProcessAbilityCategorySelection(void);
-extern void func_ov011_021363e8(void);
+extern void PartyMenu_ProcessAbilityCategoryClearConfirmation(void);
 extern void PartyMenu_ProcessAbilityCategoryClearRequest(void);
 extern void PartyMenu_UpdateAbilityCategoryRow(void);
 extern void PartyMenu_BuildUnitFlagRows(void);
@@ -28,7 +28,7 @@ extern void PartyMenu_UpdateItemLearningRow(void);
 extern void PartyMenu_PrepareAbilityListWindow(void);
 extern void PartyMenu_ClearAbilityListLabel(void);
 extern void PartyMenu_UpdateAbilitySlotHelp(void);
-extern void func_ov011_02137f44(void);
+extern void PartyMenu_ProcessAbilitySlotConfirmation(void);
 extern void PartyMenu_ProcessAbilitySlotSelection(void);
 extern void PartyMenu_UpdateAbilityListRow(void);
 extern void PartyMenu_UpdateAlternateAbilityListRow(void);
@@ -210,7 +210,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w1c = PartyMenu_ProcessAbilityCategorySelection;
         cfg.w20 = PartyMenu_BuildAbilityCategoryRows;
         cfg.w24 = PartyMenu_ProcessAbilityCategoryClearRequest;
-        cfg.w28 = func_ov011_021363e8;
+        cfg.w28 = PartyMenu_ProcessAbilityCategoryClearConfirmation;
         self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
     if (func_0208ac10() != 5 && func_0208ac10() != 7) {
@@ -240,7 +240,7 @@ void PartyMenu_CreateChildWindows(Self *self) {
         cfg.w18 = PartyMenu_UpdateAbilitySlotHelp;
         cfg.w2c = PartyMenu_UpdateAlternateAbilityListRow;
         cfg.w1c = PartyMenu_ProcessAbilitySlotSelection;
-        cfg.w28 = func_ov011_02137f44;
+        cfg.w28 = PartyMenu_ProcessAbilitySlotConfirmation;
         self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {

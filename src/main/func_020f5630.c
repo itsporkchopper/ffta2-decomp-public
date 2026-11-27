@@ -10,7 +10,7 @@ extern s32 SystemData_GetTable(s32);
 extern void *func_020cb288(u32);
 extern void SaveData_PackSceneEntryParameters(void *, void *);
 extern void func_020f3870(u32, u32, s32);
-extern void func_020f2ec0(u32, s32, void *);
+extern void MenuWidget_TransitionEntryState(u32, s32, void *);
 extern s32 func_020f22b0(St *);
 extern s32 func_020f2288(St *);
 extern void func_020f3aa4(void *, s32);
@@ -74,7 +74,7 @@ e2:
     if (go != 0) {
         func_020f3870(id, st->b3, 0);
     }
-    func_020f2ec0(id, 0xa, list);
+    MenuWidget_TransitionEntryState(id, 0xa, list);
     data_0211e47c.h4 = id;
     st->state = (u8)(flag != 0 ? 2 : 4);
     go = 0;
@@ -108,7 +108,7 @@ b4:
             if (go != 0) {
                 func_020f3870(t, st->b3, 0);
             }
-            func_020f2ec0(t, 0xb, list);
+            MenuWidget_TransitionEntryState(t, 0xb, list);
             st->state = 4;
         }
         i++;
@@ -116,7 +116,7 @@ c4:
         if (i < n) goto b4;
     }
     if (n == 1) {
-        func_020f2ec0(buf[0], 5, list);
+        MenuWidget_TransitionEntryState(buf[0], 5, list);
     }
     func_020f3aa4(list, flag);
     if (flag != 0) {

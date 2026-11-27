@@ -2,8 +2,8 @@
 
 typedef struct { u8 pad[0x60]; s32 f60; } G;
 extern G data_0212ee2c;
-extern const char data_0211cb20[];
-extern const char data_0211cb30[];
+extern const char gSceneWindowGaugeTextureLoadNameStorage[];
+extern const char gSceneBattleStatusTextureLoadNameStorage[];
 extern s32 Scene_GetSubmode(void);
 extern void UiTexture_EnsureSharedPixelPool(s32 a);
 extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
@@ -19,8 +19,8 @@ void Scene_EnsureSharedWindowTextures(void)
         return;
     }
     UiTexture_EnsureSharedPixelPool(2);
-    UiTexture_GetOrLoad(0, data_0211cb20, 3, 0);
-    UiTexture_GetOrLoad(0, data_0211cb30, 3, 0);
+    UiTexture_GetOrLoad(0, gSceneWindowGaugeTextureLoadNameStorage, 3, 0);
+    UiTexture_GetOrLoad(0, gSceneBattleStatusTextureLoadNameStorage, 3, 0);
     HelpWindow_EnsureResourceAllocation();
     g->f60 = 1;
 }

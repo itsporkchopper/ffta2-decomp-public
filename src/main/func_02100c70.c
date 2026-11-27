@@ -9,7 +9,7 @@ extern void SaveData_UpdateFlaggedEntryCount(void);
 extern void func_020f60e8(void);
 extern s32 func_020f6094(void);
 extern s32 func_020f6104(void);
-extern void func_020f54d0(void);
+extern void MenuWidget_RefreshAllEntryConditionStates(void);
 
 s32 func_02100c70(void)
 {
@@ -46,7 +46,7 @@ s32 func_02100c70(void)
     }
     if (r4 != 0) {
         if (r5 == 0) {
-            func_020f54d0();
+            MenuWidget_RefreshAllEntryConditionStates();
         }
     }
     return r5;

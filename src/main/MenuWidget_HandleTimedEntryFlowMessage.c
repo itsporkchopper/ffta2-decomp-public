@@ -15,9 +15,9 @@ extern void UiObj_ShowTree(u8 *);
 extern void UiObj_Destroy(u32);
 extern void MenuWidget_SetResourceSource(s32);
 extern void MenuWidget_SetVariantSelector(s32);
-extern void func_ov007_0213d7ac(s32);
+extern void MenuWidget_SetEntryFlowMode(s32);
 extern void MenuWidget_Dismiss(u32);
-extern void func_020f54d0(void);
+extern void MenuWidget_RefreshAllEntryConditionStates(void);
 extern s32 func_020f5268(u32);
 extern s32 SaveData_GetFlag(s32);
 extern void MenuWidget_InitializeHostChoiceSelection(u8 *);
@@ -46,11 +46,11 @@ s32 MenuWidget_HandleTimedEntryFlowMessage(u8 *self, u32 *msg)
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(0);
         MenuWidget_SetVariantSelector(0);
-        func_ov007_0213d7ac(1);
+        MenuWidget_SetEntryFlowMode(1);
         data_02131b7c.p = self;
         break;
     case 7:
-        if (data_02131b7c.q->h4 == 0) func_020f54d0();
+        if (data_02131b7c.q->h4 == 0) MenuWidget_RefreshAllEntryConditionStates();
         UiObj_ShowTree(self);
         break;
     case 5:

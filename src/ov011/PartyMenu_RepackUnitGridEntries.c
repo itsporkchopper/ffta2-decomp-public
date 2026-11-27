@@ -23,7 +23,7 @@ typedef struct {
 } Self;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_ov011_02142af8(P *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 
@@ -92,7 +92,7 @@ b5:
     p = self->arr[r4];
     p->b6e = r4 % 6;
     p->b6f = (r4 / 6) * 2 + 2;
-    func_ov011_02142af8(p);
+    MenuUnitSprite_UpdateWorldPositionFromTile(p);
     if (self->p6c == p) {
         self->b609 = r4;
     }

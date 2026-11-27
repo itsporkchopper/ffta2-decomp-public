@@ -72,7 +72,7 @@ extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern void PartyMenu_CreateChildWindows(PartyMenuTaskContextAccess *);
-extern void func_ov011_0213fd48(PartyMenuTaskContextAccess *, s32);
+extern void PartyMenu_MoveMapViewForLayout(PartyMenuTaskContextAccess *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_UpdateChoiceAvailability(PartyMenuTaskContextAccess *);
@@ -208,7 +208,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 7;
         return;
     case 7:
-        func_ov011_0213fd48(context, context->b604);
+        PartyMenu_MoveMapViewForLayout(context, context->b604);
         task->state = 8;
         return;
     case 8:
@@ -585,7 +585,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
     case 37:
         MapCursor_SetSuspended(1);
         context->b604 = 0;
-        func_ov011_0213fd48(context, 0);
+        PartyMenu_MoveMapViewForLayout(context, 0);
         UiWindow_HideSharedMessageWindow(0);
         task->state = 0x26;
         return;

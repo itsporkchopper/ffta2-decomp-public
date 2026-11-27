@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern Q *func_020cbac8(void);
-extern s32 func_02096a58(s32 a);
+extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32 i, u32 b, u32 c, u32 d, u32 e);
 extern void BattleMapObject_CreateFromPackedEntryTable(s32 p);
 
@@ -32,7 +32,7 @@ s32 EventScript_PlaceTemplateUnitsAndObjects(u32 a)
     if (p == 0 || q == 0) {
         return 0;
     }
-    n = func_02096a58(2);
+    n = EventScript_GetEntryDataHeaderValue(2);
     i = 0;
     goto cond;
 body:

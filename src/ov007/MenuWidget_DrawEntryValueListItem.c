@@ -11,7 +11,7 @@ extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern void UiNumber_SetValue(B *b, u32 a, u32 v);
 extern u32 func_020f4f08(u32 id);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 id);
-extern u32 func_020f4f40(u32 id, u32 a);
+extern u32 MenuWidget_GetEntryRequiredAmount(u32 id, u32 a);
 extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern u32 func_ov007_021364c0(u32 id);
 extern u32 func_020f5268(u32 id);
@@ -62,7 +62,7 @@ cond:
     case 2:
     case 3:
     case 6:
-        v = func_020f4f40(id, data_ov007_02142970[1]);
+        v = MenuWidget_GetEntryRequiredAmount(id, data_ov007_02142970[1]);
         b = UiElement_FindById(l, 0xe);
         UiNumber_SetValue(b, 0, v);
         break;

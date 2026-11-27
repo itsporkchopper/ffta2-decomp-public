@@ -18,7 +18,7 @@ typedef struct {
 extern MenuUnitTransferContextAccess gMenuUnitListRuntimeHeader;
 extern void SpriteInstance_InitForProjection(void *);
 extern void SpriteAnim_AttachInstance(void *, void *);
-extern void func_ov011_02142af8(void *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(void *);
 
 void MenuUnitSprite_TransferStagedAnimation(MenuUnitStagingEntryAccess *self) {
     MenuUnitTransferContextAccess *runtimeAccess = &gMenuUnitListRuntimeHeader;
@@ -29,7 +29,7 @@ void MenuUnitSprite_TransferStagedAnimation(MenuUnitStagingEntryAccess *self) {
     self->animation = animation;
     SpriteInstance_InitForProjection(self->projectionInstance);
     SpriteAnim_AttachInstance(self->animation, self->projectionInstance);
-    func_ov011_02142af8(self);
+    MenuUnitSprite_UpdateWorldPositionFromTile(self);
     runtimeAccess->tintCounter = 0x1f;
     stagingEntry->animation = 0;
 }

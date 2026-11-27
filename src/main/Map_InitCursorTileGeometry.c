@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p0[4]; u16 f4, f6, f8; u8 fa, fb; u32 fc0 : 1; u32 fcr : 31; u8 q[0x20]; } O;
 typedef struct { u32 f0; u32 f4; } I;
-extern u8 data_0211cc00[];
+extern u8 gMapCursorTileGeometryTextureNameStorage[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *UiTexture_FindByName(void *);
 extern u16 *UiTexture_GetRect(void *, s32);
@@ -29,7 +29,7 @@ s32 Map_InitCursorTileGeometry(O *o, I *in)
         r4 = 3;
     }
     {
-        void *d = UiTexture_FindByName(data_0211cc00);
+        void *d = UiTexture_FindByName(gMapCursorTileGeometryTextureNameStorage);
         if (d == 0) return 7;
         p = UiTexture_GetRect(d, r5);
         if (p == 0) return 7;

@@ -9,7 +9,7 @@ extern s32 SaveData_GetByteVariable(s32 v);
 extern s32 Unit_CalculateAbilityCost(Ent *e, u32 v);
 extern s32 func_020b5254(Ent *e);
 extern void BattleCalc_CallFunction(void *q, s32 n, s32 x, const char *fmt, ...);
-extern const char data_0211c8ec[];
+extern const char gBattleAbilityResourceCostArgumentFormat[];
 
 s32 Battle_ApplyAbilityResourceCost(u8 *self, A *a, B *b, s32 c, s32 d)
 {
@@ -27,7 +27,7 @@ s32 Battle_ApplyAbilityResourceCost(u8 *self, A *a, B *b, s32 c, s32 d)
         if (n != 0) {
             if (func_020b5254(b->f38) != 0) {
                 if (b->f38->f34 - n <= 0) return -1;
-                BattleCalc_CallFunction(self + 0x6c + 0xc400, 0, 0x4002, data_0211c8ec, b->f38, n, d);
+                BattleCalc_CallFunction(self + 0x6c + 0xc400, 0, 0x4002, gBattleAbilityResourceCostArgumentFormat, b->f38, n, d);
             } else {
                 s32 w = b->f38->f38_ - n;
                 if (w < 0) w = 0;

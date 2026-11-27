@@ -11,7 +11,7 @@ typedef struct { u8 pad[0x5fa0]; G *g; R *list; } S;
 
 extern void MI_CpuCopy8(void *a, void *b, void *c);
 extern void Mem_Free(void *p);
-extern void func_02042778(void);
+extern void Mem_AllocateAndFreeLargestHeap6Block(void);
 extern void *List_FindByKey(void *a, u32 b);
 
 #pragma opt_strength_reduction off
@@ -63,7 +63,7 @@ void SpriteAnim_CompactResourceBuffers(S *a)
     LOOPA(l8, f14)
     LOOPA(l0, f24)
     LOOPA(l4, f14)
-    func_02042778();
+    Mem_AllocateAndFreeLargestHeap6Block();
     LOOPB(l4, f14)
     LOOPB(l0, f24)
     LOOPB(lc, f14)

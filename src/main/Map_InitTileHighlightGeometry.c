@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern u8 data_0211cbd8[];
+extern u8 gMapTileHighlightGeometryTextureNameStorage[];
 extern u16 *UiTexture_FindByName(u8 *);
 extern u16 *UiTexture_GetRect(u16 *, s32);
 
@@ -39,7 +39,7 @@ s32 Map_InitTileHighlightGeometry(O *o, I *in)
         a = 0x12;
         b = 0;
     }
-    r = UiTexture_FindByName(data_0211cbd8);
+    r = UiTexture_FindByName(gMapTileHighlightGeometryTextureNameStorage);
     if (r == 0) return 7;
     r = UiTexture_GetRect(r, a);
     if (r == 0) return 7;

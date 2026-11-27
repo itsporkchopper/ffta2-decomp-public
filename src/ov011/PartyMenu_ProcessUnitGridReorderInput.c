@@ -24,7 +24,7 @@ extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern void Sound_PlayMenuEffect(s32);
 extern void PartyMenu_SetEntrySpriteAlpha(P *, s32);
-extern void func_ov011_02142af8(P *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Sound_PlayMenuHenseiEffect(s32);
@@ -81,7 +81,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
         q = self->arr[i];
         q->b6e = i % 6;
         q->b6f = (i / 6) * 2 + 2;
-        func_ov011_02142af8(q);
+        MenuUnitSprite_UpdateWorldPositionFromTile(q);
         i++;
     c1:
         if (i < self->cnt) goto b1;
@@ -98,7 +98,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
         MapCursor_GetTilePosition(&s8, 0, &s6);
         r4->b6e = s8;
         r4->b6f = s6;
-        func_ov011_02142af8(r4);
+        MenuUnitSprite_UpdateWorldPositionFromTile(r4);
         PartyMenu_SetEntrySpriteAlpha(r4, 0x10);
         k = 0;
         i = k;
@@ -117,7 +117,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
             q->b6e = row;
             q->b6f = col;
         }
-        func_ov011_02142af8(q);
+        MenuUnitSprite_UpdateWorldPositionFromTile(q);
         i++;
     c2:
         if (i < self->cnt) goto b2;

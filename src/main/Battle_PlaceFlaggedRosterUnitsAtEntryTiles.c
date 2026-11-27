@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xa]; u16 h; } O;
 extern s32 ResourceLoad_GetEntryDataHeader(void);
-extern u32 func_02096a58(s32);
+extern u32 EventScript_GetEntryDataHeaderValue(s32);
 extern u8 *UnitRoster_GetArray(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(void *, s32);
@@ -38,7 +38,7 @@ s32 Battle_PlaceFlaggedRosterUnitsAtEntryTiles(void)
     if (c == 0) {
         return n;
     }
-    key = func_02096a58(0) & 0xff;
+    key = EventScript_GetEntryDataHeaderValue(0) & 0xff;
     q = UnitRoster_GetArray();
     MI_CpuFill8(arr, 0, 0x30);
     i = 0;

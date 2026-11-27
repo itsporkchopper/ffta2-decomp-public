@@ -29,7 +29,7 @@ extern MenuUnitAnimationFlagsAccess *SpriteAnim_Create(void *, u32, u32, s32, s3
 extern void SpriteAnim_AddToActiveList(void *, void *);
 extern void SpriteAnim_AttachInstance(void *, void *);
 extern void SpriteAnim_SetLayerPaletteOffset(void *, s32, u32);
-extern void func_ov011_02142af8(void *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(void *);
 extern void SpriteInstance_SetColor(void *, u32);
 
 static inline BOOL fl(void *unit, u32 flagMask) {
@@ -56,7 +56,7 @@ void MenuUnitSprite_CreateProjectedAnimation(MenuUnitSpriteEntryAccess *self) {
     SpriteAnim_AddToActiveList(runtimeAccess->animationManager, self->animation);
     SpriteAnim_AttachInstance(self->animation, (u8 *)self + 4);
     SpriteAnim_SetLayerPaletteOffset(self->animation, 0, paletteOffset);
-    func_ov011_02142af8(self);
+    MenuUnitSprite_UpdateWorldPositionFromTile(self);
     if (fl(self->unit, 0x200)) {
         SpriteInstance_SetColor((u8 *)self + 4, 0x318c);
     }

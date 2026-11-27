@@ -24,7 +24,7 @@ extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern BOOL PartyMenu_AdvanceUnitEntryIndex(Self *, s32);
-extern BOOL func_ov011_0213e8f8(Self *, s32);
+extern BOOL PartyMenu_RetreatUnitEntryIndex(Self *, s32);
 extern void PartyMenu_SelectUnitEntry(Self *, Item *);
 extern void func_ov011_021429cc(Item *);
 extern s32 Obj_IsCurrentById(s32);
@@ -51,7 +51,7 @@ s32 PartyMenu_HandleUnitCycleInput(Self *self, u32 keys, s32 flag) {
     if (keys & 0x100) {
         r4 = PartyMenu_AdvanceUnitEntryIndex(self, r5);
     } else if (keys & 0x200) {
-        r4 = func_ov011_0213e8f8(self, r5);
+        r4 = PartyMenu_RetreatUnitEntryIndex(self, r5);
     }
     if (r4 != 0) {
         PartyMenu_SelectUnitEntry(self, self->item[self->cur]);

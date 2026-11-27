@@ -139,7 +139,7 @@ extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_IsLastNonemptyBankSelected(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
-extern s32 func_ov011_02139d20(PartyMenuBankedWindowAccess *);
+extern s32 PartyMenu_SelectPreviousNonemptyBank(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_SelectBank(PartyMenuBankedWindowAccess *, s32);
 extern void PartyMenu_RefreshCurrentBankView(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
@@ -377,9 +377,9 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                         }
                     } else if (window->repeatInputBits & 0x20) {
                         if (func_ov011_02139c00(window) == 0) {
-                            z = func_ov011_02139d20(window);
+                            z = PartyMenu_SelectPreviousNonemptyBank(window);
                         } else if (window->pressedInputBits & 0x20) {
-                            z = func_ov011_02139d20(window);
+                            z = PartyMenu_SelectPreviousNonemptyBank(window);
                         }
                     }
                 } else {

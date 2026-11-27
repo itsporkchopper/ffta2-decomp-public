@@ -23,8 +23,8 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern S *func_020cb288(u32);
-extern void func_020f26a0(S *, void *, s32);
-extern s32 func_020f2824(void *);
+extern void MenuWidget_DecodeEntryResultValues(S *, void *, s32);
+extern s32 MenuWidget_HasEntryResultValues(void *);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -98,8 +98,8 @@ e2:
     d->g[3].c = p->g[3].c;
     d->g[3].d = p->g[3].d;
     d->b20 = s->b5e;
-    func_020f26a0(p, tmp, 1);
-    if (func_020f2824(tmp) == 0) {
+    MenuWidget_DecodeEntryResultValues(p, tmp, 1);
+    if (MenuWidget_HasEntryResultValues(tmp) == 0) {
         d->b21 |= 1;
     }
     switch (s->b0) {

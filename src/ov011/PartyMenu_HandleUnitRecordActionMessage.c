@@ -30,10 +30,10 @@ extern s32 SystemData_PollLoads(void);
 extern void func_020f5038(u16);
 extern void func_020f5624(void);
 extern void SystemData_FreeTable(s32);
-extern void func_ov011_02140d24(void *);
+extern void PartyMenu_SetAllEntrySpritesWhiteColor(void *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
-extern void func_ov011_0213fd48(void *, s32);
+extern void PartyMenu_MoveMapViewForLayout(void *, s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
@@ -99,14 +99,14 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
                 func_020f5038(self->h90);
                 func_020f5624();
                 SystemData_FreeTable(0xb);
-                func_ov011_02140d24(self->context);
+                PartyMenu_SetAllEntrySpritesWhiteColor(self->context);
                 self->phase = 0;
             }
             break;
         case 0:
             func_020a0798(0);
             MapCursor_SetSuspended(1);
-            func_ov011_0213fd48(self->context, 0);
+            PartyMenu_MoveMapViewForLayout(self->context, 0);
             UiWindow_HideSharedMessageWindow(0);
             self->phase = 1;
             break;
@@ -185,7 +185,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             }
             break;
         case 10:
-            func_ov011_0213fd48(self->context, 1);
+            PartyMenu_MoveMapViewForLayout(self->context, 1);
             self->phase = 0xb;
             break;
         case 11:

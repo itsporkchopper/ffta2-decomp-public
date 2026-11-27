@@ -10,7 +10,7 @@ extern s32 EventAudio_IsStreamActive(void);
 extern void FileEntry_SetReadChunkSize(u32);
 extern void MenuUnitList_InitializeRuntime(void);
 extern s32 Scene_PollSharedResourceLoads(void);
-extern void func_ov011_02142e84(void);
+extern void Efx_InitializeSceneRuntimeThunk(void);
 extern s32 PartyMenu_StepSceneLifecycle(void);
 extern void MenuUnitList_ReleaseSceneResources(void);
 
@@ -28,7 +28,7 @@ void func_ov011_02143858(Self *self) {
         return;
     case 5:
         if (Scene_PollSharedResourceLoads() == 0) return;
-        func_ov011_02142e84();
+        Efx_InitializeSceneRuntimeThunk();
         self->w8 = 6;
         return;
     case 6:

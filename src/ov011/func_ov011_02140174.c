@@ -48,7 +48,7 @@ extern s32 ItemInfo_IsMenuTransitionIdle(void);
 extern void PartyMenu_BeginUiResourceLoads(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void PartyMenu_CreateChildWindows(G *);
-extern void func_ov011_0213fd48(G *, s32);
+extern void PartyMenu_MoveMapViewForLayout(G *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_TryResumeListHitTesting(s32);
@@ -113,7 +113,7 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 7:
-        func_ov011_0213fd48(g, g->b604);
+        PartyMenu_MoveMapViewForLayout(g, g->b604);
         self->st = 8;
         break;
     case 8:

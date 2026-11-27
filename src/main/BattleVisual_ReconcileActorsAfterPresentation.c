@@ -13,7 +13,7 @@ extern void UnitActor_Release(S *, N *);
 extern void Unit_SetFlag(void *, s32, s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
-extern s32 func_020620c4(void *);
+extern s32 Unit_IsEligibleForCurrentOrderSelection(void *);
 extern s32 func_020ad8fc(void *);
 extern s32 func_02065f28(void *);
 extern void Unit_ResetTypeAndBaseProperties(void *);
@@ -69,7 +69,7 @@ c7c:
         UnitActor_SetAlphaByUnit(o, 0x1f);
         goto adv;
     }
-    if (func_020620c4(o) != 0) goto adv;
+    if (Unit_IsEligibleForCurrentOrderSelection(o) != 0) goto adv;
     if (func_020ad8fc(o) != 0) goto adv;
     b[i] = c[i] = 0;
     p[i++] = o;

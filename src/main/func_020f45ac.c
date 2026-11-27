@@ -7,9 +7,9 @@ extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern s32 func_020f2314(R *r);
 extern s32 func_020f22b0(R *r);
-extern s32 func_020f2478(u32 id, W *w);
+extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void func_020f3870(u32 id, u32 v, s32 f);
-extern void func_020f2ec0(u32 id, u32 a, u32 b);
+extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
 extern void func_020f3be4(u32 id, void *buf);
 extern void func_020f3aa4(void *buf, s32 f);
 extern void func_020f448c(u32 id, s32 v);
@@ -23,7 +23,7 @@ void func_020f45ac(u32 id)
     s32 n, k;
     func_020f21b8(id);
     t = func_020cb288(id);
-    n = func_020f2478(id, &w);
+    n = MenuWidget_BuildEntryGroupSummaryFromRecords(id, &w);
     k = 0;
     p = w.l;
     goto c0;
@@ -31,7 +31,7 @@ b0:
     r = func_020f21b8(p[k]);
     if (func_020f2314(r) == 0) {
         if (func_020f22b0(r) == 0) func_020f3870(p[k], r->b3, 0);
-        func_020f2ec0(p[k], 4, 0);
+        MenuWidget_TransitionEntryState(p[k], 4, 0);
         r->m = 4;
         if (w.h2 == p[k]) {
             func_020f3be4(w.h2, buf);

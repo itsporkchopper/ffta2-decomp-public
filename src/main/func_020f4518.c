@@ -5,7 +5,7 @@ typedef struct { u8 type; } T;
 extern void *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern s32 func_020f222c(void *r);
-extern s32 func_020f2478(u32 id, W *w);
+extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void func_020f3dbc(u32 id, s32 a, s32 b);
 extern void func_020f448c(u32 id, s32 v);
 void func_020f4518(u32 id)
@@ -18,7 +18,7 @@ void func_020f4518(u32 id)
     r = func_020f21b8(id);
     t = func_020cb288(id);
     if (func_020f222c(r) == 0 || t->type == 5) return;
-    func_020f2478(id, &w);
+    MenuWidget_BuildEntryGroupSummaryFromRecords(id, &w);
     k = 0;
     p = w.l;
     goto c0;

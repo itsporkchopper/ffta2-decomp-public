@@ -61,7 +61,7 @@ extern s32 func_0208ac10(void);
 extern void UiWindow_ShowComparisonNumber(s32, s32);
 extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
-extern void func_ov011_02134aec(Self *);
+extern void PartyMenu_ShowSharedMessagePanelIfNeeded(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern P *UiElement_FindById(void *, s32);
@@ -85,7 +85,7 @@ s32 PartyMenu_PrepareEquipmentComparisonList(Self *self) {
         UiWindow_GetOrCreateNumericWindowWithDefaults(0);
         UiTextPanel_SetGroupOffset(0, 0, -0x20);
     }
-    func_ov011_02134aec(self);
+    PartyMenu_ShowSharedMessagePanelIfNeeded(self);
     PartyMenu_ShowMessagePanelForView(self, 3, 0x23c0);
     PartyMenu_ShowMessagePanelForView(self, 0x14, 0x23c0);
     PartyMenu_EnsureAndClearWindowStorage(self, 0x378);

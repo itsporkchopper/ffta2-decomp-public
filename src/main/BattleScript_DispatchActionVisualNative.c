@@ -33,7 +33,7 @@ typedef struct ActionScriptTaskAccess { u32 f0; u32 f4; ActionScriptOwnerAccess 
 typedef struct { ActionScriptTaskAccess *task; u8 pad4[4]; ActionFlagAccess *actionContext; u8 padc[2]; u8 nib : 4; u8 hi : 4; u8 pad0f[0x101]; u32 effectHandle; } ActionScriptContextAccess;
 typedef struct { u8 pad[8]; u8 pad2[0x200]; u32 nativeResult; u8 pad3[0xc4]; ActionScriptContextAccess *scriptContext; } ActionScriptVmAccess;
 
-extern const char data_0211c940[], data_0211c948[], data_0211c94c[], data_0211c954[], data_0211c958[], data_0211c960[], data_0211c964[];
+extern const char gBattleScriptPresentUnitActionStepArgumentFormat[], gBattleScriptSetActionStepIndexArgumentFormat[], gBattleScriptStartItemEffectSequenceArgumentFormat[], gBattleScriptActionVisualFlagFiveArgumentFormat[], gBattleScriptTestActionUnitStepFlagsArgumentFormat[], gBattleScriptActionVisualFlagEightArgumentFormat[], gBattleScriptActionVisualFlagNineArgumentFormat[];
 extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
 extern void BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *a, u32 b, u32 c, u32 d);
@@ -83,7 +83,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
     L759:; {
         s32 unit, nextUnit, startIndex;
         u8 nextUnitSlot, unitSlot;
-        ScriptVm_ReadArguments(self, data_0211c940, &unit, &nextUnit, &startIndex);
+        ScriptVm_ReadArguments(self, gBattleScriptPresentUnitActionStepArgumentFormat, &unit, &nextUnit, &startIndex);
         if (nextUnit == 0) nextUnitSlot = 0; else nextUnitSlot = Unit_GetProperty(nextUnit, 2);
         if (unit == 0) unitSlot = 0; else unitSlot = Unit_GetProperty(unit, 2);
         BattleVisual_PresentUnitActionStep(visualOwner->unitStepState, unitSlot, nextUnitSlot, startIndex);
@@ -111,7 +111,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         goto Ldef;
     L773:; {
         s32 stepIndex;
-        ScriptVm_ReadArguments(self, data_0211c948, &stepIndex);
+        ScriptVm_ReadArguments(self, gBattleScriptSetActionStepIndexArgumentFormat, &stepIndex);
         visualOwner->unitStepState->stepIndex = stepIndex;
         if (stepIndex != 0) {
             UnitStepItemAccess *unitLink = (UnitStepItemAccess *)func_0207b998(visualOwner->actionContext);
@@ -132,7 +132,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
         if (scriptContext->effectHandle != 0) goto Ldef;
         itemEffectEntry = BattleVisual_FindItemEffectResourceEntry(visualOwner->unitStepState->itemId, visualOwner->itemEffectTable);
         if (itemEffectEntry != 0) {
-            ScriptVm_ReadArguments(self, data_0211c94c, &b, &a, &c);
+            ScriptVm_ReadArguments(self, gBattleScriptStartItemEffectSequenceArgumentFormat, &b, &a, &c);
             if ((u32)(c - 1) <= 2) {
                 if (func_02048b6c(visualOwner->unitStepState->itemId) != 0) return 2;
                 if (func_02048b24(visualOwner->unitStepState->itemId) != 0) return 2;
@@ -172,7 +172,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
     }
     L775:; {
         s32 a;
-        ScriptVm_ReadArguments(self, data_0211c954, &a);
+        ScriptVm_ReadArguments(self, gBattleScriptActionVisualFlagFiveArgumentFormat, &a);
         visualOwner->unitStepState->a28.f28_5 = a;
         visualOwner->unitStepState->a28.f28_6 = 0;
         return 2;
@@ -183,7 +183,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
     L777:; {
         s32 linkIndex, stepIndex;
         UnitStepItemAccess *unitLink;
-        ScriptVm_ReadArguments(self, data_0211c958, &linkIndex, &stepIndex);
+        ScriptVm_ReadArguments(self, gBattleScriptTestActionUnitStepFlagsArgumentFormat, &linkIndex, &stepIndex);
         unitLink = Battle_GetActionUnitEntryByIndex(scriptContext->actionContext, linkIndex);
         if (unitLink == 0) {
             self->nativeResult = 0;
@@ -198,13 +198,13 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *self, u32 msg)
     }
     L787:; {
         s32 a;
-        ScriptVm_ReadArguments(self, data_0211c960, &a);
+        ScriptVm_ReadArguments(self, gBattleScriptActionVisualFlagEightArgumentFormat, &a);
         visualOwner->unitStepState->a28.f28_8 = (a == 0);
         return 2;
     }
     L78e:; {
         s32 a;
-        ScriptVm_ReadArguments(self, data_0211c964, &a);
+        ScriptVm_ReadArguments(self, gBattleScriptActionVisualFlagNineArgumentFormat, &a);
         visualOwner->unitStepState->a28.f28_9 = (a == 0);
         return 2;
     }

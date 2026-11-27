@@ -42,10 +42,10 @@ extern const u16 data_0211b65e[];
 extern const char data_0211e678[];
 extern const char data_0211e688[];
 extern const char data_0211e698[];
-extern s32 func_020ffe08(W *, s32);
+extern s32 UiWindow_BuildEntryResultGroupSelection(W *, s32);
 extern void func_020f5b0c(u16);
 extern s32 func_020f5904(u16);
-extern s32 func_020fbfc0(u16);
+extern s32 UiWindow_SelectGroupedResultEntry(u16);
 extern s32 func_020fbe50(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
@@ -66,7 +66,7 @@ void func_020fff5c(W *self, s32 st)
     case 2: {
         s32 i;
         self->fa0.b0 = 0;
-        if (func_020ffe08(self, 0) == 0) {
+        if (UiWindow_BuildEntryResultGroupSelection(self, 0) == 0) {
             break;
         }
         i = 0;
@@ -86,7 +86,7 @@ void func_020fff5c(W *self, s32 st)
         self->h9a = self->arr[self->b7e];
         self->b9c = func_020f5904(self->h9a);
         if (self->fl.b2 != 0) {
-            t = func_020fbfc0(self->h98);
+            t = UiWindow_SelectGroupedResultEntry(self->h98);
             if (t == 0xffff) {
                 t = self->h9a;
             }
@@ -132,7 +132,7 @@ void func_020fff5c(W *self, s32 st)
         self->fa0.b0 = 1;
         self->f94 = 0;
         *(u32 *)&self->fl &= ~8;
-        if (func_020ffe08(self, 1) != 0) {
+        if (UiWindow_BuildEntryResultGroupSelection(self, 1) != 0) {
             func_020f5574(self->h98);
         }
         break;

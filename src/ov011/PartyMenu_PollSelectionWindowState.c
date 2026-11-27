@@ -19,7 +19,7 @@ extern void Obj_ClearCurrentById(void *);
 extern u16 Obj_GetSelectedItemById(void *);
 extern void Sound_PlayMenuEffect(s32);
 extern void Obj_RequestCloseById(void *);
-extern void func_ov011_0213fd48(void *, s32);
+extern void PartyMenu_MoveMapViewForLayout(void *, s32);
 extern void Obj_DestroyById(void *);
 
 s32 PartyMenu_PollSelectionWindowState(PartyMenuSelectionWindowAccess *self) {
@@ -44,7 +44,7 @@ s32 PartyMenu_PollSelectionWindowState(PartyMenuSelectionWindowAccess *self) {
         self->fl |= 2;
         Sound_PlayMenuEffect(1);
         Obj_RequestCloseById(self->selectionObjectId);
-        func_ov011_0213fd48(self->context, 2);
+        PartyMenu_MoveMapViewForLayout(self->context, 2);
         break;
     case 9:
         self->selectedChoiceId = 0;

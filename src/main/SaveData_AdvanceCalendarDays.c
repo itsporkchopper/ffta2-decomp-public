@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0x9c]; u8 f9c : 1; u8 q[4]; u8 fa1; } S;
 extern S *func_020e89a0(void);
-extern void func_020ef480(void);
+extern void SaveData_AdvanceCalendarDay(void);
 extern s32 SaveData_GetCalendarMonth(void);
 extern s32 SaveData_GetByteVariable(s32 n);
 void SaveData_AdvanceCalendarDays(s32 n)
@@ -14,7 +14,7 @@ void SaveData_AdvanceCalendarDays(s32 n)
     s32 r;
     goto cond;
 body:
-    func_020ef480();
+    SaveData_AdvanceCalendarDay();
     if (SaveData_GetByteVariable(k2) != 0) {
         if (on == 0) {
             r = SaveData_GetByteVariable(k);

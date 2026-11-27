@@ -11,7 +11,7 @@ typedef struct {
 } Q;
 
 extern Q *func_020cbac8(void);
-extern s32 func_02096a58(s32 a);
+extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
 extern s32 func_020967b0(s32 a);
 extern u32 Rand_NextU32(s32 a);
 
@@ -27,7 +27,7 @@ u32 EventScript_ResolvePlacementTemplateIndex(u32 a)
     Q *e;
 
     q = func_020cbac8();
-    n = func_02096a58(2);
+    n = EventScript_GetEntryDataHeaderValue(2);
     if (a == 0x7f) goto c7f;
     if (a != 0x80) goto end;
     if (q == 0) { a = 0xff; goto end; }

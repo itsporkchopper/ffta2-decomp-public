@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; u32 f10; u8 b14; u8 pad3; s16 h16; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0, f4; R *f8; u32 fc, f10, f14; } data_0212eff8;
-extern const char data_0211cecc[];
+extern const char gEventMessageSegmentedTextPanelLayoutNameStorage[];
 extern u32 EventMessage_IsSegmentedTextPanelExitRequested(void);
 extern void EfxPool_BeginSharedEfxLoad(s32 a);
 extern u32 UiLayout_Load(const char *a, s32 b);
@@ -28,7 +28,7 @@ void EventMessage_UpdateSegmentedTextPanelTask(R *r)
             return;
         }
         EfxPool_BeginSharedEfxLoad(o->b14 + 1);
-        o->f10 = UiLayout_Load(data_0211cecc, 2);
+        o->f10 = UiLayout_Load(gEventMessageSegmentedTextPanelLayoutNameStorage, 2);
         o->st = 1;
         return;
     case 1:

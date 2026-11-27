@@ -8,7 +8,7 @@ typedef struct {
 } W;
 typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f10; u8 f12, f13, f14, f15, f16, f17, f18, f19, f1a; } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern const char data_0211ce9c[], data_0211cea8[], data_0211ceb4[], data_0211cec0[];
+extern const char gEventScriptMessageWindowTitleLookupNameStorage[], gEventScriptMessageWindowTitleLoadNameStorage[], gEventScriptMessageWindowTitlePollNameStorage[], gEventScriptMessageWindowTitleReleaseNameStorage[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 UiTexture_FindByName(const char *s);
 extern void UiTexture_GetOrLoad(u32 a, const char *b, u32 c, u32 d);
@@ -31,15 +31,15 @@ void EventScript_UpdateMessageWindowTask(S *s)
     switch (o->fd) {
     case 0:
         if (o->f13 != 0) {
-            if (UiTexture_FindByName(data_0211ce9c) == 0) {
-                UiTexture_GetOrLoad(0, data_0211cea8, 2, 0);
+            if (UiTexture_FindByName(gEventScriptMessageWindowTitleLookupNameStorage) == 0) {
+                UiTexture_GetOrLoad(0, gEventScriptMessageWindowTitleLoadNameStorage, 2, 0);
                 o->f19 = 1;
             }
         }
         if (o->f19 != 0) o->fd = 3; else o->fd = 1;
         break;
     case 3:
-        UiTexture_FindByName(data_0211ceb4);
+        UiTexture_FindByName(gEventScriptMessageWindowTitlePollNameStorage);
         if (UiTexture_IsLoadRequestInactive() != 0) o->fd = 1;
         break;
     case 1: {
@@ -83,7 +83,7 @@ void EventScript_UpdateMessageWindowTask(S *s)
         break;
     case 4:
         if (o->f19 != 0) {
-            UiTexture_FindByName(data_0211cec0);
+            UiTexture_FindByName(gEventScriptMessageWindowTitleReleaseNameStorage);
             UiTexture_Release();
         }
         EventScript_FinalizeTaskContext(s);

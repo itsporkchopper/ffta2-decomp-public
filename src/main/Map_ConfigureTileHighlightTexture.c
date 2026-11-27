@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_0211cbc4[];
+extern u8 gMapTileHighlightTextureLookupNameStorage[];
 extern u8 *UiTexture_FindByName(u8 *);
 extern u8 *UiTexture_GetPaletteAddress(u8 *, s32);
 
@@ -11,7 +11,7 @@ typedef struct {
 
 u8 *Map_ConfigureTileHighlightTexture(O *o)
 {
-    u8 *r = UiTexture_FindByName(data_0211cbc4);
+    u8 *r = UiTexture_FindByName(gMapTileHighlightTextureLookupNameStorage);
     u16 n;
     if (r == 0) return 0;
     o->f0c = r[6];

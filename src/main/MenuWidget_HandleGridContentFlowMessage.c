@@ -22,9 +22,9 @@ extern u8 data_0211b738[];
 extern u32 ResourceLoad_Start(void *, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern void MenuWidget_SetResourceSource(u32);
-extern void func_ov007_0213d7ac(u32);
+extern void MenuWidget_SetEntryFlowMode(u32);
 extern void ItemSelect_SetSelectionConfirmationSuppressed(u32);
-extern void func_020f54d0(void);
+extern void MenuWidget_RefreshAllEntryConditionStates(void);
 extern void UiObj_ShowTree(S *);
 extern s32 func_020f5268(u32);
 extern void MenuWidget_EnterGridContentFlowState(S *, u32);
@@ -53,12 +53,12 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
         self->f7c = 1;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(1);
-        func_ov007_0213d7ac(0);
+        MenuWidget_SetEntryFlowMode(0);
         ItemSelect_SetSelectionConfirmationSuppressed(1);
         data_02132400.f0 = self;
         break;
     case 7:
-        func_020f54d0();
+        MenuWidget_RefreshAllEntryConditionStates();
         UiObj_ShowTree(self);
         break;
     case 5: {

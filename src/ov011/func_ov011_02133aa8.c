@@ -18,7 +18,7 @@ extern s32 PartyMenu_CreateSelectionWindow(Self *);
 extern s32 PartyMenu_PollSelectionWindowState(Self *);
 extern s32 PartyMenu_BeginSelectionWindowExit(Self *);
 extern s32 PartyMenu_ApplySelectedUnitSort(Self *);
-extern s32 func_ov011_02133a04(Self *);
+extern s32 PartyMenu_PollSelectionWindowFocus(Self *);
 extern s32 PartyMenu_PollUnitGridReorder(Self *);
 extern s32 Obj_IsCurrentById(s32);
 extern void Obj_SetCurrentById(s32);
@@ -72,7 +72,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             self->st = PartyMenu_ApplySelectedUnitSort(self);
             break;
         case 4:
-            self->st = func_ov011_02133a04(self);
+            self->st = PartyMenu_PollSelectionWindowFocus(self);
             break;
         case 6:
             if (EventScript_IsMapViewMoveDone() != 0) {

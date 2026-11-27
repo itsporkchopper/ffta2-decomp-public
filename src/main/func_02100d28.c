@@ -11,7 +11,7 @@ extern void func_02100734(void);
 extern void UiObj_Create(s32, s32, void *, s32);
 extern void func_020f6120(void);
 extern void func_020f60b0(void);
-extern void func_020f54d0(void);
+extern void MenuWidget_RefreshAllEntryConditionStates(void);
 
 BOOL func_02100d28(Cb *p)
 {
@@ -26,6 +26,6 @@ w:
     }
     func_020f6120();
     func_020f60b0();
-    func_020f54d0();
+    MenuWidget_RefreshAllEntryConditionStates();
     return 1;
 }

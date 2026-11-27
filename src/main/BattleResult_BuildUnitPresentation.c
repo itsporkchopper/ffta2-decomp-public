@@ -13,8 +13,8 @@ typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
 extern CB *AbilityData_GetRecord(u32 a);
 extern s32 Unit_GetDataProperty(u32 id, u32 k);
 extern s32 func_020ec144(void *p, u32 a, u32 id, u32 b);
-extern const u8 data_0211c8b0[];
-extern const u8 data_0211c8bc[];
+extern const u8 gBattleResultFirstValueChannelOperationArgumentFormat[];
+extern const u8 gBattleResultSecondValueChannelOperationArgumentFormat[];
 
 typedef struct { u8 b0c; u8 b0d; s16 v; } A;
 typedef struct {
@@ -114,11 +114,11 @@ body:
         }
         if (a13 == 0 && a9 != 0 && func_020758a4(a12, a11) != 0) {
             if (e->w0 & 4) {
-                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x11, data_0211c8b0, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
+                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x11, gBattleResultFirstValueChannelOperationArgumentFormat, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
                 out->h8 |= 0x200;
             }
             if (e->w0 & 8) {
-                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x12, data_0211c8bc, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
+                BattleCalc_CallFunction(g + 0x6c + 0xc400, 0, 0x12, gBattleResultSecondValueChannelOperationArgumentFormat, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
                 out->h8 |= 0x200;
             }
         }

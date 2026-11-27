@@ -7,8 +7,8 @@ extern C *func_020cb288(u32 id);
 extern s32 func_020f2214(R *r);
 extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
-extern void func_020f4044(u32 id, u32 v);
-extern void func_020f2478(u32 id, void *o);
+extern void MenuWidget_ApplyEntryDayCountdown(u32 id, u32 v);
+extern void MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, void *o);
 extern void func_020f45ac(u32 id);
 extern void func_020f4240(u32 id, u32 v);
 extern void func_020f3f64(u32 id);
@@ -35,14 +35,14 @@ void func_020f46b4(u32 id)
         v = c->b11;
         if (v == 0xfd) v = c->b12;
         if (v != 0xff) return;
-        func_020f4044(id, 0);
+        MenuWidget_ApplyEntryDayCountdown(id, 0);
         return;
     case 2:
         if (c->b0d == 0) return;
-        func_020f4044(id, 0);
+        MenuWidget_ApplyEntryDayCountdown(id, 0);
         return;
     case 3:
-        func_020f2478(id, buf);
+        MenuWidget_BuildEntryGroupSummaryFromRecords(id, buf);
         c = func_020cb288(buf[1]);
         if (c->b10 == 0) return;
         func_020f45ac(id);

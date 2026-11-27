@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 pad : 14; s32 f : 1; } Fl;
-extern u8 func_02096a58(s32);
+extern u8 EventScript_GetEntryDataHeaderValue(s32);
 extern u8 *BattleSlot_GetArray(void);
 extern Fl *func_020bca7c(void);
 extern void *BattleSlot_GetProperty(void *, s32);
@@ -16,7 +16,7 @@ static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 u32 func_02096d40(void)
 {
-    u32 r = func_02096a58(1) & 0xff;
+    u32 r = EventScript_GetEntryDataHeaderValue(1) & 0xff;
     u8 *p = BattleSlot_GetArray();
     s32 i;
     if (func_020bca7c()->f) {

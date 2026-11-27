@@ -41,7 +41,7 @@ typedef struct L {
     u16 *bufs[18];
 } L;
 
-extern u32 data_0211db74;
+extern u32 gBattleEffectActorPaletteTransfersEnabled;
 extern D data_02128340;
 extern Cnt *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
@@ -78,7 +78,7 @@ extern void TransferQueue_PushAndFree(s32, void *, void *, u32);
             }
 
 #define BLK_SHOW(e, k) \
-            if (data_0211db74 != 0) { \
+            if (gBattleEffectActorPaletteTransfersEnabled != 0) { \
                 TransferQueue_PushAndFree(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
             } else { \
                 Mem_FreeAny(((u16 * volatile *)bufs)[k]); \

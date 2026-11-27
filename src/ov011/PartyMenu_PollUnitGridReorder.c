@@ -7,7 +7,7 @@ typedef struct {
 } Self;
 
 extern s32 PartyMenu_ProcessUnitGridReorderInput(void *);
-extern void func_ov011_0213fd48(void *, s32);
+extern void PartyMenu_MoveMapViewForLayout(void *, s32);
 extern void UiTextPanel_HideById(s32);
 
 s32 PartyMenu_PollUnitGridReorder(Self *self) {
@@ -15,7 +15,7 @@ s32 PartyMenu_PollUnitGridReorder(Self *self) {
     case 1:
         self->f0 = 1;
     case 2:
-        func_ov011_0213fd48(*(void **)((u8 *)self + 0x7c), 1);
+        PartyMenu_MoveMapViewForLayout(*(void **)((u8 *)self + 0x7c), 1);
         UiTextPanel_HideById(0x26);
         self->f1 = 0;
         return 6;

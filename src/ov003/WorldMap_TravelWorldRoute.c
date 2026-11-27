@@ -20,7 +20,7 @@ extern float _fsqrt(float x);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void WorldMap_PlaySound(s32 x);
-extern void func_020ef480(void);
+extern void SaveData_AdvanceCalendarDay(void);
 extern void WorldMap_BuildAreaJumpList(void);
 extern void WorldMap_UpdateAuctionState(WorldMapTravelContextAccess *c);
 extern void WorldMap_ResetMarkerToCurrentArea(void);
@@ -146,7 +146,7 @@ mc:
             }
             SaveData_SetByteVariable(0x15, (u8)nodeIndex);
         }
-        func_020ef480();
+        SaveData_AdvanceCalendarDay();
         WorldMap_ProcessPendingActions(ctx, 0xb, 0);
         WorldMap_BuildAreaJumpList();
         if (stopRequested != 0) goto end;

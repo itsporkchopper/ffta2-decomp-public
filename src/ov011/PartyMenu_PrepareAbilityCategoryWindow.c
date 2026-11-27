@@ -33,7 +33,7 @@ typedef struct {
 } Self;
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern void func_ov011_02134aec(Self *);
+extern void PartyMenu_ShowSharedMessagePanelIfNeeded(Self *);
 extern void PartyMenu_ShowMessagePanelForView(Self *, s32, s32);
 extern s32 PartyMenu_EnsureAndClearWindowStorage(Self *, s32);
 extern s32 PartyMenu_BuildAbilityCategoryRows(Self *);
@@ -52,7 +52,7 @@ s32 PartyMenu_PrepareAbilityCategoryWindow(Self *self) {
     s32 j;
     u16 h;
     PartyMenu_GetSelectedEntry(self);
-    func_ov011_02134aec(self);
+    PartyMenu_ShowSharedMessagePanelIfNeeded(self);
     PartyMenu_ShowMessagePanelForView(self, 5, 0x23c1);
     PartyMenu_EnsureAndClearWindowStorage(self, 0x2e4);
     n = PartyMenu_BuildAbilityCategoryRows(self);
