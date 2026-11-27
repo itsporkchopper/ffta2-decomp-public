@@ -16434,11 +16434,11 @@ src/main/Touch_SuppressRelease.c:
     complete
     .text       start:0x020ca4bc end:0x020ca4e4
 
-src/main/func_020c9ac4.c:
+src/main/Battle_ResetUnitAiProgramOverride.c:
     complete
     .text       start:0x020c9ac4 end:0x020c9ae8
 
-src/main/func_020c9a5c.c:
+src/main/Battle_SetUnitAiProgramOverride.c:
     complete
     .text       start:0x020c9a5c end:0x020c9ac4
 

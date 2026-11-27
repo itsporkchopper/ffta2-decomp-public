@@ -4693,8 +4693,8 @@ Battle_NormalizeAiActionCandidateScores kind:function(arm,size=0x3c) addr:0x020c
 Battle_GetMaxAiActionScoreOrZero kind:function(arm,size=0x34) addr:0x020c98c0
 Battle_PromoteAiActionCandidatesForUnit kind:function(arm,size=0x74) addr:0x020c98f4
 Battle_InvalidateAiActionCandidatesByFlags kind:function(arm,size=0xf4) addr:0x020c9968
-func_020c9a5c kind:function(arm,size=0x68) addr:0x020c9a5c
-func_020c9ac4 kind:function(arm,size=0x24) addr:0x020c9ac4
+Battle_SetUnitAiProgramOverride kind:function(arm,size=0x68) addr:0x020c9a5c
+Battle_ResetUnitAiProgramOverride kind:function(arm,size=0x24) addr:0x020c9ac4
 Battle_BuildAiAbilityEvaluationRecords kind:function(arm,size=0x268) addr:0x020c9ae8
 Battle_CompareAiAbilityLimitPriority kind:function(arm,size=0x48) addr:0x020c9d50
 Battle_RandomizeAndSortAiAbilityRecordsForLimit kind:function(arm,size=0x74) addr:0x020c9d98
@@ -7728,7 +7728,8 @@ gEfxAuxTilePlaybackHeadAndResource kind:bss addr:0x02127d04
 gEfxCommonFirstHandleKey kind:bss addr:0x02127d0c
 data_02127d10 kind:bss addr:0x02127d10
 gEfxCommonFirstInstanceAndFollowingEntriesStorage kind:bss addr:0x02127d14
-data_02127efc kind:bss addr:0x02127efc
+gEfxCommonLastHandleEntryStorage kind:bss addr:0x02127efc
+data_02127f0c kind:bss addr:0x02127f0c
 gEfxMapController kind:bss addr:0x02127f14
 data_02127f28 kind:bss addr:0x02127f28
 gEfxPoolSharedMagicResourceHandle kind:bss addr:0x02128014
@@ -7737,7 +7738,8 @@ gEfxTrackedSequenceEntries kind:bss addr:0x02128030
 gEfxFirstAttachmentTileKey kind:bss addr:0x02128050
 gEfxFirstAttachmentTileX kind:bss addr:0x02128051
 gEfxAttachmentTileRecordTail kind:bss addr:0x02128052
-data_02128068 kind:bss addr:0x02128068
+gEfxPoolEntryAndLoadStatePrefix kind:bss addr:0x02128068
+data_021282f9 kind:bss addr:0x021282f9
 gEfxSceneRuntimeControl kind:bss addr:0x02128300
 gEfxSceneActorAlphaTransitionPhaseStorage kind:bss addr:0x02128308
 gEfxSceneActorAlphaExclusionsAndValueStorage kind:bss addr:0x0212830c
@@ -7755,7 +7757,8 @@ gEfxFirstActorPaletteTransitionByteCount kind:bss addr:0x02128584
 gEfxFirstActorPaletteTransitionSteps kind:bss addr:0x02128588
 gEfxFirstActorPaletteTransitionValues kind:bss addr:0x0212858c
 gEfxFirstActorPaletteTransitionBuffer kind:bss addr:0x02128590
-data_02128594 kind:bss addr:0x02128594
+gEfxFirstActorPaletteTransitionState kind:bss addr:0x02128594
+data_02128595 kind:bss addr:0x02128595
 data_02128768 kind:bss addr:0x02128768
 data_0212876c kind:bss addr:0x0212876c
 gEfxInstanceContextStateSnapshotStorage kind:bss addr:0x02128770
@@ -7763,7 +7766,8 @@ data_02128780 kind:bss addr:0x02128780
 data_02128790 kind:bss addr:0x02128790
 data_021287a0 kind:bss addr:0x021287a0
 data_02128854 kind:bss addr:0x02128854
-data_0212896c kind:bss addr:0x0212896c
+gEfxResourceCommandInputTransformMatrix kind:bss addr:0x0212896c
+data_021289ac kind:bss addr:0x021289ac
 gEfxSequenceAndPresentationControlStorage kind:bss addr:0x021289cc
 gEfxCurrentResourceGroup kind:bss addr:0x021289d8
 gEfxCurrentInstance kind:bss addr:0x021289dc
