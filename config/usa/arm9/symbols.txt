@@ -7816,6 +7816,9 @@ gEfxCurrentInstance kind:bss addr:0x021289dc
 gEfxResourceGroupsByType kind:bss addr:0x021289e0
 gEfxInstancesByType kind:bss addr:0x021289f0
 data_02128a00 kind:bss addr:0x02128a00
+gEfxFullUpdateTypeMask kind:bss addr:0x02128a08
+gEfxDrawTypeMasks kind:bss addr:0x02128a0a
+data_02128a0e kind:bss addr:0x02128a0e
 gEfxAudioArchiveCache kind:bss addr:0x02128a3c
 data_02128b5c kind:bss addr:0x02128b5c
 gEfxCurrentTransformList kind:bss addr:0x02128b60
