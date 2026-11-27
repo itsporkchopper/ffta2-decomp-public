@@ -13160,7 +13160,7 @@ src/main/Scene3D_SetupProjection.c:
     complete
     .text       start:0x020a082c end:0x020a0a68
 
-src/main/func_020a0c28.c:
+src/main/SaveData_ClearMenuOptionFlags.c:
     complete
     .text       start:0x020a0c28 end:0x020a0c74
 
@@ -15994,7 +15994,7 @@ src/main/SystemData_GetIndexedTwoBitRecord.c:
     complete
     .text       start:0x020cb4d0 end:0x020cb50c
 
-src/main/func_020cb560.c:
+src/main/SystemData_GetClampedTable20Record.c:
     complete
     .text       start:0x020cb560 end:0x020cb59c
 
@@ -22942,7 +22942,7 @@ src/main/Graphics_DrawQuadWithVertexColors.c:
     complete
     .text       start:0x02085df8 end:0x02086094
 
-src/main/func_020ad8fc.c:
+src/main/MenuGraphics_IsUnitStripExitMarkedOrAbsent.c:
     complete
     .text       start:0x020ad8fc end:0x020ad95c
 

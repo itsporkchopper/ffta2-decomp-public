@@ -3871,7 +3871,7 @@ Scene3D_SetProjectionRoll kind:function(arm,size=0x10) addr:0x020a0810
 Efx_UpdateFrameTask kind:function(arm,size=0xc) addr:0x020a0820
 Scene3D_SetupProjection kind:function(arm,size=0x23c) addr:0x020a082c
 MapCursor_DrawTexture kind:function(arm,size=0x1c0) addr:0x020a0a68
-func_020a0c28 kind:function(arm,size=0x4c) addr:0x020a0c28
+SaveData_ClearMenuOptionFlags kind:function(arm,size=0x4c) addr:0x020a0c28
 func_020a0c74 kind:function(arm,size=0x10) addr:0x020a0c74
 GraphicsHeap_InitEntryPools kind:function(arm,size=0x1a4) addr:0x020a0c84
 GraphicsHeap_FreeEntryPools kind:function(arm,size=0x4c) addr:0x020a0e28
@@ -4120,7 +4120,7 @@ MenuGraphics_BeginUnitStripExit kind:function(arm,size=0x14c) addr:0x020ad488
 MenuGraphics_RecenterUnitOrderStrip kind:function(arm,size=0x1b4) addr:0x020ad5d4
 MenuGraphics_ReloadCachedUnitResources kind:function(arm,size=0xa4) addr:0x020ad788
 MenuGraphics_RefreshUnitResourceAndStatusIcons kind:function(arm,size=0xd0) addr:0x020ad82c
-func_020ad8fc kind:function(arm,size=0x60) addr:0x020ad8fc
+MenuGraphics_IsUnitStripExitMarkedOrAbsent kind:function(arm,size=0x60) addr:0x020ad8fc
 MenuGraphics_ClearUnitStripExitMarksForUnits kind:function(arm,size=0x88) addr:0x020ad95c
 MenuGraphics_PollUnitResourceReadsComplete kind:function(arm,size=0x60) addr:0x020ad9e4
 MenuGraphics_RebuildStripStatusIconSelections kind:function(arm,size=0x3c) addr:0x020ada44
@@ -4768,7 +4768,7 @@ SystemData_GetExtendedItemRecord kind:function(arm,size=0x50) addr:0x020cb444
 SystemData_GetUnitTypeRequirementRecord kind:function(arm,size=0x3c) addr:0x020cb494
 SystemData_GetIndexedTwoBitRecord kind:function(arm,size=0x3c) addr:0x020cb4d0
 SystemData_GetReactionAbilityFlagConstraints kind:function(arm,size=0x54) addr:0x020cb50c
-func_020cb560 kind:function(arm,size=0x3c) addr:0x020cb560
+SystemData_GetClampedTable20Record kind:function(arm,size=0x3c) addr:0x020cb560
 SystemData_GetUnitFlagRecord kind:function(arm,size=0x38) addr:0x020cb59c
 SystemData_GetUnitStockItemRecord kind:function(arm,size=0x38) addr:0x020cb5d4
 Shop_GetRecipeGroupData kind:function(arm,size=0x3c) addr:0x020cb60c
@@ -6298,7 +6298,8 @@ gDirFirstPositionGroupPrimaryX kind:data(any) addr:0x02119bd6
 gDirFirstPositionGroupPrimaryY kind:data(any) addr:0x02119bd7
 gDirFirstPositionGroupFirstAlternateX kind:data(any) addr:0x02119bd8
 gDirConfiguredPositionGroupRecordTailStorage kind:data(any) addr:0x02119bd9
-data_02119c44 kind:data(any) addr:0x02119c44
+gTextAsciiSymbolEncodingMap kind:data(any) addr:0x02119c44
+data_02119c58 kind:data(any) addr:0x02119c58
 gUnitActorProjectionSpriteResourceIds kind:data(any) addr:0x02119c70
 gUnitNineTileFootprintOffsets kind:data(any) addr:0x02119c7a
 gUnitSixTileFootprintOffsets kind:data(any) addr:0x02119c8a
@@ -6352,7 +6353,8 @@ gUiObjUpdateMessageTemplate kind:data(any) addr:0x0211a9d4
 gUiObjInputDispatchMessageTemplate kind:data(any) addr:0x0211a9e0
 gUiObjectBeforeRenderMessageTemplate kind:data(any) addr:0x0211a9ec
 gUiObjectAfterRenderMessageTemplate kind:data(any) addr:0x0211a9f8
-data_0211aa04 kind:data(any) addr:0x0211aa04
+gUnitFallbackAbilityProgressByte kind:data(any) addr:0x0211aa04
+data_0211aa05 kind:data(any) addr:0x0211aa05
 gBattleMenuChoiceBuilders kind:data(any) addr:0x0211aa08
 gUnitListBattleUnitSortComparators kind:data(any) addr:0x0211aa3c
 gArrayGridIndexSortComparators kind:data(any) addr:0x0211aa50
@@ -6374,7 +6376,8 @@ gUiWindowUnitFaceTextVariantZeroTransitionPreset kind:data(any) addr:0x0211b064
 gUiWindowUnitFaceTextVariantOneTransitionPrefix kind:data(any) addr:0x0211b074
 gUiWindowUnitFaceTextVariantOneTransitionTail kind:data(any) addr:0x0211b078
 gUiWindowPercentAndValueTransitions kind:data(any) addr:0x0211b084
-data_0211b094 kind:data(any) addr:0x0211b094
+gUiWindowFixedPointValueTransitionPreset kind:data(any) addr:0x0211b094
+data_0211b0a4 kind:data(any) addr:0x0211b0a4
 gUiTextPanelNonzeroSelectorTransitionPreset kind:data(any) addr:0x0211b0b0
 gUiTextPanelZeroSelectorTransitionPreset kind:data(any) addr:0x0211b0c0
 gUiWindowUnitSummaryImageElementIdsStorage kind:data(any) addr:0x0211b0d0
@@ -6720,7 +6723,8 @@ gScriptBuiltinGetWorkingEntrySlotArgumentFormat kind:data(any) addr:0x0211c674
 gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat kind:data(any) addr:0x0211c678
 gScriptBuiltinApplyWorkingEntryAnimationsArgumentFormat kind:data(any) addr:0x0211c680
 gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage kind:data(any) addr:0x0211c684
-data_0211c68c kind:data(any) addr:0x0211c68c
+gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat kind:data(any) addr:0x0211c68c
+data_0211c68f kind:data(any) addr:0x0211c68f
 gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat kind:data(any) addr:0x0211c690
 gScriptBuiltinGetEntrySlotFormationPositionArgumentFormat kind:data(any) addr:0x0211c698
 gScriptBuiltinProcessUnitHideAndRemovalSequenceArgumentFormatStorage kind:data(any) addr:0x0211c6a0
