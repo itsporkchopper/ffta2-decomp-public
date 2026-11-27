@@ -9821,3 +9821,4 @@ data_ov008_02139c7c gShopPreviewTextAndIndicatorLayoutParams
 data_02132f94 gResourceHeap4FreeList
 data_02132f98 gResourceHeap4AllocatedRegionList
 data_02132f9c gResourceHeap4Id
+data_ov009_02134e60 gSaveMenuReturnSceneId
