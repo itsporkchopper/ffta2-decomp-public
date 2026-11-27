@@ -1,0 +1,1 @@
+func	func_020bc0cc	Unit_IncrementTurnStartCount	keep	The original control-program selected-turn path calls native 0x158 on the readiness-order leader before status and command processing and this callee increments its slot property 0x31 byte with the original eligibility guards and 0xff saturation.

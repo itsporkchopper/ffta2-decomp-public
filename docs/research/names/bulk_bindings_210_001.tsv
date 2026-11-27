@@ -1,0 +1,29 @@
+field	EfxCommand_StartPlayback|field:E.f0|f0	entryIndex	keep	The original allocator writes the entry index into this byte and kind-one activation forwards it as command-entry ID and optional high transform-key byte.
+field	EfxCommand_StartPlayback|field:E.f1|f1	entryKind	keep	The original first scan selects timed-event kind two and the second scan selects node-activation kind one through this byte.
+field	EfxCommand_StartPlayback|field:E.f2|f2	nodeLifetimeMode	keep	After the original kind-one guard this byte selects end-minus-start lifetime when zero and zero lifetime for every nonzero value.
+field	EfxCommand_StartPlayback|field:E.b0|b0	enabled	keep	Both original entry scans skip an entry when the low enable bit at entry+5 is clear.
+field	EfxCommand_StartPlayback|field:E.f8|f8	startTick	keep	The original starts only kind-one entries whose start word is zero and scheduled playback compares this word against whole playback time.
+field	EfxCommand_StartPlayback|field:E.fc|fc	endTick	keep	The original bounded node lifetime is this end word minus the start word and scheduled playback uses it as the timed entry end.
+field	EfxCommand_StartPlayback|field:E.f10|f10	nodeResourceId	keep	Only after the kind-one guard does the original read this unsigned halfword as the node-resource table index and activation ID.
+field	EfxCommand_StartPlayback|field:E.f12|f12	elementResourceId	keep	Only after the kind-one guard does the original forward this unsigned halfword as the element-resource ID to node activation.
+field	EfxCommand_StartPlayback|field:E.b14|b14	useEntryTransformKey	keep	The original kind-one bit selects the entry-index high key byte and the entry-specific transform-tree setup.
+type	EfxCommand_StartPlayback|type|E	EfxCommandPlaybackEntryView	keep	This partial entry view preserves shared header and timing fields plus guarded kind-one activation fields while timed-event bodies retain their distinct interpretation.
+field	EfxCommand_StartPlayback|field:S.f1|f1	transformSetupMode	keep	The original value one precreates the listed transforms while value zero permits per-node transform setup without classifying other values.
+field	EfxCommand_StartPlayback|field:S.f2|f2	transformResourceCount	keep	This original byte bounds the transform-ID precreation loop without a guard against the declared sixteen-byte array bound.
+field	EfxCommand_StartPlayback|field:S.f3|f3	entryLimit	keep	The original uses this byte as the exclusive entry-scan limit with zero replaced by sixteen and scanning beginning at one.
+field	EfxCommand_StartPlayback|field:S.d|d	transformResourceIds	keep	The original indexes this byte array for the transform IDs passed to transform lookup and creation.
+field	EfxCommand_StartPlayback|field:S.e|e	entries	keep	The original entry-pointer array supplies the separate timed-event and node-activation scans beginning at index one.
+type	EfxCommand_StartPlayback|type|S	EfxCommandPlaybackResourceView	keep	This private resource view preserves the original transform-ID and entry-pointer arrays with their original byte limits and unchecked indexing.
+field	EfxCommand_StartPlayback|field:C.s|s	commandResource	keep	The original command initializer stores the descriptor pointer here and playback reads its transform controls and entry array.
+field	EfxCommand_StartPlayback|field:C.id|id	commandSerial	keep	The original initializer narrows the sequence serial into this signed halfword and playback uses its signed value as the base transform and node key.
+field	EfxCommand_StartPlayback|field:C.f6|f6	previousPlaybackTick	keep	The original resets this unsigned halfword before initial events and playback advancement later narrows whole playback time into it after start checks.
+field	EfxCommand_StartPlayback|field:C.f8|f8	playbackTimeFx12	keep	The original resets this word before initial events and playback advancement adds the Fx12 increment before shifting twelve for tick comparisons.
+field	EfxCommand_StartPlayback|field:C.fc|fc	attachmentIndex	keep	The original signed byte is the transform context and command-signal shift index and the timed-event path consumes it as attachment index.
+type	EfxCommand_StartPlayback|type|C	EfxCommandPlaybackState	keep	This sixteen-byte command state preserves the original resource pointer, signed serial, playback counters and remaining raw callback carriers.
+field	EfxCommand_StartPlayback|field:G.f0c|f0c	commandSignalContextMask	keep	The original mode-one node guard tests this word at the signed attachment index and timed-event signal paths OR the corresponding context bit into it.
+type	EfxCommand_StartPlayback|type|G	EfxCommandSignalMaskInstanceView	keep	This partial instance view exposes the original command-signal mask word at +0xc without classifying the preceding bytes.
+param	EfxCommand_StartPlayback|param:EfxCommand_StartPlayback|c	command	keep	Original incoming r0 is the command published as current context and reset before its initial playback passes.
+param	EfxCommand_StartPlayback|param:EfxCommand_StartPlayback|idx0	commandSlotIndex	keep	The original sequence caller passes the allocated command slot and playback uses it to detect removal after initial timed events.
+local	EfxCommand_StartPlayback|local:EfxCommand_StartPlayback:line34|s	commandResource	keep	This local retains the original command descriptor for transform precreation and the first timed-event scan.
+local	EfxCommand_StartPlayback|local:EfxCommand_StartPlayback:line36|e	commandEntry	keep	This local selects entries first for timed-event header checks and later for guarded kind-one node activation.
+local	EfxCommand_StartPlayback|local:EfxCommand_StartPlayback:line39|v	nodeCompoundKey	keep	This local supplies the activation compound key as the signed command serial alone or ORed with the entry index shifted left eight.

@@ -1,0 +1,33 @@
+field	EfxCommand_AdvancePlayback|field:E.f0|f0	entryIndex	keep	The original entry allocator stores the array entry index here and scheduled activation forwards it to node lookup and optional entry-specific transform keys.
+field	EfxCommand_AdvancePlayback|field:E.f1|f1	entryKind	keep	The original separates timed-event kind two from node kind one and the scheduled-entry receiver dispatches the same byte.
+field	EfxCommand_AdvancePlayback|field:E.f2|f2	nodeLifetimeMode	keep	For node entries the original receiver uses zero for end-minus-start lifetime and nonzero for zero lifetime without normalizing the byte.
+field	EfxCommand_AdvancePlayback|field:E.b0|b0	entryEnabled	keep	The original low bit gates both entry walks before their kind and timing tests.
+field	EfxCommand_AdvancePlayback|field:E.mode|mode	commandSignalGateMode	keep	The original two-bit selector value one requires the command context bit at instance plus 0xc while every other value bypasses that test.
+field	EfxCommand_AdvancePlayback|field:E.f8|f8	startTick	keep	The original compares this signed start tick with arithmetic-shifted playback time and with the zero-extended previous-tick halfword.
+field	EfxCommand_AdvancePlayback|field:E.fc|fc	endTick	keep	The original uses this signed word plus one for timed-entry expiration and the node receiver subtracts the start tick from it for bounded lifetime.
+type	EfxCommand_AdvancePlayback|type|E	EfxScheduledEntryTimingView	keep	This private timing view preserves the shared entry header and signed timing words without assigning meanings to its unused bytes.
+field	EfxCommand_AdvancePlayback|field:S.f1|f1	transformSetupMode	keep	The original start receiver precreates listed transforms for value one and ensures node transform trees for value zero while preserving other values.
+field	EfxCommand_AdvancePlayback|field:S.f2|f2	transformIdCount	keep	The original start receiver reads this byte as the unchecked transform-ID loop bound.
+field	EfxCommand_AdvancePlayback|field:S.f3|f3	entryIndexLimit	keep	Both original entry walks use this byte as their exclusive upper limit with zero mapped to sixteen and entry zero skipped.
+field	EfxCommand_AdvancePlayback|field:S.d|d	transformResourceIds	keep	The original start receiver reads these bytes as transform-resource IDs passed with the command serial and signed context.
+field	EfxCommand_AdvancePlayback|field:S.e|e	commandEntries	keep	The original obtains both timed-event and node-entry pointers from this sixteen-slot array without imposing a new bound.
+type	EfxCommand_AdvancePlayback|type|S	EfxPlaybackCommandResourceView	keep	This private command-resource view matches the original transform-list header and scheduled-entry array while retaining unchecked counts.
+field	EfxCommand_AdvancePlayback|field:C.s|s	commandResource	keep	The initializer stores the selected command resource here and the original playback code reads its entry limit and pointer array.
+field	EfxCommand_AdvancePlayback|field:C.id|id	commandSerial	keep	The command initializer narrows the sequence serial into this signed halfword used by scheduled event and transform-key receivers.
+field	EfxCommand_AdvancePlayback|field:C.f6|f6	previousPlaybackTick	keep	The original stores arithmetic-shifted playback time into this unsigned halfword only after the node pass and preserves it on retry.
+field	EfxCommand_AdvancePlayback|field:C.f8|f8	playbackTimeFx12	keep	The original adds the signed fixed-point delta to this word and subtracts the identical delta when a timed entry requests retry.
+field	EfxCommand_AdvancePlayback|field:C.fc|fc	attachmentContextIndex	keep	The original sign-extends this context byte for the command-signal shift and attachment command creation supplies the corresponding attachment context.
+field	EfxCommand_AdvancePlayback|field:C.fd|fd	sequenceSelectorTag	keep	The tagged command starter copies its sequence selector here and the untagged starter writes zero to the same byte.
+type	EfxCommand_AdvancePlayback|type|C	EfxCommandPlaybackContextView	keep	This private sixteen-byte command view preserves its resource pointer and signed serial and playback state with the last argument bytes left unclassified.
+field	EfxCommand_AdvancePlayback|field:G.f0c|f0c	commandSignalContextMask	keep	Original timed events OR context-index bits into this plus-0xc word and playback tests that word separately from the later attachment-signal mask.
+type	EfxCommand_AdvancePlayback|type|G	EfxCommandSignalMaskInstanceView	keep	This partial instance view exposes only the original command-signal mask word at plus 0xc and retains the preceding bytes.
+param	EfxCommand_AdvancePlayback|param:EfxCommand_AdvancePlayback|c0	command	keep	The original sequence updater passes the command occupying the selected playback slot through this first argument.
+param	EfxCommand_AdvancePlayback|param:EfxCommand_AdvancePlayback|d	deltaFx12	keep	The original updater forwards its signed fixed-point delta and playback applies or rolls back that same word.
+param	EfxCommand_AdvancePlayback|param:EfxCommand_AdvancePlayback|idx0	commandSlotIndex	keep	The original caller passes the command-array index used for the slot-null test after timed-event execution.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line23|idx	sequenceCommandSlotIndex	keep	The original keeps this incoming command slot for the post-event check that the sequence entry still exists.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line24|mv	hasEntryActivity	keep	The original sets this flag for future or executed entries and returns whether such activity remains without testing node completion.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line25|e	entry	keep	This local successively holds entries whose enable and kind and timing and signal gates are inspected.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line26|i	entryIndex	keep	The original signed index starts at one in both entry walks and remains below the effective resource limit.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line27|fl	retryPlaybackStep	keep	A zero timed-entry return sets this flag and causes the original time increment to be subtracted before returning active.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line28|n	entryIndexLimit	keep	This local retains the original resource limit after substituting sixteen for a stored zero.
+local	EfxCommand_AdvancePlayback|local:EfxCommand_AdvancePlayback:line29|c	commandContext	keep	This local aliases the supplied command and is published as the current-command context before any entry executes.

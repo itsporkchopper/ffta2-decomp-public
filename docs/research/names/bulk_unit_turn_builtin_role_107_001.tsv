@@ -1,0 +1,1 @@
+func	func_0206a98c	ScriptBuiltin_RecordUnitTurnStart	keep	Original native 0x158 decodes the selected turn unit and calls the guarded turn-start counter updater before clearing the recorded-return context mask 0x8 and the halfword script extra argument and returning status two without writing the VM result.

@@ -24,11 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first ninety-three landings covered 5224 verified aliases.
-The ninety-fourth adds 2 global names and 203 scoped bindings.
-The tree has 9907/10265 global names and 19316 scoped bindings.
+The first ninety-four landings covered 5226 verified aliases.
+The ninety-fifth adds 2 global names and 129 scoped bindings.
+The tree has 9909/10265 global names and 19445 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Effect playback scopes are in bulk_bindings_208/ through bulk_bindings_211/.
-The original unit counter and CRT table end audits are in packs 105 and 106.
+Effect archive, instance and sequence scopes are in bulk_bindings_212/ through bulk_bindings_216/.
+The original replacement slot-byte audit is in bulk_unit_replacement_program_roles_108/.
+The CRT table-end audit identified the endpoint. Its storage representation needs a fixture.
 Run names.py stale before reusing packs.
