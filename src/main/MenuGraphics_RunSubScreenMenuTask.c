@@ -56,9 +56,9 @@ extern u8 gMenuGraphicsSubScreenCounterValues[];
 /* Declared sizes matter: mwccarm treats accesses in the upper half of a
    sized object as possibly aliased, which sets the ROM's load/store order. */
 extern s32 gMenuGraphicsSubScreenHeadingTextObjectId[2];
-extern u8 data_021319b4[];
+extern u8 gMenuGraphicsEntryResultCounterChangeBytes[];
 extern u8 gMenuGraphicsSubScreenMessageTextStorage[];
-extern s16 data_02131aa0[54];
+extern s16 gMenuGraphicsSubScreenPositionAndSpacingPrefix[54];
 extern MenuGraphicsSubScreenSpriteResourcePrefixView gMenuGraphicsSubScreenMenuSpriteResource;
 extern MenuGraphicsSubScreenTilemapOffsetView gMenuGraphicsSubScreenMenuBg0TilemapResource;
 extern u8 gMenuGraphicsSubScreenVariableMessageTextObjectId[];
@@ -102,7 +102,7 @@ extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
 extern void MenuGraphics_QueueSubOam(void);
 
 #define SV() (SaveData_GetUnitRosterBase() + 0x2000)
-#define P data_02131aa0
+#define P gMenuGraphicsSubScreenPositionAndSpacingPrefix
 
 void MenuGraphics_RunSubScreenMenuTask(MenuGraphicsSubScreenTaskContextPrefixView *taskContext)
 {
@@ -136,7 +136,7 @@ c1:
     gMenuGraphicsSubScreenHeadingTextObjectId[2] = -1;
     gMenuGraphicsSubScreenHeadingTextObjectId[1] = -1;
     gMenuGraphicsSubScreenMenuControl.cachedCalendarDayIndex = 0xf1;
-    MI_CpuFill8(data_021319b4, 0, 5);
+    MI_CpuFill8(gMenuGraphicsEntryResultCounterChangeBytes, 0, 5);
     if (gMenuGraphicsSubScreenMenuControl.layoutResetPending != 0) {
         gMenuGraphicsSubScreenMenuControl.layoutResetPending = 0;
         Bg_ConfigureSubLayout(2);

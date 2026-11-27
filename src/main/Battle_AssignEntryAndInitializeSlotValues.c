@@ -10,7 +10,7 @@ static inline BOOL has(u8 *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
-void func_020bc3bc(u16 val) {
+void Battle_AssignEntryAndInitializeSlotValues(u16 val) {
     s32 c;
     u8 *p;
     u8 *o;

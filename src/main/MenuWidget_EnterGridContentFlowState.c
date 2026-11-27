@@ -2,26 +2,26 @@
 #include "types.h"
 
 typedef struct {
-    u8 f0;
-    u8 f1;
+    u8 choiceValue;
+    u8 contentFlowKind;
     u8 f2;
-    u8 f3;
+    u8 selectedContentCode;
     u8 pad4[2];
-    u16 f6;
+    u16 selectedEntryId;
     u8 pad8[4];
     u8 fc[0x448];
-    s32 f454;
+    s32 listSelectionSnapshotAddress;
     u8 pad458[4];
-    s32 f45c;
+    s32 compositePageSelectionAddress;
     u8 pad460[8];
-    s32 f468;
-} G;
+    s32 gridSelectionAndScrollAddress;
+} MenuWidgetGridContentFlowModelView;
 
 typedef struct {
     u32 f0;
     u32 f4;
-    G *f8;
-} H;
+    MenuWidgetGridContentFlowModelView *flowModel;
+} MenuWidgetGridContentFlowRegistryView;
 
 typedef struct {
     u32 b0 : 1;
@@ -29,19 +29,19 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x7c];
-    u8 f7c;
-    u8 f7d;
+    u8 flowState;
+    u8 flowResultCode;
     u8 pad7e[2];
-    s32 b0 : 1;
+    s32 choiceExitFadePending : 1;
     u8 pad84[0x10];
-    s32 f94;
-    s32 f98;
-    s32 f9c;
-    s32 fa0;
-    s32 fa4;
-} S;
+    s32 choiceHost;
+    s32 selectionHost;
+    s32 compositeMenu;
+    s32 entryGrid;
+    s32 resourceLoadRequest;
+} MenuWidgetGridContentFlowControllerView;
 
-extern H gMenuWidgetGridContentFlowObject;
+extern MenuWidgetGridContentFlowRegistryView gMenuWidgetGridContentFlowObject;
 extern u8 gMenuWidgetGridContentItemSelectionLayoutKeyStorage[];
 
 extern void MenuWidget_BuildGridContentChoiceAvailability(void *);
@@ -56,7 +56,7 @@ extern void MenuWidget_CloseTree(s32);
 extern void ItemSelect_RequestCloseTree(s32);
 extern void MenuWidget_RequestIndexedMessageHostClose(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 MenuWidget_CanStepCompositeListSelection(S *);
+extern s32 MenuWidget_CanStepCompositeListSelection(MenuWidgetGridContentFlowControllerView *);
 extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
 extern s32 MenuWidget_CreateEntryGrid(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
@@ -64,37 +64,37 @@ extern void MenuWidget_RequestGridDetailsHidden(s32, s32);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 
-s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
+s32 MenuWidget_EnterGridContentFlowState(MenuWidgetGridContentFlowControllerView *flowController, u32 newState)
 {
-    F b9;
-    F b13;
+    F compositeMenuFlags;
+    F entryGridFlags;
     s32 v;
-    if (s == 0) return 0;
-    if (s->f7c == st) return 1;
-    switch (st) {
+    if (flowController == 0) return 0;
+    if (flowController->flowState == newState) return 1;
+    switch (newState) {
     case 2:
     case 3:
-        MenuWidget_BuildGridContentChoiceAvailability(&s->pad84);
-        s->f94 = MenuWidget_CreateValueChoiceHost(gMenuWidgetGridContentFlowObject.f8->f0, &s->pad84);
+        MenuWidget_BuildGridContentChoiceAvailability(&flowController->pad84);
+        flowController->choiceHost = MenuWidget_CreateValueChoiceHost(gMenuWidgetGridContentFlowObject.flowModel->choiceValue, &flowController->pad84);
         break;
     case 5:
-        MenuWidget_RequestValueChoiceHostClose(s->f94);
+        MenuWidget_RequestValueChoiceHostClose(flowController->choiceHost);
         break;
     case 6:
-        if (s->f98 != 0) {
-            MenuWidget_Dismiss(s->f98);
+        if (flowController->selectionHost != 0) {
+            MenuWidget_Dismiss(flowController->selectionHost);
         }
-        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.flowModel->contentFlowKind) {
         case 0:
-            { G *g = gMenuWidgetGridContentFlowObject.f8; if (g->f0 == 0) v = 2; else v = 5; g->f2 = v; }
-            s->f98 = MenuWidget_CreateListSelectionHost(gMenuWidgetGridContentFlowObject.f8->f2, gMenuWidgetGridContentFlowObject.f8->fc, gMenuWidgetGridContentFlowObject.f8->f454);
+            { MenuWidgetGridContentFlowModelView *flowModel = gMenuWidgetGridContentFlowObject.flowModel; if (flowModel->choiceValue == 0) v = 2; else v = 5; flowModel->f2 = v; }
+            flowController->selectionHost = MenuWidget_CreateListSelectionHost(gMenuWidgetGridContentFlowObject.flowModel->f2, gMenuWidgetGridContentFlowObject.flowModel->fc, gMenuWidgetGridContentFlowObject.flowModel->listSelectionSnapshotAddress);
             break;
         case 1:
-            s->f98 = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(s->fa4, gMenuWidgetGridContentItemSelectionLayoutKeyStorage), 0);
+            flowController->selectionHost = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(flowController->resourceLoadRequest, gMenuWidgetGridContentItemSelectionLayoutKeyStorage), 0);
             break;
         case 2:
-            { G *g = gMenuWidgetGridContentFlowObject.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }
-            s->f98 = MenuWidget_CreateIndexedMessageHost(gMenuWidgetGridContentFlowObject.f8->f2);
+            { MenuWidgetGridContentFlowModelView *flowModel = gMenuWidgetGridContentFlowObject.flowModel; v = flowModel->choiceValue == 5 ? 0 : (v = 0, 1); flowModel->f2 = v; }
+            flowController->selectionHost = MenuWidget_CreateIndexedMessageHost(gMenuWidgetGridContentFlowObject.flowModel->f2);
             break;
         case 3:
         case 4:
@@ -102,15 +102,15 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         }
         break;
     case 8:
-        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.flowModel->contentFlowKind) {
         case 0:
-            MenuWidget_CloseTree(s->f98);
+            MenuWidget_CloseTree(flowController->selectionHost);
             break;
         case 1:
-            ItemSelect_RequestCloseTree(s->f98);
+            ItemSelect_RequestCloseTree(flowController->selectionHost);
             break;
         case 2:
-            MenuWidget_RequestIndexedMessageHostClose(s->f98);
+            MenuWidget_RequestIndexedMessageHostClose(flowController->selectionHost);
             break;
         case 3:
         case 4:
@@ -119,22 +119,22 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         break;
     case 9:
     case 18:
-        if (s->f9c != 0) {
-            MenuWidget_Dismiss(s->f9c);
+        if (flowController->compositeMenu != 0) {
+            MenuWidget_Dismiss(flowController->compositeMenu);
         }
-        MI_CpuFill8(&b9, 0, 4);
-        if (MenuWidget_CanStepCompositeListSelection(s) != 0) {
-            b9.b0 = 1;
+        MI_CpuFill8(&compositeMenuFlags, 0, 4);
+        if (MenuWidget_CanStepCompositeListSelection(flowController) != 0) {
+            compositeMenuFlags.b0 = 1;
         }
-        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.flowModel->contentFlowKind) {
         case 0:
-            s->f9c = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.f8->f3, gMenuWidgetGridContentFlowObject.f8->f6, &b9, gMenuWidgetGridContentFlowObject.f8->f45c);
+            flowController->compositeMenu = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.flowModel->selectedContentCode, gMenuWidgetGridContentFlowObject.flowModel->selectedEntryId, &compositeMenuFlags, gMenuWidgetGridContentFlowObject.flowModel->compositePageSelectionAddress);
             break;
         case 1:
         case 2:
             return 0;
         case 3:
-            s->f9c = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.f8->f3, gMenuWidgetGridContentFlowObject.f8->f6, &b9, gMenuWidgetGridContentFlowObject.f8->f45c);
+            flowController->compositeMenu = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.flowModel->selectedContentCode, gMenuWidgetGridContentFlowObject.flowModel->selectedEntryId, &compositeMenuFlags, gMenuWidgetGridContentFlowObject.flowModel->compositePageSelectionAddress);
             break;
         case 4:
             return 0;
@@ -142,49 +142,49 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         break;
     case 11:
     case 20:
-        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.flowModel->contentFlowKind) {
         case 0:
-            MenuWidget_CloseTree(s->f9c);
+            MenuWidget_CloseTree(flowController->compositeMenu);
             break;
         case 1:
         case 2:
             return 0;
         case 3:
-            MenuWidget_CloseTree(s->f9c);
+            MenuWidget_CloseTree(flowController->compositeMenu);
             break;
         case 4:
             return 0;
         }
         break;
     case 12:
-        s->fa0 = MenuWidget_CreateEntryGrid(0, gMenuWidgetGridContentFlowObject.f8->f468);
+        flowController->entryGrid = MenuWidget_CreateEntryGrid(0, gMenuWidgetGridContentFlowObject.flowModel->gridSelectionAndScrollAddress);
         break;
     case 13:
-        MI_CpuFill8(&b13, 0, 4);
-        b13.b0 = 1;
+        MI_CpuFill8(&entryGridFlags, 0, 4);
+        entryGridFlags.b0 = 1;
         MenuWidget_SetVariantSelector(1);
-        s->fa0 = MenuWidget_CreateEntryGrid(&b13, gMenuWidgetGridContentFlowObject.f8->f468);
+        flowController->entryGrid = MenuWidget_CreateEntryGrid(&entryGridFlags, gMenuWidgetGridContentFlowObject.flowModel->gridSelectionAndScrollAddress);
         break;
     case 16:
-        MenuWidget_RequestGridDetailsHidden(s->fa0, 1);
+        MenuWidget_RequestGridDetailsHidden(flowController->entryGrid, 1);
         break;
     case 17:
-        MenuWidget_RequestGridDetailsHidden(s->fa0, 0);
+        MenuWidget_RequestGridDetailsHidden(flowController->entryGrid, 0);
         break;
     case 15:
-        MenuWidget_RequestGridObjectTreeClose(s->fa0);
+        MenuWidget_RequestGridObjectTreeClose(flowController->entryGrid);
         break;
     case 21:
-        if (s->b0 != 0) {
-            s32 m = 3;
-            if (s->f7d == 2) m = 1;
-            Graphics_RequestScreenFade(1, m, 0x10, 0);
+        if (flowController->choiceExitFadePending != 0) {
+            s32 exitFadeScreenSelector = 3;
+            if (flowController->flowResultCode == 2) exitFadeScreenSelector = 1;
+            Graphics_RequestScreenFade(1, exitFadeScreenSelector, 0x10, 0);
         }
-        MenuWidget_RequestValueChoiceHostClose(s->f94);
+        MenuWidget_RequestValueChoiceHostClose(flowController->choiceHost);
         break;
     case 24:
         break;
     }
-    s->f7c = st;
+    flowController->flowState = newState;
     return 1;
 }

@@ -18,7 +18,7 @@ extern void Battle_ReleaseCurrentActionList();
 extern void UiWindow_CreateGameOverSequenceIfAbsent();
 extern void UiWindow_IsGameOverSequenceAbsent();
 extern s32 EventScript_GetSceneResourceEntryId();
-extern void func_020bc3bc();
+extern void Battle_AssignEntryAndInitializeSlotValues();
 extern void Battle_RenumberUnits();
 extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void SaveData_SetByteVariable(u32 a, s32 b);
@@ -60,7 +60,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
         return (void *)UiWindow_IsGameOverSequenceAbsent;
     case 1:
         EventScript_GetSceneResourceEntryId();
-        func_020bc3bc();
+        Battle_AssignEntryAndInitializeSlotValues();
         Battle_RenumberUnits();
         if (SaveData_GetSecondaryBlockThunk()->f9 == 0) {
             u16 k;

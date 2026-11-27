@@ -2,8 +2,8 @@
 
 typedef struct {
     u8 pad[0xc];
-    void (*cb)(s32);
-} Self;
+    void (*yieldToScheduler)(s32);
+} TitleTaskYieldContextPrefix;
 
 extern u8 *gTitle;
 extern u8 gTitleDslResourceName[];
@@ -59,11 +59,11 @@ extern void Title_HandleLanguageChoiceWindowMessage(void);
 
 #define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
-#define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
+#define WAIT(c) for (;;) { if (c) break; ((TitleTaskYieldContextPrefix *)self)->yieldToScheduler(1); }
 
 void Title_Initialize(u8 *self)
 {
-    struct { u32 a; u8 *resourceName; u8 c, d, e, f; } loadDescriptor;
+    struct { u32 loadContextAddress; u8 *resourceName; u8 fileHeapSelector, firstTexturePreloadSelector, secondTexturePreloadSelector, thirdTexturePreloadSelector; } loadDescriptor;
     s32 linkedProbeResult, directoryProbeResult;
     u8 *contextBytes;
 
@@ -105,10 +105,10 @@ void Title_Initialize(u8 *self)
     W32(0x14) = Task_Create(6, Graphics_SubmitFrameCommandsTask, 0, 0xac);
     UiDsl_InitLoadDescriptor(&loadDescriptor);
     loadDescriptor.resourceName = gTitleDslResourceName;
-    loadDescriptor.c = 1;
-    loadDescriptor.d = 1;
-    loadDescriptor.e = 2;
-    loadDescriptor.f = 3;
+    loadDescriptor.fileHeapSelector = 1;
+    loadDescriptor.firstTexturePreloadSelector = 1;
+    loadDescriptor.secondTexturePreloadSelector = 2;
+    loadDescriptor.thirdTexturePreloadSelector = 3;
     W32(0x18) = UiDsl_SubmitLoadDescriptor(&loadDescriptor);
     UiTexture_GetOrLoad(0, gTitleWinSys1TextureName, 2, 0);
     UiTexture_GetOrLoad(0, gTitleWinTitleTextureName, 2, 0);

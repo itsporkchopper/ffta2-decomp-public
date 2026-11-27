@@ -19,7 +19,7 @@ extern u32 gMenuGraphicsSubScreenMenuSpriteResource[];
 /* two 22-entry rows each, 0x2c bytes apart */
 extern u16 gMenuGraphicsSubScreenVariant1TilemapRow0[];
 extern u16 gMenuGraphicsSubScreenVariant0TilemapRow0[];
-extern u8 data_02131aa0[];
+extern u8 gMenuGraphicsSubScreenPositionAndSpacingPrefix[];
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void MenuGraphics_BeginResourceLoad(void *p, s32 a, s32 b);
@@ -114,5 +114,5 @@ void MenuGraphics_LoadSubScreenBgAndObjResources(O *o)
     MenuGraphics_UploadSubBgTilemap(gMenuGraphicsSubScreenMenuBg2TilemapResource, 2);
     MenuGraphics_UploadSubObjPalette(gMenuGraphicsSubScreenMenuObjPaletteResource);
     MenuGraphics_UploadSubObjTextures(gMenuGraphicsSubScreenMenuSpriteResource);
-    MenuGraphics_LoadSubResourcePositions(o, 0, data_02131aa0);
+    MenuGraphics_LoadSubResourcePositions(o, 0, gMenuGraphicsSubScreenPositionAndSpacingPrefix);
 }
