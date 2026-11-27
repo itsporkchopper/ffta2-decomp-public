@@ -304,7 +304,7 @@ src/ov011/PartyMenu_ProcessEquipmentSlotSelection.c:
     complete
     .text       start:0x02135740 end:0x02135960
 
-src/ov011/func_ov011_0213bbf8.c:
+src/ov011/PartyMenu_CompareUnitTypeRows.c:
     complete
     .text       start:0x0213bbf8 end:0x0213bc34
 
@@ -380,7 +380,7 @@ src/ov011/PartyMenu_BuildEquipmentSlotRows.c:
     complete
     .text       start:0x02134e98 end:0x02135068
 
-src/ov011/func_ov011_0213c4d8.c:
+src/ov011/PartyMenu_ProcessUnitTypeSelection.c:
     complete
     .text       start:0x0213c4d8 end:0x0213c674
 

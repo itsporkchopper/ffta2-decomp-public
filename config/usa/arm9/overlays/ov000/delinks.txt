@@ -27,7 +27,7 @@ src/ov000/Graphics_SetToonTableEntry.c:
     complete
     .text       start:0x01ffd048 end:0x01ffd05c
 
-src/ov000/func_ov000_01ffd05c.c:
+src/ov000/Graphics_SetForcedPolygonFogEnabled.c:
     complete
     .text       start:0x01ffd05c end:0x01ffd06c
 
