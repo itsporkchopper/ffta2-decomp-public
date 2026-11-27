@@ -1,84 +1,84 @@
 #include "types.h"
 
-typedef struct N {
-    struct N *next;
+typedef struct AiActionSelectionCandidatePrefixView {
+    struct AiActionSelectionCandidatePrefixView *next;
     u8 pad[0xc];
-    s32 f10;
-    s32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u16 h24;
-} N;
-typedef struct { u8 pad[4]; u8 b4; u8 b5; } A;
+    s32 targetUnit;
+    s32 score;
+    u32 evaluatedOutcomeFlags;
+    u32 baselineOutcomeFlags;
+    u32 candidateFlags;
+    u16 abilityId;
+} AiActionSelectionCandidatePrefixView;
+typedef struct { u8 pad[4]; u8 sourceTileX; u8 sourceTileY; } AiActionSelectionSourceTilePrefixView;
 
-extern s32 Battle_FindAiActionCandidateIndexByKey(A *, s32);
-extern N *Battle_GetAiActionCandidateByIndex(A *, s32);
-extern s32 Battle_FindNextAiActionCandidateForUnit(A *, s32, s32);
-extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
+extern s32 Battle_FindAiActionCandidateIndexByKey(AiActionSelectionSourceTilePrefixView *, s32);
+extern AiActionSelectionCandidatePrefixView *Battle_GetAiActionCandidateByIndex(AiActionSelectionSourceTilePrefixView *, s32);
+extern s32 Battle_FindNextAiActionCandidateForUnit(AiActionSelectionSourceTilePrefixView *, s32, s32);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(AiActionSelectionSourceTilePrefixView *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
 
 #pragma opt_propagation off
-s32 Battle_SelectAiActionForTargetUnit(A *a, s32 b, s32 c, u32 *d, s32 pe, u8 *f, s32 pg, s32 ph)
+s32 Battle_SelectAiActionForTargetUnit(AiActionSelectionSourceTilePrefixView *aiContext, s32 targetUnit, s32 secondarySortMode, u32 *selectedAbilityIdOut, s32 targetTileOutAddress, u8 *originTileOut, s32 pg, s32 ph)
 {
-    u8 l[4];
+    u8 originAndFallbackTiles[4];
     s32 lh;
-    s32 idx;
-    s32 r;
-    s32 le;
+    s32 candidateIndex;
+    s32 selectionResult;
+    s32 forwardedTargetTileOutAddress;
     s32 lg;
-    N *n;
-    u8 t2;
-    u8 t3;
-    u32 fl;
+    AiActionSelectionCandidatePrefixView *actionCandidate;
+    u8 fallbackTileX;
+    u8 fallbackTileY;
+    u32 evaluatedOutcomeFlags;
     u32 f7;
-    l[3] = 0xff;
-    l[2] = 0xff;
-    l[0] = a->b4;
-    l[1] = a->b5;
-    idx = Battle_FindAiActionCandidateIndexByKey(a, b);
+    originAndFallbackTiles[3] = 0xff;
+    originAndFallbackTiles[2] = 0xff;
+    originAndFallbackTiles[0] = aiContext->sourceTileX;
+    originAndFallbackTiles[1] = aiContext->sourceTileY;
+    candidateIndex = Battle_FindAiActionCandidateIndexByKey(aiContext, targetUnit);
     lh = ph;
     lg = pg;
-    le = pe;
+    forwardedTargetTileOutAddress = targetTileOutAddress;
     goto cond;
 body:
-    n = Battle_GetAiActionCandidateByIndex(a, idx);
-    if (n->f14 <= 0) goto after;
-    if ((n->f20 & 0x108) != 0) goto next;
-    fl = n->f18;
-    f7 = fl & 7;
+    actionCandidate = Battle_GetAiActionCandidateByIndex(aiContext, candidateIndex);
+    if (actionCandidate->score <= 0) goto after;
+    if ((actionCandidate->candidateFlags & 0x108) != 0) goto next;
+    evaluatedOutcomeFlags = actionCandidate->evaluatedOutcomeFlags;
+    f7 = evaluatedOutcomeFlags & 7;
     if (lg != 0) {
         if (f7 == 1) goto next;
         if (lh == 0) {
             if (f7 != 2) goto next;
-            if ((fl & 0x100) == 0) goto next;
+            if ((evaluatedOutcomeFlags & 0x100) == 0) goto next;
         } else {
-            if ((fl & 0x40) != 0) goto next;
-            if ((fl & 0x10) != 0) goto next;
-            if ((fl & 0x400) != 0) goto next;
+            if ((evaluatedOutcomeFlags & 0x40) != 0) goto next;
+            if ((evaluatedOutcomeFlags & 0x10) != 0) goto next;
+            if ((evaluatedOutcomeFlags & 0x400) != 0) goto next;
         }
     } else {
         if (f7 == 2) goto next;
         if (lh == 0) {
-            if (f7 == 1 && (fl & 0x100) == 0) goto next;
+            if (f7 == 1 && (evaluatedOutcomeFlags & 0x100) == 0) goto next;
         } else {
-            if ((fl & 0x80) != 0) goto next;
+            if ((evaluatedOutcomeFlags & 0x80) != 0) goto next;
         }
     }
-    r = Battle_SelectAiAbilityTargetPositionAndMarkFailure(a, n->h24, b, 6, c, le, f, &l[0], &l[2]);
-    if (r < -1) return 0;
-    if (r != -1 && r != 0) {
-        *d = n->h24;
-        return r;
+    selectionResult = Battle_SelectAiAbilityTargetPositionAndMarkFailure(aiContext, actionCandidate->abilityId, targetUnit, 6, secondarySortMode, forwardedTargetTileOutAddress, originTileOut, &originAndFallbackTiles[0], &originAndFallbackTiles[2]);
+    if (selectionResult < -1) return 0;
+    if (selectionResult != -1 && selectionResult != 0) {
+        *selectedAbilityIdOut = actionCandidate->abilityId;
+        return selectionResult;
     }
 next:
-    idx = Battle_FindNextAiActionCandidateForUnit(a, idx, b);
+    candidateIndex = Battle_FindNextAiActionCandidateForUnit(aiContext, candidateIndex, targetUnit);
 cond:
-    if (idx >= 0) goto body;
+    if (candidateIndex >= 0) goto body;
 after:
-    t2 = l[2];
-    if (t2 == 0xff || f == 0) return 0;
-    t3 = l[3];
-    f[0] = t2;
-    f[1] = t3;
+    fallbackTileX = originAndFallbackTiles[2];
+    if (fallbackTileX == 0xff || originTileOut == 0) return 0;
+    fallbackTileY = originAndFallbackTiles[3];
+    originTileOut[0] = fallbackTileX;
+    originTileOut[1] = fallbackTileY;
     return 3;
 }

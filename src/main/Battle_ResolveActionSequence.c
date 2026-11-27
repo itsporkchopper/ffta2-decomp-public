@@ -2,157 +2,157 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } Vt;
-typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
+typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } ActionSequenceTaskYieldPrefixView;
+typedef struct { u8 pad[0xc90c]; ActionSequenceTaskYieldPrefixView *taskContext; } ActionSequenceBattleContextPrefixView;
 typedef struct Nd { struct Nd *next; } Nd;
-typedef struct { u8 pad[0x14]; Nd *f14; u8 pad2[4]; u16 h1c; } O;
-typedef struct { u16 a : 3; u16 f : 5; u16 c : 8; } H2;
+typedef struct { u8 pad[0x14]; Nd *actionResultHead; u8 pad2[4]; u16 initialAbilityId; } ActionSequenceResultListPrefixView;
+typedef struct { u16 a : 3; u16 commandId : 5; u16 c : 8; } ActionSequenceCommandBitsView;
 typedef struct {
     u8 pad0[2];
-    u16 h2;
+    u16 commandFlags;
     u8 pad4[8];
-    s32 fc;
+    s32 abilityId;
     u8 pad10[4];
-    u8 b14;
+    u8 selectionKind;
     u8 pad15[0x1c - 0x15];
-} L;
-typedef struct { u8 pad[0x14]; u32 f14; } Q;
-typedef struct { u32 w[14]; } Ent;
+} ActionSequenceCommandView;
+typedef struct { u8 pad[0x14]; u32 f14; } ActionSequenceBattleSlotPrefixView;
+typedef struct { u32 w[14]; } ResultPresentationWordsView;
 typedef struct {
     u8 pad0[0x1a];
-    u8 cnt : 4;
+    u8 presentationCount : 4;
     u8 pad1 : 4;
     u8 pad2[0x2e - 0x1b];
-    u16 h2e;
+    u16 primaryWeaponId;
     u8 pad3[0x35 - 0x30];
-    u8 b35;
+    u8 actionPresentationMode;
     u8 pad4[0x60 - 0x36];
-    Ent ent[5];
-} P;
-typedef struct { u8 pad[0x10]; u16 h10; } D;
+    ResultPresentationWordsView presentations[5];
+} ActionSequenceResultOverlayView;
+typedef struct { u8 pad[0x10]; u16 preferredItemId; } ActionSequencePreferredItemControlPrefixView;
 
-extern u8 *Mem_AllocHeap5(u32 n);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern Q *Unit_GetProperty(u32 a, u32 k);
-extern u32 Battle_ResolveActionWithWeaponOverride(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
-extern s32 Ability_UsesContiguousTargetDisplacement(u32 id);
-extern void Battle_DisplaceContiguousActionTargets(G *g, O *a, void *buf, u32 p8);
-extern void Battle_ReleaseActionResultNode(O *a, void *p);
-extern P *Battle_GetActionResultList(O *a);
-extern P *Battle_GetNextActionResultNode(O *a, P *p);
-extern P *Battle_GetPrimaryActionUnitList(P *p);
-extern P *Battle_GetNextActionUnitEntry(P *p, P *q);
-extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
-extern void Battle_MoveDisplacementMarksToFinalUnitResults(P *p);
-extern void Battle_ResolveQueuedFollowupActions(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
-extern void Battle_ResolveQueuedStateChangeResultsAndDrops(G *g, O *a, void *buf);
-extern void Battle_ResolveQueuedUnitSelfEffects(O *a, G *g, void *buf);
-extern void BattleVisual_LearnAbilitiesAndAppendNotifications(O *a);
-extern void Mem_Free(void *p);
-extern s32 Battle_CompareResultStepsByPreferredItem(void *a, void *b);
-extern D gBattleControl;
+extern u8 *Mem_AllocHeap5(u32 byteCount);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern ActionSequenceBattleSlotPrefixView *Unit_GetProperty(u32 unit, u32 propertyId);
+extern u32 Battle_ResolveActionWithWeaponOverride(ActionSequenceResultListPrefixView *resultListOwner, ActionSequenceBattleContextPrefixView *battleContext, ActionSequenceCommandView *actionDescriptor, u32 initiatingUnit, u8 sourceTileX, u8 sourceTileY, u16 reactionAbilityId, u32 previewMode, void *resultWorkContext, u32 f, u32 z2, u32 z3, u32 effectValueScaleFx12, u32 z4);
+extern s32 Ability_UsesContiguousTargetDisplacement(u32 abilityId);
+extern void Battle_DisplaceContiguousActionTargets(ActionSequenceBattleContextPrefixView *battleContext, ActionSequenceResultListPrefixView *resultListOwner, void *resultWorkContext, u32 previewMode);
+extern void Battle_ReleaseActionResultNode(ActionSequenceResultListPrefixView *resultListOwner, void *actionResultNode);
+extern ActionSequenceResultOverlayView *Battle_GetActionResultList(ActionSequenceResultListPrefixView *resultListOwner);
+extern ActionSequenceResultOverlayView *Battle_GetNextActionResultNode(ActionSequenceResultListPrefixView *resultListOwner, ActionSequenceResultOverlayView *actionResultNode);
+extern ActionSequenceResultOverlayView *Battle_GetPrimaryActionUnitList(ActionSequenceResultOverlayView *actionResultNode);
+extern ActionSequenceResultOverlayView *Battle_GetNextActionUnitEntry(ActionSequenceResultOverlayView *actionResultNode, ActionSequenceResultOverlayView *unitResultNode);
+extern void MATH_QSort(void *records, u32 recordCount, u32 recordSize, void *compare, u32 sortStack);
+extern void Battle_MoveDisplacementMarksToFinalUnitResults(ActionSequenceResultOverlayView *actionResultNode);
+extern void Battle_ResolveQueuedFollowupActions(ActionSequenceResultListPrefixView *resultListOwner, ActionSequenceBattleContextPrefixView *battleContext, u8 originalActorTileX, u8 originalActorTileY, s32 previewMode, void *resultWorkContext);
+extern void Battle_ResolveQueuedStateChangeResultsAndDrops(ActionSequenceBattleContextPrefixView *battleContext, ActionSequenceResultListPrefixView *resultListOwner, void *resultWorkContext);
+extern void Battle_ResolveQueuedUnitSelfEffects(ActionSequenceResultListPrefixView *resultListOwner, ActionSequenceBattleContextPrefixView *battleContext, void *resultWorkContext);
+extern void BattleVisual_LearnAbilitiesAndAppendNotifications(ActionSequenceResultListPrefixView *resultListOwner);
+extern void Mem_Free(void *allocation);
+extern s32 Battle_CompareResultStepsByPreferredItem(void *leftPresentation, void *rightPresentation);
+extern ActionSequencePreferredItemControlPrefixView gBattleControl;
 
-u32 Battle_ResolveActionSequence(O *a, G *g, L *l, s32 n, u32 p5, u8 p6, u8 p7, u32 p8)
+u32 Battle_ResolveActionSequence(ActionSequenceResultListPrefixView *resultListOwner, ActionSequenceBattleContextPrefixView *battleContext, ActionSequenceCommandView *actionCommands, s32 commandCount, u32 initiatingUnit, u8 sourceTileX, u8 sourceTileY, u32 previewMode)
 {
-    u8 *buf;
-    u32 found;
-    s32 i;
-    s32 j;
-    Q *q;
-    u32 r4;
-    P *s30;
-    P *s2c;
-    P *x;
-    P *y;
-    u32 off;
-    u8 *lp;
-    Nd *nd;
-    Nd *nx;
+    u8 *resultWorkContext;
+    u32 discardEmptyActionResults;
+    s32 commandIndex;
+    s32 presentationIndex;
+    ActionSequenceBattleSlotPrefixView *initiatingUnitBattleSlot;
+    u32 resolutionStatusFlags;
+    ActionSequenceResultOverlayView *firstActionResult;
+    ActionSequenceResultOverlayView *secondActionResult;
+    ActionSequenceResultOverlayView *firstUnitResult;
+    ActionSequenceResultOverlayView *secondUnitResult;
+    u32 commandByteOffset;
+    u8 *abilityIdBase;
+    Nd *actionResultCursor;
+    Nd *nextActionResultNode;
 
-    buf = Mem_AllocHeap5(0x3d8);
-    i = found = 0;
+    resultWorkContext = Mem_AllocHeap5(0x3d8);
+    commandIndex = discardEmptyActionResults = 0;
     goto c1;
 b1:
-    if (l[i].b14 == 9) {
-        found = 1;
+    if (actionCommands[commandIndex].selectionKind == 9) {
+        discardEmptyActionResults = 1;
         goto x1;
     }
-    i++;
+    commandIndex++;
 c1:
-    if (i < n) goto b1;
+    if (commandIndex < commandCount) goto b1;
 x1:
-    MI_CpuFill8(buf, 0, 0x3d8);
-    MI_CpuFill8(a, 0, 0x20);
-    q = Unit_GetProperty(p5, 1);
-    a->h1c = l->fc;
-    i = r4 = 0;
+    MI_CpuFill8(resultWorkContext, 0, 0x3d8);
+    MI_CpuFill8(resultListOwner, 0, 0x20);
+    initiatingUnitBattleSlot = Unit_GetProperty(initiatingUnit, 1);
+    resultListOwner->initialAbilityId = actionCommands->abilityId;
+    commandIndex = resolutionStatusFlags = 0;
     goto c2;
 b2:
-    if (r4 & 1) l[i].h2 |= 0x200;
-    off = i * 0x1c;
-    lp = (u8 *)l + 0xc;
-    if (*(s32 *)(lp + off) >= 0x289 && *(s32 *)(lp + off) <= 0x289 + 0xc) q->f14 |= 1 << (*(s32 *)(lp + off) - 0x289);
-    r4 = Battle_ResolveActionWithWeaponOverride(a, g, (L *)((u8 *)l + off), p5, p6, p7, 0, p8, buf, ((H2 *)((u8 *)l + off + 2))->f != 0, 0, 0, 0x1000, 0);
-    if (Ability_UsesContiguousTargetDisplacement((u16)*(s32 *)(lp + off)) != 0) Battle_DisplaceContiguousActionTargets(g, a, buf, p8);
-    if (found != 0 && (r4 & 2) && a->f14 != 0) {
-        nd = a->f14;
+    if (resolutionStatusFlags & 1) actionCommands[commandIndex].commandFlags |= 0x200;
+    commandByteOffset = commandIndex * 0x1c;
+    abilityIdBase = (u8 *)actionCommands + 0xc;
+    if (*(s32 *)(abilityIdBase + commandByteOffset) >= 0x289 && *(s32 *)(abilityIdBase + commandByteOffset) <= 0x289 + 0xc) initiatingUnitBattleSlot->f14 |= 1 << (*(s32 *)(abilityIdBase + commandByteOffset) - 0x289);
+    resolutionStatusFlags = Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, (ActionSequenceCommandView *)((u8 *)actionCommands + commandByteOffset), initiatingUnit, sourceTileX, sourceTileY, 0, previewMode, resultWorkContext, ((ActionSequenceCommandBitsView *)((u8 *)actionCommands + commandByteOffset + 2))->commandId != 0, 0, 0, 0x1000, 0);
+    if (Ability_UsesContiguousTargetDisplacement((u16)*(s32 *)(abilityIdBase + commandByteOffset)) != 0) Battle_DisplaceContiguousActionTargets(battleContext, resultListOwner, resultWorkContext, previewMode);
+    if (discardEmptyActionResults != 0 && (resolutionStatusFlags & 2) && resultListOwner->actionResultHead != 0) {
+        actionResultCursor = resultListOwner->actionResultHead;
         goto cn;
 bn:
-        nd = nx;
+        actionResultCursor = nextActionResultNode;
 cn:
-        nx = nd->next;
-        if (nx != 0) goto bn;
-        Battle_ReleaseActionResultNode(a, nd);
+        nextActionResultNode = actionResultCursor->next;
+        if (nextActionResultNode != 0) goto bn;
+        Battle_ReleaseActionResultNode(resultListOwner, actionResultCursor);
     }
-    g->vt->wait(1);
-    i++;
+    battleContext->taskContext->wait(1);
+    commandIndex++;
 c2:
-    if (i < n) goto b2;
-    if (((H2 *)&l->h2)->f == 4) {
-        s30 = Battle_GetActionResultList(a);
-        s2c = Battle_GetNextActionResultNode(a, s30);
-        x = Battle_GetPrimaryActionUnitList(s30);
-        y = Battle_GetPrimaryActionUnitList(s2c);
+    if (commandIndex < commandCount) goto b2;
+    if (((ActionSequenceCommandBitsView *)&actionCommands->commandFlags)->commandId == 4) {
+        firstActionResult = Battle_GetActionResultList(resultListOwner);
+        secondActionResult = Battle_GetNextActionResultNode(resultListOwner, firstActionResult);
+        firstUnitResult = Battle_GetPrimaryActionUnitList(firstActionResult);
+        secondUnitResult = Battle_GetPrimaryActionUnitList(secondActionResult);
         goto c3;
 b3:
-        j = 0;
+        presentationIndex = 0;
         goto c4;
 b4:
-        x->ent[x->cnt++] = y->ent[j];
-        j++;
+        firstUnitResult->presentations[firstUnitResult->presentationCount++] = secondUnitResult->presentations[presentationIndex];
+        presentationIndex++;
 c4:
-        if (j < y->cnt) goto b4;
-        x->ent[4] = y->ent[4];
-        x = Battle_GetNextActionUnitEntry(s30, x);
-        y = Battle_GetNextActionUnitEntry(s2c, y);
+        if (presentationIndex < secondUnitResult->presentationCount) goto b4;
+        firstUnitResult->presentations[4] = secondUnitResult->presentations[4];
+        firstUnitResult = Battle_GetNextActionUnitEntry(firstActionResult, firstUnitResult);
+        secondUnitResult = Battle_GetNextActionUnitEntry(secondActionResult, secondUnitResult);
 c3:
-        if (x != 0 && y != 0) goto b3;
-        Battle_ReleaseActionResultNode(a, s2c);
-        if (s30->b35 != 1) s30->b35 = 9;
-        gBattleControl.h10 = s30->h2e;
-        x = Battle_GetPrimaryActionUnitList(s30);
+        if (firstUnitResult != 0 && secondUnitResult != 0) goto b3;
+        Battle_ReleaseActionResultNode(resultListOwner, secondActionResult);
+        if (firstActionResult->actionPresentationMode != 1) firstActionResult->actionPresentationMode = 9;
+        gBattleControl.preferredItemId = firstActionResult->primaryWeaponId;
+        firstUnitResult = Battle_GetPrimaryActionUnitList(firstActionResult);
         goto c5;
 b5:
-        MATH_QSort((u8 *)x + 0x98, x->cnt - 1, 0x38, Battle_CompareResultStepsByPreferredItem, 0);
-        x = Battle_GetNextActionUnitEntry(s30, x);
+        MATH_QSort((u8 *)firstUnitResult + 0x98, firstUnitResult->presentationCount - 1, 0x38, Battle_CompareResultStepsByPreferredItem, 0);
+        firstUnitResult = Battle_GetNextActionUnitEntry(firstActionResult, firstUnitResult);
 c5:
-        if (x != 0) goto b5;
-        Battle_MoveDisplacementMarksToFinalUnitResults(s30);
+        if (firstUnitResult != 0) goto b5;
+        Battle_MoveDisplacementMarksToFinalUnitResults(firstActionResult);
     }
-    i = 0;
+    commandIndex = 0;
     goto c6;
 b6:
-    if (l[i].b14 == 2) Battle_ResolveActionWithWeaponOverride(a, g, &l[i], p5, p6, p7, 0, p8, buf, 0, 0, 0, 0x1000, 1);
-    i++;
+    if (actionCommands[commandIndex].selectionKind == 2) Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &actionCommands[commandIndex], initiatingUnit, sourceTileX, sourceTileY, 0, previewMode, resultWorkContext, 0, 0, 0, 0x1000, 1);
+    commandIndex++;
 c6:
-    if (i < n) goto b6;
-    Battle_ResolveQueuedFollowupActions(a, g, p6, p7, p8, buf);
-    ((u32 *)g)[0xc930 / 4] &= ~0x40000000;
-    if (p8 == 0) {
-        Battle_ResolveQueuedStateChangeResultsAndDrops(g, a, buf);
-        Battle_ResolveQueuedUnitSelfEffects(a, g, buf);
+    if (commandIndex < commandCount) goto b6;
+    Battle_ResolveQueuedFollowupActions(resultListOwner, battleContext, sourceTileX, sourceTileY, previewMode, resultWorkContext);
+    ((u32 *)battleContext)[0xc930 / 4] &= ~0x40000000;
+    if (previewMode == 0) {
+        Battle_ResolveQueuedStateChangeResultsAndDrops(battleContext, resultListOwner, resultWorkContext);
+        Battle_ResolveQueuedUnitSelfEffects(resultListOwner, battleContext, resultWorkContext);
     }
-    BattleVisual_LearnAbilitiesAndAppendNotifications(a);
-    Mem_Free(buf);
+    BattleVisual_LearnAbilitiesAndAppendNotifications(resultListOwner);
+    Mem_Free(resultWorkContext);
     return 1;
 }
