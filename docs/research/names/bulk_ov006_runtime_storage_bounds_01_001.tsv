@@ -1,0 +1,1 @@
+data	data_ov006_02136200	gWorldMapMiniRuntimeState	keep	Requires the 0x02136204 cut to isolate the four-byte runtime pointer whose original initialization stores a separately allocated 0x5d8-byte context and cleanup frees and zeroes it while preserving all 25 base carriers and the anonymous 28-byte tail to 0x02136220.

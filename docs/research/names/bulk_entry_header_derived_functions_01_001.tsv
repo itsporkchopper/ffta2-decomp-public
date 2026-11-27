@@ -1,0 +1,1 @@
+func	func_02096e94	EventScript_SelectSceneUnitNameSourceCode	keep	Original saved bytes copied from entry offsets 0x2b and 0x2c select template before type just as Text_ResolveUnitName does and return 0x9092 or 0x9094 versus 0x9093 or 0x9095 by argument truth with zero fallback.

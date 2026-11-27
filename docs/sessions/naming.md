@@ -24,12 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-four landings covered 5134 verified aliases.
-The sixty-fifth adds 5 global names and 116 scoped bindings.
-Item-info and Efx draw-control fields have exact widths and retain their original biased accesses.
-The tree has 9820/10210 global names and 15339 scoped bindings.
+The first sixty-five landings covered 5139 verified aliases.
+The sixty-sixth adds 2 global names and 106 scoped bindings.
+The OV006 heap pointer is distinct from its 28 anonymous neighboring bytes.
+The tree has 9822/10211 global names and 15445 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Gradient and palette scopes are in bulk_bindings_108/ and bulk_bindings_109/.
-Entry-header functions and terminal overlay storage have fresh unit packs.
+The OV008 preview pointer is verified in bulk_ov008_preview_storage_bounds_01/.
+The OV007 terminal storage audit is in bulk_ov007_terminal_storage_audit_01/.
+Ability confirmation and sequence-command scopes are in bulk_bindings_110/ and bulk_bindings_111/.
 Run names.py stale before reusing packs.
