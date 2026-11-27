@@ -52,4 +52,5 @@ gWorldMapMiniSsNotRulePalettePath kind:data(any) addr:0x0213619c
 gWorldMapMiniSsNotRuleSelPalettePath kind:data(any) addr:0x021361b4
 gWorldMapMiniSsRulePalettePath kind:data(any) addr:0x021361d0
 gWorldMapMiniSsRuleSelPalettePath kind:data(any) addr:0x021361e4
-data_ov006_02136200 kind:bss addr:0x02136200
+gWorldMapMiniRuntimeState kind:bss addr:0x02136200
+data_ov006_02136204 kind:bss addr:0x02136204

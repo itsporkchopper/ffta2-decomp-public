@@ -12040,7 +12040,7 @@ src/main/func_02096d40.c:
     complete
     .text       start:0x02096d40 end:0x02096e84
 
-src/main/func_02096e94.c:
+src/main/EventScript_SelectSceneUnitNameSourceCode.c:
     complete
     .text       start:0x02096e94 end:0x02096ef0
 
