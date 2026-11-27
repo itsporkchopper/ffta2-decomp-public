@@ -21,7 +21,7 @@ extern MenuGraphicsSharedSpriteGroupResourcePrefixView gMenuGraphicsSharedSubObj
 extern u8 gMenuGraphicsStatusTextObjectId[];
 extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
 extern u8 gMenuGraphicsUnitPropertyIconStates[];
-extern s16 data_02130ef4[];
+extern s16 gMenuGraphicsUnitStripPropertyIconLayout[];
 extern struct { u8 pad[0xc2]; u16 cachedDetailMessageId; } gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage;
 extern u8 gMenuGraphicsUnitStripFormattedValueTextBuffer[];
 extern u8 gMenuGraphicsUnitStripSecondaryScaleState[];
@@ -243,19 +243,19 @@ L7754:
         indicatorSpriteGroup = FC + ((r6 + 0x26) << 3);
         switch (gMenuGraphicsUnitPropertyIconStates[r6]) {
         case 0:
-            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(data_02130ef4[0] + data_02130ef4[8] * drawWorkspace.propertyIconCounts[0]), data_02130ef4[1], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(gMenuGraphicsUnitStripPropertyIconLayout[0] + gMenuGraphicsUnitStripPropertyIconLayout[8] * drawWorkspace.propertyIconCounts[0]), gMenuGraphicsUnitStripPropertyIconLayout[1], -1, 2, -1);
             drawWorkspace.propertyIconCounts[0]++;
             break;
         case 2:
-            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(data_02130ef4[4] + data_02130ef4[8] * drawWorkspace.propertyIconCounts[1]), data_02130ef4[5], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(gMenuGraphicsUnitStripPropertyIconLayout[4] + gMenuGraphicsUnitStripPropertyIconLayout[8] * drawWorkspace.propertyIconCounts[1]), gMenuGraphicsUnitStripPropertyIconLayout[5], -1, 2, -1);
             drawWorkspace.propertyIconCounts[1]++;
             break;
         case 3:
-            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(data_02130ef4[2] + data_02130ef4[8] * drawWorkspace.propertyIconCounts[2]), data_02130ef4[3], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(gMenuGraphicsUnitStripPropertyIconLayout[2] + gMenuGraphicsUnitStripPropertyIconLayout[8] * drawWorkspace.propertyIconCounts[2]), gMenuGraphicsUnitStripPropertyIconLayout[3], -1, 2, -1);
             drawWorkspace.propertyIconCounts[2]++;
             break;
         case 4:
-            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(data_02130ef4[6] + data_02130ef4[8] * drawWorkspace.propertyIconCounts[3]), data_02130ef4[7], -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(gMenuGraphicsUnitStripPropertyIconLayout[6] + gMenuGraphicsUnitStripPropertyIconLayout[8] * drawWorkspace.propertyIconCounts[3]), gMenuGraphicsUnitStripPropertyIconLayout[7], -1, 2, -1);
             drawWorkspace.propertyIconCounts[3]++;
             break;
         default:

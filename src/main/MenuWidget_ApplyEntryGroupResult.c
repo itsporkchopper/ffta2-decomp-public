@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 type : 4; u8 state : 3; u8 f0b7 : 1; u8 b1; u8 b2; u8 b3; } St;
-extern struct { u8 n; } data_02131b60;
+extern struct { u8 n; } gMenuWidgetDeferredCountdownEntryCount;
 extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern struct { u16 h0; u16 h2; u16 h4; } gMenuWidgetEntryResultCountersAndLastEntryId;
 
@@ -41,7 +41,7 @@ b1:
     }
     i++;
 c1:
-    if (i < data_02131b60.n) goto b1;
+    if (i < gMenuWidgetDeferredCountdownEntryCount.n) goto b1;
     if (list == 0) {
         if (SystemData_GetTable(0xb) == 0) {
             return 0;

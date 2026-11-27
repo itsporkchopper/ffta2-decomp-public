@@ -3,7 +3,7 @@
 #include "types.h"
 typedef struct { u16 h; u8 b2; u8 b3; } Q;
 extern s16 gMenuWidgetEntryStateOrderCache[];
-extern struct { u8 n; u8 p[11]; } data_02131b60;
+extern struct { u8 n; u8 p[11]; } gMenuWidgetDeferredCountdownEntryCount;
 extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern u8 gMenuWidgetEntryOrderCompactionPending[];
 extern u8 *SaveData_GetMainBlock(void);
@@ -28,15 +28,15 @@ b0:
     i++;
 c0:
     if ((s32)i < 4) goto b0;
-    if (data_02131b60.n != 0) {
+    if (gMenuWidgetDeferredCountdownEntryCount.n != 0) {
         i = 0;
         goto c1;
 b1:
         MenuWidget_InitializeEntryGroupCountdown(gMenuWidgetDeferredCountdownEntryIds[i], 1);
         i++;
 c1:
-        if ((s32)i < data_02131b60.n) goto b1;
-        data_02131b60.n = 0;
+        if ((s32)i < gMenuWidgetDeferredCountdownEntryCount.n) goto b1;
+        gMenuWidgetDeferredCountdownEntryCount.n = 0;
     }
     i = 0;
     if (p[2] != 0) {

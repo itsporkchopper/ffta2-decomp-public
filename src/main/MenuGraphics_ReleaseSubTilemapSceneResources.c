@@ -7,7 +7,7 @@ extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void);
 
-extern u8 data_021323d8[];
+extern u8 gMenuGraphicsSubTilemapSceneBgPaletteResource[];
 extern u8 gMenuGraphicsSubTilemapSceneBg0CharacterResource[];
 extern u8 gMenuGraphicsSubTilemapSceneBg2CharacterResource[];
 extern u8 gMenuGraphicsSubTilemapSceneObjPaletteResource[];
@@ -35,7 +35,7 @@ extern void MenuGraphics_ReleaseSubBgTilemap(void *, s32, s32);
 void MenuGraphics_ReleaseSubTilemapSceneResources(void)
 {
     s32 i;
-    MenuGraphics_ReleaseSubBgPalette(data_021323d8, 1);
+    MenuGraphics_ReleaseSubBgPalette(gMenuGraphicsSubTilemapSceneBgPaletteResource, 1);
     MenuGraphics_ReleaseSubBgCharacters(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0, 1);
     MenuGraphics_ReleaseSubBgCharacters(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 2, 1);
     i = 0;

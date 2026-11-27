@@ -3,136 +3,136 @@
 #pragma opt_propagation off
 #include "types.h"
 
-typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
-typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
+typedef struct { u8 presetCode; u8 selectionOffset; u16 valueCount; u16 visibleColumnBaseIndex; u16 selectedValueIndex; u16 *values; } MenuWidgetPresetListSelectionRecord;
+typedef struct { u8 recordCount; u8 selectedRecordIndex; u16 payloadStorageHalfwords[0x201]; MenuWidgetPresetListSelectionRecord selectionRecords[3]; } MenuWidgetPresetListSelectionWorkspace;
 
-extern u32 MenuWidget_GetTextChoiceCount(u32 m);
-extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 MenuWidget_CollectFilteredTextContentIdsThunk(u32 a, void *p, u32 r);
-extern void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 c);
-extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
-extern void MenuWidget_StartEntryCountdownThunk(u32 c);
-extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *p, u32 r);
-extern void MenuWidget_AssignEligibleMessageImageOrder(u32 c);
+extern u32 MenuWidget_GetTextChoiceCount(u32 presetIndex);
+extern u8 MenuWidget_GetListPresetCode(u32 presetIndex, u32 codeIndex);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u32 MenuWidget_CollectFilteredTextContentIdsThunk(u32 filterMask, void *outputBuffer, u32 maxCount);
+extern void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 textContentId);
+extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 filterFlags, void *outputBuffer, u32 maxCount);
+extern void MenuWidget_StartEntryCountdownThunk(u32 entryId);
+extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 filterMask, void *outputBuffer, u32 maxCount);
+extern void MenuWidget_AssignEligibleMessageImageOrder(u32 messageImageId);
 extern u32 MenuWidget_GetMessageImageListBuiltFlag(void);
-extern void MenuWidget_SetMessageImageListBuiltFlag(u32 a);
+extern void MenuWidget_SetMessageImageListBuiltFlag(u32 builtFlag);
 extern u8 data_ov007_02142970[];
 
-void MenuWidget_BuildPresetListSelectionRecords(G *g, u32 mode)
+void MenuWidget_BuildPresetListSelectionRecords(MenuWidgetPresetListSelectionWorkspace *workspace, u32 presetIndex)
 {
-    s32 i;
-    u32 cnt;
-    u32 off;
-    u32 j;
-    u16 *ptr;
-    u32 rem;
-    u8 t;
-    u32 idx;
-    E *e;
-    u32 ofs;
-    u8 *eb;
-    if (mode >= 6) {
+    s32 recordIndex;
+    u32 collectedValueCount;
+    u32 payloadHalfwordOffset;
+    u32 valueIndex;
+    u16 *byteListStorage;
+    u32 collectionLimit;
+    u8 presetCode;
+    u32 payloadHalfwordIndex;
+    MenuWidgetPresetListSelectionRecord *selectionRecord;
+    u32 recordByteOffset;
+    u8 *recordsByteBase;
+    if (presetIndex >= 6) {
         return;
     }
-    g->n = MenuWidget_GetTextChoiceCount(mode);
-    MI_CpuFill8(g->e, 0, 0x24);
-    off = 0;
-    i = 0;
+    workspace->recordCount = MenuWidget_GetTextChoiceCount(presetIndex);
+    MI_CpuFill8(workspace->selectionRecords, 0, 0x24);
+    payloadHalfwordOffset = 0;
+    recordIndex = 0;
     goto cond;
 body:
-    ofs = i * 12;
-    eb = (u8 *)g->e;
-    e = (E *)(eb + ofs);
-    e->type = MenuWidget_GetListPresetCode(mode, (u8)i);
-    t = e->type;
-    rem = 0x200 - off;
-    switch (t) {
+    recordByteOffset = recordIndex * 12;
+    recordsByteBase = (u8 *)workspace->selectionRecords;
+    selectionRecord = (MenuWidgetPresetListSelectionRecord *)(recordsByteBase + recordByteOffset);
+    selectionRecord->presetCode = MenuWidget_GetListPresetCode(presetIndex, (u8)recordIndex);
+    presetCode = selectionRecord->presetCode;
+    collectionLimit = 0x200 - payloadHalfwordOffset;
+    switch (presetCode) {
     case 0:
         if (data_ov007_02142970[0] == 0) {
-            ptr = &g->buf[off];
-            cnt = MenuWidget_CollectFilteredTextContentIdsThunk(3, ptr, rem);
-            j = 0;
+            byteListStorage = &workspace->payloadStorageHalfwords[payloadHalfwordOffset];
+            collectedValueCount = MenuWidget_CollectFilteredTextContentIdsThunk(3, byteListStorage, collectionLimit);
+            valueIndex = 0;
             goto c0;
 b0:
-            MenuWidget_AssignEligibleTextContentOrderIfListGateClear(((u8 *)ptr)[j]);
-            j++;
+            MenuWidget_AssignEligibleTextContentOrderIfListGateClear(((u8 *)byteListStorage)[valueIndex]);
+            valueIndex++;
 c0:
-            if (j < cnt) goto b0;
+            if (valueIndex < collectedValueCount) goto b0;
         } else {
-            cnt = MenuWidget_CollectFilteredTextContentIdsThunk(4, &g->buf[off], rem);
+            collectedValueCount = MenuWidget_CollectFilteredTextContentIdsThunk(4, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
         }
         break;
     case 1:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1000010, &g->buf[off], rem);
-        j = 0;
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x1000010, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
+        valueIndex = 0;
         goto c1;
 b1:
-        idx = off + j;
-        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
-        j++;
+        payloadHalfwordIndex = payloadHalfwordOffset + valueIndex;
+        MenuWidget_StartEntryCountdownThunk(workspace->payloadStorageHalfwords[payloadHalfwordIndex]);
+        valueIndex++;
 c1:
-        if (j < cnt) goto b1;
+        if (valueIndex < collectedValueCount) goto b1;
         break;
     case 2:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1000020, &g->buf[off], rem);
-        j = 0;
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x1000020, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
+        valueIndex = 0;
         goto c2;
 b2:
-        idx = off + j;
-        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
-        j++;
+        payloadHalfwordIndex = payloadHalfwordOffset + valueIndex;
+        MenuWidget_StartEntryCountdownThunk(workspace->payloadStorageHalfwords[payloadHalfwordIndex]);
+        valueIndex++;
 c2:
-        if (j < cnt) goto b2;
+        if (valueIndex < collectedValueCount) goto b2;
         break;
     case 3:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x1020000, &g->buf[off], rem);
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x1020000, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
         break;
     case 4:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x100, &g->buf[off], rem);
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x100, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
         break;
     case 5:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x2000, &g->buf[off], rem);
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x2000, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
         break;
     case 6:
-        cnt = MenuWidget_CollectFilteredEntryIdsThunk(0x40, &g->buf[off], rem);
-        j = 0;
+        collectedValueCount = MenuWidget_CollectFilteredEntryIdsThunk(0x40, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
+        valueIndex = 0;
         goto c6;
 b6:
-        idx = off + j;
-        MenuWidget_StartEntryCountdownThunk(g->buf[idx]);
-        j++;
+        payloadHalfwordIndex = payloadHalfwordOffset + valueIndex;
+        MenuWidget_StartEntryCountdownThunk(workspace->payloadStorageHalfwords[payloadHalfwordIndex]);
+        valueIndex++;
 c6:
-        if (j < cnt) goto b6;
+        if (valueIndex < collectedValueCount) goto b6;
         break;
     case 7:
         if (data_ov007_02142970[0] == 0) {
-            ptr = &g->buf[off];
-            cnt = MenuWidget_CollectFilteredMessageImageIdsThunk(3, ptr, rem);
-            j = 0;
+            byteListStorage = &workspace->payloadStorageHalfwords[payloadHalfwordOffset];
+            collectedValueCount = MenuWidget_CollectFilteredMessageImageIdsThunk(3, byteListStorage, collectionLimit);
+            valueIndex = 0;
             goto c7;
 b7:
-            MenuWidget_AssignEligibleMessageImageOrder(((u8 *)ptr)[j]);
-            j++;
+            MenuWidget_AssignEligibleMessageImageOrder(((u8 *)byteListStorage)[valueIndex]);
+            valueIndex++;
 c7:
-            if (j < cnt) goto b7;
+            if (valueIndex < collectedValueCount) goto b7;
             if (MenuWidget_GetMessageImageListBuiltFlag() == 0) {
                 MenuWidget_SetMessageImageListBuiltFlag(1);
             }
         } else {
-            cnt = MenuWidget_CollectFilteredMessageImageIdsThunk(4, &g->buf[off], rem);
+            collectedValueCount = MenuWidget_CollectFilteredMessageImageIdsThunk(4, &workspace->payloadStorageHalfwords[payloadHalfwordOffset], collectionLimit);
         }
         break;
     }
-    g->e[i].cnt = cnt;
-    g->e[i].f4 = 0;
-    g->e[i].f6 = 0;
-    g->e[i].ptr = &g->buf[off];
-    off += cnt;
-    if (off >= 0x200) {
+    workspace->selectionRecords[recordIndex].valueCount = collectedValueCount;
+    workspace->selectionRecords[recordIndex].visibleColumnBaseIndex = 0;
+    workspace->selectionRecords[recordIndex].selectedValueIndex = 0;
+    workspace->selectionRecords[recordIndex].values = &workspace->payloadStorageHalfwords[payloadHalfwordOffset];
+    payloadHalfwordOffset += collectedValueCount;
+    if (payloadHalfwordOffset >= 0x200) {
         return;
     }
-    i++;
+    recordIndex++;
 cond:
-    if (i < g->n) goto body;
+    if (recordIndex < workspace->recordCount) goto body;
 }

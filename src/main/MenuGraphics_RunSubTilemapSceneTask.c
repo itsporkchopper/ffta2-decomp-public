@@ -3,7 +3,7 @@ typedef struct { u32 paletteCycleCountdown; u32 animatedPaletteDataAddress; u32 
 typedef struct { u8 pad[0xc]; void (*wait)(s32); } MenuGraphicsSubTilemapTaskContextPrefix;
 extern MenuGraphicsSubTilemapSceneControlPrefixView gMenuGraphicsSubTilemapSceneControl;
 extern u8 gMenuGraphicsSubBg0TilemapLoadPrefix[], gMenuGraphicsSubBg0TilemapScreenOffset[], gMenuGraphicsSubBg0TilemapHeapAndFlags[], gMenuGraphicsSubTilemapSceneBg1TilemapResource[], gMenuGraphicsSubTilemapSceneBg2TilemapResource[], gMenuGraphicsSubTilemapSceneBg3TilemapResource[];
-extern u8 gMenuGraphicsSubTilemapSceneObjPaletteResource[], gMenuGraphicsSubTilemapSceneSpriteResource[], gMenuGraphicsSubTilemapSceneBg2CharacterResource[], gMenuGraphicsSubTilemapSceneBg0CharacterResource[], gMenuGraphicsSubTilemapSceneAnimatedPaletteResource[], data_021323d8[];
+extern u8 gMenuGraphicsSubTilemapSceneObjPaletteResource[], gMenuGraphicsSubTilemapSceneSpriteResource[], gMenuGraphicsSubTilemapSceneBg2CharacterResource[], gMenuGraphicsSubTilemapSceneBg0CharacterResource[], gMenuGraphicsSubTilemapSceneAnimatedPaletteResource[], gMenuGraphicsSubTilemapSceneBgPaletteResource[];
 extern u8 gMenuGraphicsSubBgPaletteCycleColors[], gMenuGraphicsSubBgPaletteCycleRepeatColors[];
 #define I(sym, off) (*(s32 *)((sym) + (off)))
 #define U(sym, off) (*(u8 **)((sym) + (off)))
@@ -54,9 +54,9 @@ void MenuGraphics_RunSubTilemapSceneTask(MenuGraphicsSubTilemapTaskContextPrefix
     gMenuGraphicsSubTilemapSceneControl.stopRequested = 0;
     Bg_ConfigureSubLayout(1);
     MenuGraphics_ResetSubDisplay();
-    MI_CpuFill8(data_021323d8, 0, 0x24);
-    I(data_021323d8, 0x18) = -1;
-    I(data_021323d8, 0x1c) = 5;
+    MI_CpuFill8(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0, 0x24);
+    I(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0x18) = -1;
+    I(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0x1c) = 5;
     MI_CpuFill8(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0, 0x24);
     I(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x18) = -1;
     I(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x1c) = 5;
@@ -80,7 +80,7 @@ c1:
     MI_CpuFill8(gMenuGraphicsSubTilemapSceneSpriteResource, 0, 0x28);
     I(gMenuGraphicsSubTilemapSceneSpriteResource, 0x1c) = -1;
     I(gMenuGraphicsSubTilemapSceneSpriteResource, 0x20) = 5;
-    MenuGraphics_BeginResourceLoad(data_021323d8, 0x11, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0x11, 2);
     MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x12, 2);
     MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x13, 2);
     MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x14, 2);
@@ -103,7 +103,7 @@ c1:
     MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneObjPaletteResource, 0x23, 2);
     MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneSpriteResource, 0x24, 2);
 top:
-    if (MenuGraphics_FinishResourceLoad(data_021323d8) == 0
+    if (MenuGraphics_FinishResourceLoad(gMenuGraphicsSubTilemapSceneBgPaletteResource) == 0
         || MenuGraphics_FinishResourceLoad(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource) == 0
         || MenuGraphics_FinishCharacterLoad(gMenuGraphicsSubTilemapSceneBg0CharacterResource) == 0
         || MenuGraphics_FinishCharacterLoad(gMenuGraphicsSubTilemapSceneBg2CharacterResource) == 0
@@ -117,9 +117,9 @@ top:
         goto top;
     }
     MenuGraphics_UpdateSubTilemapSectionMasks();
-    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, gMenuGraphicsSubBgPaletteCycleColors, 0x1e);
-    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, gMenuGraphicsSubBgPaletteCycleRepeatColors, 0x1e);
-    MenuGraphics_UploadSubBgPalette(data_021323d8);
+    MI_CpuCopy8(U(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0x14) + 0x1a2, gMenuGraphicsSubBgPaletteCycleColors, 0x1e);
+    MI_CpuCopy8(U(gMenuGraphicsSubTilemapSceneBgPaletteResource, 0x14) + 0x1a2, gMenuGraphicsSubBgPaletteCycleRepeatColors, 0x1e);
+    MenuGraphics_UploadSubBgPalette(gMenuGraphicsSubTilemapSceneBgPaletteResource);
     gMenuGraphicsSubTilemapSceneControl.animatedPaletteDataAddress = (u32)Mem_AllocSigned(3, I(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x10));
     MI_CpuCopy8(U(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x14), (void *)gMenuGraphicsSubTilemapSceneControl.animatedPaletteDataAddress, I(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0x10));
     MenuGraphics_ReleaseSubBgPalette(gMenuGraphicsSubTilemapSceneAnimatedPaletteResource, 0);

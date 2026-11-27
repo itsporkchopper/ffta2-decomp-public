@@ -1,7 +1,7 @@
 #pragma opt_common_subs off
 #include "types.h"
 typedef struct { u8 p[4]; u8 b4; } C;
-extern struct { u32 p; u32 f4; u32 f8; } data_02131b60;
+extern struct { u32 p; u32 f4; u32 f8; } gMenuWidgetDeferredCountdownEntryCount;
 extern s32 MenuWidget_GetMessageImageState(u32 id);
 extern s32 MenuWidget_StateMatchesFilterMask(s32 r, u32 a);
 extern C *SystemData_GetMenuMessageImageRecord(u32 id);
@@ -20,7 +20,7 @@ body:
     {
         s32 r = MenuWidget_GetMessageImageState((u16)i);
         if (r == 0 || r == 2) {
-            if (data_02131b60.f8 != 0) goto next;
+            if (gMenuWidgetDeferredCountdownEntryCount.f8 != 0) goto next;
         }
         if (MenuWidget_StateMatchesFilterMask(r, a) == 0) goto next;
         if (filter != 0) {

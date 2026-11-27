@@ -4,7 +4,7 @@
 #pragma opt_propagation off
 typedef struct { void *f0; u32 *f4; } GG;
 extern GG gMenuGraphicsSubResourcePositionLoadState;
-extern u8 data_02130ef4[];
+extern u8 gMenuGraphicsUnitStripPropertyIconLayout[];
 extern s32 FileEntry_IsDone(void *);
 extern void MI_CpuCopy8(u32, void *, u32);
 extern void MenuGraphics_ClearSubResourcePositionLoad(void);
@@ -22,7 +22,7 @@ body:
         i++;
 cond:
         if (i < 4) goto body;
-        { u32 t = h[2] + (h[0] + h[1]) + 0x10; MI_CpuCopy8((u32)gMenuGraphicsSubResourcePositionLoadState.f4 + t, data_02130ef4, h[3]); }
+        { u32 t = h[2] + (h[0] + h[1]) + 0x10; MI_CpuCopy8((u32)gMenuGraphicsSubResourcePositionLoadState.f4 + t, gMenuGraphicsUnitStripPropertyIconLayout, h[3]); }
         MenuGraphics_ClearSubResourcePositionLoad();
         return 1;
     }
