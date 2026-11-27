@@ -1,0 +1,29 @@
+field	Scene3D_UpdateWeatherAndBackdropState|field:Fl.f0|f0	wrappingMotionEnabled	keep	The original first motion-state bit independently gates the wrapping-motion receiver.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Fl.f1|f1	scaleOscillationEnabled	keep	The original second motion-state bit independently gates the scale-oscillation receiver.
+type	Scene3D_UpdateWeatherAndBackdropState|type|Fl	Scene3DWeatherElementMotionFlags	keep	The four-byte signed-bitfield view exposes only the two independently tested motion flags.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Ent.h2|h2	weatherCommandResourceId	keep	The original loads this halfword into the weather format argument register unless it is the 0xffff absence sentinel.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Ent.h4|h4	backdropCommandResourceId	keep	The original loads this halfword into the backdrop format argument register unless it is the 0xffff absence sentinel.
+type	Scene3D_UpdateWeatherAndBackdropState|type|Ent	Scene3DWeatherBackdropSelectionRecordView	keep	The original selects eight-byte records containing these two resource IDs while the view retains the unknown prefix and final halfword.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Er.fl|fl	motionFlags	keep	The first motion-state word supplies the separate wrapping and scale-oscillation gates.
+type	Scene3D_UpdateWeatherAndBackdropState|type|Er	Scene3DWeatherMotionFlagsPrefixView	keep	The four-byte prefix exposes only the motion flag word and leaves the remaining motion allocation unclassified.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Ee.p28|p28	motionState	keep	The original checks the element pointer at offset 0x28 before reading flags and calling either motion receiver.
+type	Scene3D_UpdateWeatherAndBackdropState|type|Ee	Scene3DWeatherElementMotionAccessView	keep	The element view retains its unknown forty-byte prefix and matches the original 0x2c iteration stride.
+field	Scene3D_UpdateWeatherAndBackdropState|field:Tab.e|e	selectionRecords	keep	The original indexes these eight-byte records after the twelve-byte header without an added selection bound.
+type	Scene3D_UpdateWeatherAndBackdropState|type|Tab	Scene3DWeatherBackdropTablePrefixView	keep	The declared prefix retains its twelve-byte header and single-record view despite the original unchecked indexed access.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.tab|tab	selectionTable	keep	This pointer supplies the selected record containing the weather and backdrop resource IDs.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.f3a|f3a	elementCount	keep	This byte bounds the original 0x2c-stride element traversal in active state five.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.f44|f44	environmentState	keep	This byte dispatches resource requests, file waiting, command processing and active motion updates with readiness distinct from activation.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.f45|f45	selectionRecordIndex	keep	The original uses this byte as the unchecked eight-byte selection-record index.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.p70|p70	weatherTexture	keep	The original load poller stores the weather texture constructor result at this word while its existing pointer declaration remains unchanged.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.p74|p74	elements	keep	The original active-state traversal starts at this pointer and advances by one 0x2c-byte texture element.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.p80|p80	weatherCommandData	keep	The weather request stores its buffer here and the load poller passes it to the command-stream processor.
+field	Scene3D_UpdateWeatherAndBackdropState|field:G.p84|p84	backdropCommandData	keep	The backdrop request stores its buffer here and the load poller passes it to the command-stream processor.
+type	Scene3D_UpdateWeatherAndBackdropState|type|G	Scene3DWeatherBackdropUpdateContextView	keep	The 0x88-byte view retains unknown intervals around the original selection, state and resource-pointer accesses.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line38|buf	fileNameBuffer	keep	The original 0x40-byte stack buffer receives formatted file names before being passed to the background-read queue.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line39|g	environmentContext	keep	The local loads and reloads the shared environment context for selection, lifecycle and request-buffer accesses.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line40|ent	selectionRecord	keep	The local addresses the original record at table offset twelve plus the selected byte index times eight.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line41|a	weatherRequestSatisfied	keep	This flag becomes true for the absent weather sentinel or a nonnull weather request buffer before file completion is polled separately.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line41|b	backdropRequestSatisfied	keep	This flag becomes true for the absent backdrop sentinel or a nonnull backdrop request buffer before file completion is polled separately.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line42|i	elementIndex	keep	The original counter traverses elements up to the context byte count.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line43|e	element	keep	The local advances through 0x2c-byte element records and supplies each motion-state pointer.
+local	Scene3D_UpdateWeatherAndBackdropState|local:Scene3D_UpdateWeatherAndBackdropState:line44|q	weatherLayer	keep	The original layer-one receiver returns this view and its alpha byte must exceed one before motion updates run.

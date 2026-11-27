@@ -1,0 +1,39 @@
+field	Scene3D_StepWrappingBackgroundMotion|field:L.x0|x0	currentX	keep	The original stepper updates this signed X halfword and this caller copies it into the selected environment motion axis.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.y0|y0	currentY	keep	The original stepper advances this signed Y halfword by its direction while remaining steps are positive.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.x1|x1	targetX	keep	The original initializer stores the X endpoint here and copies it to current X when the initial remaining count is zero.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.y1|y1	targetY	keep	The original initializer stores the Y endpoint here before forming the narrowed signed Y difference.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.sx|sx	xDirection	keep	The original initializer selects positive or negative one from the narrowed X difference and stepping adds it to current X.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.sy|sy	yDirection	keep	The original initializer selects positive or negative one from the narrowed Y difference and stepping adds it to current Y.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.dx|dx	absoluteDeltaX	keep	The original initializer conditionally negates the narrowed X difference here and stepping adds it to error without changing minimum-halfword behavior.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.dy|dy	absoluteDeltaY	keep	The original initializer conditionally negates the narrowed Y difference here and stepping uses it as the error threshold with unchanged signed-halfword behavior.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.err|err	errorAccumulator	keep	The original stepper adds the X delta here and subtracts the Y threshold when advancing X with halfword narrowing.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.half|half	halfDeltaY	keep	The original initializer arithmetic-shifts its signed narrowed Y-delta magnitude by one into this rounding threshold.
+field	Scene3D_StepWrappingBackgroundMotion|field:L.cnt|cnt	remainingSteps	keep	The original initializer copies the Y-delta magnitude here and stepping decrements it until the signed nonpositive completion test.
+type	Scene3D_StepWrappingBackgroundMotion|type|L	Scene3DWrappingLineStepper	keep	This exact twenty-two-byte record matches the original eleven-halfword initialization and stepping for both independent motion axes.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.id|id	boundsGroupId	keep	The original group receiver compares this leading byte with the element bounds-group identifier.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.h2|h2	depth	keep	The original environment renderer uses this signed group halfword for translation Z and parallax scaling.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.h4|h4	minimumX	keep	The original negative X comparison wraps below this boundary and positive overflow resets X to it.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.h6|h6	minimumY	keep	The original negative Y comparison wraps below this boundary and positive overflow resets Y to it.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.h8|h8	maximumX	keep	The original positive X comparison wraps above this boundary and negative underflow resets X to it.
+field	Scene3D_StepWrappingBackgroundMotion|field:Ec.ha|ha	maximumY	keep	The original positive Y comparison wraps above this boundary and negative underflow resets Y to it.
+type	Scene3D_StepWrappingBackgroundMotion|type|Ec	Scene3DWrappingBoundsGroupView	keep	This original twelve-byte group stride exposes its identifier, signed depth and XY bounds while retaining the unknown byte.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.h4|h4	motionDeltaX	keep	The original signed X delta selects wrap direction and is added to current X before endpoint halfword narrowing.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.h6|h6	motionDeltaY	keep	The original signed Y delta selects wrap direction and is added to current Y before endpoint halfword narrowing.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.h8|h8	motionStepSpan	keep	Both original restarts forward this signed halfword as the final Y coordinate of their zero-based step axis.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.ha|ha	scaleXAdjustmentFx12	keep	The original command constructor stores this width-derived signed halfword and the renderer adds it to non-unity X scale during wrapping motion.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.l0|l0	motionXStepper	keep	The original record at motion plus 0xc is stepped and its current X becomes the element X position.
+field	Scene3D_StepWrappingBackgroundMotion|field:Er.l1|l1	motionYStepper	keep	The original record at motion plus 0x22 is stepped and its current X becomes the element Y position.
+type	Scene3D_StepWrappingBackgroundMotion|type|Er	Scene3DWrappingMotionPrefixView	keep	This declared 0x38-byte motion prefix contains raw flags, signed operands and two 0x16-byte steppers while leaving subsequent oscillation fields outside the view.
+field	Scene3D_StepWrappingBackgroundMotion|field:Cmd.t|t	elementId	keep	The original constructor stores the element identifier at this byte and the exact element lookup compares it.
+field	Scene3D_StepWrappingBackgroundMotion|field:Cmd.b1|b1	boundsGroupId	keep	The original caller loads this byte as the full argument to the bounds-group identifier lookup.
+field	Scene3D_StepWrappingBackgroundMotion|field:Cmd.h4|h4	xPosition	keep	The original X-stepper coordinate and opposite-edge wrap result are stored in this signed position halfword.
+field	Scene3D_StepWrappingBackgroundMotion|field:Cmd.h6|h6	yPosition	keep	The original Y-stepper coordinate and opposite-edge wrap result are stored in this signed position halfword.
+field	Scene3D_StepWrappingBackgroundMotion|field:Cmd.p28|p28	motionState	keep	The original element pointer at plus 0x28 supplies both line steppers and their restart operands.
+type	Scene3D_StepWrappingBackgroundMotion|type|Cmd	Scene3DWrappingTextureElementView	keep	This declared 0x2c-byte element view preserves packed and opaque bytes around the original identifiers, positions and motion pointer.
+param	Scene3D_StepWrappingBackgroundMotion|param:Scene3D_FindEnvironmentBoundsGroup|s	environmentContext	keep	The original lookup reads the context group count and group-array pointer through this argument.
+param	Scene3D_StepWrappingBackgroundMotion|param:Scene3D_FindEnvironmentBoundsGroup|id	boundsGroupId	keep	The original lookup compares this full argument with each leading group identifier byte.
+param	Scene3D_StepWrappingBackgroundMotion|param:Scene3D_StepWrappingBackgroundMotion|s	environmentContext	keep	The original first argument is preserved and forwarded to the bounds lookup for this moving element.
+param	Scene3D_StepWrappingBackgroundMotion|param:Scene3D_StepWrappingBackgroundMotion|c	element	keep	The original second argument supplies the element positions, bounds identifier and motion-state pointer.
+local	Scene3D_StepWrappingBackgroundMotion|local:Scene3D_StepWrappingBackgroundMotion:line15|r	motionState	keep	This original pointer loads the element motion state and supplies both steppers and signed restart operands.
+local	Scene3D_StepWrappingBackgroundMotion|local:Scene3D_StepWrappingBackgroundMotion:line16|f	restartSteppers	keep	The original flag is set by X-stepper completion or either axis wrapping and gates restarting both steppers after the bounds guard.
+local	Scene3D_StepWrappingBackgroundMotion|local:Scene3D_StepWrappingBackgroundMotion:line17|e	boundsGroup	keep	This original local receives the exact bounds-group lookup result and supplies signed boundaries only after the null check.
