@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_02129a8c;
+extern u32 gBattleWorkerPauseTask;
 BOOL Battle_IsWorkerPauseTaskAbsent(void)
 {
-    return data_02129a8c == 0;
+    return gBattleWorkerPauseTask == 0;
 }

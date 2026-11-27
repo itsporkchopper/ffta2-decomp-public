@@ -30,7 +30,7 @@ typedef struct {
     s32 f9c;
 } S;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetRepeat(void);
 extern s32 MenuWidget_CanStepCompositeListSelection(S *);
@@ -47,8 +47,8 @@ s32 MenuWidget_StepCompositeListSelection(S *s)
     a[1] = Pad_GetPressed();
     a[0] = Pad_GetRepeat();
     if (MenuWidget_CanStepCompositeListSelection(s) == 0) return -1;
-    e = &data_02132400.f8->e[data_02132400.f8->fd];
-    n = MenuWidget_GetListPresetVisibleRowCount(data_02132400.f8->f2);
+    e = &gMenuWidgetGridContentFlowObject.f8->e[gMenuWidgetGridContentFlowObject.f8->fd];
+    n = MenuWidget_GetListPresetVisibleRowCount(gMenuWidgetGridContentFlowObject.f8->f2);
     MenuWidget_MapTouchHitToPadInput(s->f9c, &a[1], &a[0], 0x100);
     if (a[0] & 0x200) {
         if (e->f6 == 0) {
@@ -78,7 +78,7 @@ s32 MenuWidget_StepCompositeListSelection(S *s)
         return -1;
     }
     c = e->f6;
-    switch (data_02132400.f8->f2) {
+    switch (gMenuWidgetGridContentFlowObject.f8->f2) {
     case 0:
     case 4:
     case 5:

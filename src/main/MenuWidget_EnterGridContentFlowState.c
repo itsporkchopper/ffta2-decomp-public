@@ -41,7 +41,7 @@ typedef struct {
     s32 fa4;
 } S;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u8 gMenuWidgetGridContentItemSelectionLayoutKeyStorage[];
 
 extern void MenuWidget_BuildGridContentChoiceAvailability(void *);
@@ -75,7 +75,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
     case 2:
     case 3:
         MenuWidget_BuildGridContentChoiceAvailability(&s->pad84);
-        s->f94 = MenuWidget_CreateValueChoiceHost(data_02132400.f8->f0, &s->pad84);
+        s->f94 = MenuWidget_CreateValueChoiceHost(gMenuWidgetGridContentFlowObject.f8->f0, &s->pad84);
         break;
     case 5:
         MenuWidget_RequestValueChoiceHostClose(s->f94);
@@ -84,17 +84,17 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         if (s->f98 != 0) {
             MenuWidget_Dismiss(s->f98);
         }
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
-            { G *g = data_02132400.f8; if (g->f0 == 0) v = 2; else v = 5; g->f2 = v; }
-            s->f98 = MenuWidget_CreateListSelectionHost(data_02132400.f8->f2, data_02132400.f8->fc, data_02132400.f8->f454);
+            { G *g = gMenuWidgetGridContentFlowObject.f8; if (g->f0 == 0) v = 2; else v = 5; g->f2 = v; }
+            s->f98 = MenuWidget_CreateListSelectionHost(gMenuWidgetGridContentFlowObject.f8->f2, gMenuWidgetGridContentFlowObject.f8->fc, gMenuWidgetGridContentFlowObject.f8->f454);
             break;
         case 1:
             s->f98 = ItemSelect_CreateWindow(ResourceLoad_GetFilePayloadByKey(s->fa4, gMenuWidgetGridContentItemSelectionLayoutKeyStorage), 0);
             break;
         case 2:
-            { G *g = data_02132400.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }
-            s->f98 = MenuWidget_CreateIndexedMessageHost(data_02132400.f8->f2);
+            { G *g = gMenuWidgetGridContentFlowObject.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }
+            s->f98 = MenuWidget_CreateIndexedMessageHost(gMenuWidgetGridContentFlowObject.f8->f2);
             break;
         case 3:
         case 4:
@@ -102,7 +102,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         }
         break;
     case 8:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             MenuWidget_CloseTree(s->f98);
             break;
@@ -126,15 +126,15 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         if (MenuWidget_CanStepCompositeListSelection(s) != 0) {
             b9.b0 = 1;
         }
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
-            s->f9c = MenuWidget_CreateCompositeMenu(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            s->f9c = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.f8->f3, gMenuWidgetGridContentFlowObject.f8->f6, &b9, gMenuWidgetGridContentFlowObject.f8->f45c);
             break;
         case 1:
         case 2:
             return 0;
         case 3:
-            s->f9c = MenuWidget_CreateCompositeMenu(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            s->f9c = MenuWidget_CreateCompositeMenu(gMenuWidgetGridContentFlowObject.f8->f3, gMenuWidgetGridContentFlowObject.f8->f6, &b9, gMenuWidgetGridContentFlowObject.f8->f45c);
             break;
         case 4:
             return 0;
@@ -142,7 +142,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         break;
     case 11:
     case 20:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             MenuWidget_CloseTree(s->f9c);
             break;
@@ -157,13 +157,13 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
         }
         break;
     case 12:
-        s->fa0 = MenuWidget_CreateEntryGrid(0, data_02132400.f8->f468);
+        s->fa0 = MenuWidget_CreateEntryGrid(0, gMenuWidgetGridContentFlowObject.f8->f468);
         break;
     case 13:
         MI_CpuFill8(&b13, 0, 4);
         b13.b0 = 1;
         MenuWidget_SetVariantSelector(1);
-        s->fa0 = MenuWidget_CreateEntryGrid(&b13, data_02132400.f8->f468);
+        s->fa0 = MenuWidget_CreateEntryGrid(&b13, gMenuWidgetGridContentFlowObject.f8->f468);
         break;
     case 16:
         MenuWidget_RequestGridDetailsHidden(s->fa0, 1);

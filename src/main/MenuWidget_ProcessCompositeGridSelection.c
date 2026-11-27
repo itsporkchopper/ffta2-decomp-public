@@ -45,7 +45,7 @@ typedef struct {
     u16 c;
 } T;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 
 extern s32 MenuWidget_TryReadContentSelectionResult(s32, T *);
 extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
@@ -68,17 +68,17 @@ s32 MenuWidget_ProcessCompositeGridSelection(S *s)
     u32 r6;
     s32 r5;
     if (MenuWidget_TryReadContentSelectionResult(s->f9c, &t) != 0) {
-        data_02132400.f8->f4 = t.a;
-        data_02132400.f8->f3 = t.b;
-        data_02132400.f8->f6 = t.c;
-        MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)data_02132400.f8 + 0x458);
+        gMenuWidgetGridContentFlowObject.f8->f4 = t.a;
+        gMenuWidgetGridContentFlowObject.f8->f3 = t.b;
+        gMenuWidgetGridContentFlowObject.f8->f6 = t.c;
+        MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
         if (t.a == 5) {
-            data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
+            gMenuWidgetGridContentFlowObject.f8->f45c = (s32)((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
             MenuWidget_RequestGridObjectTreeClose(s->fa0);
             s->f7d = 1;
             Graphics_RequestScreenFade(1, 3, 0x10, 0);
         } else {
-            data_02132400.f8->f45c = 0;
+            gMenuWidgetGridContentFlowObject.f8->f45c = 0;
         }
         return 0x14;
     }

@@ -17,7 +17,7 @@ typedef struct {
 typedef struct { u8 f0; u8 pad; u8 pad2[4]; u16 f6; } G;
 typedef struct { void *f0; u32 f4; G *f8; } H;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u8 gMenuWidgetGridContentFlowLoadDescriptors[];
 extern u32 ResourceLoad_Start(void *, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
@@ -55,7 +55,7 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
         MenuWidget_SetResourceSource(1);
         MenuWidget_SetEntryFlowMode(0);
         ItemSelect_SetSelectionConfirmationSuppressed(1);
-        data_02132400.f0 = self;
+        gMenuWidgetGridContentFlowObject.f0 = self;
         break;
     case 7:
         MenuWidget_RefreshAllEntryConditionStates();
@@ -63,11 +63,11 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
         break;
     case 5: {
         u32 k = 2;
-        if (data_02132400.f8->f6 != 0) {
-            if (MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(data_02132400.f8->f6) != 0) {
-                if (data_02132400.f8->f0 == 0) k = 6; else k = 0xc;
+        if (gMenuWidgetGridContentFlowObject.f8->f6 != 0) {
+            if (MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(gMenuWidgetGridContentFlowObject.f8->f6) != 0) {
+                if (gMenuWidgetGridContentFlowObject.f8->f0 == 0) k = 6; else k = 0xc;
             } else {
-                if (data_02132400.f8->f0 == 0) k = 9; else k = 0xd;
+                if (gMenuWidgetGridContentFlowObject.f8->f0 == 0) k = 9; else k = 0xd;
             }
         }
         MenuWidget_EnterGridContentFlowState(self, k);
@@ -92,7 +92,7 @@ s32 MenuWidget_HandleGridContentFlowMessage(S *self, M *msg)
             self->f9c = 0;
         }
         ResourceLoad_RequestDestroy(self->fa4);
-        data_02132400.f0 = 0;
+        gMenuWidgetGridContentFlowObject.f0 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

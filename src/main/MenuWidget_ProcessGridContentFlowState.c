@@ -75,7 +75,7 @@ typedef struct {
     u16 d;
 } T7;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u8 data_0211b7f0[];
 
 extern s32 MenuWidget_TryReadValueChoiceHostResult(s32, void *);
@@ -126,29 +126,29 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         return 4;
     case 4:
         if (MenuWidget_TryReadValueChoiceHostResult(s->f94, pr) == 0) break;
-        data_02132400.f8->f0 = pr[1];
-        data_02132400.f8->f1 = data_0211b7f0[data_02132400.f8->f0];
+        gMenuWidgetGridContentFlowObject.f8->f0 = pr[1];
+        gMenuWidgetGridContentFlowObject.f8->f1 = data_0211b7f0[gMenuWidgetGridContentFlowObject.f8->f0];
         switch (pr[0]) {
         case 1:
-            if (data_02132400.f8->f0 == 2) {
+            if (gMenuWidgetGridContentFlowObject.f8->f0 == 2) {
                 s->f7d = 2;
                 s->b0 = 1;
                 return 0x15;
-            } else if (data_02132400.f8->f0 == 1) {
+            } else if (gMenuWidgetGridContentFlowObject.f8->f0 == 1) {
                 MenuWidget_SetVariantSelector(1);
             } else {
                 MenuWidget_SetVariantSelector(0);
             }
             return 5;
         case 2:
-            data_02132400.f8->f0 = 8;
+            gMenuWidgetGridContentFlowObject.f8->f0 = 8;
             return 0x15;
         }
         break;
     case 5:
         s->f94 = UiWindow_DestroyChoiceHostIfClosed(s->f94);
         if (s->f94 != 0) break;
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             return 6;
         case 1:
@@ -164,17 +164,17 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
     case 6:
         return 7;
     case 7:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             if (MenuWidget_TryReadContentSelectionResult(s->f98, &t7) == 0) break;
-            data_02132400.f8->f4 = t7.a;
-            data_02132400.f8->f3 = t7.b;
-            data_02132400.f8->f6 = t7.c;
-            MenuWidget_CopyListSelectionSnapshot(s->f98, (u8 *)data_02132400.f8 + 0x436);
+            gMenuWidgetGridContentFlowObject.f8->f4 = t7.a;
+            gMenuWidgetGridContentFlowObject.f8->f3 = t7.b;
+            gMenuWidgetGridContentFlowObject.f8->f6 = t7.c;
+            MenuWidget_CopyListSelectionSnapshot(s->f98, (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x436);
             if (t7.a == 1) {
-                data_02132400.f8->f454 = (P *)((u8 *)data_02132400.f8 + 0x436);
+                gMenuWidgetGridContentFlowObject.f8->f454 = (P *)((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x436);
             } else {
-                data_02132400.f8->f454 = 0;
+                gMenuWidgetGridContentFlowObject.f8->f454 = 0;
             }
             return 8;
         case 1:
@@ -192,11 +192,11 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         }
         break;
     case 8:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             s->f98 = MenuWidget_DestroyIfClosed(s->f98);
             if (s->f98 != 0) break;
-            switch (data_02132400.f8->f4) {
+            switch (gMenuWidgetGridContentFlowObject.f8->f4) {
             case 1:
                 return 9;
             default:
@@ -217,7 +217,7 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         break;
     case 9:
     case 18:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             return 0xa;
         case 1:
@@ -231,7 +231,7 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         break;
     case 10:
     case 19:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             if (s->b1 != 0) {
                 if (MenuWidget_IsCompositeContentRefreshIdle(s->f9c) == 0) return 0;
@@ -240,16 +240,16 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
                 break;
             }
             if (MenuWidget_TryReadContentSelectionResult(s->f9c, &t10) != 0) {
-                data_02132400.f8->f4 = t10.a;
-                data_02132400.f8->f3 = t10.b;
-                data_02132400.f8->f6 = t10.c;
-                MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)data_02132400.f8 + 0x458);
+                gMenuWidgetGridContentFlowObject.f8->f4 = t10.a;
+                gMenuWidgetGridContentFlowObject.f8->f3 = t10.b;
+                gMenuWidgetGridContentFlowObject.f8->f6 = t10.c;
+                MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
                 if (t10.a == 5) {
-                    data_02132400.f8->f45c = (s32)((u8 *)data_02132400.f8 + 0x458);
+                    gMenuWidgetGridContentFlowObject.f8->f45c = (s32)((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
                     s->f7d = 1;
                     Graphics_RequestScreenFade(1, 3, 0x10, 0);
                 } else {
-                    data_02132400.f8->f45c = 0;
+                    gMenuWidgetGridContentFlowObject.f8->f45c = 0;
                 }
                 return 0xb;
             }
@@ -259,12 +259,12 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
             MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
             MenuWidget_SetCompositeInputEnabled(s->f9c, 0);
             r4 = (u16)r4;
-            MenuWidget_ReconfigureCompositeMenu(s->f9c, data_02132400.f8->f3, r4, &buf);
+            MenuWidget_ReconfigureCompositeMenu(s->f9c, gMenuWidgetGridContentFlowObject.f8->f3, r4, &buf);
             s->b1 = 1;
             {
-                P *p = data_02132400.f8->f454;
+                P *p = gMenuWidgetGridContentFlowObject.f8->f454;
                 if (p != 0) {
-                    E *e = &data_02132400.f8->e[data_02132400.f8->fd];
+                    E *e = &gMenuWidgetGridContentFlowObject.f8->e[gMenuWidgetGridContentFlowObject.f8->fd];
                     Q *q = &p->q[p->f2];
                     q->a1 = e->f4;
                     q->a2 = r4;
@@ -285,7 +285,7 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         break;
     case 11:
     case 20:
-        switch (data_02132400.f8->f1) {
+        switch (gMenuWidgetGridContentFlowObject.f8->f1) {
         case 0:
             s->f9c = MenuWidget_DestroyIfClosed(s->f9c);
             if (s->f9c != 0) break;
@@ -310,15 +310,15 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         return 0x12;
     case 14:
         if (MenuWidget_TryReadEntryGridResult(s->fa0, &t14) != 0) {
-            data_02132400.f8->f4 = t14.a;
-            data_02132400.f8->f3 = t14.b;
-            data_02132400.f8->f6 = t14.c;
-            MenuWidget_CopyGridSelectionAndScroll(s->fa0, (u8 *)data_02132400.f8 + 0x460);
+            gMenuWidgetGridContentFlowObject.f8->f4 = t14.a;
+            gMenuWidgetGridContentFlowObject.f8->f3 = t14.b;
+            gMenuWidgetGridContentFlowObject.f8->f6 = t14.c;
+            MenuWidget_CopyGridSelectionAndScroll(s->fa0, (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x460);
             if (t14.a == 1) {
-                data_02132400.f8->f468 = (s32)((u8 *)data_02132400.f8 + 0x460);
+                gMenuWidgetGridContentFlowObject.f8->f468 = (s32)((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x460);
                 return 0x10;
             }
-            data_02132400.f8->f468 = 0;
+            gMenuWidgetGridContentFlowObject.f8->f468 = 0;
             return 0xf;
         }
         if (MenuWidget_CanProcessEntryGridInput(s->fa0) == 0) break;

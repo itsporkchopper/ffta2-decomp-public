@@ -24,7 +24,7 @@ extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
 extern u8 gMenuGraphicsUnitStripFormattedValueTextBuffer[];
-extern u8 data_021306d0[];
+extern u8 gMenuGraphicsUnitStripSecondaryScaleState[];
 extern E28 gMenuGraphicsFirstUnitPreviewState[];
 extern P8 *MenuGraphics_FindUnitSpriteGroup(void *);
 extern u32 ClanPub_HasValueInOtherEntries(u32);
@@ -282,7 +282,7 @@ L7754:
     }
     if ((i == 3 && stripEntry->hc < 0) || (data_02130510.f1b0 == 2 && data_02130510.f1b4 == 0 && i == 0)) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
-        Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
+        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, data_02130510.f1c4, 0x1000);
         if (data_02130510.stripDisplayMode == 2) {
             if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
@@ -294,7 +294,7 @@ L7754:
     }
     if (i == 5 && stripEntry->hc > 0) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
-        Math_SubtractAndClampMinimum(data_021306d0, data_02130510.f1c4, 0x1000);
+        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, data_02130510.f1c4, 0x1000);
         if (data_02130510.stripDisplayMode == 2) {
             if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);

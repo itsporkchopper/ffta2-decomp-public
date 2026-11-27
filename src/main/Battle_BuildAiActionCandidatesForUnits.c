@@ -3,15 +3,15 @@
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 typedef struct Ent {
-    struct Ent *next; u8 pad4[0xc]; u32 f10; u32 pad14; u32 f18; u32 f1c; u32 f20;
-    u16 f24; s16 f26; s16 f28; s16 f2a; s16 f2c; s16 f2e; u8 pad30[0x18];
+    struct Ent *next; u8 pad4[0xc]; u32 targetUnit; u32 pad14; u32 evaluatedOutcomeFlags; u32 baselineOutcomeFlags; u32 f20;
+    u16 abilityId; s16 averageHitChance; s16 f28; s16 f2a; s16 f2c; s16 f2e; u8 pad30[0x18];
 } Ent;
-typedef struct { Ent *head; s16 f4; s16 cnt; Ent ent[1]; } L;
-typedef struct Nd { struct Nd *next; u8 pad[0xc]; u16 f10; } Nd;
+typedef struct { Ent *head; s16 linkedCandidateCount; s16 candidateRecordCount; Ent candidateRecords[1]; } L;
+typedef struct Nd { struct Nd *next; u8 pad[0xc]; u16 abilityId; } Nd;
 typedef struct { Nd *head; } H;
-typedef struct { u32 f0; u8 f4; u8 f5; u8 p6[4]; u16 fa; } A;
+typedef struct { u32 actingUnit; u8 sourceTileX; u8 sourceTileY; u8 p6[4]; u16 fa; } A;
 typedef struct {
-    u32 f0; u32 f4; u32 f8; u16 fc; u16 fe; u8 f10; u8 f11; u8 f12; u8 f13; u32 f14;
+    u32 battleContext; u32 sourceUnit; u32 f8; u16 fc; u16 fe; u8 f10; u8 f11; u8 f12; u8 f13; u32 f14;
     u32 a : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 pad : 4; u32 f : 1;
 } T;
 
@@ -58,271 +58,271 @@ extern s32 BattleResult_AreOutcomeFlagsAllowedForAiTarget(u32 v);
 extern void func_02067100(u32 o, u32 v);
 
 static inline BOOL fl(u32 o, u32 n, u32 m) { return (Unit_GetProperty(o, n) & m) != 0; }
-s16 Battle_BuildAiActionCandidatesForUnits(A *a, u32 b, u32 c, u32 d, u32 e)
+s16 Battle_BuildAiActionCandidatesForUnits(A *aiContext, u32 b, u32 c, u32 d, u32 e)
 {
-    s32 m;
-    H *h;
+    s32 maximumListedAbilityCost;
+    H *abilityList;
     s32 sv;
-    u16 id;
-    u32 a0;
-    u8 c4;
-    long k;
+    u16 abilityId;
+    u32 actingUnit;
+    u8 sourceTileX;
+    long scanIndex;
     s16 rv;
     s32 rv2;
     s32 fx;
     s32 w;
     s32 w2;
     s32 sb;
-    Ent *en;
-    Nd *nd;
-    u8 buf[0xb0];
-    L *l;
-    T t;
-    u32 r7;
-    u32 o;
+    Ent *actionCandidate;
+    Nd *abilityNode;
+    u8 effectResults[0xb0];
+    L *actionList;
+    T effectInput;
+    u32 effectResultCount;
+    u32 targetUnit;
     u32 r9;
     u32 r4;
     s32 t1;
-    u32 v4c;
-    u32 x48;
-    u8 c5;
-    u32 x44;
+    u32 battleContext;
+    u32 targetTileX;
+    u8 sourceTileY;
+    u32 targetTileY;
 
-    l = Battle_GetCurrentAiActionList(a);
-    h = Battle_GetCurrentAiAbilityList(a);
-    m = Unit_GetMaximumListedAbilityCost(a->f0, h);
+    actionList = Battle_GetCurrentAiActionList(aiContext);
+    abilityList = Battle_GetCurrentAiAbilityList(aiContext);
+    maximumListedAbilityCost = Unit_GetMaximumListedAbilityCost(aiContext->actingUnit, abilityList);
     goto c0;
 b0:
-    { Ent *hh = ((volatile L *)l)->head; l->head = List_Remove(hh, hh); }
+    { Ent *headToRemove = ((volatile L *)actionList)->head; actionList->head = List_Remove(headToRemove, headToRemove); }
 c0:
-    if (l->head != 0) goto b0;
-    if (Unit_TestFlag(a->f0, 0x1d) == 0 && Unit_TestFlag(a->f0, 0xa) == 0) fx = 1; else fx = 0;
+    if (actionList->head != 0) goto b0;
+    if (Unit_TestFlag(aiContext->actingUnit, 0x1d) == 0 && Unit_TestFlag(aiContext->actingUnit, 0xa) == 0) fx = 1; else fx = 0;
     if (fx != 0) {
-        fx = func_020670c8(a->f0);
-        if (func_020670e4(a->f0) != 0) fx = 0;
+        fx = func_020670c8(aiContext->actingUnit);
+        if (func_020670e4(aiContext->actingUnit) != 0) fx = 0;
     }
-    k = 0;
+    scanIndex = 0;
     goto ck;
 bk:
-    if (Battle_GetUnitTable()[k] == 0) goto nk;
-    if (fl(Battle_GetUnitTable()[k], 8, 0x20)) goto nk;
-    o = Battle_GetUnitTable()[k];
+    if (Battle_GetUnitTable()[scanIndex] == 0) goto nk;
+    if (fl(Battle_GetUnitTable()[scanIndex], 8, 0x20)) goto nk;
+    targetUnit = Battle_GetUnitTable()[scanIndex];
     r4 = 0;
-    r9 = func_02062228(*(volatile u32 *)&e, o);
+    r9 = func_02062228(*(volatile u32 *)&e, targetUnit);
     if (c != 0) r9 ^= 1;
     if (d != 0) {
         if (Rand_NextU32(0) % 100 > 0x32) r9 = 1; else r9 = 0;
     }
     if ((b & 2) && r9 != 0) r4 = 1;
     if (b & 1) { if (r9 == 0) r4 = 1; }
-    if (b & 0x10) { if (fl(o, 8, 4)) r4 = 0; }
-    if (b & 0x20) { u32 q = Unit_GetSecondBattleRelationPartner(a->f0); if (q != o) r4 = 0; }
+    if (b & 0x10) { if (fl(targetUnit, 8, 4)) r4 = 0; }
+    if (b & 0x20) { u32 relationPartnerUnit = Unit_GetSecondBattleRelationPartner(aiContext->actingUnit); if (relationPartnerUnit != targetUnit) r4 = 0; }
     if (r4 == 0) goto nk;
-    nd = h->head;
+    abilityNode = abilityList->head;
     goto cnd;
 bnd:
-    en = Battle_FindAiAbilityUnitRecordInList(l, nd->f10, o);
-    if (en != 0) {
-        if (en->f20 & 8) goto nnd;
-        if (List_ContainsNode(l->head, en) != 0) goto nnd;
-        if (en->f18 == 0) goto nnd;
-        l->head = List_Prepend(l->head, en);
+    actionCandidate = Battle_FindAiAbilityUnitRecordInList(actionList, abilityNode->abilityId, targetUnit);
+    if (actionCandidate != 0) {
+        if (actionCandidate->f20 & 8) goto nnd;
+        if (List_ContainsNode(actionList->head, actionCandidate) != 0) goto nnd;
+        if (actionCandidate->evaluatedOutcomeFlags == 0) goto nnd;
+        actionList->head = List_Prepend(actionList->head, actionCandidate);
         goto nnd;
     }
-    en = &l->ent[l->cnt];
-    MI_CpuFill8(en, 0, 0x48);
-    MI_CpuFill8(&t, 0, 0x1c);
-    x44 = Unit_GetBattleSlotProperty(o, 0x2f);
-    x48 = Unit_GetBattleSlotProperty(o, 0x2e);
-    c5 = a->f5;
-    c4 = a->f4;
-    a0 = a->f0;
-    id = nd->f10;
-    v4c = Battle_GetContext();
-    MI_CpuFill8(&t, 0, 0x1c);
-    t.f0 = v4c;
-    t.f4 = a0;
-    t.f8 = o;
-    t.fc = id;
-    t.fe = id;
-    t.f10 = c4;
-    t.f11 = c5;
-    t.f12 = x48;
-    t.f13 = x44;
-    t.f14 = 0x1000;
-    t.a = 1;
-    t.b = 0;
-    t.c = 0;
-    t.d = 0;
-    t.e = 0;
-    t.f = 1;
-    r7 = Battle_CalculateAbilityEffectResults(buf, &t);
-    en->f10 = o;
-    en->f24 = nd->f10;
-    en->f20 = (r9 != 0) ? 1 : 0;
-    if (r7 == 0) {
-        en->f20 |= 0x208;
-        en->f18 = 0;
+    actionCandidate = &actionList->candidateRecords[actionList->candidateRecordCount];
+    MI_CpuFill8(actionCandidate, 0, 0x48);
+    MI_CpuFill8(&effectInput, 0, 0x1c);
+    targetTileY = Unit_GetBattleSlotProperty(targetUnit, 0x2f);
+    targetTileX = Unit_GetBattleSlotProperty(targetUnit, 0x2e);
+    sourceTileY = aiContext->sourceTileY;
+    sourceTileX = aiContext->sourceTileX;
+    actingUnit = aiContext->actingUnit;
+    abilityId = abilityNode->abilityId;
+    battleContext = Battle_GetContext();
+    MI_CpuFill8(&effectInput, 0, 0x1c);
+    effectInput.battleContext = battleContext;
+    effectInput.sourceUnit = actingUnit;
+    effectInput.f8 = targetUnit;
+    effectInput.fc = abilityId;
+    effectInput.fe = abilityId;
+    effectInput.f10 = sourceTileX;
+    effectInput.f11 = sourceTileY;
+    effectInput.f12 = targetTileX;
+    effectInput.f13 = targetTileY;
+    effectInput.f14 = 0x1000;
+    effectInput.a = 1;
+    effectInput.b = 0;
+    effectInput.c = 0;
+    effectInput.d = 0;
+    effectInput.e = 0;
+    effectInput.f = 1;
+    effectResultCount = Battle_CalculateAbilityEffectResults(effectResults, &effectInput);
+    actionCandidate->targetUnit = targetUnit;
+    actionCandidate->abilityId = abilityNode->abilityId;
+    actionCandidate->f20 = (r9 != 0) ? 1 : 0;
+    if (effectResultCount == 0) {
+        actionCandidate->f20 |= 0x208;
+        actionCandidate->evaluatedOutcomeFlags = 0;
         goto inc;
     }
-    en->f1c = BattleResult_CalculateOutcomeFlags(buf, r7, 1);
-    sv = func_020c66d8(buf, r7);
+    actionCandidate->baselineOutcomeFlags = BattleResult_CalculateOutcomeFlags(effectResults, effectResultCount, 1);
+    sv = func_020c66d8(effectResults, effectResultCount);
     if (fx == 0) {
-        en->f18 = en->f1c;
+        actionCandidate->evaluatedOutcomeFlags = actionCandidate->baselineOutcomeFlags;
     } else {
-        en->f18 = BattleResult_CalculateOutcomeFlags(buf, r7, (Unit_HasRecordedZeroHitChance(o) != 0 && r9 != 0) ? 0 : 1);
+        actionCandidate->evaluatedOutcomeFlags = BattleResult_CalculateOutcomeFlags(effectResults, effectResultCount, (Unit_HasRecordedZeroHitChance(targetUnit) != 0 && r9 != 0) ? 0 : 1);
     }
-    en->f26 = BattleResult_CalculateAverageHitChance(buf, r7);
-    if (en->f26 == 0) {
-        if (Unit_HasRecordedZeroHitChance(o) != 0) en->f20 |= 0x100;
+    actionCandidate->averageHitChance = BattleResult_CalculateAverageHitChance(effectResults, effectResultCount);
+    if (actionCandidate->averageHitChance == 0) {
+        if (Unit_HasRecordedZeroHitChance(targetUnit) != 0) actionCandidate->f20 |= 0x100;
     }
     if (fx != 0 || r9 == 0) {
-        Battle_ExcludeAiReflectedAbilityTarget(a, en, r9);
-        Battle_ApplyAiReactionAbilityFlags(a, en, r9, buf, r7);
+        Battle_ExcludeAiReflectedAbilityTarget(aiContext, actionCandidate, r9);
+        Battle_ApplyAiReactionAbilityFlags(aiContext, actionCandidate, r9, effectResults, effectResultCount);
     }
-    if (Ability_IsKindTen(en->f24) == 0 && en->f18 == 0) en->f20 |= 0x100;
-    if (en->f18 == 0 && Ability_IsKindTen(en->f24) == 0) goto inc;
-    Battle_AccumulateAiEvaluationMasks(en, buf, r7);
-    BattleResult_SumTargetValueChanges(buf, r7, &en->f28, &en->f2a);
-    func_020c6660(a, en, r9, fx);
-    rv = en->f28;
+    if (Ability_IsKindTen(actionCandidate->abilityId) == 0 && actionCandidate->evaluatedOutcomeFlags == 0) actionCandidate->f20 |= 0x100;
+    if (actionCandidate->evaluatedOutcomeFlags == 0 && Ability_IsKindTen(actionCandidate->abilityId) == 0) goto inc;
+    Battle_AccumulateAiEvaluationMasks(actionCandidate, effectResults, effectResultCount);
+    BattleResult_SumTargetValueChanges(effectResults, effectResultCount, &actionCandidate->f28, &actionCandidate->f2a);
+    func_020c6660(aiContext, actionCandidate, r9, fx);
+    rv = actionCandidate->f28;
     if (rv < 0) {
-        sb = Unit_GetProperty(o, 0x1d);
+        sb = Unit_GetProperty(targetUnit, 0x1d);
         w = sb + abs(rv);
         if (w < 0) {
             w = 0;
-        } else if ((u32)w > Unit_GetProperty(o, 0x1e)) {
-            w = Unit_GetProperty(o, 0x1e);
+        } else if ((u32)w > Unit_GetProperty(targetUnit, 0x1e)) {
+            w = Unit_GetProperty(targetUnit, 0x1e);
         }
-        en->f28 = -(w - (s32)Unit_GetProperty(o, 0x1d));
-        if (en->f28 < 0) {
-            en->f28 >>= 1;
-            if (en->f28 == 0) en->f28 = -1;
+        actionCandidate->f28 = -(w - (s32)Unit_GetProperty(targetUnit, 0x1d));
+        if (actionCandidate->f28 < 0) {
+            actionCandidate->f28 >>= 1;
+            if (actionCandidate->f28 == 0) actionCandidate->f28 = -1;
         }
-        t1 = _u32_div_f(100 * Unit_GetProperty(o, 0x1d), Unit_GetProperty(o, 0x1e));
-        if (t1 > 0x37 && !(en->f18 & 0x80)) en->f20 |= 0x100;
+        t1 = _u32_div_f(100 * Unit_GetProperty(targetUnit, 0x1d), Unit_GetProperty(targetUnit, 0x1e));
+        if (t1 > 0x37 && !(actionCandidate->evaluatedOutcomeFlags & 0x80)) actionCandidate->f20 |= 0x100;
     } else {
         sb = abs(rv);
-        t1 = Unit_GetProperty(o, 0x1d) - (sb + sb / 2);
-        if (t1 <= 0) en->f20 |= 0x80;
+        t1 = Unit_GetProperty(targetUnit, 0x1d) - (sb + sb / 2);
+        if (t1 <= 0) actionCandidate->f20 |= 0x80;
     }
-    rv2 = en->f2a;
+    rv2 = actionCandidate->f2a;
     if (rv2 < 0) {
-        if (en->f10 == a->f0) {
+        if (actionCandidate->targetUnit == aiContext->actingUnit) {
             if (t1 < 0) t1 = 0;
-            else if (t1 > m) t1 = m;
-            en->f2a = -(t1 - m);
+            else if (t1 > maximumListedAbilityCost) t1 = maximumListedAbilityCost;
+            actionCandidate->f2a = -(t1 - maximumListedAbilityCost);
         } else {
-            sb = Unit_GetProperty(o, 0x1f);
+            sb = Unit_GetProperty(targetUnit, 0x1f);
             w2 = sb + abs(rv2);
             if (w2 < 0) {
                 w2 = 0;
-            } else if ((u32)w2 > Unit_GetProperty(o, 0x20)) {
-                w2 = Unit_GetProperty(o, 0x20);
+            } else if ((u32)w2 > Unit_GetProperty(targetUnit, 0x20)) {
+                w2 = Unit_GetProperty(targetUnit, 0x20);
             }
-            en->f2a = -(w2 - m);
+            actionCandidate->f2a = -(w2 - maximumListedAbilityCost);
         }
-        if (en->f2a < 0) {
-            en->f2a >>= 1;
-            if (en->f2a == 0) en->f2a = -1;
-        }
-    }
-    if (en->f2a > 0) {
-        if (Unit_GetProperty(o, 0x1f) == 0) en->f2a = 0;
-    }
-    if (en->f28 == 0 && en->f2a == 0) {
-        if (!(en->f18 & 0xd0)) {
-            if (en->f18 & 0x300) { en->f18 &= ~7; en->f18 &= ~0x300; }
+        if (actionCandidate->f2a < 0) {
+            actionCandidate->f2a >>= 1;
+            if (actionCandidate->f2a == 0) actionCandidate->f2a = -1;
         }
     }
-    if (en->f26 == 0) {
-        if (sv != 0 || r9 == 0) en->f20 |= 0x100;
+    if (actionCandidate->f2a > 0) {
+        if (Unit_GetProperty(targetUnit, 0x1f) == 0) actionCandidate->f2a = 0;
     }
-    if (Ability_UsesNegatedTargetValueForAiSelfEvaluation(en->f24) == 0) {
-        BattleResult_SumSelfValueChanges(buf, r7, &en->f2c, &en->f2e);
+    if (actionCandidate->f28 == 0 && actionCandidate->f2a == 0) {
+        if (!(actionCandidate->evaluatedOutcomeFlags & 0xd0)) {
+            if (actionCandidate->evaluatedOutcomeFlags & 0x300) { actionCandidate->evaluatedOutcomeFlags &= ~7; actionCandidate->evaluatedOutcomeFlags &= ~0x300; }
+        }
+    }
+    if (actionCandidate->averageHitChance == 0) {
+        if (sv != 0 || r9 == 0) actionCandidate->f20 |= 0x100;
+    }
+    if (Ability_UsesNegatedTargetValueForAiSelfEvaluation(actionCandidate->abilityId) == 0) {
+        BattleResult_SumSelfValueChanges(effectResults, effectResultCount, &actionCandidate->f2c, &actionCandidate->f2e);
     } else {
-        en->f2c = -en->f28;
+        actionCandidate->f2c = -actionCandidate->f28;
     }
-    if (en->f2c > 0) {
-        if ((s32)Unit_GetProperty(o, 0x1d) <= en->f2c) en->f20 |= 8;
+    if (actionCandidate->f2c > 0) {
+        if ((s32)Unit_GetProperty(targetUnit, 0x1d) <= actionCandidate->f2c) actionCandidate->f20 |= 8;
     }
-    if (a->f0 != o && Ability_UsesDiamondTargetingExceptAdjacentCase(en->f24) != 0) {
-        u32 xx = Unit_GetBattleSlotProperty(o, 0x2e);
-        u32 yy = Unit_GetBattleSlotProperty(o, 0x2f);
-        if (Battle_TestAiAbilityTargetPositions(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;
+    if (aiContext->actingUnit != targetUnit && Ability_UsesDiamondTargetingExceptAdjacentCase(actionCandidate->abilityId) != 0) {
+        u32 checkedTargetTileX = Unit_GetBattleSlotProperty(targetUnit, 0x2e);
+        u32 checkedTargetTileY = Unit_GetBattleSlotProperty(targetUnit, 0x2f);
+        if (Battle_TestAiAbilityTargetPositions(aiContext, targetUnit, (u8)checkedTargetTileX, (u8)checkedTargetTileY, actionCandidate->abilityId) == 0) actionCandidate->f20 |= 0x40;
     }
-    l->head = List_Prepend(l->head, en);
+    actionList->head = List_Prepend(actionList->head, actionCandidate);
 inc:
-    l->cnt++;
+    actionList->candidateRecordCount++;
 nnd:
-    nd = nd->next;
+    abilityNode = abilityNode->next;
 cnd:
-    if (nd != 0) goto bnd;
+    if (abilityNode != 0) goto bnd;
 nk:
-    k++;
+    scanIndex++;
 ck:
-    if (k < 0x12) goto bk;
-    if (Battle_GetAiAbilityEvaluationFlags(a) & 0x40) {
-        Ent *x;
-        x = l->head;
+    if (scanIndex < 0x12) goto bk;
+    if (Battle_GetAiAbilityEvaluationFlags(aiContext) & 0x40) {
+        Ent *flagUpdateCandidate;
+        flagUpdateCandidate = actionList->head;
         goto cx;
     bx:
-        if (x->f20 & 4) goto nx;
-        if (func_02046e88(x->f24) == 0) goto nx;
+        if (flagUpdateCandidate->f20 & 4) goto nx;
+        if (func_02046e88(flagUpdateCandidate->abilityId) == 0) goto nx;
         {
-            Ent *f;
-            s32 i;
-            f = 0;
-            i = 0;
+            Ent *comparisonAbilityCandidate;
+            s32 candidateIndex;
+            comparisonAbilityCandidate = 0;
+            candidateIndex = 0;
             goto ci;
         bi:
             {
-                Ent *y = &l->ent[i];
-                i++;
-                if (y->f24 == 0x31f && y->f10 == x->f10) f = y;
+                Ent *scannedCandidate = &actionList->candidateRecords[candidateIndex];
+                candidateIndex++;
+                if (scannedCandidate->abilityId == 0x31f && scannedCandidate->targetUnit == flagUpdateCandidate->targetUnit) comparisonAbilityCandidate = scannedCandidate;
             }
         ci:
-            if (i < l->cnt) goto bi;
-            if (f != 0) {
-                switch (x->f18 & 7) {
+            if (candidateIndex < actionList->candidateRecordCount) goto bi;
+            if (comparisonAbilityCandidate != 0) {
+                switch (flagUpdateCandidate->evaluatedOutcomeFlags & 7) {
                 case 1:
-                    if ((f->f18 & 7) != 1) goto nx;
+                    if ((comparisonAbilityCandidate->evaluatedOutcomeFlags & 7) != 1) goto nx;
                     break;
                 case 2:
-                    if ((f->f18 & 7) != 2) goto nx;
+                    if ((comparisonAbilityCandidate->evaluatedOutcomeFlags & 7) != 2) goto nx;
                     break;
                 default:
                     goto nx;
                 }
             }
         }
-        x->f20 |= 4;
+        flagUpdateCandidate->f20 |= 4;
     nx:
-        x = x->next;
+        flagUpdateCandidate = flagUpdateCandidate->next;
     cx:
-        if (x != 0) goto bx;
+        if (flagUpdateCandidate != 0) goto bx;
     }
-    l->f4 = List_Count(l->head);
-    if ((*(u32 *)((u8 *)a + 0x11008) & 1) && !(a->fa & 0x10) && func_020670c8(a->f0) != 0) {
-        func_02067100(a->f0, 1);
-        if (l->cnt != 0) {
-            k = 0;
+    actionList->linkedCandidateCount = List_Count(actionList->head);
+    if ((*(u32 *)((u8 *)aiContext + 0x11008) & 1) && !(aiContext->fa & 0x10) && func_020670c8(aiContext->actingUnit) != 0) {
+        func_02067100(aiContext->actingUnit, 1);
+        if (actionList->candidateRecordCount != 0) {
+            scanIndex = 0;
             goto cy;
         by:
             {
-                en = &l->ent[k];
-                if (!(en->f20 & 8) && (en->f20 & 1)) {
-                    if (BattleResult_AreOutcomeFlagsAllowedForAiTarget(en->f1c) == 0 && en->f1c == en->f18) {
-                        func_02067100(a->f0, 0);
+                actionCandidate = &actionList->candidateRecords[scanIndex];
+                if (!(actionCandidate->f20 & 8) && (actionCandidate->f20 & 1)) {
+                    if (BattleResult_AreOutcomeFlagsAllowedForAiTarget(actionCandidate->baselineOutcomeFlags) == 0 && actionCandidate->baselineOutcomeFlags == actionCandidate->evaluatedOutcomeFlags) {
+                        func_02067100(aiContext->actingUnit, 0);
                         goto out;
                     }
                 }
             }
-            k++;
+            scanIndex++;
         cy:
-            if (k < l->cnt) goto by;
+            if (scanIndex < actionList->candidateRecordCount) goto by;
         }
     }
 out:
-    return l->f4;
+    return actionList->linkedCandidateCount;
 }

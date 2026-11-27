@@ -9,7 +9,7 @@ typedef struct {
     s16 f12;
 } E14;
 
-extern E14 data_02132164[];
+extern E14 gMenuGraphicsSceneTaskDescriptors[];
 extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_RunSubScreenMenuTask(void);
@@ -23,22 +23,22 @@ void MenuGraphics_InitializeSceneTaskTables(void)
 {
     s32 i;
     s32 z;
-    MI_CpuFill8(data_02132164, 0, 0xa0);
-    data_02132164[3].f0 = 3;
-    data_02132164[3].f4 = MenuGraphics_RunSubScreenMenuTask;
-    data_02132164[3].f8 = MenuGraphics_ClearSceneTaskTextObjects;
-    data_02132164[3].fc = 0x1000;
-    data_02132164[3].f10 = 0xaf;
-    data_02132164[1].f0 = 3;
-    data_02132164[1].f4 = MenuGraphics_RunSubTilemapSceneTask;
-    data_02132164[1].f8 = MenuGraphics_ReleaseSubTilemapSceneResources;
-    data_02132164[1].fc = 0x1000;
-    data_02132164[1].f10 = 0xbc;
-    data_02132164[7].f0 = 3;
-    data_02132164[7].f4 = ItemInfo_RunUnitViewTask;
-    data_02132164[7].f8 = ItemInfo_StopUnitView;
-    data_02132164[7].fc = 0x1000;
-    data_02132164[7].f10 = 0xbc;
+    MI_CpuFill8(gMenuGraphicsSceneTaskDescriptors, 0, 0xa0);
+    gMenuGraphicsSceneTaskDescriptors[3].f0 = 3;
+    gMenuGraphicsSceneTaskDescriptors[3].f4 = MenuGraphics_RunSubScreenMenuTask;
+    gMenuGraphicsSceneTaskDescriptors[3].f8 = MenuGraphics_ClearSceneTaskTextObjects;
+    gMenuGraphicsSceneTaskDescriptors[3].fc = 0x1000;
+    gMenuGraphicsSceneTaskDescriptors[3].f10 = 0xaf;
+    gMenuGraphicsSceneTaskDescriptors[1].f0 = 3;
+    gMenuGraphicsSceneTaskDescriptors[1].f4 = MenuGraphics_RunSubTilemapSceneTask;
+    gMenuGraphicsSceneTaskDescriptors[1].f8 = MenuGraphics_ReleaseSubTilemapSceneResources;
+    gMenuGraphicsSceneTaskDescriptors[1].fc = 0x1000;
+    gMenuGraphicsSceneTaskDescriptors[1].f10 = 0xbc;
+    gMenuGraphicsSceneTaskDescriptors[7].f0 = 3;
+    gMenuGraphicsSceneTaskDescriptors[7].f4 = ItemInfo_RunUnitViewTask;
+    gMenuGraphicsSceneTaskDescriptors[7].f8 = ItemInfo_StopUnitView;
+    gMenuGraphicsSceneTaskDescriptors[7].fc = 0x1000;
+    gMenuGraphicsSceneTaskDescriptors[7].f10 = 0xbc;
     z = i = 0;
     goto cond;
 body:

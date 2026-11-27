@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct { u32 f0; u32 f4; G *f8; } H;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u32 gMenuWidgetCompositeListOverlaySlotId;
 extern u8 gMenuWidgetCompositeListHelpLayoutKeyStorage[];
 extern u8 data_0211b72c[];
@@ -75,13 +75,13 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         if (MsgGroup_GetLoadState(0x11) != 2) return;
         if (UiResource_AreLoadsComplete() == 0) return;
         UiTextPanel_AcquireGroup();
-        if (data_02132400.f8 == 0) {
-            data_02132400.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
-            MI_CpuFill8(data_02132400.f8, 0, 0x688);
-            MI_CpuCopy8(data_0211b72c, data_02132400.f8, 10);
+        if (gMenuWidgetGridContentFlowObject.f8 == 0) {
+            gMenuWidgetGridContentFlowObject.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
+            MI_CpuFill8(gMenuWidgetGridContentFlowObject.f8, 0, 0x688);
+            MI_CpuCopy8(data_0211b72c, gMenuWidgetGridContentFlowObject.f8, 10);
             EventScript_SetOverlayLoadHandshakeState(2);
             self->f8 = 2;
-            if (*Scene_GetPreviousState() == 6) data_02132400.f8->f0 = 2;
+            if (*Scene_GetPreviousState() == 6) gMenuWidgetGridContentFlowObject.f8->f0 = 2;
             return;
         }
         self->f8 = 6;
@@ -102,7 +102,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
             self->f8 = 10;
             break;
         case 1:
-            data_02132400.f8->f435 = SystemData_GetMenuEntryDefinition(data_02132400.f8->f6)[0x2d];
+            gMenuWidgetGridContentFlowObject.f8->f435 = SystemData_GetMenuEntryDefinition(gMenuWidgetGridContentFlowObject.f8->f6)[0x2d];
             self->f8 = 5;
             r5 = 8;
             break;
@@ -113,9 +113,9 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         }
         MenuWidget_RequestGridContentFlowDestroy();
         if (r4 != 1) {
-            if (data_02132400.f8 != 0) {
-                fr(data_02132400.f8);
-                data_02132400.f8 = 0;
+            if (gMenuWidgetGridContentFlowObject.f8 != 0) {
+                fr(gMenuWidgetGridContentFlowObject.f8);
+                gMenuWidgetGridContentFlowObject.f8 = 0;
             }
             UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
@@ -128,29 +128,29 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
         return;
     case 5:
         if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
-        MenuGraphics_StartSubDisplayMessageTransition((u16)(data_02132400.f8->f435 + 0x428b));
+        MenuGraphics_StartSubDisplayMessageTransition((u16)(gMenuWidgetGridContentFlowObject.f8->f435 + 0x428b));
         self->f8 = 7;
         return;
     case 6:
         if (MenuGraphics_BeginSharedSubDisplaySetup() == 0) return;
-        MenuGraphics_StartSubDisplayMessageTransition((u16)(data_02132400.f8->f435 + 0x428b));
+        MenuGraphics_StartSubDisplayMessageTransition((u16)(gMenuWidgetGridContentFlowObject.f8->f435 + 0x428b));
         EventScript_SetOverlayLoadHandshakeState(2);
         self->f8 = 7;
     case 7:
         if (MenuGraphics_PollSharedResourceFadeIn() == 0) return;
         if (EventScript_IsQueueActive() != 0) return;
-        ClanPub_Create(data_02132400.f8->f6, data_02132400.f8->f684);
+        ClanPub_Create(gMenuWidgetGridContentFlowObject.f8->f6, gMenuWidgetGridContentFlowObject.f8->f684);
         self->f8 = 8;
     case 8:
-        data_02132400.f8->f434 = ClanPub_GetCloseStatus();
-        if (data_02132400.f8->f434 == 0) return;
-        ClanPub_CopySnapshot((u8 *)data_02132400.f8 + 0x46c);
+        gMenuWidgetGridContentFlowObject.f8->f434 = ClanPub_GetCloseStatus();
+        if (gMenuWidgetGridContentFlowObject.f8->f434 == 0) return;
+        ClanPub_CopySnapshot((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x46c);
         ClanPub_DestroyIfClosed();
         self->f8 = 9;
     case 9:
         if (MenuGraphics_FinishSubDisplayShutdownAndStartSceneTask() == 0) return;
-        if (data_02132400.f8->f434 == 2) {
-            data_02132400.f8->f684 = (u8 *)data_02132400.f8 + 0x46c;
+        if (gMenuWidgetGridContentFlowObject.f8->f434 == 2) {
+            gMenuWidgetGridContentFlowObject.f8->f684 = (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x46c;
             UiTextPanel_ReleaseGroup();
             UiResource_FreeLoadedData(gUiWindowSharedHelpLayoutResource);
             gUiWindowSharedHelpLayoutResource = 0;
@@ -159,7 +159,7 @@ void MenuWidget_RunCompositeListOverlayTask(S *self)
             v = 10;
             self->f8 = v;
         } else {
-            data_02132400.f8->f684 = 0;
+            gMenuWidgetGridContentFlowObject.f8->f684 = 0;
             v = 3;
             self->f8 = v;
             v = 9;

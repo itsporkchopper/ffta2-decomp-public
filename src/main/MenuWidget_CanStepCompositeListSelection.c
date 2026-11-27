@@ -15,7 +15,7 @@ typedef struct {
     G *f8;
 } H;
 
-extern H data_02132400;
+extern H gMenuWidgetGridContentFlowObject;
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32, void *, u32);
 
 #pragma opt_common_subs off
@@ -25,14 +25,14 @@ s32 MenuWidget_CanStepCompositeListSelection(s32 a)
     u8 k;
     G *g;
     if (a == 0) return 0;
-    g = data_02132400.f8;
+    g = gMenuWidgetGridContentFlowObject.f8;
     k = g->f0;
     if (k == 0) goto L1;
     if (k == 1) goto L2;
     if (k != 3) goto Lend;
 L1:
     if (g->fc == 0) return 0;
-    if (((u16 *)((u8 *)data_02132400.f8 + data_02132400.f8->fd * 12 + 0x400))[9] >= 2) return 1;
+    if (((u16 *)((u8 *)gMenuWidgetGridContentFlowObject.f8 + gMenuWidgetGridContentFlowObject.f8->fd * 12 + 0x400))[9] >= 2) return 1;
     goto Lend;
 L2:
     if (MenuWidget_CollectFilteredEntryIdsThunk(0x40000000, &buf, 2) >= 2) return 1;

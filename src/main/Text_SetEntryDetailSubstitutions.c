@@ -21,7 +21,7 @@ typedef struct {
     u8 f1a;
 } P;
 extern s32 gTextEntryDetailSubstitutionValue;
-extern u16 data_02131bb2;
+extern u16 gTextSubstitutionToken4MessageId;
 extern s32 gTextSubstitutionToken5Value;
 extern u16 gTextSubstitutionToken6MessageId;
 extern s32 gTextSubstitutionToken7Value;
@@ -40,7 +40,7 @@ void Text_SetEntryDetailSubstitutions(P *p)
     s32 b;
     if (p->f4 != -1) gTextEntryDetailSubstitutionValue = p->f4;
     if (p->f8 >= 1) {
-        data_02131bb2 = p->fa + 0x2af8;
+        gTextSubstitutionToken4MessageId = p->fa + 0x2af8;
         a = p->fc;
         b = a - Inventory_GetOwnedMinusEquippedCount(p->fa);
         if (b <= 0) b = a;

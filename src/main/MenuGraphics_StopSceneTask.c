@@ -11,7 +11,7 @@ typedef struct {
 
 extern s32 gMenuGraphicsSceneTaskIndex;
 extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
-extern E14 data_02132164[];
+extern E14 gMenuGraphicsSceneTaskDescriptors[];
 extern s32 gMenuGraphicsSceneTaskHandle;
 extern void Task_Kill(s32);
 extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
@@ -19,7 +19,7 @@ extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
 void MenuGraphics_StopSceneTask(void)
 {
     s32 i = gMenuGraphicsSceneTaskDescriptorIndices[gMenuGraphicsSceneTaskIndex];
-    E14 *e = &data_02132164[i];
+    E14 *e = &gMenuGraphicsSceneTaskDescriptors[i];
     if (gMenuGraphicsSceneTaskHandle != 0) {
         if (e->f8 != 0) {
             e->f8();

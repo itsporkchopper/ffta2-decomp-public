@@ -3,7 +3,7 @@ extern u8 *Battle_GetContext(void);
 extern BOOL Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *p);
 extern void Task_PauseById(s32 a);
-extern u32 data_02129a8c;
+extern u32 gBattleWorkerPauseTask;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 void Battle_PauseWorkerTasksTask(M *m)
 {
@@ -21,5 +21,5 @@ void Battle_PauseWorkerTasksTask(M *m)
     Task_PauseById(0xa9);
     Task_PauseById(0xaa);
     Task_PauseById(0xab);
-    data_02129a8c = 0;
+    gBattleWorkerPauseTask = 0;
 }

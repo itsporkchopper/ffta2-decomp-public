@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; u8 b0c; u8 st; u8 pad2[2]; u32 f10; u16 h14; u8 b16; u8 b17; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 typedef struct { u32 f0; u16 h4; u16 p6; u32 f8; u32 fc; u32 x[2]; } A;
-extern struct { u32 f0, f4, f8, fc, f10, f14; } data_0212eff8;
+extern struct { u32 f0, f4, f8, fc, f10, f14; } gEventMessageSegmentedTextPanelExitRequested;
 extern s32 MsgGroup_GetLoadState(u32 a);
 extern void Msg_LoadGroup(s32 a, u32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -55,7 +55,7 @@ void EventMessage_UpdateGroup51UnitMessageTask(R *r)
         EventScript_ReleaseChoiceFaceTexture();
         EventScript_FinalizeTaskContext(r);
         Task_Kill(r);
-        data_0212eff8.fc = 0;
+        gEventMessageSegmentedTextPanelExitRequested.fc = 0;
         break;
     }
 }
