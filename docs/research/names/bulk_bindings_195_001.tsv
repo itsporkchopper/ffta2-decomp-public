@@ -1,0 +1,41 @@
+type	Obj_UpdateAllAndCollectBounds|type|Obj	ObjectUpdateBoundsAccessView	keep	This private sparse view retains the object dispatch prefix, exact geometry widths, closed-state controls and unchanged gaps.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.next|next	nextObject	keep	The original saves this +4 object link before dispatching update or destruction and resumes from the saved pointer.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.id|id	objectId	keep	The original passes this signed ID word’s address to destruction when a selected update receiver returns nonzero.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.type|type	objectKind	keep	The original word selects message, framed, list or tile-text routing without assigning semantics to unsupported kinds.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.x|x	windowX	keep	The original signed halfword supplies the horizontal origin for both initial rectangle edges.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.y|y	windowY	keep	The original signed halfword supplies the vertical origin for both initial rectangle edges.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.w|w	windowWidth	keep	The original unsigned halfword width contributes to the initial right edge before halfword narrowing and scaling.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.h|h	windowHeight	keep	The original byte height contributes to the initial bottom edge before halfword narrowing and scaling.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.st|st	windowStatusCode	keep	The original status word at +0x1a4 supplies the closed-state-five tests and matches the state getter’s returned field.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.scale|scale	frameScaleFx12	keep	The original +0x1a8 scale word multiplies both wrapped integer half-extents before the arithmetic twelve-bit shift.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.f268|f268	closeDestroyObjectIdInOut	keep	The close-and-destroy setter stores the caller ID address here and the loop passes it to destruction when the object is closed.
+field	Obj_UpdateAllAndCollectBounds|field:Obj.fl|fl	destroyWhenClosed	keep	The original setter marks this bit and the loop tests it with status five before invoking destruction through the saved ID pointer.
+type	Obj_UpdateAllAndCollectBounds|type|List	ObjectUpdateListPrefixView	keep	This private list prefix retains its object-head pointer and unclassified halfword without asserting the complete allocation layout.
+field	Obj_UpdateAllAndCollectBounds|field:G.cnt|cnt	boundsCount	keep	The original byte counts output rectangles and the less-than-three gate prevents appending a fourth.
+field	Obj_UpdateAllAndCollectBounds|field:G.list|list	objectList	keep	The original manager pointer supplies the object-list head used to begin traversal.
+type	Obj_UpdateAllAndCollectBounds|type|G	ObjectBoundsManagerPrefixView	keep	This private manager prefix preserves count byte, padding, list pointer and unused current-object pointer widths.
+field	Obj_UpdateAllAndCollectBounds|field:R.x0|x0	left	keep	This signed halfword holds the clamped inset left edge and then the narrowed center minus scaled horizontal half-extent.
+field	Obj_UpdateAllAndCollectBounds|field:R.y0|y0	top	keep	This signed halfword holds the clamped inset top edge and then the narrowed center minus scaled vertical half-extent.
+field	Obj_UpdateAllAndCollectBounds|field:R.x1|x1	right	keep	This signed halfword holds the initial inset right edge and then the narrowed center plus scaled horizontal half-extent.
+field	Obj_UpdateAllAndCollectBounds|field:R.y1|y1	bottom	keep	This signed halfword holds the initial inset bottom edge and then the narrowed center plus scaled vertical half-extent.
+type	Obj_UpdateAllAndCollectBounds|type|R	ObjectBoundsRectS16	keep	This exact eight-byte private rectangle view contains the four signed halfword edges written by bounds collection.
+param	Obj_UpdateAllAndCollectBounds|param:Obj_UpdateMessageWindow|o	messageWindow	keep	The original kind-zero branch passes the current message window to this update receiver.
+param	Obj_UpdateAllAndCollectBounds|param:Obj_UpdateFramedWindow|o	framedWindow	keep	The original kind-one branch passes the current framed window to this update receiver.
+param	Obj_UpdateAllAndCollectBounds|param:Obj_UpdateListWindow|o	listWindow	keep	The original kind-two branch passes the current list window to this update receiver.
+param	Obj_UpdateAllAndCollectBounds|param:Obj_DestroyById|p	objectIdInOut	keep	The receiver reads the pointed object ID and preserves its conditional release and negative-one writeback paths.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line23|next	nextObject	keep	The original stores the next link before any update or destruction and uses that saved pointer for subsequent iteration.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line24|o	object	keep	This local holds the current object across update dispatch and preserves all original later reads including those after destruction calls.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line25|dx	boundsInsetX	keep	The original selects horizontal inset twelve for message windows and negative two for framed or list windows.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line26|dy	boundsInsetY	keep	The original selects vertical inset six for message windows and negative one for framed or list windows.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line27|flag	collectBounds	keep	The original dispatch and update-result branches set this gate before checking rectangle count and closed status.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line68|scale	frameScaleFx12	keep	This local holds the original Fx12 scale word for both signed integer half-extent products.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line69|n	boundsIndex	keep	This local holds the preincrement count byte as the eight-byte output rectangle index.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line70|r	boundsRect	keep	This pointer addresses the selected output rectangle during both inset-edge construction and scaled-edge replacement.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|x0	unscaledLeft	keep	This local retains the original clamped signed left edge used to calculate horizontal center and half-extent.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|y0	unscaledTop	keep	This local retains the original clamped signed top edge used to calculate vertical center and half-extent.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|hx	halfWidth	keep	This local receives the original shifted horizontal edge difference as an integer half-extent while preserving signed wrap behavior.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|hy	halfHeight	keep	This local receives the original shifted vertical edge difference as an integer half-extent while preserving signed wrap behavior.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|p	scaledHalfWidth	keep	This local holds the signed horizontal half-extent product shifted right twelve before final edge reconstruction.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line71|q	scaledHalfHeight	keep	This local holds the signed vertical half-extent product shifted right twelve before final edge reconstruction.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line72|cx	centerX	keep	The original narrows the computed horizontal center to a signed halfword before subtracting and adding the scaled half-extent.
+local	Obj_UpdateAllAndCollectBounds|local:Obj_UpdateAllAndCollectBounds:line72|cy	centerY	keep	The original narrows the computed vertical center to a signed halfword before subtracting and adding the scaled half-extent.

@@ -1,0 +1,34 @@
+type	Obj_RunMessageChoicePrompt|type|T	MessageChoicePromptTaskView	keep	This private task prefix retains the original callback pointer at offset twelve and leaves the preceding bytes unclassified.
+field	Obj_RunMessageChoicePrompt|field:T.f0c|f0c	yieldCallback	keep	The original invokes this callback with one after continuing polls and after clearing the loop for a zero result at missing state six.
+field	Obj_RunMessageChoicePrompt|field:S.f0|f0	sizeMode	keep	The original sets this word to one and the constructor derives window dimensions from the message content in that size mode.
+field	Obj_RunMessageChoicePrompt|field:S.f4|f4	verticalAnchorMode	keep	The original zero word selects the constructor's direct signed Y placement branch.
+field	Obj_RunMessageChoicePrompt|field:S.f8|f8	transitionMode	keep	The original supplies mode one and the constructor initializes the frame scale for that transition route.
+field	Obj_RunMessageChoicePrompt|field:S.fc|fc	frameStyle	keep	The original zero frame-style word retains the constructor's standard frame texture and geometry route.
+field	Obj_RunMessageChoicePrompt|field:S.h10|h10	xPlacementOperand	keep	The original unsigned halfword carries 0x7fff and the constructor interprets its same bits as the horizontal-centering sentinel.
+field	Obj_RunMessageChoicePrompt|field:S.h12|h12	yPlacementOperand	keep	The original unsigned halfword carries 0x20 and the constructor reads its bits as signed Y placement.
+field	Obj_RunMessageChoicePrompt|field:S.f18|f18	titleSelector	keep	The original zero word supplies the title selector tested before constructor title-graphics setup.
+field	Obj_RunMessageChoicePrompt|field:S.f1c|f1c	revealDelayMode	keep	The message constructor forwards this word set to one to the text setup reveal-delay mode.
+field	Obj_RunMessageChoicePrompt|field:S.b0|b0	openSoundSuppressed	keep	The constructor forwards this set creation bit to window-control bit five and Obj_RequestOpen tests it before its default sound.
+field	Obj_RunMessageChoicePrompt|field:S.b1|b1	closeSoundSuppressed	keep	The constructor forwards this set creation bit to window-control bit six and Obj_RequestClose tests it before its default sound.
+field	Obj_RunMessageChoicePrompt|field:S.b3|b3	textAdvanceInputSuppressed	keep	The message setup forwards this set creation bit to the controller flag that suppresses text-advance requests.
+type	Obj_RunMessageChoicePrompt|type|S	MessageChoicePromptParameters	keep	This exact 0x24-byte creation view preserves its placement halfwords, mode words, raw dimension carrier and packed controls.
+type	Obj_RunMessageChoicePrompt|type|T2	MessageChoicePromptRecordView	keep	This sixteen-byte private word view carries the descriptor and preserves the original initial clear before partial record-copy paths.
+field	Obj_RunMessageChoicePrompt|field:T2.w|w	messageRecordWords	keep	The original clears these four words over sixteen bytes before the record receiver performs its existing descriptor writes.
+param	Obj_RunMessageChoicePrompt|param:Msg_CopyRecord|a	messageId	keep	The original halfword message identifier reaches the record lookup without changing its existing failure paths.
+param	Obj_RunMessageChoicePrompt|param:Msg_CopyRecord|o	recordOut	keep	The descriptor output points to the already-cleared local record and retains the receiver's partial-write early returns.
+param	Obj_RunMessageChoicePrompt|param:MI_CpuFill8|p	destination	keep	The original byte-fill destination is either the local message record or the creation-parameter record.
+param	Obj_RunMessageChoicePrompt|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero through the fill-value operand for both stack records.
+param	Obj_RunMessageChoicePrompt|param:MI_CpuFill8|n	byteCount	keep	The original supplies sixteen or 0x24 bytes through the byte-count operand for the respective stack record.
+param	Obj_RunMessageChoicePrompt|param:Obj_CreateMessageWindow|s	windowParameters	keep	The receiver forwards these creation parameters to the framed-window constructor and message text setup.
+param	Obj_RunMessageChoicePrompt|param:Obj_CreateMessageWindow|t	messageRecord	keep	The receiver consumes this message descriptor's leading dimensions and passes its text input through to setup.
+param	Obj_RunMessageChoicePrompt|param:Obj_GetStateById|h	windowId	keep	The original polls this window ID through lifecycle states and the receiver returns six when the object is missing.
+param	Obj_RunMessageChoicePrompt|param:Obj_GetChoiceIndexById|h	windowId	keep	The confirmed-state branch queries this window ID and the receiver returns its unsigned selected-choice byte.
+param	Obj_RunMessageChoicePrompt|param:Obj_RequestCloseById|h	windowId	keep	The original requests closing by this window ID after either confirmed state seven or cancelled state nine.
+param	Obj_RunMessageChoicePrompt|param:Sound_PlayMenuEffect|a	menuEffectId	keep	The original state-two branch supplies menu effect eleven and the receiver starts it only when its menu sound player is present.
+param	Obj_RunMessageChoicePrompt|param:Obj_DestroyById|h	windowIdInOut	keep	The original supplies the local ID address to destruction and preserves the receiver's negative-one writeback and missing-object behavior.
+param	Obj_RunMessageChoicePrompt|param:Obj_RunMessageChoicePrompt|t	task	keep	The original task context provides the offset-twelve callback used throughout continuing lifecycle polls.
+param	Obj_RunMessageChoicePrompt|param:Obj_RunMessageChoicePrompt|a	messageId	keep	The original sixteen-bit argument supplies the message ID copied before prompt construction.
+local	Obj_RunMessageChoicePrompt|local:Obj_RunMessageChoicePrompt:line22|t2	messageRecord	keep	This local descriptor is explicitly cleared over sixteen bytes before record copying and window construction.
+local	Obj_RunMessageChoicePrompt|local:Obj_RunMessageChoicePrompt:line23|s	windowParameters	keep	This local record is cleared over 0x24 bytes and populated with original placement, transition, reveal and sound controls.
+local	Obj_RunMessageChoicePrompt|local:Obj_RunMessageChoicePrompt:line24|h	windowId	keep	This local retains the created ID for polling and close requests and is passed by address for destruction.
+local	Obj_RunMessageChoicePrompt|local:Obj_RunMessageChoicePrompt:line25|r	choiceResult	keep	This signed result starts at zero and retains the selected-choice value or cancellation code two until the original missing-window return path.

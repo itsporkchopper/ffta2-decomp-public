@@ -1,0 +1,35 @@
+field	Obj_RunMessagePromptUntilClosed|field:O.f|f	yieldCallback	keep	The original invokes this +0xc callback with one during open and result polling and once more after missing-object state ends the loop.
+type	Obj_RunMessagePromptUntilClosed|type|O	MessagePromptYieldContextView	keep	This private context prefix preserves the twelve unclassified bytes and cooperative-yield callback pointer.
+field	Obj_RunMessagePromptUntilClosed|field:A.f0|f0	sizeMode	keep	The original stores size mode one which selects message-derived dimensions in framed-window construction.
+field	Obj_RunMessagePromptUntilClosed|field:A.f4|f4	verticalAnchorMode	keep	The zero anchor-mode word controls the constructor’s signed Y placement interpretation.
+field	Obj_RunMessagePromptUntilClosed|field:A.f8|f8	transitionMode	keep	The original one word selects the constructor’s scale transition and is retained by the window update path.
+field	Obj_RunMessagePromptUntilClosed|field:A.fc|fc	frameStyle	keep	The original zero word selects the constructor’s standard frame texture and geometry route.
+field	Obj_RunMessagePromptUntilClosed|field:A.f10|f10	xPlacementOperand	keep	The original signed halfword holds 0x7fff which the constructor recognizes as horizontal-centering placement.
+field	Obj_RunMessagePromptUntilClosed|field:A.f12|f12	yPlacementOperand	keep	The original signed halfword holds 0x40 and is consumed with the unchanged vertical-anchor rules.
+field	Obj_RunMessagePromptUntilClosed|field:A.f18|f18	titleSelector	keep	This zero title-selector word retains the original redundant conditional zero store without assigning meaning to that condition.
+field	Obj_RunMessagePromptUntilClosed|field:A.f1c|f1c	revealDelayMode	keep	This word initialized to one is forwarded through message text setup into the page builder’s reveal-delay mode.
+field	Obj_RunMessagePromptUntilClosed|field:A.b0|b0	openSoundSuppressed	keep	The signed cue-selector comparison supplies this bit which maps to the window control suppressing the default opening sound.
+field	Obj_RunMessagePromptUntilClosed|field:A.b3|b3	textAdvanceInputSuppressed	keep	The original sets then clears this bit and its final value maps to the text-state flag suppressing text-advance requests.
+field	Obj_RunMessagePromptUntilClosed|field:A.b5|b5	nonChoicePageAdvanceEnabled	keep	The original set bit maps to +0x38c bit zero which permits the non-choice framed-window page-advance path.
+type	Obj_RunMessagePromptUntilClosed|type|A	MessagePromptWindowParametersView	keep	This exact 0x24-byte private creation view preserves signed placement halfwords, mode words and the unclassified size and two-bit control carriers.
+param	Obj_RunMessagePromptUntilClosed|param:Msg_ContainsChoiceControl|a	messageId	keep	The original narrows the message ID for the choice-control scan and ignores the returned predicate value.
+param	Obj_RunMessagePromptUntilClosed|param:Msg_CopyRecord|a	messageId	keep	The original low sixteen message-ID bits select the copied group record.
+param	Obj_RunMessagePromptUntilClosed|param:Msg_CopyRecord|b	messageRecordOut	keep	The original passes the local sixteen-byte record without clearing it or adding a guard for the receiver’s partial-write early returns.
+param	Obj_RunMessagePromptUntilClosed|param:MI_CpuFill8|p	destination	keep	The original fill destination is the stack window-creation parameter record.
+param	Obj_RunMessagePromptUntilClosed|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero as the fill byte before setting creation fields and control bits.
+param	Obj_RunMessagePromptUntilClosed|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x24 bytes as the unchanged creation-record clear extent.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_CreateMessageWindow|a	windowParameters	keep	The receiver forwards these parameters to framed-window construction and message text-control setup.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_CreateMessageWindow|b	messageRecord	keep	The receiver uses this descriptor’s dimensions and text fields without adding initialization guarantees.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_RequestOpenById|h	windowId	keep	The original created ID reaches the receiver that enables update and drawing before requesting window opening.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_GetStateById|h	windowId	keep	The original polls this ID through open state three, result states seven and nine, closed state five and missing-object state six.
+param	Obj_RunMessagePromptUntilClosed|param:Sound_PlayMenuCue|a	cueSelector	keep	The original signed selector is forwarded unchanged to the cue switch which preserves the no-op for unsupported bit patterns.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_GetChoiceIndexById|h	windowId	keep	The original uses this ID to fetch the selected-choice byte when confirmation state seven is observed.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_DestroyById|h	windowIdAddress	keep	The original passes the local ID address on closed state five and preserves conditional destruction and existing writeback behavior.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_RunMessagePromptUntilClosed|a	messageId	keep	The original low sixteen identifier bits select both the unused predicate query and copied message descriptor.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_RunMessagePromptUntilClosed|b	menuCueSelector	keep	This signed selector controls default open-sound suppression and reaches the cue switch without normalization.
+param	Obj_RunMessagePromptUntilClosed|param:Obj_RunMessagePromptUntilClosed|o	yieldContext	keep	The original context supplies the +0xc callback used for all one-count cooperative waits.
+local	Obj_RunMessagePromptUntilClosed|local:Obj_RunMessagePromptUntilClosed:line19|B	messageRecord	keep	This sixteen-byte local carries the copied message record without a preceding clear or guaranteed complete lookup writes.
+local	Obj_RunMessagePromptUntilClosed|local:Obj_RunMessagePromptUntilClosed:line20|x	windowParameters	keep	This local receives the original 0x24-byte clear and redundant creation-field and control writes.
+local	Obj_RunMessagePromptUntilClosed|local:Obj_RunMessagePromptUntilClosed:line21|h	windowId	keep	This local retains the created ID through opening, state and choice queries and destruction by address.
+local	Obj_RunMessagePromptUntilClosed|local:Obj_RunMessagePromptUntilClosed:line22|r	promptResult	keep	This unsigned word starts at one and retains the selected-choice byte or cancellation value 0xfe until the object is missing.
+local	Obj_RunMessagePromptUntilClosed|local:Obj_RunMessagePromptUntilClosed:line23|run	pollingActive	keep	This unsigned loop-control word remains set through result and closed states and is cleared only by missing-object state six.

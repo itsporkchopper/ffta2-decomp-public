@@ -1,0 +1,27 @@
+type	Obj_SetMessageWindowText|type|I	MessageWindowTextInputPrefixView	keep	This private sixteen-byte input prefix preserves the source count, address and ownership bit together with unclassified members.
+field	Obj_SetMessageWindowText|field:I.h2|h2	textByteCount	keep	Original LDRH passes this halfword as the encoded source byte count to the page builder.
+field	Obj_SetMessageWindowText|field:I.w4|w4	textAddress	keep	The original word supplies the builder’s source pointer while its signed integer declaration remains unchanged.
+field	Obj_SetMessageWindowText|field:I.b|b	ownsTextBuffer	keep	The original low byte bit becomes remaining-text ownership controlling borrowed versus copied buffers and conditional source release.
+type	Obj_SetMessageWindowText|type|O	MessageWindowTextAccessView	keep	This sparse private window view retains the exact text-state fields, six callback slots and unclassified intervening bytes.
+field	Obj_SetMessageWindowText|field:O.f274|f274	window	keep	The original stores the owning window pointer at the page-state base used by subsequent text callbacks.
+field	Obj_SetMessageWindowText|field:O.f28c|f28c	textTimer	keep	The original stores five in the timer that the text controller decrements before showing the page.
+field	Obj_SetMessageWindowText|field:O.f290|f290	revealDelayMode	keep	The original caller operand is stored here and the builder uses this mode when choosing per-glyph reveal delays.
+field	Obj_SetMessageWindowText|field:O.f338|f338	destroyTextCallback	keep	The original callback literal is the receiver that destroys the three current message text objects.
+field	Obj_SetMessageWindowText|field:O.f33c|f33c	buildNextPageCallback	keep	The original callback literal is the receiver that builds the remaining message text page and resets marker phase.
+field	Obj_SetMessageWindowText|field:O.f340|f340	isTextRevealCompleteCallback	keep	The installed receiver tests reveal completion of each non-sentinel ID in the three message text slots.
+field	Obj_SetMessageWindowText|field:O.f344|f344	setTextVisibleCallback	keep	The installed receiver applies requested text visibility across three IDs while preserving its window visibility guard.
+field	Obj_SetMessageWindowText|field:O.f348|f348	isGlyphRevealCompleteCallback	keep	The installed receiver tests row glyph completion and preserves the special row-zero byte-zero success case.
+field	Obj_SetMessageWindowText|field:O.f34c|f34c	fastForwardTextCallback	keep	The installed receiver clears the initial text delay and reduces outstanding glyph countdowns to one.
+field	Obj_SetMessageWindowText|field:O.fl0|fl0	ownsRemainingTextBuffer	keep	This bit receives input ownership and controls the builder’s remaining-text allocation and conditional free branches.
+field	Obj_SetMessageWindowText|field:O.fl1|fl1	textAdvanceInputSuppressed	keep	The original saves and restores this bit across reset and the controller clears text-advance requests when it is set.
+field	Obj_SetMessageWindowText|field:O.fl2|fl2	choiceCancellationDisabled	keep	The original sets this bit and the choice controller accepts cancellation only when the corresponding flag is clear.
+param	Obj_SetMessageWindowText|param:Obj_ResetWindowTextState|p	textState	keep	The original passes the window-plus-0x274 page-state projection for reset and retained-buffer cleanup.
+param	Obj_SetMessageWindowText|param:Obj_BuildWindowTextPage|o	window	keep	This owning window supplies layout selection and receives created text-object IDs in the page builder.
+param	Obj_SetMessageWindowText|param:Obj_BuildWindowTextPage|sub	pageState	keep	This pointer supplies the page-state base where the receiver stores remaining-buffer state and parsed controls.
+param	Obj_SetMessageWindowText|param:Obj_BuildWindowTextPage|a	sourceTextAddress	keep	This signed word forwards the original encoded source address without changing its integer prototype.
+param	Obj_SetMessageWindowText|param:Obj_BuildWindowTextPage|b	sourceByteCount	keep	This signed word forwards the input’s unsigned halfword byte count into the original remaining-buffer arithmetic.
+param	Obj_SetMessageWindowText|param:Obj_BuildWindowTextPage|c	initializeRemainingBuffer	keep	The original supplies one to select initial remaining-buffer creation and conditional source release rather than continuation handling.
+param	Obj_SetMessageWindowText|param:Obj_SetMessageWindowText|o	window	keep	The original first argument receives reset page state and all six callback slots before initial page construction.
+param	Obj_SetMessageWindowText|param:Obj_SetMessageWindowText|in	textInput	keep	The original second argument supplies source count, source address and ownership while retaining its unclassified forwarded word.
+param	Obj_SetMessageWindowText|param:Obj_SetMessageWindowText|a	revealDelayMode	keep	The original third argument is stored at window +0x290 for the page builder’s reveal-delay mode selection.
+local	Obj_SetMessageWindowText|local:Obj_SetMessageWindowText:line29|keep	savedTextAdvanceInputSuppressed	keep	This local holds only the prior text-advance suppression bit and restores it after reset clears that control.

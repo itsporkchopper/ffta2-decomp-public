@@ -1,0 +1,1 @@
+data	data_0211c5ac	gScriptBuiltinHasRecordedNonzeroBattleScriptReturnArgumentFormat	keep	Both ELF exports retain the complete four-byte integer-format descriptor and the sole original builtin decodes one ignored argument before storing the recorded-return bit test.
