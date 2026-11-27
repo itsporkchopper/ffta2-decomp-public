@@ -1,0 +1,2 @@
+func	func_ov007_02132ff4	ClanPub_UpdateSubDisplayTransitionStateTask	keep	The original OV007 literal tail-jumps to main transition-state updater 0x020aa33c and ClanPub creates and kills its task while all physical forwarding registers remain unchanged.
+func	func_ov007_02133000	ClanPub_DrawSharedSubDisplayTask	keep	The original OV007 literal tail-jumps to main guarded shared-display drawer 0x020ab68c and ClanPub creates and kills its drawing task without altering the forwarding ABI.
