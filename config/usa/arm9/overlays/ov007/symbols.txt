@@ -363,7 +363,8 @@ gMenuWidgetCompositeChoiceKindThreeResultCodes kind:data(any) addr:0x0214278c
 gMenuWidgetCompositeChoiceKindFourResultCodes kind:data(any) addr:0x02142790
 gMenuWidgetCompositeChoiceKindFiveResultCodes kind:data(any) addr:0x02142794
 gMenuWidgetCompositeChoiceKindSevenResultCodes kind:data(any) addr:0x02142798
-data_ov007_0214279c kind:data(any) addr:0x0214279c
+gMenuWidgetPackedChoiceKeyByTypePrefix kind:data(any) addr:0x0214279c
+data_ov007_021427a1 kind:data(any) addr:0x021427a1
 gMenuWidgetChoiceAvailabilityTypeOrder kind:data(any) addr:0x021427a4
 data_ov007_021427a9 kind:data(any) addr:0x021427a9
 gMenuWidgetCellOverlayPhasePeriods kind:data(any) addr:0x021427ac
