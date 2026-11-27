@@ -7316,7 +7316,7 @@ gBattleScriptSetDropItemWorldPositionArgumentFormat kind:data(any) addr:0x0211dd
 gBattleScriptSetDropItemAlphaArgumentFormat kind:data(any) addr:0x0211dd2c
 gBattleScriptSetDropItemScaleArgumentFormat kind:data(any) addr:0x0211dd34
 gBattleScriptNativeHasMatchingActionUnitOrMissingEntryArgumentFormatStorage kind:data(any) addr:0x0211dd3c
-data_0211dd40 kind:data(any) addr:0x0211dd40
+gBattleScriptNativePassesActionUnitAbilityLearningStepGateArgumentFormat kind:data(any) addr:0x0211dd40
 gBattleScriptNativeDiscardArgumentArgumentFormat kind:data(any) addr:0x0211dd44
 gBattleScriptNativeQueueUnitActorCommand0BArgumentFormat kind:data(any) addr:0x0211dd48
 gBattleScriptNativeProjectWorldPositionAndDiscardArgumentFormatStorage kind:data(any) addr:0x0211dd50
@@ -7768,7 +7768,8 @@ data_02128f40 kind:bss addr:0x02128f40
 gEfxCurrentCommandContext kind:bss addr:0x02128f44
 data_02128f48 kind:bss addr:0x02128f48
 gGraphicsProjectionMatrixInitialized kind:bss addr:0x02128f4c
-data_02128f50 kind:bss addr:0x02128f50
+gGraphicsProjectionMatrix kind:bss addr:0x02128f50
+data_02128f90 kind:bss addr:0x02128f90
 data_02128f94 kind:bss addr:0x02128f94
 gColorZeroAddressAllocationFallbackRequestStorage kind:bss addr:0x02128fa4
 gOamEffectStagingPointerStorage kind:bss addr:0x02128fac
@@ -7806,7 +7807,8 @@ gWirelessOverlayStatusBytes kind:bss addr:0x02129a68
 gWirelessSessionStartOrExitSelectionStorage kind:bss addr:0x02129a6b
 gBattleControl kind:bss addr:0x02129a74
 gBattleActorResourceRefreshTask kind:bss addr:0x02129a88
-data_02129a8c kind:bss addr:0x02129a8c
+gBattleWorkerPauseTask kind:bss addr:0x02129a8c
+data_02129a90 kind:bss addr:0x02129a90
 gSecondarySaveBlock kind:bss addr:0x02129aa0
 gMainSaveBlock kind:bss addr:0x0212b0a0
 gGraphicsTransferState kind:bss addr:0x0212e4a4
@@ -7850,7 +7852,13 @@ gEventScriptFirstTaskRecordMarker kind:bss addr:0x0212ef62
 data_0212ef63 kind:bss addr:0x0212ef63
 gEventScriptTaskIndexRecordTailStorage kind:bss addr:0x0212ef64
 gTextFormattedValueScratchBuffer kind:bss addr:0x0212efb8
-data_0212eff8 kind:bss addr:0x0212eff8
+gEventMessageSegmentedTextPanelExitRequested kind:bss addr:0x0212eff8
+gEventScriptInputFadeOutTask kind:bss addr:0x0212effc
+gEventMessageSegmentedTextPanelTask kind:bss addr:0x0212f000
+gEventMessageSharedUnitMessageTask kind:bss addr:0x0212f004
+gEventScriptChoiceFaceTexture kind:bss addr:0x0212f008
+gEventScriptInputFadeOutResourceCleanupSuppressed kind:bss addr:0x0212f00c
+data_0212f010 kind:bss addr:0x0212f010
 gMapCursorCoreState kind:bss addr:0x0212f014
 gScene3DProjectionRollAndOffsetsStorage kind:bss addr:0x0212f034
 data_0212f044 kind:bss addr:0x0212f044
@@ -7896,7 +7904,7 @@ data_0213050c kind:bss addr:0x0213050c
 data_02130510 kind:bss addr:0x02130510
 data_0213051c kind:bss addr:0x0213051c
 data_02130540 kind:bss addr:0x02130540
-data_021306d0 kind:bss addr:0x021306d0
+gMenuGraphicsUnitStripSecondaryScaleState kind:bss addr:0x021306d0
 data_021306d8 kind:bss addr:0x021306d8
 gMenuGraphicsUnitListTransitionPayload kind:bss addr:0x021306dc
 data_0213073c kind:bss addr:0x0213073c
@@ -7909,7 +7917,10 @@ data_02130bbc kind:bss addr:0x02130bbc
 gMenuGraphicsUnitStripTensDigitTileIndex kind:bss addr:0x02130bd4
 gMenuGraphicsUnitStripOnesDigitTileIndex kind:bss addr:0x02130bd8
 gMenuGraphicsStatusTextObjectId kind:bss addr:0x02130bdc
-data_02130be0 kind:bss addr:0x02130be0
+gMenuGraphicsDetailTextObjectId kind:bss addr:0x02130be0
+gMenuGraphicsCachedStatusIconFlag kind:bss addr:0x02130be4
+gMenuGraphicsUnitStripRefreshDelay kind:bss addr:0x02130be5
+gMenuGraphicsUnitStripDisplayMode kind:bss addr:0x02130be6
 gMenuGraphicsUnitStripMarkerState kind:bss addr:0x02130be7
 gMenuGraphicsUnitStripFlagOneStorage kind:bss addr:0x02130beb
 data_02130c04 kind:bss addr:0x02130c04
@@ -8028,7 +8039,8 @@ gTextSubstitutionToken8MessageId kind:bss addr:0x02131ba6
 gTextSubstitutionToken7Value kind:bss addr:0x02131ba8
 gTextSubstitutionToken5Value kind:bss addr:0x02131bac
 gTextSubstitutionToken6MessageId kind:bss addr:0x02131bb0
-data_02131bb2 kind:bss addr:0x02131bb2
+gTextSubstitutionToken4MessageId kind:bss addr:0x02131bb2
+data_02131bb4 kind:bss addr:0x02131bb4
 gDualScreen3D kind:bss addr:0x02131bb8
 gDualScreen3DSequenceRequestState kind:bss addr:0x02131bd4
 gDualScreen3DRenderState kind:bss addr:0x02131bec
@@ -8051,7 +8063,8 @@ gMenuGraphicsSceneTaskRestartPending kind:bss addr:0x02132104
 gMenuGraphicsSceneTaskHandle kind:bss addr:0x02132108
 gMenuGraphicsSceneTaskIndex kind:bss addr:0x0213210c
 gMenuGraphicsSceneTaskDescriptorIndices kind:bss addr:0x02132110
-data_02132164 kind:bss addr:0x02132164
+gMenuGraphicsSceneTaskDescriptors kind:bss addr:0x02132164
+data_02132204 kind:bss addr:0x02132204
 gMenuGraphicsSubTilemapSceneControl kind:bss addr:0x02132208
 data_0213221c kind:bss addr:0x0213221c
 gMenuGraphicsSubTilemapLoadComplete kind:bss addr:0x02132240
@@ -8069,7 +8082,10 @@ gMenuGraphicsSubTilemapSceneBg2CharacterResource kind:bss addr:0x0213236c
 gMenuGraphicsSubTilemapSceneBg0CharacterResource kind:bss addr:0x02132390
 gMenuGraphicsSubTilemapSceneAnimatedPaletteResource kind:bss addr:0x021323b4
 data_021323d8 kind:bss addr:0x021323d8
-data_02132400 kind:bss addr:0x02132400
+gMenuWidgetGridContentFlowObject kind:bss addr:0x02132400
+gMenuWidgetCompositeListElementsHidden kind:bss addr:0x02132404
+gMenuWidgetCompositeListState kind:bss addr:0x02132408
+data_0213240c kind:bss addr:0x0213240c
 gItemMenuControlStateStorage kind:bss addr:0x02132410
 gItemMenuEquipmentItemState kind:bss addr:0x02132440
 gItemSelectSelectionConfirmationSuppressedStorage kind:bss addr:0x021325dc
