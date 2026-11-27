@@ -1,0 +1,44 @@
+field	EfxElement_InitializeSprite|field:Slot.b8|b8	entryKind	keep	The original sequence reader switches on entry+8 with zero for a timed frame, one for a jump and two for an end marker.
+field	EfxElement_InitializeSprite|field:Slot.b9|b9	duration	keep	The original adds the byte at timed-entry+9 to playback duration sums and compares the sum with the stored progress byte.
+type	EfxElement_InitializeSprite|type|Slot	EfxSpriteSequenceEntryInitializationView	keep	The declared sixteen-byte entry view exposes only the original kind and duration bytes without classifying its remaining storage.
+field	EfxElement_InitializeSprite|field:Lst.cnt|cnt	entryCount	keep	Original LDRH at sequence+0x10 bounds the initialization duration scans and the playback entry traversal.
+field	EfxElement_InitializeSprite|field:Lst.slots|slots	entries	keep	The original loads sequence+0x18 and indexes its entries with a sixteen-byte stride in both initialization scans.
+type	EfxElement_InitializeSprite|type|Lst	EfxSpriteSequenceInitializationView	keep	The declared partial sequence view matches the original unsigned count at +0x10 and entry pointer at +0x18.
+field	EfxElement_InitializeSprite|field:Sub.w20|w20	logicalFrameCount	keep	The original initialization uses resource+0x20 for random and modulo frame selection and frame lookup uses it for logical-index clamping or wrapping.
+type	EfxElement_InitializeSprite|type|Sub	EfxSpriteFrameCountView	keep	The declared resource prefix preserves the original word at +0x20 used as the logical frame count.
+field	EfxElement_InitializeSprite|field:P.g|g	releaseWhenFrameUnavailable	keep	Original flag bit two releases the element after unavailable direct-frame drawing when wrapping is disabled and initializes sequence end mode two.
+field	EfxElement_InitializeSprite|field:P.f|f	loopPlayback	keep	Original flag bit three selects direct-frame wrapping and initializes the sequence restart end mode.
+field	EfxElement_InitializeSprite|field:P.a|a	flipXInitializationMode	keep	Original bits six through seven select random X flip for one and the toggled node bit at +0x108 for two.
+field	EfxElement_InitializeSprite|field:P.b|b	flipYInitializationMode	keep	Original bits eight through nine select random Y flip for one and the toggled node bit at +0x108 for two.
+field	EfxElement_InitializeSprite|field:P.c|c	randomizeInitialPlaybackOffset	keep	Original bit ten selects random direct-frame offset or random progress within the sum of timed sequence-entry durations.
+field	EfxElement_InitializeSprite|field:P.d|d	useEmissionCountForInitialPlaybackOffset	keep	Original bit twelve uses node+0x18 modulo the logical frame count or sequence entry count for the nonrandom initial offset path.
+field	EfxElement_InitializeSprite|field:P.e|e	randomizeColorCurveOffset	keep	Original bit fourteen selects the random offset stored at element+0x254 and later subtracted before color-curve evaluation.
+field	EfxElement_InitializeSprite|field:P.b131|b131	spriteSequenceResourceKey	keep	Original resource+0x131 selects direct sprite drawing when zero and sequence-resource playback when nonzero.
+field	EfxElement_InitializeSprite|field:P.h132|h132	colorCurveOffsetRange	keep	Original LDRH at resource+0x132 supplies the unguarded random bound for the color evaluation-index offset.
+field	EfxElement_InitializeSprite|field:P.w134|w134	spriteResource	keep	Original resource+0x134 supplies the frame-count word and is passed as the sprite resource to the frame draw receiver.
+field	EfxElement_InitializeSprite|field:P.w138|w138	spriteSequenceResource	keep	Original resource+0x138 supplies the sequence count and entries and is passed to the playback-state entry reader.
+type	EfxElement_InitializeSprite|type|P	EfxSpriteInitializationResourceView	keep	This partial resource view preserves the original packed controls and pointers while leaving other bits and storage unclassified.
+field	EfxElement_InitializeSprite|field:O.p|p	resourceParameters	keep	Original element+0x10 supplies the resource pointer whose controls and sprite pointers drive this initializer and its draw receiver.
+field	EfxElement_InitializeSprite|field:O.w250|w250	cachedPositionDeltaRotationZIndex	keep	Original drawing stores the projected position-delta angle here and reuses it as rotation Z when the delta magnitude is below five.
+field	EfxElement_InitializeSprite|field:O.h254|h254	colorCurveIndexOffset	keep	The original updater subtracts this unsigned halfword from the evaluation index and clamps a negative result to zero before sampling color.
+field	EfxElement_InitializeSprite|field:O.b256|b256	flipX	keep	Original initialization stores random or alternating X flip here and drawing transfers the byte into the X-flip draw flag.
+field	EfxElement_InitializeSprite|field:O.b257|b257	flipY	keep	Original initialization stores random or alternating Y flip here and drawing transfers the byte into the Y-flip draw flag.
+field	EfxElement_InitializeSprite|field:O.b258|b258	frameIndexOffset	keep	Original direct drawing adds this byte to the frame index except for the unchanged 0xff sentinel.
+field	EfxElement_InitializeSprite|field:O.b259|b259	sequenceEntryIndex	keep	The original sequence reader uses the first byte of the state at element+0x259 as the current sequence-entry index.
+field	EfxElement_InitializeSprite|field:O.b25a|b25a	sequenceEntryProgress	keep	The original sequence reader consumes this byte as elapsed entry progress and writes the selected entry remainder back through STRB.
+field	EfxElement_InitializeSprite|field:O.b25b|b25b	lastSequenceFrameEntryIndex	keep	The original reader records the last passed timed-frame entry in this byte for hold-at-end and self-jump returns.
+field	EfxElement_InitializeSprite|field:O.b25c|b25c	sequenceEndMode	keep	The original reader switches this byte between holding the last frame, restarting the sequence and returning null.
+field	EfxElement_InitializeSprite|field:O.b25d|b25d	textureXFlipEnabled	keep	The original snapshots the texture-X-flip getter into this byte and uses it for texture-U reversal and rotation-Z reflection.
+type	EfxElement_InitializeSprite|type|O	EfxSpriteElementInitializationView	keep	This partial element view preserves the original playback and flip byte widths, color-offset halfword and cached angle word.
+field	EfxElement_InitializeSprite|field:S.w18|w18	emittedElementCount	keep	Original emission increments node+0x18 before initialization and this initializer consumes that word for modulo playback offsets.
+field	EfxElement_InitializeSprite|field:S.x0|x0	alternatingFlipX	keep	Original X mode two toggles node+0x108 bit zero and copies its new value to the element X-flip byte.
+field	EfxElement_InitializeSprite|field:S.x1|x1	alternatingFlipY	keep	Original Y mode two toggles node+0x108 bit one and copies its new value to the element Y-flip byte.
+type	EfxElement_InitializeSprite|type|S	EfxSpriteEmissionNodeView	keep	This partial node view exposes the original emitted-count word and separate alternating flip bits without claiming the unseen node fields.
+param	EfxElement_InitializeSprite|param:EfxElement_InitializeSprite|o	element	keep	Original incoming r0 is the element passed through common initialization and then sprite transform and playback setup.
+param	EfxElement_InitializeSprite|param:EfxElement_InitializeSprite|s	node	keep	Original incoming r1 is the emission node supplying the emitted count and alternating flip latches after common initialization.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line86|p	resourceParameters	keep	This pointer retains the original element+0x10 resource parameters throughout flip and playback initialization.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line87|l	sequenceResource	keep	This pointer retains resource+0x138 while the original count and entry array drive duration scans.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line88|sum	durationSum	keep	The original accumulator sums kind-zero duration bytes for random or count-based offsets and remains the zero failure return on common initialization failure.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line89|e	sequenceEntry	keep	This pointer selects the original sixteen-byte entry whose kind and duration bytes are read in each scan.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line90|i	sequenceEntryIndex	keep	This signed index traverses the original sequence-entry array in both duration scans.
+local	EfxElement_InitializeSprite|local:EfxElement_InitializeSprite:line91|n	remainingFrameEntries	keep	The original modulo-derived signed value decreases only for timed entries until the negative test stops the prefix-duration scan.

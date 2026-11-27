@@ -24,12 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first ninety-two landings covered 5224 verified aliases.
-The ninety-third adds 178 scoped bindings to four effect functions.
-The tree has 9905/10265 global names and 19113 scoped bindings.
+The first ninety-three landings covered 5224 verified aliases.
+The ninety-fourth adds 2 global names and 203 scoped bindings.
+The tree has 9907/10265 global names and 19316 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Effect initialization, emission and drawing scopes are in bulk_bindings_204/ through bulk_bindings_207/.
-The original battle-result flag producer audit is in bulk_battle_outcome_program_role_103/.
-The packed world-map programs verify distinct sprite resources. Their visual roles are open.
+Effect playback scopes are in bulk_bindings_208/ through bulk_bindings_211/.
+The original unit counter and CRT table end audits are in packs 105 and 106.
 Run names.py stale before reusing packs.

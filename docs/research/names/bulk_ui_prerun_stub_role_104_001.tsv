@@ -1,0 +1,1 @@
+func	func_0208a3f0	System_NoOpBeforeNameEntryOrWirelessUi	fix	The original BX LR has exactly two qualified direct calls immediately before the name-entry and wireless-UI launch calls with their argument setup intervening and no established preparation effect.
