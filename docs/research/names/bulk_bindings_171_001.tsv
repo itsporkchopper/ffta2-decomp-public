@@ -1,0 +1,37 @@
+param	ItemInfo_DrawUnitStats|param:SubOam_ClearRange|a	firstOamIndex	keep	The clear receiver starts at this OAM index times eight and stores its narrowed value as the shared sub-OAM cursor.
+param	ItemInfo_DrawUnitStats|param:SubOam_ClearRange|b	lastOamIndex	keep	The clear receiver uses this inclusive final index or substitutes 127 for a negative endpoint while preserving its narrowed count arithmetic.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|a	startOamIndex	keep	The sprite receiver interprets this original operand as a signed-byte starting OAM index and uses the shared cursor when it is negative.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|p	spriteList	keep	The sprite receiver reads the count and sixteen-byte-record pointer from this eight-byte sprite list.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|x	xTranslation	keep	The sprite receiver adds the narrowed horizontal operand to each signed sprite X before packing the OAM coordinate bits.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|y	yTranslation	keep	The sprite receiver adds the narrowed vertical operand to each signed sprite Y before retaining the low coordinate byte.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|e	priority	keep	The original renderer shifts this stack operand ten bits into each OAM attribute-two priority field.
+param	ItemInfo_DrawUnitStats|param:MenuGraphics_DrawSubSprites|g	paletteOverride	keep	The original renderer replaces the part palette with the operand’s low byte unless the full override value is minus one.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|a	signedMode	keep	The number receiver uses this operand to suppress zero differences and select sign glyphs and sign-specific palettes.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|b	value	keep	The displayed numeric operand retains the receiver’s signed-halfword interpretation and its original clamp or overflow-glyph behavior.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|c	maxDigits	keep	The number receiver compares its byte digit index against this maximum digit count.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|d	rightX	keep	The number receiver subtracts digit index times spacing from this horizontal right-edge origin before signed-halfword narrowing.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|e	yPosition	keep	The number receiver forwards this vertical carrier to every glyph sprite without changing the local signed-word prototype.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|f	digitSpacing	keep	The number receiver multiplies this signed spacing by the digit index to place successive glyphs to the left.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|g	showLeadingZeros	keep	The number receiver renders an otherwise absent higher-order zero when this operand is nonzero.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|h	glyphBankSelector	keep	The number receiver selects digit sprite-list base four or fourteen from this operand without assigning a broader font category.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|i	paletteOverride	keep	The number receiver forwards this palette override and retains its original replacement values for positive and negative differences.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|j	priority	keep	The number receiver forwards this operand as each glyph sprite’s OAM priority.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawNumber|k	useOverflowGlyphs	keep	The number receiver emits repeated overflow glyphs above 999 when this operand is nonzero instead of taking the ordinary clamp.
+param	ItemInfo_DrawUnitStats|param:Unit_GetProperty|o	unit	keep	The original passes the selected unit through this operand and Unit_GetProperty retains its original null handling.
+param	ItemInfo_DrawUnitStats|param:Unit_GetProperty|i	propertyId	keep	The receiver dispatches on this property identifier after its original signed range clamp and unit-flag gate.
+param	ItemInfo_DrawUnitStats|param:_s32_div_f|a	numerator	keep	The original learning indicator passes the progress halfword multiplied by 94 as this signed division numerator.
+param	ItemInfo_DrawUnitStats|param:_s32_div_f|b	denominator	keep	The original learning indicator passes the learning-limit halfword as this denominator without introducing a zero guard.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_UploadStatTilemap|a	tilemapIndex	keep	The uploader indexes the tilemap pointer array with this operand before flushing 0x68 bytes and uploading thirteen eight-byte rows without adding bounds.
+param	ItemInfo_DrawUnitStats|param:ItemData_GetRecord|h	itemId	keep	The original getter clamps this item identifier and indexes system table sixteen with a forty-byte record stride.
+param	ItemInfo_DrawUnitStats|param:Unit_CalculateEquipmentStats|out	equipmentStatsOut	keep	The equipment calculator clears sixteen output bytes and writes eight derived-property halfwords through this output pointer.
+param	ItemInfo_DrawUnitStats|param:Unit_CalculateEquipmentStats|o	unit	keep	The equipment calculator passes this selected unit through its original validity checks and derived-property calculations.
+param	ItemInfo_DrawUnitStats|param:Unit_CalculateEquipmentStats|z	equipmentOverride	keep	The equipment calculator forwards this optional replacement equipment-array pointer to its derived-property receiver while this caller supplies zero through an unchanged word declaration.
+param	ItemInfo_DrawUnitStats|param:MI_CpuFill8|p	destination	keep	The original comparison-mode-three path supplies the equipment-stat scratch array as this fill destination.
+param	ItemInfo_DrawUnitStats|param:MI_CpuFill8|v	fillValue	keep	The original comparison-mode-three path supplies zero as the byte-fill value.
+param	ItemInfo_DrawUnitStats|param:MI_CpuFill8|n	byteCount	keep	The original supplies sixteen as this fill length covering all eight equipment-stat halfwords.
+param	ItemInfo_DrawUnitStats|param:SaveData_GetByteVariable|n	variableId	keep	The original special-item branches pass variable identifiers five and six before adding their returned values with signed-halfword narrowing.
+param	ItemInfo_DrawUnitStats|param:Unit_SummarizeAbilityGroupLearning|o	unit	keep	The learning summarizer receives the selected unit whose property ten supplies the requested ability-group selector.
+param	ItemInfo_DrawUnitStats|param:Unit_SummarizeAbilityGroupLearning|id	abilityGroupId	keep	The original caller masks unit property ten to eight bits and the summarizer stores that value in its ability-group query field.
+param	ItemInfo_DrawUnitStats|param:Unit_SummarizeAbilityGroupLearning|out	learningTotalsOut	keep	The summarizer clears four output bytes and writes progress and limit as two halfword totals through this pointer.
+param	ItemInfo_DrawUnitStats|param:ItemInfo_DrawSprites|a	refreshOamRange	keep	The detail sprite receiver uses this operand to request its OAM-range clear and queue operations while this caller passes zero.
+param	ItemInfo_DrawUnitStats|param:valid|h	itemId	keep	The inline predicate accepts only nonzero item identifiers below 0x19c before the record getter is called.

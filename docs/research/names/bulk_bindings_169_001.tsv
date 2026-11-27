@@ -1,0 +1,44 @@
+field	ItemInfo_RebuildDetailContent|field:AbilityListRowFlagsAccess.f|f	useAlternateTextPalette	keep	The original tests row byte five bit four and selects font palette four instead of zero without assigning an ability-policy category.
+field	ItemInfo_RebuildDetailContent|field:AbilityListQueryAccess.b1|b1	learningFilterFlags	keep	The original stores five into query byte one and the learning-filter receiver tests that byte for item and encoded-progress inclusion.
+field	ItemInfo_RebuildDetailContent|field:AbilityListQueryAccess.z|z	useRAbilityRows	keep	The original selector 0x63 sets bit 26 and Unit_BuildAbilityRows dispatches that bit to the R-ability builder.
+field	ItemInfo_RebuildDetailContent|field:AbilityListQueryAccess.w|w	usePAbilityRows	keep	The original selector 0x64 sets bit 27 and Unit_BuildAbilityRows dispatches that bit to the P-ability builder.
+field	ItemInfo_RebuildDetailContent|field:AbilityListQueryAccess.u|u	includeUnequippedRAndPAbilities	keep	The original R and P builders skip the equipped-only comparison when query bit 28 is set while retaining their independent learning filter.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetProperty|o	unit	keep	The original passes the current item-info unit through this property-query operand.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetProperty|i	propertyId	keep	The original supplies exact item-storage and ability-group and unit-type selectors through this property-dispatch operand.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|p	textObjectId	keep	The cached-text receiver reads and destroys and replaces the text object ID through this pointer.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|v	messageId	keep	The cached-text receiver compares and stores this message ID in the cache and forwards it to Msg_GetString.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|a	textX	keep	The original loads signed layout X halfwords here and the cached-text receiver stores the coordinate as a halfword.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|b	textY	keep	The original loads signed layout Y halfwords here and the cached-text receiver stores the coordinate as a halfword.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|c	bgIndex	keep	The receiver forwards this argument through tile-text state to the sub-BG allocation and transfer selector and the caller supplies three.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|q	cachedMessageId	keep	The receiver reads and updates the cached message halfword through this pointer and preserves its existing optional-pointer branch.
+param	ItemInfo_RebuildDetailContent|param:MenuText_UpdateCachedMessage|d	fontPaletteIndex	keep	The receiver stores this argument in the tile-text font-palette field which reaches palette upload and glyph palette selection.
+param	ItemInfo_RebuildDetailContent|param:ItemInfo_UpdateItemIcon|a	iconSlot	keep	The icon receiver indexes character offsets and chooses tilemap rows from this slot operand.
+param	ItemInfo_RebuildDetailContent|param:ItemInfo_UpdateItemIcon|b	itemId	keep	The original icon receiver tests this item ID for zero and otherwise leaves physical r1 intact for ItemIcon_CopyTextureAndGetPaletteIndex.
+param	ItemInfo_RebuildDetailContent|param:ItemInfo_UpdateItemIcon|c	bgIndex	keep	The icon receiver forwards this BG selector to the character transfer and maps it to the matching tilemap transfer kind.
+param	ItemInfo_RebuildDetailContent|param:MenuText_ClearCachedMessage|p	textObjectId	keep	The clear receiver passes this pointer to Obj_DestroyById before resetting its cached message.
+param	ItemInfo_RebuildDetailContent|param:MenuText_ClearCachedMessage|q	cachedMessageId	keep	The clear receiver stores the halfword sentinel 0xffff through this cache pointer.
+param	ItemInfo_RebuildDetailContent|param:Unit_HasFixedLoadoutAbilityGroup|o	unit	keep	The original supplies the current unit to the fixed-loadout predicate before choosing its ability-label arrangement.
+param	ItemInfo_RebuildDetailContent|param:ItemAbility_BuildLearningRows|o	unit	keep	The original passes the current unit to the item-learning builder which resolves its progress pointers.
+param	ItemInfo_RebuildDetailContent|param:ItemAbility_BuildLearningRows|h	itemId	keep	The original passes the item ID whose record supplies up to three learning abilities.
+param	ItemInfo_RebuildDetailContent|param:ItemAbility_BuildLearningRows|c	clearRowCount	keep	The learning-row builder uses this argument for its twelve-byte-row clear length while retaining its fixed three-ability scan.
+param	ItemInfo_RebuildDetailContent|param:ItemAbility_BuildLearningRows|out	learningRows	keep	The learning-row builder writes twelve-byte records through this buffer and the caller reads their ability-ID halfwords.
+param	ItemInfo_RebuildDetailContent|param:MI_CpuFill8|p	destination	keep	The original passes the packed query and allocated progress-pointer storage as byte-clear destinations.
+param	ItemInfo_RebuildDetailContent|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero in this byte-fill operand for query and pointer-array initialization.
+param	ItemInfo_RebuildDetailContent|param:MI_CpuFill8|n	byteCount	keep	The original supplies byte lengths four and 0x80 in this fill-size operand.
+param	ItemInfo_RebuildDetailContent|param:ResourceHeap_Free|a	heapId	keep	The free receiver selects gResourceHeaps by this heap ID and the original caller supplies four.
+param	ItemInfo_RebuildDetailContent|param:ResourceHeap_Free|p	allocation	keep	The free receiver passes this physical allocation address to Heap_FreeAddress in the selected resource heap.
+param	ItemInfo_RebuildDetailContent|param:ResourceHeap_Alloc|a	heapId	keep	The allocator selects resource heap four through this operand for all three ability-related arrays.
+param	ItemInfo_RebuildDetailContent|param:ResourceHeap_Alloc|n	byteCount	keep	The original requests 0x100 or 0x80 bytes here and ResourceHeap_Alloc rounds sizes to four bytes.
+param	ItemInfo_RebuildDetailContent|param:Unit_BuildAbilityRows|a	rowCapacity	keep	The original supplies 32 here and the receiver preserves its early gates and normal-row capacity comparison without adding a bound to the specialized R or P routes.
+param	ItemInfo_RebuildDetailContent|param:Unit_BuildAbilityRows|p	outputRows	keep	The receiver clears and writes eight-byte ability rows through this output pointer with the original 0x100-byte caller allocation unchanged.
+param	ItemInfo_RebuildDetailContent|param:Unit_BuildAbilityRows|o	unit	keep	The original passes the current item-info unit as the ability-row builder unit operand.
+param	ItemInfo_RebuildDetailContent|param:Unit_BuildAbilityRows|f	query	keep	The receiver reads the packed query through this pointer for group selection and learning filters and R or P dispatch.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetAbilityProgressPointer|o	unit	keep	The original passes the current unit to the ability-progress resolver through this unchanged word operand.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetAbilityProgressPointer|a	abilityId	keep	The original loads the row ability halfword into this ability-progress operand.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetAbilityProgressPointer|b	entryIndex	keep	The original loads the row entry-index halfword here while the resolver retains its broader entry-or-label interpretation in other routes.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetAbilityProgressPointer|c	unitType	keep	The original masks unit property six to one byte before passing it in this unit-type operand.
+param	ItemInfo_RebuildDetailContent|param:Unit_GetAbilityProgressPointer|d	learningLimitOutput	keep	The original passes a four-byte limit-array slot here and the downstream resolver writes its learning limit through that address.
+local	ItemInfo_RebuildDetailContent|local:ItemInfo_RebuildDetailContent:line57|i	listRowIndex	keep	This signed local traverses the three learning-row positions and built ability records and six displayed page positions.
+local	ItemInfo_RebuildDetailContent|local:ItemInfo_RebuildDetailContent:line60|x	abilityTextX	keep	The original six-position switch assigns this signed X layout value before the cached-text receiver stores its halfword coordinate.
+local	ItemInfo_RebuildDetailContent|local:ItemInfo_RebuildDetailContent:line60|y	abilityTextY	keep	The original six-position switch assigns this signed Y layout value before the cached-text receiver stores its halfword coordinate.
+local	ItemInfo_RebuildDetailContent|local:ItemInfo_RebuildDetailContent:line118|state	abilityBuildState	keep	This block-local pointer addresses item-info state while the original group selector constructs the packed ability query.

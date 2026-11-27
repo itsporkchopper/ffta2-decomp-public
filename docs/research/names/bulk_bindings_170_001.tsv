@@ -1,0 +1,44 @@
+field	ItemInfo_DrawSprites|field:ItemInfoDetailPanelAccess.f8|f8	transitionState	keep	The detail-transition getter returns this exact word at panel offset eight and the original draw path requires value two before drawing the selected-row marker.
+param	ItemInfo_DrawSprites|param:SubOam_ClearRange|a	firstOamIndex	keep	The original clear receiver starts at this OAM index and stores its narrowed value as the shared sub-OAM cursor.
+param	ItemInfo_DrawSprites|param:SubOam_ClearRange|b	lastOamIndex	keep	The original clear receiver includes this final OAM index and substitutes 0x7f for a negative operand while retaining its byte-narrowed span arithmetic.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSprites|a	startOamIndex	keep	The draw receiver uses this signed-byte starting OAM index or substitutes the shared cursor when it is negative.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSprites|p	spriteList	keep	The receiver reads the count and sprite pointer from this eight-byte list and traverses its sixteen-byte part records.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSprites|e	priority	keep	The receiver shifts this original operand ten bits into each OAM attribute-two priority field.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSprites|g	paletteOverride	keep	The receiver replaces the sprite palette with the narrowed override only when this operand differs from minus one.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|p	spriteList	keep	The range receiver reads the count and part pointer from this eight-byte sprite list without adding bounds checks.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|a	firstSpriteIndex	keep	The original range receiver starts its inclusive part traversal at this signed sprite index.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|b	lastSpriteIndex	keep	The original range receiver uses this inclusive end index or the list final index when the operand precedes the start and retains byte narrowing.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|c	offsetX	keep	The range receiver adds the narrowed horizontal operand to each signed sprite X coordinate while the local prototype remains unchanged.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|d	offsetY	keep	The range receiver adds the narrowed vertical operand to each signed sprite Y coordinate while the local prototype remains unchanged.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|e	priority	keep	The range receiver inserts the narrowed operand shifted ten into each OAM attribute-two priority field.
+param	ItemInfo_DrawSprites|param:MenuGraphics_DrawSubSpriteRange|g	paletteOverride	keep	The range receiver replaces each part palette only when this original override operand differs from minus one.
+param	ItemInfo_DrawSprites|param:Unit_HasFixedLoadoutAbilityGroup|o	unit	keep	The original passes the current item-info unit to the fixed-loadout group predicate before choosing the sprite arrangement.
+param	ItemInfo_DrawSprites|param:ItemAbility_BuildLearningRows|o	unit	keep	The learning-row receiver queries this unit for ability progress while the caller retains its unchanged word declaration.
+param	ItemInfo_DrawSprites|param:ItemAbility_BuildLearningRows|h	itemId	keep	The receiver validates this item ID before reading its three possible learning-ability and label entries.
+param	ItemInfo_DrawSprites|param:ItemAbility_BuildLearningRows|c	clearRowCount	keep	The receiver clears this count times twelve bytes while its actual ability scan remains fixed at three without a new output capacity guard.
+param	ItemInfo_DrawSprites|param:ItemAbility_BuildLearningRows|out	learningRows	keep	The receiver writes twelve-byte ability-learning records to this buffer and this caller retains the exact 0x24-byte local storage.
+param	ItemInfo_DrawSprites|param:ItemInfo_GetAbilityIconIndex|a	abilityId	keep	The original loads an ability halfword from the learning row and the receiver maps that ability ID range to its icon index.
+param	ItemInfo_DrawSprites|param:ItemInfo_UploadAbilityProgressBar|a	barSlot	keep	The original narrows the row index to a byte and the upload receiver selects the matching texture destination for the bar slot.
+param	ItemInfo_DrawSprites|param:ItemInfo_UploadAbilityProgressBar|b	progressValue	keep	The original supplies the packed progress byte and the upload receiver retains its zero-limit and completion and partial-fill paths.
+param	ItemInfo_DrawSprites|param:ItemInfo_UploadAbilityProgressBar|c	progressLimit	keep	The original narrows the limit to the declared halfword operand before the receiver uses it for completion comparison and partial-bar division.
+param	ItemInfo_DrawSprites|param:ItemInfo_UploadJobLabel|a	labelSlotIndex	keep	The original narrows the learning-row index to a byte before the label receiver chooses the row texture destination.
+param	ItemInfo_DrawSprites|param:ItemInfo_UploadJobLabel|b	jobLabelId	keep	The original forwards the row label byte and the label upload receiver resolves it through JobLabel_GetAtlasIndex.
+param	ItemInfo_DrawSprites|param:AbilityProgress_GetDisplayValue|a	progressValue	keep	The receiver multiplies this value by ten and clamps the signed result to zero through 999 before the caller narrows it to a halfword.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|a	signedMode	keep	The number receiver uses this operand to suppress zero and choose sign handling and sign-specific palettes.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|b	value	keep	The caller passes a signed-halfword numeric value through this unchanged word declaration and the number receiver retains its original narrowing.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|c	maxDigits	keep	The number receiver compares its digit index against this maximum digit count for ordinary and overflow glyphs.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|d	rightX	keep	The number receiver subtracts digit index times spacing from this horizontal right-edge origin.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|e	y	keep	The number receiver forwards this vertical position to each glyph sprite while preserving the local signed-word declaration.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|f	digitSpacing	keep	The number receiver multiplies this signed spacing by the digit index when positioning successive glyphs.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|g	showLeadingZeros	keep	The number receiver renders a higher-order zero when this operand is nonzero without changing its other digit tests.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|h	glyphBankSelector	keep	The number receiver selects one of two digit sprite-list bases using this operand without assigning a broader font category.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|i	paletteOverride	keep	The number receiver forwards this palette override and can replace it with its original positive or negative sign palettes.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|j	priority	keep	The number receiver forwards this operand as the OAM priority for each glyph sprite.
+param	ItemInfo_DrawSprites|param:ItemInfo_DrawNumber|k	useOverflowGlyphs	keep	The number receiver draws repeated overflow glyphs above 999 when this operand is nonzero and otherwise retains the numeric clamp.
+param	ItemInfo_DrawSprites|param:Unit_GetProperty|o	unit	keep	The original passes the current item-info unit to each of the four resource-value property reads.
+param	ItemInfo_DrawSprites|param:Unit_GetProperty|i	propertyId	keep	The original passes property selectors 0x1d through 0x20 through this exact property-dispatch operand without renaming their gameplay taxonomy.
+param	ItemInfo_DrawSprites|param:_s32_div_f|a	numerator	keep	The original signed division receives the signed-halfword current value multiplied by 0x2c as this numerator.
+param	ItemInfo_DrawSprites|param:_s32_div_f|b	denominator	keep	The original signed division receives the paired signed-halfword limit as this denominator without adding a zero guard.
+local	ItemInfo_DrawSprites|local:ItemInfo_DrawSprites:line39|x	progressValueOffsetX	keep	The original six-way switch loads this signed horizontal layout offset and adds it to the panel X before narrowing the displayed progress-limit number position.
+local	ItemInfo_DrawSprites|local:ItemInfo_DrawSprites:line39|y	progressValueOffsetY	keep	The original six-way switch loads this signed vertical layout offset and adds it to the panel Y before narrowing the displayed progress-limit number position.
+local	ItemInfo_DrawSprites|local:ItemInfo_DrawSprites:line41|i	abilityRowIndex	keep	This signed index traverses paged ability-progress entries and twelve-byte learning rows while preserving the original indexed reads before the six-row limit test.
