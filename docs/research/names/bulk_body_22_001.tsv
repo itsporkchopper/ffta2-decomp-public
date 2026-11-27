@@ -1,0 +1,26 @@
+func	func_02021bfc	EfxCommon_SetDrawingSuppressed	keep	Resolves the common handle key and updates instance bit 7 at 0x228, which the draw loop tests to skip rendering.
+func	func_02025a98	EfxPool_SetDrawingSuppressed	keep	Resolves the pooled handle and updates drawing-suppression mask 0x80 while preserving its unchecked lookup dereference.
+func	func_0205c2d0	UnitActor_QueuePaletteUpdatesEnabled	keep	Queues command 11 with the byte consumed by UnitActor_SetPaletteUpdatesEnabled in the actor command dispatcher.
+func	func_0205cac4	Unit_IsDisplacementBlocked	keep	The displacement feasibility caller rejects this missing-slot, unit-predicate or battle-mask-0x4000 condition.
+func	func_0205d878	Unit_SetFirstBattleRelationPartner	keep	Stores the supplied unit battle-slot index or zero into relation byte 0x21, paired with the first getter and relation cleanup.
+func	func_0205d8b0	Unit_GetFirstBattleRelationPartner	keep	Resolves nonzero battle-slot property 0x42 from byte 0x21 to its unit partner, matching the setter and cleanup.
+func	func_0205d8d0	Unit_GetSecondBattleRelationPartner	keep	Resolves nonzero battle-slot property 0x43 from byte 0x22 to the separately cleared second relation partner.
+func	func_0205d8f0	Unit_SetSecondBattleRelationPartner	keep	Stores the supplied unit battle-slot index or zero into the second relation byte 0x22.
+func	func_02063eac	Battle_ClearCollectedUnitFlagFourteen	keep	Collects units in mode 5 and clears raw flag index 14 on each returned unit without assigning status meaning.
+func	func_02066b14	Battle_SetUnitReadinessToOneHundred	keep	Stores 100 in the slot readiness halfword at 0x12 used by the order-leader readiness helper.
+func	func_02066b2c	Battle_ClearUnitReadiness	keep	Zeros the same slot readiness halfword at 0x12 read by the unit-order readiness machinery.
+func	func_02066b44	Battle_HasCollectedUnitWithinOneTile	keep	Tests other collected units for Manhattan tile distance at most one, retaining coincident positions and excluding self.
+func	func_02091904	EventScript_SetResumeCommandOffset	keep	Stores the scene-entry command offset later restored to the execution offset by the scene-return opcode.
+func	func_02091924	EventScript_SetResumeQueuedScriptId	keep	Stores the queued script ID later enqueued by the scene-return opcode before execution resumes.
+func	func_0209194c	EventScript_SetSceneResumeFlag	keep	Stores the truncated resume bit cleared on scene-mode entry and set after restoring the saved script and command offset.
+func	func_0209c65c	EventScript_StartInputFadeOutTask	keep	Creates the input-fade task only when absent and initializes its shared completion and cleanup-control state.
+func	func_0209c728	EventScript_RequestInputFadeOutResourceCleanup	keep	Clears the control whose zero branch requests worker pause and shared effect cleanup after the input-triggered fade.
+func	func_020bd24c	SaveData_SetSelectedMessageIndex	keep	Writes metadata byte 0x44 selected by the message-index window and returned by SaveData_GetSelectedMessageIndex.
+func	func_020c2a00	Battle_DispatchUnitAiGameDataNative	keep	The unit-AI initializer installs this callback that returns completion for IDs 5 and 6 and dispatches other IDs as game-data operations.
+func	func_020d0f1c	EfxCommon_SetHandlePlaybackAndDrawingEnabled	keep	World-map common-effect callers use this wrapper to enable playback with drawing or disable playback while suppressing drawing.
+func	func_020daf88	UiWindow_AdvanceChildSequenceWaitCommand	keep	Original instructions pass the existing child window to the command query and advance it only for current command type 4.
+func	func_020daff4	UiWindow_BuildEntryTitleSequence	keep	The entry-title handler invokes this resource-request and command-buffer builder before showing the host.
+func	func_020db1ac	UiWindow_BuildBattleStartBannerSequence	keep	The battle-start banner handler invokes this resource, animation-parameter and timed-command sequence builder.
+func	func_020db480	UiWindow_BuildBattleStartTextSequence	keep	The battle-start text handler invokes this resource-and-message sequence builder with its conditional saved-display update commands.
+func	func_020db8b8	UiWindow_OpenMessageIndexSelectionPrompt	keep	Builds and opens the selection-feedback message request and moves child-request focus while retaining both parameter branches.
+func	func_020db9a0	UiWindow_UpdateMessageIndexSelectionSequence	keep	The selection handler invokes this prompt polling and destruction, lower-display transition, delay and resource-release state update.

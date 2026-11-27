@@ -1,0 +1,25 @@
+func	func_020dc6c4	UiWindow_BuildTimedBattleStartSequence	keep	The timed battle-start handler invokes this resource-display command builder with delays and effect commands before showing the window.
+func	func_020dcd3c	UiWindow_BuildGameOverSequence	keep	The game-over handler invokes this resource-display sequence builder with an audio player, delays and retained raw command operands.
+func	func_020df8fc	UiWindow_CreateEntryTitleSequenceIfAbsent	keep	Guards the entry-title slot and creates its named handler using the supplied descriptor or the existing default.
+func	func_020df968	UiWindow_CreateBattleStartBannerSequenceIfAbsent	keep	Guards slot 16 and creates the battle-start banner handler using the supplied descriptor or the existing default.
+func	func_020df9d4	UiWindow_CreateBattleStartTextSequenceIfAbsent	keep	Guards slot 15 and creates the battle-start text handler with its descriptor and explicit zero mode.
+func	func_020dfc04	UiWindow_CreateTimedBattleStartSequenceIfAbsent	keep	Guards slot 13 and creates the timed battle-start handler without an initialization payload.
+func	func_020dfc54	UiWindow_CreateBattleClearSequence	keep	Creates the battle-clear handler with the descriptor while retaining the original slot-13 guard despite that handler occupying slot 12.
+func	func_020dfcc0	UiWindow_CreateGameOverSequenceIfAbsent	keep	Guards slot 11 and creates the game-over handler without an initialization payload.
+func	func_020e50ec	ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks	keep	For a completed group releases its resources and requests the common banks recorded when displaced, while incomplete groups only receive a destroy request.
+func	func_020ee244	BattleScript_DispatchSecondaryNativeOrGameData	keep	Original instructions try the secondary five-entry native table and restore both operands before falling back to game-data dispatch.
+func	func_020f5054	MenuWidget_GetEntryInitialDayCountdown	keep	Returns descriptor byte 0x63 copied into member day-countdown bytes by MenuWidget_InitializeEntryGroupCountdown.
+func	func_020f506c	MenuWidget_StoreEntryEvaluationSummary	keep	Stores the caller packed evaluation byte and optionally updates the saved three-bit substate under the existing state predicate.
+func	func_020f5520	MenuWidget_InitializeEntryGroupCountdownForEvaluation	keep	Original thunk forwards the entry ID with the optional unit-summary update disabled before ClanPub stores evaluation results.
+func	func_020f5e20	MenuWidget_SetEntryResultBonusSelector	keep	Writes the saved byte returned by MenuWidget_GetEntryResultBonusSelector for the result-bonus calculations.
+func	func_020fbe50	UiWindow_SelectEntryResultUnit	keep	Selects an associated entry unit with the existing flag preference or the roster fallback for the result flow.
+func	func_020fe700	UiWindow_AnimateItemRewardIndicator	keep	Updates the reward indicator vertical oscillation and four texture-rectangle frames under the existing phase guard.
+func	func_020fe9a4	UiWindow_CreateItemRewardIndicator	keep	Creates the item-reward indicator handler with the layout payload and preserves physical r0 for its list caller.
+func	func_020fe9d8	UiWindow_PopulateItemRewardRow	keep	Configures the row label visibility, item icon texture and palette, row texture rectangle and item-name message.
+func	func_020fec7c	UiWindow_CreateItemRewardRow	keep	Creates the item-reward row handler from its row index, item ID, texture payload and layout payload.
+func	func_020fecf0	UiWindow_SelectAndRequestItemRewards	keep	Selects at most three reward item IDs using existing counters and random fallback and requests unchecked inventory increments.
+func	func_020fee04	UiWindow_UpdateItemRewardList	keep	Advances reward-list child creation, readiness waits, confirmation input, sound fade and child cleanup.
+func	func_020ff234	UiWindow_CreateItemRewardList	keep	Creates the item-reward list handler with the layout payload and preserves the object in physical r0.
+func	func_02100300	UiWindow_ProcessEntryResultFlowState	keep	Polls result-flow children and delays, performs the saved-entry updates and returns the next state consumed by the result handler.
+func	func_0210086c	UiWindow_EnterEntryGrowthAndItemRewardsState	keep	Performs growth-and-item-rewards state-entry actions including growth-child creation, conditional rewards and final destruction.
+func	func_0210099c	UiWindow_ProcessEntryGrowthAndItemRewardsState	keep	Returns successive growth-and-item-rewards states after stream fade and drain, growth-child closure, reward delay and item-list closure.

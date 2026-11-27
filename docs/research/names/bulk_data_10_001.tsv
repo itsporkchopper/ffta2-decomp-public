@@ -1,0 +1,61 @@
+data	data_0211afe8	gUiWindowEntryTitleSequenceLoadDescriptor	keep	The title-sequence handler supplies the complete eight-byte descriptor to ResourceLoad_Start with count one.
+data	data_0211aff0	gUiWindowBattleStartBannerSequenceLoadDescriptor	keep	The banner-sequence handler supplies this separate eight-byte descriptor to ResourceLoad_Start with count one.
+data	data_0211aff8	gUiWindowBattleStartTextSequenceLoadDescriptors	keep	The battle-start text handler submits three eight-byte descriptors covering the full 24-byte allocation.
+data	data_0211b010	gUiWindowMessageIndexSelectionLoadDescriptors	keep	The message-index selection handler submits four eight-byte descriptors covering all 32 linked bytes.
+data	data_0211b04c	gUiWindowTimedBattleStartSequenceLoadDescriptor	keep	The timed battle-start handler submits this full eight-byte descriptor with count one.
+data	data_0211b084	gUiWindowPercentAndValueTransitions	keep	The percent/value handler copies all 16 bytes into the two transition slots configured by UiObj_ConfigureTransitions.
+data	data_0211b1d8	gMenuWidgetEntryStateOrderFilterMasks	keep	Both saved-order helpers index the four-word allocation and pass its masks to MenuWidget_MatchesEntryFilter.
+data	data_0211b604	gUiWindowEntryUnitGrowthLayoutTransitions	keep	The entry-unit growth layout handler copies the complete 16-byte pair into its transition configuration.
+data	data_0211b62a	gUiWindowItemRewardIndicatorTransitions	keep	The reward-indicator handler copies all 16 linked bytes and configures its two transition slots.
+data	data_0211b640	gUiWindowItemRewardRowTransitions	keep	The reward-row handler copies this complete 16-byte transition pair before configuring the row object.
+data	data_0211b65e	gUiWindowEntryResultInitialTextExcludedEntryIds	keep	Entry-result state three compares the sole halfword against the selected entry ID before omitting initial segmented text.
+data	data_0211c5b0	gScriptBuiltinTryGetEntryPlacementTileArgumentFormat	keep	TryGetEntryPlacementTile decodes the index and two output addresses using this complete eight-byte format allocation with its original zero suffix.
+data	data_0211c664	gScriptBuiltinSelectUnitAboveOrderLeaderWhenNonzeroArgumentFormat	keep	SelectUnitAboveOrderLeaderWhenNonzero decodes one argument using this four-byte format allocation and retains physical argument forwarding.
+data	data_0211d434	gScriptBuiltinSelectPairedAiAbilitiesAndPositionsArgumentFormat	keep	SelectPairedAiAbilitiesAndPositions decodes twelve arguments with this 28-byte format allocation and retains its zero suffix.
+data	data_0211d6a8	gScriptBuiltinUnitDataProperty164QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 164 using this complete four-byte format allocation.
+data	data_0211d6ac	gScriptBuiltinUnitDataProperty165QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 165 using this complete four-byte format allocation.
+data	data_0211d6b0	gScriptBuiltinUnitDataProperty166QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 166 using this complete four-byte format allocation.
+data	data_0211d6b4	gScriptBuiltinUnitDataProperty167QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 167 using this complete four-byte format allocation.
+data	data_0211d6b8	gScriptBuiltinUnitDataProperty168QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 168 using this complete four-byte format allocation.
+data	data_0211d6bc	gScriptBuiltinUnitDataProperty169QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 169 using this complete four-byte format allocation.
+data	data_0211d6c0	gScriptBuiltinUnitDataProperty170QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 170 using this complete four-byte format allocation.
+data	data_0211d6c4	gScriptBuiltinUnitDataProperty171QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 171 using this complete four-byte format allocation.
+data	data_0211d6c8	gScriptBuiltinUnitDataProperty172QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 172 using this complete four-byte format allocation.
+data	data_0211d6cc	gScriptBuiltinUnitDataProperty173QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 173 using this complete four-byte format allocation.
+data	data_0211d6d0	gScriptBuiltinUnitDataProperty174QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 174 using this complete four-byte format allocation.
+data	data_0211d6d4	gScriptBuiltinUnitDataProperty175QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 175 using this complete four-byte format allocation.
+data	data_0211d6d8	gScriptBuiltinUnitDataProperty176QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 176 using this complete four-byte format allocation.
+data	data_0211d6dc	gScriptBuiltinUnitDataProperty177QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 177 using this complete four-byte format allocation.
+data	data_0211d6e0	gScriptBuiltinUnitDataProperty178QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetDataProperty selector 178 using this complete four-byte format allocation.
+data	data_0211d6e4	gScriptBuiltinWriteEntryPlacementTileOutputsArgumentFormat	keep	WriteEntryPlacementTileOutputs decodes the index and two output addresses using this full eight-byte format allocation.
+data	data_0211d6ec	gScriptBuiltinUnitProperty9QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 9 using this complete four-byte format allocation.
+data	data_0211d6f0	gScriptBuiltinUnitProperty4QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 4 using this complete four-byte format allocation.
+data	data_0211d6f4	gScriptBuiltinUnitProperty5QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 5 using this complete four-byte format allocation.
+data	data_0211d6f8	gScriptBuiltinUnitProperty6QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 6 using this complete four-byte format allocation.
+data	data_0211d6fc	gScriptBuiltinUnitProperty10QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 10 using this complete four-byte format allocation.
+data	data_0211d700	gScriptBuiltinUnitProperty11QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 11 using this complete four-byte format allocation.
+data	data_0211d704	gScriptBuiltinUnitProperty14QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 14 using this complete four-byte format allocation.
+data	data_0211d708	gScriptBuiltinUnitProperty15QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 15 using this complete four-byte format allocation.
+data	data_0211d70c	gScriptBuiltinUnitProperty16QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 16 using this complete four-byte format allocation.
+data	data_0211d710	gScriptBuiltinUnitProperty20QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 20 using this complete four-byte format allocation.
+data	data_0211d714	gScriptBuiltinUnitProperty21QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 21 using this complete four-byte format allocation.
+data	data_0211d718	gScriptBuiltinUnitProperty22QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 22 using this complete four-byte format allocation.
+data	data_0211d71c	gScriptBuiltinUnitProperty23QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 23 using this complete four-byte format allocation.
+data	data_0211d720	gScriptBuiltinUnitProperty24QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 24 using this complete four-byte format allocation.
+data	data_0211d724	gScriptBuiltinUnitProperty25QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 25 using this complete four-byte format allocation.
+data	data_0211d728	gScriptBuiltinUnitProperty26QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 26 using this complete four-byte format allocation.
+data	data_0211d72c	gScriptBuiltinUnitProperty27QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 27 using this complete four-byte format allocation.
+data	data_0211d730	gScriptBuiltinUnitProperty28QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 28 using this complete four-byte format allocation.
+data	data_0211d734	gScriptBuiltinUnitProperty29QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 29 using this complete four-byte format allocation.
+data	data_0211d738	gScriptBuiltinUnitProperty30QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 30 using this complete four-byte format allocation.
+data	data_0211d73c	gScriptBuiltinUnitProperty31QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 31 using this complete four-byte format allocation.
+data	data_0211d740	gScriptBuiltinUnitProperty32QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 32 using this complete four-byte format allocation.
+data	data_0211d744	gScriptBuiltinUnitProperty33QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 33 using this complete four-byte format allocation.
+data	data_0211d748	gScriptBuiltinUnitProperty34QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 34 using this complete four-byte format allocation.
+data	data_0211d74c	gScriptBuiltinUnitProperty35QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 35 using this complete four-byte format allocation.
+data	data_0211d750	gScriptBuiltinUnitProperty36QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 36 using this complete four-byte format allocation.
+data	data_0211d754	gScriptBuiltinUnitProperty8QueryArgumentFormat	keep	The dispatcher decodes one unit argument before Unit_GetProperty selector 8 using this complete four-byte format allocation.
+data	data_0211d758	gScriptBuiltinUnitProperty37IndexedQueryArgumentFormat	keep	The dispatcher decodes a unit and index before indexing the signed-halfword result of property 37 using this eight-byte format allocation.
+data	data_0211d760	gScriptBuiltinUnitProperty2QueryArgumentFormat	keep	The dispatcher decodes one unit argument before querying property 2 with this complete four-byte format allocation.
+data	data_0211d764	gScriptBuiltinUnitFlagTestArgumentFormat	keep	The dispatcher decodes a unit and flag index before Unit_TestFlagSafe using this complete eight-byte format allocation.
+data	data_0211e0f4	gHelpWindowObjectId	keep	Creation stores the window object ID through the parent base plus eight and close/destroy users access the same complete four-byte sentinel word.

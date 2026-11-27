@@ -1,0 +1,10 @@
+func	func_02040e48	Color_RequestZeroAddressAllocationFallback	keep	It arms the shared flag whose allocation-failure branch selects address zero and clears the request instead of choosing the default 0x100 fallback.
+func	func_0208a5d4	Graphics_GetLastRequestedFadeMode	keep	It returns the byte where Graphics_RequestScreenFade stores the requested mode after masking off screen-selection bits.
+func	func_0208abd0	PartyMenu_GetInitialSelectedUnit	keep	It returns the same unit word written by PartyMenu_SetInitialSelectedUnit and consumed by grouped unit-entry selection.
+func	func_0208abf0	PartyMenu_IsSceneMusicEnabled	keep	It returns the raw byte tested by the PartyMenu lifecycle before loading and starting its scene MIDI.
+func	func_0208ac00	PartyMenu_SetSceneMusicEnabled	keep	It stores the raw scene-music gate written by PartyMenu_RunSceneTask and tested by the PartyMenu lifecycle before the MIDI load.
+func	func_0209247c	Battle_InitializeTileSearchQueueAndBuffer	keep	It allocates and fills the shared 0x1000-byte tile-search buffer, clears the request head and resets the worker bit used by the same queue subsystem.
+func	func_020cbac8	ResourceLoad_GetEntryTemplateData	keep	It returns loaded entry-data payload 1, which the template property and placement-resolution consumers index in 0x3c-byte records.
+func	func_020e18d0	HelpWindow_IsRequestUpdateComplete	keep	It tests the completion byte cleared before request updates and restored by synchronous completion, recreation completion and destruction.
+func	func_02101bb0	MenuTransition_SetBlackFadeEnabled	keep	It stores the mode that MenuTransition_RunTask tests to choose black versus white fading, preserving nonzero-versus-zero behavior.
+func	func_021129b8	Title_SetInitialEventChoiceIndex	keep	It stores the title binary-choice index later passed to Setup_RunInitialEventSequence by Title_RunScene without assigning a gameplay interpretation.
