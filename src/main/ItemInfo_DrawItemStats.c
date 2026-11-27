@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern struct { u8 f0, f1; u8 pad_a[2]; u16 itemId; } gItemInfoState;
-extern struct { s16 h[0x60]; } data_02132c14;
+extern struct { s16 h[0x60]; } gItemInfoViewLayoutPrefix;
 typedef struct { u16 a, b; u8 c, d; u8 e[2]; } SpriteListEntryAccess;
 extern struct { u8 pad[0xc]; SpriteListEntryAccess *spriteLists; } gItemInfoSpriteLoad;
 extern u32 gItemInfoDetailTextHandles[];
@@ -27,7 +27,7 @@ extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, vo
 extern void MenuText_ClearCachedMessage(void *p, void *q);
 extern void MenuGraphics_QueueSubOam(void);
 
-#define C(o) data_02132c14.h[(o) / 2]
+#define C(o) gItemInfoViewLayoutPrefix.h[(o) / 2]
 
 void ItemInfo_DrawItemStats(void)
 {

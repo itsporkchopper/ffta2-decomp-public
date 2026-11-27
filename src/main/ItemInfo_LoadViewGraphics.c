@@ -19,7 +19,7 @@ extern u8 gItemInfoStatTilemapLoadArrayTail[];
 extern u8 gItemInfoFirstStatTilemapLoadPayload[];
 extern u32 gItemInfoStatTilemapPointers[];
 extern u8 gItemInfoAbilityProgressBarTemplate[];
-extern u8 data_02132c14[];
+extern u8 gItemInfoViewLayoutPrefix[];
 extern ItemInfoGraphicsStateAccess gItemInfoState;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -161,6 +161,6 @@ c3:
         if (i < 0x15) goto b3;
     }
     ItemInfo_AllocateItemIconTiles();
-    MenuGraphics_LoadSubResourcePositions(yieldContext, 1, data_02132c14);
+    MenuGraphics_LoadSubResourcePositions(yieldContext, 1, gItemInfoViewLayoutPrefix);
     gItemInfoState.viewGraphicsActive = 1;
 }

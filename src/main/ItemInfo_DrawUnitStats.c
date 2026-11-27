@@ -9,28 +9,28 @@ typedef struct { u16 learningProgressSum; u16 learningLimitSum; s16 equipmentSta
 extern ItemInfoUnitStatAccess gItemInfoState;
 extern s32 gItemInfoDetailPanel;
 extern SpriteListPointerAccess gItemInfoSpriteLoad;
-extern s16 data_02132c14[];
+extern s16 gItemInfoViewLayoutPrefix[];
 extern s32 gItemInfoStatComparison;
 extern s16 gItemInfoComparisonStats[];
 
-extern void SubOam_ClearRange(s32 a, s32 b);
-extern s32 MenuGraphics_DrawSubSprites(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
+extern void SubOam_ClearRange(s32 firstOamIndex, s32 lastOamIndex);
+extern s32 MenuGraphics_DrawSubSprites(s32 startOamIndex, void *spriteList, s32 xTranslation, s32 yTranslation, s32 priority, s32 f, s32 paletteOverride, s32 h);
 extern void MenuGraphics_QueueSubOam(void);
-extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern u32 Unit_GetProperty(u32 o, u32 i);
-extern s32 _s32_div_f(s32 a, s32 b);
+extern void ItemInfo_DrawNumber(s32 signedMode, s32 value, s32 maxDigits, s32 rightX, s32 yPosition, s32 digitSpacing, s32 showLeadingZeros, s32 glyphBankSelector, s32 paletteOverride, s32 priority, s32 useOverflowGlyphs);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern s32 _s32_div_f(s32 numerator, s32 denominator);
 extern u32 ItemInfo_GetUnitStatsIconIndex(u32 o);
-extern void ItemInfo_UploadStatTilemap(u32 a);
-extern ItemStatFieldsAccess *ItemData_GetRecord(u32 h);
-extern void Unit_CalculateEquipmentStats(void *out, u32 o, u32 z);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 SaveData_GetByteVariable(u32 n);
-extern void Unit_SummarizeAbilityGroupLearning(u32 o, u32 id, void *out);
-extern void ItemInfo_DrawSprites(u32 a);
+extern void ItemInfo_UploadStatTilemap(u32 tilemapIndex);
+extern ItemStatFieldsAccess *ItemData_GetRecord(u32 itemId);
+extern void Unit_CalculateEquipmentStats(void *equipmentStatsOut, u32 unit, u32 equipmentOverride);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern s32 SaveData_GetByteVariable(u32 variableId);
+extern void Unit_SummarizeAbilityGroupLearning(u32 unit, u32 abilityGroupId, void *learningTotalsOut);
+extern void ItemInfo_DrawSprites(u32 refreshOamRange);
 
-static inline s32 valid(u32 h) { if (h != 0 && h < 0x19c) return 1; return 0; }
+static inline s32 valid(u32 itemId) { if (itemId != 0 && itemId < 0x19c) return 1; return 0; }
 
-#define C data_02132c14
+#define C gItemInfoViewLayoutPrefix
 
 #define BLK(fld, sp0, last) \
     if (itemRecord->fld != 0) ItemInfo_DrawNumber(0, itemRecord->fld, 3, C[0x2a / 2], C[sp0 / 2], C[0xa / 2], 0, 1, last, 0, 0);
