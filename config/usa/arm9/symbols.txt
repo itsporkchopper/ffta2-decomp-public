@@ -4708,7 +4708,7 @@ Battle_PrependUnmarkedReferenceComparableAiAbilityEntries kind:function(arm,size
 Battle_PrependUnmarkedAiAbilityEntries kind:function(arm,size=0x5c) addr:0x020ca080
 Battle_GetCurrentAiActionList kind:function(arm,size=0x1c) addr:0x020ca0dc
 Battle_FindAiAbilityUnitRecordInList kind:function(arm,size=0x4c) addr:0x020ca0f8
-func_020ca144 kind:function(arm,size=0x110) addr:0x020ca144
+Battle_HasFilteredUnitWithTable20Record204Flag kind:function(arm,size=0x110) addr:0x020ca144
 Battle_TestAiAbilityTargetPositions kind:function(arm,size=0x1a4) addr:0x020ca254
 Touch_GetPos kind:function(arm,size=0x58) addr:0x020ca3f8
 Touch_GetFlags kind:function(arm,size=0x34) addr:0x020ca450
@@ -7973,7 +7973,8 @@ gMenuGraphicsUnitStripScrollRequestMode kind:bss addr:0x021306c4
 gMenuGraphicsUnitStripScaleFx12 kind:bss addr:0x021306c8
 gMenuGraphicsUnitStripScaleStepFx12 kind:bss addr:0x021306cc
 gMenuGraphicsUnitStripSecondaryScaleState kind:bss addr:0x021306d0
-data_021306d8 kind:bss addr:0x021306d8
+gMenuGraphicsUnitListTransitionHeader kind:bss addr:0x021306d8
+data_021306da kind:bss addr:0x021306da
 gMenuGraphicsUnitListTransitionPayload kind:bss addr:0x021306dc
 gMenuGraphicsFirstQueuedUnitStripShiftActive kind:bss addr:0x0213073c
 data_0213073d kind:bss addr:0x0213073d
@@ -7984,7 +7985,7 @@ gMenuGraphicsFirstQueuedUnitStripShiftStepIndex kind:bss addr:0x02130769
 data_0213076a kind:bss addr:0x0213076a
 gMenuGraphicsQueuedUnitStripShiftRequests1To19 kind:bss addr:0x0213076c
 data_02130afc kind:bss addr:0x02130afc
-data_02130b10 kind:bss addr:0x02130b10
+gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage kind:bss addr:0x02130b10
 gMenuGraphicsUnitPropertyIconStates kind:bss addr:0x02130bbc
 data_02130bc5 kind:bss addr:0x02130bc5
 gMenuGraphicsPropertyIconCachedUnit kind:bss addr:0x02130bc8
@@ -8032,7 +8033,8 @@ gBattleMenuRetainedChoiceState kind:bss addr:0x02131104
 gBattleMenuChoiceResult kind:bss addr:0x0213110c
 gBattleMenuChoiceConfiguration kind:bss addr:0x0213111c
 gBattleMenuFirstRememberedChoiceValue kind:bss addr:0x02131130
-data_02131132 kind:bss addr:0x02131132
+gBattleMenuFirstRememberedChoiceDisplayRow kind:bss addr:0x02131132
+data_02131133 kind:bss addr:0x02131133
 data_02131168 kind:bss addr:0x02131168
 gBattleUnitAiScriptWorkerQueueHandleStorage kind:bss addr:0x02131170
 gHitRectRegistry kind:bss addr:0x02131178

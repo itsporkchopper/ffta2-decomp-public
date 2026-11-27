@@ -16474,7 +16474,7 @@ src/main/Touch_Init.c:
     complete
     .text       start:0x020ca4f8 end:0x020ca554
 
-src/main/func_020ca144.c:
+src/main/Battle_HasFilteredUnitWithTable20Record204Flag.c:
     complete
     .text       start:0x020ca144 end:0x020ca254
 
