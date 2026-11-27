@@ -1,0 +1,60 @@
+field	Obj_CreateFramedWindow|field:Tab.h12|h12	paletteBankStrideBytes	keep	Original LDRH at texture+0x12 supplies the multiplier of palette index before byte-address addition to the selected palette base.
+field	Obj_CreateFramedWindow|field:Ent.a0|a0	enabled	keep	The constructor sets each piece byte to 1 and Obj_DrawWindowFrame terminates its nine-piece traversal at a zero byte.
+field	Obj_CreateFramedWindow|field:Ent.a1|a1	xOffsetPixels	keep	The constructor accumulates preceding draw widths into this byte and the unscaled frame renderer uses it as relative X translation.
+field	Obj_CreateFramedWindow|field:Ent.a2|a2	yOffsetPixels	keep	The constructor accumulates preceding row heights into this byte and the unscaled frame renderer uses it as relative Y translation.
+field	Obj_CreateFramedWindow|field:Ent.a3|a3	sourceWidthPixels	keep	The source rectangle width narrows to this byte before the constructor forms the piece's right-hand texture coordinates.
+field	Obj_CreateFramedWindow|field:Ent.a4|a4	sourceHeightPixels	keep	The source rectangle height narrows to this byte before the constructor forms the piece's bottom texture coordinates.
+field	Obj_CreateFramedWindow|field:Ent.a5|a5	drawWidthPixels	keep	The corner or clamped interior width narrows to this byte and supplies the rendered quad's X extent.
+field	Obj_CreateFramedWindow|field:Ent.a6|a6	drawHeightPixels	keep	The corner or clamped interior height narrows to this byte and supplies the rendered quad's Y extent.
+field	Obj_CreateFramedWindow|field:Ent.w8|w8	textureU0Fx12	keep	The constructor stores source U shifted by 12 here and the frame renderer consumes it with V0 for its first vertex.
+field	Obj_CreateFramedWindow|field:Ent.wc|wc	textureU1Fx12	keep	The constructor stores source U shifted by 12 here and the frame renderer consumes it with V1 for its second vertex.
+field	Obj_CreateFramedWindow|field:Ent.w10|w10	textureU2Fx12	keep	The constructor stores source U plus source width shifted by 12 here and the frame renderer consumes it for its third vertex.
+field	Obj_CreateFramedWindow|field:Ent.w14|w14	textureU3Fx12	keep	The constructor stores source U plus source width shifted by 12 here and the frame renderer consumes it for its fourth vertex.
+field	Obj_CreateFramedWindow|field:Ent.w18|w18	textureV0Fx12	keep	The constructor stores source V shifted by 12 here and the frame renderer consumes it with U0 for its first vertex.
+field	Obj_CreateFramedWindow|field:Ent.w1c|w1c	textureV1Fx12	keep	The constructor stores source V plus source height shifted by 12 here and the frame renderer consumes it for its second vertex.
+field	Obj_CreateFramedWindow|field:Ent.w20|w20	textureV2Fx12	keep	The constructor stores source V plus source height shifted by 12 here and the frame renderer consumes it for its third vertex.
+field	Obj_CreateFramedWindow|field:Ent.w24|w24	textureV3Fx12	keep	The constructor stores source V shifted by 12 here and the frame renderer consumes it with U3 for its fourth vertex.
+field	Obj_CreateFramedWindow|field:Sub.h|h	titleSelector	keep	This word receives the title selector and the fixed-atlas rectangle lookup returns selector minus 2 only for values above 1.
+field	Obj_CreateFramedWindow|field:Sub.w4|w4	xOffsetPixels	keep	The title state stores signed-halfword6 here and the quad receiver reads it as window-relative X translation.
+field	Obj_CreateFramedWindow|field:Sub.w6|w6	yOffsetPixels	keep	The title state stores signed-halfword2 here and the quad receiver reads it as window-relative Y translation.
+field	Obj_CreateFramedWindow|field:Sub.w10|w10	widthFx12	keep	The title rectangle width is shifted by 12 into this word and the quad receiver shifts it back for vertex X extent.
+field	Obj_CreateFramedWindow|field:Sub.w14|w14	heightFx12	keep	The title rectangle height is shifted by 12 into this word and the quad receiver shifts it back for vertex Y extent.
+field	Obj_CreateFramedWindow|field:Sub.w24|w24	textureFormat	keep	Texture byte+6 is copied here and the quad receiver shifts this value by 26 bits into TEXIMAGE_PARAM.
+field	Obj_CreateFramedWindow|field:Sub.w28|w28	textureWidthSizeCode	keep	Texture byte+0x10 is copied here and the quad receiver shifts this size code by 20 bits into TEXIMAGE_PARAM.
+field	Obj_CreateFramedWindow|field:Sub.w2c|w2c	textureHeightSizeCode	keep	Texture byte+0x11 is copied here and the quad receiver shifts this size code by 23 bits into TEXIMAGE_PARAM.
+field	Obj_CreateFramedWindow|field:Sub.w30|w30	textureAddress	keep	Texture word+0x38 is copied here and the quad receiver shifts this address right by 3 for TEXIMAGE_PARAM.
+field	Obj_CreateFramedWindow|field:Sub.w34|w34	paletteAddress	keep	The selected palette index times its byte stride is added to the palette base here before TEXPLTT_BASE encoding.
+field	Obj_CreateFramedWindow|field:Sub.w38|w38	textureU0Fx12	keep	This Fx12 U word reaches the quad receiver's first vertex together with the corresponding first V word.
+field	Obj_CreateFramedWindow|field:Sub.w3c|w3c	textureU1Fx12	keep	This Fx12 U word reaches the quad receiver's second vertex together with the corresponding second V word.
+field	Obj_CreateFramedWindow|field:Sub.w40|w40	textureU2Fx12	keep	This Fx12 U word reaches the quad receiver's third vertex together with the corresponding third V word.
+field	Obj_CreateFramedWindow|field:Sub.w44|w44	textureU3Fx12	keep	This Fx12 U word reaches the quad receiver's fourth vertex together with the corresponding fourth V word.
+field	Obj_CreateFramedWindow|field:Sub.w48|w48	textureV0Fx12	keep	This Fx12 V word reaches the quad receiver's first vertex together with the corresponding first U word.
+field	Obj_CreateFramedWindow|field:Sub.w4c|w4c	textureV1Fx12	keep	This Fx12 V word reaches the quad receiver's second vertex together with the corresponding second U word.
+field	Obj_CreateFramedWindow|field:Sub.w50|w50	textureV2Fx12	keep	This Fx12 V word reaches the quad receiver's third vertex together with the corresponding third U word.
+field	Obj_CreateFramedWindow|field:Sub.w54|w54	textureV3Fx12	keep	This Fx12 V word reaches the quad receiver's fourth vertex together with the corresponding fourth U word.
+field	Obj_CreateFramedWindow|field:Obj.x10|x10	xPosition	keep	The constructor stores explicit or centered X as a signed halfword and the frame renderer includes it in window translation.
+field	Obj_CreateFramedWindow|field:Obj.x12|x12	yPosition	keep	The constructor stores explicit centered or bottom-relative Y as a signed halfword and the frame renderer includes it in window translation.
+field	Obj_CreateFramedWindow|field:Obj.w14|w14	widthPixels	keep	The constructor stores window width as a halfword and the renderer uses half that width to center transition scaling.
+field	Obj_CreateFramedWindow|field:Obj.b16|b16	heightPixels	keep	The constructor narrows window height to a byte and the renderer uses half that height to center transition scaling.
+field	Obj_CreateFramedWindow|field:Obj.e|e	framePieces	keep	The original initializes nine 0x28-byte pieces arranged as three rows and the frame renderer traverses at most those nine pieces.
+field	Obj_CreateFramedWindow|field:Obj.f180|f180	frameTextureFormat	keep	The copied frame texture format is shifted by 26 bits into TEXIMAGE_PARAM by the frame renderer.
+field	Obj_CreateFramedWindow|field:Obj.f184|f184	frameTextureWidthSizeCode	keep	The copied frame texture width size code is shifted by 20 bits into TEXIMAGE_PARAM by the frame renderer.
+field	Obj_CreateFramedWindow|field:Obj.f188|f188	frameTextureHeightSizeCode	keep	The copied frame texture height size code is shifted by 23 bits into TEXIMAGE_PARAM by the frame renderer.
+field	Obj_CreateFramedWindow|field:Obj.f18c|f18c	frameTextureAddress	keep	The copied frame texture address is shifted right by 3 into TEXIMAGE_PARAM by the frame renderer.
+field	Obj_CreateFramedWindow|field:Obj.f190|f190	framePaletteAddress	keep	The constructor computes this frame palette address and the renderer shifts it according to texture format for TEXPLTT_BASE.
+field	Obj_CreateFramedWindow|field:Obj.x194pad|x194pad	transitionCountdown	keep	The signed halfword starts at zero and the updater decrements it before allowing opening or closing transition progress.
+field	Obj_CreateFramedWindow|field:Obj.f1a8|f1a8	transitionScaleFx12	keep	The original initializes this word to 0 or 0x1000 and the renderer multiplies frame dimensions by it before shifting by 12.
+field	Obj_CreateFramedWindow|field:Obj.x354|x354	primaryLineTextObjectIds	keep	These ten signed halfwords receive primary text-object IDs and the destructor releases non-minus1 entries while the setter's input count stays unchecked.
+field	Obj_CreateFramedWindow|field:Obj.x368|x368	secondaryLineTextObjectIds	keep	These ten signed halfwords receive optional secondary text-object IDs and the destructor releases non-minus1 entries and restores the sentinel.
+field	Obj_CreateFramedWindow|field:Obj.f37c|f37c	sizeMode	keep	The copied size-mode word dispatches four combinations of fixed and content-derived width and height.
+field	Obj_CreateFramedWindow|field:Obj.f380|f380	transitionMode	keep	The copied transition-mode word selects immediate mode 0 or scaled mode 1 in the framed-window updater.
+field	Obj_CreateFramedWindow|field:Obj.f388|f388	frameStyle	keep	The copied frame-style word selects standard 0 or full-width 2 while style 1 suppresses frame construction and drawing.
+field	Obj_CreateFramedWindow|field:Par.f0|f0	sizeMode	keep	This input word is copied to the window size mode and dispatches the four original dimension calculations.
+field	Obj_CreateFramedWindow|field:Par.f4|f4	verticalAnchorMode	keep	For nonsentinel Y the original cases 0 and 1 use direct Y while cases 2 and 3 use bottom-relative Y.
+field	Obj_CreateFramedWindow|field:Par.f8|f8	transitionMode	keep	This input word is copied to the transition mode whose updater distinguishes immediate 0 and scaled 1.
+field	Obj_CreateFramedWindow|field:Par.fc|fc	frameStyle	keep	This input word selects standard 0 full-width 2 or omitted 1 frame behavior while other raw values retain their original handling.
+field	Obj_CreateFramedWindow|field:Par.s10|s10	xPlacementOperand	keep	This signed halfword supplies X directly unless 0x7fff requests centering within the 256-pixel width.
+field	Obj_CreateFramedWindow|field:Par.s12|s12	yPlacementOperand	keep	This signed halfword supplies direct or bottom-relative Y unless 0x7fff requests centering within the 192-pixel height.
+field	Obj_CreateFramedWindow|field:Par.b14|b14	widthOperandPixels	keep	This byte supplies fixed width or a lower bound on content width before the original 16-pixel padding addition according to size mode.
+field	Obj_CreateFramedWindow|field:Par.b15|b15	heightPixels	keep	This byte supplies the window height directly in fixed-height modes 0 and 2 while other modes derive height from content.
+field	Obj_CreateFramedWindow|field:Par.f18|f18	titleSelector	keep	This word supplies the title selector whose nonzero value alters layout and whose values above 1 select a fixed-atlas rectangle.

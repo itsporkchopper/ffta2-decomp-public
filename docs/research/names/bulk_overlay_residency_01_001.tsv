@@ -1,0 +1,3 @@
+func	func_020cad48	WorldMap_StartMusicChangeThunk	keep	On the slot-three world-map queue path opcode 0xaf forwards its selector byte unchanged through the BX veneer to the OV003 music-task creator while the OV013 BSS alias remains data.
+func	func_020cad54	WorldMap_IsMusicChangeCompleteThunk	keep	Within the slot-three world-map queue wait state 0x29 consumes physical r0 forwarded by the BX veneer from the OV003 zero-music-task-handle test despite the void C declaration.
+func	func_020cad60	WorldMap_SetAreaTextureVisibleThunk	keep	The slot-three entry-result sequence waits through list teardown before overlay unload and its zero or one argument reaches the OV003 area-texture visibility setter unchanged through BX.

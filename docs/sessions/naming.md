@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifty-eight landings covered 5094 verified aliases.
-The fifty-ninth adds 3 global names and 126 scoped bindings.
-Effect map entries, the generation counter and the load flag have exact spans.
-The tree has 9778/10173 global names and 14677 scoped bindings.
+The first fifty-nine landings covered 5097 verified aliases.
+The sixtieth adds 4 global names and 113 scoped bindings.
+Three wrappers call the world-map overlay. The comparator returns equality in its mode.
+The tree has 9782/10173 global names and 14790 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The framed-window scope is in bulk_bindings_96/.
-Original overlay residency and scene roles are under review in bulk_overlay_residency_01/.
+Battle-menu and animated-display scopes are in bulk_bindings_98/ and bulk_bindings_99/.
+Narrow SDK storage candidates are under review in bulk_sdk_storage_audit_01/.
 Run names.py stale before reusing packs.

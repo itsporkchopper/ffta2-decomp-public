@@ -1,0 +1,1 @@
+func	func_020c03d0	UnitSort_CompareAsEqualForMeanPrimaryResourceMode	keep	Mode 3 computes the filtered primary-resource mean and passes 8-byte unit records to slot 3 whose pure getter and abs calls reuse the first unit and return equality while the sort may swap tied records.
