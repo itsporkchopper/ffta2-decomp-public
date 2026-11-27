@@ -828,7 +828,8 @@ def lint_rows(ev: Evidence, rows: list[tuple[str, str, str]]) -> tuple[list[str]
                                 + "; confirm which overlay it reaches before renaming")
         if is_sdk(sym) or SDK_PREFIX.match(new):
             continue
-        if sym.is_func:
+        # A zero-size assembly label can be a callable entry point.
+        if sym.is_func or (sym.kind == "label" and GAME_FUNC.match(new)):
             if not GAME_FUNC.match(new):
                 warnings.append(f"{old} -> {new}: game function not in Module_VerbNoun form")
             elif prefixes[new.split("_")[0]] == 0:

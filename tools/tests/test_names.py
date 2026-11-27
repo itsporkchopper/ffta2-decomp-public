@@ -127,6 +127,10 @@ class NamesTest(unittest.TestCase):
         rows = [("func", "func_02030140", "Task_Resume"), ("data", "data_02031000", "gTaskHandlers")]
         self.assertEqual(names.lint_rows(self.ev, rows), ([], []))
 
+    def test_lint_accepts_callable_assembly_label_name(self):
+        rows = [("data", "_inner", "Task_RestoreContext")]
+        self.assertEqual(names.lint_rows(self.ev, rows), ([], []))
+
     def test_weak_binding_shapes(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
