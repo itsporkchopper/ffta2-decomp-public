@@ -1280,7 +1280,7 @@ Curve_GetSharedAttachmentOffset kind:function(arm,size=0x30) addr:0x02029d1c
 Curve_InitAttachedPositionState kind:function(arm,size=0x1c) addr:0x02029d4c
 Curve_RelocateAttachedPosition kind:function(arm,size=0x14) addr:0x02029d68
 Efx_GetAttachmentBattleSlot kind:function(arm,size=0x5c) addr:0x02029d7c
-func_02029dd8 kind:function(arm,size=0xa4) addr:0x02029dd8
+Efx_GetIndexedAttachmentBattleSlot kind:function(arm,size=0xa4) addr:0x02029dd8
 Efx_GetInitialOrExternalInputValue kind:function(arm,size=0x68) addr:0x02029e7c
 Curve_EvaluateAttachedPosition kind:function(arm,size=0xc) addr:0x02029ee4
 Curve_EvaluateAttachedPositionCore kind:function(arm,size=0xd60) addr:0x02029ef0
@@ -2558,7 +2558,7 @@ ScriptBuiltin_IsSceneModeNotNine kind:function(arm,size=0x24) addr:0x02069b40
 ScriptBuiltin_IsSceneModeTwo kind:function(arm,size=0x24) addr:0x02069b64
 ScriptBuiltin_RequestUnitStripVisibilityAndWait kind:function(arm,size=0xa0) addr:0x02069b88
 ScriptBuiltin_ScrollUnitStripFromPadMasks kind:function(arm,size=0x7c) addr:0x02069c28
-func_02069ca4 kind:function(arm,size=0x18) addr:0x02069ca4
+ScriptBuiltin_GetMenuSelectedUnit kind:function(arm,size=0x18) addr:0x02069ca4
 ScriptBuiltin_PlaceOrRepositionUnit kind:function(arm,size=0x1d4) addr:0x02069cbc
 ScriptBuiltin_FadeOutAndRemoveUnit kind:function(arm,size=0x164) addr:0x02069e90
 ScriptBuiltin_HasUnitActor kind:function(arm,size=0x4c) addr:0x02069ff4
@@ -2576,7 +2576,7 @@ ScriptBuiltin_CountUnitMatchesWithFixedFilter kind:function(arm,size=0x2c) addr:
 ScriptBuiltin_TryGetEntryPlacementTile kind:function(arm,size=0x78) addr:0x0206a1bc
 ScriptBuiltin_SetTileHighlightCode kind:function(arm,size=0x54) addr:0x0206a234
 ScriptBuiltin_GetEntryPlacementDirection kind:function(arm,size=0x20) addr:0x0206a288
-func_0206a2a8 kind:function(arm,size=0x18) addr:0x0206a2a8
+ScriptBuiltin_GetEntryPlacementTileCount kind:function(arm,size=0x18) addr:0x0206a2a8
 ScriptBuiltin_RunDismissibleMessagePrompt kind:function(arm,size=0x48) addr:0x0206a2c0
 ScriptBuiltin_SetResultZeroOpcode143 kind:function(arm,size=0x18) addr:0x0206a308
 ScriptBuiltin_SetResultOneOpcode144 kind:function(arm,size=0x18) addr:0x0206a320
@@ -2625,15 +2625,15 @@ ScriptBuiltin_WaitForTextPanelInactive kind:function(arm,size=0x64) addr:0x0206b
 ScriptBuiltin_PreparePartyMenuUnitAndYieldForever kind:function(arm,size=0x6c) addr:0x0206b5e0
 ScriptBuiltin_CountUnitsForCurrentFilter kind:function(arm,size=0x28) addr:0x0206b64c
 ScriptBuiltin_RefreshUnitStatusIconSelection kind:function(arm,size=0x20) addr:0x0206b674
-func_0206b694 kind:function(arm,size=0x18) addr:0x0206b694
+ScriptBuiltin_GetSceneResumeFlag kind:function(arm,size=0x18) addr:0x0206b694
 ScriptBuiltin_HasPendingCurrentUnitSet kind:function(arm,size=0x18) addr:0x0206b6ac
 ScriptBuiltin_ClearPendingCurrentUnitSet kind:function(arm,size=0x10) addr:0x0206b6c4
 ScriptBuiltin_ApplySavedSelectorTileCodeTwelve kind:function(arm,size=0x18) addr:0x0206b6d4
 ScriptBuiltin_ResetSceneModeToZero kind:function(arm,size=0x14) addr:0x0206b6ec
 ScriptBuiltin_ApplyClanPubEntrySlotAssociations kind:function(arm,size=0x40) addr:0x0206b700
-func_0206b740 kind:function(arm,size=0x18) addr:0x0206b740
+ScriptBuiltin_IsUnitSelectionIdle kind:function(arm,size=0x18) addr:0x0206b740
 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots kind:function(arm,size=0x8c) addr:0x0206b758
-func_0206b7e4 kind:function(arm,size=0x18) addr:0x0206b7e4
+ScriptBuiltin_GetClanPubSelectedEntryIndicatorCount kind:function(arm,size=0x18) addr:0x0206b7e4
 ScriptBuiltin_InitializeEntrySlotWorkBuffer kind:function(arm,size=0x60) addr:0x0206b7fc
 ScriptBuiltin_FreeEntrySlotWorkBuffer kind:function(arm,size=0x40) addr:0x0206b85c
 ScriptBuiltin_BeginUnitStripExitBlocking kind:function(arm,size=0x38) addr:0x0206b89c
@@ -3872,7 +3872,7 @@ Efx_UpdateFrameTask kind:function(arm,size=0xc) addr:0x020a0820
 Scene3D_SetupProjection kind:function(arm,size=0x23c) addr:0x020a082c
 MapCursor_DrawTexture kind:function(arm,size=0x1c0) addr:0x020a0a68
 SaveData_ClearMenuOptionFlags kind:function(arm,size=0x4c) addr:0x020a0c28
-func_020a0c74 kind:function(arm,size=0x10) addr:0x020a0c74
+SaveData_GetMenuOptionFlags kind:function(arm,size=0x10) addr:0x020a0c74
 GraphicsHeap_InitEntryPools kind:function(arm,size=0x1a4) addr:0x020a0c84
 GraphicsHeap_FreeEntryPools kind:function(arm,size=0x4c) addr:0x020a0e28
 GraphicsHeap_Init kind:function(arm,size=0x6b8) addr:0x020a0e74
@@ -4233,7 +4233,7 @@ UiElements_SetListRowTextYOffset kind:function(arm,size=0x18) addr:0x020b18c4
 UiElements_SetTextBufferSlotBlockCount kind:function(arm,size=0x8) addr:0x020b18dc
 func_020b18e4 kind:function(arm,size=0x24) addr:0x020b18e4
 UiObj_InitRegistryAndPool kind:function(arm,size=0x48) addr:0x020b1908
-func_020b1950 kind:function(arm,size=0x4) addr:0x020b1950
+Scene_NoopUiCleanup kind:function(arm,size=0x4) addr:0x020b1950
 UiObj_AddToRegistry kind:function(arm,size=0x48) addr:0x020b1954
 UiObj_RemoveFromRegistry kind:function(arm,size=0x68) addr:0x020b199c
 UiObj_ReservePoolSlot kind:function(arm,size=0x6c) addr:0x020b1a04
@@ -6206,7 +6206,7 @@ EventScript_GetCalendarMonth kind:function(arm,size=0xc) addr:0x02113a88
 EventScript_GetFirstSceneLoadParameterByte kind:function(arm,size=0x10) addr:0x02113a94
 EventScript_QueryFiveChoiceIndexIfAbsent kind:function(arm,size=0xc) addr:0x02113aa4
 EventScript_QueryItemIdIfOwned kind:function(arm,size=0x1c) addr:0x02113ab0
-func_02113acc kind:function(arm,size=0x18) addr:0x02113acc
+EventScript_QueryPartyMenuRosterCopyComplete kind:function(arm,size=0x18) addr:0x02113acc
 EventScript_QuerySavedEntryState kind:function(arm,size=0xc) addr:0x02113ae4
 EventScript_QueryCurrentMidiId kind:function(arm,size=0xc) addr:0x02113af0
 EventScript_QueryRosterLearnedAbility kind:function(arm,size=0x10) addr:0x02113afc
@@ -8208,8 +8208,8 @@ gDualScreen3D kind:bss addr:0x02131bb8
 gDualScreen3DSequenceRequestState kind:bss addr:0x02131bd4
 gDualScreen3DRenderState kind:bss addr:0x02131bec
 gDualScreen3DAudioArchivePathBuffer kind:bss addr:0x02131c3c
-data_02131c7c kind:bss addr:0x02131c7c
-data_02131c90 kind:bss addr:0x02131c90
+gTextSubstitutionOutputBuffer kind:bss addr:0x02131c7c
+gTextSubstitutionToken28OutputBuffer kind:bss addr:0x02131c90
 gTextSubstitutionToken18MessageId kind:bss addr:0x02131cbc
 data_02131cbe kind:bss addr:0x02131cbe
 gAuctionProgressEventMessageId kind:bss addr:0x02131cc0

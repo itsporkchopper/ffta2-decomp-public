@@ -3868,7 +3868,7 @@ src/main/EfxPool_SetDrawingSuppressed.c:
     complete
     .text       start:0x02025a98 end:0x02025b00
 
-src/main/func_02029dd8.c:
+src/main/Efx_GetIndexedAttachmentBattleSlot.c:
     complete
     .text       start:0x02029dd8 end:0x02029e7c
 
@@ -8548,7 +8548,7 @@ src/main/ScriptBuiltin_GetEntryPlacementDirection.c:
     complete
     .text       start:0x0206a288 end:0x0206a2a8
 
-src/main/func_0206a2a8.c:
+src/main/ScriptBuiltin_GetEntryPlacementTileCount.c:
     complete
     .text       start:0x0206a2a8 end:0x0206a2c0
 
@@ -8588,7 +8588,7 @@ src/main/ScriptBuiltin_ScrollUnitStripFromPadMasks.c:
     complete
     .text       start:0x02069c28 end:0x02069ca4
 
-src/main/func_02069ca4.c:
+src/main/ScriptBuiltin_GetMenuSelectedUnit.c:
     complete
     .text       start:0x02069ca4 end:0x02069cbc
 
@@ -8736,7 +8736,7 @@ src/main/ScriptBuiltin_SetTextPanelNormalBrightness.c:
     complete
     .text       start:0x0206b21c end:0x0206b250
 
-src/main/func_0206b694.c:
+src/main/ScriptBuiltin_GetSceneResumeFlag.c:
     complete
     .text       start:0x0206b694 end:0x0206b6ac
 
@@ -8764,7 +8764,7 @@ src/main/ScriptBuiltin_ResetSceneModeToZero.c:
     complete
     .text       start:0x0206b6ec end:0x0206b700
 
-src/main/func_0206b740.c:
+src/main/ScriptBuiltin_IsUnitSelectionIdle.c:
     complete
     .text       start:0x0206b740 end:0x0206b758
 
@@ -8772,7 +8772,7 @@ src/main/ScriptBuiltin_ApplyUnitAdjacencyTileFlags.c:
     complete
     .text       start:0x0206b2cc end:0x0206b2f0
 
-src/main/func_0206b7e4.c:
+src/main/ScriptBuiltin_GetClanPubSelectedEntryIndicatorCount.c:
     complete
     .text       start:0x0206b7e4 end:0x0206b7fc
 
@@ -13148,7 +13148,7 @@ src/main/GraphicsTransfer_QueuePaletteBuffer.c:
     complete
     .text       start:0x020a169c end:0x020a16c8
 
-src/main/func_020a0c74.c:
+src/main/SaveData_GetMenuOptionFlags.c:
     complete
     .text       start:0x020a0c74 end:0x020a0c84
 
@@ -21234,7 +21234,7 @@ src/main/NameEntry_PollAndReleaseOverlay.c:
     complete
     .text       start:0x021133d0 end:0x02113414
 
-src/main/func_02113acc.c:
+src/main/EventScript_QueryPartyMenuRosterCopyComplete.c:
     complete
     .text       start:0x02113acc end:0x02113ae4
 
@@ -24203,7 +24203,7 @@ src/main/EventScript_NoopUnitPreloadStart.c:
     complete
     .text       start:0x020af2e4 end:0x020af2e8
 
-src/main/func_020b1950.c:
+src/main/Scene_NoopUiCleanup.c:
     complete
     .text       start:0x020b1950 end:0x020b1954
 
