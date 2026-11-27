@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 113 landings covered 5268 verified aliases.
-Batch 114 adds 108 scoped bindings.
-The tree has 9949/10274 global names and 22632 scoped bindings.
+The first 114 landings covered 5268 verified aliases.
+Batch 115 adds 1 global data name and 163 scoped bindings.
+The tree has 9950/10274 global names and 22795 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Original brightness-wrapper and graphics-heap investigations are in packs 133 and 134.
-The latest global data verdicts are in bulk_ov007_packed_choice_keys_132/.
+Map geometry and graphics primitive scopes are in bulk_bindings_361/ and 362/.
+Event-script original role investigations are in packs 135 through 137.
 Run names.py stale before reusing packs.

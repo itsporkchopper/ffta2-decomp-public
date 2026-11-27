@@ -1,0 +1,13 @@
+field	Map_BuildLayerRenderState|field:S.fac|fac	polygonMode	keep	The original mode selects color packing behavior and the layer renderers shift the same word into polygon-attribute mode bits.
+field	Map_BuildLayerRenderState|field:S.b0|b0	red	keep	The original packs this byte into the low five color bits and the modulator reads the same prefix with its adjacent alpha byte.
+field	Map_BuildLayerRenderState|field:S.b1|b1	green	keep	The original packs this byte at color bit five and the modulator reads the same prefix with its adjacent alpha byte.
+field	Map_BuildLayerRenderState|field:S.b2|b2	blue	keep	The original packs this byte at color bit ten and the modulator reads the same prefix with its adjacent alpha byte.
+type	Map_BuildLayerRenderState|type|S	MapLayerRenderSourcePrefixView	keep	The 0xb4-byte source view retains its opaque prefix and three RGB fields without changing the modulator adjacent fourth-byte read.
+field	Map_BuildLayerRenderState|field:M.p|p	transformMatrixBytes	keep	The incoming matrix pointer remains in physical r0 for the underdeclared identity call and both matrix receivers write the complete nine-word array.
+field	Map_BuildLayerRenderState|field:M.f24|f24	translationX	keep	The original zeros this translation word and the qualified OV000 quad receiver reads the first forwarded vector word as translation X.
+field	Map_BuildLayerRenderState|field:M.f28|f28	translationY	keep	The original zeros this translation word and the qualified OV000 quad receiver reads the second forwarded vector word as translation Y.
+field	Map_BuildLayerRenderState|field:M.f2c|f2c	translationZ	keep	The original zeros this translation word and the qualified OV000 quad receiver reads the third forwarded vector word as translation Z.
+field	Map_BuildLayerRenderState|field:M.h30|h30	vertexColorBgr555	keep	The original stores the packed or alpha-modulated BGR555 halfword here and both map quad render paths use it as vertex color.
+type	Map_BuildLayerRenderState|type|M	MapLayerRenderStatePrefixView	keep	The 0x34-byte view contains the original nine-word transform, three translations and color halfword while retaining trailing implicit padding.
+param	Map_BuildLayerRenderState|param:Map_BuildLayerRenderState|m	renderStateOut	keep	The original first pointer receives the matrix, three cleared translation words and packed color result used by the quad renderers.
+param	Map_BuildLayerRenderState|param:Map_BuildLayerRenderState|s	layer	keep	The original second pointer is the layer base forwarded by both quad draw paths for polygon mode and color access.

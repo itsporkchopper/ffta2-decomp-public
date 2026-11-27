@@ -1,0 +1,42 @@
+type	Map_DrawLayerQuadsIndividually|type|Rect	MapIndividualQuadBounds	keep	The original copies four signed halfwords into this eight-byte rectangle before the viewport-intersection call.
+type	Map_DrawLayerQuadsIndividually|type|E12	MapIndividualQuadTextureEntryView	keep	The original texture receiver consumes twelve-byte descriptors while this view retains their opaque bytes.
+field	Map_DrawLayerQuadsIndividually|field:TB.e|e	textureEntries	keep	The original indexes these twelve-byte texture entries after the sixteen-byte section header.
+type	Map_DrawLayerQuadsIndividually|type|TB	MapIndividualQuadTextureTableView	keep	The declared prefix preserves the sixteen-byte header and one entry despite the original unchecked texture indexing.
+field	Map_DrawLayerQuadsIndividually|field:TC.e|e	paletteEntries	keep	The original indexes four-byte palette entries after the sixteen-byte header and forwards their addresses to palette setup.
+type	Map_DrawLayerQuadsIndividually|type|TC	MapIndividualQuadPaletteTableView	keep	The declared prefix preserves the sixteen-byte header and one entry despite the original unchecked palette indexing.
+type	Map_DrawLayerQuadsIndividually|type|Opt	MapIndividualQuadSubmissionOptions	keep	The original sixteen-byte options record supplies alpha, polygon ID, mode and extra polygon attributes to quad submission.
+field	Map_DrawLayerQuadsIndividually|field:P.f0|f0	polygonMode	keep	The original copies the layer mode into this word and the qualified queued renderer shifts it into polygon mode bits.
+field	Map_DrawLayerQuadsIndividually|field:P.f30|f30	paletteAddress	keep	The palette receiver writes base plus descriptor offset here before immediate or queued palette parameter construction.
+type	Map_DrawLayerQuadsIndividually|type|P	MapIndividualQuadMaterialView	keep	The fifty-two-byte material view contains the original texture and palette parameter outputs while retaining its opaque intervals.
+type	Map_DrawLayerQuadsIndividually|type|T6	MapIndividualQuadVertexPosition	keep	The original fills each six-byte vertex with three halfwords before the submission receiver emits XYZ.
+type	Map_DrawLayerQuadsIndividually|type|T12	MapIndividualQuadWordVectorCarrier	keep	This twelve-byte carrier retains both output texture words and raw source-record stepping without assigning common component units.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f0|f0	vertex0X	keep	The first signed vertex X halfword also supplies the viewport rectangle left edge.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f2|f2	vertex0Y	keep	The first signed vertex Y halfword also supplies the viewport rectangle top edge.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f4|f4	baseVertexZ	keep	The original adds either 0x68 or 0x48 to this signed halfword for vertex-Z modes zero and one.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f6|f6	vertex0TextureU	keep	The original converts this signed first-vertex texture coordinate into the first output texture word by multiplication by 0x1000.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f8|f8	vertex0TextureV	keep	The original converts this signed first-vertex texture coordinate into the second output texture word by multiplication by 0x1000.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f18|f18	vertex2X	keep	The original twelve-byte source stride reaches this vertex-two X halfword which also supplies the viewport right edge.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f1a|f1a	vertex2Y	keep	The original twelve-byte source stride reaches this vertex-two Y halfword which also supplies the viewport bottom edge.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f32|f32	textureIndex	keep	The original byte selects the twelve-byte texture descriptor used before each palette-group scan.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f33|f33	paletteIndex	keep	The original byte selects the four-byte palette descriptor and the sorter groups individual quads by the same byte.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f34|f34	alpha	keep	The original byte overwrites the submission alpha operand before polygon-attribute packing.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f35|f35	vertexZMode	keep	The original byte selects four vertex-Z formulas while unsupported values retain the missing-assignment path.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f36|f36	visibilityBitIndex	keep	The original byte selects the unchecked suppression bit tested before viewport rejection.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f37|f37	translationZ	keep	The original zero-extends this byte into translation Z and updates the returned maximum only for visible quads.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f38_0|f38_0	useIndividualDrawing	keep	The original sorter partitions records by this bit and this renderer starts after the batched prefix.
+field	Map_DrawLayerQuadsIndividually|field:Ent.f38_1|f38_1	polygonIdSelector	keep	The original extracts these eight bits and chooses polygon ID as the selector modulo four plus one.
+field	Map_DrawLayerQuadsIndividually|field:Ent.pad3a|pad3a	cachedVertexZ	keep	The original sorter caches the calculated vertex Z in this halfword while this renderer independently recomputes it.
+type	Map_DrawLayerQuadsIndividually|type|Ent	MapIndividualQuadRecordView	keep	The original record stride is 0x3c with vertex, texture, visibility and submission operands at the declared offsets.
+field	Map_DrawLayerQuadsIndividually|field:O.f10|f10	viewScaleFx12	keep	The original caller passes map context plus 0x20 so this word aliases the named view-scale setter and its 0x1000 threshold.
+field	Map_DrawLayerQuadsIndividually|field:O.f14|f14	viewAngle	keep	The original map rotation setter writes this halfword and a nonzero value bypasses viewport rejection.
+field	Map_DrawLayerQuadsIndividually|field:O.f16|f16	batchedQuadCount	keep	The original sorter writes this halfword and the renderer skips that many 0x3c-byte batched records.
+field	Map_DrawLayerQuadsIndividually|field:O.f2c|f2c	paletteGroupCount	keep	The original sorter counts distinct individual-quad palette groups here and this byte bounds the outer loop.
+field	Map_DrawLayerQuadsIndividually|field:O.flag|flag	fogEnabled	keep	The original layer-fog setter writes this bit at map offset 0xc8 and the renderer maps it to polygon mask 0x8000.
+field	Map_DrawLayerQuadsIndividually|field:O.fac|fac	polygonMode	keep	The original forwards this word to both material and submission polygon mode without classifying its raw values.
+field	Map_DrawLayerQuadsIndividually|field:O.fb4|fb4	textureAddressBase	keep	The original texture receiver adds this word to the selected descriptor image offset.
+field	Map_DrawLayerQuadsIndividually|field:O.fc0|fc0	paletteAddressBase	keep	The original palette receiver adds this zero-extended halfword to the selected descriptor offset.
+field	Map_DrawLayerQuadsIndividually|field:O.fc6|fc6	quadVisibilityBitAccessView	fix	The ten-byte declaration preserves unchecked suppression-bit access while the original visibility setter defines only its first eight bytes and leaves the final two unclassified.
+field	Map_DrawLayerQuadsIndividually|field:O.fd0|fd0	quadSection	keep	The original selects 0x3c-byte quad records after this section pointer plus the twelve-byte header and batched prefix.
+field	Map_DrawLayerQuadsIndividually|field:O.fd8|fd8	textureSection	keep	The original selects twelve-byte texture descriptors after this section pointer plus its sixteen-byte header.
+field	Map_DrawLayerQuadsIndividually|field:O.fdc|fdc	paletteSection	keep	The original selects four-byte palette descriptors after this section pointer plus its sixteen-byte header.
+type	Map_DrawLayerQuadsIndividually|type|O	MapIndividualQuadLayerContextView	keep	The 0xe0-byte layer view retains the map-plus-0x20 base, oversized count projection, raw gaps and unchecked visibility access.

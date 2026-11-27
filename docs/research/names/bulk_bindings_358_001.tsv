@@ -1,0 +1,70 @@
+field	Map_DrawBatchedLayerQuads|field:Rect.a|a	left	keep	The signed halfword at rectangle offset zero is compared as the left edge by Map_IntersectsViewportRectangle.
+field	Map_DrawBatchedLayerQuads|field:Rect.b|b	top	keep	The signed halfword at rectangle offset two is compared as the upper edge by Map_IntersectsViewportRectangle.
+field	Map_DrawBatchedLayerQuads|field:Rect.c|c	right	keep	The signed halfword at rectangle offset four is compared as the right edge by Map_IntersectsViewportRectangle.
+field	Map_DrawBatchedLayerQuads|field:Rect.d|d	bottom	keep	The signed halfword at rectangle offset six is compared as the lower edge by Map_IntersectsViewportRectangle.
+type	Map_DrawBatchedLayerQuads|type|Rect	MapBatchViewportRect16	keep	The original stores four signed halfwords from source offsets zero, two, twenty-four and twenty-six into this eight-byte viewport-test carrier.
+type	Map_DrawBatchedLayerQuads|type|E12	MapBatchTextureDescriptorView	keep	Original texture setup indexes twelve-byte records whose halfwords supply dimensions, byte supplies format and word at eight supplies image offset.
+field	Map_DrawBatchedLayerQuads|field:TB.e|e	textureDescriptors	keep	The original descriptor address is table base plus sixteen plus twelve times the first quad texture-index byte.
+type	Map_DrawBatchedLayerQuads|type|TB	MapBatchTextureTableView	keep	The declaration retains the sixteen-byte header and single-element descriptor projection used by the unchecked original lookup.
+field	Map_DrawBatchedLayerQuads|field:TC.e|e	paletteDescriptorWords	keep	The palette receiver reads a format byte and offset halfword from each original four-byte entry selected after the header.
+type	Map_DrawBatchedLayerQuads|type|TC	MapBatchPaletteTableView	keep	The declaration preserves the sixteen-byte prefix and one-word projection while the original palette index remains unchecked.
+type	Map_DrawBatchedLayerQuads|type|T6	MapBatchVertexPosition16	keep	Original scratch writes and vertex submission use six-byte records with signed X and Y while their declared Z halfwords remain unwritten.
+type	Map_DrawBatchedLayerQuads|type|T12	MapBatchTextureVectorWords	keep	The original writes scaled S and T plus constant 0x1000 into each twelve-byte carrier but directly submits only its first two words.
+field	Map_DrawBatchedLayerQuads|field:A.h|h	vertexPositions	keep	The four scratch records receive only X and Y halfwords and the original direct path obtains Z from the source quad instead.
+field	Map_DrawBatchedLayerQuads|field:A.g|g	vertexColors	keep	The original writes the shared packed render-state color into all four scratch color halfwords.
+field	Map_DrawBatchedLayerQuads|field:A.v|v	textureCoordinates	keep	Each of four original texture carriers receives the source S and T halfwords shifted by twelve and a constant third word.
+type	Map_DrawBatchedLayerQuads|type|A	MapBatchQuadVertexData	keep	This unchanged eighty-byte workspace comprises twenty-four position bytes, eight color bytes and forty-eight texture-coordinate bytes.
+field	Map_DrawBatchedLayerQuads|field:X.f30|f30	packedVertexColor	keep	Map_BuildLayerRenderState writes the packed BGR555 halfword at offset forty-eight that the original renderer loads for color submission.
+type	Map_DrawBatchedLayerQuads|type|X	MapBatchLayerRenderStateView	keep	The original render-state output occupies this unchanged 52-byte declaration with its final halfword and transform bytes retained.
+field	Map_DrawBatchedLayerQuads|field:Ent.f0|f0	left	keep	The original signed halfword at source offset zero feeds both the viewport left edge and scratch vertex X.
+field	Map_DrawBatchedLayerQuads|field:Ent.f2|f2	top	keep	The original signed halfword at source offset two feeds both the viewport top edge and scratch vertex Y.
+field	Map_DrawBatchedLayerQuads|field:Ent.f18|f18	right	keep	The original signed halfword at source offset twenty-four becomes the viewport right edge.
+field	Map_DrawBatchedLayerQuads|field:Ent.f1a|f1a	bottom	keep	The original signed halfword at source offset twenty-six becomes the viewport bottom edge.
+field	Map_DrawBatchedLayerQuads|field:Ent.f32|f32	textureIndex	keep	Original initialization of texture state indexes twelve-byte descriptors with this byte at quad offset fifty.
+field	Map_DrawBatchedLayerQuads|field:Ent.f33|f33	paletteIndex	keep	Original palette-state initialization indexes four-byte descriptors with this byte at quad offset fifty-one.
+field	Map_DrawBatchedLayerQuads|field:Ent.f34|f34	alpha	keep	Map_DrawLayerQuadsIndividually copies this same record byte into submission alpha while this batched routine uses constant alpha31.
+field	Map_DrawBatchedLayerQuads|field:Ent.f35|f35	vertexZMode	keep	The sorter and individual renderer select the base-offset or fixed vertex-Z formula with this original record byte.
+field	Map_DrawBatchedLayerQuads|field:Ent.f36|f36	visibilityBitIndex	keep	The original divides this unsigned byte by eight and tests its remaining three bits against the suppression-byte array.
+field	Map_DrawBatchedLayerQuads|field:Ent.f37|f37	translationZ	keep	The sorter groups records by this unsigned byte and the original batched renderer submits differences between subsequent group translations.
+field	Map_DrawBatchedLayerQuads|field:Ent.f3a|f3a	vertexZ	keep	The original sorter writes this halfword and the batched renderer uses LDRH before storing the second vertex-command word.
+type	Map_DrawBatchedLayerQuads|type|Ent	MapBatchQuadRecordView	keep	The unchanged sixty-byte record projection exposes original bounds and rendering operands while retaining opaque intervals and packed control words.
+field	Map_DrawBatchedLayerQuads|field:O.f10|f10	viewScaleFx12	keep	Map_SetViewScale writes the corresponding signed context word that the original renderer compares against 0x1000 before culling.
+field	Map_DrawBatchedLayerQuads|field:O.f14|f14	viewAngleIndex	keep	Map_SetLayerRotation writes the corresponding halfword used by the view-matrix caller and the original nonzero-angle culling bypass.
+field	Map_DrawBatchedLayerQuads|field:O.f18|f18	translationGroupCount	keep	The sorter increments this byte for distinct batched translation values and the original renderer uses it as its outer loop bound.
+field	Map_DrawBatchedLayerQuads|field:O.fac|fac	polygonMode	keep	The original shifts this word left four into polygon attributes and the individual renderer passes it as polygonMode.
+field	Map_DrawBatchedLayerQuads|field:O.pad_b0|pad_b0	layerColorRgba	keep	Map_BuildLayerRenderState reads RGB from this word and its modulation helper reads the adjacent fourth component as alpha31.
+field	Map_DrawBatchedLayerQuads|field:O.fb4|fb4	textureBaseOffset	keep	The original loads this word into texture setup which adds the selected descriptor image-offset word before register encoding.
+field	Map_DrawBatchedLayerQuads|field:O.fc0|fc0	paletteBaseOffset	keep	The original zero-extends this halfword into palette setup which adds the selected descriptor offset before format-dependent scaling.
+field	Map_DrawBatchedLayerQuads|field:O.fd0|fd0	quadTableData	keep	The original source-record traversal begins twelve bytes after this section pointer and advances by sixty bytes per quad.
+field	Map_DrawBatchedLayerQuads|field:O.fd8|fd8	textureTableData	keep	The original casts this pointer to the table whose twelve-byte texture descriptors begin after its sixteen-byte header.
+field	Map_DrawBatchedLayerQuads|field:O.fdc|fdc	paletteTableData	keep	The original casts this pointer to the table whose four-byte palette descriptors begin after its sixteen-byte header.
+type	Map_DrawBatchedLayerQuads|type|O	MapBatchLayerContextView	keep	This unchanged 224-byte layer projection supplies original batch state while preserving the oversized count array and ten-byte suppression projection.
+param	Map_DrawBatchedLayerQuads|param:pack|hv	textureTFx12	keep	The sole helper call passes the scaled T word as its first argument for signed-halfword packing into the high half of the hardware operand.
+param	Map_DrawBatchedLayerQuads|param:pack|lv	textureSFx12	keep	The sole helper call passes the scaled S word as its second argument for signed-halfword packing into the low half of the hardware operand.
+local	Map_DrawBatchedLayerQuads|local:pack:line53|h	packedTextureT	keep	This signed halfword receives the first helper argument after right shift by eight before unsigned placement into the high sixteen bits.
+local	Map_DrawBatchedLayerQuads|local:pack:line53|l	packedTextureS	keep	This signed halfword receives the second helper argument after right shift by eight before unsigned placement into the low sixteen bits.
+param	Map_DrawBatchedLayerQuads|param:Map_DrawBatchedLayerQuads|a	layer	keep	Map_DrawLayers passes the live map context plus thirty-two and the original renderer reads all layer resources relative to that pointer.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line56|A_	quadVertexData	keep	The original stack carrier at offset 0x4c contains four short position records followed by colors and texture-coordinate words.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line57|X_	layerRenderState	keep	Map_BuildLayerRenderState initializes this stack record whose packed-color halfword the original batch path subsequently loads.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line58|rect	quadBounds	keep	The original fills this local from the first and third quad XY coordinates before passing it to the viewport-intersection helper.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line59|tabB	textureTable	keep	This local receives the texture section pointer used to address the first quad texture descriptor.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line60|tabC	paletteTable	keep	This local receives the palette section pointer used to address the first quad palette descriptor.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line61|e	quadRecord	keep	The original starts this cursor at section plus twelve and advances it by sixty bytes for each processed quad.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line62|hb	vertexPositions	keep	This local points to the short scratch position records whose first two halfwords are packed into each vertex command.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line63|vb	textureCoordinates	keep	This local points to the twelve-byte scratch texture carriers whose first two words supply each packed texture operand.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line64|n	packedVertexColor	keep	This unsigned halfword retains the render-state color copied into the four scratch color slots.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line65|g	vertexColors	keep	This pointer is reset to the four-element scratch color array before filling it with the shared packed color.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line66|j	quadIndexInGroup	keep	The original inner loop compares this counter against the current translation-group count halfword.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line66|prev	previousTranslationZ	keep	The original initializes this local to zero and updates it only after submitting a later group translation difference.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line66|i	translationGroupIndex	keep	The original outer counter selects group-count halfwords and stops at the unsigned group-count byte.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line67|m	vertexBuildIndex	keep	The original fill loop advances this counter through four source vertex records and four scratch records.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line67|m2	vertexEmitIndex	keep	The original submission loop advances this counter through four texture and vertex command pairs.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line67|t	groupTranslationZ	keep	The original loads the next group translation byte here before subtracting the previous translation.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line68|vp	textureCoordinate	keep	This pointer advances by twelve bytes after writing scaled S, scaled T and constant 0x1000.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line69|hp	vertexPosition	keep	This pointer advances by six bytes after writing only the scratch X and Y halfwords.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line70|s	sourceVertexRecord	keep	This original source cursor advances twelve bytes through each serialized vertex within the sixty-byte quad record.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line71|hc	vertexZWord	keep	The original LDRH from quad offset fifty-eight is retained in this word before direct vertex-command submission.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line81|v2	optionalPolygonAttributeBits	keep	This local selects either zero or 0x8000 from the signed one-bit layer flag without assigning broader meaning to that flag.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line81|v1	basePolygonAttributeBits	keep	This local combines the layer word shifted four with constant 0xc0 before the remaining polygon-attribute bits are added.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line107|vis	quadVisible	keep	The original visibility result preserves suppression-first evaluation followed by the nonzero-angle, scale and viewport gates.
+local	Map_DrawBatchedLayerQuads|local:Map_DrawBatchedLayerQuads:line108|k	visibilityBitIndex	keep	This unsigned byte selects the suppression array byte and bit before any viewport test without adding index checks.
