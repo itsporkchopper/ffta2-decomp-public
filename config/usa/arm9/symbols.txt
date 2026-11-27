@@ -2453,7 +2453,7 @@ UnitActor_DrawGroundEffects kind:function(arm,size=0x5a4) addr:0x02065780
 UnitActorManager_DrawActorGroundEffects kind:function(arm,size=0x30) addr:0x02065d24
 UnitActorManager_SetAlphaFactor kind:function(arm,size=0x2c) addr:0x02065d54
 func_02065d80 kind:function(arm,size=0x14) addr:0x02065d80
-func_02065d94 kind:function(arm,size=0x1c) addr:0x02065d94
+Unit_UsesThreeByTwoFootprint kind:function(arm,size=0x1c) addr:0x02065d94
 Unit_SetBattleDirectionIfAllowed kind:function(arm,size=0x4c) addr:0x02065db0
 UnitActor_IsAnimationDirectionCompatible kind:function(arm,size=0x60) addr:0x02065dfc
 UnitActor_ApplyAnimationDirection kind:function(arm,size=0x4c) addr:0x02065e5c
@@ -8166,7 +8166,8 @@ gUnitActorStatusIconSelectionRebuildFlags kind:bss addr:0x0213189e
 data_0213189f kind:bss addr:0x0213189f
 gAuctionOutcomeSequencePending kind:bss addr:0x021318a4
 gAuctionSubInitialBranchEntered kind:bss addr:0x021318a5
-data_021318a6 kind:bss addr:0x021318a6
+gAuctionSelectedAreaId kind:bss addr:0x021318a6
+data_021318a7 kind:bss addr:0x021318a7
 gAuctionBidderListCount kind:bss addr:0x021318a8
 gAuctionFirstBidderSlotValue0 kind:bss addr:0x021318ac
 gAuctionFirstBidderSlotValue1 kind:bss addr:0x021318ad

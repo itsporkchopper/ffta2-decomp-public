@@ -8048,7 +8048,7 @@ src/main/func_02065d80.c:
     complete
     .text       start:0x02065d80 end:0x02065d94
 
-src/main/func_02065d94.c:
+src/main/Unit_UsesThreeByTwoFootprint.c:
     complete
     .text       start:0x02065d94 end:0x02065db0
 
