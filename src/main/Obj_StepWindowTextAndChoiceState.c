@@ -3,22 +3,22 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    u8 p0[0xc]; s32 fc; u8 p1[0x18c]; s32 f19c; u8 p2[4]; s32 f1a4;
-    u8 p3[0xc8]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1; u32 b10 : 1;
-} O;
+    u8 p0[0xc]; s32 objectType; u8 p1[0x18c]; s32 choiceHitRects; u8 p2[4]; s32 windowStatus;
+    u8 p3[0xc8]; u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 isCurrent : 1; u32 b5 : 1; u32 closeSoundSuppressed : 1; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1; u32 b10 : 1;
+} WindowTextChoiceOwnerPrefix;
 
-typedef struct { s32 type; s16 f4; u8 f6; u8 f7; } E;
+typedef struct { s32 type; s16 argument; u8 rowIndex; u8 rowByteIndex; } WindowTextControlEntry;
 typedef struct { u32 b0 : 1; } F;
-typedef struct { u8 n; u8 pa; u8 sel; u8 pb; s16 s4; s16 s6; s16 h[4]; F fl[4]; } Q;
-typedef struct M M;
-struct M {
-    O *ow; s32 f4; s32 f8; s32 fc; s32 f10; s32 state; s32 timer; s32 f1c;
-    u8 count; u8 p21[3];
-    E ent[16];
-    u8 n; u8 pa; u8 sel; u8 pb; s16 s4; s16 s6; s16 h[4]; F fl[4];
-    s32 (*cbc4)(O *); s32 (*cbc8)(O *); s32 (*cbcc)(O *); s32 (*cbd0)(O *, s32);
-    s32 (*cbd4)(O *, u32, u32); s32 (*cbd8)(O *);
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1;
+typedef struct { u8 choiceCount; u8 initialChoiceIndex; u8 selectedChoiceIndex; u8 markedChoiceIndex; s16 touchConfirmationIndex; s16 touchChoiceIndex; s16 choiceTextObjectIds[4]; F choiceFlags[4]; } WindowChoiceStateView;
+typedef struct WindowTextAndChoiceState WindowTextAndChoiceState;
+struct WindowTextAndChoiceState {
+    WindowTextChoiceOwnerPrefix *window; s32 f4; s32 remainingTextBuffer; s32 nextPageCursor; s32 pageAdvanceMode; s32 state; s32 timer; s32 revealDelayMode;
+    u8 controlEntryCount; u8 p21[3];
+    WindowTextControlEntry controlEntries[16];
+    u8 choiceCount; u8 initialChoiceIndex; u8 selectedChoiceIndex; u8 markedChoiceIndex; s16 touchConfirmationIndex; s16 touchChoiceIndex; s16 choiceTextObjectIds[4]; F choiceFlags[4];
+    s32 (*destroyTextCallback)(WindowTextChoiceOwnerPrefix *); s32 (*buildNextPageCallback)(WindowTextChoiceOwnerPrefix *); s32 (*isTextRevealCompleteCallback)(WindowTextChoiceOwnerPrefix *); s32 (*setTextVisibleCallback)(WindowTextChoiceOwnerPrefix *, s32);
+    s32 (*isGlyphRevealCompleteCallback)(WindowTextChoiceOwnerPrefix *, u32, u32); s32 (*fastForwardTextCallback)(WindowTextChoiceOwnerPrefix *);
+    u32 ownsRemainingTextBuffer : 1; u32 textAdvanceInputSuppressed : 1; u32 choiceCancellationDisabled : 1; u32 cancelButtonAdvancesText : 1; u32 touchTextAdvanceDisabled : 1;
 };
 
 extern struct { u8 a; u8 pad; u16 b; } gObjTimedTextPauseEntryIndex;
@@ -32,227 +32,227 @@ extern void Sound_PlayMenuEffect(s32 n);
 extern void Obj_SetCurrentById(s32 n);
 extern void HitRects_Register(s32 h);
 extern void HitRects_Unregister(s32 h);
-extern void Obj_SetTimedTextPauseFlag(O *o, s32 v);
+extern void Obj_SetTimedTextPauseFlag(WindowTextChoiceOwnerPrefix *o, s32 v);
 extern s32 Text_GetWindowResumeRequest(void);
 extern void Text_SetWindowResumeRequest(s32 v);
 
-s32 Obj_StepWindowTextAndChoiceState(M *pp)
+s32 Obj_StepWindowTextAndChoiceState(WindowTextAndChoiceState *textStateInput)
 {
     //DECL
-    u8 xy[2];
-    s32 fl;
-    s32 i;
-    O *ow;
+    u8 touchCoordinatesYX[2];
+    s32 resumedFromWindowWait;
+    s32 controlEntryIndex;
+    WindowTextChoiceOwnerPrefix *window;
     s32 b;
-    u32 k;
-    s32 r;
-    u32 t;
-    M *p = pp;
-    s32 a;
-    E *e;
-    Q *q;
+    u32 effectiveButtons;
+    s32 choiceIndex;
+    u32 touchFlags;
+    WindowTextAndChoiceState *textState = textStateInput;
+    s32 textAdvanceRequested;
+    WindowTextControlEntry *controlEntry;
+    WindowChoiceStateView *choiceState;
 //ENDDECL
-    a = 0;
-    b = a;
-    fl = 0;
-    ow = p->ow;
-    k = Pad_GetPressed();
+    textAdvanceRequested = 0;
+    b = textAdvanceRequested;
+    resumedFromWindowWait = 0;
+    window = textState->window;
+    effectiveButtons = Pad_GetPressed();
     Pad_GetRepeat();
-    t = Touch_GetFlags();
-    if (p->state != 7 && p->b4 == 0 && (t & 4)) {
-        if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
-            if (HitRects_HasOtherHitAt(a, xy[1], xy[0]) == 0) k = 1;
+    touchFlags = Touch_GetFlags();
+    if (textState->state != 7 && textState->touchTextAdvanceDisabled == 0 && (touchFlags & 4)) {
+        if (Touch_GetPos(&touchCoordinatesYX[1], &touchCoordinatesYX[0]) != 0) {
+            if (HitRects_HasOtherHitAt(textAdvanceRequested, touchCoordinatesYX[1], touchCoordinatesYX[0]) == 0) effectiveButtons = 1;
         }
     }
-    if ((k & 1) || (p->b3 == 1 && (k & 2))) a = 1;
-    if (p->b1 != 0) { a = 0; b = a; }
-    switch (p->state) {
+    if ((effectiveButtons & 1) || (textState->cancelButtonAdvancesText == 1 && (effectiveButtons & 2))) textAdvanceRequested = 1;
+    if (textState->textAdvanceInputSuppressed != 0) { textAdvanceRequested = 0; b = textAdvanceRequested; }
+    switch (textState->state) {
     case 0:
-        if (p->timer == -1) return 0;
-        p->timer--;
-        if (p->timer > 0) break;
-        p->timer = -1;
-        p->state = 1;
-        p->cbd0(p->ow, 1);
+        if (textState->timer == -1) return 0;
+        textState->timer--;
+        if (textState->timer > 0) break;
+        textState->timer = -1;
+        textState->state = 1;
+        textState->setTextVisibleCallback(textState->window, 1);
         break;
     case 1:
     l1:
-        i = 0;
+        controlEntryIndex = 0;
         goto c1;
     b1:
-        e = &p->ent[i];
-        switch (e->type) {
+        controlEntry = &textState->controlEntries[controlEntryIndex];
+        switch (controlEntry->type) {
         case 6:
-            if (e->f4 != 0 && p->cbd4(p->ow, e->f6, e->f7) != 0) {
-                p->state = 5;
-                p->timer = e->f4;
-                e->f4 = 0;
-                Obj_SetTimedTextPauseFlag(ow, 1);
-                gObjTimedTextPauseEntryIndex.a = i;
+            if (controlEntry->argument != 0 && textState->isGlyphRevealCompleteCallback(textState->window, controlEntry->rowIndex, controlEntry->rowByteIndex) != 0) {
+                textState->state = 5;
+                textState->timer = controlEntry->argument;
+                controlEntry->argument = 0;
+                Obj_SetTimedTextPauseFlag(window, 1);
+                gObjTimedTextPauseEntryIndex.a = controlEntryIndex;
                 goto done;
             }
             break;
         case 14:
-            if (e->f4 != 0xff && p->cbd4(p->ow, e->f6, e->f7) != 0) {
-                Sound_PlayMenuEffect(e->f4 + 0x11);
-                e->f4 = 0xff;
+            if (controlEntry->argument != 0xff && textState->isGlyphRevealCompleteCallback(textState->window, controlEntry->rowIndex, controlEntry->rowByteIndex) != 0) {
+                Sound_PlayMenuEffect(controlEntry->argument + 0x11);
+                controlEntry->argument = 0xff;
             }
             break;
         case 9:
-            if (e->f4 != 0xff && p->cbd4(p->ow, e->f6, e->f7) != 0) {
-                p->state = 8;
-                e->f4 = 0xff;
+            if (controlEntry->argument != 0xff && textState->isGlyphRevealCompleteCallback(textState->window, controlEntry->rowIndex, controlEntry->rowByteIndex) != 0) {
+                textState->state = 8;
+                controlEntry->argument = 0xff;
                 goto s8;
             }
             break;
         }
-        i++;
+        controlEntryIndex++;
     c1:
-        if (i < p->count) goto b1;
-        if ((a != 0 || b != 0) && p->cbd8 != 0) p->cbd8(p->ow);
-        if (p->cbcc(p->ow) != 0) {
-            p->state = 2;
-            if (p->f10 == 0) {
-                if (fl == 0) p->timer = 0x3c;
-                else p->timer = 1;
+        if (controlEntryIndex < textState->controlEntryCount) goto b1;
+        if ((textAdvanceRequested != 0 || b != 0) && textState->fastForwardTextCallback != 0) textState->fastForwardTextCallback(textState->window);
+        if (textState->isTextRevealCompleteCallback(textState->window) != 0) {
+            textState->state = 2;
+            if (textState->pageAdvanceMode == 0) {
+                if (resumedFromWindowWait == 0) textState->timer = 0x3c;
+                else textState->timer = 1;
             }
         }
         break;
     case 2:
-        if (p->n != 0) {
-            p->state = 7;
-            p->sel = p->pa;
-            Obj_SetCurrentById(*(s32 *)((u8 *)ow + 8));
-            if (ow->f19c != 0) HitRects_Register(ow->f19c);
-            p->s4 = p->sel;
-            p->s6 = p->sel;
+        if (textState->choiceCount != 0) {
+            textState->state = 7;
+            textState->selectedChoiceIndex = textState->initialChoiceIndex;
+            Obj_SetCurrentById(*(s32 *)((u8 *)window + 8));
+            if (window->choiceHitRects != 0) HitRects_Register(window->choiceHitRects);
+            textState->touchConfirmationIndex = textState->selectedChoiceIndex;
+            textState->touchChoiceIndex = textState->selectedChoiceIndex;
             break;
         }
-        if (ow->fc == 1 && ((F *)((u8 *)p->ow + 0x38c))->b0 == 0) {
-            p->timer = 0;
+        if (window->objectType == 1 && ((F *)((u8 *)textState->window + 0x38c))->b0 == 0) {
+            textState->timer = 0;
             break;
         }
-        switch (p->f10) {
+        switch (textState->pageAdvanceMode) {
         case 0:
-            p->timer--;
-            if (p->timer != 0) break;
-            p->timer = -1;
-            p->cbc4(p->ow);
-            p->state = 3;
+            textState->timer--;
+            if (textState->timer != 0) break;
+            textState->timer = -1;
+            textState->destroyTextCallback(textState->window);
+            textState->state = 3;
             break;
         case 1:
-            if (a == 0 && b == 0) break;
-            p->cbc4(p->ow);
-            p->state = 3;
+            if (textAdvanceRequested == 0 && b == 0) break;
+            textState->destroyTextCallback(textState->window);
+            textState->state = 3;
             break;
         case 2:
-            if (a == 0) break;
-            p->cbc4(p->ow);
-            p->state = 3;
+            if (textAdvanceRequested == 0) break;
+            textState->destroyTextCallback(textState->window);
+            textState->state = 3;
             break;
         }
         break;
     case 3:
-        if (p->f8 == 0) {
-            p->state = 4;
+        if (textState->remainingTextBuffer == 0) {
+            textState->state = 4;
             break;
         }
-        p->cbc8(p->ow);
-        p->timer = 10;
-        p->state = 0;
+        textState->buildNextPageCallback(textState->window);
+        textState->timer = 10;
+        textState->state = 0;
         break;
     case 4:
         return 1;
     case 5:
-        p->timer--;
-        if (p->timer != 0) break;
-        p->timer = -1;
-        p->state = 1;
-        Obj_SetTimedTextPauseFlag(ow, 0);
-        p->ent[gObjTimedTextPauseEntryIndex.a].f4 = 0;
+        textState->timer--;
+        if (textState->timer != 0) break;
+        textState->timer = -1;
+        textState->state = 1;
+        Obj_SetTimedTextPauseFlag(window, 0);
+        textState->controlEntries[gObjTimedTextPauseEntryIndex.a].argument = 0;
         break;
     case 8:
     s8:
         if (Text_GetWindowResumeRequest() != 0) {
-            fl = 1;
-            p->state = fl;
+            resumedFromWindowWait = 1;
+            textState->state = resumedFromWindowWait;
             Text_SetWindowResumeRequest(0);
             goto l1;
         }
         break;
     case 7:
-        if (ow->b4 == 0) break;
-        q = (Q *)&p->n;
-        if (ow->f19c != 0 && k == 0 && t != 0) {
-            if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
-                if (t & 1) {
-                    r = HitRects_FindAt(ow->f19c, xy[1], xy[0], 1);
-                    if (r != -1) q->s6 = r;
-                    if (q->sel != q->s6) {
-                        ow->f1a4 = (q->sel > q->s6) ? 0xa : 0xb;
-                        q->s4 = -1;
-                        k = 0;
+        if (window->isCurrent == 0) break;
+        choiceState = (WindowChoiceStateView *)&textState->choiceCount;
+        if (window->choiceHitRects != 0 && effectiveButtons == 0 && touchFlags != 0) {
+            if (Touch_GetPos(&touchCoordinatesYX[1], &touchCoordinatesYX[0]) != 0) {
+                if (touchFlags & 1) {
+                    choiceIndex = HitRects_FindAt(window->choiceHitRects, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
+                    if (choiceIndex != -1) choiceState->touchChoiceIndex = choiceIndex;
+                    if (choiceState->selectedChoiceIndex != choiceState->touchChoiceIndex) {
+                        window->windowStatus = (choiceState->selectedChoiceIndex > choiceState->touchChoiceIndex) ? 0xa : 0xb;
+                        choiceState->touchConfirmationIndex = -1;
+                        effectiveButtons = 0;
                         Sound_PlayMenuEffect(8);
                     }
-                } else if (t & 2) {
-                    r = HitRects_FindAt(ow->f19c, xy[1], xy[0], 1);
-                    if (r == -1) k = 2;
-                    else if (r == q->s4) k = 1;
+                } else if (touchFlags & 2) {
+                    choiceIndex = HitRects_FindAt(window->choiceHitRects, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
+                    if (choiceIndex == -1) effectiveButtons = 2;
+                    else if (choiceIndex == choiceState->touchConfirmationIndex) effectiveButtons = 1;
                     else {
-                        q->s6 = r;
-                        k = 0;
-                        q->s4 = q->s6;
+                        choiceState->touchChoiceIndex = choiceIndex;
+                        effectiveButtons = 0;
+                        choiceState->touchConfirmationIndex = choiceState->touchChoiceIndex;
                     }
                 }
             }
-            q->sel = q->s6;
+            choiceState->selectedChoiceIndex = choiceState->touchChoiceIndex;
         }
-        if (k & 1) {
-            if (q->fl[q->sel].b0 == 0) {
-                HitRects_Unregister(ow->f19c);
-                ow->f19c = 0;
-                ow->f1a4 = 7;
-                if (ow->b9 == 0) {
+        if (effectiveButtons & 1) {
+            if (choiceState->choiceFlags[choiceState->selectedChoiceIndex].b0 == 0) {
+                HitRects_Unregister(window->choiceHitRects);
+                window->choiceHitRects = 0;
+                window->windowStatus = 7;
+                if (window->b9 == 0) {
                     Sound_PlayMenuEffect(1);
-                    *(u32 *)((u8 *)ow + 0x270) |= 0x40;
+                    *(u32 *)((u8 *)window + 0x270) |= 0x40;
                 }
-                p->state = 4;
+                textState->state = 4;
                 break;
             }
-            ow->f1a4 = 8;
-            if (ow->b9 == 0) Sound_PlayMenuEffect(10);
-        } else if (k & 2) {
-            if (p->b2 == 0) {
-                HitRects_Unregister(ow->f19c);
-                ow->f19c = 0;
-                ow->f1a4 = 9;
-                if (ow->b10 == 0) {
+            window->windowStatus = 8;
+            if (window->b9 == 0) Sound_PlayMenuEffect(10);
+        } else if (effectiveButtons & 2) {
+            if (textState->choiceCancellationDisabled == 0) {
+                HitRects_Unregister(window->choiceHitRects);
+                window->choiceHitRects = 0;
+                window->windowStatus = 9;
+                if (window->b10 == 0) {
                     Sound_PlayMenuEffect(4);
-                    if (ow->fc == 1) *(u32 *)((u8 *)ow + 0x270) |= 0x40;
+                    if (window->objectType == 1) *(u32 *)((u8 *)window + 0x270) |= 0x40;
                 }
-                p->state = 4;
+                textState->state = 4;
                 break;
             }
         }
-        if (k & 0x40) {
-            r = q->sel;
-            if (r == 0) r = q->n;
-            q->sel = r - 1;
-            q->s6 = ((volatile Q *)q)->sel;
-            q->s4 = q->s6;
+        if (effectiveButtons & 0x40) {
+            choiceIndex = choiceState->selectedChoiceIndex;
+            if (choiceIndex == 0) choiceIndex = choiceState->choiceCount;
+            choiceState->selectedChoiceIndex = choiceIndex - 1;
+            choiceState->touchChoiceIndex = ((volatile WindowChoiceStateView *)choiceState)->selectedChoiceIndex;
+            choiceState->touchConfirmationIndex = choiceState->touchChoiceIndex;
             Sound_PlayMenuEffect(8);
-            ow->f1a4 = 10;
-        } else if (k & 0x80) {
-            if (q->sel == q->n - 1) q->sel = 0;
-            else q->sel = q->sel + 1;
-            q->s6 = q->sel;
-            q->s4 = q->s6;
+            window->windowStatus = 10;
+        } else if (effectiveButtons & 0x80) {
+            if (choiceState->selectedChoiceIndex == choiceState->choiceCount - 1) choiceState->selectedChoiceIndex = 0;
+            else choiceState->selectedChoiceIndex = choiceState->selectedChoiceIndex + 1;
+            choiceState->touchChoiceIndex = choiceState->selectedChoiceIndex;
+            choiceState->touchConfirmationIndex = choiceState->touchChoiceIndex;
             Sound_PlayMenuEffect(8);
-            ow->f1a4 = 11;
-        } else if (k & 0x20) {
-            ow->f1a4 = 12;
-        } else if (k & 0x10) {
-            ow->f1a4 = 13;
+            window->windowStatus = 11;
+        } else if (effectiveButtons & 0x20) {
+            window->windowStatus = 12;
+        } else if (effectiveButtons & 0x10) {
+            window->windowStatus = 13;
         }
         break;
     }

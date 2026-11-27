@@ -80,7 +80,7 @@ extern s32 Curve_EvaluateChannel(void *p, s32 n);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *p, s32 n);
 extern u8 *EfxElementResource_GetComponentTextureData(void *a, void *b, void *c, s32 d);
 extern s32 Efx_DrawTexturedMeshResource(EfxMeshResourceReferenceView *s, EfxMeshDrawParametersView *t, EfxMeshElementResourceView *q);
-extern EfxMeshDrawControlPrefix data_02128b8c;
+extern EfxMeshDrawControlPrefix gEfxDrawControlCode;
 
 #define F(EfxMeshDrawParametersView, off) (*(EfxMeshDrawParametersView *)((u8 *)element + (off)))
 
@@ -216,7 +216,7 @@ finish:
     {
     s64 drawControlValue64 = n;
     u32 drawControlCode = elementResource->f49;
-    drawControlStorage = &data_02128b8c;
+    drawControlStorage = &gEfxDrawControlCode;
     ((volatile EfxMeshDrawControlPrefix *)drawControlStorage)->drawControlCode = drawControlCode;
     ((volatile EfxMeshDrawControlPrefix *)drawControlStorage)->drawControlValue64 = drawControlValue64;
     }

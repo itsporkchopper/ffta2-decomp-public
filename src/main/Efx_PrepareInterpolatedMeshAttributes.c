@@ -24,7 +24,7 @@ typedef struct {
     M64 sv;
 } L;
 typedef struct { u8 pad[0x350]; u8 *f350; } G;
-extern G data_02128b8c;
+extern G gEfxDrawControlCode;
 extern M64 gGraphicsCachedCombinedTransformMatrix;
 extern u8 gEfxMeshFacingReferenceMatrix[];
 extern V16 gEfxMeshFacingReferencePosition;
@@ -57,7 +57,7 @@ s32 Efx_PrepareInterpolatedMeshAttributes(O *o, I *in) {
     b = a + o->h16 * 16 + o->h16 * 16;
     c = b + o->h14 * 16;
     d = c + o->h18 * 8;
-    data_02128b8c.f350 = b;
+    gEfxDrawControlCode.f350 = b;
     l.sv = gGraphicsCachedCombinedTransformMatrix;
     switch (in->m) {
     case 4:

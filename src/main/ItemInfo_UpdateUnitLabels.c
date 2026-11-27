@@ -3,7 +3,7 @@
 extern struct { u8 pad0[0x14]; u32 selectedUnit; u8 pad1[0x7c]; u16 firstLabelMessageId; u16 cachedTextValue; } gItemInfoState;
 extern struct { s16 firstLabelX, firstLabelY, secondLabelX, secondLabelY; } data_02132c14;
 extern u8 gItemInfoFirstUnitLabelObjectId[];
-extern u8 data_0211e884[];
+extern u8 gItemInfoSecondUnitLabelObjectId[];
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void MenuText_UpdateCachedMessage(void *p, s32 v, s32 a, s32 b, s32 c, s32 d, s32 e);
 
@@ -17,6 +17,6 @@ void ItemInfo_UpdateUnitLabels(void)
     messageId = Unit_GetProperty(gItemInfoState.selectedUnit, 0xc);
     if (gItemInfoState.cachedTextValue != messageId) {
         gItemInfoState.cachedTextValue = messageId;
-        MenuText_UpdateCachedMessage(data_0211e884, messageId, data_02132c14.secondLabelX, data_02132c14.secondLabelY, 1, 0, 0);
+        MenuText_UpdateCachedMessage(gItemInfoSecondUnitLabelObjectId, messageId, data_02132c14.secondLabelX, data_02132c14.secondLabelY, 1, 0, 0);
     }
 }

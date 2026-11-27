@@ -13,7 +13,7 @@ extern ItemInfoAbilityDisplayAccess gItemInfoState[];
 extern ItemInfoDetailPanelAccess gItemInfoDetailPanel[];
 extern SpriteListPointerAccess gItemInfoSpriteLoad;
 extern s16 data_02132c14[];
-extern s8 data_0211e87c[];
+extern s8 gItemInfoRememberedDetailView[];
 extern s16 data_02132c76[];
 extern s16 data_02132c8a[];
 
@@ -61,7 +61,7 @@ void ItemInfo_DrawSprites(u32 refreshOamRange)
             MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0xe0, v1, (s16)(gItemInfoDetailPanel[0].y + data_02132c14[0x5c / 2]), 1, 0, -1, 0);
         }
         {
-            s32 rowIndex = data_0211e87c[0xc];
+            s32 rowIndex = gItemInfoRememberedDetailView[0xc];
             if (rowIndex < 0) break;
             if (gItemInfoDetailPanel[0].f8 != 2) break;
             MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.spriteLists + 0x1f0, 0x80, (s16)(rowIndex * 16 + 0x60), 0, 0, -1, 0);

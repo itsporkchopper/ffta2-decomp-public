@@ -50,7 +50,7 @@ typedef struct {
     s32 triangleLinearTransform[9];
     S s;
 } W;
-extern G data_02128b8c;
+extern G gEfxDrawControlCode;
 extern u8 *RenderScratch_GetBuffer(u32);
 extern s32 Efx_PrepareInterpolatedMeshAttributes(EfxTexturedMeshResourceView *, I *);
 extern s32 Efx_PrepareUnblendedMeshAttributes(EfxTexturedMeshResourceView *, I *);
@@ -63,7 +63,7 @@ extern void Efx_ScaleAndBiasTextureCoordinates(void *, void *, void *, s32);
 extern void Graphics_QueueMapRelativeTexturedTriangle(S *, s32 *, s32 *, s16 *, u16, s32 *, u32, u32);
 extern void Graphics_QueueTexturedFourVertexPrimitive(S *, s32 *, s16 *, u16, s32 *, u32, u32, u32, u32, u32, u32, u32);
 
-static inline void setg(u32 a, u32 c, u32 b) { data_02128b8c.f0 = a; data_02128b8c.f8 = b; data_02128b8c.fc = c; }
+static inline void setg(u32 a, u32 c, u32 b) { gEfxDrawControlCode.f0 = a; gEfxDrawControlCode.f8 = b; gEfxDrawControlCode.fc = c; }
 
 static inline s32 fxm(s32 a, s32 b) { s64 t = (s64)a * b; return (s32)((t + 0x800) >> 12); }
 
@@ -183,7 +183,7 @@ body:
     }
     { u8 *componentDrawTypeAddress = drawParameters->componentDrawTypes; componentDrawTypeAddress += componentIndex; t = *componentDrawTypeAddress; }
     if (t == 5) {
-        if (data_02128b8c.f0 != 0) {
+        if (gEfxDrawControlCode.f0 != 0) {
             loopIndex = 0;
             vertexReferenceIndex = loopIndex;
             goto ca1;
@@ -206,7 +206,7 @@ body:
         }
     } else if (t == 1) {
         sum = (s32)meshResource->f188;
-        if (data_02128b8c.f0 != 0) {
+        if (gEfxDrawControlCode.f0 != 0) {
             loopIndex = 0;
             vertexReferenceIndex = 0;
             textureCoordinateWordIndex = 0;
@@ -233,7 +233,7 @@ body:
         textureCoordinateParameters[0] = fxm(textureCoordinateParameters[0], 0x29);
         textureCoordinateParameters[1] = fxm(textureCoordinateParameters[1], 0x29);
         loopIndex = 0;
-        if (data_02128b8c.f0 != 0) {
+        if (gEfxDrawControlCode.f0 != 0) {
             vertexReferenceIndex = loopIndex;
             textureCoordinateWordIndex = loopIndex;
             goto ct;

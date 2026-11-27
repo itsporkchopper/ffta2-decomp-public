@@ -3,7 +3,7 @@
 extern struct { u8 pageIndex, pageCount; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 viewKind; u32 padc; u32 f10; u32 selectedUnit; u32 f18; u32 f1c; u32 taskActive; u32 f24; u32 pad28; u32 shutdownRequested; u32 textRedrawRequested; u32 detailRedrawRequested; u32 fullRefreshRequested; } gItemInfoState;
 extern struct { u32 detailView; u32 pad; u32 f8; } gItemInfoDetailPanel;
 extern u8 gItemInfoStatComparison[];
-extern u32 data_0211e87c;
+extern u32 gItemInfoRememberedDetailView;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } S;
 
 extern void ItemInfo_PrepareView();
@@ -24,7 +24,7 @@ void ItemInfo_RunUnitViewTask(S *task)
     gItemInfoState.taskActive = 1;
     ItemInfo_LoadViewGraphics(0, task);
     if (gItemInfoState.selectedUnit != 0) {
-        ItemInfo_RequestDetailView(data_0211e87c);
+        ItemInfo_RequestDetailView(gItemInfoRememberedDetailView);
     }
     goto cond;
 body:

@@ -3,7 +3,7 @@
 typedef struct { u32 w[4]; } V16;
 typedef struct { s32 f0, f4, f8, fc; } G;
 typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
-extern G data_02128b8c;
+extern G gEfxDrawControlCode;
 extern D *gEfxCurrentInstance;
 extern void EfxElement_ReleaseThunk(void *o, void *x);
 extern u16 FX_Atan2Idx(s32 a, s32 b);
@@ -110,9 +110,9 @@ void EfxElement_DrawSpriteResource(EfxSpriteElementDrawView *element, void *rele
     drawWorkspace.drawParameters.f42 = resourceParameters->f48;
     c = Curve_EvaluateLinearIntegerChannel((u8 *)resourceParameters + 0x30, element->evaluationIndex);
     y = c >> 31;
-    data_02128b8c.f0 = resourceParameters->f49a;
-    data_02128b8c.f8 = c;
-    data_02128b8c.fc = y;
+    gEfxDrawControlCode.f0 = resourceParameters->f49a;
+    gEfxDrawControlCode.f8 = c;
+    gEfxDrawControlCode.fc = y;
     if (resourceParameters->spriteSequenceResourceKey == 0) {
         if (((EfxSpriteResourceFlagView *)resourceParameters)->advanceFrameWithEvaluationIndex) {
             drawWorkspace.drawParameters.frameIndex = (u32)element->evaluationIndex >> 1;
