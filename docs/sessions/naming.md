@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 120 landings covered 5284 verified aliases.
-Batch 121 adds 126 scoped bindings.
-The tree has 9965/10275 global names and 23707 scoped bindings.
+The first 121 landings covered 5284 verified aliases.
+Batch 122 adds 123 scoped bindings.
+The tree has 9965/10275 global names and 23830 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Replacement, command and actor visual scopes are in bulk_bindings_386/ through 389/.
-Original flag tests with unresolved policy stay in pack 144.
+Actor resource and unit equipment scopes are in bulk_bindings_390/ through 392/.
+ClanPub evaluation research is in pack 146. Efx indirect-data review is in pack 145.
 Run names.py stale before reusing packs.
