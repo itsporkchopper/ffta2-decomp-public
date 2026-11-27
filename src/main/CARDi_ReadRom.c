@@ -2,7 +2,7 @@
 typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; u32 f28; u8 pad2c[0xc]; u32 f38; u32 f3c; u8 pad40[0x104 - 0x40]; void *f104; u8 pad108[0x10c - 0x108]; u8 o10c[8]; u32 f114; } G;
 extern G gCardCommonAndThreadStack;
 extern u8 gCardRomState[];
-extern struct { u32 f0; } data_02121140;
+extern struct { u32 f0; } gCardRomBaseOffset;
 extern u32 gOsThreadInfo[];
 extern void CARD_CheckEnabled(void);
 extern u32 OS_DisableInterrupts(void);
@@ -30,7 +30,7 @@ cond:
     OS_RestoreInterrupts(irq);
     p->f28 = a;
     p->f20 = c;
-    p->f1c = b + data_02121140.f0;
+    p->f1c = b + gCardRomBaseOffset.f0;
     p->f24 = d;
     if (a <= 3) {
         MI_StopDma(a);

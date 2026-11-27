@@ -4,9 +4,9 @@ typedef struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 shared
 extern ItemInfoSharedGraphicsAccess gItemInfoState;
 extern u8 gItemInfoSharedCharacterLoad[];
 extern u8 gItemInfoSharedObjPaletteLoad[];
-extern void MenuGraphics_ReleaseSubObjPalette(void *p);
-extern void MenuGraphics_ReleaseSubBgCharacters(void *p, s32 a, s32 b);
-extern void MenuGraphics_ReleaseCharacterStagingBuffer(u32 a);
+extern void MenuGraphics_ReleaseSubObjPalette(void *palette);
+extern void MenuGraphics_ReleaseSubBgCharacters(void *characters, s32 bgIndex, s32 clearVram);
+extern void MenuGraphics_ReleaseCharacterStagingBuffer(u32 stagingBufferAddress);
 
 void ItemInfo_ReleaseSharedGraphics(void)
 {

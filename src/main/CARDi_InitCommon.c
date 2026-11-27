@@ -2,7 +2,7 @@
 typedef struct { u32 *f0; u8 pad4[4]; volatile s32 f8; volatile s32 fc; u32 f10; u32 f14; s32 f18; u8 pad1c[0x44 - 0x1c]; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; s32 f118; s32 f11c; } G;
 extern G gCardCommonAndThreadStack;
 extern u32 gCardIpcArgumentBuffer[];
-extern u8 data_02121140[];
+extern u8 gCardRomBaseOffset[];
 extern void MIi_CpuClearFast(u32, u32 *, u32);
 extern void DC_FlushRange(u32 *, u32);
 extern void MI_CpuCopy8(u32, u32, u32);
@@ -35,7 +35,7 @@ void CARDi_InitCommon(void) {
     g->f10 = 0;
     g->f110 = 0;
     g->f10c = 0;
-    OS_CreateThread(g->o44, CARDi_TaskThread, 0, data_02121140, 0x400, g->f108);
+    OS_CreateThread(g->o44, CARDi_TaskThread, 0, gCardRomBaseOffset, 0x400, g->f108);
     OS_WakeupThreadDirect(g->o44);
     PXI_SetFifoRecvCallback(0xb, CARDi_OnFifoRecv);
     if (!isNormal()) {
