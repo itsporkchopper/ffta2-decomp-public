@@ -460,23 +460,23 @@ src/ov011/UnitSort_CompareMaximumSecondaryResourceDescending.c:
     complete
     .text       start:0x0213d4fc end:0x0213d540
 
-src/ov011/func_ov011_0213d540.c:
+src/ov011/UnitSort_CompareMvpValuesDescending.c:
     complete
     .text       start:0x0213d540 end:0x0213d584
 
-src/ov011/func_ov011_0213d584.c:
+src/ov011/UnitSort_CompareAttackDescending.c:
     complete
     .text       start:0x0213d584 end:0x0213d5d0
 
-src/ov011/func_ov011_0213d5d0.c:
+src/ov011/UnitSort_CompareDefenseDescending.c:
     complete
     .text       start:0x0213d5d0 end:0x0213d61c
 
-src/ov011/func_ov011_0213d61c.c:
+src/ov011/UnitSort_CompareMagickDescending.c:
     complete
     .text       start:0x0213d61c end:0x0213d668
 
-src/ov011/func_ov011_0213d668.c:
+src/ov011/UnitSort_CompareResistanceDescending.c:
     complete
     .text       start:0x0213d668 end:0x0213d6b4
 
@@ -488,7 +488,7 @@ src/ov011/UnitSort_CompareBaseStepHeightLimitDescending.c:
     complete
     .text       start:0x0213d700 end:0x0213d74c
 
-src/ov011/func_ov011_0213d74c.c:
+src/ov011/UnitSort_CompareEvasionDescending.c:
     complete
     .text       start:0x0213d74c end:0x0213d798
 
