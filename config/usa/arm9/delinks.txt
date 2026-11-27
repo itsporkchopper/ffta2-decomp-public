@@ -7864,11 +7864,11 @@ src/main/Unit_IgnoresHiddenStateFilter.c:
     complete
     .text       start:0x02063448 end:0x0206346c
 
-src/main/func_0206346c.c:
+src/main/Unit_PassesFixedResourceCostOverrideGate.c:
     complete
     .text       start:0x0206346c end:0x020634a4
 
-src/main/func_020634a4.c:
+src/main/Unit_HasMapObjectInteractionExclusionAbility.c:
     complete
     .text       start:0x020634a4 end:0x020634c8
 
@@ -9256,7 +9256,7 @@ src/main/Battle_SetCurrentUnit.c:
     complete
     .text       start:0x0206f000 end:0x0206f02c
 
-src/main/func_0206f02c.c:
+src/main/Battle_HasPendingCurrentUnitSet.c:
     complete
     .text       start:0x0206f02c end:0x0206f04c
 
@@ -9264,7 +9264,7 @@ src/main/func_0206f04c.c:
     complete
     .text       start:0x0206f04c end:0x0206f068
 
-src/main/func_0206f068.c:
+src/main/Battle_ClearPendingCurrentUnitSet.c:
     complete
     .text       start:0x0206f068 end:0x0206f084
 
@@ -15046,7 +15046,7 @@ src/main/Unit_RerollDuplicateName.c:
     complete
     .text       start:0x020b96c0 end:0x020b98a0
 
-src/main/func_020c0394.c:
+src/main/UnitSort_CompareCurrentPrimaryResourceAscending.c:
     complete
     .text       start:0x020c0394 end:0x020c03d0
 
@@ -15126,7 +15126,7 @@ src/main/Battle_CheckAbilityPlacementTile.c:
     complete
     .text       start:0x020c0300 end:0x020c0358
 
-src/main/func_020c0358.c:
+src/main/UnitSort_CompareCurrentPrimaryResourceDescending.c:
     complete
     .text       start:0x020c0358 end:0x020c0394
 
@@ -15806,7 +15806,7 @@ src/main/Array_SortGridIndicesByMode.c:
     complete
     .text       start:0x020c4200 end:0x020c42c4
 
-src/main/func_020c6660.c:
+src/main/Battle_ReclassifyAiFilterModeOneCandidateOutcome.c:
     complete
     .text       start:0x020c6660 end:0x020c66d8
 
@@ -16462,7 +16462,7 @@ src/main/Battle_PrependUnmarkedAiAbilityEntries.c:
     complete
     .text       start:0x020ca080 end:0x020ca0dc
 
-src/main/func_020ca010.c:
+src/main/Battle_PrependUnmarkedReferenceComparableAiAbilityEntries.c:
     complete
     .text       start:0x020ca010 end:0x020ca080
 
