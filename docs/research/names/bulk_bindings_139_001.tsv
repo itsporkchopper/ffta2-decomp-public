@@ -1,0 +1,51 @@
+param	Battle_RunAbilityTargetTileSelection|param:Unit_GetNthWeapon|a	unit	keep	The receiver scans the supplied unit equipment and counts entries classified as weapons.
+param	Battle_RunAbilityTargetTileSelection|param:Unit_GetNthWeapon|b	weaponIndex	keep	The weapon scan compares this signed ordinal with the number of weapons encountered.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|a	battleContext	keep	The highlight receiver obtains the actor manager and targeting state from this battle context.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|b	actingUnit	keep	The highlight receiver supplies this unit to ability tile generation and eligibility checks.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|c	weaponId	keep	Unit_GetNthWeapon supplies this weapon ID to the highlight tile-list builder.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|d	abilityId	keep	The highlight receiver resolves this ability ID through AbilityData_GetRecord.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|e	sourceTileX	keep	The highlight receiver forwards this byte-interpreted source X coordinate to tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|f	sourceTileY	keep	The highlight receiver forwards this byte-interpreted source Y coordinate to tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|g	targetTileX	keep	The highlight receiver narrows this target X carrier to a signed byte for tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RefreshAbilityTargetHighlights|h	targetTileY	keep	The highlight receiver narrows this target Y carrier to a signed byte for tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_UsesAutomaticUnitCommandInput|a	unit	keep	The predicate reads this unit properties and flags to select automatic command input.
+param	Battle_RunAbilityTargetTileSelection|param:MapCursor_GetTilePosition|a	tileXOut	keep	The cursor getter stores sign-extended tile X through this optional halfword pointer.
+param	Battle_RunAbilityTargetTileSelection|param:MapCursor_GetTilePosition|b	tileHeightOut	keep	The cursor getter stores Map_GetTileHeight through this optional halfword pointer.
+param	Battle_RunAbilityTargetTileSelection|param:MapCursor_GetTilePosition|c	tileYOut	keep	The cursor getter stores sign-extended tile Y through this optional halfword pointer.
+param	Battle_RunAbilityTargetTileSelection|param:MapCursor_SetTilePosition|a	tileX	keep	The cursor setter stores the low X byte and forwards it to Map_SetCursorTile.
+param	Battle_RunAbilityTargetTileSelection|param:MapCursor_SetTilePosition|b	tileY	keep	The cursor setter stores the low Y byte and forwards it to Map_SetCursorTile.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|a	battleContext	keep	The area receiver resolves actor-manager and script state through this battle context.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|b	actingUnit	keep	The area receiver uses this acting unit for target construction and eligibility tests.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|c	weaponId	keep	The caller supplies the equipped weapon ID to the area tile-list builder.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|d	abilityId	keep	The area receiver uses this ability ID for its record and targeting rules.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|e	sourceTileX	keep	The area receiver passes this source X byte to ability tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|f	sourceTileY	keep	The area receiver passes this source Y byte to ability tile-list generation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|g	targetTileX	keep	The area receiver applies signed-byte interpretation to this target X coordinate.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|h	targetTileY	keep	The area receiver applies signed-byte interpretation to this target Y coordinate.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_TestAbilityTargetArea|l	targetTileHasNoActorOut	fix	The receiver sets this word when the selected tile has no actor and its contiguous-displacement return can leave it unwritten.
+field	Battle_RunAbilityTargetTileSelection|field:P.x|x	worldX	keep	UnitActor_SetWorldPosition writes world X to this signed halfword before its signed division by thirty-two here.
+field	Battle_RunAbilityTargetTileSelection|field:P.y|y	worldZ	keep	UnitActor_SetWorldPosition writes world Z to this signed halfword used for source tile Y here.
+field	Battle_RunAbilityTargetTileSelection|field:Q.b18|b18	targetTileX	keep	Battle_QueueAiAbilityAction writes target X to this command byte consumed by automatic cursor placement.
+field	Battle_RunAbilityTargetTileSelection|field:Q.b19|b19	targetTileY	keep	Battle_QueueAiAbilityAction writes target Y to this command byte consumed by automatic cursor placement.
+field	Battle_RunAbilityTargetTileSelection|field:W.f|f	waitCallback	keep	This task-prefix callback receives one to yield between input attempts and after rejected child selection.
+field	Battle_RunAbilityTargetTileSelection|field:W.t|t	taskContext	keep	This pointer supplies the task wait callback and the timed-input wait context.
+field	Battle_RunAbilityTargetTileSelection|field:W.q|q	queuedCommandHead	keep	Append and removal maintain the head at battle context plus 0xc92c whose command coordinates are read here.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|a	actionCommand	keep	The parent forwards its action-command pointer through this integer carrier to the child selection controller.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|b	battleContext	keep	The parent supplies the battle context used for task and queued-command access.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|c	actingUnit	keep	The parent supplies the acting unit used for weapon lookup and target evaluation.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|d	unitActor	keep	The parent finds this unit actor and its signed world coordinates provide the source tile.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|e	commandSelection	keep	The parent supplies its four-word command selection whose first word is narrowed to the ability ID.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|s	choiceConfiguration	keep	The parent forwards this choice configuration unchanged to the child selection router.
+param	Battle_RunAbilityTargetTileSelection|param:Battle_RunAbilityTargetTileSelection|t	inputPolicyUnit	keep	This separate unit controls every automatic-input decision and is forwarded to the child router.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line27|x4	targetTileX	keep	This byte receives queued or narrowed cursor X for area testing and child selection.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line28|x5	targetTileY	keep	This byte receives queued or narrowed cursor Y for area testing and child selection.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line29|k	effectiveButtons	keep	This word holds synthetic confirm or touch-adjusted pressed buttons for the cancel and confirm tests.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line30|ok	targetAreaAllowed	keep	This word holds the area predicate result before the original automatic-input success override.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line31|q	queuedCommand	keep	This pointer loads the queued-command head and reads its target coordinate bytes.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line32|w	battleSelectionContext	keep	This pointer caches battle context plus 0xc000 for the nested task wait callback.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line33|v36	previousCursorTileX	keep	The first cursor query fills this signed X halfword for comparison with queued target X.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line35|v32	previousCursorTileY	keep	The first cursor query fills this signed Y halfword for comparison with queued target Y.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line36|v30	cursorTileX	keep	The manual confirmation query fills this signed X halfword before narrowing to the target byte.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line38|v2c	cursorTileY	keep	The manual confirmation query fills this signed Y halfword before narrowing to the target byte.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line39|v38	targetTileHasNoActor	fix	The area receiver reports no actor through this word while its early no-write path can leave it uninitialized before child routing.
+local	Battle_RunAbilityTargetTileSelection|local:Battle_RunAbilityTargetTileSelection:line46|qx	queuedTargetTileX	keep	This word widens queued target X for comparison with the previous signed cursor X.

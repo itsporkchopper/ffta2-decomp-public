@@ -1,0 +1,19 @@
+field	UiImage_DrawQuad|field:UiTextureRenderAccess.b10|b10	textureWidthCode	keep	The original texture-width byte is packed at bit twenty of the texture-image command as its width-size code.
+field	UiImage_DrawQuad|field:UiTextureRenderAccess.b11|b11	textureHeightCode	keep	The original texture-height byte is packed at bit twenty-three of the texture-image command as its height-size code.
+field	UiImage_DrawQuad|field:UiImageDrawAccess.f28|f28	colorZeroOpaque	keep	The original image bit is inverted before texture-command bit twenty-nine so a set image bit disables color-zero transparency.
+field	UiImage_DrawQuad|field:UiQuadRenderContextAccess.f34|f34	drawDepth	keep	The original negates this signed context word for Z translation and the surrounding element renderer decrements it by one hundred after each processed element.
+param	UiImage_DrawQuad|param:UiTexture_GetRect|a	texture	keep	The rectangle receiver reads this texture record and preserves its null-texture return before using its rectangle-array pointer.
+param	UiImage_DrawQuad|param:UiTexture_GetRect|b	rectIndex	keep	The rectangle receiver clamps this index with signed comparisons while the original unsigned prototype declaration remains unchanged.
+param	UiImage_DrawQuad|param:UiImage_GetTextureAddress|o	image	keep	The address receiver follows this image texture and owner and applies the original owner-indexed texture offsets.
+param	UiImage_DrawQuad|param:UiImage_GetPaletteAddress|o	image	keep	The palette receiver follows this image texture and bank and index fields to calculate its palette address.
+param	UiImage_DrawQuad|param:UiColor_Get|a	colorIndex	keep	The color receiver rejects negative or out-of-range indices before reading the halfword color table.
+param	UiImage_DrawQuad|param:UiColor_ModulateRgb15|a	baseColor	keep	The modulation receiver extracts this color three five-bit components before applying tint and intensity scaling.
+param	UiImage_DrawQuad|param:UiColor_ModulateRgb15|b	intensity	keep	The modulation receiver multiplies each tint-adjusted channel by this byte and divides by thirty-one with the original narrowing.
+param	UiImage_DrawQuad|param:UiColor_ModulateRgb15|c	tintColor	keep	The modulation receiver multiplies base channels by this tint color corresponding five-bit channels before intensity scaling.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line85|c1	vertex3Color	keep	The original emission order writes this final halfword color immediately before vertex three after preserving all color-mode reassignments.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line85|c2	vertex1Color	keep	The original emission order writes this halfword color immediately before vertex one with the original shared-color mode branches.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line85|c3	vertex0Color	keep	The original emission order writes this halfword color immediately before vertex zero and preserves its gradient-branch assignments.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line86|col	vertex2Color	keep	The original emission order writes this halfword color immediately before vertex two after choosing the original first or second modulated color.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line112|t0	rightTextureUFx12	keep	Both assignments in this exact horizontal-flip scope read right-edge U values before swapping edges with the original half-texel subtraction.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line113|t1	leftTextureUFx12	keep	Both assignments in this exact horizontal-flip scope read left-edge U values before swapping edges with the original half-texel subtraction.
+local	UiImage_DrawQuad|local:UiImage_DrawQuad:line133|fl	colorZeroTransparent	keep	The original local takes the inverse of the image opaque-color-zero bit and is shifted into texture-command bit twenty-nine.
