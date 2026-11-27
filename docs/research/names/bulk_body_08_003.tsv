@@ -1,0 +1,61 @@
+func	func_02080edc	BattleVisual_QueueActionValueIndicatorAndWait	keep	Queues the action-associated signed value for its unit and yields through the supplied callback until the active display list is empty or absent.
+func	func_02086e60	Graphics_CalculateFadeStep	keep	Returns the indexed target-minus-current fade level divided by duration plus one, as used by func_02086e90.
+func	func_02087b3c	Graphics_ReleasePaletteTransformBuffers	keep	After the completion guard frees the per-actor, environment and shared palette buffers, reenables actor palette updates and resets the transform state.
+func	func_02088410	Scene_BeginSharedResourceLoads	keep	Clears shared load state and conditionally requests system tables and UI textures according to the supplied mode and current submode.
+func	func_0208871c	EventScript_InitializeSceneResources	keep	Initializes display layout, graphics heap and scene UI resources, then prepares selection and loads EventScript resources.
+func	func_02088798	EventScript_StartSceneQueue	keep	Initializes the scene effect runtime, requests EventScript queue execution and advances the scene state.
+func	func_020887b0	EventScript_ReleaseSceneResources	keep	Conditionally releases EventScript resources before stopping tasks and releasing scene UI, entry data and graphics heap state.
+func	func_02088994	Scene_ReleaseCommonResources	keep	Under the common-resource flag releases shared windows, clears both loaded-data pointers and releases their shared textures before clearing the flag.
+func	func_0208a358	EventScript_ResetResourcesAndQueueProgramZero	keep	Releases event resources and physically forwards the saved event selection through the existing underdeclared helpers before enqueuing program zero.
+func	func_0208a378	EventScript_RestartQueueFromSavedSelection	keep	Clears the queue, replaces the saved selection, reloads its resources and enqueues program one before requesting execution.
+func	func_0208a49c	Graphics_RequestScreenFade	keep	Decodes the optional screen override and fade mode, dispatches the appropriate fade routine with a narrowed duration and records the request.
+func	func_0208f614	Map_DrawLayers	keep	Checks map-loaded and draw-enable state, configures matrices and bounds, then submits the enabled map geometry layers.
+func	func_02091044	EventScript_ReloadResourcesForProgramZero	keep	Clears the queue, enqueues program zero, resets event resources, replaces the saved selection and reloads its resources.
+func	func_02095be4	BattleMapObject_CreateFromPackedEntryTable	keep	Decodes eight packed table entries into tile-data fields and creates map objects for entries whose type byte is nonzero.
+func	func_02096030	BattleMapObject_RemoveAndTryClearTileDataByIndex	fix	The indexed active tile-data lookup is followed by object unlinking and BattleMapObject_TryClearTileData, which can skip the clear under its mode guard.
+func	func_0209c274	EventMessage_StartSegmentedTextPanelTask	keep	Creates the task whose callback loads a layout and creates, waits on and tears down EventMessage segmented text panels.
+func	func_0209c930	EventScript_OpRequestSceneTransition	keep	Decodes explicit or saved destination operands, stores scene-transition parameters and sets transition state one before returning 0x1a.
+func	func_0209cb80	EventScript_OpConfigureAndWaitScreenFade	keep	Builds a fade request and installs the completion predicate as a continuation only while that request remains active.
+func	func_0209cc68	EventScript_OpSetOriginScene	keep	Maps the command selector to the origin scene and installs the scene-two refresh continuation while preserving the original selector cases.
+func	func_0209da90	EventScript_OpCreateSelectedEfxInstance	keep	Builds selected-unit or raw effect initial data, invokes the existing effect-creation helper and clears the selection context.
+func	func_0209dd8c	EventScript_OpSetUnitTilePositionAndTurn	keep	Decodes tile coordinates and direction for EventScript_SetUnitTilePositionAndTurn while retaining its distinct sentinel and wait-control branches.
+func	func_0209e670	EventScript_OpConcatenatePathsAndQueueUnitMove	keep	Concatenates the selected path range and passes it to the helper that copies path points and queues unit movement with the decoded flags.
+func	func_0209ea50	EventScript_OpClearTrackedEfxSequences	keep	Calls EfxCommon_ClearTrackedSequenceEntries and returns the normal event-opcode completion code.
+func	func_0209ea60	EventScript_OpCreateTrackedEfxInstance	keep	Sets the tracked-entry creation flag in the selected-unit or raw initial data before invoking func_02025cbc and clearing selection.
+func	func_020a2840	Scene_SwitchSharedWindowTextureResources	keep	Mode zero releases shared window textures, mode one ensures and polls them, and other modes preserve the existing immediate success result.
+func	func_020a58b4	MenuGraphics_FindOrEvictUnitResourceSlot	keep	Returns the first unused unit-resource record or resets the occupied record with the lowest serial before returning it.
+func	func_020a59c8	MenuGraphics_AcquireUnitResourceSlot	keep	Reuses an existing unit key or clears and initializes a newly obtained resource record with that key and an incrementing serial.
+func	func_020a5c04	MenuGraphics_QueueUnitResourceTransfers	keep	Finds the unit cache entry and queues its 0x280-byte graphics and 0x20-byte palette transfers unless display state ten suppresses them.
+func	func_020a5c70	MenuGraphics_AreUnitResourceTransfersInactive	keep	Returns true exactly when neither paired source/destination transfer remains in the graphics transfer queue.
+func	func_020a5cd0	MenuGraphics_ReserveAndQueueUnitResourceTransfers	keep	Reserves a free keyed transfer slot and queues its graphics and palette from the matching cached unit record under the original guards.
+func	func_020a6ad0	MenuGraphics_InitializeUnitStripState	keep	Clears the unit-strip state and initializes its scale values, text-handle sentinels, selection counters and nine entry flags.
+func	func_020a6ba0	MenuGraphics_ClearUnitStripTextObjects	keep	Destroys the strip status-text object when present and invokes the companion text-object cleanup with a zero key.
+func	func_020a6bd4	MenuGraphics_ClearStatusTextObject	keep	Invalidates the cached status selection and destroys the tile-text object created for the selected status in func_020a6fd4.
+func	func_020a978c	MenuGraphics_RequestSharedSubDisplayRelease	keep	Clears the shared display context and calls shared-subresource release followed by the deferred state-release helper.
+func	func_020aa2b8	MenuGraphics_UploadSubObjPaletteWithConditionalRelease	keep	Flushes and uploads the staged palette to sub OBJ palette memory and releases its allocation only when the strip mode permits it.
+func	func_020ab6e8	MenuGraphics_PollShutdownAfterFade	keep	Waits for the sub-display fade, clears text and OAM, polls shared-resource release through the original return ABI and finalizes menu state.
+func	func_020ab8f0	MenuGraphics_ReleaseSubDisplayResourcesForDualScreen3D	keep	The DualScreen3D caller switches menu state, clears both strip text objects and sub OAM, queues OAM and releases shared subresources.
+func	func_020ac1bc	MenuGraphics_ShiftUnitStripEntries	keep	Handles both strip-shift directions by installing nine replacement units and rebuilding status selection and per-entry motion state.
+func	func_020adb74	MenuGraphics_GetSelectedUnit	keep	Returns the cached first unit, transition selection or center strip unit according to the menu and motion state.
+func	func_020adf88	MenuGraphics_ClearUnitPreviewEntries	keep	Clears the preview count and the full six-record preview-state array.
+func	func_020adfb0	MenuGraphics_AppendUnitPreview	keep	Appends an eligible unit to an available preview record, arranges its cached graphics and palette transfer and writes a four-by-five BG2 tile block.
+func	func_020ae470	MenuGraphics_PollMirroredUnitPreviewLoads	keep	Polls six preview load states, mirrors glyph tiles and their order, queues graphics and palette transfers and starts the next pending preview.
+func	func_020ae8c0	MenuGraphics_StepUnitPreviewScroll	keep	Advances table-driven preview scrolling across sub backgrounds and per-preview offsets while retaining the existing count and terminal guards.
+func	func_020af2e8	MenuGraphics_PollUnitResourcePreload	keep	Collects units, initiates and polls their resource reads, prepares cached copies and advances the display state when all pending reads complete.
+func	func_020bd45c	BattleMenu_ResetChoiceState	keep	Clears the three private choice records used by the BattleMenu choice host and controller.
+func	func_020bd4a0	BattleMenu_SetHelpTextRequest	keep	Updates help availability and replaces the current text request with either an ability-derived message or the supplied explicit message.
+func	func_020c0064	BattleMenu_CreateChoiceHost	keep	Guards against an existing host, copies five request parameters and creates the UI object with the BattleMenu choice-handler callback.
+func	func_020c0154	UiWindow_SetAbilityTextRequest	keep	Checks the ability range, optionally advances and replaces the alternating request and installs the selected ability message.
+func	func_020c12e0	ScriptBuiltin_RequestAiUnitMoveOrTurn	keep	Decodes byte coordinates and delegates to the AI helper that queues reachable movement or a turn when already at that tile.
+func	func_020c1330	ScriptBuiltin_QueueAiUnitTurn	keep	Decodes a byte direction and delegates to the helper that stores it in a queued battle action with zero action kind.
+func	func_020c13d0	ScriptBuiltin_GetListedAiUnit	keep	Returns the indexed unit pointer from the AI context array through the VM result while retaining the helper's original index guard.
+func	func_020c1458	ScriptBuiltin_GetListedAiAbility	keep	Returns the indexed AI ability-list node's ability ID through the VM result or zero when no node matches.
+func	func_020c1498	ScriptBuiltin_BuildFilteredAiAbilityList	keep	Passes the decoded filter to Battle_BuildFilteredAiAbilityList and stores its resulting count in the VM result.
+func	func_020c14d8	ScriptBuiltin_SortAiAbilityList	keep	Passes the requested comparator mode to the helper that sorts the AI ability nodes and rebuilds the linked list.
+func	func_020c162c	ScriptBuiltin_GetSortedAiGridCoordinates	keep	Stores Array_GetSortedGridCoordinates status and unconditionally writes its byte-coordinate locals through the decoded output pointers.
+func	func_020c1698	ScriptBuiltin_SortAiGridIndices	keep	Decodes two sorting operands and returns Array_SortGridIndicesByMode status through the VM result.
+func	func_020c16e0	ScriptBuiltin_QueryAiGridCell	keep	Decodes a selector and byte coordinates and returns the selected raw AI-grid byte or byte difference without assigning a gameplay metric.
+func	func_020c1890	ScriptBuiltin_ClassifyAiTileReachability	keep	Returns the AI tile classification derived from unrestricted reachability, movement allowance and equality with the unit's current tile.
+func	func_020c1984	ScriptBuiltin_ReadAiActionCandidate	keep	For the indexed AI candidate forwards the unit and ability output addresses and returns the helper's raw value or minus-one result.
+func	func_020c1bf0	ScriptBuiltin_SetAiWorkingTileCoordinates	keep	Narrows the two decoded values into the AI working-tile bytes that ScriptBuiltin_SetAiWorkingUnit initializes from unit tile coordinates.
+func	func_020c1c38	ScriptBuiltin_GetAiWorkingTileCoordinates	keep	Writes the AI context's two working-tile coordinate bytes through the decoded script output pointers.

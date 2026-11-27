@@ -1,0 +1,45 @@
+func	func_0201df90	CallbackQueue_YieldToWorkers	keep	The two thread objects passed to Thread_YieldToTwoThreads are created with CallbackQueue_ThreadMain by the queue initializer.
+func	func_0201e0ac	CallbackQueue_Initialize	keep	Clears both callback queues and creates their two worker threads after saving the initializing thread and stack-warning setting.
+func	func_0201f5bc	FileEntry_Initialize	keep	Initializes file objects and indices, obtains a lock ID and creates FileEntry_ReadThreadMain before enabling the subsystem.
+func	func_0201f648	FileEntry_YieldToReadThread	keep	Passes the initialized subsystem's read-thread object to Thread_YieldToThread.
+func	func_0201f670	FileEntry_WakeReadThread	keep	Passes the initialized subsystem's read-thread object to OS_WakeupThreadDirect.
+func	func_0201f6a8	FileEntry_LoadIndicesAndResetSlots	keep	Loads the two indexing tables, opens the packed file and resets the sixty entry slots and queue positions.
+func	func_02024b28	EfxPool_StartSequenceWithParameters	keep	Validates the pooled handle, applies the supplied unit-order and tile parameters and calls EfxPool_StartSequence.
+func	func_02024f18	EfxPool_RequestSharedResourceCleanup	keep	Guards repeated cleanup while requesting pooled-effect and audio release, freeing shared buffers and clearing their tracking state.
+func	func_02025044	EfxPool_PollSharedResourceCleanup	keep	Reissues the guarded cleanup and checks the pool and audio completion state while preserving its existing early-success branch.
+func	func_02025be4	Efx_BeginCurrentResourceLoad	keep	Stores the current resource kind and handle for supported load requests, with the separate kind-zero path retained.
+func	func_02025c80	Efx_IsCurrentResourceReady	keep	Returns ready immediately for kind zero or compares the current resource handle status with 2.
+func	func_02025f68	Efx_StartCurrentResourceSequence	keep	Validates and stores the current resource sequence selector before invoking Efx_StartHandleSequence.
+func	func_020262f8	EfxCommon_StartTrackedSequenceByKey	keep	Finds the first tracked key, narrows and validates its sequence selector and starts the common-effect handle sequence.
+func	func_02026e58	Efx_DrawSceneInstances	keep	Draws the selected effect instance types and auxiliary playback from the scene projection path.
+func	func_02036784	Efx_ReadOrCreateResourcePayload	keep	Reuses a keyed resource node or allocates and initializes its typed replacement, reads its payload and links the new node.
+func	func_02036b48	Efx_DestroyResourceNode	keep	Dispatches recognized resource-node kinds to cleanup and frees the node, retaining the unknown-kind early return.
+func	func_02036be4	Efx_ReadResourcePayloadByKind	keep	Dispatches the resource payload reader by node kind and returns its cursor while retaining the original physical argument forwarding.
+func	func_0203bb50	ScriptBuiltin_GetMapDimensions	keep	Decodes two script output pointers and copies the ready map control's tile dimensions without adding a readiness guard.
+func	func_02040e5c	EfxElementResource_RelocateOamSpriteChannels	keep	Relocates kind-13 curve tables and resolves the resource references used by EfxElement_DrawOamSprites.
+func	func_02041798	Oam_InitializeEffectStaging	keep	Releases prior effect staging and allocates and initializes the two OAM buffers and affine bookkeeping.
+func	func_02041890	Oam_QueueEffectBufferAndSwap	keep	Queues the current effect OAM buffer and swaps and clears the next write buffer under the existing staging gate.
+func	func_020459b0	Dir_ReadPositionAndTestFlag	keep	Copies the selected position from the configured table and returns SaveData_GetFlag for the same record within the existing Dir position-utility family.
+func	func_020473b0	Map_CalculateTilePairViewOffset	keep	Projects both supplied tiles and adjusts their midpoint-derived view offset to keep the second point within the fixed margins.
+func	func_020477e0	Battle_ResetUnitWindowState	keep	Clears the two shared unit-window selections and current-selection byte consumed by the window update path.
+func	func_020478e4	Battle_SetUnitWindowSelection	keep	Updates or clears the selected unit-window record and invokes the face-window refresh path through func_02047850.
+func	func_0204f944	Obj_DrawMessageWindow	keep	Draws the message-window frame and its gated choice, continuation-marker and face graphics.
+func	func_0204fa24	Obj_UpdateMessageWindow	keep	Advances the message-window opening, text-wait and closing states and reports a completed close under its existing flags.
+func	func_020532e8	Obj_DrawAll	keep	Traverses gObjManager and dispatches drawing for message, framed and list window object types.
+func	func_02053788	Obj_SetWindowTextById	keep	Finds the ID and replaces message-window or framed-window text through its matching setup function.
+func	func_0205384c	Obj_ClearWindowTextById	keep	Finds the ID and dispatches to the message-window or framed-window text clear function.
+func	func_02053884	Obj_SetFramedWindowTextLinesById	keep	Requires a type-one object, sets its framed-window text-line descriptor and enables its text visibility.
+func	func_0205575c	Obj_ConfigureListWindowTitleGraphics	keep	Configures both list-window title graphics from their texture records and returns the larger required width.
+func	func_0205cb4c	Unit_CanBeDisplacedToTile	keep	The displacement caller uses this predicate to reject restricted units, invalid or occupied destinations and unsupported surface transitions.
+func	func_02065600	UnitActor_UpdateProjectedPositionAndDepth	keep	Caches changed world coordinates, projects them and computes the normal or footprint-specific depth values consumed by actor drawing.
+func	func_02065db0	Unit_SetBattleDirectionIfAllowed	keep	Writes the battle-slot direction byte read by Unit_GetDirection after retaining all three exclusion predicates.
+func	func_02066168	UnitActorManager_DrawFrameSequenceEntry	keep	Draws the selected frame-sequence entry through SpriteFrame_DrawAtFullAlpha from the actor manager's embedded sequence storage.
+func	func_020661f8	UnitActorManager_StepFrameSequenceEntry	keep	Decrements the frame delay, advances its table index and removes the sequence entry at the terminator.
+func	func_02068b2c	ScriptBuiltin_SetMapCursorModeFromBoolean	keep	Decodes a script value and passes its Boolean conversion to the setter for gMapCursorCoreState's mode byte.
+func	func_0206a448	ScriptBuiltin_GetUnitSelectionListEntry	keep	Decodes a byte index and returns the unit-selection array entry using the receiver's existing modulo-count lookup.
+func	func_0206edd0	BattleVisual_QueueUnitIndicatorAtPosition	keep	Queues the supplied position, indicator mode and unit slot through the same display-entry allocator used by BattleVisual_QueueUnitValueIndicator.
+func	func_0206fdb8	Battle_SelectUnitCommand	keep	Sets the unit cursor and windows, obtains an AI or interactive command and writes the output while preserving the distinct control return codes.
+func	func_02072480	Battle_RefreshAbilityTargetHighlights	keep	Clears prior preview state, builds the ability tile list and updates grid and actor highlights before enabling the overlay.
+func	func_020727a0	MapCursor_SetModeForAbility	keep	Chooses mode zero for the existing unit-and-ability predicate combination and otherwise applies the requested map-cursor mode.
+func	func_0207c250	BattleVisual_CreateItemEffectInstances	keep	Creates pooled instances for the prepared item-effect resource list with direction flags and action tile coordinates.
+func	func_0207c564	BattleVisual_PlayFlaggedUnitEffects	keep	Walks the action-unit list and plays each present unit's animation and effect when its 0x200 flag is set.

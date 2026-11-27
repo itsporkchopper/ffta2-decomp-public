@@ -1,0 +1,13 @@
+func	func_ov011_021339c4	PartyMenu_ApplySelectedUnitSort	keep	The OV011 selection handler applies the chosen UnitSort comparator and refreshes the unit-list arrangement, independently of the different OV007 function at the same address.
+func	func_ov011_02133d18	PartyMenu_GetEquipmentValidationMessage	keep	Checks the selected equipment candidate and maps its validation flags to a message ID, preserving the fixed invalid-selection branch.
+func	func_ov011_02135348	PartyMenu_PrepareEquipmentComparisonList	keep	The equipment-list preparation callback builds equipment rows, configures panel geometry and selection, and initializes the ItemInfo comparison.
+func	func_ov011_02138abc	PartyMenu_BuildBankedItemRows	keep	Enumerates positive-quantity inventory records into category banks with validation, labels and the existing selection restoration rules.
+func	func_ov011_02138fa0	PartyMenu_SortInventoryAndRebuildBanks	keep	Sorts the saved item arrays, rebuilds bank rows using the prior selected item as a hint and refreshes visible icons.
+func	func_ov011_0213bc34	PartyMenu_SortUnitTypeRows	keep	Sorts sixteen-byte rows built by PartyMenu_BuildUnitTypeRows using the unit-type metadata comparator and ID tie-break.
+func	func_ov011_0213ca74	PartyMenu_CreateChildWindows	keep	Creates the context-dependent PartyMenu child windows and installs their equipment, ability, banked-item and unit-type callbacks.
+func	func_ov011_0213eaa8	PartyMenu_EnsureSharedWindowTextAllocation	keep	Original instructions allocate the shared text handle when absent and forward physical r0 to the binding consumed by the unit-window text renderer.
+func	func_ov011_0213ead8	PartyMenu_ReleaseSharedWindowTextAllocation	keep	Original instructions request freeing the present text allocation, explicitly store -1 and forward that sentinel to the shared text binding.
+func	func_ov011_0213eb10	PartyMenu_BeginItemViewWithLowestCategoryItem	keep	Selects the first inventory item in the lowest ItemMenu category and begins its ItemInfo transition, retaining the no-item default.
+func	func_ov011_02140fc4	PartyMenu_CommitUnitTypeChangeAndRefreshSprite	keep	Commits the selected type or special type-reset branch, releases the entry animation and transfers the staged replacement.
+func	func_ov011_02142e90	MenuUnitList_ReleaseSharedUiResources	keep	The unit-list runtime teardown releases shared windows and both loaded layouts before releasing shared window textures.
+func	func_ov011_02142edc	MenuUnitList_ReleaseSceneResources	keep	The MenuUnitList lifecycle caller invokes this final teardown to stop tasks and release scene UI, effect, texture, message and graphics-heap resources.

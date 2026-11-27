@@ -1,0 +1,41 @@
+func	func_020c240c	ScriptBuiltin_CountAiAbilities	keep	Counts the current AI ability-list nodes and stores the signed cached count in both the list header and VM result.
+func	func_020c4c18	Battle_SortAiPositionCandidates	keep	Stores the two raw sort modes and sorts the eight-byte AI tile candidates through the mode-driven comparator and existing tie rules.
+func	func_020cbad8	BattleMapObject_DispatchScriptBuiltin	keep	Handles eight map-object script builtins for tile fields and list-wide playback flags, delegating other IDs to ScriptVm_DispatchBuiltin.
+func	func_020d0e78	EfxCommon_StartCachedInstanceSequence	keep	Finds the common-instance cache key, rejects invalid sequence selectors or null handles and starts the requested instance sequence.
+func	func_020d0fa4	EfxElementResource_RelocateActorPaletteTransformCurves	keep	Relocates the kind-0xd4 vector and color tables at the same offsets consumed by BattleEffect_UpdateActorPaletteAndTransforms.
+func	func_020d4b58	Scene3D_GetEnvironmentLayer	keep	Returns one of the two environment-layer records for selectors one and two, matching the weather and backdrop consumers.
+func	func_020d5c7c	Scene3D_IsEnvironmentReadyToActivate	keep	Tests the environment's post-load state four, which Map_StepResourceLoadState waits on before the separate activation step.
+func	func_020d5cb0	Scene3D_ActivateEnvironmentIfReady	keep	Returns true for active state five or changes ready state four to five, rejecting absent or unready environments.
+func	func_020d6224	Scene3D_SetEnvironmentLayerFogEnabled	keep	Updates the selected environment-layer fog bit for selectors one and two as routed by Map_SetLayerFogEnabled.
+func	func_020d62c4	Scene3D_GetBackdropGradientColors	keep	For active state five, exposes the backdrop-gradient count and its nonempty color array consumed by Scene3D_DrawBackdropGradient.
+func	func_020d6320	Scene3D_HasWeatherResource	keep	Tests the active environment and non-sentinel weather index using the same guards as Scene3D_GetWeatherResourceName.
+func	func_020d643c	EfxElementResource_RelocateSceneColorTransformCurves	keep	Relocates the kind-0xd5 color and vector tables consumed at matching offsets by EfxElement_ApplySceneColorAndTransforms.
+func	func_020d6b50	EfxElement_RestoreSceneColorAndTransforms	keep	The kind-0xd5 release path restores selected layer colors and resets scene transform setters under the original resource flags.
+func	func_020d6cbc	EfxElementResource_RelocateFogCurves	keep	Relocates the kind-0xd6 color and density-channel tables consumed by Fog_UpdateParameters.
+func	func_020dd620	UiWindow_ClearUnitFaceTexture	keep	For a present face texture, releases it and clears both its handle and the deferred face request.
+func	func_020dd648	UiWindow_RefreshUnitFaceTexture	keep	Releases any previous face texture, reacquires the current unit's texture and preserves deferred-request and dirty-flag handling.
+func	func_020e1010	HelpWindow_InitializeState	keep	Initializes the shared handle sentinel, resource pointer, six request bytes and flags used by the HelpWindow lifecycle.
+func	func_020e3938	UiWindow_AdjustAnimatedNumber	keep	Calculates the original clamped numeric target and initializes its line-step animation while preserving the limit-cue branch.
+func	func_020e51f0	ResourceLoad_GetFilePayloadByKey	keep	Returns the requested key's loaded payload by trying resource types zero and one in order.
+func	func_020e605c	UiWindow_SetRequestMessageId	keep	For request type 0x82, updates the narrowed message ID and replaces active text with a copied message record when applicable.
+func	func_020e6130	UiWindow_SetLoadedRequestBorrowedText	keep	For request type 0x83, replaces active text with a borrowed-text record and stores its pointer and argument instead of a message ID.
+func	func_020e61d0	UiWindow_SetLoadedRequestMessageId	keep	For request type 0x83, replaces active text from a message record and selects its ID while clearing the borrowed pointer.
+func	func_020e6338	UiWindow_GetOrCreateNumericWindow	keep	Returns an existing numeric-window instance or creates one with the handler that loads numeric layouts and steps displayed values.
+func	func_020e6e58	UnitActor_GetStatusIconIndex	keep	Maps a status ID to its icon index with the original status-0x15 variant rules and minus-one sentinel used by status-icon consumers.
+func	func_020e7c30	MenuGraphics_EnsureKeyedVisualTask	keep	After the texture guard, preserves a matching keyed visual task or creates one through MenuGraphics_CreateKeyedVisualTask.
+func	func_020e7c90	MenuGraphics_CreatePairedKeyVisualTask	keep	Combines the two key operands, requests a matching prior task to stop and creates the paired-key visual task.
+func	func_020e7e90	EfxElementResource_RelocateBg3Curves	keep	Relocates the kind-0x0e curve tables and resolves the image reference consumed by EfxElement_InitializeBg3.
+func	func_020f1de8	Inventory_SortItemEntryArrays	keep	Sorts the populated prefixes of three saved item-entry arrays using the item-record field and item-ID comparator.
+func	func_020fa234	EfxElementResource_RelocateDualScreen3DCurves	keep	Relocates the kind-0x10 color, vector and scalar tables consumed at matching offsets by EfxElement_UpdateDualScreen3DState.
+func	func_020fa81c	BattleMapObject_SetAuxPlaybackEnabled	keep	Creates or removes tile-positioned auxiliary playback and optionally mirrors the enabled value into the map-object tile flags.
+func	func_020faa60	BattleMapObject_ReindexGroupEntries	keep	Sorts active records in the selected raw group by their three-bit order and assigns consecutive order values.
+func	func_020fab0c	BattleMapObject_RemoveEntriesAtTile	keep	Repeatedly finds entries at the requested tile, unlinks them and attempts to clear their tile data.
+func	func_020fab54	BattleMapObject_CreateOrReplaceTileEntry	keep	Removes existing tile entries, enforces the original group-capacity eviction rule and creates and reindexes the replacement record.
+func	func_020fae00	BattleMapObject_FindFirstEntryAtTile	keep	Checks the list head's tile coordinates before delegating the rest of the search to BattleMapObject_FindNextEntryAtTile.
+func	func_02100fa0	MenuGraphics_InitializeSceneTaskTables	keep	Initializes scene-to-task mappings and descriptors that the scene task creation and cleanup routines consume.
+func	func_02101230	MenuGraphics_PrepareSceneTaskChange	keep	Runs the current task's cleanup, kills it and selects the new scene mapping with the original restart exceptions.
+func	func_02103e7c	MenuGraphics_UpdateSubBgPaletteCycle	keep	Advances the wrapped palette-window index, copies fifteen colors and queues their sub-background palette transfer.
+func	func_02103f00	MenuGraphics_UpdateSubPaletteAndSpriteAnimation	keep	Advances the bounded palette animation and conditionally draws the sub-sprite sequence with the original fade and blend guards.
+func	func_02104b20	MenuGraphics_StartSubTilemapLoadTask	keep	Resets sub-tilemap and palette-animation state and creates MenuGraphics_LoadSubTilemapsTask.
+func	func_0210d59c	SaveMenu_ValidateDirectoryBlock	keep	Checks directory markers, checksum and occupied entries with the original errors and checksum-word clearing side effect.
+func	func_0210d874	SaveMenu_InitializeDirectoryBlock	keep	Clears and initializes the four-entry save directory, its slot fields and generated marker bytes.
