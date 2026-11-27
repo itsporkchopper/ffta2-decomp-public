@@ -13,7 +13,12 @@
 cd "$(dirname "$0")/.." || exit 1
 pys="$*"
 [ -n "$pys" ] || pys="/usr/bin/python3 python3"
-F=func_020c0628
+# Find the matched smoke-test function even after a naming pass.
+F=$(awk '$2 ~ /^kind:function\(/ && $NF == "addr:0x020c0628" { print $1; exit }' config/usa/arm9/symbols.txt)
+if [ -z "$F" ]; then
+  echo "missing main function at 0x020c0628" >&2
+  exit 1
+fi
 fail=0
 sh tools/docbudget.sh || fail=1
 for py in $pys; do

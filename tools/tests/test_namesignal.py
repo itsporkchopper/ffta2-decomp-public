@@ -122,6 +122,26 @@ class SignalTest(unittest.TestCase):
         self.assertEqual([len(p) for p in packs], [8, 1])          # a quarter over size to stay whole
         self.assertEqual(sorted(s.name for p in packs for s in p), sorted(s.name for s in every))
 
+    def test_unit_packs_keep_oversized_units_whole(self):
+        functions = [s for s in self.ev.g.syms if s.is_func]
+        packs = names.make_packs(self.ev, functions, 2, units=True)
+        self.assertEqual([[s.name for s in pack] for pack in packs], [
+            ["Task_Create", "func_02030120", "Task_Run", "Task_Sleep"],
+            ["Shop_Open", "Shop_Close", "func_020301c0", "Shop_Draw"],
+            ["func_02030200"],
+        ])
+
+    def test_fresh_selection_skips_dropped_and_held_symbols(self):
+        with tempfile.TemporaryDirectory() as directory:
+            verdicts = Path(directory) / "verdicts.tsv"
+            verdicts.write_text(
+                "func\tfunc_02030120\t\thold\tField use remains uncertain.\n"
+                "func\tfunc_020301c0\t\tdrop\tThe caller does not establish its role.\n"
+            )
+            with mock.patch.object(names, "NAMES_DIRS", [Path(directory)]):
+                selected = names.select(self.ev, ["--kind", "func", "--fresh"])
+        self.assertEqual([s.name for s in selected], ["func_02030200"])
+
     def test_body_and_unlock_orders(self):
         self.assertEqual(names.body_share(self.ev, self.sym["func_02030120"]), 1.0)
         self.assertEqual(names.unlock_count(self.ev, self.sym["Shop_Open"]), 3)

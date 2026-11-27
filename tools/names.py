@@ -152,7 +152,8 @@ class Evidence:
 
     def held(self, name: str) -> int:
         """Earlier verdicts that dropped or held this symbol."""
-        return sum(1 for _, cols in self.proposals(name) if len(cols) >= 2 and cols[1].strip() == "drop")
+        return sum(1 for _, cols in self.proposals(name)
+                   if len(cols) >= 2 and cols[1].strip() in ("drop", "hold"))
 
     def stray_users(self, sym: Sym) -> list[tuple[str, list[Sym]]]:
         """(function, the other symbols its reference can reach) for each
@@ -602,10 +603,10 @@ def cmd_twins(ev: Evidence, args: list[str]) -> int:
 
 
 def unit_runs(ev: Evidence, funcs: list[Sym], size: int) -> list[list[Sym]]:
-    """Address-ordered packs that never split an inferred source file
-    (namesignal unit) unless it alone exceeds the limit, and never join
-    two modules. Functions outside any unit fill the space between. A
-    pack may run a quarter over size to take a unit whole."""
+    """Address-ordered packs that keep inferred source files whole and
+    never join two modules. Functions outside any unit fill the space
+    between. A pack may run a quarter over size to fit its last unit.
+    A larger unit gets its own pack."""
     sg = ev.signals
     sg.units()
     groups = []                      # runs sharing one unit (or no unit)
@@ -627,11 +628,7 @@ def unit_runs(ev: Evidence, funcs: list[Sym], size: int) -> list[list[Sym]]:
         if cur and (cur[-1].module != module or len(cur) + len(members) > limit):
             packs.append(cur)
             cur = []
-        if len(members) > limit:
-            for i in range(0, len(members), size):
-                packs.append(members[i:i + size])
-        else:
-            cur = cur + members
+        cur.extend(members)
     if cur:
         packs.append(cur)
     return packs
