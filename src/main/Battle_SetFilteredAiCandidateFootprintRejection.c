@@ -3,7 +3,7 @@ typedef struct N { struct N *next; u8 p0[0xc]; u32 f10; u32 f14; u32 f18; u32 f1
 extern N **Battle_GetCurrentAiActionList(void);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 4) != 0; }
-void func_020c8484(void *a, s32 mode, s32 on)
+void Battle_SetFilteredAiCandidateFootprintRejection(void *a, s32 mode, s32 on)
 {
     N *n;
     if (mode != 1) return;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Unit_GetBattleSlotProperty(u32 o, s32 k);
-s32 func_02063100(u32 *a, u32 *b)
+s32 Battle_CompareUnitsForDefaultFreeTilePlacement(u32 *a, u32 *b)
 {
     u32 x = *a;
     u32 y = *b;
