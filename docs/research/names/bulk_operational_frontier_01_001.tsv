@@ -1,0 +1,3 @@
+func	func_020a0c28	SaveData_ClearMenuOptionFlags	keep	The original clears only metadata+4 masks1,2,4 and0x10 that System_RunOptionsMenu independently reads, toggles and writes as its four option flags.
+func	func_020ad8fc	MenuGraphics_IsUnitStripExitMarkedOrAbsent	keep	The original searches24 keyed unit-resource entries and returns byte+0x2f2 bit2 or true when absent, matching the exit marking and clearing paths without adding a null-storage guard.
+func	func_020cb560	SystemData_GetClampedTable20Record	fix	The original returns null for unavailable table20 or a20-byte record after signed clamping to0 through208 while the reaction-ability constraint contract is established only for records180 through208.

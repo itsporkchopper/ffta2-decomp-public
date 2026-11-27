@@ -1,0 +1,2 @@
+data	data_02119c44	gTextAsciiSymbolEncodingMap	keep	Required cut 0x02119c58 isolates the exact twenty bytes copied and scanned as signed-character and glyph-index pairs by the original encoder while the remaining twenty-four bytes retain their original anonymous storage and relocations.
+data	data_0211aa04	gUnitFallbackAbilityProgressByte	keep	Required cut 0x0211aa05 isolates the mutable byte returned only for resolver result minus two and read or written with original byte accesses while the remaining three initialized bytes retain their anonymous storage.
