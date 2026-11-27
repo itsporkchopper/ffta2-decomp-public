@@ -21206,7 +21206,7 @@ src/main/EventScript_QueryItemIdIfOwned.c:
     complete
     .text       start:0x02113ab0 end:0x02113acc
 
-src/main/func_021132ac.c:
+src/main/Setup_RunPostInitialEventSceneTask.c:
     complete
     .text       start:0x021132ac end:0x02113300
 
