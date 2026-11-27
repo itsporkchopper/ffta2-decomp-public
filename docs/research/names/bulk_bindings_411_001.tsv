@@ -1,0 +1,72 @@
+field	Obj_CreateListWindow|field:Fl.b1|b1	updateEnabled	keep	The original update setter writes only control bit one and Obj_UpdateListWindow returns immediately when it is clear.
+field	Obj_CreateListWindow|field:Fl.b2|b2	drawEnabled	keep	The original draw setter writes only control bit two and the frame and text visibility consumers use that same flag.
+field	Obj_CreateListWindow|field:Fl.b4|b4	isCurrent	keep	The original clears bit four during construction and the list-input controller requires it set before reading idle-state input.
+field	Obj_CreateListWindow|field:Fl.b9|b9	confirmationSoundsSuppressed	keep	The original list-input controller tests bit nine before both accepted and rejected confirmation sounds.
+field	Obj_CreateListWindow|field:Fl.b10|b10	cancellationSoundSuppressed	keep	The original list-input controller tests bit ten before the cancellation sound.
+type	Obj_CreateListWindow|type|Fl	ListWindowControlBitsView	keep	This word-sized private view retains the unresolved bits while naming the independently read update draw current and sound controls.
+field	Obj_CreateListWindow|field:ListWindowCreationView.fl|fl	windowControlBits	keep	The word at +0x270 contains the exact flags written by the control setters and read by the list controller and renderers.
+field	Obj_CreateListWindow|field:ListWindowCreationView.fc|fc	objectKind	keep	The original stores kind two at +0xc after base initialization and shared object dispatch uses that word.
+field	Obj_CreateListWindow|field:ListWindowCreationView.f690|f690	rowScrollState	keep	The original clears +0x690 and the list controller dispatches its idle and two row-scroll states through that word.
+field	Obj_CreateListWindow|field:ListWindowCreationView.h82c|h82c	confirmButtonMask	keep	The original writes halfword one at +0x82c and the list controller uses it as the pressed-button confirmation mask.
+field	Obj_CreateListWindow|field:ListWindowCreationView.h82e|h82e	cancelButtonMask	keep	The original writes halfword two at +0x82e and the list controller uses it as the pressed-button cancellation mask.
+field	Obj_CreateListWindow|field:ListWindowCreationView.b907|b907	outsideTouchCancelDisabled	keep	The original byte at +0x907 prevents an outside-touch release from synthesizing cancellation when nonzero.
+field	Obj_CreateListWindow|field:ListWindowCreationConfigView.fc|fc	placementCornerMode	keep	The placement receiver uses configuration +0xc to choose screen-edge X and Y anchoring while retaining its original mode comparisons.
+field	Obj_CreateListWindow|field:ListWindowCreationConfigView.f48b2|f48b2	confirmationSoundsSuppressed	keep	The original copies this configuration bit into control bit nine which gates both confirmation sounds.
+field	Obj_CreateListWindow|field:ListWindowCreationConfigView.f48b3|f48b3	cancellationSoundSuppressed	keep	The original copies this configuration bit into control bit ten which gates the cancellation sound.
+field	Obj_CreateListWindow|field:ListWindowCreationConfigView.f48b4|f48b4	outsideTouchCancelDisabled	keep	The original copies this bit to byte +0x907 and the list controller tests that byte before outside-touch cancellation.
+field	Obj_CreateListWindow|field:R.b6|b6	textureFormat	keep	The resource byte at +6 is copied into frame metadata and shifted into the hardware texture-format field.
+field	Obj_CreateListWindow|field:R.b10|b10	textureWidthSizeCode	keep	The resource byte at +0x10 is copied into frame metadata and shifted into the hardware texture-width size field.
+field	Obj_CreateListWindow|field:R.b11|b11	textureHeightSizeCode	keep	The resource byte at +0x11 is copied into frame metadata and shifted into the hardware texture-height size field.
+field	Obj_CreateListWindow|field:R.h12|h12	paletteBankStrideBytes	keep	The original multiplies this halfword by the window palette index before adding the byte-addressed palette base.
+field	Obj_CreateListWindow|field:R.f38|f38	textureAddress	keep	The original copies resource +0x38 into the frame texture address used by hardware texture setup.
+type	Obj_CreateListWindow|type|R	ListFrameTextureResourcePrefixView	keep	This unchanged 60-byte resource prefix exposes only the consumed texture metadata and ends before the palette-address records.
+field	Obj_CreateListWindow|field:P2.a|a	secondaryTextAlignmentMode	keep	The original passes this first aggregate word in r2 and the row builder uses it to select secondary text alignment.
+field	Obj_CreateListWindow|field:P2.b|b	packedColumnLayoutArguments	keep	The original passes this second aggregate word in r3 and the row builder reads its two spacing bytes and signed glyph-count floor.
+type	Obj_CreateListWindow|type|P2	ListTextRowLayoutArgumentWords	keep	This unchanged eight-byte aggregate preserves both original argument words including the packed second-word layout.
+field	Obj_CreateListWindow|field:W.a|a	positionX	keep	The original stores window X plus fifteen in this halfword and the text constructor copies it into the rendered X coordinate.
+field	Obj_CreateListWindow|field:W.b|b	positionY	keep	The original stores window Y plus one in this halfword and the text constructor copies it into the rendered Y coordinate.
+field	Obj_CreateListWindow|field:W.c|c	positionZ	keep	The cleared word at parameter +4 is copied to text-object +0x10 and used as the glyph renderer Z translation.
+field	Obj_CreateListWindow|field:W.d|d	initialRevealDelay	keep	The cleared parameter +8 word becomes the text-object reveal countdown that gates glyph drawing.
+field	Obj_CreateListWindow|field:W.e|e	encodedTextAddress	keep	The original stores the configured extra text address at parameter +0xc and the constructor reads it as encoded text.
+field	Obj_CreateListWindow|field:W.f150|f150	alpha	keep	The original byte value thirty-one is copied to text-object +0x126 and shifted into polygon alpha.
+field	Obj_CreateListWindow|field:W.f152|f152	vertexColor	keep	The original halfword value 0x7fff is copied to text-object +0x124 and written as the vertex color.
+field	Obj_CreateListWindow|field:W.g|g	visible	keep	The original sets parameter bit zero and the constructor copies it to the glyph-drawing visibility bit.
+field	Obj_CreateListWindow|field:W.h|h	ownsTextBuffer	keep	The original leaves parameter bit one clear and the constructor maps it to the bit controlling encoded-text release.
+type	Obj_CreateListWindow|type|W	ListWindowExtraTextParametersView	keep	This unchanged 352-byte extra-text parameter view matches the cleared stack envelope while retaining its unclassified glyph-parameter span.
+param	Obj_CreateListWindow|param:UiTexture_FindByName|p	textureName	keep	The original finder receives the named texture resource-name pointer through this argument.
+param	Obj_CreateListWindow|param:UiTexture_GetRect|t	textureResource	keep	The rectangle receiver reads the count and rectangle-table pointer from this nullable texture descriptor.
+param	Obj_CreateListWindow|param:UiTexture_GetRect|i	rectangleIndex	keep	The rectangle receiver clamps this signed index against zero and the descriptor rectangle count.
+param	Obj_CreateListWindow|param:Mem_AllocSigned|a	heapId	keep	The allocator forwards this first argument unchanged as the selected heap identifier.
+param	Obj_CreateListWindow|param:Mem_AllocSigned|b	signedSize	keep	The allocator uses this signed size to choose allocation direction and passes its magnitude as the byte count.
+param	Obj_CreateListWindow|param:MI_CpuFill8|p	destination	keep	The original fill calls place the allocated window or local text-parameter envelope in this destination operand.
+param	Obj_CreateListWindow|param:MI_CpuFill8|v	fillValue	keep	The original fill calls pass zero in this byte-fill value operand.
+param	Obj_CreateListWindow|param:MI_CpuFill8|n	byteCount	keep	The original fill calls pass 0x908 or 0x160 in this byte-count operand.
+param	Obj_CreateListWindow|param:Obj_GetListFrameTextureRects|o	textureRectOutputs	keep	The frame-resource receiver writes the selected rectangles into this nine-pointer output array.
+param	Obj_CreateListWindow|param:Obj_GetListFrameTextureRects|mode	frameStyleSelector	keep	The frame-resource receiver switches on this selector to choose the texture and its nine rectangle assignments.
+param	Obj_CreateListWindow|param:Obj_InitBaseState|o	object	keep	The base initializer clears this object prefix and sets its IDs title selectors color alpha and palette defaults.
+param	Obj_CreateListWindow|param:Obj_ConfigureListWindowTitleGraphics|o	listWindow	keep	The title receiver writes primary and secondary title selectors and graphics into this list-window allocation.
+param	Obj_CreateListWindow|param:Obj_ConfigureListWindowTitleGraphics|a	titleConfiguration	keep	The title receiver reads title selectors secondary-title row and frame style from this configuration.
+param	Obj_CreateListWindow|param:Obj_CalculateListWindowWidth|o	listWindow	keep	The width receiver reads this list-window mode state and stores its resulting narrowed pixel width.
+param	Obj_CreateListWindow|param:Obj_CalculateListWindowWidth|a	widthConfiguration	keep	The width receiver reads configured width column alignment spacing and extra text from this configuration.
+param	Obj_CreateListWindow|param:Obj_CalculateListWindowWidth|b	rowInputs	keep	The width receiver scans the counted primary text and secondary text or formatted-value inputs in this row record.
+param	Obj_CreateListWindow|param:Obj_CalculateListWindowWidth|c	minimumTitleWidthPixels	keep	The original r3 argument carries the title receiver minimum pixel width and the width calculator enforces it.
+param	Obj_CreateListWindow|param:Obj_ConfigureListWindowHeightAndPlacement|o	listWindow	keep	The placement receiver writes this window height origin and transition target using its layout and transition modes.
+param	Obj_CreateListWindow|param:Obj_ConfigureListWindowHeightAndPlacement|a	placementConfiguration	keep	The placement receiver reads this configuration corner selector and signed X and Y offsets.
+param	Obj_CreateListWindow|param:Obj_FlipListFramePieceHorizontal|o	listWindow	keep	The horizontal-flip receiver selects a frame piece belonging to this window and exchanges its U coordinates.
+param	Obj_CreateListWindow|param:Obj_FlipListFramePieceHorizontal|i	framePieceIndex	keep	The horizontal-flip receiver uses this index at the original forty-byte piece stride and preserves its endpoint adjustments.
+param	Obj_CreateListWindow|param:Obj_FlipListFramePieceVertical|o	listWindow	keep	The vertical-flip receiver selects a frame piece belonging to this window and exchanges its V coordinates.
+param	Obj_CreateListWindow|param:Obj_FlipListFramePieceVertical|i	framePieceIndex	keep	The vertical-flip receiver uses this index at the original forty-byte piece stride and preserves its endpoint adjustments.
+param	Obj_CreateListWindow|param:UiTexture_GetPaletteAddress|r	textureResource	keep	The palette receiver reads palette-address records beginning at this resource descriptor plus 0x3c.
+param	Obj_CreateListWindow|param:UiTexture_GetPaletteAddress|v	paletteIndex	keep	The palette receiver uses this index to select an eight-byte palette record and this caller passes zero.
+param	Obj_CreateListWindow|param:Obj_SetUpdateEnabled|o	object	keep	The original update setter changes only bit one of this object control word at +0x270.
+param	Obj_CreateListWindow|param:Obj_SetUpdateEnabled|v	enabledBitValue	keep	The original update setter stores only this argument low bit into the update-enabled field.
+param	Obj_CreateListWindow|param:Obj_SetDrawEnabled|o	object	keep	The original draw setter changes only bit two of this object control word at +0x270.
+param	Obj_CreateListWindow|param:Obj_SetDrawEnabled|v	enabledBitValue	keep	The original draw setter stores only this argument low bit into the draw-enabled field.
+param	Obj_CreateListWindow|param:DList_Append|o	object	keep	The append receiver links this allocated object node through its leading previous and next pointer words.
+param	Obj_CreateListWindow|param:DList_Append|l	objectList	keep	The append receiver reads and updates the head pointer in this object-list record.
+param	Obj_CreateListWindow|param:Obj_BuildListTextRows|o	listWindow	keep	The row builder populates this list-window text-object arrays row flags and glyph-upload destinations.
+param	Obj_CreateListWindow|param:Obj_BuildListTextRows|b	rowInputs	keep	The row builder reads this counted primary text and secondary text or formatted-value input record.
+param	Obj_CreateListWindow|param:Obj_BuildListTextRows|c	rowLayoutArguments	keep	The original call loads both aggregate words into r2 and r3 for the row builder alignment and packed spacing arguments.
+param	Obj_CreateListWindow|param:TextObject_CreateWithGlyphUpload|w	textParameters	keep	The original forwards this cleared 352-byte extra-text parameter envelope to the text constructor before glyph upload.
+param	Obj_CreateListWindow|param:Obj_SetListWindowTextVisible|o	listWindow	keep	The visibility receiver updates this list-window primary and secondary row objects and its extra text-object ID.
+param	Obj_CreateListWindow|param:Obj_SetListWindowTextVisible|v	visibilityBitValue	keep	The original receiver copies this argument low bit to visibility fields while retaining its exact draw-disabled and argument-equals-one guard.

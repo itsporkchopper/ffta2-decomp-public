@@ -1,0 +1,25 @@
+field	Obj_GetChoiceIndicatorDrawInfo|field:Q.a|a	vertex0Fx12	keep	Original 02053b 38 stores the rectangle starting coordinate shifted left 12 in the first word of each U or V quad.
+field	Obj_GetChoiceIndicatorDrawInfo|field:Q.b|b	vertex1Fx12	keep	The second word receives starting U or ending V according to the containing axis array and is read for the second rendered vertex.
+field	Obj_GetChoiceIndicatorDrawInfo|field:Q.c|c	vertex2Fx12	keep	The third word receives the ending coordinate on both axes and is read for the third rendered vertex.
+field	Obj_GetChoiceIndicatorDrawInfo|field:Q.d|d	vertex3Fx12	keep	The fourth word receives ending U or starting V and is read for the fourth rendered vertex.
+type	Obj_GetChoiceIndicatorDrawInfo|type|Q	ChoiceIndicatorUvAxisQuadView	keep	The private sixteen-byte declaration contains four Fx 12 texture coordinates for one axis with the original ordering unchanged.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.fc|fc	textureFormat	keep	Original resource byte 6 becomes this word and Obj_DrawChoiceIndicators shifts it into the texture-format operand.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.f10|f10	textureWidthSizeCode	keep	Original resource byte 0x10 becomes this word and the renderer shifts it into the texture width-size operand.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.f14|f14	textureHeightSizeCode	keep	Original resource byte 0x11 becomes this word and the renderer shifts it into the texture height-size operand.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.f18|f18	textureAddress	keep	Original resource+0x38 becomes this word and the renderer shifts it right 3 for the texture-image address.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.f1c|f1c	paletteAddress	keep	Original 02053b 38 refreshes this word from palette record 0 plus the selected window palette index times the unsigned-halfword stride before its initialization test.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.x|x	textureUByVariant	keep	The two U quads at list+0x20 and +0x30 come from rectangles 0 and 1 and the renderer selects them for unselected and selected choices respectively.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.y|y	textureVByVariant	keep	The two V quads at list+0x40 and +0x50 come from rectangles 0 and 1 and match the renderer unselected and selected routes.
+field	Obj_GetChoiceIndicatorDrawInfo|field:L.f60|f60	drawInfoInitialized	keep	Original list+0x60 bit 0 skips metadata and UV initialization after it is set while the palette-address write remains outside that gate.
+type	Obj_GetChoiceIndicatorDrawInfo|type|L	ChoiceIndicatorObjectListPrefixView	keep	The 0x64-byte private prefix retains the leading object-list storage and exposes cached indicator fields through the original bit at 0x60.
+field	Obj_GetChoiceIndicatorDrawInfo|field:G.list|list	objectList	keep	Original gObjManager+4 supplies the object-list pointer and the return value is that pointer plus 0xc.
+type	Obj_GetChoiceIndicatorDrawInfo|type|G	ChoiceIndicatorManagerPrefixView	keep	The twelve-byte private manager prefix retains its unused words and exposes only the object-list pointer used here.
+param	Obj_GetChoiceIndicatorDrawInfo|param:UiTexture_FindByName|a	textureName	keep	The first original lookup operand is gObjChoiceIndicatorTextureNameStorage passed to the named texture finder.
+param	Obj_GetChoiceIndicatorDrawInfo|param:UiTexture_GetPaletteAddress|h	texture	keep	Original UiTexture_GetPaletteAddress uses this resource base to load the selected address record following 0x3c.
+param	Obj_GetChoiceIndicatorDrawInfo|param:UiTexture_GetPaletteAddress|a	paletteIndex	keep	Original UiTexture_GetPaletteAddress uses this index times 8 and the call here supplies 0.
+param	Obj_GetChoiceIndicatorDrawInfo|param:UiTexture_GetRect|h	texture	keep	Original UiTexture_GetRect checks this resource pointer for null before reading its rectangle count and pointer.
+param	Obj_GetChoiceIndicatorDrawInfo|param:UiTexture_GetRect|a	rectangleIndex	keep	Original UiTexture_GetRect clamps this signed index and selects an eight-byte rectangle while retaining the zero-count behavior.
+local	Obj_GetChoiceIndicatorDrawInfo|local:Obj_GetChoiceIndicatorDrawInfo:line22|h	texture	keep	This exact line 22 local holds the lookup result used for the unsigned palette stride, metadata bytes and rectangle requests.
+local	Obj_GetChoiceIndicatorDrawInfo|local:Obj_GetChoiceIndicatorDrawInfo:line25|s	textureRectangles	keep	The exact line 25 local has two pointer slots populated by original rectangle requests 0 and 1.
+local	Obj_GetChoiceIndicatorDrawInfo|local:Obj_GetChoiceIndicatorDrawInfo:line26|i	indicatorVariantIndex	keep	The exact line 26 signed index iterates twice over rectangle pointers and matching sixteen-byte U and V quad records.
+local	Obj_GetChoiceIndicatorDrawInfo|local:Obj_GetChoiceIndicatorDrawInfo:line27|p	textureRect	keep	The exact line 27 pointer supplies four unsigned-halfword rectangle components with the original null-to-zero coordinate handling.

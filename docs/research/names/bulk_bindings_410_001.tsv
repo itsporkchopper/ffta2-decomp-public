@@ -1,0 +1,7 @@
+type	Obj_SetTextAdvanceInputSuppressedById|type|Obj	TextAdvanceSuppressionWindowPrefixView	keep	This unchanged 0x354-byte prefix exposes only the original object-kind word and text-control bit while retaining all other storage.
+param	Obj_SetTextAdvanceInputSuppressedById|param:Obj_FindById|id	objectId	keep	Obj_FindById compares this signed object ID with each list entry and returns the matching object or null.
+field	Obj_SetTextAdvanceInputSuppressedById|field:Obj.type|type	objectKind	keep	Original 02053e10 reads owner+0xc and permits suppression writes only for message-window kind zero and framed-window kind one.
+field	Obj_SetTextAdvanceInputSuppressedById|field:Obj.b1|b1	textAdvanceInputSuppressed	keep	The original owner+0x350 bit one is the embedded text-state suppression bit that clears text-advance requests without clearing the separate choice-input buttons.
+param	Obj_SetTextAdvanceInputSuppressedById|param:Obj_SetTextAdvanceInputSuppressedById|id	objectId	keep	The original first argument is forwarded unchanged to Obj_FindById before the guarded window-kind dispatch.
+param	Obj_SetTextAdvanceInputSuppressedById|param:Obj_SetTextAdvanceInputSuppressedById|v	suppressionBitValue	keep	Original 02053e10 extracts this argument's low bit and stores it in owner+0x350 bit one while preserving the other bits.
+local	Obj_SetTextAdvanceInputSuppressedById|local:Obj_SetTextAdvanceInputSuppressedById:line11|o	window	keep	The local holds the object lookup result and the original null and kind guards precede its text-control update.

@@ -1,0 +1,20 @@
+type	Obj_SetWindowTextById|type|Obj	WindowTextReplacementOwnerPrefixView	keep	The current 0x354-byte prefix preserves all gaps and exposes only the original kind word reveal mode and three mapped control bits.
+field	Obj_SetWindowTextById|field:Obj.type|type	objectKind	keep	The original kind word at +0xc selects message text for zero and framed text for one with no update for other values.
+field	Obj_SetWindowTextById|field:Obj.f290|f290	revealDelayMode	keep	The original +0x290 word reaches the page builder mode that chooses per-byte glyph reveal delays.
+field	Obj_SetWindowTextById|field:Obj.b1|b1	textAdvanceInputSuppressed	keep	The original bit one maps to setup bit zero and the stepper clears text-advance requests when that owner flag is set.
+field	Obj_SetWindowTextById|field:Obj.b2|b2	choiceCancellationDisabled	keep	The original bit two maps to setup bit one and the stepper requires it clear before accepting choice cancellation.
+field	Obj_SetWindowTextById|field:Obj.b4|b4	touchTextAdvanceDisabled	keep	The original bit four maps to setup bit two and prevents touch from synthesizing text-advance input.
+field	Obj_SetWindowTextById|field:S.o|o	window	keep	The first stack word carries the resolved window pointer that the framed receiver loads before resetting its page state.
+field	Obj_SetWindowTextById|field:S.a|a	textInputAddress	keep	The second stack word retains the signed address carrier and the framed receiver reads the pointed record byte count at +2 and text pointer at +4.
+field	Obj_SetWindowTextById|field:S.f|f	revealDelayMode	keep	The setup word at +8 preserves the existing owner reveal-delay mode and the framed receiver restores it at +0x290.
+field	Obj_SetWindowTextById|field:S.x|x	textAdvanceInputSuppressed	keep	The low setup bit is copied from owner bit one and restored to the text-advance input-suppression flag.
+field	Obj_SetWindowTextById|field:S.y|y	choiceCancellationDisabled	keep	The setup bit one is copied from owner bit two and restored to the choice-cancellation disable flag.
+field	Obj_SetWindowTextById|field:S.z|z	touchTextAdvanceDisabled	keep	The setup bit two is copied from owner bit four and restored to the touch text-advance disable flag.
+type	Obj_SetWindowTextById|type|S	FramedWindowTextReplacementSetupView	keep	The original 16-byte stack setup contains three words and the three assigned low flag bits without initializing the other flag bits.
+param	Obj_SetWindowTextById|param:Obj_SetMessageWindowText|o	window	keep	The kind-zero branch passes the resolved window in r0 and the receiver resets and repopulates that window text state.
+param	Obj_SetWindowTextById|param:Obj_SetMessageWindowText|a	textInputAddress	keep	The kind-zero branch passes the input address in r1 and the receiver reads its record fields without changing this declaration to a pointer.
+param	Obj_SetWindowTextById|param:Obj_SetMessageWindowText|f	revealDelayMode	keep	The third message-receiver argument carries the existing +0x290 reveal mode that controls page glyph delays.
+param	Obj_SetWindowTextById|param:Obj_SetFramedWindowText|s	textSetup	keep	The kind-one branch passes the address of the assembled 16-byte framed text setup to this receiver.
+param	Obj_SetWindowTextById|param:Obj_SetWindowTextById|a	textInputAddress	keep	The second wrapper argument carries the text-input record address unchanged through either supported kind branch.
+local	Obj_SetWindowTextById|local:Obj_SetWindowTextById:line15|s	textSetup	keep	This local assembles the framed text setup from the resolved window input address existing reveal mode and three mapped flags.
+local	Obj_SetWindowTextById|local:Obj_SetWindowTextById:line16|o	window	keep	This local holds the nullable Obj_FindById result and the original null guard precedes every kind and state access.

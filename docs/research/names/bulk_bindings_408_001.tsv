@@ -1,0 +1,22 @@
+type	Obj_SetChoiceDisabledWithTextColorById|type|Obj	ChoiceTextColorObjectPrefixView	keep	The unchanged 0x338-byte owner prefix exposes the original kind word and 32-byte choice-state view without claiming the full window object.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_FindById|id	objectId	keep	Obj_FindById compares this signed ID with object-list entries and returns the matching object or null.
+field	Obj_SetChoiceDisabledWithTextColorById|field:F.b|b	confirmationDisabled	keep	Original 02053e70 changes only this low flag and the stepper tests it for confirmation while cursor navigation remains independent.
+type	Obj_SetChoiceDisabledWithTextColorById|type|F	ChoiceTextColorConfirmationFlagView	keep	This unchanged four-byte flag view exposes only the original low confirmation-disable bit and its stores preserve all other bits.
+field	Obj_SetChoiceDisabledWithTextColorById|field:T.n|n	choiceCount	keep	The original unsigned byte at owner+0x318 bounds the requested choice index for directly handled kinds zero and one.
+field	Obj_SetChoiceDisabledWithTextColorById|field:T.h|h	choiceTextObjectIds	keep	The original indexed LDRSH reads these four signed-halfword text-object ID slots before the color call.
+field	Obj_SetChoiceDisabledWithTextColorById|field:T.fl|fl	choiceFlags	keep	The original indexed word access selects these four choice flag records and updates only the confirmation-disable bit.
+type	Obj_SetChoiceDisabledWithTextColorById|type|T	ChoiceTextColorStateView	keep	This unchanged 32-byte view retains the byte count seven raw bytes four signed IDs and four word-sized flag records.
+field	Obj_SetChoiceDisabledWithTextColorById|field:Obj.type|type	objectKind	keep	The original kind word selects direct message or framed choice updates for zero or one and list-choice delegation for two.
+field	Obj_SetChoiceDisabledWithTextColorById|field:Obj.t|t	choiceState	keep	The original owner+0x318 subview supplies the choice count IDs and flag records used by both direct branches.
+param	Obj_SetChoiceDisabledWithTextColorById|param:TextObject_SetColorById|a	textObjectId	keep	The receiver uses this signed ID to find the text object before storing its color halfword.
+param	Obj_SetChoiceDisabledWithTextColorById|param:TextObject_SetColorById|b	colorBgr555	keep	The receiver stores the low halfword at text-object+0x124 and the glyph renderer sends that value to the BGR555 vertex-color register.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_DisableChoiceById|id	objectId	keep	The disable wrapper resolves this signed object ID and returns without a write when lookup fails.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_DisableChoiceById|a	choiceIndex	keep	The disable wrapper forwards this unsigned choice index to Obj_SetChoiceDisabled with a nonzero disable value.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_EnableChoiceById|id	objectId	keep	The enable wrapper resolves this signed object ID and returns without a write when lookup fails.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_EnableChoiceById|a	choiceIndex	keep	The enable wrapper forwards this unsigned choice index to Obj_SetChoiceDisabled with a zero disable value.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_SetChoiceDisabledWithTextColorById|id	objectId	keep	The original first argument selects the object through Obj_FindById and remains unchanged for the delegated kind-two wrappers.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_SetChoiceDisabledWithTextColorById|i	choiceIndex	keep	The original unsigned index selects text and flag slots after a count check in kinds zero and one and is forwarded for kind two.
+param	Obj_SetChoiceDisabledWithTextColorById|param:Obj_SetChoiceDisabledWithTextColorById|on	disabled	keep	The original nonzero test sets the low disable flag and dim color while zero clears the flag and restores white.
+local	Obj_SetChoiceDisabledWithTextColorById|local:Obj_SetChoiceDisabledWithTextColorById:line15|o	object	keep	The local retains the nullable object lookup result before the kind-specific direct or delegated update.
+local	Obj_SetChoiceDisabledWithTextColorById|local:Obj_SetChoiceDisabledWithTextColorById:line16|t	choiceState	keep	The original pointer addresses owner+0x318 for the byte count signed IDs and word flags in either direct branch.
+local	Obj_SetChoiceDisabledWithTextColorById|local:Obj_SetChoiceDisabledWithTextColorById:line17|n	choiceCount	keep	The local holds the zero-extended choice-count byte used by the original unsigned index rejection test.

@@ -1,0 +1,18 @@
+param	Obj_DrawChoiceIndicators|param:TextObject_SetColorById|h	textObjectId	keep	The receiver searches signed text-object IDs before writing the matching object's color halfword.
+param	Obj_DrawChoiceIndicators|param:TextObject_SetColorById|c	vertexColor	keep	The receiver narrows this value into the object's vertex-color halfword consumed by the glyph renderer.
+param	Obj_DrawChoiceIndicators|param:TextObject_SetAllGlyphPaletteOffsetsById|h	textObjectId	keep	The receiver uses this ID to find the text object before updating successive occupied glyph records.
+param	Obj_DrawChoiceIndicators|param:TextObject_SetAllGlyphPaletteOffsetsById|c	paletteOffset	keep	The receiver assigns this value to each occupied glyph's five-bit palette-offset field while retaining the original narrowing.
+param	Obj_DrawChoiceIndicators|param:TextObject_GetYById|h	textObjectId	keep	The receiver matches this text-object ID and returns its signed halfword Y position or zero when absent.
+param	Obj_DrawChoiceIndicators|param:TextObject_GetXById|h	textObjectId	keep	The receiver matches this text-object ID and returns its signed halfword X position or zero when absent.
+param	Obj_DrawChoiceIndicators|param:PK|hi	textureVFx12	keep	Original 0204ebe0 packs the rectangle-Y-derived Fx12 V coordinate into the high texture-coordinate halfword.
+param	Obj_DrawChoiceIndicators|param:PK|lo	textureUFx12	keep	Original 0204ebe0 packs the rectangle-X-derived Fx12 U coordinate into the low texture-coordinate halfword.
+local	Obj_DrawChoiceIndicators|local:PK:line10|h	textureVFx4	keep	The original shift pair produces the sign-extended sixteen-bit V value with four fractional bits before packing.
+local	Obj_DrawChoiceIndicators|local:PK:line10|l	textureUFx4	keep	The original shift pair produces the sign-extended sixteen-bit U value with four fractional bits before packing.
+field	Obj_DrawChoiceIndicators|field:F.b|b	choiceConfirmationDisabled	keep	This per-choice bit dims the label and the matching stepper rejects confirmation while preserving navigation to the row.
+type	Obj_DrawChoiceIndicators|type|F	ChoiceIndicatorConfirmationFlagsView	keep	This unchanged four-byte private flag view exposes only the low confirmation-blocking bit used at the original four-byte stride.
+param	Obj_DrawChoiceIndicators|param:Obj_DrawChoiceIndicators|o	choiceState	keep	The original argument supplies choice count selected index signed text-object IDs and four-byte-strided choice flags.
+param	Obj_DrawChoiceIndicators|param:Obj_DrawChoiceIndicators|a	depthOffset	keep	The original renderer negates this argument for the Z translation and the message and framed callers supply their respective depth offsets.
+local	Obj_DrawChoiceIndicators|local:Obj_DrawChoiceIndicators:line22|hh	textObjectId	keep	The original signed-halfword load supplies this choice text-object ID to both position getters.
+local	Obj_DrawChoiceIndicators|local:Obj_DrawChoiceIndicators:line23|x	indicatorY	keep	The original local holds the text-object Y result plus four before the indicator Y translation write.
+local	Obj_DrawChoiceIndicators|local:Obj_DrawChoiceIndicators:line24|i	choiceIndex	keep	The original byte-wrapped index selects choice IDs and flags in both loops bounded by the choice count.
+local	Obj_DrawChoiceIndicators|local:Obj_DrawChoiceIndicators:line25|g	indicatorDrawInfo	keep	The original getter returns the texture parameters and both sets of fixed-point indicator UV coordinates retained in this pointer.
