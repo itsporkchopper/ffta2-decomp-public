@@ -7734,7 +7734,10 @@ gEfxCommonLastHandleEntryStorage kind:bss addr:0x02127efc
 gEfxCommonHandleGenerationCounter kind:bss addr:0x02127f0c
 data_02127f10 kind:bss addr:0x02127f10
 gEfxMapController kind:bss addr:0x02127f14
-data_02127f28 kind:bss addr:0x02127f28
+gEfxMapHandleEntries kind:bss addr:0x02127f28
+gEfxMapHandleGenerationCounter kind:bss addr:0x02128008
+gEfxMapResourceLoadActive kind:bss addr:0x0212800c
+data_0212800d kind:bss addr:0x0212800d
 gEfxPoolSharedMagicResourceHandle kind:bss addr:0x02128014
 gEfxPoolSharedTileInitialByteStorage kind:bss addr:0x02128018
 gEfxTrackedSequenceEntries kind:bss addr:0x02128030
