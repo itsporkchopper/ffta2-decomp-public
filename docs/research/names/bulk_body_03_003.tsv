@@ -1,0 +1,11 @@
+func	func_ov007_021360b4	MenuWidget_RequestIndexedMessageHostClose	keep	The indexed-message host handler consumes these close-request bits to advance both windows and hide the host, and its creator and caller use this exact object.
+func	func_ov007_0213eca0	MenuWidget_SetCellOverlayOrigin	keep	Stores the two origin coordinates used additively by MenuWidget_ApplyCellOverlayPosition and immediately reapplies the position.
+func	func_ov007_0213ef98	MenuWidget_CreateScrollIndicator	keep	Creates the object with MenuWidget_HandleScrollIndicatorMessage, whose initialization reads the supplied layout resource.
+func	func_ov007_0213f800	MenuWidget_GetIconGridCellSize	keep	Returns the two layout-derived cell dimensions used by grid touch calculations and ScrollGridSelectionIntoView.
+func	func_ov007_0213f820	MenuWidget_GetIconGridCellRectangle	keep	Computes the indexed cell rectangle from the stored grid origin and dimensions with twenty columns, as consumed by masked-item drawing and overlay movement.
+func	func_ov007_0213f8b4	MenuWidget_SetMaskedIconListScrollOffset	keep	Updates the masked-icon list position and inverse viewport clipping rectangle used by its draw callback.
+func	func_ov007_021400ac	MenuWidget_GetMaskedIconGridBounds	keep	Returns zero-origin grid bounds from twenty cell dimensions plus the stored margins, which the entry-grid handler uses to set scroll limits.
+func	func_ov007_021401b4	MenuWidget_SetIconGridInputSuppressed	keep	Writes the signed one-bit field that MenuWidget_HandleGridListInput tests before processing input, preserving its original truncation.
+func	func_ov007_02140214	MenuWidget_SetListHostScrollOffset	keep	Updates the companion list host position and inverse screen bounds on the object created in the entry-grid host slot six.
+func	func_ov007_02141138	MenuWidget_DestroyCompletedGridEntryMessageRequest	keep	Destroys and clears the entry-grid message request only after UiWindow_IsRequestComplete reports completion.
+func	func_ov007_02141a60	MenuWidget_ReadEntryGridResult	keep	Reads the entry-grid status and selected record ID/nibble while preserving the distinct flag-dependent early returns.

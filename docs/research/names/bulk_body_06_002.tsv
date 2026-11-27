@@ -1,0 +1,49 @@
+func	func_0206b34c	ScriptBuiltin_CallSpCalcEntry	keep	Decodes one argument and forwards the temporary SpCalc VM result into the builtin result field.
+func	func_0206b414	ScriptBuiltin_SetMapCursorModeReturningPrevious	keep	Saves MapCursor_GetMode then writes the narrowed new mode through the cursor-state setter.
+func	func_0206be74	ScriptBuiltin_ApplyWorkingEntryAnimations	keep	Decodes one argument and invokes Battle_ApplyWorkingEntryAnimations with selector zero.
+func	func_0206bf34	ScriptBuiltin_RunMessagePromptUntilClosed	keep	Runs Obj_RunMessagePromptUntilClosed with decoded operands and the battle yield interface.
+func	func_0206d63c	BattleMapObject_UnlinkByTileData	keep	Walks map-object entries and unlinks the first whose tile-data pointer matches.
+func	func_0206db0c	Battle_LoadArrowFrameFromWorldPositions	keep	Clears the prior arrow and derives direction from world-coordinate differences before loading it.
+func	func_0206db7c	Battle_LoadArrowFrameFromTilePositions	keep	Converts tile positions to world centers before deriving and loading the arrow direction.
+func	func_0206ef30	BattleVisual_IsActiveDisplayListEmptyOrAbsent	fix	Tests only the active head at +0x6ac; pending heads +0x6b0/+0x6b4 and nonnumeric display instances are distinct.
+func	func_0206ef60	Battle_ClearMapObjects	keep	The receiver unlinks every map object and clears the complete map-object context.
+func	func_0207bac4	BattleVisual_LearnAbilitiesAndAppendNotifications	keep	Learns eligible previously unknown abilities and appends unit-and-ability notification records.
+func	func_0207eb6c	BattleVisual_FindActionUnitAtTileNative	keep	Decodes tile coordinates and returns the action-list unit with a matching actor tile position.
+func	func_0208492c	Msg_InitializeGroupsAndArchiveIndices	keep	Initializes message-group bases and loads localized message and unit archive indices.
+func	func_020849c0	Msg_ReloadBaseGroups	keep	Replaces localized message index data and synchronously reloads groups zero, one and nine.
+func	func_0208582c	UiTexture_GetWindowTitleRect	keep	Looks up the title texture and returns its selector-minus-two rectangle with the original lower guard.
+func	func_02085850	UiTexture_FindWindowTitle	keep	Finds the title texture through the resource key at data_0211ca8c.
+func	func_020888c0	Scene_FinishSharedWindowTextureRebinding	keep	After mode guards it waits for UI loads then updates shared-window image texture bindings.
+func	func_02088b30	EventScript_BeginMapUnload	keep	Requests map unload and conditionally releases effect and event-script state.
+func	func_02088b58	EventScript_ProcessSceneTransition	keep	The state machine advances map loading, unloading, script setup and scene resource transitions.
+func	func_02089188	Scene_StopRuntimeTasks	keep	Kills and clears all twenty-four scene runtime task slots.
+func	func_020891c4	Scene_PauseBattleRuntimeTasks	keep	Pauses the four task slots populated only by the battle branch of Scene_StartRuntimeTasks.
+func	func_0208b158	Map_GetTileByteGridCell	keep	Returns a row-major byte-grid cell after readiness and both coordinate bounds checks.
+func	func_0208dfec	Map_DrawVisibleTileGeometry	keep	Projects nonempty tile cells and emits geometry only when their rectangles intersect the viewport.
+func	func_0208e49c	Map_DrawTileGeometry	keep	Builds and emits projected geometry for the supplied map tile and height.
+func	func_0208f29c	Map_ProcessRuntimeState	keep	Processes map loading, view and texture updates, and requested resource teardown.
+func	func_020922fc	Map_ProjectTileSurfacePositionUnadjustedDepth	keep	Projects the tile surface without the extra depth correction in Map_ProjectTileSurfacePosition.
+func	func_02093acc	EventScript_LoadResourcesFromSavedSelection	keep	Resolves resources from saved script selection and overrides before invoking the loader.
+func	func_02093b84	EventScript_ReleaseResourcesAndResetSelection	keep	Releases script resources, clears the active selection and optionally resets saved selectors.
+func	func_02093c6c	EventScript_QueueSceneEntry	keep	Queues script entry zero and sets the scene submode while retaining special mode cases.
+func	func_02093d0c	EventScript_StartQueuedModeScript	keep	Maps supported modes to queued script IDs and control settings before starting the queue.
+func	func_02094ab8	EventScript_SyncUnitActorDirectionAndPlacement	keep	Copies eligible unit actor direction and placement into the battle slot with raw exclusions retained.
+func	func_0209703c	EventScript_SetUnitTilePositionAndSyncActor	keep	Converts tile coordinates to world centers, sets actor position and synchronizes the battle slot.
+func	func_02098690	EventScript_ReadSelectedMessageRecord	keep	Reads the saved record index from event message data when that data is available.
+func	func_02099e94	EventScript_ReleaseChoiceFaceTexture	keep	Releases and clears the same texture pointer populated by UiTexture_RequestFaceById for choice windows.
+func	func_0209cc00	EventScript_OpCreateUnitChoiceWindow	keep	Creates a choice task in unit-selector mode zero and returns opcode completion 0x13.
+func	func_0209dea8	EventScript_OpSyncUnitActorDirectionAndPlacement	keep	Resolves a unit selector and synchronizes actor placement, retaining the all-unit special selector.
+func	func_0209e1ec	EventScript_OpCreateTemplateChoiceWindow	keep	Creates a choice task in mode one using UnitData_GetProperty on the supplied template selectors.
+func	func_0209f37c	EventScript_OpRemoveUnitToBackup	keep	Invokes UnitRoster_RemoveUnitToBackup on the opcode operand and returns completion 0x10.
+func	func_0209f390	EventScript_OpRestoreUnitFromBackup	keep	Invokes UnitRoster_RestoreUnitFromBackup and returns completion 0x10.
+func	func_020a4b40	UiTexture_ReleaseSharedPixelPool	keep	Frees the shared base used by fixed-size pixel allocation slots and restores the unavailable sentinel.
+func	func_020a4c2c	UiObj_UpdateRootTrees	keep	Updates resource loads, traverses root trees in two handler passes and refreshes ordering and visibility.
+func	func_020a5828	MenuGraphics_ResetUnitResourceSlot	keep	Defers type-two file and buffer handles when space exists before clearing the complete resource slot.
+func	func_020a68ec	MenuGraphics_DrawFourCornerSprites	keep	Emits four OAM corners with complementary flips and animated offsets then sets sub-display alpha.
+func	func_020a6f78	MenuGraphics_ReleaseCachedResourceCopies	keep	Clears twelve cached IDs and sizes and frees each nonnull heap-four resource-copy buffer.
+func	func_020a8748	MenuGraphics_InitializeState	keep	Attempts prior cleanup then allocates and clears menu state and initializes nine resource address pairs.
+func	func_020a90f8	MenuGraphics_UpdateTwoDigitTileIndices	keep	Computes tens and units and updates their tile indices and palette bits when forced or changed.
+func	func_020a9cec	MenuGraphics_FinishAndUploadSharedResources	keep	Polls shared background and sprite loads, uploads completed resources and accumulates pending status.
+func	func_020abad0	MenuTransition_RestoreMenuAfterItemInfoResourcesRelease	keep	Releases ItemInfo graphics then restores the saved menu state and clears its backup pointer.
+func	func_020ae200	MenuGraphics_BeginUnitBg2ImageLoad	keep	Queues a unit archive image and writes its four-by-five tile block into the sub-display BG2 map.
+func	func_020ae6a0	MenuGraphics_FinishMirroredUnitBg2Images	keep	Finishes unit image reads, horizontally mirrors twenty tiles and waits for queued pixel and palette transfers.

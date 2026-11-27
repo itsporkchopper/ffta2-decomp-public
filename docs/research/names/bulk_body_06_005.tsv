@@ -1,0 +1,49 @@
+func	func_020b3be0	UiList_SetScrollAndSelection	keep	Clamps scroll and selection through the grid helper, refreshes content and optionally sends the indexed control event.
+func	func_020ba308	BattleMapObject_TryClearTileData	keep	Zeroes the four-byte tile-data word unless the context flag or null pointer blocks the operation.
+func	func_020bd55c	BattleMenu_BuildRootChoiceEntries	keep	Builds three root choices and an optional tile-dependent entry, applies disable masks and chooses an available initial entry.
+func	func_020bf5e8	BattleMenu_ToggleOrUpdateHelpWindow	keep	Opens or closes help on the toggle input and updates changed help text while the battle text panel is ready.
+func	func_020c0720	Array_CompareGridIndicesByDistanceAscending	keep	Compares grid-index Manhattan distances ascending after signed-byte coordinate decoding, retaining the tie comparator.
+func	func_020c07e0	Array_CompareGridIndicesByDistanceDescending	keep	Compares grid-index Manhattan distances descending after signed-byte coordinate decoding, retaining the tie comparator.
+func	func_020c0c70	Battle_FindFilteredUnitAtFootprintTile	keep	Scans filtered battle units and returns the first whose generated footprint contains the tile, with a self-position override.
+func	func_020c1c88	ScriptBuiltin_SetAiWorkingUnit	keep	Writes the script-selected unit and its tile coordinates into the active AI runtime.
+func	func_020c2aac	Battle_InitializeUnitAiRuntime	keep	Allocates the unit grid runtime, loads the AI program identified by data_0211d4cc and publishes its initialized context.
+func	func_020c2e84	Battle_ReleaseUnitAiRuntime	keep	Releases the AI runtime program and buffers, cancels pending callback work and recursively releases the queued context.
+func	func_020c41a4	Array_GetSortedGridCoordinates	keep	Reads the selected sorted grid index and divides and remainders it by the width into output coordinates.
+func	func_020c4200	Array_SortGridIndicesByMode	keep	Optionally initializes grid indices, sets distance reference coordinates for modes eight and nine and invokes the mode comparator.
+func	func_020ca6e0	HitRects_InitIndexedStorage	keep	Initializes and returns the indexed hit-rectangle storage at stride 0x144.
+func	func_020cba08	ResourceLoad_ReleaseEntryDataPair	keep	Closes and clears both file-entry slots and frees and clears their paired data buffers.
+func	func_020d0f6c	EfxCommon_CreateInstanceHandleFromByteId	keep	Masks the first argument to eight bits and forwards all three arguments to the common instance-handle creator.
+func	func_020d1e80	BattleEffect_UpdateActorPaletteAndTransforms	keep	Evaluates color and transform curves, refreshes requested palette data and dispatches actor or palette-offset updates.
+func	func_020d3d18	Scene3D_HasMapEnvironmentContext	keep	Requires an initialized map and then tests the shared environment context pointer.
+func	func_020d4a44	Scene3D_PollWeatherAndBackdropLoads	keep	Polls map and texture loads, frees texture staging data and processes both weather and backdrop command streams.
+func	func_020d52e0	Scene3D_DrawBackdropGradient	keep	Draws modulated backdrop color bands as quads with optional edge extensions and rectangle subtraction.
+func	func_020d5aa8	Scene3D_InitializeEnvironmentContext	keep	Publishes and clears the environment context, initializes two layers and view bounds and selects a matching configuration.
+func	func_020d5f44	Scene3D_ReleaseEnvironmentResources	keep	In environment state five, releases its texture and resource buffers and unpublishes the context.
+func	func_020d6364	Scene3D_GetWeatherResourceName	keep	Formats the guarded weather identifier using data_0211dbdc, supporting size queries and bounded output copies.
+func	func_020d84cc	BattleScriptNative_GetSurfaceHeightAtWorldPosition	keep	Decodes world coordinates and stores the surface-height query result in the VM return slot.
+func	func_020d85bc	BattleScriptNative_GetTileSurfaceWorldPosition	keep	Decodes tile coordinates and output addresses, stores the query status and copies its signed world coordinates.
+func	func_020da280	BattleScriptNative_CreatePooledEfxForUnit	fix	Selects and waits for a pooled handle, then creates its instance with one byte from unit property two; Efx spelling avoids the lint restriction.
+func	func_020da9e4	UiWindow_CreateAndOpenChoiceRequest	keep	Creates a choice request from descriptor word four, invokes the opening dispatcher and returns the created handle.
+func	func_020daa00	UiWindow_CalculateConsecutiveMessageWidth	keep	Measures consecutive message widths, takes the maximum, adds twelve with u16 narrowing and caps the result at 255.
+func	func_020daa80	UiWindow_CreateAndOpenMessageRequest	keep	Creates a message request from descriptor word four, invokes the opening dispatcher and returns the created handle.
+func	func_020dd178	UiWindow_AcquireUnitFaceTexture	keep	Reuses and increments a tracked face-texture reference or requests the unit face in an empty tracked slot.
+func	func_020dd2e4	UiWindow_ReleaseUnitFaceTexture	keep	Decrements the matching tracked face-texture reference count and invokes its conditional release helper.
+func	func_020dd6b4	UiWindow_ClearFaceAndText	keep	Clears the layout-selected text element, releases the tracked face handle and resets the content identifier.
+func	func_020de37c	UiSequence_TryAdvanceWindowRequest	keep	Requests sequence advancement only for lifecycle codes three or four, retaining the null guard.
+func	func_020df524	UiWindow_RefreshUnitSummaryImageAttributes	keep	Applies image-list attributes and newly allocated polygon IDs to the five unit-summary image elements.
+func	func_020e0834	UiWindow_AdvanceCurrentTextRequest	keep	Attempts to advance the selected text request and resets its selection byte to 255.
+func	func_020e08a0	UiWindow_ReplaceCurrentTextRequestMessage	keep	Resolves the selected text-request handle and delegates message replacement, preserving absent-host and selection guards.
+func	func_020e1708	HelpWindow_UpdateFromRequest	keep	Updates matching help-message or item-text modes immediately and otherwise schedules the replacement task.
+func	func_020e29b4	UiWindow_OpenLoadedMessageRequest	keep	Rejects an empty loaded-message request, marks or starts it and clears its hidden bit before showing the tree.
+func	func_020e4ed4	ResourceLoad_GetPayloadByTypeAndKey	keep	Returns the found resource payload word, with the existing built-in type-six table override and absent-entry zero.
+func	func_020e7ba0	MenuGraphics_CreateKeyedVisualTask	keep	Allocates and clears a keyed visual node, starts its resource-loading and drawing task and appends it to the shared list.
+func	func_020ea770	Text_SetLineListEntryFromMessage	keep	Resolves message text and metadata, measures its maximum line width and passes them to the line-list entry setter.
+func	func_020eaafc	MenuGraphics_LoadSubScreenBgAndObjResources	keep	Loads and waits for the fixed background and sprite resources, prepares tilemap rows and uploads sub-screen graphics and positions.
+func	func_020ec9b0	EventAudio_UnloadTemporarySoundEffectArchive	keep	Unloads the temporary sound-effect player archive when present and clears its shared pointer.
+func	func_020ee224	Battle_ClearArrowFrameAndInstancesCallback	keep	Clears the arrow frame and instances, then returns callback code two.
+func	func_020f9cf4	EfxElement_UpdateDualScreen3D	keep	Runs common element processing and conditionally updates dual-screen 3D state while returning the common result.
+func	func_020fada0	BattleMapObject_ClearAllEntries	keep	Unlinks every map-object entry, conditionally clears its returned tile data and zeroes the object storage.
+func	func_020fae50	BattleMapObject_FindNextEntryAtTile	keep	Traverses nodes after the supplied entry and returns the first matching both tile coordinate nibbles.
+func	func_020fcdd0	UiObj_InstallPairedRectListDrawCallback	keep	Stores the paired-rectangle draw data and installs its drawing callback on image element 0x22.
+func	func_020fd808	UiObj_RefreshPrimaryImageListPolygonIds	fix	Image-list mode zero assigns fresh polygon IDs, so this refreshes the primary image list rather than clearing attributes.
+func	func_020fdb9c	UiObj_RefreshImageListPolygonIds	keep	Allocates polygon IDs for flag-selected image elements and applies the chosen ID to stored image-list attributes.

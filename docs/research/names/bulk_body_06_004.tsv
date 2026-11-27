@@ -1,0 +1,38 @@
+func	func_02024750	EfxPool_StartMappedSequenceWithInitialData	keep	Validates the pool handle, copies initial instance bytes and maps the resource selector before starting the sequence.
+func	func_02024948	EfxPool_StartSequenceWithInitialByte	keep	Stores one initial byte and count one, then starts sequence one on the pool handle.
+func	func_02025b48	Efx_IsSequenceSelectorSupported	keep	Resolves the handle by kind and compares the selector against the current resource upper-nibble limit.
+func	func_020262dc	EfxCommon_ClearTrackedSequenceEntries	keep	Clears the four eight-byte records used by the keyed common-effect sequence tracker.
+func	func_02026360	EfxCommon_PollTrackedSequenceComplete	keep	Finds the tracked key and checks sequence inactivity or performs completed-status cleanup, returning zero for an absent key.
+func	func_0202ba84	EfxElementResource_RelocateBaseChannels	keep	Relocates the three initial channel tables and following pointer pair, returning the address after the shared header.
+func	func_02033f08	Efx_ReadSpriteResourcePayload	keep	Expands serialized sprite records, copies resource identifiers and resolves textures consumed by the sprite renderer.
+func	func_02040c88	Color_ReadTransferResourcePayload	keep	Resets prior storage, parses the descriptor, copies source bytes and allocates and queues the color-transfer buffer.
+func	func_02040ee4	EfxElement_InitializeOamSprites	keep	Initializes common state and OAM resource parameters, with conditional dual-screen HBlank setup.
+func	func_02041560	EfxElement_ReleaseOamHBlankState	keep	When dual-screen rendering is active, disables HBlank effects and resets the OAM split mode.
+func	func_020416c8	Oam_ReleaseEffectStaging	keep	Frees both effect OAM buffers, auxiliary storage and controller, then clears the controller pointer.
+func	func_02041744	Oam_ClearEffectBuffer	keep	Fills the selected effect OAM buffer with byte 0xc0 for the configured entry count.
+func	func_02041e44	Overlay_LoadById	keep	Rejects overlay ID minus one, optionally unloads the current overlay and loads and starts the requested ID.
+func	func_02042924	Map_GetMovementSurfaceHeight	keep	Gets world-position surface height and conditionally subtracts sixteen using tile flags and movement descriptor mode.
+func	func_020429d8	Map_AreWorldPositionsSurfaceConnected	keep	Converts world positions to tiles and tests directional surface connectivity, with immediate success for the same tile.
+func	func_02048f74	Map_ClassifyTileHeightDifference	keep	Classifies the second tile height minus the first against positive and negative sixteen thresholds.
+func	func_0204a758	EfxElement_InitializeHBlankEffect	keep	Initializes the common element and HBlank parameters, binds its resource and resets the shared transform and accumulators.
+func	func_0204a7dc	EfxElement_UpdateHBlankParameters	keep	Evaluates three channels at the playback position and stores their values in shared HBlank parameters.
+func	func_0204a83c	EfxElement_ReleaseHBlankEffect	keep	Clears shared parameters and horizontal offset, disables HBlank effects and clears the resource pointer.
+func	func_0204bef4	TextObject_ReleaseListsAndInlineTexture	keep	Resets the text-object lists and releases their inline graphics texture through the dedicated cleanup helper.
+func	func_0204c7f0	TextObject_CreateWithGlyphUpload	keep	Creates a text object, builds its mode-selected glyph upload and returns the created object identifier.
+func	func_0204f6c0	Obj_DrawBouncingMessageMarker	keep	Draws the message-window marker as a textured square with a sine-driven vertical offset.
+func	func_0204fa0c	Obj_ReleaseMessageWindowResources	keep	Clears the current-object association and delegates message-window text and buffer cleanup without freeing the object.
+func	func_0204fd9c	Obj_ClearMessageWindowText	keep	Destroys the message text objects, conditionally frees the owned text buffer and resets its pointer and counters.
+func	func_0205005c	Obj_ReleaseFramedWindowResources	keep	Clears the current-object association and delegates framed-window resource cleanup without freeing the object.
+func	func_020505e4	Obj_ClearFramedWindowText	keep	Destroys both framed-window text-ID arrays, conditionally frees the owned buffer and resets text state.
+func	func_02050fd8	Obj_UpdateListWindow	keep	Advances list-window open, input and close states while updating row visibility, positions and selection indicators.
+func	func_020525e8	Obj_DrawListWindow	keep	Draws the list frame variants, selection indicators and optional scrollbar from window geometry and choice state.
+func	func_02055ab0	Obj_CreateListWindow	keep	Allocates a type-two list window, initializes its frame, text, input callbacks and selection state, and appends it to the object manager.
+func	func_020573b0	ObjBounds_GetRectangles	keep	Returns the shared four-coordinate bounds array and optionally writes its active count; the renderer consumes those rectangle coordinates.
+func	func_020635ec	Unit_AreFlagsAllowedForAbility	keep	Rejects set unit flags missing their even-position allowance bits in the ability-indexed record across seventy-three flags.
+func	func_0206364c	Unit_AreCurrentFlagsAllowedForAbility	keep	Obtains the unit flag array through property 0x27 and delegates the ability allowance-mask test.
+func	func_02063ce0	Unit_GetNearestFootprintTiles	keep	Enumerates both unit footprints, sorts each toward the other supplied origin and returns the first tile from each list.
+func	func_02064058	UnitActor_QueueStateAnimationWithFlagsClearedByUnit	keep	Looks up the actor using the forwarded unit argument and queues the flags-cleared state animation only when an actor is found.
+func	func_02066990	BattleCalc_RunSpCalcProgram	keep	Loads the SpCalc script VM, calls its entry, destroys and frees the VM, and returns the saved result.
+func	func_02069674	ScriptBuiltin_RunEventQueueAndWaitForSceneRequest	keep	For operand three, starts the event queue and yields until it stops and scene request two is present.
+func	func_0206a2c0	ScriptBuiltin_RunDismissibleMessagePrompt	keep	Decodes prompt arguments, calls the dismissible message prompt and stores its result in the VM result field.
+func	func_0206a674	ScriptBuiltin_AssignTextPanelMessageBlocking	keep	Selects the panel group from the panel ID and yields until the narrowed message assignment is accepted.
