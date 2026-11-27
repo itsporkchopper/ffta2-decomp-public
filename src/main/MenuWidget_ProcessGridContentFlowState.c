@@ -88,12 +88,12 @@ extern s32 MenuWidget_TryGetIndexedMessageHostResult(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
 extern s32 ItemSelect_PollAndDestroyClosedWindow(s32);
 extern s32 MenuWidget_DestroyObjectWhenClosed(s32);
-extern s32 func_ov007_0213db68(s32);
-extern void func_ov007_0213db9c(s32, s32);
+extern s32 MenuWidget_IsCompositeContentRefreshIdle(s32);
+extern void MenuWidget_SetCompositeInputEnabled(s32, s32);
 extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
-extern s32 func_ov007_0213da58(s32);
+extern s32 MenuWidget_CanChangeCompositeEntry(s32);
 extern s32 MenuWidget_StepCompositeListSelection(S *);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
@@ -234,8 +234,8 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
         switch (data_02132400.f8->f1) {
         case 0:
             if (s->b1 != 0) {
-                if (func_ov007_0213db68(s->f9c) == 0) return 0;
-                func_ov007_0213db9c(s->f9c, 1);
+                if (MenuWidget_IsCompositeContentRefreshIdle(s->f9c) == 0) return 0;
+                MenuWidget_SetCompositeInputEnabled(s->f9c, 1);
                 s->b1 = 0;
                 break;
             }
@@ -253,11 +253,11 @@ s32 MenuWidget_ProcessGridContentFlowState(S *s)
                 }
                 return 0xb;
             }
-            if (func_ov007_0213da58(s->f9c) == 0) break;
+            if (MenuWidget_CanChangeCompositeEntry(s->f9c) == 0) break;
             r4 = MenuWidget_StepCompositeListSelection(s);
             if (r4 == -1) break;
             MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
-            func_ov007_0213db9c(s->f9c, 0);
+            MenuWidget_SetCompositeInputEnabled(s->f9c, 0);
             r4 = (u16)r4;
             MenuWidget_ReconfigureCompositeMenu(s->f9c, data_02132400.f8->f3, r4, &buf);
             s->b1 = 1;

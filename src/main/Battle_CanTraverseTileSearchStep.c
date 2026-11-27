@@ -8,9 +8,9 @@ extern s32 Unit_GetProperty();
 extern s32 func_02061d90();
 extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 abs();
-extern s32 func_02092834();
+extern s32 Battle_IsTileSearchHeightStepAllowed();
 extern s32 Map_GetTileSurfaceConnectionFlags();
-extern s32 func_02092820();
+extern s32 Battle_GetTileSearchDropLimit();
 extern void Map_GetTileInfo(void *, u8, u8);
 static inline BOOL is2(S *s) { return ((volatile S *)s)->b1 == 2; }
 static inline BOOL bit(void *h, s32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
@@ -48,7 +48,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
         sa = Map_GetTileHeightForMovementProfile(s, a);
         sb = Map_GetTileHeightForMovementProfile(s, b);
         if (abs(dx) <= 1 && abs(dy) <= 1) {
-            if (func_02092834(s, sb, sa) != 0) goto one;
+            if (Battle_IsTileSearchHeightStepAllowed(s, sb, sa) != 0) goto one;
             m = Map_GetTileSurfaceConnectionFlags(a, b, (s8)dx, (s8)dy);
             if ((m & ~0xc000) == 0) return 0;
             if (!is2(s)) goto one;
@@ -58,7 +58,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
             return 0;
         }
         if ((u32)sa > (u32)sb) return 0;
-        k = func_02092820(s) << 4;
+        k = Battle_GetTileSearchDropLimit(s) << 4;
         if ((u32)k < (u32)abs(sb - sa)) return 0;
         c += dx >> 1;
         k = d + (dy >> 1);

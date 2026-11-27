@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02072690(void *p, s32 o);
+extern void Battle_ReleaseActionResultNode(void *p, s32 o);
 extern s32 List_Remove(s32 a, void *b);
 extern void Mem_Free(void *a);
 typedef struct { u8 pad[0x14]; s32 f14; void *f18; } P;
@@ -10,7 +10,7 @@ void func_0207270c(P *p)
     if (p == 0) return;
     v = p->f14;
     goto c1;
-b1: func_02072690(p, v);
+b1: Battle_ReleaseActionResultNode(p, v);
     v = p->f14;
 c1: if (v != 0) goto b1;
     q = p->f18;

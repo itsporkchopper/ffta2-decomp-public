@@ -32,7 +32,7 @@ typedef struct { u32 w[4]; } B16;
 typedef struct { u8 pad[0xc]; u32 f0c; } O8;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern E *func_0207b898(u32);
+extern E *Battle_AppendActionResultNode(u32);
 extern void Unit_SetFlag(u32, u32, u32);
 extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
 extern u32 Unit_GetBattleSlotProperty(u32, s32);
@@ -41,47 +41,47 @@ extern u8 Dir_FromDelta(s32, s32);
 extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern u16 Unit_GetNthWeapon(u32, s32);
 extern s32 func_02045c74(u32, u32, u32);
-extern u16 func_020623ec(u32);
+extern u16 Unit_GetStateAnimationId(u32);
 extern u16 Ability_GetInventoryItemId(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void SaveData_AdjustBoundedIntCounter(s32);
-extern s32 func_02046b68(void *, u32, s32, s32, s32);
+extern s32 Battle_CollectUnitFootprintTargetTiles(void *, u32, s32, s32, s32);
 extern s32 Battle_BuildAbilityTileList(void *, u32, u32, u32, u32, s32, s32, s32, s32);
-extern u32 func_0207b988(u32, E *);
+extern u32 Battle_GetPreviousActionResultNode(u32, E *);
 extern s32 Battle_CountActionUnitEntries(u32);
 extern u8 *Mem_AllocHeap5(s32);
 extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
 extern s32 func_02047068(u16);
 extern void Dir_ShufflePositions(u8 *, s32);
-extern s32 func_0207702c(u32, u8 *, u8 *, s32, u8 *, u16);
+extern s32 Battle_FindEligibleAbilityTargetTile(u32, u8 *, u8 *, s32, u8 *, u16);
 extern s32 func_02048cf4(u16);
 extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Battle_GetAbilityTargetResultClass(u8 *, u32, u32, u32);
-extern s32 func_020770c4(u8 *, A *, E *, s32, s32);
-extern s32 func_02070acc(Rs *, L *);
-extern void func_02075690(u32, Rs *, s32, u32, u32);
+extern s32 Battle_ApplyAbilityResourceCost(u8 *, A *, E *, s32, s32);
+extern s32 Battle_CalculateAbilityEffectResults(Rs *, L *);
+extern void Battle_AppendResultNotifications(u32, Rs *, s32, u32, u32);
 extern void Mem_Free(void *);
 extern u16 func_02077008(void);
 extern s32 func_02048ca8(u16);
 extern u32 BattleMapObject_SelectTileItemAndRequestInventoryIncrement(u8 *, u32, u32, u32);
-extern void func_02082f30(u8 *, void *, u32, u8 *, s32, u32);
-extern void func_02072690(u32, E *);
+extern void Battle_ApplyTemporaryUnitPositionOverrides(u8 *, void *, u32, u8 *, s32, u32);
+extern void Battle_ReleaseActionResultNode(u32, E *);
 extern s32 abs(s32);
-extern s32 func_020764f0(u32, void *);
-extern s32 func_02076560(u32, s32, void *);
+extern s32 Battle_FindFirstResultUnitSlot(u32, void *);
+extern s32 Battle_FindNextResultUnitSlot(u32, s32, void *);
 extern u32 Battle_GetUnitTableEntry(s32);
 extern s32 Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern s32 func_0207620c(E *, u32);
 extern s32 func_02048c08(u32, u32);
 extern void BattleVisual_TryBuildItemArcBetweenUnits(u32, u32, u32, void *);
-extern u32 func_02083260(void *, u32);
+extern u32 Battle_FindPositionOverrideOriginalUnit(void *, u32);
 extern s32 func_020635a4(u32);
 extern s32 func_020634c8(u32);
 extern u32 func_02062df8(u32, u32);
 extern u32 func_02062e9c(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 Unit_TestFlagSafe(u32, s32);
-extern s32 func_02063d78(u32, u32, u32, u32, s8, s8, u16, u16 *);
+extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
 extern s32 func_020763e4(Rs *, s32);
 extern s32 func_02076354(Rs *, s32);
 extern s32 func_0207631c(Rs *, s32);
@@ -90,31 +90,31 @@ extern s32 func_020774ec(Rs *, s32);
 extern s32 func_020763f4(Rs *, s32);
 extern s32 func_020763c4(Rs *, s32);
 extern void func_02066fa8(u32, u32);
-extern R *func_0207b8dc(E *, u32, u32);
+extern R *Battle_AppendUnitResultNode(E *, u32, u32);
 extern s32 func_02062228(u32, u32);
 extern Rec *AbilityData_GetRecord(u32);
 extern void func_02067030(u32);
 extern void func_020670a8(u32);
 extern void func_02067010(u32);
-extern void func_020758d8(u8 *, void *, Rs *, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, void *, u32);
+extern void BattleResult_BuildUnitPresentation(u8 *, void *, Rs *, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, void *, u32);
 extern s32 func_02071be8(Rs *, s32);
 extern s32 BattleResult_GetOutcomeFlags(Rs *, s32);
 extern s32 func_02076274(Rs *, s32);
 extern s32 func_020762ac(Rs *, s32);
 extern s32 func_020762e4(Rs *, s32);
-extern s32 func_0205c400(u32, u32, u8 *, u8 *);
-extern void func_0205c6bc(u32, u32, u32, u8 *, u8 *);
-extern void func_0205c904(u32, u32, u32, u32, u8 *, u8 *);
+extern s32 Battle_FindTraversableTileBeyondUnit(u32, u32, u8 *, u8 *);
+extern void Battle_ChooseRandomTraversableDestination(u32, u32, u32, u8 *, u8 *);
+extern void Battle_FindNearbyTraversableUnitDestination(u32, u32, u32, u32, u8 *, u8 *);
 extern void Battle_QueueUnitTileInteractions(u8 *, void *, u32);
-extern R *func_02077200(Rs *, u32, u8 *, A *, E *, u8, u8, u8, u8, s32, s32, void *);
-extern s32 func_020760ac(R *);
+extern R *Battle_ResolveSelfAbilityEffects(Rs *, u32, u8 *, A *, E *, u8, u8, u8, u8, s32, s32, void *);
+extern s32 BattleResult_HasNonemptyUnitPresentations(R *);
 extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
-extern void func_020766e8(u32, s32, s32, s32, s32, s32, s32, void *);
+extern void Battle_AppendUnitStateChangeRecord(u32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_02048da8(u16);
 extern s32 func_02072d30(u16);
-extern s32 func_020760e8(R *, s16 *);
+extern s32 BattleResult_SumPresentationValueChanges(R *, s16 *);
 extern s32 Unit_TestFlag(u32, s32);
-extern void func_02075f40(void *, u32, u32, u32, u32, u32, s32);
+extern void Battle_QueueUnitFollowupAction(void *, u32, u32, u32, u32, u32, s32);
 extern void func_02076080(R *, u32);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern u8 *Mem_AllocHeap5Tail(u32);
@@ -136,8 +136,8 @@ extern s32 func_02047518(u16);
 extern s32 UnitList_CollectUnitsWithUnsetTilePosition(u32 *, s32);
 extern s32 func_020474c0(u16);
 extern void func_02090140(u8 *, u8 *);
-extern s32 func_020631c8(u32, u8 *);
-extern s32 func_02063204(u32 *, s32, u8 *, s32);
+extern s32 Battle_CollectUnitCenteredDiamondTiles(u32, u8 *);
+extern s32 Battle_SelectUnitsForFreeTiles(u32 *, s32, u8 *, s32);
 extern s32 Unit_IsTileTraversable(u32, s32, s32);
 extern u32 Rand_NextU32(u32);
 extern u32 UnitActor_GetOrCreateDefault(u8 *, u32);
@@ -146,7 +146,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Battle_GetContext(void);
 extern s32 func_020ec1ac(u8 *, u32);
 extern s32 func_02048e08(u16);
-extern void func_020831d8(void *);
+extern void Battle_RestoreTemporaryUnitPositions(void *);
 extern void func_020766b0(E *);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(u32, u8 *, void *, s32);
 
@@ -198,7 +198,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     MI_CpuFill8(wk308, 0, 0xac);
     s9c = 0;
     s98 = 0;
-    e = func_0207b898(p0);
+    e = Battle_AppendActionResultNode(p0);
     e->f30 = p6;
     e->f2c = 0;
     if (d->b12) e->f2c |= 0x40;
@@ -222,7 +222,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     }
     e->f2e = Unit_GetNthWeapon(e->f38, 0);
     if (func_02045c74(a3, (u16)d->fc, e->f2e) != 0) e->f2c |= 0x20;
-    e->f32 = func_020623ec(e->f38);
+    e->f32 = Unit_GetStateAnimationId(e->f38);
     if (p7 == 0 && !flg(e->f38, 0x10)) {
         u32 hh = e->f38;
         s32 f6 = 0;
@@ -250,7 +250,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
         if (d->b11) e->f35 = 6;
     } else {
         if (d->kind != 0) {
-            if (func_02046b68(buf208, e->f38, p4, p5, d->kind) != 0) {
+            if (Battle_CollectUnitFootprintTargetTiles(buf208, e->f38, p4, p5, d->kind) != 0) {
                 r5 = buf208[0];
                 r6 = buf208[1];
             }
@@ -271,17 +271,17 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     }
     id = (u16)e->a.fc;
     scc = AbilityData_GetRecord(id);
-    if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
-        sbc = Battle_CountActionUnitEntries(func_0207b988(p0, e));
+    if ((d->kind == 4 && Battle_GetPreviousActionResultNode(p0, e) != 0) || d->b10) {
+        sbc = Battle_CountActionUnitEntries(Battle_GetPreviousActionResultNode(p0, e));
         sac = 1;
     } else if (d->kind != 0 && d->kind != 0xc) {
-        sbc = func_02046b68(0, e->f38, p4, p5, d->kind);
+        sbc = Battle_CollectUnitFootprintTargetTiles(0, e->f38, p4, p5, d->kind);
     } else {
         sbc = Battle_BuildAbilityTileList(0, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
     sc8 = Mem_AllocHeap5(sbc << 1);
-    if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
-        s44 = func_0207b988(p0, e);
+    if ((d->kind == 4 && Battle_GetPreviousActionResultNode(p0, e) != 0) || d->b10) {
+        s44 = Battle_GetPreviousActionResultNode(p0, e);
         i = 0;
         goto c77b14;
     b77ad4:
@@ -294,13 +294,13 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     c77b14:
         if (i < sbc) goto b77ad4;
     } else if (d->kind != 0 && d->kind != 0xc) {
-        func_02046b68(sc8, e->f38, p4, p5, d->kind);
+        Battle_CollectUnitFootprintTargetTiles(sc8, e->f38, p4, p5, d->kind);
     } else {
         Battle_BuildAbilityTileList(sc8, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
     if (func_02047068((u16)d->fc) != 0) {
         Dir_ShufflePositions(sc8, sbc);
-        sbc = func_0207702c(e->f38, sc8, sc8, sbc, g, (u16)d->fc);
+        sbc = Battle_FindEligibleAbilityTargetTile(e->f38, sc8, sc8, sbc, g, (u16)d->fc);
     }
     if (p10 != 0) {
         if (sbc > 0) sbc = 1;
@@ -325,11 +325,11 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     sb0 = 0;
     sc4 = sc8;
     if (d->kind == 4) {
-        s44 = func_0207b988(p0, e);
+        s44 = Battle_GetPreviousActionResultNode(p0, e);
     } else if (p13 == 0) {
         s44 = sb0;
     } else {
-        s44 = func_0207b988(p0, e);
+        s44 = Battle_GetPreviousActionResultNode(p0, e);
     }
     if (Battle_GetAbilityTargetResultClass(g, (u16)d->fc, a3, 0) == 3) {
         u16 fcid;
@@ -337,7 +337,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
         s32 vx;
         s32 vy;
         s32 j;
-        func_020770c4(g, d, e, p13, p7);
+        Battle_ApplyAbilityResourceCost(g, d, e, p13, p7);
         fcid = (u16)e->a.fc;
         vy = e->a.y;
         vx = e->a.x;
@@ -358,7 +358,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
         d184.a = (u32)g;
         d184.h0 = fcid;
         d184.h1 = fcid;
-        cnt = func_02070acc(res3b4, &d184);
+        cnt = Battle_CalculateAbilityEffectResults(res3b4, &d184);
         e->f35 = 0xb;
         j = 0;
         goto c77e38;
@@ -369,7 +369,7 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
         j++;
     c77e38:
         if (j < (s32)cnt) goto b77e14;
-        func_02075690(p0, res3b4, cnt, e->f38, 0);
+        Battle_AppendResultNotifications(p0, res3b4, cnt, e->f38, 0);
         Mem_Free(sc8);
         return 0;
     }
@@ -380,20 +380,20 @@ u32 Battle_ResolveActionResults(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16
     }
     if (func_02048ca8((u16)e->a.fc) != 0) {
         MI_CpuFill8(res3b4, 0, 0xb0);
-        func_020770c4(g, d, e, p13, p7);
+        Battle_ApplyAbilityResourceCost(g, d, e, p13, p7);
         res3b4[0].f8 = BattleMapObject_SelectTileItemAndRequestInventoryIncrement(g + 0xc728, d->x, d->y, e->f38);
         res3b4[0].f0 = 0x40;
-        func_02075690(p0, res3b4, 1, e->f38, 0);
+        Battle_AppendResultNotifications(p0, res3b4, 1, e->f38, 0);
         e->f35 = 0xa;
         Mem_Free(sc8);
         return 0;
     }
     if (d->kind == 0 && scc->b11 != 0) {
-        func_02082f30(g, wk308, e->f38, sc8, sbc, id);
+        Battle_ApplyTemporaryUnitPositionOverrides(g, wk308, e->f38, sc8, sbc, id);
     }
-    s90 = func_020770c4(g, d, e, p13, p7);
+    s90 = Battle_ApplyAbilityResourceCost(g, d, e, p13, p7);
     if (s90 < 0) {
-        func_02072690(p0, e);
+        Battle_ReleaseActionResultNode(p0, e);
         Mem_Free(sc8);
         return 0;
     }
@@ -404,7 +404,7 @@ b77ff8:
     sa8 = 0;
     r6 = -1;
     s84 = 0;
-    sb4 = func_020764f0(s44, wk308);
+    sb4 = Battle_FindFirstResultUnitSlot(s44, wk308);
     res = res3b4;
     goto c79a70;
 b780e8:
@@ -435,7 +435,7 @@ b780e8:
     } else {
         MI_CpuFill8(&buf2c4, 0, 0x44);
     }
-    s60 = func_02083260(wk308, r6);
+    s60 = Battle_FindPositionOverrideOriginalUnit(wk308, r6);
     s68 = 0;
     if (d->b1 == 0 && r5 == 0 && scc->b7 != 0 && func_020635a4(r6) != 0 && func_020634c8(e->f38) == 0) {
         s68 = 1;
@@ -494,8 +494,8 @@ b780e8:
         d1ec.f7 = d->b14;
         d1ec.f8 = (u8)p13;
         if (p9 != 0) d1ec.f5 = 1;
-        s94 = func_02063d78(e->f38, r6, p4, p5, sx, sy, id, &q.q140);
-        r7 = func_02070acc(res, &d1ec);
+        s94 = Battle_CheckReactionAbilityFromUnitFlags(e->f38, r6, p4, p5, sx, sy, id, &q.q140);
+        r7 = Battle_CalculateAbilityEffectResults(res, &d1ec);
         sa4 |= func_020763e4(res, r7);
         if (r7 == 0) {
             if (s60 != 0) {
@@ -504,7 +504,7 @@ b780e8:
             } else {
                 if ((sac != 0 || r5 != 0) == 0) goto n79a58;
                 d1ec.f3 = 1;
-                r7 = func_02070acc(res, &d1ec);
+                r7 = Battle_CalculateAbilityEffectResults(res, &d1ec);
                 sa4 |= func_020763e4(res, r7);
             }
         }
@@ -522,7 +522,7 @@ l78730:
     s9c |= 1;
 l78744:
     if (r6 != 0) func_02066fa8(r6, id);
-    r = func_0207b8dc(e, 0, 0);
+    r = Battle_AppendUnitResultNode(e, 0, 0);
     r->b6 = s68;
     *(B44 *)((u8 *)r + 0x1c) = buf2c4;
     r->f10 = r6;
@@ -542,12 +542,12 @@ l78744:
     }
     if (r6 != 0 && func_020635a4(r6) == 0) func_02067010(r6);
     r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, G8(0xc937));
-    func_020758d8(g, r->u.el, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, r->u.el[0].f6, id, d->kind, p8, 1);
-    func_02075690(p0, res, r7, e->f38, r6);
+    BattleResult_BuildUnitPresentation(g, r->u.el, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, r->u.el[0].f6, id, d->kind, p8, 1);
+    Battle_AppendResultNotifications(p0, res, r7, e->f38, r6);
     sc0 = (R *)((u8 *)r + 0x98);
     r->n = r->n + 1;
     if (func_02071be8(res, r7) != 0) {
-        func_020758d8(g, sc0, res, r7, s8c, s88, 0, 1, p13 ? 0 : e->f38, r6, ((u16 *)sc0)[3], id, d->kind, p8, 1);
+        BattleResult_BuildUnitPresentation(g, sc0, res, r7, s8c, s88, 0, 1, p13 ? 0 : e->f38, r6, ((u16 *)sc0)[3], id, d->kind, p8, 1);
         sc0 = (R *)((u8 *)sc0 + 0x38);
         r->n = r->n + 1;
     }
@@ -555,14 +555,14 @@ l78744:
     if (p7 == 0) {
         if (func_02076274(res, r7) != 0 || func_020762ac(res, r7) != 0) {
             if (func_020762ac(res, r7) != 0) {
-                if (func_0205c400(e->f38, r6, &q.q13b, &q.q13a) == 0) {
+                if (Battle_FindTraversableTileBeyondUnit(e->f38, r6, &q.q13b, &q.q13a) == 0) {
                     q.q13b = Unit_GetBattleSlotProperty(r6, 0x2e);
                     q.q13a = Unit_GetBattleSlotProperty(r6, 0x2f);
                 }
             } else {
                 u32 tx = Unit_GetBattleSlotProperty(r6, 0x2e);
                 u32 ty = Unit_GetBattleSlotProperty(r6, 0x2f);
-                func_0205c6bc(r6, (u8)tx, (u8)ty, &q.q13b, &q.q13a);
+                Battle_ChooseRandomTraversableDestination(r6, (u8)tx, (u8)ty, &q.q13b, &q.q13a);
             }
             r->b5 = 1;
             r->u.tail.f174 = q.q13b;
@@ -578,7 +578,7 @@ l78744:
     if (p7 == 0 && func_020762e4(res, r7) != 0) {
         u32 tx = Unit_GetBattleSlotProperty(r6, 0x2e);
         u32 ty = Unit_GetBattleSlotProperty(r6, 0x2f);
-        func_0205c904(e->f38, r6, (u8)tx, (u8)ty, &q.q139, &q.q138);
+        Battle_FindNearbyTraversableUnitDestination(e->f38, r6, (u8)tx, (u8)ty, &q.q139, &q.q138);
         r->b5 = 1;
         r->u.tail.f174 = q.q139;
         r->u.tail.f175 = q.q138;
@@ -591,7 +591,7 @@ l78744:
     }
     if (sb0 == 0) {
         sb0 = 1;
-        s98 = func_02077200(res + r7, p0, g, d, e, p4, p5, x7c, y78, p7, 0, p8);
+        s98 = Battle_ResolveSelfAbilityEffects(res + r7, p0, g, d, e, p4, p5, x7c, y78, p7, 0, p8);
     }
     if (scc->b21 != 0 && Unit_GetNthWeapon(e->f38, 1) != 0) {
         s8 sy;
@@ -637,8 +637,8 @@ l78744:
         d1d0.f7 = d->b14;
         d1d0.f8 = (u8)p13;
         if (p9 != 0) d1d0.f5 = 1;
-        s94 = func_02063d78(e->f38, r6, p4, p5, sx, sy, id, &q.q140);
-        r7 = func_02070acc(res, &d1d0);
+        s94 = Battle_CheckReactionAbilityFromUnitFlags(e->f38, r6, p4, p5, sx, sy, id, &q.q140);
+        r7 = Battle_CalculateAbilityEffectResults(res, &d1d0);
         sa4 |= func_020763e4(res, r7);
         if (func_02076354(res, r7) != 0) s70 = 1;
         if (func_0207631c(res, r7) != 0) s6c = 1;
@@ -649,13 +649,13 @@ l78744:
         }
     l78fc0:
         G8(0xc937) = 0;
-        func_020758d8(g, sc0, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, ((u16 *)sc0)[3], id, d->kind, p8, 1);
-        func_02075690(p0, res, r7, e->f38, r6);
+        BattleResult_BuildUnitPresentation(g, sc0, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, ((u16 *)sc0)[3], id, d->kind, p8, 1);
+        Battle_AppendResultNotifications(p0, res, r7, e->f38, r6);
         q.q148 = BattleResult_GetOutcomeFlags(res, r7);
         r->n = r->n + 1;
         if (p13 != 0) e->f35 = 8; else e->f35 = 1;
     }
-    if (d->b2 == 0 && s60 == 0 && (p7 == 0 || d->b9) && s80 != 0 && func_020760ac(r) != 0) {
+    if (d->b2 == 0 && s60 == 0 && (p7 == 0 || d->b9) && s80 != 0 && BattleResult_HasNonemptyUnitPresentations(r) != 0) {
         s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(g, p4, p5, (u16)d->fc, e->f38, r6, r, p8, p7, e->f34, p13, p9, wk308);
     }
     if (s60 == 0) {
@@ -665,16 +665,16 @@ l78744:
     if (s38 == 0 && func_020621f8(r6) != 0) s38 = 1; else s38 = 0;
     if (s34 == 0 && Unit_TestFlagSafe(r6, 2) != 0) s34 = 1; else s34 = 0;
     if (s38 != 0 || s34 != 0 || s64 != 0) {
-        func_020766e8(r6, s34, s64, s70, s6c, 0, sa8, p8);
+        Battle_AppendUnitStateChangeRecord(r6, s34, s64, s70, s6c, 0, sa8, p8);
     }
     if (r6 == 0 || s34 != 0 || s38 != 0) {
         r->f18 = 0xff;
     } else {
-        r->f18 = func_020623ec(r6);
+        r->f18 = Unit_GetStateAnimationId(r6);
     }
 l7926c:
     if (s60 == 0 && p9 == 0 && r6 != 0) {
-        r7 = func_02063d78(e->f38, r6, p4, p5, (s8)x7c, (s8)y78, id, &q.q13e);
+        r7 = Battle_CheckReactionAbilityFromUnitFlags(e->f38, r6, p4, p5, (s8)x7c, (s8)y78, id, &q.q13e);
         if (func_02048da8(q.q13e) != 0) {
             if (!(s94 != 0 && r7 != 0)) r7 = 0;
         }
@@ -683,7 +683,7 @@ l7926c:
         }
         {
             s32 okv = r7;
-            r7 = func_020760e8(r, &q.q13c);
+            r7 = BattleResult_SumPresentationValueChanges(r, &q.q13c);
             if (okv == 0) goto n79a58;
         }
         s58 = 0;
@@ -703,7 +703,7 @@ l7926c:
             if (sa4 == 0 && q.q13e == 0x34a) goto n79a14;
             if (r7 <= 0) goto n79a14;
             if (q.q13e == 0x344) r7 = (s16)sa0;
-            func_02075f40(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
+            Battle_QueueUnitFollowupAction(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
             goto n79a14;
         case 0x339:
             func_02076080(r, 0x1f);
@@ -750,10 +750,10 @@ l7926c:
         case 0x33f:
         case 0x340:
             if (q.q13e == 0x33f) {
-                if (func_020760ac(r) == 0) goto n79a14;
+                if (BattleResult_HasNonemptyUnitPresentations(r) == 0) goto n79a14;
             }
         case 0x349:
-            func_02075f40(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
+            Battle_QueueUnitFollowupAction(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
             goto n79a14;
         case 0x33e:
             e->f2c |= 2;
@@ -776,9 +776,9 @@ l7926c:
             d168.f2 = 0;
             d168.f3 = 0;
             d168.f4 = 0;
-            r7 = func_02070acc(res, &d168);
+            r7 = Battle_CalculateAbilityEffectResults(res, &d168);
             r->dir = Dir_FromDelta((s8)(p4 - x7c), (s8)(p5 - y78));
-            r = func_0207b8dc(e, 0, 1);
+            r = Battle_AppendUnitResultNode(e, 0, 1);
             r->dir = e->f34;
             *(B44 *)((u8 *)r + 0x1c) = buf2c4;
             r->f10 = e->f38;
@@ -789,7 +789,7 @@ l7926c:
             s8c = func_02062df8(e->f38, (u16)e->a.fc);
             s88 = func_02062e9c(e->f38, (u16)e->a.fc);
             r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, 0);
-            func_020758d8(g, r->u.el, res, r7, s8c, s88, 0, 0, 0, e->f38, 0, 0, 0, p8, 1);
+            BattleResult_BuildUnitPresentation(g, r->u.el, res, r7, s8c, s88, 0, 0, 0, e->f38, 0, 0, 0, p8, 1);
             s70 = 0;
             if (func_02076354(res, r7) != 0) s70 = 1;
             if (func_0207631c(res, r7) != 0) s6c = 1;
@@ -800,12 +800,12 @@ l7926c:
                 s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, Dir_FromDelta(q.q137, q.q136), 0, 1, wk308);
             }
             if (func_020621f8(e->f38) != 0 || Unit_TestFlagSafe(e->f38, 2) != 0) {
-                func_020766e8(e->f38, Unit_TestFlagSafe(e->f38, 2), 0, s70, s6c, 0, 0, p8);
+                Battle_AppendUnitStateChangeRecord(e->f38, Unit_TestFlagSafe(e->f38, 2), 0, s70, s6c, 0, 0, p8);
             }
             s58 = 1;
             goto n79a14;
         case 0x342:
-            func_02075f40(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
+            Battle_QueueUnitFollowupAction(p8, e->f38, r6, q.q13e, (u16)e->a.fc, (u16)e->a.f10, r7);
             goto n79a14;
         default:
             break;
@@ -819,7 +819,7 @@ l7926c:
     }
 n79a58:
     r6 = sb4;
-    sb4 = func_02076560(s44, r6, wk308);
+    sb4 = Battle_FindNextResultUnitSlot(s44, r6, wk308);
 c79a70:
     if (sb4 >= 0) goto b780e8;
     if (s84 != 0) goto b780e8;
@@ -836,7 +836,7 @@ c79aa0:
         k3 = 0;
         goto c79b6c;
     b79af4:
-        r = func_0207b8dc(e, 0, 0);
+        r = Battle_AppendUnitResultNode(e, 0, 0);
         r->n = r->n + 1;
         r->u.tail.f174 = sc4[0];
         r->u.tail.f175 = sc4[1];
@@ -847,7 +847,7 @@ c79aa0:
         if (k3 < nn) goto b79af4;
     }
     if (sb0 == 0) {
-        s98 = func_02077200(res3b4, p0, g, d, e, p4, p5, p4, p5, p7, 0, p8);
+        s98 = Battle_ResolveSelfAbilityEffects(res3b4, p0, g, d, e, p4, p5, p4, p5, p7, 0, p8);
     }
     if (func_02047104(id) != 0) {
         sc4 = sc8;
@@ -866,7 +866,7 @@ c79aa0:
                 MenuGraphics_AppendUnitResourceLoad(hv);
                 UnitActor_SetVisibleByUnit(hv, 1);
                 UnitActor_SetAlphaByUnit(hv, 0);
-                r = func_0207b8dc(e, 0, 0);
+                r = Battle_AppendUnitResultNode(e, 0, 0);
                 r->f10 = hv;
                 r->dir = dirv;
                 r->u.el[0].f4 |= 0x8000;
@@ -890,10 +890,10 @@ l79d44:
                 if (func_020474c0(id) != 0) {
                     Mem_Free(sc8);
                     func_02090140(&q.q135, &q.q134);
-                    sc8 = Mem_AllocHeap5(func_020631c8(e->f38, 0) << 1);
-                    sbc = func_020631c8(e->f38, sc8);
+                    sc8 = Mem_AllocHeap5(Battle_CollectUnitCenteredDiamondTiles(e->f38, 0) << 1);
+                    sbc = Battle_CollectUnitCenteredDiamondTiles(e->f38, sc8);
                 }
-                s54 = func_02063204(tl, s54, sc8, sbc);
+                s54 = Battle_SelectUnitsForFreeTiles(tl, s54, sc8, sbc);
             }
             sc4 = sc8;
             k3 = 0;
@@ -929,10 +929,10 @@ l79d44:
                 d14c.f3 = 0;
                 d14c.f4 = 0;
                 d14c.h1 = id;
-                cnt = func_02070acc(res214, &d14c);
+                cnt = Battle_CalculateAbilityEffectResults(res214, &d14c);
                 if (cnt == 0) goto n7a13c;
                 if (func_020763c4(res214, cnt) == 0) goto n7a13c;
-                r = func_0207b8dc(e, 0, 0);
+                r = Battle_AppendUnitResultNode(e, 0, 0);
                 r->f10 = tl[k3];
                 r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, 0);
                 s50[8] = sc4[0];
@@ -944,7 +944,7 @@ l79d44:
                 if (d->f4 == 0) s8c = 0x1e;
                 tgt = tl[k3];
                 s88 = func_02062e9c(tgt, id);
-                func_020758d8(g, r->u.el, res214, cnt, s8c, s88, 0, 0, 0, tgt, 0, 0, 0, p8, 1);
+                BattleResult_BuildUnitPresentation(g, r->u.el, res214, cnt, s8c, s88, 0, 0, 0, tgt, 0, 0, 0, p8, 1);
                 r->n = r->n + 1;
                 UnitActor_SetAlpha(UnitActor_GetOrCreateDefault(g + 0x9db8, tl[k3]), 0);
                 goto d7a11c;
@@ -966,7 +966,7 @@ l79d44:
         }
     }
     if (func_02048e08((u16)d->fc) != 0) e->f35 = 0xd;
-    e->f32 = func_020623ec(e->f38);
+    e->f32 = Unit_GetStateAnimationId(e->f38);
     if (s98 != 0) {
         O8 *po = (O8 *)p8;
         po->f0c = List_Append(po->f0c, s98);
@@ -975,7 +975,7 @@ l79d44:
         s9c |= 2;
         *(u16 *)((u8 *)e->f38 + 0x38) = s90;
     }
-    func_020831d8(wk308);
+    Battle_RestoreTemporaryUnitPositions(wk308);
     func_020766b0(e);
     Mem_Free(sc8);
     Battle_ProcessQueuedUnitTileInteractions(p0, g, p8, p7);

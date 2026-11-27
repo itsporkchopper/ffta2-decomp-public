@@ -42,8 +42,8 @@ typedef struct {
     P *p;
 } S;
 
-extern char data_0211bed4[];
-extern char data_0211bec4[];
+extern char gEfxPoolSumnArchivePollingExclusionMarker[];
+extern char gEfxPoolCommonArchivePollingExclusionMarker[];
 extern s32 strstr(char *, char *);
 extern s32 SndPlayer_FinishArchiveLoad(u32);
 
@@ -81,8 +81,8 @@ bk:
 bm:
     d = &base[m];
     if (d->t != 5) goto nm;
-    if (strstr(d->name, data_0211bec4) != 0) goto nm;
-    if (strstr(d->name, data_0211bed4) != 0) goto nm;
+    if (strstr(d->name, gEfxPoolCommonArchivePollingExclusionMarker) != 0) goto nm;
+    if (strstr(d->name, gEfxPoolSumnArchivePollingExclusionMarker) != 0) goto nm;
     if (d->f2c != 0 && d->f2a != 0) {
         if (SndPlayer_FinishArchiveLoad(d->f2c) == 0) {
             return 0;

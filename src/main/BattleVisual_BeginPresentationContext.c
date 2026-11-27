@@ -6,19 +6,19 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
 extern s32 Battle_GetContext(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
-extern void func_02057d30(s32, s32);
+extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
 extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
-extern void func_02022e8c(s32);
+extern void EfxAux_SetPlaybackBuffersSuspended(s32);
 extern void Battle_DisableCursorHeightWindow(void);
 extern void Battle_SetUnitWindowSelection(s32, s32, s32, s32);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern s32 UiWindow_GetFixedPointValueState(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 UiWindow_AreSharedFaceTextureSlotsEmpty(void);
-extern void func_02027f10(s32);
+extern void Efx_BeginBattlePresentationOverrides(s32);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
-extern void func_020a2824(void);
+extern void GraphicsHeap_IsSharedTextureHeapEmpty(void);
 extern void BattleVisual_EnsureDisplayRuntime(T *);
 extern void func_02063e84(s32);
 extern void UnitActorManager_SetTileVertexColorUpdatesEnabled(s32, s32);
@@ -33,14 +33,14 @@ void BattleVisual_BeginPresentationContext(S *s, u8 flag, T *t)
     s->f93d = s->f93d + 1;
     if (s->f93d > 1) return;
     UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x9db8, 1, 1);
-    func_02057d30((s32)s + 0x9db8, 0);
+    UnitActorManager_SetRecycledAnimationCachePreference((s32)s + 0x9db8, 0);
     func_0206f0bc(0);
     goto c1;
 b1:
     t->f0c(1);
 c1:
     if (func_0206f124() == 0) goto b1;
-    func_02022e8c(1);
+    EfxAux_SetPlaybackBuffersSuspended(1);
     Battle_DisableCursorHeightWindow();
     Battle_SetUnitWindowSelection(0, 0, 0, 0);
     Battle_SetUnitWindowSelection(0, 0, 1, 0);
@@ -79,16 +79,16 @@ b4:
 c4:
     if (UiWindow_AreSharedFaceTextureSlotsEmpty() == 0) goto b4;
     if (flag == 0) {
-        func_02027f10(0);
+        Efx_BeginBattlePresentationOverrides(0);
     } else {
-        func_02027f10(flag);
+        Efx_BeginBattlePresentationOverrides(flag);
     }
 w5:
     if (Scene_SwitchSharedWindowTextureResources(0) == 0) {
         t->f0c(1);
         goto w5;
     }
-    func_020a2824();
+    GraphicsHeap_IsSharedTextureHeapEmpty();
     BattleVisual_EnsureDisplayRuntime(t);
     func_02063e84((s32)s + 0x9db8);
     UnitActorManager_SetTileVertexColorUpdatesEnabled((s32)s + 0x9db8, 0);

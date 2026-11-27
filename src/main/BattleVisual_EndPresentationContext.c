@@ -10,16 +10,16 @@ extern void UnitActorManager_SetTileVertexColorUpdatesEnabled(s32, s32);
 extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
-extern void func_02081b38(s32, s32, T *);
-extern void func_020a2824(void);
+extern void BattleVisual_ReconcileActorsAfterPresentation(s32, s32, T *);
+extern void GraphicsHeap_IsSharedTextureHeapEmpty(void);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
-extern void func_02027fb8(void);
+extern void Efx_EndBattlePresentationOverrides(void);
 extern void Battle_ClearArrowFrameAndInstances(void);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(s32, s32);
 extern void UnitActorManager_RefreshActorResources(s32, void *);
 extern void UnitActor_SyncAllBattleSlotDirectionsAndPlacements(void);
-extern void func_02022e8c(s32);
-extern void func_02057d30(s32, s32);
+extern void EfxAux_SetPlaybackBuffersSuspended(s32);
+extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
 extern void Battle_RebuildActorPaletteEffects(void);
 extern void func_0206f0bc(s32);
 extern s32 func_0206f124(void);
@@ -54,13 +54,13 @@ void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
         if (*(s32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         t->f0c(1);
     }
-    func_02081b38((s32)s + 0x9db8, e, t);
-    func_020a2824();
+    BattleVisual_ReconcileActorsAfterPresentation((s32)s + 0x9db8, e, t);
+    GraphicsHeap_IsSharedTextureHeapEmpty();
     for (;;) {
         if (Scene_SwitchSharedWindowTextureResources(1) != 0) break;
         t->f0c(1);
     }
-    func_02027fb8();
+    Efx_EndBattlePresentationOverrides();
     Battle_ClearArrowFrameAndInstances();
     UnitActorManager_SetPaletteUpdatesWithRefresh((s32)s + 0x9db8, 1);
     UnitActorManager_RefreshActorResources((s32)s + 0x9db8, ((Z *)s)->f90c);
@@ -73,8 +73,8 @@ void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
             v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
-    func_02022e8c(0);
-    func_02057d30((s32)s + 0x9db8, 1);
+    EfxAux_SetPlaybackBuffersSuspended(0);
+    UnitActorManager_SetRecycledAnimationCachePreference((s32)s + 0x9db8, 1);
     Battle_RebuildActorPaletteEffects();
     func_0206f0bc(1);
     goto c3;

@@ -1,7 +1,7 @@
 #include "types.h"
-extern void func_020667ec(void);
+extern void Battle_ClearUnitAdjacencyTileFlags(void);
 s32 func_0206b2f0(void)
 {
-    func_020667ec();
+    Battle_ClearUnitAdjacencyTileFlags();
     return 2;
 }

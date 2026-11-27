@@ -7,7 +7,7 @@ typedef struct {
     u32 f28_0 : 4;
     u32 on : 1;
 } E;
-extern void func_020706b8(E *, s32, s16 *, s16 *);
+extern void BattleResult_SumTargetValueChanges(E *, s32, s16 *, s16 *);
 extern s32 BitArray_Test(void *, s32);
 extern s32 func_02070534(E *);
 extern s32 func_02070504(E *);
@@ -24,7 +24,7 @@ u32 BattleResult_CalculateOutcomeFlags(E *e, s32 n, s32 z)
     E *p;
     s16 x, y;
     u32 fl;
-    func_020706b8(e, n, &x, &y);
+    BattleResult_SumTargetValueChanges(e, n, &x, &y);
     t = 0;
     if (x > 0) t = t + x;
     sum = 0;

@@ -13,7 +13,7 @@ extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void Unit_GetTilePosition(void *, void *, void *);
-extern void func_020fa810(s32);
+extern void BattleMapObject_NormalizeAuxPlaybackSelectorThunk(s32);
 extern s32 EfxAux_GetIndexedMagicResourceId(void);
 extern s32 Efx_RequestMagicResource(s32, s32);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
@@ -50,7 +50,7 @@ void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(u8 *s, void *list,
 b0:
     w.b2 = Unit_GetProperty(n->f10, 2);
     Unit_GetTilePosition(n->f10, &w.b1, &w.b0);
-    func_020fa810((u8)n->f18);
+    BattleMapObject_NormalizeAuxPlaybackSelectorThunk((u8)n->f18);
     h = Efx_RequestMagicResource(EfxAux_GetIndexedMagicResourceId(), 1);
     Efx_WaitForHandleReadyOrAbsent(h, t);
     MI_CpuFill8(&w.o, 0, 0x30);

@@ -24,7 +24,7 @@ extern void BattleVisual_RunUnitPairScriptSequence(u8 *self, u32 r9, u32 r8, u32
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
-extern u32 func_020751f8(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
+extern u32 Battle_RunAbilityTargetSelection(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void MsgGroup_Unload(s32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
@@ -33,7 +33,7 @@ extern void func_02097f74(s32, u8 *, u8 *);
 extern s32 func_020984d8(s32 a);
 extern void Unit_CommitPendingSaveFlag(void *a);
 extern u32 Rand_NextU32(u32 a);
-extern u32 func_02067370(u8 *o, u32 c, u32 r6, u32 r4);
+extern u32 BattleVisual_ReplaceUnitWithGeneratedUnit(u8 *o, u32 c, u32 r6, u32 r4);
 extern void Battle_RefreshCurrentUnitOrderStrip(s32);
 extern void Battle_RefreshCurrentUnitStripAndWait(s32 a);
 extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
@@ -46,7 +46,7 @@ extern void Mem_Free(void *a);
 extern void func_020925ec(void);
 extern u8 *func_020bca7c();
 extern u32 func_02066ab0(void);
-extern void func_020667ec(void);
+extern void Battle_ClearUnitAdjacencyTileFlags(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern s32 func_020e70c0(void);
 extern void ScriptVm_PushArguments(void *, const char *, ...);
@@ -55,13 +55,13 @@ extern u32 func_0207b874(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
-extern void func_02057958(u8 *p, s32 a);
+extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045c74(s32 a, s32 b, s32 c);
 extern s32 func_02045c24(s32 a, s32 b, s32 c);
 extern u32 func_020ec228(void *o, u32 id);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
-extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
+extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
@@ -238,7 +238,7 @@ top:
         WAITWHILE(BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) == 0)
         MI_CpuFill8(&w[0], 0, 0x10);
         r4 = A;
-        r4 = func_020751f8(&en[0], Battle_GetContext(), r4, 0, &w[0], &t74, 1, r4);
+        r4 = Battle_RunAbilityTargetSelection(&en[0], Battle_GetContext(), r4, 0, &w[0], &t74, 1, r4);
         UiWindow_AdvanceCurrentTextRequest();
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
@@ -270,7 +270,7 @@ c15:
         UnitActor_GetBattleSlotPosition((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         func_020a0798(0);
         r6 = (u32)Battle_GetContext();
-        A = func_02067370((u8 *)r6, F(u32, 0xc90c), r4, A);
+        A = BattleVisual_ReplaceUnitWithGeneratedUnit((u8 *)r6, F(u32, 0xc90c), r4, A);
         F(u32, 0xc918) = A;
         Battle_RefreshCurrentUnitOrderStrip(1);
         Battle_RefreshCurrentUnitStripAndWait(F(u32, 0xc90c));
@@ -309,7 +309,7 @@ e78:
             else UiWindow_SetAbilityTextRequest(0, w[r7].f0, 1);
         }
         r4 = A;
-        st = func_020751f8((void *)r6, Battle_GetContext(), r4, r5, &w[r7], &t74, 0, r4);
+        st = Battle_RunAbilityTargetSelection((void *)r6, Battle_GetContext(), r4, r5, &w[r7], &t74, 0, r4);
         if (r5 == 0) {
             ((En *)r6)->fl.a0 = 1;
         } else if (r5 == 4) {
@@ -354,7 +354,7 @@ l18c:
             r9 = A;
             {
                 u32 ok;
-                ok = func_020751f8((u8 *)en + r4, Battle_GetContext(), r9, r5, &w[r7], &t74, 0, r9);
+                ok = Battle_RunAbilityTargetSelection((u8 *)en + r4, Battle_GetContext(), r9, r5, &w[r7], &t74, 0, r9);
                 if (r5 == 0) ((En *)r8)->fl.a0 = 1;
                 if (ok == 0) r6 = 1;
             }
@@ -419,7 +419,7 @@ wend:
                 }
             }
         }
-        if (r5 == 0xc) func_020667ec();
+        if (r5 == 0xc) Battle_ClearUnitAdjacencyTileFlags();
         UnitActor_RequestStatusIconFadeOut();
         WAIT(1);
         Battle_RequestFirstCachedOrderUnitPreviewAndWait(F(u32, 0xc90c));
@@ -432,7 +432,7 @@ wend:
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         ScriptVm_ClearGlobals(F(s32, 0xc4a4), 0x10);
         func_0208328c(1);
-        func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
+        UnitActorManager_AdjustUnitOrderReadinessCost(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {
             if (func_02045c74(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0 ||
                 func_02045c24(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0)
@@ -475,7 +475,7 @@ cp2c:
         if (r5 != 0) en[0].fl.a13 = 1;
         if (w[0].b8 != 0) F(u32, 0xc4ec) = w[0].fc;
         r4 = (u32)Battle_GetContext();
-        func_0207bbfc(*(u32 *)((u8 *)r4 + 0xc91c), Battle_GetContext(), en, r7, A, v1c, v18, 0);
+        Battle_ResolveActionSequence(*(u32 *)((u8 *)r4 + 0xc91c), Battle_GetContext(), en, r7, A, v1c, v18, 0);
         if (!chk(A0) && r5 == 0) {
             if ((u16)en[0].w.f0 == 0x31f) {
                 Unit_SetFlag(A, 0x31, 0);

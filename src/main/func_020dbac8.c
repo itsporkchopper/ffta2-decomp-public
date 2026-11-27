@@ -50,7 +50,7 @@ extern void func_020db9a0(O *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 UiWindow_CalculateConsecutiveMessageWidth(u32, s32);
 extern s32 func_02106a38(s32);
-extern s32 func_02093bb8(void);
+extern s32 EventScript_GetSceneResourceEntryId(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020bd24c(s32);
 extern void func_020f5e20(s32);
@@ -212,7 +212,7 @@ s32 func_020dbac8(O *o, Msg *m)
         i = 0;
         goto c2;
     b2:
-        if (data_0211b030[i] == func_02093bb8()) out[1] = 1;
+        if (data_0211b030[i] == EventScript_GetSceneResourceEntryId()) out[1] = 1;
         i++;
     c2:
         if (i < 1) goto b2;

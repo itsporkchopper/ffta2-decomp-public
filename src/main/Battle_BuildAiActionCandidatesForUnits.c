@@ -33,22 +33,22 @@ extern s32 List_ContainsNode(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Battle_GetContext(void);
-extern u32 func_02070acc(void *buf, T *t);
+extern u32 Battle_CalculateAbilityEffectResults(void *buf, T *t);
 extern u32 BattleResult_CalculateOutcomeFlags(void *buf, u32 n, u32 f);
 extern s32 func_020c66d8(void *buf, u32 n);
 extern s32 func_02067138(u32 o);
-extern u16 func_02070630(void *buf, u32 n);
+extern u16 BattleResult_CalculateAverageHitChance(void *buf, u32 n);
 extern void func_020c6374(A *a, Ent *e, u32 r);
-extern void func_020c63ec(A *a, Ent *e, u32 r, void *buf, u32 n);
+extern void Battle_ApplyAiReactionAbilityFlags(A *a, Ent *e, u32 r, void *buf, u32 n);
 extern s32 func_02045748(u32 id);
-extern void func_020c629c(Ent *e, void *buf, u32 n);
-extern void func_020706b8(void *buf, u32 n, s16 *x, s16 *y);
+extern void Battle_AccumulateAiEvaluationMasks(Ent *e, void *buf, u32 n);
+extern void BattleResult_SumTargetValueChanges(void *buf, u32 n, s16 *x, s16 *y);
 extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
 extern s32 abs(s32 v);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
 extern s32 func_02046f5c(u32 id);
-extern void func_02070564(void *buf, u32 n, s16 *x, s16 *y);
+extern void BattleResult_SumSelfValueChanges(void *buf, u32 n, s16 *x, s16 *y);
 extern s32 func_02046ec4(u32 id);
 extern s32 Battle_TestAiAbilityTargetPositions(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 Battle_GetAiAbilityEvaluationFlags(A *a);
@@ -156,7 +156,7 @@ bnd:
     t.d = 0;
     t.e = 0;
     t.f = 1;
-    r7 = func_02070acc(buf, &t);
+    r7 = Battle_CalculateAbilityEffectResults(buf, &t);
     en->f10 = o;
     en->f24 = nd->f10;
     en->f20 = (r9 != 0) ? 1 : 0;
@@ -172,18 +172,18 @@ bnd:
     } else {
         en->f18 = BattleResult_CalculateOutcomeFlags(buf, r7, (func_02067138(o) != 0 && r9 != 0) ? 0 : 1);
     }
-    en->f26 = func_02070630(buf, r7);
+    en->f26 = BattleResult_CalculateAverageHitChance(buf, r7);
     if (en->f26 == 0) {
         if (func_02067138(o) != 0) en->f20 |= 0x100;
     }
     if (fx != 0 || r9 == 0) {
         func_020c6374(a, en, r9);
-        func_020c63ec(a, en, r9, buf, r7);
+        Battle_ApplyAiReactionAbilityFlags(a, en, r9, buf, r7);
     }
     if (func_02045748(en->f24) == 0 && en->f18 == 0) en->f20 |= 0x100;
     if (en->f18 == 0 && func_02045748(en->f24) == 0) goto inc;
-    func_020c629c(en, buf, r7);
-    func_020706b8(buf, r7, &en->f28, &en->f2a);
+    Battle_AccumulateAiEvaluationMasks(en, buf, r7);
+    BattleResult_SumTargetValueChanges(buf, r7, &en->f28, &en->f2a);
     func_020c6660(a, en, r9, fx);
     rv = en->f28;
     if (rv < 0) {
@@ -239,7 +239,7 @@ bnd:
         if (sv != 0 || r9 == 0) en->f20 |= 0x100;
     }
     if (func_02046f5c(en->f24) == 0) {
-        func_02070564(buf, r7, &en->f2c, &en->f2e);
+        BattleResult_SumSelfValueChanges(buf, r7, &en->f2c, &en->f2e);
     } else {
         en->f2c = -en->f28;
     }

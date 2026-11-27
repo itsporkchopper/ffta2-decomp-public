@@ -2,7 +2,7 @@
 typedef struct { u8 a, b, c, d; } Q;
 typedef struct { u8 pad[0x14]; u8 mode; } S;
 typedef struct { u16 h0; u8 b2; u8 b3; } E;
-extern E *func_02092808();
+extern E *Battle_GetTileSearchNode();
 #pragma opt_lifetimes off
 s32 Battle_BuildTileSearchPath(S *s, Q *buf, s32 a, s32 b)
 {
@@ -16,7 +16,7 @@ s32 Battle_BuildTileSearchPath(S *s, Q *buf, s32 a, s32 b)
     y = b;
     n = 0;
     do {
-        e = func_02092808(s, x, y);
+        e = Battle_GetTileSearchNode(s, x, y);
         n++;
         x = e->b2;
         y = e->b3;
@@ -29,11 +29,11 @@ s32 Battle_BuildTileSearchPath(S *s, Q *buf, s32 a, s32 b)
         buf[i].d = b;
         if (i > 0) {
             j = i - 1;
-            e = func_02092808(s, a, b);
+            e = Battle_GetTileSearchNode(s, a, b);
             x = e->b2;
             y = e->b3;
             do {
-                e = func_02092808(s, x, y);
+                e = Battle_GetTileSearchNode(s, x, y);
                 buf[j].c = a;
                 buf[j].d = b;
                 a = x;

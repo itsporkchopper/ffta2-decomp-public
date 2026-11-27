@@ -20,7 +20,7 @@ extern BOOL func_02065efc(u32);
 extern BOOL Map_GetTileInfo(u8 *, u32, u32);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32, s32);
 extern void UnitActor_UpdateProjectedPositionAndDepth(O *, s32, s32, s32, u32, s16 *);
-extern BOOL func_02058200(u32);
+extern BOOL UnitActor_IsBaseOrFlagAnimationId(u32);
 extern s32 Unit_ResolveSpriteResource(u32, u32);
 extern BOOL UnitActor_IsFogEnabled(O *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
@@ -61,7 +61,7 @@ void UnitActor_DrawGroundEffects(u8 *a, O *o)
         UnitActor_UpdateProjectedPositionAndDepth(o, x, r6, z, 1, 0);
         r5 = 1;
         if (o->f74) {
-            if (func_02058200(o->f74->p->f14a)) r5 = 0;
+            if (UnitActor_IsBaseOrFlagAnimationId(o->f74->p->f14a)) r5 = 0;
         }
         fl2 = o->fda;
         if (fl2 & 0x400) r5 = 0;

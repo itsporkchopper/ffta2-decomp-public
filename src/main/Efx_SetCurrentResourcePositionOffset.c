@@ -34,7 +34,7 @@ extern struct {
 extern struct {
     u8 pad[0x80];
     u32 w80;
-} data_0211bedc;
+} gEfxPoolResourceHeapOverrideIds;
 
 static inline N *find(u32 w)
 {
@@ -59,7 +59,7 @@ void Efx_SetCurrentResourcePositionOffset(s16 a, s16 b, s16 c)
     if (h == 0) {
         return;
     }
-    if (data_0211bedc.w80 != 1 && data_0211bedc.w80 != 3) {
+    if (gEfxPoolResourceHeapOverrideIds.w80 != 1 && gEfxPoolResourceHeapOverrideIds.w80 != 3) {
         return;
     }
     n = find(h);

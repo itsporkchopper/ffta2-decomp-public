@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern void func_0206764c(u32);
+extern void Battle_RefreshUnitOrderStripAndWait(u32);
 extern void ScriptVm_PushArguments(u32, const void *);
 extern u32 ScriptVm_CallFunction(u32, u32, u32);
 extern s32 func_02082580(u32);
@@ -9,7 +9,7 @@ extern const u8 data_0211c4c8[];
 u32 func_020676d4(void)
 {
     u32 r;
-    func_0206764c(*(u32 *)(Battle_GetContext() + 0xc90c));
+    Battle_RefreshUnitOrderStripAndWait(*(u32 *)(Battle_GetContext() + 0xc90c));
     ScriptVm_PushArguments(*(u32 *)(Battle_GetContext() + 0xc910), data_0211c4c8);
     r = ScriptVm_CallFunction(*(u32 *)(Battle_GetContext() + 0xc910), 3, 1);
     if (*(u32 *)(Battle_GetContext() + 0xc91c) != 0) {

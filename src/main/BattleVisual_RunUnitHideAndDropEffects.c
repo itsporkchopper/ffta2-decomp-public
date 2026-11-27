@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x9db8]; u8 f9db8[8]; u8 pad[0xc000 + 0x90c - 0x9dc0]; 
 typedef struct { u8 pad[0x10]; void *f10; u32 pad3; u16 f18; u8 pad2; u8 lo : 7; u8 hi : 1; u16 f1c; } N;
 typedef struct { u8 pad[0xf4]; u8 f4; } Q;
 extern void DropItemRenderer_Init(void *);
-extern s32 func_02024904(void);
+extern s32 Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern void EfxPool_CreateInstanceFromHandle(s32);
 extern N *func_0207b998(void *);
@@ -38,7 +38,7 @@ void BattleVisual_RunUnitHideAndDropEffects(S *s, void *list, void *unused, s32 
     s32 sel;
     u32 f;
     DropItemRenderer_Init(w.obj);
-    k = func_02024904();
+    k = Efx_RequestUnitHideSequenceResource();
     Efx_WaitForHandleReadyOrAbsent(k, s->f90c);
     EfxPool_CreateInstanceFromHandle(k);
     n = func_0207b998(list);

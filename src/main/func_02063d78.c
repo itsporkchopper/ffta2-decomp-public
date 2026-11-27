@@ -1,7 +1,0 @@
-#include "types.h"
-extern u32 Unit_GetProperty(u32, u32);
-extern u32 func_020636dc(u32, u32, u32, u32, s32, s32, u32, u32, u32);
-u32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s8 e, s8 f, u16 g, u32 h)
-{
-    return func_020636dc(a, b, c, d, e, f, g, h, Unit_GetProperty(b, 0x27));
-}

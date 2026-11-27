@@ -18,7 +18,7 @@ extern u32 func_02062464(u32);
 extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u32 func_020623ec(u32);
+extern u32 Unit_GetStateAnimationId(u32);
 extern void BattleMapObject_RunTileInteractionEffect(E *, u32, u32, DD *);
 extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void BattleMapObject_TryClearTileData(void *);
@@ -137,7 +137,7 @@ qb:
     y = BattleCalc_CallFunction(SYS, 0, 0x4001, &data_0211e618, h, BattleMapObject_GetTileData(q), x, 0);
     MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, w[cnt].f18, 0xc);
     MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, w[cnt].f24, 0xc);
-    w[cnt].s12 = func_020623ec(h);
+    w[cnt].s12 = Unit_GetStateAnimationId(h);
     w[cnt].h = h;
     w[cnt].q = q;
     w[cnt].x = x;

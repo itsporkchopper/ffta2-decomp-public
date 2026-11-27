@@ -6,7 +6,7 @@ extern L *Battle_GetCurrentAiActionList(u8 *s);
 extern s32 Battle_ReadAiActionCandidate(u8 *s, s32 i, u32 *id, u16 *h);
 extern R *AbilityData_GetRecord(u32 h);
 extern s32 Battle_FindReachableSortedGridDestination(u8 *s, s32 a, s32 b, u8 *c);
-extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 Battle_SelectAiActionAbilityAndPosition(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
 {
     struct { u8 pr[4]; u16 h; u32 id; } w;
@@ -42,7 +42,7 @@ bd:
         return 0;
     }
     j++;
-    r = func_020c8240(self, w.h, w.id, a, b, e2, f2, w.pr, w.pr + 2);
+    r = Battle_SelectAiAbilityTargetPositionAndMarkFailure(self, w.h, w.id, a, b, e2, f2, w.pr, w.pr + 2);
     if (r == -1) goto nx;
     if (r < -1) goto end;
     if (r != 1 && r != 2) goto nx;

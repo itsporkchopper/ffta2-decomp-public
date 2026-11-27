@@ -14,7 +14,7 @@ extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, u32);
 extern void BattleCalc_Release(void *);
-extern u32 func_02024904(void);
+extern u32 Efx_RequestUnitHideSequenceResource(void);
 extern void EfxPool_CreateInstanceFromHandle(u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, Vt *);
 extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, Vt *);
@@ -53,7 +53,7 @@ s32 func_0206c0f8(void *s)
         r4 = (u16)BattleCalc_CallFunction((u8 *)Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, data_0211c6a4, id);
         BattleCalc_Release((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
-    r5 = func_02024904();
+    r5 = Efx_RequestUnitHideSequenceResource();
     Efx_WaitForHandleReadyOrAbsent(r5, Battle_GetContext()->vt);
     EfxPool_CreateInstanceFromHandle(r5);
     r6 = Unit_TestFlagSafe(id, 2) != 0;

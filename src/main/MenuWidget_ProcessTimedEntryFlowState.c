@@ -47,10 +47,10 @@ extern u32 func_020f67f8(u32);
 extern u32 MenuWidget_IsReady(u32);
 extern u32 MenuWidget_TryReadContentSelectionResult(u32, void *);
 extern void MenuWidget_CopyListSelectionSnapshot(u32, void *);
-extern u32 func_ov007_0213db68(u32);
-extern void func_ov007_0213db9c(u32, s32);
+extern u32 MenuWidget_IsCompositeContentRefreshIdle(u32);
+extern void MenuWidget_SetCompositeInputEnabled(u32, s32);
 extern void MenuWidget_TryCopyCompositePageSelection(u32, void *);
-extern u32 func_ov007_0213da58(u32);
+extern u32 MenuWidget_CanChangeCompositeEntry(u32);
 extern s32 func_020f77b4(void *);
 extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
@@ -179,8 +179,8 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
         return 0xc;
     case 12:
         if (self->f84.b4 != 0) {
-            if (func_ov007_0213db68(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
-            func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 1);
+            if (MenuWidget_IsCompositeContentRefreshIdle(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
+            MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)self + 0xd4), 1);
             self->f84.b4 = 0;
             break;
         } else {
@@ -204,11 +204,11 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *self)
                 return 0xd;
             } else {
                 s32 v;
-                if (func_ov007_0213da58(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
+                if (MenuWidget_CanChangeCompositeEntry(*(u32 *)((u8 *)self + 0xd4)) == 0) break;
                 v = func_020f77b4(self);
                 if (v == -1) break;
                 MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)self + 0xd4), &l.h4);
-                func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 0);
+                MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)self + 0xd4), 0);
                 v = (u16)v;
                 MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);
                 self->f84.b4 = 1;

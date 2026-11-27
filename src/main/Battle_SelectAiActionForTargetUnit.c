@@ -15,7 +15,7 @@ typedef struct { u8 pad[4]; u8 b4; u8 b5; } A;
 extern s32 Battle_FindAiActionCandidateIndexByKey(A *, s32);
 extern N *Battle_GetAiActionCandidateByIndex(A *, s32);
 extern s32 Battle_FindNextAiActionCandidateForUnit(A *, s32, s32);
-extern s32 func_020c8240(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(A *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
 
 #pragma opt_propagation off
 s32 Battle_SelectAiActionForTargetUnit(A *a, s32 b, s32 c, u32 *d, s32 pe, u8 *f, s32 pg, s32 ph)
@@ -64,7 +64,7 @@ body:
             if ((fl & 0x80) != 0) goto next;
         }
     }
-    r = func_020c8240(a, n->h24, b, 6, c, le, f, &l[0], &l[2]);
+    r = Battle_SelectAiAbilityTargetPositionAndMarkFailure(a, n->h24, b, 6, c, le, f, &l[0], &l[2]);
     if (r < -1) return 0;
     if (r != -1 && r != 0) {
         *d = n->h24;

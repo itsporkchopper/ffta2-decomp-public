@@ -7,7 +7,7 @@ extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetProperty(void *o, u32 k);
 extern void UnitActor_ApplyPaletteTint(void *n, u32 x);
 extern void UnitActor_UpdatePaletteEffects(void *n, s32 x);
-extern u32 func_020623ec(u32 o);
+extern u32 Unit_GetStateAnimationId(u32 o);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 UnitActor_SwitchAnimation(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 Map_IsTexturePaletteReloadPending(void);
@@ -138,7 +138,7 @@ body:
         }
     L4d0:
         if (actor->actorFlags & 1) {
-            q = func_020623ec(actor->unit);
+            q = Unit_GetStateAnimationId(actor->unit);
             if (UnitActor_SwitchAnimation(self, actor, q, (u8)Unit_GetBattleSlotProperty(actor->unit, 0x30), 0, 0, 0) != 0) {
                 actor->actorFlags &= ~1;
             }

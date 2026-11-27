@@ -1,9 +1,9 @@
 #include "types.h"
-extern const char data_0211c004[];
+extern const char gScriptBuiltinDiscardArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 s32 ScriptBuiltin_DiscardArgument(void *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211c004, &a);
+    ScriptVm_ReadArguments(s, gScriptBuiltinDiscardArgumentFormat, &a);
     return 2;
 }

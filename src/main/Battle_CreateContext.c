@@ -12,7 +12,7 @@ extern void SpriteResource_InitCache(void *a, void *b, void *c, void *d);
 extern void SpriteAnim_InitManager(void *a, void *b);
 extern void UnitActorManager_Init(void *a, void *b);
 extern void func_020fa8e0(void *a, void *b);
-extern void func_02022e8c(s32 a);
+extern void EfxAux_SetPlaybackBuffersSuspended(s32 a);
 extern void FileLoadQueue_Wait(void *a, void *b);
 extern u8 gBattleAtProcessPath[], gBattleNaUnitAnimTablePath[], gBattleNaSplashPath[], gBattleNaShadowPath[], gBattleNaXLShadowPath[];
 extern void Battle_OnAtProcessLoaded(void), Battle_OnAnimationTableLoaded(void), Battle_OnSplashLoaded(void), Battle_OnShadowLoaded(void), Battle_OnXLShadowLoaded(void);
@@ -50,7 +50,7 @@ void Battle_CreateContext(M *task)
         FileLoadQueue_Enqueue(loadQueueStorage.st, gBattleNaXLShadowPath, Battle_OnXLShadowLoaded, battleContext, 0xa9, 0x1000);
     }
     func_020fa8e0(battleContext + 0xc728, task);
-    func_02022e8c(0);
+    EfxAux_SetPlaybackBuffersSuspended(0);
     FileLoadQueue_Wait(loadQueueStorage.st, task);
     *(void **)(battleContext + 0xc90c) = task;
     *(u8 **)&gBattleControl = battleContext;

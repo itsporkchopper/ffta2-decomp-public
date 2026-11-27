@@ -13,8 +13,8 @@ extern s32 func_02044294(u8 x, u8 y);
 extern s32 Battle_FindFirstAiActionCandidateByAbility(S *s, u32 id);
 extern Ent *Battle_GetAiActionCandidateByIndex(S *s, s32 k);
 extern s32 Battle_FindNextAiActionCandidateByAbility(S *s, s32 k, u32 id);
-extern s32 func_020c5758(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
-extern void func_020c5850(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
+extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(S *s, u8 *list, u32 idx, u32 b, u32 c, u32 d, u32 e);
+extern void Battle_ApplyAiTargetEligibilityToPositionGrid(S *s, s8 *buf, u32 c, u32 d, u8 *list, s32 count);
 extern W *Battle_GetAiTargetTileIndexList(S *s);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *Battle_GetAiGridCellRecord(S *s, u8 x, u8 y);
@@ -91,8 +91,8 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(S *s, u32 id, s32 flag, s32 x)
             s32 c;
             ux = Unit_GetBattleSlotProperty(o, 0x2e);
             uy = Unit_GetBattleSlotProperty(o, 0x2f);
-            c = func_020c5758(s, base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
-            func_020c5850(s, buf, ent->f10, id, base, c);
+            c = Battle_CollectAiAbilityTilesForUnitFootprint(s, base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
+            Battle_ApplyAiTargetEligibilityToPositionGrid(s, buf, ent->f10, id, base, c);
         }
         k = Battle_FindNextAiActionCandidateByAbility(s, k, id);
     kc:
@@ -130,7 +130,7 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(S *s, u32 id, s32 flag, s32 x)
         goto jc;
     jb:
         Array_GetSortedGridCoordinates(s, ij, &b2d, &b2c);
-        cnt2 = func_020c5758(s, base, 0x200, s->f0, id, b2d, b2c);
+        cnt2 = Battle_CollectAiAbilityTilesForUnitFootprint(s, base, 0x200, s->f0, id, b2d, b2c);
         t = Array_ReadSignedByteGridCell(s, buf, b2d, b2c);
         m = 0;
         goto mc;

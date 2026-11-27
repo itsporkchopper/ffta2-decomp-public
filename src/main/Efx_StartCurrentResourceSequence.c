@@ -9,13 +9,13 @@ extern struct {
 extern struct {
     u8 pad[0x80];
     u32 w80;
-} data_0211bedc;
+} gEfxPoolResourceHeapOverrideIds;
 extern s32 Efx_IsSequenceSelectorSupported(u32, u32, u32);
 extern u32 Efx_StartHandleSequence(u32, u32);
 
 u32 Efx_StartCurrentResourceSequence(u32 x)
 {
-    if (Efx_IsSequenceSelectorSupported(data_0211bedc.w80, data_02128014.w14, x) == 0) {
+    if (Efx_IsSequenceSelectorSupported(gEfxPoolResourceHeapOverrideIds.w80, data_02128014.w14, x) == 0) {
         return 0;
     }
     data_02128014.b19 = x;

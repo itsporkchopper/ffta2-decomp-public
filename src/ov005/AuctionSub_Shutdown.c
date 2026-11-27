@@ -20,7 +20,7 @@ extern void AuctionSub_ReleaseSubBg0Tilemap(s32);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
 extern void UiTexture_Release(void);
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void func_020ebd50(s32);
+extern void MenuGraphics_SetSubScreenLayoutResetPending(s32);
 extern void UiResource_FreeLoadedData(void *);
 extern void Mem_Free(void *);
 
@@ -77,7 +77,7 @@ void AuctionSub_Shutdown(C *c, s32 a, s32 b)
     if (b == 0) {
         MenuGraphics_ResetSubDisplay();
     } else if (b == 1) {
-        func_020ebd50(1);
+        MenuGraphics_SetSubScreenLayoutResetPending(1);
     }
     UiResource_FreeLoadedData(*(void **)(gAuctionSub + 0x38));
     UiResource_FreeLoadedData(data_0212f280);

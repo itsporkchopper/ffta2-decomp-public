@@ -10,8 +10,8 @@ extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void EfxElement_InitColorModulation(void *o, void *a, void *b);
 extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *a, s32 b);
-extern s32 func_02034164(void *a, void *b, s32 c);
-extern u8 *func_02037498(void *a, void *b);
+extern s32 Efx_DrawSpriteResourceFrame(void *a, void *b, s32 c);
+extern u8 *Efx_GetSpriteSequenceEntryForPlaybackState(void *a, void *b);
 
 typedef struct {
     u8 pad0[0x12c];
@@ -130,13 +130,13 @@ void EfxElement_DrawSpriteResource(O *o, void *arg)
         w.s.b8 = (u8)((Qf *)q)->f13 & 1;
         w.s.f4c = gEfxCurrentInstance->f214;
         w.s.f50 = gEfxCurrentInstance->f218;
-        c = func_02034164(q->f134, &w.s, ((Qf *)q)->f3);
+        c = Efx_DrawSpriteResourceFrame(q->f134, &w.s, ((Qf *)q)->f3);
         if (((Qf *)q)->f3) return;
         if (!((Qf *)q)->f2) return;
         if (c != 0) return;
         EfxElement_ReleaseThunk(o, arg);
     } else {
-        u8 *r = func_02037498(q->f138, (u8 *)o + 0x259);
+        u8 *r = Efx_GetSpriteSequenceEntryForPlaybackState(q->f138, (u8 *)o + 0x259);
         if (r == 0) {
             EfxElement_ReleaseThunk(o, arg);
             return;
@@ -150,6 +150,6 @@ void EfxElement_DrawSpriteResource(O *o, void *arg)
         w.s.b8 = (u8)((Qf *)q)->f13 & 1;
         w.s.f4c = gEfxCurrentInstance->f214;
         w.s.f50 = gEfxCurrentInstance->f218;
-        func_02034164(q->f134, &w.s, 0);
+        Efx_DrawSpriteResourceFrame(q->f134, &w.s, 0);
     }
 }

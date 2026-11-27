@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u8 *func_020cbab8(void);
+extern u8 *ResourceLoad_GetEntryDataHeader(void);
 
 void func_02096bec(u32 c, u8 *a, u8 *b)
 {
-    u8 *r = func_020cbab8();
+    u8 *r = ResourceLoad_GetEntryDataHeader();
 
     if (r == 0) return;
     if (a == 0 || b == 0) return;

@@ -17,7 +17,7 @@ extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_0206d530();
 extern void func_020dfcc0();
 extern void func_020dfcf4();
-extern s32 func_02093bb8();
+extern s32 EventScript_GetSceneResourceEntryId();
 extern void func_020bc3bc();
 extern void Battle_RenumberUnits();
 extern B *func_020bca7c(void);
@@ -59,7 +59,7 @@ void *func_02095870(u32 c)
         func_020dfcc0();
         return (void *)func_020dfcf4;
     case 1:
-        func_02093bb8();
+        EventScript_GetSceneResourceEntryId();
         func_020bc3bc();
         Battle_RenumberUnits();
         if (func_020bca7c()->f9 == 0) {
@@ -77,7 +77,7 @@ void *func_02095870(u32 c)
         func_020dfc04(&l);
         return (void *)func_020dfc38;
     case 3:
-        l.b = func_02093bb8();
+        l.b = EventScript_GetSceneResourceEntryId();
         func_020df8fc(&l);
         return (void *)func_020df94c;
     case 4:
@@ -114,7 +114,7 @@ void *func_02095870(u32 c)
     case 10:
         b = func_020bca7c();
         id = 0;
-        q = func_02093bb8();
+        q = EventScript_GetSceneResourceEntryId();
         func_0206d530();
         func_02100d90(q, func_0209177c() == 1 ? 1 : 0);
         func_02100dac(q, (u8 *)b + 0x13a0);

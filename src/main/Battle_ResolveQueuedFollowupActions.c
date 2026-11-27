@@ -71,7 +71,7 @@ typedef struct Z {
 } Z;
 
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
-extern s32 func_02063d78(s32, s32, s32, s32, s32, s32, u32, void *);
+extern s32 Battle_CheckReactionAbilityFromUnitFlags(s32, s32, s32, s32, s32, s32, u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Unit_ClearFlagsBlockedByReactionAbility(s32, u32);
 extern void Unit_GetNearestFootprintTiles(s32, s32, void *, void *, void *, void *);
@@ -79,12 +79,12 @@ extern u32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_02048bb4(u32);
 extern void func_020670a8(s32);
 extern void func_0206706c(s32);
-extern s32 func_0207a444(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 Battle_ResolveActionWithWeaponOverride(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern u8 *Unit_GetProperty(s32, s32);
 extern void AbilityData_GetRecord(u32);
-extern u8 *func_0207b898(void *);
-extern Ek *func_0207b8dc(void *, s32, s32);
+extern u8 *Battle_AppendActionResultNode(void *);
+extern Ek *Battle_AppendUnitResultNode(void *, s32, s32);
 extern s32 abs(s32);
 extern void *Mem_AllocHeap5Tail(u32);
 extern u32 List_Append(u32, void *);
@@ -120,7 +120,7 @@ body:
     }
     x = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2e);
     y = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2f);
-    if (func_02063d78(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
+    if (Battle_CheckReactionAbilityFromUnitFlags(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
     MI_CpuFill8(&L.r, 0, 0x1c);
     if (e == 0) Unit_ClearFlagsBlockedByReactionAbility(n->f10, n->h18);
     switch (n->h18) {
@@ -143,7 +143,7 @@ body:
             if (n->f14 != 0) func_020670a8(n->f14);
             func_0206706c(n->f10);
         }
-        func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 0, n->h18 != 0x33c, v34, 0);
+        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 0, n->h18 != 0x33c, v34, 0);
         flag = 1;
         break;
     case 0x340: {
@@ -158,7 +158,7 @@ body:
             func_0206706c(n->f10);
         }
         if (prev == 0 || (prev != 0 && n->f10 != prev->f10)) t = 1; else t = 0;
-        func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, t, 0x1000, 0);
+        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, t, 0x1000, 0);
         flag = 1;
         break;
     }
@@ -184,7 +184,7 @@ body:
         L.r.b0 = x;
         L.r.b1 = y;
         L.r.flags.raw |= 2;
-        func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
+        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
     case 0x336:
@@ -211,7 +211,7 @@ body:
         L.r.b1 = y;
         L.r.flags.raw |= 2;
         L.r.flags.raw &= ~1;
-        func_0207a444(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
+        Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, 1, 0x1000, 0);
         flag = 1;
         break;
     case 0x344:
@@ -222,11 +222,11 @@ body:
         Ek *k;
         L.r.flags.raw |= 0x100;
         AbilityData_GetRecord(n->h1a);
-        t = (Tk *)func_0207b898(a);
+        t = (Tk *)Battle_AppendActionResultNode(a);
         t->h30 = n->h18;
         t->h2c = 5;
         t->f38 = n->f10;
-        k = func_0207b8dc(t, 0, 0);
+        k = Battle_AppendUnitResultNode(t, 0, 0);
         k->f10 = n->f10;
         k->nib = 1;
         k->h64 = 1;

@@ -9,7 +9,7 @@ typedef struct {
     u8 c0, c1;
 } N;
 
-extern u32 data_0211bfb8;
+extern u32 gEfxTextureResourceHeapId;
 extern s32 FX_ModS32(s32, s32);
 extern s32 Heap_AllocById(s32, s32);
 extern void GraphicsTransfer_QueuePaletteBuffer(u32, s32, s32, s32);
@@ -34,7 +34,7 @@ s32 Efx_QueueTextureResourceUploads(N *n) {
     n->b4 = 0;
     if (n->a0 != 8) {
         sz = n->a4 * n->a6;
-        n->b8 = Heap_AllocById(data_0211bfb8, sz);
+        n->b8 = Heap_AllocById(gEfxTextureResourceHeapId, sz);
         r = n->b8;
         if (r == -1) return 0;
         if (sz >= 0x4000) {

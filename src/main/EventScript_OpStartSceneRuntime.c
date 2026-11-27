@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u32 pad : 9; s32 t : 1; u32 f : 1; } B;
 extern s32 Scene_HasRuntimeTasks(void);
-extern void func_020977d0(void);
+extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern void EventScript_ResetSavedSceneRuntimeState(void);
 extern B *func_020bca7c(void);
 extern s32 func_0209196c(void);
-extern void func_02093bb8(void);
+extern void EventScript_GetSceneResourceEntryId(void);
 extern void func_02089534(void);
 extern void func_020919bc(u32);
 extern void func_02091984(u32);
@@ -19,7 +19,7 @@ extern void func_0209176c(u32);
 s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
 {
     if (Scene_HasRuntimeTasks() != 0) {
-        func_020977d0();
+        EventScript_ResetSceneLocalVariablesAndFlags();
         EventScript_ResetSavedSceneRuntimeState();
         return 0x10;
     }
@@ -28,8 +28,8 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
         func_020bca7c()->f = v;
     }
     if (func_020bca7c()->t == 0) {
-        if (func_0209196c() == 0) func_020977d0();
-        func_02093bb8();
+        if (func_0209196c() == 0) EventScript_ResetSceneLocalVariablesAndFlags();
+        EventScript_GetSceneResourceEntryId();
         func_02089534();
     }
     func_020919bc(0);

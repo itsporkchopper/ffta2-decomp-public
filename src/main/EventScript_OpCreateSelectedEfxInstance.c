@@ -5,7 +5,7 @@ extern void MI_CpuFill8(void *d, u32 v, u32 n);
 extern u32 EventScript_GetSelectionValue(u32 a);
 extern u32 Unit_ResolveSelector(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern void func_02091738(u32 a);
+extern void EventScript_SetEffectSignaledUnit(u32 a);
 extern void Efx_CreateRequestedCurrentOrTrackedInstance(void *a);
 extern void EventScript_SetSelectionCount(u32 a);
 extern void EventScript_ClearSelectionValues(void);
@@ -52,7 +52,7 @@ s32 EventScript_OpCreateSelectedEfxInstance(u8 *self, u8 *p) {
         buf[5] = EventScript_GetSelectionValue(0);
         buf[6] = EventScript_GetSelectionValue(1);
     }
-    func_02091738(0);
+    EventScript_SetEffectSignaledUnit(0);
     Efx_CreateRequestedCurrentOrTrackedInstance(buf);
     EventScript_SetSelectionCount(0);
     EventScript_ClearSelectionValues();

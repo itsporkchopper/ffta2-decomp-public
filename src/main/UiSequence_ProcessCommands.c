@@ -43,9 +43,9 @@ extern void UiSequence_RequestAdvance(u32 h);
 extern BOOL UiWindow_IsRequestComplete(u32 h);
 extern void UiWindow_DestroyRequest(u32 h);
 extern u32 UiWindow_QueryRequestLifecycleCode(u32 h);
-extern u32 func_020af7e0();
+extern u32 MenuGraphics_GetSubDisplayMessageTransitionState();
 extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 v);
-extern u32 func_020af8a4();
+extern u32 MenuGraphics_GetUpperSubDisplayTextTransitionState();
 extern void func_020af834(u32 v);
 extern u32 func_020afa64();
 extern void func_020af900(u32 v);
@@ -198,10 +198,10 @@ top:
         C15 *p = (C15 *)e->p;
         switch (p->b0) {
         case 0:
-            if (func_020af7e0() == 0) MenuGraphics_StartSubDisplayMessageTransition(0);
+            if (MenuGraphics_GetSubDisplayMessageTransitionState() == 0) MenuGraphics_StartSubDisplayMessageTransition(0);
             break;
         case 1:
-            if (func_020af8a4() == 0) func_020af834(p->h2);
+            if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 0) func_020af834(p->h2);
             break;
         case 2:
             if (func_020afa64() == 0) func_020af900(p->h2);
@@ -213,10 +213,10 @@ top:
     case 16:
         switch (e->p) {
         case 0:
-            if (func_020af7e0() == 2) r6 = 1;
+            if (MenuGraphics_GetSubDisplayMessageTransitionState() == 2) r6 = 1;
             break;
         case 1:
-            if (func_020af8a4() == 2) r6 = 1;
+            if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 2) r6 = 1;
             break;
         case 2:
             if (func_020afa64() == 2) r6 = 1;

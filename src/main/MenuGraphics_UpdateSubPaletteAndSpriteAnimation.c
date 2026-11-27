@@ -7,7 +7,7 @@ typedef struct { u32 pad[3]; u8 *f0c; } H;
 extern G data_02132208;
 extern A data_0211e770;
 extern H data_02132280;
-extern const Tab data_0211b710;
+extern const Tab gMenuGraphicsAnimatedSubSpriteYPositions;
 extern s32 func_020978fc(void);
 extern s32 func_020d3a5c(void);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
@@ -60,7 +60,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
     b33 = data_02132208.b33;
     if (b33 >= 0x6e) return;
     if (m == 3) return;
-    t = data_0211b710;
+    t = gMenuGraphicsAnimatedSubSpriteYPositions;
     {
         s32 v = 0x58;
         if ((u32)m > 0x14) v = 0xc8;

@@ -8,7 +8,7 @@ extern s32 Dir_FromDelta(s32 a, s32 b);
 extern s32 UnitActor_GetDirection(void *o);
 extern s32 UnitActor_GetRelativeDirectionAnimationFlags(s32 a, s32 b);
 extern s32 func_02062464(void *o);
-extern s32 func_020623ec(void *o);
+extern s32 Unit_GetStateAnimationId(void *o);
 extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
@@ -145,7 +145,7 @@ l2:
     if (context->callback == 0) BattleVisual_QueueUnitValueIndicator(UnitActor_GetUnit(context->actor), r4, 0, 0);
     UnitActor_SetAnimationPaused(context->actor, 0);
     Sound_PlayBattleEffect(0x12);
-    r4 = func_020623ec(UnitActor_GetUnit(context->actor));
+    r4 = Unit_GetStateAnimationId(UnitActor_GetUnit(context->actor));
     UnitActor_QueueAnimation(context->manager, context->actor, r4, UnitActor_GetDirection(context->actor), 2, 0, 1);
     UnitActor_QueueAnimationWait(context->manager, context->actor, 1);
     goto end;

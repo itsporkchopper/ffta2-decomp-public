@@ -4,7 +4,7 @@
 extern u8 *AbilityData_GetRecord(s32 a);
 extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
 extern s32 Unit_GetNthWeapon(s32 a, s32 b);
-extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
+extern s32 Battle_CollectUnitFootprintTargetTiles(void *buf, s32 o, s32 x, s32 y, s32 fl);
 extern s32 Battle_BuildAbilityTileList(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8 h, s8 k);
 extern void *Mem_AllocHeap5(s32 n);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
@@ -35,14 +35,14 @@ s32 Battle_CollectAbilityTargetUnits(s32 *out, u8 *g, s32 obj, void *cmp, u32 *w
     Unit_GetTilePosition(obj, &x, &y);
     v24 = Unit_GetNthWeapon(obj, 0);
     if (fl != 0) {
-        n = func_02046b68(0, obj, x, y, fl);
+        n = Battle_CollectUnitFootprintTargetTiles(0, obj, x, y, fl);
     } else {
         n = Battle_BuildAbilityTileList(0, obj, v24, (u16)*wp, 1, x, y, h, k);
     }
     if (n == 0) return 0;
     buf = Mem_AllocHeap5(n * 2);
     if (fl != 0) {
-        func_02046b68(buf, obj, x, y, fl);
+        Battle_CollectUnitFootprintTargetTiles(buf, obj, x, y, fl);
     } else {
         Battle_BuildAbilityTileList(buf, obj, v24, (u16)*wp, 1, x, y, h, k);
     }

@@ -2,7 +2,7 @@
 
 extern s32 func_020b5110(s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
-extern s32 func_020901dc(u8, u8);
+extern s32 Map_IsTileCellValid(u8, u8);
 extern u32 Map_GetMaskedTileFlags(u8, u8);
 extern s32 Unit_CalculateDerivedProperty(s32, s32, s32);
 
@@ -14,7 +14,7 @@ s32 func_020986d0(s32 a)
     u32 r, m;
     if (func_020b5110(a) != 0) {
         Unit_GetTilePosition(a, &p.x, &p.y);
-        if (func_020901dc(p.x, p.y) == 0) return 0;
+        if (Map_IsTileCellValid(p.x, p.y) == 0) return 0;
         r = Map_GetMaskedTileFlags(p.x, p.y);
         m = r & 2;
         if (m != 0 || (r & 0x200) != 0) {

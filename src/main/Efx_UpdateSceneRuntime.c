@@ -22,7 +22,7 @@ extern struct {
     u8 pad[0x3a9];
     s32 w[30];
 } data_02128340;
-extern const s32 data_0211bf80;
+extern const s32 gEfxSceneColorTransitionStep;
 typedef struct { u32 n; u32 p[4]; } PN;
 typedef struct { V3 *v; u32 p[4]; } PV;
 typedef struct { u16 *h; u32 p[4]; } PH;
@@ -149,7 +149,7 @@ void Efx_UpdateSceneRuntime(void)
         if (data_02128308.b0 == 0 && data_02128308.b34 == 1) {
             data_02128308.b0 = 2;
         }
-        data_02128340.h0 = data_02128340.h0 - *(s32 *)&data_0211bf80;
+        data_02128340.h0 = data_02128340.h0 - *(s32 *)&gEfxSceneColorTransitionStep;
         if (data_02128340.h0 <= 0) {
             base = Battle_GetContext();
             list = *(u32 **)(base + 0xc358);
@@ -204,7 +204,7 @@ void Efx_UpdateSceneRuntime(void)
             goto ec;
         eb:
             {
-                s32 dt = *(s32 *)&data_0211bf80;
+                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
                 s32 a = dt * ((E32 *)((u8 *)&data_02128340 + 4))[oi].v + ((E32 *)((u8 *)&data_02128340 + 8))[oi].v;
                 s32 b = dt * ((E32 *)((u8 *)&data_02128340 + 12))[oi].v + ((E32 *)((u8 *)&data_02128340 + 16))[oi].v;
                 s32 c = dt * ((E32 *)((u8 *)&data_02128340 + 20))[oi].v + ((E32 *)((u8 *)&data_02128340 + 24))[oi].v;
@@ -251,7 +251,7 @@ void Efx_UpdateSceneRuntime(void)
                         kk = k * 12;
                         b88 = data_02128588;
                         e88 = b88 + oi;
-                        dt = *(s32 *)&data_0211bf80;
+                        dt = *(s32 *)&gEfxSceneColorTransitionStep;
                         b8c = data_0212858c;
                         e8c = b8c + oi;
                         x = e88->v[k].x * dt + e8c->v[k].x;
@@ -282,7 +282,7 @@ void Efx_UpdateSceneRuntime(void)
         ec:
             if (active != 0) goto eb;
             {
-                s32 dt = *(s32 *)&data_0211bf80;
+                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
                 s32 a = data_02128340.w[0] * dt + data_02128340.w[1];
                 s32 b = data_02128340.w[8] * dt + data_02128340.w[9];
                 s32 c = data_02128340.w[16] * dt + data_02128340.w[17];
@@ -292,7 +292,7 @@ void Efx_UpdateSceneRuntime(void)
                 Map_SetLayerColor(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = *(s32 *)&data_0211bf80;
+                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
                 s32 a = data_02128340.w[2] * dt + data_02128340.w[3];
                 s32 b = data_02128340.w[10] * dt + data_02128340.w[11];
                 s32 c = data_02128340.w[18] * dt + data_02128340.w[19];
@@ -302,7 +302,7 @@ void Efx_UpdateSceneRuntime(void)
                 Map_SetLayerColor(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = *(s32 *)&data_0211bf80;
+                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
                 s32 a = data_02128340.w[4] * dt + data_02128340.w[5];
                 s32 b = data_02128340.w[12] * dt + data_02128340.w[13];
                 s32 c = data_02128340.w[20] * dt + data_02128340.w[21];

@@ -39,7 +39,7 @@ typedef struct {
 
 extern struct { u32 pad[2]; W *f8; } data_02131ce0;
 extern const char data_0211b6e8[];
-extern s32 func_020cbab8(void);
+extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern s32 SystemData_GetTable(s32);
 extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
@@ -64,7 +64,7 @@ s32 func_02100ad8(W *self, M *m)
         self->b81 = p->b3;
         *(u32 *)&self->fl = 0;
         self->f88 = 0;
-        if (func_020cbab8() == 0) {
+        if (ResourceLoad_GetEntryDataHeader() == 0) {
             if (SystemData_GetTable(0xa) == 0) {
                 r5 = 4;
             }

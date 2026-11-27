@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02063d78(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h);
+extern s32 Battle_CheckReactionAbilityFromUnitFlags(s32 a, s32 b, u8 c, u8 d, s8 e, s8 f, u16 g, u16 *h);
 extern u32 BattleResult_GetOutcomeFlags(void *arr, s32 n);
 extern s32 func_02048da8(u32 a);
 extern s32 func_02048d08(u32 a);
@@ -37,7 +37,7 @@ s32 Battle_CheckPreviewReactionAbility(E *arr, s32 n, s32 p2, s32 p3, u8 a, u8 b
     a3 = p3;
     x2 = a2;
     x3 = a3;
-    r = func_02063d78(x2, x3, a, b, c, d, e, p);
+    r = Battle_CheckReactionAbilityFromUnitFlags(x2, x3, a, b, c, d, e, p);
     fl = BattleResult_GetOutcomeFlags(arr, n);
     if (func_02048da8(*p) == 0) {
         MI_CpuCopy8(Unit_GetProperty(a3, 0x27), buf, 12);

@@ -54,15 +54,15 @@ typedef struct C {
 } C;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *func_0207b898(void *);
+extern u8 *Battle_AppendActionResultNode(void *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
-extern E *func_0207b8dc(void *, s32, s32);
+extern E *Battle_AppendUnitResultNode(void *, s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
-extern s32 func_02070acc(void *, void *);
-extern u32 func_020623ec(s32);
+extern s32 Battle_CalculateAbilityEffectResults(void *, void *);
+extern u32 Unit_GetStateAnimationId(s32);
 extern u32 func_02062df8(s32, u32);
 extern u32 func_02062e9c(s32, u32);
-extern void func_020758d8(void *, void *, void *, s32, u32, u32, u32, u32, u32, s32, u32, u32, u32, void *, u32);
+extern void BattleResult_BuildUnitPresentation(void *, void *, void *, s32, u32, u32, u32, u32, u32, s32, u32, u32, u32, void *, u32);
 
 void func_0207ad14(void *a, void *b, C *c)
 {
@@ -85,11 +85,11 @@ void func_0207ad14(void *a, void *b, C *c)
 body:
     nx = n->next;
     MI_CpuFill8(buf, 0, 0xb0);
-    t = (T *)func_0207b898(a);
+    t = (T *)Battle_AppendActionResultNode(a);
     ((u8 *)t)[0x35] = 3;
     t->f1c = 0x3b;
     t->f20 = (u16)UnitType_FindAbilityEntryIndex(0x3b, 3);
-    e = func_0207b8dc(t, 0, 0);
+    e = Battle_AppendUnitResultNode(t, 0, 0);
     e->f10 = n->f10;
     y = Unit_GetBattleSlotProperty(e->f10, 0x2f);
     x = Unit_GetBattleSlotProperty(e->f10, 0x2e);
@@ -113,15 +113,15 @@ body:
     req.f3 = 0;
     req.f4 = 1;
     req.h0e = h;
-    r = func_02070acc(buf, &req);
+    r = Battle_CalculateAbilityEffectResults(buf, &req);
     e->v = (u8)Unit_GetBattleSlotProperty(e->f10, 0x30);
-    e->h18 = func_020623ec(e->f10);
+    e->h18 = Unit_GetStateAnimationId(e->f10);
     q = func_02062df8(e->f10, (u16)t->f1c);
     w = func_02062e9c(e->f10, (u16)t->f20);
     {
         u32 i = e->idx;
         e->idx = (u8)(i + 1);
-        func_020758d8(b, &e->slots[i], buf, r, q, w, 0, 0, 0, e->f10, 0, 0, 0, c, 1);
+        BattleResult_BuildUnitPresentation(b, &e->slots[i], buf, r, q, w, 0, 0, 0, e->f10, 0, 0, 0, c, 1);
     }
     n = nx;
 cond:

@@ -10,7 +10,7 @@ typedef struct {
     u8 pad3b[0x3c - 0x3b];
 } Q;
 
-extern s32 func_020cbab8(void);
+extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern Q *func_020cbac8(void);
 extern s32 func_02096a58(s32 a);
 extern s32 Unit_FindOrCreateFromEventTemplate(u32 i, u32 b, u32 c, u32 d, u32 e);
@@ -26,7 +26,7 @@ s32 EventScript_PlaceTemplateUnitsAndObjects(u32 a)
     s32 n;
     s32 fl;
 
-    p = func_020cbab8();
+    p = ResourceLoad_GetEntryDataHeader();
     q = func_020cbac8();
     fl = 0;
     if (p == 0 || q == 0) {

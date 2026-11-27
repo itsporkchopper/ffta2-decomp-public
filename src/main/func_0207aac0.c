@@ -34,11 +34,11 @@ typedef struct C {
     u32 l10;
 } C;
 
-extern u8 *func_0207b898(void *);
+extern u8 *Battle_AppendActionResultNode(void *);
 extern N *List_Remove(N *, N *);
 extern u32 List_Append(u32, void *);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern E *func_0207b8dc(void *, s32, s32);
+extern E *Battle_AppendUnitResultNode(void *, s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern u16 BattleCalc_CallFunction(void *, s32, s32, void *, s32);
@@ -60,7 +60,7 @@ void func_0207aac0(u8 *a, u8 *b, C *c)
     E *e;
     u8 *t;
     if (c->l0c == 0) return;
-    t = func_0207b898(b);
+    t = Battle_AppendActionResultNode(b);
     t[0x35] = 2;
     n = c->l0c;
     goto c1;
@@ -84,7 +84,7 @@ b3:
     c->l0c = List_Remove(c->l0c, n);
     if (n->h14 == 3) goto next;
     if (n->h14 == 0 && Unit_TestFlagSafe(n->f10, 1) == 0) goto next;
-    e = func_0207b8dc(t, 0, 0);
+    e = Battle_AppendUnitResultNode(t, 0, 0);
     e->f10 = n->f10;
     e->h18 = (u8)(n->h14 | ((n->b0 || n->b2) ? 0x80 : 0));
     e->h1c = 0;

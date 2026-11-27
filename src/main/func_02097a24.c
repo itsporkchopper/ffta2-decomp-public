@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0xa]; u16 h; } O;
-extern s32 func_020cbab8(void);
+extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern u32 func_02096a58(s32);
 extern u8 *UnitRoster_GetArray(void);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -32,7 +32,7 @@ s32 func_02097a24(void)
     s32 k;
     s32 n;
     s32 found;
-    c = func_020cbab8();
+    c = ResourceLoad_GetEntryDataHeader();
     n = 0;
     res = 0;
     if (c == 0) {

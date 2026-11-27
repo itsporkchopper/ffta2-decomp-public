@@ -48,7 +48,7 @@ extern void Color_MultiplyRgbaBytes(void *, void *, void *);
 extern void EfxElement_InitColorModulation(void *, void *, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Map_HasActiveRectangleCutouts(void);
-extern s32 func_02023f9c(void);
+extern s32 EfxMapController_GetRectangleCutoutBuffer(void);
 extern P4 *ObjBounds_GetRectangles(void *);
 extern P4 *func_020573d0(void);
 extern u8 *EfxElementResource_GetComponentTextureData(void *, void *, void *, s32);
@@ -117,7 +117,7 @@ void EfxElement_DrawOrthographicComponents(u8 *self0)
     if (c1.b[3] == 0) return;
     MI_CpuFill8(&l.t168, 0, 0x34);
     MI_CpuFill8(l.t108, 0, 0x30);
-    if (Map_HasActiveRectangleCutouts() != 0 && func_02023f9c() != 0) {
+    if (Map_HasActiveRectangleCutouts() != 0 && EfxMapController_GetRectangleCutoutBuffer() != 0) {
         flag = 1;
     } else {
         flag = 0;

@@ -19,7 +19,7 @@ extern void Battle_RemoveFirstActionCommand(u8 *a);
 extern void *Mem_AllocHeap5(u32 a);
 extern s32 Unit_BuildUsableAbilityRows(u32 a, void *b, u32 c);
 extern void Mem_Free(void *a);
-extern u32 func_020751f8(u32 a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
+extern u32 Battle_RunAbilityTargetSelection(u32 a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 
 #pragma opt_strength_reduction off
 
@@ -96,7 +96,7 @@ lc:
 ld:
             Mem_Free(q);
         }
-        if (func_020751f8((u32)a, b, r6, 0, &buf, &s, 0, c) != 0) {
+        if (Battle_RunAbilityTargetSelection((u32)a, b, r6, 0, &buf, &s, 0, c) != 0) {
             a[2] = r6;
             return 1;
         }

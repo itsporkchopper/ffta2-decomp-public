@@ -106,7 +106,7 @@ extern void DualScreen3D_SetEffectRequest(EfxPoolInstanceRequest *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern EfxInstanceAccess *Efx_CreateInstance(EfxInstancePrototype *);
 extern void MI_CpuCopy8(u32, void *, u32);
-extern void func_02026ec0(u32);
+extern void Efx_SetSceneRuntimeState(u32);
 
 static inline EfxPoolEntryAccess *find(u32 handle)
 {
@@ -197,7 +197,7 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
         instance->f5 = 0;
     }
     if (request->w24 & 8) {
-        func_02026ec0(1);
+        Efx_SetSceneRuntimeState(1);
     }
     instance->w224 = request->w28;
     return entry->handle;

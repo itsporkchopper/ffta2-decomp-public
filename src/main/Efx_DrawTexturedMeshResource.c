@@ -53,13 +53,13 @@ typedef struct {
 extern G data_02128b8c;
 extern u8 *RenderScratch_GetBuffer(u32);
 extern s32 Efx_PrepareInterpolatedMeshAttributes(O *, I *);
-extern s32 func_020351ec(O *, I *);
+extern s32 Efx_PrepareUnblendedMeshAttributes(O *, I *);
 extern u8 Graphics_AdvancePolygonId(void);
 extern void Color_ModulateRgbaArray(void *, void *, void *, s32);
 extern void Array_CopySwappedPairs32(void *, void *, s32);
-extern void func_02036590(void *, void *, void *, s32);
-extern void func_020365e8(void *, void *, void *, s32);
-extern void func_02036640(void *, void *, void *, s32);
+extern void Efx_TransformScaledUTextureCoordinates(void *, void *, void *, s32);
+extern void Efx_TransformAndSwapScaledUTextureCoordinates(void *, void *, void *, s32);
+extern void Efx_ScaleAndBiasTextureCoordinates(void *, void *, void *, s32);
 extern void Graphics_QueueMapRelativeTexturedTriangle(S *, s32 *, s32 *, s16 *, u16, s32 *, u32, u32);
 extern void Graphics_QueueTexturedFourVertexPrimitive(S *, s32 *, s16 *, u16, s32 *, u32, u32, u32, u32, u32, u32, u32);
 
@@ -95,7 +95,7 @@ s32 Efx_DrawTexturedMeshResource(O *o, I *in, P *p3) {
         }
     } else {
         if (o->a) {
-            if (func_020351ec(o, in) == 0) return 0;
+            if (Efx_PrepareUnblendedMeshAttributes(o, in) == 0) return 0;
         } else {
             return 0;
         }
@@ -152,20 +152,20 @@ body:
         uv = p2c;
         break;
     case 2:
-        func_02036590(uv, p2c, in->q[i], o->h1a);
+        Efx_TransformScaledUTextureCoordinates(uv, p2c, in->q[i], o->h1a);
         uv = p2c;
         break;
     case 3:
-        func_020365e8(uv, p2c, in->q[i], o->h1a);
+        Efx_TransformAndSwapScaledUTextureCoordinates(uv, p2c, in->q[i], o->h1a);
         uv = p2c;
         break;
     }
     if (in->f1b1_7) {
         if (uv == p30) {
-            func_02036640(uv, p2c, pr, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(uv, p2c, pr, o->h1a);
             uv = p2c;
         } else {
-            func_02036640(uv, uv, pr, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(uv, uv, pr, o->h1a);
         }
         pr[0] = 0x800;
         pr[1] = 0x800;
@@ -173,10 +173,10 @@ body:
         w.tmp[0] = in->f1ac;
         w.tmp[1] = in->f1ac;
         if (uv == p30) {
-            func_02036640(uv, p2c, w.tmp, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(uv, p2c, w.tmp, o->h1a);
             uv = p2c;
         } else {
-            func_02036640(uv, uv, w.tmp, o->h1a);
+            Efx_ScaleAndBiasTextureCoordinates(uv, uv, w.tmp, o->h1a);
         }
         pr[0] += 0x800;
         pr[1] += 0x800;

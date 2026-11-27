@@ -26,7 +26,7 @@ extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 o, s32 k);
 extern void func_020709c0(void *pg, s32 o, s32 b, s32 c, s32 d, u16 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_02070acc(void *buf, void *p);
+extern s32 Battle_CalculateAbilityEffectResults(void *buf, void *p);
 s32 Battle_CalculateAbilityTargetPreview(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, s32 buf, s32 cnt)
 {
     u8 coords[4];
@@ -93,7 +93,7 @@ s32 Battle_CalculateAbilityTargetPreview(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *
     m.d = 0;
     m.fe = k;
     m.e = 0;
-    n = func_02070acc((void *)buf, &m);
+    n = Battle_CalculateAbilityEffectResults((void *)buf, &m);
     *p5 = 0;
     i = 0;
     goto c1;
@@ -151,7 +151,7 @@ c3: if (i < n) goto b3;
     m2.c = 0;
     m2.d = 0;
     m2.e = 0;
-    n = func_02070acc((void *)buf, &m2);
+    n = Battle_CalculateAbilityEffectResults((void *)buf, &m2);
     i = 0;
     goto c4;
 b4: ((E *)(buf + i * 0x2c))->f28.b10 = found;

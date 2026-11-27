@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_0211bfb8;
+extern u32 gEfxTextureResourceHeapId;
 
 void Efx_ResetTextureResourceHeapSelection(void) {
-    data_0211bfb8 = 1;
+    gEfxTextureResourceHeapId = 1;
 }

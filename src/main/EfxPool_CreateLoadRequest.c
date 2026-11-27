@@ -28,7 +28,7 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern u16 data_0211bedc[];
+extern u16 gEfxPoolResourceHeapOverrideIds[];
 extern s32 EfxPool_BeginResourceLoad(N *);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 
@@ -74,7 +74,7 @@ u32 EfxPool_CreateLoadRequest(u32 a0, u16 a1, u32 a2)
         }
         i++;
     cond:
-        v = data_0211bedc[i];
+        v = gEfxPoolResourceHeapOverrideIds[i];
         if (v != 0) goto body;
         if (EfxPool_BeginResourceLoad(n) == 0) {
             n->lo16 = 0;

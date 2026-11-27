@@ -7,7 +7,7 @@ extern u32 func_02091b30(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
 extern void SaveData_GetByteVariable(s32);
 extern u32 func_020f5a10(void);
-extern void func_020977d0(void);
+extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern s32 SystemData_GetEntryResourceRecord(u32);
 extern s32 func_020cb288(u32);
 extern void EventScript_ResetAndSelectSceneResources(u32, s32, s32);
@@ -45,7 +45,7 @@ s32 EventScript_ProcessSceneAction(s32 a)
     r5 = func_020f5a10();
 L1:
     if (r5 != 0xffff) {
-        func_020977d0();
+        EventScript_ResetSceneLocalVariablesAndFlags();
         r4 = SystemData_GetEntryResourceRecord(r5);
         EventScript_ResetAndSelectSceneResources(r5, r4, func_020cb288(r5));
         func_02093e0c(0x60);

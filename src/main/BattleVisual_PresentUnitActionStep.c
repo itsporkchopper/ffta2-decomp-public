@@ -47,7 +47,7 @@ extern s32 func_0207da14(UnitVisualLinkAccess *e);
 extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
 extern s32 func_0207da88(UnitVisualLinkAccess *e);
 extern void EfxCommon_CreateSingleTargetInstance(u32 v);
-extern void func_0206deec(u32 a, s16 *b);
+extern void UnitActor_GetEffectAttachmentPosition(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
 
 static inline s32 lt255(u32 v) { return v < 0xff; }
@@ -212,7 +212,7 @@ tail:
             if (func_0207da88(nextLink) != 0) EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(nextLink->unit, 2) & 0xff);
             if (visualState->stepIndex == 0) {
                 if (nextLink->b1a_4) {
-                    func_0206deec(visualState->actionContext->unit, xy);
+                    UnitActor_GetEffectAttachmentPosition(visualState->actionContext->unit, xy);
                     Battle_StartFourPointCameraMove(xy[0] - 0x80, xy[1] - 0x78, 0x10);
                 }
             }

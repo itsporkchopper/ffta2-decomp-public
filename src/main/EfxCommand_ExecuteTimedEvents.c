@@ -79,10 +79,10 @@ extern Row8 data_02128354[], data_02128358[], data_0212835c[], data_02128360[];
 extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], data_02128594[];
 
 extern void EfxNode_ReleaseExceptSerial(s32);
-extern void func_02029384(s32);
+extern void EfxTransform_ReleaseExceptCurrentAndKey(s32);
 extern void Efx_CopyInstanceStateToContext(A *);
 extern u32 Battle_GetUnitBySlotIndex(u32);
-extern void func_02091738(u32);
+extern void EventScript_SetEffectSignaledUnit(u32);
 extern void EfxAudio_PlaySoundEvent(u32, E *, s32, s32, s32);
 extern void EfxSequence_ReleaseCommandsExceptEntry(u32, u32);
 extern void Map_ResumeAllTextureAnimations(void);
@@ -90,8 +90,8 @@ extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, u32, u32, u32);
 extern void EfxCommon_StartSequence(u32, u32);
 extern s32 Efx_GetSceneRuntimeState(void);
-extern void func_02026ec0(s32);
-extern void func_0203a008(u32, u32, u32);
+extern void Efx_SetSceneRuntimeState(s32);
+extern void EfxSequence_RequestReleaseOtherCommands(u32, u32, u32);
 extern void Graphics_FadeToWhite(s32, s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern void EfxAudio_ReleaseArchive(void *, void *, s32);
@@ -118,7 +118,7 @@ extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern s32 func_02029dd8(s32);
 extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
-extern void func_0206deec(s32 a, s16 *v);
+extern void UnitActor_GetEffectAttachmentPosition(s32 a, s16 *v);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 
 static inline void setctx(A *a)
@@ -178,7 +178,7 @@ body:
     switch (e->b0) {
     case 0x2a:
         EfxNode_ReleaseExceptSerial(-1);
-        func_02029384(a1);
+        EfxTransform_ReleaseExceptCurrentAndKey(a1);
         break;
     case 3: {
         s32 n;
@@ -215,7 +215,7 @@ body:
             gEfxCurrentCommandContext = b;
             gEfxCurrentSequenceContext = sc;
             gEfxCurrentInstance->b1f1++;
-            func_02091738(Battle_GetUnitBySlotIndex(x));
+            EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
             gEfxCurrentInstance->b1f1++;
@@ -239,7 +239,7 @@ body:
             gEfxCurrentCommandContext = b;
             gEfxCurrentSequenceContext = sc;
             gEfxCurrentInstance->b1f1++;
-            func_02091738(Battle_GetUnitBySlotIndex(x));
+            EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
             gEfxCurrentInstance->b1f1++;
@@ -297,7 +297,7 @@ c6a:
     }
     case 8:
         EfxSequence_ReleaseCommandsExceptEntry(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext);
-        func_02029384(a1);
+        EfxTransform_ReleaseExceptCurrentAndKey(a1);
         gEfxCurrentInstance->b1ec &= ~4;
         break;
     case 10:
@@ -310,11 +310,11 @@ c6a:
         EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->b1ef, e->f4), e->f8);
         break;
     case 22:
-        if (Efx_GetSceneRuntimeState() == 1) func_02026ec0(2);
+        if (Efx_GetSceneRuntimeState() == 1) Efx_SetSceneRuntimeState(2);
         if (data_02128308[0] == 0 && (s8)data_02128308[0x34] == 1) data_02128308[0] = 2;
         break;
     case 21:
-        if (Efx_GetSceneRuntimeState() == 1) func_02026ec0(2);
+        if (Efx_GetSceneRuntimeState() == 1) Efx_SetSceneRuntimeState(2);
         if (e->f4 == 0) {
             u8 *g = Battle_GetContext();
             Nd *nd = *(Nd **)(g + 0xc358);
@@ -441,7 +441,7 @@ c21b:
         }
         break;
     case 0x29:
-        func_0203a008(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext, e->f4);
+        EfxSequence_RequestReleaseOtherCommands(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext, e->f4);
         break;
     case 0x2b: {
         u8 *g = Battle_GetContext();
@@ -510,7 +510,7 @@ c2b:
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         case 6:
-            func_0206deec(Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)), (s16 *)&s50);
+            UnitActor_GetEffectAttachmentPosition(Unit_GetByBattleSlot(Efx_GetAttachmentBattleSlot(gEfxCurrentCommandContext->cur)), (s16 *)&s50);
             s4a = s50.x;
             s48 = s50.y + 0xc;
         case 3:

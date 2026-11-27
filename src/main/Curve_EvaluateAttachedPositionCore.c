@@ -27,7 +27,7 @@ extern double _dflt(s32 a);
 extern s32 _dfix(double d);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 Unit_GetDirection(s32 a);
-extern void func_0206deec(s32 a, s16 *v);
+extern void UnitActor_GetEffectAttachmentPosition(s32 a, s16 *v);
 extern void UnitActor_GetEffectiveRenderPositionByUnit(s32 a, s16 *v);
 extern s8 Unit_GetDataProperty(s32 a, s32 b);
 extern void UnitActor_GetEffectiveTilePosition(u8 *h, u8 *a, u8 *b);
@@ -167,7 +167,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *m, V *out
                 if (h == 0) goto L_5;
                 switch (descriptor->sub) {
                 case 0:
-                    func_0206deec(r7, vv);
+                    UnitActor_GetEffectAttachmentPosition(r7, vv);
                     q1 = Unit_GetDataProperty(r7, 0x83);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
                     q0 = Unit_GetDataProperty(r7, 0x84);

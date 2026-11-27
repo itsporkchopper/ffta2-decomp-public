@@ -37,7 +37,7 @@ typedef struct { u8 pad[5]; u8 b5; } R;
 typedef struct { u32 a, b, c; } Row;
 typedef struct { Row r[4]; } Tab;
 
-extern const Tab data_0211b868;
+extern const Tab gItemSelectRowIndicatorVisibilityFlags;
 
 extern R *SystemData_GetExtendedItemRecord(u32 a);
 extern E *UiElement_FindById(void *p, u32 id);
@@ -51,7 +51,7 @@ extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 
 u32 ItemSelect_DrawItemListRow(O *o, void *sub, s32 unused, u32 idx)
 {
-    Tab t = data_0211b868;
+    Tab t = gItemSelectRowIndicatorVisibilityFlags;
     u32 id = o->f90[idx];
     s32 z = 0;
     u32 fl = o->f94[idx];

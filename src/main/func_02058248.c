@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0x10]; u8 *p10; } N;
 typedef struct { u8 pad[0xda]; u16 fda; } O;
 
-extern u32 func_02058200(u32);
+extern u32 UnitActor_IsBaseOrFlagAnimationId(u32);
 
 #pragma opt_strength_reduction off
 void func_02058248(O *o, N *n, u32 v)
@@ -13,7 +13,7 @@ void func_02058248(O *o, N *n, u32 v)
 body:
     *(u16 *)(n->p10 + 0x66 + i * 0x44) &= ~8;
     if (o->fda & 0x400) {
-        if (func_02058200(v) == 0) {
+        if (UnitActor_IsBaseOrFlagAnimationId(v) == 0) {
             *(u16 *)(n->p10 + 0x66 + i * 0x44) |= 8;
         }
     }

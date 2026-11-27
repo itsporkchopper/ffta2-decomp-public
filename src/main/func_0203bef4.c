@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211c068[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020bc680(s32, s32);
+extern s32 Unit_GetEventTemplateProperty(s32, s32);
 s32 func_0203bef4(S *s)
 {
     s32 b, a;
@@ -20,6 +20,6 @@ s32 func_0203bef4(S *s)
     case 9: b = 9; break;
     default: b = 0; break;
     }
-    s->f208 = func_020bc680(a, b);
+    s->f208 = Unit_GetEventTemplateProperty(a, b);
     return 2;
 }

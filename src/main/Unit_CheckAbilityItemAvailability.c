@@ -2,7 +2,7 @@
 
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 Unit_GetBattleSlotProperty(void *w, s32 k);
-extern s32 func_020bc680(void *w, s32 k);
+extern s32 Unit_GetEventTemplateProperty(void *w, s32 k);
 extern u16 Ability_GetInventoryItemId(s32 n);
 
 static inline BOOL isz(void *unit)
@@ -23,7 +23,7 @@ s32 Unit_CheckAbilityItemAvailability(void *unit, s32 itemId)
     k = 10;
     goto cond;
 body:
-    if (itemId == Ability_GetInventoryItemId(func_020bc680(unit, k))) {
+    if (itemId == Ability_GetInventoryItemId(Unit_GetEventTemplateProperty(unit, k))) {
         return 1;
     }
     k++;

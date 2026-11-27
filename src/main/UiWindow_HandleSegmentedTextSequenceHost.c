@@ -25,7 +25,7 @@ typedef struct {
     u32 f120;
     u32 f124;
 } O;
-extern u8 data_0211b5f4[];
+extern u8 gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor[];
 extern u8 data_0211b5fc[];
 extern u8 data_0211e63c[];
 extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
@@ -68,7 +68,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
         if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) o->f9c |= 4; } }
         o->b7c = 1;
         if (((s32)(o->f9c << 31) >> 31) != 0) {
-            o->f124 = ResourceLoad_Start(data_0211b5f4, 2, o);
+            o->f124 = ResourceLoad_Start(gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, o);
         } else if (((s32)(o->f9c << 29) >> 31) != 0) {
             o->f124 = ResourceLoad_Start(data_0211b5fc, 1, o);
         } else {

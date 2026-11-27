@@ -6,11 +6,11 @@ typedef struct {
     u32 a, b;
 } E;
 extern u8 data_021276f8;
-extern const u8 data_0211be1c[];
-extern const u8 data_0211be2c[];
-extern const u8 data_0211be3c[];
-extern const u8 data_0211be54[];
-extern const u8 data_0211be6c[];
+extern const u8 gFileEntryPcIndexSizePath[];
+extern const u8 gFileEntryPcIndexReadPath[];
+extern const u8 gFileEntryEffectTableSizePath[];
+extern const u8 gFileEntryEffectTableReadPath[];
+extern const u8 gFileEntryPcArchiveOpenPath[];
 extern E *data_02126e30;
 extern E *data_02126e2c;
 extern struct {
@@ -34,20 +34,20 @@ void FileEntry_LoadIndicesAndResetSlots(void)
     s32 f;
     s32 m;
     data_021276f8 = 0;
-    n = FileEntry_GetFileSizeByPath(data_0211be1c);
+    n = FileEntry_GetFileSizeByPath(gFileEntryPcIndexSizePath);
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e30 = Mem_AllocFromHeap(0, m, 1, f);
-    FileEntry_ReadFileBlocking(data_0211be2c, data_02126e30, n);
-    n = FileEntry_GetFileSizeByPath(data_0211be3c);
+    FileEntry_ReadFileBlocking(gFileEntryPcIndexReadPath, data_02126e30, n);
+    n = FileEntry_GetFileSizeByPath(gFileEntryEffectTableSizePath);
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     data_02126e2c = Mem_AllocFromHeap(0, m, 1, f);
-    FileEntry_ReadFileBlocking(data_0211be54, data_02126e2c, n);
+    FileEntry_ReadFileBlocking(gFileEntryEffectTableReadPath, data_02126e2c, n);
     data_02126194.f4 = data_02126e30->a;
-    FS_OpenFile(data_0212619c, data_0211be6c);
+    FS_OpenFile(data_0212619c, gFileEntryPcArchiveOpenPath);
     i = 0;
     goto c1;
 b1:

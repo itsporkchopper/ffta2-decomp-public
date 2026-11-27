@@ -5,7 +5,7 @@ extern const char data_0211c6b0[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern G *Battle_GetContext(void);
 extern u32 Unit_GetBattleSlotProperty(s32, s32);
-extern s32 func_020faea8(void *, u32, u32, s32);
+extern s32 BattleMapObject_HasEligibleFootprintInteraction(void *, u32, u32, s32);
 extern void BattleMapObject_ProcessUnitTileInteractions(void *, s32, u32, u32, void *);
 s32 ScriptBuiltin_TryProcessUnitTileInteractions(S *s)
 {
@@ -15,7 +15,7 @@ s32 ScriptBuiltin_TryProcessUnitTileInteractions(S *s)
     x = (u8)Unit_GetBattleSlotProperty(a, 0x2e);
     y = (u8)Unit_GetBattleSlotProperty(a, 0x2f);
     s->f208 = 0;
-    if (func_020faea8(Battle_GetContext()->f728, x, y, a) != 0) {
+    if (BattleMapObject_HasEligibleFootprintInteraction(Battle_GetContext()->f728, x, y, a) != 0) {
         G *g;
         s->f208 = 1;
         g = Battle_GetContext();

@@ -6,29 +6,29 @@ extern S2 *ItemData_GetRecord(s32 a);
 extern s32 func_02045cc4(s32 b);
 extern s32 func_020456c8(s32 b);
 extern s32 func_02045cfc(s32 b, s32 *p);
-extern s32 func_020444c0(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_02044c4c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
-extern s32 func_02044b74(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_020449c0(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
-extern s32 func_02044da4(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
-extern s32 func_02044f84(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
-extern s32 func_02045178(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
-extern s32 func_02045088(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 Battle_CollectFilteredDiamondTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 Battle_CollectCrossTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern s32 Battle_CollectBidirectionalLineTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 Battle_CollectRayTilesWithinHeightDifference(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+extern s32 Battle_CollectFootprintAdjacentTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 Battle_CollectFilteredUnitPositions(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 Battle_CollectAllDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c);
+extern s32 Battle_CollectDirectionalOffsetTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 func_02048bb4(s32 a);
 extern s32 func_02045c74(s32 ptr, s32 b, s32 a);
-extern s32 func_020448fc(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
-extern s32 func_02044748(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_0204540c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern s32 Battle_CollectCardinalHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
+extern s32 Battle_CollectHeightLimitedRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 Battle_CollectFourDirectionalWideRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern void func_02090140(u8 *a, u8 *b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
-extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern s32 Battle_CollectThreeParallelRayTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_02065ec4(s32 a);
 extern s32 SaveData_GetFlag(s32 a);
 extern s32 EventScript_ResolvePlacementTemplateIndex(s32 a);
-extern s32 func_0209698c(s32 a, u8 *b, u8 *c);
+extern s32 Battle_ReadAndValidatePlacementTile(s32 a, u8 *b, u8 *c);
 extern s32 abs(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 data_02119bd4[];
@@ -73,14 +73,14 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         if (m == 0) {
             t = s->b0c;
             if (t == 0) t = 1;
-            return func_020444c0(out, ptr, t, 0xff0, a5, a6, fl, func_020456c8(pB));
+            return Battle_CollectFilteredDiamondTiles(out, ptr, t, 0xff0, a5, a6, fl, func_020456c8(pB));
         } else {
             a6 = func_02045cfc(pB, &loc);
-            return func_020444c0(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, func_020456c8(pB));
+            return Battle_CollectFilteredDiamondTiles(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, func_020456c8(pB));
         }
     case 1:
         if (m == 0) {
-            return func_02044c4c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+            return Battle_CollectCrossTiles(out, ptr, a5, a6, 0xff, s->b0e << 4);
         }
         dy = a8 - a6;
         dx = a7 - a5;
@@ -91,44 +91,44 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         }
         if (dx != 0) dx = _s32_div_f(dx, abs(dx));
         if (dy != 0) dy = _s32_div_f(dy, abs(dy));
-        return func_02044b74(out, ptr, a5, a6, (s8)(u8)dx, (s8)(u8)dy, 0xff, s->b0e << 4);
+        return Battle_CollectBidirectionalLineTiles(out, ptr, a5, a6, (s8)(u8)dx, (s8)(u8)dy, 0xff, s->b0e << 4);
     case 2:
         if (m == 0) {
-            return func_02044c4c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+            return Battle_CollectCrossTiles(out, ptr, a5, a6, 0xff, s->b0e << 4);
         }
         dx = a7 - a5;
         dy = a8 - a6;
         if (dx != 0) dx = _s32_div_f(dx, abs(dx));
         if (dy != 0) dy = _s32_div_f(dy, abs(dy));
-        return func_020449c0(out, ptr, (s8)a5, (s8)a6, (s8)(u8)dx, (s8)(u8)dy, s->b0c, s->b0e << 4, -1, a5, a6);
+        return Battle_CollectRayTilesWithinHeightDifference(out, ptr, (s8)a5, (s8)a6, (s8)(u8)dx, (s8)(u8)dy, s->b0c, s->b0e << 4, -1, a5, a6);
     case 4:
-        return func_02044da4(out, ptr, a5, a6, s->b0e << 4);
+        return Battle_CollectFootprintAdjacentTiles(out, ptr, a5, a6, s->b0e << 4);
     case 5:
         if (m == 0) {
-            return func_020444c0(out, ptr, 0xc8, 0xff0, a5, a6, 1, 0);
+            return Battle_CollectFilteredDiamondTiles(out, ptr, 0xc8, 0xff0, a5, a6, 1, 0);
         }
-        return func_02044f84(out, ptr, a5, a6, fl);
+        return Battle_CollectFilteredUnitPositions(out, ptr, a5, a6, fl);
     case 6:
         if (m == 0) {
-            return func_02045178(out, ptr, a5, a6, s->b0e << 4);
+            return Battle_CollectAllDirectionalOffsetTiles(out, ptr, a5, a6, s->b0e << 4);
         }
-        return func_02045088(out, ptr, a5, a6, a7, a8, s->b0e << 4);
+        return Battle_CollectDirectionalOffsetTiles(out, ptr, a5, a6, a7, a8, s->b0e << 4);
     case 7:
         s2 = ItemData_GetRecord(pA);
         if (m == 0) {
             if (func_02048bb4(pA) != 0) {
                 if (fl != 0 || func_02045c74(ptr, pB, pA) != 0) v = 1;
                 else v = 0;
-                return func_020444c0(out, ptr, s2->b5, 0xff0, a5, a6, v, 0);
+                return Battle_CollectFilteredDiamondTiles(out, ptr, s2->b5, 0xff0, a5, a6, v, 0);
             }
             t = (flags & 0x10) ? 1 : 0;
-            return func_020448fc(out, ptr, a5, a6, s2->b5, t);
+            return Battle_CollectCardinalHeightLimitedRayTiles(out, ptr, a5, a6, s2->b5, t);
         }
         if (func_02048bb4(pA) != 0) {
             if (func_02045c74(ptr, pB, pA) != 0) {
-                return func_020444c0(out, 0, 1, 0x30, (u8)a7, (u8)a8, 1, 0);
+                return Battle_CollectFilteredDiamondTiles(out, 0, 1, 0x30, (u8)a7, (u8)a8, 1, 0);
             }
-            return func_020444c0(out, 0, 0, 0xff0, (u8)a7, (u8)a8, 1, 0);
+            return Battle_CollectFilteredDiamondTiles(out, 0, 0, 0xff0, (u8)a7, (u8)a8, 1, 0);
         }
         ptr = Unit_GetBattleSlotProperty(ptr, 0x45);
         dx = a7 - a5;
@@ -136,10 +136,10 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         if (dx != 0) dx = _s32_div_f(dx, abs(dx));
         if (dy != 0) dy = _s32_div_f(dy, abs(dy));
         m = (flags & 0x10) ? 1 : 0;
-        return func_02044748(out, ptr, a5, a6, (s8)dx, (s8)dy, s2->b5, m);
+        return Battle_CollectHeightLimitedRayTiles(out, ptr, a5, a6, (s8)dx, (s8)dy, s2->b5, m);
     case 9:
         if (m == 0) {
-            return func_0204540c(out, ptr, a5, a6, 0xff, s->b0e << 4);
+            return Battle_CollectFourDirectionalWideRayTiles(out, ptr, a5, a6, 0xff, s->b0e << 4);
         }
         func_02090140(&v39, &v38);
         v = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
@@ -148,7 +148,7 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         case 3: v = 2; break;
         }
         Dir_GetDelta(v, (s8 *)&v37, (s8 *)&v36);
-        return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v37), (s8)(a6 + (s8)v36), 0xff, s->b0e << 4, v39, v38);
+        return Battle_CollectThreeParallelRayTiles(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v37), (s8)(a6 + (s8)v36), 0xff, s->b0e << 4, v39, v38);
     case 11:
         i = cnt = 0;
         goto c11;
@@ -227,14 +227,14 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         return cnt18;
     case 13:
     case 14:
-        return func_02044da4(out, ptr, a5, a6, s->b0e << 4);
+        return Battle_CollectFootprintAdjacentTiles(out, ptr, a5, a6, s->b0e << 4);
     case 15:
-        return func_020444c0(out, ptr, 4, s->b0e << 4, a5, a6, fl, 0);
+        return Battle_CollectFilteredDiamondTiles(out, ptr, 4, s->b0e << 4, a5, a6, fl, 0);
     case 10:
     case 16:
     case 17:
         if (m == 0) {
-            return func_0204540c(out, ptr, a5, a6, s->b0d, s->b0e << 4);
+            return Battle_CollectFourDirectionalWideRayTiles(out, ptr, a5, a6, s->b0d, s->b0e << 4);
         }
         func_02090140(&v35, &v34);
         t = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
@@ -244,14 +244,14 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         case 3: t = 2; break;
         }
         Dir_GetDelta(t, (s8 *)&v33, (s8 *)&v32);
-        return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v33), (s8)(a6 + (s8)v32), s->b0d, s->b0e << 4, v35, v34);
+        return Battle_CollectThreeParallelRayTiles(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v33), (s8)(a6 + (s8)v32), s->b0d, s->b0e << 4, v35, v34);
     case 19:
         if (EventScript_ResolvePlacementTemplateIndex(0x7f) == 0xff) return 0;
         cnt = 0;
         i = 4;
         goto c19;
     b19:
-        if (func_0209698c(i, &v31, &v30) != 0) {
+        if (Battle_ReadAndValidatePlacementTile(i, &v31, &v30) != 0) {
             if (m == 0) {
                 if (out != 0) {
                     PR(out, cnt)[0] = v31;

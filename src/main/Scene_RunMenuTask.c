@@ -7,10 +7,10 @@ extern s32 Obj_RunSceneMenuChoiceList(void *, s32);
 extern void func_02089df4(void *);
 extern s32 SaveMenu_RunSceneSaveSequence(void *);
 extern Q *SaveData_GetSceneLoadParameters(void);
-extern s32 func_02089d88(void *);
+extern s32 Scene_RunQueuedActionConfirmation(void *);
 extern s32 func_02089dac(void *);
 extern void System_RunOptionsMenu(void *);
-extern void func_02089e6c(void *);
+extern void Scene_RunPartyMenuAndWait(void *);
 
 void Scene_RunMenuTask(void *a)
 {
@@ -36,7 +36,7 @@ body:
         break;
     case 2:
         if (SaveData_GetSceneLoadParameters()->f11 != 0) {
-            if (func_02089d88(a) == 0) go = z1;
+            if (Scene_RunQueuedActionConfirmation(a) == 0) go = z1;
         } else {
             if (func_02089dac(a) == 0) go = 0;
         }
@@ -45,7 +45,7 @@ body:
         System_RunOptionsMenu(a);
         break;
     case 4:
-        func_02089e6c(a);
+        Scene_RunPartyMenuAndWait(a);
         break;
     }
 cond:

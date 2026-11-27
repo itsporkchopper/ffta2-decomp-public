@@ -11,8 +11,8 @@ typedef struct {
 } P;
 typedef struct { u8 pad[0x14cc]; u16 f14cc; u16 f14ce; } Q;
 
-extern void func_020bd0ac(void);
-extern void func_020bd174(void);
+extern void Unit_ClearSavedIndexByteList(void);
+extern void Unit_ResetSavedBattleSlotDirectionStorage(void);
 extern void func_020bd1e0(void);
 extern void Map_ResetSavedAnimationStates(void);
 extern void *func_020bca7c(void);
@@ -22,8 +22,8 @@ extern void func_020bc948(void);
 
 void EventScript_ResetSavedSceneRuntimeState(void)
 {
-    func_020bd0ac();
-    func_020bd174();
+    Unit_ClearSavedIndexByteList();
+    Unit_ResetSavedBattleSlotDirectionStorage();
     func_020bd1e0();
     Map_ResetSavedAnimationStates();
     ((P *)func_020bca7c())->b8 = 0;

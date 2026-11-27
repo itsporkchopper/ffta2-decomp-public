@@ -20,14 +20,14 @@ extern s32 func_020621f8(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_02063524(s32);
 extern void BattleVisual_BeginPresentationContext(void *, s32, Vt *);
-extern void *func_02024904(void);
+extern void *Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
 extern void EfxPool_CreateInstanceFromHandle(void *);
 extern u32 Unit_GetProperty(s32, s32);
 extern void BattleVisual_RunUnitHideOrEffectSequence(s32, void *, u32, Vt *);
 extern void Efx_RequestHandleReleaseThunk(void *);
 extern u32 UnitType_FindAbilityEntryIndex(s32, s32);
-extern void func_0206c760(s32, s32, u32, s32);
+extern void Battle_ExecuteAndPresentUnitAbility(s32, s32, u32, s32);
 extern void func_02063574(s32);
 extern u32 BattleCalc_CallFunction(void *, s32, s32, const char *, s32);
 extern void BattleCalc_Release(void *);
@@ -83,7 +83,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
         BattleVisual_BeginPresentationContext(a0, 0, vt);
         r5 = 0;
         if ((r7 & 0x7f) == 1) {
-            void *h = func_02024904();
+            void *h = Efx_RequestUnitHideSequenceResource();
             r5 = (u32)h;
             Efx_WaitForHandleReadyOrAbsent(h, Battle_GetContext()->vt);
             EfxPool_CreateInstanceFromHandle(h);
@@ -93,7 +93,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
         }
         if (r5 != 0) Efx_RequestHandleReleaseThunk((void *)r5);
         if (p9 != 0 || func_02063524(p2) != 0) {
-            func_0206c760(p2, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
+            Battle_ExecuteAndPresentUnitAbility(p2, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
             if (func_02063524(p2) != 0) func_02063574(p2);
         } else {
             if (!c400(p2) && c1(p2) && Unit_TestFlagSafe(p2, 2) == 0) {

@@ -2,7 +2,7 @@
 
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern void func_0204717c(s16 *o, u32 a, u32 b, u32 c, u32 d, u8 e, u8 f);
+extern void Battle_CalculateAbilityTargetCameraPosition(s16 *o, u32 a, u32 b, u32 c, u32 d, u8 e, u8 f);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern u32 Battle_RunAbilityTargetConfirmation(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u32 j, u32 k);
 extern u32 func_02047150(u32 a);
@@ -29,7 +29,7 @@ u32 Battle_ConfirmAbilityTargetWithCamera(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8
     Map_GetViewPosition(&y, &x);
     if (i == 0) {
         u32 t = Unit_GetNthWeapon(c, 0);
-        func_0204717c(pos, c, t, (u16)*e, j, f, g);
+        Battle_CalculateAbilityTargetCameraPosition(pos, c, t, (u16)*e, j, f, g);
         Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);
     }
     r = Battle_RunAbilityTargetConfirmation(a, (u32)b, c, d, e, f, g, h, i, j, k);

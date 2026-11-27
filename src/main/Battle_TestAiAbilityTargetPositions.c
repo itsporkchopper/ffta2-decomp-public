@@ -7,7 +7,7 @@ typedef u8 P2[2];
 extern K *AbilityData_GetRecord(s32);
 extern void *Unit_GetNthWeapon(void *, s32);
 extern s32 Unit_GetFootprintTiles(void *, s32, s32, s32);
-extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
+extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(A *, void *, s32, s32, s32, s32, s32);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
@@ -35,7 +35,7 @@ s32 Battle_TestAiAbilityTargetPositions(A *a, s32 b, s32 c, s32 d, s32 e)
     if (((k->f20 << 30) >> 31) != 0) {
         n = Unit_GetFootprintTiles(p, b, c, d);
     } else {
-        n = func_020c5758(a, p, 0x200, b, e, c, d);
+        n = Battle_CollectAiAbilityTilesForUnitFootprint(a, p, 0x200, b, e, c, d);
     }
     if (n == 0) return 0;
     q = p + n;

@@ -10,7 +10,7 @@ typedef struct N {
     u8 pad1a : 4;
     u8 flag : 1;
 } N;
-extern s32 func_02083260(u32 a, u32 b);
+extern s32 Battle_FindPositionOverrideOriginalUnit(u32 a, u32 b);
 extern u32 func_02083234(u32 a, u32 b);
 u32 func_02076404(N *a, N *b, u32 c)
 {
@@ -24,7 +24,7 @@ body:
 cond:
     if (a != 0) goto body;
     v = b->f10;
-    if (func_02083260(c, v) != 0) return v;
+    if (Battle_FindPositionOverrideOriginalUnit(c, v) != 0) return v;
     if (b->f14 != 0) {
         if (func_02083234(c, b->f14) != 0) return 0;
         return b->f14;

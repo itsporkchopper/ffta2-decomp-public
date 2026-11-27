@@ -23,7 +23,7 @@ extern void *Mem_AllocByCategory(u32 n, u32 b);
 extern void *Mem_AllocSigned(s32 a, u32 n);
 extern s32 Heap_AllocById(s32 a, u32 n);
 extern void TransferQueue_PushAndFree(s32 a, s32 b, u8 *c, u32 d);
-extern s32 data_0211c110;
+extern s32 gEfxOamSpriteGraphicsHeapSelector;
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -79,7 +79,7 @@ icond:
     s->f1c = Mem_AllocSigned(5, s->f18);
     MI_CpuCopy8(c, s->f1c, s->f18);
     n = s->f18;
-    if (data_0211c110 == 4) {
+    if (gEfxOamSpriteGraphicsHeapSelector == 4) {
         s->f20 = Heap_AllocById(4, n);
         TransferQueue_PushAndFree(0x13, s->f20, s->f1c, s->f18);
         s->f1c = 0;

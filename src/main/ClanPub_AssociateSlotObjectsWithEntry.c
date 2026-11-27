@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f4124();
+extern s32 ClanPub_ApplyEntrySlotObjectAssociations();
 s32 ClanPub_AssociateSlotObjectsWithEntry()
 {
-    return func_020f4124();
+    return ClanPub_ApplyEntrySlotObjectAssociations();
 }

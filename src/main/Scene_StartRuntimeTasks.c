@@ -20,8 +20,8 @@ extern void Efx_UpdateFrameTask(void);
 extern void Scene3D_SetupProjection(void);
 extern void AuctionSub_RunOverlayTask(void);
 extern void Shop_RunOverlayTask(void);
-extern void func_020f87d0(void);
-extern void func_02106558(void);
+extern void MenuWidget_RunHostListOverlayTask(void);
+extern void MenuWidget_RunCompositeListOverlayTask(void);
 extern void Wireless_RunOverlayTask(void);
 extern void MapCursor_UpdateTask(void);
 extern void MapCursor_DrawGlobal(void);
@@ -57,12 +57,12 @@ void Scene_StartRuntimeTasks(s32 m)
         g->p[14] = Task_Create(6, Shop_RunOverlayTask, 0x1000, 0xb0);
         return;
     case 4:
-        g->p[14] = Task_Create(6, func_020f87d0, 0, 0xb0);
+        g->p[14] = Task_Create(6, MenuWidget_RunHostListOverlayTask, 0, 0xb0);
         return;
     case 5:
         break;
     case 6:
-        g->p[14] = Task_Create(6, func_02106558, 0, 0xb0);
+        g->p[14] = Task_Create(6, MenuWidget_RunCompositeListOverlayTask, 0, 0xb0);
         return;
     case 7:
         g->p[14] = Task_Create(6, Wireless_RunOverlayTask, 0x2000, 0xb0);

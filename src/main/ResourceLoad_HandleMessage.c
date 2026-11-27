@@ -36,7 +36,7 @@ extern u32 Battle_CloneUnitWithActor(u32, u32, u32, u32);
 extern u16 *UnitActor_GetRenderInstanceByUnit(u32);
 extern void UnitActor_SetPositionCallbackByUnit(u32, void *);
 extern void func_020a3a70(void);
-extern s32 func_020cbab8(void);
+extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern void ResourceLoad_BeginEntryDataPairLoads(u32, u32);
 extern s32 UiResource_CopyTextureNamePointers(u32, void *, s32);
 extern u32 ResourceLoad_StartReferencedTextures(u32, void *);
@@ -357,7 +357,7 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                 break;
             }
             case 13:
-                if (func_020cbab8() != 0) {
+                if (ResourceLoad_GetEntryDataHeader() != 0) {
                     q->state = 1;
                 } else {
                     if (descriptor->b1 == 0xff) ResourceLoad_BeginEntryDataPairLoads((u16)descriptor->f4, 7);

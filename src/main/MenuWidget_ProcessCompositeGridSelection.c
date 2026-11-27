@@ -52,9 +52,9 @@ extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
 extern s32 MenuWidget_CanProcessEntryGridInput(s32);
-extern s32 func_ov007_0213db68(s32);
-extern void func_ov007_0213db9c(s32, s32);
-extern s32 func_ov007_0213da58(s32);
+extern s32 MenuWidget_IsCompositeContentRefreshIdle(s32);
+extern void MenuWidget_SetCompositeInputEnabled(s32, s32);
+extern s32 MenuWidget_CanChangeCompositeEntry(s32);
 extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
 extern s32 MenuWidget_GetEntryGridDisplayCode(s32, u32);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
@@ -84,16 +84,16 @@ s32 MenuWidget_ProcessCompositeGridSelection(S *s)
     }
     if (MenuWidget_CanProcessEntryGridInput(s->fa0) == 0) return 0;
     if (s->b1 != 0) {
-        if (func_ov007_0213db68(s->f9c) == 0) return 0;
-        func_ov007_0213db9c(s->f9c, 1);
+        if (MenuWidget_IsCompositeContentRefreshIdle(s->f9c) == 0) return 0;
+        MenuWidget_SetCompositeInputEnabled(s->f9c, 1);
         s->b1 = 0;
     } else {
-        if (func_ov007_0213da58(s->f9c) == 0) return 0;
+        if (MenuWidget_CanChangeCompositeEntry(s->f9c) == 0) return 0;
         r6 = MenuWidget_ReadGridEntryCycleInput(s);
         if (r6 == 0xffff) return 0;
         MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
         r5 = MenuWidget_GetEntryGridDisplayCode(s->fa0, r6);
-        func_ov007_0213db9c(s->f9c, 0);
+        MenuWidget_SetCompositeInputEnabled(s->f9c, 0);
         MenuWidget_ReconfigureCompositeMenu(s->f9c, r5, r6, &buf);
         s->b1 = 1;
         MenuWidget_TrySelectGridEntryById(s->fa0, r6);

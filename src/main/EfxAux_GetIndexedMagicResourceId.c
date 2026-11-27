@@ -1,10 +1,10 @@
 #include "types.h"
 
 typedef struct { u32 a[4]; } T;
-extern const T data_021197f0;
+extern const T gEfxAuxIndexedMagicResourceIds;
 
 u32 EfxAux_GetIndexedMagicResourceId(s32 n)
 {
-    T t = data_021197f0;
+    T t = gEfxAuxIndexedMagicResourceIds;
     return t.a[n - 1];
 }

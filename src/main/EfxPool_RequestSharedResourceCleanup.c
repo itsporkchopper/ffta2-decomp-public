@@ -18,7 +18,7 @@ typedef struct {
 } E;
 
 extern A data_02128014;
-extern u8 data_0211bedc[];
+extern u8 gEfxPoolResourceHeapOverrideIds[];
 extern struct {
     u8 pad[0x284];
     u32 *p284;
@@ -43,7 +43,7 @@ void EfxPool_RequestSharedResourceCleanup(void)
     data_02128014.w10 = 1;
     if (data_02128014.w8 != 0) {
         func_020d6cac(1);
-        data_0211bedc[0x7d] = 0;
+        gEfxPoolResourceHeapOverrideIds[0x7d] = 0;
         EfxPool_RequestReleaseThunk(data_02128014.w8);
         data_02128014.w8 = 0;
         data_02128014.wc = 0;

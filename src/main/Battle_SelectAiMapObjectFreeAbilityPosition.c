@@ -23,8 +23,8 @@ extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 BattleMapObject_FindFirstEntryAtTile(u8 *p, u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, s32 b);
 extern s32 Battle_BuildAbilityTileList(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-extern void func_020c60ec(u8 *s);
-extern void func_020c60fc(u8 *s);
+extern void Battle_PushAiTileListLevel(u8 *s);
+extern void Battle_PopAiTileListLevel(u8 *s);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *h, u32 a, u32 b, u32 c);
 static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
 s32 Battle_SelectAiMapObjectFreeAbilityPosition(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
@@ -102,7 +102,7 @@ bk:
     id = arr[k].a;
     cnt2 = Battle_BuildAbilityTileList(tab, *(u32 *)self, Unit_GetNthWeapon(*(u32 *)self, 0), id, 0x10, x, y, (s8)x, (s8)y);
     if (cnt2 == 0) goto nk;
-    func_020c60ec(self);
+    Battle_PushAiTileListLevel(self);
     w = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;
     j = 0;
     *(u16 *)(w + 0x800) = j;
@@ -118,7 +118,7 @@ nj:
 cj:
     if (j < cnt2) goto bj;
     if (*(u16 *)(w + 0x800) == 0) {
-        func_020c60fc(self);
+        Battle_PopAiTileListLevel(self);
         goto nk;
     }
     Array_SortGridIndicesByMode(self, c, 0);
@@ -133,24 +133,24 @@ bj2:
             s1[1] = py;
             if (s0 == 0 || (*(u32 *)(self + 0x11008) & 1) == 0) {
                 if (px == self[4] && py == self[5]) {
-                    func_020c60fc(self);
+                    Battle_PopAiTileListLevel(self);
                     return 0;
                 }
-                func_020c60fc(self);
+                Battle_PopAiTileListLevel(self);
                 return 3;
             }
             if (px == self[4] && py == self[5]) {
                 *a = id;
-                func_020c60fc(self);
+                Battle_PopAiTileListLevel(self);
                 return 2;
             }
             *a = id;
-            func_020c60fc(self);
+            Battle_PopAiTileListLevel(self);
             return 1;
         }
         if (px == self[4] && py == self[5]) {
             *a = id;
-            func_020c60fc(self);
+            Battle_PopAiTileListLevel(self);
             return 2;
         }
     } else {
@@ -163,7 +163,7 @@ nj2:
     j++;
 cj2:
     if (j < *(u16 *)w) goto bj2;
-    func_020c60fc(self);
+    Battle_PopAiTileListLevel(self);
 nk:
     k++;
 ck:

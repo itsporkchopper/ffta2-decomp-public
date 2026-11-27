@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; u8 f4, f5; u8 pad1[0x22]; s32 arr[18]; s16 f70; } G
 extern const char data_0211d450[];
 extern G *data_02131168;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020c8240(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 s32 func_020c1f2c(S *s)
 {
     G *g = data_02131168;
@@ -37,7 +37,7 @@ s32 func_020c1f2c(S *s)
     i = 0;
     goto cond;
 body:
-    res = func_020c8240(g, (u16)A, g->arr[i], B, C, r7, r8, pd, r6);
+    res = Battle_SelectAiAbilityTargetPositionAndMarkFailure(g, (u16)A, g->arr[i], B, C, r7, r8, pd, r6);
     if (res < -1) goto after;
     if (res == -1) goto next;
     s->f208 = res;

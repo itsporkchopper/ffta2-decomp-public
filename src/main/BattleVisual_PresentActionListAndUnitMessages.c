@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc90c]; T *f90c; } S;
 typedef struct { u8 pad[0x10]; u32 f10; u8 pad2[0x8]; u16 f1c; } A;
 typedef struct { u8 pad[0x12]; u16 lo : 3; u16 t : 5; u16 hi : 8; u8 pad3[0x24]; u32 f38; } Q;
 extern Q *func_0207b980(void *);
-extern u32 func_0207b978(void *);
+extern u32 Battle_GetActionNotificationList(void *);
 extern void BattleVisual_BeginPresentationContext(S *, u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
@@ -15,12 +15,12 @@ extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern void UnitActor_QueueAnimationByUnit(u32, s32, s32, s32, s32);
 extern void Unit_SetBattleDirectionIfAllowed(u32, s32);
 extern void BattleVisual_RunActionListPresentations(S *, void *);
-extern void func_02064b60(void);
+extern void Battle_RefreshUnitDerivedProperties(void);
 extern void BattleVisual_EndPresentationContext(S *, T *, u32, u32, u32);
 extern void BattleMapObject_RefreshAuxPlayback(void *);
 extern void func_0205b930(void *);
-extern s32 func_0209becc(u32, u32);
-extern void func_0209c0c0(u32, u32);
+extern s32 EventMessage_IsUnitEligibleForGroup51MessageThunk(u32, u32);
+extern void EventMessage_StartActionListGroup51UnitMessageTask(u32, u32);
 extern s32 EventMessage_IsUnitMessageTaskAbsent(void);
 extern void BattleVisual_RunMessageAndUnitSummaryList(u32, T *);
 void BattleVisual_PresentActionListAndUnitMessages(S *s, A *a, u32 c, u32 d)
@@ -53,7 +53,7 @@ c2:
         }
     }
     BattleVisual_RunActionListPresentations(s, a);
-    func_02064b60();
+    Battle_RefreshUnitDerivedProperties();
     BattleVisual_EndPresentationContext(s, s->f90c, c, d, 0);
     BattleMapObject_RefreshAuxPlayback((u8 *)s + 0x328 + 0xc400);
     func_0205b930((u8 *)s + 0x1b8 + 0x9c00);
@@ -61,8 +61,8 @@ c2:
     if (q != 0) {
         u32 t = q->t;
         if (t != 0 && t != 0xc) {
-            if (func_0209becc(q->f38, (u8)t) != 0) {
-                func_0209c0c0(q->f38, (u8)q->t);
+            if (EventMessage_IsUnitEligibleForGroup51MessageThunk(q->f38, (u8)t) != 0) {
+                EventMessage_StartActionListGroup51UnitMessageTask(q->f38, (u8)q->t);
                 goto c3;
 b3:
                 ((S *)Battle_GetContext())->f90c->f0c(1);
@@ -71,5 +71,5 @@ c3:
             }
         }
     }
-    BattleVisual_RunMessageAndUnitSummaryList(func_0207b978(a), s->f90c);
+    BattleVisual_RunMessageAndUnitSummaryList(Battle_GetActionNotificationList(a), s->f90c);
 }

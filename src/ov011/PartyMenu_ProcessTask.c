@@ -154,7 +154,7 @@ extern void Sound_PlayMenuHenseiEffect(s32);
 extern s32 EfxPool_PollSharedHandleRelease(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 Scene_SwitchSharedWindowTextureResources(s32);
-extern void func_020a2824(void);
+extern void GraphicsHeap_IsSharedTextureHeapEmpty(void);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern void ItemMenu_AnimateEquipmentCostAdjustment(s32);
 extern void PartyMenu_ReconcileEquipmentCounts(PartyMenuTaskContextAccess *);
@@ -601,7 +601,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         Scene_SwitchSharedWindowTextureResources(0);
         PartyMenu_ReleaseSharedWindowTextAllocation(context);
         PartyMenu_ReleaseTexturesAndLoadedData(context);
-        func_020a2824();
+        GraphicsHeap_IsSharedTextureHeapEmpty();
         task->state = 0x28;
         return;
     case 40:

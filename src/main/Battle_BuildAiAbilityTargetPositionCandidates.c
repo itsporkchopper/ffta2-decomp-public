@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xb]; u8 b; u8 pad2[0x14]; u32 b0 : 1; u32 b1 : 1; } T;
 extern R *Battle_FindAiAbilityUnitRecord(u32 *a, u32 b, u32 c);
 extern T *AbilityData_GetRecord(u32 b);
 extern s32 Battle_BuildAiAbilityCandidateAtCurrentTile(u32 *a, u32 b, u32 c);
-extern s32 func_020c4e50(u32 *a, u32 b, u32 c);
+extern s32 Battle_BuildAiPlacementPositionCandidates(u32 *a, u32 b, u32 c);
 extern s32 func_02046ea8(u32 b);
 extern s32 func_02046ec4(u32 b);
 extern s32 Battle_BuildAiSelfTargetPositionCandidates(u32 *a, u32 b, s32 c);
@@ -40,7 +40,7 @@ s32 Battle_BuildAiAbilityTargetPositionCandidates(u32 *a, u32 b, u32 c, u32 d)
         return Battle_BuildAiAbilityCandidateAtCurrentTile(a, b, c);
     }
     if (t->b == 5) {
-        return func_020c4e50(a, b, c);
+        return Battle_BuildAiPlacementPositionCandidates(a, b, c);
     }
     if (func_02046ea8(b) != 0) {
         if (*a == c) {

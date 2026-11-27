@@ -33,7 +33,7 @@ typedef struct {
 extern H data_02132400;
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetRepeat(void);
-extern s32 func_021050fc(S *);
+extern s32 MenuWidget_CanStepCompositeListSelection(S *);
 extern u32 MenuWidget_GetListPresetVisibleRowCount(u8);
 extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);
 
@@ -46,7 +46,7 @@ s32 MenuWidget_StepCompositeListSelection(S *s)
     s32 v;
     a[1] = Pad_GetPressed();
     a[0] = Pad_GetRepeat();
-    if (func_021050fc(s) == 0) return -1;
+    if (MenuWidget_CanStepCompositeListSelection(s) == 0) return -1;
     e = &data_02132400.f8->e[data_02132400.f8->fd];
     n = MenuWidget_GetListPresetVisibleRowCount(data_02132400.f8->f2);
     MenuWidget_MapTouchHitToPadInput(s->f9c, &a[1], &a[0], 0x100);

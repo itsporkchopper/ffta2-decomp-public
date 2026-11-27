@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_BuildUnitOrderRecords(O *o, s32 a, s32 b, s32 c);
 extern void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f);
 extern void Battle_ConsumeUnitOrderReadiness(O *o, s32 c);
-extern void func_02060bfc(u32 id, s32 a, s32 b);
+extern void Unit_SetFlagCounter(u32 id, s32 a, s32 b);
 extern void func_02066b2c(u32 id);
 
 void Battle_BuildUnitOrder(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 p6, s32 p7)
@@ -51,7 +51,7 @@ body2:
     a = 0;
     if (buf[0].b8 != 0) {
         buf[0].b8--;
-        if (flag != 0) func_02060bfc(buf[0].id, 0x18, buf[0].b8);
+        if (flag != 0) Unit_SetFlagCounter(buf[0].id, 0x18, buf[0].b8);
     }
     if (buf[0].b8 != 0) {
         buf[0].h4 = 0;

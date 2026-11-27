@@ -56,7 +56,7 @@ extern void MenuWidget_CloseTree(s32);
 extern void ItemSelect_RequestCloseTree(s32);
 extern void MenuWidget_RequestIndexedMessageHostClose(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_021050fc(S *);
+extern s32 MenuWidget_CanStepCompositeListSelection(S *);
 extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
 extern s32 MenuWidget_CreateEntryGrid(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
@@ -123,7 +123,7 @@ s32 MenuWidget_EnterGridContentFlowState(S *s, u32 st)
             MenuWidget_Dismiss(s->f9c);
         }
         MI_CpuFill8(&b9, 0, 4);
-        if (func_021050fc(s) != 0) {
+        if (MenuWidget_CanStepCompositeListSelection(s) != 0) {
             b9.b0 = 1;
         }
         switch (data_02132400.f8->f1) {

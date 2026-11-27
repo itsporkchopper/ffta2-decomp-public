@@ -15,7 +15,7 @@ typedef struct {
 } P;
 extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02070acc(void *, void *);
+extern s32 Battle_CalculateAbilityEffectResults(void *, void *);
 extern s32 func_02071be8(void *, s32);
 extern s32 func_02071bb4(void *, s32);
 s32 Battle_GetAbilityTargetResultClass(void *a, u16 b, void *c, void *d)
@@ -44,7 +44,7 @@ s32 Battle_GetAbilityTargetResultClass(void *a, u16 b, void *c, void *d)
     p.f13 = q6;
     p.fc = b;
     p.fe = b;
-    n = func_02070acc(buf, &p);
+    n = Battle_CalculateAbilityEffectResults(buf, &p);
     if (n == 0) return 0;
     if (func_02071be8(buf, n) != 0) return 2;
     if (func_02071bb4(buf, n) != 0) return 3;

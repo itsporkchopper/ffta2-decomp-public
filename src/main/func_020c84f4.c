@@ -20,9 +20,9 @@ extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 Battle_BuildFilteredAiAbilityList(u8 *s, s32 a);
 extern s32 Unit_TestFlag(u32 a, s32 b);
 extern s32 Battle_BuildAiActionCandidatesForUnits(u8 *s, s32 a, s32 b, s32 c, u32 d);
-extern void func_020c7448(u8 *s, s32 a);
+extern void Battle_ScoreAndSortAiActionCandidates(u8 *s, s32 a);
 extern s32 Battle_SelectAiActionAbilityAndPosition(u8 *s, s32 a, s32 b, s32 c, u16 *o, u8 *p, u8 *q);
-extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 func_020c84f4(u8 *self, s32 a, s32 b, s32 c, u16 *oa, u16 *ob, u8 *r9, u8 *r11, u8 *s4, u8 *s5)
 {
     E *tab;
@@ -63,7 +63,7 @@ b2:
     r8 = &rec[i];
     r8->f8 = r8->f9 = 0xff;
     r6 = &((E *)(self + 0x2088))[i];
-    r8->f0 = func_020c8240(self, r6->h4, r6->f0, b, c, r9 ? &r8->f4 : 0, r9 ? &r8->f6 : 0, pr, &r8->f8);
+    r8->f0 = Battle_SelectAiAbilityTargetPositionAndMarkFailure(self, r6->h4, r6->f0, b, c, r9 ? &r8->f4 : 0, r9 ? &r8->f6 : 0, pr, &r8->f8);
     i++;
 c2:
     if (i < *(u16 *)(self + 0x7a)) goto b2;
@@ -111,8 +111,8 @@ b4:
     case 2:
         if (Battle_BuildFilteredAiAbilityList(self, 0) <= 0) goto nx;
         if (Battle_BuildAiActionCandidatesForUnits(self, 3, Unit_TestFlag(so, 0x1e), Unit_TestFlag(so, 0x1d), so) <= 0) goto nx;
-        func_020c7448(self, 0);
-        func_020c7448(self, a);
+        Battle_ScoreAndSortAiActionCandidates(self, 0);
+        Battle_ScoreAndSortAiActionCandidates(self, a);
         r = Battle_SelectAiActionAbilityAndPosition(self, b, c, (s32)s5, ob, s4, 0);
     }
     if (r != 2) goto nx;

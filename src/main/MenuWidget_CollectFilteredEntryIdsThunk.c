@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f354c();
+extern s32 MenuWidget_CollectFilteredEntryIds();
 s32 MenuWidget_CollectFilteredEntryIdsThunk()
 {
-    return func_020f354c();
+    return MenuWidget_CollectFilteredEntryIds();
 }

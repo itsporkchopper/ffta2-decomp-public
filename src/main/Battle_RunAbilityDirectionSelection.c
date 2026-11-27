@@ -23,7 +23,7 @@ extern u32 *func_020a0c74(void);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UnitActor_QueueTurnByUnit(u32 a, u32 b, u32 c);
 extern void UiTextPanel_HideGroup(u32 a);
-extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
+extern u32 Battle_TestAbilityTargetArea(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
 extern u32 Battle_RunAbilityTargetSelectionByType(u32 a, u8 *b, u32 c, u8 *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(u32 a);
@@ -143,7 +143,7 @@ norm:
             goto out;
         } else if (r6 & 1) {
             r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
-            r6 = func_02071d24((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, 0, f8, &v3c);
+            r6 = Battle_TestAbilityTargetArea((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, 0, f8, &v3c);
             if (func_020c37a8(t) != 0) r6 = 1;
             if (r6 == 0) {
                 Sound_PlayMenuEffect(10);

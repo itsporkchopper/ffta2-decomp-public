@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_02024904();
+extern s32 Efx_RequestUnitHideSequenceResource();
 s32 func_02082ea4(void)
 {
-    return func_02024904();
+    return Efx_RequestUnitHideSequenceResource();
 }

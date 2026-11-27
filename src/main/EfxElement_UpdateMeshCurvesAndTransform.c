@@ -21,7 +21,7 @@ extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
-extern void func_02031740(void *ret, void *o);
+extern void EfxElement_BuildMotionAlignmentMatrix(void *ret, void *o);
 extern void func_02031788(void *ret, void *o, void *b, void *a);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 
@@ -64,7 +64,7 @@ void EfxElement_UpdateMeshCurvesAndTransform(O *o)
     F(V16, 0x50) = F(V16, 0x1f8);
     switch (q->f4a_m) {
     case 3:
-        func_02031740(&w.m38, o);
+        EfxElement_BuildMotionAlignmentMatrix(&w.m38, o);
         MTX_Concat44((u8 *)o + 0x20c, &w.m38, (u8 *)o + 0x20c);
         break;
     case 6:

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x10]; u8 kind; u8 facing; u16 flags; u16 animationId; } AnimationCommandAccess;
 typedef struct { u8 pad[0xda]; u16 actorFlags; } ActorFlagsAccess;
 extern u32 UnitActor_GetUnit(ActorFlagsAccess *);
-extern u32 func_020623ec(u32);
+extern u32 Unit_GetStateAnimationId(u32);
 extern u32 UnitActor_GetAnimationIdOrNone(ActorFlagsAccess *);
 extern u32 UnitActor_IsAnimationPaused(ActorFlagsAccess *);
 extern void UnitActor_SetAnimationFrame(ActorFlagsAccess *, u32);
@@ -15,7 +15,7 @@ void UnitActor_QueueStateAnimationTransition(u32 manager, ActorFlagsAccess *acto
     u32 commandFlags;
     AnimationCommandAccess *command;
     if (c != 0) {
-        u32 stateAnimationId = func_020623ec(UnitActor_GetUnit(actor));
+        u32 stateAnimationId = Unit_GetStateAnimationId(UnitActor_GetUnit(actor));
         if (d == 0 && stateAnimationId != UnitActor_GetAnimationIdOrNone(actor)) goto other;
         if (UnitActor_IsAnimationPaused(actor) != 0) {
             UnitActor_SetAnimationFrame(actor, 0);
@@ -39,7 +39,7 @@ other:
         if (actorFlags & 0x400) commandFlags = (u16)(commandFlags | 2);
     }
     command = UnitActor_EnqueueCommand(manager, actor);
-    command->animationId = func_020623ec(UnitActor_GetUnit(actor));
+    command->animationId = Unit_GetStateAnimationId(UnitActor_GetUnit(actor));
     command->flags = commandFlags;
     command->kind = 0x10;
     command->facing = UnitActor_GetDirection(actor);
@@ -47,7 +47,7 @@ other:
     if (d != 0) {
         command->animationId = UnitActor_GetAnimationIdOrNone(actor);
     } else {
-        command->animationId = func_020623ec(UnitActor_GetUnit(actor));
+        command->animationId = Unit_GetStateAnimationId(UnitActor_GetUnit(actor));
     }
     command->flags = 1;
     command->kind = 2;

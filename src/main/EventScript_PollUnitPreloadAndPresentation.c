@@ -4,7 +4,7 @@ typedef struct { u32 f0; } R;
 extern u8 data_0212ef60;
 extern s32 MenuGraphics_PollUnitResourcePreload(void);
 extern R *func_020bca7c(void);
-extern void func_020ec800(s32 a, s32 b);
+extern void BattleVisual_StartUnitPresentationTask(s32 a, s32 b);
 extern s32 BattleVisual_IsPresentationTaskIdle(void);
 
 s32 EventScript_PollUnitPreloadAndPresentation(void)
@@ -16,7 +16,7 @@ s32 EventScript_PollUnitPreloadAndPresentation(void)
         if (MenuGraphics_PollUnitResourcePreload() != 0) {
             r = func_020bca7c();
             r->f0 &= ~0x100;
-            func_020ec800(1, 0);
+            BattleVisual_StartUnitPresentationTask(1, 0);
             data_0212ef60 = 1;
         }
         break;

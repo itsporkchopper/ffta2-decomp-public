@@ -9,7 +9,7 @@ typedef struct { u32 f0; u8 pad[0x10]; u8 f14; u8 f15; u8 pad2[0x1a]; } E;
 #define F15 (ents[i].f15)
 typedef struct { u8 p[0x10]; u16 f10; u8 pad[0xa]; u8 f1c; u8 pad2[3]; } N;
 extern void DropItemRenderer_Init(void *);
-extern u32 func_02024904(void);
+extern u32 Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, DD *);
 extern void EfxPool_CreateInstanceFromHandle(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
@@ -46,7 +46,7 @@ s32 BattleMapObject_RunUnitHideAndItemDrops(E *ents, s32 count, s32 flag, DD *d,
     u8 *pf;
     DropItemRenderer_Init(st);
     res = 0;
-    ctx = func_02024904();
+    ctx = Efx_RequestUnitHideSequenceResource();
     Efx_WaitForHandleReadyOrAbsent(ctx, d);
     EfxPool_CreateInstanceFromHandle(ctx);
     i = res;

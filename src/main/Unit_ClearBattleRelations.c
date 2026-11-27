@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *BattleSlot_GetArray(void);
-extern s32 func_02061da8(s32 a);
+extern s32 Unit_ClearReciprocalFlagRelation(s32 a);
 extern void func_0205d8f0(s32 a, s32 b);
 extern void Unit_SetFlag(s32 a, s32 b, s32 c);
 extern void func_0205d878(s32 a, s32 b);
@@ -31,7 +31,7 @@ s32 Unit_ClearBattleRelations(s32 a)
     s32 flag;
 
     p = BattleSlot_GetArray();
-    res = func_02061da8(a);
+    res = Unit_ClearReciprocalFlagRelation(a);
     func_0205d8f0(a, 0);
     Unit_SetFlag(a, 0x3b, 0);
     func_0205d878(a, 0);

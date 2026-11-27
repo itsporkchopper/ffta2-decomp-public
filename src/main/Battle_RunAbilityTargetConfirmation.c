@@ -40,7 +40,7 @@ extern void Sound_PlayMenuEffect(s32 a);
 extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
-extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
+extern s32 Battle_TestAbilityTargetArea(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
 extern void HitRects_Unregister(s32 h);
 extern void UiWindow_HidePercentAndValue(void);
 extern void Battle_EnableCursorHeightWindow(void);
@@ -263,7 +263,7 @@ L3c50:
                 } else {
                     v2 = Unit_GetNthWeapon(obj, 0);
                 }
-                if (func_02071d24(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, 1, 1, p9, &s6c) == 0) {
+                if (Battle_TestAbilityTargetArea(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, 1, 1, p9, &s6c) == 0) {
                     flag38 = 1;
                 }
             }

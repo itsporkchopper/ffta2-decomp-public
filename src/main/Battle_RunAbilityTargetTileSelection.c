@@ -14,7 +14,7 @@ extern u32 Battle_ApplyTouchConfirmCancel(u32);
 extern void UiTextPanel_HideGroup(u32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(u32 a);
-extern u32 func_02071d24(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
+extern u32 Battle_TestAbilityTargetArea(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, u32 j, u32 k, u32 *l);
 extern u32 Battle_RunAbilityTargetSelectionByType(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 
 
@@ -76,7 +76,7 @@ mid:
             x4 = v30;
             x5 = v2c;
         }
-        ok = func_02071d24((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, &v38);
+        ok = Battle_TestAbilityTargetArea((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, &v38);
         if (func_020c37a8(t) != 0) ok = 1;
         if (ok == 0) {
             Sound_PlayMenuEffect(10);

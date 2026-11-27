@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern u32 SaveData_GetTileFlagsAtPosition(s32, s32);
-extern void func_02090424(s32, s32);
-extern void func_0209046c(s32, s32);
+extern void Map_SetSavedTileHighBit(s32, s32);
+extern void Map_ClearSavedTileHighBit(s32, s32);
 
 void Map_ApplySavedTileHighBitState(void)
 {
@@ -15,9 +15,9 @@ by:
         goto cx;
     bx:
         if (SaveData_GetTileFlagsAtPosition(x, y) & 0x80) {
-            func_02090424(x, y);
+            Map_SetSavedTileHighBit(x, y);
         } else {
-            func_0209046c(x, y);
+            Map_ClearSavedTileHighBit(x, y);
         }
         x++;
     cx:

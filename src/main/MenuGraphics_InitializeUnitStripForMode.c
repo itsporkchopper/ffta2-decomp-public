@@ -14,10 +14,10 @@ extern struct { u8 pad[0x14]; void *f14; } data_02130dec;
 extern s16 data_0211d2bc[];
 extern s16 data_0211d2be[];
 extern void MenuGraphics_StartSubDisplayMessageTransition(s32);
-extern s32 func_020af7e0(void);
-extern s32 func_020af8a4(void);
+extern s32 MenuGraphics_GetSubDisplayMessageTransitionState(void);
+extern s32 MenuGraphics_GetUpperSubDisplayTextTransitionState(void);
 extern void MenuGraphics_InitializeState(void);
-extern s32 func_020990c0(void);
+extern s32 UnitList_GetSavedSceneFilterMask(void);
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern s32 MenuGraphics_BeginUnitResourceRead(s32, void *, void *, s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
@@ -51,14 +51,14 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
         MenuGraphics_StartSubDisplayMessageTransition(0);
         return 0;
     case 1:
-        if (func_020af7e0() == 2) {
+        if (MenuGraphics_GetSubDisplayMessageTransitionState() == 2) {
             data_02130174.f14 = 5;
             *(s16 *)((u8 *)&data_02130174 + 2) = -30;
         }
         return 0;
     case 2:
     case 3:
-        if (func_020af8a4() == 2) {
+        if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 2) {
             data_02130174.f14 = 5;
             *(s16 *)((u8 *)&data_02130174 + 2) = -30;
         }
@@ -97,7 +97,7 @@ c0:
     case 0:
         data_02130510.f6d6 = 1;
         ofs = 0x100;
-        j = UnitList_CollectUnits(func_020990c0(), 0, data_02130c04, 0x18);
+        j = UnitList_CollectUnits(UnitList_GetSavedSceneFilterMask(), 0, data_02130c04, 0x18);
         list = (s32 *)&data_02130510;
         i = 0;
         ((G5 *)list)->f76c = j;

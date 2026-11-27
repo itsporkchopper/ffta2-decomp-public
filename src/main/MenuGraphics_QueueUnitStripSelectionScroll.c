@@ -5,7 +5,7 @@ extern Ent data_0213073c[];
 typedef struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; u8 pad4[0xf7]; u32 f864; } G5;
 extern G5 data_02130510;
 extern s32 data_02130c04[];
-extern void func_020ad230(s32);
+extern void MenuGraphics_ClearUnitStripScrollRequests(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Battle_CopyCachedUnitOrder(void *, s32, s32);
 extern void MenuGraphics_ResetStatusTextCache(s32);
@@ -18,7 +18,7 @@ s32 MenuGraphics_QueueUnitStripSelectionScroll(s32 type, u32 count) {
     if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
         return 0;
     }
-    func_020ad230(0);
+    MenuGraphics_ClearUnitStripScrollRequests(0);
     i = 0;
     goto cond;
 body:

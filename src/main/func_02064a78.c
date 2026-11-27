@@ -14,7 +14,7 @@ typedef struct { S s; u8 buf[0xb0]; } L;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 Battle_GetContext(void);
-extern u32 func_02070acc(void *, S *);
+extern u32 Battle_CalculateAbilityEffectResults(void *, S *);
 extern void func_02070abc(void *, u32);
 void func_02064a78(u32 a, u32 b, u16 c)
 {
@@ -42,5 +42,5 @@ void func_02064a78(u32 a, u32 b, u16 c)
     l.s.b3 = r7;
     l.s.h0 = c;
     l.s.h1 = c;
-    func_02070abc(l.buf, func_02070acc(l.buf, &l.s));
+    func_02070abc(l.buf, Battle_CalculateAbilityEffectResults(l.buf, &l.s));
 }

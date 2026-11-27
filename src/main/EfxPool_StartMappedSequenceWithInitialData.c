@@ -27,8 +27,8 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern s8 data_0211beec[];
-extern s8 data_0211bf3d[];
+extern s8 gEfxPoolSequenceMapSelectors[];
+extern s8 gEfxPoolMappedSequenceIds[];
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
@@ -73,12 +73,12 @@ u32 EfxPool_StartMappedSequenceWithInitialData(u32 h, s32 idx, u8 c, void *src, 
     n->w8[8] = c;
     MI_CpuCopy8(src, n->w8 + 0x10, len);
     n->w8[0x1ef] = len;
-    row = data_0211beec + (n->h14 - 0x176) * 9;
+    row = gEfxPoolSequenceMapSelectors + (n->h14 - 0x176) * 9;
     a = row[n->w8[0x1f0]];
     if (a == -1) {
         return 0;
     }
-    row = data_0211bf3d + a * 7;
+    row = gEfxPoolMappedSequenceIds + a * 7;
     b = row[idx];
     if (b == -1) {
         return 0;

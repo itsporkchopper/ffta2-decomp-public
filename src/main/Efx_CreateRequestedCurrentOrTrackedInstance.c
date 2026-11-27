@@ -48,7 +48,7 @@ extern struct {
 extern struct {
     u8 pad[0x80];
     u32 w80;
-} data_0211bedc;
+} gEfxPoolResourceHeapOverrideIds;
 extern void Map_PauseAllTextureAnimations(void);
 extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
 extern void EfxCommon_SetSequenceArguments(u32, u8, u8);
@@ -98,7 +98,7 @@ c0:
     if (data_02128014[0].w14 == 0) {
         return 0;
     }
-    if (data_0211bedc.w80 != 0) {
+    if (gEfxPoolResourceHeapOverrideIds.w80 != 0) {
         if (Efx_GetHandleStatus(data_02128014[0].w14) != 2) {
             return 0;
         }
@@ -112,7 +112,7 @@ b2:
         i++;
 c2:
         if (i < m->b5) goto b2;
-        switch (data_0211bedc.w80) {
+        switch (gEfxPoolResourceHeapOverrideIds.w80) {
         case 0:
             data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, buf, m->b5, data_02128014[0].w14);
             return 1;
@@ -127,7 +127,7 @@ c2:
             return 1;
         }
     } else if (m->b0 == 2) {
-        switch (data_0211bedc.w80) {
+        switch (gEfxPoolResourceHeapOverrideIds.w80) {
         case 0:
             data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, 0, 0, data_02128014[0].w14);
             EfxCommon_SetSequenceArguments(data_02128014[0].w14, m->b5, m->data[0]);

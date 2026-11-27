@@ -5,7 +5,7 @@ extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 func_02062140(s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0205c53c(void *, s32, s32);
-extern s32 func_0205c400(void *, s32, u8 *, u8 *);
+extern s32 Battle_FindTraversableTileBeyondUnit(void *, s32, u8 *, u8 *);
 s32 func_020c1e54(S *s)
 {
     void **g = data_02131168;
@@ -22,7 +22,7 @@ s32 func_020c1e54(S *s)
         a = Unit_GetBattleSlotProperty(buf[i], 0x2e);
         b = Unit_GetBattleSlotProperty(buf[i], 0x2f);
         if (func_0205c53c(*g, (u8)a, (u8)b) == 0) goto next;
-        if (func_0205c400(*g, buf[i], &b5, &b4) == 0) goto next;
+        if (Battle_FindTraversableTileBeyondUnit(*g, buf[i], &b5, &b4) == 0) goto next;
         s->f208 = 1;
         goto done;
     }

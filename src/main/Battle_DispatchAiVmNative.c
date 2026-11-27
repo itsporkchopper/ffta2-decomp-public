@@ -5,8 +5,8 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211aa80[];
 extern void *data_02131168;
 extern s32 ScriptVm_DispatchNativeFunction(S *, u32, const char *, s32);
-extern void func_020c60ec(void *);
-extern void func_020c60fc(void *);
+extern void Battle_PushAiTileListLevel(void *);
+extern void Battle_PopAiTileListLevel(void *);
 extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
 extern s32 Battle_GetAiAbilityEvaluationFlags(void *);
 extern s32 func_020cceb0(S *, u32);
@@ -19,10 +19,10 @@ s32 Battle_DispatchAiVmNative(S *s, u32 msg)
     case 6:
         return 2;
     case 0x545:
-        func_020c60ec(data_02131168);
+        Battle_PushAiTileListLevel(data_02131168);
         return 2;
     case 0x546:
-        func_020c60fc(data_02131168);
+        Battle_PopAiTileListLevel(data_02131168);
         return 2;
     case 0x571:
         s->f208 = Battle_GetDirectionTowardFilteredUnitOrRandom(data_02131168);

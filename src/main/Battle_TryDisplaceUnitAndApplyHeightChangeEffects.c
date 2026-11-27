@@ -3,7 +3,7 @@ extern u32 func_020634ec(u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
 extern s32 Dir_FromDelta(s32 a, s32 b);
-extern void func_020831d8(void *p);
+extern void Battle_RestoreTemporaryUnitPositions(void *p);
 extern s32 Unit_CanBeDisplacedToTile(u32 id, s32 a, s32 b, s32 c, s32 d);
 extern s32 func_020ec09c(void *p, u32 e, u32 id);
 extern u8 *Unit_GetProperty(u32 id, u32 k);
@@ -99,7 +99,7 @@ s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *g, s32 x, s32 y, u16 d
     }
     nx = (s8)(u8)(px + dx);
     ny = (s8)(u8)(py + dy);
-    func_020831d8(a13);
+    Battle_RestoreTemporaryUnitPositions(a13);
     if (Unit_CanBeDisplacedToTile(id, (s8)px, (s8)py, nx, ny) != 0) {
         ux = (u8)nx;
         k = ent->n - 1;
