@@ -1,78 +1,78 @@
 #include "types.h"
 typedef struct {
-    u8 f0, f1, f2;
+    u8 entryIndex, entryKind, nodeLifetimeMode;
     u8 pad3;
     u8 pad4;
-    u8 b0 : 1;
-    u8 mode : 2;
+    u8 entryEnabled : 1;
+    u8 commandSignalGateMode : 2;
     u8 pad5 : 5;
     u8 pad6[2];
-    s32 f8, fc;
-} E;
-typedef struct { u8 pad0; u8 f1, f2, f3; u8 d[16]; E *e[16]; } S;
-typedef struct { S *s; s16 id; u16 f6; s32 f8; s8 fc; u8 fd, fe, ff; } C;
-typedef struct { u8 pad[0xc]; u32 f0c; } G;
-extern C *gEfxCurrentCommandContext;
-extern C **gEfxCurrentSequenceContext;
-extern G *gEfxCurrentInstance;
-extern s32 EfxCommand_ExecuteScheduledEntry(E *, C *);
+    s32 startTick, endTick;
+} EfxScheduledEntryTimingView;
+typedef struct { u8 pad0; u8 transformSetupMode, transformIdCount, entryIndexLimit; u8 transformResourceIds[16]; EfxScheduledEntryTimingView *commandEntries[16]; } EfxPlaybackCommandResourceView;
+typedef struct { EfxPlaybackCommandResourceView *commandResource; s16 commandSerial; u16 previousPlaybackTick; s32 playbackTimeFx12; s8 attachmentContextIndex; u8 sequenceSelectorTag, fe, ff; } EfxCommandPlaybackContextView;
+typedef struct { u8 pad[0xc]; u32 commandSignalContextMask; } EfxCommandSignalMaskInstanceView;
+extern EfxCommandPlaybackContextView *gEfxCurrentCommandContext;
+extern EfxCommandPlaybackContextView **gEfxCurrentSequenceContext;
+extern EfxCommandSignalMaskInstanceView *gEfxCurrentInstance;
+extern s32 EfxCommand_ExecuteScheduledEntry(EfxScheduledEntryTimingView *, EfxCommandPlaybackContextView *);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 EfxCommand_AdvancePlayback(C *c0, s32 d, s32 idx0) {
-    s32 idx;
-    s32 mv;
-    E *e;
-    s32 i;
-    s32 fl;
-    s32 n;
-    C *c;
-    c = c0;
-    idx = idx0;
-    gEfxCurrentCommandContext = c;
-    c->f8 += d;
-    n = c->s->f3;
-    mv = 0;
-    fl = mv;
-    if (n == 0) n = 0x10;
-    i = 1;
+s32 EfxCommand_AdvancePlayback(EfxCommandPlaybackContextView *command, s32 deltaFx12, s32 commandSlotIndex) {
+    s32 sequenceCommandSlotIndex;
+    s32 hasEntryActivity;
+    EfxScheduledEntryTimingView *entry;
+    s32 entryIndex;
+    s32 retryPlaybackStep;
+    s32 entryIndexLimit;
+    EfxCommandPlaybackContextView *commandContext;
+    commandContext = command;
+    sequenceCommandSlotIndex = commandSlotIndex;
+    gEfxCurrentCommandContext = commandContext;
+    commandContext->playbackTimeFx12 += deltaFx12;
+    entryIndexLimit = commandContext->commandResource->entryIndexLimit;
+    hasEntryActivity = 0;
+    retryPlaybackStep = hasEntryActivity;
+    if (entryIndexLimit == 0) entryIndexLimit = 0x10;
+    entryIndex = 1;
     goto c1;
 b1:
-    e = c->s->e[i];
-    if (e == 0) goto n1;
-    if (!e->b0) goto n1;
-    if (e->f1 != 2) goto n1;
-    if (e->fc + 1 < (c->f8 >> 12)) goto n1;
-    if (e->f8 > (c->f8 >> 12)) { mv = 1; goto n1; }
-    if (EfxCommand_ExecuteScheduledEntry(e, c) == 0) fl = 1;
-    mv = 1;
-    if (gEfxCurrentSequenceContext[idx] == 0) return 0;
+    entry = commandContext->commandResource->commandEntries[entryIndex];
+    if (entry == 0) goto n1;
+    if (!entry->entryEnabled) goto n1;
+    if (entry->entryKind != 2) goto n1;
+    if (entry->endTick + 1 < (commandContext->playbackTimeFx12 >> 12)) goto n1;
+    if (entry->startTick > (commandContext->playbackTimeFx12 >> 12)) { hasEntryActivity = 1; goto n1; }
+    if (EfxCommand_ExecuteScheduledEntry(entry, commandContext) == 0) retryPlaybackStep = 1;
+    hasEntryActivity = 1;
+    if (gEfxCurrentSequenceContext[sequenceCommandSlotIndex] == 0) return 0;
 n1:
-    i++;
+    entryIndex++;
 c1:
-    if (i < n) goto b1;
-    if (fl != 0) {
-        c->f8 = c->f8 - d;
+    if (entryIndex < entryIndexLimit) goto b1;
+    if (retryPlaybackStep != 0) {
+        commandContext->playbackTimeFx12 = commandContext->playbackTimeFx12 - deltaFx12;
         return 1;
     }
-    i = 1;
+    entryIndex = 1;
     goto c2;
 b2:
-    e = c->s->e[i];
-    if (e == 0) goto n2;
-    if (!e->b0) goto n2;
-    if (e->f8 > (c->f8 >> 12)) { mv = 1; goto n2; }
-    if (e->mode == 1) {
-        if (!(gEfxCurrentInstance->f0c & (1 << c->fc))) goto n2;
+    entry = commandContext->commandResource->commandEntries[entryIndex];
+    if (entry == 0) goto n2;
+    if (!entry->entryEnabled) goto n2;
+    if (entry->startTick > (commandContext->playbackTimeFx12 >> 12)) { hasEntryActivity = 1; goto n2; }
+    if (entry->commandSignalGateMode == 1) {
+        if (!(gEfxCurrentInstance->commandSignalContextMask & (1 << commandContext->attachmentContextIndex))) goto n2;
     }
-    if (e->f1 != 1) goto n2;
-    if (e->f8 <= c->f6) goto n2;
-    EfxCommand_ExecuteScheduledEntry(e, c);
-    mv = 1;
+    if (entry->entryKind != 1) goto n2;
+    if (entry->startTick <= commandContext->previousPlaybackTick) goto n2;
+    EfxCommand_ExecuteScheduledEntry(entry, commandContext);
+    hasEntryActivity = 1;
 n2:
-    i++;
+    entryIndex++;
 c2:
-    if (i < n) goto b2;
-    c->f6 = c->f8 >> 12;
-    return mv == 0 ? 0 : (mv = 0, 1);
+    if (entryIndex < entryIndexLimit) goto b2;
+    commandContext->previousPlaybackTick = commandContext->playbackTimeFx12 >> 12;
+    return hasEntryActivity == 0 ? 0 : (hasEntryActivity = 0, 1);
 }

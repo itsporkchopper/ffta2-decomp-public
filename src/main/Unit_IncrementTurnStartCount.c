@@ -8,7 +8,7 @@ static inline BOOL z(u8 *o) {
 static inline BOOL has(u8 *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
-void func_020bc0cc(u8 *o) {
+void Unit_IncrementTurnStartCount(u8 *o) {
     u8 *p;
     u32 v;
     if (z(o)) return;
