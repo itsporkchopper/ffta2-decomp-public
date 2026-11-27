@@ -11,23 +11,23 @@ typedef struct { s32 textureByteOffset, paletteByteOffset, c; } EfxMeshTextureDe
 typedef struct { u32 drawControlCode; u32 f4; s64 drawControlValue64; } EfxMeshDrawControlPrefix;
 typedef struct { u8 pad[0x14]; u16 vertexCount; u8 pad2[0x1c - 0x16]; u16 referencedResourceCount; u8 pad3[0x184 - 0x1e]; s32 *referencedResourceNodes; } EfxMeshResourceReferenceView;
 typedef struct {
-    u8 f0[0x10];
+    u8 textureUParameterChannel[0x10];
     u8 f10[0x24];
     u8 colorChannels[0x44];
     u8 f78[0x10];
-    u8 type;
+    u8 componentKind;
     u8 pad89[6];
     u8 f8f;
     u8 pad90;
-    s8 f91;
-    u16 h0 : 3; u16 h3 : 1; u16 h4 : 2; u16 h6 : 1; u16 h7 : 1; u16 h8 : 1;
+    s8 vertexColorMode;
+    u16 drawControlCode : 3; u16 swapTextureCoordinatePairs : 1; u16 h4 : 2; u16 loopSpritePlayback : 1; u16 useConstantComponentColor : 1; u16 h8 : 1;
     s32 f94;
     EfxMeshResourceReferenceView *meshResource;
     u8 pad9c[0xd8 - 0x9c];
 } EfxMeshComponentResourceView;
 typedef struct {
     u8 pad0[0x30]; u8 drawControlCurve[0x10];
-    u8 pad40[0x49 - 0x40]; u8 p49 : 5; u8 f49 : 3;
+    u8 pad40[0x49 - 0x40]; u8 p49 : 5; u8 drawControlCode : 3;
     u8 f4a_a : 2; u8 meshTransformMode : 3; u8 pad4a : 3;
     u8 pad4b[0x50 - 0x4b];
     u8 f50[0xe0];
@@ -42,7 +42,7 @@ typedef struct {
     EfxMeshResourceReferenceView *meshResources[0x20];
 } EfxMeshElementResourceView;
 typedef struct { u8 pad[0x4e4]; EfxMeshResourceReferenceView *adjacentMeshResources[0x20]; } EfxAdjacentMeshSlotView;
-typedef struct { u16 h0:3; u16 swapTextureCoordinatePairs:1; u16 h4:2; u16 h6:1; u16 useConstantComponentColor:1; u16 h8:1; u8 pad[0xd8-2]; } EfxMeshComponentFlagsView;
+typedef struct { u16 drawControlCode:3; u16 swapTextureCoordinatePairs:1; u16 h4:2; u16 loopSpritePlayback:1; u16 useConstantComponentColor:1; u16 h8:1; u8 pad[0xd8-2]; } EfxMeshComponentFlagsView;
 typedef struct { u8 pad[0x1e2]; EfxMeshComponentFlagsView h[4]; } QH;
 typedef struct {
     EfxMeshTransformMatrix4x4 transformMatrix;
@@ -52,17 +52,17 @@ typedef struct {
     EfxMeshTextureDescriptorView componentTextureDescriptors[4];
     u8 pad98[0xf8 - 0x98];
     u8 componentDrawTypes[4];
-    u8 a_fc[4];
+    u8 componentDrawControlCodes[4];
     s32 componentColorModulations[4];
     EfxComponentUvTransformView componentUvTransformViews[4];
     s32 a_150[4];
     u8 a_160[4];
-    u8 a_164[4];
+    u8 componentVertexColorModes[4];
     u8 useConstantComponentColors[4];
     u8 textureCoordinateTransformModes[4];
     u8 a_170[4];
     u8 a_174[4];
-    P2 a_178[4];
+    P2 componentDrawControlWordPairs[4];
     s32 a_198[4];
     s32 interpolateMeshAttributes;
     s32 meshInterpolationWeightFx12;
@@ -73,13 +73,13 @@ typedef struct {
     s32 drawSortDepthBias;
     u8 advancePolygonIdPerComponent : 1; u8 useFixedMeshTranslationZ : 1;
 } EfxMeshDrawParametersView;
-extern void EfxElement_InitColorModulation(void *o, void *x, u8 *out);
-extern void Color_MultiplyRgbaBytes(void *a, void *b, void *c);
-extern s32 Curve_EvaluateColorChannels(void *p, s32 n);
-extern s32 Curve_EvaluateChannel(void *p, s32 n);
-extern s32 Curve_EvaluateLinearIntegerChannel(void *p, s32 n);
-extern u8 *EfxElementResource_GetComponentTextureData(void *a, void *b, void *c, s32 d);
-extern s32 Efx_DrawTexturedMeshResource(EfxMeshResourceReferenceView *s, EfxMeshDrawParametersView *t, EfxMeshElementResourceView *q);
+extern void EfxElement_InitColorModulation(void *element, void *x, u8 *rgbaModulationOut);
+extern void Color_MultiplyRgbaBytes(void *rgbaOut, void *leftRgba, void *rightRgba);
+extern s32 Curve_EvaluateColorChannels(void *colorChannels, s32 playbackPosition);
+extern s32 Curve_EvaluateChannel(void *channel, s32 playbackPosition);
+extern s32 Curve_EvaluateLinearIntegerChannel(void *channel, s32 playbackPosition);
+extern u8 *EfxElementResource_GetComponentTextureData(void *componentResource, void *textureDescriptorOut, void *uvMappingOut, s32 playbackPosition);
+extern s32 Efx_DrawTexturedMeshResource(EfxMeshResourceReferenceView *meshResource, EfxMeshDrawParametersView *drawParameters, EfxMeshElementResourceView *elementResource);
 extern EfxMeshDrawControlPrefix gEfxDrawControlCode;
 
 #define F(EfxMeshDrawParametersView, off) (*(EfxMeshDrawParametersView *)((u8 *)element + (off)))
@@ -120,12 +120,12 @@ void EfxElement_DrawMeshComponents(u8 *element)
     goto cond;
 body:
     {
-        if (elementResource->components[sourceComponentIndex].type == 0) goto next;
+        if (elementResource->components[sourceComponentIndex].componentKind == 0) goto next;
         componentFlags = (EfxMeshComponentFlagsView *)((u8 *)elementResource + 0x1e2);
-        drawParameters.componentDrawTypes[packedComponentIndex] = elementResource->components[sourceComponentIndex].type;
+        drawParameters.componentDrawTypes[packedComponentIndex] = elementResource->components[sourceComponentIndex].componentKind;
         drawParameters.textureCoordinateTransformModes[packedComponentIndex] = componentFlags[sourceComponentIndex].swapTextureCoordinatePairs;
         drawParameters.a_170[packedComponentIndex] = elementResource->components[sourceComponentIndex].f8f;
-        switch (elementResource->components[sourceComponentIndex].type) {
+        switch (elementResource->components[sourceComponentIndex].componentKind) {
         case 0: goto next;
         case 1: {
             EfxMeshResourceReferenceView *selectedComponentMesh;
@@ -148,13 +148,13 @@ body:
         }
         case 2:
         case 4:
-            if (EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].f0, &drawParameters.componentTextureDescriptors[packedComponentIndex], 0, F(s32, 0x28)) == 0) goto next;
+            if (EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].textureUParameterChannel, &drawParameters.componentTextureDescriptors[packedComponentIndex], 0, F(s32, 0x28)) == 0) goto next;
             break;
         case 3: {
-            u8 *textureFrameRecord = EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].f0, &drawParameters.componentTextureDescriptors[packedComponentIndex], &drawParameters.componentUvTransformViews[packedComponentIndex], F(s32, 0x28));
+            u8 *textureFrameRecord = EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].textureUParameterChannel, &drawParameters.componentTextureDescriptors[packedComponentIndex], &drawParameters.componentUvTransformViews[packedComponentIndex], F(s32, 0x28));
             if (textureFrameRecord == 0) goto next;
             drawParameters.textureCoordinateTransformModes[packedComponentIndex] |= 2;
-            *(s64 *)&drawParameters.a_178[packedComponentIndex] = *(s64 *)(textureFrameRecord + 0x64);
+            *(s64 *)&drawParameters.componentDrawControlWordPairs[packedComponentIndex] = *(s64 *)(textureFrameRecord + 0x64);
             break;
         }
         case 5:
@@ -163,14 +163,14 @@ body:
         componentFlags = (EfxMeshComponentFlagsView *)((u8 *)elementResource + 0x1e2);
         drawParameters.a_174[packedComponentIndex] = componentFlags[sourceComponentIndex].h8;
         drawParameters.a_160[packedComponentIndex] = componentFlags[sourceComponentIndex].h4;
-        drawParameters.a_164[packedComponentIndex] = elementResource->components[sourceComponentIndex].f91;
+        drawParameters.componentVertexColorModes[packedComponentIndex] = elementResource->components[sourceComponentIndex].vertexColorMode;
         drawParameters.a_150[packedComponentIndex] = elementResource->components[sourceComponentIndex].f94;
-        drawParameters.a_fc[packedComponentIndex] = componentFlags[sourceComponentIndex].h0;
+        drawParameters.componentDrawControlCodes[packedComponentIndex] = componentFlags[sourceComponentIndex].drawControlCode;
         drawParameters.useConstantComponentColors[packedComponentIndex] = componentFlags[sourceComponentIndex].useConstantComponentColor;
         packedComponentColor = Curve_EvaluateColorChannels(elementResource->components[sourceComponentIndex].colorChannels, F(s32, 0x28));
         drawParameters.componentColorModulations[packedComponentIndex] = packedComponentColor;
         dead = packedComponentColor;
-        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].f0, F(s32, 0x28));
+        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].textureUParameterChannel, F(s32, 0x28));
         drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].f10, F(s32, 0x28));
         drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a = drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a + ((EfxMeshElementTextureOffsetView *)element)->componentTextureParameterOffsets[sourceComponentIndex].a;
         drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b = drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b + ((EfxMeshElementTextureOffsetView *)element)->componentTextureParameterOffsets[sourceComponentIndex].b;
@@ -215,7 +215,7 @@ finish:
     n = Curve_EvaluateLinearIntegerChannel(elementResource->drawControlCurve, F(s32, 0x28));
     {
     s64 drawControlValue64 = n;
-    u32 drawControlCode = elementResource->f49;
+    u32 drawControlCode = elementResource->drawControlCode;
     drawControlStorage = &gEfxDrawControlCode;
     ((volatile EfxMeshDrawControlPrefix *)drawControlStorage)->drawControlCode = drawControlCode;
     ((volatile EfxMeshDrawControlPrefix *)drawControlStorage)->drawControlValue64 = drawControlValue64;

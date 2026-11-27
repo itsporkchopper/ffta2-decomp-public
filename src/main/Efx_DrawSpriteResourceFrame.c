@@ -2,97 +2,97 @@
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
-typedef struct { s32 x, y, z, w; } V4;
-typedef struct { s32 x, y, z; } P3;
-typedef struct { s16 x, y, z; } S3;
-typedef struct { u32 textureAddress, paletteAddress; u8 textureFormat, textureWidthShift, textureHeightShift; } R;
+typedef struct { s32 x, y, z, w; } EfxSpriteFrameVertexStrideView;
+typedef struct { s32 textureU, textureV, z; } EfxSpriteTextureCoordinateStrideView;
+typedef struct { s16 x, y, z; } EfxSpriteFrameVertexS16;
+typedef struct { u32 textureAddress, paletteAddress; u8 textureFormat, textureWidthShift, textureHeightShift; } EfxSpriteFrameTextureInfoAccessView;
 typedef struct {
-    s32 f0; u8 f4; u8 p5[7];
-    s32 fc, f10, f14, f18, f1c, f20, f24, f28, f2c, f30;
-} T;
+    s32 polygonMode; u8 polygonAlpha; u8 p5[7];
+    s32 textureFormat, f10, textureWidthCode, textureHeightCode, f1c, f20, f24, textureAddress, paletteFormat, paletteAddress;
+} EfxSpriteTexturedPrimitiveMaterialView;
 typedef struct {
-    u8 p0[0x10]; s32 f10, f14; u8 p18[0x28 - 0x18]; s32 f28; u8 p2c[0x30 - 0x2c];
-    u8 pad30[0x8]; s32 *f38; u8 col[4];
-    u16 f40; u8 f42; u8 p43; s32 f44;
-    u16 flags; u8 p4a[2]; s32 f4c, f50;
-} S;
-typedef struct { u16 b0 : 1; u16 rest : 15; } Flags;
+    u8 p0[0x10]; s32 scaleXFx12, scaleYFx12; u8 p18[0x28 - 0x18]; s32 rotationZIndex; u8 p2c[0x30 - 0x2c];
+    u8 pad30[0x8]; s32 *transformMatrix; u8 colorModulationRgba[4];
+    u16 frameIndex; u8 f42; u8 p43; s32 depthSortOffset;
+    u16 flags; u8 p4a[2]; s32 f4c, alphaScaleByteAddress;
+} EfxSpriteFrameRenderParameterAccessView;
+typedef struct { u16 useCameraAxes : 1; u16 rest : 15; } EfxSpriteFrameCameraAxisFlagView;
 
 typedef struct {
-    u8 p0[0x40]; u32 f40, f44, f48, f4c, f50, f54, f58, f5c; u8 p60[0xc]; u8 f6c;
+    u8 p0[0x40]; u32 vertex0TextureU, vertex0TextureV, vertex1TextureU, vertex1TextureV, vertex2TextureU, vertex2TextureV, vertex3TextureU, vertex3TextureV; u8 p60[0xc]; u8 frameRecordFlags;
     u8 p6d[0x80 - 0x6d];
-} E;
+} EfxSpriteRuntimeFrameRecordView;
 
 extern const volatile s16 gFxSinCosFirstQuadrantView[];
 
-extern E *Efx_GetSpriteFrameByIndex(void *o, s32 idx, s32 mode);
+extern EfxSpriteRuntimeFrameRecordView *Efx_GetSpriteFrameByIndex(void *spriteResource, s32 frameIndex, s32 frameIndexMode);
 extern u8 Graphics_AdvancePolygonId(void);
-extern void Vec3_AddXYKeepFirstZ(void *o, void *a, void *b);
-extern void Color_MultiplyRgbaBytes(void *o, void *a, void *b);
-extern void Efx_GetSpriteFrameTextureInfo(void *o, void *e, void *r);
+extern void Vec3_AddXYKeepFirstZ(void *vectorOut, void *firstVector, void *xyOffsetVector);
+extern void Color_MultiplyRgbaBytes(void *rgbaOut, void *firstRgba, void *secondRgba);
+extern void Efx_GetSpriteFrameTextureInfo(void *spriteResource, void *frameRecord, void *textureInfoOut);
 extern s16 *Graphics_GetNormalizedFirstColumn(void);
 extern s16 *Graphics_GetNormalizedSecondColumn(void);
 extern s32 *Graphics_GetNormalizedThirdColumn(void);
-extern void MTX_RotAxis33(void *m, void *v, s32 sn, s32 cs);
-extern void MTX_MultVec33(void *v, void *m, void *o);
-extern void MTX_Scale44_(void *m, s32 x, s32 y, s32 z);
-extern void MTX_Identity44_(void *m);
-extern void MTX_ScaleApply44(void *a, void *b, s32 x, s32 y, s32 z);
-extern void Graphics_QueueTexturedFourVertexPrimitive(void *a, void *b, void *c, u16 col, void *pts, s32 s2c, s32 s44, s32 s4c, s32 s50, s32 z1, s32 z2, s32 one);
+extern void MTX_RotAxis33(void *matrixOut, void *axis, s32 sineFx12, s32 cosineFx12);
+extern void MTX_MultVec33(void *vector, void *matrix, void *vectorOut);
+extern void MTX_Scale44_(void *matrixOut, s32 x, s32 y, s32 z);
+extern void MTX_Identity44_(void *matrixOut);
+extern void MTX_ScaleApply44(void *sourceMatrix, void *matrixOut, s32 x, s32 y, s32 z);
+extern void Graphics_QueueTexturedFourVertexPrimitive(void *material, void *transformMatrix, void *vertexPositions, u16 colorBgr555, void *textureCoordinates, s32 polygonId, s32 depthSortOffset, s32 s4c, s32 alphaScaleByteAddress, s32 z1, s32 z2, s32 one);
 
-static inline s32 fxm(s32 a, s32 b)
+static inline s32 fxm(s32 value, s32 scaleFx12)
 {
-    return (s32)(((s64)a * b + 0x800) >> 12);
+    return (s32)(((s64)value * scaleFx12 + 0x800) >> 12);
 }
 
-s32 Efx_DrawSpriteResourceFrame(void *spriteResource, S *renderParameters, s32 frameIndexMode)
+s32 Efx_DrawSpriteResourceFrame(void *spriteResource, EfxSpriteFrameRenderParameterAccessView *renderParameters, s32 frameIndexMode)
 {
     s32 frameVertices[16];
-    R textureInfo;
-    T viewAlignedDrawParameters;
+    EfxSpriteFrameTextureInfoAccessView textureInfo;
+    EfxSpriteTexturedPrimitiveMaterialView viewAlignedDrawParameters;
     s32 viewAlignedMatrix[16];
-    S3 viewAlignedVertices[4];
-    P3 viewAlignedTextureCoordinates[4];
+    EfxSpriteFrameVertexS16 viewAlignedVertices[4];
+    EfxSpriteTextureCoordinateStrideView viewAlignedTextureCoordinates[4];
     s32 viewAlignedVertex[3];
     s32 axisRotationMatrix[9];
-    T transformedDrawParameters;
+    EfxSpriteTexturedPrimitiveMaterialView transformedDrawParameters;
     s32 transformedMatrix[16];
-    S3 transformedVertices[4];
-    P3 transformedTextureCoordinates[4];
+    EfxSpriteFrameVertexS16 transformedVertices[4];
+    EfxSpriteTextureCoordinateStrideView transformedTextureCoordinates[4];
     u8 modulatedColor[4];
     s32 polygonId;
-    s32 f28;
-    s32 f24;
-    E *frameRecord;
-    u8 cnt;
+    s32 doubleXYScaleEnabled;
+    s32 doubleXScaleEnabled;
+    EfxSpriteRuntimeFrameRecordView *frameRecord;
+    u8 additionalFrameRecordCount;
     s32 flipX;
 
-    f28 = 0;
-    f24 = 0;
-    frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->f40, frameIndexMode);
+    doubleXYScaleEnabled = 0;
+    doubleXScaleEnabled = 0;
+    frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->frameIndex, frameIndexMode);
     if (frameRecord == 0) return 0;
     polygonId = Graphics_AdvancePolygonId();
     if (((u32)renderParameters->flags << 23) >> 31 == 1) {
-        cnt = 0;
+        additionalFrameRecordCount = 0;
         for (;;) {
-            if (frameRecord->f6c & 2) break;
-            frameRecord = (E *)((u8 *)frameRecord + 0x80);
-            if (frameRecord->f6c & 1) break;
-            cnt = cnt + 1;
+            if (frameRecord->frameRecordFlags & 2) break;
+            frameRecord = (EfxSpriteRuntimeFrameRecordView *)((u8 *)frameRecord + 0x80);
+            if (frameRecord->frameRecordFlags & 1) break;
+            additionalFrameRecordCount = additionalFrameRecordCount + 1;
         }
-        if (cnt == 3) {
-            f28 = 1;
-        } else if (cnt == 1) {
-            f24 = 1;
+        if (additionalFrameRecordCount == 3) {
+            doubleXYScaleEnabled = 1;
+        } else if (additionalFrameRecordCount == 1) {
+            doubleXScaleEnabled = 1;
         }
-        frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->f40, frameIndexMode);
-        if (f28 != 0) {
-            if (frameRecord->f40 <= 0x100 && frameRecord->f44 <= 0x100 && frameRecord->f50 >= 0xf00 && frameRecord->f54 >= 0xf00) {
+        frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->frameIndex, frameIndexMode);
+        if (doubleXYScaleEnabled != 0) {
+            if (frameRecord->vertex0TextureU <= 0x100 && frameRecord->vertex0TextureV <= 0x100 && frameRecord->vertex2TextureU >= 0xf00 && frameRecord->vertex2TextureV >= 0xf00) {
             } else {
-                f28 = 0;
+                doubleXYScaleEnabled = 0;
             }
-        } else if (f24 != 0) {
-            f24 = 0;
+        } else if (doubleXScaleEnabled != 0) {
+            doubleXScaleEnabled = 0;
         }
     }
 top:
@@ -112,27 +112,27 @@ top:
     Color_MultiplyRgbaBytes(modulatedColor, (u8 *)frameRecord + 0x60, (u8 *)renderParameters + 0x3c);
     if (modulatedColor[3] <= 1) goto done;
     Efx_GetSpriteFrameTextureInfo(spriteResource, frameRecord, &textureInfo);
-    if (((Flags *)&renderParameters->flags)->b0) {
+    if (((EfxSpriteFrameCameraAxisFlagView *)&renderParameters->flags)->useCameraAxes) {
         s16 *viewXAxis = Graphics_GetNormalizedFirstColumn();
         s16 *viewYAxis = Graphics_GetNormalizedSecondColumn();
         s32 *viewZAxis = Graphics_GetNormalizedThirdColumn();
         s64 viewAlignedXMultiplierFx12, viewAlignedYMultiplierFx12;
-        s32 rotationTableIndex, a, b, sa, sb;
+        s32 rotationTableIndex, textureWidthShiftAdjustment, textureHeightShiftAdjustment, textureUShift, textureVShift;
         s32 rotationCosineFx12;
         s32 viewAlignedVertexIndex;
-        viewAlignedDrawParameters.f0 = 0;
-        viewAlignedDrawParameters.f4 = 0x1f;
-        viewAlignedDrawParameters.fc = textureInfo.textureFormat;
+        viewAlignedDrawParameters.polygonMode = 0;
+        viewAlignedDrawParameters.polygonAlpha = 0x1f;
+        viewAlignedDrawParameters.textureFormat = textureInfo.textureFormat;
         viewAlignedDrawParameters.f10 = 0;
-        viewAlignedDrawParameters.f14 = textureInfo.textureWidthShift - 3;
-        viewAlignedDrawParameters.f18 = textureInfo.textureHeightShift - 3;
+        viewAlignedDrawParameters.textureWidthCode = textureInfo.textureWidthShift - 3;
+        viewAlignedDrawParameters.textureHeightCode = textureInfo.textureHeightShift - 3;
         viewAlignedDrawParameters.f1c = 3;
         viewAlignedDrawParameters.f20 = 3;
         viewAlignedDrawParameters.f24 = 0;
-        viewAlignedDrawParameters.f28 = textureInfo.textureAddress;
-        viewAlignedDrawParameters.f2c = textureInfo.textureFormat;
-        viewAlignedDrawParameters.f30 = textureInfo.paletteAddress;
-        rotationTableIndex = (u16)renderParameters->f28 >> 4;
+        viewAlignedDrawParameters.textureAddress = textureInfo.textureAddress;
+        viewAlignedDrawParameters.paletteFormat = textureInfo.textureFormat;
+        viewAlignedDrawParameters.paletteAddress = textureInfo.paletteAddress;
+        rotationTableIndex = (u16)renderParameters->rotationZIndex >> 4;
         rotationTableIndex <<= 1;
         rotationCosineFx12 = gFxSinCosFirstQuadrantView[rotationTableIndex + 1];
         MTX_RotAxis33(axisRotationMatrix, viewZAxis, gFxSinCosFirstQuadrantView[rotationTableIndex], rotationCosineFx12);
@@ -144,15 +144,15 @@ rotate_body:
         {
             s32 scaledVertexX, scaledVertexY, viewXAxisContributionX, viewXAxisContributionY, viewXAxisContributionZ;
             s32 viewAlignedVertexByteOffset;
-            if (f28 != 0) {
-                scaledVertexX = fxm(((s32)((u32)((V4 *)&frameVertices[0])[viewAlignedVertexIndex].x - (u32)(frameVertices[0] / 2))), renderParameters->f10);
-                scaledVertexY = fxm(((s32)((u32)((V4 *)&frameVertices[1])[viewAlignedVertexIndex].x - (u32)(frameVertices[1] / 2))), renderParameters->f14);
-            } else if (f24 != 0) {
-                scaledVertexX = fxm(((s32)((u32)((V4 *)&frameVertices[0])[viewAlignedVertexIndex].x - (u32)(frameVertices[0] / 2))), renderParameters->f10);
-                scaledVertexY = fxm(((V4 *)&frameVertices[1])[viewAlignedVertexIndex].x, renderParameters->f14);
+            if (doubleXYScaleEnabled != 0) {
+                scaledVertexX = fxm(((s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[viewAlignedVertexIndex].x - (u32)(frameVertices[0] / 2))), renderParameters->scaleXFx12);
+                scaledVertexY = fxm(((s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[viewAlignedVertexIndex].x - (u32)(frameVertices[1] / 2))), renderParameters->scaleYFx12);
+            } else if (doubleXScaleEnabled != 0) {
+                scaledVertexX = fxm(((s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[viewAlignedVertexIndex].x - (u32)(frameVertices[0] / 2))), renderParameters->scaleXFx12);
+                scaledVertexY = fxm(((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[viewAlignedVertexIndex].x, renderParameters->scaleYFx12);
             } else {
-                scaledVertexX = fxm(((V4 *)&frameVertices[0])[viewAlignedVertexIndex].x, renderParameters->f10);
-                scaledVertexY = fxm(((V4 *)&frameVertices[1])[viewAlignedVertexIndex].x, renderParameters->f14);
+                scaledVertexX = fxm(((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[viewAlignedVertexIndex].x, renderParameters->scaleXFx12);
+                scaledVertexY = fxm(((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[viewAlignedVertexIndex].x, renderParameters->scaleYFx12);
             }
             viewXAxisContributionX = viewAlignedVertex[0] = (s16)(((s64)viewXAxis[0] * scaledVertexX + 0x800) >> 12);
             viewXAxisContributionY = viewAlignedVertex[1] = (s16)(((s64)viewXAxis[1] * scaledVertexX + 0x800) >> 12);
@@ -164,82 +164,82 @@ rotate_body:
             viewAlignedVertexByteOffset = viewAlignedVertexIndex * 6;
             *(s16 *)((u8 *)&viewAlignedVertices[0].x + viewAlignedVertexByteOffset) = viewAlignedVertex[0];
             *(s16 *)((u8 *)&viewAlignedVertices[0].y + viewAlignedVertexByteOffset) = viewAlignedVertex[1];
-            ((S3 *)&viewAlignedVertices[0].z)[viewAlignedVertexIndex].x = viewAlignedVertex[2];
-            ((S3 *)&viewAlignedVertices[0].x)[viewAlignedVertexIndex].x = (s16)(((s64)((S3 *)&viewAlignedVertices[0].x)[viewAlignedVertexIndex].x * viewAlignedXMultiplierFx12 + 0x800) >> 12);
-            ((S3 *)&viewAlignedVertices[0].y)[viewAlignedVertexIndex].x = (s16)(((s64)((S3 *)&viewAlignedVertices[0].y)[viewAlignedVertexIndex].x * viewAlignedYMultiplierFx12 + 0x800) >> 12);
+            ((EfxSpriteFrameVertexS16 *)&viewAlignedVertices[0].z)[viewAlignedVertexIndex].x = viewAlignedVertex[2];
+            ((EfxSpriteFrameVertexS16 *)&viewAlignedVertices[0].x)[viewAlignedVertexIndex].x = (s16)(((s64)((EfxSpriteFrameVertexS16 *)&viewAlignedVertices[0].x)[viewAlignedVertexIndex].x * viewAlignedXMultiplierFx12 + 0x800) >> 12);
+            ((EfxSpriteFrameVertexS16 *)&viewAlignedVertices[0].y)[viewAlignedVertexIndex].x = (s16)(((s64)((EfxSpriteFrameVertexS16 *)&viewAlignedVertices[0].y)[viewAlignedVertexIndex].x * viewAlignedYMultiplierFx12 + 0x800) >> 12);
         }
         viewAlignedVertexIndex++;
 rotate_cond:
         if (viewAlignedVertexIndex < 4) goto rotate_body;
-        if (f28 != 0) {
+        if (doubleXYScaleEnabled != 0) {
             MTX_Scale44_(viewAlignedMatrix, 0x2000, 0x2000, 0x1000);
-        } else if (f24 != 0) {
+        } else if (doubleXScaleEnabled != 0) {
             MTX_Scale44_(viewAlignedMatrix, 0x2000, 0x1000, 0x1000);
         } else {
             MTX_Identity44_(viewAlignedMatrix);
         }
-        viewAlignedMatrix[12] = renderParameters->f38[12];
-        viewAlignedMatrix[13] = renderParameters->f38[13];
-        viewAlignedMatrix[14] = renderParameters->f38[14];
-        a = 0;
-        b = 0;
-        if (f28 != 0) {
-            a = 1;
-            b = 1;
-        } else if (f24 != 0) {
-            a = 1;
+        viewAlignedMatrix[12] = renderParameters->transformMatrix[12];
+        viewAlignedMatrix[13] = renderParameters->transformMatrix[13];
+        viewAlignedMatrix[14] = renderParameters->transformMatrix[14];
+        textureWidthShiftAdjustment = 0;
+        textureHeightShiftAdjustment = 0;
+        if (doubleXYScaleEnabled != 0) {
+            textureWidthShiftAdjustment = 1;
+            textureHeightShiftAdjustment = 1;
+        } else if (doubleXScaleEnabled != 0) {
+            textureWidthShiftAdjustment = 1;
         }
-        sa = textureInfo.textureWidthShift;
-        sa += a;
-        viewAlignedTextureCoordinates[0].x = frameRecord->f40 << sa;
-        sb = textureInfo.textureHeightShift + b;
-        viewAlignedTextureCoordinates[0].y = frameRecord->f44 << sb;
-        viewAlignedTextureCoordinates[1].x = frameRecord->f48 << sa;
-        viewAlignedTextureCoordinates[1].y = frameRecord->f4c << sb;
-        viewAlignedTextureCoordinates[2].x = frameRecord->f50 << sa;
-        viewAlignedTextureCoordinates[2].y = frameRecord->f54 << sb;
-        viewAlignedTextureCoordinates[3].x = frameRecord->f58 << sa;
-        viewAlignedTextureCoordinates[3].y = frameRecord->f5c << sb;
-        viewAlignedDrawParameters.f4 = modulatedColor[3];
+        textureUShift = textureInfo.textureWidthShift;
+        textureUShift += textureWidthShiftAdjustment;
+        viewAlignedTextureCoordinates[0].textureU = frameRecord->vertex0TextureU << textureUShift;
+        textureVShift = textureInfo.textureHeightShift + textureHeightShiftAdjustment;
+        viewAlignedTextureCoordinates[0].textureV = frameRecord->vertex0TextureV << textureVShift;
+        viewAlignedTextureCoordinates[1].textureU = frameRecord->vertex1TextureU << textureUShift;
+        viewAlignedTextureCoordinates[1].textureV = frameRecord->vertex1TextureV << textureVShift;
+        viewAlignedTextureCoordinates[2].textureU = frameRecord->vertex2TextureU << textureUShift;
+        viewAlignedTextureCoordinates[2].textureV = frameRecord->vertex2TextureV << textureVShift;
+        viewAlignedTextureCoordinates[3].textureU = frameRecord->vertex3TextureU << textureUShift;
+        viewAlignedTextureCoordinates[3].textureV = frameRecord->vertex3TextureV << textureVShift;
+        viewAlignedDrawParameters.polygonAlpha = modulatedColor[3];
         if (((u32)renderParameters->flags << 25) >> 31 == 1) viewAlignedMatrix[14] = 0x14000;
-        Graphics_QueueTexturedFourVertexPrimitive(&viewAlignedDrawParameters, viewAlignedMatrix, viewAlignedVertices, modulatedColor[0] | (modulatedColor[1] << 5) | (modulatedColor[2] << 10), viewAlignedTextureCoordinates, polygonId, renderParameters->f44, renderParameters->f4c, renderParameters->f50, 0, 0, 1);
+        Graphics_QueueTexturedFourVertexPrimitive(&viewAlignedDrawParameters, viewAlignedMatrix, viewAlignedVertices, modulatedColor[0] | (modulatedColor[1] << 5) | (modulatedColor[2] << 10), viewAlignedTextureCoordinates, polygonId, renderParameters->depthSortOffset, renderParameters->f4c, renderParameters->alphaScaleByteAddress, 0, 0, 1);
     } else {
-        s32 a, b, sa, sb;
+        s32 textureWidthShiftAdjustment, textureHeightShiftAdjustment, textureUShift, textureVShift;
         s32 transformedVertexByteOffset;
         s32 transformedVertexIndex;
-        transformedDrawParameters.f0 = 0;
-        transformedDrawParameters.f4 = 0x1f;
-        transformedDrawParameters.fc = textureInfo.textureFormat;
+        transformedDrawParameters.polygonMode = 0;
+        transformedDrawParameters.polygonAlpha = 0x1f;
+        transformedDrawParameters.textureFormat = textureInfo.textureFormat;
         transformedDrawParameters.f10 = 0;
-        transformedDrawParameters.f14 = textureInfo.textureWidthShift - 3;
-        transformedDrawParameters.f18 = textureInfo.textureHeightShift - 3;
+        transformedDrawParameters.textureWidthCode = textureInfo.textureWidthShift - 3;
+        transformedDrawParameters.textureHeightCode = textureInfo.textureHeightShift - 3;
         transformedDrawParameters.f1c = 3;
         transformedDrawParameters.f20 = 3;
         transformedDrawParameters.f24 = 0;
-        transformedDrawParameters.f28 = textureInfo.textureAddress;
-        transformedDrawParameters.f2c = textureInfo.textureFormat;
-        transformedDrawParameters.f30 = textureInfo.paletteAddress;
+        transformedDrawParameters.textureAddress = textureInfo.textureAddress;
+        transformedDrawParameters.paletteFormat = textureInfo.textureFormat;
+        transformedDrawParameters.paletteAddress = textureInfo.paletteAddress;
         transformedVertexIndex = 0;
-        if (f28 != 0) {
+        if (doubleXYScaleEnabled != 0) {
             goto both_cond;
 both_body:
             {
                 transformedVertexByteOffset = transformedVertexIndex * 6;
-                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = (s32)((u32)((V4 *)&frameVertices[0])[transformedVertexIndex].x - (u32)(frameVertices[0] / 2));
-                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = (s32)((u32)((V4 *)&frameVertices[1])[transformedVertexIndex].x - (u32)(frameVertices[1] / 2));
-                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((V4 *)&frameVertices[2])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = (s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[transformedVertexIndex].x - (u32)(frameVertices[0] / 2));
+                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = (s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[transformedVertexIndex].x - (u32)(frameVertices[1] / 2));
+                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[2])[transformedVertexIndex].x;
             }
             transformedVertexIndex++;
 both_cond:
             if (transformedVertexIndex < 4) goto both_body;
-        } else if (f24 != 0) {
+        } else if (doubleXScaleEnabled != 0) {
             goto x_cond;
 x_body:
             {
                 transformedVertexByteOffset = transformedVertexIndex * 6;
-                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = (s32)((u32)((V4 *)&frameVertices[0])[transformedVertexIndex].x - (u32)(frameVertices[0] / 2));
-                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = ((V4 *)&frameVertices[1])[transformedVertexIndex].x;
-                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((V4 *)&frameVertices[2])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = (s32)((u32)((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[transformedVertexIndex].x - (u32)(frameVertices[0] / 2));
+                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[2])[transformedVertexIndex].x;
             }
             transformedVertexIndex++;
 x_cond:
@@ -249,68 +249,68 @@ x_cond:
 plain_body:
             {
                 transformedVertexByteOffset = transformedVertexIndex * 6;
-                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = ((V4 *)&frameVertices[0])[transformedVertexIndex].x;
-                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = ((V4 *)&frameVertices[1])[transformedVertexIndex].x;
-                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((V4 *)&frameVertices[2])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].x + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[0])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].y + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[1])[transformedVertexIndex].x;
+                *(s16 *)((u8 *)&transformedVertices[0].z + transformedVertexByteOffset) = ((EfxSpriteFrameVertexStrideView *)&frameVertices[2])[transformedVertexIndex].x;
             }
             transformedVertexIndex++;
 plain_cond:
             if (transformedVertexIndex < 4) goto plain_body;
         }
-        transformedMatrix[0] = renderParameters->f38[0];
-        transformedMatrix[1] = renderParameters->f38[1];
-        transformedMatrix[2] = renderParameters->f38[2];
+        transformedMatrix[0] = renderParameters->transformMatrix[0];
+        transformedMatrix[1] = renderParameters->transformMatrix[1];
+        transformedMatrix[2] = renderParameters->transformMatrix[2];
         transformedMatrix[3] = 0;
-        transformedMatrix[4] = renderParameters->f38[4];
-        transformedMatrix[5] = renderParameters->f38[5];
-        transformedMatrix[6] = renderParameters->f38[6];
+        transformedMatrix[4] = renderParameters->transformMatrix[4];
+        transformedMatrix[5] = renderParameters->transformMatrix[5];
+        transformedMatrix[6] = renderParameters->transformMatrix[6];
         transformedMatrix[7] = 0;
-        transformedMatrix[8] = renderParameters->f38[8];
-        transformedMatrix[9] = renderParameters->f38[9];
-        transformedMatrix[10] = renderParameters->f38[10];
+        transformedMatrix[8] = renderParameters->transformMatrix[8];
+        transformedMatrix[9] = renderParameters->transformMatrix[9];
+        transformedMatrix[10] = renderParameters->transformMatrix[10];
         transformedMatrix[11] = 0;
-        transformedMatrix[12] = renderParameters->f38[12];
-        transformedMatrix[13] = renderParameters->f38[13];
-        transformedMatrix[14] = renderParameters->f38[14];
+        transformedMatrix[12] = renderParameters->transformMatrix[12];
+        transformedMatrix[13] = renderParameters->transformMatrix[13];
+        transformedMatrix[14] = renderParameters->transformMatrix[14];
         transformedMatrix[15] = 0x1000;
-        if (f28 != 0) {
+        if (doubleXYScaleEnabled != 0) {
             MTX_ScaleApply44(transformedMatrix, transformedMatrix, 0x2000, 0x2000, 0x1000);
-        } else if (f24 != 0) {
+        } else if (doubleXScaleEnabled != 0) {
             MTX_ScaleApply44(transformedMatrix, transformedMatrix, 0x2000, 0x1000, 0x1000);
         }
-        a = 0;
-        b = 0;
-        if (f28 != 0) {
-            a = 1;
-            b = 1;
-        } else if (f24 != 0) {
-            a = 1;
+        textureWidthShiftAdjustment = 0;
+        textureHeightShiftAdjustment = 0;
+        if (doubleXYScaleEnabled != 0) {
+            textureWidthShiftAdjustment = 1;
+            textureHeightShiftAdjustment = 1;
+        } else if (doubleXScaleEnabled != 0) {
+            textureWidthShiftAdjustment = 1;
         }
-        sa = textureInfo.textureWidthShift;
-        sa += a;
-        transformedTextureCoordinates[0].x = frameRecord->f40 << sa;
-        sb = textureInfo.textureHeightShift + b;
-        transformedTextureCoordinates[0].y = frameRecord->f44 << sb;
-        transformedTextureCoordinates[1].x = frameRecord->f48 << sa;
-        transformedTextureCoordinates[1].y = frameRecord->f4c << sb;
-        transformedTextureCoordinates[2].x = frameRecord->f50 << sa;
-        transformedTextureCoordinates[2].y = frameRecord->f54 << sb;
-        transformedTextureCoordinates[3].x = frameRecord->f58 << sa;
-        transformedTextureCoordinates[3].y = frameRecord->f5c << sb;
+        textureUShift = textureInfo.textureWidthShift;
+        textureUShift += textureWidthShiftAdjustment;
+        transformedTextureCoordinates[0].textureU = frameRecord->vertex0TextureU << textureUShift;
+        textureVShift = textureInfo.textureHeightShift + textureHeightShiftAdjustment;
+        transformedTextureCoordinates[0].textureV = frameRecord->vertex0TextureV << textureVShift;
+        transformedTextureCoordinates[1].textureU = frameRecord->vertex1TextureU << textureUShift;
+        transformedTextureCoordinates[1].textureV = frameRecord->vertex1TextureV << textureVShift;
+        transformedTextureCoordinates[2].textureU = frameRecord->vertex2TextureU << textureUShift;
+        transformedTextureCoordinates[2].textureV = frameRecord->vertex2TextureV << textureVShift;
+        transformedTextureCoordinates[3].textureU = frameRecord->vertex3TextureU << textureUShift;
+        transformedTextureCoordinates[3].textureV = frameRecord->vertex3TextureV << textureVShift;
         if (((u32)renderParameters->flags << 24) >> 31 == 1) {
-            transformedTextureCoordinates[0].x = frameRecord->f58 << textureInfo.textureWidthShift;
-            transformedTextureCoordinates[1].x = frameRecord->f50 << textureInfo.textureWidthShift;
-            transformedTextureCoordinates[2].x = frameRecord->f48 << textureInfo.textureWidthShift;
-            transformedTextureCoordinates[3].x = frameRecord->f40 << textureInfo.textureWidthShift;
+            transformedTextureCoordinates[0].textureU = frameRecord->vertex3TextureU << textureInfo.textureWidthShift;
+            transformedTextureCoordinates[1].textureU = frameRecord->vertex2TextureU << textureInfo.textureWidthShift;
+            transformedTextureCoordinates[2].textureU = frameRecord->vertex1TextureU << textureInfo.textureWidthShift;
+            transformedTextureCoordinates[3].textureU = frameRecord->vertex0TextureU << textureInfo.textureWidthShift;
         }
-        transformedDrawParameters.f4 = modulatedColor[3];
+        transformedDrawParameters.polygonAlpha = modulatedColor[3];
         if (((u32)renderParameters->flags << 25) >> 31 == 1) transformedMatrix[14] = 0x14000;
-        Graphics_QueueTexturedFourVertexPrimitive(&transformedDrawParameters, transformedMatrix, transformedVertices, modulatedColor[0] | (modulatedColor[1] << 5) | (modulatedColor[2] << 10), transformedTextureCoordinates, polygonId, renderParameters->f44, renderParameters->f4c, renderParameters->f50, 0, 0, 1);
+        Graphics_QueueTexturedFourVertexPrimitive(&transformedDrawParameters, transformedMatrix, transformedVertices, modulatedColor[0] | (modulatedColor[1] << 5) | (modulatedColor[2] << 10), transformedTextureCoordinates, polygonId, renderParameters->depthSortOffset, renderParameters->f4c, renderParameters->alphaScaleByteAddress, 0, 0, 1);
     }
-    if (f28 == 0 && f24 == 0) {
-        if (!(frameRecord->f6c & 2)) {
-            frameRecord = (E *)((u8 *)frameRecord + 0x80);
-            if (!(frameRecord->f6c & 1)) goto top;
+    if (doubleXYScaleEnabled == 0 && doubleXScaleEnabled == 0) {
+        if (!(frameRecord->frameRecordFlags & 2)) {
+            frameRecord = (EfxSpriteRuntimeFrameRecordView *)((u8 *)frameRecord + 0x80);
+            if (!(frameRecord->frameRecordFlags & 1)) goto top;
         }
     }
 done:
