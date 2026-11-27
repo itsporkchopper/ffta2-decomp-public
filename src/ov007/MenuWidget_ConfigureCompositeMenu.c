@@ -2,28 +2,28 @@
 
 typedef struct {
     u8 pad0[0x84];
-    u8 f84;
+    u8 menuKind;
     u8 pad85;
-    u16 f86;
-    u8 f88;
-    u8 f89;
+    u16 contentId;
+    u8 pageIndex;
+    u8 pageCount;
     u8 pad8a[2];
-    u32 f8c;
+    u32 stringTableResourceKey;
     u8 f90[2];
     u8 pad92[0xd0 - 0x92];
-    u8 fd0;
+    u8 entryGroupResultCode;
     u8 padd1[0xfc - 0xd1];
     u32 ffc_pad : 4;
-    s32 ffc_4 : 1;
-    void *f100;
-} O;
+    s32 contentPanelOnly : 1;
+    void *resourceLoadGroup;
+} MenuWidgetCompositeSetupView;
 
 typedef struct {
-    u8 a;
-    u8 b;
+    u8 descriptorType;
+    u8 allocationHeapId;
     u8 pad[2];
-    u32 w;
-} Msg;
+    u32 resourceKey;
+} MenuWidgetCompositeResourceLoadDescriptor;
 
 extern u8 data_ov007_02142970;
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -36,23 +36,23 @@ extern void ResourceLoad_RequestDestroy(void *);
 extern u32 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern void *ResourceLoad_Start(void *, u32, void *);
 
-u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
+u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeSetupView *compositeMenu, u32 menuKind, u32 contentId, void *src)
 {
-    struct { u8 a[0x20]; Msg m; u8 b[0x20]; } L;
-    u8 cnt = 0;
-    u32 w;
-    u32 r5;
+    struct { u8 previewLoadPayloadBytes[0x20]; MenuWidgetCompositeResourceLoadDescriptor contentLoadDescriptor; u8 previewLoadDescriptorBytes[0x20]; } loadStorage;
+    u8 descriptorCount = 0;
+    u32 stringTableResourceKey;
+    u32 stringTableSourceKind;
     if (src != 0) {
-        MI_CpuCopy8(src, o->f90, 2);
+        MI_CpuCopy8(src, compositeMenu->f90, 2);
     } else {
-        MI_CpuFill8(o->f90, cnt, 2);
+        MI_CpuFill8(compositeMenu->f90, descriptorCount, 2);
     }
-    o->f84 = a1;
-    o->f86 = a2;
-    o->f89 = MenuWidget_GetCompositePageCount(o->f84);
-    o->f88 = o->f90[0];
-    o->fd0 = 9;
-    switch (o->f84) {
+    compositeMenu->menuKind = menuKind;
+    compositeMenu->contentId = contentId;
+    compositeMenu->pageCount = MenuWidget_GetCompositePageCount(compositeMenu->menuKind);
+    compositeMenu->pageIndex = compositeMenu->f90[0];
+    compositeMenu->entryGroupResultCode = 9;
+    switch (compositeMenu->menuKind) {
     case 1:
     case 2:
     case 3:
@@ -61,34 +61,34 @@ u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
     case 6:
     case 8:
     case 9:
-        MenuWidget_GetEntryResultValues(o->f86, (u8 *)o + 0x92, 0);
-        o->fd0 = MenuWidget_BuildEntryGroupDisplayData(o->f86, (u8 *)o + 0xb0, 0);
-        r5 = 3;
+        MenuWidget_GetEntryResultValues(compositeMenu->contentId, (u8 *)compositeMenu + 0x92, 0);
+        compositeMenu->entryGroupResultCode = MenuWidget_BuildEntryGroupDisplayData(compositeMenu->contentId, (u8 *)compositeMenu + 0xb0, 0);
+        stringTableSourceKind = 3;
         break;
     case 0:
-        r5 = 4;
+        stringTableSourceKind = 4;
         break;
     case 7:
-        r5 = 5;
+        stringTableSourceKind = 5;
         break;
     }
-    MenuWidget_ApplyCompositeEntrySaveUpdates(o);
-    if (o->f100 != 0) {
-        ResourceLoad_RequestDestroy(o->f100);
-        o->f100 = 0;
+    MenuWidget_ApplyCompositeEntrySaveUpdates(compositeMenu);
+    if (compositeMenu->resourceLoadGroup != 0) {
+        ResourceLoad_RequestDestroy(compositeMenu->resourceLoadGroup);
+        compositeMenu->resourceLoadGroup = 0;
     }
-    if (o->ffc_4) {
+    if (compositeMenu->contentPanelOnly) {
         return 0;
     }
-    w = r5 | (o->f86 << 16);
-    L.m.a = 6;
-    L.m.b = 0xff;
-    L.m.w = w;
-    cnt++;
-    if (o->f84 == 5 && data_ov007_02142970 != 2) {
-        cnt = cnt + MenuWidget_BuildPreviewUnitLoadDescriptors(o->f86, L.b, L.a, 4);
+    stringTableResourceKey = stringTableSourceKind | (compositeMenu->contentId << 16);
+    loadStorage.contentLoadDescriptor.descriptorType = 6;
+    loadStorage.contentLoadDescriptor.allocationHeapId = 0xff;
+    loadStorage.contentLoadDescriptor.resourceKey = stringTableResourceKey;
+    descriptorCount++;
+    if (compositeMenu->menuKind == 5 && data_ov007_02142970 != 2) {
+        descriptorCount = descriptorCount + MenuWidget_BuildPreviewUnitLoadDescriptors(compositeMenu->contentId, loadStorage.previewLoadDescriptorBytes, loadStorage.previewLoadPayloadBytes, 4);
     }
-    o->f100 = ResourceLoad_Start(&L.m, cnt, o);
-    o->f8c = L.m.w;
+    compositeMenu->resourceLoadGroup = ResourceLoad_Start(&loadStorage.contentLoadDescriptor, descriptorCount, compositeMenu);
+    compositeMenu->stringTableResourceKey = loadStorage.contentLoadDescriptor.resourceKey;
     return 1;
 }

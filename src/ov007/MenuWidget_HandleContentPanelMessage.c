@@ -8,13 +8,13 @@ typedef struct MenuWidgetVisibilityElementAccess {
 } MenuWidgetVisibilityElementAccess;
 typedef struct MenuWidgetContentPanelAccess {
     u8 pad0[0x7c];
-    u8 f7c;
+    u8 widgetKind;
     u8 pad1[3];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    s32 b4 : 1;
+    s32 ready : 1;
+    s32 closeRequested : 1;
+    s32 closing : 1;
+    s32 closed : 1;
+    s32 destroyWhenClosed : 1;
     s32 b5 : 1;
 } MenuWidgetContentPanelAccess;
 typedef struct MenuWidgetLayoutRectAccess {
@@ -25,28 +25,28 @@ typedef struct MenuWidgetLayoutRectAccess {
     u16 height;
 } MenuWidgetLayoutRectAccess;
 typedef struct MenuWidgetTransitionWords {
-    u16 a[8];
+    u16 descriptorWords[8];
 } MenuWidgetTransitionWords;
 
 extern u32 MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern u32 MenuWidget_GetGridContentFlowLayoutResource(void);
 extern u32 ClanPub_GetResource(void);
-extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
-extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *a, u32 b);
-extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *o, u8 a);
+extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, u32 layoutId, void *parentObject);
+extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *element, u8 visible);
 extern u32 Graphics_AdvancePolygonId(void);
-extern void UiElement_ApplyReferencedImageListAttributesThunk(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
-extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
-extern void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanelAccess *a);
-extern void UiObj_SetRect(MenuWidgetContentPanelAccess *a, s32 b, s32 c, u32 d, u32 e);
-extern void UiObj_ConfigureTransitions(MenuWidgetContentPanelAccess *a, MenuWidgetTransitionWords *b);
-extern void UiObj_SetDrawPriority(MenuWidgetContentPanelAccess *a, u32 b);
-extern void UiObj_ShowTree(MenuWidgetContentPanelAccess *a);
-extern void UiObj_HideTree(MenuWidgetContentPanelAccess *a);
-extern void UiElement_UpdateImagePolygonIds(MenuWidgetVisibilityElementAccess *o);
-extern void UiObj_SaveRenderCounters(MenuWidgetContentPanelAccess *a);
-extern void UiObj_RestoreRenderCounters(MenuWidgetContentPanelAccess *a);
-extern void UiObj_Destroy(MenuWidgetContentPanelAccess *a);
+extern void UiElement_ApplyReferencedImageListAttributesThunk(MenuWidgetVisibilityElementAccess *element, u32 attributeMode, u32 attributeValue);
+extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanelAccess *contentPanel, u32 menuKind, u32 contentId);
+extern void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanelAccess *contentPanel);
+extern void UiObj_SetRect(MenuWidgetContentPanelAccess *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ConfigureTransitions(MenuWidgetContentPanelAccess *object, MenuWidgetTransitionWords *transitionDescriptors);
+extern void UiObj_SetDrawPriority(MenuWidgetContentPanelAccess *object, u32 drawPriority);
+extern void UiObj_ShowTree(MenuWidgetContentPanelAccess *object);
+extern void UiObj_HideTree(MenuWidgetContentPanelAccess *object);
+extern void UiElement_UpdateImagePolygonIds(MenuWidgetVisibilityElementAccess *element);
+extern void UiObj_SaveRenderCounters(MenuWidgetContentPanelAccess *object);
+extern void UiObj_RestoreRenderCounters(MenuWidgetContentPanelAccess *object);
+extern void UiObj_Destroy(MenuWidgetContentPanelAccess *object);
 extern u32 Stub_ReturnZero(MenuWidgetContentPanelAccess *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern u16 gMenuWidgetContentPanelVisibilityElementIds[];
@@ -65,7 +65,7 @@ u32 MenuWidget_HandleContentPanelMessage(MenuWidgetContentPanelAccess *window, u
         u32 layoutResource;
         u32 elementIndex;
         MenuWidgetTransitionWords transitionWords;
-        window->f7c = 5;
+        window->widgetKind = 5;
         switch (data_ov007_02142970[0]) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
@@ -119,12 +119,12 @@ cnd:
         break;
     }
     case 5:
-        window->b0 = 1;
+        window->ready = 1;
         break;
     case 8:
-        if (window->b1) {
+        if (window->closeRequested) {
             UiObj_HideTree(window);
-            window->b1 = 0;
+            window->closeRequested = 0;
         }
         break;
     case 10:
@@ -140,8 +140,8 @@ cnd:
         }
         break;
     case 6:
-        window->b3 = 1;
-        if (window->b4) {
+        window->closed = 1;
+        if (window->destroyWhenClosed) {
             UiObj_Destroy(window);
         }
         break;

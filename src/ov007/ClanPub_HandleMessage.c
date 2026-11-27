@@ -56,8 +56,8 @@ extern void MapCursor_EnsureUpdateAndDrawTasks(void);
 extern void MapCursor_StopUpdateAndDrawTasks(void);
 extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
 extern void Task_Kill(u32 a);
-extern void func_ov007_02132ff4(void);
-extern void func_ov007_02133000(void);
+extern void ClanPub_UpdateSubDisplayTransitionStateTask(void);
+extern void ClanPub_DrawSharedSubDisplayTask(void);
 extern void ClanPub_UpdateEntries(ClanPubWindowAccess *a);
 extern void ClanPub_SetState(ClanPubWindowAccess *a, u32 b);
 extern u32 ClanPub_ProcessState(ClanPubWindowAccess *a);
@@ -98,8 +98,8 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         MenuWidget_SetResourceSource(2);
         MenuWidget_SetVariantSelector(0);
         MapCursor_EnsureUpdateAndDrawTasks();
-        window->f2d8 = Task_Create(3, func_ov007_02132ff4, 0, 0xa4);
-        window->f2dc = Task_Create(3, func_ov007_02133000, 0, 0xa4);
+        window->f2d8 = Task_Create(3, ClanPub_UpdateSubDisplayTransitionStateTask, 0, 0xa4);
+        window->f2dc = Task_Create(3, ClanPub_DrawSharedSubDisplayTask, 0, 0xa4);
         gClanPubWindow = window;
         break;
     }

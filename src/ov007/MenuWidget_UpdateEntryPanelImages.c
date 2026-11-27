@@ -12,12 +12,12 @@ typedef struct MenuWidgetPanelVisibilityGroup {
     u8 *elementListDescriptor;
 } MenuWidgetPanelVisibilityGroup;
 
-extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
-extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *a, u32 b);
-extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
-extern void UiImage_SetPaletteIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
-extern void MenuWidget_SetElementListVisibility(u8 *a, u8 *b, u32 c, u32 d);
-extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
+extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *elements, u32 elementId);
+extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *imageElement, u32 rectIndex);
+extern void UiImage_SetPaletteIndex(MenuWidgetPanelElementVisibilityAccess *imageElement, u32 paletteIndex);
+extern void MenuWidget_SetElementListVisibility(u8 *ownerWindow, u8 *elementIds, u32 elementCount, u32 visible);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
 extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern MenuWidgetPanelVisibilityGroup (gMenuWidgetPanelVisibilityPresets)[][3];

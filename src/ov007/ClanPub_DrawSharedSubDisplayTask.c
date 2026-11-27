@@ -2,7 +2,7 @@
 
 extern void MenuGraphics_DrawSharedSubDisplay(void);
 
-void func_ov007_02133000(void)
+void ClanPub_DrawSharedSubDisplayTask(void)
 {
     MenuGraphics_DrawSharedSubDisplay();
 }
