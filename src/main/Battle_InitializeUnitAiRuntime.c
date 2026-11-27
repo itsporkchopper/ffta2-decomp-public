@@ -23,7 +23,7 @@ extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Rand_NextU32(s32);
 extern s32 Unit_TestFlag(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern s32 func_020ca144(T *);
+extern s32 Battle_HasFilteredUnitWithTable20Record204Flag(T *);
 extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
@@ -90,7 +90,7 @@ c1:
     if (Unit_TestFlag(p0, 0x20) != 0) t->fl &= ~1;
     flag = chk(p0);
     if (flag != 0) t->fl &= ~2;
-    if (func_020ca144(t) != 0) t->fl |= 8;
+    if (Battle_HasFilteredUnitWithTable20Record204Flag(t) != 0) t->fl |= 8;
     n = UnitList_CollectUnits(5, 0, buf, 0xc);
     cnt = 0;
     sum = 0;

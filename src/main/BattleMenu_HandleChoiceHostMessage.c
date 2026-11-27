@@ -96,7 +96,7 @@ typedef struct {
 
 extern u32 gBattleMenuChoiceHost;
 extern E gBattleMenuFirstRememberedChoiceValue[];
-extern E2 data_02131132[];
+extern E2 gBattleMenuFirstRememberedChoiceDisplayRow[];
 extern V4 gBattleMenuChoiceResult;
 extern G gBattleMenuChoiceConfiguration;
 extern void BattleMenu_ResetChoiceState(void);
@@ -174,7 +174,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
         }
         if (q->m1 != 0 && q->idx != 11 && q->idx != 12) {
             gBattleMenuFirstRememberedChoiceValue[q->idx].a = q->m1;
-            data_02131132[q->idx].b = q->m2;
+            gBattleMenuFirstRememberedChoiceDisplayRow[q->idx].b = q->m2;
         }
         gBattleMenuChoiceResult = s->v5b4;
         BattleMenu_CreateCurrentChoiceList(s, q->b7);
@@ -264,7 +264,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
                 Sound_PlayMenuEffect(1);
                 BattleMenu_ProcessChoiceConfirmation(s);
                 gBattleMenuFirstRememberedChoiceValue[s->w.state].a = Obj_GetSelectedItemById(s->f84);
-                data_02131132[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
+                gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }
@@ -277,7 +277,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             fe34:
                 Sound_PlayMenuEffect(4);
                 gBattleMenuFirstRememberedChoiceValue[s->w.state].a = 0;
-                data_02131132[s->w.state].b = 0;
+                gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b = 0;
                 Obj_RequestCloseById(s->f84);
                 s->w.x15 = 0;
             }
@@ -316,7 +316,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
                 gBattleMenuChoiceResult = s->v5b4;
             }
             gBattleMenuChoiceConfiguration.m1 = gBattleMenuFirstRememberedChoiceValue[s->w.state].a;
-            gBattleMenuChoiceConfiguration.m2 = data_02131132[s->w.state].b;
+            gBattleMenuChoiceConfiguration.m2 = gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b;
             UiObj_RequestDestroy(s);
             if (s != 0) {
                 s->f78 |= 0x80;

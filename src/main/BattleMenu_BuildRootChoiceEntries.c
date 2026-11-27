@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 gBattleMenuCurrentTextRequestEnabled;
 extern struct { u16 h; u16 p; } gBattleMenuFirstRememberedChoiceValue[];
-extern struct { u8 b; u8 p[3]; } data_02131132[];
+extern struct { u8 b; u8 p[3]; } gBattleMenuFirstRememberedChoiceDisplayRow[];
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 SaveData_GetTileFlagsAtPosition(u32 a, u32 b);
@@ -101,7 +101,7 @@ s32 BattleMenu_BuildRootChoiceEntries(S *self, A *a, u8 *b)
     a->f1a = n + 3;
     if (gBattleMenuFirstRememberedChoiceValue[self->id].h == 0) {
         gBattleMenuFirstRememberedChoiceValue[self->id].h = 2;
-        data_02131132[self->id].b = 0;
+        gBattleMenuFirstRememberedChoiceDisplayRow[self->id].b = 0;
     }
     k = 0;
     goto cond;
@@ -109,7 +109,7 @@ body:
     if (n + 3 == 4 && k == 0) goto next;
     if (BitArray_Test((u8 *)self + 0x3c4 + 0x400, k) != 0) goto next;
     gBattleMenuFirstRememberedChoiceValue[self->id].h = *(u16 *)(b + k * 2 + 0x408);
-    data_02131132[self->id].b = 0;
+    gBattleMenuFirstRememberedChoiceDisplayRow[self->id].b = 0;
     goto done;
 next:
     k++;

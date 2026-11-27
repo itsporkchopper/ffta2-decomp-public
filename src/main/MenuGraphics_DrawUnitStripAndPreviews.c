@@ -22,7 +22,7 @@ extern u8 gMenuGraphicsStatusTextObjectId[];
 extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
 extern u8 gMenuGraphicsUnitPropertyIconStates[];
 extern s16 data_02130ef4[];
-extern struct { u8 pad[0xc2]; u16 cachedDetailMessageId; } data_02130b10;
+extern struct { u8 pad[0xc2]; u16 cachedDetailMessageId; } gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage;
 extern u8 gMenuGraphicsUnitStripFormattedValueTextBuffer[];
 extern u8 gMenuGraphicsUnitStripSecondaryScaleState[];
 extern MenuGraphicsUnitPreviewStateView gMenuGraphicsFirstUnitPreviewState[];
@@ -169,7 +169,7 @@ L7398:
                 MenuGraphics_DrawSubSpriteGroup(FC + 0x1d8, 0x80, 0x5f, -1, 2, -1);
             }
         }
-        if (r6 == data_02130b10.cachedDetailMessageId) {
+        if (r6 == gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage.cachedDetailMessageId) {
             r4 = 0;
             unitFlagTestPassed = ((Unit_GetProperty(centerUnit, 8) & 0x20) != 0) ? 1 : r4;
             if (unitFlagTestPassed != 0) {

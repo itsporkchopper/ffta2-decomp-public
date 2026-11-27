@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } Fl;
 typedef struct { u8 on; u8 cnt; u8 pad[2]; u32 w[12]; u8 pad2[0x58 - 0x34]; Fl fl[12]; } G;
-extern G data_021306d8;
+extern G gMenuGraphicsUnitListTransitionHeader;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0xc0]; u32 fc0; u8 pad2[0x864 - 0xc4]; u32 f864; } data_02130510;
 extern void MenuGraphics_ResumeUnitStripUpdates(void);
@@ -14,7 +14,7 @@ static inline BOOL t4(u32 a) { return (Unit_GetProperty(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 void MenuGraphics_StartUnitStripUnitListTransition(u32 *list, s32 n, u8 flag) {
-    G *g = (G *)(u32)&data_021306d8;
+    G *g = (G *)(u32)&gMenuGraphicsUnitListTransitionHeader;
     u32 cur;
     s32 i;
     Fl *f;

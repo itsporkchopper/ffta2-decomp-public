@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
-typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 f6c1; u8 pad2[0x14]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } G5;
-typedef struct { u8 pad[0x2e0]; s32 f2e0; s32 f2e4; s32 f2e8; s32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } E;
-typedef struct { u8 b0; u8 pad[3]; s32 f4; u8 pad2[8]; } Slot;
+typedef struct { s32 unit; s16 drawX; s16 drawY; u16 yVelocity; s16 targetX; s16 xStep; u8 pad[2]; u8 statusIconState[0x1c]; u8 affineIndex; u8 unitMaskOneSet : 1; u8 pad3[2]; } MenuGraphicsUnitStripSetupSlotView;
+typedef struct { MenuGraphicsUnitStripSetupSlotView stripSlots[9]; s32 stripState; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 f6c1; u8 pad2[0x14]; u8 stripDisplayMode; u8 pad3[0x95]; u8 collectedUnitCount; } MenuGraphicsUnitStripSetupStateView;
+typedef struct { u8 pad[0x2e0]; s32 unitKey; s32 fileHandle; s32 readByteCount; s32 readBuffer; u8 pad2[0x2f4 - 0x2f0]; } MenuGraphicsUnitResourceReadEntryView;
+typedef struct { u8 reserved; u8 pad[3]; s32 unitKey; u8 pad2[8]; } MenuGraphicsUnitTransferSlotPrefixView;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern G5 data_02130510;
-extern struct { u8 pad[0x90]; E e[0x18]; } *gMenuGraphicsUnitResourceState;
+extern MenuGraphicsUnitStripSetupStateView data_02130510;
+extern struct { u8 pad[0x90]; MenuGraphicsUnitResourceReadEntryView e[0x18]; } *gMenuGraphicsUnitResourceState;
 extern s32 data_02130c04[];
 extern u8 gMenuGraphicsSharedSubObjResource8LoadPrefix[];
 extern struct { u8 pad[0x18]; void *f18; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
@@ -36,13 +36,13 @@ extern void MenuGraphics_SetUnitStripCountAndResetState(s32);
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
-    Ent *e;
+    MenuGraphicsUnitStripSetupSlotView *e;
     u32 i;
-    s32 ofs;
+    s32 initialStripOffsetX;
     s32 *list;
     s32 j;
-    E *p;
-    s32 buf[9];
+    MenuGraphicsUnitResourceReadEntryView *p;
+    s32 cachedOrderUnits[9];
     if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0) {
         return 0;
     }
@@ -74,7 +74,7 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
         break;
     case 12:
         MenuGraphics_InitializeState();
-        ofs = 0;
+        initialStripOffsetX = 0;
         break;
     case 13:
         MenuGraphics_InitializeState();
@@ -88,46 +88,46 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
     data_02130510.f6c1 = 0xff;
     goto c0;
 b0:
-    ((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].b0 = 0;
-    ((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].f4 = 0;
+    ((MenuGraphicsUnitTransferSlotPrefixView *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].reserved = 0;
+    ((MenuGraphicsUnitTransferSlotPrefixView *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].unitKey = 0;
     i++;
 c0:
     if (i < 9) goto b0;
     switch (mode) {
     case 0:
-        data_02130510.f6d6 = 1;
-        ofs = 0x100;
+        data_02130510.stripDisplayMode = 1;
+        initialStripOffsetX = 0x100;
         j = UnitList_CollectUnits(UnitList_GetSavedSceneFilterMask(), 0, data_02130c04, 0x18);
         list = (s32 *)&data_02130510;
         i = 0;
-        ((G5 *)list)->f76c = j;
+        ((MenuGraphicsUnitStripSetupStateView *)list)->collectedUnitCount = j;
         goto c1;
     b1:
         p = &gMenuGraphicsUnitResourceState->e[i];
-        p->f2e0 = data_02130c04[i];
-        p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        p->unitKey = data_02130c04[i];
+        p->readBuffer = MenuGraphics_BeginUnitResourceRead(p->unitKey, &p->fileHandle, &p->readByteCount, 0);
         i++;
     c1:
-        if (i < ((G5 *)list)->f76c) goto b1;
+        if (i < ((MenuGraphicsUnitStripSetupStateView *)list)->collectedUnitCount) goto b1;
         break;
     case 2:
-        data_02130510.f6d6 = 2;
-        ofs = 0x100;
+        data_02130510.stripDisplayMode = 2;
+        initialStripOffsetX = 0x100;
         j = UnitList_CollectUnits(7, 0, data_02130c04, 0x18);
         list = (s32 *)&data_02130510;
         i = 0;
-        ((G5 *)list)->f76c = j;
+        ((MenuGraphicsUnitStripSetupStateView *)list)->collectedUnitCount = j;
         goto c2;
     b2:
         p = &gMenuGraphicsUnitResourceState->e[i];
-        p->f2e0 = data_02130c04[i];
-        p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
+        p->unitKey = data_02130c04[i];
+        p->readBuffer = MenuGraphics_BeginUnitResourceRead(p->unitKey, &p->fileHandle, &p->readByteCount, 0);
         i++;
     c2:
-        if (i < ((G5 *)list)->f76c) goto b2;
+        if (i < ((MenuGraphicsUnitStripSetupStateView *)list)->collectedUnitCount) goto b2;
         break;
     case 1:
-        ofs = 0x80;
+        initialStripOffsetX = 0x80;
         MenuGraphics_ReleaseSprites(gMenuGraphicsSharedSubObjResource8LoadPrefix, 0);
         if (gMenuGraphicsSharedSubObjResource5LoadPrefix.f18 != 0) {
             Mem_FreeThunk(gMenuGraphicsSharedSubObjResource5LoadPrefix.f18);
@@ -138,7 +138,7 @@ c0:
             Mem_FreeThunk(gMenuGraphicsUnitStripObjPaletteResource.f14);
             gMenuGraphicsUnitStripObjPaletteResource.f14 = 0;
         }
-        data_02130510.f6d6 = 0;
+        data_02130510.stripDisplayMode = 0;
         list = Battle_GetUnitTable();
         j = 0;
         i = 0;
@@ -148,10 +148,10 @@ c0:
         p = &gMenuGraphicsUnitResourceState->e[j];
         { s32 v = list[i];
         if (v != 0) {
-            p->f2e0 = v;
-            p->f2ec = MenuGraphics_BeginUnitResourceRead(v, &p->f2e4, &p->f2e8, 0);
-            if (p->f2ec == 0) {
-                p->f2e0 = (s32)e;
+            p->unitKey = v;
+            p->readBuffer = MenuGraphics_BeginUnitResourceRead(v, &p->fileHandle, &p->readByteCount, 0);
+            if (p->readBuffer == 0) {
+                p->unitKey = (s32)e;
             } else {
                 j = (j + 1) & 0xff;
             }
@@ -159,25 +159,25 @@ c0:
         i++;
     c3:
         if (i < 0x12) goto b3;
-        Battle_CopyCachedUnitOrder(buf, -4, 9);
+        Battle_CopyCachedUnitOrder(cachedOrderUnits, -4, 9);
         break;
     }
     i = 0;
     goto c4;
 b4:
-    e = &data_02130510.e[i];
-    e->f4 = ofs + gMenuGraphicsUnitStripSlotXPositionsAfterFirst[i];
-    if (e->f4 > 0x1f0) {
-        e->f4 = 0x1f0;
+    e = &data_02130510.stripSlots[i];
+    e->drawX = initialStripOffsetX + gMenuGraphicsUnitStripSlotXPositionsAfterFirst[i];
+    if (e->drawX > 0x1f0) {
+        e->drawX = 0x1f0;
     }
-    e->f6 = 0xb8;
-    e->fa = gMenuGraphicsUnitStripFirstSlotX[i];
-    e->fc = FX_DivS32(0xb8 - 0x1b8, 0x19);
+    e->drawY = 0xb8;
+    e->targetX = gMenuGraphicsUnitStripFirstSlotX[i];
+    e->xStep = FX_DivS32(0xb8 - 0x1b8, 0x19);
     if (i == 0) goto n4;
     switch (mode) {
     case 0:
     case 2:
-        { s32 xx = i - 4; u8 n = data_02130510.f76c;
+        { s32 xx = i - 4; u8 n = data_02130510.collectedUnitCount;
         if (n > 6) goto wa;
         if (xx < 0 || xx >= n) goto n4;
         goto st;
@@ -193,26 +193,26 @@ b4:
     we:
         if (xx >= n) goto wd;
     st:
-        e->id = data_02130c04[xx];
-        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0; }
+        e->unit = data_02130c04[xx];
+        e->unitMaskOneSet = (Unit_GetProperty(e->unit, 8) & 1) != 0; }
         break;
     case 1:
-        e->id = buf[i];
-        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
+        e->unit = cachedOrderUnits[i];
+        e->unitMaskOneSet = (Unit_GetProperty(e->unit, 8) & 1) != 0;
         break;
     }
-    if (MenuGraphics_IsUnitResourceKeyReserved(e->id) == 0) {
-        Slot *s;
-        Slot *q;
+    if (MenuGraphics_IsUnitResourceKeyReserved(e->unit) == 0) {
+        MenuGraphicsUnitTransferSlotPrefixView *s;
+        MenuGraphicsUnitTransferSlotPrefixView *q;
         u32 k;
         k = 0;
 
         goto c5;
     b5:
-        q = &((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[k];
-        if (q->b0 == 0) {
-            q->b0 = 1;
-            q->f4 = e->id;
+        q = &((MenuGraphicsUnitTransferSlotPrefixView *)*(u8 **)&gMenuGraphicsUnitResourceState)[k];
+        if (q->reserved == 0) {
+            q->reserved = 1;
+            q->unitKey = e->unit;
             goto d5;
         }
         k++;
@@ -221,12 +221,12 @@ b4:
     d5:
         ;
     }
-    MenuGraphics_RebuildUnitStatusIconSelection(e->sub, e->id);
+    MenuGraphics_RebuildUnitStatusIconSelection(e->statusIconState, e->unit);
 n4:
     i++;
 c4:
     if (i < 9) goto b4;
-    data_02130510.f1b0 = 2;
+    data_02130510.stripState = 2;
     data_02130510.f1b8 = 0x1000;
     data_02130510.f1bc = 0x500;
     data_02130510.f1c0 = 0x2000;
@@ -235,7 +235,7 @@ c4:
     switch (mode) {
     case 0:
     case 2:
-        MenuGraphics_SetUnitStripCountAndResetState(data_02130510.f76c);
+        MenuGraphics_SetUnitStripCountAndResetState(data_02130510.collectedUnitCount);
         break;
     case 1:
         MenuGraphics_SetUnitStripCountAndResetState(0x14);

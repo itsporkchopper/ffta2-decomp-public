@@ -9,7 +9,7 @@ extern void *Unit_GetProperty(s32, s32);
 extern s32 BitArray_Test(void *, s32);
 extern s32 SystemData_TestTable20Record204EvenBit(s32);
 
-s32 func_020ca144(A *a)
+s32 Battle_HasFilteredUnitWithTable20Record204Flag(A *a)
 {
     s32 buf[12];
     s32 n, i, j, f;

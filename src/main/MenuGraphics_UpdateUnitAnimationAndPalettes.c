@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct { u32 f0; void *f4; u8 f8[0x500]; u32 f508; u32 f50c; u32 f510; u32 f514; u8 f518; u8 f519; u8 pad[6]; } Cur;
+typedef struct { u32 resourceLoadState; void *unit; u8 alternateImageFrames[0x500]; u32 fileHandle; u32 readByteCount; u32 readBuffer; u32 animationStepCounter; u8 animationStepIndex; u8 cachedAnimationStepIndex; u8 pad[6]; } MenuGraphicsUnitAnimationSlotView;
 typedef struct {
-    u8 d[0x280]; u8 f280[0x20]; u8 f2a0[0x20]; u8 f2c0[0x20]; void *key; u8 pad[0x0c]; u8 f2f0; u8 f2f1; u8 pad2[2];
-} B;
-typedef struct { u8 p0[0x90]; B b[0x18]; } GG;
-typedef struct { u32 id; void *key; u32 f8; u32 fc; } E16;
+    u8 baseImage[0x280]; u8 sourcePalette[0x20]; u8 stagedPalette[0x20]; u8 effectPalette[0x20]; void *key; u8 pad[0x0c]; u8 cachedPaletteEffectMode; u8 cachedPaletteIntensity; u8 pad2[2];
+} MenuGraphicsUnitImagePaletteEntryView;
+typedef struct { u8 p0[0x90]; MenuGraphicsUnitImagePaletteEntryView unitResourceEntries[0x18]; } MenuGraphicsUnitPaletteResourceStateView;
+typedef struct { u32 id; void *key; u32 imageTransferByteOffset; u32 paletteTransferByteOffset; } MenuGraphicsUnitTransferSlotView;
 extern u8 *gMenuGraphicsUnitResourceState;
-typedef struct { u8 pad[0x14]; s32 f14; } H;
-extern H gMenuGraphicsSubDisplayTransitionOffsetX;
+typedef struct { u8 pad[0x14]; s32 subDisplayState; } MenuGraphicsSubDisplayStatePrefixView;
+extern MenuGraphicsSubDisplayStatePrefixView gMenuGraphicsSubDisplayTransitionOffsetX;
 extern u8 data_0211d304[];
 extern void *MenuGraphics_GetSelectedUnit(void);
 extern void *MenuGraphics_FindUnitTransferSlot(void *k);
@@ -31,124 +31,124 @@ extern s32 ItemData_IsWeapon(void *k);
 #pragma opt_loop_invariants off
 void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
 {
-    s32 i;
-    Cur *cur;
+    s32 resourceSlotIndex;
+    MenuGraphicsUnitAnimationSlotView *animationSlot;
     void *key;
-    u8 *g;
-    s32 nv;
-    E16 *e;
-    B *b;
-    u8 sp0;
-    g = gMenuGraphicsUnitResourceState;
-    cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
+    u8 *resourceStateBase;
+    s32 paletteEffectMode;
+    MenuGraphicsUnitTransferSlotView *transferSlot;
+    MenuGraphicsUnitImagePaletteEntryView *paletteResourceEntry;
+    u8 paletteIntensity;
+    resourceStateBase = gMenuGraphicsUnitResourceState;
+    animationSlot = (MenuGraphicsUnitAnimationSlotView *)(resourceStateBase + 0x4778) + *(u8 *)(resourceStateBase + 0x4770);
     key = MenuGraphics_GetSelectedUnit();
-    if (gMenuGraphicsUnitResourceState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || cur == 0) return;
-    if (cur->f4 == key) {
-        switch (cur->f0) {
+    if (gMenuGraphicsUnitResourceState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState == 10 || animationSlot == 0) return;
+    if (animationSlot->unit == key) {
+        switch (animationSlot->resourceLoadState) {
         case 1:
-            cur->f510 = MenuGraphics_BeginUnitResourceRead(cur->f4, &cur->f508, &cur->f50c, 0);
-            cur->f0 = 2;
+            animationSlot->readBuffer = MenuGraphics_BeginUnitResourceRead(animationSlot->unit, &animationSlot->fileHandle, &animationSlot->readByteCount, 0);
+            animationSlot->resourceLoadState = 2;
             break;
         case 2:
-            if (MenuGraphics_PollUnitResourceRead(&cur->f508, 0, 0, cur->f510) != 0) {
-                MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8, &cur->f510, 1, 0);
-                MenuGraphics_CopyUnitImageFromReadBuffer(cur->f8 + 0x280, &cur->f510, 2, 1);
-                cur->f0 = 3;
+            if (MenuGraphics_PollUnitResourceRead(&animationSlot->fileHandle, 0, 0, animationSlot->readBuffer) != 0) {
+                MenuGraphics_CopyUnitImageFromReadBuffer(animationSlot->alternateImageFrames, &animationSlot->readBuffer, 1, 0);
+                MenuGraphics_CopyUnitImageFromReadBuffer(animationSlot->alternateImageFrames + 0x280, &animationSlot->readBuffer, 2, 1);
+                animationSlot->resourceLoadState = 3;
             }
             break;
         case 3:
             {
-                E16 *e3;
-                u32 lim;
-                e3 = MenuGraphics_FindUnitTransferSlot(key);
-                lim = 0xc;
-                if (e3 == 0) break;
-                if (Unit_TestFlagSafe(key, 0x16) != 0) lim >>= 1;
-                else if (Unit_TestFlagSafe(key, 0x17) != 0) lim <<= 1;
+                MenuGraphicsUnitTransferSlotView *selectedUnitTransferSlot;
+                u32 animationStepThreshold;
+                selectedUnitTransferSlot = MenuGraphics_FindUnitTransferSlot(key);
+                animationStepThreshold = 0xc;
+                if (selectedUnitTransferSlot == 0) break;
+                if (Unit_TestFlagSafe(key, 0x16) != 0) animationStepThreshold >>= 1;
+                else if (Unit_TestFlagSafe(key, 0x17) != 0) animationStepThreshold <<= 1;
                 if (*(s32 *)(gMenuGraphicsUnitResourceState + 0x56d8) != 0) {
-                    cur->f514++;
-                    if (cur->f514 > lim) {
-                        cur->f514 = 0;
-                        cur->f518++;
-                        if (cur->f518 == 4) cur->f518 = 0;
+                    animationSlot->animationStepCounter++;
+                    if (animationSlot->animationStepCounter > animationStepThreshold) {
+                        animationSlot->animationStepCounter = 0;
+                        animationSlot->animationStepIndex++;
+                        if (animationSlot->animationStepIndex == 4) animationSlot->animationStepIndex = 0;
                     }
                 }
                 if (Unit_TestFlagSafe(key, 0x18) != 0 || Unit_TestFlagSafe(key, 3) != 0 || Unit_TestFlagSafe(key, 9) != 0) {
-                    cur->f518 = 0;
-                    cur->f514 = 0;
+                    animationSlot->animationStepIndex = 0;
+                    animationSlot->animationStepCounter = 0;
                 }
-                if (cur->f518 != cur->f519) {
-                    u32 c = data_0211d304[cur->f518];
-                    if (c == 0) MenuGraphics_QueueUnitResourceTransfers(e3);
-                    else TransferQueue_Push(0x23, e3->f8, cur->f8 + (c - 1) * 0x280, 0x280);
-                    cur->f519 = cur->f518;
+                if (animationSlot->animationStepIndex != animationSlot->cachedAnimationStepIndex) {
+                    u32 imageSelector = data_0211d304[animationSlot->animationStepIndex];
+                    if (imageSelector == 0) MenuGraphics_QueueUnitResourceTransfers(selectedUnitTransferSlot);
+                    else TransferQueue_Push(0x23, selectedUnitTransferSlot->imageTransferByteOffset, animationSlot->alternateImageFrames + (imageSelector - 1) * 0x280, 0x280);
+                    animationSlot->cachedAnimationStepIndex = animationSlot->animationStepIndex;
                 }
             }
             break;
         }
     } else {
-        void *r = MenuGraphics_AcquireUnitResourceSlot();
-        i = 0;
+        void *acquiredAnimationSlot = MenuGraphics_AcquireUnitResourceSlot();
+        resourceSlotIndex = 0;
         goto c0;
 b0:
-        if (r == (void *)((Cur *)(gMenuGraphicsUnitResourceState + 0x4778) + i)) {
-            *(u8 *)(gMenuGraphicsUnitResourceState + 0x4770) = i;
+        if (acquiredAnimationSlot == (void *)((MenuGraphicsUnitAnimationSlotView *)(gMenuGraphicsUnitResourceState + 0x4778) + resourceSlotIndex)) {
+            *(u8 *)(gMenuGraphicsUnitResourceState + 0x4770) = resourceSlotIndex;
             goto done;
         }
-        i++;
+        resourceSlotIndex++;
 c0:
-        if (i < 3) goto b0;
+        if (resourceSlotIndex < 3) goto b0;
 done:
         ;
     }
-    i = 0;
+    resourceSlotIndex = 0;
     goto c1;
 b1:
     {
-        b = &((GG *)gMenuGraphicsUnitResourceState)->b[i];
-        if (b->key == 0) goto nx;
-        e = MenuGraphics_FindUnitTransferSlot(b->key);
-        if (e == 0 || e->fc == 0) goto nx;
-        nv = UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(b->key, &sp0) & 0xff;
-        if (nv != b->f2f0) {
-            b->f2f1 = sp0;
-            if (sp0 == 0 || nv == 0) {
-                MI_CpuCopy8(b->f280, b->f2a0, 0x20);
+        paletteResourceEntry = &((MenuGraphicsUnitPaletteResourceStateView *)gMenuGraphicsUnitResourceState)->unitResourceEntries[resourceSlotIndex];
+        if (paletteResourceEntry->key == 0) goto nx;
+        transferSlot = MenuGraphics_FindUnitTransferSlot(paletteResourceEntry->key);
+        if (transferSlot == 0 || transferSlot->paletteTransferByteOffset == 0) goto nx;
+        paletteEffectMode = UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(paletteResourceEntry->key, &paletteIntensity) & 0xff;
+        if (paletteEffectMode != paletteResourceEntry->cachedPaletteEffectMode) {
+            paletteResourceEntry->cachedPaletteIntensity = paletteIntensity;
+            if (paletteIntensity == 0 || paletteEffectMode == 0) {
+                MI_CpuCopy8(paletteResourceEntry->sourcePalette, paletteResourceEntry->stagedPalette, 0x20);
             } else {
-                b->f2f0 = nv;
-                switch (nv & 0xff) {
+                paletteResourceEntry->cachedPaletteEffectMode = paletteEffectMode;
+                switch (paletteEffectMode & 0xff) {
                 case 1:
-                    Palette_Desaturate(b->f2c0, b->f280, sp0, 0x10);
-                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+                    Palette_Desaturate(paletteResourceEntry->effectPalette, paletteResourceEntry->sourcePalette, paletteIntensity, 0x10);
+                    MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
                     break;
                 case 2:
-                    Palette_TintByGrayLevelToRgb31G10B0(b->f2c0, b->f280, sp0, 0x10);
-                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+                    Palette_TintByGrayLevelToRgb31G10B0(paletteResourceEntry->effectPalette, paletteResourceEntry->sourcePalette, paletteIntensity, 0x10);
+                    MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
                     break;
                 case 3:
-                    Palette_TintByGrayLevelToRgb20G31B10(b->f2c0, b->f280, sp0, 0x10);
-                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+                    Palette_TintByGrayLevelToRgb20G31B10(paletteResourceEntry->effectPalette, paletteResourceEntry->sourcePalette, paletteIntensity, 0x10);
+                    MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
                     break;
                 case 4:
-                    Palette_TintByGrayLevelToRgb20G10B31(b->f2c0, b->f280, sp0, 0x10);
-                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+                    Palette_TintByGrayLevelToRgb20G10B31(paletteResourceEntry->effectPalette, paletteResourceEntry->sourcePalette, paletteIntensity, 0x10);
+                    MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
                     break;
                 case 5:
-                    Palette_TintByGrayLevelToRgb31G20B10(b->f2c0, b->f280, sp0, 0x10);
-                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+                    Palette_TintByGrayLevelToRgb31G20B10(paletteResourceEntry->effectPalette, paletteResourceEntry->sourcePalette, paletteIntensity, 0x10);
+                    MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
                     break;
                 }
             }
         } else {
-            if (sp0 == b->f2f1 || nv == 0) goto nx;
-            b->f2f1 = sp0;
-            if (sp0 == 0) MI_CpuCopy8(b->f280, b->f2a0, 0x20);
-            else MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
+            if (paletteIntensity == paletteResourceEntry->cachedPaletteIntensity || paletteEffectMode == 0) goto nx;
+            paletteResourceEntry->cachedPaletteIntensity = paletteIntensity;
+            if (paletteIntensity == 0) MI_CpuCopy8(paletteResourceEntry->sourcePalette, paletteResourceEntry->stagedPalette, 0x20);
+            else MI_CpuCopy8(paletteResourceEntry->effectPalette, paletteResourceEntry->stagedPalette, 0x20);
         }
-        TransferQueue_Push(0x1e, e->fc, b->f2a0, 0x20);
+        TransferQueue_Push(0x1e, transferSlot->paletteTransferByteOffset, paletteResourceEntry->stagedPalette, 0x20);
     }
 nx:
-    i++;
+    resourceSlotIndex++;
 c1:
-    if (i < 0x18) goto b1;
+    if (resourceSlotIndex < 0x18) goto b1;
 }
