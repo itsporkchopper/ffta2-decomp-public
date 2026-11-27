@@ -10,12 +10,12 @@ typedef struct {
     Z *f10;
 } G;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern u32 ItemMenu_IsAbilityPreviewTaskIdle(void);
 
 u32 ItemMenu_IsAbilityPreviewBusy(void)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     Z *z;
     if (ItemMenu_IsAbilityPreviewTaskIdle() != 0) {
         return 0;

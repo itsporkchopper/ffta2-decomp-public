@@ -5,11 +5,11 @@ typedef struct {
     u32 fc;
 } G;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 
 u32 ItemMenu_IsAbilityPreviewTaskIdle(void)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     if (g == 0) {
         return 1;
     }

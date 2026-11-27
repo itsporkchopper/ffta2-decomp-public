@@ -13,7 +13,7 @@ typedef struct {
     u8 f9;
 } L;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern u8 gItemMenuAbilityPreviewDslNameStorage[];
 extern u8 gItemMenuAbilityPreviewTextureKeyStorage[];
 extern void UiDsl_InitLoadDescriptor(void *p);
@@ -24,7 +24,7 @@ extern u32 ItemIcon_CreateTextureStrip(void *p, u32 a, u32 b);
 void ItemMenu_LoadAbilityPreviewResources(void)
 {
     L l;
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     if (g == 0) {
         return;
     }

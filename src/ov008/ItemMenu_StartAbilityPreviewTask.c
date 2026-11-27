@@ -18,13 +18,13 @@ typedef struct {
     u16 f14;
 } G;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern B *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern void ItemMenu_RunAbilityPreviewTask(void);
 
 void ItemMenu_StartAbilityPreviewTask(u16 v)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     if (g == 0) {
         return;
     }

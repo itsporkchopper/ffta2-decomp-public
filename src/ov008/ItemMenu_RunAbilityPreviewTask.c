@@ -11,7 +11,7 @@ typedef struct {
     s32 state;
 } A;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern u32 UiObj_Create();
 extern void Msg_LoadGroup();
 extern s32 MsgGroup_GetLoadState();
@@ -26,7 +26,7 @@ extern void ItemMenu_HandleAbilityPreviewMessage();
 
 void ItemMenu_RunAbilityPreviewTask(A *a)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     switch (a->state) {
     case 0:
         if (g->f10 == 0) {

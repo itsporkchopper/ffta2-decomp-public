@@ -18,11 +18,11 @@ typedef struct {
     Z *f10;
 } G;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 
 void ItemMenu_SetAbilityPreviewInputEnabled(u32 v)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     Z *z;
     if (g == 0 || (z = g->f10) == 0) {
         return;

@@ -6,14 +6,14 @@ typedef struct {
     u32 f8;
 } G;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern void UiTexture_Release(u32 a);
 extern void UiResource_FreeLoadedData(u32 a);
 extern void Mem_Free(void *p);
 
 void ItemMenu_FreeAbilityPreviewContext(void)
 {
-    G *g = data_ov008_02139d10;
+    G *g = gItemMenuAbilityPreviewContext;
     if (g == 0) {
         return;
     }
@@ -21,6 +21,6 @@ void ItemMenu_FreeAbilityPreviewContext(void)
     UiTexture_Release(g->f8);
     UiResource_FreeLoadedData(g->f0);
     g->f0 = 0;
-    Mem_Free(data_ov008_02139d10);
-    data_ov008_02139d10 = 0;
+    Mem_Free(gItemMenuAbilityPreviewContext);
+    gItemMenuAbilityPreviewContext = 0;
 }

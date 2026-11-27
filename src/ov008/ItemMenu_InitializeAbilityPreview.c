@@ -32,7 +32,7 @@ typedef struct {
     u8 f1d7;
 } O;
 
-extern G *data_ov008_02139d10;
+extern G *gItemMenuAbilityPreviewContext;
 extern u8 gItemMenuAbilityPreviewTransitions[];
 
 extern void UiElements_SetTextBufferSlotBlockCount(void *p, u32 a);
@@ -47,10 +47,10 @@ extern void ItemMenu_DrawAbilityPreviewRow(void);
 void ItemMenu_InitializeAbilityPreview(O *o)
 {
     W *w;
-    w = data_ov008_02139d10->f0;
-    o->f1d0 = data_ov008_02139d10->f14;
-    o->f88 = data_ov008_02139d10->f4;
-    o->f84 = data_ov008_02139d10->f8;
+    w = gItemMenuAbilityPreviewContext->f0;
+    o->f1d0 = gItemMenuAbilityPreviewContext->f14;
+    o->f88 = gItemMenuAbilityPreviewContext->f4;
+    o->f84 = gItemMenuAbilityPreviewContext->f8;
     o->f1d4 = 0xffff;
     o->f1d7 = 1;
     if (o != 0) {

@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
-typedef struct { u8 pad[0x30]; s16 h30; u8 pad2[2]; s16 h34; } Pp;
-typedef struct { u32 f0; u32 f4; u8 f8; u8 pad9[3]; u32 fc; } H;
-typedef struct { u16 a; u8 b2; u8 pad2; u32 pad3; } S2;
+typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*waitCallback)(s32); } *taskContext; } BattleConfirmationTaskView;
+typedef struct { u8 pad[0x30]; s16 worldX; u8 pad2[2]; s16 worldZ; } UnitActorPositionPrefixView;
+typedef struct { u32 abilityId; u32 f4; u8 targetSelectionMode; u8 pad9[3]; u32 explicitTargetUnit; } AbilityTargetSelectionView;
+typedef struct { u16 messageId; u8 b2; u8 pad2; u32 pad3; } UnitWindowSelectionDescriptor;
 typedef struct { u8 a; u8 b; u16 w; } Out;
-typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
+typedef struct { u16 pad : 3; u16 footprintTargetMode : 5; } FootprintTargetModeBitsView;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u8 MapCursor_GetMode(void);
 extern s32 Battle_SetUnitSelectionEnabled(s32 a);
 extern void Battle_DisableCursorHeightWindow(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
 extern s32 Battle_RefreshAbilityTargetHighlights(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
-extern s32 Battle_CollectAbilityTargetUnits(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
+extern s32 Battle_CollectAbilityTargetUnits(u32 *out, u8 *g, s32 obj, void *cmp, AbilityTargetSelectionView *wp, u8 h, u8 k, s32 fl);
 extern void UnitActor_SetPalettePulseEnabledForUnitArray(u32 *a, s32 n, s32 v);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
@@ -47,208 +47,208 @@ extern void Battle_EnableCursorHeightWindow(void);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
-s32 Battle_RunAbilityTargetConfirmation(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, s32 p9, u16 p10, s32 p11)
+s32 Battle_RunAbilityTargetConfirmation(u8 *targetSelectionOutput, u8 *battleContext, s32 actingUnit, UnitActorPositionPrefixView *actingActor, AbilityTargetSelectionView *abilitySelection, u8 targetTileX, u8 targetTileY, s32 selectCursorUnitOnCancel, s32 p9, u16 footprintTargetMode, s32 inputPolicyUnit)
 {
     s16 s6c;
-    u32 (arr138)[18];
-    S2 s70;
-    u8 (buf88)[0xb0];
-    s16 s6a;
-    void *ent;
-    s32 bf;
-    s16 s68;
-    s16 s66;
-    s32 s78[4];
-    s16 s64;
-    s16 s62;
-    s16 s60;
-    s32 i9;
-    u8 s57;
-    Hd *hd;
-    s16 s5e;
-    s16 s5c;
+    u32 (targetUnits)[18];
+    UnitWindowSelectionDescriptor windowSelectionDescriptor;
+    u8 (previewResultBuffer)[0xb0];
+    s16 initialCursorTileX;
+    void *cancelCursorActor;
+    s32 footprintModeActive;
+    s16 initialCursorTileHeight;
+    s16 initialCursorTileY;
+    s32 hitRectangle[4];
+    s16 initialPreviewPercent;
+    s16 initialPreviewValue;
+    s16 previewPercent;
+    s32 selectedTargetIndex;
+    u8 firstTargetTileX;
+    BattleConfirmationTaskView *taskContextView;
+    s16 previewValue;
+    s16 cancelCursorTileX;
     s32 r10;
-    u8 s56;
-    s16 s5a;
-    u8 s55;
-    s32 cnt4c;
-    u8 irq;
-    s32 cnt44;
-    s32 flag34;
-    s32 t40;
-    u8 s54;
-    s32 h3c;
-    s32 flag38;
-    s16 s58;
+    u8 firstTargetTileY;
+    s16 cancelCursorTileHeight;
+    u8 touchX;
+    s32 lastTargetIndex;
+    u8 savedCursorMode;
+    s32 targetCount;
+    s32 savedUnitSelectionEnabled;
+    s32 previewResultCount;
+    u8 touchY;
+    s32 confirmationHitStorage;
+    s32 targetAreaRejected;
+    s16 cancelCursorTileY;
     s32 flag30;
-    s32 v2;
-    s32 ok;
-    MI_CpuFill8(arr138, 0, 0x48);
-    irq = MapCursor_GetMode();
-    if (*(u32 *)(g + 0xc930) & 1) {
-        flag34 = 1;
+    s32 targetAreaWeapon;
+    s32 collectedTargetsAvailable;
+    MI_CpuFill8(targetUnits, 0, 0x48);
+    savedCursorMode = MapCursor_GetMode();
+    if (*(u32 *)(battleContext + 0xc930) & 1) {
+        savedUnitSelectionEnabled = 1;
     } else {
-        flag34 = 0;
+        savedUnitSelectionEnabled = 0;
     }
     Battle_SetUnitSelectionEnabled(0);
     Battle_DisableCursorHeightWindow();
-    if (p10 == 0) {
+    if (footprintTargetMode == 0) {
         if (p9 != 0) {
-            v2 = 0;
+            targetAreaWeapon = 0;
         } else {
-            v2 = Unit_GetNthWeapon(obj, 0);
+            targetAreaWeapon = Unit_GetNthWeapon(actingUnit, 0);
         }
-        if (Battle_RefreshAbilityTargetHighlights(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), (s8)p6, (s8)p7, 1) == 0) return 0;
+        if (Battle_RefreshAbilityTargetHighlights(battleContext, actingUnit, targetAreaWeapon, abilitySelection->abilityId, (u8)(actingActor->worldX / 32), (u8)(actingActor->worldZ / 32), (s8)targetTileX, (s8)targetTileY, 1) == 0) return 0;
     }
-    if (wp->f8 == 1 && wp->fc != 0) {
-        arr138[0] = wp->fc;
-        cnt44 = 1;
-        ok = 0;
+    if (abilitySelection->targetSelectionMode == 1 && abilitySelection->explicitTargetUnit != 0) {
+        targetUnits[0] = abilitySelection->explicitTargetUnit;
+        targetCount = 1;
+        collectedTargetsAvailable = 0;
     } else {
-        cnt44 = Battle_CollectAbilityTargetUnits(arr138, g, obj, P, wp, p6, p7, p10);
-        UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 1);
-        if (cnt44 != 0) {
-            ok = 1;
+        targetCount = Battle_CollectAbilityTargetUnits(targetUnits, battleContext, actingUnit, actingActor, abilitySelection, targetTileX, targetTileY, footprintTargetMode);
+        UnitActor_SetPalettePulseEnabledForUnitArray(targetUnits, targetCount, 1);
+        if (targetCount != 0) {
+            collectedTargetsAvailable = 1;
         } else {
-            ok = 0;
+            collectedTargetsAvailable = 0;
         }
     }
-    i9 = 0;
-    MI_CpuFill8(&s70, 0, 8);
+    selectedTargetIndex = 0;
+    MI_CpuFill8(&windowSelectionDescriptor, 0, 8);
     if (p9 != 0) {
-        s70.a = 0x235b;
-    } else if (p10 != 0) {
-        s70.a = (u32)p10 + 0x234d;
+        windowSelectionDescriptor.messageId = 0x235b;
+    } else if (footprintTargetMode != 0) {
+        windowSelectionDescriptor.messageId = (u32)footprintTargetMode + 0x234d;
     } else {
-        s70.a = wp->f0 + 0xbb8;
+        windowSelectionDescriptor.messageId = abilitySelection->abilityId + 0xbb8;
     }
-    s70.b2 = 2;
-    Battle_SetUnitWindowSelection(obj, 0, 0, &s70);
-    AbilityData_GetRecord(wp->f0);
-    if (ok == 0 || Ability_HasBeyondUnitRelocationOperation(wp->f0) != 0) {
-        MapCursor_SetModeForAbility(p11, wp->f0, 0);
+    windowSelectionDescriptor.b2 = 2;
+    Battle_SetUnitWindowSelection(actingUnit, 0, 0, &windowSelectionDescriptor);
+    AbilityData_GetRecord(abilitySelection->abilityId);
+    if (collectedTargetsAvailable == 0 || Ability_HasBeyondUnitRelocationOperation(abilitySelection->abilityId) != 0) {
+        MapCursor_SetModeForAbility(inputPolicyUnit, abilitySelection->abilityId, 0);
     } else {
-        MapCursor_GetTilePosition(&s6a, &s68, &s66);
-        i9 = UnitList_FindIndexAtTile(arr138, cnt44, (u8)s6a, (u8)s66);
-        if (irq == 0 || i9 < 0) {
-            i9 = 0;
-            Unit_GetTilePosition(arr138[0], &s57, &s56);
-            MapCursor_SetTilePosition(s57, s56);
+        MapCursor_GetTilePosition(&initialCursorTileX, &initialCursorTileHeight, &initialCursorTileY);
+        selectedTargetIndex = UnitList_FindIndexAtTile(targetUnits, targetCount, (u8)initialCursorTileX, (u8)initialCursorTileY);
+        if (savedCursorMode == 0 || selectedTargetIndex < 0) {
+            selectedTargetIndex = 0;
+            Unit_GetTilePosition(targetUnits[0], &firstTargetTileX, &firstTargetTileY);
+            MapCursor_SetTilePosition(firstTargetTileX, firstTargetTileY);
         }
-        MapCursor_SetModeForAbility(p11, wp->f0, 4);
+        MapCursor_SetModeForAbility(inputPolicyUnit, abilitySelection->abilityId, 4);
     }
-    if (p9 == 0 && cnt44 > 0) {
-        t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
-        if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
-            UiWindow_SetPercentAndValue(s64, s62);
+    if (p9 == 0 && targetCount > 0) {
+        previewResultCount = Battle_CalculateAbilityTargetPreview(battleContext, abilitySelection->abilityId, actingUnit, targetUnits[selectedTargetIndex], &initialPreviewPercent, &initialPreviewValue, targetTileX, targetTileY, footprintTargetMode != 0, previewResultBuffer, 4);
+        if (Ability_HasBeyondUnitRelocationOperation(abilitySelection->abilityId) == 0) {
+            UiWindow_SetPercentAndValue(initialPreviewPercent, initialPreviewValue);
         }
     }
     flag30 = 0;
-    if (cnt44 > 1 && Battle_UsesAutomaticUnitCommandInput(p11) == 0) {
+    if (targetCount > 1 && Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) == 0) {
         flag30 = 1;
     }
-    bf = (p10 != 0);
-    r10 = (wp->f8 == 2);
-    Battle_UpdateAbilityTargetWindowAndCursor(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, r10, bf, buf88, t40);
+    footprintModeActive = (footprintTargetMode != 0);
+    r10 = (abilitySelection->targetSelectionMode == 2);
+    Battle_UpdateAbilityTargetWindowAndCursor(battleContext, actingUnit, targetUnits[selectedTargetIndex], abilitySelection->abilityId, flag30, (u8)(actingActor->worldX / 32), (u8)(actingActor->worldZ / 32), targetTileX, targetTileY, p9, r10, footprintModeActive, previewResultBuffer, previewResultCount);
     do {
-        (*(Hd *)(g + 0xc000 + 0x0)).p->f(1);
+        (*(BattleConfirmationTaskView *)(battleContext + 0xc000 + 0x0)).taskContext->waitCallback(1);
     } while (UiWindow_GetSharedMessageWindowState(0) != 4);
-    h3c = HitRects_InitIndexedStorage(0);
-    if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) {
-        s78[0] = 0;
-        s78[1] = 0;
-        s78[2] = 0x100;
-        s78[3] = 0xc0;
-        HitRects_Add(h3c, s78, 0x10);
-        HitRects_Register(h3c);
-    } else if (cnt44 > 0) {
+    confirmationHitStorage = HitRects_InitIndexedStorage(0);
+    if (Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0) {
+        hitRectangle[0] = 0;
+        hitRectangle[1] = 0;
+        hitRectangle[2] = 0x100;
+        hitRectangle[3] = 0xc0;
+        HitRects_Add(confirmationHitStorage, hitRectangle, 0x10);
+        HitRects_Register(confirmationHitStorage);
+    } else if (targetCount > 0) {
         if (p9 == 0) {
-            if (UiWindow_GetPercentValueBounds(s78) != 0) HitRects_Add(h3c, s78, 0x10);
+            if (UiWindow_GetPercentValueBounds(hitRectangle) != 0) HitRects_Add(confirmationHitStorage, hitRectangle, 0x10);
         }
-        if (UiWindow_GetTargetConfirmationHitRect(s78) != 0) HitRects_Add(h3c, s78, 0x10);
-        HitRects_Register(h3c);
+        if (UiWindow_GetTargetConfirmationHitRect(hitRectangle) != 0) HitRects_Add(confirmationHitStorage, hitRectangle, 0x10);
+        HitRects_Register(confirmationHitStorage);
     } else {
-        switch ((s32)wp->f0) {
+        switch ((s32)abilitySelection->abilityId) {
         case 0x198: case 0x199: case 0x19a: case 0x19b: case 0x1c5:
-            if (UiWindow_GetTargetConfirmationHitRect(s78) != 0) {
-                s78[2] >>= 1;
-                HitRects_Add(h3c, s78, 0x10);
-                HitRects_Register(h3c);
+            if (UiWindow_GetTargetConfirmationHitRect(hitRectangle) != 0) {
+                hitRectangle[2] >>= 1;
+                HitRects_Add(confirmationHitStorage, hitRectangle, 0x10);
+                HitRects_Register(confirmationHitStorage);
             }
             break;
         default:
             break;
         }
     }
-    cnt4c = (s32)((u32)cnt44 - 1);
-    hd = (Hd *)(g + 0xc000);
+    lastTargetIndex = (s32)((u32)targetCount - 1);
+    taskContextView = (BattleConfirmationTaskView *)(battleContext + 0xc000);
     for (;;) {
-        if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0) {
             r10 = 1;
-            Task_WaitForInputOrTimeout(hd->p, 0x78, r10, 0xa9, h3c);
+            Task_WaitForInputOrTimeout(taskContextView->taskContext, 0x78, r10, 0xa9, confirmationHitStorage);
             goto L3c50;
         }
         r10 = Pad_GetPressed();
         if (Touch_GetFlags() & 2) {
-            if (Touch_GetPos(&s55, &s54) != 0) {
-                if (HitRects_FindAt(h3c, s55, s54, 0x10) >= 0) {
+            if (Touch_GetPos(&touchX, &touchY) != 0) {
+                if (HitRects_FindAt(confirmationHitStorage, touchX, touchY, 0x10) >= 0) {
                     r10 = 1;
                 } else {
                     r10 = 2;
                 }
             }
         }
-        if (cnt44 > 1 && Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
+        if (targetCount > 1 && Ability_HasBeyondUnitRelocationOperation(abilitySelection->abilityId) == 0) {
             if (r10 & 0x110) {
-                i9 = (s32)((u32)i9 + 1);
-                if (i9 >= cnt44) i9 = 0;
-                t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
+                selectedTargetIndex = (s32)((u32)selectedTargetIndex + 1);
+                if (selectedTargetIndex >= targetCount) selectedTargetIndex = 0;
+                previewResultCount = Battle_CalculateAbilityTargetPreview(battleContext, abilitySelection->abilityId, actingUnit, targetUnits[selectedTargetIndex], &previewPercent, &previewValue, targetTileX, targetTileY, footprintTargetMode != 0, previewResultBuffer, 4);
                 {
-                    s32 a = (p10 != 0);
-                    s32 b = (wp->f8 == 2);
-                Battle_UpdateAbilityTargetWindowAndCursor(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
+                    s32 hasFootprintTargetMode = (footprintTargetMode != 0);
+                    s32 useFallbackReactionPreview = (abilitySelection->targetSelectionMode == 2);
+                Battle_UpdateAbilityTargetWindowAndCursor(battleContext, actingUnit, targetUnits[selectedTargetIndex], abilitySelection->abilityId, flag30, (u8)(actingActor->worldX / 32), (u8)(actingActor->worldZ / 32), targetTileX, targetTileY, p9, useFallbackReactionPreview, hasFootprintTargetMode, previewResultBuffer, previewResultCount);
                 }
                 Sound_PlayMenuEffect(6);
-                if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
-                    UiWindow_SetPercentAndValue(s60, s5e);
+                if (Ability_HasBeyondUnitRelocationOperation(abilitySelection->abilityId) == 0) {
+                    UiWindow_SetPercentAndValue(previewPercent, previewValue);
                 }
             } else if (r10 & 0x220) {
-                i9 = (s32)((u32)i9 - 1);
-                if (i9 < 0) i9 = cnt4c;
-                t40 = Battle_CalculateAbilityTargetPreview(g, wp->f0, obj, arr138[i9], &s60, &s5e, p6, p7, p10 != 0, buf88, 4);
+                selectedTargetIndex = (s32)((u32)selectedTargetIndex - 1);
+                if (selectedTargetIndex < 0) selectedTargetIndex = lastTargetIndex;
+                previewResultCount = Battle_CalculateAbilityTargetPreview(battleContext, abilitySelection->abilityId, actingUnit, targetUnits[selectedTargetIndex], &previewPercent, &previewValue, targetTileX, targetTileY, footprintTargetMode != 0, previewResultBuffer, 4);
                 {
-                    s32 a = (p10 != 0);
-                    s32 b = (wp->f8 == 2);
-                Battle_UpdateAbilityTargetWindowAndCursor(g, obj, arr138[i9], wp->f0, flag30, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, p9, b, a, buf88, t40);
+                    s32 hasFootprintTargetMode = (footprintTargetMode != 0);
+                    s32 useFallbackReactionPreview = (abilitySelection->targetSelectionMode == 2);
+                Battle_UpdateAbilityTargetWindowAndCursor(battleContext, actingUnit, targetUnits[selectedTargetIndex], abilitySelection->abilityId, flag30, (u8)(actingActor->worldX / 32), (u8)(actingActor->worldZ / 32), targetTileX, targetTileY, p9, useFallbackReactionPreview, hasFootprintTargetMode, previewResultBuffer, previewResultCount);
                 }
                 Sound_PlayMenuEffect(6);
-                if (Ability_HasBeyondUnitRelocationOperation(wp->f0) == 0) {
-                    UiWindow_SetPercentAndValue(s60, s5e);
+                if (Ability_HasBeyondUnitRelocationOperation(abilitySelection->abilityId) == 0) {
+                    UiWindow_SetPercentAndValue(previewPercent, previewValue);
                 }
             }
         }
 L3c50:
         if (r10 & 2) {
-            if (wp->f8 == 4) {
+            if (abilitySelection->targetSelectionMode == 4) {
                 Sound_PlayMenuEffect(0xa);
             } else {
                 Sound_PlayMenuEffect(4);
-                UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 0);
-                ((Hd *)(g + 0xc000))->p->f(1);
-                MapCursor_SetModeForAbility(p11, wp->f0, irq);
-                if (irq == 0 || p8 == 0) {
+                UnitActor_SetPalettePulseEnabledForUnitArray(targetUnits, targetCount, 0);
+                ((BattleConfirmationTaskView *)(battleContext + 0xc000))->taskContext->waitCallback(1);
+                MapCursor_SetModeForAbility(inputPolicyUnit, abilitySelection->abilityId, savedCursorMode);
+                if (savedCursorMode == 0 || selectCursorUnitOnCancel == 0) {
                     Battle_SetUnitWindowSelectionFromUnit(0, 0);
                 } else {
-                    MapCursor_GetTilePosition(&s5c, &s5a, &s58);
-                    ent = UnitActorManager_FindActorCoveringTile(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
-                    if (ent == 0) {
+                    MapCursor_GetTilePosition(&cancelCursorTileX, &cancelCursorTileHeight, &cancelCursorTileY);
+                    cancelCursorActor = UnitActorManager_FindActorCoveringTile(battleContext + 0x1b8 + 0x9c00, (u8)cancelCursorTileX, (u8)cancelCursorTileY);
+                    if (cancelCursorActor == 0) {
                         Battle_SetUnitWindowSelectionFromUnit(0, 0);
-                        Battle_SetUnitSelectionEnabled(flag34);
+                        Battle_SetUnitSelectionEnabled(savedUnitSelectionEnabled);
                     } else {
-                        MI_CpuFill8(&s70, 0, 8);
-                        s70.b2 = 2;
-                        Battle_SetUnitWindowSelection(UnitActor_GetUnit(ent), 1, 0, &s70);
-                        Battle_SetUnitSelectionEnabled(flag34);
+                        MI_CpuFill8(&windowSelectionDescriptor, 0, 8);
+                        windowSelectionDescriptor.b2 = 2;
+                        Battle_SetUnitWindowSelection(UnitActor_GetUnit(cancelCursorActor), 1, 0, &windowSelectionDescriptor);
+                        Battle_SetUnitSelectionEnabled(savedUnitSelectionEnabled);
                     }
                 }
                 r10 = 0;
@@ -256,40 +256,40 @@ L3c50:
             }
         }
         if (r10 & 1) {
-            flag38 = 0;
-            if (p10 == 0 && wp->f8 != 4) {
+            targetAreaRejected = 0;
+            if (footprintTargetMode == 0 && abilitySelection->targetSelectionMode != 4) {
                 if (p9 != 0) {
-                    v2 = 0;
+                    targetAreaWeapon = 0;
                 } else {
-                    v2 = Unit_GetNthWeapon(obj, 0);
+                    targetAreaWeapon = Unit_GetNthWeapon(actingUnit, 0);
                 }
-                if (Battle_TestAbilityTargetArea(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, 1, 1, p9, &s6c) == 0) {
-                    flag38 = 1;
+                if (Battle_TestAbilityTargetArea(battleContext, actingUnit, targetAreaWeapon, abilitySelection->abilityId, (u8)(actingActor->worldX / 32), (u8)(actingActor->worldZ / 32), targetTileX, targetTileY, 1, 1, p9, &s6c) == 0) {
+                    targetAreaRejected = 1;
                 }
             }
-            if (flag38 == 0) {
+            if (targetAreaRejected == 0) {
                 r10 = 1;
             } else {
                 r10 = 0;
             }
-            if (Battle_UsesAutomaticUnitCommandInput(p11) != 0) r10 = 1;
+            if (Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0) r10 = 1;
             if (r10 == 0) {
                 Sound_PlayMenuEffect(0xa);
             } else {
                 Sound_PlayMenuEffect(1);
                 Battle_SetUnitWindowSelectionFromUnit(0, 0);
-                UnitActor_SetPalettePulseEnabledForUnitArray(arr138, cnt44, 0);
-                *(volatile u8 *)outp = p6;
-                outp[1] = p7;
-                ((Out2 *)(outp + 2))->f3 = (u8)p10;
+                UnitActor_SetPalettePulseEnabledForUnitArray(targetUnits, targetCount, 0);
+                *(volatile u8 *)targetSelectionOutput = targetTileX;
+                targetSelectionOutput[1] = targetTileY;
+                ((FootprintTargetModeBitsView *)(targetSelectionOutput + 2))->footprintTargetMode = (u8)footprintTargetMode;
                 r10 = 1;
                 break;
             }
         }
-        hd->p->f(1);
+        taskContextView->taskContext->waitCallback(1);
     }
-    HitRects_Unregister(h3c);
-    Battle_UpdateAbilityTargetWindowAndCursor(g, 0, 0, wp->f0, 0, 0, 0, 0, 0, p9, 0, p10 != 0, 0, 0);
+    HitRects_Unregister(confirmationHitStorage);
+    Battle_UpdateAbilityTargetWindowAndCursor(battleContext, 0, 0, abilitySelection->abilityId, 0, 0, 0, 0, 0, p9, 0, footprintTargetMode != 0, 0, 0);
     UiWindow_HidePercentAndValue();
     if (r10 == 0) Battle_EnableCursorHeightWindow();
     return r10;
