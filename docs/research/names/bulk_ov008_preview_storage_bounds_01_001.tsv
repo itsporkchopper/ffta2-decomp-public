@@ -1,0 +1,1 @@
+data	data_ov008_02139d10	gItemMenuAbilityPreviewContext	keep	Requires cut 0x02139d14 of the exact terminal 16-byte OV008 BSS owner to name only the pointer to the separately allocated and cleared 0x18-byte ability-preview context while preserving all nine original base references and the unknown twelve-byte tail through 0x02139d20.

@@ -24,13 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-five landings covered 5139 verified aliases.
-The sixty-sixth adds 2 global names and 106 scoped bindings.
-The OV006 heap pointer is distinct from its 28 anonymous neighboring bytes.
-The tree has 9822/10211 global names and 15445 scoped bindings.
+The first sixty-six landings covered 5141 verified aliases.
+The sixty-seventh adds 2 global names and 113 scoped bindings.
+The overlay bounds, unbounded text writes and preview heap ownership are preserved.
+The tree has 9824/10213 global names and 15558 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The OV008 preview pointer is verified in bulk_ov008_preview_storage_bounds_01/.
-The OV007 terminal storage audit is in bulk_ov007_terminal_storage_audit_01/.
-Ability confirmation and sequence-command scopes are in bulk_bindings_110/ and bulk_bindings_111/.
+Map resource, list input and visual-native scopes are in bulk_bindings_112/ through bulk_bindings_114/.
+Fresh reaction-preview predicates are staged in bulk_reaction_preview_role_01/.
 Run names.py stale before reusing packs.

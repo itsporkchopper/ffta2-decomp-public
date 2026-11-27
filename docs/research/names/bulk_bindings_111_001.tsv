@@ -1,0 +1,54 @@
+type	UiSequence_ProcessCommands|type|En	UiSequenceCommand	keep	The original indexes commands in eight-byte steps with a type byte at zero and an opcode-dependent word at four.
+field	UiSequence_ProcessCommands|field:En.type|type	commandType	keep	The byte loaded for the original 0..24 branch table also distinguishes pause command seventeen from resume command eighteen.
+field	UiSequence_ProcessCommands|field:En.p|p	operand	keep	The original reads this entire word as a scalar packed operand slot index or descriptor address according to command type.
+type	UiSequence_ProcessCommands|type|O	UiSequenceObjectPrefix	keep	The declared 0xac-byte prefix retains the base object gaps and exposes the sequence fields through its existing packed flags.
+field	UiSequence_ProcessCommands|field:O.f78|f78	objectFlags	keep	Hide and destroy commands preserve other bits while ORing mask 0x80 into the object word at offset 0x78.
+field	UiSequence_ProcessCommands|field:O.tab|tab	requestSlots	keep	Five pointer-sized words at 0x88 hold creator results and feed indexed request advance completion destroy and resource operations.
+field	UiSequence_ProcessCommands|field:O.f9c|f9c	commands	keep	The setters assign this pointer and the original computes each current command address with an eight-byte stride.
+field	UiSequence_ProcessCommands|field:O.fa0|fa0	commandCount	keep	SetCommands and AppendCommand write this byte and the dispatcher compares it against its byte command cursor.
+field	UiSequence_ProcessCommands|field:O.fa2|fa2	currentCommandIndex	keep	The original increments this byte after completion and the external AdvanceCommand helper uses the same cursor with unchanged wrap.
+field	UiSequence_ProcessCommands|field:O.fa3|fa3	requestLifecycleState	keep	The request-completion reader tests this byte for 0x80 and the dispatcher writes that value for hide and destroy.
+field	UiSequence_ProcessCommands|field:O.fa4|fa4	commandElapsedSteps	keep	Timed command entry clears this signed word and the delay and opacity-position helpers advance it using their existing comparison widths.
+field	UiSequence_ProcessCommands|field:O.b1|b1	advanceRequested	keep	RequestAdvance ORs mask two into the packed word and command eight tests that same signed one-bit field.
+field	UiSequence_ProcessCommands|field:O.b3|b3	commandInitialized	keep	Timed entry sets mask eight after resetting elapsed steps and command completion clears only that initialization bit.
+type	UiSequence_ProcessCommands|type|C11	UiSequenceCreateRequestCommand	keep	The twenty-byte creator descriptor contains the byte slot callback word overlapping inline argument area priority offset and final creation-data word.
+field	UiSequence_ProcessCommands|field:C11.b0|b0	requestSlotIndex	keep	The original loads this byte to select a word in the five-entry request array without bounds checking.
+field	UiSequence_ProcessCommands|field:C11.fn|fn	createRequestCallback	keep	The original invokes this stored word with one argument pointer and stores the physical r0 result into the selected request slot.
+field	UiSequence_ProcessCommands|field:C11.hc|hc	drawPriorityOffset	keep	The original sign-extends this halfword adds one hundred and narrows the sum back to s16 before priority assignment.
+field	UiSequence_ProcessCommands|field:C11.w10|w10	requestCreationData	keep	This descriptor word becomes the second creator argument which the named message choice and resource factories pass to construction.
+type	UiSequence_ProcessCommands|type|A11	UiSequenceCreationArguments	keep	The original assembles precisely twelve bytes containing the inline descriptor address creation data and current sequence object.
+field	UiSequence_ProcessCommands|field:A11.a|a	inlineCreationParameters	keep	This word receives descriptor plus eight and the resource factory also reads its sixth byte across the retained inline-priority layout.
+field	UiSequence_ProcessCommands|field:A11.b|b	requestCreationData	keep	The named request factories read this second argument word and forward it to their message choice or resource constructor.
+field	UiSequence_ProcessCommands|field:A11.o|o	sequenceOwner	keep	The third callback argument word is the current sequence owner even though the inspected factories need not read it.
+type	UiSequence_ProcessCommands|type|C15	UiSequenceDisplayTransitionCommand	keep	This four-byte descriptor retains a selector byte an unclassified byte and the halfword forwarded to text transitions.
+field	UiSequence_ProcessCommands|field:C15.b0|b0	transitionSelector	keep	The original byte chooses message upper-text or lower-text transition starts with other values leaving those calls untouched.
+field	UiSequence_ProcessCommands|field:C15.h2|h2	transitionArgument	keep	Upper and lower text-transition starts receive this unsigned halfword while the message-transition branch instead passes zero.
+type	UiSequence_ProcessCommands|type|C23	UiSequenceSoundFadeCommand	keep	The original fade descriptor reads one player word and two unsigned halfwords within eight bytes.
+field	UiSequence_ProcessCommands|field:C23.w0|w0	soundPlayer	keep	The first descriptor word becomes r0 for the sound-volume fade call while a null descriptor skips that call.
+field	UiSequence_ProcessCommands|field:C23.h4|h4	targetVolumePercent	keep	The halfword at four becomes the fade percentage argument which the receiver scales by 127 over 100 and clamps.
+field	UiSequence_ProcessCommands|field:C23.h6|h6	fadeStepCount	keep	The halfword at six becomes the receiver's duration argument stored as remaining and total steps without specifying a frame rate.
+param	UiSequence_ProcessCommands|param:UiSequence_ProcessCommands|o	sequenceObject	keep	This object owns the command pointer count cursor elapsed word and request slots processed by the original dispatcher.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line66|e	command	keep	The original computes this pointer from the command-buffer base plus the current byte index times eight.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line67|r6	commandComplete	keep	This completion carrier receives helper results or one and controls advancement versus the original pending return.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line68|i	commandIndex	keep	This word holds the current command byte for indexing and reloads it after completion advances the stored cursor.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line69|n	commandCount	keep	This word caches the command-count byte for equality checks before entry and after each completed command.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line70|type	commandType	keep	The local holds the dispatch byte and retains its additional equality test for resource pause versus resume.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line71|pr	touchCoordinatesYX	keep	The touch call receives array element one as X and zero as Y while the wait uses only the returned success flag.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line83|p	positionOpacityParameters	keep	The position-opacity branch passes this operand word unchanged as the stepping descriptor address.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line124|x	waitInputOperand	keep	This operand word splits into the low button mask and unsigned upper-halfword input-wait limit.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line125|mask	waitButtonMask	keep	The original tests this low-halfword mask against pressed buttons or the same mask synthesized after valid touch input.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line126|lim	inputWaitLimit	keep	The original compares this extracted unsigned halfword against the elapsed word using the unsigned completion condition.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line127|held	effectiveButtons	keep	This carrier starts with pressed buttons and becomes the accepted button mask when touch validation succeeds.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line128|st	touchFlags	keep	The original tests mask two of the touch flags before requesting coordinates and synthesizing accepted input.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line160|p	createRequestCommand	keep	This pointer addresses the slot callback priority and creation-data fields used by command eleven.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line162|a	creationArguments	keep	The original fills all three words of this local and passes its address to the indirect request creator.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line188|x	lifecycleWaitOperand	keep	The original extracts a low-halfword request slot and an upper-halfword lifecycle code from this word.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line189|want	requiredLifecycleCode	keep	The original compares this unsigned halfword with the queried lifecycle code and separately completes when the slot is empty.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line198|p	displayTransitionCommand	keep	This pointer supplies the selector and halfword read by the original display-transition start branch.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line235|p	loopRangeCommandWords	keep	The original uses word zero as the request slot and passes words one and two to the resource loop-range receiver.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line251|x	soundEffectOperand	keep	This packed word supplies the effect ID and bank index without changing the original extraction or lookup order.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line252|lo	soundEffectId	keep	The low operand halfword reaches the selected sound-effect player after the common-bank availability check.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line253|idx	soundBankIndex	keep	The upper halfword indexes the bank-mask table before the zero-through-three dispatch with the unchecked lookup preserved.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line266|p	soundFadeCommand	keep	This pointer supplies the player word duration halfword and percentage halfword used by the original sound fade call.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line272|x	screenFadeOperand	keep	The original extracts the low mode byte next screen byte and upper duration halfword from this signed carrier.
+local	UiSequence_ProcessCommands|local:UiSequence_ProcessCommands:line273|t	fadeDurationBits	keep	This local retains the upper-halfword bits before the original redundant narrowing and final signed-halfword fade argument.
