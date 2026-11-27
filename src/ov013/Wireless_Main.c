@@ -6,7 +6,7 @@ extern s8 gWirelessSessionDone;
 extern s8 gWirelessResult;
 extern void Wireless_RunSessionTask(void);
 extern void SoftReset_SetInhibit(s32 a);
-extern void func_0208a3f0(void);
+extern void System_NoOpBeforeNameEntryOrWirelessUi(void);
 extern void Wireless_InitUi(void *a);
 extern void Rand_NextU32(s32 a);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
@@ -23,7 +23,7 @@ s32 Wireless_Main(Self *self)
     s32 v;
 
     SoftReset_SetInhibit(1);
-    func_0208a3f0();
+    System_NoOpBeforeNameEntryOrWirelessUi();
     Wireless_InitUi(self);
     p = &gWirelessSessionStartOrExitSelectionStorage;
     r = -1;

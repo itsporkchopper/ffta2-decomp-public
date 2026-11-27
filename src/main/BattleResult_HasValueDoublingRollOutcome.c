@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 BattleResult_HasAnyOutcomeFlag(u8 *o, s32 n, u32 mask);
-s32 func_020763e4(u8 *o, s32 n)
+s32 BattleResult_HasValueDoublingRollOutcome(u8 *o, s32 n)
 {
     return BattleResult_HasAnyOutcomeFlag(o, n, 0x800);
 }

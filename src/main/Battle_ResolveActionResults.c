@@ -82,7 +82,7 @@ extern u32 Unit_GetAbilityEmptyResultAnimationId(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
-extern s32 func_020763e4(Rs *, s32);
+extern s32 BattleResult_HasValueDoublingRollOutcome(Rs *, s32);
 extern s32 BattleResult_HasUnitSelfEffectFollowupRequest(Rs *, s32);
 extern s32 func_0207631c(Rs *, s32);
 extern s32 BattleResult_HasFadeOutRequest(Rs *, s32);
@@ -496,7 +496,7 @@ b780e8:
         if (p9 != 0) primaryCalculationInputs.f5 = 1;
         preEffectReactionEligible = Battle_CheckReactionAbilityFromUnitFlags(actionResultNode->actingUnit, r6, sourceTileX, sourceTileY, primaryTargetTileX, primaryTargetTileY, abilityId, &q.preEffectReactionAbilityId);
         r7 = Battle_CalculateAbilityEffectResults(effectResults, &primaryCalculationInputs);
-        sa4 |= func_020763e4(effectResults, r7);
+        sa4 |= BattleResult_HasValueDoublingRollOutcome(effectResults, r7);
         if (r7 == 0) {
             if (positionOverrideOriginalUnit != 0) {
                 r7 = 1;
@@ -505,7 +505,7 @@ b780e8:
                 if ((sac != 0 || r5 != 0) == 0) goto n79a58;
                 primaryCalculationInputs.f3 = 1;
                 r7 = Battle_CalculateAbilityEffectResults(effectResults, &primaryCalculationInputs);
-                sa4 |= func_020763e4(effectResults, r7);
+                sa4 |= BattleResult_HasValueDoublingRollOutcome(effectResults, r7);
             }
         }
     }
@@ -639,7 +639,7 @@ l78744:
         if (p9 != 0) secondaryWeaponCalculationInputs.f5 = 1;
         preEffectReactionEligible = Battle_CheckReactionAbilityFromUnitFlags(actionResultNode->actingUnit, r6, sourceTileX, sourceTileY, secondaryTargetTileX, secondaryTargetTileY, abilityId, &q.preEffectReactionAbilityId);
         r7 = Battle_CalculateAbilityEffectResults(effectResults, &secondaryWeaponCalculationInputs);
-        sa4 |= func_020763e4(effectResults, r7);
+        sa4 |= BattleResult_HasValueDoublingRollOutcome(effectResults, r7);
         if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
         if (func_0207631c(effectResults, r7) != 0) s6c = 1;
         if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;

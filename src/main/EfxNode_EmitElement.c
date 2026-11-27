@@ -1,62 +1,62 @@
 #include "types.h"
 
-typedef struct V4 { u32 a, b, c, d; } V4;
-typedef struct R6 {
+typedef struct EfxEmissionVectorCarrier { u32 x, y, z, d; } EfxEmissionVectorCarrier;
+typedef struct EfxEmissionNodeResourceAccessView {
     u8 pad0[0x30]; u8 p30[0x10]; u8 p40[0x10]; u8 p50[0x10];
-    u8 pad1[0xd8 - 0x60]; u8 pd8[0x34]; u8 p10c[0x34]; u8 p140[0x34]; u8 p174[0x34]; u8 p1a8[0x34]; u8 p1dc[0x88];
-    u8 f264 : 2;
+    u8 pad1[0xd8 - 0x60]; u8 positionDeltaStepCurve[0x34]; u8 positionDeltaStepChangeCurve[0x34]; u8 baseRotationCurve[0x34]; u8 rotationStepCurve[0x34]; u8 baseScaleCurve[0x34]; u8 p1dc[0x88];
+    u8 activeInsertionMode : 2;
     u8 h264 : 2;
     u8 x264 : 2;
     u8 g264 : 2;
-    u8 pad2[0x276 - 0x265]; u8 f276 : 1;
-} R6;
-typedef struct Nd { u8 pad[0x14]; struct Nd *previousElement; struct Nd *nextElement; } Nd;
-typedef struct O {
-    u8 pad0[0x18]; s32 cnt; u8 pad1[0x24 - 0x1c]; s32 wholeAccumulator; u8 pad2[0x8c - 0x28];
-    V4 v8c, v9c, vac, vbc, vcc; s32 fdc, fe0, fe4, fe8; R6 *nodeResource; u8 pad3[0xf8 - 0xf0];
-    Nd *activeHead; Nd *freeHead; Nd *activeTail; u8 pad4[0x11c - 0x104]; V4 v11c;
-} O;
-typedef struct S { u8 pad0[0x24]; s32 wholeAccumulator; u8 pad1[0x50 - 0x28]; V4 currentPosition; u8 previousPosition[0x10]; } S;
+    u8 pad2[0x276 - 0x265]; u8 useEmissionIndexRotationOffset : 1;
+} EfxEmissionNodeResourceAccessView;
+typedef struct EfxEmissionElementLinkView { u8 pad[0x14]; struct EfxEmissionElementLinkView *previousElement; struct EfxEmissionElementLinkView *nextElement; } EfxEmissionElementLinkView;
+typedef struct EfxEmissionNodeAccessView {
+    u8 pad0[0x18]; s32 emittedElementCount; u8 pad1[0x24 - 0x1c]; s32 wholeAccumulator; u8 pad2[0x8c - 0x28];
+    EfxEmissionVectorCarrier positionDeltaStep, positionDeltaStepChange, baseRotation, rotationStep, baseScale; s32 colorModulationRgba, fe0, fe4, fe8; EfxEmissionNodeResourceAccessView *nodeResource; u8 pad3[0xf8 - 0xf0];
+    EfxEmissionElementLinkView *activeHead; EfxEmissionElementLinkView *freeHead; EfxEmissionElementLinkView *activeTail; u8 pad4[0x11c - 0x104]; EfxEmissionVectorCarrier emissionDirection;
+} EfxEmissionNodeAccessView;
+typedef struct EfxEmissionSourcePositionAccessView { u8 pad0[0x24]; s32 wholeAccumulator; u8 pad1[0x50 - 0x28]; EfxEmissionVectorCarrier currentPosition; u8 previousPosition[0x10]; } EfxEmissionSourcePositionAccessView;
 
-extern void Vec3_SubtractInPlace(V4 *a, u8 *b);
-extern s32 Rand_NextBelowForEffects(s32 a);
-extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
-extern void Curve_EvaluateVector(V4 *o, u8 *a, s32 b);
-extern void Vec3_MultiplyIntegerInPlace(V4 *a, s32 b);
-extern void Vec3_AddTo(V4 *a, V4 *b);
-extern s32 Curve_EvaluateColorChannels(u8 *a, s32 b);
-extern void EfxNode_EvaluateEmissionState(O *o, s32 a, S *s);
-extern void EfxNode_ApplySourceElementState(O *o, S *s);
-extern void EfxElement_InitializeByKind(Nd *n, O *o, s32 t);
+extern void Vec3_SubtractInPlace(EfxEmissionVectorCarrier *vectorInOut, u8 *subtrahend);
+extern s32 Rand_NextBelowForEffects(s32 exclusiveUpperBound);
+extern s32 Curve_EvaluateChannel(u8 *channelDescriptor, s32 evaluationIndex);
+extern void Curve_EvaluateVector(EfxEmissionVectorCarrier *vectorOut, u8 *vectorCurveDescriptor, s32 evaluationIndex);
+extern void Vec3_MultiplyIntegerInPlace(EfxEmissionVectorCarrier *vectorInOut, s32 integerMultiplier);
+extern void Vec3_AddTo(EfxEmissionVectorCarrier *vectorInOut, EfxEmissionVectorCarrier *addend);
+extern s32 Curve_EvaluateColorChannels(u8 *colorCurveGroup, s32 evaluationIndex);
+extern void EfxNode_EvaluateEmissionState(EfxEmissionNodeAccessView *node, s32 emissionInputFx12, EfxEmissionSourcePositionAccessView *sourceElement);
+extern void EfxNode_ApplySourceElementState(EfxEmissionNodeAccessView *node, EfxEmissionSourcePositionAccessView *sourceElement);
+extern void EfxElement_InitializeByKind(EfxEmissionElementLinkView *element, EfxEmissionNodeAccessView *nodeContext, s32 emissionInputFx12);
 
-void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
+void EfxNode_EmitElement(EfxEmissionNodeAccessView *node, s32 emissionInputFx12, EfxEmissionSourcePositionAccessView *sourceElement)
 {
-    Nd *element;
+    EfxEmissionElementLinkView *element;
     s32 wholeEmissionInput;
-    R6 *nodeResource = node->nodeResource;
-    s32 rr;
-    V4 a54, a44, a34, a24, a14, a04;
-    volatile s32 a0;
+    EfxEmissionNodeResourceAccessView *nodeResource = node->nodeResource;
+    s32 packedColorSample;
+    EfxEmissionVectorCarrier indexedRotationOffset, positionDeltaStepSample, positionDeltaStepChangeSample, baseRotationSample, rotationStepSample, baseScaleSample;
+    volatile s32 volatileColorSample;
 
     if (nodeResource == 0 || node->freeHead == 0) return;
     if (nodeResource->g264 == 3 || nodeResource->h264 == 2) {
         if (sourceElement != 0) {
             if (sourceElement->wholeAccumulator == 0) return;
-            node->v11c = sourceElement->currentPosition;
-            Vec3_SubtractInPlace(&node->v11c, sourceElement->previousPosition);
+            node->emissionDirection = sourceElement->currentPosition;
+            Vec3_SubtractInPlace(&node->emissionDirection, sourceElement->previousPosition);
         } else {
             if (node->wholeAccumulator == 0) return;
         }
     }
-    EfxNode_EvaluateEmissionState(node, emissionInput, sourceElement);
-    node->cnt++;
+    EfxNode_EvaluateEmissionState(node, emissionInputFx12, sourceElement);
+    node->emittedElementCount++;
     element = node->freeHead;
     {
-        Nd *nextFreeElement = element->nextElement;
+        EfxEmissionElementLinkView *nextFreeElement = element->nextElement;
         if (nextFreeElement != 0) nextFreeElement->previousElement = 0;
         node->freeHead = nextFreeElement;
     }
-    if (node->nodeResource->f264 == 2 && Rand_NextBelowForEffects(2) == 0) {
+    if (node->nodeResource->activeInsertionMode == 2 && Rand_NextBelowForEffects(2) == 0) {
         if (node->activeTail != 0) node->activeTail->nextElement = element;
         element->previousElement = node->activeTail;
         element->nextElement = 0;
@@ -69,32 +69,32 @@ void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
         node->activeHead = element;
         if (node->activeTail == 0) node->activeTail = element;
     }
-    wholeEmissionInput = emissionInput >> 12;
+    wholeEmissionInput = emissionInputFx12 >> 12;
     node->fe0 = Curve_EvaluateChannel(nodeResource->p30, wholeEmissionInput);
     node->fe4 = Curve_EvaluateChannel(nodeResource->p40, wholeEmissionInput);
     node->fe8 = Curve_EvaluateChannel(nodeResource->p50, wholeEmissionInput);
-    Curve_EvaluateVector(&a44, nodeResource->pd8, wholeEmissionInput);
-    node->v8c = a44;
-    Curve_EvaluateVector(&a34, nodeResource->p10c, wholeEmissionInput);
-    node->v9c = a34;
-    Curve_EvaluateVector(&a24, nodeResource->p140, wholeEmissionInput);
-    node->vac = a24;
-    if (nodeResource->f276) {
-        Curve_EvaluateVector(&a54, nodeResource->p174, wholeEmissionInput);
-        Vec3_MultiplyIntegerInPlace(&a54, node->cnt - 1);
-        Vec3_AddTo(&node->vac, &a54);
-        node->vbc.a = 0;
-        node->vbc.b = 0;
-        node->vbc.c = 0;
+    Curve_EvaluateVector(&positionDeltaStepSample, nodeResource->positionDeltaStepCurve, wholeEmissionInput);
+    node->positionDeltaStep = positionDeltaStepSample;
+    Curve_EvaluateVector(&positionDeltaStepChangeSample, nodeResource->positionDeltaStepChangeCurve, wholeEmissionInput);
+    node->positionDeltaStepChange = positionDeltaStepChangeSample;
+    Curve_EvaluateVector(&baseRotationSample, nodeResource->baseRotationCurve, wholeEmissionInput);
+    node->baseRotation = baseRotationSample;
+    if (nodeResource->useEmissionIndexRotationOffset) {
+        Curve_EvaluateVector(&indexedRotationOffset, nodeResource->rotationStepCurve, wholeEmissionInput);
+        Vec3_MultiplyIntegerInPlace(&indexedRotationOffset, node->emittedElementCount - 1);
+        Vec3_AddTo(&node->baseRotation, &indexedRotationOffset);
+        node->rotationStep.x = 0;
+        node->rotationStep.y = 0;
+        node->rotationStep.z = 0;
     } else {
-        Curve_EvaluateVector(&a14, nodeResource->p174, wholeEmissionInput);
-        node->vbc = a14;
+        Curve_EvaluateVector(&rotationStepSample, nodeResource->rotationStepCurve, wholeEmissionInput);
+        node->rotationStep = rotationStepSample;
     }
-    Curve_EvaluateVector(&a04, nodeResource->p1a8, wholeEmissionInput);
-    node->vcc = a04;
-    rr = Curve_EvaluateColorChannels(nodeResource->p1dc, wholeEmissionInput);
-    a0 = rr;
-    node->fdc = rr;
+    Curve_EvaluateVector(&baseScaleSample, nodeResource->baseScaleCurve, wholeEmissionInput);
+    node->baseScale = baseScaleSample;
+    packedColorSample = Curve_EvaluateColorChannels(nodeResource->p1dc, wholeEmissionInput);
+    volatileColorSample = packedColorSample;
+    node->colorModulationRgba = packedColorSample;
     if (sourceElement != 0) EfxNode_ApplySourceElementState(node, sourceElement);
-    EfxElement_InitializeByKind(element, node, emissionInput);
+    EfxElement_InitializeByKind(element, node, emissionInputFx12);
 }
