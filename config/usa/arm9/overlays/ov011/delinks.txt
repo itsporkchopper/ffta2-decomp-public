@@ -36,7 +36,7 @@ src/ov011/PartyMenu_BeginSelectionWindowExit.c:
     complete
     .text       start:0x021339a0 end:0x021339c4
 
-src/ov011/func_ov011_02133a04.c:
+src/ov011/PartyMenu_PollSelectionWindowFocus.c:
     complete
     .text       start:0x02133a04 end:0x02133a44
 
@@ -100,7 +100,7 @@ src/ov011/PartyMenu_ApplyAbilityCategoryClear.c:
     complete
     .text       start:0x02136310 end:0x021363e8
 
-src/ov011/func_ov011_021363e8.c:
+src/ov011/PartyMenu_ProcessAbilityCategoryClearConfirmation.c:
     complete
     .text       start:0x021363e8 end:0x02136454
 
@@ -116,7 +116,7 @@ src/ov011/PartyMenu_DispatchWindowCallback.c:
     complete
     .text       start:0x02134a6c end:0x02134aec
 
-src/ov011/func_ov011_02134aec.c:
+src/ov011/PartyMenu_ShowSharedMessagePanelIfNeeded.c:
     complete
     .text       start:0x02134aec end:0x02134b1c
 
@@ -168,7 +168,7 @@ src/ov011/PartyMenu_ApplyAbilitySlotSelection.c:
     complete
     .text       start:0x02137e28 end:0x02137f44
 
-src/ov011/func_ov011_02137f44.c:
+src/ov011/PartyMenu_ProcessAbilitySlotConfirmation.c:
     complete
     .text       start:0x02137f44 end:0x02137fb0
 
@@ -244,7 +244,7 @@ src/ov011/PartyMenu_AdvanceBankSelection.c:
     complete
     .text       start:0x02139cd0 end:0x02139d20
 
-src/ov011/func_ov011_02139d20.c:
+src/ov011/PartyMenu_SelectPreviousNonemptyBank.c:
     complete
     .text       start:0x02139d20 end:0x02139d68
 
@@ -620,7 +620,7 @@ src/ov011/PartyMenu_SetEntrySpriteAlpha.c:
     complete
     .text       start:0x02142b48 end:0x02142b58
 
-src/ov011/func_ov011_0213e8f8.c:
+src/ov011/PartyMenu_RetreatUnitEntryIndex.c:
     complete
     .text       start:0x0213e8f8 end:0x0213e984
 
@@ -680,7 +680,7 @@ src/ov011/MenuUnitList_InitializeRuntime.c:
     complete
     .text       start:0x02142df8 end:0x02142e84
 
-src/ov011/func_ov011_02142e84.c:
+src/ov011/Efx_InitializeSceneRuntimeThunk.c:
     complete
     .text       start:0x02142e84 end:0x02142e90
 
@@ -764,7 +764,7 @@ src/ov011/PartyMenu_PollChoiceTaskState.c:
     complete
     .text       start:0x0213f68c end:0x0213f77c
 
-src/ov011/func_ov011_02140d24.c:
+src/ov011/PartyMenu_SetAllEntrySpritesWhiteColor.c:
     complete
     .text       start:0x02140d24 end:0x02140d58
 
@@ -860,7 +860,7 @@ src/ov011/PartyMenu_UpdateItemLearningHelp.c:
     complete
     .text       start:0x02137098 end:0x021370e0
 
-src/ov011/func_ov011_0213fd48.c:
+src/ov011/PartyMenu_MoveMapViewForLayout.c:
     complete
     .text       start:0x0213fd48 end:0x0213fe90
 
@@ -900,7 +900,7 @@ src/ov011/PartyMenu_HandleUnitTypeListMessage.c:
     complete
     .text       start:0x0213c79c end:0x0213ca74
 
-src/ov011/func_ov011_02142af8.c:
+src/ov011/MenuUnitSprite_UpdateWorldPositionFromTile.c:
     complete
     .text       start:0x02142af8 end:0x02142b48
 
