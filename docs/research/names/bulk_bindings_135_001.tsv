@@ -1,0 +1,42 @@
+field	RtcCommonCallback|field:G.f4|f4	requestLock	keep	RTC_GetTimeAsync sets this word under interrupt protection and the original error and completion paths clear it before invoking the callback.
+field	RtcCommonCallback|field:G.f8|f8	completionCallback	keep	The original function reads this two-argument callback pointer at +8 and clears it before either fatal-error or normal completion invocation.
+field	RtcCommonCallback|field:G.fc|fc	primaryRequestBuffer	keep	The original sequence branches read this pointer as the primary date, time, alarm-status or alarm-parameter destination and status-setting input.
+field	RtcCommonCallback|field:G.f10|f10	secondaryRequestBufferAddress	keep	The combined date-time branch loads this integer-declared word as the separate time destination address without changing its representation.
+field	RtcCommonCallback|field:G.f14|f14	callbackArgument	keep	RTC_GetTimeAsync stores its user argument here and both original completion paths forward this word as callback argument two.
+field	RtcCommonCallback|field:G.f18|f18	requestSequence	keep	The original signed sequence word selects the same date, time, alarm and status operations defined by the retained SDK sequence enum.
+field	RtcCommonCallback|field:G.f1c|f1c	requestStep	keep	The status-write branches increment this word to defer completion and clear it on the second callback or immediate send failure.
+field	RtcCommonCallback|field:G.f20|f20	interruptCallback	keep	Original command 0x30 invokes this nullable no-argument pointer independently of request completion as in the retained SDK interrupt path.
+field	RtcCommonCallback|field:G.f24|f24	commonResult	keep	RTC_GetTime stores and returns this result slot and RtcGetResultCallback writes the asynchronous completion result to the same word.
+field	RtcCommonCallback|field:Fa.a|a	yearBcd	keep	The original extracts the raw date low eight bits and BCD-converts them into the date year word.
+field	RtcCommonCallback|field:Fa.b|b	monthBcd	keep	The original extracts raw date bits eight through twelve and BCD-converts them into the month output.
+field	RtcCommonCallback|field:Fa.c|c	dayBcd	keep	The original extracts raw date bits sixteen through twenty-one and BCD-converts them into the day output.
+field	RtcCommonCallback|field:Fb.a|a	hourBcd	keep	The original extracts the raw time low six bits for BCD hour conversion while preserving the omitted afternoon bit and other raw fields.
+field	RtcCommonCallback|field:Fb.b|b	minuteBcd	keep	The original extracts raw time bits eight through fourteen and BCD-converts them into the minute output.
+field	RtcCommonCallback|field:Fb.c|c	secondBcd	keep	The original extracts raw time bits sixteen through twenty-two and BCD-converts them into the second output.
+field	RtcCommonCallback|field:Fc.a|a	week	keep	The original copies the raw alarm low three bits directly to the weekday output and the retained SDK alarm structure identifies that field as week.
+field	RtcCommonCallback|field:Fc.b|b	hourBcd	keep	The original extracts raw alarm bits eight through thirteen and BCD-converts them into the hour output.
+field	RtcCommonCallback|field:Fc.c|c	minuteBcd	keep	The original extracts raw alarm bits sixteen through twenty-two and BCD-converts them into the minute output.
+field	RtcCommonCallback|field:Fd.b7|b7	weekEnabled	keep	Raw alarm bit seven adds enable-mask value one which the retained SDK defines as the weekday enable flag.
+field	RtcCommonCallback|field:Fd.b15|b15	hourEnabled	keep	Raw alarm bit fifteen adds enable-mask value two which the retained SDK defines as the hour enable flag.
+field	RtcCommonCallback|field:Fd.b23|b23	minuteEnabled	keep	Raw alarm bit twenty-three adds enable-mask value four which the retained SDK defines as the minute enable flag.
+field	RtcCommonCallback|field:Fe.lo|lo	interruptMode	keep	The original low status-two nibble is compared with alarm mode four and rewritten to four or zero while retaining all other bits.
+field	RtcCommonCallback|field:Fe.b6|b6	alarmTwoEnabled	keep	The original status-two bit six supplies alarm-two on or off status and is updated in its separate two-step status-setting path.
+type	RtcCommonCallback|type|G	RtcCallbackStateView	keep	This 0x28-byte state view matches the original accessed request and callback offsets while retaining its leading initialization word and all declared representations.
+type	RtcCommonCallback|type|Fa	RtcRawDateFieldView	keep	This four-byte partial raw-date view preserves the original year, month and day bit widths without naming its hidden fields.
+type	RtcCommonCallback|type|Fb	RtcRawTimeFieldView	keep	This four-byte partial raw-time view preserves the original hour, minute and second widths while leaving afternoon and reserved bits unchanged.
+type	RtcCommonCallback|type|Fc	RtcRawAlarmValueView	keep	This four-byte raw-alarm value projection retains weekday and BCD hour and minute widths plus the existing interleaved omitted bits.
+type	RtcCommonCallback|type|Fd	RtcRawAlarmEnableView	keep	This four-byte raw-alarm enable projection exposes only the original bits seven, fifteen and twenty-three.
+type	RtcCommonCallback|type|Fe	RtcRawStatusTwoView	keep	This two-byte status-two projection preserves the low interrupt-mode nibble and alarm-two bit with its other raw bits unchanged.
+param	RtcCommonCallback|param:RtcCommonCallback|tag	fifoTag	keep	RTC_Init registers this callback on FIFO tag five and the original function never consumes this first callback argument.
+param	RtcCommonCallback|param:RtcCommonCallback|data	fifoData	keep	The original second argument supplies command bits eight through fourteen and the low result byte without changing its full word width.
+param	RtcCommonCallback|param:RtcCommonCallback|err	fifoError	keep	The original third argument selects immediate lock and step cleanup followed by fatal-error completion when nonzero.
+local	RtcCommonCallback|local:RtcCommonCallback:line14|res	result	keep	This word holds the translated completion result including original invalid-command, illegal-status, busy, send-error and fatal-error constants.
+local	RtcCommonCallback|local:RtcCommonCallback:line15|type	command	keep	This local decodes the seven command bits and selects the separate interrupt-command path for value 0x30.
+local	RtcCommonCallback|local:RtcCommonCallback:line16|code	pxiResult	keep	This local holds the low FIFO result byte whose original switch maps to RTC completion result codes.
+local	RtcCommonCallback|local:RtcCommonCallback:line21|cb	completionCallback	keep	The error branch saves the pending callback here then clears its state slot before calling it with result six and the user argument.
+local	RtcCommonCallback|local:RtcCommonCallback:line37|p	dateOutput	keep	This sequence-zero pointer receives converted year, month and day words followed by the calculated weekday word.
+local	RtcCommonCallback|local:RtcCommonCallback:line45|p	timeOutput	keep	This sequence-one pointer receives converted hour, minute and second words from the original raw-time fields.
+local	RtcCommonCallback|local:RtcCommonCallback:line64|p	alarmOneStatusOutput	keep	This sequence-six pointer receives one only for raw alarm interrupt mode four and zero for other modes.
+local	RtcCommonCallback|local:RtcCommonCallback:line72|p	alarmTwoStatusOutput	keep	This sequence-seven pointer receives the alarm-two Boolean status obtained from raw status-two bit six.
+local	RtcCommonCallback|local:RtcCommonCallback:line78|p	alarmParametersOutput	keep	This sequence-eight pointer receives weekday, converted hour and minute plus the enable mask composed from the three original alarm bits.
+local	RtcCommonCallback|local:RtcCommonCallback:line160|cb	completionCallback	keep	The final block saves the callback here only after the step reaches zero and clears its state slot before invoking the original result and argument pair.

@@ -24,12 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first seventy-three landings covered 5157 verified aliases.
-The seventy-fourth adds 7 global names and 125 scoped bindings.
-The shop-preview fields preserve original biased accesses, spanning reset and unbounded resource copy.
-The tree has 9845/10227 global names and 16533 scoped bindings.
+The first seventy-four landings covered 5164 verified aliases.
+The seventy-fifth adds 3 global names and 145 scoped bindings.
+Resource heap 4 has two named lists and an ID word. The trailing word stays anonymous.
+The tree has 9848/10230 global names and 16678 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The three resource heap 4 words are in bulk_resource_heap4_storage_bounds_01/.
-Palette transforms, window frames and RTC callbacks are in bulk_bindings_133/ through bulk_bindings_135/.
+Target area, unit direction and quad drawing scopes are in bulk_bindings_136/ through bulk_bindings_138/.
+The OV009 save-menu return-scene byte is in bulk_ov009_save_status_bounds_01/.
+Four fresh function packs are in bulk_body_80/.
 Run names.py stale before reusing packs.

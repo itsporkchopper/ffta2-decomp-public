@@ -1,0 +1,49 @@
+param	Obj_DrawWindowFrame|param:G3_TexImageParam|fmt	textureFormat	keep	This inline operand is shifted left twenty-six bits into the original texture-image register word.
+param	Obj_DrawWindowFrame|param:G3_TexImageParam|s	textureWidthSizeCode	keep	This inline operand is shifted left twenty bits into the original texture width-size field.
+param	Obj_DrawWindowFrame|param:G3_TexImageParam|t	textureHeightSizeCode	keep	This inline operand is shifted left twenty-three bits into the original texture height-size field.
+param	Obj_DrawWindowFrame|param:G3_TexImageParam|rep	repeatFlags	keep	This inline operand is shifted left sixteen bits into the original texture-repeat flags without adding a mask.
+param	Obj_DrawWindowFrame|param:G3_TexImageParam|addr	textureAddress	keep	This inline operand is the byte address shifted right by three for the original texture-image command.
+param	Obj_DrawWindowFrame|param:G3_TexPlttBase|addr	paletteAddress	keep	This inline operand is shifted by four or three according to texture format before the original palette-base register write.
+param	Obj_DrawWindowFrame|param:G3_TexPlttBase|fmt	textureFormat	keep	This inline operand selects the palette-address unit shift through the original format-two comparison.
+param	Obj_DrawWindowFrame|param:G3_Color|c	vertexColor	keep	This inline operand is written directly to the hardware vertex-color register.
+param	Obj_DrawWindowFrame|param:G3_MtxMode|m	matrixMode	keep	This inline operand is written directly to the hardware matrix-mode register.
+param	Obj_DrawWindowFrame|param:G3_PopMtx|n	matrixPopCount	keep	This signed inline operand is written unchanged to the hardware matrix-pop register.
+param	Obj_DrawWindowFrame|param:G3_Begin|p	primitiveType	keep	This inline operand is written directly to the hardware primitive-begin register.
+param	Obj_DrawWindowFrame|param:G3_TexCoord|s	textureUFx12	keep	The constructors produce U coordinates with twelve fractional bits and this inline receiver shifts by eight before low-halfword packing.
+param	Obj_DrawWindowFrame|param:G3_TexCoord|t	textureVFx12	keep	The constructors produce V coordinates with twelve fractional bits and this inline receiver shifts by eight before high-halfword packing.
+field	Obj_DrawWindowFrame|field:Fl.b2|b2	drawEnabled	keep	Obj_SetDrawEnabled writes packed bit two and the original renderer returns immediately when that bit is clear.
+field	Obj_DrawWindowFrame|field:Fl.b8|b8	backgroundQuadEnabled	keep	The original bit-eight test gates submission of the optional untextured screen-sized background quad.
+type	Obj_DrawWindowFrame|type|Fl	WindowFrameControlView	keep	This packed control view preserves all raw bits while exposing only the named draw and background gates.
+field	Obj_DrawWindowFrame|field:O.fc|fc	objectKind	keep	The constructors store object kinds one and two here and the original renderer uses those values to select the appropriate transition field.
+field	Obj_DrawWindowFrame|field:O.f10|f10	windowOriginX	keep	The original signed X halfword is combined with the horizontal scale-center offset before the wrapping shift and translation.
+field	Obj_DrawWindowFrame|field:O.f12|f12	windowOriginY	keep	The original signed Y halfword is combined with the vertical scale-center offset before the wrapping shift and translation.
+field	Obj_DrawWindowFrame|field:O.f14|f14	windowWidthPixels	keep	The original unsigned width halfword supplies half the frame width for the scale-center calculation.
+field	Obj_DrawWindowFrame|field:O.f16|f16	windowHeightPixels	keep	The original height byte supplies half the frame height for the scale-center calculation.
+field	Obj_DrawWindowFrame|field:O.ent|ent	framePieceStorage	keep	The constructors populate nine 0x28-byte pieces in this 0x168-byte region and the original renderer reads their geometry and four U/V pairs at that stride.
+field	Obj_DrawWindowFrame|field:O.f180|f180	frameTextureFormat	keep	The constructors store the frame texture format at +0x180 and the original renderer uses it for texture and palette command packing.
+field	Obj_DrawWindowFrame|field:O.f184|f184	frameTextureWidthSizeCode	keep	The original frame width-size word is shifted left twenty bits into the texture-image command.
+field	Obj_DrawWindowFrame|field:O.f188|f188	frameTextureHeightSizeCode	keep	The original frame height-size word is shifted left twenty-three bits into the texture-image command.
+field	Obj_DrawWindowFrame|field:O.f18c|f18c	frameTextureAddress	keep	The original frame texture byte address is shifted right by three into the texture-image command.
+field	Obj_DrawWindowFrame|field:O.f190|f190	framePaletteAddress	keep	The original palette address is shifted into format-dependent palette-base units before its hardware register write.
+field	Obj_DrawWindowFrame|field:O.f196|f196	frameAlpha	keep	The original renderer loads this byte and shifts its unchanged value left sixteen bits into the frame polygon alpha field.
+field	Obj_DrawWindowFrame|field:O.f197|f197	backgroundQuadAlpha	keep	The original renderer copies this byte to background record +0x1c which the quad receiver shifts into polygon alpha.
+field	Obj_DrawWindowFrame|field:O.f1a4|f1a4	windowStatusCode	keep	The framed and list update routines maintain this status word and the renderer tests raw value three or values at least seven for title drawing.
+field	Obj_DrawWindowFrame|field:O.f1a8|f1a8	frameScaleFx12	keep	The original scale word uses 0x1000 as unity and multiplies piece dimensions before arithmetic shifting by twelve.
+field	Obj_DrawWindowFrame|field:O.f1ac|f1ac	frameColor	keep	The base initializer writes 0x7fff here and the original renderer loads the unsigned halfword bits into the vertex-color register.
+field	Obj_DrawWindowFrame|field:O.f1b0|f1b0	primaryTitleSelector	keep	The first title initializer resolves this selector and the original renderer submits the +0x1b4 title quad only when the selector exceeds one.
+field	Obj_DrawWindowFrame|field:O.f20c|f20c	secondaryTitleSelector	keep	The second list-title initializer resolves this selector and the original renderer submits the +0x210 title quad only when the selector exceeds one.
+field	Obj_DrawWindowFrame|field:O.fl270|fl270	windowControlBits	keep	This embedded control word supplies the original draw-enabled and optional-background tests with all other packed bits retained.
+field	Obj_DrawWindowFrame|field:O.f380|f380	framedWindowTransitionMode	keep	The framed constructor stores transitionMode at +0x380 and the kind-one renderer gate tests that exact field.
+field	Obj_DrawWindowFrame|field:O.f680|f680	listWindowTransitionMode	keep	The list constructor stores visibilityTransitionMode at +0x680 and the kind-two renderer gate tests that exact field.
+type	Obj_DrawWindowFrame|type|O	WindowFrameRenderView	keep	This sparse shared rendering view retains its opaque intervals and separately exposes the framed-kind and list-kind transition offsets.
+param	Obj_DrawWindowFrame|param:Obj_DrawWindowFrame|o	window	keep	The framed, message and list draw callers pass their window object to this shared frame and title renderer.
+param	Obj_DrawWindowFrame|param:Obj_DrawWindowFrame|a	depthOffset	keep	The original negates this argument before its frame Z-translation register write without changing signed overflow behavior.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line45|e	framePiece	keep	This pointer advances through the original 0x28-byte frame pieces and reads their geometry and texture operands.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line46|j	framePieceIndex	keep	This signed index selects each frame piece until the nine-piece bound or the first zero-enabled piece stops drawing.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line50|A	scaledPieceWidths	keep	The original stores scaled widths into these nine signed halfwords and sums preceding row widths for piece placement.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line51|B	scaledPieceHeights	keep	The original stores scaled heights into these nine signed halfwords and uses them for row placement and packed vertices.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line52|buf	backgroundQuadParameters	keep	This complete 0x54-byte local is cleared and filled with the untextured 256-by-192 quad and its alpha before the shared quad-renderer call.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line53|sc	frameScaleFx12	keep	This local reads the original Fx12 frame scale for center offsets and the unit-scale versus scaled-piece branch.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line54|px	frameOriginX	keep	This local holds the X origin plus scale-center correction and then its shifted pixel value without asserting a single representation throughout its lifetime.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line54|py	frameOriginY	keep	This local holds the Y origin plus scale-center correction and then its shifted pixel value without asserting a single representation throughout its lifetime.
+local	Obj_DrawWindowFrame|local:Obj_DrawWindowFrame:line55|d	frameScaleComplementFx12	keep	This local holds the original wrapping 0x1000-minus-scale value used in both fixed-point scale-center products.
