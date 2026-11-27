@@ -5936,11 +5936,11 @@ src/main/Ability_UsesRandomUnitTargetSelection.c:
     complete
     .text       start:0x02048cf4 end:0x02048d08
 
-src/main/func_02048d08.c:
+src/main/Ability_RequiresFirstValueChannelReactionPreviewGate.c:
     complete
     .text       start:0x02048d08 end:0x02048d88
 
-src/main/func_02048d88.c:
+src/main/Ability_UsesDualPositiveValueReaction.c:
     complete
     .text       start:0x02048d88 end:0x02048da8
 
