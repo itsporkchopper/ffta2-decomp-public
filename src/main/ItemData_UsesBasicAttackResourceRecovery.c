@@ -1,5 +1,5 @@
 #include "types.h"
-BOOL ItemData_UsesBasicAttackResourceRecovery(s32 x)
+BOOL ItemData_UsesBasicAttackResourceRecovery(s32 itemId)
 {
-    return x == 0x14;
+    return itemId == 0x14;
 }

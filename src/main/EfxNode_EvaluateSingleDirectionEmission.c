@@ -1,81 +1,81 @@
 #include "types.h"
 
-extern void Curve_EvaluateVector(void *out, void *in, s32 s);
-extern s32 Curve_EvaluateChannel(void *in, s32 s);
-extern void Vec3_AddTo(void *a, void *b);
-extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
-extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
-extern void Vec3_NormalizeWithZeroW(void *a);
-extern void Mtx_SetCurrent(void *a);
-extern void Mtx_TransformPoint(void *a, void *b);
-extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
-extern void MTX_Concat44(void *a, void *b, void *c);
-extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
+extern void Curve_EvaluateVector(void *vectorOut, void *vectorCurveDescriptor, s32 evaluationIndex);
+extern s32 Curve_EvaluateChannel(void *channel, s32 evaluationIndex);
+extern void Vec3_AddTo(void *destination, void *addend);
+extern void Mtx_BuildFromRotation(void *rotationAngles, void *matrixOut, s32 rotationOrder);
+extern void Mtx_BuildBasisFromXDirection(void *matrixOut, void *xDirection, void *referenceAxisInOut);
+extern void Vec3_NormalizeWithZeroW(void *vectorInOut);
+extern void Mtx_SetCurrent(void *matrix);
+extern void Mtx_TransformPoint(void *sourcePoint, void *pointOut);
+extern void Vec3_MultiplyFx32InPlace(void *vectorInOut, s32 factorFx12);
+extern void MTX_Concat44(void *leftMatrix, void *rightMatrix, void *matrixOut);
+extern void EfxNodeResource_ApplyAttachmentTransform(void *node);
 
-typedef struct { u32 w[4]; } V16;
-typedef struct { u32 w[16]; } M64;
+typedef struct { u32 w[4]; } SingleDirectionEmissionVectorCarrier;
+typedef struct { u32 w[16]; } SingleDirectionEmissionMatrix4x4;
 
 typedef struct {
-    u8 pad0[0x251]; u8 f251;
+    u8 pad0[0x251]; u8 rotationOrder;
     u8 pad1[0x264 - 0x252];
     u8 f264_a : 2; u8 f264_b : 2; u8 f264_c : 2; u8 f264_d : 2;
-    u8 f265_a : 5; u8 f265_f : 1;
-} Q;
+    u8 f265_a : 5; u8 normalizeEmissionVectorBeforeScaling : 1;
+} SingleDirectionEmissionResourceView;
 
 typedef struct {
-    u8 pad0[0x2c]; M64 m2c;
+    u8 pad0[0x2c]; SingleDirectionEmissionMatrix4x4 emissionTransformMatrix;
     u8 pad1[0x6c - 0x6c]; 
-} Dummy;
+} SingleDirectionEmissionNodeMatrixView;
 
-typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 f1f2_f : 1; } G;
-extern G *gEfxCurrentInstance;
+typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 addInstanceEmissionRotation : 1; } SingleDirectionEmissionInstanceRotationFlagView;
+extern SingleDirectionEmissionInstanceRotationFlagView *gEfxCurrentInstance;
 
 typedef struct {
-    V16 a0;
-    M64 b10;
-    M64 b50;
-    s32 v90[4];
-    V16 va0;
-} W;
+    SingleDirectionEmissionVectorCarrier emissionPositionSample;
+    SingleDirectionEmissionMatrix4x4 directionBasisMatrix;
+    SingleDirectionEmissionMatrix4x4 emissionTransformMatrix;
+    s32 axisInputVector[4];
+    SingleDirectionEmissionVectorCarrier emissionRotationAngles;
+} SingleDirectionEmissionWorkspace;
 
-void EfxNode_EvaluateSingleDirectionEmission(u8 *o, s32 a)
+void EfxNode_EvaluateSingleDirectionEmission(u8 *node, s32 evaluationInputFx12)
 {
-    W w;
-    Q *q = *(Q **)(o + 0xec);
-    s32 s = a >> 12;
-    s32 r5;
-    Curve_EvaluateVector(&w.a0, (u8 *)q + 0x70, s);
-    *(V16 *)(o + 0x6c) = w.a0;
-    r5 = Curve_EvaluateChannel((u8 *)q + 0x60, s);
-    Curve_EvaluateVector(&w.va0, (u8 *)q + 0xa4, s);
-    if (gEfxCurrentInstance->f1f2_f) {
-        Vec3_AddTo(&w.va0, (u8 *)gEfxCurrentInstance + 0x1a4);
+    SingleDirectionEmissionWorkspace emissionWorkspace;
+    SingleDirectionEmissionResourceView *nodeResource = *(SingleDirectionEmissionResourceView **)(node + 0xec);
+    s32 evaluationIndex = evaluationInputFx12 >> 12;
+    s32 directionScaleFx12;
+    Curve_EvaluateVector(&emissionWorkspace.emissionPositionSample, (u8 *)nodeResource + 0x70, evaluationIndex);
+    *(SingleDirectionEmissionVectorCarrier *)(node + 0x6c) = emissionWorkspace.emissionPositionSample;
+    directionScaleFx12 = Curve_EvaluateChannel((u8 *)nodeResource + 0x60, evaluationIndex);
+    Curve_EvaluateVector(&emissionWorkspace.emissionRotationAngles, (u8 *)nodeResource + 0xa4, evaluationIndex);
+    if (gEfxCurrentInstance->addInstanceEmissionRotation) {
+        Vec3_AddTo(&emissionWorkspace.emissionRotationAngles, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
-    Mtx_BuildFromRotation(&w.va0, &w.b50, q->f251);
-    if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {
-        Mtx_BuildBasisFromXDirection(&w.b10, o + 0x11c, o + 0x12c);
-        MTX_Concat44(&w.b50, &w.b10, &w.b50);
+    Mtx_BuildFromRotation(&emissionWorkspace.emissionRotationAngles, &emissionWorkspace.emissionTransformMatrix, nodeResource->rotationOrder);
+    if (nodeResource->f264_d != 1 && nodeResource->f264_d != 2 && nodeResource->f264_d == 3) {
+        Mtx_BuildBasisFromXDirection(&emissionWorkspace.directionBasisMatrix, node + 0x11c, node + 0x12c);
+        MTX_Concat44(&emissionWorkspace.emissionTransformMatrix, &emissionWorkspace.directionBasisMatrix, &emissionWorkspace.emissionTransformMatrix);
     }
-    if (q->f264_b != 0 && q->f264_b != 1 && q->f264_b == 2) {
-        Vec3_NormalizeWithZeroW(o + 0x11c);
-        Mtx_BuildBasisFromXDirection(&w.b10, o + 0x11c, o + 0x12c);
-        Mtx_BuildFromRotation(&w.va0, &w.b50, (*(Q **)(o + 0xec))->f251);
-        MTX_Concat44(&w.b50, &w.b10, &w.b50);
+    if (nodeResource->f264_b != 0 && nodeResource->f264_b != 1 && nodeResource->f264_b == 2) {
+        Vec3_NormalizeWithZeroW(node + 0x11c);
+        Mtx_BuildBasisFromXDirection(&emissionWorkspace.directionBasisMatrix, node + 0x11c, node + 0x12c);
+        Mtx_BuildFromRotation(&emissionWorkspace.emissionRotationAngles, &emissionWorkspace.emissionTransformMatrix, (*(SingleDirectionEmissionResourceView **)(node + 0xec))->rotationOrder);
+        MTX_Concat44(&emissionWorkspace.emissionTransformMatrix, &emissionWorkspace.directionBasisMatrix, &emissionWorkspace.emissionTransformMatrix);
     }
-    *(M64 *)(o + 0x2c) = w.b50;
-    EfxNodeResource_ApplyAttachmentTransform(o);
-    Mtx_SetCurrent(o + 0x2c);
-    if (q->f265_f) {
-        w.v90[0] = 0x1000;
-        w.v90[1] = 0;
-        w.v90[2] = 0;
-        Mtx_TransformPoint(w.v90, o + 0x7c);
-        Vec3_NormalizeWithZeroW(o + 0x7c);
-        Vec3_MultiplyFx32InPlace(o + 0x7c, r5);
+    *(SingleDirectionEmissionMatrix4x4 *)(node + 0x2c) = emissionWorkspace.emissionTransformMatrix;
+    EfxNodeResource_ApplyAttachmentTransform(node);
+    Mtx_SetCurrent(node + 0x2c);
+    if (nodeResource->normalizeEmissionVectorBeforeScaling) {
+        emissionWorkspace.axisInputVector[0] = 0x1000;
+        emissionWorkspace.axisInputVector[1] = 0;
+        emissionWorkspace.axisInputVector[2] = 0;
+        Mtx_TransformPoint(emissionWorkspace.axisInputVector, node + 0x7c);
+        Vec3_NormalizeWithZeroW(node + 0x7c);
+        Vec3_MultiplyFx32InPlace(node + 0x7c, directionScaleFx12);
     } else {
-        w.v90[0] = r5;
-        w.v90[1] = 0;
-        w.v90[2] = 0;
-        Mtx_TransformPoint(w.v90, o + 0x7c);
+        emissionWorkspace.axisInputVector[0] = directionScaleFx12;
+        emissionWorkspace.axisInputVector[1] = 0;
+        emissionWorkspace.axisInputVector[2] = 0;
+        Mtx_TransformPoint(emissionWorkspace.axisInputVector, node + 0x7c);
     }
 }
