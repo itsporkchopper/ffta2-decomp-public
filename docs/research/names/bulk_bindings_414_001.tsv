@@ -1,0 +1,75 @@
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetBattleSlotProperty|a	unit	keep	The property receiver uses this unit record to locate the requested value while retaining its original guards and widths.
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The property receiver dispatches this selector to the requested unit or battle-slot property.
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetProperty|a	unit	keep	The property receiver uses this unit record to locate the requested value while retaining its original guards and widths.
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetProperty|b	propertyId	keep	The property receiver dispatches this selector to the requested unit or battle-slot property.
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetNthWeapon|a	unit	keep	The receiver reads this unit's equipment halfwords and filters them through ItemData_IsWeapon.
+param	Battle_CalculateAbilityEffectResults|param:Unit_GetNthWeapon|b	weaponIndex	keep	The receiver compares this zero-based index with its count of equipped weapon items.
+param	Battle_CalculateAbilityEffectResults|param:Ability_HasEffectOperation0F|a	abilityId	keep	The original predicate forwards incoming r0 to AbilityData_GetRecord before testing the four operation bytes for 0x0f.
+param	Battle_CalculateAbilityEffectResults|param:Battle_HasWeaponAttackAreaExpansion|a	sourceUnit	keep	The receiver tests flag 0x33 on this source unit after its ability and weapon checks.
+param	Battle_CalculateAbilityEffectResults|param:Battle_HasWeaponAttackAreaExpansion|b	abilityId	keep	The receiver compares this ability ID with 0x31f before accepting the source-unit flag.
+param	Battle_CalculateAbilityEffectResults|param:Battle_HasWeaponAttackAreaExpansion|c	weaponItemId	keep	The receiver passes this weapon item ID to the item-type predicate before the expansion check.
+param	Battle_CalculateAbilityEffectResults|param:EventScript_ResolvePlacementTemplateIndex|a	templateSelector	keep	The receiver preserves direct selectors and handles its original 0x7f and 0x80 placement-template selection modes.
+param	Battle_CalculateAbilityEffectResults|param:AbilityData_GetRecord|a	abilityId	keep	The original caller loads the input ability halfword into the record lookup argument.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|a	sourceUnit	keep	Original ARM forwards this source unit as the first argument of the reaction check.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|b	targetUnit	keep	The reaction wrapper reads this target unit's flag bitset through property 0x27 before forwarding the target.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|c	sourceTileX	keep	The original caller loads source X from input offset 0x10 as an unsigned byte before the reaction call.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|d	sourceTileY	keep	The original caller loads source Y from input offset 0x11 as an unsigned byte before the reaction call.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|e	targetTileX	keep	The original caller and wrapper sign-extend the target X byte while preserving this wider declaration.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|f	targetTileY	keep	The original caller and wrapper sign-extend the target Y byte while preserving this wider declaration.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|g	checkedAbilityId	keep	The original wrapper loads this checked ability ID as a halfword before forwarding it to the flag-set receiver.
+param	Battle_CalculateAbilityEffectResults|param:Battle_CheckReactionAbilityFromUnitFlags|h	reactionAbilityIdOut	keep	The flag-set receiver writes the selected reaction ability ID through this halfword output pointer.
+param	Battle_CalculateAbilityEffectResults|param:Unit_TestFlagSafe|w	unit	keep	The receiver obtains this unit's flag-bitset pointer through property 0x27 before testing a bit.
+param	Battle_CalculateAbilityEffectResults|param:Unit_TestFlagSafe|v	flagIndex	keep	The receiver forwards this flag index to BitArray_Test with its original guarding behavior.
+param	Battle_CalculateAbilityEffectResults|param:Unit_TestFlag|o	unit	keep	The receiver obtains this unit's flag-bitset pointer through property 0x27 before testing a bit.
+param	Battle_CalculateAbilityEffectResults|param:Unit_TestFlag|k	flagIndex	keep	The receiver forwards this flag index to BitArray_Test with its original guarding behavior.
+param	Battle_CalculateAbilityEffectResults|param:Unit_SetFlag|a	unit	keep	The receiver obtains this unit's flag-bitset pointer through property 0x27 before updating a bit.
+param	Battle_CalculateAbilityEffectResults|param:Unit_SetFlag|b	flagIndex	keep	The receiver forwards this index to the byte-addressed BitArray_Set operation.
+param	Battle_CalculateAbilityEffectResults|param:Unit_SetFlag|c	bitValue	keep	The receiver forwards this value to BitArray_Set whose nonzero branch sets the selected bit.
+param	Battle_CalculateAbilityEffectResults|param:Ability_HasBeyondUnitRelocationOperation|a	abilityId	keep	The original predicate forwards incoming r0 to AbilityData_GetRecord before testing the four operation bytes for 0xa9.
+param	Battle_CalculateAbilityEffectResults|param:BattleCalc_CallFunction|q	calculationContext	keep	Original 0x02070478 reads the VM pointer at context offset 0x38 and the selected program record through this context.
+param	Battle_CalculateAbilityEffectResults|param:BattleCalc_CallFunction|n	programClassIndex	keep	The original receiver multiplies this class index by eight to select a program and clears class-two scratch at context offset 0x60.
+param	Battle_CalculateAbilityEffectResults|param:BattleCalc_CallFunction|x	functionIndex	keep	The original receiver retains this function index for ScriptVm_CallFunction after binding the selected program.
+param	Battle_CalculateAbilityEffectResults|param:BattleCalc_CallFunction|tab	argumentFormat	keep	The original receiver forwards this format pointer and its following varargs cursor to ScriptVm_PushArgumentsV.
+param	Battle_CalculateAbilityEffectResults|param:Unit_RecordZeroHitChance|a	unit	keep	The original runtime zero-chance branch supplies its effect target and the receiver records that unit's zero-hit outcome.
+param	Battle_CalculateAbilityEffectResults|param:UnitActor_TestPercentChance|a	unit	keep	The receiver obtains its random value through UnitActor_NextRandomU16ByUnit using this unit.
+param	Battle_CalculateAbilityEffectResults|param:Unit_RecordReactionAbilityActivation|a	unit	keep	The original reaction branches supply the effect target and the receiver records activation in that unit's outcome byte.
+param	Battle_CalculateAbilityEffectResults|param:BitArray_Set|p	bitArray	keep	The receiver accesses the selected bit through this byte-array base after its original null check.
+param	Battle_CalculateAbilityEffectResults|param:BitArray_Set|i	bitIndex	keep	The receiver divides this bit index into a byte offset and a position from its low three bits.
+param	Battle_CalculateAbilityEffectResults|param:BitArray_Set|v	bitValue	keep	The receiver clears the selected bit and then sets it when this value is nonzero.
+param	Battle_CalculateAbilityEffectResults|param:Unit_IsFlagFiveSet|o	unit	keep	The receiver tests flag five on this unit through Unit_TestFlag.
+param	Battle_CalculateAbilityEffectResults|param:Unit_CanTriggerEquipmentRecovery|o	unit	keep	The receiver checks this unit's equipment and its battle-slot recovery-use bit.
+param	Battle_CalculateAbilityEffectResults|param:Unit_RecordEquipmentRecoveryUse|o	unit	keep	The receiver checks this unit's recovery eligibility before setting its battle-slot recovery-use bit.
+param	Battle_CalculateAbilityEffectResults|param:MI_CpuCopy8|n	byteCount	keep	The original copy calls pass 0x0c bytes for each result flag-change block.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|p	entryScriptContext	keep	The entry-script receiver reads the VM pointer from this context before pushing its seven arguments.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|a	sourceUnit	keep	Original ARM forwards the calculation source unit as the first pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|b	targetUnit	keep	Original ARM forwards the current effect target unit as the second pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|c	abilityId	keep	Original ARM loads the ability ID as a halfword for the third pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|d	effectValue	keep	Original ARM supplies the current effect-value word as the fourth pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|e	outcomeFlags	keep	Original ARM supplies the result outcome word with mask 0x1000 cleared as the fifth pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|f	reactionAbilityId	keep	The original entry receiver loads this sixth pushed reaction ability ID as a halfword.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallEntryFunctionWithArguments|g	operationFunctionIndex	keep	Original ARM supplies the current operation function index as the seventh pushed entry-script value.
+param	Battle_CalculateAbilityEffectResults|param:BattleResult_GetOutcomeFlags|a	effectResults	keep	The receiver forwards this 0x2c-byte-strided effect-result buffer to BattleResult_CalculateOutcomeFlags.
+param	Battle_CalculateAbilityEffectResults|param:BattleResult_GetOutcomeFlags|n	effectResultCount	keep	The receiver forwards this signed count to bound the effect-result aggregation.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallUnitOutcomeHook|o	entryScriptContext	keep	The outcome-hook receiver reads this context's VM pointer before invoking function three.
+param	Battle_CalculateAbilityEffectResults|param:BattleScript_CallUnitOutcomeHook|id	unit	keep	The receiver checks this unit's record flags and pushes the same unit as the outcome-hook argument.
+param	Battle_CalculateAbilityEffectResults|param:MI_CpuFill8|p	destination	keep	The original fill calls clear the two temporary battle-context flag-change blocks through this destination.
+param	Battle_CalculateAbilityEffectResults|param:MI_CpuFill8|v	fillValue	keep	The original scratch-clear calls supply zero as this fill value.
+param	Battle_CalculateAbilityEffectResults|param:MI_CpuFill8|n	byteCount	keep	The original scratch-clear calls supply 0x0c bytes as this length argument.
+param	Battle_CalculateAbilityEffectResults|param:chk|id	unit	keep	The inline predicate reads property eight from this unit before testing mask 0x20.
+field	Battle_CalculateAbilityEffectResults|field:Fb.f0|f0	previewMode	keep	The original input low bit supplies preview mode to calculation programs and guards the runtime reaction and script effects.
+field	Battle_CalculateAbilityEffectResults|field:Fb.f2|f2	selfEffectPass	keep	The self-effect producer sets this bit and the original calculator uses it to select eligibility 0x0a source-unit records and append the result count.
+type	Battle_CalculateAbilityEffectResults|type|Fb	AbilityEffectCalculationControlBitsView	keep	This unchanged word view retains the original ten bit positions and exposes only the proved preview and self-effect selectors.
+field	Battle_CalculateAbilityEffectResults|field:BattleAbilityEffectCalculationInput.fl|fl	controlBits	keep	The original input word at offset 0x18 contains the preview and self-effect selectors alongside the retained raw controls.
+field	Battle_CalculateAbilityEffectResults|field:E.f0|f0	outcomeFlags	keep	Original operation returns accumulate into this result word and named result consumers aggregate its outcome flags.
+type	Battle_CalculateAbilityEffectResults|type|E	AbilityEffectResultRecordView	keep	This unchanged 0x2c-byte result view retains the outcome chance value operation index six flag-change words and raw metadata word.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line92|mn	minimumEffectValue	keep	The local holds minus 999 for the lower bound of the original signed effect-value clamp.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line98|v78	eligibilityResult	keep	The local retains the eligibility program return and its original retry and override assignments.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line100|v70	eligibilityRetryPassed	keep	The original initializes this local to zero per effect and sets it when the retried eligibility call returns nonzero.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line104|v60	reactionCheckResult	keep	The local holds the reaction-check return outside the self-effect pass and the explicit zero value inside that pass.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line118|g	battleContextForEntryHook	keep	The local receives the input battle-context pointer for the entry-hook guard and call while G32 continues to reference the unchanged input member.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line123|e1	effectResultForFlagCopy	keep	The local addresses the current 0x2c-byte result while the original copies 0x0c-byte flag blocks to offsets 0x1c and 0x10.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line278|e	effectValueToScale	keep	The branch-local pointer addresses the current effect-value word for signed Fx12 scaling and the original clamp.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line279|x	effectValueAfterScaling	keep	The branch-local signed value holds the scaled effect amount before the original minus-999 through 999 clamp.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line396|x	remainderOutcomeFlags	keep	The branch-local word receives the remainder operation's outcome before accumulation and the original mask 0x08 clear.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line467|p	sourceBattleSlot	keep	The local receives source-unit property one and restores saved tile bytes at battle-slot offsets 0x08 and 0x09.
+local	Battle_CalculateAbilityEffectResults|local:Battle_CalculateAbilityEffectResults:line472|p	targetBattleSlot	keep	The separate local receives target-unit property one and restores saved tile bytes at battle-slot offsets 0x08 and 0x09.

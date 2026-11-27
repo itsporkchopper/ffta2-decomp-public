@@ -1,0 +1,88 @@
+param	ScriptBuiltin_RunUnitCommandLoop|param:MI_CpuFill8|p	destination	keep	Original fill calls supply command storage or selection records as the destination pointer.
+param	ScriptBuiltin_RunUnitCommandLoop|param:MI_CpuFill8|v	fillValue	keep	Original clear calls supply zero as this byte-fill value.
+param	ScriptBuiltin_RunUnitCommandLoop|param:MI_CpuFill8|n	byteCount	keep	Original clear calls retain their 0xa8, 0x1c, 0x14 and 0x10 byte counts in this third operand.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_GetProperty|a	unit	keep	Unit_GetProperty interprets this argument as the unit record while retaining its declared unsigned carrier.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_GetProperty|b	propertyId	keep	Unit_GetProperty clamps this selector before dispatching its original property read.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitType_FindAbilityEntryIndex|a	abilityId	keep	The receiver searches for this ability identifier within the resolved unit-type ability group.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitType_FindAbilityEntryIndex|b	unitType	keep	The receiver resolves this unit type through UnitData property 0x7a before searching its ability group.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_CalculateAbilityCost|a	unit	keep	The cost receiver reads this unit passive ability and raw record flags when modifying base cost.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_CalculateAbilityCost|b	abilityId	keep	The cost receiver looks up this ability identifier and reads its base-cost byte.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SelectUnitCommand|a	battleContext	keep	The selection receiver uses this battle context for actor lookup, the task carrier and AI-runtime access.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SelectUnitCommand|b	actingUnit	keep	The selection receiver resolves this acting unit actor and battle slot before choosing its command.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SelectUnitCommand|c	commandSelectionFlags	keep	The selection receiver stores these flags in its configuration and preserves their separate AI and unit-selection tests.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SelectUnitCommand|d	commandSelectionOut	keep	The selection receiver writes the original four-word command selection through this output pointer.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SelectUnitCommand|e	selectionContext	keep	The selection receiver updates this 0x14-byte configuration and passes it through the choice host.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_SetUnitSelectionEnabled|a	enabled	keep	The receiver normalizes this value by a nonzero test before updating the unit-selection bit and strip-scrolling control.
+param	ScriptBuiltin_RunUnitCommandLoop|param:MapCursor_SetMode|a	cursorMode	keep	The receiver stores this cursor mode as a byte while retaining its full-width zero and three comparisons.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_FindByUnit|a	actorManager	keep	Original 0x0205d828 loads the actor-list head from this manager at 0x25a0 before its tail lookup.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_FindByUnit|b	unit	keep	Original 0x0205d828 preserves this hidden r1 unit operand for the linked-list key comparison.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_GetBattleSlotPosition|n	unitActor	keep	Original 0x0205d83c reads the unit word at this actor 0x0c before the battle-slot queries.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_GetBattleSlotPosition|a	tileXOut	keep	Original 0x0205d83c stores property 0x2e through this byte output pointer.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_GetBattleSlotPosition|b	tileYOut	keep	Original 0x0205d83c stores property 0x2f through this byte output pointer.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActorManager_FindActorCoveringTile|a	actorManager	keep	The coverage receiver traverses this manager actor list before exact-tile and footprint tests.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActorManager_FindActorCoveringTile|b	tileX	keep	The coverage receiver compares this X coordinate with actor tile X and forwards it to the footprint predicate.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActorManager_FindActorCoveringTile|c	tileY	keep	The coverage receiver compares this Y coordinate with actor tile Y and forwards it to the footprint predicate.
+param	ScriptBuiltin_RunUnitCommandLoop|param:SaveData_SetByteVariable|a	variableId	keep	The saved-byte setter clamps this variable index to 0x257 before addressing the saved byte.
+param	ScriptBuiltin_RunUnitCommandLoop|param:SaveData_SetByteVariable|b	value	keep	The saved-byte setter narrows this value to the stored byte and this original call supplies zero.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Obj_RunDismissibleMessagePrompt|a	messageId	keep	The prompt receiver narrows this message identifier for choice-control detection and message-record lookup.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Obj_RunDismissibleMessagePrompt|b	menuCueSelector	keep	The prompt receiver forwards this signed cue selector to the sound helper and uses its sign in open-sound control.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Obj_RunDismissibleMessagePrompt|c	yieldContext	keep	The prompt receiver invokes this carrier callback at 0x0c throughout its modal waits.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_RunUnitPairScriptSequence|self	battleContext	keep	The pair-sequence receiver uses this battle context for actor management and presentation begin and end calls.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_RunUnitPairScriptSequence|r9	presentationTask	keep	The pair-sequence receiver passes this task to resource waits and pauses it while retaining its callback at 0x0c.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_RunUnitPairScriptSequence|r8	actingUnit	keep	The pair-sequence receiver supplies this acting unit to script entry and computes pair direction from its tile.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_RunUnitPairScriptSequence|d	pairedUnit	keep	The pair-sequence receiver passes this optional paired unit to script entry and removes it after the sequence when present.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_RunUnitPairScriptSequence|e	useTypeResetScript	keep	The original nonzero selector chooses the established type-reset program and mode-two effect callbacks while the other program role remains unchanged.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|a	actionCommand	keep	The target-selection receiver copies the selection into this action-command record before dispatching its target-selection route.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|b	battleContext	keep	The target-selection receiver uses this battle context for actor lookup, queued overrides, script calls and task waits.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|c	actingUnit	keep	The target-selection receiver uses this acting unit for actor-centered coordinates and forwards it to its selection helpers.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|e	commandSelection	keep	The target-selection receiver copies these sixteen selection bytes into the action command before routing.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|f	selectionContext	keep	The target-selection receiver forwards this choice configuration through direction, actor-centered and tile-selection helpers.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|g	forceBasicDirectionSelection	keep	The original nonzero selector creates ability 0x31f with entry zero before directly invoking direction selection.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RunAbilityTargetSelection|h	inputPolicyUnit	keep	The receiver uses this separate unit for automatic-input tests, cursor setup and queued target overrides.
+param	ScriptBuiltin_RunUnitCommandLoop|param:MsgGroup_Unload|a	messageGroupId	keep	The unload receiver derives its message-group lookup key from this identifier before freeing the entry.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_HasUnitPlacementCapacity|a	capacityLimit	keep	The capacity receiver derives a limit for negative input and otherwise adjusts this supplied limit before its count comparison.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_CommitPendingSaveFlag|a	unit	keep	The receiver reads this unit battle slot then commits and clears its nonzero pending save-flag halfword.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_ReplaceUnitWithGeneratedUnit|o	battleContext	keep	The replacement receiver uses this battle context for actor lookup, release and presentation calls.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_ReplaceUnitWithGeneratedUnit|c	presentationTask	keep	The replacement receiver invokes this task callback while waiting for actors, resources and the replacement effect.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_ReplaceUnitWithGeneratedUnit|r6	replacementTargetUnit	keep	The replacement receiver reads this target unit tile before hiding, releasing and removing it after replacement creation.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleVisual_ReplaceUnitWithGeneratedUnit|r4	generationSourceUnit	keep	The replacement receiver turns this source unit toward the target and passes it to the generated-unit constructor.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RefreshCurrentUnitStripAndWait|a	yieldContext	keep	The refresh receiver uses this callback carrier while refreshing the current strip and waiting for selection idle.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_RequestFirstCachedOrderUnitPreviewAndWait|a	yieldContext	keep	The preview receiver forwards this callback carrier to idle waits before and after requesting the first cached-order preview.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_UsesAutomaticUnitCommandInput|a	unit	keep	The automatic-input predicate reads this unit record flags and individual unit state bits.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_LoadCommandMessageGroupAndWait|p	yieldContext	keep	The message-group loader invokes this carrier callback at 0x0c while loading and waiting for group 0x2f.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UiWindow_SetAbilityTextRequest|n	abilityId	keep	The text-request receiver validates this ability identifier before selecting its message record.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UiWindow_SetAbilityTextRequest|flag	resetTextRequest	keep	The text-request receiver uses this nonzero value to disable and advance the current request and reset alternating state for a valid ability.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Mem_Free|a	allocation	keep	The free receiver tests this allocation address for null before locating its heap and releasing it.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActorManager_AdjustUnitOrderReadinessCost|p	actorManager	keep	The readiness receiver updates the halfword at this actor manager 0x26ae.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActorManager_AdjustUnitOrderReadinessCost|a	readinessCostDelta	keep	The readiness receiver adds this signed delta and clamps the resulting readiness cost to zero through one hundred.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_GetNthWeapon|a	unit	keep	The weapon receiver scans this unit five equipment slots after retaining its original type guard.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_GetNthWeapon|b	weaponIndex	keep	The weapon receiver selects this zero-based ordinal among recognized equipped weapons.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_HasWeaponAttackAreaExpansion|a	unit	keep	The expansion predicate checks the supplied unit flag 0x33 after its weapon-category and ability guards.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_HasWeaponAttackAreaExpansion|b	abilityId	keep	The expansion predicate requires ability 0x31f and this caller retains its halfword narrowing.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_HasWeaponAttackAreaExpansion|c	weaponItemId	keep	The expansion predicate classifies this weapon item before checking the unit expansion flag.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_ShouldDuplicateWeaponActionCommands|a	unit	keep	The duplication predicate checks the supplied unit flag 0x32 after its weapon-category and ability guards.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_ShouldDuplicateWeaponActionCommands|b	abilityId	keep	The duplication predicate requires ability 0x31f and this caller retains its halfword narrowing.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_ShouldDuplicateWeaponActionCommands|c	weaponItemId	keep	The duplication predicate classifies this weapon item before checking the unit duplication flag.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleScript_CallCommandLoopHook|o	scriptRuntime	keep	The command-loop hook reads the VM pointer from this runtime and invokes its original function after the unit guards.
+param	ScriptBuiltin_RunUnitCommandLoop|param:BattleScript_CallCommandLoopHook|id	unit	keep	The hook interprets this value as a unit for property 0x08 exclusions before its argument-free VM call.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_SetFlag|a	unit	keep	The flag setter obtains this unit bit-array pointer through property 0x27.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_SetFlag|b	flagIndex	keep	The flag setter forwards this index to BitArray_Set while the command loop preserves indices 0x31 through 0x34.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Unit_SetFlag|c	flagValue	keep	The flag setter forwards this value to BitArray_Set and the original calls supply zero to clear the selected bits.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_GetRenderPositionByUnit|a	unit	keep	Original 0x0206dfac resolves this unit actor before reading its rendered-position halfwords.
+param	ScriptBuiltin_RunUnitCommandLoop|param:UnitActor_GetRenderPositionByUnit|b	renderPositionOut	keep	Original 0x0206dfac writes halfwords at output 0x00, 0x02 and 0x04 while preserving the caller two-halfword local view.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_StartFourPointCameraMove|a	destinationViewX	keep	The original camera wrapper forwards this destination X and the caller retains rendered X minus 0x80.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_StartFourPointCameraMove|b	destinationViewY	keep	The original camera wrapper forwards this destination Y and the caller retains rendered Y minus 0x78.
+param	ScriptBuiltin_RunUnitCommandLoop|param:Battle_StartFourPointCameraMove|c	stepCount	keep	Original 0x02043518 derives its curve parameter step from this requested count with the existing distance clamp.
+param	ScriptBuiltin_RunUnitCommandLoop|param:MenuGraphics_PollUnitResourceSlotCleanup|a	unit	keep	The cleanup receiver matches this selected-unit key before polling and releasing resource-slot reads.
+field	ScriptBuiltin_RunUnitCommandLoop|field:T.f8|f8	choiceArgument	keep	The choice host copies this configuration word at 0x08 into its generic choice argument.
+field	ScriptBuiltin_RunUnitCommandLoop|field:T.lo|lo	choiceTypeIndex	keep	The choice host reads this six-bit configuration type index and the chained selection preserves its assignment of six.
+field	ScriptBuiltin_RunUnitCommandLoop|field:T.b6|b6	resetChoiceState	keep	The host checks configuration bit 0x40 before resetting choice state and the copy receiver clears that bit after copying.
+param	ScriptBuiltin_RunUnitCommandLoop|param:chk|id	unit	keep	The inline predicate passes this unit to property 0x08 and retains its literal 0x20 test.
+param	ScriptBuiltin_RunUnitCommandLoop|param:ge|a	chanceThreshold	keep	The sole inline comparison uses this replacement-chance threshold as the unsigned greater-or-equal left operand.
+param	ScriptBuiltin_RunUnitCommandLoop|param:ge|b	rollValue	keep	The sole inline comparison supplies the original random remainder plus one as this unsigned roll operand.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line120|b2d	replacementChance	keep	Original 0x02097f74 conditionally writes this chance byte and the loop compares it against the one-through-ninety-nine roll with the no-write path unchanged.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line127|b2c	replacementStockRecordId	keep	Original 0x02097f74 conditionally writes this stock-record byte while the loop preserves its unused value and uninitialized early-return path.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line249|g5	pairScriptBattleContext	keep	This exact local captures Battle_GetContext and passes that same pointer as the pair-sequence battle context.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line396|h	actingUnitActor	keep	This exact block-local actor lookup supplies path-allocation cleanup and the signed world coordinates used to derive source tiles.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line463|h	actingUnitActor	keep	This separate block-local lookup supplies the newly selected acting unit coordinates used for the first command target tile.
+local	ScriptBuiltin_RunUnitCommandLoop|local:ScriptBuiltin_RunUnitCommandLoop:line521|g	battleContextForQueueWait	keep	This exact local tests for an absent battle context before the original all-actor-queues wait.

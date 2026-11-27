@@ -1,0 +1,17 @@
+field	Scene_UpdateTask|field:P.h4|h4	sceneId	keep	The original writes the requested scene into this halfword then copies it to the current scene ID used for task-table indexing.
+type	Scene_UpdateTask|type|P	SceneTransitionRecordPrefixView	keep	This unchanged eight-byte record prefix exposes only the scene-ID halfword at +4 and retains the other bytes without an ownership claim.
+field	Scene_UpdateTask|field:T.a|a	taskEntryAddress	keep	The original table first word becomes Task_Create r1 which is installed as the stackless callback or stacked resume entry.
+field	Scene_UpdateTask|field:T.b|b	taskStackSizeBytes	keep	The original table second word becomes Task_Create r2 which is compared as signed stack bytes while this field retains its u32 declaration.
+type	Scene_UpdateTask|type|T	SceneTaskRegistrationView	keep	The original indexes scene registrations with a twelve-byte stride and reads the first two words while this view leaves the third word raw.
+type	Scene_UpdateTask|type|O	SceneUpdateTaskStatePrefixView	keep	This unchanged twelve-byte prefix retains its first eight bytes and exposes only the original task-state word at +8.
+param	Scene_UpdateTask|param:MI_CpuFill8|p	destination	keep	The original passes the separate default scene-record storage as the byte-fill destination on both reset paths.
+param	Scene_UpdateTask|param:MI_CpuFill8|v	fillValue	keep	The original passes zero as the fill value on both default scene-record initialization paths.
+param	Scene_UpdateTask|param:MI_CpuFill8|n	byteCount	keep	The original passes exactly eight as the fill byte count without changing the backing-storage boundary.
+param	Scene_UpdateTask|param:SoftReset_ClearInhibit|n	inhibitBitIndex	keep	The original receiver clears one shifted by this index in control byte +1 and this caller passes index zero.
+param	Scene_UpdateTask|param:Task_Create|a	heapId	keep	The original forwards Task_Create r0 to Mem_AllocFromHeap as the heap identifier and this caller supplies zero.
+param	Scene_UpdateTask|param:Task_Create|b	taskEntryAddress	keep	The original preserves Task_Create r1 as the callback address at +0x10 or saved resume entry at +0x1c according to the stack branch.
+param	Scene_UpdateTask|param:Task_Create|c	stackSizeBytes	keep	The original signed comparison selects the positive-stack path and preserves the r2 byte count in the task while this prototype retains its u32 carrier.
+param	Scene_UpdateTask|param:Task_Create|d	taskId	keep	The original stores Task_Create r3 as the task ID halfword and compares signed existing task IDs when ordering the task list.
+param	Scene_UpdateTask|param:Task_KillById|a	taskId	keep	The original receiver compares this argument with signed task-ID halfwords and marks every matching task for termination.
+local	Scene_UpdateTask|local:Scene_UpdateTask:line30|t	sceneTaskRecord	keep	The original pointer selects the twelve-byte registration indexed by the current scene and supplies its first two words to Task_Create.
+local	Scene_UpdateTask|local:Scene_UpdateTask:line31|z	zeroValue	keep	This local is zero on both initialization paths and feeds the eight-byte fill plus the literal-one expression stored to the still-anonymous global.
