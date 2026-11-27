@@ -3,55 +3,55 @@
 
 typedef struct {
     u32 pad;
-    u16 h4;
-} P;
+    u16 sceneId;
+} SceneTransitionRecordPrefixView;
 typedef struct {
-    u32 a, b, c;
-} T;
+    u32 taskEntryAddress, taskStackSizeBytes, c;
+} SceneTaskRegistrationView;
 typedef struct {
     u8 pad[8];
     u32 state;
-} O;
+} SceneUpdateTaskStatePrefixView;
 
 extern u32 data_02126168;
 extern u8 gSceneDefaultRecordStorage[];
-extern P *gSceneCurrentRecordPointerStorage;
+extern SceneTransitionRecordPrefixView *gSceneCurrentRecordPointerStorage;
 extern u16 gCurrentSceneId;
-extern T gSceneTable[];
+extern SceneTaskRegistrationView gSceneTable[];
 extern u16 gRequestedSceneId;
 
-extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
-extern void SoftReset_ClearInhibit(u32 n);
-extern void Task_Create(u32 a, u32 b, u32 c, u32 d);
-extern void Task_KillById(u32 a);
+extern void MI_CpuFill8(u8 *destination, u32 fillValue, u32 byteCount);
+extern void SoftReset_ClearInhibit(u32 inhibitBitIndex);
+extern void Task_Create(u32 heapId, u32 taskEntryAddress, u32 stackSizeBytes, u32 taskId);
+extern void Task_KillById(u32 taskId);
 
-void Scene_UpdateTask(O *self)
+void Scene_UpdateTask(SceneUpdateTaskStatePrefixView *self)
 {
-    T *t;
-    u32 z;
+    SceneTaskRegistrationView *sceneTaskRecord;
+    u32 zeroValue;
     switch (self->state) {
     case 0:
-        z = 0;
-        data_02126168 = z + 1;
-        gSceneCurrentRecordPointerStorage = (P *)gSceneDefaultRecordStorage;
-        MI_CpuFill8(gSceneDefaultRecordStorage, z, 8);
-        gSceneCurrentRecordPointerStorage->h4 = 1;
+        zeroValue = 0;
+        data_02126168 = zeroValue + 1;
+        gSceneCurrentRecordPointerStorage = (SceneTransitionRecordPrefixView *)gSceneDefaultRecordStorage;
+        MI_CpuFill8(gSceneDefaultRecordStorage, zeroValue, 8);
+        gSceneCurrentRecordPointerStorage->sceneId = 1;
         self->state = 1;
         return;
     case 1:
-        if (gSceneCurrentRecordPointerStorage->h4 == 1) {
-            z = 0;
-        data_02126168 = z + 1;
-            gSceneCurrentRecordPointerStorage = (P *)gSceneDefaultRecordStorage;
-            MI_CpuFill8(gSceneDefaultRecordStorage, z, 8);
-            gSceneCurrentRecordPointerStorage->h4 = 1;
+        if (gSceneCurrentRecordPointerStorage->sceneId == 1) {
+            zeroValue = 0;
+        data_02126168 = zeroValue + 1;
+            gSceneCurrentRecordPointerStorage = (SceneTransitionRecordPrefixView *)gSceneDefaultRecordStorage;
+            MI_CpuFill8(gSceneDefaultRecordStorage, zeroValue, 8);
+            gSceneCurrentRecordPointerStorage->sceneId = 1;
         }
-        gCurrentSceneId = gSceneCurrentRecordPointerStorage->h4;
-        if (gSceneCurrentRecordPointerStorage->h4 == 9) {
+        gCurrentSceneId = gSceneCurrentRecordPointerStorage->sceneId;
+        if (gSceneCurrentRecordPointerStorage->sceneId == 9) {
             SoftReset_ClearInhibit(0);
         }
-        t = &gSceneTable[gCurrentSceneId];
-        Task_Create(0, t->a, t->b, 0x80);
+        sceneTaskRecord = &gSceneTable[gCurrentSceneId];
+        Task_Create(0, sceneTaskRecord->taskEntryAddress, sceneTaskRecord->taskStackSizeBytes, 0x80);
         gRequestedSceneId = 0xffff;
         self->state = 3;
         return;
@@ -65,7 +65,7 @@ void Scene_UpdateTask(O *self)
         *(vu32 *)0x04000540 = 1;
         Task_KillById(0x80);
         gRequestedSceneId = gRequestedSceneId & 0x7fff;
-        gSceneCurrentRecordPointerStorage->h4 = gRequestedSceneId;
+        gSceneCurrentRecordPointerStorage->sceneId = gRequestedSceneId;
         self->state = 1;
         return;
     }

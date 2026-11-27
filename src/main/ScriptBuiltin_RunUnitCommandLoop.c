@@ -6,43 +6,43 @@
 #pragma opt_strength_reduction off
 
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 UnitType_FindAbilityEntryIndex(u32 a, u32 b);
-extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern u32 UnitType_FindAbilityEntryIndex(u32 abilityId, u32 unitType);
+extern u32 Unit_CalculateAbilityCost(u32 unit, u32 abilityId);
 extern u8 *Battle_GetContext(void);
-extern u32 Battle_SelectUnitCommand(u8 *a, s32 b, u32 c, void *d, void *e);
-extern void Battle_SetUnitSelectionEnabled(s32 a);
-extern void MapCursor_SetMode(s32 a);
-extern u32 UnitActor_FindByUnit(void *a, u32 b);
-extern void UnitActor_GetBattleSlotPosition(void *n, u8 *a, u8 *b);
-extern u32 UnitActorManager_FindActorCoveringTile(void *a, u32 b, u32 c);
+extern u32 Battle_SelectUnitCommand(u8 *battleContext, s32 actingUnit, u32 commandSelectionFlags, void *commandSelectionOut, void *selectionContext);
+extern void Battle_SetUnitSelectionEnabled(s32 enabled);
+extern void MapCursor_SetMode(s32 cursorMode);
+extern u32 UnitActor_FindByUnit(void *actorManager, u32 unit);
+extern void UnitActor_GetBattleSlotPosition(void *unitActor, u8 *tileXOut, u8 *tileYOut);
+extern u32 UnitActorManager_FindActorCoveringTile(void *actorManager, u32 tileX, u32 tileY);
 extern u32 UnitActor_GetUnit(void);
-extern void SaveData_SetByteVariable(u32 a, u32 b);
-extern s32 Obj_RunDismissibleMessagePrompt(u32 a, s32 b, u32 c);
-extern void BattleVisual_RunUnitPairScriptSequence(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
+extern void SaveData_SetByteVariable(u32 variableId, u32 value);
+extern s32 Obj_RunDismissibleMessagePrompt(u32 messageId, s32 menuCueSelector, u32 yieldContext);
+extern void BattleVisual_RunUnitPairScriptSequence(u8 *battleContext, u32 presentationTask, u32 actingUnit, u32 pairedUnit, u32 useTypeResetScript);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
 extern void BattleCalc_Release(void *);
-extern u32 Battle_RunAbilityTargetSelection(void *a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
+extern u32 Battle_RunAbilityTargetSelection(void *actionCommand, u8 *battleContext, u32 actingUnit, u32 d, void *commandSelection, void *selectionContext, u32 forceBasicDirectionSelection, u32 inputPolicyUnit);
 extern void UiWindow_AdvanceCurrentTextRequest(void);
-extern void MsgGroup_Unload(s32 a);
+extern void MsgGroup_Unload(s32 messageGroupId);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 Unit_FindAdjacentGeneratedReplacementTarget(s32);
 extern void Unit_GetReplacementChanceAndStockRecordId(s32, u8 *, u8 *);
-extern s32 Battle_HasUnitPlacementCapacity(s32 a);
-extern void Unit_CommitPendingSaveFlag(void *a);
+extern s32 Battle_HasUnitPlacementCapacity(s32 capacityLimit);
+extern void Unit_CommitPendingSaveFlag(void *unit);
 extern u32 Rand_NextU32(u32 a);
-extern u32 BattleVisual_ReplaceUnitWithGeneratedUnit(u8 *o, u32 c, u32 r6, u32 r4);
+extern u32 BattleVisual_ReplaceUnitWithGeneratedUnit(u8 *battleContext, u32 presentationTask, u32 replacementTargetUnit, u32 generationSourceUnit);
 extern void Battle_RefreshCurrentUnitOrderStrip(s32);
-extern void Battle_RefreshCurrentUnitStripAndWait(s32 a);
-extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 a);
+extern void Battle_RefreshCurrentUnitStripAndWait(s32 yieldContext);
+extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(u32 yieldContext);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_DisableCursorHeightWindow(void);
-extern s32 Battle_UsesAutomaticUnitCommandInput(u32 a);
-extern void Battle_LoadCommandMessageGroupAndWait(u32 p);
-extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 n, s32 flag);
-extern void Mem_Free(void *a);
+extern s32 Battle_UsesAutomaticUnitCommandInput(u32 unit);
+extern void Battle_LoadCommandMessageGroupAndWait(u32 yieldContext);
+extern void UiWindow_SetAbilityTextRequest(s32 unused, s32 abilityId, s32 resetTextRequest);
+extern void Mem_Free(void *allocation);
 extern void Battle_CancelTileSearchRequest(void);
 extern u8 *SaveData_GetSecondaryBlockThunk();
 extern u32 Battle_SelectHighestPriorityCommandLoopUnit(void);
@@ -55,18 +55,18 @@ extern u32 Battle_CreateActionList(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
-extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
-extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 Battle_HasWeaponAttackAreaExpansion(s32 a, s32 b, s32 c);
-extern s32 Battle_ShouldDuplicateWeaponActionCommands(s32 a, s32 b, s32 c);
-extern u32 BattleScript_CallCommandLoopHook(void *o, u32 id);
-extern void Unit_SetFlag(u32 a, u32 b, u32 c);
+extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *actorManager, s32 readinessCostDelta);
+extern u32 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32 unit, s32 abilityId, s32 weaponItemId);
+extern s32 Battle_ShouldDuplicateWeaponActionCommands(s32 unit, s32 abilityId, s32 weaponItemId);
+extern u32 BattleScript_CallCommandLoopHook(void *scriptRuntime, u32 unit);
+extern void Unit_SetFlag(u32 unit, u32 flagIndex, u32 flagValue);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
-extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
-extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
+extern void UnitActor_GetRenderPositionByUnit(u32 unit, s16 *renderPositionOut);
+extern void Battle_StartFourPointCameraMove(s32 destinationViewX, s32 destinationViewY, s32 stepCount);
 extern s32 Battle_GetCameraMoveState(void);
 extern s32 MenuGraphics_GetSelectedUnit(void);
-extern s32 MenuGraphics_PollUnitResourceSlotCleanup(u32 a);
+extern s32 MenuGraphics_PollUnitResourceSlotCleanup(u32 unit);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void Battle_RunPostActionScriptAndEffects(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(void *, s32, s32);
@@ -79,7 +79,7 @@ extern const char gScriptBuiltinRunUnitCommandLoopArgumentFormat[];
 extern const char gBattleUnitCommandLoopEmptyArgumentFormat[];
 
 typedef struct { u32 abilityId, abilityEntryIndex; u8 selectionKind; u8 p9[3]; u32 selectionArgument; } BattleCommandSelectionView;
-typedef struct { u32 battleSlot, selectionFlags, f8; u16 primaryCostBudget, alternateCostBudget; u32 lo : 6; u32 b6 : 1; } T;
+typedef struct { u32 battleSlot, selectionFlags, choiceArgument; u16 primaryCostBudget, alternateCostBudget; u32 choiceTypeIndex : 6; u32 resetChoiceState : 1; } T;
 typedef struct {
     u16 a0 : 1; u16 a1 : 1; u16 a2 : 1; u16 commandId : 5; u16 pb : 2;
     u16 a10 : 1; u16 a11 : 1; u16 pc : 1; u16 a13 : 1; u16 pd : 2;
@@ -95,13 +95,13 @@ typedef struct { u8 pad[0x1c]; s16 h30; u8 pb[2]; } Hh;
 #define CAT(a, b) CAT2(a, b)
 #define WAITWHILE(cond) goto CAT(wc, __LINE__); CAT(wb, __LINE__): WAIT(r4); CAT(wc, __LINE__): if (cond) goto CAT(wb, __LINE__);
 
-static inline s32 chk(u32 id)
+static inline s32 chk(u32 unit)
 {
-    return (Unit_GetProperty(id, 8) & 0x20) != 0;
+    return (Unit_GetProperty(unit, 8) & 0x20) != 0;
 }
-static inline s32 ge(u32 a, u32 b)
+static inline s32 ge(u32 chanceThreshold, u32 rollValue)
 {
-    return a >= b;
+    return chanceThreshold >= rollValue;
 }
 
 s32 ScriptBuiltin_RunUnitCommandLoop(u8 *scriptVm)
@@ -117,14 +117,14 @@ s32 ScriptBuiltin_RunUnitCommandLoop(u8 *scriptVm)
     u32 actingUnit;
     s32 r8;
     T selectionContext;
-    u8 b2d;
+    u8 replacementChance;
     s32 r9;
     BattleActionCommandView actionCommands[6];
     u32 sourceTileX;
     s16 originalUnitRenderPosition[2];
     u8 sourceTileY;
     u32 r4;
-    u8 b2c;
+    u8 replacementStockRecordId;
     BattleCommandSelectionView commandSelections[2];
     T chainedSelectionContext;
     u8 *nextCommandSelection;
@@ -134,8 +134,8 @@ s32 ScriptBuiltin_RunUnitCommandLoop(u8 *scriptVm)
     ScriptVm_ReadArguments(scriptVm, gScriptBuiltinRunUnitCommandLoopArgumentFormat, &actingUnit, &commandSelectionFlags, &useFixedAbility276);
     originalUnit = actingUnit;
     MI_CpuFill8(&selectionContext, 0, 0x14);
-    selectionContext.b6 = 1;
-    selectionContext.lo = 0;
+    selectionContext.resetChoiceState = 1;
+    selectionContext.choiceTypeIndex = 0;
 top:
     r6 = 0;
     actionCommandCount = r6;
@@ -246,20 +246,20 @@ top:
         BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
         if (r4 == 0) goto top;
         {
-            u8 *g5 = Battle_GetContext();
+            u8 *pairScriptBattleContext = Battle_GetContext();
             r4 = (u32)Battle_GetContext();
             UnitActorManager_FindActorCoveringTile(Battle_GetContext() + 0x1b8 + 0x9c00, actionCommands[0].targetTileX, actionCommands[0].targetTileY);
-            BattleVisual_RunUnitPairScriptSequence(g5, *(u32 *)((u8 *)r4 + 0xc90c), actingUnit, UnitActor_GetUnit(), 0);
+            BattleVisual_RunUnitPairScriptSequence(pairScriptBattleContext, *(u32 *)((u8 *)r4 + 0xc90c), actingUnit, UnitActor_GetUnit(), 0);
         }
         *(u32 *)(scriptVm + 0x208) = 0x80000000;
         return 2;
     case 15:
         UnitActor_CopyDirectionAndPlacementToBattleSlot(actingUnit);
         r4 = Unit_FindAdjacentGeneratedReplacementTarget(actingUnit);
-        Unit_GetReplacementChanceAndStockRecordId(r4, &b2d, &b2c);
+        Unit_GetReplacementChanceAndStockRecordId(r4, &replacementChance, &replacementStockRecordId);
         if (Battle_HasUnitPlacementCapacity(-1) != 0) {
             u32 replacementRollSource = Rand_NextU32(0);
-            if (ge(b2d, replacementRollSource % 99 + 1)) goto c15;
+            if (ge(replacementChance, replacementRollSource % 99 + 1)) goto c15;
         }
         Unit_CommitPendingSaveFlag((void *)r4);
         return 2;
@@ -328,7 +328,7 @@ e78:
             MI_CpuFill8(nextCommandSelection, 0, 0x10);
             chainedSelectionContext = selectionContext;
             r6 = (actionCommandCount - 1) * 0x1c;
-            chainedSelectionContext.lo = 6;
+            chainedSelectionContext.choiceTypeIndex = 6;
             r4 = Unit_GetProperty(actingUnit, 0x1f);
             {
                 s32 primaryBudgetAfterCost = r4 - Unit_CalculateAbilityCost(actingUnit, (u16)*(u32 *)((u8 *)actionCommands + 0xc + r6));
@@ -393,17 +393,17 @@ wend:
         r4 = 1;
         WAITWHILE(BattleCalc_IsRuntimeReady(Battle_GetContext() + 0x6c + 0xc400) == 0)
         if (!chk(actingUnit)) {
-            Hh *h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, actingUnit);
+            Hh *actingUnitActor = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, actingUnit);
             UnitActor_CopyDirectionAndPlacementToBattleSlot(actingUnit);
             UnitActor_CopyDirectionAndPlacementToBattleSlot(originalUnit);
-            if (h != 0 && *(u32 *)((u8 *)h + 0xc0) != 0) {
+            if (actingUnitActor != 0 && *(u32 *)((u8 *)actingUnitActor + 0xc0) != 0) {
                 Battle_CancelTileSearchRequest();
-                Mem_Free((void *)*(u32 *)((u8 *)h + 0xc0));
-                *(u32 *)((u8 *)h + 0xc0) = 0;
+                Mem_Free((void *)*(u32 *)((u8 *)actingUnitActor + 0xc0));
+                *(u32 *)((u8 *)actingUnitActor + 0xc0) = 0;
             }
             UnitActor_CopyDirectionAndPlacementToBattleSlot(actingUnit);
-            sourceTileX = (u8)(*(s16 *)((u8 *)h + 0x30) / 32);
-            sourceTileY = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
+            sourceTileX = (u8)(*(s16 *)((u8 *)actingUnitActor + 0x30) / 32);
+            sourceTileY = (u8)(*(s16 *)((u8 *)actingUnitActor + 0x34) / 32);
         }
         actionCommandCount++;
         if (r5 == 0) {
@@ -460,11 +460,11 @@ cp2c:
             }
         }
         if (chk(actingUnit)) {
-            Hh *h;
+            Hh *actingUnitActor;
             actingUnit = Battle_SelectHighestPriorityCommandLoopUnit();
-            h = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, actingUnit);
-            sourceTileX = (u8)(*(s16 *)((u8 *)h + 0x30) / 32);
-            sourceTileY = (u8)(*(s16 *)((u8 *)h + 0x34) / 32);
+            actingUnitActor = (Hh *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, actingUnit);
+            sourceTileX = (u8)(*(s16 *)((u8 *)actingUnitActor + 0x30) / 32);
+            sourceTileY = (u8)(*(s16 *)((u8 *)actingUnitActor + 0x34) / 32);
             actionCommands[0].targetTileX = sourceTileX;
             actionCommands[0].targetTileY = sourceTileY;
             actionCommands[0].commandFlags.commandId = (u8)r5;
@@ -518,9 +518,9 @@ fe:
     r5 = 1;
     r4 = r5;
     for (;;) {
-        u8 *g = Battle_GetContext();
+        u8 *battleContextForQueueWait = Battle_GetContext();
         s32 allActorQueuesEmpty;
-        if (g == 0) allActorQueuesEmpty = r5; else allActorQueuesEmpty = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
+        if (battleContextForQueueWait == 0) allActorQueuesEmpty = r5; else allActorQueuesEmpty = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (allActorQueuesEmpty != 0) break;
         WAIT(r4);
     }
