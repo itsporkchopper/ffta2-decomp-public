@@ -1,0 +1,9 @@
+data	data_02127cfc	gEfxAuxSharedPlaybackHeadAndResource	keep	The exact eight-byte owner contains the shared playback-list head and its parsed resource pointer, while tile-list fields start beyond it.
+data	data_02128014	gEfxPoolSharedMagicResourceHandle	keep	The complete four-byte word stores the requested shared magic resource handle used by readiness, instance creation and release polling.
+data	data_02128b80	gEfxCurrentNodeContext	keep	The complete four-byte pointer is assigned instance plus 0x88 and supplies the node-list and transform-reference context.
+data	data_0212eb3c	gGraphicsCurrentScreenFadeValues	keep	The complete eight-byte owner is two signed current screen-fade values advanced and clamped against separate target words.
+data	data_0212f048	gGraphicsHeapRuntimeState	keep	The twelve linked bytes contain texture-heap and palette-heap descriptor pointers plus the glyph-upload buffer end, all explicitly read and written.
+data	data_02130c80	gMenuGraphicsFirstUnitPreviewState	keep	The complete four-byte owner is preview record zero state, while other fields and 0x28-stride records are outside its extent.
+data	data_02131104	gBattleMenuRetainedChoiceState	keep	Confirmation stores both halfword choices and the final word, builders reuse them and reset clears exactly the complete eight-byte owner.
+data	data_021316b4	gResourceLoadBufferLoadingMask	keep	The complete four-byte word holds the buffer-load bitmask, while numeric-window and archive pointers reached by larger indices are separate owners.
+data	data_02131b7c	gMenuWidgetTimedEntryFlowState	keep	The complete eight-byte owner pairs the active timed-entry host with its retained selection-context pointer across installation, access and cleanup.

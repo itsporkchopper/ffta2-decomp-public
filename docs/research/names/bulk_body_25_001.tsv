@@ -1,0 +1,17 @@
+func	func_0206f000	Battle_SetCurrentUnit	keep	Stores the current unit at battle-context +0xc918, used by order-strip and readiness helpers, and ORs the existing 0x60 request mask.
+func	func_02089518	EventScript_GetSavedSceneResourceEntryId	keep	Returns the saved upper halfword populated from the scene resource entry and physically forwarded back to its setter on restore.
+func	func_02089558	EventScript_GetResumeEventFileIndex	keep	Returns the u16 event-file index captured before queue restart and physically forwarded into the saved file-index setter on restore.
+func	func_020918f4	EventScript_GetResumeCommandOffset	keep	Returns the resume-offset word paired with SetResumeCommandOffset and assigned to the restored interpreter command offset.
+func	func_02091914	EventScript_GetResumeQueuedScriptId	keep	Returns the saved u16 queued-script ID that restore converts to s16 before enqueueing.
+func	func_020919dc	EventScript_GetSavedCursorTilePosition	keep	Copies saved cursor-coordinate bytes into independently optional outputs used by MapCursor_SetTilePosition.
+func	func_02091a18	EventScript_GetSavedMapViewPosition	keep	Copies the two signed metadata halfwords into independently optional outputs used by Map_SetViewPosition.
+func	func_02091a7c	EventScript_SetWirelessOverlayResult	keep	Stores the wireless-result word cleared by the request opcode and populated from physical r0 after Wireless_GetOverlayResult.
+func	func_02091c14	EventScript_ApplySceneFlagChecks	keep	Resets the scene-condition byte then selects code two for flag 0x61a or code one for flag 0x61b in priority order.
+func	func_02093e0c	EventScript_SetSavedEventFileIndexThunk	keep	The original LDR-ip/BX-ip thunk forwards its incoming value to the saved event-state halfword selecting the loaded event file.
+func	func_020bce78	SaveData_GetUnitFromSavedBattleSlotIndex	keep	Resolves the saved low-byte slot index at stride 0x48 through BattleSlot_GetProperty selector 0x4a without adding a bounds check.
+func	func_020f3764	MenuWidget_ExpandEntryMappingSelector	keep	Expands selector 0xfe to six configured byte values or copies one selector into the mapping-update output list.
+func	func_020f37a8	MenuWidget_FindFirstEntryMappedToValue	keep	Returns the first of 512 eligible saved entries whose expanded mapping contains the value, preserving the optional default gate and 0xffff sentinel.
+func	func_020f5574	MenuWidget_ApplyEntryGroupStateSaveOperationsThunk	keep	The original LDR-ip/BX-ip thunk forwards the result-flow entry ID to ApplyEntryGroupStateSaveOperations despite its zero-formal C view.
+func	func_020f5a74	MenuWidget_SetEntryMappingIfAllowed	keep	Original r0 forwarding supplies the entry record to the state guard before requesting its mapping update in set mode.
+func	func_020f5aa4	MenuWidget_ClearEntryMappingIfAllowed	keep	Original forwarding preserves the entry record for the state guard and passes its saved mapping byte to the clear-mode update.
+func	func_02113aa4	EventScript_QueryFiveChoiceIndexIfAbsent	keep	Original value-query table slot 24 tail-forwards to the absent-window choice-index helper, retaining its minus-one result while present.

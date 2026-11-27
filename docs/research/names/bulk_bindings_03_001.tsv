@@ -1,0 +1,32 @@
+param	Obj_CreateListWindow|param:Obj_CreateListWindow|a	config	keep	Supplies the window layout, initial-selection and input-callback configuration, retaining the in-place selection clamp.
+param	Obj_CreateListWindow|param:Obj_CreateListWindow|b	listData	keep	Supplies the leading choice count and row text consumed by the width and text-row builders.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line101|x	frameColumn	keep	This outer local indexes the three frame columns during nine-piece positioning.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line102|y	textureTopFixed	keep	Carries the rectangle top coordinate shifted by twelve across the frame and both overlay texture passes.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line104|p20	frameTextureRects	keep	Contains the nine rectangle pointers populated by the configured frame-texture selector.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line105|p14	threePieceOverlayRects	keep	Contains the three overlay rectangles used for overlay dimensions, placement and texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line106|pc	twoPieceOverlayRects	keep	Contains the two overlay rectangles selected at indices six and seven for the alternate overlay.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line107|r	frameTexture	keep	Receives the frame texture whose metadata and palette address are installed in the window.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line123|mode	frameTextureMode	keep	Copies the configured mode used to select the frame texture and rectangle layout.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line131|t	configuredVisibleRows	keep	Copies the configured visible-row count into the object and sizes its glyph-slot pointer storage.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line143|t	choiceCount	keep	This local reads the list choice count used to clamp the initial selection index.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line150|w	visibleRowCount	keep	Reads the visible-row count used to position the selected choice within the viewport.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line151|x	selectedChoiceIndex	keep	This nested local reads the selected choice index for the viewport-position calculation.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line155|d	choicesFromSelection	keep	Carries the choice count minus the selection index when calculating the near-end viewport position.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line168|c	titleMinimumWidth	keep	Receives the title-graphics minimum width passed to the window-width calculator.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line186|t3	frameInnerWidth	keep	Calculates the signed-narrowed nonnegative width between the frame corners for middle-piece sizing.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line186|d	frameInnerHeight	keep	Calculates the signed-narrowed height between frame edges and retains the original negative-height correction.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line255|x	frameTextureLeftFixed	keep	This local carries the frame rectangle left coordinate shifted by twelve for texture corners.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line256|q	frameTextureRect	keep	Selects the current rectangle in the nine-piece frame texture pass.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line257|w	frameTextureWidth	keep	Reads the stored frame source width used to calculate right texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line257|h	frameTextureHeight	keep	Reads the stored frame source height used to calculate lower texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line272|x	threePieceTextureLeftFixed	keep	This local carries the three-piece overlay rectangle left coordinate shifted by twelve.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line273|q	threePieceTextureRect	keep	Selects the current rectangle in the three-piece overlay texture pass.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line274|w	threePieceTextureWidth	keep	Reads the three-piece overlay source width used to calculate right texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line274|h	threePieceTextureHeight	keep	Reads the three-piece overlay source height used to calculate lower texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line289|x	twoPieceTextureLeftFixed	keep	This local carries the two-piece overlay rectangle left coordinate shifted by twelve.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line290|q	twoPieceTextureRect	keep	Selects the current rectangle in the two-piece overlay texture pass.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line291|w	twoPieceTextureWidth	keep	Reads the two-piece overlay source width used to calculate right texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line291|h	twoPieceTextureHeight	keep	Reads the two-piece overlay source height used to calculate lower texture coordinates.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line328|k	paletteIndex	keep	Receives the window palette index multiplied into the frame palette address calculation.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line329|w	paletteBankStride	keep	Reads the texture palette stride multiplied by the palette index before adding the palette base.
+local	Obj_CreateListWindow|local:Obj_CreateListWindow:line360|w	extraTextParameters	keep	This distinct workspace is cleared and populated as the optional extra text creation parameter block.

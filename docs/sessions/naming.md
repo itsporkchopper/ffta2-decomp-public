@@ -23,14 +23,15 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first twenty-four bulk landings covered 3555 verified aliases.
-The twenty-fifth adds 14 functions, 101 initialized data objects and
-20 scoped locals in MenuGraphics_DrawUnitStripAndPreviews. The tree
-has 8351/9968 global names and 11799 scoped bindings. Verdict tables
-are under docs/research/names/. Use rebind.py for scoped maps.
+The first twenty-five bulk landings covered 3670 verified aliases.
+The twenty-sixth adds 17 functions, 96 initialized data objects, nine
+intact BSS objects and 32 scoped bindings in Obj_CreateListWindow.
+The tree has 8473/9968 global names and 11831 scoped bindings. Verdict
+tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The active wave has 22 refreshed functions in bulk_body_25/, 96
-initialized objects in bulk_data_14/, and 16 intact BSS candidates
-with named users in bulk_bss_01/. Check exact extents and declarations.
+The active wave has six refreshed functions in bulk_body_26/, 31 grouped
+functions in bulk_call_graph_01/, 47 initialized objects in bulk_data_15/,
+56 intact BSS candidates in bulk_bss_02/, and a scoped pass in
+bulk_bindings_04/. Check full linked extents and declaration scopes.
 OV000 has one held duplicate RNG function awaiting a specific name.
 The five OV006/010/015 initialized data holds still need fuller evidence.
