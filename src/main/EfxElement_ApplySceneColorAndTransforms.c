@@ -1,159 +1,159 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-typedef struct { u32 v[4]; } V4;
+typedef struct { u32 v[4]; } EfxSceneVectorSampleCarrier;
 typedef struct {
     u32 b0 : 5;
-    u32 f5 : 1;
-    u32 f6 : 1;
-} Fl;
+    u32 negateSceneOffsetX : 1;
+    u32 negateSceneOffsetY : 1;
+} EfxSceneOffsetMirrorFlagsView;
 typedef struct {
     u8 p0[0x228];
-    Fl f228;
-} G;
+    EfxSceneOffsetMirrorFlagsView sceneOffsetMirrorFlags;
+} EfxSceneOffsetInstanceView;
 typedef struct {
     u8 p0[0xfc];
-    u8 ffc;
-    u8 ffd;
+    u8 affectedColorLayerMask;
+    u8 sceneColorMode;
     u8 fe;
-    u8 ff0 : 1;
-    u8 ff1 : 1;
+    u8 sceneColorUpdatesDisabled : 1;
+    u8 sceneTransformUpdatesDisabled : 1;
     u8 p100[0];
-} R;
+} EfxSceneColorTransformResourcePrefixView;
 typedef struct {
     u8 p0[0x10];
-    R *f10;
+    EfxSceneColorTransformResourcePrefixView *elementResource;
     u8 p14[0x14];
-    u32 f28;
+    u32 evaluationIndex;
     u8 p2c[0x1cc];
-    u8 c[4];
-    V4 v1;
-    V4 v2;
-} O;
+    u8 sceneColorChannels[4];
+    EfxSceneVectorSampleCarrier sceneOffsetSampleCarrier;
+    EfxSceneVectorSampleCarrier sceneRollSampleCarrier;
+} EfxSceneColorTransformElementView;
 extern s32 gEfxElementSceneOffsetAndCaptureControl;
-extern G *gEfxCurrentInstance;
-extern u32 Curve_EvaluateColorChannels(void *p, u32 v);
-extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
-extern void Graphics_SetToonTableEntry(s32 a, s32 b);
-extern void Map_SetLayerColor(s32 a, s32 b);
-extern void Map_SetLayerColorMode(s32 a, s32 b);
-extern void Map_SetLayerColorIntensity(s32 a, s32 b);
+extern EfxSceneOffsetInstanceView *gEfxCurrentInstance;
+extern u32 Curve_EvaluateColorChannels(void *colorCurveGroup, u32 evaluationIndex);
+extern void Curve_EvaluateVector(EfxSceneVectorSampleCarrier *sampleOut, void *vectorCurveGroup, u32 evaluationIndex);
+extern void Graphics_SetToonTableEntry(s32 entryIndex, s32 colorRgb15);
+extern void Map_SetLayerColor(s32 layerIndex, s32 colorRgb15);
+extern void Map_SetLayerColorMode(s32 layerIndex, s32 colorMode);
+extern void Map_SetLayerColorIntensity(s32 layerIndex, s32 colorIntensity);
 extern s32 Efx_GetSceneRuntimeState(void);
-extern void Map_SetEnvironmentLayerAlpha(s32 a, s32 b);
-extern void Map_SetLayerOffsets(s32 a, s32 b, s32 c);
-extern void Map_SetLayerRotation(s32 a, s32 b);
-extern void Battle_SetDrawViewOffset(s32 a, s32 b);
-extern void Battle_SetDrawViewRoll(s32 a);
-extern void Scene3D_SetProjectionOffsets(s32 a, s32 b);
-extern void Scene3D_SetProjectionRoll(s32 a);
+extern void Map_SetEnvironmentLayerAlpha(s32 layerIndex, s32 alpha);
+extern void Map_SetLayerOffsets(s32 layerIndex, s32 offsetX, s32 offsetY);
+extern void Map_SetLayerRotation(s32 layerIndex, s32 rollAngle);
+extern void Battle_SetDrawViewOffset(s32 offsetX, s32 offsetY);
+extern void Battle_SetDrawViewRoll(s32 rollAngle);
+extern void Scene3D_SetProjectionOffsets(s32 offsetX, s32 offsetY);
+extern void Scene3D_SetProjectionRoll(s32 rollAngle);
 
 #define fxm(a, b) ((s32)(((s64)(s32)(a) * (b) + 0x800) >> 12))
 
-void EfxElement_ApplySceneColorAndTransforms(O *o)
+void EfxElement_ApplySceneColorAndTransforms(EfxSceneColorTransformElementView *element)
 {
-    R *r;
-    V4 b1;
-    V4 b2;
-    volatile u32 sv;
-    u32 col;
+    EfxSceneColorTransformResourcePrefixView *elementResource;
+    EfxSceneVectorSampleCarrier sceneOffsetSample;
+    EfxSceneVectorSampleCarrier sceneRollSample;
+    volatile u32 volatileColorSample;
+    u32 packedColorSample;
     u32 t;
-    u32 c5;
+    u32 colorRgb15;
 
-    r = o->f10;
-    if (r->ff0 == 0) {
-        col = Curve_EvaluateColorChannels((u8 *)r + 0x50, o->f28);
-        *(u32 *)o->c = col;
-        sv = col;
-        o->c[0] <<= 1;
-        if (o->c[0] > 0x1f) {
-            o->c[0] = 0x1f;
+    elementResource = element->elementResource;
+    if (elementResource->sceneColorUpdatesDisabled == 0) {
+        packedColorSample = Curve_EvaluateColorChannels((u8 *)elementResource + 0x50, element->evaluationIndex);
+        *(u32 *)element->sceneColorChannels = packedColorSample;
+        volatileColorSample = packedColorSample;
+        element->sceneColorChannels[0] <<= 1;
+        if (element->sceneColorChannels[0] > 0x1f) {
+            element->sceneColorChannels[0] = 0x1f;
         }
-        o->c[1] <<= 1;
-        if (o->c[1] > 0x1f) {
-            o->c[1] = 0x1f;
+        element->sceneColorChannels[1] <<= 1;
+        if (element->sceneColorChannels[1] > 0x1f) {
+            element->sceneColorChannels[1] = 0x1f;
         }
-        o->c[2] <<= 1;
-        if (o->c[2] > 0x1f) {
-            o->c[2] = 0x1f;
+        element->sceneColorChannels[2] <<= 1;
+        if (element->sceneColorChannels[2] > 0x1f) {
+            element->sceneColorChannels[2] = 0x1f;
         }
-        c5 = (u16)(o->c[0] | (o->c[1] << 5) | (o->c[2] << 10));
-        o->c[3] <<= 1;
-        if (o->c[3] == 0) {
-            o->c[3] = 1;
-        } else if (o->c[3] > 0x1f) {
-            o->c[3] = 0x1f;
+        colorRgb15 = (u16)(element->sceneColorChannels[0] | (element->sceneColorChannels[1] << 5) | (element->sceneColorChannels[2] << 10));
+        element->sceneColorChannels[3] <<= 1;
+        if (element->sceneColorChannels[3] == 0) {
+            element->sceneColorChannels[3] = 1;
+        } else if (element->sceneColorChannels[3] > 0x1f) {
+            element->sceneColorChannels[3] = 0x1f;
         }
-        if (r->ffd == 0) {
-            if (r->ffc & 1) {
-                Map_SetLayerColor(0, c5);
+        if (elementResource->sceneColorMode == 0) {
+            if (elementResource->affectedColorLayerMask & 1) {
+                Map_SetLayerColor(0, colorRgb15);
             }
-            if (r->ffc & 2) {
-                Map_SetLayerColor(2, c5);
+            if (elementResource->affectedColorLayerMask & 2) {
+                Map_SetLayerColor(2, colorRgb15);
             }
-            if (r->ffc & 4) {
-                Map_SetLayerColor(1, c5);
+            if (elementResource->affectedColorLayerMask & 4) {
+                Map_SetLayerColor(1, colorRgb15);
                 if (Efx_GetSceneRuntimeState() == 0) {
-                    Map_SetEnvironmentLayerAlpha(1, o->c[3]);
+                    Map_SetEnvironmentLayerAlpha(1, element->sceneColorChannels[3]);
                 }
             }
-        } else if (r->ffd == 1) {
-            Graphics_SetToonTableEntry(0x1f, c5);
-            if (r->ffc & 1) {
+        } else if (elementResource->sceneColorMode == 1) {
+            Graphics_SetToonTableEntry(0x1f, colorRgb15);
+            if (elementResource->affectedColorLayerMask & 1) {
                 Map_SetLayerColorMode(0, 2);
                 Map_SetLayerColorIntensity(0, 0x1f);
                 Map_SetLayerColor(0, 0x1f);
             }
-            if (r->ffc & 4) {
+            if (elementResource->affectedColorLayerMask & 4) {
                 Map_SetLayerColorMode(1, 2);
                 Map_SetLayerColorIntensity(1, 0x1f);
                 Map_SetLayerColor(1, 0x1f);
             }
         }
     }
-    if (r->ff1 != 0) {
+    if (elementResource->sceneTransformUpdatesDisabled != 0) {
         return;
     }
-    Curve_EvaluateVector(&b1, (u8 *)r + 0x94, o->f28);
-    o->v1 = b1;
+    Curve_EvaluateVector(&sceneOffsetSample, (u8 *)elementResource + 0x94, element->evaluationIndex);
+    element->sceneOffsetSampleCarrier = sceneOffsetSample;
     if (gEfxCurrentInstance != 0) {
-        if (gEfxCurrentInstance->f228.f5 == 1 || gEfxCurrentInstance->f228.f6 == 1) {
-            if (gEfxCurrentInstance->f228.f5 == 1 && gEfxCurrentInstance->f228.f6 == 1) {
-                o->v1.v[0] *= -1;
-                o->v1.v[1] *= -1;
-            } else if (gEfxCurrentInstance->f228.f5 == 1) {
-                o->v1.v[0] *= -1;
-            } else if (gEfxCurrentInstance->f228.f6 == 1) {
-                o->v1.v[1] *= -1;
+        if (gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetX == 1 || gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetY == 1) {
+            if (gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetX == 1 && gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetY == 1) {
+                element->sceneOffsetSampleCarrier.v[0] *= -1;
+                element->sceneOffsetSampleCarrier.v[1] *= -1;
+            } else if (gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetX == 1) {
+                element->sceneOffsetSampleCarrier.v[0] *= -1;
+            } else if (gEfxCurrentInstance->sceneOffsetMirrorFlags.negateSceneOffsetY == 1) {
+                element->sceneOffsetSampleCarrier.v[1] *= -1;
             }
         }
     }
-    Curve_EvaluateVector(&b2, (u8 *)r + 0xc8, o->f28);
-    o->v2 = b2;
+    Curve_EvaluateVector(&sceneRollSample, (u8 *)elementResource + 0xc8, element->evaluationIndex);
+    element->sceneRollSampleCarrier = sceneRollSample;
     {
-        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
-        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
-        Map_SetLayerOffsets(0, (s16)(y >> 12), (s16)(-x >> 12));
+        s32 scaledSceneOffsetYFx12 = fxm(element->sceneOffsetSampleCarrier.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 scaledSceneOffsetXFx12 = fxm(element->sceneOffsetSampleCarrier.v[0], gEfxElementSceneOffsetAndCaptureControl);
+        Map_SetLayerOffsets(0, (s16)(scaledSceneOffsetXFx12 >> 12), (s16)(-scaledSceneOffsetYFx12 >> 12));
     }
-    Map_SetLayerRotation(0, (u16)o->v2.v[2]);
-    if (*((u8 *)r + 0x102) != 0) {
-        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
-        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
-        Map_SetLayerOffsets(1, (s16)(y >> 12), (s16)(-x >> 12));
-        Map_SetLayerRotation(1, (u16)o->v2.v[2]);
+    Map_SetLayerRotation(0, (u16)element->sceneRollSampleCarrier.v[2]);
+    if (*((u8 *)elementResource + 0x102) != 0) {
+        s32 scaledSceneOffsetYFx12 = fxm(element->sceneOffsetSampleCarrier.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 scaledSceneOffsetXFx12 = fxm(element->sceneOffsetSampleCarrier.v[0], gEfxElementSceneOffsetAndCaptureControl);
+        Map_SetLayerOffsets(1, (s16)(scaledSceneOffsetXFx12 >> 12), (s16)(-scaledSceneOffsetYFx12 >> 12));
+        Map_SetLayerRotation(1, (u16)element->sceneRollSampleCarrier.v[2]);
     }
-    if (*((u8 *)r + 0x100) != 0) {
-        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
-        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
-        Battle_SetDrawViewOffset((s16)(y >> 12), (s16)(-x >> 12));
-        Battle_SetDrawViewRoll((u16)o->v2.v[2]);
+    if (*((u8 *)elementResource + 0x100) != 0) {
+        s32 scaledSceneOffsetYFx12 = fxm(element->sceneOffsetSampleCarrier.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 scaledSceneOffsetXFx12 = fxm(element->sceneOffsetSampleCarrier.v[0], gEfxElementSceneOffsetAndCaptureControl);
+        Battle_SetDrawViewOffset((s16)(scaledSceneOffsetXFx12 >> 12), (s16)(-scaledSceneOffsetYFx12 >> 12));
+        Battle_SetDrawViewRoll((u16)element->sceneRollSampleCarrier.v[2]);
     }
-    if (*((u8 *)r + 0x101) == 0) {
+    if (*((u8 *)elementResource + 0x101) == 0) {
         return;
     }
     {
-        s32 x = fxm(o->v1.v[1], gEfxElementSceneOffsetAndCaptureControl);
-        s32 y = fxm(o->v1.v[0], gEfxElementSceneOffsetAndCaptureControl);
-        Scene3D_SetProjectionOffsets(y >> 12, -x >> 12);
+        s32 scaledSceneOffsetYFx12 = fxm(element->sceneOffsetSampleCarrier.v[1], gEfxElementSceneOffsetAndCaptureControl);
+        s32 scaledSceneOffsetXFx12 = fxm(element->sceneOffsetSampleCarrier.v[0], gEfxElementSceneOffsetAndCaptureControl);
+        Scene3D_SetProjectionOffsets(scaledSceneOffsetXFx12 >> 12, -scaledSceneOffsetYFx12 >> 12);
     }
-    Scene3D_SetProjectionRoll((u16)o->v2.v[2]);
+    Scene3D_SetProjectionRoll((u16)element->sceneRollSampleCarrier.v[2]);
 }

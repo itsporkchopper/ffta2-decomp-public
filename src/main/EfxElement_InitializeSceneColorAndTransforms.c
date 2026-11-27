@@ -60,7 +60,7 @@ extern EfxSceneActorAlphaTransitionView gEfxSceneActorAlphaTransitionPhaseStorag
 extern u32 gEfxSceneActorAlphaExclusionsAndValueStorage[];
 extern EfxSceneColorAttachmentInstanceView *gEfxCurrentInstance;
 extern EfxSceneColorAttachmentContextView data_0212876c;
-extern u32 data_02128854[];
+extern u32 gEfxFirstExternalInputValue[];
 extern s32 EfxElement_InitializeCommonState(void *element);
 extern void MI_CpuFill8(void *destination, s32 fillByte, u32 byteCount);
 extern u16 Map_GetLayerColor(s32 layerIndex);
@@ -127,7 +127,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(EfxSceneColorSnapshotElementVi
         } else {
             goto c2;
         b2:
-            t = Unit_GetByBattleSlot(Util_ZeroToOne(data_02128854[exclusionWriteIndex]));
+            t = Unit_GetByBattleSlot(Util_ZeroToOne(gEfxFirstExternalInputValue[exclusionWriteIndex]));
             nextExclusionIndex = exclusionWriteIndex + 1;
             gEfxSceneActorAlphaExclusionsAndValueStorage[nextExclusionIndex] = t;
             exclusionWriteIndex = nextExclusionIndex;

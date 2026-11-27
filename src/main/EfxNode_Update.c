@@ -5,7 +5,7 @@ typedef struct { s32 a, b; } P;
 typedef struct { s32 x, y, z, w; } V16;
 typedef struct { s32 x, y, z; } V12;
 
-typedef struct N { u8 pad[0x18]; struct N *next; } N;
+typedef struct EfxActiveElementLinkView { u8 pad[0x18]; struct EfxActiveElementLinkView *nextElement; } EfxActiveElementLinkView;
 
 typedef struct {
     u8 pad0[0x10];
@@ -22,37 +22,37 @@ typedef struct {
     u8 pad0[0x10];
     u8 pad10[0x10];
     u8 pad20[0x223 - 0x20];
-    u8 k223;
+    u8 attachmentTransformMode;
     u8 pad224[0x226 - 0x224];
     u16 transformResourceId;
-} R2;
+} EfxNodeTransformResourceAccessView;
 
 typedef struct {
     u8 pad0[0x10];
     u32 compoundKey;
     u8 pad14[0x1c - 0x14];
-    s32 f1c;
+    s32 emissionLifetimeTicks;
     s32 accumulator;
     s32 wholeAccumulator;
     s32 emissionCheckAccumulator;
     u8 pad2c[0xec - 0x2c];
-    R2 *nodeResource;
+    EfxNodeTransformResourceAccessView *nodeResource;
     u32 pad_f0;
     u32 ff4;
-    N *activeHead;
+    EfxActiveElementLinkView *activeHead;
     u8 padfc[0x104 - 0xfc];
     u8 *sourceElement;
     u8 pad108;
-    u8 f109;
+    u8 suppressNewEmission;
     u8 pad10a[0x10c - 0x10a];
     V16 f10c;
     P f11c;
     s32 f124;
     u8 pad128[0x12c - 0x128];
-    s32 f12c, f130, f134;
-} O;
+    s32 emissionBasisReferenceX, emissionBasisReferenceY, emissionBasisReferenceZ;
+} EfxNodeUpdateAccessView;
 
-extern void EfxElement_UpdateByKind(N *, void *, s32);
+extern void EfxElement_UpdateByKind(EfxActiveElementLinkView *, void *, s32);
 extern V16 Curve_EvaluateVector(void *, s32);
 extern u32 EfxNode_GetSourceTransformId(void *);
 extern void *EfxTransform_Find(u32, u32);
@@ -63,17 +63,17 @@ extern float _fflt(s32);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
 extern void EfxNode_EmitElement(void *, s32, s32);
 
-typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } Rb;
+typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } EfxNodeResourceFlagAccessView;
 
-u32 EfxNode_Update(O *node, s32 increment)
+u32 EfxNode_Update(EfxNodeUpdateAccessView *node, s32 increment)
 {
-    N *element;
-    N *nextElement;
+    EfxActiveElementLinkView *element;
+    EfxActiveElementLinkView *nextElement;
     V16 evaluatedVector;
     V16 vectorDifference;
-    s32 z, j, base;
+    s32 nullSourceElementAddress, emissionLoopIndex, base;
     u32 transformResourceId;
-    u8 k;
+    u8 attachmentTransformMode;
     u8 *sourceElement;
 
     if (node->nodeResource == 0) return 0;
@@ -81,14 +81,14 @@ u32 EfxNode_Update(O *node, s32 increment)
     if (element == 0) goto after;
     goto cond;
 body:
-    nextElement = element->next;
+    nextElement = element->nextElement;
     EfxElement_UpdateByKind(element, node, increment);
     element = nextElement;
 cond:
     if (element != 0) goto body;
 after:
-    if (node->f109 != 0) { u32 fl; fl = node->activeHead == 0 ? 0 : (fl = 0, 1); return fl; }
-    if (node->f1c != 0 && node->accumulator >= (node->f1c << 12)) { u32 fl; fl = node->activeHead == 0 ? 0 : (fl = 0, 1); return fl; }
+    if (node->suppressNewEmission != 0) { u32 hasActiveElements; hasActiveElements = node->activeHead == 0 ? 0 : (hasActiveElements = 0, 1); return hasActiveElements; }
+    if (node->emissionLifetimeTicks != 0 && node->accumulator >= (node->emissionLifetimeTicks << 12)) { u32 hasActiveElements; hasActiveElements = node->activeHead == 0 ? 0 : (hasActiveElements = 0, 1); return hasActiveElements; }
     node->accumulator += increment;
     if (node->accumulator & 0x80000000) {
         node->accumulator = increment;
@@ -96,10 +96,10 @@ after:
     }
     increment = node->accumulator >> 12;
     node->wholeAccumulator = increment;
-    if (((Rb *)node->nodeResource)->a6 == 3 || ((Rb *)node->nodeResource)->a2 == 2) {
+    if (((EfxNodeResourceFlagAccessView *)node->nodeResource)->a6 == 3 || ((EfxNodeResourceFlagAccessView *)node->nodeResource)->a2 == 2) {
         evaluatedVector = Curve_EvaluateVector((u8 *)node->nodeResource + 0x70, node->wholeAccumulator);
-        k = node->nodeResource->k223;
-        switch (k) {
+        attachmentTransformMode = node->nodeResource->attachmentTransformMode;
+        switch (attachmentTransformMode) {
         case 2:
         case 5:
             transformResourceId = node->nodeResource->transformResourceId;
@@ -136,23 +136,23 @@ after:
                 node->f11c.b = 0;
             }
             node->f10c = evaluatedVector;
-            node->f12c = 0;
-            node->f130 = 0x1000;
-            node->f134 = 0;
+            node->emissionBasisReferenceX = 0;
+            node->emissionBasisReferenceY = 0x1000;
+            node->emissionBasisReferenceZ = 0;
         }
     }
-    if (node->sourceElement != 0) { u32 fl; fl = node->activeHead == 0 ? 0 : (fl = 0, 1); return fl; }
+    if (node->sourceElement != 0) { u32 hasActiveElements; hasActiveElements = node->activeHead == 0 ? 0 : (hasActiveElements = 0, 1); return hasActiveElements; }
     base = node->accumulator;
     if (Curve_EvaluateLinearIntegerChannel((u8 *)node->nodeResource + 0x10, increment) > (base - node->emissionCheckAccumulator) >> 12) return 1;
     node->emissionCheckAccumulator = base;
     base = Curve_EvaluateLinearIntegerChannel(node->nodeResource, increment);
-    j = 0;
-    z = 0;
+    emissionLoopIndex = 0;
+    nullSourceElementAddress = 0;
     goto c2;
 b2:
-    EfxNode_EmitElement(node, node->accumulator, z);
-    j++;
+    EfxNode_EmitElement(node, node->accumulator, nullSourceElementAddress);
+    emissionLoopIndex++;
 c2:
-    if (j < base) goto b2;
+    if (emissionLoopIndex < base) goto b2;
     return 1;
 }
