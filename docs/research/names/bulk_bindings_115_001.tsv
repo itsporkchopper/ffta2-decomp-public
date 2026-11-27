@@ -1,0 +1,49 @@
+field	ItemSelect_HandleWindowEvent|field:Rec.a|a	loadType	keep	The descriptor type byte selects the resource loader operation while retaining the original dispatch values.
+field	ItemSelect_HandleWindowEvent|field:Rec.b|b	loadParameter	keep	This byte supplies the load-type-dependent parameter with the original six and 0xff values.
+field	ItemSelect_HandleWindowEvent|field:Rec.c|c	operand	keep	The descriptor word carries a layout payload or a type-dependent resource operand without imposing one pointer type.
+field	ItemSelect_HandleWindowEvent|field:Row.b0|b0	categoryId	keep	The category builder stores the enumerated category ID and the result consumer returns it for the selected category.
+field	ItemSelect_HandleWindowEvent|field:Row.b1|b1	selectionRowOffset	keep	This byte records selected minus first-visible index and the list consumer preserves its 0xff absolute-selection sentinel.
+field	ItemSelect_HandleWindowEvent|field:Row.h2|h2	itemCount	keep	The builder stores the category item count in this halfword and zero selects the empty-list path.
+field	ItemSelect_HandleWindowEvent|field:Row.h4|h4	firstVisibleIndex	keep	The notification handler stores the first visible list index in this halfword after the getter call.
+field	ItemSelect_HandleWindowEvent|field:Row.h6|h6	selectedItemIndex	keep	This halfword stores the selected item index with the original narrowing and unchecked opening lookup preserved.
+field	ItemSelect_HandleWindowEvent|field:Row.f8|f8	itemIds	keep	The builder assigns a sorted u16 item array and opening help reads its selected item ID.
+field	ItemSelect_HandleWindowEvent|field:Row.fc|fc	itemFlags	keep	This pointer addresses per-item flag bytes whose low bit blocks confirmation without classifying other bits.
+field	ItemSelect_HandleWindowEvent|field:O.f78|f78	objectFlags	keep	The visibility events clear or set mask 0x80 in this word without reinterpreting the remaining flags.
+field	ItemSelect_HandleWindowEvent|field:O.f80_0|f80_0	ready	keep	The update event stores combined child readiness in this signed one-bit field and input waits for it.
+field	ItemSelect_HandleWindowEvent|field:O.f80_1|f80_1	closeRequested	keep	This bit requests closure of existing child panels and is cleared after sending those requests.
+field	ItemSelect_HandleWindowEvent|field:O.f80_3|f80_3	closed	keep	Event six sets this bit and ItemSelect_IsClosed reads the same bit as its closed result.
+field	ItemSelect_HandleWindowEvent|field:O.f80_4|f80_4	destroyOnClose	keep	Event six tests this bit before UiObj_Destroy and retains the original clear after destruction.
+field	ItemSelect_HandleWindowEvent|field:O.f80_5|f80_5	inputDisabled	keep	ItemSelect_SetInputEnabled writes the inverse enable value here and this handler skips input while it is set.
+field	ItemSelect_HandleWindowEvent|field:O.h374|h374	categoryCount	keep	The category builder writes this halfword and navigation requires at least two categories.
+field	ItemSelect_HandleWindowEvent|field:O.h376|h376	selectedCategoryIndex	keep	This halfword selects category records and retains the original byte narrowing on touch and wrap updates.
+field	ItemSelect_HandleWindowEvent|field:Msg.f0|f0	eventId	keep	The first message word selects the event dispatch and retains the default callback result.
+field	ItemSelect_HandleWindowEvent|field:Msg.f4|f4	argument0	keep	This word carries creation arguments or a list notification identifier according to the event.
+field	ItemSelect_HandleWindowEvent|field:Msg.f8|f8	argument1	keep	This word carries initial state or a notification item index according to the event without imposing a uniform payload.
+field	ItemSelect_HandleWindowEvent|field:A.f4|f4	layoutPayload	keep	The creation word supplies the layout payload and a zero value triggers the resource-backed fallback.
+type	ItemSelect_HandleWindowEvent|type|Rec	ItemSelectLoadDescriptor	keep	The complete eight-byte descriptor retains its operation byte parameter byte padding and type-dependent operand word.
+type	ItemSelect_HandleWindowEvent|type|Row	ItemSelectCategoryList	keep	The complete sixteen-byte record holds category identity item count selection state and two item-array pointers.
+type	ItemSelect_HandleWindowEvent|type|O	ItemSelectWindowPrefix	keep	This declared 0x388-byte prefix retains one category record while the creator allocates the full 0x454-byte window.
+type	ItemSelect_HandleWindowEvent|type|Msg	ItemSelectWindowMessage	keep	The twelve-byte message contains an event word and two event-dependent argument words.
+type	ItemSelect_HandleWindowEvent|type|A	ItemSelectWindowCreationView	keep	This eight-byte view exposes the original mode byte and layout word without claiming the separate initialization state.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_HandleWindowEvent|o	window	keep	The registered callback receives the selector window that holds category state child panels and the resource-load handle.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_HandleWindowEvent|m	message	keep	This pointer supplies the unchanged three-word event and argument message.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line95|a	creationArguments	keep	The creation branch reads the mode byte and layout word through this pointer from message argument zero.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line96|t	loadDescriptors	keep	This pointer addresses the eight-byte descriptor array used to append resource loads and start the load group.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line97|rp	loadDescriptor	keep	This cursor selects each descriptor whose operation parameter and operand are written before loading.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line99|v	layoutPayload	keep	This word caches the supplied layout payload while selecting the provided-payload or fallback-key descriptor.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line101|n	loadDescriptorCount	keep	This signed local receives the incremented byte count for descriptor indexing and the final resource-load call.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line170|r	selectedCategory	keep	The opening branch selects this category record to read its item count and initial help item ID.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line171|v	initialHelpItemId	keep	This word supplies the selected u16 item ID or 0xffff empty-category sentinel to help-panel creation.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line206|ok	childPanelsReady	keep	This Boolean starts true and is cleared when an existing category list or help panel is not ready.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line220|a	effectivePressedButtons	keep	This carrier starts with pressed buttons and may be replaced by touch-driven input suppression or cancellation.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line220|b	effectiveRepeatButtons	keep	This carrier holds repeated buttons and is cleared when touch changes the category.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line220|c	touchFlags	keep	This word receives the original touch flags for category hit testing and empty-list cancellation.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line220|ch	categoryChanged	keep	This Boolean gates category highlighting list replacement help refresh and the category-change result.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line221|x1	touchX	keep	Touch_GetPos writes this byte as the X argument passed to category hit testing.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line221|x0	touchY	keep	Touch_GetPos writes this byte as the Y argument passed to category hit testing.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line229|w	categoryPanel	keep	This pointer aliases the category child panel while accessing its hit-rectangle storage at offset 0x84.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line232|r	touchedCategoryIndex	keep	This hit-test result is rejected at minus one and byte-narrowed before updating the selected category.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line281|id	listNotificationId	keep	This word distinguishes selection-change confirmation and cancellation notifications from the child list.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line284|r	selectedCategory	keep	This category record receives selection state after the original help update with halfword and byte narrowing retained.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line293|row	categoryAccessBase	keep	This pointer remains window plus category stride for the original biased flag-pointer and item-count accesses.
+local	ItemSelect_HandleWindowEvent|local:ItemSelect_HandleWindowEvent:line294|v	itemFlags	keep	This byte comes from the unchecked notification index and its low bit blocks confirmation.

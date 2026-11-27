@@ -1,0 +1,1 @@
+func	func_0206a338	ScriptBuiltin_GetSceneUnitNameSourceCode	keep	Original dispatch opcode 0x145 decodes one integer operand through data_0211c5c8, passes its low unsigned byte to the main-qualified scene-unit name-source selector, stores the code at VM offset 0x208 and independently returns status 2.
