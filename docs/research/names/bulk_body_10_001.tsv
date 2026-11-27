@@ -1,0 +1,44 @@
+func	func_020cab04	WorldMap_RunScreenFade	keep	WorldMap callers use this wrapper to request a 16-step screen fade and yield through their task callback until the shared fade predicate succeeds.
+func	func_020d0f0c	EfxCommon_StartCachedInstanceSequenceFromByteId	keep	The wrapper preserves the cached-instance sequence result while narrowing only the sequence argument to its low byte.
+func	func_020d3a2c	BattleEffect_SetActorPaletteTransfersSuppressed	keep	The inverted shared gate controls actor palette transfers and whether the initialization path disables normal actor palette updates.
+func	func_020d60d0	Scene3D_SetBackdropDrawingEnabled	keep	The stored environment bit is the exact gate for Scene3D_DrawBackdropGradient in Scene3D_DrawScreenLayers.
+func	func_020d60fc	Scene3D_SetWeatherDrawingEnabled	keep	The stored environment bit gates the textured weather-layer renderer in Scene3D_DrawScreenLayers.
+func	func_020d6128	Scene3D_SetEnvironmentLayerViewOffset	keep	The two stored halfwords are passed by both environment renderers as view offsets to their look-at setup.
+func	func_020d6150	Scene3D_SetEnvironmentLayerViewAngle	keep	The stored angle halfword is passed by the environment renderers to the same look-at setup that constructs the rotated up vector.
+func	func_020d6170	Scene3D_SetEnvironmentLayerColorMode	keep	The selected layer word is written by Map_SetLayerColorMode and consumed as the environment polygon/color mode.
+func	func_020d6294	Scene3D_SetEnvironmentLayerAlpha	keep	The layer byte controls the alpha multiplier used by the backdrop and weather renderers, with the existing availability guard retained.
+func	func_020d62ac	Scene3D_GetEnvironmentLayerAlpha	keep	The getter returns the environment alpha byte used by those renderers and returns zero for an unavailable layer.
+func	func_020d7014	Color_ResetRgbaToWhite	keep	The four bytes are reset to 31, which Color_ModulateBgr555WithRgba treats as neutral RGB modulation and full alpha.
+func	func_020da914	Setup_RunInitialEventSequence	keep	The sequence resets save/runtime state, loads and releases initial tables, starts Setup_StartInitialEventScript and yields until its queue finishes.
+func	func_020dadd0	UiWindow_HandleChildRequestSequenceMessage	keep	The installed UiObj handler builds the child-request command sequence, forwards child notifications and advances accepted choice commands.
+func	func_020ddc10	UiWindow_HandleUnitFaceTextMessage	keep	The handler builds face/text elements, acquires and polls unit-face textures, updates the message and releases face resources on close/destruction.
+func	func_020df578	UiWindow_HandleUnitSummaryMessage	keep	UiWindow_CreateUnitSummary installs this handler, whose input branch changes summary pages and whose teardown unregisters hit regions and releases resources.
+func	func_020e086c	UiWindow_SetCurrentTextRequestEnabled	keep	The current alternating request is passed to a helper that turns the input into the inverse Obj_SetTextSuppressedById flag.
+func	func_020e2ae4	UiWindow_HandleLoadedMessageRequest	keep	UiWindow_CreateLoadedMessageRequest installs the handler that accepts borrowed/indexed text, waits for resources and manages its underlying message object.
+func	func_020e33a0	UiWindow_RegisterNumericWindow	keep	The helper stores or clears the numeric-window pointer in the kind-selected registry slot during handler initialization and destruction.
+func	func_020e34a4	UiWindow_HandleNumericWindowMessage	keep	The numeric-window constructor installs this handler to build the layout, update or animate digits and release the layout resource.
+func	func_020e6328	UiWindow_GetOrCreateNumericWindowWithDefaults	keep	The wrapper returns UiWindow_GetOrCreateNumericWindow with a null optional configuration.
+func	func_020e6410	UiWindow_AddNumericWindowValue	keep	The delta goes to the saved backing-value helper in mode zero and otherwise increments the selected window's local value field.
+func	func_020e6474	UiWindow_IsNumericWindowAnimationComplete	keep	The query returns true for a missing window or when the numeric value animation's remaining step count is nonpositive.
+func	func_020e64f4	UiWindow_SetNumericWindowImageColors	keep	The found numeric window is passed to the eight-image color-index helper, preserving its minus-one per-channel sentinels.
+func	func_020e6d78	UnitActor_StepStatusIconAnimation	keep	The routine advances status-icon timing and scale, cycles the selected icon and updates its oscillating offset for UnitActor_UpdateStatusIconState.
+func	func_020e72e0	MenuGraphics_RunKeyedVisualTask	keep	MenuGraphics_CreateKeyedVisualTask installs this task to load keyed animation records, draw their quad until stopped and remove/free its list entry.
+func	func_020e8008	EfxElement_EvaluateBg3Curves	keep	The BG3 initializer/updater use this evaluator for position, rotation, scale, blend and palette curves plus activation slots.
+func	func_020e858c	Efx_ReleaseBg3PayloadBuffers	keep	The BG3 read/clear paths invoke this helper to free four owned payload buffers and zero their associated metadata.
+func	func_020e8964	Auction_RunScreenFade	keep	Auction-family callers use the wrapper to request a 16-step fade and yield through their task callback until the shared fade predicate succeeds.
+func	func_020eeebc	BattleVisual_EnqueueUnitIndicator	keep	The routine fills and appends an indicator record, retaining the existing unit-keyed staggering derived from active and queued indicators.
+func	func_020f00f8	Unit_GetReverseIndexedStockItem	keep	The reverse index is converted into a stock-record index and one of four item slots before calling Unit_GetStockRecordItemAtIndex.
+func	func_020f6824	MenuWidget_SetTimedMessageHostPreset	keep	The host preset setter copies the selected page records and resets result, elapsed count and page index only in state zero.
+func	func_020f68b4	MenuWidget_HandleTimedMessageHostMessage	keep	The installed timed-host handler creates the loaded message child and records timeout or eligible input outcomes while preserving its open/close gates.
+func	func_020f6c50	MenuWidget_AdvanceTimedMessageHostPage	keep	The routine advances the host page, updates its child message and resets timing/result state unless the sequence is already exhausted.
+func	func_020f6cc0	MenuWidget_SetTimedMessageHostMessageId	keep	The active page message ID and loaded child request are updated only after the original host-state and child-presence guards.
+func	func_020f6d58	MenuWidget_HandlePackedChoiceHostMessage	keep	The handler builds choices from packed records, applies enable bits, supplies help and selection notifications and destroys its child request.
+func	func_020f9b58	DualScreen3D_SetHBlankLayerSplitMode	keep	DualScreen3D_SwapOnVBlank decodes the exact stored field into Graphics_ConfigureDualScreenHBlankLayerSplit arguments.
+func	func_020fcd88	UiObj_DrawPairedRectList	keep	The installed UiObj draw callback clears the stored rect-list flag and forwards its unchanged draw arguments to UiTexture_DrawPairedRectList.
+func	func_020fce0c	UiWindow_HandleSegmentedTextRequest	keep	UiWindow_CreateSegmentedTextRequest installs this layout/variant handler, which opens or hides the object and releases its loaded resource.
+func	func_020fd510	UiWindow_HandleSegmentedTextSequenceHost	keep	The sequence-host constructor installs this handler to load the appropriate resources, create its message child, advance pages and destroy the completed request.
+func	func_021011b8	MenuGraphics_RunSceneTaskDispatcher	keep	The Scene_InitTasks dispatcher initializes localized scene-task tables and repeatedly starts a pending task only when the resolved current scene matches.
+func	func_02104da0	MenuWidget_HandleValueChoiceHostMessage	keep	The installed host handler constructs value-indexed choices, applies enable flags, returns help and accept/cancel notifications and destroys its request.
+func	func_02106c94	Shop_RunOverlayTask	keep	The scene task loads the Shop overlay and list resources, runs the Shop choice flow with its conditional repeat, unloads and starts the return script.
+func	func_0210a9e0	UiWindow_ShowComparisonNumber	keep	Equipment-comparison and item-help callers use this helper to show kind-three numeric data with supplied offsets and start its existing update task.
+func	func_02112d28	System_RunOptionsMenu	keep	The menu toggles four saved metadata options with matching row/help text, commits the bits and closes both objects before returning.

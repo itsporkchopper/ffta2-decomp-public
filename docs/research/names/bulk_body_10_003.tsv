@@ -1,0 +1,48 @@
+func	func_02088168	Graphics_ConfigureFullscreenOverlay	keep	Stores the mode and depth read by Graphics_DrawFullscreenOverlay when emitting the screen-sized color quad.
+func	func_02088618	Scene_ReleaseLoadedUiResources	keep	Releases the listed scene tables, message groups, optional inline icons, all UI textures and outstanding UI load requests.
+func	func_02089b4c	SaveMenu_WriteSlotTwoWithResultMessage	keep	Wraps the slot-two save with reset inhibition and play-time pausing, restores both and displays the result-dependent response.
+func	func_0208a94c	PartyMenu_RunSceneTask	keep	Loads OV011, runs its qualified menu-runtime entry, unloads it and requests the resolved return scene.
+func	func_0208c7f4	Map_SetGeometryPaletteSource	keep	Converts the descriptor's palette format and offset into stored geometry parameters or the hardware palette-base value.
+func	func_0208d128	Map_EmitMergedTileQuads	keep	Merges matching tile cells into emitted textured quads while retaining its processed-cell flags and depth adjustments.
+func	func_0208fc84	Map_SetLayerOffsets	keep	Stores layer-zero view offsets and marks changes dirty, or forwards the other supported layers to their environment records.
+func	func_0208fd1c	Map_SetLayerRotation	keep	Stores the map-layer angle used by its look-at transform or forwards the supported environment-layer angles.
+func	func_0208ffa4	Map_SetEnvironmentLayerAlpha	keep	Forwards layers one and two to the environment alpha byte without treating the ignored initialization call as a guard.
+func	func_02090588	Map_SetTileHighlightCode	keep	Changes the highlight nibble and maintains its nonzero-cell count under the existing loaded-map and valid-cell gates.
+func	func_02090914	Map_SetTextureAnimationLoopEnabled	fix	Toggles the header flag used to loop UV animation through Map_ApplyTextureAnimationFrame, so TextureAnimation is the precise subsystem noun.
+func	func_02090ed0	Map_SetRectangleCutoutsEnabled	keep	Sets the loaded-map flag additionally gated by rectangle resource presence and count before rectangle subtraction.
+func	func_02090f60	Map_GetRectangleCutoutCount	keep	Returns the active rectangle resource's count or zero when the existing cutout gates fail.
+func	func_02091624	EventScript_SetSelectionCount	keep	Stores the nullable script manager's selection count used by the selected-effect opcode builders.
+func	func_0209163c	EventScript_GetSelectionCount	keep	Returns the selection count used by those opcode builders, or zero without a manager.
+func	func_02091658	EventScript_ClearSelectionValues	keep	Clears exactly the 24-byte selection-value array while retaining its separately stored count.
+func	func_020916a8	EventScript_GetSelectionValue	keep	Reads the selection byte after clamping indices to 23 and returns zero without a manager.
+func	func_020970d8	EventScript_RestoreBattleUnitsAndMapObjects	keep	Restores encoded unit-slot links, derived properties and actor placement before recreating map objects and refreshing tile flags.
+func	func_02098d20	EfxAux_ReleaseSavedPlaybackNodes	keep	Removes auxiliary playback nodes for keys zero through nine and conditionally clears their saved records.
+func	func_02098d58	EfxAux_UpdateSavedNodePositions	keep	Applies each present saved node's tile coordinates and signed offsets through the auxiliary position-update helper.
+func	func_0209ac94	EventScript_UpdateUnitRemovalTask	keep	Advances removal animation or displacement and effect states before removing the unit with its actor and finalizing the task context.
+func	func_0209b344	EventScript_UpdateUnitEntranceTask	keep	Creates and presents the configured unit through optional view motion, entrance effects and displacement before finalizing context.
+func	func_0209c510	EventMessage_UpdateSegmentedTextPanelTask	keep	Loads and creates the segmented panel, waits for its existing timeout or completion condition, then destroys it and releases task resources.
+func	func_0209da30	EventScript_OpAppendSelectionValues	keep	Appends nonzero opcode operand bytes with the original clamped writer and updates the count without repairing capacity-edge behavior.
+func	func_0209e0d8	EventScript_OpStartCurrentEfxSequence	keep	Starts the current effect resource's requested sequence after the original selection-state gate and related byte reset.
+func	func_0209e34c	EventScript_OpReleaseSavedAuxPlaybackNode	keep	Clears the keyed saved record and requests removal of the matching auxiliary playback node.
+func	func_0209ebb0	EventScript_OpTryReleaseTrackedEfxByKey	keep	Invokes the tracked-effect release helper under the original selection gate, preserving its accepted-status restriction and ignored result.
+func	func_0209ebd8	EventScript_OpStartTrackedCommonEfxSequence	keep	Passes the keyed tracked common effect and sequence operands directly to EfxCommon_StartTrackedSequenceByKey after the existing gate.
+func	func_0209ed74	EventScript_OpRemoveMapObjectByIndex	keep	Passes the opcode index to BattleMapObject_RemoveAndTryClearTileDataByIndex and returns normal status.
+func	func_0209f618	EventScript_OpStartCharaMakeAndWait	keep	Starts the CharaMake task wrapper and installs its shared-task-absent predicate before returning wait status.
+func	func_0209f80c	EventScript_OpReleaseSceneResourcesAndWaitForShutdown	keep	Releases common scene resources and installs MenuGraphics_PollShutdownAfterFade before returning wait status.
+func	func_0209f984	EventScript_OpStartSaveWriteOverlayAndWait	keep	Starts the save-write overlay task through its wrapper and installs the existing save-task-idle predicate before returning wait status.
+func	func_020a19d0	GraphicsHeap_SetGlyphUploadLinearBuffer	keep	Sets the linear glyph-upload cursor and end used by the help-window glyph-building allocation path.
+func	func_020a19f0	GraphicsHeap_GetAndAdvanceGlyphUploadCursor	keep	Returns the current glyph cursor and advances it only when the requested range fits, retaining the unchanged cursor on overflow.
+func	func_020a48b0	Unit_GetFaceTextureId	keep	Returns the flag-selected face resource property, as consumed by UiTexture_FindFaceForUnit, with zero for null units.
+func	func_020a5524	MenuGraphics_BeginUnitResourceRead	keep	Selects the unit archive record, replaces any prior file handle and starts reading into the supplied or newly allocated buffer.
+func	func_020a5da0	MenuGraphics_IsUnitResourceKeyReserved	keep	Tests the nine resource records for active reservation value one and a matching key.
+func	func_020a630c	MenuGraphics_FindUnitSpriteGroup	keep	Resolves the strip entry's unit key to its resource index and returns the sprite-group record used by sub-screen drawing.
+func	func_020ad9e4	MenuGraphics_PollUnitResourceReadsComplete	keep	Polls cached unit-resource loads and reports incomplete while any keyed record still has a read handle.
+func	func_020aea28	MenuGraphics_RunMirroredUnitPreviewSequence	keep	Loads mirrored preview resources, runs their six-entry presentation and scrolling, restores graphics state and handles the conditional sound archive.
+func	func_020aecb4	MenuGraphics_RunUnitPreviewPresentationTask	keep	The created task builds the message and tilemap presentation, collects unit previews, runs their sequence and releases its presentation resources.
+func	func_020af260	MenuGraphics_IsUnitPreviewPresentationInactive	keep	Tests the presentation flag set by its task creator and cleared after the task's cleanup, including the initially inactive state.
+func	func_020bc1e8	Unit_HasFixedLoadoutAbilityGroup	keep	Applies the unit-view exclusions and property gate that makes Unit_BuildLoadoutAbilityRows append fixed group 0x56.
+func	func_020bf890	BattleMenu_HandleChoiceHostMessage	keep	Handles the registered battle choice host's initialization, navigation, help, persisted selection and teardown messages.
+func	func_020c28e8	Battle_ResetUnitAiRuntimeState	keep	Clears the active unit-AI runtime pointer and shared flag without freeing a previous runtime.
+func	func_020c3844	Battle_RequestAiUnitMoveOrTurn	keep	Requests a filtered-unit-facing turn at the current tile or writes the validated unit-AI movement request for another tile.
+func	func_020c3ce4	UnitList_GetFilteredBattleUnitAtIndex	keep	Reads the filtered sorted battle-unit array when the signed count exceeds the index, preserving the absent lower-bound check.
+func	func_020c7d1c	Battle_FindReachableSortedGridDestination	keep	Scans sorted grid coordinates using the existing movement tests and returns the selected direct or path-budget destination unless it is the current tile.

@@ -1,0 +1,7 @@
+func	func_ov011_021352b4	PartyMenu_ProcessEquipmentSlotRemovalRequest	keep	The equipment-list removal callback checks the existing view and slot restrictions before invoking PartyMenu_ApplyEquipmentSlotRemoval.
+func	func_ov011_02135740	PartyMenu_ProcessEquipmentSlotSelection	keep	The equipment-list selection callback records the selected slot, checks candidates or equipped content and prepares its next view with linked-window hiding.
+func	func_ov011_02135e6c	PartyMenu_PrepareAbilityCategoryWindow	keep	The category-window initializer builds ability-category rows, restores list selection and shows or updates the selected category in ItemInfo.
+func	func_ov011_02137d10	PartyMenu_UpdateAbilitySlotHelp	keep	Both ability-list configurations install this help callback, which resolves the selected ability and updates element flags from the original help result.
+func	func_ov011_02139740	PartyMenu_ProcessBankedItemSelection	keep	The qualified banked-list selection callback performs its reorder mode or guarded equipment selection and preserves the existing validation responses.
+func	func_ov011_0213fe90	PartyMenu_PollSelectedUnitWindowSetup	keep	The task repeatedly attempts selected-unit face/text setup and, on success, updates the view byte, optional help, map cursor and next state.
+func	func_ov011_02143318	PartyMenu_StartTaskIfAbsent	keep	Original OV011 instructions create PartyMenu_RunTask only when the shared slot is empty and retain its pointer in r0 through state initialization into the slot setter.

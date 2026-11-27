@@ -1,0 +1,55 @@
+func	func_0201de00	Thread_CallWithTemporaryStack	keep	The wrapper marks the supplied stack and func_0201de40.s shows its callee switches SP, forwards four words and restores the original stack after the call.
+func	func_0201e36c	CallbackQueue_CountPendingEntries	keep	Counts nonzero callback fields across the same 32 slots consumed and cleared by CallbackQueue_ThreadMain.
+func	func_0201e3a8	CallbackQueue_IsHandlePending	keep	Decodes queue and slot from the handle and requires both matching generation bits and a nonzero callback.
+func	func_02021bb0	EfxCommon_SetPlaybackState	keep	Writes the common instance playback-state byte only from states 0/1, and Efx_UpdateInstancesByType dispatches directly on that byte.
+func	func_02021c9c	EfxCommon_CreateSingleTargetInstance	keep	Creates a common instance with one initial-data byte and fixed group 3, with battle presentation callers supplying exactly one unit index.
+func	func_02025cbc	Efx_CreateRequestedCurrentOrTrackedInstance	keep	Selects a reserved tracked slot or the current handle and constructs the requested common or pooled instance, retaining all original guards and return cases.
+func	func_02026268	Efx_GetAttachmentTilePosition	keep	Resolves attachment keys 1 through 8 into the tile pair projected by both attached-curve evaluators, preserving invalid-key and missing-key behavior.
+func	func_02026ed0	Efx_GetSceneRuntimeState	keep	Returns the shared effect runtime state set by func_02026ec0 and tested by the scene-color element and effect-command paths.
+func	func_02027e84	Efx_SetHandlePlaybackState	keep	Dispatches handle kinds 1/2 to pool/common playback-state setters while preserving their original guarded transitions.
+func	func_02029d1c	Curve_GetSharedAttachmentOffset	keep	Returns the shared signed offset pair with every index clamped to 0, and both attached-curve evaluators apply it to render positions.
+func	func_020369b0	Efx_UnlinkAndDestroyResourceNode	keep	Requires resource-list membership, repairs both neighbor links and head/tail, then destroys the matched node.
+func	func_02036a20	Efx_UnlinkAndDestroyResourceByKey	keep	Looks up all three resource-key fields and unlinks and destroys only the matching resource node.
+func	func_02040f7c	EfxElement_UpdateOamSpriteCurves	keep	Evaluates OAM element position, rotation/scale, blend and color curves, queues palette modulation and processes its activation slots.
+func	func_02041584	EfxElement_SetOamSpriteDrawingSuppressed	keep	Stores input-equals-zero in the gate that EfxElement_DrawOamSprites requires, so a nonzero input suppresses drawing.
+func	func_02041af8	Efx_ReadOamSpriteResourcePayload	keep	Decodes OAM sprite groups and payload bytes, allocates graphics storage and queues uploads through the kind 0x5c resource-reader path.
+func	func_02047768	UnitSelection_IsIdle	keep	Accepts selection states 0/1, exactly the predicate polled by UnitSelection_WaitUntilIdle.
+func	func_02047abc	UiWindow_GetSharedWindowActivityMask	keep	Builds bits for two shared message windows and the fixed-point window whose states are neither absent 0 nor closed 6.
+func	func_02049724	BattleVisual_RunMessageAndUnitSummaryList	keep	Traverses typed presentation records and runs their message prompts, unit-summary waits and camera/unit-animation branch.
+func	func_0204c878	TextObject_CreateFromParametersThunk	keep	Forwards to TextObject_CreateFromParameters and returns its result without changing the underdeclared forwarding ABI.
+func	func_0204ccb4	TextObject_SetAllGlyphPaletteOffsetsById	keep	Sets each active glyph five-bit palette field that TextObject_DrawGlyphQuads adds in eight-byte palette units.
+func	func_0204cdb4	TextObject_SetColorById	keep	Finds the text object by ID and stores the halfword emitted as its geometry color by TextObject_DrawGlyphQuads.
+func	func_0204d770	Obj_BuildWindowTextPage	keep	Builds encoded window text into glyph lines, choice rectangles and control records while preserving remaining-page pointers and ownership handling.
+func	func_0204efb4	Obj_StepWindowTextAndChoiceState	keep	Steps shared window timing, control callbacks, page dismissal and pad/touch choice state, returning completion only from terminal state 4.
+func	func_0204fe28	Obj_BuildNextMessageWindowTextPage	keep	Builds the next message-window page from its current pointer and remaining length and calls the reveal-state reset.
+func	func_02050630	Obj_DestroyFramedWindowTextObjects	keep	Destroys and invalidates both ten-ID text arrays and is installed as the framed-window clear callback.
+func	func_02053980	Obj_SetTextVisibility	keep	Dispatches text visibility by object type to message, framed and list-window implementations, leaving the original type 3 no-op intact.
+func	func_02053f8c	Obj_GetWindowPaletteIndex	keep	Returns the configured palette index or scene-derived default used by Obj_GetChoiceIndicatorDrawInfo to select the resource palette.
+func	func_0205691c	Obj_BuildAndUploadTileTextGraphics	keep	Builds glyph pixels or uses supplied pixels, allocates sub-BG character tiles and queues both tilemap and character uploads.
+func	func_02057614	Battle_UpdateRuntimeTask	keep	Scene_StartRuntimeTasks registers this battle update callback, whose body updates camera/UI, sprite loads, actor queues, scripts and frame sequences.
+func	func_020582bc	UnitActorManager_ResolveProjectionAnimationId	keep	Remaps animation 1 to layer-specific IDs for projection layers 2/4 in the shared binding, loading and release paths.
+func	func_0205913c	UnitActor_CollectFirstLayerAnimationEvents	keep	Rejects a missing actor animation and forwards event collection to SpriteAnim_CollectLayerEvents with layer index 0.
+func	func_0205d5d0	Battle_FindFirstOccupiedUnitSlot	keep	Begins occupied-slot traversal by calling Battle_FindNextOccupiedUnitSlot with minus 1.
+func	func_0206087c	UnitActor_RunMovementWithCameraTracking	keep	Turns the actor toward its movement path, steps movement while yielding and interpolates the map view until movement and tracking complete.
+func	func_020650c8	Battle_RunUnitDirectionSelection	keep	Runs AI or pad/touch direction selection, commits the selected direction on confirmation and restores the original animation on cancellation.
+func	func_020661cc	UnitActorManager_DrawFrameSequences	keep	Walks the manager frame-sequence list and draws every entry through UnitActorManager_DrawFrameSequenceEntry.
+func	func_02066280	UnitActorManager_StepFrameSequences	keep	Walks the same manager frame-sequence list and updates each entry through UnitActorManager_StepFrameSequenceEntry.
+func	func_02069960	ScriptBuiltin_SelectUnitDirection	keep	Reads four VM arguments, prepares AI selection when required, invokes direction selection and stores the result in the VM result slot.
+func	func_0206b928	Battle_ReplaceWorkingEntrySlotUnits	keep	Fades and removes changed current slot units, places replacements, waits for their fade-in and copies six working entries into the current array.
+func	func_0206bc2c	ScriptBuiltin_ReplaceWorkingEntrySlotUnits	keep	Calls the verified working-slot replacement sequence and returns the script-native completion value 2.
+func	func_0206ee28	BattleVisual_QueueIndicatorAboveUnit	keep	Offsets the unit render position upward with an extra kind 3 adjustment and queues the indicator with that unit battle-slot index.
+func	func_0206f754	Battle_LoadActorAuxiliaryGraphicsTask	keep	Loads splash and shadow graphics plus the conditionally enabled XL shadow, requests sprite uploads and updates the battle load state after yielding.
+func	func_0206fa20	Battle_IsWorkerPauseTaskAbsent	keep	Tests the task slot assigned by Battle_StartWorkerPauseTask and cleared by Battle_PauseWorkerTasksTask.
+func	func_0206fbdc	Battle_SetDrawViewOffset	keep	Stores both offsets that Battle_DrawTask passes to the look-at helper for subtraction from the map view position.
+func	func_0206fc10	Battle_SetDrawViewRoll	keep	Stores the angle used by Battle_DrawTask and the look-at helper to construct the sine/cosine up vector.
+func	func_02076bb8	Battle_TryDisplaceUnitAndApplyHeightChangeEffects	keep	Validates adjacent displacement, applies disconnected-height effects, records the new tile and invokes the associated action-script callback.
+func	func_0207b9b8	Battle_CountActionUnitEntries	keep	Counts the action unit-entry chain beginning at action+0x3c and following each next pointer through its traversal helpers.
+func	func_0207c7a0	BattleVisual_PrepareAndPlayActionAnimations	keep	Prepares and plays weapon/ability animations, effect resources, script VMs and sound tasks while yielding for outstanding action visual work.
+func	func_02081f24	BattleVisual_PlayUnitListEffectsAndClearFootprintObjects	keep	Plays and waits for effects on each unit entry, then unlinks map objects on every footprint tile and attempts tile-data cleanup.
+func	func_020826a0	BattleVisual_RunActionListPresentations	keep	Traverses action entries, runs their special or ordinary presentations and map-object changes, and performs per-entry actor cleanup.
+func	func_020843fc	Text_ReleaseFontPaletteAllocationThunk	keep	Forwards directly to Text_ReleaseFontPaletteAllocation without changing the original void forwarding ABI.
+func	func_02085774	Msg_ContainsChoiceControl	keep	Scans encoded message controls for code 7, which the window-page builder handles as choice-entry and hit-rectangle setup.
+func	func_02086e90	Graphics_ConfigureScreenFadeFromDescriptor	keep	Clamps descriptor percentage, selects signed screen brightness values and fade steps, and consumes the corresponding suppression flags.
+func	func_02087060	Graphics_ConfigureScenePaletteTransform	keep	Initializes or retargets actor, map/weather and backdrop color-channel transforms while retaining the existing mode and buffer rules.
+func	func_02087e5c	Graphics_HasScenePaletteTransform	keep	Tests the exact transform-present byte set by the scene palette configurator, independently of transform elapsed-duration completion.
+func	func_02088120	Graphics_SetNextScreenFadeSuppressed	keep	Stores per-screen one-bit suppression fields consumed and cleared by the next selected fade request.
