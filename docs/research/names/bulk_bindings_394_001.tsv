@@ -1,0 +1,13 @@
+field	Unit_AdvanceGrowthStage|field:UnitGrowthView.h34|h34	currentPrimaryResource	keep	The original copies the calculated maximum-primary-resource halfword at0x36 into this current-resource halfword at0x34 without changing its unsigned declaration.
+field	Unit_AdvanceGrowthStage|field:UnitGrowthView.h36|h36	maximumPrimaryResource	keep	The original calculates property0x1e with its raw-flag-selected999 or9999 cap and stores the result at the maximum-primary-resource halfword0x36.
+field	Unit_AdvanceGrowthStage|field:UnitGrowthView.h38|h38	currentSecondaryResource	keep	The original clears this halfword at0x38 which the independent unit getter exposes as current secondary resource.
+field	Unit_AdvanceGrowthStage|field:UnitGrowthView.h3a|h3a	maximumSecondaryResource	keep	The original calculates property0x20 with the unchanged0-through999 clamp and stores the result at maximum-secondary-resource halfword0x3a.
+param	Unit_AdvanceGrowthStage|param:Unit_GetProperty|o	unit	keep	The original passes the same unit to its type, growth-stage and raw-flag property queries.
+param	Unit_AdvanceGrowthStage|param:Unit_GetProperty|n	propertyId	keep	The original passes selectors6,0xe and8 here while preserving the declared signed selector carrier.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|o	unit	keep	The original growth receiver retains this unit for current-value, growth-stage and unit-data lookups.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|a	propertyId	keep	The original growth receiver uses this selector for the current property and the distinct property0x11 arithmetic branch.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|b	initialDataPropertyId	keep	The original growth receiver multiplies the data value selected by this argument by ten for its initial-stage contribution.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|c	growthDataPropertyId	keep	The original growth receiver uses this selector for later-stage increments or the special property0x11 probability input without changing either branch.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|mn	minimumValue	keep	The original growth receiver reads this signed fifth argument as the lower clamp applied after its upper clamp.
+param	Unit_AdvanceGrowthStage|param:Unit_CalculateGrowthProperty|mx	maximumValue	keep	The original growth receiver reads this signed sixth argument as the upper clamp applied before its lower clamp.
+local	Unit_AdvanceGrowthStage|local:Unit_AdvanceGrowthStage:line23|s5	useReducedPrimaryResourceCap	keep	The original sets this local only when unit masks1,4 and0x20 are all clear and uses it to select the999 primary-resource cap instead of9999.

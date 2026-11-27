@@ -24,11 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 121 landings covered 5284 verified aliases.
-Batch 122 adds 123 scoped bindings.
-The tree has 9965/10275 global names and 23830 scoped bindings.
+The first 122 landings covered 5284 verified aliases.
+Batch 123 adds 2 global function names and 132 scoped bindings.
+The tree has 9967/10275 global names and 23962 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Actor resource and unit equipment scopes are in bulk_bindings_390/ through 392/.
-ClanPub evaluation research is in pack 146. Efx indirect-data review is in pack 145.
+ClanPub threshold scope is in bulk_bindings_393/.
+Review the OV007 evaluation scale table after its getter has landed.
 Run names.py stale before reusing packs.
