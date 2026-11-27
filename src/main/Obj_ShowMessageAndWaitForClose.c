@@ -1,74 +1,74 @@
 #include "types.h"
 
-typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
-typedef struct S {
-    u32 f0; u32 f4; u32 f8; u32 fc; u16 h10; u16 h12; u32 f14; u32 f18; u32 f1c;
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 rest : 25;
-} S;
-typedef struct T2 { u32 w[4]; } T2;
+typedef struct MessageWindowTaskCallbackView { u8 pad[0xc]; void (*yieldCallback)(u32); } MessageWindowTaskCallbackView;
+typedef struct MessageWindowCreationParameters {
+    u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle; u16 xPlacementOperand; u16 yPlacementOperand; u32 f14; u32 titleSelector; u32 revealDelayMode;
+    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 b4 : 1; u32 nonChoicePageAdvanceEnabled : 1; u32 backgroundQuadEnabled : 1; u32 rest : 25;
+} MessageWindowCreationParameters;
+typedef struct CopiedMessageRecordView { u32 messageRecordWords[4]; } CopiedMessageRecordView;
 
-extern void Msg_CopyRecord(u16 a, T2 *o);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
+extern void Msg_CopyRecord(u16 messageId, CopiedMessageRecordView *recordOut);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern u32 Obj_CreateMessageWindow(MessageWindowCreationParameters *parameters, CopiedMessageRecordView *messageRecord);
 extern void Obj_RequestOpenById(void);
-extern u32 Obj_GetStateById(u32 h);
-extern void Obj_RequestCloseById(u32 h);
+extern u32 Obj_GetStateById(u32 windowId);
+extern void Obj_RequestCloseById(u32 windowId);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
 extern void Touch_ClearFlags(void);
-extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
+extern void Obj_CloseAndDestroy(MessageWindowTaskCallbackView *task, u32 *windowIdInOut, u32 skipCloseRequest);
 
-void Obj_ShowMessageAndWaitForClose(T *t, u32 a, u32 b, u32 c, s32 d, u32 e, u32 f)
+void Obj_ShowMessageAndWaitForClose(MessageWindowTaskCallbackView *task, u32 messageId, u32 yPlacementOperand, u32 backgroundQuadEnabled, s32 initialDelayTicks, u32 titleSelector, u32 textControllerAdvanceFlags)
 {
-    T2 t2;
-    S s;
-    u32 h;
-    u8 b1;
-    u8 b0;
-    u32 q;
+    CopiedMessageRecordView messageRecord;
+    MessageWindowCreationParameters windowParameters;
+    u32 windowId;
+    u8 touchX;
+    u8 touchY;
+    u32 textControllerAdvanceRequested;
     u32 w;
-    if (d > 0) {
-        t->f0c(d);
+    if (initialDelayTicks > 0) {
+        task->yieldCallback(initialDelayTicks);
     }
-    Msg_CopyRecord(a, &t2);
-    MI_CpuFill8(&s, 0, 0x24);
-    s.f1c = 1;
-    s.fc = 0;
-    s.f18 = 0;
-    s.f4 = 0;
-    s.h10 = 0x7fff;
-    s.b3 = 1;
-    s.b0 = 0;
-    s.b1 = 0;
-    s.b6 = c;
-    s.f0 = 1;
-    s.f8 = 1;
-    s.h12 = b;
-    q = f & 1;
-    if (q) {
-        s.b3 = 0;
-        s.b5 = 1;
+    Msg_CopyRecord(messageId, &messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.revealDelayMode = 1;
+    windowParameters.frameStyle = 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.textAdvanceInputSuppressed = 1;
+    windowParameters.b0 = 0;
+    windowParameters.b1 = 0;
+    windowParameters.backgroundQuadEnabled = backgroundQuadEnabled;
+    windowParameters.sizeMode = 1;
+    windowParameters.transitionMode = 1;
+    windowParameters.yPlacementOperand = yPlacementOperand;
+    textControllerAdvanceRequested = textControllerAdvanceFlags & 1;
+    if (textControllerAdvanceRequested) {
+        windowParameters.textAdvanceInputSuppressed = 0;
+        windowParameters.nonChoicePageAdvanceEnabled = 1;
     }
-    if (e != 0) s.f18 = e;
-    h = Obj_CreateMessageWindow(&s, &t2);
+    if (titleSelector != 0) windowParameters.titleSelector = titleSelector;
+    windowId = Obj_CreateMessageWindow(&windowParameters, &messageRecord);
     Obj_RequestOpenById();
-    if (q == 0) {
+    if (textControllerAdvanceRequested == 0) {
         for (;;) {
-            if (Obj_GetStateById(h) == 2) break;
-            t->f0c(1);
+            if (Obj_GetStateById(windowId) == 2) break;
+            task->yieldCallback(1);
         }
         for (;;) {
-            u32 r10 = Pad_GetPressed();
-            u32 r9 = Touch_GetFlags();
-            if (Touch_GetPos(&b1, &b0) != 0 && (r9 & 2)) {
-                r10 = 1;
+            u32 effectivePressedButtons = Pad_GetPressed();
+            u32 touchFlags = Touch_GetFlags();
+            if (Touch_GetPos(&touchX, &touchY) != 0 && (touchFlags & 2)) {
+                effectivePressedButtons = 1;
                 Touch_ClearFlags();
             }
-            if ((r10 & 3) != 0) break;
-            t->f0c(1);
+            if ((effectivePressedButtons & 3) != 0) break;
+            task->yieldCallback(1);
         }
-        Obj_RequestCloseById(h);
+        Obj_RequestCloseById(windowId);
     }
-    Obj_CloseAndDestroy(t, &h, 1);
+    Obj_CloseAndDestroy(task, &windowId, 1);
 }

@@ -1,96 +1,96 @@
 #include "types.h"
 
-typedef struct S {
-    s16 x, y;
-    s32 f4, f8;
-    s32 fc;
+typedef struct FramedLineTextParametersView {
+    s16 positionX, positionY;
+    s32 positionZ, revealDelay;
+    s32 encodedText;
     u8 pad10[0x148 - 0x10];
     s32 f148;
-    void *f14c;
-    u8 f150;
+    void *visibilityOwner;
+    u8 alpha;
     u8 pad151;
-    s16 h152;
+    s16 vertexColor;
     u8 pad154[8];
-    u8 b0 : 1;
-} S;
-typedef struct O {
+    u8 visible : 1;
+} FramedLineTextParametersView;
+typedef struct FramedWindowTextLinesView {
     u8 pad0[0x10];
-    s16 x, y;
-    u16 w14;
+    s16 windowOriginX, windowOriginY;
+    u16 windowWidthPixels;
     u8 pad16[0x198 - 0x16];
     s32 f198;
     u8 pad19c[0x1b0 - 0x19c];
-    s32 f1b0;
+    s32 primaryTitleSelector;
     u8 pad1b4[0x26c - 0x1b4];
-    s32 f26c;
+    s32 glyphPaletteOffset;
     u32 fl0 : 7;
-    u32 fl1 : 1;
+    u32 centerPrimaryText : 1;
     u8 pad274[0x300 - 0x274];
     s16 pad300[0x54 / 2];
-    s16 ids[10];
-    s16 ids2[10];
-} O;
-typedef struct I {
-    u8 n;
+    s16 primaryTextObjectIds[10];
+    s16 secondaryTextObjectIds[10];
+} FramedWindowTextLinesView;
+typedef struct FramedWindowTextLinesInputView {
+    u8 textLineCount;
     u8 pad1[3];
-    s32 a[0x80];
-    s32 b[0x80];
+    s32 primaryTextLines[0x80];
+    s32 secondaryTextLines[0x80];
     s32 f404;
-} I;
-extern void Obj_ResetWindowTextState(void *p);
+} FramedWindowTextLinesInputView;
+extern void Obj_ResetWindowTextState(void *textState);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 Text_GetLineWidth(s32 v, s32 z);
-extern s16 TextObject_CreateWithGlyphUpload(S *s);
-extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 v);
+extern s32 Text_GetLineWidth(s32 encodedText, s32 z);
+extern s16 TextObject_CreateWithGlyphUpload(FramedLineTextParametersView *textParameters);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 textObjectId, s32 glyphPaletteOffset);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void Obj_SetFramedWindowTextLines(O *o, I *in)
+void Obj_SetFramedWindowTextLines(FramedWindowTextLinesView *framedWindow, FramedWindowTextLinesInputView *textLines)
 {
-    S s;
-    s32 i;
-    Obj_ResetWindowTextState((u8 *)o + 0x274);
-    o->f198 = in->f404;
-    i = 0;
+    FramedLineTextParametersView textParameters;
+    s32 textLineIndex;
+    Obj_ResetWindowTextState((u8 *)framedWindow + 0x274);
+    framedWindow->f198 = textLines->f404;
+    textLineIndex = 0;
     goto cond1;
 body1:
-    MI_CpuFill8(&s, 0, 0x160);
-    s.f150 = 31;
-    s.h152 = 0x7fff;
-    s.b0 = 1;
-    s.b0 = 0;
-    s.f8 = 0;
-    s.fc = in->a[i];
-    s.f148 = o->f198;
-    s.f14c = o;
-    if (o->fl1 == 0) {
-        s.x = o->x + 8;
+    MI_CpuFill8(&textParameters, 0, 0x160);
+    textParameters.alpha = 31;
+    textParameters.vertexColor = 0x7fff;
+    textParameters.visible = 1;
+    textParameters.visible = 0;
+    textParameters.revealDelay = 0;
+    textParameters.encodedText = textLines->primaryTextLines[textLineIndex];
+    textParameters.f148 = framedWindow->f198;
+    textParameters.visibilityOwner = framedWindow;
+    if (framedWindow->centerPrimaryText == 0) {
+        textParameters.positionX = framedWindow->windowOriginX + 8;
     } else {
-        s32 r = Text_GetLineWidth(s.fc, 0);
-        s32 d = o->w14 - r;
-        s.x = o->x + d / 2;
+        s32 textWidthPixels = Text_GetLineWidth(textParameters.encodedText, 0);
+        s32 remainingWidthPixels = framedWindow->windowWidthPixels - textWidthPixels;
+        textParameters.positionX = framedWindow->windowOriginX + remainingWidthPixels / 2;
     }
-    if (o->f1b0 == 0) {
-        s.y = o->y + 4 + i * 16;
+    if (framedWindow->primaryTitleSelector == 0) {
+        textParameters.positionY = framedWindow->windowOriginY + 4 + textLineIndex * 16;
     } else {
-        s.y = o->y + 13 + i * 16;
+        textParameters.positionY = framedWindow->windowOriginY + 13 + textLineIndex * 16;
     }
-    s.f4 = -100;
-    o->ids[i] = TextObject_CreateWithGlyphUpload(&s);
-    if (in->b[i] != 0) {
-        s.fc = in->b[i];
-        s.x = o->x + 8;
-        o->ids2[i] = TextObject_CreateWithGlyphUpload(&s);
+    textParameters.positionZ = -100;
+    framedWindow->primaryTextObjectIds[textLineIndex] = TextObject_CreateWithGlyphUpload(&textParameters);
+    if (textLines->secondaryTextLines[textLineIndex] != 0) {
+        textParameters.encodedText = textLines->secondaryTextLines[textLineIndex];
+        textParameters.positionX = framedWindow->windowOriginX + 8;
+        framedWindow->secondaryTextObjectIds[textLineIndex] = TextObject_CreateWithGlyphUpload(&textParameters);
     }
-    i++;
+    textLineIndex++;
 cond1:
-    if (i < in->n) goto body1;
-    i = 0;
+    if (textLineIndex < textLines->textLineCount) goto body1;
+    textLineIndex = 0;
     goto cond2;
 body2:
-    if (o->ids[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(o->ids[i], o->f26c);
-    if (o->ids2[i] != -1) TextObject_SetAllGlyphPaletteOffsetsById(o->ids2[i], o->f26c);
-    i++;
+    if (framedWindow->primaryTextObjectIds[textLineIndex] != -1) TextObject_SetAllGlyphPaletteOffsetsById(framedWindow->primaryTextObjectIds[textLineIndex], framedWindow->glyphPaletteOffset);
+    if (framedWindow->secondaryTextObjectIds[textLineIndex] != -1) TextObject_SetAllGlyphPaletteOffsetsById(framedWindow->secondaryTextObjectIds[textLineIndex], framedWindow->glyphPaletteOffset);
+    textLineIndex++;
 cond2:
-    if (i < 10) goto body2;
+    if (textLineIndex < 10) goto body2;
 }

@@ -4,7 +4,7 @@ extern void Scene_NoopTask(void);
 extern void Setup_RunScene(void);
 extern void EventScript_RunScene(void);
 extern void PartyMenu_RunSceneTask(void);
-extern void func_021132ac(void);
+extern void Setup_RunPostInitialEventSceneTask(void);
 extern void StaffRoll_RunScene(void);
 extern void WorldMap_RunScene(void);
 extern void Auction_RunScene(void);
@@ -26,7 +26,7 @@ void Scene_InitTasks(void)
     Scene_RegisterTask(1, Setup_RunScene, 0);
     Scene_RegisterTask(2, EventScript_RunScene, 0);
     Scene_RegisterTask(3, PartyMenu_RunSceneTask, 0);
-    Scene_RegisterTask(7, func_021132ac, 0);
+    Scene_RegisterTask(7, Setup_RunPostInitialEventSceneTask, 0);
     Scene_RegisterTask(10, StaffRoll_RunScene, 0);
     Scene_RegisterTask(4, WorldMap_RunScene, 0x2000);
     Scene_RegisterTask(5, Auction_RunScene, 0x2000);

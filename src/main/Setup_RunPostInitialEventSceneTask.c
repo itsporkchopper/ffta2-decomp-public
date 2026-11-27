@@ -6,7 +6,7 @@ extern void Overlay_UnloadCurrent(void);
 extern void Scene_RequestChange(s32);
 extern void func_ov012_02132fc0(void);
 
-void func_021132ac(u8 *o)
+void Setup_RunPostInitialEventSceneTask(u8 *o)
 {
     switch (*(s32 *)(o + 8)) {
     case 0:
