@@ -12828,7 +12828,7 @@ src/main/EventScript_OpSetOrClearMessageImageOrderAndFlag.c:
     complete
     .text       start:0x0209f6a4 end:0x0209f6cc
 
-src/main/func_0209f848.c:
+src/main/EventScript_OpSetUnitDisplacementBlockFlag.c:
     complete
     .text       start:0x0209f848 end:0x0209f88c
 
@@ -13096,7 +13096,7 @@ src/main/EventScript_OpDisableMainScreenFadeOverlay.c:
     complete
     .text       start:0x0209efc0 end:0x0209efd0
 
-src/main/func_0209efd0.c:
+src/main/EventScript_OpSetUnitAiProgramIndex.c:
     complete
     .text       start:0x0209efd0 end:0x0209f030
 
@@ -21186,7 +21186,7 @@ src/main/EventScript_ReadSavedByteForText.c:
     complete
     .text       start:0x02113a58 end:0x02113a70
 
-src/main/func_02113a70.c:
+src/main/EventScript_QueryUnitAiProgramIndex.c:
     complete
     .text       start:0x02113a70 end:0x02113a88
 
@@ -21302,23 +21302,23 @@ src/main/EventScript_QuerySavedEventState.c:
     complete
     .text       start:0x0211372c end:0x02113738
 
-src/main/func_02113738.c:
+src/main/EventScript_QueryUnitTemplateId.c:
     complete
     .text       start:0x02113738 end:0x02113750
 
-src/main/func_02113750.c:
+src/main/EventScript_QueryUnitDataGroupId.c:
     complete
     .text       start:0x02113750 end:0x02113768
 
-src/main/func_02113768.c:
+src/main/EventScript_QueryUnitCurrentPrimaryResource.c:
     complete
     .text       start:0x02113768 end:0x02113780
 
-src/main/func_02113780.c:
+src/main/EventScript_QueryUnitPrimaryResourcePercentage.c:
     complete
     .text       start:0x02113780 end:0x021137bc
 
-src/main/func_021137bc.c:
+src/main/EventScript_QueryUnitTurnStartCount.c:
     complete
     .text       start:0x021137bc end:0x021137d4
 
