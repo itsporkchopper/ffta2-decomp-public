@@ -16142,7 +16142,7 @@ src/main/EfxCommon_LoadWorldMapResources.c:
     complete
     .text       start:0x020d0ef0 end:0x020d0f00
 
-src/main/func_020cad30.c:
+src/main/WorldMap_IsAreaEntryEnabled.c:
     complete
     .text       start:0x020cad30 end:0x020cad48
 
@@ -18202,7 +18202,7 @@ src/main/UnitActor_UpdateStatusIconState.c:
     complete
     .text       start:0x020e66c4 end:0x020e67f8
 
-src/main/func_020e88e8.c:
+src/main/Auction_GetAssignedBidder.c:
     complete
     .text       start:0x020e88e8 end:0x020e8900
 
@@ -18246,7 +18246,7 @@ src/main/UnitActor_GetStatusIconIndex.c:
     complete
     .text       start:0x020e6e58 end:0x020e6f28
 
-src/main/func_020e8b6c.c:
+src/main/Auction_GetBidderListCount.c:
     complete
     .text       start:0x020e8b6c end:0x020e8b7c
 
