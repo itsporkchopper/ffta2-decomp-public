@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x10]; u8 b10; u8 b11; u8 pad1[0x34 - 0x12]; u8 b34; } 
 
 extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 a);
 extern void EfxPool_CreateInstanceFromArguments(void *a, void *cb, u32 z, u32 b, u32 c, u32 x);
-extern s32 func_0207c248(void);
+extern s32 BattleVisual_ItemEffectNoOpCallback(void);
 
 s32 BattleVisual_CreateItemEffectInstances(S *s, L *l)
 {
@@ -17,7 +17,7 @@ s32 BattleVisual_CreateItemEffectInstances(S *s, L *l)
     i = 0;
     goto cond;
 body:
-    EfxPool_CreateInstanceFromArguments(l->e[i].p, func_0207c248, 0, s->b10, s->b11, x);
+    EfxPool_CreateInstanceFromArguments(l->e[i].p, BattleVisual_ItemEffectNoOpCallback, 0, s->b10, s->b11, x);
     i++;
 cond:
     if (i < l->n) goto body;

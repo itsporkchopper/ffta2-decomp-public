@@ -3,7 +3,7 @@
 typedef struct { u8 st : 4; u8 hi : 4; u8 b1; u8 b2; } R;
 typedef struct { u8 type; u8 pad[0xc]; u8 b0d; } T;
 typedef struct { u8 type, flag, th; } E;
-extern const E data_0211b1e8[];
+extern const E gMenuWidgetEntryListingPriorityRuleStorage[];
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern BOOL MenuWidget_EntryMatchesSavedByteChoices(u32 id);
@@ -26,7 +26,7 @@ ok:
     i = 0;
     goto cond;
 body:
-    e = &data_0211b1e8[i];
+    e = &gMenuWidgetEntryListingPriorityRuleStorage[i];
     if (t->type == e->type) {
         if (e->flag != 0 || SaveData_GetFlag(id + 0x2e0) == 0) {
             if (e->th == 0xff) goto found;

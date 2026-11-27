@@ -28,7 +28,7 @@ extern u32 Battle_RunAbilityTargetSelection(void *a, u8 *b, u32 c, u32 d, void *
 extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void MsgGroup_Unload(s32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
-extern s32 func_02098118(s32);
+extern s32 Unit_FindAdjacentGeneratedReplacementTarget(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
 extern s32 Battle_HasUnitPlacementCapacity(s32 a);
 extern void Unit_CommitPendingSaveFlag(void *a);
@@ -255,7 +255,7 @@ top:
         return 2;
     case 15:
         UnitActor_CopyDirectionAndPlacementToBattleSlot(A);
-        r4 = func_02098118(A);
+        r4 = Unit_FindAdjacentGeneratedReplacementTarget(A);
         func_02097f74(r4, &b2d, &b2c);
         if (Battle_HasUnitPlacementCapacity(-1) != 0) {
             u32 tick = Rand_NextU32(0);

@@ -4,7 +4,7 @@ extern void func_020880bc(s32, u32);
 extern void Graphics_FadeToBlack(s32, u32);
 extern void func_020880f0(s32, u32);
 extern void Graphics_FadeToWhite(s32, u32);
-extern u8 data_0212ee94;
+extern u8 gGraphicsLastRequestedFadeModeStorage;
 extern s32 gGraphicsLastRequestedFadeScreen;
 
 void Graphics_RequestScreenFade(s32 a, s32 b, u32 c)
@@ -24,6 +24,6 @@ void Graphics_RequestScreenFade(s32 a, s32 b, u32 c)
     case 2: func_020880f0(t, (u16)c); break;
     case 3: Graphics_FadeToWhite(t, (u16)c); break;
     }
-    data_0212ee94 = a;
+    gGraphicsLastRequestedFadeModeStorage = a;
     gGraphicsLastRequestedFadeScreen = t;
 }

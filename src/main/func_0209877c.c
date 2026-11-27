@@ -4,7 +4,7 @@ extern s32 Unit_GetProperty(s32, s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 Battle_FindUnitAtTile(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern s32 func_020b5060(s32);
+extern s32 Unit_IsTypeRange5CTo61(s32);
 extern s32 Unit_IsOnTileWithFlags(s32, s32);
 extern s32 Unit_AreCurrentFlagsAllowedForAbilityThunk(s32, s32);
 extern s32 Battle_IsTileInBothAbilityTileSets(s32, s32, s32, s32, s32, s32, s32);
@@ -44,7 +44,7 @@ s32 func_0209877c(s32 a, s32 b)
         if (bit8(t, 2)) fl = 1;
     }
     if (fl != 0) fl = 1; else fl = 0;
-    if (!zero6(t) && Unit_TestFlagSafe(t, 3) != 0 && func_020b5060(t) != 0 && fl == 0
+    if (!zero6(t) && Unit_TestFlagSafe(t, 3) != 0 && Unit_IsTypeRange5CTo61(t) != 0 && fl == 0
         && Unit_IsOnTileWithFlags(t, 2) == 0 && Unit_AreCurrentFlagsAllowedForAbilityThunk(t, 0x34d) != 0) {
         if (Battle_IsTileInBothAbilityTileSets(a, 0, 0x31f, p.x, p.y, (s8)x, (s8)y) != 0) return 1;
     }

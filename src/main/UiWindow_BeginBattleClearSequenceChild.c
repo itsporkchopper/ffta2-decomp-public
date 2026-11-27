@@ -13,7 +13,7 @@ typedef struct {
 
 extern const u8 data_0211df10[];
 
-extern void func_020e5d14(void *o, s32 v);
+extern void UiWindow_SetLayoutId(void *o, s32 v);
 extern void UiSequence_SetCommands(void *o, const void *p, s32 n);
 extern void UiWindow_OpenRequest(void *o);
 extern P *UiElement_FindById(void *p, s32 v);
@@ -22,7 +22,7 @@ void UiWindow_BeginBattleClearSequenceChild(O *o)
 {
     P *p;
 
-    func_020e5d14(o, 0);
+    UiWindow_SetLayoutId(o, 0);
     UiSequence_SetCommands(o, data_0211df10, 4);
     UiWindow_OpenRequest(o);
     switch (o->fac) {

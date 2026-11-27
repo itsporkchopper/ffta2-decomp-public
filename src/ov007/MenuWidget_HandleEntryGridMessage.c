@@ -72,7 +72,7 @@ extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void MenuWidget_CreateGridEntryMessageRequest(P *p);
 extern void MenuWidget_HandleGridListInput(P *p);
 extern BOOL MenuWidget_SelectGridCell(P *p, u32 a, u32 b);
-extern BOOL func_020f5120(u32 id);
+extern BOOL MenuWidget_HasNonzeroEntryResultCode(u32 id);
 extern void ResourceLoad_RequestDestroy(u32 a);
 
 #pragma opt_lifetimes off
@@ -335,7 +335,7 @@ c3:
             if (id == 0xffff) {
                 return 1;
             }
-            if (func_020f5120(id)) {
+            if (MenuWidget_HasNonzeroEntryResultCode(id)) {
                 p->f84 = 1;
                 break;
             }

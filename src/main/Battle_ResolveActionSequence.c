@@ -35,7 +35,7 @@ extern u8 *Mem_AllocHeap5(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern Q *Unit_GetProperty(u32 a, u32 k);
 extern u32 Battle_ResolveActionWithWeaponOverride(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
-extern s32 func_02048e08(u32 id);
+extern s32 Ability_UsesContiguousTargetDisplacement(u32 id);
 extern void Battle_DisplaceContiguousActionTargets(G *g, O *a, void *buf, u32 p8);
 extern void Battle_ReleaseActionResultNode(O *a, void *p);
 extern P *func_0207b980(O *a);
@@ -93,7 +93,7 @@ b2:
     lp = (u8 *)l + 0xc;
     if (*(s32 *)(lp + off) >= 0x289 && *(s32 *)(lp + off) <= 0x289 + 0xc) q->f14 |= 1 << (*(s32 *)(lp + off) - 0x289);
     r4 = Battle_ResolveActionWithWeaponOverride(a, g, (L *)((u8 *)l + off), p5, p6, p7, 0, p8, buf, ((H2 *)((u8 *)l + off + 2))->f != 0, 0, 0, 0x1000, 0);
-    if (func_02048e08((u16)*(s32 *)(lp + off)) != 0) Battle_DisplaceContiguousActionTargets(g, a, buf, p8);
+    if (Ability_UsesContiguousTargetDisplacement((u16)*(s32 *)(lp + off)) != 0) Battle_DisplaceContiguousActionTargets(g, a, buf, p8);
     if (found != 0 && (r4 & 2) && a->f14 != 0) {
         nd = a->f14;
         goto cn;

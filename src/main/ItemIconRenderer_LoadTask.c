@@ -7,7 +7,7 @@ extern G *Battle_GetContext(void);
 extern void ItemIcon_StartPaletteLoad(s32 a);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 PaletteHeap_Alloc(s32 a);
-extern void func_020a25c4(void);
+extern void ItemIconRenderer_NoopPaletteAllocationFailure(void);
 extern s32 ItemIcon_GetPaletteData(void);
 extern void TransferQueue_Push(s32 a, s32 b, s32 c, s32 d);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
@@ -35,7 +35,7 @@ w1:
 c1:
     if (ItemIcon_PollLoads() == 0) goto w1;
     renderer->paletteAddress = PaletteHeap_Alloc(0x60);
-    if (renderer->paletteAddress == -1) func_020a25c4();
+    if (renderer->paletteAddress == -1) ItemIconRenderer_NoopPaletteAllocationFailure();
     TransferQueue_Push(1, renderer->paletteAddress, ItemIcon_GetPaletteData(), 0x60);
     do {
         task->wait(1);

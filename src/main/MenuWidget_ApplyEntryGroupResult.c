@@ -3,7 +3,7 @@
 typedef struct { u8 type : 4; u8 state : 3; u8 f0b7 : 1; u8 b1; u8 b2; u8 b3; } St;
 extern struct { u8 n; } data_02131b60;
 extern u16 gMenuWidgetDeferredCountdownEntryIds[];
-extern struct { u16 h0; u16 h2; u16 h4; } data_0211e47c;
+extern struct { u16 h0; u16 h2; u16 h4; } gMenuWidgetEntryResultCountersAndLastEntryId;
 
 extern St *func_020f21b8(u32);
 extern s32 SystemData_GetTable(s32);
@@ -75,7 +75,7 @@ e2:
         MenuWidget_UpdateEntryMappedFlagsAndBytes(id, st->b3, 0);
     }
     MenuWidget_TransitionEntryState(id, 0xa, list);
-    data_0211e47c.h4 = id;
+    gMenuWidgetEntryResultCountersAndLastEntryId.h4 = id;
     st->state = (u8)(flag != 0 ? 2 : 4);
     go = 0;
     i = 0;

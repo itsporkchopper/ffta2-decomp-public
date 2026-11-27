@@ -13,7 +13,7 @@ typedef struct { u8 pad[0x14cc]; u16 f14cc; u16 f14ce; } Q;
 
 extern void Unit_ClearSavedIndexByteList(void);
 extern void Unit_ResetSavedBattleSlotDirectionStorage(void);
-extern void func_020bd1e0(void);
+extern void SaveData_ClearRecordedUnitAssociationStorage(void);
 extern void Map_ResetSavedAnimationStates(void);
 extern void *func_020bca7c(void);
 extern void SaveData_SetSelectedMessageIndex(s32 a);
@@ -24,7 +24,7 @@ void EventScript_ResetSavedSceneRuntimeState(void)
 {
     Unit_ClearSavedIndexByteList();
     Unit_ResetSavedBattleSlotDirectionStorage();
-    func_020bd1e0();
+    SaveData_ClearRecordedUnitAssociationStorage();
     Map_ResetSavedAnimationStates();
     ((P *)func_020bca7c())->b8 = 0;
     ((P *)func_020bca7c())->b11 = 0;

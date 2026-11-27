@@ -23,7 +23,7 @@ extern s32 MenuWidget_BuildEntryGroupSummaryFromSceneParameters(u32 id, S *o, u1
 extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, S *o);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(F *p);
 extern s32 func_020f2214(F *p);
-extern s32 func_020f2330(F *p);
+extern s32 MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve(F *p);
 extern s32 MenuWidget_IsEntryFlagSet(u32 id);
 
 #define COUNT() (src != 0 ? MenuWidget_BuildEntryGroupSummaryFromSceneParameters(id, &buf, src) : MenuWidget_BuildEntryGroupSummaryFromRecords(id, &buf))
@@ -117,7 +117,7 @@ s32 MenuWidget_MatchesEntryFilter(u32 mask, s32 id, s32 flag, u16 *src)
         flag = (s32)buf.ids; /* flag is dead here: it holds the ids base */
         goto c3;
     b3:
-        if (func_020f2330(func_020f21b8(((u16 *)flag)[k])) != 0) {
+        if (MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve(func_020f21b8(((u16 *)flag)[k])) != 0) {
             i = 1;
             goto e3;
         }

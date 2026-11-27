@@ -18,7 +18,7 @@ typedef struct {
 } G;
 
 extern G *func_020e89a0(void);
-extern s32 func_020e8ab8(u32);
+extern s32 Auction_TestMappedAssignmentGroupFlag(u32);
 extern u32 func_020d3a5c(void);
 extern s32 func_020e89b4(u32);
 extern E *func_020cb7a8(s32);
@@ -36,7 +36,7 @@ void WorldMap_RefreshAuctionLineup(u32 a0)
     s32 z;
 
     g = func_020e89a0();
-    if (func_020e8ab8(a0) != 0) return;
+    if (Auction_TestMappedAssignmentGroupFlag(a0) != 0) return;
     n = func_020d3a5c();
     sel = func_020e89b4(a0);
     i = 0;

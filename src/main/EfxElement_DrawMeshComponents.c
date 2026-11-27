@@ -6,14 +6,14 @@
 typedef struct { u32 w[4]; } V16;
 typedef struct { u32 w[16]; } M64;
 typedef struct { s32 a, b; } P2;
-typedef struct { u8 pad[0x254]; P2 offsets[4]; } OView;
+typedef struct { u8 pad[0x254]; P2 componentTextureParameterOffsets[4]; } OView;
 typedef struct { s32 a, b, c; } P3;
 typedef struct { u32 f0; u32 f4; s64 f8; } GG;
 typedef struct { u8 pad[0x14]; u16 h14; u8 pad2[0x1c - 0x16]; u16 h1c; u8 pad3[0x184 - 0x1e]; s32 *f184; } S;
 typedef struct {
     u8 f0[0x10];
     u8 f10[0x24];
-    u8 f34[0x44];
+    u8 colorChannels[0x44];
     u8 f78[0x10];
     u8 type;
     u8 pad89[6];
@@ -32,42 +32,42 @@ typedef struct {
     u8 pad4b[0x50 - 0x4b];
     u8 f50[0xe0];
     u8 f130[0x20];
-    E e[4];
+    E components[4];
     u8 pad4b0[1];
     u8 b4b1[0x1f];
-    u8 f4d0_0 : 1; u8 f4d0_1 : 1; u8 f4d0_2 : 1; u8 f4d0_3 : 1; u8 f4d0_4 : 1; u8 f4d0_5 : 1; u8 f4d0_6 : 1; u8 f4d0_7 : 1;
+    u8 f4d0_0 : 1; u8 skipVertexColorInterpolation : 1; u8 skipTextureCoordinateInterpolation : 1; u8 skipDirectionInterpolation : 1; u8 f4d0_4 : 1; u8 f4d0_5 : 1; u8 f4d0_6 : 1; u8 f4d0_7 : 1;
     u8 pad4d1[2];
     u8 f4d3_0 : 1; u8 f4d3_1 : 1; u8 pad4d3 : 6;
     u8 pad4d4[0x4e0 - 0x4d4];
     S *slot[0x20];
 } Q;
 typedef struct { u8 pad[0x4e4]; S *slot[0x20]; } QNext;
-typedef struct { u16 h0:3; u16 h3:1; u16 h4:2; u16 h6:1; u16 h7:1; u16 h8:1; u8 pad[0xd8-2]; } H;
+typedef struct { u16 h0:3; u16 swapTextureCoordinatePairs:1; u16 h4:2; u16 h6:1; u16 useConstantComponentColor:1; u16 h8:1; u8 pad[0xd8-2]; } H;
 typedef struct { u8 pad[0x1e2]; H h[4]; } QH;
 typedef struct {
-    M64 mat;
-    s32 f40;
-    s32 f44;
-    P2 f48[4];
-    P3 f68[4];
+    M64 transformMatrix;
+    s32 elementColorModulationRgba;
+    s32 interpolationMeshAddress;
+    P2 componentTextureCoordinateParameters[4];
+    P3 componentTextureDescriptors[4];
     u8 pad98[0xf8 - 0x98];
-    u8 a_f8[4];
+    u8 componentDrawTypes[4];
     u8 a_fc[4];
-    s32 a_100[4];
+    s32 componentColorModulations[4];
     V16 a_110[4];
     s32 a_150[4];
     u8 a_160[4];
     u8 a_164[4];
-    u8 a_168[4];
-    u8 a_16c[4];
+    u8 useConstantComponentColors[4];
+    u8 textureCoordinateTransformModes[4];
     u8 a_170[4];
     u8 a_174[4];
     P2 a_178[4];
     s32 a_198[4];
-    s32 f1a8;
+    s32 interpolateMeshAttributes;
     s32 f1ac;
-    u8 cnt;
-    u8 b1_m : 3; u8 b1_3 : 1; u8 b1_4 : 1; u8 b1_5 : 1; u8 b1_6 : 1; u8 b1_7 : 1;
+    u8 componentCount;
+    u8 b1_m : 3; u8 b1_3 : 1; u8 skipVertexColorInterpolation : 1; u8 skipTextureCoordinateInterpolation : 1; u8 skipDirectionInterpolation : 1; u8 useComponentTextureCoordinateScaling : 1;
     u8 b2_0 : 1;
     u8 pad1b3;
     s32 f1b4;
@@ -82,63 +82,63 @@ extern u8 *EfxElementResource_GetComponentTextureData(void *a, void *b, void *c,
 extern s32 Efx_DrawTexturedMeshResource(S *s, T *t, Q *q);
 extern GG data_02128b8c;
 
-#define F(T, off) (*(T *)((u8 *)o + (off)))
+#define F(T, off) (*(T *)((u8 *)element + (off)))
 
 
-void EfxElement_DrawMeshComponents(u8 *o)
+void EfxElement_DrawMeshComponents(u8 *element)
 {
-    T t;
-    u8 sc[4];
-    Q *q;
-    H *head;
-    s32 i, j, n;
+    T drawParameters;
+    u8 elementModulationColor[4];
+    Q *elementResource;
+    H *componentFlags;
+    s32 sourceComponentIndex, packedComponentIndex, n;
     volatile s32 dead;
-    s32 rr;
+    s32 packedComponentColor;
     GG *g;
-    if (o[0] == 0) return;
-    q = F(Q *, 0x10);
-    if (q->f4a_m == 3 && F(s32, 0x24) == 0) return;
-    if (q->slot[0] == 0) return;
-    EfxElement_InitColorModulation(o, o + 0x1f8, sc);
-    Color_MultiplyRgbaBytes(&t.f40, o + 0x208, sc);
-    t.mat = F(M64, 0x20c);
-    t.b1_m = q->f4a_m;
-    t.b1_3 = q->f4d0_0 | q->f4d0_5;
-    t.b1_4 = q->f4d0_1;
-    t.b1_5 = q->f4d0_2;
-    t.b1_6 = q->f4d0_3;
-    t.b1_7 = q->f4d0_6;
-    t.b2_0 = q->f4d0_7;
-    t.f1a8 = 0;
-    i = 0;
-    t.f44 = 0;
-    t.f1b4 = F(s32, 0x24c);
-    t.b3_0 = q->f4d3_0;
-    t.b3_1 = q->f4d3_1;
-    j = 0;
-    t.cnt = 0;
+    if (element[0] == 0) return;
+    elementResource = F(Q *, 0x10);
+    if (elementResource->f4a_m == 3 && F(s32, 0x24) == 0) return;
+    if (elementResource->slot[0] == 0) return;
+    EfxElement_InitColorModulation(element, element + 0x1f8, elementModulationColor);
+    Color_MultiplyRgbaBytes(&drawParameters.elementColorModulationRgba, element + 0x208, elementModulationColor);
+    drawParameters.transformMatrix = F(M64, 0x20c);
+    drawParameters.b1_m = elementResource->f4a_m;
+    drawParameters.b1_3 = elementResource->f4d0_0 | elementResource->f4d0_5;
+    drawParameters.skipVertexColorInterpolation = elementResource->skipVertexColorInterpolation;
+    drawParameters.skipTextureCoordinateInterpolation = elementResource->skipTextureCoordinateInterpolation;
+    drawParameters.skipDirectionInterpolation = elementResource->skipDirectionInterpolation;
+    drawParameters.useComponentTextureCoordinateScaling = elementResource->f4d0_6;
+    drawParameters.b2_0 = elementResource->f4d0_7;
+    drawParameters.interpolateMeshAttributes = 0;
+    sourceComponentIndex = 0;
+    drawParameters.interpolationMeshAddress = 0;
+    drawParameters.f1b4 = F(s32, 0x24c);
+    drawParameters.b3_0 = elementResource->f4d3_0;
+    drawParameters.b3_1 = elementResource->f4d3_1;
+    packedComponentIndex = 0;
+    drawParameters.componentCount = 0;
     goto cond;
 body:
     {
-        if (q->e[i].type == 0) goto next;
-        head = (H *)((u8 *)q + 0x1e2);
-        t.a_f8[j] = q->e[i].type;
-        t.a_16c[j] = head[i].h3;
-        t.a_170[j] = q->e[i].f8f;
-        switch (q->e[i].type) {
+        if (elementResource->components[sourceComponentIndex].type == 0) goto next;
+        componentFlags = (H *)((u8 *)elementResource + 0x1e2);
+        drawParameters.componentDrawTypes[packedComponentIndex] = elementResource->components[sourceComponentIndex].type;
+        drawParameters.textureCoordinateTransformModes[packedComponentIndex] = componentFlags[sourceComponentIndex].swapTextureCoordinatePairs;
+        drawParameters.a_170[packedComponentIndex] = elementResource->components[sourceComponentIndex].f8f;
+        switch (elementResource->components[sourceComponentIndex].type) {
         case 0: goto next;
         case 1: {
-            S *p;
+            S *selectedComponentMesh;
             u16 k;
-            k = q->f4d0_4;
-            if (k != 0) p = q->slot[F(s32, 0x250)];
-            else p = q->e[i].f98;
-            if (p == 0) goto next;
-            k = p->h1c;
+            k = elementResource->f4d0_4;
+            if (k != 0) selectedComponentMesh = elementResource->slot[F(s32, 0x250)];
+            else selectedComponentMesh = elementResource->components[sourceComponentIndex].f98;
+            if (selectedComponentMesh == 0) goto next;
+            k = selectedComponentMesh->h1c;
             if (k == 0) goto next;
             if (k == 1) {
-                if (*p->f184 == 0) goto next;
-                t.a_f8[j] = 2;
+                if (*selectedComponentMesh->f184 == 0) goto next;
+                drawParameters.componentDrawTypes[packedComponentIndex] = 2;
             } else {
                 s32 x;
                 for (x = 0; x < k; x++) {
@@ -148,77 +148,77 @@ body:
         }
         case 2:
         case 4:
-            if (EfxElementResource_GetComponentTextureData(q->e[i].f0, &t.f68[j], 0, F(s32, 0x28)) == 0) goto next;
+            if (EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].f0, &drawParameters.componentTextureDescriptors[packedComponentIndex], 0, F(s32, 0x28)) == 0) goto next;
             break;
         case 3: {
-            u8 *r = EfxElementResource_GetComponentTextureData(q->e[i].f0, &t.f68[j], &t.a_110[j], F(s32, 0x28));
-            if (r == 0) goto next;
-            t.a_16c[j] |= 2;
-            *(s64 *)&t.a_178[j] = *(s64 *)(r + 0x64);
+            u8 *textureFrameRecord = EfxElementResource_GetComponentTextureData(elementResource->components[sourceComponentIndex].f0, &drawParameters.componentTextureDescriptors[packedComponentIndex], &drawParameters.a_110[packedComponentIndex], F(s32, 0x28));
+            if (textureFrameRecord == 0) goto next;
+            drawParameters.textureCoordinateTransformModes[packedComponentIndex] |= 2;
+            *(s64 *)&drawParameters.a_178[packedComponentIndex] = *(s64 *)(textureFrameRecord + 0x64);
             break;
         }
         case 5:
             break;
         }
-        head = (H *)((u8 *)q + 0x1e2);
-        t.a_174[j] = head[i].h8;
-        t.a_160[j] = head[i].h4;
-        t.a_164[j] = q->e[i].f91;
-        t.a_150[j] = q->e[i].f94;
-        t.a_fc[j] = head[i].h0;
-        t.a_168[j] = head[i].h7;
-        rr = Curve_EvaluateColorChannels(q->e[i].f34, F(s32, 0x28));
-        t.a_100[j] = rr;
-        dead = rr;
-        t.f48[j].a = Curve_EvaluateChannel(q->e[i].f0, F(s32, 0x28));
-        t.f48[j].b = Curve_EvaluateChannel(q->e[i].f10, F(s32, 0x28));
-        t.f48[j].a = t.f48[j].a + ((OView *)o)->offsets[i].a;
-        t.f48[j].b = t.f48[j].b + ((OView *)o)->offsets[i].b;
-        t.a_198[j] = Curve_EvaluateChannel(q->e[i].f78, F(s32, 0x28));
-        t.cnt++;
-        j++;
+        componentFlags = (H *)((u8 *)elementResource + 0x1e2);
+        drawParameters.a_174[packedComponentIndex] = componentFlags[sourceComponentIndex].h8;
+        drawParameters.a_160[packedComponentIndex] = componentFlags[sourceComponentIndex].h4;
+        drawParameters.a_164[packedComponentIndex] = elementResource->components[sourceComponentIndex].f91;
+        drawParameters.a_150[packedComponentIndex] = elementResource->components[sourceComponentIndex].f94;
+        drawParameters.a_fc[packedComponentIndex] = componentFlags[sourceComponentIndex].h0;
+        drawParameters.useConstantComponentColors[packedComponentIndex] = componentFlags[sourceComponentIndex].useConstantComponentColor;
+        packedComponentColor = Curve_EvaluateColorChannels(elementResource->components[sourceComponentIndex].colorChannels, F(s32, 0x28));
+        drawParameters.componentColorModulations[packedComponentIndex] = packedComponentColor;
+        dead = packedComponentColor;
+        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].f0, F(s32, 0x28));
+        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].f10, F(s32, 0x28));
+        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a = drawParameters.componentTextureCoordinateParameters[packedComponentIndex].a + ((OView *)element)->componentTextureParameterOffsets[sourceComponentIndex].a;
+        drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b = drawParameters.componentTextureCoordinateParameters[packedComponentIndex].b + ((OView *)element)->componentTextureParameterOffsets[sourceComponentIndex].b;
+        drawParameters.a_198[packedComponentIndex] = Curve_EvaluateChannel(elementResource->components[sourceComponentIndex].f78, F(s32, 0x28));
+        drawParameters.componentCount++;
+        packedComponentIndex++;
     }
 next:
-    i++;
+    sourceComponentIndex++;
 cond:
-    if (i < 4) goto body;
-    if (t.cnt == 0) return;
-    if (q->f4d0_4 != 0) goto flagged;
+    if (sourceComponentIndex < 4) goto body;
+    if (drawParameters.componentCount == 0) return;
+    if (elementResource->f4d0_4 != 0) goto flagged;
     F(s32, 0x250) = 0;
-    n = Curve_EvaluateChannel(q->f130, F(s32, 0x28));
-    t.f1ac = n;
+    n = Curve_EvaluateChannel(elementResource->f130, F(s32, 0x28));
+    drawParameters.f1ac = n;
     if (n <= 0) goto nonpositive;
     F(s32, 0x250) = n;
     if (n >= 0x20) {
         F(s32, 0x250) = 0;
-        t.f1ac = 0;
+        drawParameters.f1ac = 0;
         goto finish;
     }
-    if (q->slot[n] == 0) goto noslot;
-    if (((QNext *)q)->slot[n] == 0) goto finish;
-    if (q->slot[n]->h14 <= ((QNext *)q)->slot[n]->h14) {
-        t.f1a8 = q->b4b1[n];
-        t.f44 = (s32)((QNext *)q)->slot[F(s32, 0x250)];
+    if (elementResource->slot[n] == 0) goto noslot;
+    if (((QNext *)elementResource)->slot[n] == 0) goto finish;
+    if (elementResource->slot[n]->h14 <= ((QNext *)elementResource)->slot[n]->h14) {
+        drawParameters.interpolateMeshAttributes = elementResource->b4b1[n];
+        drawParameters.interpolationMeshAddress = (s32)((QNext *)elementResource)->slot[F(s32, 0x250)];
     }
-    t.f1ac = t.f1ac - F(s32, 0x250);
+    drawParameters.f1ac = drawParameters.f1ac - F(s32, 0x250);
     goto finish;
 noslot:
     F(s32, 0x250) = 0;
     goto finish;
 nonpositive:
     F(s32, 0x250) = 0;
-    t.f1ac = 0;
+    drawParameters.f1ac = 0;
     goto finish;
 flagged:
-    t.f1ac = 0;
+    drawParameters.f1ac = 0;
 finish:
-    n = Curve_EvaluateLinearIntegerChannel(q->f30, F(s32, 0x28));
+    n = Curve_EvaluateLinearIntegerChannel(elementResource->f30, F(s32, 0x28));
     {
-    s64 v = n;
-    u32 b = q->f49;
+    s64 drawControlValue64 = n;
+    u32 drawControlCode = elementResource->f49;
     g = &data_02128b8c;
-    ((volatile GG *)g)->f0 = b;
-    ((volatile GG *)g)->f8 = v;
+    ((volatile GG *)g)->f0 = drawControlCode;
+    ((volatile GG *)g)->f8 = drawControlValue64;
     }
-    Efx_DrawTexturedMeshResource(q->slot[F(s32, 0x250)], &t, q);
+    Efx_DrawTexturedMeshResource(elementResource->slot[F(s32, 0x250)], &drawParameters, elementResource);
 }

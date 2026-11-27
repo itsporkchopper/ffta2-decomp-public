@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 data_0212ee94;
+extern u8 gGraphicsLastRequestedFadeModeStorage;
 
 u8 Graphics_GetLastRequestedFadeMode(void)
 {
-    return data_0212ee94;
+    return gGraphicsLastRequestedFadeModeStorage;
 }

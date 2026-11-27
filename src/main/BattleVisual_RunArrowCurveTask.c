@@ -17,7 +17,7 @@ extern s32 BattleVisual_StepArrowOrientation(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
 extern void Battle_AppendProjectedArrowCard(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern ArrowUnitLinkAccess *func_0207b998(ArrowActionContextAccess *f);
-extern ArrowUnitLinkAccess *func_0207b9b0(ArrowActionContextAccess *f);
+extern ArrowUnitLinkAccess *Battle_GetAlternateActionUnitList(ArrowActionContextAccess *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void BattleVisual_PresentUnitActionStep(ArrowCurveVisualStateAccess *o, u32 id, u32 a, u32 b);
@@ -102,7 +102,7 @@ cond:
         if (!visualState->b3) {
             actor = UnitActor_FindByUnit(visualState->battleContext + 0x1b8 + 0x9c00, *(u32 *)((u8 *)unitLink + 0x10));
             {
-                ArrowUnitLinkAccess *e2 = func_0207b9b0(visualState->actionContext);
+                ArrowUnitLinkAccess *e2 = Battle_GetAlternateActionUnitList(visualState->actionContext);
                 visualState->b3 = 1;
                 *(u32 *)((u8 *)visualState + 0x10) = (u32)e2 + 0x1c;
                 BattleVisual_PresentUnitActionStep(visualState, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
@@ -129,7 +129,7 @@ cond:
             BattleVisual_RunArrowCurveTask(task);
             return;
         }
-        unitLink = func_0207b9b0(visualState->actionContext);
+        unitLink = Battle_GetAlternateActionUnitList(visualState->actionContext);
     }
     if (*(u32 *)((u8 *)unitLink + 0x10) != 0) {
         id = Unit_GetProperty(*(u32 *)((u8 *)unitLink + 0x10), 2) & 0xff;

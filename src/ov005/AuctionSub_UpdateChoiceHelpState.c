@@ -11,7 +11,7 @@ extern Q *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_ov005_021335f8(void);
 extern void SaveData_GetByteVariable(u32);
-extern s32 func_020e8ab8(void);
+extern s32 Auction_TestMappedAssignmentGroupFlag(void);
 
 s32 AuctionSub_UpdateChoiceHelpState(void)
 {
@@ -53,7 +53,7 @@ s32 AuctionSub_UpdateChoiceHelpState(void)
     }
     r = 0;
     SaveData_GetByteVariable(0x16);
-    if (func_020e8ab8() != 0) {
+    if (Auction_TestMappedAssignmentGroupFlag() != 0) {
         gAuctionSubChoiceHelpMessageIds.h0 = 0xabfd;
         gAuctionSubChoiceHelpMessageIds.h6 = 0xabfd + 0x15;
         r = 1;

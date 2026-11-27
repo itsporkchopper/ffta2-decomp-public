@@ -6,7 +6,7 @@ extern struct { s8 value; } gAuctionOutcomeSequencePending;
 
 extern u8 *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32);
-extern u32 func_020e8ab8(s32);
+extern u32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_DeactivateMatchingSprites(s32);
 extern void AuctionSub_DestroyRecordedTextObjects(s32);
@@ -49,7 +49,7 @@ void AuctionSub_RebuildDetailDisplay(s32 a, s32 b, s32 c)
     u8 *q;
 
     q = func_020e89a0();
-    x8 = func_020e8ab8(SaveData_GetByteVariable(0x16));
+    x8 = Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16));
     AuctionSub_DeactivateMatchingSprites(1);
     AuctionSub_DestroyRecordedTextObjects(b);
     g = gAuctionSub;

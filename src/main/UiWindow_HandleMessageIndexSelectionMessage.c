@@ -49,7 +49,7 @@ extern void UiObj_RequestDestroy(O *);
 extern void UiWindow_UpdateMessageIndexSelectionSequence(O *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 UiWindow_CalculateConsecutiveMessageWidth(u32, s32);
-extern s32 func_02106a38(s32);
+extern s32 MenuWidget_HasMessageIndexSelectionRestriction(s32);
 extern s32 EventScript_GetSceneResourceEntryId(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetSelectedMessageIndex(s32);
@@ -196,7 +196,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(O *o, Msg *m)
         u32 i;
         *(u16 *)out = o->b80[m->f4] + 0x3a98;
         if (((B2 *)&o->fc8)->f != 0) {
-            if (func_02106a38(o->b80[m->f4]) != 0) {
+            if (MenuWidget_HasMessageIndexSelectionRestriction(o->b80[m->f4]) != 0) {
                 out[1] = 1;
             }
         }

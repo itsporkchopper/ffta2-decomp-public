@@ -41,7 +41,7 @@ extern void UiWindow_SetEntryUnitGrowthResultsFlowMode(s32 a, s32 b);
 extern void UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent(s32 a, u8 *b);
 extern void UiWindow_IsEntryUnitGrowthResultsFlowAbsent();
 extern void EventScript_PollLowerSubDisplayMessagePresentation();
-extern void func_020af2e4();
+extern void EventScript_NoopUnitPreloadStart();
 extern void EventScript_PollUnitPreloadAndPresentation();
 
 void *EventScript_BeginSceneModeSequence(u32 c)
@@ -131,7 +131,7 @@ void *EventScript_BeginSceneModeSequence(u32 c)
             if (func_020bca7c()->f8 == 0) return 0;
         }
         data_0212ef60 = 0;
-        func_020af2e4();
+        EventScript_NoopUnitPreloadStart();
         return (void *)EventScript_PollUnitPreloadAndPresentation;
     default:
         return 0;

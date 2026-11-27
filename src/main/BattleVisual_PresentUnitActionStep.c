@@ -26,7 +26,7 @@ extern void BattleVisual_CreateTrackedUnitEffect(UnitActionStepStateAccess *o, u
 extern s32 BattleVisual_ShouldPresentMotionPhaseFirst(void *it, s32 n);
 extern void BattleVisual_QueueUnitValueIndicators(u32 a, void *b, u32 c);
 extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
-extern s32 func_02046fd8(u32 v);
+extern s32 Ability_HasSelfEffectOperation0EWithZeroArgument(u32 v);
 extern void UnitActor_QueueFadeByUnit(u32 a, u32 b, u32 c);
 extern void BattleVisual_QueueIndicatorAboveUnit(u32 a, u32 b);
 extern void BattleVisual_StartItemEffectSequence(UnitActionStepStateAccess *o, u32 a, u32 b, void *it);
@@ -45,7 +45,7 @@ extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAcces
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 BattleVisual_HasScaleChangeSteps(UnitVisualLinkAccess *e);
 extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
-extern s32 func_0207da88(UnitVisualLinkAccess *e);
+extern s32 BattleVisual_HasCommonTargetEffectRequests(UnitVisualLinkAccess *e);
 extern void EfxCommon_CreateSingleTargetInstance(u32 v);
 extern void UnitActor_GetEffectAttachmentPosition(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
@@ -126,7 +126,7 @@ kbody:
         if (!((visualState->f28 << 23) >> 31)) BattleVisual_QueueUnitValueIndicators(unit, stepCursor, visualState->actionContext->unit);
         if (BattleVisual_ApplyUnitVisualStateRecord(visualState->battleContext, unit, visualState->actionContext->unit, stepCursor, 0, &stateChangeFlags, visualState->f18, animationId) != 0) animationId = 0xff;
         if (stepCursor->h4 & 0x4000) {
-            if (usedFallbackLink == 0 || func_02046fd8(abilityId) != 0) {
+            if (usedFallbackLink == 0 || Ability_HasSelfEffectOperation0EWithZeroArgument(abilityId) != 0) {
                 if (!((visualState->f28 << 22) >> 31)) {
                     if (!tst400(unit)) UnitActor_QueueFadeByUnit(unit, 0x10, 1);
                 }
@@ -209,7 +209,7 @@ tail:
                 UnitStepActionAccess *f = visualState->actionContext;
                 BattleVisual_QueueActorRenderCopyTransition(visualState, f->unit, nextLink->renderSourceUnit, nextUnit, 1, f->b34);
             }
-            if (func_0207da88(nextLink) != 0) EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(nextLink->unit, 2) & 0xff);
+            if (BattleVisual_HasCommonTargetEffectRequests(nextLink) != 0) EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(nextLink->unit, 2) & 0xff);
             if (visualState->stepIndex == 0) {
                 if (nextLink->b1a_4) {
                     UnitActor_GetEffectAttachmentPosition(visualState->actionContext->unit, xy);

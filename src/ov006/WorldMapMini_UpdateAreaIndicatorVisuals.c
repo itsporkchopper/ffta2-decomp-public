@@ -19,7 +19,7 @@ extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern W *func_020e89a0(void);
 extern s32 func_020cad30(s32);
-extern s32 func_020e8ab8(s32);
+extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 
 void WorldMapMini_UpdateAreaIndicatorVisuals(s32 id, u8 *obj)
 {
@@ -44,7 +44,7 @@ void WorldMapMini_UpdateAreaIndicatorVisuals(s32 id, u8 *obj)
     if (w->f9c == 0) {
         return;
     }
-    if (func_020e8ab8(id) != 0) {
+    if (Auction_TestMappedAssignmentGroupFlag(id) != 0) {
         return;
     }
     t->flags |= 0x400000;

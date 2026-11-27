@@ -8,7 +8,7 @@ extern void Scene_RunBattleStartTextSequenceAndWait(void *);
 extern s32 SaveMenu_RunSceneSaveSequence(void *);
 extern Q *SaveData_GetSceneLoadParameters(void);
 extern s32 Scene_RunQueuedActionConfirmation(void *);
-extern s32 func_02089dac(void *);
+extern s32 Scene_RunActionFourteenConfirmation(void *);
 extern void System_RunOptionsMenu(void *);
 extern void Scene_RunPartyMenuAndWait(void *);
 
@@ -38,7 +38,7 @@ body:
         if (SaveData_GetSceneLoadParameters()->f11 != 0) {
             if (Scene_RunQueuedActionConfirmation(a) == 0) go = z1;
         } else {
-            if (func_02089dac(a) == 0) go = 0;
+            if (Scene_RunActionFourteenConfirmation(a) == 0) go = 0;
         }
         break;
     case 3:

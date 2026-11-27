@@ -1,13 +1,13 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 
-extern s32 func_020f60cc(void);
+extern s32 MenuWidget_GetEntryGroupResultProcessingPendingFlag(void);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
 extern void MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3(u16);
 extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 extern void SaveData_UpdateFlaggedEntryCount(void);
-extern void func_020f60e8(void);
-extern s32 func_020f6094(void);
+extern void MenuWidget_ClearEntryGroupResultProcessingPendingFlag(void);
+extern s32 MenuWidget_GetStateFourEntryResultFlag(void);
 extern s32 func_020f6104(void);
 extern void MenuWidget_RefreshAllEntryConditionStates(void);
 
@@ -18,7 +18,7 @@ s32 UiWindow_PreparePendingEntryResultFlags(void)
     s32 n;
     s32 i;
     s32 r5;
-    if (func_020f60cc() != 0) {
+    if (MenuWidget_GetEntryGroupResultProcessingPendingFlag() != 0) {
         for (;;) {
             n = MenuWidget_CollectFilteredEntryIdsThunk(0x8019c00, buf, 0x10);
             if (n == 0) {
@@ -34,11 +34,11 @@ s32 UiWindow_PreparePendingEntryResultFlags(void)
             if ((u32)i < (u32)n) goto body;
         }
         SaveData_UpdateFlaggedEntryCount();
-        func_020f60e8();
+        MenuWidget_ClearEntryGroupResultProcessingPendingFlag();
         r4 = 1;
     }
     r5 = 0;
-    if (func_020f6094() != 0) {
+    if (MenuWidget_GetStateFourEntryResultFlag() != 0) {
         r5 |= 2;
     }
     if (func_020f6104() != 0) {

@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 Heap_AllocById(s32 a, u32 n);
 extern void TransferQueue_Push(s32 a, s32 b, u32 c, u32 d);
-extern u32 data_02128fa4;
+extern u32 gColorZeroAddressAllocationFallbackRequestStorage;
 
 s32 Color_AllocateAndQueueTransferBuffer(S *s)
 {
@@ -21,10 +21,10 @@ s32 Color_AllocateAndQueueTransferBuffer(S *s)
     }
     s->f1c = Heap_AllocById(5, s->f14);
     if (s->f1c == -1) {
-        switch (data_02128fa4) {
+        switch (gColorZeroAddressAllocationFallbackRequestStorage) {
         default:
             s->f1c = 0;
-            data_02128fa4 = 0;
+            gColorZeroAddressAllocationFallbackRequestStorage = 0;
             break;
         case 0:
             s->f1c = 0x100;

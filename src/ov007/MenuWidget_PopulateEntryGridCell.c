@@ -6,7 +6,7 @@ typedef struct E { u16 id; u8 m; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } E
 
 extern D *func_020cb288(u32 id);
 extern Q *SystemData_GetEntryGridCellRecord(u32 id);
-extern u32 func_020f5120(u32 id);
+extern u32 MenuWidget_HasNonzeroEntryResultCode(u32 id);
 extern u32 MenuWidget_IsEntryFlagSet(u32 id);
 extern u32 MenuWidget_HasAlternateEntryGridMessage(u32 id);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
@@ -42,7 +42,7 @@ void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id)
     switch (d->kind) {
     case 1:
     case 2:
-        e->b4 = (u8)func_020f5120(e->id);
+        e->b4 = (u8)MenuWidget_HasNonzeroEntryResultCode(e->id);
         if (e->b4) {
             e->b5 = (u8)MenuWidget_IsEntryFlagSet(e->id);
         }

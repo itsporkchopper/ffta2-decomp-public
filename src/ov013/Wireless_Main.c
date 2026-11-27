@@ -12,7 +12,7 @@ extern void Rand_NextU32(s32 a);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void Task_Kill(u32 a);
 extern void Wireless_DestroyUi(void *a);
-extern void func_0208a3ec(void);
+extern void EventScript_NoOpNameEntryCompletionCallback(void);
 extern void SoftReset_ClearInhibit(s32 a);
 
 s32 Wireless_Main(Self *self)
@@ -58,7 +58,7 @@ s32 Wireless_Main(Self *self)
         break;
     }
     Wireless_DestroyUi(self);
-    func_0208a3ec();
+    EventScript_NoOpNameEntryCompletionCallback();
     SoftReset_ClearInhibit(1);
     return r;
 }

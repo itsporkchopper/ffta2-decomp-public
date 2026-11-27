@@ -49,7 +49,7 @@ typedef struct {
 
 extern const u8 gItemSelectWindowLayoutLoadKeyStorage[];
 extern const u8 gItemSelectWindowLayoutPayloadKeyStorage[];
-extern const u8 data_021325dc;
+extern const u8 gItemSelectSelectionConfirmationSuppressedStorage;
 extern char abs_000023de[];
 
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
@@ -292,7 +292,7 @@ u32 ItemSelect_HandleWindowEvent(O *o, Msg *m)
         case 0x8001: {
             u8 *row = (u8 *)o + o->h376 * 0x10;
             u8 v = F(row, 0x384, u8 *)[m->f8];
-            if (data_021325dc == 1) break;
+            if (gItemSelectSelectionConfirmationSuppressedStorage == 1) break;
             if (v & 1) return 1;
             if (F(row, 0x37a, u16) != 0) {
                 F(o, 0x85, u8) = 1;

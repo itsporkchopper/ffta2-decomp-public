@@ -44,7 +44,7 @@ extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern void ResourceLoad_Poll(void *);
 extern void ResourceLoad_Cleanup(void *);
-extern s32 func_020e3a70(void);
+extern s32 ResourceLoad_SkipActorPositionUpdateCallback(void);
 extern u32 data_021316c0[];
 extern u32 gResourceLoadBufferLoadingMask[];
 extern u32 gResourceLoadLocalizedTextPathFormats[];
@@ -349,7 +349,7 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                     h[0x10] = 0;
                     h[0x11] = 0;
                     h[0x12] = 0;
-                    UnitActor_SetPositionCallbackByUnit(q->f8, func_020e3a70);
+                    UnitActor_SetPositionCallbackByUnit(q->f8, ResourceLoad_SkipActorPositionUpdateCallback);
                 }
                 q->f4 = x8;
                 q->state = 2;

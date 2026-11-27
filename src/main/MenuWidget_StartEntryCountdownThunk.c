@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f40c8();
+extern s32 MenuWidget_StartEntryCountdown();
 s32 MenuWidget_StartEntryCountdownThunk()
 {
-    return func_020f40c8();
+    return MenuWidget_StartEntryCountdown();
 }

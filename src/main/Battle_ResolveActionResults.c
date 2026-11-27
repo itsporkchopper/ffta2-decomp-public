@@ -85,8 +85,8 @@ extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, 
 extern s32 func_020763e4(Rs *, s32);
 extern s32 func_02076354(Rs *, s32);
 extern s32 func_0207631c(Rs *, s32);
-extern s32 func_020763d4(Rs *, s32);
-extern s32 func_020774ec(Rs *, s32);
+extern s32 BattleResult_HasFadeOutRequest(Rs *, s32);
+extern s32 BattleResult_HasDropQueryOverride(Rs *, s32);
 extern s32 func_020763f4(Rs *, s32);
 extern s32 func_020763c4(Rs *, s32);
 extern void func_02066fa8(u32, u32);
@@ -111,7 +111,7 @@ extern s32 BattleResult_HasNonemptyUnitPresentations(R *);
 extern s32 Battle_TryDisplaceUnitAndApplyHeightChangeEffects(u8 *, u8, u8, u32, u32, u32, R *, void *, s32, u32, s32, s32, void *);
 extern void Battle_AppendUnitStateChangeRecord(u32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 Ability_UsesCurrentUnitFlagsForReactionCheck(u16);
-extern s32 func_02072d30(u16);
+extern s32 Ability_IsAllowedForFallbackReaction(u16);
 extern s32 BattleResult_SumPresentationValueChanges(R *, s16 *);
 extern s32 Unit_TestFlag(u32, s32);
 extern void Battle_QueueUnitFollowupAction(void *, u32, u32, u32, u32, u32, s32);
@@ -145,7 +145,7 @@ extern void UnitActor_SetAlpha(u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Battle_GetContext(void);
 extern s32 BattleScript_CallUnitOutcomeHook(u8 *, u32);
-extern s32 func_02048e08(u16);
+extern s32 Ability_UsesContiguousTargetDisplacement(u16);
 extern void Battle_RestoreTemporaryUnitPositions(void *);
 extern void Battle_MoveDisplacementMarksToFinalUnitResults(E *);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(u32, u8 *, void *, s32);
@@ -512,8 +512,8 @@ b780e8:
 l78690:
     if (func_02076354(res, r7) != 0) s70 = 1;
     if (func_0207631c(res, r7) != 0) s6c = 1;
-    if (func_020763d4(res, r7) != 0) s64 = 1;
-    sa8 |= func_020774ec(res, r7);
+    if (BattleResult_HasFadeOutRequest(res, r7) != 0) s64 = 1;
+    sa8 |= BattleResult_HasDropQueryOverride(res, r7);
     s80 = actionDescriptor->b9;
     if (p9 != 0 && p6 == 0x349) goto l78730;
     if (func_020763f4(res, r7) == 0) goto l78744;
@@ -642,7 +642,7 @@ l78744:
         sa4 |= func_020763e4(res, r7);
         if (func_02076354(res, r7) != 0) s70 = 1;
         if (func_0207631c(res, r7) != 0) s6c = 1;
-        if (func_020763d4(res, r7) != 0) s64 = 1;
+        if (BattleResult_HasFadeOutRequest(res, r7) != 0) s64 = 1;
         if (func_020763f4(res, r7) != 0) {
             s80 = 1;
             s9c |= 1;
@@ -679,7 +679,7 @@ l7926c:
             if (!(s94 != 0 && r7 != 0)) r7 = 0;
         }
         if (p13 != 0) {
-            if (func_02072d30(q.q13e) == 0) r7 = 0;
+            if (Ability_IsAllowedForFallbackReaction(q.q13e) == 0) r7 = 0;
         }
         {
             s32 okv = r7;
@@ -965,7 +965,7 @@ l79d44:
             if (k3 < s54) goto b79e30;
         }
     }
-    if (func_02048e08((u16)actionDescriptor->fc) != 0) actionResultNode->f35 = 0xd;
+    if (Ability_UsesContiguousTargetDisplacement((u16)actionDescriptor->fc) != 0) actionResultNode->f35 = 0xd;
     actionResultNode->f32 = Unit_GetStateAnimationId(actionResultNode->f38);
     if (selfEffectResultNode != 0) {
         O8 *po = (O8 *)p8;

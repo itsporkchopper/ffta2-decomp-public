@@ -15,7 +15,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 Battle_GetContext(void);
 extern u32 Battle_CalculateAbilityEffectResults(void *, S *);
-extern void func_02070abc(void *, u32);
+extern void BattleResult_IsAiTargetOutcomeAllowed(void *, u32);
 void Battle_CalculateAndTestAbilityTargetOutcome(u32 a, u32 b, u16 c)
 {
     L l;
@@ -42,5 +42,5 @@ void Battle_CalculateAndTestAbilityTargetOutcome(u32 a, u32 b, u16 c)
     l.s.b3 = r7;
     l.s.h0 = c;
     l.s.h1 = c;
-    func_02070abc(l.buf, Battle_CalculateAbilityEffectResults(l.buf, &l.s));
+    BattleResult_IsAiTargetOutcomeAllowed(l.buf, Battle_CalculateAbilityEffectResults(l.buf, &l.s));
 }

@@ -266,8 +266,8 @@ extern s32 Battle_SetUnitReadinessToOneHundred();
 extern s32 Battle_ClearUnitReadiness();
 extern s32 Battle_HasCollectedUnitWithinOneTile();
 extern u8 *Battle_GetContext(void);
-extern s32 func_0208a3f4();
-extern s32 func_0208a3fc();
+extern s32 ScriptBuiltin_GameDataQueryB07ReturnZero();
+extern s32 ScriptBuiltin_ReturnZeroForGameDataOperation2824();
 extern s32 BitArray_Test();
 extern s32 BitArray_Set();
 extern s32 Map_GetTileInfo();
@@ -1623,11 +1623,11 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
         return 2;
     }
     case 0xb07: {
-        s->f208 = func_0208a3f4(s);
+        s->f208 = ScriptBuiltin_GameDataQueryB07ReturnZero(s);
         return 2;
     }
     case 0xb08: {
-        s->f208 = func_0208a3fc();
+        s->f208 = ScriptBuiltin_ReturnZeroForGameDataOperation2824();
         return 2;
     }
     default:

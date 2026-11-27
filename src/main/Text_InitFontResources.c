@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 n; u8 p1; u16 f2; void *f4; u32 f8; u32 fc; u32 f10; void *f14; void *f18; u32 f1c; void *f20; } G;
 extern G data_0212e4b0;
-extern volatile s32 data_0211c9a8;
+extern volatile s32 gTextPaletteAndSharedMessageUnloadStateStorage;
 extern u8 gFontWidthTablePath[];
 extern u8 gFontPalettePath[];
 extern void *Mem_AllocSigned();
@@ -33,7 +33,7 @@ void Text_InitFontResources(void)
     data_0212e4b0.n = 0;
     data_0212e4b0.f18 = (void *)(u32)data_0212e4b0.n;
     data_0212e4b0.f14 = (void *)(u32)data_0212e4b0.n;
-    data_0211c9a8 = data_0212e4b0.n - 1;
+    gTextPaletteAndSharedMessageUnloadStateStorage = data_0212e4b0.n - 1;
     ((volatile G *)&data_0212e4b0)->f4 = (void *)(u32)data_0212e4b0.n;
     h = FileEntry_Open(gFontWidthTablePath);
     sz = FileEntry_GetSize();

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 f0; u8 n; u16 f2; u16 ids[8]; u8 pad[8]; } S;
 extern s32 MenuWidget_BuildEntryGroupSummary(u32 id, S *o);
-extern s32 func_020f524c(u32 id);
+extern s32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 id);
 s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 id)
 {
     S s;
@@ -13,7 +13,7 @@ s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 id)
     ids = s.ids;
     goto cond;
 body:
-    if (func_020f524c(ids[i]) != 0) return 1;
+    if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(ids[i]) != 0) return 1;
     i++;
 cond:
     if (i < n) goto body;

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 data_021325dc;
+extern u8 gItemSelectSelectionConfirmationSuppressedStorage;
 
 void ItemSelect_SetSelectionConfirmationSuppressed(u8 v)
 {
-    data_021325dc = v;
+    gItemSelectSelectionConfirmationSuppressedStorage = v;
 }

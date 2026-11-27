@@ -1,10 +1,10 @@
 #include "types.h"
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_020bb158(u32 a, u32 *out, s32 max);
+extern s32 UnitRoster_CollectEligibleEntryAssignedUnits(u32 a, u32 *out, s32 max);
 extern s32 Battle_CollectUnitsByPredicate(u32 *out, s32 max, BOOL (*pred)(u32));
 extern s32 UnitRoster_CollectUnits(u32 *out, s32 max, s32 mode);
 extern s32 func_020bb714(u32 *out, s32 max);
-extern s32 func_020bb8cc(u32 *out, s32 max);
+extern s32 UnitList_CollectUnitsInSavedIndexByteList(u32 *out, s32 max);
 extern BOOL func_020bb24c(u32);
 extern BOOL func_020bb2e8(u32);
 extern BOOL func_020bb32c(u32);
@@ -12,14 +12,14 @@ s32 UnitList_CollectUnits(u32 mode, u32 a, u32 *out, s32 max) {
     if (out != 0) MI_CpuFill8(out, 0, max * 4);
     switch (mode) {
     case 0: break;
-    case 1: return func_020bb158((u16)a, out, max);
+    case 1: return UnitRoster_CollectEligibleEntryAssignedUnits((u16)a, out, max);
     case 2: return Battle_CollectUnitsByPredicate(out, max, func_020bb24c);
     case 3: return UnitRoster_CollectUnits(out, max, 0);
     case 4: return func_020bb714(out, max);
     case 5: return Battle_CollectUnitsByPredicate(out, max, func_020bb2e8);
     case 6: return UnitRoster_CollectUnits(out, max, 1);
     case 7: return UnitRoster_CollectUnits(out, max, 2);
-    case 8: return func_020bb8cc(out, max);
+    case 8: return UnitList_CollectUnitsInSavedIndexByteList(out, max);
     case 9: return Battle_CollectUnitsByPredicate(out, max, func_020bb32c);
     }
     return 0;

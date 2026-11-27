@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void EfxCommand_GetEntryBody(void *, void *);
-extern void func_02039200(void *, void *);
-extern void func_020375dc(void *, void *);
+extern void EfxCommand_GetKindOneEntryBody(void *, void *);
+extern void EfxCommand_GetKindTwoEntryBody(void *, void *);
 
 void EfxCommand_GetEntryBodyByKind(u8 *p, void *q)
 {
@@ -11,10 +11,10 @@ void EfxCommand_GetEntryBodyByKind(u8 *p, void *q)
         EfxCommand_GetEntryBody(p, q);
         return;
     case 1:
-        func_02039200(p, q);
+        EfxCommand_GetKindOneEntryBody(p, q);
         return;
     case 2:
-        func_020375dc(p, q);
+        EfxCommand_GetKindTwoEntryBody(p, q);
         return;
     }
 }

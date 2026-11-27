@@ -38,10 +38,10 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_CalculateAbilityEffectResults(void *self, void *s);
 extern s32 BattleResult_HasSelfEffectRecords(void *self, s32 bit);
 extern O *Battle_AppendUnitResultNode(void *x, s32 a, s32 b);
-extern s32 func_0207563c(void *self, s32 bit);
+extern s32 BattleResult_ShouldUseSelfEffectAnimationNineteen(void *self, s32 bit);
 extern void BattleResult_BuildUnitPresentation(u32 a, void *b, void *c, s32 d, ...);
 extern void Battle_AppendResultNotifications(u32 a, void *self, s32 bit, u32 e, u32 e2);
-extern s32 func_020763d4(void *self, s32 bit);
+extern s32 BattleResult_HasFadeOutRequest(void *self, s32 bit);
 extern R *Battle_ReserveStateChangeOrTileInteractionRecord(u32 a);
 extern u32 func_02076354(void *self, s32 bit);
 extern u32 func_0207631c(void *self, s32 bit);
@@ -92,11 +92,11 @@ R *Battle_ResolveSelfAbilityEffects(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_
         o->h18 = 0xfffe;
         o->b1b_lo = a4->f34;
         BattleResult_BuildUnitPresentation(a2, (u8 *)o + 0x60, self, bit,
-                      func_0207563c(self, bit) ? 0x13 : 0xfffe, 0xfffe, 1, 0, 0, o->f10, 0, 0, 0, a11, 1);
+                      BattleResult_ShouldUseSelfEffectAnimationNineteen(self, bit) ? 0x13 : 0xfffe, 0xfffe, 1, 0, 0, o->f10, 0, 0, 0, a11, 1);
         Battle_AppendResultNotifications(a1, self, bit, a4->f38, a4->f38);
         a4->h2c |= 8;
         o->b1a = 1;
-        rv0 = func_020763d4(self, bit);
+        rv0 = BattleResult_HasFadeOutRequest(self, bit);
         if (ent != 0 || s2 != 0 || rv0 != 0) {
             ret = Battle_ReserveStateChangeOrTileInteractionRecord(a11);
             ret->f10 = a4->f38;

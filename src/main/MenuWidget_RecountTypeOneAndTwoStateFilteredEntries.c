@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 type; } T;
-extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } data_0211e47c;
+extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } gMenuWidgetEntryResultCountersAndLastEntryId;
 extern s32 SystemData_GetTable(s32);
 extern T *func_020cb288(u32);
 extern T *func_020f21b8(u32);
@@ -28,5 +28,5 @@ skip:;
     i++;
 cond:
     if ((s32)i < 0x200) goto body;
-    data_0211e47c.h2 = n;
+    gMenuWidgetEntryResultCountersAndLastEntryId.h2 = n;
 }

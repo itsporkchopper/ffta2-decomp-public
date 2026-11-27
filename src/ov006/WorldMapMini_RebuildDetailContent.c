@@ -27,7 +27,7 @@ typedef struct WorldMapMiniWorldStateView {
 extern WorldMapMiniDetailStateView *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32);
-extern s32 func_020e8ab8(s32);
+extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern void WorldMapMini_DisableSpriteEntriesByKey(s32);
 extern void WorldMapMini_DestroyDetailTextObjects(void);
 extern void WorldMapMini_BuildDetailValueSprites(void);
@@ -62,7 +62,7 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
     s32 sv;
 
     worldData = func_020e89a0();
-    sv = func_020e8ab8(SaveData_GetByteVariable(0x16));
+    sv = Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16));
     WorldMapMini_DisableSpriteEntriesByKey(1);
     WorldMapMini_DestroyDetailTextObjects();
     id = (s32)data_ov006_02136200->tilemapResources[0].tilemapData;
@@ -183,7 +183,7 @@ b8:
         data_ov006_02136200->detailTextCount++;
     }
     id = func_020e88e8(v);
-    if (id == 0x20 || (c != 0 && func_020e8ab8(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
+    if (id == 0x20 || (c != 0 && Auction_TestMappedAssignmentGroupFlag(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
         id = 0x32e8;
         WorldMapMini_Write2x3TilePattern(detailTilemap, 0, a + 7, 0);
     } else {

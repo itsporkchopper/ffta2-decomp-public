@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020a9cc8(void);
+extern void MenuGraphics_IsSubDisplaySetupTaskComplete(void);
 
 void EventScript_IsSubDisplaySetupComplete(void)
 {
-    func_020a9cc8();
+    MenuGraphics_IsSubDisplaySetupTaskComplete();
 }

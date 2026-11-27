@@ -47,14 +47,14 @@ extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
 extern s32 abs(s32 v);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
-extern s32 func_02046f5c(u32 id);
+extern s32 Ability_UsesNegatedTargetValueForAiSelfEvaluation(u32 id);
 extern void BattleResult_SumSelfValueChanges(void *buf, u32 n, s16 *x, s16 *y);
 extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 id);
 extern s32 Battle_TestAiAbilityTargetPositions(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 Battle_GetAiAbilityEvaluationFlags(A *a);
 extern s32 func_02046e88(u32 id);
 extern s16 List_Count(Ent *h);
-extern s32 func_02070a7c(u32 v);
+extern s32 BattleResult_AreOutcomeFlagsAllowedForAiTarget(u32 v);
 extern void func_02067100(u32 o, u32 v);
 
 static inline BOOL fl(u32 o, u32 n, u32 m) { return (Unit_GetProperty(o, n) & m) != 0; }
@@ -238,7 +238,7 @@ bnd:
     if (en->f26 == 0) {
         if (sv != 0 || r9 == 0) en->f20 |= 0x100;
     }
-    if (func_02046f5c(en->f24) == 0) {
+    if (Ability_UsesNegatedTargetValueForAiSelfEvaluation(en->f24) == 0) {
         BattleResult_SumSelfValueChanges(buf, r7, &en->f2c, &en->f2e);
     } else {
         en->f2c = -en->f28;
@@ -312,7 +312,7 @@ ck:
             {
                 en = &l->ent[k];
                 if (!(en->f20 & 8) && (en->f20 & 1)) {
-                    if (func_02070a7c(en->f1c) == 0 && en->f1c == en->f18) {
+                    if (BattleResult_AreOutcomeFlagsAllowedForAiTarget(en->f1c) == 0 && en->f1c == en->f18) {
                         func_02067100(a->f0, 0);
                         goto out;
                     }

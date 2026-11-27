@@ -9,7 +9,7 @@ extern struct { u32 pad[1]; u32 f4; } data_02131ce0;
 extern BOOL UiWindow_PreparePendingEntryResults(void);
 extern void UiWindow_HandleEntryResultSequenceMessage(void);
 extern void UiObj_Create(s32, s32, void *, s32);
-extern void func_020f6120(void);
+extern void MenuWidget_ClearPendingEntryResultValuesFlag(void);
 extern void MenuWidget_ClearStateFourEntryResultFlag(void);
 extern void MenuWidget_RefreshAllEntryConditionStates(void);
 
@@ -24,7 +24,7 @@ w:
         p->cb(1);
         goto w;
     }
-    func_020f6120();
+    MenuWidget_ClearPendingEntryResultValuesFlag();
     MenuWidget_ClearStateFourEntryResultFlag();
     MenuWidget_RefreshAllEntryConditionStates();
     return 1;

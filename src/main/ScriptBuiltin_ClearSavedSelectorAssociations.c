@@ -1,7 +1,7 @@
 #include "types.h"
-extern void func_02066ea4(void);
+extern void SaveData_ClearRecordedUnitAssociationStorageThunk(void);
 s32 ScriptBuiltin_ClearSavedSelectorAssociations(void)
 {
-    func_02066ea4();
+    SaveData_ClearRecordedUnitAssociationStorageThunk();
     return 2;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern struct { u32 pad[2]; u32 f8; } data_0211c9a8;
+extern struct { u32 pad[2]; u32 f8; } gTextPaletteAndSharedMessageUnloadStateStorage;
 
 void Scene_SetSharedUiMessageUnloadGate(u32 v)
 {
-    data_0211c9a8.f8 = v;
+    gTextPaletteAndSharedMessageUnloadStateStorage.f8 = v;
 }

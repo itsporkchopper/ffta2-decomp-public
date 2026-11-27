@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 data_0211cb6c;
+extern u8 gPartyMenuSceneMusicEnabledStorage;
 
 u8 PartyMenu_IsSceneMusicEnabled(void)
 {
-    return data_0211cb6c;
+    return gPartyMenuSceneMusicEnabledStorage;
 }

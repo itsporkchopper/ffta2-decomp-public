@@ -4,12 +4,12 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211c684[];
-extern s32 func_0204417c(u32, u32);
+extern const char gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage[];
+extern s32 Battle_FindEntrySlotByFormationPosition(u32, u32);
 s32 ScriptBuiltin_GetEntrySlotFromFormationPosition(S *s)
 {
     u32 a, b;
-    ScriptVm_ReadArguments(s, data_0211c684, &a, &b);
-    s->f208 = func_0204417c((u8)a, (u8)b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage, &a, &b);
+    s->f208 = Battle_FindEntrySlotByFormationPosition((u8)a, (u8)b);
     return 2;
 }

@@ -14,7 +14,7 @@ extern G *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
-extern s32 func_020e8ab8(s32);
+extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 extern s32 func_020e88e8(s32);
 extern void WorldMapMini_SetDetailRowPalette(u16 *, s32, s32);
 
@@ -39,7 +39,7 @@ body:
     if (id != 0) {
         v = 8;
         x = func_020e8a70(func_020e89b4(id));
-        y = func_020e8ab8(id);
+        y = Auction_TestMappedAssignmentGroupFlag(id);
         if (x == 0 || y != 0) {
             if (func_020e88e8(id) == 0x20) {
                 v = 9;
