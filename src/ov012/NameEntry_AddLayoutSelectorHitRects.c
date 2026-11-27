@@ -17,7 +17,7 @@ typedef struct O {
     u8 *p90;
 } O;
 
-extern E data_ov012_0213749c[];
+extern E gNameEntryFirstLayoutSelectorVisualElementIds[];
 extern B *UiElement_FindById(void *, u32);
 extern void HitRects_Add(void *, Rc *, u32);
 
@@ -30,7 +30,7 @@ void NameEntry_AddLayoutSelectorHitRects(O *o)
     goto cond;
 body:
     {
-        B *b = UiElement_FindById((u8 *)o + 0x24, data_ov012_0213749c[i].h[0]);
+        B *b = UiElement_FindById((u8 *)o + 0x24, gNameEntryFirstLayoutSelectorVisualElementIds[i].h[0]);
         rc.x0 = o->x + b->xc;
         rc.y0 = o->y + b->ye;
         rc.x1 = rc.x0 + b->w10;

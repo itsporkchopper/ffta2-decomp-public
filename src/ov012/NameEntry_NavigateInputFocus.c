@@ -19,8 +19,8 @@ typedef struct {
     void *d;
 } O;
 
-extern u8 data_ov012_0213746c[];
-extern B16 data_ov012_02137545;
+extern u8 gNameEntryFirstActionVisualVariantCount[];
+extern B16 gNameEntryTextSlotFocusKeyboardColumns;
 extern void NameEntry_GetKeyboardGridDimensions(void *, s32 *, s32 *);
 extern s32 NameEntry_GetTextCursorIndex(void *);
 extern void NameEntry_SetInputFocus(O *, u32, s32);
@@ -36,9 +36,9 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
     s32 destinationFocus, keyboardRow, keyboardColumn;
     u8 *pa, *pb;
 
-    l = *(L6 *)(data_ov012_0213746c + 0xd0);
-    m = *(L3 *)(data_ov012_0213746c + 0xd6);
-    tab = data_ov012_02137545;
+    l = *(L6 *)(gNameEntryFirstActionVisualVariantCount + 0xd0);
+    m = *(L3 *)(gNameEntryFirstActionVisualVariantCount + 0xd6);
+    tab = gNameEntryTextSlotFocusKeyboardColumns;
     if (destinationGroup == sourceGroup) return 0;
     NameEntry_GetKeyboardGridDimensions(window->a, &rowCount, &columnCount);
     switch (destinationGroup) {

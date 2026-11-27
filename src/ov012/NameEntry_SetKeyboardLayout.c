@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x9c]; W *listWindow; } NameEntryKeyboardListAccess;
 typedef struct { u8 pad[0x1e4]; NameEntryKeyboardListAccess *keyboard; u32 pad2; void *layoutSelector; void *c; void *d; } NameEntryLayoutChildrenAccess;
 typedef struct { u8 variantLimit; u8 pad[15]; } E;
 
-extern const E data_ov012_02137494[];
+extern const E gNameEntryFirstKeyboardLayoutVariantLimit[];
 extern void NameEntry_SetKeyboardGridLayout(NameEntryKeyboardListAccess *, u32);
 extern void UiElements_ClearTextUploadMarks(void *);
 extern void NameEntry_SetLayoutSelectorSelection(void *, u32);
@@ -30,7 +30,7 @@ void NameEntry_SetKeyboardLayout(NameEntryLayoutChildrenAccess *window, u8 layou
         NameEntry_SetLayoutSelectorSelection(windowState->layoutSelector, layout);
     }
     *((u8 *)windowState + 0x86) = layout;
-    variantLimit = (*((u8 *)windowState + 0x86) >= 3) ? 0 : data_ov012_02137494[*((u8 *)windowState + 0x86)].variantLimit;
+    variantLimit = (*((u8 *)windowState + 0x86) >= 3) ? 0 : gNameEntryFirstKeyboardLayoutVariantLimit[*((u8 *)windowState + 0x86)].variantLimit;
     if (*((u8 *)windowState + 0x87) >= (u8)variantLimit) {
         NameEntry_SetKeyboardVariant(windowState, 0);
     }

@@ -19,7 +19,7 @@ typedef struct O {
 typedef struct S { u8 pad0[0x24]; s32 wholeAccumulator; u8 pad1[0x50 - 0x28]; V4 currentPosition; u8 previousPosition[0x10]; } S;
 
 extern void Vec3_SubtractInPlace(V4 *a, u8 *b);
-extern s32 func_ov000_01ffe35c(s32 a);
+extern s32 Rand_NextBelowForEffects(s32 a);
 extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
 extern void Curve_EvaluateVector(V4 *o, u8 *a, s32 b);
 extern void Vec3_MultiplyIntegerInPlace(V4 *a, s32 b);
@@ -56,7 +56,7 @@ void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
         if (nextFreeElement != 0) nextFreeElement->previousElement = 0;
         node->freeHead = nextFreeElement;
     }
-    if (node->nodeResource->f264 == 2 && func_ov000_01ffe35c(2) == 0) {
+    if (node->nodeResource->f264 == 2 && Rand_NextBelowForEffects(2) == 0) {
         if (node->activeTail != 0) node->activeTail->nextElement = element;
         element->previousElement = node->activeTail;
         element->nextElement = 0;

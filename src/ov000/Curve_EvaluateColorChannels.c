@@ -22,7 +22,7 @@ extern s32 Curve_EvaluateLinearTrack(Obj *, s32, s32);
 extern s32 Curve_ApplyIntegerRandomVariation(Obj *, s32, s32);
 extern s32 Curve_ApplyIntegerSampledVariation(Obj *, s32, s32, s32);
 extern s32 Curve_EvaluateLinearIntegerChannel(Obj *, s32);
-extern s32 func_ov000_01ffe35c(s32);
+extern s32 Rand_NextBelowForEffects(s32);
 
 #define G0(o, v) \
     if ((o)->cnt[0] == 0) { \
@@ -62,7 +62,7 @@ u32 Curve_EvaluateColorChannels(Grp *g, s32 x)
             r6 = Curve_ApplyIntegerRandomVariation(&g->o[2], r6, r7);
         } else {
             G1(&g->o[0], r7)
-            if (r7 == 0) r8 = 0; else r8 = func_ov000_01ffe35c(r7);
+            if (r7 == 0) r8 = 0; else r8 = Rand_NextBelowForEffects(r7);
             G0(&g->o[0], r6)
             r5 = Curve_ApplyIntegerSampledVariation(&g->o[0], r6, r7, r8);
             G0(&g->o[1], r6)

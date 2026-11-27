@@ -50,7 +50,7 @@ typedef struct NameEntryTransitionStorage {
     u16 descriptorStorage[8];
 } NameEntryTransitionStorage;
 
-extern NameEntryTransitionStorage data_ov012_0213752c;
+extern NameEntryTransitionStorage gNameEntryTextSlotsTransitionPreset;
 
 extern u8 *SaveData_GetMetadata(void);
 extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
@@ -133,7 +133,7 @@ c2:
         if (i < window->textSlotCount) goto b2;
 d2:
         if (window != 0) window->g0 = 1;
-        transitions = data_ov012_0213752c;
+        transitions = gNameEntryTextSlotsTransitionPreset;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_ShowTree(window);
         if (window != 0) *(u32 *)((u8 *)window + 0x70) = 0x4650;

@@ -5,7 +5,7 @@ typedef struct {
     u16 mode : 4;
     u16 rest : 8;
 } Obj;
-extern s32 func_ov000_01ffe35c(s32);
+extern s32 Rand_NextBelowForEffects(s32);
 
 s32 Curve_ApplyIntegerSampledVariation(Obj *o, s32 base, s32 limit, s32 k)
 {
@@ -28,7 +28,7 @@ s32 Curve_ApplyIntegerSampledVariation(Obj *o, s32 base, s32 limit, s32 k)
             if (d == 0) {
                 return base;
             }
-            return base + func_ov000_01ffe35c(d);
+            return base + Rand_NextBelowForEffects(d);
         }
     } else {
         switch (o->mode) {

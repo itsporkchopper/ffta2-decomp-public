@@ -18,7 +18,7 @@ extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
 typedef struct { u32 w[4]; } V16;
 typedef struct { u32 w[16]; } M64;
 
-extern s32 func_ov000_01ffe35c(s32 a);
+extern s32 Rand_NextBelowForEffects(s32 a);
 
 typedef struct {
     u8 pad0[0x251]; u8 f251;
@@ -71,7 +71,7 @@ void EfxNode_EvaluateBoxEmission(u8 *o, s32 a)
         w.vb4[2] = Rand_NextBelow(w.v94.w[2]) - (s32)w.v94.w[2] / 2;
         break;
     case 1:
-        switch (func_ov000_01ffe35c(6)) {
+        switch (Rand_NextBelowForEffects(6)) {
         case 0:
             w.vb4[0] = Rand_NextBelow(w.v94.w[0]);
             w.vb4[1] = Rand_NextBelow(w.v94.w[1]);
@@ -111,7 +111,7 @@ void EfxNode_EvaluateBoxEmission(u8 *o, s32 a)
         w.vb4[0] = 0;
         w.vb4[1] = 0;
         w.vb4[2] = 0;
-        m = func_ov000_01ffe35c(8);
+        m = Rand_NextBelowForEffects(8);
         if (m & 1) w.vb4[0] = w.v94.w[0];
         if (m & 2) w.vb4[1] = w.v94.w[1];
         if (m & 4) w.vb4[2] = w.v94.w[2];

@@ -3,7 +3,7 @@
 typedef struct {
     u8 f[5];
 } MenuWidgetCompositePageStrideAccess;
-extern MenuWidgetCompositePageStrideAccess data_ov007_021423ac[];
+extern MenuWidgetCompositePageStrideAccess gMenuWidgetCompositePageRecordSuffixStorage[];
 extern u32 MenuWidget_GetCompositePageCount(u32 i);
 
 u32 MenuWidget_GetCompositePageView(u32 tableIndex, u32 pageIndex)
@@ -11,5 +11,5 @@ u32 MenuWidget_GetCompositePageView(u32 tableIndex, u32 pageIndex)
     if (pageIndex >= MenuWidget_GetCompositePageCount(tableIndex)) {
         return 5;
     }
-    return data_ov007_021423ac[tableIndex].f[pageIndex];
+    return gMenuWidgetCompositePageRecordSuffixStorage[tableIndex].f[pageIndex];
 }

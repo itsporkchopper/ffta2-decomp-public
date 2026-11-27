@@ -27,7 +27,7 @@ extern G *gEfxCurrentInstance;
 extern V16 Curve_EvaluateVector(void *, u32);
 extern s32 Curve_EvaluateChannel(void *, s32);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
-extern s32 func_ov000_01ffe35c(s32);
+extern s32 Rand_NextBelowForEffects(s32);
 extern void Mtx_BuildBasisFromYDirection(void *, void *, void *);
 extern void Vec3_AddTo(void *, void *);
 extern void Mtx_BuildFromRotation(void *, void *, u32);
@@ -84,7 +84,7 @@ void EfxNode_EvaluateDiscreteRadialEmission(u8 *o, s32 t)
     case 1:
     case 2:
     default:
-        v = func_ov000_01ffe35c(w1);
+        v = Rand_NextBelowForEffects(w1);
         break;
     case 3:
         v = (*(u16 *)(o + 0x16))++;

@@ -50,7 +50,7 @@ typedef struct {
 extern P *UiElement_FindById(void *, s32);
 extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
 extern s32 UiElement_GetLayoutRelativeX(P *);
-extern void func_020b18c4(void *, s8);
+extern void UiElements_SetListRowTextYOffset(void *, s8);
 extern void UiText_SetString(P *, void *, s32);
 extern s32 UiColor_Get(s32);
 extern void UiText_SetColor(P *, s32);
@@ -85,7 +85,7 @@ s32 PartyMenu_UpdateEquipmentSlotRow(Self *self, void *x, s32 a, s32 idx) {
     } else {
         p->hc = UiElement_GetLayoutRelativeX(p) - h8;
     }
-    func_020b18c4(x, idx != 5 ? 0 : 3);
+    UiElements_SetListRowTextYOffset(x, idx != 5 ? 0 : 3);
     p = UiElement_FindById(x, 5);
     UiText_SetString(p, e->p88, 0);
     p->f27 = e->f90;

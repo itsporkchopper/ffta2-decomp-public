@@ -7,7 +7,7 @@ typedef struct {
     u32 rest : 20;
 } S;
 
-void func_020b18c4(S *s, u8 v)
+void UiElements_SetListRowTextYOffset(S *s, u8 v)
 {
     s->v = v;
 }

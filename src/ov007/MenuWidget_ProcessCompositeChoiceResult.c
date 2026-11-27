@@ -13,11 +13,11 @@ typedef struct {
     void *choiceWindow;
 } MenuWidgetCompositeChoiceAccess;
 
-extern u8 data_ov007_02142788[];
-extern u8 data_ov007_0214278c[];
-extern u8 data_ov007_02142790[];
-extern u8 data_ov007_02142794[];
-extern u8 data_ov007_02142798[];
+extern u8 gMenuWidgetCompositeChoiceKindTwoResultCodes[];
+extern u8 gMenuWidgetCompositeChoiceKindThreeResultCodes[];
+extern u8 gMenuWidgetCompositeChoiceKindFourResultCodes[];
+extern u8 gMenuWidgetCompositeChoiceKindFiveResultCodes[];
+extern u8 gMenuWidgetCompositeChoiceKindSevenResultCodes[];
 extern u32 UiWindow_IsRequestComplete(void);
 extern void UiWindow_DestroyRequest(void *);
 extern void MenuWidget_SetCompositeListElementsVisible(u32);
@@ -49,21 +49,21 @@ void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *wi
         break;
     case 2:
         checkDelayedFollowup = 1;
-        resultCode = data_ov007_02142788[window->choiceResult];
+        resultCode = gMenuWidgetCompositeChoiceKindTwoResultCodes[window->choiceResult];
         break;
     case 3:
-        resultCode = data_ov007_0214278c[window->choiceResult];
+        resultCode = gMenuWidgetCompositeChoiceKindThreeResultCodes[window->choiceResult];
         break;
     case 4:
         checkDelayedFollowup = 1;
-        resultCode = data_ov007_02142790[window->choiceResult];
+        resultCode = gMenuWidgetCompositeChoiceKindFourResultCodes[window->choiceResult];
         break;
     case 5:
-        resultCode = data_ov007_02142794[window->choiceResult];
+        resultCode = gMenuWidgetCompositeChoiceKindFiveResultCodes[window->choiceResult];
         break;
     case 7:
         checkDelayedFollowup = 1;
-        resultCode = data_ov007_02142798[window->choiceResult];
+        resultCode = gMenuWidgetCompositeChoiceKindSevenResultCodes[window->choiceResult];
         break;
     case 15:
         break;

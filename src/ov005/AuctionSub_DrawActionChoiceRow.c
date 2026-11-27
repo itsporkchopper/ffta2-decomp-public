@@ -14,7 +14,7 @@ extern void UiImage_SetTextureRectIndex(void *, u32);
 extern u8 *Auction_GetActionChoiceData(u32);
 extern void UiNumber_SetValue(void *, u32, u32);
 extern void UiElement_SetDimmedWithChildren(void *, u32);
-extern void func_020b18c4(void *, u32);
+extern void UiElements_SetListRowTextYOffset(void *, u32);
 
 static inline s32 get_idx(Obj *o)
 {
@@ -68,7 +68,7 @@ u32 AuctionSub_DrawActionChoiceRow(Obj *o, void *h, u32 unused, s32 idx)
         UiNumber_SetValue(UiElement_FindById(h, 0xb), 0, idx);
     } else {
         void *q;
-        func_020b18c4(h, 0x10);
+        UiElements_SetListRowTextYOffset(h, 0x10);
         UiElement_FindById(h, 4)[2] &= ~0x8000000;
         q = UiElement_FindById(h, 6);
         UiElement_SetVisibleWithChildren(q, 0);

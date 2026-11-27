@@ -77,7 +77,7 @@ typedef struct {
 
 extern s32 EfxElement_InitializeCommonState(O *, S *);
 extern void EfxElement_UpdateSpriteCurvesAndTransform(O *);
-extern s32 func_ov000_01ffe35c(s32);
+extern s32 Rand_NextBelowForEffects(s32);
 extern s32 FX_ModS32(u32, u32);
 extern s32 Efx_GetNewSpriteTextureXFlipEnabled(void);
 
@@ -99,10 +99,10 @@ u32 EfxElement_InitializeSprite(O *o, S *s)
     o->b257 = 0;
     p = o->p;
     if (p->a == 1) {
-        o->b256 = func_ov000_01ffe35c(2);
+        o->b256 = Rand_NextBelowForEffects(2);
     }
     if (p->b == 1) {
-        o->b257 = func_ov000_01ffe35c(2);
+        o->b257 = Rand_NextBelowForEffects(2);
     }
     if (p->a == 2) {
         s->x0 = s->x0 ^ 1;
@@ -114,7 +114,7 @@ u32 EfxElement_InitializeSprite(O *o, S *s)
     }
     if (p->c) {
         if (p->b131 == 0) {
-            o->b258 = func_ov000_01ffe35c(p->w134->w20);
+            o->b258 = Rand_NextBelowForEffects(p->w134->w20);
         } else {
             l = p->w138;
             i = 0;
@@ -127,7 +127,7 @@ b1:
             }
 c1:
             if (i < l->cnt) goto b1;
-            o->b25a = func_ov000_01ffe35c(sum);
+            o->b25a = Rand_NextBelowForEffects(sum);
         }
     } else if (p->d) {
         if (p->b131 == 0) {
@@ -154,7 +154,7 @@ out:
         o->b25a = 0;
     }
     if (p->e != 0) {
-        o->h254 = func_ov000_01ffe35c(p->h132);
+        o->h254 = Rand_NextBelowForEffects(p->h132);
     } else {
         o->h254 = 0;
     }

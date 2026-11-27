@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } NameEntryLayout0WindowView;
 typedef struct { u16 descriptorStorage[8]; } NameEntryTransitionStorage;
 
-extern NameEntryTransitionStorage data_ov012_021374c4;
+extern NameEntryTransitionStorage gNameEntryLayout0WindowTransitionPreset;
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern void UiObj_SetRect(NameEntryLayout0WindowView *, s32, s32, s32, s32);
 extern void UiObj_ConfigureTransitions(NameEntryLayout0WindowView *, NameEntryTransitionStorage *);
@@ -23,7 +23,7 @@ s32 NameEntry_HandleLayout0WindowMessage(NameEntryLayout0WindowView *self, u32 *
         layoutRect = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, layoutResourceId, 0, (u8 *)self) : 0;
         *(u32 *)((u8 *)self + 0x80) = 0;
         UiObj_SetRect(self, *(s16 *)(layoutRect + 4), *(s16 *)(layoutRect + 6), *(u16 *)(layoutRect + 8), *(u16 *)(layoutRect + 0xa));
-        transitions = data_ov012_021374c4;
+        transitions = gNameEntryLayout0WindowTransitionPreset;
         UiObj_ConfigureTransitions(self, &transitions);
         UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;

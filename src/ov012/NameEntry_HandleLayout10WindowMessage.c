@@ -30,7 +30,7 @@ typedef struct NameEntryTransitionStorage {
     u16 descriptorStorage[8];
 } NameEntryTransitionStorage;
 
-extern NameEntryTransitionStorage data_ov012_021374fc;
+extern NameEntryTransitionStorage gNameEntryLayout10WindowTransitionPreset;
 
 extern NameEntryLayoutRectView *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(NameEntryLayout10WindowView *, s32, s32, u32, u32);
@@ -56,7 +56,7 @@ s32 NameEntry_HandleLayout10WindowMessage(NameEntryLayout10WindowView *window, N
         layoutRect = func_sel(window, message->layoutResourceId);
         *(u32 *)((u8 *)window + 0x80) = 0;
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
-        transitions = data_ov012_021374fc;
+        transitions = gNameEntryLayout10WindowTransitionPreset;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_ShowTree(window);
         if (window != 0) *(u32 *)((u8 *)window + 0x70) = 0x5208;

@@ -20,7 +20,7 @@ typedef struct O {
 } O;
 
 extern H gNameEntryFirstActionHiddenElementId[];
-extern Row data_ov012_0213746c[];
+extern Row gNameEntryFirstActionVisualVariantCount[];
 extern u8 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u32);
 
@@ -36,10 +36,10 @@ body:
         u16 *p;
         u8 *c;
         UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, gNameEntryFirstActionHiddenElementId[i].h[0]), 0);
-        if (o->b85 < data_ov012_0213746c[i].n) {
-            p = data_ov012_0213746c[i].e[o->b85].h;
+        if (o->b85 < gNameEntryFirstActionVisualVariantCount[i].n) {
+            p = gNameEntryFirstActionVisualVariantCount[i].e[o->b85].h;
         } else {
-            p = ((Row *)((u8 *)data_ov012_0213746c + i * 0x14))->e[data_ov012_0213746c[i].n - 1].h;
+            p = ((Row *)((u8 *)gNameEntryFirstActionVisualVariantCount + i * 0x14))->e[gNameEntryFirstActionVisualVariantCount[i].n - 1].h;
         }
         if (o->w8c & (1 << i)) p += 2;
         c = UiElement_FindById(o->sub, (!o->f0 && i == o->w88) ? p[1] : p[0]);

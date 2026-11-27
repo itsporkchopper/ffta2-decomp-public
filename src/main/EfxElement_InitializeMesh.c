@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x250 - 0x14]; s32 f250; P p[2]; 
 extern s32 EfxElement_InitializeCommonState(O *o, void *a, s32 b);
 extern void EfxElement_UpdateMeshCurvesAndTransform(O *o);
 extern s32 Rand_NextBelow(s32 a);
-extern s32 func_ov000_01ffe35c(s32 n);
+extern s32 Rand_NextBelowForEffects(s32 n);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 s32 EfxElement_InitializeMesh(O *o, void *a, s32 b)
@@ -44,7 +44,7 @@ cond:
         if (((X *)d)->f4d1 <= 1) {
             o->f250 = 0;
         } else {
-            o->f250 = func_ov000_01ffe35c(((X *)d)->f4d1);
+            o->f250 = Rand_NextBelowForEffects(((X *)d)->f4d1);
             if (*(s32 *)(d + 0x4e0 + o->f250 * 4) == 0) {
                 i = 0;
                 goto c2;
