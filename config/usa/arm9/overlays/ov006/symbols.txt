@@ -35,7 +35,8 @@ WorldMapMini_GetAreaAt kind:function(arm,size=0xa0) addr:0x02135c48
 WorldMapMini_UpdateEffectTransformsAndSprites kind:function(arm,size=0xd0) addr:0x02135ce8
 WorldMapMini_HandleCursorInput kind:function(arm,size=0x290) addr:0x02135db8
 WorldMapMini_Run kind:function(arm,size=0x88) addr:0x02136048
-data_ov006_021360d0 kind:data(any) addr:0x021360d0
+gWorldMapMiniAreaElementColorSelectors kind:data(any) addr:0x021360d0
+data_ov006_021360d5 kind:data(any) addr:0x021360d5
 data_ov006_02136100 kind:data(any) addr:0x02136100
 gWorldMapMiniMiniWorldBackTextureName kind:data(any) addr:0x02136104
 gWorldMapMiniMiniWorldGraTextureName kind:data(any) addr:0x02136114

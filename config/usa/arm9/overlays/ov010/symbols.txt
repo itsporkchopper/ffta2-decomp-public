@@ -13,7 +13,8 @@ Title_Shutdown kind:function(arm,size=0x250) addr:0x02134704
 Title_StartEffectSequenceAndWait kind:function(arm,size=0xc4) addr:0x02134954
 Title_AdvanceTimeoutCounter kind:function(arm,size=0x34) addr:0x02134a18
 Title_Main kind:function(arm,size=0xcdc) addr:0x02134a4c
-data_ov010_02135728 kind:data(any) addr:0x02135728
+gTitleMenuChoiceElementIds kind:data(any) addr:0x02135728
+data_ov010_0213573c kind:data(any) addr:0x0213573c
 gTitleDslResourceName kind:data(any) addr:0x02135760
 gTitleWinSys1TextureName kind:data(any) addr:0x02135768
 gTitleWinTitleTextureName kind:data(any) addr:0x02135774
