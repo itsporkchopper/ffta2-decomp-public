@@ -1,0 +1,83 @@
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:S.f0|f0	actingUnit	keep	The original initializer stores the acting unit at 0x0 for actor lookup and candidate scoring.
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:S.w|w	mapWidthTiles	keep	The original initializer stores the map width at 0x8 and the grid getter uses it as the row stride.
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:S.h|h	mapHeightTiles	keep	The original initializer stores the map height returned by Map_GetTileDimensions at 0x9.
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:S.n|n	positionCandidateCount	keep	The original clears the word at 0x1084 and the allocator increments it for each eight-byte candidate.
+type	Battle_BuildAiAbilityCandidatesForUnitTarget|type|S	AiUnitTargetCandidatePrefixView	keep	This 0x1088-byte prefix preserves the raw span between the acting unit dimensions and candidate count.
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:Inf.f5|f5	attackRangeTiles	keep	The item byte at 0x5 supplies weapon tile range to tile construction and arc generation.
+type	Battle_BuildAiAbilityCandidatesForUnitTarget|type|Inf	AiUnitTargetWeaponRangePrefixView	keep	This six-byte item prefix exposes the range byte while retaining its preceding raw bytes.
+field	Battle_BuildAiAbilityCandidatesForUnitTarget|field:Res.f38|f38	resolvedUnit	keep	The arc builder writes the resolved unit at 0x38 including its target fallback after an unobstructed trace.
+type	Battle_BuildAiAbilityCandidatesForUnitTarget|type|Res	AiUnitTargetArcResultView	keep	This 68-byte view retains the original arc output extent and exposes only its resolved-unit word.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetBattleSlotProperty|a	unit	keep	The receiver resolves this unit to its battle slot before reading the property.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The receiver forwards this selector to BattleSlot_GetProperty.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:UnitActor_FindByUnit|p	actorManager	keep	The original thunk reads the actor-list head from this manager at 0x25a0.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:UnitActor_FindByUnit|a	unit	keep	The original thunk preserves the r1 unit key for List_FindByKey comparisons at actor offset 0xc.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetFootprintTiles|buf	tilePairsOut	keep	The receiver writes footprint X and Y byte pairs when this output pointer is nonnull.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetFootprintTiles|a	unit	keep	The receiver uses this unit to select its footprint geometry.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetFootprintTiles|b	anchorTileX	keep	The receiver applies footprint offsets to this X anchor with the original 0xff fallback.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetFootprintTiles|c	anchorTileY	keep	The receiver applies footprint offsets to this Y anchor with the original 0xff fallback.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetNthWeapon|a	unit	keep	The receiver scans this unit equipment for weapon entries after its type guard.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_GetNthWeapon|b	weaponIndex	keep	The receiver selects this ordinal among the unit equipped weapons.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|buf	tilePairsOut	keep	The receiver writes constructed tile byte pairs through this optional output pointer.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|a	actingUnit	keep	The receiver uses this unit for footprint traversability and battle-slot-dependent tile construction.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|b	weaponItemId	keep	The receiver narrows this item identifier before reading weapon range geometry.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|c	abilityId	keep	The receiver narrows this ability identifier before selecting ability tile geometry.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|e	sourceTileX	keep	The receiver uses this source X coordinate with its original byte narrowing.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|f	sourceTileY	keep	The receiver uses this source Y coordinate with its original carrier width and later reuse preserved.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|g	targetTileX	keep	The original caller sign-extends the target X byte for target-directed tile geometry.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAbilityTileList|h	targetTileY	keep	The original caller sign-extends the target Y byte for target-directed tile geometry.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_CheckAbilityPlacementTile|a	unit	keep	The receiver checks this unit traversability and ability tile requirements.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_CheckAbilityPlacementTile|b	abilityId	keep	The receiver passes this ability identifier to Ability_CheckTileRequirement.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_CheckAbilityPlacementTile|x	tileX	keep	The receiver narrows this X coordinate to a signed byte for traversability.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_CheckAbilityPlacementTile|y	tileY	keep	The receiver narrows this Y coordinate to a signed byte for traversability.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_IsActorTileAllowedBySearchAndObjects|q	unitActor	keep	The receiver reads this actor unit and tile-search request before applying its destination checks.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_IsActorTileAllowedBySearchAndObjects|x	tileX	keep	The receiver checks map objects and search eligibility at this X coordinate.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_IsActorTileAllowedBySearchAndObjects|y	tileY	keep	The receiver checks map objects and search eligibility at this Y coordinate.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_IsActorTileAllowedBySearchAndObjects|n	searchCostLimit	keep	The receiver forwards this cost limit while preserving its special zero-limit runtime-position gate.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_FootprintIntersectsTileList|p	tilePairs	keep	The receiver scans these X and Y byte pairs for footprint intersection.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_FootprintIntersectsTileList|n	tileCount	keep	The receiver bounds its tile-pair scan with this signed count.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Unit_FootprintIntersectsTileList|a	unit	keep	The receiver reads this unit anchor and tests its footprint against the listed tiles.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_UsesItemArcTargetResolution|a	weaponItemId	keep	The receiver checks this weapon item before the ability visual record arc policy.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_UsesItemArcTargetResolution|b	abilityId	keep	The receiver uses this ability identifier to select the visual record governing arc resolution.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:ItemData_GetRecord|id	itemId	keep	The receiver clamps this item identifier before indexing forty-byte records.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|a	sourceUnit	keep	The trace excludes this source unit and uses it for observer filtering.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|b	targetUnit	keep	The trace resolves this target as its endpoint fallback and the arc selector compares it against trace results.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|x	sourceTileX	keep	The receiver obtains the arc start world position from this X tile coordinate.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|y	sourceTileY	keep	The receiver obtains the arc start world position from this Y tile coordinate.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|px	targetTileX	keep	The receiver narrows this target X coordinate to a byte before resolving its world position.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|py	targetTileY	keep	The receiver narrows this target Y coordinate to a byte before resolving its world position.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|f5	rangeTiles	keep	The receiver uses the low byte as the tile-range bound and arc-height input.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:BattleVisual_BuildTileToTileArc|r	arcResultOut	keep	The receiver fills this arc output after preserving its zero-distance return without writes.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|s	aiContext	keep	The receiver reads the acting unit and per-ability records through this AI context.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|base	affectedTilePairs	keep	The receiver scans these affected tile byte pairs to find units for scoring.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|n	affectedTileCount	keep	The receiver bounds its affected-tile scan with this signed count.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|b	abilityId	keep	The receiver narrows this identifier before reading ability and per-unit AI records.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|x	candidateTileX	keep	The receiver uses this narrowed candidate X coordinate for footprint relocation and directional scoring.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_ScoreAiAbilityFootprint|y	candidateTileY	keep	The receiver uses this narrowed candidate Y coordinate for footprint relocation and directional scoring.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_GetAiGridCellRecord|s	aiContext	keep	The original getter reads this context map width and computes its four-byte grid cell address.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_GetAiGridCellRecord|x	tileX	keep	The original getter adds this X coordinate to the narrowed row-major cell index.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_GetAiGridCellRecord|y	tileY	keep	The original getter multiplies this Y coordinate by the context map width.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_AllocateAiPositionCandidate|s	aiContext	keep	The allocator increments this context candidate count below the original 0x200 capacity.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAiAbilityCandidatesForUnitTarget|s	aiContext	keep	This context supplies the acting unit and receives the candidate count records and tile buffers.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAiAbilityCandidatesForUnitTarget|a	abilityId	keep	This ability identifier feeds tile construction placement checks arc policy and scoring.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAiAbilityCandidatesForUnitTarget|c	targetUnit	keep	This unit supplies the target footprint and required resolved-unit match for arc candidates.
+param	Battle_BuildAiAbilityCandidatesForUnitTarget|param:Battle_BuildAiAbilityCandidatesForUnitTarget|flag	searchCostLimitOverride	keep	The original selects property 0x34 for negative values and otherwise uses the override low byte.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line28|j	candidateTileIndex	keep	This index visits the candidate actor tiles produced by the first tile-list call.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line29|m	affectedTileCount	keep	This count bounds the affected tiles used for intersection and scoring.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line30|cnt	targetFootprintTileCount	keep	This count bounds the target-footprint outer loop.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line31|buf	targetFootprintTiles	keep	This unchanged twenty-byte buffer receives the target footprint as ten tile pairs.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line32|q2	gridCellRecord	keep	This pointer identifies the four-byte grid record copied before score and random-byte overwrites.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line33|lim	searchCostLimit	keep	This local carries the low-byte override or property value into the search-cost predicate.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line34|e	candidateRecord	keep	This pointer receives an eight-byte candidate and is checked for allocation exhaustion before writes.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line35|res	arcResult	keep	This arc output is read for its resolved unit only after the builder succeeds.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line36|x	targetAnchorTileX	keep	This local receives target property 0x2e before byte narrowing for the footprint anchor.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line37|r	candidateScore	keep	This score preserves the original zero rejection followed by signed clamping to zero through 255.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line38|k	targetFootprintTileIndex	keep	This index selects each target-footprint tile in the outer loop.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line39|r7	candidateActorTile	keep	This pointer selects the actor tile used for placement search arc start and candidate coordinates.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line40|id	weaponItemId	keep	This identifier is the acting unit first weapon used for range and arc-policy lookups.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line41|q	actingUnitActor	keep	This pointer receives the acting unit actor used by the search and object predicate.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line42|p	targetFootprintTile	keep	This pointer selects the target-footprint tile used for target geometry and the arc endpoint.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line43|n1	candidateTileCount	keep	This signed count bounds the candidate-position loop after the first tile-list call.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line44|base1	candidateActorTiles	keep	This pointer identifies the candidate actor tile buffer at context offset 0x10008.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line45|bb	affectedTiles	keep	This pointer identifies the affected tile buffer at context offset 0x10808.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line46|y	targetAnchorTileY	keep	This local receives target property 0x2f before byte narrowing for the footprint anchor.
+local	Battle_BuildAiAbilityCandidatesForUnitTarget|local:Battle_BuildAiAbilityCandidatesForUnitTarget:line75|o	weaponRecord	keep	This pointer receives the weapon item record whose range byte feeds the arc builder.

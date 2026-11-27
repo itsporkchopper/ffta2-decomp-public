@@ -1,0 +1,1 @@
+data	data_02128a0a	gEfxDrawTypeMasks	keep	Conditional on exact cuts at 0x02128a0a and 0x02128a0e the original two unsigned halfwords at gEfxResourceGroupsByType+0x2a and +0x2c jointly gate drawing through their AND while preserving the spanning clear biased references unchecked shifts and anonymous neighbors.

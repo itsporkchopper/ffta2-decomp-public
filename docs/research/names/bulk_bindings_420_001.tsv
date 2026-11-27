@@ -1,0 +1,38 @@
+field	Battle_ResolveActionResults|field:A.kind|kind	commandId	keep	The five-bit command field selects the original command-loop and footprint-target dispatch operations.
+field	Battle_ResolveActionResults|field:A.b9|b9	tileDisplacementRequested	keep	This bit seeds the displacement request and admits its preview path under the remaining original guards.
+field	Battle_ResolveActionResults|field:A.b10|b10	reusePreviousActionTargets	keep	This bit reuses the previous action entry count and rebuilds target tiles from each saved unit.
+field	Battle_ResolveActionResults|field:A.f10|f10	abilityArgument	keep	The word at 0x10 is copied through the queued follow-up descriptor as the original ability argument.
+field	Battle_ResolveActionResults|field:A.f14|f14	selectionKind	keep	The byte at 0x14 selects the item-halfword and bounded-counter-word payload paths for kinds 6 and 7.
+field	Battle_ResolveActionResults|field:A.t18|t18	selectionArgument	keep	This unchanged union supplies the item halfword or counter word selected by the preceding discriminator.
+type	Battle_ResolveActionResults|type|A	ActionResolutionCommandView	keep	The original 0x1c-byte copy carries the command, targets, unit overrides, ability and selection operands into the result.
+field	Battle_ResolveActionResults|field:BattleActionResultPrefix.f2c|f2c	actionResultFlags	keep	The result halfword at 0x2c accumulates control masks subsequently read by queued follow-up resolution.
+field	Battle_ResolveActionResults|field:BattleActionResultPrefix.f30|f30	reactionAbilityId	keep	The original halfword argument is stored at result offset 0x30 and supplied by the reaction follow-up caller.
+field	Battle_ResolveActionResults|field:BattleActionResultPrefix.f35|f35	actionPresentationMode	keep	The byte at result offset 0x35 selects the original action-list presentation branches.
+field	Battle_ResolveActionResults|field:BattleUnitResultView.f0|f0	outcomeFlags	keep	The presentation builder ORs the effect outcome words into this first word of each 0x38-byte record.
+field	Battle_ResolveActionResults|field:BattleUnitResultView.f4|f4	presentationFlags	keep	The builder and resolution branches set this halfword of presentation control masks.
+field	Battle_ResolveActionResults|field:BattleUnitResultView.f8|f8	valueCountAndFlags	keep	The builder uses the low byte as a value-entry index while upper presentation flags share the same halfword.
+field	Battle_ResolveActionResults|field:BattleUnitResultView.el|el	presentations	keep	The builder receives consecutive 0x38-byte presentation records through the unchanged five-element union view.
+field	Battle_ResolveActionResults|field:BattleAbilityEffectCalculationInput.f0|f0	previewMode	keep	This bit receives the preview argument and controls the calculator preview branches with their existing side effects.
+field	Battle_ResolveActionResults|field:BattleAbilityEffectCalculationInput.f2|f2	selfEffectPass	keep	The calculator uses this bit to include eligibility-function 0xa effects or exclude them from the ordinary pass.
+field	Battle_ResolveActionResults|field:BattleAbilityEffectCalculationInput.f3|f3	allowEligibilityRetry	keep	The calculator tests this bit before retrying failed eligibility with temporary clearing and restoration of unit flags 1 and 2.
+field	Battle_ResolveActionResults|field:BattleAbilityEffectCalculationInput.f5|f5	entryScriptHookDisabled	keep	The entry-script hook requires this bit clear together with the original preview and control guards.
+field	Battle_ResolveActionResults|field:BattleAbilityEffectCalculationInput.f6|f6	allowFailedEligibility	keep	The calculator skips failed eligibility only when this bit and the retry result are both clear.
+field	Battle_ResolveActionResults|field:Rs.f0|f0	outcomeFlags	keep	The first word of each 0x2c-byte effect record carries the outcome masks scanned by the result predicates.
+field	Battle_ResolveActionResults|field:Rs.f4|f4	hitChancePercent	keep	The calculator writes its hit-chance percentage to this second word of each effect record.
+type	Battle_ResolveActionResults|type|Rs	ActionResolutionEffectResultView	keep	This unchanged 0x2c-byte view reaches the calculator and presentation consumers while keeping the mixed third word and opaque suffix raw.
+field	Battle_ResolveActionResults|field:Rec.b7|b7	reflectable	keep	The reflection gate reads the same ability-record bit 7 tested by Ability_IsReflectable.
+field	Battle_ResolveActionResults|field:Rec.b11|b11	temporaryPositionOverridesEnabled	keep	Ability-record bit 11 gates the temporary unit-position override call for command zero.
+field	Battle_ResolveActionResults|field:Rec.b21|b21	additionalWeaponPassEnabled	fix	Bit 21 admits an additional pass when a second weapon exists but command 4 with bit 2 selects weapon zero for that pass.
+type	Battle_ResolveActionResults|type|Rec	ActionResolutionAbilityRecordPrefixView	keep	The 0x24-byte prefix reaches the original reflection, temporary-position and additional-pass control word while preserving its raw gaps.
+type	Battle_ResolveActionResults|type|Item	PreviousActionUnitEntryPrefixView	keep	The previous-action entry getter returns this 0x14-byte prefix whose unit word at 0x10 supplies reconstructed target tiles.
+type	Battle_ResolveActionResults|type|B44	ItemArcWorkspaceWordsView	keep	The item-arc builder fills this 0x44-byte word workspace before it is copied into the unit result.
+param	Battle_ResolveActionResults|param:flg|h	unit	keep	The inline predicate passes this value as the unit argument to Unit_GetProperty with selector 8.
+param	Battle_ResolveActionResults|param:flg|m	flagMask	keep	The inline predicate tests this mask against the unit property-8 word.
+param	Battle_ResolveActionResults|param:Battle_ResolveActionResults|p6	reactionAbilityId	keep	The wrapper preserves this halfword and the original result stores it at 0x30 from the queued reaction caller.
+param	Battle_ResolveActionResults|param:Battle_ResolveActionResults|p7	previewMode	keep	This argument controls preview branches and the calculator preview bit without removing existing preview-side writes.
+param	Battle_ResolveActionResults|param:Battle_ResolveActionResults|p8	resultWorkContext	keep	This pointer reaches result notifications, state-change and follow-up queues and final queued tile-interaction processing.
+type	Battle_ResolveActionResults|type|Pt	TileCoordinateBytePair	keep	This two-byte record contains the unsigned X and Y coordinates used to index the target-tile byte buffer.
+local	Battle_ResolveActionResults|local:Battle_ResolveActionResults:line189|q	resolutionWorkspace	keep	This local groups coordinate, reaction-ID, value-total and outcome scratch fields across the resolution branches.
+local	Battle_ResolveActionResults|local:Battle_ResolveActionResults:line191|sa4	hasValueDoublingRollOutcome	keep	This per-target accumulator ORs value-doubling-roll outcome scans before the reaction ability 0x34a gate.
+local	Battle_ResolveActionResults|local:Battle_ResolveActionResults:line192|s9c	resolutionStatusFlags	keep	This zero-initialized return accumulator records displacement paths with bit 0 and an empty unit-entry list with bit 1.
+local	Battle_ResolveActionResults|local:Battle_ResolveActionResults:line193|s6c	equipmentRecoveryUseRecorded	fix	This local receives only conditional positive equipment-recovery-use metadata results before queueing the state change and retains its original uninitialized paths.

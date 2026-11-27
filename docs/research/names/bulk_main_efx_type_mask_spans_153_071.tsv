@@ -1,0 +1,1 @@
+data	data_02128a08	gEfxFullUpdateTypeMask	keep	Conditional on exact cuts at 0x02128a08 and 0x02128a0a the original unsigned halfword at gEfxResourceGroupsByType+0x28 selects full versus restricted type updates while preserving the original 0x58-byte spanning clear and unchecked shifts.
