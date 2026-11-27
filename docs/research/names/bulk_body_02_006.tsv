@@ -1,0 +1,3 @@
+func	func_ov000_01ffe318	Rand_SeedLcg	keep	func_ov000_01ffe318 sign-extends the seed and initializes the multiplier/addend of the exact64-bit state advanced by Rand_NextBelow.
+func	func_ov000_01ffe8e8	Vec3_CalculateMagnitude	keep	The original01ffe8e8 BL to VEC_Mag is followed only by stack restoration and pop, preserving its magnitude in r0 for02031788 despite the void-C declaration.
+func	func_ov000_01ffea18	Vec3_AddXYKeepFirstZ	keep	func_ov000_01ffea18 writes the summed X/Y and first input Z, and02034164 applies it to each of four vertices.

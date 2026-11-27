@@ -1,0 +1,47 @@
+func	func_0206ee84	BattleVisual_QueueUnitValueIndicator	keep	Gets the unit render position, offsets its height and queues the narrowed value indicator through func_020eeebc under the existing scene gate.
+func	func_0206f140	Battle_GetMaxScriptProgramFileSize	keep	Opens the three program paths and returns their largest file size, which Battle_OnAtProcessLoaded uses for VM program storage.
+func	func_0206f204	UnitActor_TestPercentChance	keep	Clamps nonpositive and at-least-100 cases and otherwise tests actor RNG modulo 10000 against the inclusive percentage-times-100 threshold.
+func	func_0206f810	Battle_DestroyContext	keep	Releases the battle VM, actors, animation manager, caches and dependent visual resources, then frees and nulls the battle context.
+func	func_0206f9f4	Battle_StartWorkerPauseTask	keep	Creates Battle_PauseWorkerTasksTask and stores the resulting task handle.
+func	func_0207c0e0	BattleVisual_RequestItemEffectResource	keep	Requests the item descriptor magic resource and fills the tracked item-effect entry, returning failure for a missing descriptor ID or resource.
+func	func_02084284	Text_UploadFontPalettes	keep	Replaces the font-palette heap allocation and queues the font working palette buffer for upload.
+func	func_02084408	Text_InitFontResources	keep	Initializes font working storage, loads glyph/character and width data, and copies the counted palette data into its two buffers.
+func	func_020846c8	Text_CopyEncodedGlyphToTiles	keep	Copies the encoded glyph and converts its 16-by-16 pixel buffer into tiles, or clears the destination when its table is absent.
+func	func_02085c0c	Graphics_ConvertIndexedImageToTiles	keep	Walks tile rows, columns and eight pixel rows to convert indexed image rows into tiled destination order.
+func	func_0208817c	Graphics_DrawFullscreenOverlay	keep	Builds and draws the 256-by-192 screen overlay with the selector-dependent vertex colors and alpha.
+func	func_02088a1c	EventScript_PollSceneResourceLoads	keep	Polls system/menu resource progression and finishes common sound-bank set 2; EventScript_UpdateTask uses the readiness result.
+func	func_02088ac0	Scene_IsMapAndRequiredEfxReady	fix	Requires the map to be loaded and conditionally requires EfxMapController status 2 according to the current descriptor; use the established Efx spelling.
+func	func_02089840	SaveMenu_BuildEncodedSecondaryBlock	keep	Builds the secondary save block header/checksum and adds seeded generator bytes to its copied payload.
+func	func_0208a2ec	EventScript_StartSaveWriteOverlayTask	keep	Starts SaveWrite_RunOverlayTask only when the stored event queue task handle is zero.
+func	func_0208c688	Map_BuildLayerRenderState	keep	Builds the layer transform and packs its color according to the existing render mode.
+func	func_0208e6cc	Map_StepResourceLoadState	keep	Advances map control/index/data reads, texture and palette transfers, geometry setup and auxiliary initialization through load states.
+func	func_0208f87c	Map_QueueAllocatedFileRead	keep	Queues an allocated file read using the initialized map load-record array and fixed heap 6.
+func	func_0208fe34	Map_GetLayerColor	keep	Packs the same three five-bit layer color components written by Map_SetLayerColor, with matching auxiliary-layer forwarding.
+func	func_0208fef0	Map_GetLayerColorIntensity	keep	Reads the layer intensity byte written by Map_SetLayerColorIntensity, including auxiliary-layer forwarding.
+func	func_0208ff48	Map_SetLayerFogEnabled	keep	Sets the per-layer fog flag used by Fog_UpdateParameters and Fog_CleanupEffectState, retaining the ignored initialization result.
+func	func_0209083c	Map_PauseAllTextureAnimations	keep	Iterates loaded UV-animation records and sets their pause bit, which the texture-coordinate updater checks before advancing.
+func	func_020908a8	Map_ResumeAllTextureAnimations	keep	Iterates loaded UV-animation records and clears the pause bit used by the texture-coordinate updater.
+func	func_02091da0	EventScript_RunIndexedProgramUntilYield	keep	Selects the indexed relative program entry, clears a local interpreter context and runs it through EventScript_RunUntilYield.
+func	func_0209709c	EventScript_SetUnitTilePositionAndTurn	keep	Resolves the unit, places it at the requested tile center and synchronizes placement before forwarding the queued-turn result.
+func	func_0209d9a4	EventScript_OpCreateUnitPositionTask	keep	The opcode-table wrapper invokes EventScript_CreateUnitPositionTask through its existing underdeclared ABI and returns 0x13.
+func	func_0209e880	EventScript_OpCreateMessageWindowTask	keep	Invokes EventScript_CreateMessageWindowTask through the existing wrapper ABI and returns task-wait status 0x13.
+func	func_0209ec4c	EventScript_OpLoadOrReleaseSignalTexture	keep	Loads the texture identified by data_0211cf10 with a resource wait predicate or releases the matching data_0211cf00 texture.
+func	func_0209ee64	EventScript_OpCreateArgumentMessageWindowTask	keep	Invokes EventScript_CreateArgumentMessageWindowTask through the existing wrapper ABI and returns 0x13.
+func	func_0209fae8	EventScript_OpCreateCustomArgumentMessageWindowTask	keep	Invokes EventScript_CreateCustomArgumentMessageWindowTask through the existing wrapper ABI and returns 0x13.
+func	func_0209fb40	EventScript_OpSetUnitAlphaFactorLocked	keep	Resolves the command unit selector and forwards its boolean lock operand to EventScript_SetUnitAlphaFactorLocked.
+func	func_020a2bc8	UiTexture_InitCache	keep	Clears the texture cache and initializes pixel/palette handles to -1 and the tracked-address state.
+func	func_020a30d8	UiTexture_GetHeightExponent	keep	Maps padded heights 8 through 1024 to hardware exponents 0 through 7, returning zero for absent or unsupported values.
+func	func_020a3828	UiTexture_AddPaletteFromMemory	keep	Attaches supplied palette memory to a free slot and queues its upload while retaining the reserved-slot guards.
+func	func_020a3884	UiTexture_ReplacePaletteFromMemory	keep	Replaces palette source memory in the clamped slot and releases/reallocates its upload address, preserving the reserved-slot guard.
+func	func_020a40c0	UiTexture_CreateFromTextureData	keep	Reserves the named texture/load request and initializes its structured texture data through func_020a3250.
+func	func_020a4868	UiResource_BeginFaceArchiveIndexLoad	keep	Begins loading gFaceRomIndexPath and saves its request in the face-resource state.
+func	func_020a48ec	UiTexture_RequestFaceById	keep	Formats the face cache key and requests the indexed gFacePakPath entry, then binds the texture request and optional flags.
+func	func_020a4e18	UiResource_FinalizeMenuColorAndIconTableLoads	keep	Replaces the four completed menu-color/icon file requests with loaded buffers, closes their files and records the color count.
+func	func_020a64fc	MenuGraphics_AppendSubOamEntry	keep	Copies an eight-byte entry into the current sub-OAM buffer slot and advances the menu graphics cursor.
+func	func_020a652c	MenuGraphics_DrawSubSpriteGroup	keep	Builds and appends sub-OAM entries from group positions, shape/size, transform flags, priority and palette overrides.
+func	func_020a6f00	MenuGraphics_StoreBufferCopyById	keep	Finds an unused ID slot, allocates resource-heap-4 storage and copies the supplied buffer and size into it.
+func	func_020a9250	MenuGraphics_ClearSubResourcePositionLoad	keep	Frees and clears the position-load buffer and closes/clears the file handle established by MenuGraphics_BeginSubResourcePositionLoad.
+func	func_020aa068	MenuGraphics_UploadStagedSubBgTilemap	keep	Releases previous sub-BG tilemap state, flushes/uploads the staged map to sub-BG0 and frees/nulls its source.
+func	func_020aa0cc	MenuGraphics_UploadRetainedSubObjPixels	keep	Replaces the sub-OBJ pixel allocation and flushes/uploads its staged source without freeing that source.
+func	func_020aa230	MenuGraphics_UploadRetainedSubObjPalette	keep	Flushes/uploads the staged sub-OBJ palette at offset zero and retains the source buffer.
+func	func_020ab9e0	MenuTransition_RestoreMenuAfterUnitView	keep	Stops unit view, restores the saved menu-state bytes into resource-heap-4 storage and frees/nulls the backup.

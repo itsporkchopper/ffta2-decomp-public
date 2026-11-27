@@ -1,0 +1,57 @@
+func	func_0201e2a0	CallbackQueue_Enqueue	keep	0201e2a0 fills a free interrupt-protected queue slot whose callbacks and shared argument are executed by CallbackQueue_ThreadMain.
+func	func_0201f7e4	FileEntry_GetFileSizeByPath	keep	0201f7e4 opens the supplied path, subtracts the FS file start/end fields and closes the file, without an added open-failure guard.
+func	func_0201fa3c	FileEntry_ResolvePackedPathInfo	keep	0201fa3c hashes a path and resolves its packed-index offset and size outputs, including the collision-chain character tests.
+func	func_02022688	EfxAux_UpdatePlaybackCurves	keep	02022688 evaluates playback colors/vectors/scalars, builds the matching per-entry matrices and advances the shared curve position by two.
+func	func_020230f4	EfxAux_FreeSharedPlaybackBuffersAndNodes	keep	020230f4 frees the shared playback buffer set and its linked nodes using the same shared-state pointer.
+func	func_02023d14	EfxMapController_InitializeLoad	keep	02023d14 records the resource, initializes the external heap region, creates the map load request and resets controller state.
+func	func_02023d50	EfxMapController_ReleaseResources	keep	02023d50 requests map resource release, clears controller request state and frees its auxiliary buffer under the existing guards.
+func	func_02023db0	EfxMapController_CreateInstance	keep	02023db0 creates an EfxMap instance from the controller request unless status3, then updates the map gate and optional auxiliary storage.
+func	func_02024118	EfxPool_InitializeEntries	keep	02024118 clears and links sixteen indexed pool entries, installs the free-list head and releases type1 effect instances.
+func	func_0202754c	Efx_ReleaseAllResourcesAndInstances	keep	0202754c releases all four resource-group chains, clears their heads and invokes Efx_DestroyAllInstances.
+func	func_02030184	Graphics_SetAndCachePostTransform	keep	02030184 caches the supplied transform, applies it with the post matrix and caches the resulting current transform.
+func	func_02036df0	Efx_QueueTextureResourceUploads	keep	02036df0 allocates palette and conditional pixel destinations and queues the texture-resource transfers, retaining partial-failure behavior.
+func	func_02036f48	Efx_ReadTextureResourcePayload	keep	02036f48 decodes the resource format/dimensions and palette/pixel payloads, selects borrowed or copied buffers and initiates their uploads.
+func	func_02039214	EfxCommand_ActivateScheduledNode	keep	02039214 gates activation by scheduled start and passes the elapsed playback arguments to EfxNode_ActivateFromResources.
+func	func_02039f58	EfxSequence_ReleaseCommandsExceptEntry	keep	02039f58 frees other command entries in the24-slot array and releases nodes except the retained entry serial.
+func	func_02040d08	Color_AllocateAndQueueTransferBuffer	keep	02040d08 allocates the color-transfer destination and queues kind14 with both original allocation-failure fallbacks preserved.
+func	func_02041130	EfxElement_DrawOamSprites	keep	02041130 packs effect sprite OAM and affine coefficients into the staging writers while applying map, blend and dual-screen gates.
+func	func_02041d78	Overlay_LoadAndStartImage	keep	02041d78 loads overlay information and image data before FS_StartOverlay, returning false on either failed load step.
+func	func_02045a0c	Dir_ShufflePositions	keep	02045a0c sorts two-byte positions by generated random keys and copies the resulting order back.
+func	func_0204bed4	TextObject_InitListsAndInlineIconState	keep	0204bed4 clears the text-object list state and initializes the inline texture request and icon bookkeeping through0204b738.
+func	func_0204bf04	TextObject_UpdateListRevealTimers	keep	0204bf04 visits enabled text objects and gates TextObject_UpdateRevealTimers using their associated window flags.
+func	func_0204bf7c	TextObject_DrawListWithInlineGraphics	keep	0204bf7c draws the text-object glyph list and then its enabled inline graphics with object position and rendering attributes.
+func	func_0204c0f0	Text_AllocAndBuildGlyphUploadFromLinearBuffer	keep	0204c0f0 reserves expanded-text-count times64 from the linear cursor and builds the glyph upload at the returned address.
+func	func_02050074	Obj_UpdateFramedWindow	keep	02050074 advances the framed-window opening, text-processing and closing states, including scale and draw/update gates.
+func	func_02050d98	Obj_SnapListWindowToTargetX	keep	02050d98 snaps primary/secondary text and the header to the stored target X and updates the window X.
+func	func_02053188	Obj_DestroyAll	keep	02053188 dispatches type-specific cleanup for object kinds0 through3 and removes/frees each object while decrementing list count.
+func	func_0205329c	Obj_ReleaseListStorage	keep	0205329c destroys list contents, frees and clears list storage and clears the current-object pointer.
+func	func_020535b4	Obj_TranslateById	keep	020535b4 finds an object by ID and dispatches the three supported window translation operations.
+func	func_02053b38	Obj_GetChoiceIndicatorDrawInfo	keep	02053b38 updates the choice-indicator palette and lazily builds the two texture-coordinate quads consumed by the choice/list renderers.
+func	func_020544b4	Obj_CreateFramedWindow	keep	020544b4 allocates a type1 window, constructs its optional background and nine-piece frame and appends its object ID.
+func	func_02057430	ObjBounds_Reset	keep	02057430 resets the exact bounds count and three rectangles that02053350 rebuilds from active objects.
+func	func_02057ca8	UnitActorManager_LoadSplashGraphics	keep	02057ca8 reads gNaSplashPath, conditionally creates splash frame storage, uploads the graphics and frees the file buffer.
+func	func_02057fb0	UnitActorManager_AcquireAnimationCacheEntry	keep	02057fb0 acquires an animation-cache record through free-entry lookup or eligible recycling with fallback scans.
+func	func_020582e0	UnitActorManager_LoadProjectionAnimationCacheEntries	keep	020582e0 finds or creates five projection-cache animations for resource0x91 using the same heads consumed by BindProjectionAnimations.
+func	func_0205cff8	UnitActorManager_ReleaseProjectionAnimationCacheEntries	keep	0205cff8 unlinks and releases the five matching projection-cache animations and clears their active references and records.
+func	func_0205d58c	Battle_FindUnitSlot	keep	0205d58c searches occupied battle slots for the requested unit and returns its slot or-1.
+func	func_020624e4	UnitActor_ResolveActionAnimation	keep	020624e4 resolves action selectors to animation IDs and optional item resource/layer outputs, retaining raw selector fallbacks.
+func	func_02062ab4	UnitActor_PrepareWeaponAnimationLayers	keep	02062ab4 resolves/preloads the weapon animation and waits for one or two cached layer requests before returning its animation ID.
+func	func_02063f04	UnitActor_ApplyUnitStateRenderFlags	keep	02063f04 derives actor render flags and conditional visibility from unit-state tests without assigning new meanings to the raw bits.
+func	func_02066964	BattleCalc_CallSpCalcEntry	keep	02066964 pushes the supplied argument and calls entry0 with frame preservation on the VM loaded from gBattleSpCalcScriptPath.
+func	func_02066d34	Battle_GetDirectionToFilteredUnitCentroid	keep	02066d34 returns direction from the supplied tile toward the filtered-unit average, with the existing map-center and random fallback paths.
+func	func_02066f08	UnitActor_CreateForClonedUnit	keep	02066f08 clones the unit record, places it with unset coordinates and obtains its actor from the supplied manager.
+func	func_02068aa4	ScriptBuiltin_GetMapCursorTilePosition	keep	02068aa4 decodes two output pointers and writes the map cursor tile bytes before returning native status2.
+func	func_0206922c	ScriptBuiltin_MoveCameraToUnitAndWait	keep	0206922c decodes the unit, adjusts cursor state and delegates a unit-centered camera move with an explicit wait loop in02061540.
+func	func_020694d4	ScriptBuiltin_Yield	keep	020694d4 decodes the yield operand and invokes the battle task callback with that operand.
+func	func_02069e90	ScriptBuiltin_FadeOutAndRemoveUnit	keep	02069e90 reduces actor alpha while yielding, waits for associated UI closure and releases/removes the unit, preserving the early actor read.
+func	func_0206a3bc	ScriptBuiltin_SetFirstNumberPairValue	keep	0206a3bc decodes one operand and forwards its low byte to UiWindow_SetFirstNumberPairValue.
+func	func_0206a730	ScriptBuiltin_HideTextPanelGroups	keep	0206a730 hides text-panel groups0 and1 and returns native status2.
+func	func_0206b8d4	ScriptBuiltin_GetWorkingEntrySlot	keep	0206b8d4 returns the indexed working slot through the VM result under its original index-less-than6 guard.
+func	func_0206bc6c	ScriptBuiltin_ReplaceWorkingEntrySlot	keep	0206bc6c replaces a working slot and clears mask0x200 on its previous nonnull entry under the unchanged index guard.
+func	func_0206bfec	ScriptBuiltin_SyncWorkingEntrySlotsFromClanPub	keep	0206bfec compares ClanPub working slots and stages/reconciles replacements after waiting for the battle pending-work head.
+func	func_0206cb50	BattleVisual_ApplyUnitStateChangeEffects	keep	0206cb50 applies the unit-state change bitsets through animation, desaturation, alpha, visibility, fading and auxiliary indicators.
+func	func_0206d710	Battle_CloneUnitWithActor	keep	0206d710 clones/creates the actor and the original BL sequence forwards that actor in r0 to UnitActor_GetUnit.
+func	func_0206d758	UnitActor_SetPositionCallbackByUnit	keep	0206d758 finds the actor by unit and writes its position-callback slot through02066f54.
+func	func_0206dc48	Battle_AppendProjectedArrowCard	keep	0206dc48 forwards card parameters to BattleVisual_AppendProjectedArrowCard with the battle-owned arrow-card storage.
+func	func_0206dc98	Battle_DecayArrowCardsRepeated	keep	0206dc98 applies BattleVisual_DecayArrowCardInstances once per iteration of the supplied signed count.
+func	func_0206e74c	UnitActor_LoadAnimationBindingsInCurrentDirectionByUnit	keep	0206e74c finds the actor and02058fbc forwards its current direction to UnitActor_LoadAnimationBindings.

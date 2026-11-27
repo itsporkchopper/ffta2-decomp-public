@@ -1,0 +1,44 @@
+func	func_020bd9b0	BattleMenu_BuildAbilityGroupChoices	keep	Builds message-backed unit ability-group choices, requests their message groups and applies the original availability and unit guards.
+func	func_020be46c	BattleMenu_BuildPowerOfTenValueChoices	keep	Builds four choices and stores values 10, 100, 1000 and 10000 with the existing unit/saved-value disabling tests.
+func	func_020be6dc	BattleMenu_BuildFilteredUnitChoices	keep	Collects the unit choices, resolves their name messages and marks availability through the existing raw unit and position predicates.
+func	func_020c0230	UnitSort_CompareTileDistanceToReferenceUnit	keep	Compares Manhattan tile distances from the referenced unit, returning ascending distance order and zero on ties.
+func	func_020c3d00	UnitList_BuildFilteredSortedBattleUnits	keep	Filters the eighteen battle-unit slots, sorts the selected records with the requested comparator and stores the resulting count.
+func	func_020c7c54	Battle_GetDirectionTowardFilteredUnitOrRandom	keep	Returns the direction toward the first different filtered unit or a random direction when no such unit is found.
+func	func_020cb968	ResourceLoad_BeginEntryDataPairLoads	keep	Releases the prior entry-data pair and begins two consecutive packed loads starting at the narrowed doubled index.
+func	func_020cba64	ResourceLoad_PollEntryDataPairLoads	keep	Polls the two tracked files, closes completed handles and reports success once both handles have been cleared.
+func	func_020d1cd4	BattleEffect_QueuePaletteTransferAndSetActorAlpha	keep	Under the effect skip/transfer gates, queues the actor palette transfer and applies actor alpha.
+func	func_020d1d6c	BattleEffect_ApplyPaletteOffsetsAndActorTransforms	keep	Applies byte-wrapped channel offsets with upper clamps to the copied palette, delegates palette/alpha updates and applies rotation/scale.
+func	func_020d399c	BattleEffect_RequestActorPaletteRefresh	keep	Records the actor palette refresh request consumed by func_020d1e80, or restores manager palette updates under the bypass flag.
+func	func_020d3d48	Map_QueueBackgroundReadByName	keep	Formats gMapBackgroundPathFmt and queues the resulting path through the map-owned allocated-read adapter.
+func	func_020d7b18	BattleScriptNative_GetActionTile	keep	Returns the current action tile count for a negative index or writes the indexed generated tile pair with VM success/failure.
+func	func_020d88ec	BattleScriptNative_StartEffectSequenceWithParameters	keep	Decodes sequence/byte operands and optional unit key, then starts the effect sequence through the parameter adapter func_02024b28.
+func	func_020da138	BattleScriptNative_SetUnitActorAnimationStepMode	keep	Clears the two actor animation-step controls and enables the control selected by mode 1 or 2.
+func	func_020de914	UiTextPanel_AssignMessageAndShow	keep	Assigns panel ID/position/message, configures text, palette and brightness, clears its inactivity flag and shows the tree.
+func	func_020dfd58	UiWindow_HideNumberPair	keep	Hides the shared number-pair window only when its lifecycle code is outside 0, 5 and 6.
+func	func_020dff30	UiWindow_ReleaseSharedWindows	keep	Destroys the shared window matrix and four additional windows, then releases the text-panel group.
+func	func_020dffe4	UiWindow_UpdateSharedImageTextureBindings	keep	Updates image texture bindings on the shared window matrix and two additional textured windows.
+func	func_020e0fa0	UiWindow_CreateUnitSummary	keep	Creates the shared unit-summary handler, which installs its list draw callback and manages four summary views.
+func	func_020e18ec	HelpWindow_EnsureResourceAllocation	keep	Allocates the shared 0x3200-byte help resource handle when unset, using heap 8 in scene 3 and heap 1 otherwise.
+func	func_020e3468	UiWindow_RefreshDisplayedNumericValue	keep	Caches the selected saved/local number value and forwards it to the window numeric element.
+func	func_020e5354	UiWindow_OpenRequest	keep	Dispatches the specialized request openers or builds the configured layout, initializes request state and shows the object tree.
+func	func_020e55f8	UiSequence_ProcessCommands	keep	Dispatches UI sequence commands and preserves the current command/wait state until completion before advancing.
+func	func_020e5db4	UiWindow_QueryRequestLifecycleCode	keep	Resolves the request object ID and queries its lifecycle code only for the five supported request types.
+func	func_020e5e08	UiWindow_CreateTextRequest	keep	Creates the type-0x80 text-request handler object and assigns its screen rectangle.
+func	func_020e5e54	UiWindow_ReplaceTextRequestMessage	keep	Queues a message before child creation or replaces the active text-request child with the newly resolved message data.
+func	func_020e60e4	UiWindow_CreateLoadedMessageRequest	keep	Creates the type-0x83 loaded-message request handler and assigns its screen rectangle.
+func	func_020e67f8	UnitActor_DrawStatusIcons	keep	Draws mapped status-icon texture rectangles at registered unit render positions under the original visibility and rendering gates.
+func	func_020e6bf0	UnitActor_RebuildStatusIconSelection	keep	Rebuilds the unit-flag icon bitset/count, retains or selects the current icon and derives its cycling interval.
+func	func_020e6f78	UnitActor_AddStatusIconEntry	keep	Reserves and clears a free status-icon entry for the unit unless its raw exclusion flag is set.
+func	func_020e7f04	EfxElement_InitializeBg3	keep	Initializes common effect state, configures BG3 for the resource format/dimensions and queues its BG3 uploads.
+func	func_020e887c	Auction_InitializeAssignedBiddersFromTable	keep	Loads table 0x1b, assigns 21 bidders from its records through Auction_SetAssignedBidder and frees the table.
+func	func_020ea9b0	MenuGraphics_DrawSubDecimalDigits	keep	Draws decimal digit sprites on the sub display with digit-count, spacing, leading-zero and palette controls.
+func	func_020ebfb4	BattleScript_CallEntryFunctionWithArguments	keep	Pushes seven arguments to the runtime VM and invokes function zero with frame preservation.
+func	func_020ec94c	EventAudio_StartTemporarySoundEffectPlayerTask	keep	Resets the temporary sound-player state and creates EventAudio_RunTemporarySoundEffectPlayerTask.
+func	func_020efae0	Unit_CheckEquipmentCandidate	keep	Checks the candidate against a copy of the unit equipment through Unit_CheckEquipment and optionally writes the derived pass result.
+func	func_020f12a4	Inventory_CompactEmptyQuantityEntries	keep	Shifts zero-quantity inventory entries out before the positive-quantity limit and clears trailing records, preserving the all-nonpositive no-op.
+func	func_020f9bec	DualScreen3D_LoadAudioArchive	keep	Builds the archive path from data_0211e5fc and loads its player when the existing handle is absent and suppression is zero.
+func	func_020f9ca8	EfxElement_InitializeDualScreen3D	keep	Initializes common effect state, conditionally resets DualScreen3D render state and invokes its element-state updater.
+func	func_020fbd7c	BattleMapObject_SelectItemByCalculation	keep	Calls the battle calculator and narrows the item result consumed by BattleMapObject_SelectItemAndRequestInventoryIncrement.
+func	func_020fca64	UiWindow_SetSegmentedTextVariant	keep	Selects the configured element group and sets up to three text segments with its corresponding variant, preserving type and visibility gates.
+func	func_02105194	MenuWidget_StepCompositeListSelection	keep	Updates composite-list selection and scroll indices from pad/touch navigation and returns the value used by MenuWidget_ReconfigureCompositeMenu.
+func	func_0210cd40	ItemSelect_PollAndDestroyClosedWindow	keep	Returns the live window pointer while open, or destroys it and returns zero once ItemSelect_IsClosed reports closed.
