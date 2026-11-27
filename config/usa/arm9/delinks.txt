@@ -5952,7 +5952,7 @@ src/main/Ability_UsesContiguousTargetDisplacement.c:
     complete
     .text       start:0x02048e08 end:0x02048e20
 
-src/main/func_02048e20.c:
+src/main/SystemData_TestTable20Record204EvenBit.c:
     complete
     .text       start:0x02048e20 end:0x02048e3c
 

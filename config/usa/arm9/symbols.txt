@@ -1869,7 +1869,7 @@ func_02048d08 kind:function(arm,size=0x80) addr:0x02048d08
 func_02048d88 kind:function(arm,size=0x20) addr:0x02048d88
 Ability_UsesCurrentUnitFlagsForReactionCheck kind:function(arm,size=0x60) addr:0x02048da8
 Ability_UsesContiguousTargetDisplacement kind:function(arm,size=0x18) addr:0x02048e08
-func_02048e20 kind:function(arm,size=0x1c) addr:0x02048e20
+SystemData_TestTable20Record204EvenBit kind:function(arm,size=0x1c) addr:0x02048e20
 Unit_IsFlagDrivenAnimationId kind:function(arm,size=0x60) addr:0x02048e3c
 Unit_GetFirstFlagAnimationId kind:function(arm,size=0x80) addr:0x02048e9c
 Unit_GetFlagSpriteResourceOverride kind:function(arm,size=0x58) addr:0x02048f1c
@@ -7680,7 +7680,8 @@ gFileEntryArchiveFile kind:bss addr:0x0212619c
 gFileEntryBlockingFile kind:bss addr:0x021261e4
 gFileEntries kind:bss addr:0x0212622c
 gFileEntryEffectTableBuffer kind:bss addr:0x02126e2c
-data_02126e30 kind:bss addr:0x02126e30
+gFileEntryPackedPathIndexBuffer kind:bss addr:0x02126e30
+gFileEntryReadThreadStack kind:bss addr:0x02126e34
 gFileEntryReadThread kind:bss addr:0x02127634
 gFileEntryReadThreadEnabled kind:bss addr:0x021276f4
 data_021276f8 kind:bss addr:0x021276f8
@@ -7810,7 +7811,8 @@ gSndArchiveBuffer kind:bss addr:0x02129038
 gSndPlayers kind:bss addr:0x0212903c
 gBattlePendingUnitWindowSelectionStorage kind:bss addr:0x021298ac
 gBattleFirstUnitWindowSelectionDescriptor kind:bss addr:0x021298b0
-data_021298b8 kind:bss addr:0x021298b8
+gBattleFirstUnitWindowSelectedSlotIndex kind:bss addr:0x021298b8
+data_021298b9 kind:bss addr:0x021298b9
 data_021298bc kind:bss addr:0x021298bc
 gMapCursorSnapshotTileY kind:bss addr:0x021298d2
 gMapCursorSnapshotTileX kind:bss addr:0x021298d3
@@ -7901,7 +7903,8 @@ gBattleTileSearchQueueAndWorkerStack kind:bss addr:0x0212ef14
 gBattleTileSearchWorkerQueueHandleStorage kind:bss addr:0x0212ef1c
 gEventArchiveIndices kind:bss addr:0x0212ef24
 gEventResources kind:bss addr:0x0212ef38
-data_0212ef60 kind:bss addr:0x0212ef60
+gEventScriptScenePresentationState kind:bss addr:0x0212ef60
+data_0212ef61 kind:bss addr:0x0212ef61
 gEventScriptFirstTaskRecordMarker kind:bss addr:0x0212ef62
 data_0212ef63 kind:bss addr:0x0212ef63
 gEventScriptTaskIndexRecordTailStorage kind:bss addr:0x0212ef64
@@ -7956,7 +7959,7 @@ gMenuGraphicsSubResourcePositionLoadState kind:bss addr:0x021301f4
 gMenuGraphicsBufferCopyCacheEntries kind:bss addr:0x021301fc
 gMenuGraphicsLowerSubDisplayTextTilemapBackup kind:bss addr:0x0213028c
 gMenuGraphicsUpperSubDisplayTextTilemapBackup kind:bss addr:0x0213038c
-data_0213050c kind:bss addr:0x0213050c
+gMenuGraphicsUnitResourceState kind:bss addr:0x0213050c
 data_02130510 kind:bss addr:0x02130510
 gMenuGraphicsFirstStripSlotXStep kind:bss addr:0x0213051c
 data_0213051e kind:bss addr:0x0213051e
@@ -7972,7 +7975,8 @@ gMenuGraphicsUnitStripScaleStepFx12 kind:bss addr:0x021306cc
 gMenuGraphicsUnitStripSecondaryScaleState kind:bss addr:0x021306d0
 data_021306d8 kind:bss addr:0x021306d8
 gMenuGraphicsUnitListTransitionPayload kind:bss addr:0x021306dc
-data_0213073c kind:bss addr:0x0213073c
+gMenuGraphicsFirstQueuedUnitStripShiftActive kind:bss addr:0x0213073c
+data_0213073d kind:bss addr:0x0213073d
 gMenuGraphicsFirstQueuedUnitStripShiftMode kind:bss addr:0x02130740
 gMenuGraphicsFirstQueuedUnitStripShiftUnits kind:bss addr:0x02130744
 gMenuGraphicsFirstQueuedUnitStripShiftStepCount kind:bss addr:0x02130768
@@ -8130,7 +8134,8 @@ gDualScreen3DRenderState kind:bss addr:0x02131bec
 gDualScreen3DAudioArchivePathBuffer kind:bss addr:0x02131c3c
 data_02131c7c kind:bss addr:0x02131c7c
 data_02131c90 kind:bss addr:0x02131c90
-data_02131cbc kind:bss addr:0x02131cbc
+gTextSubstitutionToken18MessageId kind:bss addr:0x02131cbc
+data_02131cbe kind:bss addr:0x02131cbe
 gAuctionProgressEventMessageId kind:bss addr:0x02131cc0
 gAuctionThresholdLabelMessageId kind:bss addr:0x02131cc4
 gAuctionTextToken28Value kind:bss addr:0x02131cc8
