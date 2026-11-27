@@ -5728,7 +5728,7 @@ src/main/Ability_IsKindEight.c:
     complete
     .text       start:0x02046e6c end:0x02046e88
 
-src/main/func_02046e88.c:
+src/main/Ability_AllowsAiReferenceAbilityComparison.c:
     complete
     .text       start:0x02046e88 end:0x02046ea8
 
@@ -5740,15 +5740,15 @@ src/main/Ability_UsesDiamondTargetingExceptAdjacentCase.c:
     complete
     .text       start:0x02046ec4 end:0x02046efc
 
-src/main/func_02046efc.c:
+src/main/Ability_PassesAiFilterModeFour.c:
     complete
     .text       start:0x02046efc end:0x02046f1c
 
-src/main/func_02046f1c.c:
+src/main/Ability_PassesAiFilterModeThree.c:
     complete
     .text       start:0x02046f1c end:0x02046f3c
 
-src/main/func_02046f3c.c:
+src/main/Ability_PassesAiFilterModeOne.c:
     complete
     .text       start:0x02046f3c end:0x02046f5c
 
@@ -5920,7 +5920,7 @@ src/main/Ability_IsKindNine.c:
     complete
     .text       start:0x0204570c end:0x02045728
 
-src/main/func_02045728.c:
+src/main/Ability_PassesRestrictedAiAbilityFilter.c:
     complete
     .text       start:0x02045728 end:0x02045748
 
@@ -8552,11 +8552,11 @@ src/main/func_0206a2a8.c:
     complete
     .text       start:0x0206a2a8 end:0x0206a2c0
 
-src/main/func_0206a308.c:
+src/main/ScriptBuiltin_SetResultZeroOpcode143.c:
     complete
     .text       start:0x0206a308 end:0x0206a320
 
-src/main/func_0206a320.c:
+src/main/ScriptBuiltin_SetResultOneOpcode144.c:
     complete
     .text       start:0x0206a320 end:0x0206a338
 
@@ -11828,7 +11828,7 @@ src/main/EventScript_StartQueuedModeScript.c:
     complete
     .text       start:0x02093d0c end:0x02093e0c
 
-src/main/func_02093c1c.c:
+src/main/EventScript_GetSecondaryResourceSection.c:
     complete
     .text       start:0x02093c1c end:0x02093c2c
 
@@ -12012,11 +12012,11 @@ src/main/EventAudio_LoadMidi.c:
     complete
     .text       start:0x02098ea4 end:0x02098edc
 
-src/main/func_02096e84.c:
+src/main/ScriptBuiltin_ReturnZeroForOpcode143.c:
     complete
     .text       start:0x02096e84 end:0x02096e8c
 
-src/main/func_02096e8c.c:
+src/main/ScriptBuiltin_ReturnOneForOpcode144.c:
     complete
     .text       start:0x02096e8c end:0x02096e94
 
