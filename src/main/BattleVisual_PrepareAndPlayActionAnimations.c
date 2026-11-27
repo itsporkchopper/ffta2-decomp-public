@@ -51,7 +51,7 @@ extern R *SystemData_GetAbilityVisualEntry(u32 id);
 extern void AbilityEntry_GetData(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(void *g, u32 h);
-extern s32 func_02059668(u8 *h);
+extern s32 UnitActor_IsHideMarked(u8 *h);
 extern s32 Unit_TestFlag(u32 h, u32 k);
 extern void UnitActor_QueueFadeByUnit(u32 h, u32 k, u32 z);
 extern u8 *Battle_GetContext(void);
@@ -117,7 +117,7 @@ u32 BattleVisual_PrepareAndPlayActionAnimations(G *a0, S *s, O *o)
     t = 0;
     if (s->f38 != 0) {
         h = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
-        if (func_02059668(h) != 0) {
+        if (UnitActor_IsHideMarked(h) != 0) {
             if (Unit_TestFlag(s->f38, 0xe) == 0) {
                 UnitActor_QueueFadeByUnit(s->f38, 0x10, 1);
                 WAIT_LOAD(1)

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 pad[6]; s32 f18; s32 f1c; } S24;
-extern u8 data_02130ed0[], data_02130eac[], gMenuGraphicsSharedSubBg0TilemapResource[], gMenuGraphicsTilemapTemplateLoadState[], gMenuGraphicsSharedSubBg0TilemapResource6[];
+extern u8 gMenuGraphicsSharedSubBgPaletteResource[], gMenuGraphicsSharedSubBg0CharacterResource[], gMenuGraphicsSharedSubBg0TilemapResource[], gMenuGraphicsTilemapTemplateLoadState[], gMenuGraphicsSharedSubBg0TilemapResource6[];
 extern S24 gMenuGraphicsSubDigitCharacterResource;
 extern u8 gMenuGraphicsUnitStripObjPaletteResource[], gMenuGraphicsSharedSubObjPaletteResource7[], data_02130da0[], data_02130d78[];
 extern void MenuGraphics_ReleaseSubBgPalette(void *, s32);
@@ -14,8 +14,8 @@ extern void MenuGraphics_ClearSubResourcePositionLoad(void);
 void MenuGraphics_ReleaseSharedSubResources(void)
 {
     s32 v;
-    MenuGraphics_ReleaseSubBgPalette(data_02130ed0, 1);
-    MenuGraphics_ReleaseSubBgCharacters(data_02130eac, 0, 1);
+    MenuGraphics_ReleaseSubBgPalette(gMenuGraphicsSharedSubBgPaletteResource, 1);
+    MenuGraphics_ReleaseSubBgCharacters(gMenuGraphicsSharedSubBg0CharacterResource, 0, 1);
     MenuGraphics_ReleaseSubBgTilemap(gMenuGraphicsSharedSubBg0TilemapResource, 0, 1);
     MenuGraphics_ReleaseSubBgTilemap(gMenuGraphicsTilemapTemplateLoadState, 0, 1);
     MenuGraphics_ReleaseSubBgTilemap(gMenuGraphicsSharedSubBg0TilemapResource6, 0, 1);

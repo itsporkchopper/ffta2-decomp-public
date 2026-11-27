@@ -5,18 +5,18 @@ static inline s32 fxm(s32 a, s32 b)
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
 
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 
 #pragma opt_propagation off
 s32 *Mtx_BuildRotationZYX(u32 *ang, s32 *m)
 {
-    u32 sA = data_02114774[((u16)ang[0] >> 4) * 2];
-    u32 sB = data_02114774[((u16)ang[1] >> 4) * 2];
-    u32 sC = data_02114774[((u16)ang[2] >> 4) * 2];
+    u32 sA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2];
+    u32 sB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2];
+    u32 sC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2];
     s32 P, S;
-    u32 cA = data_02114774[((u16)ang[0] >> 4) * 2 + 1];
-    u32 cB = data_02114774[((u16)ang[1] >> 4) * 2 + 1];
-    u32 cC = data_02114774[((u16)ang[2] >> 4) * 2 + 1];
+    u32 cA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2 + 1];
+    u32 cB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2 + 1];
+    u32 cC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2 + 1];
     m[0] = fxm(cB, cC);
     m[4] = -fxm(cB, sC);
     P = fxm(sA, sB);

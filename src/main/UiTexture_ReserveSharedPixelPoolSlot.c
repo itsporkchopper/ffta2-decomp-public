@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } gUiTextureSharedPixelPoolOffset;
-extern s32 data_0212f320[];
+extern s32 gUiTextureSharedPixelPoolSlotsAndCount[];
 s32 UiTexture_ReserveSharedPixelPoolSlot(s32 a)
 {
     s32 base; s32 i;
@@ -11,9 +11,9 @@ s32 UiTexture_ReserveSharedPixelPoolSlot(s32 a)
         i = 0;
         goto cond;
 body:
-        if (data_0212f320[i] == -1) {
-            data_0212f320[i] = base + i * 9 * 0x400;
-            return data_0212f320[i];
+        if (gUiTextureSharedPixelPoolSlotsAndCount[i] == -1) {
+            gUiTextureSharedPixelPoolSlotsAndCount[i] = base + i * 9 * 0x400;
+            return gUiTextureSharedPixelPoolSlotsAndCount[i];
         }
         i++;
 cond:

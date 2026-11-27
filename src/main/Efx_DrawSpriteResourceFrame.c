@@ -23,7 +23,7 @@ typedef struct {
     u8 p6d[0x80 - 0x6d];
 } E;
 
-extern const volatile s16 data_02114774[];
+extern const volatile s16 gFxSinCosFirstQuadrantView[];
 
 extern E *Efx_GetSpriteFrameByIndex(void *o, s32 idx, s32 mode);
 extern u8 Graphics_AdvancePolygonId(void);
@@ -134,8 +134,8 @@ top:
         ta.f30 = r.b;
         ang = (u16)s->f28 >> 4;
         ang <<= 1;
-        cs = data_02114774[ang + 1];
-        MTX_RotAxis33(m, axis, data_02114774[ang], cs);
+        cs = gFxSinCosFirstQuadrantView[ang + 1];
+        MTX_RotAxis33(m, axis, gFxSinCosFirstQuadrantView[ang], cs);
         sx = -0x1000;
         sy = -0x1000;
         j = 0;

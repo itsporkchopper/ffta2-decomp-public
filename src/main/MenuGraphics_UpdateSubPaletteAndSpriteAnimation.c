@@ -6,7 +6,7 @@ typedef struct { u32 pos; s8 dir; } A;
 typedef struct { u32 pad[3]; u8 *f0c; } H;
 extern G gMenuGraphicsSubTilemapSceneControl;
 extern A data_0211e770;
-extern H data_02132280;
+extern H gMenuGraphicsSubTilemapSceneSpriteResource;
 extern const Tab gMenuGraphicsAnimatedSubSpriteYPositions;
 extern s32 MenuGraphics_GetSavedSubTilemapVariant(void);
 extern s32 func_020d3a5c(void);
@@ -64,7 +64,7 @@ void MenuGraphics_UpdateSubPaletteAndSpriteAnimation(void)
     {
         s32 v = 0x58;
         if ((u32)m > 0x14) v = 0xc8;
-        MenuGraphics_DrawSubSprites(-1, data_02132280.f0c + (b33 / 2 + 5) * 8, v, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
+        MenuGraphics_DrawSubSprites(-1, gMenuGraphicsSubTilemapSceneSpriteResource.f0c + (b33 / 2 + 5) * 8, v, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
     }
     gMenuGraphicsSubTilemapSceneControl.b33++;
     G2x_SetBlendAlpha_(0x4001050, 0, 0x1f, 6, 8);

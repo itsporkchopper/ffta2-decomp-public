@@ -49,7 +49,7 @@ extern G gGraphicsCurrentScreenFadeValues;
 extern T gGraphicsFirstActorPaletteTransformBufferState[];
 extern T gGraphicsMapPaletteTransformState[];
 extern U data_0212edd8;
-extern u8 data_0212eb54[];
+extern u8 gGraphicsPaletteTransformElapsedSteps[];
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
 extern u8 *Battle_GetContext(void);
@@ -158,7 +158,7 @@ s32 Graphics_ConfigureScenePaletteTransform(A *a0)
             if (((U *)t)->r != 0) Mem_FreeAny(((U *)t)->r);
             if (((U *)t)->g != 0) Mem_FreeAny(((U *)t)->g);
             if (((U *)t)->b != 0) Mem_FreeAny(((U *)t)->b);
-            MI_CpuFill8(data_0212eb54, 0, 0x2a8);
+            MI_CpuFill8(gGraphicsPaletteTransformElapsedSteps, 0, 0x2a8);
             gGraphicsCurrentScreenFadeValues.f2bc = -1;
         }
         s = Battle_GetContext();

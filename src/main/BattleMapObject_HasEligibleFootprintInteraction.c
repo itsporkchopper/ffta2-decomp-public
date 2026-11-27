@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p[0x12]; u8 f12; } Q;
-extern s32 func_020faf54(void *);
+extern s32 BattleMapObject_PassesUnitInteractionFilter(void *);
 extern s32 Unit_GetFootprintTiles(u8 *, void *, void *, void *);
 extern Q *BattleMapObject_FindFirstEntryAtTile(void *, u32, u32);
 extern Q *BattleMapObject_FindNextEntryAtTile(void *, u32, u32);
@@ -14,7 +14,7 @@ s32 BattleMapObject_HasEligibleFootprintInteraction(void *o, void *a, void *b, v
     s32 n;
     s32 i;
     Q *q;
-    if (func_020faf54(c) == 0) return 0;
+    if (BattleMapObject_PassesUnitInteractionFilter(c) == 0) return 0;
     n = Unit_GetFootprintTiles(buf, c, a, b);
     i = 0;
     p = buf;

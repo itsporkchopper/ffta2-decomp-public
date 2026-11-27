@@ -5,7 +5,7 @@ typedef struct { u16 h0, h2; u16 l[8]; s32 f0 : 1; s32 f1 : 1; u8 b18; } W;
 typedef struct { u8 p[0x90]; u16 h90; } G;
 typedef struct { u8 p[0x3390]; u16 h3390; } G2;
 extern s16 data_0211e482[];
-extern u8 data_02131b78[];
+extern u8 gMenuWidgetEntryOrderCompactionPending[];
 extern R *func_020f21b8(u32 id);
 extern void MenuWidget_CompactSavedEntryStateOrders(u32 i);
 extern void MenuWidget_DecrementSavedEntryStateOrders(u32 i);
@@ -60,7 +60,7 @@ void MenuWidget_TransitionEntryState(u32 id, u32 state, P *p)
         }
         r->b2 = v;
         data_0211e482[i] = v;
-        data_02131b78[i] = 1;
+        gMenuWidgetEntryOrderCompactionPending[i] = 1;
     }
     a = func_020f222c(r);
     *(u8 *)r = (*(u8 *)r & ~0xf) | (state & 0xf);

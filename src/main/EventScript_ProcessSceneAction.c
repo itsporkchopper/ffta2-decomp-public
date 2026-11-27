@@ -6,7 +6,7 @@ extern s32 EventScript_GetQueueCount(void);
 extern u32 EventScript_GetPendingSceneResourceEntryId(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
 extern void SaveData_GetByteVariable(s32);
-extern u32 func_020f5a10(void);
+extern u32 MenuWidget_FindFirstEntryMappedToValueIncludingOverrides(void);
 extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern s32 SystemData_GetEntryResourceRecord(u32);
 extern s32 func_020cb288(u32);
@@ -42,7 +42,7 @@ s32 EventScript_ProcessSceneAction(s32 a)
     if (a != 8) return r4;
     a = r4;
     SaveData_GetByteVariable(0x15);
-    r5 = func_020f5a10();
+    r5 = MenuWidget_FindFirstEntryMappedToValueIncludingOverrides();
 L1:
     if (r5 != 0xffff) {
         EventScript_ResetSceneLocalVariablesAndFlags();

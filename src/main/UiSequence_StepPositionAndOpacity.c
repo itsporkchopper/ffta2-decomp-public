@@ -20,7 +20,7 @@ typedef struct {
     s16 y;
 } D;
 
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern s32 _s32_div_f(s32 a, s32 b);
 
 BOOL UiSequence_StepPositionAndOpacity(O *o, D *d)
@@ -42,8 +42,8 @@ BOOL UiSequence_StepPositionAndOpacity(O *o, D *d)
             dy = 0;
         } else {
             a = _s32_div_f(o->fa4 << 14, d->n);
-            dx = d->x - ((d->x * data_02114774[(a >> 4) * 2]) / 4096);
-            dy = d->y - ((d->y * data_02114774[(a >> 4) * 2]) / 4096);
+            dx = d->x - ((d->x * gFxSinCosFirstQuadrantView[(a >> 4) * 2]) / 4096);
+            dy = d->y - ((d->y * gFxSinCosFirstQuadrantView[(a >> 4) * 2]) / 4096);
         }
         o->f1c = o->f84 + dx;
         o->f1e = o->f86 + dy;
@@ -53,7 +53,7 @@ BOOL UiSequence_StepPositionAndOpacity(O *o, D *d)
             dy = d->y;
         } else {
             a = _s32_div_f(o->fa4 << 14, d->n);
-            m = 0x1000 - data_02114774[(a >> 4) * 2 + 1];
+            m = 0x1000 - gFxSinCosFirstQuadrantView[(a >> 4) * 2 + 1];
             dx = (d->x * m) / 4096;
             dy = (d->y * m) / 4096;
         }

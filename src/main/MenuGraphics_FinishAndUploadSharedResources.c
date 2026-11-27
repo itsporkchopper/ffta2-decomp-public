@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u32 pad[6]; u8 *f18; s32 f1c; } S24;
 extern struct { u32 pad[3]; u32 fc; u32 f10; s32 f14; } data_02130174;
-extern u8 data_02130ed0[], data_02130eac[], gMenuGraphicsSharedSubBg0TilemapResource6[], gMenuGraphicsSharedSubBg0TilemapResource[];
+extern u8 gMenuGraphicsSharedSubBgPaletteResource[], gMenuGraphicsSharedSubBg0CharacterResource[], gMenuGraphicsSharedSubBg0TilemapResource6[], gMenuGraphicsSharedSubBg0TilemapResource[];
 extern S24 gMenuGraphicsTilemapTemplateLoadState;
 extern S24 gMenuGraphicsSubDigitCharacterResource;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7[], gMenuGraphicsUnitStripObjPaletteResource[], data_02130d78[], data_02130da0[];
-extern u8 data_0213038c[], data_0213028c[];
+extern u8 data_0213038c[], gMenuGraphicsLowerSubDisplayTextTilemapBackup[];
 extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void MenuGraphics_UploadSubBgPalette(void *);
 extern s32 MenuGraphics_FinishCharacterLoad(void *);
@@ -26,10 +26,10 @@ s32 MenuGraphics_FinishAndUploadSharedResources(void)
 {
     s32 r = 1;
     if (data_02130174.fc == 0) return 0;
-    if (MenuGraphics_FinishResourceLoad(data_02130ed0) == 0) r = 0;
-    else MenuGraphics_UploadSubBgPalette(data_02130ed0);
-    if (MenuGraphics_FinishCharacterLoad(data_02130eac) == 0) r = 0;
-    else MenuGraphics_UploadSubBgCharacters(data_02130eac, 0);
+    if (MenuGraphics_FinishResourceLoad(gMenuGraphicsSharedSubBgPaletteResource) == 0) r = 0;
+    else MenuGraphics_UploadSubBgPalette(gMenuGraphicsSharedSubBgPaletteResource);
+    if (MenuGraphics_FinishCharacterLoad(gMenuGraphicsSharedSubBg0CharacterResource) == 0) r = 0;
+    else MenuGraphics_UploadSubBgCharacters(gMenuGraphicsSharedSubBg0CharacterResource, 0);
     if (data_02130174.f14 != 0xc && data_02130174.f14 != 0xd) {
         if (MenuGraphics_FinishTilemapLoad(gMenuGraphicsSharedSubBg0TilemapResource6) == 0) r = 0;
         else MenuGraphics_UploadSubBgTilemap(gMenuGraphicsSharedSubBg0TilemapResource6, 0);
@@ -41,7 +41,7 @@ s32 MenuGraphics_FinishAndUploadSharedResources(void)
     if (MenuGraphics_FinishTilemapLoad(&gMenuGraphicsTilemapTemplateLoadState) != 0) {
         if (gMenuGraphicsTilemapTemplateLoadState.f18 != 0) {
             MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18, data_0213038c, 0x180);
-            MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18 + 0x1c0, data_0213028c, 0x100);
+            MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18 + 0x1c0, gMenuGraphicsLowerSubDisplayTextTilemapBackup, 0x100);
             MenuGraphics_ReleaseSubBgTilemap(&gMenuGraphicsTilemapTemplateLoadState, 0, 0);
         }
     } else {

@@ -2,7 +2,7 @@
 
 typedef struct V { s32 x, y, z, w; } V;
 typedef struct M { s32 m[16]; } M;
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 extern void Vec3_SubtractInPlace(void *a, void *b);
 extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
 extern s32 Curve_EvaluateChannel(void *a, void *b);
@@ -35,8 +35,8 @@ void EfxTransform_EvaluatePathControlPoint(u8 *controlPointCurves, void *curvePo
     angle = Curve_EvaluateChannel(controlPointCurves + 0x20, curvePosition);
     v50.x = 0;
     trigIndex = ((u16)angle >> 4) * 2;
-    v50.y = (radius * data_02114774[trigIndex]) >> 12;
-    v50.z = (radius * data_02114774[trigIndex + 1]) >> 12;
+    v50.y = (radius * gFxSinCosFirstQuadrantView[trigIndex]) >> 12;
+    v50.z = (radius * gFxSinCosFirstQuadrantView[trigIndex + 1]) >> 12;
     Mtx_TransformPoint(&v50, &v50);
     *positionOut = v50;
 }

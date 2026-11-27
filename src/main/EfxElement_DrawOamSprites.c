@@ -59,7 +59,7 @@ typedef struct {
 typedef struct { u32 a; u16 b; } Oam;
 
 extern u32 gEfxOamSpriteDrawingEnabled;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
 extern void DualScreen3D_SetHBlankLayerSplitMode(s32 a);
@@ -209,8 +209,8 @@ body:
             ang = o->ff8;
             idx = ((u16)ang) >> 4;
             k = idx * 2;
-            sn = *(s16 *)((u8 *)data_02114774 + k * 2);
-            cs = *(s16 *)((u8 *)data_02114774 + (k + 1) * 2);
+            sn = *(s16 *)((u8 *)gFxSinCosFirstQuadrantView + k * 2);
+            cs = *(s16 *)((u8 *)gFxSinCosFirstQuadrantView + (k + 1) * 2);
             m[0] = FX_Div(cs, o->f100);
             m[1] = FX_Div(sn, o->f100);
             m[2] = FX_Div(-sn, o->f104);

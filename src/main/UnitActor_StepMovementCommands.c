@@ -33,7 +33,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *UnitActor_GetUnit(u8 *b);
 extern s32 Unit_GetMovementTileHeight(void *p, s32 x, s32 y);
 extern void func_0208328c(s32 x);
-extern s32 func_0205f404(void *p);
+extern s32 Unit_UsesDelayedMovementTransitionEffect(void *p);
 extern s32 func_020248a0(void);
 extern s32 Efx_RequestUnitTransitionResource(void);
 extern s32 Efx_IsHandleReadyOrAbsent(s32 x);
@@ -411,7 +411,7 @@ top:
         if (U8(0x87) == 0) {
             MI_CpuFill8(b + 0x8c, again, 8);
             func_0208328c(1);
-            if (func_0205f404(UnitActor_GetUnit(b)) != 0) S32(0x8c) = func_020248a0();
+            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(b)) != 0) S32(0x8c) = func_020248a0();
             else S32(0x8c) = Efx_RequestUnitTransitionResource();
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 1) {
@@ -421,7 +421,7 @@ top:
             L.l10 = Unit_GetProperty(UnitActor_GetUnit(b), 2);
             U8(0x87) = U8(0x87) + 1;
             EfxPool_CreateInstanceWithInitialData(S32(0x8c), &L.l10, 1);
-            if (func_0205f404(UnitActor_GetUnit(b)) != 0) {
+            if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(b)) != 0) {
                 U8(0x93) = 0x32;
                 break;
             }

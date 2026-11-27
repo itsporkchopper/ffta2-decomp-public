@@ -4,9 +4,9 @@ typedef struct { u32 pad[2]; u32 f8, fc; } R;
 extern E gHeaps[];
 extern u8 gHeapEntryPools[];
 extern u8 data_0212f154[];
-extern u8 data_0212f140[];
+extern u8 gGraphicsSharedTextureHeapRange[];
 extern u8 data_0212f208[];
-extern u8 data_0212f148[];
+extern u8 gGraphicsSharedTextureHeapListsAndId[];
 extern void Heap_ResetFreeRegions(void *, void *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
@@ -14,7 +14,7 @@ extern void GraphicsHeap_ResetById(u32);
 void GraphicsHeap_ConfigureDualScreenEffectLayout(void) {
     R *r;
     Heap_ResetFreeRegions(data_0212f154, gHeapEntryPools, 4);
-    Heap_ResetFreeRegions(data_0212f140, gHeapEntryPools, 4);
+    Heap_ResetFreeRegions(gGraphicsSharedTextureHeapRange, gHeapEntryPools, 4);
     Heap_ResetFreeRegions(data_0212f208, gHeapEntryPools, 3);
     GraphicsHeap_ResetById(1);
     gHeaps[1].a = 0x18000;
@@ -22,6 +22,6 @@ void GraphicsHeap_ConfigureDualScreenEffectLayout(void) {
     r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
     r->f8 = gHeaps[1].a;
     r->fc = gHeaps[1].b;
-    DList_Append(r, data_0212f148);
+    DList_Append(r, gGraphicsSharedTextureHeapListsAndId);
     gHeaps[1].e = 1;
 }

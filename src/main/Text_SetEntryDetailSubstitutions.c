@@ -22,17 +22,17 @@ typedef struct {
 } P;
 extern s32 gTextEntryDetailSubstitutionValue;
 extern u16 data_02131bb2;
-extern s32 data_02131bac;
-extern u16 data_02131bb0;
-extern s32 data_02131ba8;
-extern u16 data_02131ba6;
-extern s32 data_02131b9c;
-extern u16 data_02131ba4;
-extern s32 data_02131b98;
-extern u16 data_02131ba2;
-extern s32 data_02131b94;
-extern u16 data_02131ba0;
-extern s32 data_02131b90;
+extern s32 gTextSubstitutionToken5Value;
+extern u16 gTextSubstitutionToken6MessageId;
+extern s32 gTextSubstitutionToken7Value;
+extern u16 gTextSubstitutionToken8MessageId;
+extern s32 gTextSubstitutionToken9Value;
+extern u16 gTextSubstitutionToken10MessageId;
+extern s32 gTextSubstitutionToken11Value;
+extern u16 gTextSubstitutionToken41MessageId;
+extern s32 gTextSubstitutionToken42Value;
+extern u16 gTextSubstitutionToken43MessageId;
+extern s32 gTextSubstitutionToken44Value;
 extern s32 Inventory_GetOwnedMinusEquippedCount(u32);
 void Text_SetEntryDetailSubstitutions(P *p)
 {
@@ -44,29 +44,29 @@ void Text_SetEntryDetailSubstitutions(P *p)
         a = p->fc;
         b = a - Inventory_GetOwnedMinusEquippedCount(p->fa);
         if (b <= 0) b = a;
-        data_02131bac = b;
+        gTextSubstitutionToken5Value = b;
     }
     if (p->f8 >= 2) {
-        data_02131bb0 = p->fe + 0x2af8;
+        gTextSubstitutionToken6MessageId = p->fe + 0x2af8;
         a = p->f10;
         b = a - Inventory_GetOwnedMinusEquippedCount(p->fe);
         if (b <= 0) b = a;
-        data_02131ba8 = b;
+        gTextSubstitutionToken7Value = b;
     }
     if (p->f12 >= 1) {
-        data_02131ba6 = p->f13 + 0x429b;
-        data_02131b9c = p->f14;
+        gTextSubstitutionToken8MessageId = p->f13 + 0x429b;
+        gTextSubstitutionToken9Value = p->f14;
     }
     if (p->f12 >= 2) {
-        data_02131ba4 = p->f15 + 0x429b;
-        data_02131b98 = p->f16;
+        gTextSubstitutionToken10MessageId = p->f15 + 0x429b;
+        gTextSubstitutionToken11Value = p->f16;
     }
     if (p->f12 >= 3) {
-        data_02131ba2 = p->f17 + 0x429b;
-        data_02131b94 = p->f18;
+        gTextSubstitutionToken41MessageId = p->f17 + 0x429b;
+        gTextSubstitutionToken42Value = p->f18;
     }
     if (p->f12 >= 4) {
-        data_02131ba0 = p->f19 + 0x429b;
-        data_02131b90 = p->f1a;
+        gTextSubstitutionToken43MessageId = p->f19 + 0x429b;
+        gTextSubstitutionToken44Value = p->f1a;
     }
 }

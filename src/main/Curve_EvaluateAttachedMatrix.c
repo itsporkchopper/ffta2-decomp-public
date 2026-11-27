@@ -12,9 +12,9 @@ typedef struct {
 typedef struct { s16 a, b; } SP;
 extern G *gEfxCurrentInstance;
 extern SP gFxSinCosSecondQuadrantView;
-extern SP data_02116774;
-extern s16 data_02117674[];
-extern s16 data_02114774[];
+extern SP gFxSinCosThirdQuadrantPrefixView;
+extern s16 gFxSinCosThirdQuadrantTailAndFourthQuadrantView[];
+extern s16 gFxSinCosFirstQuadrantView[];
 extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
@@ -203,20 +203,20 @@ s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatr
             } else if (b1 != 0 && gEfxCurrentInstance->b2 != 0) {
                 if (transform->resource->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
-                    { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
+                    { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
                     MTX_Concat44(&m4, &mc, &mc);
                     t = (u16)(transform->resource->ab * 0xffff / 360);
                 } else {
-                    { volatile SP *p = &data_02116774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
+                    { volatile SP *p = &gFxSinCosThirdQuadrantPrefixView; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
                     t = (u16)(transform->resource->aa * 0xffff / 360);
                 }
             } else {
-                { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&mc, v0, v1); }
+                { volatile s16 *p = gFxSinCosThirdQuadrantTailAndFourthQuadrantView; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&mc, v0, v1); }
                 t = (u16)(transform->resource->ab * 0xffff / 360);
             }
             {
                 s32 k = ((u16)t >> 4) * 2;
-                { volatile s16 *p = data_02114774; s32 v1 = p[k + 1]; s32 v0 = p[k]; MTX_RotX44_(&m8, v0, v1); }
+                { volatile s16 *p = gFxSinCosFirstQuadrantView; s32 v1 = p[k + 1]; s32 v0 = p[k]; MTX_RotX44_(&m8, v0, v1); }
                 MTX_Concat44(&mc, &m8, &mc);
                 MTX_Concat44(out, &mc, out);
             }

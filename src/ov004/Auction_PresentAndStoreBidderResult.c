@@ -6,8 +6,8 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern s8 data_021318a6;
-extern u16 data_02131cd6;
-extern u8 data_021318e0[];
+extern u16 gTextSubstitutionToken13MessageId;
+extern u8 gAuctionBidderResultFlags[];
 extern s32 gAuctionTextToken28Value;
 extern s32 gAuctionTextToken27Value;
 
@@ -50,11 +50,11 @@ b1:
 c1:
     if (i < func_020e8b6c()) goto b1;
     if (B8(0x924) == 0x20) {
-        data_02131cd6 = 0x32e8;
-        data_021318e0[B8(0x972)] = 1;
+        gTextSubstitutionToken13MessageId = 0x32e8;
+        gAuctionBidderResultFlags[B8(0x972)] = 1;
     } else {
-        data_02131cd6 = (u16)(B8(0x924) + 0x32c8);
-        data_021318e0[B8(0x972)] = 0;
+        gTextSubstitutionToken13MessageId = (u16)(B8(0x924) + 0x32c8);
+        gAuctionBidderResultFlags[B8(0x972)] = 0;
     }
     i = 0;
     goto c2;

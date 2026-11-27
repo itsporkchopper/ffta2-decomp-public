@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 func_020f5e88(u32 a);
+extern u32 MenuWidget_GetTextContentOrder(u32 a);
 extern u32 MenuWidget_GetMessageImageOrder(u32 a);
-extern u8 *func_020cb308(u32 a);
+extern u8 *SystemData_GetMenuTextContentRecord(u32 a);
 extern u8 *func_020cb344(u32 a);
 
 u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
@@ -12,7 +12,7 @@ u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
     case 1:
     case 2:
         if (b == 0) {
-            r = func_020f5e88(a);
+            r = MenuWidget_GetTextContentOrder(a);
         } else {
             r = MenuWidget_GetMessageImageOrder(a);
         }
@@ -22,7 +22,7 @@ u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
         break;
     case 6:
         if (b == 0) {
-            r = func_020cb308(a)[0xb];
+            r = SystemData_GetMenuTextContentRecord(a)[0xb];
         } else {
             r = func_020cb344(a)[4];
         }

@@ -8,7 +8,7 @@ typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 
 
 extern u8 *gAuctionSub;
 extern s8 gAuctionOutcomeSequencePending;
-extern u8 data_021318e0[];
+extern u8 gAuctionBidderResultFlags[];
 extern u8 *func_020e89a0(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
 extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
@@ -157,7 +157,7 @@ unit_cond:
         i = 0;
         goto reward_count_cond;
 reward_count_body:
-        if (data_021318e0[i] != 0) n++;
+        if (gAuctionBidderResultFlags[i] != 0) n++;
         i++;
 reward_count_cond:
         if (i < 4) goto reward_count_body;
@@ -173,7 +173,7 @@ reward_count_cond:
             i = 0;
             goto reward_cond;
 reward_body:
-            if (data_021318e0[i] != 0) {
+            if (gAuctionBidderResultFlags[i] != 0) {
                     h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i] * 2 + 0x2c);
                     Text_SetPrimaryArgument(h);
                     Text_SetSecondaryArgument(1);

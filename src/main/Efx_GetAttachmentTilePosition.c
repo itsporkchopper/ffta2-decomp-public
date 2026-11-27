@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 
 extern u8 gEfxFirstAttachmentTileKey[];
-extern u8 data_02128051[];
+extern u8 gEfxFirstAttachmentTileX[];
 extern u8 data_02128052[];
 
 void Efx_GetAttachmentTilePosition(u32 a, u8 *b, u8 *c)
@@ -19,7 +19,7 @@ void Efx_GetAttachmentTilePosition(u32 a, u8 *b, u8 *c)
     goto cond;
 body:
     if (a == gEfxFirstAttachmentTileKey[i * 3]) {
-        *b = data_02128051[i * 3];
+        *b = gEfxFirstAttachmentTileX[i * 3];
         *c = data_02128052[i * 3];
         return;
     }

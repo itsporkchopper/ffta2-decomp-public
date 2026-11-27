@@ -14,7 +14,7 @@ typedef struct {
 } S;
 typedef struct { u8 pad[0x2d0]; S *f2d0; s32 f2d4; } O;
 
-extern s32 data_02131634;
+extern s32 gBattleScriptCounterTaskState;
 extern const char gBattleScriptActionProgramEntryArgumentFormat[];
 extern O *BattleScript_LoadProgramAndCreateVm(T *, s32);
 extern void strcpy(char *, s32);
@@ -42,7 +42,7 @@ void BattleScript_RunActionProgram(S *self, s32 b, O *o, Node *flag)
     s32 st, m;
         Q *q;
 
-    data_02131634 = 0;
+    gBattleScriptCounterTaskState = 0;
     if (o == 0) {
         o = BattleScript_LoadProgramAndCreateVm(self->f0, b);
     }
@@ -92,7 +92,7 @@ cond:
     if (self->f120 != 0) {
         ItemIconRenderer_DestroyOwned();
     }
-    if (data_02131634 != 0) {
+    if (gBattleScriptCounterTaskState != 0) {
         Task_Kill();
     }
     ScriptVm_Destroy(o);

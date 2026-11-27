@@ -7,7 +7,7 @@ extern void MenuGraphics_ClearKeyedVisualState(void *p);
 extern P *Task_Create(s32 a, void (*fn)(void), s32 b, s32 c);
 extern void DList_Append(void *o, void *d);
 extern void MenuGraphics_RunKeyedVisualTask(void);
-extern u8 data_021316e8;
+extern u8 gMenuGraphicsKeyedVisualListHead;
 
 void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d)
 {
@@ -25,5 +25,5 @@ void MenuGraphics_CreateKeyedVisualTask(u32 a, u32 b, u32 c, u32 d)
         o->fc = c | (b << 16);
         o->f0b = 1;
     }
-    DList_Append(o, &data_021316e8);
+    DList_Append(o, &gMenuGraphicsKeyedVisualListHead);
 }

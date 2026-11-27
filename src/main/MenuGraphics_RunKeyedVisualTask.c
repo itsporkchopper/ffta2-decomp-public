@@ -50,7 +50,7 @@ extern char gMenuGraphicsKeyedVisualArchivePathStorage[];
 extern char gMenuGraphicsKeyedVisualPaletteTextureKeyStorage[];
 extern char gMenuGraphicsKeyedVisualDrawTextureKeyStorage[];
 extern char gMenuGraphicsPairedKeyVisualDrawTextureKeyStorage[];
-extern char data_021316e8[];
+extern char gMenuGraphicsKeyedVisualListHead[];
 
 extern u32 FileEntry_OpenPacked(void *, void *, s32, s32);
 extern u32 FileEntry_GetSize(u32);
@@ -294,5 +294,5 @@ b5:
     i++;
 c5:
     if (i < 3) goto b5;
-    DList_RemoveAndFree(a->f8, data_021316e8);
+    DList_RemoveAndFree(a->f8, gMenuGraphicsKeyedVisualListHead);
 }

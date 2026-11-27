@@ -27,9 +27,9 @@ typedef struct { u32 n; u32 p[4]; } PN;
 typedef struct { V3 *v; u32 p[4]; } PV;
 typedef struct { u16 *h; u32 p[4]; } PH;
 extern PN gEfxFirstActorPaletteTransitionByteCount[];
-extern PV data_02128588[];
-extern PV data_0212858c[];
-extern PH data_02128590[];
+extern PV gEfxFirstActorPaletteTransitionSteps[];
+extern PV gEfxFirstActorPaletteTransitionValues[];
+extern PH gEfxFirstActorPaletteTransitionBuffer[];
 extern struct { u8 b; u8 p[0x13]; } data_02128594[];
 typedef struct { s32 v; u32 p[7]; } E32;
 
@@ -179,17 +179,17 @@ void Efx_UpdateSceneRuntime(void)
             goto dc;
         db:
             {
-                if (data_02128588[k].v != 0) {
-                    Mem_FreeAny(data_02128588[k].v);
-                    data_02128588[k].v = 0;
+                if (gEfxFirstActorPaletteTransitionSteps[k].v != 0) {
+                    Mem_FreeAny(gEfxFirstActorPaletteTransitionSteps[k].v);
+                    gEfxFirstActorPaletteTransitionSteps[k].v = 0;
                 }
-                if (data_0212858c[k].v != 0) {
-                    Mem_FreeAny(data_0212858c[k].v);
-                    data_0212858c[k].v = 0;
+                if (gEfxFirstActorPaletteTransitionValues[k].v != 0) {
+                    Mem_FreeAny(gEfxFirstActorPaletteTransitionValues[k].v);
+                    gEfxFirstActorPaletteTransitionValues[k].v = 0;
                 }
-                if (data_02128590[k].h != 0) {
-                    Mem_FreeAny(data_02128590[k].h);
-                    data_02128590[k].h = 0;
+                if (gEfxFirstActorPaletteTransitionBuffer[k].h != 0) {
+                    Mem_FreeAny(gEfxFirstActorPaletteTransitionBuffer[k].h);
+                    gEfxFirstActorPaletteTransitionBuffer[k].h = 0;
                 }
                 MI_CpuFill8(&gEfxFirstActorPaletteTransitionByteCount[k], 0, 0x14);
             }
@@ -218,7 +218,7 @@ void Efx_UpdateSceneRuntime(void)
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
-                    if (GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
+                    if (GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(active)), (u32)gEfxFirstActorPaletteTransitionBuffer[oi].h) == 0) {
                         data_02128594[oi].b = 1;
                     }
                 } else if (data_02128594[oi].b == 1) {
@@ -226,16 +226,16 @@ void Efx_UpdateSceneRuntime(void)
                     goto fc;
                 fb:
                     {
-                        u16 col = data_02128590[oi].h[k];
+                        u16 col = gEfxFirstActorPaletteTransitionBuffer[oi].h[k];
                         u8 r = col & 0x1f;
                         g = (col & 0x3e0) >> 5;
                         bl = (col & 0x7c00) >> 10;
-                        data_02128588[oi].v[k].x = (data_0212858c[oi].v[k].x - (r << 12)) / data_02128340.h0;
-                        data_02128588[oi].v[k].y = (data_0212858c[oi].v[k].y - (g << 12)) / data_02128340.h0;
-                        data_02128588[oi].v[k].z = (data_0212858c[oi].v[k].z - (bl << 12)) / data_02128340.h0;
-                        data_0212858c[oi].v[k].x = r << 12;
-                        data_0212858c[oi].v[k].y = g << 12;
-                        data_0212858c[oi].v[k].z = bl << 12;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].x = (gEfxFirstActorPaletteTransitionValues[oi].v[k].x - (r << 12)) / data_02128340.h0;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].y = (gEfxFirstActorPaletteTransitionValues[oi].v[k].y - (g << 12)) / data_02128340.h0;
+                        gEfxFirstActorPaletteTransitionSteps[oi].v[k].z = (gEfxFirstActorPaletteTransitionValues[oi].v[k].z - (bl << 12)) / data_02128340.h0;
+                        gEfxFirstActorPaletteTransitionValues[oi].v[k].x = r << 12;
+                        gEfxFirstActorPaletteTransitionValues[oi].v[k].y = g << 12;
+                        gEfxFirstActorPaletteTransitionValues[oi].v[k].z = bl << 12;
                     }
                     k++;
                 fc:
@@ -249,10 +249,10 @@ void Efx_UpdateSceneRuntime(void)
                     {
                         s32 dt; s32 py; s32 x; s32 y; s32 z; u32 kk;
                         kk = k * 12;
-                        b88 = data_02128588;
+                        b88 = gEfxFirstActorPaletteTransitionSteps;
                         e88 = b88 + oi;
                         dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                        b8c = data_0212858c;
+                        b8c = gEfxFirstActorPaletteTransitionValues;
                         e8c = b8c + oi;
                         x = e88->v[k].x * dt + e8c->v[k].x;
                         py = ((V3 *)((u8 *)e8c->v + kk))->y;
@@ -261,7 +261,7 @@ void Efx_UpdateSceneRuntime(void)
                         e8c->v[k].x = x;
                         e8c->v[k].y = y;
                         e8c->v[k].z = z;
-                        b90 = data_02128590;
+                        b90 = gEfxFirstActorPaletteTransitionBuffer;
                         e90 = b90 + oi;
                         e90->h[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
                     }
@@ -273,7 +273,7 @@ void Efx_UpdateSceneRuntime(void)
                     if (k < (cnt >> 1)) goto gb;
                     {
                         u32 off = oi * 20;
-                        TransferQueue_Push(1, UnitActor_GetPaletteAddress(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
+                        TransferQueue_Push(1, UnitActor_GetPaletteAddress(active), *(u32 *)((u8 *)gEfxFirstActorPaletteTransitionBuffer + off), cnt);
                     }
                 }
             }

@@ -1,6 +1,6 @@
 #include "types.h"
-extern struct { s32 a, b; } data_02131634;
+extern struct { s32 a, b; } gBattleScriptCounterTaskState;
 void BattleScriptNative_RunCounterTask(void)
 {
-    data_02131634.b++;
+    gBattleScriptCounterTaskState.b++;
 }

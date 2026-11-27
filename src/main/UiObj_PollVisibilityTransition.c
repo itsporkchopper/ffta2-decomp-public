@@ -43,7 +43,7 @@ typedef struct UiObjectTransitionAccess {
 typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 
 extern u32 gFrameCounter;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 UiObj_CallHandler(UiObjectTransitionAccess *o, UiObjectMessageAccess *v);
 extern u32 _u32_div_f(u32 a, u32 b);
@@ -88,7 +88,7 @@ s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object)
         samplePosition = object->transitionDuration - samplePosition;
     }
     q = _u32_div_f(samplePosition << 14, object->transitionDuration);
-    object->transitionCoefficient = data_02114774[((u16)q >> 4) * 2];
+    object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)q >> 4) * 2];
 done:
     return 0;
 }

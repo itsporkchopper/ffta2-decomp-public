@@ -8,11 +8,11 @@ extern u8 *Text_FormatValueToScratch(u8 *a);
 extern u8 *Msg_GetString(u32 a, s32 b, s32 c);
 extern void Text_FormatValueToBuffer(void *a, void *b);
 extern void Text_ExpandSubstitutions(void *a, void *b);
-extern u8 data_02131cbc[], data_02131bb2[], data_02131bb0[], data_02131ba6[], data_02131ba4[];
-extern u8 data_02131ba2[], data_02131ba0[], gTextSubstitutionToken17MessageId[], data_02131b84[];
-extern u8 data_02131cd6[], data_02131cd4[];
-extern u8 data_02131bac[], data_02131ba8[], data_02131b9c[], data_02131b98[], data_02131b94[];
-extern u8 data_02131b90[], gTextEntryDetailSubstitutionValue[], data_02131b88[], data_02131cd8[], data_02131cd0[], gAuctionTextToken27Value[];
+extern u8 data_02131cbc[], data_02131bb2[], gTextSubstitutionToken6MessageId[], gTextSubstitutionToken8MessageId[], gTextSubstitutionToken10MessageId[];
+extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], data_02131b84[];
+extern u8 gTextSubstitutionToken13MessageId[], gTextSubstitutionToken15MessageId[];
+extern u8 gTextSubstitutionToken5Value[], gTextSubstitutionToken7Value[], gTextSubstitutionToken9Value[], gTextSubstitutionToken11Value[], gTextSubstitutionToken42Value[];
+extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], data_02131cd8[], data_02131cd0[], gAuctionTextToken27Value[];
 extern u8 gAuctionTextToken28Value[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
 
 u8 *Text_ResolveSubstitution(u32 id, s32 arg)
@@ -54,51 +54,51 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
     case 4:
         return Msg_GetString(*(u16 *)data_02131bb2, 0, arg);
     case 5:
-        Text_FormatValueToBuffer(data_02131bac, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken5Value, data_02131c7c);
         return data_02131c7c;
     case 6:
-        return Msg_GetString(*(u16 *)data_02131bb0, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken6MessageId, 0, arg);
     case 7:
-        Text_FormatValueToBuffer(data_02131ba8, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken7Value, data_02131c7c);
         return data_02131c7c;
     case 8:
-        return Msg_GetString(*(u16 *)data_02131ba6, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken8MessageId, 0, arg);
     case 9:
-        Text_FormatValueToBuffer(data_02131b9c, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken9Value, data_02131c7c);
         return data_02131c7c;
     case 10:
-        return Msg_GetString(*(u16 *)data_02131ba4, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken10MessageId, 0, arg);
     case 11:
-        Text_FormatValueToBuffer(data_02131b98, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken11Value, data_02131c7c);
         return data_02131c7c;
     case 41:
-        return Msg_GetString(*(u16 *)data_02131ba2, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken41MessageId, 0, arg);
     case 42:
-        Text_FormatValueToBuffer(data_02131b94, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken42Value, data_02131c7c);
         return data_02131c7c;
     case 43:
-        return Msg_GetString(*(u16 *)data_02131ba0, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken43MessageId, 0, arg);
     case 44:
-        Text_FormatValueToBuffer(data_02131b90, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken44Value, data_02131c7c);
         return data_02131c7c;
     case 12:
         Text_FormatValueToBuffer(gTextEntryDetailSubstitutionValue, data_02131c7c);
         return data_02131c7c;
     case 37:
-        Text_FormatValueToBuffer(data_02131b88, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken37Value, data_02131c7c);
         return data_02131c7c;
     case 17:
         return Msg_GetString(*(u16 *)gTextSubstitutionToken17MessageId, 0, arg);
     case 36:
         return Msg_GetString(*(u16 *)data_02131b84, 0, arg);
     case 13:
-        return Msg_GetString(*(u16 *)data_02131cd6, 0, 0);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken13MessageId, 0, 0);
     case 14:
     case 31:
         Text_FormatValueToBuffer(data_02131cd8, data_02131c7c);
         return data_02131c7c;
     case 15:
-        return Msg_GetString(*(u16 *)data_02131cd4, 0, 0);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken15MessageId, 0, 0);
     case 16:
         Text_FormatValueToBuffer(data_02131cd0, data_02131c7c);
         return data_02131c7c;

@@ -2,9 +2,9 @@
 
 extern void Thread_YieldToTwoThreads(void *a, void *b);
 extern u8 gCallbackQueueFirstWorkerThread[];
-extern u8 data_02125f10[];
+extern u8 gCallbackQueueSecondWorkerThread[];
 
 void CallbackQueue_YieldToWorkers(void)
 {
-    Thread_YieldToTwoThreads(gCallbackQueueFirstWorkerThread, data_02125f10);
+    Thread_YieldToTwoThreads(gCallbackQueueFirstWorkerThread, gCallbackQueueSecondWorkerThread);
 }

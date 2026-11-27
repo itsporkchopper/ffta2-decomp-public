@@ -60,7 +60,7 @@ extern u8 data_021319b4[];
 extern u8 data_02131b0c[];
 extern s16 data_02131aa0[54];
 extern T gMenuGraphicsSubScreenMenuSpriteResource;
-extern C data_02131a30;
+extern C gMenuGraphicsSubScreenMenuBg0TilemapResource;
 extern u8 gMenuGraphicsSubScreenVariableMessageTextObjectId[];
 extern u8 gMenuGraphicsSubScreenCombinedMessageTextObjectId[];
 extern u8 gMenuGraphicsSubScreenEncodedValueTextObjectId[];
@@ -359,7 +359,7 @@ c1:
                         if (h != -1) Obj_DestroyById(gMenuGraphicsSubScreenEncodedValueTextObjectId);
                     }
                     gMenuGraphicsSubScreenHeadingTextObjectId[1] = Obj_CreateTileText(&q);
-                    MenuGraphics_ApplySubBgTilemapVariant(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
+                    MenuGraphics_ApplySubBgTilemapVariant(gMenuGraphicsSubScreenMenuBg0TilemapResource.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
                     if (gMenuGraphicsSubScreenHeadingTextObjectId[1] != -1) Obj_DestroyById(gMenuGraphicsSubScreenEncodedValueTextObjectId);
                 }

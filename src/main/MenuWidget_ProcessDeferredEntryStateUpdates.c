@@ -4,8 +4,8 @@
 typedef struct { u16 h; u8 b2; u8 b3; } Q;
 extern s16 data_0211e482[];
 extern struct { u8 n; u8 p[11]; } data_02131b60;
-extern u16 data_02131b6c[];
-extern u8 data_02131b78[];
+extern u16 gMenuWidgetDeferredCountdownEntryIds[];
+extern u8 gMenuWidgetEntryOrderCompactionPending[];
 extern u8 *SaveData_GetMainBlock(void);
 extern void *SystemData_GetTable(s32 n);
 extern void MenuWidget_InitializeEntryGroupCountdown(u32 id, u32 v);
@@ -32,7 +32,7 @@ c0:
         i = 0;
         goto c1;
 b1:
-        MenuWidget_InitializeEntryGroupCountdown(data_02131b6c[i], 1);
+        MenuWidget_InitializeEntryGroupCountdown(gMenuWidgetDeferredCountdownEntryIds[i], 1);
         i++;
 c1:
         if ((s32)i < data_02131b60.n) goto b1;
@@ -70,9 +70,9 @@ c4:
     i = z = 0;
     goto c5;
 b5:
-    if (data_02131b78[i] != 0) {
+    if (gMenuWidgetEntryOrderCompactionPending[i] != 0) {
         MenuWidget_CompactSavedEntryStateOrders((u8)i);
-        data_02131b78[i] = z;
+        gMenuWidgetEntryOrderCompactionPending[i] = z;
     }
     i++;
 c5:

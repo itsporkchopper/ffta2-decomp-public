@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020f4a6c();
+extern s32 MenuWidget_CollectFilteredTextContentIds();
 s32 func_020f5eb8()
 {
-    return func_020f4a6c();
+    return MenuWidget_CollectFilteredTextContentIds();
 }

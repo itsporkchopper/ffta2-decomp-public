@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s32 x, y, z, w; } Q;
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 extern s32 abs(s32 x);
 extern s32 Quaternion_DotFx32(Q *a, Q *b);
 extern s32 Math_AcosFx32(s32 x);
@@ -15,7 +15,7 @@ static inline s32 FM64(s32 a, s64 b)
 }
 #define FMm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 #pragma opt_propagation off
-static inline s16 sn(s32 ang) { return data_02114774[((u16)((FX_Div(ang, 0x6488) * 0x168) >> 12) >> 4) * 2]; }
+static inline s16 sn(s32 ang) { return gFxSinCosFirstQuadrantView[((u16)((FX_Div(ang, 0x6488) * 0x168) >> 12) >> 4) * 2]; }
 BOOL Quaternion_InterpolateFx32(Q *quaternionOut, Q *start, Q *end, s32 factorFx32) {
     s32 signedEndX, signedEndY, signedEndZ, signedEndW;
     s32 dotFx32, angleRadiansFx32, lookupValue, startWeight, endWeight;

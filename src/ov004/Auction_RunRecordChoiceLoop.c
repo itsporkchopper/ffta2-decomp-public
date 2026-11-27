@@ -5,7 +5,7 @@ extern G gAuction;
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
 
 extern s8 data_021318a6;
-extern u16 data_02131cd4;
+extern u16 gTextSubstitutionToken15MessageId;
 extern int gAuctionTextToken27Value;
 extern int gAuctionTextToken28Value;
 
@@ -83,7 +83,7 @@ int Auction_RunRecordChoiceLoop(O *o)
         v = ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)];
         ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)] = 0;
         data_021318a6 = v;
-        data_02131cd4 = v + 0xfa0;
+        gTextSubstitutionToken15MessageId = v + 0xfa0;
         if (v == 0) {
             r10 = 1;
             break;
@@ -93,7 +93,7 @@ int Auction_RunRecordChoiceLoop(O *o)
             q = gAuction.p;
             gAuctionTextToken27Value = *(s8 *)(q + 0x972) + 1;
             gAuctionTextToken28Value = *(s8 *)(q + 0x973);
-            data_02131cd4 = data_021318a6 + 0xfa0;
+            gTextSubstitutionToken15MessageId = data_021318a6 + 0xfa0;
             hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
             Text_SetPrimaryArgument(hh);
             Text_SetSecondaryArgument(1);

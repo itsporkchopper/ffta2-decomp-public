@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 lo : 4; u8 f : 3; u8 b1; } R;
 extern struct { u8 n; u8 p[3]; u8 q; } data_02131b60;
-extern u16 data_02131b6c[];
+extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern R *func_020f21b8(u32 id);
 extern void ClanPub_ApplyEntrySlotObjectAssociations(u32 id, u32 a, u32 b);
 extern void *SystemData_GetTable(s32 n);
@@ -15,7 +15,7 @@ void ClanPub_AssociateEntrySlotObjectsAndRefreshState(u32 id, u32 a, u32 b)
         MenuWidget_InitializeEntryGroupCountdown(id, 1);
         return;
     }
-    data_02131b6c[data_02131b60.n] = id;
+    gMenuWidgetDeferredCountdownEntryIds[data_02131b60.n] = id;
     data_02131b60.n++;
     if (r->b1 <= 1) r->b1 = 2;
 }

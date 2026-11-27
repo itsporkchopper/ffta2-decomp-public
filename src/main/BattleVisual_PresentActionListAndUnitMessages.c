@@ -18,7 +18,7 @@ extern void BattleVisual_RunActionListPresentations(S *, void *);
 extern void Battle_RefreshUnitDerivedProperties(void);
 extern void BattleVisual_EndPresentationContext(S *, T *, u32, u32, u32);
 extern void BattleMapObject_RefreshAuxPlayback(void *);
-extern void func_0205b930(void *);
+extern void UnitActorManager_QueueMarkedActorFadeIns(void *);
 extern s32 EventMessage_IsUnitEligibleForGroup51MessageThunk(u32, u32);
 extern void EventMessage_StartActionListGroup51UnitMessageTask(u32, u32);
 extern s32 EventMessage_IsUnitMessageTaskAbsent(void);
@@ -56,7 +56,7 @@ c2:
     Battle_RefreshUnitDerivedProperties();
     BattleVisual_EndPresentationContext(s, s->f90c, c, d, 0);
     BattleMapObject_RefreshAuxPlayback((u8 *)s + 0x328 + 0xc400);
-    func_0205b930((u8 *)s + 0x1b8 + 0x9c00);
+    UnitActorManager_QueueMarkedActorFadeIns((u8 *)s + 0x1b8 + 0x9c00);
     q = func_0207b980(a);
     if (q != 0) {
         u32 t = q->t;

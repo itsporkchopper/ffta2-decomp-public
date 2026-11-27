@@ -4,7 +4,7 @@
 typedef struct { u32 a, b, c; void (*w)(s32); } S;
 typedef struct { u32 next; u32 p4; u32 p8; u32 c; u8 pad[0x4a]; u8 b5a; } N;
 extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } gDualScreen3D;
-extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } data_02131bd4;
+extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } gDualScreen3DSequenceRequestState;
 extern u32 gDualScreen3DEffectStatus;
 extern void G3X_SetClearColor(s32, s32, s32, s32, s32);
 extern u8 *Battle_GetContext(void);
@@ -98,12 +98,12 @@ void DualScreen3D_RunEffectTask(S *self)
             r9 = 0;
             goto ic;
         ib:
-            if (r6 == Unit_GetByBattleSlot(data_02131bd4.f8[r9])) goto id;
+            if (r6 == Unit_GetByBattleSlot(gDualScreen3DSequenceRequestState.f8[r9])) goto id;
             r9++;
         ic:
-            if (r9 < data_02131bd4.fc) goto ib;
+            if (r9 < gDualScreen3DSequenceRequestState.fc) goto ib;
         id:
-            if (r9 == data_02131bd4.fc) {
+            if (r9 == gDualScreen3DSequenceRequestState.fc) {
                 UnitActor_SetAlpha(p, (u8)(r7 - 1));
                 ok = 0;
             }

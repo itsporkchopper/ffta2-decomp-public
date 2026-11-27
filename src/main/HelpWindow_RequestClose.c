@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 data_0211e0ec[];
 extern u8 gHelpWindowObjectId[];
-extern void *data_021316a4;
+extern void *gHelpWindowTaskHandle;
 extern u8 data_021316a8[];
 extern void Obj_RequestCloseAndDestroyByIdPointer(void *);
 extern void Task_Kill(void *);
@@ -10,9 +10,9 @@ s32 HelpWindow_RequestClose(void)
 {
     if (*(s32 *)(data_0211e0ec + 8) == -1 || data_0211e0ec[1] == 0) return 0;
     Obj_RequestCloseAndDestroyByIdPointer(gHelpWindowObjectId);
-    if (data_021316a4 != 0) {
-        Task_Kill(data_021316a4);
-        data_021316a4 = 0;
+    if (gHelpWindowTaskHandle != 0) {
+        Task_Kill(gHelpWindowTaskHandle);
+        gHelpWindowTaskHandle = 0;
     }
     MI_CpuFill8(data_021316a8, 0, 6);
     return 1;

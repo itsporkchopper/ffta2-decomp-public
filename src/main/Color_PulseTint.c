@@ -4,7 +4,7 @@ extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 Color_GetGrayLevel(u32 c);
 extern s32 Timing_GetFrameCounter();
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 u16 Color_PulseTint(u32 sourceColor, u32 tintColor)
 {
@@ -25,7 +25,7 @@ u16 Color_PulseTint(u32 sourceColor, u32 tintColor)
     phaseFrame = q + frameCount;
     ang = phaseFrame % 30;
     ang = (u32)(ang * 0x888000) << 4 >> 16;
-    sineFx12 = data_02114774[(ang >> 4) * 2];
+    sineFx12 = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
     pulseStrength = ((fxm(sineFx12, 0xd000) + 0x12000) >> 12) & 0x1f;
     pulseStrengthFx12 = pulseStrength << 12;
     Color_Bgr555ToFx32(tintColor, &tintRedFx12, &tintGreenFx12, &tintBlueFx12);

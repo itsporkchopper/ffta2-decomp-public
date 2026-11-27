@@ -31,7 +31,7 @@ typedef struct {
 
 extern u16 gMenuWidgetChoiceWindowMessageIds[];
 extern u32 gMenuWidgetChoiceWindowCallbackFlags[];
-extern u32 data_02131b88;
+extern u32 gTextSubstitutionToken37Value;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiWindow_CreateMessageRequest(void *p);
 extern void UiWindow_OpenRequest(void);
@@ -51,7 +51,7 @@ void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *win
     switch (choiceKind) {
     case 9:
     case 10:
-        data_02131b88 = MenuWidget_GetSavedEntryDisplayValue(window->entryId);
+        gTextSubstitutionToken37Value = MenuWidget_GetSavedEntryDisplayValue(window->entryId);
         break;
     }
     if (gMenuWidgetChoiceWindowCallbackFlags[window->choiceKind] != 0) {

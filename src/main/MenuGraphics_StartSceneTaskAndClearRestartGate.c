@@ -15,7 +15,7 @@ extern s32 gMenuGraphicsSceneTaskIndex;
 extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern E14 data_02132164[];
 extern s32 gMenuGraphicsSceneTaskHandle;
-extern s32 data_02132104;
+extern s32 gMenuGraphicsSceneTaskRestartPending;
 extern s32 Task_Create(s32, s32, s32, s32);
 
 void MenuGraphics_StartSceneTaskAndClearRestartGate(void)
@@ -25,5 +25,5 @@ void MenuGraphics_StartSceneTaskAndClearRestartGate(void)
     if (e->f4 != 0) {
         gMenuGraphicsSceneTaskHandle = Task_Create(e->f0, e->f4, e->fc, e->f10);
     }
-    data_02132104 = 0;
+    gMenuGraphicsSceneTaskRestartPending = 0;
 }

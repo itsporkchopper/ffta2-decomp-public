@@ -2,8 +2,8 @@
 typedef struct { u32 pad[6]; s32 f18; s32 f1c; u32 f20; } S24;
 typedef struct { u32 pad[7]; s32 f1c; s32 f20; u32 f24; } S28;
 typedef struct { u32 pad[7]; s32 f1c; u32 fl : 1; } S24b;
-extern S24 data_02130ed0;
-extern S24b data_02130eac;
+extern S24 gMenuGraphicsSharedSubBgPaletteResource;
+extern S24b gMenuGraphicsSharedSubBg0CharacterResource;
 extern S28 gMenuGraphicsSharedSubBg0TilemapResource;
 extern S28 gMenuGraphicsTilemapTemplateLoadState;
 extern S28 gMenuGraphicsSharedSubBg0TilemapResource6;
@@ -19,12 +19,12 @@ extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void MenuGraphics_BeginSubResourcePositionLoad(void);
 void MenuGraphics_BeginSharedSubResourceLoads(void)
 {
-    MI_CpuFill8(&data_02130ed0, 0, 0x24);
-    data_02130ed0.f18 = -1;
-    data_02130ed0.f1c = 5;
-    MI_CpuFill8(&data_02130eac, 0, 0x24);
-    data_02130eac.f1c = -1;
-    data_02130eac.fl = 1;
+    MI_CpuFill8(&gMenuGraphicsSharedSubBgPaletteResource, 0, 0x24);
+    gMenuGraphicsSharedSubBgPaletteResource.f18 = -1;
+    gMenuGraphicsSharedSubBgPaletteResource.f1c = 5;
+    MI_CpuFill8(&gMenuGraphicsSharedSubBg0CharacterResource, 0, 0x24);
+    gMenuGraphicsSharedSubBg0CharacterResource.f1c = -1;
+    gMenuGraphicsSharedSubBg0CharacterResource.fl = 1;
     MI_CpuFill8(&gMenuGraphicsSharedSubBg0TilemapResource, 0, 0x28);
     gMenuGraphicsSharedSubBg0TilemapResource.f1c = -1;
     gMenuGraphicsSharedSubBg0TilemapResource.f20 = 5;
@@ -56,8 +56,8 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     data_02130d78.f20 = 5;
     data_02130d78.f24 |= 1;
     data_02130d78.f20 = 5;
-    MenuGraphics_BeginResourceLoad(&data_02130ed0, 0, 2);
-    MenuGraphics_BeginResourceLoad(&data_02130eac, 1, 2);
+    MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBgPaletteResource, 0, 2);
+    MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0CharacterResource, 1, 2);
     if (data_02130510.f76d == 0) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource, 2, 2);
     } else {

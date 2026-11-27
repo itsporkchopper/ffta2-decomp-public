@@ -12,7 +12,7 @@ typedef struct O {
 } O;
 
 extern Gl *gEfxCurrentInstance;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 Map_IsInitialized(void);
 extern s32 DualScreen3D_IsEnabled(void);
@@ -70,8 +70,8 @@ void EfxElement_ApplyBg3BlendAndQueueAffine(O *o)
         r6 = h >> 1;
     }
     idx = ((u16)o->f0f8) >> 4;
-    sn = data_02114774[idx * 2];
-    cs = data_02114774[idx * 2 + 1];
+    sn = gFxSinCosFirstQuadrantView[idx * 2];
+    cs = gFxSinCosFirstQuadrantView[idx * 2 + 1];
     v.a = FX_Div(cs, o->f100);
     v.b = FX_Div(sn, o->f100);
     v.c = FX_Div(-sn, o->f104);

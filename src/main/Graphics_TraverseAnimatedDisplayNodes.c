@@ -78,7 +78,7 @@ typedef struct C {
     u32 f1c;
 } C;
 
-extern const volatile s16 data_02114774[];
+extern const volatile s16 gFxSinCosFirstQuadrantView[];
 extern double fmod(double, double);
 extern K *Graphics_GetDisplayResourceNode(S4 *, u32);
 extern P0 *Graphics_GetDisplayResourceEntry(P0 *, u32);
@@ -289,8 +289,8 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *self, M *mat, N *node, s32 id, 
     {
         s32 q = ((ang >> 12) * 0xffff) / 360;
         s32 idx = (u16)q >> 4;
-        s32 c1 = data_02114774[idx * 2 + 1];
-        MTX_RotZ43_(&mc0, data_02114774[idx * 2], c1);
+        s32 c1 = gFxSinCosFirstQuadrantView[idx * 2 + 1];
+        MTX_RotZ43_(&mc0, gFxSinCosFirstQuadrantView[idx * 2], c1);
     }
     {
         s32 a = node->b20 << 12;

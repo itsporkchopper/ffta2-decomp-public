@@ -13,7 +13,7 @@ typedef struct {
 } B;
 
 extern A data_0211e770;
-extern s32 data_02132240;
+extern s32 gMenuGraphicsSubTilemapLoadComplete;
 extern B gMenuGraphicsSubTilemapSceneControl;
 
 extern void MenuGraphics_GetSavedSubTilemapVariant(void);
@@ -23,7 +23,7 @@ extern void Task_Create(s32, void *, s32, s32);
 void MenuGraphics_StartSubTilemapLoadTask(void)
 {
     MenuGraphics_GetSavedSubTilemapVariant();
-    data_02132240 = 0;
+    gMenuGraphicsSubTilemapLoadComplete = 0;
     data_0211e770.f0 = 0x1c;
     data_0211e770.f4 = -1;
     gMenuGraphicsSubTilemapSceneControl.f32 = 0;

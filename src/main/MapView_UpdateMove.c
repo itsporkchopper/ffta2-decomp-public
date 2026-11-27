@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s16 startX, startY, endX, endY; u32 f8; u32 interpolationMode; u16 stepCount; u16 elapsedSteps; } M;
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 extern s32 _s32_div_f(s32, s32);
 extern void LineStepper_Step(void *);
 BOOL MapView_UpdateMove(M *move, s16 *viewXOut, s16 *viewYOut)
@@ -18,7 +18,7 @@ BOOL MapView_UpdateMove(M *move, s16 *viewXOut, s16 *viewYOut)
         dx = move->endX - startX;
         dy = move->endY - move->startY;
         t = (u16)_s32_div_f(move->elapsedSteps << 14, move->stepCount);
-        t = data_02114774[(t >> 4) * 2];
+        t = gFxSinCosFirstQuadrantView[(t >> 4) * 2];
         weightedDeltaX = dx * t;
         weightedDeltaY = dy * t;
         *viewXOut = startX + (weightedDeltaX / 4096);

@@ -13,7 +13,7 @@ extern s32 gMenuGraphicsSceneTaskIndex;
 extern s32 gMenuGraphicsSceneTaskDescriptorIndices[];
 extern E14 data_02132164[];
 extern s32 gMenuGraphicsSceneTaskHandle;
-extern s32 data_02132104;
+extern s32 gMenuGraphicsSceneTaskRestartPending;
 extern s32 MenuGraphics_ResolveSceneIndex(s32);
 extern void Task_Kill(s32);
 extern void MenuGraphics_ReleaseSubScreenBgAndObjResources(void);
@@ -33,15 +33,15 @@ void MenuGraphics_PrepareSceneTaskChange(s32 a)
         gMenuGraphicsSceneTaskHandle = 0;
     }
     gMenuGraphicsSceneTaskIndex = nxt;
-    data_02132104 = 1;
+    gMenuGraphicsSceneTaskRestartPending = 1;
     if (cur == 0xd && nxt == 6) {
-        data_02132104 = 0;
+        gMenuGraphicsSceneTaskRestartPending = 0;
     } else if (c1 == 3 && c2 != 3) {
         MenuGraphics_ReleaseSubScreenBgAndObjResources();
     }
     if (cur == 3) {
         if (nxt == 0xb || nxt == 0x14) {
-            data_02132104 = 0;
+            gMenuGraphicsSceneTaskRestartPending = 0;
         }
     }
 }

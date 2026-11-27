@@ -2,7 +2,7 @@
 #include "types.h"
 typedef struct { u16 h; u8 b; u8 pad; } E;
 typedef struct { u8 pad[0x8a]; E e[3]; } O;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern const u16 gUiObjPulsingImageElementIds[];
 extern void *UiElement_FindById(void *p, u32 id);
 extern void UiImage_SetOpacityWeight(void *e, u32 v);
@@ -27,7 +27,7 @@ b:
     }
     if (e->h < 0x18) {
         s32 x = (s32)e->h << 15;
-        s32 s = data_02114774[(u16)(x / 24) >> 4 << 1];
+        s32 s = gFxSinCosFirstQuadrantView[(u16)(x / 24) >> 4 << 1];
         v = ((s * 31) / 4096) & 0xff;
     }
     UiImage_SetOpacityWeight(UiElement_FindById((u8 *)o + 0x24, gUiObjPulsingImageElementIds[e->b]), v);

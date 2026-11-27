@@ -10,7 +10,7 @@ extern u32 MenuWidget_GetTextChoiceCount(u32 m);
 extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f5eb8(u32 a, void *p, u32 r);
-extern void func_020f5ec4(u32 c);
+extern void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 c);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
 extern void func_020f5508(u32 c);
 extern u32 func_020f5f80(u32 a, void *p, u32 r);
@@ -55,7 +55,7 @@ body:
             j = 0;
             goto c0;
 b0:
-            func_020f5ec4(((u8 *)ptr)[j]);
+            MenuWidget_AssignEligibleTextContentOrderIfListGateClear(((u8 *)ptr)[j]);
             j++;
 c0:
             if (j < cnt) goto b0;

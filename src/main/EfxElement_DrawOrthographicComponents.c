@@ -41,7 +41,7 @@ typedef struct {
 } G;
 
 extern G *gEfxCurrentInstance;
-extern s16 data_02114774[8192];
+extern s16 gFxSinCosFirstQuadrantView[8192];
 
 extern W4 Curve_EvaluateColorChannels(void *, s32);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
@@ -67,8 +67,8 @@ extern void MTX_MultVec33(void *, void *, void *);
 extern void Graphics_QueueOrthographicTexturedQuad(void *, void *, void *, s32, s32, u32, void *, u32);
 extern void Graphics_QueueOrthographicTexturedQuadWithRectExclusions(void *, void *, void *, s32, s32, u32, void *, u32, void *, u32);
 
-static inline s16 SinIdx(s32 i) { return data_02114774[i * 2]; }
-static inline s16 CosIdx(s32 i) { return data_02114774[i * 2 + 1]; }
+static inline s16 SinIdx(s32 i) { return gFxSinCosFirstQuadrantView[i * 2]; }
+static inline s16 CosIdx(s32 i) { return gFxSinCosFirstQuadrantView[i * 2 + 1]; }
 static inline s32 AngIdx(u16 a) { return a >> 4; }
 #define fxm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 

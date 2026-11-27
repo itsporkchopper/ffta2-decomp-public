@@ -2,14 +2,14 @@
 
 typedef struct { u32 a, b, c, d; u32 e; } V5;
 extern V5 gBattleMenuChoiceConfiguration;
-extern u32 data_021310fc;
+extern u32 gBattleMenuChoiceHost;
 extern void BattleMenu_HandleChoiceHostMessage(void);
 extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 s32 BattleMenu_CreateChoiceHost(V5 *p)
 {
     u32 args[3];
-    if (data_021310fc != 0) {
+    if (gBattleMenuChoiceHost != 0) {
         return 0;
     }
     args[0] = 0;

@@ -9,7 +9,7 @@ typedef struct {
     u8 b17;
     u8 b18;
 } S;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern void UnitActor_SelectNextStatusIcon(u8 *p, u32 *bits);
 BOOL UnitActor_StepStatusIconAnimation(S *s)
 {
@@ -37,6 +37,6 @@ BOOL UnitActor_StepStatusIconAnimation(S *s)
         }
         r = 1;
     }
-    s->b16 = data_02114774[((u16)(s->f0c * 2000 + (u32)&s->f0c) >> 4) * 2] >> 11;
+    s->b16 = gFxSinCosFirstQuadrantView[((u16)(s->f0c * 2000 + (u32)&s->f0c) >> 4) * 2] >> 11;
     return r;
 }

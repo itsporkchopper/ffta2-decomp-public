@@ -12,7 +12,7 @@ extern const u8 gFileEntryEffectTableSizePath[];
 extern const u8 gFileEntryEffectTableReadPath[];
 extern const u8 gFileEntryPcArchiveOpenPath[];
 extern E *data_02126e30;
-extern E *data_02126e2c;
+extern E *gFileEntryEffectTableBuffer;
 extern struct {
     u32 pad;
     u32 f4;
@@ -44,8 +44,8 @@ void FileEntry_LoadIndicesAndResetSlots(void)
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
-    data_02126e2c = Mem_AllocFromHeap(0, m, 1, f);
-    FileEntry_ReadFileBlocking(gFileEntryEffectTableReadPath, data_02126e2c, n);
+    gFileEntryEffectTableBuffer = Mem_AllocFromHeap(0, m, 1, f);
+    FileEntry_ReadFileBlocking(gFileEntryEffectTableReadPath, gFileEntryEffectTableBuffer, n);
     data_02126194.f4 = data_02126e30->a;
     FS_OpenFile(gFileEntryArchiveFile, gFileEntryPcArchiveOpenPath);
     i = 0;

@@ -58,7 +58,7 @@ typedef struct ClanPubMessageRequestStorage {
 typedef struct ClanPubCompositeMenuCreateFlags { s32 b0 : 1; s32 b1 : 1; s32 pad : 30; } ClanPubCompositeMenuCreateFlags;
 
 extern u8 data_ov007_021421c8[];
-extern u32 data_02131b88;
+extern u32 gTextSubstitutionToken37Value;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
@@ -150,7 +150,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         case 1:
             if (window->b6 != 0) {
                 requestStorage.messageId = 0xafff;
-                data_02131b88 = MenuWidget_GetEntryInitialDayCountdown(window->entryId);
+                gTextSubstitutionToken37Value = MenuWidget_GetEntryInitialDayCountdown(window->entryId);
             } else if (func_ov007_02133fdc(window) == 0) {
                 requestStorage.messageId = 0xb002;
             } else {

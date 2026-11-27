@@ -9,8 +9,8 @@ extern void EventScript_GetSceneResourceEntryId(void);
 extern void func_02089534(void);
 extern void func_020919bc(u32);
 extern void func_02091984(u32);
-extern void func_020917fc(u32);
-extern void func_0209181c(u32);
+extern void EventScript_SetTransitionResourceEntryId(u32);
+extern void EventScript_SetTransitionQueuedScriptId(u32);
 extern void EventScript_SetOverlayLoadHandshakeState(u32);
 extern void Scene_GetSubmode(void);
 extern void Scene_StartRuntimeTasks(void);
@@ -34,8 +34,8 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
     }
     func_020919bc(0);
     func_02091984(0);
-    func_020917fc(0);
-    func_0209181c(0);
+    EventScript_SetTransitionResourceEntryId(0);
+    EventScript_SetTransitionQueuedScriptId(0);
     EventScript_SetOverlayLoadHandshakeState(0);
     Scene_GetSubmode();
     Scene_StartRuntimeTasks();

@@ -2,7 +2,7 @@
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Unit_GetProperty(s32, s32);
 extern void EfxCommon_CreateSingleTargetInstance(u32);
-extern void func_0205b930(void *);
+extern void UnitActorManager_QueueMarkedActorFadeIns(void *);
 extern void BattleVisual_QueueUnitFlagIndicators(s32, s32, s32);
 extern s32 BitArray_Test(s32, s32);
 extern void UnitActor_QueueScaledAnimationSwitchByUnit(s32, s32, s32);
@@ -21,7 +21,7 @@ s32 BattleVisual_ApplyUnitStateChangeEffects(u8 *g, s32 a1, s32 a2, s32 a3, s32 
     s32 r = 0;
     MI_CpuFill8(o, r, 8);
     if (a10 != 0) EfxCommon_CreateSingleTargetInstance((u8)Unit_GetProperty(a1, 2));
-    if (a6 & 0x80) func_0205b930(g + 0x1b8 + 0x9c00);
+    if (a6 & 0x80) UnitActorManager_QueueMarkedActorFadeIns(g + 0x1b8 + 0x9c00);
     if (!(a5 & 0x4000)) {
         BattleVisual_QueueUnitFlagIndicators(a3, a1, a2);
         if (BitArray_Test(a3, 0xb) != 0) {

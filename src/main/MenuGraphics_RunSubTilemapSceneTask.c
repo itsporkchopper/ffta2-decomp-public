@@ -2,9 +2,9 @@
 typedef struct { u32 pad0; u32 f4; u32 f8; u32 fc; u32 f10; } G;
 typedef struct { u8 pad[0xc]; void (*wait)(s32); } W;
 extern G gMenuGraphicsSubTilemapSceneControl;
-extern u8 gMenuGraphicsSubBg0TilemapLoadPrefix[], data_021322e8[], data_021322ec[], data_021322f4[], data_0213231c[], data_02132344[];
-extern u8 data_021322a8[], data_02132280[], data_0213236c[], data_02132390[], data_021323b4[], data_021323d8[];
-extern u8 data_02132244[], data_02132262[];
+extern u8 gMenuGraphicsSubBg0TilemapLoadPrefix[], data_021322e8[], data_021322ec[], data_021322f4[], gMenuGraphicsSubTilemapSceneBg2TilemapResource[], gMenuGraphicsSubTilemapSceneBg3TilemapResource[];
+extern u8 gMenuGraphicsSubTilemapSceneObjPaletteResource[], gMenuGraphicsSubTilemapSceneSpriteResource[], gMenuGraphicsSubTilemapSceneBg2CharacterResource[], gMenuGraphicsSubTilemapSceneBg0CharacterResource[], data_021323b4[], data_021323d8[];
+extern u8 gMenuGraphicsSubBgPaletteCycleColors[], data_02132262[];
 #define I(sym, off) (*(s32 *)((sym) + (off)))
 #define U(sym, off) (*(u8 **)((sym) + (off)))
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -60,10 +60,10 @@ void MenuGraphics_RunSubTilemapSceneTask(W *w)
     MI_CpuFill8(data_021323b4, 0, 0x24);
     I(data_021323b4, 0x18) = -1;
     I(data_021323b4, 0x1c) = 5;
-    MI_CpuFill8(data_02132390, 0, 0x24);
-    I(data_02132390, 0x1c) = -1;
-    MI_CpuFill8(data_0213236c, 0, 0x24);
-    I(data_0213236c, 0x1c) = -1;
+    MI_CpuFill8(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0, 0x24);
+    I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x1c) = -1;
+    MI_CpuFill8(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0, 0x24);
+    I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x1c) = -1;
     i = 0;
     goto c1;
 b1:
@@ -74,16 +74,16 @@ b1:
     i++;
 c1:
     if (i < 4) goto b1;
-    MI_CpuFill8(data_021322a8, 0, 0x24);
-    I(data_021322a8, 0x18) = -1;
-    I(data_021322a8, 0x1c) = 5;
-    MI_CpuFill8(data_02132280, 0, 0x28);
-    I(data_02132280, 0x1c) = -1;
-    I(data_02132280, 0x20) = 5;
+    MI_CpuFill8(gMenuGraphicsSubTilemapSceneObjPaletteResource, 0, 0x24);
+    I(gMenuGraphicsSubTilemapSceneObjPaletteResource, 0x18) = -1;
+    I(gMenuGraphicsSubTilemapSceneObjPaletteResource, 0x1c) = 5;
+    MI_CpuFill8(gMenuGraphicsSubTilemapSceneSpriteResource, 0, 0x28);
+    I(gMenuGraphicsSubTilemapSceneSpriteResource, 0x1c) = -1;
+    I(gMenuGraphicsSubTilemapSceneSpriteResource, 0x20) = 5;
     MenuGraphics_BeginResourceLoad(data_021323d8, 0x11, 2);
     MenuGraphics_BeginResourceLoad(data_021323b4, 0x12, 2);
-    MenuGraphics_BeginResourceLoad(data_02132390, 0x13, 2);
-    MenuGraphics_BeginResourceLoad(data_0213236c, 0x14, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x13, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x14, 2);
     if (MenuGraphics_GetSavedSubTilemapVariant() == 0) {
         MenuGraphics_BeginResourceLoad(gMenuGraphicsSubBg0TilemapLoadPrefix, 0x15, 2);
         *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x100;
@@ -98,45 +98,45 @@ c1:
         r9 = (u8)((m % 50) / 5);
     }
     if (r9 != 0) MenuGraphics_BeginResourceLoad(data_021322f4, r9 + 0x16, 2);
-    MenuGraphics_BeginResourceLoad(data_0213231c, 0x21, 2);
-    MenuGraphics_BeginResourceLoad(data_02132344, 0x22, 2);
-    MenuGraphics_BeginResourceLoad(data_021322a8, 0x23, 2);
-    MenuGraphics_BeginResourceLoad(data_02132280, 0x24, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg2TilemapResource, 0x21, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneBg3TilemapResource, 0x22, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneObjPaletteResource, 0x23, 2);
+    MenuGraphics_BeginResourceLoad(gMenuGraphicsSubTilemapSceneSpriteResource, 0x24, 2);
 top:
     if (MenuGraphics_FinishResourceLoad(data_021323d8) == 0
         || MenuGraphics_FinishResourceLoad(data_021323b4) == 0
-        || MenuGraphics_FinishCharacterLoad(data_02132390) == 0
-        || MenuGraphics_FinishCharacterLoad(data_0213236c) == 0
+        || MenuGraphics_FinishCharacterLoad(gMenuGraphicsSubTilemapSceneBg0CharacterResource) == 0
+        || MenuGraphics_FinishCharacterLoad(gMenuGraphicsSubTilemapSceneBg2CharacterResource) == 0
         || MenuGraphics_FinishTilemapLoad(gMenuGraphicsSubBg0TilemapLoadPrefix) == 0
         || MenuGraphics_FinishTilemapLoad(data_021322f4) == 0
-        || MenuGraphics_FinishTilemapLoad(data_0213231c) == 0
-        || MenuGraphics_FinishTilemapLoad(data_02132344) == 0
-        || MenuGraphics_FinishResourceLoad(data_021322a8) == 0
-        || MenuGraphics_FinishSpriteLoad(data_02132280) == 0) {
+        || MenuGraphics_FinishTilemapLoad(gMenuGraphicsSubTilemapSceneBg2TilemapResource) == 0
+        || MenuGraphics_FinishTilemapLoad(gMenuGraphicsSubTilemapSceneBg3TilemapResource) == 0
+        || MenuGraphics_FinishResourceLoad(gMenuGraphicsSubTilemapSceneObjPaletteResource) == 0
+        || MenuGraphics_FinishSpriteLoad(gMenuGraphicsSubTilemapSceneSpriteResource) == 0) {
         w->wait(1);
         goto top;
     }
     MenuGraphics_UpdateSubTilemapSectionMasks();
-    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
+    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, gMenuGraphicsSubBgPaletteCycleColors, 0x1e);
     MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
     MenuGraphics_UploadSubBgPalette(data_021323d8);
     gMenuGraphicsSubTilemapSceneControl.f4 = (u32)Mem_AllocSigned(3, I(data_021323b4, 0x10));
     MI_CpuCopy8(U(data_021323b4, 0x14), (void *)gMenuGraphicsSubTilemapSceneControl.f4, I(data_021323b4, 0x10));
     MenuGraphics_ReleaseSubBgPalette(data_021323b4, 0);
-    DC_FlushRange(I(data_02132390, 0x18), I(data_02132390, 0x14));
-    GXS_LoadBG0Char(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
-    Mem_FreeThunk(I(data_02132390, 0x18));
-    I(data_02132390, 0x18) = 0;
-    DC_FlushRange(I(data_0213236c, 0x18), I(data_0213236c, 0x14));
-    GXS_LoadBG2Char(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
-    Mem_FreeThunk(I(data_0213236c, 0x18));
-    I(data_0213236c, 0x18) = 0;
+    DC_FlushRange(I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x18), I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x14));
+    GXS_LoadBG0Char(I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x18), 0, I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x14));
+    Mem_FreeThunk(I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x18));
+    I(gMenuGraphicsSubTilemapSceneBg0CharacterResource, 0x18) = 0;
+    DC_FlushRange(I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x18), I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x14));
+    GXS_LoadBG2Char(I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x18), 0, I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x14));
+    Mem_FreeThunk(I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x18));
+    I(gMenuGraphicsSubTilemapSceneBg2CharacterResource, 0x18) = 0;
     MenuGraphics_UploadSubBgTilemap(gMenuGraphicsSubBg0TilemapLoadPrefix, 0);
     if (r9 != 0) MenuGraphics_UploadSubBgTilemap(data_021322f4, 1);
-    MenuGraphics_UploadSubBgTilemap(data_0213231c, 2);
-    MenuGraphics_UploadSubBgTilemap(data_02132344, 3);
-    MenuGraphics_UploadSubObjPalette(data_021322a8);
-    MenuGraphics_UploadSubObjTextures(data_02132280);
+    MenuGraphics_UploadSubBgTilemap(gMenuGraphicsSubTilemapSceneBg2TilemapResource, 2);
+    MenuGraphics_UploadSubBgTilemap(gMenuGraphicsSubTilemapSceneBg3TilemapResource, 3);
+    MenuGraphics_UploadSubObjPalette(gMenuGraphicsSubTilemapSceneObjPaletteResource);
+    MenuGraphics_UploadSubObjTextures(gMenuGraphicsSubTilemapSceneSpriteResource);
     gMenuGraphicsSubTilemapSceneControl.f8 = 1;
     neg = -1;
     one = 1;
@@ -147,7 +147,7 @@ b2:
     MenuGraphics_UpdateSubBgPaletteCycle();
     n = (u8)(m / 50);
     if ((u32)n > 5) n = 5;
-    if (n != 0) MenuGraphics_DrawSubSprites(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
+    if (n != 0) MenuGraphics_DrawSubSprites(neg, U(gMenuGraphicsSubTilemapSceneSpriteResource, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
     MenuGraphics_QueueSubOam();
     w->wait(1);
 c2:

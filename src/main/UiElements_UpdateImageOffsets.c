@@ -33,7 +33,7 @@ typedef struct {
 typedef struct { s8 limits[3]; } UiImagePhaseLimits;
 
 extern const u8 gUiDigitFormatsAndImagePhaseLimits[];
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern s32 UiElement_GetLayoutRelativeX(UiImageOffsetAccess *e);
 
 #pragma opt_strength_reduction off
@@ -70,7 +70,7 @@ body:
         ang = 0;
         break;
     }
-    xOffset = (data_02114774[(ang >> 4) * 2] * 4) / 4096;
+    xOffset = (gFxSinCosFirstQuadrantView[(ang >> 4) * 2] * 4) / 4096;
     if (v == 1) {
         xOffset = -xOffset;
     }

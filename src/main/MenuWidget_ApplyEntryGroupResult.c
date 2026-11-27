@@ -2,7 +2,7 @@
 
 typedef struct { u8 type : 4; u8 state : 3; u8 f0b7 : 1; u8 b1; u8 b2; u8 b3; } St;
 extern struct { u8 n; } data_02131b60;
-extern u16 data_02131b6c[];
+extern u16 gMenuWidgetDeferredCountdownEntryIds[];
 extern struct { u16 h0; u16 h2; u16 h4; } data_0211e47c;
 
 extern St *func_020f21b8(u32);
@@ -36,7 +36,7 @@ s32 MenuWidget_ApplyEntryGroupResult(u32 id, u16 *list, s32 flag)
     i = 0;
     goto c1;
 b1:
-    if (id == data_02131b6c[i]) {
+    if (id == gMenuWidgetDeferredCountdownEntryIds[i]) {
         return 0;
     }
     i++;

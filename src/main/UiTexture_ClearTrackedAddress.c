@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } gUiTextureSharedPixelPoolOffset;
-extern s32 data_0212f320[];
+extern s32 gUiTextureSharedPixelPoolSlotsAndCount[];
 void UiTexture_ClearTrackedAddress(s32 address)
 {
     s32 i;
@@ -9,8 +9,8 @@ void UiTexture_ClearTrackedAddress(s32 address)
     i = 0;
     goto cond;
 body:
-    if (address == data_0212f320[i]) {
-        data_0212f320[i] = -1;
+    if (address == gUiTextureSharedPixelPoolSlotsAndCount[i]) {
+        gUiTextureSharedPixelPoolSlotsAndCount[i] = -1;
         return;
     }
     i++;

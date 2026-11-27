@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { s32 m[16]; } M44;
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 extern u8 gDualScreen3DRenderState[];
 extern void MTX_RotX44_(M44 *, s32, s32);
 extern void MTX_RotY44_(M44 *, s32, s32);
@@ -19,13 +19,13 @@ void DualScreen3D_SetTransform(Vec s, Vec r, Vec t)
     s32 a = ((s32)(u16)r.x >> 4) * 2;
     s32 b, c;
     s32 cs, sn;
-    cs = data_02114774[a + 1]; sn = data_02114774[a];
+    cs = gFxSinCosFirstQuadrantView[a + 1]; sn = gFxSinCosFirstQuadrantView[a];
     MTX_RotX44_(&mx, sn, cs);
     b = ((s32)(u16)y >> 4) * 2;
-    cs = data_02114774[b + 1]; sn = data_02114774[b];
+    cs = gFxSinCosFirstQuadrantView[b + 1]; sn = gFxSinCosFirstQuadrantView[b];
     MTX_RotY44_(&my, sn, cs);
     c = ((s32)(u16)z >> 4) * 2;
-    cs = data_02114774[c + 1]; sn = data_02114774[c];
+    cs = gFxSinCosFirstQuadrantView[c + 1]; sn = gFxSinCosFirstQuadrantView[c];
     MTX_RotZ44_(&mz, sn, cs);
     MTX_Identity44_(gDualScreen3DRenderState);
     MTX_TransApply44(gDualScreen3DRenderState, gDualScreen3DRenderState, s.x, s.y, s.z);

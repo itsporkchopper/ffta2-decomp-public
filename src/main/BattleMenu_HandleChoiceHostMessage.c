@@ -94,7 +94,7 @@ typedef struct {
     u8 pad[3];
 } E2;
 
-extern u32 data_021310fc;
+extern u32 gBattleMenuChoiceHost;
 extern E gBattleMenuFirstRememberedChoiceValue[];
 extern E2 data_02131132[];
 extern V4 gBattleMenuChoiceResult;
@@ -145,7 +145,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
     case 1: {
         Q *q = (Q *)msg[1];
         u32 t;
-        data_021310fc = (u32)s;
+        gBattleMenuChoiceHost = (u32)s;
         t = q->f0;
         s->f80 = t;
         s->f7c = BattleSlot_GetProperty(t, 0x4a);
@@ -325,7 +325,7 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
         }
         goto end;
     case 2:
-        data_021310fc = 0;
+        gBattleMenuChoiceHost = 0;
         if (s->w.fC != 0) {
             BattleMenu_CreateChoiceHost(&s->r);
         }

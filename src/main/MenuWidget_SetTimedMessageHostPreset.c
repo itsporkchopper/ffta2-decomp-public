@@ -12,7 +12,7 @@ typedef struct {
     u8 f89;
     Q q[2];
 } O;
-extern E data_0211b248[];
+extern E gMenuWidgetTimedMessageHostPresets[];
 #pragma opt_strength_reduction off
 void MenuWidget_SetTimedMessageHostPreset(O *o, s32 idx)
 {
@@ -21,7 +21,7 @@ void MenuWidget_SetTimedMessageHostPreset(O *o, s32 idx)
     Q *s;
     Q *d;
     if (o->state != 0) return;
-    e = &data_0211b248[idx];
+    e = &gMenuWidgetTimedMessageHostPresets[idx];
     o->f84 = idx;
     o->f89 = e->b0;
     i = 0;

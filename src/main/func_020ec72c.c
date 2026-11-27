@@ -2,7 +2,7 @@
 typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern B *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
-extern void func_020f649c(void);
+extern void MenuWidget_ClearItemRewardCount(void);
 extern void MenuWidget_SetEntryResultBonusSelector(u32);
 extern void SaveData_SetByteVariable(u32, u32);
 extern s32 SaveData_GetByteVariable(u32);
@@ -13,7 +13,7 @@ void func_020ec72c(u8 a)
     s32 v;
     if (func_020bca7c()->f) return;
     func_020bca7c()->f = a;
-    if (fl()) func_020f649c();
+    if (fl()) MenuWidget_ClearItemRewardCount();
     MenuWidget_SetEntryResultBonusSelector(0);
     SaveData_SetByteVariable(0x171, 0);
     v = SaveData_GetByteVariable(0x192) + 1;

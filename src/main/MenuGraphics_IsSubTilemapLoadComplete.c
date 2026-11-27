@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 data_02132240;
+extern s32 gMenuGraphicsSubTilemapLoadComplete;
 
 s32 MenuGraphics_IsSubTilemapLoadComplete(void)
 {
-    return data_02132240;
+    return gMenuGraphicsSubTilemapLoadComplete;
 }

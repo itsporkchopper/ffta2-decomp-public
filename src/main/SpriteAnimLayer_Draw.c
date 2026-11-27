@@ -19,7 +19,7 @@ static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
 static inline void G3_PopMtx(s32 n) { REG(0x4000448) = n; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
 static inline void G3_Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
-extern const s16 data_02114774[8192];
+extern const s16 gFxSinCosFirstQuadrantView[8192];
 extern void G3_RotZ(s32 a, s32 b);
 extern s32 Texture_GetWidthCodeThunk(s32 a);
 extern s32 Texture_GetHeightCodeThunk(s32 a);
@@ -113,7 +113,7 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
     }
     G3_Translate(tx, ty, 0);
     i = (ang >> 4) * 2;
-    G3_RotZ(data_02114774[i], data_02114774[i + 1]);
+    G3_RotZ(gFxSinCosFirstQuadrantView[i], gFxSinCosFirstQuadrantView[i + 1]);
     G3_Scale(scx, scy, scz);
     G3_Translate(-tx, -ty, 0);
     switch (layer->animationEntry->commandData[3]) {

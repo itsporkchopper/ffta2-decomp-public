@@ -9,16 +9,16 @@ static inline s32 fxw(s64 a, s64 b)
 {
     return (s32)((a * b + 0x800) >> 12);
 }
-extern s16 data_02114774[];
+extern s16 gFxSinCosFirstQuadrantView[];
 
 s32 *Mtx_BuildRotationXZY(u32 *ang, s32 *m)
 {
-    s32 sA = data_02114774[((u16)ang[0] >> 4) * 2];
-    s32 sB = data_02114774[((u16)ang[1] >> 4) * 2];
-    s32 sC = data_02114774[((u16)ang[2] >> 4) * 2];
-    s32 cA = data_02114774[((u16)ang[0] >> 4) * 2 + 1];
-    s32 cB = data_02114774[((u16)ang[1] >> 4) * 2 + 1];
-    s32 cC = data_02114774[((u16)ang[2] >> 4) * 2 + 1];
+    s32 sA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2];
+    s32 sB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2];
+    s32 sC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2];
+    s32 cA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2 + 1];
+    s32 cB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2 + 1];
+    s32 cC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2 + 1];
     s32 P, T, n, q;
     s32 zero = 0;
     m[0] = fxm(cB, cC);

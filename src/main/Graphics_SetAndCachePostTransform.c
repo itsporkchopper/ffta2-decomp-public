@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_02128c5c[];
+extern u8 gGraphicsCachedInputTransformMatrix[];
 extern u8 data_02128e9c[];
 extern void MI_CpuCopy8(u8 *d, u8 *s, s32 n);
 extern void Graphics_SetCurrentTransformWithPostMatrix(u8 *p);
@@ -8,7 +8,7 @@ extern void Graphics_CopyCurrentTransformMatrix(u8 *p);
 
 void Graphics_SetAndCachePostTransform(u8 *o)
 {
-    MI_CpuCopy8(o, data_02128c5c, 0x40);
+    MI_CpuCopy8(o, gGraphicsCachedInputTransformMatrix, 0x40);
     Graphics_SetCurrentTransformWithPostMatrix(o);
     Graphics_CopyCurrentTransformMatrix(data_02128e9c);
 }

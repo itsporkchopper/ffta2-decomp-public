@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0, f4; u8 *p; s32 fc, f10, f14; u32 f18; s32 f1c; } G;
 extern G gGraphicsHBlankEffectState;
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern u8 data_027e0000[];
 extern s32 DualScreen3D_GetSwapParity(void);
 extern void G3X_SetHOffset(u32 a);
@@ -21,7 +21,7 @@ void Graphics_HandleHBlankEffects(void)
         s32 fx = FXC(100.0f * (float)(s32)vc);
         s32 m = (s32)(((s64)gGraphicsHBlankEffectState.f10 * fx + 0x800) >> 12);
         s32 ang = (u16)((m >> 12) + (gGraphicsHBlankEffectState.f1c >> 12));
-        s32 sn = data_02114774[(ang >> 4) * 2];
+        s32 sn = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
         s32 r = (s32)((float)(gGraphicsHBlankEffectState.f14 >> 12) * ((float)sn / 4096.0f));
         if (*(u32 *)(p + 0x80) != 0) G3X_SetHOffset(r);
         if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x84) != 0) *(vu32 *)0x4000014 = r & 0x1ff;

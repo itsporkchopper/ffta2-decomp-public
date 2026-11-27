@@ -8,7 +8,7 @@ extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 BattleMapObject_FindFirstEntryAtTile(u32, u32, u32);
 extern u32 BattleMapObject_FindNextEntryAtTile(u32, u32, u32);
-extern s32 func_020faf54(u32);
+extern s32 BattleMapObject_PassesUnitInteractionFilter(u32);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern u8 *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
@@ -118,7 +118,7 @@ jb:
     goto qc;
 qb:
     nxt = BattleMapObject_FindNextEntryAtTile(q, u1, u2);
-    if (func_020faf54(h) == 0) goto qn;
+    if (BattleMapObject_PassesUnitInteractionFilter(h) == 0) goto qn;
     if (f3c == 0) {
         UnitActor_RequestStatusIconFadeOut();
         if (f34 == 0) {

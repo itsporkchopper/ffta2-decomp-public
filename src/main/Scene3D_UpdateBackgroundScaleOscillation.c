@@ -7,7 +7,7 @@ typedef struct {
 } Er;
 typedef struct { u8 pad[0x28]; Er *p28; } S;
 
-extern const s16 data_02114774[];
+extern const s16 gFxSinCosFirstQuadrantView[];
 extern s32 _s32_div_f(s32, s32);
 
 void Scene3D_UpdateBackgroundScaleOscillation(S *s)
@@ -18,7 +18,7 @@ void Scene3D_UpdateBackgroundScaleOscillation(S *s)
     s32 a, b;
 
     ang = _s32_div_f(r->h42 * 0xffff, r->h40);
-    t = data_02114774[(ang >> 4) * 2];
+    t = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
     b = r->h3a;
     a = r->h38;
     t = (t + 0x1000);
@@ -27,7 +27,7 @@ void Scene3D_UpdateBackgroundScaleOscillation(S *s)
     r->h48 = b + (a * v) / 4096;
 
     ang = _s32_div_f(r->h46 * 0xffff, r->h44);
-    t = data_02114774[(ang >> 4) * 2];
+    t = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
     b = r->h3e;
     a = r->h3c;
     t = (t + 0x1000);
