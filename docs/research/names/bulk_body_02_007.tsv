@@ -1,0 +1,9 @@
+func	func_ov007_0213602c	MenuWidget_TryGetIndexedMessageResult	keep	Copies the indexed-message host status and selected message-offset byte into the result without clearing the status.
+func	func_ov007_0213bc58	MenuWidget_GetContentStringColumnBaseIndex	keep	Returns the string-list column-base index from column count, scroll row, scroll column and cursor column, truncated to u8.
+func	func_ov007_0213bc98	MenuWidget_GetContentPreviewSelectedIndex	keep	Returns the preview-list selected linear index including cursor row, with the original u8 truncation.
+func	func_ov007_0213d28c	MenuWidget_TryGetCompositeMenuResult	keep	Copies the composite-menu result status, selector and stored halfword when status is nonzero, retaining that status.
+func	func_ov007_0213d7f8	MenuWidget_CopyListSelectionSnapshot	keep	Clears and fills the list-selection snapshot with descriptor, selection and byte-or-halfword selected values under the existing variant branches.
+func	func_ov007_0213e584	MenuWidget_FindPackedChoiceIndexByType	keep	Scans count-prefixed six-byte records for the upper-seven-bit choice type and returns its index or -1.
+func	func_ov007_0213e5c0	MenuWidget_GetPackedChoiceCodeByType	keep	Returns the matched packed-choice record code halfword, distinct from its following payload, or 0xffff when absent.
+func	func_ov007_02142070	MenuWidget_GetCurrentGridCellEntryId	keep	Reads the current type-10 grid cell entry ID with the original null/type/upper-bound guards and no added negative-index guard.
+func	func_ov007_021420ac	MenuWidget_GetStoredGridEntryId	keep	Reads the stored type-10 grid entry ID at +0x86, which SelectGridCell updates separately from the cell-array getter.

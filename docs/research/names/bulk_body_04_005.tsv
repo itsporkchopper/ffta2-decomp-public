@@ -1,0 +1,52 @@
+func	func_02069ff4	ScriptBuiltin_HasUnitActor	keep	Decodes a unit operand, tests the battle actor lookup and writes a boolean VM result before returning 2.
+func	func_0206a5c4	ScriptBuiltin_ShowTextPanelBlocking	keep	Decodes the panel request and yields until UiTextPanel_Show accepts it without waiting for closure.
+func	func_0206b57c	ScriptBuiltin_WaitForTextPanelInactive	keep	Yields until the requested text panel reports inactive state 6 or absent state 0.
+func	func_0206bcec	Battle_ApplyWorkingEntryAnimations	keep	Applies evaluation-derived animations to a selected six-slot working entry array after load and queue waits.
+func	func_0206ca10	BattleVisual_QueueUnitActionAnimation	keep	Derives directional animation flags and queues the target unit animation with optional sound.
+func	func_0206cea0	BattleVisual_RequestItemIncrementAndShowDrop	fix	Requests Inventory_AdjustQuantity(item,1) without checking its outcome, then runs and presents the item drop.
+func	func_0206dbec	Battle_ClearArrowFrameAndInstances	keep	Releases the active arrow frame and zeroes its 0x148-byte shared instance container.
+func	func_0206dd60	Battle_SetActorManagerAlphaFactor	keep	Forwards the battle actor manager and supplied factor to UnitActorManager_SetAlphaFactor.
+func	func_0206eb8c	UnitActor_CopyDirectionAndPlacementToBattleSlot	keep	Copies actor direction through the guarded battle-slot writer and synchronizes placement from world position.
+func	func_0206ece0	UnitActorManager_ShowAllActorsOpaque	keep	Walks the battle actor list, enables visibility and sets each alpha to 31.
+func	func_020700dc	BattleCalc_AcquireRuntime	keep	Increments the calculator reference count and creates its VM and resource task when absent.
+func	func_02072a50	UnitActor_SetPalettePulseEnabledForUnitArray	keep	Applies the same palette-pulse enable operand to each unit in the supplied array.
+func	func_0207c49c	BattleVisual_PlayAnimationAndUnitEffect	keep	Queues the unit animation, waits for its queue and then creates and waits for a unit-keyed common effect.
+func	func_020842f0	Text_LoadFontCharacterTable	keep	Loads gFontUseMojiTablePath synchronously into the shared font allocator storage.
+func	func_0208433c	Text_LoadFontGlyphImages	keep	Loads gFontUseMojiImagePath synchronously and records the leading encoded glyph limit.
+func	func_02084898	Msg_LoadLocalizedArchiveIndex	keep	Replaces the message archive index with a synchronous load selected by Language_GetResourceIndex.
+func	func_02084bc0	MsgGroup_LoadBlocking	keep	Allocates and synchronously reads the selected message group when unloaded, then closes its file.
+func	func_02085498	Msg_MeasureMaxLineWidth	keep	Resolves message or substitution bytes and calls EventMessage_MeasureMaxLineWidth with guarded zero fallbacks.
+func	func_02085690	SaveData_InitializeMetadataText	keep	Copies a fixed message into save metadata text, temporarily loading group 13 when required.
+func	func_02087d20	GraphicsTransfer_LoadLumaChromaTexturePalette	keep	Converts eligible 0x40-byte texture palettes using source luma and fixed chroma before VRAM upload.
+func	func_020882ec	Bg_ApplySubScrollRegisters	keep	Writes enabled cached X/Y scroll values to the four sub-display BG scroll registers.
+func	func_020885bc	Scene_PollSharedResourceLoads	keep	Polls system and message loads, updates UI requests and tests completion with the submode-specific prerequisite.
+func	func_02088ebc	Scene_StartRuntimeTasks	keep	Creates scene-dependent battle/map tasks and shared rendering, UI and effect tasks.
+func	func_02089360	MapCursor_EnsureUpdateAndDrawTasks	keep	Creates the MapCursor update and draw tasks only when their shared task slots are empty.
+func	func_020897c4	Obj_ShowMessageAndWaitForAcknowledge	keep	Opens a message window, waits for pad or valid touch acknowledgement and closes and destroys it.
+func	func_0208adfc	FileEntry_QueuePackedAllocatedRead	keep	Allocates packed-file workspace and a read buffer, starts the read and tracks it in a free load record.
+func	func_0208c048	Map_ResetViewAndRenderState	keep	Resets map view/render storage, default position and scale, flags and unloaded-state sentinels.
+func	func_0208c608	Map_StepViewScaleInterpolation	keep	Steps the scale LineStepper, applies direct or table-shaped view scale and returns completion.
+func	func_02090384	Map_GetTileInfo	keep	Fills a cleared tile-info record with validity, height, flags and optional surface bytes.
+func	func_02090b20	Map_FitViewToMapBounds	keep	Computes projected map bounds and margins, fits scale and origin and applies or interpolates the view.
+func	func_02092234	Map_GetTileSurfaceWorldPosition	keep	Converts tile height to world position with an optional surface offset and invalid-tile fallback.
+func	func_0209235c	Map_GetSurfaceHeightAtWorldPosition	keep	Converts world coordinates to a tile and computes surface height with the original directional slope cases.
+func	func_02094b34	EventScript_SyncActorDirectionsAndPlacements	keep	Scans the 18 battle slots and synchronizes eligible unit actor directions and placements.
+func	func_02096098	Unit_LearnTemplateAbilities	keep	Learns ability lists from the template record used by MenuUnitList_InitializeTemplateUnit.
+func	func_02098f4c	UnitRoster_RemoveUnitToBackup	keep	Copies an eligible roster unit into the empty backup record after clearing equipment, then clears the original.
+func	func_02098fec	UnitRoster_RestoreUnitFromBackup	keep	Copies an occupied backup into a free main-pool unit, assigns its number and clears the backup.
+func	func_02099b98	EventScript_CreateChoiceWindowTask	keep	Creates EventScript_UpdateChoiceWindowTask and initializes its decoded message and unit-dependent options.
+func	func_0209d3f4	EventScript_OpCreateAndPlaceUnit	keep	Decodes a unit configuration, finds or creates and places the unit and creates its actor with optional waiting.
+func	func_0209d954	EventScript_OpSetSavedEventState	keep	Decodes a halfword saved-event state, forwards it to the setter and returns opcode completion 0x10.
+func	func_0209eec8	EventScript_OpQueueWeaponAnimation	keep	Resolves the unit and queues tile- or direction-targeted weapon animation plus the original wait behavior.
+func	func_020a2dc0	UiTexture_AllocateAndQueuePixelUpload	keep	Allocates the texture pixel address and queues the supplied pixels in chunks of at most 0x2000 bytes.
+func	func_020a3d14	UiResource_BeginPackedFileLoadRequest	keep	Starts a packed allocated file load and records its file and buffer in a type-1 UI load request.
+func	func_020a4120	UiTexture_CreateFromPixelBuffer	keep	Reserves or reuses a compatible texture entry and queues a load request using the supplied pixel buffer.
+func	func_020a4990	UiTexture_FindFaceForUnit	keep	Derives the unit face identifier, formats the face texture key and forwards the texture lookup result physically.
+func	func_020a4d78	UiResource_LoadMenuColorAndIconTables	keep	Loads the shared menu color table and three item-icon header tables on first use.
+func	func_020a5278	ItemIcon_CreateTextureStrip	keep	Returns a cached texture or creates a 16-pixel-wide item-icon strip with count-dependent height and palette.
+func	func_020a8564	MenuGraphics_ReleaseStateWhenReadsComplete	keep	Reaps three groups of reads and buffers, returning early while pending and freeing the menu state when complete.
+func	func_020a91d8	MenuGraphics_BeginSubResourcePositionLoad	keep	Formats the localized sub-resource-position path and starts an asynchronous tracked file/buffer read.
+func	func_020a97ac	MenuGraphics_LoadUnitArchiveIndex	keep	Loads the archive index subsequently used by the unit-dependent menu packed-entry loader.
+func	func_020aa120	MenuGraphics_UploadSubObjPixels	keep	Replaces the sub-OBJ pixel allocation, uploads the staged pixels and frees their source buffer.
+func	func_020aa268	MenuGraphics_UploadStagedSubObjPalette	keep	Uploads the staged palette to sub-OBJ palette offset zero and frees and clears its source buffer.
+func	func_020aba5c	MenuTransition_RestoreMenuAfterItemView	keep	Stops item view and restores the saved 0x579c-byte menu state that the matching entry path backed up.

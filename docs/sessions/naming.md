@@ -16,18 +16,18 @@ Wait for the proposer to freeze each table, then run names.py high
 and give those rows to a different verifier with VERIFY_PROMPT.txt. Measured signals point to
 evidence. Confirm each name against source and original behavior.
 
-Only the integrator runs names.py lint and rename.py apply. Resolve
-cross-overlay warnings and duplicate names before one combined apply.
+Only the integrator runs names.py lint and rename.py apply. Screen carryovers against the live registry before counting them.
+Resolve cross-overlay warnings and duplicates before one combined apply.
 Commit the five-column verify tables under docs/research/names/.
 Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first three bulk landings covered 126, 128, and 103 aliases.
-The fourth batch covers 146 functions from three body-ranked packs and
-two carryovers. The tree has 5184/9968 global names and 11755 scoped
-bindings. The five current verdict tables are under docs/research/names/.
+The first four bulk landings covered 503 verified aliases. The fifth
+batch adds 139 functions across three body-ranked packs and one small
+carryover. The tree has 5323/9968 global names and 11755 scoped
+bindings. The four verdict tables are under docs/research/names/.
 
-The active proposal wave is in bulk_body_04/. Smaller unscreened packs
-remain in bulk_body_02 and bulk_body_03. Check stale status before
+The next proposal wave is in bulk_body_05/. Smaller unscreened packs
+remain in bulk_body_03 and bulk_body_04. Check stale status before
 reusing a pack directory.

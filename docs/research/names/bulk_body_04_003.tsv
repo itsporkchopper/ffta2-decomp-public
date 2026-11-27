@@ -1,0 +1,45 @@
+func	func_0201dfac	CallbackQueue_CancelHeadAndRestartWorker	keep	Validates the handle, destroys its worker, clears and advances the occupied queue head under interrupt exclusion, then recreates CallbackQueue_ThreadMain.
+func	func_0201e554	Obj_RunMessagePromptAndCompareChoice	keep	Creates and opens the prompt, waits for choice or state 9, compares the chosen index with func_02053d0c, and closes/destroys it.
+func	func_0201eff0	Mem_InitializeDefaultArenaLayout	keep	Resets heap bookkeeping and initializes the fixed default arena heaps plus three derived heap entries.
+func	func_0201f814	FileEntry_ReadFileBlocking	keep	Opens the file in shared FS storage, performs blocking FS_ReadFile and closes it; its caller initializes the FileEntry subsystem.
+func	func_020210b4	Graphics_ConfigureDisplayLayout	keep	Sets VRAM banks, graphics modes, layer priorities and the sub-layout selected by the raw layout code and scene submode.
+func	func_02026ee0	Efx_InitInstanceAndResourceState	keep	Clears resource-group and per-type instance state and initializes masks, counters and auxiliary words without allocating.
+func	func_02027338	Efx_DrawInstancesByType	keep	Traverses the selected instance-type list under draw masks, installs its resource context and invokes EfxNode_DrawAllThunk with balanced matrix state.
+func	func_02030020	EfxNodeResource_RelocateKind8Tables	keep	Relocates common/vector/channel tables and resolves optional resource indices; EfxNodeResource_RelocateByKind dispatches kind 8 here.
+func	func_020300bc	EfxNodeResource_RelocateKind7Tables	keep	Relocates common and trailing curve tables; EfxNodeResource_RelocateByKind dispatches kind 7 here.
+func	func_0203a254	EfxCommand_StartPlayback	keep	Resets command playback position, creates required transforms, executes initial commands and activates eligible zero-start nodes.
+func	func_0203a4cc	EfxCommand_EnsureNodeTransformTree	keep	Creates a missing keyed transform for an eligible node resource and recursively ensures transforms for its eight child-resource slots.
+func	func_0203a58c	EfxCommand_AdvancePlayback	keep	Advances command playback position, executes eligible entries and rolls back the delta when an entry blocks.
+func	func_0203cafc	SpriteResource_FreeReadRequests	keep	Walks read-request nodes, closes their file entries, frees nested graphics requests and frees the nodes.
+func	func_02041cb4	Overlay_ReadImageInChunks	keep	Opens the overlay file, clears the image and reads its stored binary into the destination in chunks capped at 0x800.
+func	func_02047f98	BattleVisual_DrawDirectionCursor	keep	Draws four direction-cursor sprites around the stored position, selecting frames according to the direction byte.
+func	func_020499a4	Obj_RunMessagePromptUntilClosed	keep	Runs the opened message prompt through choice/cancel and destroy/closed states while yielding, then returns the saved result.
+func	func_02049b38	Obj_RunDismissibleMessagePrompt	keep	Runs a message prompt with conditional pad/touch dismissal, waits for closure, destroys it and releases any conditional inline icon.
+func	func_0204a874	Graphics_SetHBlankEffectsEnabled	keep	Reference-counts HBlank effect enablement and installs/enables or disables the HBlank interrupt machinery on the boundary transitions.
+func	func_0204bb00	Text_LoadInlineItemIcon	keep	Advances the inline item-icon palette/texture load and graphics-transfer state machine until it resets and reports completion.
+func	func_0204c124	TextObject_CreateFromParameters	keep	Allocates and initializes a TextObject from its parameter record, builds text/inline-graphic metadata, applies alignment and appends it with an ID.
+func	func_0204e4ac	Obj_DrawWindowFrame	keep	Draws the enabled window frame and conditional background geometry, including the scale-dependent nine-piece frame and depth offset.
+func	func_02050d24	Obj_ReleaseListResources	keep	Clears current-object state, destroys list text objects, frees list glyph handles and their array, then nulls that array.
+func	func_02050e28	Obj_InitListHitRects	keep	Builds and registers row and optional scrollbar hit rectangles, then resets the stored touch-selection indices.
+func	func_02051794	Obj_BuildListTextRows	keep	Creates primary and optional secondary list text rows, allocates glyph-upload handles, refreshes uploads and derives scrollbar state.
+func	func_02051d68	Obj_ProcessListInput	keep	Processes confirm/cancel, touch, paging and directional list navigation, including pending row-scroll animation.
+func	func_02053260	Obj_InitializeListStorage	keep	Resets the manager list pointer before the cleanup call, then allocates and clears the 0x64-byte list storage without changing that ordering.
+func	func_02053e70	Obj_SetChoiceDisabledWithTextColorById	keep	Sets disabled flags and corresponding text colors for text choices, or delegates type-2 list choices to the enable/disable APIs.
+func	func_02056640	Obj_SetChoiceDisabled	keep	Sets or clears choice-flag mask 1 through Obj_GetChoiceFlags and Obj_SetChoiceFlags, retaining the original wrapped index clamp.
+func	func_02056700	Obj_ReplaceListRowTextById	keep	Replaces a primary or secondary row TextObject by ID with preserved position metadata and refreshes glyph uploads.
+func	func_02056fb4	Obj_CreateTileText	keep	Creates a type-3 object, parses its encoded text and substitutions, builds sub-BG character tiles and appends its object ID.
+func	func_020579dc	UnitActorManager_LoadXLShadowTexture	keep	Loads gNaXLShadowPath, conditionally creates its shadow frame/storage, uploads the texture and frees the temporary resource.
+func	func_02057b14	UnitActorManager_LoadShadowTexture	keep	Loads gNaShadowPath, conditionally creates its shadow frame/storage, uploads the texture and frees the temporary resource.
+func	func_0205911c	UnitActor_CollectAnimationLayerEvents	keep	Returns zero without an active actor animation and otherwise forwards the output and animation to SpriteAnim_CollectLayerEvents.
+func	func_02061540	Battle_MoveCameraToUnitAndWait	keep	Derives the unit tile from actor position or saved coordinates, starts the camera move and yields until its movement state clears.
+func	func_02061b44	Battle_PositionCursorAtUnit	keep	Sets cursor tile position from the actor or saved unit coordinates while restoring the cursor mode and retaining the unit-info side effect.
+func	func_02062964	UnitActor_PrepareAbilityAnimation	keep	Resolves ability animation data, preloads it and conditionally changes a cached layer with the existing output flag and yield.
+func	func_02064080	UnitActor_QueueStateAnimationWithFlagsCleared	keep	Saves unit flags 1 and 2, clears them around the queued state-animation transition and restores their saved values.
+func	func_02064c54	Battle_ApplyDirectionTouchInput	keep	Converts touch quadrants around the actor/cursor into direction and pad outputs, with matching-release confirmation and text-panel cancellation.
+func	func_02066934	BattleCalc_LoadSpCalcScriptVm	keep	Loads gBattleSpCalcScriptPath and creates its VM with stack capacity 0x400 and the existing native callback.
+func	func_02066c00	Battle_GetFilteredUnitTileCentroid	keep	Averages filtered unit tile coordinates, falling back to half the map dimensions when no units match and narrowing outputs to bytes.
+func	func_02066dc8	UnitList_CollectUnitsWithUnsetTilePosition	keep	Collects units and removes entries whose two tile coordinates are both set, then sorts nonnull remaining entries first and returns their count.
+func	func_02068bb0	ScriptBuiltin_FindUnitAtTileExcept	keep	Reads excluded-unit and tile operands, finds the first other matching unit in the battle table and stores it in the script result.
+func	func_02068d68	ScriptBuiltin_QueueStateAnimationAndWait	keep	Resolves the selected actor, queues its state animation with selector zero and yields until the unit animation queue is empty.
+func	func_02069108	ScriptBuiltin_SyncPlacementAndStateAnimation	keep	Synchronizes selected-unit direction/placement, waits for its queue, queues state animation selector zero and waits again.
+func	func_02069cbc	ScriptBuiltin_PlaceOrRepositionUnit	keep	Repositions an existing unit actor or places/creates a new one, synchronizes pending work and applies the requested new-actor fade before returning success.

@@ -1,0 +1,33 @@
+func	func_020be390	BattleMenu_BuildUnitDataGroupChoices	keep	Builds seven data-group choices and disables exactly those with zero Battle_CountUnitsByDataGroup results.
+func	func_020d0d24	EfxCommon_CreateInstanceHandle	keep	Creates a kind2 instance and matching EfxCommon keyed handle, initializes defaults and releases the instance on handle-acquisition failure.
+func	func_020d1d28	BattleEffect_ApplyActorColorRotationAndScale	keep	Applies actor color/alpha, narrowed rotation and both stored scale operands through the named UnitActor setters.
+func	func_020d91bc	BattleScriptNative_QueueActorStateAnimationTransitions	keep	Reads one VM operand, queues state-animation transitions on the battle actor manager with literal0 and returns2.
+func	func_020da6a4	BattleScript_RunActionProgram	keep	Runs/resumes the action VM with optional program replacement and the existing buffer, afterimage, icon-renderer and VM cleanup.
+func	func_020dedb8	UiTextPanel_GetBounds	keep	Computes panel bounds from its elements and signed position, retaining side-specific and layout-specific adjustments.
+func	func_020e08d4	UiWindow_ShowFixedPointValue	keep	Sets the fixed-point window value then shows that same global window, ignoring an absent window.
+func	func_020e0a00	UiTextPanel_AssignMessageById	keep	Reuses or acquires a text-panel slot by ID and delegates message/slot configuration to func_020de914.
+func	func_020e11dc	HelpWindow_FormatItemText	keep	Builds item help text from ItemData and conditional messages, retaining the generic-ID and bounded appended-text paths.
+func	func_020e1494	HelpWindow_CreateFromRequest	keep	Constructs/opens the requested help window using copied message metadata or formatted owned text and saves the original request.
+func	func_020e1cf4	UiWindow_StartTextRequest	keep	Resolves requested text IDs, builds/opens the child and resets the host request state before showing its tree.
+func	func_020e1fb0	UiWindow_StartChoiceRequest	keep	Obtains choice IDs/disable metadata from the owner callback, creates/opens the child and disables marked choices.
+func	func_020e2948	UiWindow_StartLoadedMessageRequest	keep	Starts the loaded-message child from borrowed text or a copied message record and resets its request state.
+func	func_020e2a80	UiWindow_BeginLoadedMessageRequestClose	keep	Hides the host, conditionally requests child closure/finalization and sets closing state without promising immediate destruction.
+func	func_020e4fe0	UiElement_ApplyReferencedImageListAttributes	keep	Applies image-list attributes to the referenced table slice using its stored u16 count and raw mode/value operands.
+func	func_020e6524	UiElement_ApplyStoredImageListAttributes	keep	Applies image-list attributes using the stored pointer/count and retains the null-object0xff result.
+func	func_020e662c	MenuGraphics_LoadIconAnimationIndex	keep	Loads the icon-animation index selected by data_0211e240 synchronously and stores its allocated base in data_021316e0.
+func	func_020e81bc	EfxElement_ApplyBg3BlendAndQueueAffine	keep	Writes main BG3 blend coefficients and queues its computed affine matrix/pivot/offsets through Graphics_QueueBg3AffineUpdate.
+func	func_020e8508	Efx_ClearBg3Resource	keep	Clears BG3 screen storage through the transfer or immediate-load path and releases/reset its resource buffers.
+func	func_020e8690	Efx_ReadBg3ResourcePayload	keep	Releases prior buffers and copies the format-dependent BG3 payload into allocations while returning the advanced source pointer.
+func	func_020ea634	Text_SetLineListEntry	keep	Acquires/reuses a line-list entry, replaces its heap texture, builds glyph uploads and installs the render callback.
+func	func_020f8ba0	DualScreen3D_InitSubOamGrid	keep	Clears128 sub-OAM entries and uploads the fixed four-by-three64-pixel OBJ grid used by the DualScreen3D task.
+func	func_020f8cc4	DualScreen3D_UnloadArchiveAndRequestCommonBanks	keep	Unloads the DualScreen3D audio archive and requests common sound banks with mask3.
+func	func_020f9804	DualScreen3D_DrawRenderStateQuad	keep	Submits the fixed textured quad using gDualScreen3DRenderState after enable/active/alpha gates.
+func	func_020f9d18	EfxElement_UpdateDualScreen3DState	keep	Evaluates effect curves and conditionally writes DualScreen3D transform, clear color, depth, alpha and capture blend state.
+func	func_020f9f84	EfxElement_DrawTransformed3DQuad	keep	Composes element transforms and submits the four-corner textured quad only under its resource/alpha gates.
+func	func_020face4	BattleMapObject_UnlinkEntry	keep	Decrements the entry reference count, unlinks it, runs the existing auxiliary helper and returns its tile data.
+func	func_020fbdc8	BattleMapObject_SelectItemAndRequestInventoryIncrement	keep	Selects an item through the tile calculation and requests quantity+1 unless unit property8 bit0 is set, without checking adjustment success.
+func	func_02106ae0	ItemMenu_ReleaseListResources	keep	Releases list layout and conditionally help/icon/table/text resources, then restores the default resource-heap layout.
+func	func_02106b80	ItemMenu_LoadListResources	keep	Loads list layout and optional help/icon/table resources, yields for completion and conditionally acquires the text group.
+func	func_0210aca0	ItemMenu_SortItemIds	keep	Registered ASM allocates workspace, sorts two-byte item IDs using the byte-priority/ID-tie comparator and frees the workspace.
+func	func_02114510	ResourceHeap_InitExternalRegion	keep	Registers the supplied0x8000-byte resource-heap region and appends its initial free entry.
+func	func_021145a0	ResourceHeap_EnsureAllocatedRegion	keep	Allocates/registers the0x23000-byte resource-heap region only when its base is unset, preserving unchecked allocation behavior.
