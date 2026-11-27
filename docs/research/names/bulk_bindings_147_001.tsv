@@ -1,0 +1,60 @@
+field	UnitActor_DrawStatusIcons|field:T.b6|b6	textureFormat	keep	The original shifts this texture format byte into texture-image bits and uses it for the palette-address shift.
+field	UnitActor_DrawStatusIcons|field:T.b10|b10	textureWidthSizeCode	keep	This byte supplies the hardware texture-width size code rather than a pixel width.
+field	UnitActor_DrawStatusIcons|field:T.b11|b11	textureHeightSizeCode	keep	This byte supplies the hardware texture-height size code rather than a pixel height.
+field	UnitActor_DrawStatusIcons|field:T.h12|h12	paletteStrideBytes	fix	The palette-address receivers multiply this unsigned halfword by a palette index and this renderer adds one such byte stride.
+field	UnitActor_DrawStatusIcons|field:T.w38|w38	textureAddress	keep	This texture word is shifted right three into the texture-image address field.
+type	UnitActor_DrawStatusIcons|type|T	StatusIconTextureRenderView	keep	This 0x3c-byte texture view exposes only the renderer fields and preserves its unclassified spans before palette records.
+field	UnitActor_DrawStatusIcons|field:Q.h0|h0	textureX	keep	This unsigned rectangle halfword is the texture X origin before the twelve-bit shift.
+field	UnitActor_DrawStatusIcons|field:Q.h2|h2	textureY	keep	This unsigned rectangle halfword is the texture Y origin before the twelve-bit shift.
+field	UnitActor_DrawStatusIcons|field:Q.h4|h4	widthPixels	keep	This unsigned halfword supplies the texture width span and centered quad half-width.
+field	UnitActor_DrawStatusIcons|field:Q.h6|h6	heightPixels	keep	This unsigned halfword supplies the texture height span and centered quad half-height.
+type	UnitActor_DrawStatusIcons|type|Q	StatusIconTextureRect	keep	The rectangle receiver indexes eight-byte records whose four halfwords supply origin and dimensions.
+field	UnitActor_DrawStatusIcons|field:E.b0|b0	active	keep	This entry byte gates rendering and original add and remove paths set or clear it at stride 0x24.
+field	UnitActor_DrawStatusIcons|field:E.f4|f4	unit	keep	The add path stores the unit here and drawing forwards it to icon and actor-position lookup.
+field	UnitActor_DrawStatusIcons|field:E.f8|f8	statusFlagBits0To31	keep	The rebuild path maps unit-flag indices zero through thirty-one into this first flag word.
+field	UnitActor_DrawStatusIcons|field:E.fc|fc	statusFlagBits32To63	keep	The rebuild path maps unit-flag indices thirty-two through sixty-three into this second flag word.
+field	UnitActor_DrawStatusIcons|field:E.f10|f10	statusFlagBits64To95	keep	The third word holds the higher unit-flag positions while the original rebuild loop stops below 0x49.
+field	UnitActor_DrawStatusIcons|field:E.f14|f14	animationFrameCounter	keep	The animation stepper increments and resets this entry word through its relative offset 0x0c view.
+field	UnitActor_DrawStatusIcons|field:E.f18|f18	scaleFx12	keep	The animation stepper writes this fixed-point scale and drawing uses it for both matrix axes.
+field	UnitActor_DrawStatusIcons|field:E.b1d|b1d	selectedStatusFlag	keep	The rebuild and cycling paths store the unit-flag index consumed by icon and palette lookup in this byte.
+field	UnitActor_DrawStatusIcons|field:E.b1e|b1e	iconYOffset	keep	The original sign-extends this byte into Y translation after the animation stepper stores its narrowed sine displacement.
+type	UnitActor_DrawStatusIcons|type|E	UnitStatusIconEntryView	keep	This status-entry view retains the exact 0x24 stride and leaves unused spans unclassified.
+field	UnitActor_DrawStatusIcons|field:G.e|e	statusEntries	keep	This twelve-entry array uses the same 0x24 stride in the renderer, updater and add path.
+field	UnitActor_DrawStatusIcons|field:G.b1b0|b1b0	fadeMode	keep	The fade requests set this byte to one or two and the updater respectively decreases or increases alpha.
+field	UnitActor_DrawStatusIcons|field:G.b1b1|b1b1	polygonAlpha	keep	The original signed byte gates drawing above one and supplies polygon alpha bits after the fade updater clamps it.
+type	UnitActor_DrawStatusIcons|type|G	UnitStatusIconStatePrefixView	keep	This state prefix exposes twelve entries and two fade bytes without adding a member for the updater rebuild flag.
+param	UnitActor_DrawStatusIcons|param:UiTexture_FindByName|k	textureKey	keep	The texture-cache receiver compares this name key against its cached texture names.
+param	UnitActor_DrawStatusIcons|param:UiTexture_GetPaletteAddress|t	texture	keep	The receiver reads palette-address records belonging to this texture object.
+param	UnitActor_DrawStatusIcons|param:UiTexture_GetPaletteAddress|i	paletteSlotIndex	keep	This signed index selects an eight-byte palette-address record without adding bounds checks.
+param	UnitActor_DrawStatusIcons|param:UiTexture_GetRect|t	texture	keep	The rectangle receiver uses this texture object for its rectangle count and table.
+param	UnitActor_DrawStatusIcons|param:UiTexture_GetRect|i	rectIndex	keep	The receiver clamps this signed rectangle index and the caller rejects the minus-one mapping first.
+param	UnitActor_DrawStatusIcons|param:Map_GetViewPosition|a	viewXOut	keep	The map receiver writes its signed horizontal view coordinate through this first pointer.
+param	UnitActor_DrawStatusIcons|param:Map_GetViewPosition|b	viewYOut	keep	The map receiver writes its signed vertical view coordinate through this second pointer.
+param	UnitActor_DrawStatusIcons|param:UnitActor_GetStatusIconIndex|id	statusFlag	keep	The icon receiver matches this unit-flag index in its three-byte mapping including the special 0x15 path.
+param	UnitActor_DrawStatusIcons|param:UnitActor_GetStatusIconIndex|f4	unit	keep	The icon receiver forwards this unit to battle-slot property lookup in its special flag path.
+param	UnitActor_DrawStatusIcons|param:UnitActor_GetStatusIconPaletteSelector|id	statusFlag	keep	The palette receiver matches this unit-flag index in the shared three-byte mapping.
+param	UnitActor_DrawStatusIcons|param:UnitActor_GetRenderPositionByUnit|a	unit	keep	The position receiver finds the actor belonging to this unit.
+param	UnitActor_DrawStatusIcons|param:UnitActor_GetRenderPositionByUnit|o	positionOut	keep	The original position receiver writes three halfwords through this pointer and the local signed view remains unchanged.
+param	UnitActor_DrawStatusIcons|param:TC|s	textureSFx12	keep	This helper converts the twelve-fraction-bit S input to the packed hardware coordinate with the original right shift and halfword narrowing.
+param	UnitActor_DrawStatusIcons|param:TC|t	textureTFx12	keep	This helper converts the twelve-fraction-bit T input to the upper hardware coordinate half with the original narrowing.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line77|buf	actorRenderPosition	keep	The receiver fills three actor render-position halfwords used as signed translation and depth inputs.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line78|sx	mapViewX	keep	This signed X halfword remains zero unless the initialized-map path reads its view position.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line79|sy	mapViewY	keep	This signed Y halfword remains zero unless the initialized-map path reads its view position.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line80|t	iconTexture	keep	The dedicated texture lookup supplies this pointer used for render attributes and palette and rectangle lookups.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line81|p6	textureFormat	keep	This widened format byte supplies texture format bits and the format-two palette shift.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line82|x1	alternatePaletteAddress	keep	This address is palette slot zero plus one palette stride and is used for nonzero mapping selectors.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line83|X	textureSFx12	keep	This word holds rectangle texture X shifted left twelve for the coordinate emissions.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line84|Y	textureTFx12	keep	This word holds rectangle texture Y shifted left twelve for the coordinate emissions.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line85|A	halfWidth	keep	This unsigned halfword holds half the width before signed vertex-argument narrowing.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line86|x0	basePaletteAddress	keep	This slot-zero palette address is selected when the status mapping palette selector is zero.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line87|a	textureWidthSizeCode	keep	This widened size code supplies the texture-width field of the hardware image parameter.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line88|b	textureHeightSizeCode	keep	This widened size code supplies the texture-height field of the hardware image parameter.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line89|c	textureAddress	keep	This texture address is shifted right three for the hardware texture-image parameter.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line90|h	paletteStrideBytes	fix	This widened palette stride is added to slot zero and matches the index multiplier in the palette-address receivers.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line91|i	statusEntryIndex	keep	This unsigned byte index visits twelve entries at the original 0x24-byte stride.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line92|e	statusEntry	keep	This pointer selects the entry whose active byte, flags, unit, scale and signed displacement control drawing.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line93|id	iconRectIndex	keep	This signed icon mapping result selects the rectangle after the original minus-one rejection.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line94|q	iconRect	keep	This rectangle pointer supplies origin and dimensions with the original null-to-zero component fallbacks.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line95|w	iconWidthPixels	keep	This widened width supplies the texture span and centered half-width.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line96|hh	iconHeightPixels	keep	This widened height supplies the texture span and centered half-height.
+local	UnitActor_DrawStatusIcons|local:UnitActor_DrawStatusIcons:line97|B	halfHeight	keep	This unsigned halfword holds half the height before signed vertex-argument narrowing.

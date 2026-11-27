@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first seventy-seven landings covered 5172 verified aliases.
-The seventy-eighth adds 11 global names and 162 scoped bindings.
-The tree has 9864/10231 global names and 17135 scoped bindings.
+The first seventy-eight landings covered 5183 verified aliases.
+The seventy-ninth adds 3 global names and 116 scoped bindings.
+The three main BSS names cover a status-icon flag, a post-sleep callback record and the unit table. Their trailing storage stays anonymous.
+The tree has 9867/10234 global names and 17251 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Three proved main BSS prefixes are in bulk_bss_proved_prefixes_83/.
-Status icons and sub-display scopes are in bulk_bindings_146/ through bulk_bindings_148/.
-Remaining previously held function packs are in bulk_reopen_82/.
+Overlay widget scopes are in bulk_bindings_149/ through bulk_bindings_151/.
+The next data and function packs are bulk_data_ready_81/001 and bulk_reopen_82/004.
 Run names.py stale before reusing packs.

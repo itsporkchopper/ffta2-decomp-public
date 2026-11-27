@@ -1,0 +1,53 @@
+field	MenuGraphics_RunSubTilemapSceneTask|field:G.pad0|pad0	paletteCycleCountdown	keep	Original palette cycling decrements this word and wraps the all-ones value to 0x59 while this view retains its unsigned declaration.
+field	MenuGraphics_RunSubTilemapSceneTask|field:G.f4|f4	animatedPaletteDataAddress	keep	Original allocation and copy store the retained animated palette address here and cleanup frees that same allocation.
+field	MenuGraphics_RunSubTilemapSceneTask|field:G.f8|f8	resourcesReady	keep	The task clears this readiness word before loading and sets it after uploads while the readiness getter returns it.
+field	MenuGraphics_RunSubTilemapSceneTask|field:G.fc|fc	taskStarted	keep	The task tests and sets this duplicate-start guard and registered cleanup clears it.
+field	MenuGraphics_RunSubTilemapSceneTask|field:G.f10|f10	stopRequested	keep	Cleanup sets this stop word and the task loop continues only while it remains zero.
+type	MenuGraphics_RunSubTilemapSceneTask|type|G	MenuGraphicsSubTilemapSceneControlPrefixView	keep	This twenty-byte control prefix retains five word carriers and does not describe the later animation storage.
+type	MenuGraphics_RunSubTilemapSceneTask|type|W	MenuGraphicsSubTilemapTaskContextPrefix	keep	This sixteen-byte task-context prefix retains the scheduler callback at offset twelve and leaves its leading bytes unclassified.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuFill8|p	destination	keep	The original r0 arguments are descriptor addresses used as byte-fill destinations.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuFill8|v	fillValue	keep	The original r1 fill value is zero for each task descriptor clear.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuFill8|n	byteCount	keep	The original r2 argument controls the byte extent of each descriptor clear.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuCopy8|d	source	keep	The first copy operand is the loaded palette source despite the old destination-like prototype spelling.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuCopy8|s	destination	keep	The second copy operand is the destination palette array or retained allocation.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MI_CpuCopy8|n	byteCount	keep	The original third operand is a byte count including the two exact 0x1e-byte palette copies.
+param	MenuGraphics_RunSubTilemapSceneTask|param:Bg_ConfigureSubLayout|a	layoutId	keep	The receiver selects the sub-screen register layout with this ID and the task passes one.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_BeginResourceLoad|o	resourceLoadContext	keep	The receiver stores its file handle and allocated read-buffer pointer in this load context.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_BeginResourceLoad|id	resourceId	keep	The receiver forwards this resource index into FileEntry_OpenPacked.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_BeginResourceLoad|n	allocationCategory	keep	The receiver passes this category to Mem_AllocByCategory for the file-read buffer.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_FinishResourceLoad|o	resourceDescriptor	keep	The receiver completes the file read and writes the generic header and allocated payload into this descriptor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_FinishCharacterLoad|o	characterResource	keep	The receiver builds character byte-count and data-pointer fields in this character-resource descriptor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_FinishTilemapLoad|o	tilemapResource	keep	The receiver resolves the tilemap payload and byte count in this descriptor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_FinishSpriteLoad|o	spriteResource	keep	The receiver allocates eight-byte sprite-list records and resolves the texture payload in this descriptor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_UploadSubBgPalette|o	paletteResource	keep	The receiver uploads this descriptor palette data while honoring its original offset and retention controls.
+param	MenuGraphics_RunSubTilemapSceneTask|param:Mem_AllocSigned|a	heapId	keep	The allocator forwards this heap ID to Mem_AllocFromHeap and the task passes three.
+param	MenuGraphics_RunSubTilemapSceneTask|param:Mem_AllocSigned|b	signedByteCount	keep	Original allocation uses the magnitude as byte count and the sign to choose allocation direction.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_ReleaseSubBgPalette|o	paletteResource	keep	The receiver releases this descriptor palette allocation after the task has made its retained copy.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_ReleaseSubBgPalette|a	clearPalette	keep	A nonzero argument permits the receiver palette-memory clear and this task retains the zero argument.
+param	MenuGraphics_RunSubTilemapSceneTask|param:DC_FlushRange|a	address	keep	The first flush operand carries the loaded character-data start address in the unchanged signed-word declaration.
+param	MenuGraphics_RunSubTilemapSceneTask|param:DC_FlushRange|b	byteCount	keep	The second flush operand carries the descriptor character-data byte length.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG0Char|a	sourceAddress	keep	Original GXS_LoadBG0Char copies from this source address to sub-screen BG0 character memory.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG0Char|b	destinationByteOffset	keep	Original GXS_LoadBG0Char adds this byte offset to the BG0 character-memory base.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG0Char|c	byteCount	keep	Original GXS_LoadBG0Char forwards this byte count to its DMA or CPU copy.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG2Char|a	sourceAddress	keep	Original GXS_LoadBG2Char copies from this source address to sub-screen BG2 character memory.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG2Char|b	destinationByteOffset	keep	Original GXS_LoadBG2Char adds this byte offset to the BG2 character-memory base.
+param	MenuGraphics_RunSubTilemapSceneTask|param:GXS_LoadBG2Char|c	byteCount	keep	Original GXS_LoadBG2Char forwards this byte count to its DMA or CPU copy.
+param	MenuGraphics_RunSubTilemapSceneTask|param:Mem_FreeThunk|a	allocationAddress	keep	Original r0 carries the character allocation through the underdeclared thunk tail jump to Mem_Free.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_UploadSubBgTilemap|o	tilemapResource	keep	The receiver reads tilemap data, byte count and upload offset from this descriptor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_UploadSubBgTilemap|a	bgIndex	keep	The receiver dispatches this index to the four sub-screen BG screen-memory upload paths.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_UploadSubObjPalette|o	paletteResource	keep	The receiver uploads the palette payload of this descriptor to sub-screen OBJ palette memory.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_UploadSubObjTextures|o	spriteResource	keep	The receiver allocates OBJ texture VRAM and uploads this sprite-resource texture payload.
+param	MenuGraphics_RunSubTilemapSceneTask|param:SubOam_ClearRange|a	firstOamIndex	keep	The receiver starts its inclusive entry clear here and stores the same index as the next OAM cursor.
+param	MenuGraphics_RunSubTilemapSceneTask|param:SubOam_ClearRange|b	lastOamIndex	keep	The receiver uses this inclusive last index or substitutes 0x7f for a negative sentinel.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|a	startOamIndex	keep	The receiver uses this signed OAM index or the current cursor when it is negative.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|b	spriteList	keep	The receiver reads the count and sprite pointer from this eight-byte sprite-list record.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|c	xOffset	keep	The receiver adds the byte-narrowed X offset to each sprite horizontal coordinate.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|d	yOffset	keep	The receiver adds the byte-narrowed Y offset to each sprite vertical coordinate.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|e	priority	keep	The receiver shifts this priority argument left by ten when assembling OAM attribute two without adding a mask.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_DrawSubSprites|g	paletteOverride	keep	The receiver replaces the sprite palette index with this argument unless it equals minus one.
+param	MenuGraphics_RunSubTilemapSceneTask|param:MenuGraphics_RunSubTilemapSceneTask|w	taskContext	keep	The registered scene task calls this context callback at offset twelve to yield during loading and rendering.
+local	MenuGraphics_RunSubTilemapSceneTask|local:MenuGraphics_RunSubTilemapSceneTask:line42|i	backgroundIndex	keep	This signed loop index selects the four background tilemap descriptors during initialization.
+local	MenuGraphics_RunSubTilemapSceneTask|local:MenuGraphics_RunSubTilemapSceneTask:line43|off	tilemapResourceByteOffset	keep	Original multiplication forms this byte offset from background index times the 0x28-byte descriptor stride.
+local	MenuGraphics_RunSubTilemapSceneTask|local:MenuGraphics_RunSubTilemapSceneTask:line45|n	entryCountSpriteTier	keep	The original divides the flagged-entry count by fifty then narrows to a byte before clamping the sprite-list tier to five.
+local	MenuGraphics_RunSubTilemapSceneTask|local:MenuGraphics_RunSubTilemapSceneTask:line46|m	flaggedEntryCount	keep	SaveData_GetFlaggedEntryCount supplies this signed local for both tilemap-variant and sprite-tier arithmetic.
+local	MenuGraphics_RunSubTilemapSceneTask|local:MenuGraphics_RunSubTilemapSceneTask:line47|r9	bg1TilemapVariant	keep	The original selects the optional BG1 resource with this variant and skips its load and upload for zero.
