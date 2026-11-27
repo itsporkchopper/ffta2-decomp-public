@@ -293,7 +293,7 @@ MenuWidget_GetNextGridEntryId kind:function(arm,size=0x30) addr:0x02142100
 MenuWidget_TrySelectGridEntryById kind:function(arm,size=0x28) addr:0x02142130
 MenuWidget_CanProcessEntryGridInput kind:function(arm,size=0x28) addr:0x02142158
 MenuWidget_GetEntryGridDisplayCode kind:function(arm,size=0x48) addr:0x02142180
-data_ov007_021421c8 kind:data(any) addr:0x021421c8
+gClanPubEntryEvaluationScaleOverrideTableStorage kind:data(any) addr:0x021421c8
 gClanPubEvaluationGroupCompatibilityRecords kind:data(any) addr:0x021421e8
 data_ov007_02142228 kind:data(any) addr:0x02142228
 gClanPubSlotEvaluationThresholds kind:data(any) addr:0x02142238
