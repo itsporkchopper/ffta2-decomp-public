@@ -1,0 +1,19 @@
+param	Unit_GetProperty|param:Unit_GetProperty|r	unit	keep	The original nullable unit pointer supplies the property loads and interior-address returns while the zero-pointer result remains zero.
+param	Unit_GetProperty|param:Unit_GetProperty|id	propertyId	keep	The original signed selector is clamped to zero through 0x29 before the existing flag-based suppression and scalar-or-address switch.
+type	Unit_GetProperty|type|R	UnitPropertyView	keep	This private prefix view covers the original reads through offset 0x50 while preserving all padding, opaque fields and returned interior addresses.
+field	Unit_GetProperty|field:R.f0|f0	battleSlot	keep	Property one performs a full word load of the battle-slot association written by Unit_BindBattleSlot and conditionally cleared by Unit_RemoveFromBattle.
+field	Unit_GetProperty|field:R.f4|f4	battleSlotIndexPlusOne	keep	Property two zero-extends the byte written as slotIndex plus one by Unit_BindBattleSlot and cleared on removal.
+field	Unit_GetProperty|field:R.f5|f5	templateId	keep	Property four zero-extends the byte at offset five copied from initialization configuration and routed as the template argument by Unit_GetDataProperty.
+field	Unit_GetProperty|field:R.f6|f6	unitType	keep	Property six zero-extends the unit-type byte selected during initialization and forwarded to UnitData_GetProperty.
+field	Unit_GetProperty|field:R.f8|f8	assignedSelector	keep	Property three zero-extends the routed selector byte written by Unit_AssignUnusedSelector and cleared by Unit_ClearAssignedSelector.
+field	Unit_GetProperty|field:R.f9|f9	assignedNumber	keep	Property seven zero-extends the number byte written by Unit_AssignNumber while its original battle-slot and roster allocation branches remain unchanged.
+field	Unit_GetProperty|field:R.fa|fa	unitFlags	keep	Property eight returns the initialization flags as a full unsigned halfword and the original mask 0x40 still suppresses selectors above thirteen.
+field	Unit_GetProperty|field:R.fc|fc	nameMessageAndFlag	keep	Property nine masks this halfword with 0x7fff while Unit_InitRecord stores a name message ID and may set bit 0x8000 without defining that bit further.
+field	Unit_GetProperty|field:R.f1a|f1a	growthStage	keep	Property fourteen returns the byte incremented and capped at ninety-nine by Unit_AdvanceGrowthStage.
+field	Unit_GetProperty|field:R.f34|f34	currentPrimaryResource	keep	Property twenty-nine returns this current-resource halfword which growth and normal removal restore from +0x36 and alternate resource-cost handling tests separately.
+field	Unit_GetProperty|field:R.f36|f36	maximumPrimaryResource	keep	Property thirty returns this resource maximum computed by Unit_AdvanceGrowthStage before copying it into the current halfword at +0x34.
+field	Unit_GetProperty|field:R.f38|f38	currentSecondaryResource	keep	Property thirty-one returns this current-resource halfword reset by growth and normal removal and decremented by ordinary ability resource-cost handling.
+field	Unit_GetProperty|field:R.f3a|f3a	maximumSecondaryResource	keep	Property thirty-two returns this second resource maximum computed during growth and paired with property thirty-one in the unit-stat display.
+field	Unit_GetProperty|field:R.f44|f44	equipmentItemStorage	keep	Property thirty-seven returns this unchanged ten-byte equipment view copied by Unit_CopyConfigurationLoadout and addressed as halfword slots by the unchecked-index equipment setter.
+field	Unit_GetProperty|field:R.f4e|f4e	equippedRAbilityId	keep	Property 0x28 zero-extends the halfword compared against SystemData_GetRAbilityEntry IDs by Unit_BuildRAbilityRows.
+field	Unit_GetProperty|field:R.f50|f50	equippedPAbilityId	keep	Property 0x29 zero-extends the equipped P-ability halfword used by Unit_BuildPAbilityRows and temporarily replaced and restored during equipment-ability preview.

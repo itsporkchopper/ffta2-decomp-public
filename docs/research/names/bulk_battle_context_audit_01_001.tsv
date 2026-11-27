@@ -1,0 +1,2 @@
+func	func_0206f02c	Battle_HasPendingCurrentUnitSet	keep	The original query returns Boolean mask 0x20 from context +0xc930 set on every Battle_SetCurrentUnit call after its +0xc918 write and opcode 0x178 stores that result at VM +0x208 without requiring a changed unit.
+func	func_0206f068	Battle_ClearPendingCurrentUnitSet	keep	The original clear removes only mask 0x20 from context +0xc930 set by Battle_SetCurrentUnit while opcode 0x179 invokes it and returns status two without changing the current-unit word or mask 0x40.
