@@ -2,33 +2,33 @@
 
 typedef struct {
     u32 lo : 8;
-    u32 state : 7;
-    u32 x15 : 1;
+    u32 choiceTypeIndex : 7;
+    u32 choiceInputActive : 1;
     u32 nib : 4;
     u32 n20 : 4;
     u32 n24 : 4;
-    u32 fA : 1;
+    u32 publishChoiceResultOnClose : 1;
     u32 fB : 1;
-    u32 fC : 1;
+    u32 recreateHostOnDestroy : 1;
     u32 fD : 1;
 } W;
 
 typedef struct {
-    u32 st : 8;
+    u32 helpTransitionState : 8;
     u32 rest : 24;
 } W2;
 
 typedef struct {
-    u32 type : 6;
+    u32 choiceTypeIndex : 6;
     u32 rest : 26;
 } Ty;
 
 typedef struct {
-    u32 a400;
-    u32 a404;
-    u32 a408;
-    u16 hw0;
-    u16 hw1;
+    u32 battleSlot;
+    u32 choiceControlFlags;
+    u32 choiceArgument;
+    u16 secondaryResourceBudget;
+    u16 primaryResourceBudget;
     Ty a410;
 } R;
 
@@ -39,39 +39,39 @@ typedef struct {
 typedef struct {
     u8 p0[0x78];
     u32 f78;
-    u32 f7c;
-    u32 f80;
-    s32 f84;
+    u32 unit;
+    u32 battleSlot;
+    s32 choiceWindowId;
     u8 p1[0x598 - 0x88];
-    R r;
-    u32 f5ac;
-    u32 f5b0;
-    V4 v5b4;
+    R nextChoiceConfiguration;
+    u32 choiceControlFlags;
+    u32 choiceArgument;
+    V4 choiceResult;
     u8 p3[0x7c4 - 0x5c4];
-    V4 v7c4;
-    u8 f7d4;
-    u8 f7d5;
-    u8 f7d6;
+    V4 disabledChoiceBits;
+    u8 firstMessageGroupLoadId;
+    u8 secondMessageGroupLoadId;
+    u8 thirdMessageGroupLoadId;
     u8 p4;
-    u16 f7d8;
-    u16 f7da;
-    u16 f7dc;
-    u16 f7de;
+    u16 cachedHelpMessageId;
+    u16 secondaryResourceBudget;
+    u16 primaryResourceBudget;
+    u16 choiceCount;
     W w;
     W2 w2;
 } S;
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u16 fc;
-    u16 fe;
-    u32 idx : 6;
-    u32 b6 : 1;
+    u32 battleSlot;
+    u32 choiceControlFlags;
+    u32 choiceArgument;
+    u16 secondaryResourceBudget;
+    u16 primaryResourceBudget;
+    u32 choiceTypeIndex : 6;
+    u32 resetChoiceState : 1;
     u32 b7 : 1;
-    u32 m1 : 8;
-    u32 m2 : 8;
+    u32 rememberedChoiceValue : 8;
+    u32 rememberedChoiceDisplayRow : 8;
     u32 n1 : 4;
     u32 n2 : 4;
 } Q;
@@ -79,18 +79,18 @@ typedef struct {
 typedef struct {
     u32 a, b, c, d;
     u32 lo : 8;
-    u32 m1 : 8;
-    u32 m2 : 8;
+    u32 rememberedChoiceValue : 8;
+    u32 rememberedChoiceDisplayRow : 8;
     u32 hi : 8;
 } G;
 
 typedef struct {
-    u16 a;
+    u16 choiceValue;
     u16 pad;
 } E;
 
 typedef struct {
-    u8 b;
+    u8 displayRow;
     u8 pad[3];
 } E2;
 
@@ -138,117 +138,117 @@ extern void EventScript_SetBattleMenuHelpResumeFlag(s32 a);
 extern s32 EventScript_GetBattleMenuHelpResumeFlag(void);
 
 #pragma opt_propagation off
-s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
+s32 BattleMenu_HandleChoiceHostMessage(S *host, u32 *msg)
 {
-    s32 kind = msg[0];
-    switch (kind) {
+    s32 messageId = msg[0];
+    switch (messageId) {
     case 1: {
-        Q *q = (Q *)msg[1];
-        u32 t;
-        gBattleMenuChoiceHost = (u32)s;
-        t = q->f0;
-        s->f80 = t;
-        s->f7c = BattleSlot_GetProperty(t, 0x4a);
-        s->w.state = q->idx;
-        s->f5ac = q->f4;
-        s->f5b0 = q->f8;
-        s->w.fA = 0;
-        s->w.x15 = 0;
-        s->w.fC = 0;
-        s->w.n20 = q->n1;
-        s->w.n24 = q->n2;
-        s->f84 = -1;
-        s->w2.st = 0;
-        s->f7d8 = 0xffff;
-        s->f7d4 = 0xff;
-        s->f7d5 = 0xff;
-        s->f7da = q->fc;
-        s->f7dc = q->fe;
-        MI_CpuFill8(&s->v5b4, 0, 0x10);
-        MI_CpuFill8(&s->r, 0, 0x14);
-        MI_CpuFill8(&s->v7c4, 0, 0x10);
-        s->r.hw0 = s->f7da;
-        s->r.hw1 = s->f7dc;
-        if (q->b6) {
+        Q *initializationParameters = (Q *)msg[1];
+        u32 battleSlot;
+        gBattleMenuChoiceHost = (u32)host;
+        battleSlot = initializationParameters->battleSlot;
+        host->battleSlot = battleSlot;
+        host->unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+        host->w.choiceTypeIndex = initializationParameters->choiceTypeIndex;
+        host->choiceControlFlags = initializationParameters->choiceControlFlags;
+        host->choiceArgument = initializationParameters->choiceArgument;
+        host->w.publishChoiceResultOnClose = 0;
+        host->w.choiceInputActive = 0;
+        host->w.recreateHostOnDestroy = 0;
+        host->w.n20 = initializationParameters->n1;
+        host->w.n24 = initializationParameters->n2;
+        host->choiceWindowId = -1;
+        host->w2.helpTransitionState = 0;
+        host->cachedHelpMessageId = 0xffff;
+        host->firstMessageGroupLoadId = 0xff;
+        host->secondMessageGroupLoadId = 0xff;
+        host->secondaryResourceBudget = initializationParameters->secondaryResourceBudget;
+        host->primaryResourceBudget = initializationParameters->primaryResourceBudget;
+        MI_CpuFill8(&host->choiceResult, 0, 0x10);
+        MI_CpuFill8(&host->nextChoiceConfiguration, 0, 0x14);
+        MI_CpuFill8(&host->disabledChoiceBits, 0, 0x10);
+        host->nextChoiceConfiguration.secondaryResourceBudget = host->secondaryResourceBudget;
+        host->nextChoiceConfiguration.primaryResourceBudget = host->primaryResourceBudget;
+        if (initializationParameters->resetChoiceState) {
             BattleMenu_ResetChoiceState();
         }
-        if (q->m1 != 0 && q->idx != 11 && q->idx != 12) {
-            gBattleMenuFirstRememberedChoiceValue[q->idx].a = q->m1;
-            gBattleMenuFirstRememberedChoiceDisplayRow[q->idx].b = q->m2;
+        if (initializationParameters->rememberedChoiceValue != 0 && initializationParameters->choiceTypeIndex != 11 && initializationParameters->choiceTypeIndex != 12) {
+            gBattleMenuFirstRememberedChoiceValue[initializationParameters->choiceTypeIndex].choiceValue = initializationParameters->rememberedChoiceValue;
+            gBattleMenuFirstRememberedChoiceDisplayRow[initializationParameters->choiceTypeIndex].displayRow = initializationParameters->rememberedChoiceDisplayRow;
         }
-        gBattleMenuChoiceResult = s->v5b4;
-        BattleMenu_CreateCurrentChoiceList(s, q->b7);
-        if (s->f7d4 == 0xff) {
-            UiObj_SendReadyMessage(s, 0, 0);
+        gBattleMenuChoiceResult = host->choiceResult;
+        BattleMenu_CreateCurrentChoiceList(host, initializationParameters->b7);
+        if (host->firstMessageGroupLoadId == 0xff) {
+            UiObj_SendReadyMessage(host, 0, 0);
         }
-        UiObj_SetRect(s, 0, 0, 0x100, 0xc0);
-        UiObj_ShowTree(s);
+        UiObj_SetRect(host, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(host);
         break;
     }
     case 7:
-        Obj_RequestOpenById(s->f84);
-        s->f7d4 = 0xff;
-        s->f7d5 = 0xff;
-        s->f7d6 = 0xff;
+        Obj_RequestOpenById(host->choiceWindowId);
+        host->firstMessageGroupLoadId = 0xff;
+        host->secondMessageGroupLoadId = 0xff;
+        host->thirdMessageGroupLoadId = 0xff;
         break;
     case 13:
         switch (msg[1]) {
         case 0x8000:
-            BattleMenu_UpdateSelectedChoiceText(s);
+            BattleMenu_UpdateSelectedChoiceText(host);
             if (UiTextPanel_GetStateById(0x10) == 4) {
-                s32 f;
-                f = BattleMenu_GetSelectedChoiceHelpMessageId(s) == 0xffff ? 0 : (f = 0, 1);
-                UiTextPanel_SetNormalBrightnessById(0x10, f);
+                s32 helpMessageAvailable;
+                helpMessageAvailable = BattleMenu_GetSelectedChoiceHelpMessageId(host) == 0xffff ? 0 : (helpMessageAvailable = 0, 1);
+                UiTextPanel_SetNormalBrightnessById(0x10, helpMessageAvailable);
             }
         case 0x8003:
             break;
         default:
             goto end;
         }
-        s->w2.st = BattleMenu_ToggleOrUpdateHelpWindow(s, msg[1] == 0x8000);
-        if (s->w2.st != 0) {
-            if (Obj_IsCurrentById(s->f84) != 0) {
-                Obj_ClearCurrentById(s->f84);
+        host->w2.helpTransitionState = BattleMenu_ToggleOrUpdateHelpWindow(host, msg[1] == 0x8000);
+        if (host->w2.helpTransitionState != 0) {
+            if (Obj_IsCurrentById(host->choiceWindowId) != 0) {
+                Obj_ClearCurrentById(host->choiceWindowId);
             }
         }
         goto end;
     case 8:
-        if (s->f7d4 != 0xff && MsgGroup_GetLoadState(s->f7d4) != 2) goto end;
-        if (s->f7d5 != 0xff && MsgGroup_GetLoadState(s->f7d5) != 2) goto end;
-        if (s->f7d6 != 0xff && MsgGroup_GetLoadState(s->f7d6) != 2) goto end;
-        if (s->f7d4 != 0xff || s->f7d5 != 0xff || s->f7d6 != 0xff) {
-            UiObj_SendReadyMessage(s, 0, 0);
+        if (host->firstMessageGroupLoadId != 0xff && MsgGroup_GetLoadState(host->firstMessageGroupLoadId) != 2) goto end;
+        if (host->secondMessageGroupLoadId != 0xff && MsgGroup_GetLoadState(host->secondMessageGroupLoadId) != 2) goto end;
+        if (host->thirdMessageGroupLoadId != 0xff && MsgGroup_GetLoadState(host->thirdMessageGroupLoadId) != 2) goto end;
+        if (host->firstMessageGroupLoadId != 0xff || host->secondMessageGroupLoadId != 0xff || host->thirdMessageGroupLoadId != 0xff) {
+            UiObj_SendReadyMessage(host, 0, 0);
         }
-        if (s->w2.st != 0) {
+        if (host->w2.helpTransitionState != 0) {
             if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
-                s->w2.st = 0;
+                host->w2.helpTransitionState = 0;
             }
-            if (s->w2.st == 0) {
-                if (Obj_IsCurrentById(s->f84) == 0) {
-                    Obj_SetCurrentById(s->f84);
+            if (host->w2.helpTransitionState == 0) {
+                if (Obj_IsCurrentById(host->choiceWindowId) == 0) {
+                    Obj_SetCurrentById(host->choiceWindowId);
                 }
             }
             goto end;
         }
-        if (s->w.x15 != 0) {
+        if (host->w.choiceInputActive != 0) {
             if ((Pad_GetPressed() & 0x800) || UiTextPanel_GetTouchStateById(0x10) == 3) {
-                u32 st;
+                u32 helpTransitionState;
                 Sound_PlayMenuEffect(8);
-                BattleMenu_UpdateSelectedChoiceText(s);
-                UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
-                st = s->w2.st;
-                if (st == 6) {
+                BattleMenu_UpdateSelectedChoiceText(host);
+                UiObj_SendControlEvent(host, 0x8003, Obj_GetSelectedItemById(host->choiceWindowId));
+                helpTransitionState = host->w2.helpTransitionState;
+                if (helpTransitionState == 6) {
                     EventScript_SetBattleMenuHelpResumeFlag(0);
-                } else if (st == 3) {
+                } else if (helpTransitionState == 3) {
                     EventScript_SetBattleMenuHelpResumeFlag(1);
                 }
                 goto end;
             }
         }
-        if (s->w.x15 != 0) {
+        if (host->w.choiceInputActive != 0) {
             if ((Pad_GetPressed() & 0x400) || UiTextPanel_GetTouchStateById(0x20) == 3) {
-                if ((s->f5ac & 1) != 0) {
-                    if (BattleMenu_ProcessRootChoiceExit(s) != 0) goto fe34;
+                if ((host->choiceControlFlags & 1) != 0) {
+                    if (BattleMenu_ProcessRootChoiceExit(host) != 0) goto fe34;
                     goto next;
                 } else {
                     Sound_PlayMenuEffect(10);
@@ -256,82 +256,82 @@ s32 BattleMenu_HandleChoiceHostMessage(S *s, u32 *msg)
             }
         }
     next:
-        switch (Obj_GetStateById(s->f84)) {
+        switch (Obj_GetStateById(host->choiceWindowId)) {
         case 7:
-            if (s->f7de == 0) {
+            if (host->choiceCount == 0) {
                 Sound_PlayMenuEffect(10);
             } else {
                 Sound_PlayMenuEffect(1);
-                BattleMenu_ProcessChoiceConfirmation(s);
-                gBattleMenuFirstRememberedChoiceValue[s->w.state].a = Obj_GetSelectedItemById(s->f84);
-                gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b = Obj_GetChoiceDisplayRowById(s->f84, Obj_GetChoiceIndexById(s->f84));
-                Obj_RequestCloseById(s->f84);
-                s->w.x15 = 0;
+                BattleMenu_ProcessChoiceConfirmation(host);
+                gBattleMenuFirstRememberedChoiceValue[host->w.choiceTypeIndex].choiceValue = Obj_GetSelectedItemById(host->choiceWindowId);
+                gBattleMenuFirstRememberedChoiceDisplayRow[host->w.choiceTypeIndex].displayRow = Obj_GetChoiceDisplayRowById(host->choiceWindowId, Obj_GetChoiceIndexById(host->choiceWindowId));
+                Obj_RequestCloseById(host->choiceWindowId);
+                host->w.choiceInputActive = 0;
             }
             break;
         case 8:
             Sound_PlayMenuEffect(10);
             break;
         case 9:
-            if (BattleMenu_ProcessChoiceCancelRequest(s) != 0) {
+            if (BattleMenu_ProcessChoiceCancelRequest(host) != 0) {
             fe34:
                 Sound_PlayMenuEffect(4);
-                gBattleMenuFirstRememberedChoiceValue[s->w.state].a = 0;
-                gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b = 0;
-                Obj_RequestCloseById(s->f84);
-                s->w.x15 = 0;
+                gBattleMenuFirstRememberedChoiceValue[host->w.choiceTypeIndex].choiceValue = 0;
+                gBattleMenuFirstRememberedChoiceDisplayRow[host->w.choiceTypeIndex].displayRow = 0;
+                Obj_RequestCloseById(host->choiceWindowId);
+                host->w.choiceInputActive = 0;
             }
             break;
         case 10:
         case 11:
-            if (s->f7de != 0) {
-                UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+            if (host->choiceCount != 0) {
+                UiObj_SendControlEvent(host, 0x8000, Obj_GetSelectedItemById(host->choiceWindowId));
             }
             break;
         case 2:
             if (EventScript_GetBattleMenuHelpResumeFlag() != 0) {
                 if (HelpWindow_IsClosed() != 0) {
-                    u32 st;
-                    BattleMenu_UpdateSelectedChoiceText(s);
-                    UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
-                    st = s->w2.st;
-                    if (st == 6) {
+                    u32 helpTransitionState;
+                    BattleMenu_UpdateSelectedChoiceText(host);
+                    UiObj_SendControlEvent(host, 0x8003, Obj_GetSelectedItemById(host->choiceWindowId));
+                    helpTransitionState = host->w2.helpTransitionState;
+                    if (helpTransitionState == 6) {
                         EventScript_SetBattleMenuHelpResumeFlag(0);
-                    } else if (st == 3) {
+                    } else if (helpTransitionState == 3) {
                         EventScript_SetBattleMenuHelpResumeFlag(1);
                     }
                 } else {
-                    UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+                    UiObj_SendControlEvent(host, 0x8000, Obj_GetSelectedItemById(host->choiceWindowId));
                 }
             } else {
-                UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+                UiObj_SendControlEvent(host, 0x8000, Obj_GetSelectedItemById(host->choiceWindowId));
             }
-            s->w.x15 = 1;
+            host->w.choiceInputActive = 1;
             break;
         case 5:
-            Obj_DestroyById(&s->f84);
+            Obj_DestroyById(&host->choiceWindowId);
             break;
         case 6:
-            if (s->w.fA != 0) {
-                gBattleMenuChoiceResult = s->v5b4;
+            if (host->w.publishChoiceResultOnClose != 0) {
+                gBattleMenuChoiceResult = host->choiceResult;
             }
-            gBattleMenuChoiceConfiguration.m1 = gBattleMenuFirstRememberedChoiceValue[s->w.state].a;
-            gBattleMenuChoiceConfiguration.m2 = gBattleMenuFirstRememberedChoiceDisplayRow[s->w.state].b;
-            UiObj_RequestDestroy(s);
-            if (s != 0) {
-                s->f78 |= 0x80;
+            gBattleMenuChoiceConfiguration.rememberedChoiceValue = gBattleMenuFirstRememberedChoiceValue[host->w.choiceTypeIndex].choiceValue;
+            gBattleMenuChoiceConfiguration.rememberedChoiceDisplayRow = gBattleMenuFirstRememberedChoiceDisplayRow[host->w.choiceTypeIndex].displayRow;
+            UiObj_RequestDestroy(host);
+            if (host != 0) {
+                host->f78 |= 0x80;
             }
             break;
         }
         goto end;
     case 2:
         gBattleMenuChoiceHost = 0;
-        if (s->w.fC != 0) {
-            BattleMenu_CreateChoiceHost(&s->r);
+        if (host->w.recreateHostOnDestroy != 0) {
+            BattleMenu_CreateChoiceHost(&host->nextChoiceConfiguration);
         }
         goto end;
     default:
-        return Stub_ReturnZero(s, 0);
+        return Stub_ReturnZero(host, 0);
     }
 end:
     return 0;

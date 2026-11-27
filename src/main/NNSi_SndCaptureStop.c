@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u32 f0; u8 pad[0x44]; u32 f48; } data_02124774;
+extern struct { u32 f0; u8 pad[0x44]; u32 f48; } gNnsSoundCaptureThreadCreatedFlag;
 typedef struct G { u32 f0; u32 f4; u8 pad[0x18]; u32 f20; u32 f24; s32 f28; s32 f2c; } G;
 extern G data_021247bc;
 extern u8 data_0212477c[];
@@ -17,7 +17,7 @@ void NNSi_SndCaptureStop(void)
     G *g = &data_021247bc;
     BOOL f;
     u32 r;
-    if (data_02124774.f48 == 0) return;
+    if (gNnsSoundCaptureThreadCreatedFlag.f48 == 0) return;
     f = g->f2c >= 0;
     SND_StopTimer(g->f24, g->f28, f ? 1 << g->f2c : 0, 0);
     if (f) {

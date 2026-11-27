@@ -1,6 +1,6 @@
 #include "types.h"
-extern struct { u32 f0; } data_021213a0;
-extern u16 data_0212138c[];
+extern struct { u32 f0; } gCtrdgModuleInfoInitStarted;
+extern u16 gCtrdgPrivateWork[];
 extern u8 gCtrdgHeaderBuffer[];
 extern u8 data_021213c4[];
 extern vu16 abs_04000300;
@@ -30,16 +30,16 @@ void CTRDGi_InitModuleInfo(void) {
     u32 t;
     u32 one;
     vu16 *pf;
-    if (data_021213a0.f0 != 0) return;
+    if (gCtrdgModuleInfoInitStarted.f0 != 0) return;
     one = 1;
-    data_021213a0.f0 = one;
+    gCtrdgModuleInfoInitStarted.f0 = one;
     pf = &abs_04000300;
     t = *pf;
     if ((t & 1) == 0) return;
     irq = OS_SetIrqMask(0x40000);
     old = IME;
     IME = 1;
-    CTRDGi_LockByProcessor(data_0212138c[1], s2);
+    CTRDGi_LockByProcessor(gCtrdgPrivateWork[1], s2);
     x = (EXMEM & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(s1);
     EXMEM &= ~0x8000;
@@ -47,7 +47,7 @@ void CTRDGi_InitModuleInfo(void) {
     MI_DmaCopy16(1, 0x8000080, (void *)((u32)gCtrdgHeaderBuffer + 0x80), 0x40);
     EXMEM = (EXMEM & ~0x8000) | (x << 15);
     CTRDGi_RestoreAccessCycle(s1);
-    CTRDGi_UnlockByProcessor(data_0212138c[1], s2);
+    CTRDGi_UnlockByProcessor(gCtrdgPrivateWork[1], s2);
     if (*(u8 *)0x27fff9b != 0 || *(u8 *)0x27fff9a == 0) {
         s32 i;
         u8 *r = gCtrdgHeaderBuffer;
@@ -72,7 +72,7 @@ c2:
 body:
     WaitByLoop(1);
 cond:
-    if (data_0212138c[0] != 1) goto body;
+    if (gCtrdgPrivateWork[0] != 1) goto body;
     IME;
     IME = old;
     OS_SetIrqMask(irq);
