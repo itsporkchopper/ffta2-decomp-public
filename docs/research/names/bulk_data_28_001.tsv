@@ -1,0 +1,1 @@
+data	data_0211dd40	gBattleScriptNativePassesActionUnitAbilityLearningStepGateArgumentFormat	keep	The exact four-byte original and released owner contains the terminated single-integer format passed by BattleScriptNative_PassesActionUnitAbilityLearningStepGate to ScriptVm_ReadArguments, including its unchanged final zero byte.
