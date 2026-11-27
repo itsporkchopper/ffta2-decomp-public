@@ -1,0 +1,1 @@
+func	func_ov005_021335f8	AuctionSub_GetCurrentAssignmentGroupFlagMaskOne	keep	The original OV005 tail branch loads the current context group index from gAuctionSub+0x3e8 initialized by Auction_GetAssignmentGroupIndex and forwards it to the mask-one getter with physical r0 returned despite void C without assigning flag-policy meaning.

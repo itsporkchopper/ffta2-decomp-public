@@ -1,0 +1,1 @@
+data	data_021287a0	gEfxInstanceColorModulationSnapshot	keep	Conditional on the exact 0x021287a4 cut, the original four-byte copy from instance+0x1c4 and count-one RGBA modulation prove this snapshot while preserving the data_0212876c+0x34 neutral check and all aggregate views and the anonymous 176-byte remainder.
