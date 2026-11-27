@@ -244,7 +244,7 @@ src/ov007/MenuWidget_GetUnitPreviewAnimationId.c:
     complete
     .text       start:0x02135874 end:0x021358a0
 
-src/ov007/func_ov007_0213e604.c:
+src/ov007/MenuWidget_FindPackedChoiceTypeByKey.c:
     complete
     .text       start:0x0213e604 end:0x0213e65c
 
@@ -564,7 +564,7 @@ src/ov007/MenuWidget_DestroyObjectWhenClosed.c:
     complete
     .text       start:0x02136154 end:0x02136180
 
-src/ov007/func_ov007_0213da58.c:
+src/ov007/MenuWidget_CanChangeCompositeEntry.c:
     complete
     .text       start:0x0213da58 end:0x0213daf0
 
@@ -636,11 +636,11 @@ src/ov007/MenuWidget_ConfigureCompositeMenu.c:
     complete
     .text       start:0x0213ca5c end:0x0213cbf0
 
-src/ov007/func_ov007_0213db68.c:
+src/ov007/MenuWidget_IsCompositeContentRefreshIdle.c:
     complete
     .text       start:0x0213db68 end:0x0213db9c
 
-src/ov007/func_ov007_0213db9c.c:
+src/ov007/MenuWidget_SetCompositeInputEnabled.c:
     complete
     .text       start:0x0213db9c end:0x0213dbe4
 
