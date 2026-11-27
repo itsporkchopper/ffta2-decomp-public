@@ -120,7 +120,7 @@ src/ov011/func_ov011_02134aec.c:
     complete
     .text       start:0x02134aec end:0x02134b1c
 
-src/ov011/func_ov011_02134b1c.c:
+src/ov011/PartyMenu_ShowMessagePanelForView.c:
     complete
     .text       start:0x02134b1c end:0x02134b48
 
@@ -180,7 +180,7 @@ src/ov011/func_ov011_021380fc.c:
     complete
     .text       start:0x021380fc end:0x02138254
 
-src/ov011/func_ov011_0213adf8.c:
+src/ov011/PartyMenu_UpdateBankedItemHelp.c:
     complete
     .text       start:0x0213adf8 end:0x0213ae54
 
@@ -428,7 +428,7 @@ src/ov011/PartyMenu_TeardownWindowSlots.c:
     complete
     .text       start:0x0213d2fc end:0x0213d340
 
-src/ov011/func_ov011_0213d340.c:
+src/ov011/PartyMenu_PollWindowSlotsAbsent.c:
     complete
     .text       start:0x0213d340 end:0x0213d390
 
@@ -500,7 +500,7 @@ src/ov011/PartyMenu_UnloadStoredMessageGroups.c:
     complete
     .text       start:0x0213dc54 end:0x0213dc90
 
-src/ov011/func_ov011_0213dc90.c:
+src/ov011/PartyMenu_AreStoredMessageGroupsLoaded.c:
     complete
     .text       start:0x0213dc90 end:0x0213dcd8
 
@@ -508,7 +508,7 @@ src/ov011/func_ov011_0213dad0.c:
     complete
     .text       start:0x0213dad0 end:0x0213dc54
 
-src/ov011/func_ov011_02138ecc.c:
+src/ov011/PartyMenu_UpdateVisibleBankItemIcons.c:
     complete
     .text       start:0x02138ecc end:0x02138fa0
 

@@ -67,11 +67,11 @@ src/ov000/func_ov000_01ffd06c.c:
     complete
     .text       start:0x01ffd06c end:0x01ffd158
 
-src/ov000/func_ov000_01ffaecc.c:
+src/ov000/Graphics_AppendCommandRecord.c:
     complete
     .text       start:0x01ffaecc end:0x01ffaf1c
 
-src/ov000/func_ov000_01ffaf1c.c:
+src/ov000/Graphics_AppendTypedCommandRecord.c:
     complete
     .text       start:0x01ffaf1c end:0x01ffaf78
 
@@ -95,7 +95,7 @@ src/ov000/Vec3_SubtractInPlace.c:
     complete
     .text       start:0x01ffe980 end:0x01ffe9b4
 
-src/ov000/func_ov000_01ffe9b4.c:
+src/ov000/Vec3_MultiplyComponentsFx32InPlace.c:
     complete
     .text       start:0x01ffe9b4 end:0x01ffea18
 
@@ -143,7 +143,7 @@ src/ov000/func_ov000_01ffb51c.c:
     complete
     .text       start:0x01ffb51c end:0x01ffb53c
 
-src/ov000/func_ov000_01ffeb28.c:
+src/ov000/Color_MultiplyRgbaBytes.c:
     complete
     .text       start:0x01ffeb28 end:0x01ffebbc
 
@@ -183,7 +183,7 @@ src/ov000/func_ov000_01ffe7a4.c:
     complete
     .text       start:0x01ffe7a4 end:0x01ffe8e8
 
-src/ov000/func_ov000_01ffe444.c:
+src/ov000/Vec3_MultiplyFx32InPlace.c:
     complete
     .text       start:0x01ffe444 end:0x01ffe49c
 
@@ -235,7 +235,7 @@ src/ov000/Vec3_CalculateDistance.c:
     complete
     .text       start:0x01ffe910 end:0x01ffe94c
 
-src/ov000/func_ov000_01ffe4d8.c:
+src/ov000/Vec3_NormalizeWithZeroW.c:
     complete
     .text       start:0x01ffe4d8 end:0x01ffe528
 
@@ -255,7 +255,7 @@ src/ov000/Rand_NextBelow.c:
     complete
     .text       start:0x01ffe3bc end:0x01ffe41c
 
-src/ov000/func_ov000_01ffe0d8.c:
+src/ov000/Vec3_CrossProductFx32.c:
     complete
     .text       start:0x01ffe0d8 end:0x01ffe198
 
