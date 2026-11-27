@@ -8037,7 +8037,7 @@ gMenuGraphicsBufferCopyCacheEntries kind:bss addr:0x021301fc
 gMenuGraphicsLowerSubDisplayTextTilemapBackup kind:bss addr:0x0213028c
 gMenuGraphicsUpperSubDisplayTextTilemapBackup kind:bss addr:0x0213038c
 gMenuGraphicsUnitResourceState kind:bss addr:0x0213050c
-data_02130510 kind:bss addr:0x02130510
+gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix kind:bss addr:0x02130510
 gMenuGraphicsFirstStripSlotXStep kind:bss addr:0x0213051c
 data_0213051e kind:bss addr:0x0213051e
 gMenuGraphicsFirstStripSlotStatusIconStatePrefix kind:bss addr:0x02130520
@@ -8079,8 +8079,9 @@ gMenuGraphicsUnitStripRefreshDelay kind:bss addr:0x02130be5
 gMenuGraphicsUnitStripDisplayMode kind:bss addr:0x02130be6
 gMenuGraphicsUnitStripMarkerState kind:bss addr:0x02130be7
 gMenuGraphicsUnitStripFlagOneStorage kind:bss addr:0x02130beb
-data_02130c04 kind:bss addr:0x02130c04
-data_02130c64 kind:bss addr:0x02130c64
+gMenuGraphicsCollectedUnitStripUnits kind:bss addr:0x02130c04
+gMenuGraphicsCollectedUnitStripEntryFlagBytes kind:bss addr:0x02130c64
+data_02130c7c kind:bss addr:0x02130c7c
 gMenuGraphicsFirstUnitPreviewState kind:bss addr:0x02130c80
 gMenuGraphicsFirstUnitPreviewUnit kind:bss addr:0x02130c84
 gMenuGraphicsFirstUnitPreviewSpriteYFx12 kind:bss addr:0x02130c88
