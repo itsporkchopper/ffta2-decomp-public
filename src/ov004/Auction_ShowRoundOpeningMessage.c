@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern s32 gAuctionTextToken28Value;
 extern s32 gAuctionTextToken27Value;
 
@@ -31,7 +31,7 @@ void Auction_ShowRoundOpeningMessage(void *a)
     gAuctionTextToken27Value = *(s8 *)(gAuction.p + 0x972) + 1;
     q = Auction_GetSavedState();
     if (Auction_GetAssignmentGroupFlagMaskOne(r)) {
-        h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
+        h = *(u16 *)(q + gAuctionSelectedAreaId * 2 + 0x2c);
         Text_SetPrimaryArgument(h);
         Text_SetSecondaryArgument(1);
         r = Auction_LoadItemIconAndGetBankIndex(a, h);

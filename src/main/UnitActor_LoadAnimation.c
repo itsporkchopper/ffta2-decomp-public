@@ -10,7 +10,7 @@ extern u32 UnitActor_LoadAnimationBindings(void *, ActorAnimationAccess *, u32, 
 extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
 extern void *UnitActor_GetUnit(ActorAnimationAccess *);
 extern u32 func_02065d80(void *);
-extern u32 func_02065d94(void *);
+extern u32 Unit_UsesThreeByTwoFootprint(void *);
 extern void UnitActor_UpdateSinglePieceDrawMode(ActorAnimationAccess *, u32);
 extern void UnitActor_SetFogEnabled(ActorAnimationAccess *, u32);
 
@@ -22,7 +22,7 @@ u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 anim
     if (loadResult == 0) return loadResult;
     UnitActor_SetPaletteUpdatesEnabled(actor, paletteUpdatesEnabled);
     if (func_02065d80(UnitActor_GetUnit(actor)) == 2) {
-        if (func_02065d94(UnitActor_GetUnit(actor)) == 0) {
+        if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(actor)) == 0) {
             actor->animationEntry->animation->animationFlags |= 0x80000;
         }
     }

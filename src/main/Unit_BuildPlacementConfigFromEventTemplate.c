@@ -1,45 +1,45 @@
 #include "types.h"
 
 typedef struct {
-    u8 b0, b1, b2, b3;
-    u16 h4, h6, h8, ha, hc, he, h10, h12, h14, h16, h18;
-} O;
+    u8 templateId, unitType, b2, growthAdvanceLimit;
+    u16 rAbilityId, pAbilityId, nameMessageId, ha, hc, he, equipmentSlot0ItemId, equipmentSlot1ItemId, equipmentSlot2ItemId, equipmentSlot3ItemId, equipmentSlot4ItemId;
+} UnitPlacementConfigPrefixView;
 typedef struct {
-    u8 b0, b1;
+    u8 templateId, unitType;
     u8 pad2[2];
-    u16 h4, h6, h8;
+    u16 nameMessageId, h6, h8;
     u8 pad[0x1a - 0xa];
     u8 b1a;
     u8 pad1b[0x24 - 0x1b];
-    u16 h24, h26, h28, h2a, h2c, h2e, h30;
-} I;
+    u16 rAbilityId, pAbilityId, equipmentSlot0ItemId, equipmentSlot1ItemId, equipmentSlot2ItemId, equipmentSlot3ItemId, equipmentSlot4ItemId;
+} EventPlacementTemplatePrefixView;
 
-extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
+extern s32 UnitData_GetProperty(s32 templateId, s32 unitType, s32 propertyId);
 
-void Unit_BuildPlacementConfigFromEventTemplate(O *o, I *i)
+void Unit_BuildPlacementConfigFromEventTemplate(UnitPlacementConfigPrefixView *placementConfig, EventPlacementTemplatePrefixView *eventTemplate)
 {
     u8 v;
 
-    if (o == 0 || i == 0) {
+    if (placementConfig == 0 || eventTemplate == 0) {
         return;
     }
-    o->b0 = i->b0;
-    o->b1 = i->b1;
-    v = i->b1a;
-    if (UnitData_GetProperty(i->b0, i->b1, 0x8e) != 0) {
-        if (i->b1a == 0x56) {
+    placementConfig->templateId = eventTemplate->templateId;
+    placementConfig->unitType = eventTemplate->unitType;
+    v = eventTemplate->b1a;
+    if (UnitData_GetProperty(eventTemplate->templateId, eventTemplate->unitType, 0x8e) != 0) {
+        if (eventTemplate->b1a == 0x56) {
             v = 0;
         }
     }
-    o->b2 = v;
-    o->h4 = i->h24;
-    o->h6 = i->h26;
-    o->h10 = i->h28;
-    o->h12 = i->h2a;
-    o->h14 = i->h2c;
-    o->h16 = i->h2e;
-    o->h18 = i->h30;
-    o->h8 = i->h4;
-    o->ha = i->h6;
-    o->hc = i->h8;
+    placementConfig->b2 = v;
+    placementConfig->rAbilityId = eventTemplate->rAbilityId;
+    placementConfig->pAbilityId = eventTemplate->pAbilityId;
+    placementConfig->equipmentSlot0ItemId = eventTemplate->equipmentSlot0ItemId;
+    placementConfig->equipmentSlot1ItemId = eventTemplate->equipmentSlot1ItemId;
+    placementConfig->equipmentSlot2ItemId = eventTemplate->equipmentSlot2ItemId;
+    placementConfig->equipmentSlot3ItemId = eventTemplate->equipmentSlot3ItemId;
+    placementConfig->equipmentSlot4ItemId = eventTemplate->equipmentSlot4ItemId;
+    placementConfig->nameMessageId = eventTemplate->nameMessageId;
+    placementConfig->ha = eventTemplate->h6;
+    placementConfig->hc = eventTemplate->h8;
 }

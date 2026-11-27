@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct Nd { struct Nd *next; u32 f4, f8, fc; u8 *f10; } Nd;
 extern void *UnitActor_GetUnit(void *o);
-extern s32 func_02065d94(void *o);
+extern s32 Unit_UsesThreeByTwoFootprint(void *o);
 extern Nd *List_Remove(Nd *l, Nd *n);
 extern Nd *List_FindByKey(Nd *l, void *k);
 extern void SpriteAnim_Release(u32 a, void *b);
@@ -19,7 +19,7 @@ void UnitActor_Release(u8 *a, u8 *o)
     Nd *n;
     Nd *nx;
     s32 i;
-    if (func_02065d94(UnitActor_GetUnit(o)) != 0) {
+    if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(o)) != 0) {
         i = 0;
         goto c1;
     b1:

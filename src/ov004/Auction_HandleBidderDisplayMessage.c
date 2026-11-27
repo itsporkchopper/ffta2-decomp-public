@@ -5,7 +5,7 @@ typedef struct { s8 active; u8 pad[3]; s32 xFixed, velocityFixed, delay; } Aucti
 typedef struct { u32 slotValueAddresses[4]; s8 active; u8 pad11; s8 settledCount; u8 pad13[5]; AuctionBidderMotionNodeAccess motionNodes[16]; } AuctionBidderDisplayEntryAccess;
 extern AuctionBidderDisplayGlobalAccess (gAuction);
 extern s8 (data_ov004_0213dd80[]);
-extern s8 (data_021318a6[]);
+extern s8 (gAuctionSelectedAreaId[]);
 extern u8 *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, s32 layoutId, void *parentObject);
 extern u8 *UiElement_FindById(void *elementStorage, s32 elementId);
 extern void UiObj_SetRect(void *self, s32 x, s32 y, u32 width, u32 height);
@@ -217,7 +217,7 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
         }
         Auction_DrawProgressGauge(window);
         {
-            u8 *progressRecord = *(u8 **)(Q + 0x954) + data_021318a6[0] * 0x1c;
+            u8 *progressRecord = *(u8 **)(Q + 0x954) + gAuctionSelectedAreaId[0] * 0x1c;
             func_ov004_02138430(progressRecord[0xa], progressRecord[0x12], window, 0xb2, 0xd1, 0xd, 0x1388);
             func_ov004_02138430(progressRecord[0xb], progressRecord[0x13], window, 0xb2, 0xd1, 0xd, 0x1388);
             func_ov004_02138430(progressRecord[0xc], progressRecord[0x14], window, 0xb2, 0xd1, 0xd, 0x1388);

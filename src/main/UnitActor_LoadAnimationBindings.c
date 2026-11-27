@@ -18,7 +18,7 @@ extern u8 *List_FindByKey(u8 *, u8 *);
 extern u8 *List_Remove(u8 *, u8 *);
 extern u8 *List_Append(u8 *, u8 *);
 extern void *UnitActor_GetUnit(ActorAnimationAccess *);
-extern u32 func_02065d94(void *);
+extern u32 Unit_UsesThreeByTwoFootprint(void *);
 extern void SpriteAnim_DetachInstance(SpriteInstanceListAccess *, u8 *);
 extern void SpriteAnim_AttachInstance(SpriteInstanceListAccess *, u8 *);
 
@@ -56,7 +56,7 @@ u32 UnitActor_LoadAnimationBindings(ActorProjectionManagerAccess *manager, Actor
             actor->animationEntry->animation->instances = List_Append(actor->animationEntry->animation->instances, (u8 *)actor + 0x1c);
         }
     }
-    if (func_02065d94(UnitActor_GetUnit(actor)) != 0) {
+    if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(actor)) != 0) {
         i = 0;
         goto cond;
     body:

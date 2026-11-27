@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { u32 a; u32 b; H *d; } G;
 extern G gAuction;
 typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, int, u8 *);
 extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void UiObj_SetDrawPriority(u8 *, int);
@@ -73,10 +73,10 @@ b2:
                 F *q = UiElement_GetFollowingElement(rv, c - 1);
                 int v;
                 if (Auction_GetAssignedBidder(c) == 0x20) {
-                    if (data_021318a6 == c) v = gAuction.d->v[3];
+                    if (gAuctionSelectedAreaId == c) v = gAuction.d->v[3];
                     else v = gAuction.d->v[2];
                 } else {
-                    if (data_021318a6 == c) v = gAuction.d->v[1];
+                    if (gAuctionSelectedAreaId == c) v = gAuction.d->v[1];
                     else v = gAuction.d->v[0];
                 }
                 UiImage_SetPaletteBank(q, v);

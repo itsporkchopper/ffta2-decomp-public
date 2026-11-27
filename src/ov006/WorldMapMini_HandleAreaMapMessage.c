@@ -38,7 +38,7 @@ typedef struct WorldMapMiniAreaMapObjectView {
 
 extern WorldMapMiniAreaMapStateView *gWorldMapMiniRuntimeState;
 extern u16 gWorldMapMiniReturnSceneSubmode;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern WorldMapMiniAreaGroupSourceView *Auction_GetSavedState(void);
 extern WorldMapMiniLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, s32, WorldMapMiniAreaMapObjectView *);
 extern void UiObj_SetRect(WorldMapMiniAreaMapObjectView *, s32, s32, u32, u32);
@@ -120,9 +120,9 @@ s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *
                     u32 paletteBankIndex;
                     areaElement = (WorldMapMiniAreaElementView *)UiElement_GetFollowingElement(areaElementList, areaId - 1);
                     if (Auction_GetAssignedBidder(areaId) == 0x20) {
-                        if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->ruleResourceSlot;
+                        if (gAuctionSelectedAreaId == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->ruleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->ruleResourceSlot;
                     } else {
-                        if (data_021318a6 == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->notRuleResourceSlot;
+                        if (gAuctionSelectedAreaId == areaId) paletteBankIndex = gWorldMapMiniRuntimeState->notRuleSelectedResourceSlot; else paletteBankIndex = gWorldMapMiniRuntimeState->notRuleResourceSlot;
                     }
                     UiImage_SetPaletteBank(areaElement, paletteBankIndex);
                 }

@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 typedef struct { u16 a; u16 b; } St;
 
 extern int Auction_GetBidderListCount(void);
@@ -24,7 +24,7 @@ void Auction_UpdateRankMatchedBidderRequests(u32 sel, St *s)
     int j;
 /*E*/
 
-    ent = *(u8 **)(P + 0x954) + data_021318a6 * 0x1c;
+    ent = *(u8 **)(P + 0x954) + gAuctionSelectedAreaId * 0x1c;
     Auction_BuildBidderOrderWithRandomTies();
     i = 0;
     goto cond;

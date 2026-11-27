@@ -7,7 +7,7 @@ typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G gAuction;
 extern const char gAuctionCommand11ArgumentFormatStorage[];
 extern const char gAuctionCommand12ArgumentFormatStorage[];
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern u8 gAuctionFirstBidderId[];
 
 extern void ScriptVm_ReadArguments(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
@@ -271,7 +271,7 @@ consume_cond:
         if (e2 != 0) goto fail;
         switch (op2) {
         case 0:
-            *(s32 *)(self + 0x208) = data_021318a6;
+            *(s32 *)(self + 0x208) = gAuctionSelectedAreaId;
             break;
         case 1:
             *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x96e);
@@ -339,12 +339,12 @@ range_cond:
             *(s32 *)(self + 0x208) = r5;
             break;
         case 13:
-            r0 = Auction_GetAssignedBidder(data_021318a6);
+            r0 = Auction_GetAssignedBidder(gAuctionSelectedAreaId);
             if (SEL == r0) *(s32 *)(self + 0x208) = 1;
             else *(s32 *)(self + 0x208) = 0;
             break;
         case 14:
-            if (*(s8 *)(Q + 0xd91) == data_021318a6) *(s32 *)(self + 0x208) = 1;
+            if (*(s8 *)(Q + 0xd91) == gAuctionSelectedAreaId) *(s32 *)(self + 0x208) = 1;
             else *(s32 *)(self + 0x208) = 0;
             break;
         case 15:
@@ -358,7 +358,7 @@ last_cond:
 last_done:;
             r4--;
             if (r4 < 0) r4 = 0;
-            if (data_021318a6 == *(s8 *)(Q + r4 + 0xd91)) *(s32 *)(self + 0x208) = 1;
+            if (gAuctionSelectedAreaId == *(s8 *)(Q + r4 + 0xd91)) *(s32 *)(self + 0x208) = 1;
             else *(s32 *)(self + 0x208) = 0;
             break;
         case 16: {

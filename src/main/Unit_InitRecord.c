@@ -1,16 +1,16 @@
 #include "types.h"
 
 typedef struct {
-    u8 templateId, unitType, f2, f3, f4, f5, f6, f7;
-    u16 nameMessageId, fa, fc, flags;
+    u8 templateId, unitType, secondaryAbilityGroupId, growthAdvanceCount, f4, f5, f6, f7;
+    u16 nameMessageId, labelMessageIdOverride, helpContentKeyOverride, flags;
 } UnitInitConfigView;
 
 typedef struct {
     u8 p0[5];
-    u8 templateId, unitType, f7, p8[2];
+    u8 templateId, unitType, unitDataGroupId, p8[2];
     u16 flags, nameMessageAndFlag;
-    u8 fe, ff;
-    u16 f10, f12;
+    u8 primaryAbilityGroupId, secondaryAbilityGroupId;
+    u16 labelMessageId, helpContentKey;
     u8 p14[7];
     u8 f1b, f1c, f1d, f1e, f1f, f20, f21, f22, f23, f24, f25;
 } UnitInitRecordView;
@@ -20,16 +20,16 @@ typedef struct {
     u16 nameMessageId;
     u8 unitType;
     u8 p13;
-    u16 f14, f16;
+    u16 labelMessageIdOverride, helpContentKeyOverride;
 } UnitTemplateInitView;
 
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern UnitTemplateInitView *UnitTemplate_GetData(void);
-extern u32 Unit_GetDataProperty(UnitInitRecordView *u, u32 n);
-extern u32 Unit_GetProperty(UnitInitRecordView *u, u32 n);
-extern s32 Unit_AdvanceGrowthStage(UnitInitRecordView *u);
-extern u16 Unit_GenerateNameMessageId(UnitInitRecordView *u);
-extern void Unit_CopyConfigurationLoadout(UnitInitRecordView *u, UnitInitConfigView *s);
+extern u32 Unit_GetDataProperty(UnitInitRecordView *unit, u32 propertyId);
+extern u32 Unit_GetProperty(UnitInitRecordView *unit, u32 propertyId);
+extern s32 Unit_AdvanceGrowthStage(UnitInitRecordView *unit);
+extern u16 Unit_GenerateNameMessageId(UnitInitRecordView *unit);
+extern void Unit_CopyConfigurationLoadout(UnitInitRecordView *unit, UnitInitConfigView *config);
 
 static inline BOOL tst(UnitInitRecordView *unit)
 {
@@ -40,7 +40,7 @@ UnitInitRecordView *Unit_InitRecord(UnitInitRecordView *unit, UnitInitConfigView
 {
     UnitTemplateInitView *templateData;
     u32 preserveRecordFlag;
-    s32 i;
+    s32 growthAdvanceIndex;
 
     if (unit == 0 || config == 0) return 0;
 
@@ -60,32 +60,32 @@ UnitInitRecordView *Unit_InitRecord(UnitInitRecordView *unit, UnitInitConfigView
         unit->unitType = templateData->unitType;
         if (config->unitType != 0) unit->unitType = config->unitType;
         unit->nameMessageAndFlag = templateData->nameMessageId | 0x8000;
-        unit->f10 = Unit_GetDataProperty(unit, 0x4d);
-        unit->f12 = Unit_GetDataProperty(unit, 0x4e);
-        if (templateData->f14 != 0) unit->f10 = templateData->f14;
-        if (templateData->f16 != 0) unit->f12 = templateData->f16;
+        unit->labelMessageId = Unit_GetDataProperty(unit, 0x4d);
+        unit->helpContentKey = Unit_GetDataProperty(unit, 0x4e);
+        if (templateData->labelMessageIdOverride != 0) unit->labelMessageId = templateData->labelMessageIdOverride;
+        if (templateData->helpContentKeyOverride != 0) unit->helpContentKey = templateData->helpContentKeyOverride;
     } else {
         unit->unitType = config->unitType;
         unit->nameMessageAndFlag = Unit_GenerateNameMessageId(unit);
-        unit->f10 = Unit_GetDataProperty(unit, 0x4d);
-        unit->f12 = Unit_GetDataProperty(unit, 0x4e);
+        unit->labelMessageId = Unit_GetDataProperty(unit, 0x4d);
+        unit->helpContentKey = Unit_GetDataProperty(unit, 0x4e);
     }
     if (config->nameMessageId != 0) unit->nameMessageAndFlag = config->nameMessageId | 0x8000;
-    if (config->fa != 0) unit->f10 = config->fa;
-    if (config->fc != 0) unit->f12 = config->fc;
+    if (config->labelMessageIdOverride != 0) unit->labelMessageId = config->labelMessageIdOverride;
+    if (config->helpContentKeyOverride != 0) unit->helpContentKey = config->helpContentKeyOverride;
     if (Unit_GetDataProperty(unit, 0x8d) != 0) unit->flags |= 0x80;
-    unit->fe = Unit_GetDataProperty(unit, 0x7a);
-    unit->ff = config->f2;
+    unit->primaryAbilityGroupId = Unit_GetDataProperty(unit, 0x7a);
+    unit->secondaryAbilityGroupId = config->secondaryAbilityGroupId;
     if (tst(unit)) return unit;
-    unit->f7 = Unit_GetDataProperty(unit, 0x5a);
+    unit->unitDataGroupId = Unit_GetDataProperty(unit, 0x5a);
     if (preserveRecordFlag == 0) unit->f1c = 0x32;
-    i = 0;
+    growthAdvanceIndex = 0;
     goto cond;
 body:
     if (Unit_AdvanceGrowthStage(unit) == 0) goto done;
-    i++;
+    growthAdvanceIndex++;
 cond:
-    if (i < config->f3) goto body;
+    if (growthAdvanceIndex < config->growthAdvanceCount) goto body;
 done:
     Unit_CopyConfigurationLoadout(unit, config);
     unit->f1d = 1;

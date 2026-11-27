@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 
 extern u8 gAuction[];
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern s32 Auction_GetEffectiveAssignmentCode(s32);
 extern s32 Auction_GetBidderListCount(void);
 
@@ -14,7 +14,7 @@ static inline u32 getadd(void)
 void Auction_AddConfiguredCountToMatchingBidders(void)
 {
     u32 add = getadd();
-    s32 v = Auction_GetEffectiveAssignmentCode(data_021318a6);
+    s32 v = Auction_GetEffectiveAssignmentCode(gAuctionSelectedAreaId);
     s32 i = 0;
     goto c;
 b:

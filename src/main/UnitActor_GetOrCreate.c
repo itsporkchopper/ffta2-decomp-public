@@ -8,7 +8,7 @@ extern void SpriteInstance_Init(void *instance);
 extern u32 Unit_GetProperty(u32 unit, s32 propertyId);
 extern s32 UnitActor_ChoosePolygonId(void *actorManager);
 extern void UnitActor_SetTileVertexColorUpdatesEnabled(void *actor, s32 enabled);
-extern s32 func_02065d94(u32 unit);
+extern s32 Unit_UsesThreeByTwoFootprint(u32 unit);
 extern void *Mem_AllocHeap6(s32 byteCount);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 extern void SpriteInstance_InitForProjection(void *instance);
@@ -53,7 +53,7 @@ void *UnitActor_GetOrCreate(UnitActorCreationManagerPrefixView *actorManager, u3
     actor->spriteInstanceKey = actor->spriteInstancePrefix;
     UnitActor_SetTileVertexColorUpdatesEnabled(actor, 1);
     actor->alphaFactor = 0x1f;
-    if (func_02065d94(unit) != 0) {
+    if (Unit_UsesThreeByTwoFootprint(unit) != 0) {
         if (actorManager->s.projectionInstances == 0) {
             actorManager->s.projectionInstances = Mem_AllocHeap6(0x1a4);
             MI_CpuFill8(actorManager->s.projectionInstances, 0, 0x1a4);

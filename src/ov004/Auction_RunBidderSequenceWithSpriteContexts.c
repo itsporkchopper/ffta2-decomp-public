@@ -7,7 +7,7 @@ extern void Auction_ResetBidderSchedulingState(void);
 extern void Auction_CreateBidderSpriteContexts(int);
 extern void func_ov004_02138cfc(int, int, int);
 extern void Auction_WaitAndReleaseBidderSpriteContexts(int);
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 
 void Auction_RunBidderSequenceWithSpriteContexts(int a, int b, int c)
 {
@@ -15,7 +15,7 @@ void Auction_RunBidderSequenceWithSpriteContexts(int a, int b, int c)
     if (b == 0xac21) {
         Auction_InitializeBidderSlots();
         Auction_AddConfiguredCountToMatchingBidders();
-        Auction_LoadRecordProgressThresholds(data_021318a6);
+        Auction_LoadRecordProgressThresholds(gAuctionSelectedAreaId);
     }
     Auction_ResetBidderSchedulingState();
     Auction_CreateBidderSpriteContexts(a);

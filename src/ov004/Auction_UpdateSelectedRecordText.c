@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern int Auction_GetAssignedBidder(int);
 extern void Auction_GetAssignmentGroupIndex(int);
 extern int Auction_GetAssignmentGroupFlagMaskOne(void);
@@ -18,16 +18,16 @@ void Auction_UpdateSelectedRecordText(u8 *obj)
     u32 r;
     u8 *h;
     u8 *h2;
-    r = Auction_GetAssignedBidder(data_021318a6);
-    if (r == 0x20 || (Auction_GetAssignmentGroupIndex(data_021318a6), Auction_GetAssignmentGroupFlagMaskOne() != 0)) {
+    r = Auction_GetAssignedBidder(gAuctionSelectedAreaId);
+    if (r == 0x20 || (Auction_GetAssignmentGroupIndex(gAuctionSelectedAreaId), Auction_GetAssignmentGroupFlagMaskOne() != 0)) {
         r = 0x32e8;
     } else {
         r = r + 0x32c8;
     }
     UiText_SetMessage(UiElement_FindById(obj + 0x24, 1), (u16)r, 0);
     Auction_GetSavedState();
-    r = Auction_GetAssignedBidder(data_021318a6) + 0xd2f0;
-    Auction_GetAssignmentGroupIndex(data_021318a6);
+    r = Auction_GetAssignedBidder(gAuctionSelectedAreaId) + 0xd2f0;
+    Auction_GetAssignmentGroupIndex(gAuctionSelectedAreaId);
     if (Auction_GetAssignmentGroupFlagMaskOne() != 0) r = 0xd310;
     Msg_GetString((u16)r, &v, 0);
     UiText_SetString(UiElement_FindById(obj + 0x24, 4), v, 0);

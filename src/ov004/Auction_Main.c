@@ -45,7 +45,7 @@ typedef struct { s16 taskOrderId; s16 y; s32 p4; s32 p8; void (*yieldCallback)(s
 typedef struct { u8 pad[0x1c]; } T1;
 
 extern AuctionMainGlobalAccess gAuction;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 
 extern u8 *Auction_GetSavedState(void);
 extern void Auction_InitializeRuntimeResources(AuctionMainTaskAccess *);
@@ -139,7 +139,7 @@ void Auction_Main(AuctionMainTaskAccess *task)
 
     auctionRecord = Auction_GetSavedState();
     Auction_InitializeRuntimeResources(task);
-    data_021318a6 = DD->sa[DD->k];
+    gAuctionSelectedAreaId = DD->sa[DD->k];
     Auction_CreateSpriteSystem();
     i = 1;
     goto wa;
@@ -173,7 +173,7 @@ fs:
     ((volatile AuctionMainGlobalAccess *)&gAuction)->runtime->k2 = i;
     bidderAnimationTask = Task_Create(6, Auction_ProcessBidderAnimationRequestsTask, 0x1000, task->taskOrderId);
     Auction_UploadMainGraphicsAndCreateText(task);
-    Auction_ReplaceRecordOrItemTextObject(data_021318a6);
+    Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
 top:
@@ -295,7 +295,7 @@ w5:
     DD->progressCounter++;
     {
         u8 *progressTableBase = (u8 *)DD->progressRecordTable;
-        s32 counterLimit = *(u16 *)(progressTableBase + data_021318a6 * 0x1c + 8);
+        s32 counterLimit = *(u16 *)(progressTableBase + gAuctionSelectedAreaId * 0x1c + 8);
         if (DD->progressCounter >= counterLimit) DD->progressCounter = counterLimit;
     }
     if (DD->cur + 1 != DD->lim) {
@@ -309,7 +309,7 @@ w5:
 after:
     if (DD->f9f0 == 0) {
         if (orderLimitReached == 0) {
-            u8 *progressRecord = DD->progressRecordTable + data_021318a6 * 0x1c;
+            u8 *progressRecord = DD->progressRecordTable + gAuctionSelectedAreaId * 0x1c;
             s32 counterLimit;
             for (;;) {
                 DD->progressCounter++;

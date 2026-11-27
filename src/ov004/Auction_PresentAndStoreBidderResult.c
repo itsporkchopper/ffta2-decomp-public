@@ -5,7 +5,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern u16 gTextSubstitutionToken13MessageId;
 extern u8 gAuctionBidderResultFlags[];
 extern s32 gAuctionTextToken28Value;
@@ -65,7 +65,7 @@ c2:
     if (i < Auction_GetBidderListCount()) goto b2;
 d2:
     q = Auction_GetSavedState();
-    h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
+    h = *(u16 *)(q + gAuctionSelectedAreaId * 2 + 0x2c);
     Text_SetPrimaryArgument(h);
     Text_SetSecondaryArgument(1);
     r = Auction_LoadItemIconAndGetBankIndex(a, h);
@@ -77,8 +77,8 @@ d2:
         p = P; v = *(u16 *)(p + 0x8d9e);
     } else {
         int t = B8(0x924);
-        if (t == Auction_GetAssignedBidder(data_021318a6) ||
-            (t == 0x20 && Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)))) {
+        if (t == Auction_GetAssignedBidder(gAuctionSelectedAreaId) ||
+            (t == 0x20 && Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(gAuctionSelectedAreaId)))) {
             p = P; v = *(u16 *)(p + 0x8da2);
         } else {
             switch (Rand_NextU32(0) % 3) {
@@ -99,6 +99,6 @@ d2:
     }
     Auction_ShowMessageAndWaitForClose(a, v, w);
     Auction_ReleaseItemIcon(r);
-    Auction_StoreRecordResultBidder(data_021318a6, B8(0x924));
+    Auction_StoreRecordResultBidder(gAuctionSelectedAreaId, B8(0x924));
     q[0xa1] |= 0x10;
 }

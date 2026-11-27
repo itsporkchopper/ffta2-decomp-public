@@ -27,7 +27,7 @@ typedef struct G {
 } G;
 
 extern G *gWorldMapMiniRuntimeState;
-extern volatile s8 data_021318a6;
+extern volatile s8 gAuctionSelectedAreaId;
 extern u8 *Auction_GetSavedState(void);
 extern u16 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
@@ -105,9 +105,9 @@ void WorldMapMini_HandleCursorInput(void)
     done:
         if (i == 5) return;
         q->f4 = j * 32 + 0x40;
-        data_021318a6 = t;
+        gAuctionSelectedAreaId = t;
         {
-            s32 v = data_021318a6;
+            s32 v = gAuctionSelectedAreaId;
             gWorldMapMiniRuntimeState->f24c = v;
             if (gWorldMapMiniRuntimeState->f258 == v) return;
             gWorldMapMiniRuntimeState->f258 = v;
@@ -115,8 +115,8 @@ void WorldMapMini_HandleCursorInput(void)
         }
     } else {
         s32 v;
-        data_021318a6 = t;
-        v = data_021318a6;
+        gAuctionSelectedAreaId = t;
+        v = gAuctionSelectedAreaId;
         gg->f24c = v;
         if (gWorldMapMiniRuntimeState->f258 == v) return;
         gWorldMapMiniRuntimeState->f258 = v;

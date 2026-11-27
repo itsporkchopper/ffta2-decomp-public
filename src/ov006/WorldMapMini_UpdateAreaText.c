@@ -25,7 +25,7 @@ typedef struct G {
 } G;
 
 extern G *gWorldMapMiniRuntimeState;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern void Sound_PlayMenuEffect(s32);
 extern void TextObject_DestroyById(s32);
 extern void Text_InitMessageInput(u32, void *);
@@ -84,17 +84,17 @@ void WorldMapMini_UpdateAreaText(s32 a)
         }
     }
     Auction_GetSavedState();
-    r4 = Auction_GetAssignedBidder(data_021318a6);
-    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6)) != 0) r4 = 0x20;
+    r4 = Auction_GetAssignedBidder(gAuctionSelectedAreaId);
+    if (Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(gAuctionSelectedAreaId)) != 0) r4 = 0x20;
     base = r4 + 0x2f0 + 0xd000;
     g = gWorldMapMiniRuntimeState;
     if (g->f248 == -1) {
         g->f5d4 = base;
         gWorldMapMiniRuntimeState->f5d0 = 1;
         gWorldMapMiniRuntimeState->f248 = 0;
-    } else if (g->f254 != data_021318a6) {
+    } else if (g->f254 != gAuctionSelectedAreaId) {
         g->f5d4 = base;
         gWorldMapMiniRuntimeState->f5d0 = 1;
     }
-    gWorldMapMiniRuntimeState->f254 = data_021318a6;
+    gWorldMapMiniRuntimeState->f254 = gAuctionSelectedAreaId;
 }

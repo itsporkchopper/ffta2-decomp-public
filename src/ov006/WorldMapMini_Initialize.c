@@ -40,7 +40,7 @@ typedef struct WorldMapMiniInitStateView {
 typedef struct Z { u8 pad[0xc]; u16 a; u16 b; } Z;
 extern WorldMapMiniInitStateView *gWorldMapMiniRuntimeState;
 extern u16 gWorldMapMiniReturnSceneSubmode;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern s32 gUiWindowSharedHelpLayoutResource;
 extern u8 gWorldMapMiniMiniWorldBackTextureName[], gWorldMapMiniMiniWorldGraTextureName[], gWorldMapMiniComFigureTextureName[];
 extern u8 gWorldMapMiniAucFoundation4bitTextureName[], gWorldMapMiniAucFoundationTextureName[], gWorldMapMiniComSignalTextureName[];
@@ -240,10 +240,10 @@ w5:
         memcpy(gWorldMapMiniRuntimeState->characterPrefixBackup, gWorldMapMiniRuntimeState->subBgCharacterData + 0x6000, 0x400);
         memcpy(gWorldMapMiniRuntimeState->nextCharacterPrefixBackup, gWorldMapMiniRuntimeState->subBgCharacterData + 0x7000, 0x400);
         gWorldMapMiniRuntimeState->areaGroupIndex = Auction_GetAssignmentGroupIndex(selectedAreaId);
-        data_021318a6 = ((s8 *)(worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5))[0x74];
+        gAuctionSelectedAreaId = ((s8 *)(worldData + gWorldMapMiniRuntimeState->areaGroupIndex * 5))[0x74];
     } else {
         if (selectedAreaId == 0x14) selectedAreaId = 2;
-        data_021318a6 = selectedAreaId;
+        gAuctionSelectedAreaId = selectedAreaId;
     }
     gWorldMapMiniRuntimeState->hoverAreaId = 0;
     gWorldMapMiniRuntimeState->cachedHoverAreaId = -1;
@@ -261,7 +261,7 @@ w5:
     }
     Task_SetPostCallback(task, WorldMapMini_UpdateEffectTransformsAndSprites);
     task->yieldCallback(2);
-    x = data_021318a6;
+    x = gAuctionSelectedAreaId;
     areaRectStateBase = (u8 *)gWorldMapMiniRuntimeState + x * 8;
     x = *(s16 *)(areaRectStateBase + 0x54) + *(s16 *)(areaRectStateBase + 0x58) / 2;
     cursorCenterY = *(s16 *)(areaRectStateBase + 0x56) + *(s16 *)(areaRectStateBase + 0x5a) / 2;

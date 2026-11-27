@@ -23,7 +23,7 @@ typedef struct WorldMapMiniInfoStateView {
 } WorldMapMiniInfoStateView;
 
 extern WorldMapMiniInfoStateView *gWorldMapMiniRuntimeState;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern WorldMapMiniInfoLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
@@ -66,8 +66,8 @@ s32 WorldMapMini_HandleAreaInfoWindowMessage(u8 *window, u32 *messageWords)
         u32 textSegmentAddress[1];
         void *textElement;
         WorldMapMiniInfoStateView *infoState;
-        assignmentGroupFlagMaskOne = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(data_021318a6));
-        y = Auction_GetAssignedBidder(data_021318a6);
+        assignmentGroupFlagMaskOne = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(gAuctionSelectedAreaId));
+        y = Auction_GetAssignedBidder(gAuctionSelectedAreaId);
         if (y == 0x20 || assignmentGroupFlagMaskOne != 0) {
             areaStatusMessageId = 0x32e8;
         } else {

@@ -24,7 +24,7 @@ typedef struct W {
 } W;
 
 extern G *gWorldMapMiniRuntimeState;
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern B5 gWorldMapMiniAreaElementColorSelectors;
 extern F *UiElement_FindById(void *, u32);
 extern F *UiElement_GetFollowingElement(void *, s32);
@@ -59,13 +59,13 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
     x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
     y = Auction_GetAssignedBidder(id);
     if (y == 0x20 || x != 0) {
-        if (data_021318a6 == id) {
+        if (gAuctionSelectedAreaId == id) {
             c = gWorldMapMiniRuntimeState->b53;
         } else {
             c = gWorldMapMiniRuntimeState->b52;
         }
     } else {
-        if (data_021318a6 == id) {
+        if (gAuctionSelectedAreaId == id) {
             c = gWorldMapMiniRuntimeState->b51;
         } else {
             c = gWorldMapMiniRuntimeState->b50;

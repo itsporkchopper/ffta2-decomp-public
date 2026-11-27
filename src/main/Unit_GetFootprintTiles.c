@@ -1,83 +1,83 @@
 #include "types.h"
-extern u32 Unit_GetBattleSlotProperty(void *a, s32 b);
-extern s32 func_02065d94(void *a);
-extern s32 func_02065fb4(void *a);
-extern s32 Unit_IsType89(void *a);
+extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
+extern s32 Unit_UsesThreeByTwoFootprint(void *unit);
+extern s32 func_02065fb4(void *unit);
+extern s32 Unit_IsType89(void *unit);
 extern const s8 gUnitSixTileFootprintOffsets[];
 extern const s8 gUnitNineTileFootprintOffsets[];
 extern const s8 gUnitThreeTileFootprintOffsets[];
 
 #pragma opt_strength_reduction off
-s32 Unit_GetFootprintTiles(u8 *out, void *o, u32 x, u32 y)
+s32 Unit_GetFootprintTiles(u8 *tileCoordinatesOut, void *unit, u32 anchorTileX, u32 anchorTileY)
 {
-    u32 i;
-    const s8 *t;
-    u8 *q;
-    u32 i2, i3;
-    const s8 *t2, *t3;
-    u8 *q2, *q3;
-    if (x == 0xff) x = (u8)Unit_GetBattleSlotProperty(o, 0x2e);
-    if (y == 0xff) y = (u8)Unit_GetBattleSlotProperty(o, 0x2f);
-    if (func_02065d94(o) != 0) {
-        if (out != 0) {
-            out[0] = x;
-            out[1] = y;
-            q = out + 2;
-            t = gUnitSixTileFootprintOffsets;
-            i = 0;
+    u32 sixTileOffsetIndex;
+    const s8 *sixTileOffsets;
+    u8 *sixTileOutputCursor;
+    u32 nineTileOffsetIndex, threeTileOffsetIndex;
+    const s8 *nineTileOffsets, *threeTileOffsets;
+    u8 *nineTileOutputCursor, *threeTileOutputCursor;
+    if (anchorTileX == 0xff) anchorTileX = (u8)Unit_GetBattleSlotProperty(unit, 0x2e);
+    if (anchorTileY == 0xff) anchorTileY = (u8)Unit_GetBattleSlotProperty(unit, 0x2f);
+    if (Unit_UsesThreeByTwoFootprint(unit) != 0) {
+        if (tileCoordinatesOut != 0) {
+            tileCoordinatesOut[0] = anchorTileX;
+            tileCoordinatesOut[1] = anchorTileY;
+            sixTileOutputCursor = tileCoordinatesOut + 2;
+            sixTileOffsets = gUnitSixTileFootprintOffsets;
+            sixTileOffsetIndex = 0;
             goto c5;
         b5:
-            q[0] = x + t[0];
-            q[1] = y + t[1];
-            t += 2;
-            q += 2;
-            i++;
+            sixTileOutputCursor[0] = anchorTileX + sixTileOffsets[0];
+            sixTileOutputCursor[1] = anchorTileY + sixTileOffsets[1];
+            sixTileOffsets += 2;
+            sixTileOutputCursor += 2;
+            sixTileOffsetIndex++;
         c5:
-            if (i < 5) goto b5;
+            if (sixTileOffsetIndex < 5) goto b5;
         }
         return 6;
     }
-    if (func_02065fb4(o) != 0) {
-        if (out != 0) {
-            out[0] = x;
-            out[1] = y;
-            q2 = out + 2;
-            t2 = gUnitNineTileFootprintOffsets;
-            i2 = 0;
+    if (func_02065fb4(unit) != 0) {
+        if (tileCoordinatesOut != 0) {
+            tileCoordinatesOut[0] = anchorTileX;
+            tileCoordinatesOut[1] = anchorTileY;
+            nineTileOutputCursor = tileCoordinatesOut + 2;
+            nineTileOffsets = gUnitNineTileFootprintOffsets;
+            nineTileOffsetIndex = 0;
             goto c8;
         b8:
-            q2[0] = x + t2[0];
-            q2[1] = y + t2[1];
-            t2 += 2;
-            q2 += 2;
-            i2++;
+            nineTileOutputCursor[0] = anchorTileX + nineTileOffsets[0];
+            nineTileOutputCursor[1] = anchorTileY + nineTileOffsets[1];
+            nineTileOffsets += 2;
+            nineTileOutputCursor += 2;
+            nineTileOffsetIndex++;
         c8:
-            if (i2 < 8) goto b8;
+            if (nineTileOffsetIndex < 8) goto b8;
         }
         return 9;
     }
-    if (Unit_IsType89(o) != 0) {
-        if (out != 0) {
-            out[0] = x;
-            out[1] = y;
-            q3 = out + 2;
-            t3 = gUnitThreeTileFootprintOffsets;
-            i3 = 0;
+    if (Unit_IsType89(unit) != 0) {
+        if (tileCoordinatesOut != 0) {
+            tileCoordinatesOut[0] = anchorTileX;
+            tileCoordinatesOut[1] = anchorTileY;
+            threeTileOutputCursor = tileCoordinatesOut + 2;
+            threeTileOffsets = gUnitThreeTileFootprintOffsets;
+            threeTileOffsetIndex = 0;
             goto c2;
         b2:
-            q3[0] = x + t3[0];
-            q3[1] = y + t3[1];
-            t3 += 2;
-            q3 += 2;
-            i3++;
+            threeTileOutputCursor[0] = anchorTileX + threeTileOffsets[0];
+            threeTileOutputCursor[1] = anchorTileY + threeTileOffsets[1];
+            threeTileOffsets += 2;
+            threeTileOutputCursor += 2;
+            threeTileOffsetIndex++;
         c2:
-            if (i3 < 2) goto b2;
+            if (threeTileOffsetIndex < 2) goto b2;
         }
         return 3;
     }
-    if (out != 0) {
-        out[0] = x;
-        out[1] = y;
+    if (tileCoordinatesOut != 0) {
+        tileCoordinatesOut[0] = anchorTileX;
+        tileCoordinatesOut[1] = anchorTileY;
     }
     return 1;
 }

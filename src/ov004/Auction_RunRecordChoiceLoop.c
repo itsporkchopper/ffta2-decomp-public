@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
 
-extern s8 data_021318a6;
+extern s8 gAuctionSelectedAreaId;
 extern u16 gTextSubstitutionToken15MessageId;
 extern int gAuctionTextToken27Value;
 extern int gAuctionTextToken28Value;
@@ -55,7 +55,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     *(s32 *)(gAuction.p + 0x9ec) = 0;
     q = gAuction.p;
     v = *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c);
-    data_021318a6 = v;
+    gAuctionSelectedAreaId = v;
     *(s32 *)(q + 0x60) = 0;
     h0 = UiObj_Create(0, 0x7c, func_ov004_021381f0, 0);
     h1 = UiObj_Create(0, 0x7c, Auction_HandleAreaAssignmentDisplayMessage, 0);
@@ -70,7 +70,7 @@ int Auction_RunRecordChoiceLoop(O *o)
     }
     Auction_WriteBidderSlotTilemap();
     func_ov004_02133fb8(1);
-    Auction_ReplaceRecordOrItemTextObject(data_021318a6);
+    Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
     Auction_WriteOrdinalAndCountGlyphs(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
@@ -82,7 +82,7 @@ int Auction_RunRecordChoiceLoop(O *o)
         q = gAuction.p;
         v = ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)];
         ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)] = 0;
-        data_021318a6 = v;
+        gAuctionSelectedAreaId = v;
         gTextSubstitutionToken15MessageId = v + 0xfa0;
         if (v == 0) {
             r10 = 1;
@@ -93,8 +93,8 @@ int Auction_RunRecordChoiceLoop(O *o)
             q = gAuction.p;
             gAuctionTextToken27Value = *(s8 *)(q + 0x972) + 1;
             gAuctionTextToken28Value = *(s8 *)(q + 0x973);
-            gTextSubstitutionToken15MessageId = data_021318a6 + 0xfa0;
-            hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
+            gTextSubstitutionToken15MessageId = gAuctionSelectedAreaId + 0xfa0;
+            hh = *(u16 *)(r5 + gAuctionSelectedAreaId * 2 + 0x2c);
             Text_SetPrimaryArgument(hh);
             Text_SetSecondaryArgument(1);
             r4 = Auction_LoadItemIconAndGetBankIndex(o, hh);
@@ -123,9 +123,9 @@ int Auction_RunRecordChoiceLoop(O *o)
         v = *(s8 *)(q + 0x972);
         v = ((s8 *)((s32)q + 0xd8c))[v];
         if (v != 0) {
-            data_021318a6 = v;
+            gAuctionSelectedAreaId = v;
             gAuction.p[0x8d9c] = 1;
-            Auction_ReplaceRecordOrItemTextObject(data_021318a6);
+            Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
             Auction_WriteOrdinalAndCountGlyphs(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
             Auction_WriteSelectionStateGlyph();
             Auction_QueueMainTilemaps();
@@ -152,7 +152,7 @@ done:
         o->fn(1);
     }
     Auction_DestroyListedUiObjects();
-    Auction_LoadRecordProgressThresholds(data_021318a6);
+    Auction_LoadRecordProgressThresholds(gAuctionSelectedAreaId);
     gAuction.p[0x96c] = 0;
     gAuction.p[0x96d] = 0;
     gAuction.p[0x96e] = 0;
