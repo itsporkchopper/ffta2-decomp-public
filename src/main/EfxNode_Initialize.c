@@ -1,120 +1,120 @@
 #include "types.h"
 
-typedef struct E {
+typedef struct EfxElementPoolLinkPrefix {
     u8 kind;
     u8 pad1[0x13];
-    struct E *prev;
-    struct E *next;
-} E;
+    struct EfxElementPoolLinkPrefix *prev;
+    struct EfxElementPoolLinkPrefix *next;
+} EfxElementPoolLinkPrefix;
 
-typedef struct { u8 pad[0x44]; u8 k; } Kd;
-typedef struct { u8 pad[0x6c]; s8 b0 : 1; } S6c;
+typedef struct { u8 pad[0x44]; u8 elementKind; } EfxElementKindResourcePrefix;
+typedef struct { u8 pad[0x6c]; s8 attachmentPlaybackEnabled : 1; } EfxSequenceAttachmentPlaybackView;
 
-typedef struct O {
+typedef struct EfxNodeInitializationStateView {
     u8 pad0[0x8];
-    u32 f8;
+    u32 owningInstanceAddress;
     u8 f0c;
     u8 f0d;
-    u8 f0e;
+    u8 commandEntryId;
     u8 resourceId;
     u32 compoundKey;
-    u16 f14;
-    u16 f16;
-    u32 f18;
-    u32 f1c;
+    u16 elementCapacity;
+    u16 sequentialEmissionIndex;
+    u32 emittedElementCount;
+    u32 emissionLifetimeTicks;
     u32 accumulator;
     s32 wholeAccumulator;
     u8 pad28[0xec - 0x28];
     u8 *nodeResource;
-    Kd *elementResource;
-    u8 *ff4;
-    u32 ff8;
-    E *ffc;
-    u32 f100;
+    EfxElementKindResourcePrefix *elementResource;
+    u8 *elementPoolStorage;
+    u32 activeElementHead;
+    EfxElementPoolLinkPrefix *freeElementHead;
+    u32 activeElementTail;
     u8 *sourceElement;
     u8 b0 : 1;
     u8 b1 : 1;
-    u8 b2 : 1;
+    u8 sequenceAttachmentPlaybackEnabled : 1;
     u8 pad108b : 5;
-    u8 f109;
+    u8 suppressNewEmission;
     u8 pad10a;
     s8 contextIndex;
-} O;
+} EfxNodeInitializationStateView;
 
-typedef struct { u8 pad[0xc]; s8 contextIndex; } Sc;
+typedef struct { u8 pad[0xc]; s8 contextIndex; } EfxCommandContextIndexPrefix;
 
-extern O *gEfxCurrentNode;
+extern EfxNodeInitializationStateView *gEfxCurrentNode;
 extern u32 gEfxCurrentInstance;
-extern Sc *gEfxCurrentCommandContext;
-extern S6c *gEfxCurrentSequenceContext;
+extern EfxCommandContextIndexPrefix *gEfxCurrentCommandContext;
+extern EfxSequenceAttachmentPlaybackView *gEfxCurrentSequenceContext;
 
-extern void EfxNode_ResetState(O *, u32);
+extern void EfxNode_ResetState(EfxNodeInitializationStateView *, u32);
 extern void *Mem_AllocTailByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 EfxNode_Update(O *, s32);
+extern u32 EfxNode_Update(EfxNodeInitializationStateView *, s32);
 
 /* Allocate o->f14 list nodes of SZ bytes, zero them and link them into a
  * doubly linked list (prev at +0x14, next at +0x18), tagging each with K. */
 #define POOL(SZ, K) { \
-    u8 *base; \
-    base = Mem_AllocTailByCategory(o->f14 * (SZ), 0); \
-    if (base == 0) goto fail; \
-    MI_CpuFill8(base, 0, o->f14 * (SZ)); \
-    o->ffc = (E *)base; \
-    o->ff8 = 0; \
-    o->f100 = 0; \
-    o->ff4 = (u8 *)o->ffc; \
-    i = 0; \
+    u8 *elementPoolBase; \
+    elementPoolBase = Mem_AllocTailByCategory(node->elementCapacity * (SZ), 0); \
+    if (elementPoolBase == 0) goto fail; \
+    MI_CpuFill8(elementPoolBase, 0, node->elementCapacity * (SZ)); \
+    node->freeElementHead = (EfxElementPoolLinkPrefix *)elementPoolBase; \
+    node->activeElementHead = 0; \
+    node->activeElementTail = 0; \
+    node->elementPoolStorage = (u8 *)node->freeElementHead; \
+    elementIndex = 0; \
     goto c##K; \
 b##K: { \
-    s32 off; \
-    if (i == 0) { \
-        off = i * (SZ); \
-        *(E **)(base + off + 0x14) = 0; \
+    s32 elementByteOffset; \
+    if (elementIndex == 0) { \
+        elementByteOffset = elementIndex * (SZ); \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementByteOffset + 0x14) = 0; \
     } else { \
-        off = i * (SZ); \
-        *(E **)(base + off + 0x14) = (E *)(base + (i - 1) * (SZ)); \
+        elementByteOffset = elementIndex * (SZ); \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementByteOffset + 0x14) = (EfxElementPoolLinkPrefix *)(elementPoolBase + (elementIndex - 1) * (SZ)); \
     } \
-    if (i == o->f14 - 1) { \
-        *(E **)(base + off + 0x18) = 0; \
+    if (elementIndex == node->elementCapacity - 1) { \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementByteOffset + 0x18) = 0; \
     } else { \
-        *(E **)(base + off + 0x18) = (E *)(base + (i + 1) * (SZ)); \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementByteOffset + 0x18) = (EfxElementPoolLinkPrefix *)(elementPoolBase + (elementIndex + 1) * (SZ)); \
     } \
-    *(u8 *)(base + off) = (K); \
+    *(u8 *)(elementPoolBase + elementByteOffset) = (K); \
     } \
-    i++; \
+    elementIndex++; \
 c##K: \
-    if (i < o->f14) goto b##K; \
+    if (elementIndex < node->elementCapacity) goto b##K; \
     } \
     break
 
 /* Same, with the node offset written inline (case 0xd6). */
 #define POOLP(SZ, K) { \
-    u8 *base; \
-    base = Mem_AllocTailByCategory(o->f14 * (SZ), 0); \
-    if (base == 0) goto fail; \
-    MI_CpuFill8(base, 0, o->f14 * (SZ)); \
-    o->ffc = (E *)base; \
-    o->ff8 = 0; \
-    o->f100 = 0; \
-    o->ff4 = (u8 *)o->ffc; \
-    i = 0; \
+    u8 *elementPoolBase; \
+    elementPoolBase = Mem_AllocTailByCategory(node->elementCapacity * (SZ), 0); \
+    if (elementPoolBase == 0) goto fail; \
+    MI_CpuFill8(elementPoolBase, 0, node->elementCapacity * (SZ)); \
+    node->freeElementHead = (EfxElementPoolLinkPrefix *)elementPoolBase; \
+    node->activeElementHead = 0; \
+    node->activeElementTail = 0; \
+    node->elementPoolStorage = (u8 *)node->freeElementHead; \
+    elementIndex = 0; \
     goto c##K; \
 b##K: \
-    if (i == 0) { \
-        *(E **)(base + i * (SZ) + 0x14) = 0; \
+    if (elementIndex == 0) { \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementIndex * (SZ) + 0x14) = 0; \
     } else { \
-        *(E **)(base + i * (SZ) + 0x14) = (E *)(base + (i - 1) * (SZ)); \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementIndex * (SZ) + 0x14) = (EfxElementPoolLinkPrefix *)(elementPoolBase + (elementIndex - 1) * (SZ)); \
     } \
-    if (i == o->f14 - 1) { \
-        *(E **)(base + i * (SZ) + 0x18) = 0; \
+    if (elementIndex == node->elementCapacity - 1) { \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementIndex * (SZ) + 0x18) = 0; \
     } else { \
-        *(E **)(base + i * (SZ) + 0x18) = (E *)(base + (i + 1) * (SZ)); \
+        *(EfxElementPoolLinkPrefix **)(elementPoolBase + elementIndex * (SZ) + 0x18) = (EfxElementPoolLinkPrefix *)(elementPoolBase + (elementIndex + 1) * (SZ)); \
     } \
-    *(u8 *)(base + i * (SZ)) = (K); \
-    i++; \
+    *(u8 *)(elementPoolBase + elementIndex * (SZ)) = (K); \
+    elementIndex++; \
 c##K: \
-    if (i < o->f14) goto b##K; \
+    if (elementIndex < node->elementCapacity) goto b##K; \
     } \
     break
 
@@ -122,31 +122,31 @@ c##K: \
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-u32 EfxNode_Initialize(O *o, u8 *nodeResource, Kd *elementResource, u32 a3, u32 initialAccumulator, u32 compoundKey, u32 a6, u8 *sourceElement)
+u32 EfxNode_Initialize(EfxNodeInitializationStateView *node, u8 *nodeResource, EfxElementKindResourcePrefix *elementResource, u32 emissionLifetimeTicks, u32 initialAccumulator, u32 compoundKey, u32 commandEntryId, u8 *sourceElement)
 {
-    s32 i;
+    s32 elementIndex;
 
-    gEfxCurrentNode = o;
-    EfxNode_ResetState(o, o->f0d);
-    o->f8 = gEfxCurrentInstance;
-    o->compoundKey = compoundKey;
-    o->f0e = a6;
-    o->f14 = *(u16 *)(nodeResource + 0x252);
-    o->resourceId = *(u16 *)(nodeResource + 0x220);
-    o->nodeResource = nodeResource;
-    o->sourceElement = sourceElement;
-    o->f0c = 1;
-    o->wholeAccumulator = 0;
-    o->accumulator = initialAccumulator;
-    o->f1c = a3;
-    o->elementResource = elementResource;
+    gEfxCurrentNode = node;
+    EfxNode_ResetState(node, node->f0d);
+    node->owningInstanceAddress = gEfxCurrentInstance;
+    node->compoundKey = compoundKey;
+    node->commandEntryId = commandEntryId;
+    node->elementCapacity = *(u16 *)(nodeResource + 0x252);
+    node->resourceId = *(u16 *)(nodeResource + 0x220);
+    node->nodeResource = nodeResource;
+    node->sourceElement = sourceElement;
+    node->f0c = 1;
+    node->wholeAccumulator = 0;
+    node->accumulator = initialAccumulator;
+    node->emissionLifetimeTicks = emissionLifetimeTicks;
+    node->elementResource = elementResource;
     if (sourceElement != 0) {
-        o->contextIndex = *(s8 *)(*(u8 **)(o->sourceElement + 4) + 0x10b);
+        node->contextIndex = *(s8 *)(*(u8 **)(node->sourceElement + 4) + 0x10b);
     } else {
-        o->contextIndex = gEfxCurrentCommandContext->contextIndex;
-        o->b2 = gEfxCurrentSequenceContext->b0;
+        node->contextIndex = gEfxCurrentCommandContext->contextIndex;
+        node->sequenceAttachmentPlaybackEnabled = gEfxCurrentSequenceContext->attachmentPlaybackEnabled;
     }
-    switch (elementResource->k) {
+    switch (elementResource->elementKind) {
     case 0: POOL(0x1f8, 0);
     case 2: POOL(0x260, 2);
     case 5: POOL(0x274, 5);
@@ -172,7 +172,7 @@ u32 EfxNode_Initialize(O *o, u8 *nodeResource, Kd *elementResource, u32 a3, u32 
     default:
         break;
     }
-    EfxNode_Update(o, 0);
+    EfxNode_Update(node, 0);
     return 1;
 fail:
     return 0;

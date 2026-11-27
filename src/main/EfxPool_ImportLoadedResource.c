@@ -12,56 +12,56 @@ typedef struct {
     u8 pad2[0x24c - 6];
 } EfxResourceGroupPrototype;
 
-typedef struct Ent {
-    u8 b0;
+typedef struct EfxTimedEventRecordView {
+    u8 eventOpcode;
     u8 pad1[0x11];
     u8 name[0x18];
     u8 b2a;
     u8 pad2b;
     u32 w2c;
     u8 pad30[4];
-} Ent;
+} EfxTimedEventRecordView;
 
-typedef struct Grp {
+typedef struct EfxTimedEventCommandView {
     u8 b0;
-    u8 b1;
+    u8 commandEntryKind;
     u8 pad2[0xe];
-    u8 cnt;
+    u8 timedEventCount;
     u8 pad11[3];
-    Ent e[1];
-} Grp;
+    EfxTimedEventRecordView timedEvents[1];
+} EfxTimedEventCommandView;
 
-typedef struct Lst {
+typedef struct EfxCommandResourceEntryTableView {
     u8 pad[3];
-    u8 cnt;
+    u8 commandEntryCount;
     u8 pad4[0x10];
-    Grp *g[1];
-} Lst;
+    EfxTimedEventCommandView *commandEntries[1];
+} EfxCommandResourceEntryTableView;
 
-typedef struct Top {
+typedef struct EfxSequenceCommandTableView {
     u8 pad[4];
     u8 pad4[0x28];
-    Lst *l[1];
-} Top;
+    EfxCommandResourceEntryTableView *commandResources[1];
+} EfxSequenceCommandTableView;
 
 typedef struct EfxPoolEntryAccess {
-    u32 w0;
+    u32 handle;
     u32 resourceGroup;
-    u32 w8;
+    u32 instanceAddress;
     u32 loadRequestIndex;
     u32 resourceByteCount;
     u16 resourceId;
     u8 state : 4;
     u8 b16h : 4;
     u8 b17;
-    u32 w18;
-    u32 w1c;
+    u32 nextEntryAddress;
+    u32 previousEntryAddress;
     u8 sequenceResourceIndex;
     u8 pad21[3];
-    u32 w24;
+    u32 resourceKind;
 } EfxPoolEntryAccess;
 
-typedef struct { u32 f0; u32 *resources[128]; } EfxSequenceResourceTableAccess;
+typedef struct { u32 resourceCount; u32 *resources[128]; } EfxSequenceResourceTableAccess;
 extern EfxSequenceResourceTableAccess *gEfxCurrentSequenceResourceTable;
 extern u8 gEfxAudioArchivePathTemplateStorage[];
 extern u8 gEfxAudioCommonArchiveSkipTag[];
@@ -80,17 +80,17 @@ extern void EfxAudio_RetainArchive(u32 *, u8 *, u32);
 
 void EfxPool_ImportLoadedResource(EfxPoolEntryAccess *entry)
 {
-    u32 i;
-    u32 j;
+    u32 commandResourceIndex;
+    u32 commandEntryIndex;
     u32 *sequenceResource;
-    u32 *sequenceList;
-    u32 k;
+    u32 *commandResource;
+    u32 timedEventIndex;
     EfxResourceGroupPrototype prototype;
-    EfxArchivePathBuffer buf;
-    u8 *sequenceGroup;
-    u8 *entryData;
+    EfxArchivePathBuffer archivePath;
+    u8 *commandEntry;
+    u8 *timedEvent;
 
-    if (entry->w24 == 5) {
+    if (entry->resourceKind == 5) {
         Mem_SetAllocMode(5);
     }
     MI_CpuFill8(&prototype, 0, 0x24c);
@@ -99,50 +99,50 @@ void EfxPool_ImportLoadedResource(EfxPoolEntryAccess *entry)
     entry->resourceGroup = Efx_CreateResourceGroup(&prototype);
     if (Efx_ParseResource(Efx_GetLoadBuffer(entry->loadRequestIndex), entry->resourceByteCount) == 0) {
         Efx_ResetLoadRequest(entry->loadRequestIndex);
-        if (entry->w24 == 5) {
+        if (entry->resourceKind == 5) {
             Mem_ResetAllocMode();
         }
         entry->state = 4;
         return;
     }
     Efx_ResetLoadRequest(entry->loadRequestIndex);
-    i = 0;
+    commandResourceIndex = 0;
     entry->state = 8;
     sequenceResource = gEfxCurrentSequenceResourceTable->resources[entry->sequenceResourceIndex];
     goto ci;
 bi:
-    sequenceList = (u32 *)sequenceResource[i + 0xb];
-    if (sequenceList != 0) {
-        j = 0;
+    commandResource = (u32 *)sequenceResource[commandResourceIndex + 0xb];
+    if (commandResource != 0) {
+        commandEntryIndex = 0;
         goto cj;
 bj:
-        sequenceGroup = (u8 *)sequenceList[j + 5];
-        if (sequenceGroup != 0 && sequenceGroup[1] == 2) {
-            k = 0;
+        commandEntry = (u8 *)commandResource[commandEntryIndex + 5];
+        if (commandEntry != 0 && commandEntry[1] == 2) {
+            timedEventIndex = 0;
             goto ck;
 bk:
-            entryData = sequenceGroup + 0x14 + k * 0x34;
-            if (entryData[0] == 5 && *(u32 *)(entryData + 0x2c) == 0 && entryData[0x2a] != 0) {
-                buf = *(EfxArchivePathBuffer *)gEfxAudioArchivePathTemplateStorage;
-                if (strstr(entryData + 0x12, gEfxAudioCommonArchiveSkipTag) == 0
-                    && strstr(entryData + 0x12, gEfxAudioEventArchiveSkipTag) == 0
-                    && strstr(entryData + 0x12, gEfxAudioSumnArchiveSkipTag) == 0) {
-                    strcat(buf.path, entryData + 0x12);
-                    EfxAudio_RetainArchive((u32 *)(entryData + 0x2c), buf.path, 0);
+            timedEvent = commandEntry + 0x14 + timedEventIndex * 0x34;
+            if (timedEvent[0] == 5 && *(u32 *)(timedEvent + 0x2c) == 0 && timedEvent[0x2a] != 0) {
+                archivePath = *(EfxArchivePathBuffer *)gEfxAudioArchivePathTemplateStorage;
+                if (strstr(timedEvent + 0x12, gEfxAudioCommonArchiveSkipTag) == 0
+                    && strstr(timedEvent + 0x12, gEfxAudioEventArchiveSkipTag) == 0
+                    && strstr(timedEvent + 0x12, gEfxAudioSumnArchiveSkipTag) == 0) {
+                    strcat(archivePath.path, timedEvent + 0x12);
+                    EfxAudio_RetainArchive((u32 *)(timedEvent + 0x2c), archivePath.path, 0);
                 }
             }
-            k++;
+            timedEventIndex++;
 ck:
-            if (k < sequenceGroup[0x10]) goto bk;
+            if (timedEventIndex < commandEntry[0x10]) goto bk;
         }
-        j++;
+        commandEntryIndex++;
 cj:
-        if (j < ((u8 *)sequenceList)[3]) goto bj;
+        if (commandEntryIndex < ((u8 *)commandResource)[3]) goto bj;
     }
-    i++;
+    commandResourceIndex++;
 ci:
-    if (i < 0x10) goto bi;
-    if (entry->w24 == 5) {
+    if (commandResourceIndex < 0x10) goto bi;
+    if (entry->resourceKind == 5) {
         Mem_ResetAllocMode();
     }
 }
