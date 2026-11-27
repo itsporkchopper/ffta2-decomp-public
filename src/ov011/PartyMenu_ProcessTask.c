@@ -88,7 +88,7 @@ extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213ff04(void *);
 extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ShowMessagePanel(PartyMenuTaskContextAccess *, s32);
-extern void func_0210a9d0(s32);
+extern void ItemMenu_SetEquipmentCostTotal(s32);
 extern void UiWindow_ShowComparisonNumber(s32, s32);
 extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
@@ -131,7 +131,7 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_0210aa84(void);
+extern s32 ItemMenu_GetEquipmentCostTotal(void);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void UiWindow_RequestComparisonNumberClose(void);
 extern void PartyMenu_RestoreAllEntryEquipmentSnapshots(PartyMenuTaskContextAccess *);
@@ -262,7 +262,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             PartyMenu_ShowMessagePanel(context, 1);
         }
         if (func_0208ac10() == 5) {
-            func_0210a9d0(0);
+            ItemMenu_SetEquipmentCostTotal(0);
             UiWindow_ShowComparisonNumber(0, -14);
             UiWindow_GetOrCreateNumericWindowWithDefaults(0);
             UiTextPanel_SetGroupOffset(0, 0, -32);
@@ -513,7 +513,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             }
             Sound_PlayMenuEffect(4);
             if (func_0208ac10() == 5) {
-                if (func_0210aa84() != 0) {
+                if (ItemMenu_GetEquipmentCostTotal() != 0) {
                     context->requestedViewCode = 0x14;
                     task->state = 0x17;
                     return;
@@ -647,8 +647,8 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 7;
         return;
     case 47:
-        UiWindow_AdjustDefaultAnimatedNumber(-func_0210aa84());
-        ItemMenu_AnimateEquipmentCostAdjustment(-func_0210aa84());
+        UiWindow_AdjustDefaultAnimatedNumber(-ItemMenu_GetEquipmentCostTotal());
+        ItemMenu_AnimateEquipmentCostAdjustment(-ItemMenu_GetEquipmentCostTotal());
         PartyMenu_ReconcileEquipmentCounts(context);
         context->transitionDelayCounter = 0x20;
         task->state = 0x31;

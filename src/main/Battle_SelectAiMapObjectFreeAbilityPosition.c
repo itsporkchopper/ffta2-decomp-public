@@ -9,7 +9,7 @@ typedef struct { u8 a, b; } Pr;
 extern void BattleMapObject_CountActiveEntriesByGroup(u8 *a, u8 *b, u8 *c);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 extern N **Battle_GetCurrentAiAbilityList(u8 *s);
-extern s32 func_020456c8(u32 a);
+extern s32 Ability_UsesMapObjectPlacementTargeting(u32 a);
 extern s32 Rand_NextU16(void);
 extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 Battle_CompareAiAbilityShuffleKeys(void *a, void *b);
@@ -18,7 +18,7 @@ extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 Array_SortGridIndicesByMode(u8 *s, s32 k, u32 n);
 extern void Array_GetSortedGridCoordinates(u8 *s, s32 i, u8 *r, u8 *q);
-extern s32 func_02044308(u32 a, u32 b);
+extern s32 Battle_IsTileAllowedForMapObjectPlacement(u32 a, u32 b);
 extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 BattleMapObject_FindFirstEntryAtTile(u8 *p, u32 a, u32 b);
 extern u32 Unit_GetNthWeapon(u32 a, s32 b);
@@ -68,7 +68,7 @@ s32 Battle_SelectAiMapObjectFreeAbilityPosition(u8 *self, u16 *a, s32 b, s32 c, 
     n = *Battle_GetCurrentAiAbilityList(self);
     goto cn;
 bn:
-    if (func_020456c8(n->h10) != 0) {
+    if (Ability_UsesMapObjectPlacementTargeting(n->h10) != 0) {
         arr[cnt].a = n->h10;
         arr[cnt].b = Rand_NextU16();
         cnt++;
@@ -86,7 +86,7 @@ cn:
     goto cm;
 bm:
     Array_GetSortedGridCoordinates(self, m, &x, &y);
-    if (func_02044308(x, y) == 0) goto nm;
+    if (Battle_IsTileAllowedForMapObjectPlacement(x, y) == 0) goto nm;
     q = Unit_FindAtTile(x, y);
     if (s0 != 0) {
         s0[0] = x;

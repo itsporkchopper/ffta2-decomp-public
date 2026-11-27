@@ -16,9 +16,9 @@ extern s32 Battle_IsTileSearchRequestQueued(void *p);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Battle_HighlightTileSearchResults(void *p, s32 a, s32 b);
-extern void func_020607ec(u8 *p, s32 a);
+extern void UnitActorManager_SetPaletteTintMode(u8 *p, s32 a);
 extern s32 Pad_GetHeld(void);
-extern void func_0205e128(u8 *p, s32 a);
+extern void UnitActorManager_SetPaletteEffectsEnabled(u8 *p, s32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 extern void Mem_Free(void *p);
@@ -61,7 +61,7 @@ s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
             Battle_HighlightTileSearchResults(p, (u8)Battle_GetUnitTileHighlightCode(a), (u16)t);
         }
     }
-    func_020607ec(Battle_GetContext() + 0x1b8 + 0x9c00, 4);
+    UnitActorManager_SetPaletteTintMode(Battle_GetContext() + 0x1b8 + 0x9c00, 4);
     ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(1);
     t = 1;
 w2:
@@ -69,8 +69,8 @@ w2:
         ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
         goto w2;
     }
-    func_020607ec(Battle_GetContext() + 0x1b8 + 0x9c00, 0);
-    func_0205e128(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
+    UnitActorManager_SetPaletteTintMode(Battle_GetContext() + 0x1b8 + 0x9c00, 0);
+    UnitActorManager_SetPaletteEffectsEnabled(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
     Map_ClearAllTileHighlightCodes();
     Map_SetTileHighlightDrawingEnabled(0);
     if (c != 0) Mem_Free(c);

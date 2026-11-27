@@ -18,7 +18,7 @@ typedef struct { u8 pad[8]; u16 soundId; u16 alternateSoundId; } ItemEffectSound
 extern u32 Battle_GetUnitBySlotIndex(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern UnitVisualLinkAccess *BattleVisual_FindUnitLink(UnitStepActionAccess *f, u32 id, s32 n);
-extern UnitVisualLinkAccess *func_0207b9a8(UnitStepActionAccess *f);
+extern UnitVisualLinkAccess *Battle_GetFallbackActionUnitList(UnitStepActionAccess *f);
 extern u32 BattleVisual_GetEffectiveAbilityId(UnitStepActionAccess *f);
 extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(u32 v);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -83,7 +83,7 @@ s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u
     usedFallbackLink = 0;
     if (unitLink == 0) {
         if (!(visualState->actionContext->h2c & 8)) return -1;
-        unitLink = func_0207b9a8(visualState->actionContext);
+        unitLink = Battle_GetFallbackActionUnitList(visualState->actionContext);
         usedFallbackLink = 1;
     }
     abilityId = BattleVisual_GetEffectiveAbilityId(visualState->actionContext);

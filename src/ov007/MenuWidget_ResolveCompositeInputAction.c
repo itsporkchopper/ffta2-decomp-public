@@ -6,7 +6,7 @@ extern u8 data_ov007_02142970;
 extern u32 func_020f6290(void);
 extern u32 func_ov007_021364c0(u32);
 extern u32 func_ov007_0213647c(u32, u32);
-extern Q *func_020cb344(u32);
+extern Q *SystemData_GetMenuMessageImageRecord(u32);
 
 u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
 {
@@ -71,7 +71,7 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
         return 9;
     case 7:
         if (data_ov007_02142970 == 0) {
-            q = func_020cb344(*(u16 *)(o + 0x86));
+            q = SystemData_GetMenuMessageImageRecord(*(u16 *)(o + 0x86));
             if (q == 0) {
                 return 0x12;
             }

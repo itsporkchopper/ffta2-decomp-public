@@ -16,20 +16,20 @@ typedef struct {
     u8 b0b;
     u8 b0c;
 } C;
-extern C *func_020cb344(u32 id);
+extern C *SystemData_GetMenuMessageImageRecord(u32 id);
 extern u32 func_020d3a5c(void);
 extern s32 SaveData_GetFlag(u32 v);
 extern u32 SaveData_GetByteVariable(void);
 extern u32 SaveData_GetCalendarMonth(void);
 extern u32 SaveData_GetCalendarDayOfMonth(void);
-extern s32 func_020f20c0(s32 *a, s32 n);
+extern s32 MenuWidget_EvaluateSavedByteChoices(s32 *a, s32 n);
 s32 MenuWidget_EvaluateMessageImageConditions(u32 id)
 {
     s32 a[6];
     s32 ok = 0;
     C *c;
     if (id >= 0x80) return 0;
-    c = func_020cb344(id);
+    c = SystemData_GetMenuMessageImageRecord(id);
     if (c->h6 != 0) {
         if (func_020d3a5c() < c->h6) return 0;
         ok = 1;
@@ -57,5 +57,5 @@ s32 MenuWidget_EvaluateMessageImageConditions(u32 id)
     a[3] = c->f3;
     a[4] = c->f4;
     a[5] = c->f5;
-    return func_020f20c0(a, 6);
+    return MenuWidget_EvaluateSavedByteChoices(a, 6);
 }

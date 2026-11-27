@@ -76,7 +76,7 @@ extern Pool *gGraphicsCommandContext;
 extern Blk gGraphicsCommandTemplateHeader;
 extern u32 gGraphicsCommandTrailer[];
 typedef struct { u32 w[4]; } L4;
-extern L4 data_ov000_01fffd34;
+extern L4 gGraphicsOrthographicQuadDepthOffsets;
 extern u8 gGraphicsOffsetQuadProjectionMatrix[];
 extern u8 gGraphicsCenteredQuadProjectionMatrix[];
 extern u8 gGraphicsQuadViewMatrix[];
@@ -96,7 +96,7 @@ void Graphics_QueueOrthographicTexturedQuad(Src *p, u32 a1, Q *q, s32 v, s16 w0,
     Cmd *r4;
     s16 x;
     s16 w;
-    L = data_ov000_01fffd34;
+    L = gGraphicsOrthographicQuadDepthOffsets;
     r4 = (Cmd *)gGraphicsCommandContext->f8;
     gGraphicsCommandContext->f8 = (u32)r4 + 0xa0;
     if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;

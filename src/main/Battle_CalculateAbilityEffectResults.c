@@ -17,10 +17,10 @@ extern s32 Unit_TestFlag(u32 o, s32 k);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern s32 func_02047068(u32 a);
 extern u32 BattleCalc_CallFunction(void *q, s32 n, s32 x, const void *tab, ...);
-extern void func_02067154(u32 a);
+extern void Unit_RecordZeroHitChance(u32 a);
 extern void func_020670a8(u32 a);
 extern s32 UnitActor_TestPercentChance(u32 a, s32 probability);
-extern void func_0206706c(u32 a);
+extern void Unit_RecordReactionAbilityActivation(u32 a);
 extern void func_0205d62c(void *a, u32 b);
 extern void BitArray_Set(void *p, s32 i, s32 v);
 extern u32 func_020634ec(u32 o);
@@ -258,7 +258,7 @@ lbody:
             Unit_SetFlag(r6, 2, v44);
         }
         if (r5 == 0 && *p24 == 0) {
-            func_02067154(r6);
+            Unit_RecordZeroHitChance(r6);
             func_020670a8(b->o1);
         }
     }
@@ -296,7 +296,7 @@ l1358:
                 v74 = 1;
                 *p24 = 0;
                 if (r5 == 0) {
-                    func_0206706c(r6);
+                    Unit_RecordReactionAbilityActivation(r6);
                     func_020670a8(b->o1);
                 }
                 goto l14ac;
@@ -320,7 +320,7 @@ l1358:
                         *p24 = 0;
                         ((E *)(a + n * 0x2c))->f28 |= 0x800;
                         if (r5 == 0) {
-                            func_0206706c(r6);
+                            Unit_RecordReactionAbilityActivation(r6);
                             func_020670a8(b->o1);
                         }
                         if (r5 != 0) r8->f0 = v3c;

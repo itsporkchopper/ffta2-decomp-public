@@ -19,7 +19,7 @@ typedef struct {
 extern D510 data_02130510;
 extern PP data_02130da0;
 extern u8 gMenuGraphicsStatusTextObjectId[];
-extern SL data_02130be7;
+extern SL gMenuGraphicsUnitStripMarkerState;
 extern u8 data_02130bbc[];
 extern s16 data_02130ef4[];
 extern struct { u8 pad[0xc2]; u16 hc2; } data_02130b10;
@@ -327,7 +327,7 @@ after:
         data_02130510.b9 = 0;
     }
     if (data_02130510.b9 == 0) {
-        stripMarkerState = &data_02130be7;
+        stripMarkerState = &gMenuGraphicsUnitStripMarkerState;
         stripMarkerState->pos += stripMarkerState->dir;
         if (stripMarkerState->pos == stripMarkerState->target) stripMarkerState->dir = 0;
         if (data_02130510.f6d6 != 0) {

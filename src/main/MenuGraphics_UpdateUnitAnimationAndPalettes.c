@@ -21,10 +21,10 @@ extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
 extern s32 func_0206da0c(void *k, u8 *out);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void Palette_Desaturate(void *a, void *b, u32 c, u32 d);
-extern void func_020489bc(void *a, void *b, u32 c, u32 d);
-extern void func_020489dc(void *a, void *b, u32 c, u32 d);
-extern void func_020489fc(void *a, void *b, u32 c, u32 d);
-extern void func_02048a1c(void *a, void *b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb31G10B0(void *a, void *b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb20G31B10(void *a, void *b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb20G10B31(void *a, void *b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb31G20B10(void *a, void *b, u32 c, u32 d);
 extern s32 ItemData_IsWeapon(void *k);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -122,19 +122,19 @@ b1:
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 2:
-                    func_020489bc(b->f2c0, b->f280, sp0, 0x10);
+                    Palette_TintByGrayLevelToRgb31G10B0(b->f2c0, b->f280, sp0, 0x10);
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 3:
-                    func_020489dc(b->f2c0, b->f280, sp0, 0x10);
+                    Palette_TintByGrayLevelToRgb20G31B10(b->f2c0, b->f280, sp0, 0x10);
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 4:
-                    func_020489fc(b->f2c0, b->f280, sp0, 0x10);
+                    Palette_TintByGrayLevelToRgb20G10B31(b->f2c0, b->f280, sp0, 0x10);
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 5:
-                    func_02048a1c(b->f2c0, b->f280, sp0, 0x10);
+                    Palette_TintByGrayLevelToRgb31G20B10(b->f2c0, b->f280, sp0, 0x10);
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 }

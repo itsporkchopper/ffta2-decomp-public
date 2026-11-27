@@ -5,7 +5,7 @@ extern u8 gMenuGraphicsSharedSubBgPaletteResource[], gMenuGraphicsSharedSubBg0Ch
 extern S24 gMenuGraphicsTilemapTemplateLoadState;
 extern S24 gMenuGraphicsSubDigitCharacterResource;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7[], gMenuGraphicsUnitStripObjPaletteResource[], data_02130d78[], data_02130da0[];
-extern u8 data_0213038c[], gMenuGraphicsLowerSubDisplayTextTilemapBackup[];
+extern u8 gMenuGraphicsUpperSubDisplayTextTilemapBackup[], gMenuGraphicsLowerSubDisplayTextTilemapBackup[];
 extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void MenuGraphics_UploadSubBgPalette(void *);
 extern s32 MenuGraphics_FinishCharacterLoad(void *);
@@ -40,7 +40,7 @@ s32 MenuGraphics_FinishAndUploadSharedResources(void)
     }
     if (MenuGraphics_FinishTilemapLoad(&gMenuGraphicsTilemapTemplateLoadState) != 0) {
         if (gMenuGraphicsTilemapTemplateLoadState.f18 != 0) {
-            MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18, data_0213038c, 0x180);
+            MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18, gMenuGraphicsUpperSubDisplayTextTilemapBackup, 0x180);
             MI_CpuCopy8(gMenuGraphicsTilemapTemplateLoadState.f18 + 0x1c0, gMenuGraphicsLowerSubDisplayTextTilemapBackup, 0x100);
             MenuGraphics_ReleaseSubBgTilemap(&gMenuGraphicsTilemapTemplateLoadState, 0, 0);
         }

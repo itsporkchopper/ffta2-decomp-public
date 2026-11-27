@@ -7,7 +7,7 @@ typedef struct { u8 pad[0xc93d]; s8 f93d; } S;
 extern s32 Battle_GetContext(void);
 extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
 extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
-extern void func_0206f0bc(s32);
+extern void Battle_SetActorPaletteEffectsEnabled(s32);
 extern s32 func_0206f124(void);
 extern void EfxAux_SetPlaybackBuffersSuspended(s32);
 extern void Battle_DisableCursorHeightWindow(void);
@@ -34,7 +34,7 @@ void BattleVisual_BeginPresentationContext(S *s, u8 flag, T *t)
     if (s->f93d > 1) return;
     UnitActorManager_QueueStateAnimationTransitions(Battle_GetContext() + 0x9db8, 1, 1);
     UnitActorManager_SetRecycledAnimationCachePreference((s32)s + 0x9db8, 0);
-    func_0206f0bc(0);
+    Battle_SetActorPaletteEffectsEnabled(0);
     goto c1;
 b1:
     t->f0c(1);

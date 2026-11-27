@@ -2,7 +2,7 @@
 
 extern u8 data_ov007_02142970;
 extern void MenuWidget_ApplyTextContentSaveUpdates(u32);
-extern void func_020f5fc0(u32);
+extern void MenuWidget_SetMessageImageFlag(u32);
 
 void MenuWidget_ApplyCompositeEntrySaveUpdates(u8 *o)
 {
@@ -14,7 +14,7 @@ void MenuWidget_ApplyCompositeEntrySaveUpdates(u8 *o)
     case 1: case 2: case 3: case 4: case 5: case 6: case 8: case 9:
         return;
     case 7:
-        func_020f5fc0(*(u16 *)(o + 0x86) & 0xff);
+        MenuWidget_SetMessageImageFlag(*(u16 *)(o + 0x86) & 0xff);
         break;
     }
 }

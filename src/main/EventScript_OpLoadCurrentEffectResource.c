@@ -4,7 +4,7 @@ extern void EventScript_SetEffectLoadRequestAccepted(u32 a);
 extern void EventScript_SetSelectionCount(u32 a);
 extern void EventScript_ClearSelectionValues(void);
 extern s32 Efx_IsCurrentResourceReady(void);
-extern s32 func_0208890c(void);
+extern s32 Scene_GetCommonResourceRequestFlag(void);
 extern void Scene_ReleaseSharedWindowTextures(void);
 s32 EventScript_OpLoadCurrentEffectResource(u8 *self, u8 *p) {
     u32 b = (Efx_BeginCurrentResourceLoad(p[2], (u16)(p[3] | (p[4] << 8)), p[5]) != 0) ? 1 : 0;
@@ -12,7 +12,7 @@ s32 EventScript_OpLoadCurrentEffectResource(u8 *self, u8 *p) {
     EventScript_SetSelectionCount(0);
     EventScript_ClearSelectionValues();
     if (Efx_IsCurrentResourceReady() != 0) return 0x10;
-    if (func_0208890c() != 0) Scene_ReleaseSharedWindowTextures();
+    if (Scene_GetCommonResourceRequestFlag() != 0) Scene_ReleaseSharedWindowTextures();
     *(void **)(self + 0x1c) = (void *)Efx_IsCurrentResourceReady;
     return 0x15;
 }

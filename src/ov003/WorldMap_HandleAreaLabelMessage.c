@@ -9,7 +9,7 @@ extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern B *UiElement_FindById(void *a, u32 b);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
-extern void func_020b0468(void *a, u32 b);
+extern void UiText_SetOffsetGlyphPassEnabled(void *a, u32 b);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
@@ -32,7 +32,7 @@ u32 WorldMap_HandleAreaLabelMessage(O *a, u32 *b)
         n = SaveData_GetByteVariable(0x16);
         h = UiElement_FindById((u8 *)a + 0x24, 0);
         UiText_SetMessage(h, (u16)(n + 0xfa0), 0);
-        func_020b0468(h, 1);
+        UiText_SetOffsetGlyphPassEnabled(h, 1);
         if (a != 0) a->f70 = 0x20000;
         UiObj_SetDrawPriority(a, 0x62);
         if (a != 0) a->f6b = 1;

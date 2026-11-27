@@ -38,7 +38,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void Text_SetPrimaryArgument(u32);
-extern u32 func_0210aa84(void);
+extern u32 ItemMenu_GetEquipmentCostTotal(void);
 extern u8 *func_020bd270(void);
 extern void Msg_CopyRecord(u32, void *);
 extern s32 Obj_CreateMessageWindow(void *, void *);
@@ -90,9 +90,9 @@ s32 PartyMenu_OpenActionMessageWindow(Self *self) {
         }
         break;
     case 20:
-        Text_SetPrimaryArgument(func_0210aa84());
+        Text_SetPrimaryArgument(ItemMenu_GetEquipmentCostTotal());
         id = *(u32 *)(func_020bd270() + 0x25dc);
-        if (func_0210aa84() <= id) {
+        if (ItemMenu_GetEquipmentCostTotal() <= id) {
             self->b60a = 0x2f;
             self->b60b = 0x35;
             self->b60c = 0x30;

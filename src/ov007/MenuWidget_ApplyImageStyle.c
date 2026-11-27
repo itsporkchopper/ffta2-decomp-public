@@ -8,7 +8,7 @@ typedef struct {
     u8 a, b, c;
 } E;
 extern E gMenuWidgetImageStyleMappings[];
-extern u8 *func_020cb344(u32 a);
+extern u8 *SystemData_GetMenuMessageImageRecord(u32 a);
 extern void UiImage_SetTextureRectIndex(u32 a, u32 b);
 extern void UiImage_SetPaletteIndex(u32 a, u32 b);
 
@@ -16,7 +16,7 @@ void MenuWidget_ApplyImageStyle(u32 a, u32 b, u32 i)
 {
     E *t;
     u8 *p;
-    p = func_020cb344(b);
+    p = SystemData_GetMenuMessageImageRecord(b);
     if (p == 0) {
         return;
     }

@@ -127,7 +127,7 @@ extern s32 SystemData_PollLoads(void);
 extern void UiTextPanel_AcquireGroup(void);
 extern void MenuWidget_ProcessDeferredEntryStateUpdates(void);
 extern s32 func_020cb1d4(s32);
-extern s32 func_020cb20c(s32);
+extern s32 SystemData_GetWorldMapNodeDefinition(s32);
 extern void WorldMap_SetNodeInfoPanelVisible(s32);
 extern void WorldMap_SetAreaInfoPanelVisible(s32);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
@@ -314,7 +314,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     UiTextPanel_AcquireGroup();
     MenuWidget_ProcessDeferredEntryStateUpdates();
     gWorldMap->areaNodeRanges = func_020cb1d4(0);
-    gWorldMap->nodeDefinitions = func_020cb20c(0);
+    gWorldMap->nodeDefinitions = SystemData_GetWorldMapNodeDefinition(0);
     gWorldMap->mapViewWindow = UiObj_Create(0, 0x7c, WorldMap_HandleMapViewMessage, 0);
     gWorldMap->areaTextureWindow = UiObj_Create(0, 0x7c, WorldMap_HandleAreaTextureMessage, 0);
     gWorldMap->areaViewOverlayWindow = UiObj_Create(0, 0x7c, WorldMap_HandleAreaViewOverlayMessage, 0);

@@ -6,7 +6,7 @@ extern s32 MenuWidget_HasEntryMatchingFilter(s32);
 extern s32 func_ov007_02141c90(void);
 extern u32 func_020d3a5c(void);
 extern s32 func_020f5e98(s32);
-extern s32 func_020f5f60(s32);
+extern s32 MenuWidget_HasMessageImageMatchingFilter(s32);
 extern s32 ItemSelect_CollectOwnedItemsByCategory(s32, s32, s32);
 extern s32 MenuWidget_HasFlagEnabledMessageIndex(void);
 extern s32 MenuWidget_CollectFlaggedMessageIndices(s32, s32);
@@ -63,7 +63,7 @@ body:
     case 3:
         if (func_020f5e98(4) != 0) {
             out[0] = 1;
-        } else if (func_020f5f60(4) != 0) {
+        } else if (MenuWidget_HasMessageImageMatchingFilter(4) != 0) {
             out[0] = 1;
         }
         break;

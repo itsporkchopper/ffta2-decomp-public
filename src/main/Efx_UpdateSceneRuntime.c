@@ -39,7 +39,7 @@ extern void EfxMap_UpdateLoads(void);
 extern void Efx_ResetTextureResourceHeapSelection(void);
 extern void Mem_ResetAllocMode(void);
 extern void EfxPool_UpdateLoads(void);
-extern s32 func_02021c4c(void);
+extern s32 EfxCommon_GetScenePlaybackGate(void);
 extern void Efx_UpdateInstancesByType(u32);
 extern void EfxAux_UpdateSharedPlaybackCurves(void);
 extern void UnitActor_LockAlphaFactorByUnit(u32);
@@ -86,7 +86,7 @@ void Efx_UpdateSceneRuntime(void)
     Mem_ResetAllocMode();
     EfxPool_UpdateLoads();
     data_02128768 = 1;
-    if (func_02021c4c() != 0) {
+    if (EfxCommon_GetScenePlaybackGate() != 0) {
         Efx_SetTextureResourceHeapId(0);
         Mem_SetAllocMode(6);
         Efx_UpdateInstancesByType(2);

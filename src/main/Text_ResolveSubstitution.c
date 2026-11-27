@@ -9,10 +9,10 @@ extern u8 *Msg_GetString(u32 a, s32 b, s32 c);
 extern void Text_FormatValueToBuffer(void *a, void *b);
 extern void Text_ExpandSubstitutions(void *a, void *b);
 extern u8 data_02131cbc[], data_02131bb2[], gTextSubstitutionToken6MessageId[], gTextSubstitutionToken8MessageId[], gTextSubstitutionToken10MessageId[];
-extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], data_02131b84[];
+extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], gTextSubstitutionToken36MessageId[];
 extern u8 gTextSubstitutionToken13MessageId[], gTextSubstitutionToken15MessageId[];
 extern u8 gTextSubstitutionToken5Value[], gTextSubstitutionToken7Value[], gTextSubstitutionToken9Value[], gTextSubstitutionToken11Value[], gTextSubstitutionToken42Value[];
-extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], data_02131cd8[], data_02131cd0[], gAuctionTextToken27Value[];
+extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], data_02131cd8[], gTextSubstitutionToken16Value[], gAuctionTextToken27Value[];
 extern u8 gAuctionTextToken28Value[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
 
 u8 *Text_ResolveSubstitution(u32 id, s32 arg)
@@ -90,7 +90,7 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
     case 17:
         return Msg_GetString(*(u16 *)gTextSubstitutionToken17MessageId, 0, arg);
     case 36:
-        return Msg_GetString(*(u16 *)data_02131b84, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken36MessageId, 0, arg);
     case 13:
         return Msg_GetString(*(u16 *)gTextSubstitutionToken13MessageId, 0, 0);
     case 14:
@@ -100,7 +100,7 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
     case 15:
         return Msg_GetString(*(u16 *)gTextSubstitutionToken15MessageId, 0, 0);
     case 16:
-        Text_FormatValueToBuffer(data_02131cd0, data_02131c7c);
+        Text_FormatValueToBuffer(gTextSubstitutionToken16Value, data_02131c7c);
         return data_02131c7c;
     case 27:
         Text_FormatValueToBuffer(gAuctionTextToken27Value, data_02131c7c);

@@ -13,7 +13,7 @@ extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32, u32, s32);
 extern void MenuWidget_TransitionEntryState(u32, s32, void *);
 extern s32 func_020f22b0(St *);
 extern s32 MenuWidget_HasEntryResultCodeTwoOrThree(St *);
-extern void func_020f3aa4(void *, s32);
+extern void MenuWidget_ApplyPackedEntryGroupSaveOperations(void *, s32);
 extern void SaveData_SetFlag(u32, s32);
 
 #pragma opt_lifetimes off
@@ -118,7 +118,7 @@ c4:
     if (n == 1) {
         MenuWidget_TransitionEntryState(buf[0], 5, list);
     }
-    func_020f3aa4(list, flag);
+    MenuWidget_ApplyPackedEntryGroupSaveOperations(list, flag);
     if (flag != 0) {
         i = 0;
         goto c5;

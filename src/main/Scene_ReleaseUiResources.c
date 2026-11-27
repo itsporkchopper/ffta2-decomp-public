@@ -5,7 +5,7 @@ extern void Text_ReleaseFontPaletteAllocationThunk(void);
 extern void Obj_ReleaseListStorage(void);
 extern void TextObject_ReleaseListsAndInlineTexture(void);
 extern void HelpWindow_DestroyObjectAndTask(void);
-extern s32 func_0208581c(void);
+extern s32 Scene_GetSharedUiMessageUnloadGate(void);
 extern void func_0208580c();
 extern void MsgGroup_Unload();
 void Scene_ReleaseUiResources(void)
@@ -22,7 +22,7 @@ void Scene_ReleaseUiResources(void)
         break;
     case 3:
         HelpWindow_DestroyObjectAndTask();
-        if (func_0208581c() != 0) {
+        if (Scene_GetSharedUiMessageUnloadGate() != 0) {
             MsgGroup_Unload(2);
             MsgGroup_Unload(3);
             MsgGroup_Unload(0xc);
@@ -36,7 +36,7 @@ void Scene_ReleaseUiResources(void)
         HelpWindow_DestroyObjectAndTask();
         switch (Scene_GetSubmode()) {
         case 0:
-            if (func_0208581c() != 0) {
+            if (Scene_GetSharedUiMessageUnloadGate() != 0) {
                 MsgGroup_Unload(2);
                 MsgGroup_Unload(3);
                 MsgGroup_Unload(0xc);

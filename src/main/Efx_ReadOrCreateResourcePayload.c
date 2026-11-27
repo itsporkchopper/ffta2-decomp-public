@@ -20,13 +20,13 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern N *Efx_FindResourceNodeByKey(K *);
 extern u32 Efx_ReadResourcePayloadByKind(N *, u32);
 extern N *Mem_AllocByCategory(u32, u32);
-extern void func_02034c9c(N *, K *);
+extern void Efx_InitializeMeshResourceDescriptor(N *, K *);
 extern u32 Efx_ReadMeshResourcePayload(N *, u32);
 extern void Efx_InitializeTextureResourceDescriptor(N *, K *);
 extern u32 Efx_ReadTextureResourcePayload(N *, u32);
 extern void Efx_InitializeSpriteResourceDescriptor(N *, K *);
 extern u32 Efx_ReadSpriteResourcePayload(N *, u32);
-extern void func_02037248(N *, K *);
+extern void Efx_InitializeSpriteSequenceResourceDescriptor(N *, K *);
 extern u32 Efx_ReadSpriteSequenceResourcePayload(N *, u32);
 extern void Color_InitializeTransferResourceDescriptor(N *, K *);
 extern u32 Color_ReadTransferResourcePayload(N *, u32);
@@ -50,7 +50,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
     switch (k.b) {
     case 0x54:
         n = Mem_AllocByCategory(0x190, 0);
-        func_02034c9c(n, &k);
+        Efx_InitializeMeshResourceDescriptor(n, &k);
         a = Efx_ReadMeshResourcePayload(n, a);
         break;
     case 0x52:
@@ -65,7 +65,7 @@ u32 Efx_ReadOrCreateResourcePayload(u32 a0)
         break;
     case 0x51:
         n = Mem_AllocByCategory(0x1c, 0);
-        func_02037248(n, &k);
+        Efx_InitializeSpriteSequenceResourceDescriptor(n, &k);
         a = Efx_ReadSpriteSequenceResourcePayload(n, a);
         break;
     case 0x5b:

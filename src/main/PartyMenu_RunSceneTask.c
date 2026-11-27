@@ -13,7 +13,7 @@ extern void Overlay_UnloadById(s32);
 extern u16 *Scene_GetPreviousState(void);
 extern s32 EventScript_GetOriginSceneSelector(void);
 extern void EventScript_SetOriginSceneSelector(s32);
-extern void func_02091984(s32);
+extern void EventScript_SetSkipSceneLocalResetFlag(s32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s32);
@@ -51,17 +51,17 @@ void PartyMenu_RunSceneTask(T *t)
         } else if (r == 2) {
             switch (p[1]) {
             case 3:
-                func_02091984(1);
+                EventScript_SetSkipSceneLocalResetFlag(1);
                 r = EventScript_QueueSceneEntry(3);
                 break;
             case 4:
-                func_02091984(1);
+                EventScript_SetSkipSceneLocalResetFlag(1);
                 r = EventScript_QueueSceneEntry(4);
                 EventScript_PopQueuedScript();
                 EventScript_Enqueue(8);
                 break;
             case 6:
-                func_02091984(1);
+                EventScript_SetSkipSceneLocalResetFlag(1);
                 r = EventScript_QueueSceneEntry(6);
                 EventScript_PopQueuedScript();
                 EventScript_Enqueue(8);

@@ -9,7 +9,7 @@ extern E gHeaps[];
 extern E gGraphicsHeapSizes[];
 extern E gGraphicsHeapIds[];
 extern E gSubBgCharacterHeaps[];
-extern u8 data_0212f25c[];
+extern u8 gGraphicsSubBgBlankTileBuffer[];
 extern u8 gHeapEntryPools[];
 extern N *gGraphicsHeapRuntimeState[2];
 extern const u32 data_0211a934[4];
@@ -89,8 +89,8 @@ b1:
             DList_Append(freeRegion, &gSubBgCharacterHeaps[i].c);
             if (i != 0) {
                 u32 blankTileOffset = SubBgChar_AllocBytes(i, 0x20);
-                MI_CpuFill8(data_0212f25c, 0, 0x20);
-                SubBgChar_QueueTransfer(i, data_0212f25c, blankTileOffset, 0x20, 0);
+                MI_CpuFill8(gGraphicsSubBgBlankTileBuffer, 0, 0x20);
+                SubBgChar_QueueTransfer(i, gGraphicsSubBgBlankTileBuffer, blankTileOffset, 0x20, 0);
             }
             i++;
 c1:
@@ -146,8 +146,8 @@ b3:
             DList_Append(freeRegion, &gSubBgCharacterHeaps[i].c);
             if (i != 0) {
                 u32 blankTileOffset = SubBgChar_AllocBytes(i, 0x20);
-                MI_CpuFill8(data_0212f25c, 0, 0x20);
-                SubBgChar_QueueTransfer(i, data_0212f25c, blankTileOffset, 0x20, 0);
+                MI_CpuFill8(gGraphicsSubBgBlankTileBuffer, 0, 0x20);
+                SubBgChar_QueueTransfer(i, gGraphicsSubBgBlankTileBuffer, blankTileOffset, 0x20, 0);
             }
             i++;
 c3:

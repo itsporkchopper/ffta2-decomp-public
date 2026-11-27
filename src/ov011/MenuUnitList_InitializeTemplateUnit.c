@@ -19,7 +19,7 @@ typedef struct {
 extern u8 gMenuConstructedUnit[];
 extern MenuUnitTemplateBoundsAccess *ResourceLoad_GetEntryTemplateData(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_02091aac(void);
+extern s32 EventScript_GetMenuUnitTemplateIndex(void);
 extern void Unit_BuildPlacementConfigFromEventTemplate(void *, void *);
 extern u8 UnitRoster_CalculateBiasedGrowthAverage(s32);
 extern void Unit_InitRecord(void *, void *);
@@ -34,7 +34,7 @@ void MenuUnitList_InitializeTemplateUnit(void) {
     u8 *constructedUnit = gMenuConstructedUnit;
     config = &creationConfig;
     MI_CpuFill8(config, 0, 0x1c);
-    templateEntry = templateEntries + func_02091aac();
+    templateEntry = templateEntries + EventScript_GetMenuUnitTemplateIndex();
     Unit_BuildPlacementConfigFromEventTemplate(config, templateEntry);
     config->growthAdvanceLimit = UnitRoster_CalculateBiasedGrowthAverage(0);
     if (config->growthAdvanceLimit < templateEntry->lowerGrowthBound) config->growthAdvanceLimit = templateEntry->lowerGrowthBound;

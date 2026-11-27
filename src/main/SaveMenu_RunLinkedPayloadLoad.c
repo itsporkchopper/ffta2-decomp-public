@@ -5,7 +5,7 @@ extern void func_0201f698(u32 a);
 extern void SaveData_PausePlayTime(void);
 extern void SaveData_ResumePlayTime(void);
 extern void SoftReset_ClearInhibit(u32 a);
-extern void func_0210cf14(u32 a);
+extern void SaveMenu_SetExtraSceneSaveConfirmationFlag(u32 a);
 extern u32 SaveMenu_LoadSlotTwoLinkedPayloads(u32 a, void *p);
 extern void SaveMenu_ReleaseWorkBufferAndBackupLock(void *p);
 
@@ -21,6 +21,6 @@ u32 SaveMenu_RunLinkedPayloadLoad(u32 a)
     SaveData_ResumePlayTime();
     func_0201f698(0);
     SoftReset_ClearInhibit(1);
-    func_0210cf14(0);
+    SaveMenu_SetExtraSceneSaveConfirmationFlag(0);
     return r;
 }

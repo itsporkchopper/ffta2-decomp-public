@@ -11,9 +11,9 @@ extern const u8 data_ov007_0214279c[];
 extern u32 func_020f5e98(u32 a);
 extern u32 MenuWidget_HasEntryMatchingFilter(u32 a);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *b, u32 c);
-extern u32 func_020f5f80(u32 a, void *b, u32 c);
+extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *b, u32 c);
 extern u32 func_020f6028(u32 a);
-extern u32 func_020f5ff8(u32 a);
+extern u32 MenuWidget_IsMessageImageFlagSet(u32 a);
 
 u32 func_ov007_0213d4f4(u8 t, R *r)
 {
@@ -66,7 +66,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
         }
         break;
     case 4:
-        n = func_020f5f80(3, buf + 2, 0x80);
+        n = MenuWidget_CollectFilteredMessageImageIdsThunk(3, buf + 2, 0x80);
         if (n == 0) {
             r->code = 0xafe4;
             break;
@@ -89,7 +89,7 @@ u32 func_ov007_0213d4f4(u8 t, R *r)
             goto c2;
         b2:
             q = buf + 2;
-            if (func_020f5ff8(q[i]) == 0) {
+            if (MenuWidget_IsMessageImageFlagSet(q[i]) == 0) {
                 r->code = 0xaff5;
                 r->ok = 1;
                 goto e2;

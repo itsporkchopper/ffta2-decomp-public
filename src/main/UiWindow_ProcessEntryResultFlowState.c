@@ -36,7 +36,7 @@ extern s32 UiObj_DestroyIfClosed(s32);
 extern void MenuWidget_SetEntryResultBonusSelector(s32);
 extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
 extern X *func_020cb288(u16);
-extern void func_020f6050(s32);
+extern void MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag(s32);
 extern s32 ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks(s32);
 extern void UiObj_RequestDestroy(W *);
 
@@ -188,7 +188,7 @@ s32 UiWindow_ProcessEntryResultFlowState(W *self)
         X *x = func_020cb288(self->h98);
         if (self->fl.b3 != 0) {
             if (x->b2c != 0xff) {
-                func_020f6050(x->b2c);
+                MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag(x->b2c);
             }
         }
         MenuWidget_ApplyEntryGroupResultCountdown(self->h98);

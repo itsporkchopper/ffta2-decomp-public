@@ -50,7 +50,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Map_HasActiveRectangleCutouts(void);
 extern s32 EfxMapController_GetRectangleCutoutBuffer(void);
 extern P4 *ObjBounds_GetRectangles(void *);
-extern P4 *func_020573d0(void);
+extern P4 *ObjBounds_GetCenteredRectangleBuffer(void);
 extern u8 *EfxElementResource_GetComponentTextureData(void *, void *, void *, s32);
 extern void Curve_EvaluateVector(V16 *, void *, s32);
 extern s32 DualScreen3D_IsEnabled(void);
@@ -130,7 +130,7 @@ body:
             flag = 0;
         } else {
             p = ObjBounds_GetRectangles(&n28);
-            q = func_020573d0();
+            q = ObjBounds_GetCenteredRectangleBuffer();
             j = 0;
             goto c1;
         b1:

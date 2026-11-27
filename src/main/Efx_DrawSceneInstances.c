@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern s32 func_02021c4c(void);
+extern s32 EfxCommon_GetScenePlaybackGate(void);
 extern void Efx_DrawInstancesByType(u32);
 extern void EfxAux_DrawSharedPlaybackLists(void);
 
 void Efx_DrawSceneInstances(void)
 {
-    if (func_02021c4c() != 0) {
+    if (EfxCommon_GetScenePlaybackGate() != 0) {
         Efx_DrawInstancesByType(2);
     }
     Efx_DrawInstancesByType(1);

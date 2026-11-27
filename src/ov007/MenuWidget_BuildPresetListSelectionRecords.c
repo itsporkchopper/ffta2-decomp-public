@@ -9,14 +9,14 @@ typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
 extern u32 MenuWidget_GetTextChoiceCount(u32 m);
 extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020f5eb8(u32 a, void *p, u32 r);
+extern u32 MenuWidget_CollectFilteredTextContentIdsThunk(u32 a, void *p, u32 r);
 extern void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 c);
 extern u32 MenuWidget_CollectFilteredEntryIdsThunk(u32 a, void *p, u32 r);
 extern void func_020f5508(u32 c);
-extern u32 func_020f5f80(u32 a, void *p, u32 r);
+extern u32 MenuWidget_CollectFilteredMessageImageIdsThunk(u32 a, void *p, u32 r);
 extern void MenuWidget_AssignEligibleMessageImageOrder(u32 c);
-extern u32 func_020f6084(void);
-extern void func_020f6074(u32 a);
+extern u32 MenuWidget_GetMessageImageListBuiltFlag(void);
+extern void MenuWidget_SetMessageImageListBuiltFlag(u32 a);
 extern u8 data_ov007_02142970[];
 
 void MenuWidget_BuildPresetListSelectionRecords(G *g, u32 mode)
@@ -51,7 +51,7 @@ body:
     case 0:
         if (data_ov007_02142970[0] == 0) {
             ptr = &g->buf[off];
-            cnt = func_020f5eb8(3, ptr, rem);
+            cnt = MenuWidget_CollectFilteredTextContentIdsThunk(3, ptr, rem);
             j = 0;
             goto c0;
 b0:
@@ -60,7 +60,7 @@ b0:
 c0:
             if (j < cnt) goto b0;
         } else {
-            cnt = func_020f5eb8(4, &g->buf[off], rem);
+            cnt = MenuWidget_CollectFilteredTextContentIdsThunk(4, &g->buf[off], rem);
         }
         break;
     case 1:
@@ -108,7 +108,7 @@ c6:
     case 7:
         if (data_ov007_02142970[0] == 0) {
             ptr = &g->buf[off];
-            cnt = func_020f5f80(3, ptr, rem);
+            cnt = MenuWidget_CollectFilteredMessageImageIdsThunk(3, ptr, rem);
             j = 0;
             goto c7;
 b7:
@@ -116,11 +116,11 @@ b7:
             j++;
 c7:
             if (j < cnt) goto b7;
-            if (func_020f6084() == 0) {
-                func_020f6074(1);
+            if (MenuWidget_GetMessageImageListBuiltFlag() == 0) {
+                MenuWidget_SetMessageImageListBuiltFlag(1);
             }
         } else {
-            cnt = func_020f5f80(4, &g->buf[off], rem);
+            cnt = MenuWidget_CollectFilteredMessageImageIdsThunk(4, &g->buf[off], rem);
         }
         break;
     }

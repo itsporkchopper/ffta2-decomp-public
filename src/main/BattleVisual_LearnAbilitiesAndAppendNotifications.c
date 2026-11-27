@@ -16,7 +16,7 @@ extern N *func_0207b990(O *o, N *n);
 extern Q *func_0207b998(N *n);
 extern Q *func_0207b9a0(N *n, Q *q);
 extern s32 func_0207ba74(Q *q);
-extern u16 func_020474f8(u32 a);
+extern u16 Ability_GetLearnedAbilityId(u32 a);
 extern u32 Unit_GetProperty(void *a, u32 b);
 extern s32 func_020621f8(void *a);
 extern s32 Unit_TestFlag(void *a, u32 b);
@@ -36,7 +36,7 @@ void BattleVisual_LearnAbilitiesAndAppendNotifications(O *o)
     goto ncond;
 nbody:
     if (n->f12b == 0) {
-        r9 = func_020474f8((u16)n->f1c);
+        r9 = Ability_GetLearnedAbilityId((u16)n->f1c);
         if (r9 != 0) {
             q = func_0207b998(n);
             goto qcond;

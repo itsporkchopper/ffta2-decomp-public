@@ -32,7 +32,7 @@ extern void Sound_PlayMenuEffect(s32 n);
 extern void Obj_SetCurrentById(s32 n);
 extern void HitRects_Register(s32 h);
 extern void HitRects_Unregister(s32 h);
-extern void func_0204ea78(O *o, s32 v);
+extern void Obj_SetTimedTextPauseFlag(O *o, s32 v);
 extern s32 Text_GetWindowResumeRequest(void);
 extern void Text_SetWindowResumeRequest(s32 v);
 
@@ -87,7 +87,7 @@ s32 Obj_StepWindowTextAndChoiceState(M *pp)
                 p->state = 5;
                 p->timer = e->f4;
                 e->f4 = 0;
-                func_0204ea78(ow, 1);
+                Obj_SetTimedTextPauseFlag(ow, 1);
                 data_021299e0.a = i;
                 goto done;
             }
@@ -168,7 +168,7 @@ s32 Obj_StepWindowTextAndChoiceState(M *pp)
         if (p->timer != 0) break;
         p->timer = -1;
         p->state = 1;
-        func_0204ea78(ow, 0);
+        Obj_SetTimedTextPauseFlag(ow, 0);
         p->ent[data_021299e0.a].f4 = 0;
         break;
     case 8:

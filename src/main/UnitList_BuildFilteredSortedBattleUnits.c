@@ -4,7 +4,7 @@
 typedef struct { u32 v; u32 k; } B;
 typedef struct { u32 self; u8 p[0x20]; u32 f24; u32 a[18]; s16 h70; } O;
 extern u32 *Battle_GetUnitTable(void);
-extern s32 func_02063414(u32 a, u32 b);
+extern s32 Unit_PassesObserverHiddenStateFilter(u32 a, u32 b);
 extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 UnitActor_IsVisibleByUnit(u32 a);
 extern s32 func_020621f8(u32 a);
@@ -37,7 +37,7 @@ s32 UnitList_BuildFilteredSortedBattleUnits(O *o, u32 fl, u32 mode)
 b1:
     p = Battle_GetUnitTable()[i];
     if (p == 0) goto nx;
-    if (func_02063414(o->self, p) == 0) goto nx;
+    if (Unit_PassesObserverHiddenStateFilter(o->self, p) == 0) goto nx;
     if (chk(p)) {
         if (f40 == 0) goto nx;
         if (UnitActor_IsVisibleByUnit(p) == 0) goto nx;

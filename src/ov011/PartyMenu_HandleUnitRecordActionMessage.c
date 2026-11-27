@@ -28,7 +28,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
 extern void MenuWidget_GetEntryGroupRepresentativeId(u16);
-extern void func_020f5624(void);
+extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(void);
 extern void SystemData_FreeTable(s32);
 extern void PartyMenu_SetAllEntrySpritesWhiteColor(void *);
 extern void func_020a0798(s32);
@@ -97,7 +97,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
         case 19:
             if (SystemData_PollLoads() != 0) {
                 MenuWidget_GetEntryGroupRepresentativeId(self->h90);
-                func_020f5624();
+                MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk();
                 SystemData_FreeTable(0xb);
                 PartyMenu_SetAllEntrySpritesWhiteColor(self->context);
                 self->phase = 0;

@@ -12,7 +12,7 @@ extern void Unit_ClearEquippedWeapons(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void BattleVisual_PrepareAndPlayActionAnimations(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 func_0207c5c4(ActionPresentationInputAccess *);
-extern void func_02080f38(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
+extern void BattleVisual_RunReactionAbilityPresentation(ActionPresentationContextAccess *, ActionPresentationInputAccess *);
 extern s32 func_0207c448(ActionPresentationInputAccess *);
 extern void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *, ActionPresentationInputAccess *, void *);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
@@ -24,7 +24,7 @@ extern void BattleVisual_ReleaseDisplayRuntime(void);
 extern void BattleVisual_PruneActorAnimationCaches(void);
 extern void Battle_StartActorResourceRefreshTask(void);
 extern s32 Battle_IsActorResourceRefreshTaskAbsent(void);
-extern void func_02042788(void);
+extern void BattleVisual_AllocateAndFreeLargestHeap6Block(void);
 extern void BattleVisual_EnsureDisplayRuntime(void *);
 void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleContext, ActionPresentationInputAccess *actionContext)
 {
@@ -46,7 +46,7 @@ void BattleVisual_RunActionPresentation(ActionPresentationContextAccess *battleC
     MI_CpuFill8(&workspace.resourceStorage, 0, 0xa0);
     BattleVisual_PrepareAndPlayActionAnimations(battleContext, actionContext, &workspace.resourceStorage);
     if (func_0207c5c4(actionContext) != 0) {
-        func_02080f38(battleContext, actionContext);
+        BattleVisual_RunReactionAbilityPresentation(battleContext, actionContext);
     } else if (func_0207c448(actionContext) != 0) {
         BattleVisual_RunActionAnimationEffects(battleContext, actionContext, &workspace.resourceStorage);
     }
@@ -98,6 +98,6 @@ b2:
     battleContext->task->yield(1);
 c2:
     if (Battle_IsActorResourceRefreshTaskAbsent() == 0) goto b2;
-    func_02042788();
+    BattleVisual_AllocateAndFreeLargestHeap6Block();
     BattleVisual_EnsureDisplayRuntime(battleContext->task);
 }

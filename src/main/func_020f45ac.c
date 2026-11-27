@@ -11,7 +11,7 @@ extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
 extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 v, s32 f);
 extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
 extern void MenuWidget_PackEntryGroupSaveOperations(u32 id, void *buf);
-extern void func_020f3aa4(void *buf, s32 f);
+extern void MenuWidget_ApplyPackedEntryGroupSaveOperations(void *buf, s32 f);
 extern void MenuWidget_ApplyEntryGroupDayCountdownAndResetMembers(u32 id, s32 v);
 void func_020f45ac(u32 id)
 {
@@ -35,7 +35,7 @@ b0:
         r->m = 4;
         if (w.h2 == p[k]) {
             MenuWidget_PackEntryGroupSaveOperations(w.h2, buf);
-            func_020f3aa4(buf, 0);
+            MenuWidget_ApplyPackedEntryGroupSaveOperations(buf, 0);
         }
     }
     k++;

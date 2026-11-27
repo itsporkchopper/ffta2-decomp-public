@@ -21,7 +21,7 @@ extern void UnitActor_SyncAllBattleSlotDirectionsAndPlacements(void);
 extern void EfxAux_SetPlaybackBuffersSuspended(s32);
 extern void UnitActorManager_SetRecycledAnimationCachePreference(s32, s32);
 extern void Battle_RebuildActorPaletteEffects(void);
-extern void func_0206f0bc(s32);
+extern void Battle_SetActorPaletteEffectsEnabled(s32);
 extern s32 func_0206f124(void);
 extern void Battle_SetActorManagerAlphaFactor(s32);
 extern void UnitActorManager_SetPaletteUpdatesEnabled(s32, s32);
@@ -76,7 +76,7 @@ void BattleVisual_EndPresentationContext(S *s, T *t, s32 a, s32 b, s32 e)
     EfxAux_SetPlaybackBuffersSuspended(0);
     UnitActorManager_SetRecycledAnimationCachePreference((s32)s + 0x9db8, 1);
     Battle_RebuildActorPaletteEffects();
-    func_0206f0bc(1);
+    Battle_SetActorPaletteEffectsEnabled(1);
     goto c3;
 b3:
     t->f0c(1);

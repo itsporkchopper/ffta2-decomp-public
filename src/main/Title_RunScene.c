@@ -8,7 +8,7 @@ extern s32 Title_Main(u8 *);
 extern void Overlay_UnloadCurrent(void);
 extern void Rand_Init(void);
 extern s32 Setup_RunInitialEventSequence(u8 *, s32);
-extern s32 func_0210ce84(void);
+extern s32 System_GetAgbCartridgeCompatibilityFlag(void);
 extern void SaveData_SetFlag(s32, s32);
 extern void SaveMenu_SetMode(s32);
 extern void Scene_SetSubmode(s32);
@@ -33,7 +33,7 @@ void Title_RunScene(u8 *o)
     switch (s) {
     case 0:
         r = Setup_RunInitialEventSequence(o, data_02132e50.f1);
-        if (func_0210ce84() != 0) {
+        if (System_GetAgbCartridgeCompatibilityFlag() != 0) {
             SaveData_SetFlag(0x37, 1);
             SaveData_SetFlag(0x74a, 1);
         }

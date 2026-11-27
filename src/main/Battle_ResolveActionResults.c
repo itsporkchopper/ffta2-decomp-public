@@ -54,7 +54,7 @@ extern Item *Battle_GetActionUnitEntryByIndex(u32, s32);
 extern s32 func_02047068(u16);
 extern void Dir_ShufflePositions(u8 *, s32);
 extern s32 Battle_FindEligibleAbilityTargetTile(u32, u8 *, u8 *, s32, u8 *, u16);
-extern s32 func_02048cf4(u16);
+extern s32 Ability_UsesRandomUnitTargetSelection(u16);
 extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Battle_GetAbilityTargetResultClass(u8 *, u32, u32, u32);
 extern s32 Battle_ApplyAbilityResourceCost(u8 *, A *, E *, s32, s32);
@@ -93,9 +93,9 @@ extern void func_02066fa8(u32, u32);
 extern R *Battle_AppendUnitResultNode(E *, u32, u32);
 extern s32 func_02062228(u32, u32);
 extern Rec *AbilityData_GetRecord(u32);
-extern void func_02067030(u32);
+extern void Unit_RecordAbilityReflection(u32);
 extern void func_020670a8(u32);
-extern void func_02067010(u32);
+extern void Unit_ClearRecordedAbilityReflection(u32);
 extern void BattleResult_BuildUnitPresentation(u8 *, void *, Rs *, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, void *, u32);
 extern s32 func_02071be8(Rs *, s32);
 extern s32 BattleResult_GetOutcomeFlags(Rs *, s32);
@@ -304,7 +304,7 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, A *
     }
     if (p10 != 0) {
         if (targetTileCount > 0) targetTileCount = 1;
-    } else if (p7 == 0 && func_02048cf4((u16)actionDescriptor->fc) != 0) {
+    } else if (p7 == 0 && Ability_UsesRandomUnitTargetSelection((u16)actionDescriptor->fc) != 0) {
         Dir_ShufflePositions(targetTiles, targetTileCount);
         r5 = 0;
         goto c77ca8;
@@ -534,13 +534,13 @@ l78744:
     if (r6 != 0) unitResultNode->dir = (u8)Unit_GetBattleSlotProperty(r6, 0x30);
     if (s68 != 0) {
         if (r6 != 0 && actionResultNode->f38 != 0 && func_02062228(actionResultNode->f38, r6) != 0) {
-            func_02067030(r6);
+            Unit_RecordAbilityReflection(r6);
             func_020670a8(actionResultNode->f38);
         }
         unitResultNode->n = unitResultNode->n + 1;
         goto l7926c;
     }
-    if (r6 != 0 && Unit_CanReflectAbilities(r6) == 0) func_02067010(r6);
+    if (r6 != 0 && Unit_CanReflectAbilities(r6) == 0) Unit_ClearRecordedAbilityReflection(r6);
     unitResultNode->u.el[0].f6 = Unit_GetNthWeapon(actionResultNode->f38, G8(0xc937));
     BattleResult_BuildUnitPresentation(g, unitResultNode->u.el, res, r7, s8c, s88, 0, 0, p13 ? 0 : actionResultNode->f38, r6, unitResultNode->u.el[0].f6, abilityId, actionDescriptor->kind, p8, 1);
     Battle_AppendResultNotifications(resultListOwner, res, r7, actionResultNode->f38, r6);

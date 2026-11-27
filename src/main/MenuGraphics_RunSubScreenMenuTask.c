@@ -52,7 +52,7 @@ typedef struct {
 } C;
 
 extern G gMenuGraphicsSubScreenMenuControl;
-extern u8 data_02131b4c[];
+extern u8 gMenuGraphicsSubScreenCounterValues[];
 /* Declared sizes matter: mwccarm treats accesses in the upper half of a
    sized object as possibly aliased, which sets the ROM's load/store order. */
 extern s32 gMenuGraphicsSubScreenHeadingTextObjectId[2];
@@ -127,7 +127,7 @@ void MenuGraphics_RunSubScreenMenuTask(O *o)
     gMenuGraphicsSubScreenMenuControl.fc = gMenuGraphicsSubScreenMenuControl.f10 = i = 0;
     goto c1;
 b1:
-    data_02131b4c[i] = 0x64;
+    gMenuGraphicsSubScreenCounterValues[i] = 0x64;
     i++;
 c1:
     if ((u32)i < 4) goto b1;
@@ -179,7 +179,7 @@ c1:
         b2:
             {
                 s8 c = ((s8 *)w.sbuf)[i];
-                if (data_02131b4c[i] != c) data_02131b4c[i] = c;
+                if (gMenuGraphicsSubScreenCounterValues[i] != c) gMenuGraphicsSubScreenCounterValues[i] = c;
             }
             i++;
         c2:

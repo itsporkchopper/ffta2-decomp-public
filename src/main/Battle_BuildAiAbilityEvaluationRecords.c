@@ -9,7 +9,7 @@ typedef struct { u8 p0[0xc]; u32 f0c; u32 f10; u32 f14; u8 b18; u8 b19; u8 p1[2]
 extern s32 func_0204570c(u32);
 extern s32 func_02045748(u32);
 extern s32 func_020458a8(u32);
-extern s32 func_020456c8(u32);
+extern s32 Ability_UsesMapObjectPlacementTargeting(u32);
 extern s32 func_02045764(u32);
 extern s32 func_02047104(u32);
 extern s32 func_020470d0(u32);
@@ -34,7 +34,7 @@ body:
     if (func_0204570c(tab[i].id) != 0) fl |= 1;
     if (func_02045748(tab[i].id) != 0) fl |= 2;
     if (func_020458a8(tab[i].id) != 0) fl |= 4;
-    if (func_020456c8(tab[i].id) != 0) fl |= 0x20;
+    if (Ability_UsesMapObjectPlacementTargeting(tab[i].id) != 0) fl |= 0x20;
     if (func_02045764(tab[i].id) != 0) fl |= 0x100;
     if (func_02047104(tab[i].id) != 0) {
         if (func_020470d0(tab[i].id) != 0) {

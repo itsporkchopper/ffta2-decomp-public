@@ -11,7 +11,7 @@ typedef struct {
 extern struct { u32 pad; T *p; } gMenuWidgetTimedEntryFlowState;
 extern s32 MenuWidget_AdvanceTimedMessageHostPage(void *);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(u32, u32);
-extern void func_020f5624(u32);
+extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(u32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 func_ov007_0213e6b4();
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
@@ -28,7 +28,7 @@ s32 MenuWidget_AdvanceTimedMessageAndApplyActions(O *o)
         r = 1;
         break;
     case 4:
-        func_020f5624(p->h4);
+        MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(p->h4);
         r = 1;
         break;
     }

@@ -52,7 +52,7 @@ extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 func_0206da64(u32);
-extern void func_0206d9d4(u32);
+extern void UnitActor_SyncPlacementAndDetachMovementPathByUnit(u32);
 extern void Task_Kill(u32);
 extern s32 EventScript_GetSceneTransitionState(void);
 extern s32 Map_IsTextureAnimationDoneOrMissing(u32);
@@ -224,7 +224,7 @@ void EventScript_UpdateTask(A *a)
         u32 p = t->f8;
         if (p == 0) return;
         if (func_0206da64(p) == 0) return;
-        func_0206d9d4(p);
+        UnitActor_SyncPlacementAndDetachMovementPathByUnit(p);
         UnitActor_CopyDirectionAndPlacementToBattleSlot(p);
         t->fd = 1;
         return;

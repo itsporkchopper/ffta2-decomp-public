@@ -4,9 +4,9 @@ typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 typedef struct P { u8 pad[0xf]; u8 f0f; } P;
 
 extern void Scene_GetRuntimeTaskTable(void);
-extern u32 func_02093e18(void);
+extern u32 EventScript_GetSavedEventFileIndexThunk(void);
 extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
-extern s32 func_0210cf04(void);
+extern s32 SaveMenu_GetExtraSceneSaveConfirmationFlag(void);
 extern s32 FileEntry_AreAllDone(void);
 extern s32 func_0206f084(void);
 extern void EventScript_SetSavedEventFileIndexThunk(u32 a);
@@ -37,10 +37,10 @@ s32 SaveMenu_RunSceneSaveSequence(T *t)
     u32 *p;
 
     Scene_GetRuntimeTaskTable();
-    r4 = func_02093e18();
+    r4 = EventScript_GetSavedEventFileIndexThunk();
     r = Obj_RunMessageChoicePrompt(t, 0x90bd);
     if (r != 0) return r;
-    if (func_0210cf04() != 0) {
+    if (SaveMenu_GetExtraSceneSaveConfirmationFlag() != 0) {
         r = Obj_RunMessageChoicePrompt(t, 0x90c1);
         if (r != 0) return r;
     }

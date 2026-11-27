@@ -13,10 +13,10 @@ extern GraphicsLoadWordsAccess gItemInfoBg2TilemapLoad;
 extern GraphicsLoadWordsAccess gItemInfoSpriteLoad;
 extern GraphicsLoadWordsAccess gItemInfoSharedCharacterLoad;
 extern GraphicsLoadWordsAccess data_02132b08;
-extern u8 data_0213279c[];
-extern u8 data_021327b8[];
-extern u8 data_021327bc[];
-extern u8 data_021327b4[];
+extern u8 gItemInfoFirstStatTilemapLoadPrefix[];
+extern u8 gItemInfoFirstStatTilemapScreenOffset[];
+extern u8 gItemInfoStatTilemapLoadArrayTail[];
+extern u8 gItemInfoFirstStatTilemapLoadPayload[];
 extern u32 gItemInfoStatTilemapPointers[];
 extern u8 gItemInfoAbilityProgressBarTemplate[];
 extern u8 data_02132c14[];
@@ -121,11 +121,11 @@ void ItemInfo_LoadViewGraphics(u32 viewSelector, YieldCallbackAccess *yieldConte
         goto c1;
 b1:
         resourceByteOffset = i * 0x28;
-        statTilemapLoad = data_0213279c + resourceByteOffset;
+        statTilemapLoad = gItemInfoFirstStatTilemapLoadPrefix + resourceByteOffset;
         MI_CpuFill8(statTilemapLoad, 0, 0x28);
-        *(volatile u32 *)(data_021327b8 + resourceByteOffset) = -1;
-        *(volatile u32 *)(data_021327bc + resourceByteOffset) = 5;
-        *(volatile u32 *)(data_0213279c + resourceByteOffset + 0x24) |= 2;
+        *(volatile u32 *)(gItemInfoFirstStatTilemapScreenOffset + resourceByteOffset) = -1;
+        *(volatile u32 *)(gItemInfoStatTilemapLoadArrayTail + resourceByteOffset) = 5;
+        *(volatile u32 *)(gItemInfoFirstStatTilemapLoadPrefix + resourceByteOffset + 0x24) |= 2;
         MenuGraphics_BeginResourceLoad(statTilemapLoad, i + 0x2c, 0);
         i++;
 c1:
@@ -135,7 +135,7 @@ c1:
             i = 0;
             goto c2;
 b2:
-            if (MenuGraphics_FinishTilemapLoad(data_0213279c + i * 0x28) == 0) goto d2;
+            if (MenuGraphics_FinishTilemapLoad(gItemInfoFirstStatTilemapLoadPrefix + i * 0x28) == 0) goto d2;
             i++;
 c2:
             if (i < 0x14) goto b2;
@@ -146,7 +146,7 @@ d2:
         goto c3;
 b3:
         if (i == 0) tilemapData = G2S_GetBG2ScrPtr();
-        else tilemapData = *(u32 *)(data_021327b4 + (i - 1) * 0x28);
+        else tilemapData = *(u32 *)(gItemInfoFirstStatTilemapLoadPayload + (i - 1) * 0x28);
         gItemInfoStatTilemapPointers[i] = ResourceHeap_Alloc(4, 0x68);
         tilemapRow = 0;
         goto c4;
@@ -155,7 +155,7 @@ b4:
         tilemapRow++;
 c4:
         if (tilemapRow < 0xd) goto b4;
-        if (i > 0) MenuGraphics_ReleaseSubBgTilemap(data_0213279c + (i - 1) * 0x28, 2, 0);
+        if (i > 0) MenuGraphics_ReleaseSubBgTilemap(gItemInfoFirstStatTilemapLoadPrefix + (i - 1) * 0x28, 2, 0);
         i++;
 c3:
         if (i < 0x15) goto b3;

@@ -17,11 +17,11 @@ typedef struct { u32 h; u32 g; } Q;
 typedef struct { u8 pad[0x90]; A a[0x18]; u8 p1[0x2dc + 0x5400 - 0x90 - 0x18 * 0x2f4]; Q q[0x18]; } P;
 extern P *data_0213050c;
 extern M (data_02130510);
-extern u32 (data_021306dc[]);
+extern u32 (gMenuGraphicsUnitListTransitionPayload[]);
 extern u8 (data_0213073c[]);
-extern u8 (data_02130740[]);
-extern u8 (data_02130744[]);
-extern u8 (data_02130768[]);
+extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftMode[]);
+extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftUnits[]);
+extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepCount[]);
 extern u8 (data_02130769[]);
 extern s16 (data_0211d2bc[]);
 extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
@@ -107,7 +107,7 @@ cq:
             i3 = 0;
             goto c1;
 b1:
-            if (k1 != data_021306dc[i3]) {
+            if (k1 != gMenuGraphicsUnitListTransitionPayload[i3]) {
                 data_02130510.f6bc = 0;
                 goto L3;
             }
@@ -122,7 +122,7 @@ c1:
 b1b:
         if (data_0213073c[i0 * 0x30] != 0) {
             s32 s1;
-            u8 s0 = data_02130768[i0 * 0x30];
+            u8 s0 = gMenuGraphicsFirstQueuedUnitStripShiftStepCount[i0 * 0x30];
             s32 n;
             u32 shifted_count;
             s1 = data_02130769[i0 * 0x30];
@@ -134,7 +134,7 @@ b1b:
                 data_02130510.f6bc = 0;
                 shifted_count = (u32)n << 12;
             }
-            MenuGraphics_ShiftUnitStripEntries(*(u32 *)(data_02130740 + (u32)i0 * 0x30), data_02130744 + (u32)i0 * 0x30, (s32)shifted_count);
+            MenuGraphics_ShiftUnitStripEntries(*(u32 *)(gMenuGraphicsFirstQueuedUnitStripShiftMode + (u32)i0 * 0x30), gMenuGraphicsFirstQueuedUnitStripShiftUnits + (u32)i0 * 0x30, (s32)shifted_count);
             data_0213073c[i0 * 0x30] = 0;
             goto L2;
         }

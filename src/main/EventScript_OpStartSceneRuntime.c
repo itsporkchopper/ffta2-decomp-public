@@ -4,18 +4,18 @@ extern s32 Scene_HasRuntimeTasks(void);
 extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
 extern void EventScript_ResetSavedSceneRuntimeState(void);
 extern B *func_020bca7c(void);
-extern s32 func_0209196c(void);
+extern s32 EventScript_GetSkipSceneLocalResetFlag(void);
 extern void EventScript_GetSceneResourceEntryId(void);
 extern void func_02089534(void);
 extern void func_020919bc(u32);
-extern void func_02091984(u32);
+extern void EventScript_SetSkipSceneLocalResetFlag(u32);
 extern void EventScript_SetTransitionResourceEntryId(u32);
 extern void EventScript_SetTransitionQueuedScriptId(u32);
 extern void EventScript_SetOverlayLoadHandshakeState(u32);
 extern void Scene_GetSubmode(void);
 extern void Scene_StartRuntimeTasks(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
-extern void func_0209176c(u32);
+extern void EventScript_SetSceneCheckResult(u32);
 s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
 {
     if (Scene_HasRuntimeTasks() != 0) {
@@ -28,18 +28,18 @@ s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
         func_020bca7c()->f = v;
     }
     if (func_020bca7c()->t == 0) {
-        if (func_0209196c() == 0) EventScript_ResetSceneLocalVariablesAndFlags();
+        if (EventScript_GetSkipSceneLocalResetFlag() == 0) EventScript_ResetSceneLocalVariablesAndFlags();
         EventScript_GetSceneResourceEntryId();
         func_02089534();
     }
     func_020919bc(0);
-    func_02091984(0);
+    EventScript_SetSkipSceneLocalResetFlag(0);
     EventScript_SetTransitionResourceEntryId(0);
     EventScript_SetTransitionQueuedScriptId(0);
     EventScript_SetOverlayLoadHandshakeState(0);
     Scene_GetSubmode();
     Scene_StartRuntimeTasks();
     EventScript_SetPendingSceneResourceEntryId(0xffff);
-    func_0209176c(0);
+    EventScript_SetSceneCheckResult(0);
     return 0x19;
 }

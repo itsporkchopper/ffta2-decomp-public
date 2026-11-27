@@ -5,7 +5,7 @@ extern const s16 gFxSinCosFirstQuadrantView[];
 extern u8 data_027e0000[];
 extern s32 DualScreen3D_GetSwapParity(void);
 extern void G3X_SetHOffset(u32 a);
-extern u32 func_020838c4(void);
+extern u32 Graphics_GetBg3AffineXOffset(void);
 #define FXC(x) ((s32)((x) > 0.0f ? (0.5f + 4096.0f * (x)) : (4096.0f * (x) - 0.5f)))
 #define SETD(v) *(vu32 *)0x4000000 = (*(vu32 *)0x4000000 & ~0x1f00) | (v)
 #pragma opt_propagation off
@@ -26,7 +26,7 @@ void Graphics_HandleHBlankEffects(void)
         if (*(u32 *)(p + 0x80) != 0) G3X_SetHOffset(r);
         if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x84) != 0) *(vu32 *)0x4000014 = r & 0x1ff;
         if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x88) != 0) *(vu32 *)0x4000018 = r & 0x1ff;
-        if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x8c) != 0) *(vu32 *)0x4000038 = (func_020838c4() << 8) + (r << 8);
+        if (*(u32 *)(gGraphicsHBlankEffectState.p + 0x8c) != 0) *(vu32 *)0x4000038 = (Graphics_GetBg3AffineXOffset() << 8) + (r << 8);
     }
     if (gGraphicsHBlankEffectState.f4 != 0 && (s32)vc < 0xc0) {
         if (gGraphicsHBlankEffectState.f0 != 0 && DualScreen3D_GetSwapParity() == 0) {

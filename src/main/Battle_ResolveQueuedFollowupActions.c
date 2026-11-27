@@ -78,7 +78,7 @@ extern void Unit_GetNearestFootprintTiles(s32, s32, void *, void *, void *, void
 extern u32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_02048bb4(u32);
 extern void func_020670a8(s32);
-extern void func_0206706c(s32);
+extern void Unit_RecordReactionAbilityActivation(s32);
 extern s32 Battle_ResolveActionWithWeaponOverride(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern u8 *Unit_GetProperty(s32, s32);
@@ -141,7 +141,7 @@ body:
         if (func_02048bb4(Unit_GetNthWeapon(n->f10, 0)) != 0) L.r.flags.raw |= 0x1000;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
-            func_0206706c(n->f10);
+            Unit_RecordReactionAbilityActivation(n->f10);
         }
         Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 0, n->h18 != 0x33c, v34, 0);
         flag = 1;
@@ -155,7 +155,7 @@ body:
         L.r.flags.bits.f0 = 1;
         if (e == 0) {
             if (n->f14 != 0) func_020670a8(n->f14);
-            func_0206706c(n->f10);
+            Unit_RecordReactionAbilityActivation(n->f10);
         }
         if (prev == 0 || (prev != 0 && n->f10 != prev->f10)) t = 1; else t = 0;
         Battle_ResolveActionWithWeaponOverride(a, b, &L.r, n->f10, x, y, n->h18, e, (s32)f, 1, 1, t, 0x1000, 0);

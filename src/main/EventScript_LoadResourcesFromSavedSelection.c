@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 f[8]; u16 h20; } G;
 extern G gEventResources;
-extern u32 func_02093e18();
+extern u32 EventScript_GetSavedEventFileIndexThunk();
 extern u16 *EventScript_GetSavedResourceSelection();
 extern s32 EventScript_LoadResources();
 s32 EventScript_LoadResourcesFromSavedSelection(s32 m)
@@ -10,7 +10,7 @@ s32 EventScript_LoadResourcesFromSavedSelection(s32 m)
     u32 b;
     u16 *p;
     u32 id;
-    a = func_02093e18();
+    a = EventScript_GetSavedEventFileIndexThunk();
     id = gEventResources.h20;
     b = 0;
     if (id == 0 || id == 0xffff) goto skip;

@@ -78,8 +78,8 @@ extern void Shop_BeginSubDisplayPreviewTransition(u32 a);
 extern u32 Shop_IsPreviewScrollStopped(void);
 extern void Shop_BuildRecipeIngredientChoices(void);
 extern void ItemSelect_SetSelectionConfirmationSuppressed(u32 a);
-extern void func_0210ce48(void *p, u32 a);
-extern void func_0210ce64(void *p, u32 a);
+extern void ItemSelect_SetCategoryFilterBit(void *p, u32 a);
+extern void ItemSelect_ClearCategoryFilterBit(void *p, u32 a);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
 extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void Shop_UpdateRecipeIngredientSelectability(void *p);
@@ -242,9 +242,9 @@ c5:
 b6:
     t = i + 1;
     if (gShop->ingredientGroupCodes[0] != t && gShop->ingredientGroupCodes[1] != t && gShop->ingredientGroupCodes[2] != t) {
-        func_0210ce64(buf, (u8)t);
+        ItemSelect_ClearCategoryFilterBit(buf, (u8)t);
     } else {
-        func_0210ce48(buf, (u8)t);
+        ItemSelect_SetCategoryFilterBit(buf, (u8)t);
     }
     i++;
 c6:

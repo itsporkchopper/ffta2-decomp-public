@@ -11,7 +11,7 @@ extern void UiObj_InitRegistryAndPool(void);
 extern void UiResource_LoadMenuColorAndIconTables(void);
 extern void UiResource_BeginFaceArchiveIndexLoad(void);
 extern void Text_InitFontResources(void);
-extern void func_0206f2b8(void);
+extern void SpriteResource_LoadArchiveIndexesThunk(void);
 extern void Map_LoadControlFilesBlocking(void);
 extern void Msg_InitializeGroupsAndArchiveIndices(void);
 extern void MenuGraphics_LoadIconAnimationIndex(void);
@@ -52,7 +52,7 @@ void Setup_SequenceStep(O *o) {
         UiResource_LoadMenuColorAndIconTables();
         UiResource_BeginFaceArchiveIndexLoad();
         Text_InitFontResources();
-        func_0206f2b8();
+        SpriteResource_LoadArchiveIndexesThunk();
         Map_LoadControlFilesBlocking();
         Msg_InitializeGroupsAndArchiveIndices();
         MenuGraphics_LoadIconAnimationIndex();

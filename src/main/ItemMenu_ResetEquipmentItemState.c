@@ -18,11 +18,11 @@ typedef struct {
 
 extern G data_02132410;
 
-extern u8 data_02132440[];
+extern u8 gItemMenuEquipmentItemState[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 void ItemMenu_ResetEquipmentItemState(void)
 {
     data_02132410.f24 = 1;
-    MI_CpuFill8(data_02132440, 0, 0x19c);
+    MI_CpuFill8(gItemMenuEquipmentItemState, 0, 0x19c);
 }

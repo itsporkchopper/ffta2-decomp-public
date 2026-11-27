@@ -6,7 +6,7 @@ extern void Battle_CalculateAbilityTargetCameraPosition(s16 *o, u32 a, u32 b, u3
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern u32 Battle_RunAbilityTargetConfirmation(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u32 j, u32 k);
 extern u32 func_02047150(u32 a);
-extern u32 func_020456c8(u32 a);
+extern u32 Ability_UsesMapObjectPlacementTargeting(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern void Map_CalculateTilePairViewOffset(s16 *o, u32 a, u32 b, u32 c, u8 d);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
@@ -36,7 +36,7 @@ u32 Battle_ConfirmAbilityTargetWithCamera(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8
     if (i == 0) {
         if (r == 0) {
             Battle_StartFourPointCameraMove(y, x, 0x10);
-        } else if (func_02047150((u16)*e) != 0 && func_020456c8((u16)*e) == 0) {
+        } else if (func_02047150((u16)*e) != 0 && Ability_UsesMapObjectPlacementTargeting((u16)*e) == 0) {
             Unit_GetTilePosition(c, &q1, &q2);
             Map_CalculateTilePairViewOffset(pos, q1, q2, f, g);
             Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);

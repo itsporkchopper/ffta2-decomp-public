@@ -3,7 +3,7 @@
 extern u32 MenuWidget_GetTextContentOrder(u32 a);
 extern u32 MenuWidget_GetMessageImageOrder(u32 a);
 extern u8 *SystemData_GetMenuTextContentRecord(u32 a);
-extern u8 *func_020cb344(u32 a);
+extern u8 *SystemData_GetMenuMessageImageRecord(u32 a);
 
 u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
 {
@@ -24,7 +24,7 @@ u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
         if (b == 0) {
             r = SystemData_GetMenuTextContentRecord(a)[0xb];
         } else {
-            r = func_020cb344(a)[4];
+            r = SystemData_GetMenuMessageImageRecord(a)[4];
         }
         break;
     }

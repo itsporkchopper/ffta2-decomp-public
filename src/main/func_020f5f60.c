@@ -1,6 +1,0 @@
-#include "types.h"
-extern s32 MenuWidget_CollectFilteredMessageImageIds(u32, s32, s32);
-BOOL func_020f5f60(u32 x)
-{
-    return MenuWidget_CollectFilteredMessageImageIds(x, 0, 1) == 1;
-}

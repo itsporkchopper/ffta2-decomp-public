@@ -79,7 +79,7 @@ extern Pool *gGraphicsCommandContext;
 extern Blk gGraphicsCommandTemplateHeader;
 extern u32 gGraphicsCommandTrailer[];
 typedef struct { u32 w[4]; } L4;
-extern L4 data_ov000_01fffd44;
+extern L4 gGraphicsClippedQuadDepthOffsets;
 extern u8 gGraphicsClippedQuadProjectionMatrix[];
 extern u8 gGraphicsQuadViewMatrix[];
 extern u32 Graphics_AdvancePolygonId(void);
@@ -110,7 +110,7 @@ void Graphics_QueueOrthographicTexturedQuadWithRectExclusions(Src *p, u32 a1, Qd
     Q in;
     s32 i;
 
-    L = data_ov000_01fffd44;
+    L = gGraphicsClippedQuadDepthOffsets;
     r4 = (Cmd *)gGraphicsCommandContext->f8;
     gGraphicsCommandContext->f8 = (u32)r4 + 0xa0;
     if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;

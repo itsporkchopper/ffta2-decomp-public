@@ -4,7 +4,7 @@ extern u8 gResourceHeapEntryPools[];
 extern u8 gResourceHeapExternalRegionFreeList[];
 extern u8 data_02132f70[];
 extern u8 gResourceHeapAllocatedRegionFreeList[];
-extern u8 data_02132f84[];
+extern u8 gResourceHeapAllocatedRegionUsedListAndId[];
 typedef struct { u8 pad[8]; u32 f8; u32 fc; } Obj;
 extern Obj *Pool_AllocEntryThunk(void *, s32, s32);
 extern void DList_Append(void *, void *);

@@ -5,10 +5,10 @@ extern void Palette_PulseTint(u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_BindPaletteOverride(void *o);
 extern void UnitActor_ResetPaletteBuffer(void *o, u32 b, u32 x);
 extern void UnitActor_UpdatePaletteOverride(void *o);
-extern void func_020489bc(u32 a, u32 b, u32 c, u32 d);
-extern void func_020489dc(u32 a, u32 b, u32 c, u32 d);
-extern void func_020489fc(u32 a, u32 b, u32 c, u32 d);
-extern void func_02048a1c(u32 a, u32 b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb31G10B0(u32 a, u32 b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb20G31B10(u32 a, u32 b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb20G10B31(u32 a, u32 b, u32 c, u32 d);
+extern void Palette_TintByGrayLevelToRgb31G20B10(u32 a, u32 b, u32 c, u32 d);
 extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 
 typedef struct {
@@ -51,22 +51,22 @@ void UnitActor_UpdatePaletteEffects(ActorPaletteAccess *actor, u32 tintStrength)
             break;
         case 2:
             if (colorCount == 0) break;
-            func_020489bc(paletteBuffer, b, tintStrength, colorCount);
+            Palette_TintByGrayLevelToRgb31G10B0(paletteBuffer, b, tintStrength, colorCount);
             UnitActor_UpdatePaletteOverride(actor);
             break;
         case 3:
             if (colorCount == 0) break;
-            func_020489dc(paletteBuffer, b, tintStrength, colorCount);
+            Palette_TintByGrayLevelToRgb20G31B10(paletteBuffer, b, tintStrength, colorCount);
             UnitActor_UpdatePaletteOverride(actor);
             break;
         case 4:
             if (colorCount == 0) break;
-            func_020489fc(paletteBuffer, b, tintStrength, colorCount);
+            Palette_TintByGrayLevelToRgb20G10B31(paletteBuffer, b, tintStrength, colorCount);
             UnitActor_UpdatePaletteOverride(actor);
             break;
         case 5:
             if (colorCount == 0) break;
-            func_02048a1c(paletteBuffer, b, tintStrength, colorCount);
+            Palette_TintByGrayLevelToRgb31G20B10(paletteBuffer, b, tintStrength, colorCount);
             UnitActor_UpdatePaletteOverride(actor);
             break;
         default:

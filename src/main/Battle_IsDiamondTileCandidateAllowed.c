@@ -15,7 +15,7 @@ extern s32 abs(s32 x);
 extern s32 Map_GetTileInfo(void *out, u8 a, u8 b);
 extern s32 Map_GetTileInfoSurfaceHeight(void *p);
 extern BOOL Battle_IsTileInfoAllowedForCollection(void *p);
-extern BOOL func_020442dc(void *p);
+extern BOOL Battle_IsTileInfoAllowedForMapObjectPlacement(void *p);
 extern s32 Unit_FootprintContainsTile(u32 h, u8 a, u8 b, u8 c, u8 d);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActorManager_FindActorCoveringTile(s32 base, u8 a, u8 b);
@@ -33,7 +33,7 @@ BOOL Battle_IsDiamondTileCandidateAllowed(S *s, s32 x, s32 y) {
         if (Unit_FootprintContainsTile(s->h, s->x, s->y, (u8)x, (u8)y) != 0) return 0;
     }
     if (s->f0 != 0) {
-        if (func_020442dc(buf) == 0) return 0;
+        if (Battle_IsTileInfoAllowedForMapObjectPlacement(buf) == 0) return 0;
         if (UnitActorManager_FindActorCoveringTile(Battle_GetContext() + 0x1b8 + 0x9c00, (u8)x, (u8)y) != 0) {
             { u32 r = UnitActor_GetUnit(); if (r != s->h) return 0; }
         }

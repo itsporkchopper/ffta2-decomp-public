@@ -4,7 +4,7 @@ typedef struct { u8 p0[5]; u8 b5; } S2;
 extern S *AbilityData_GetRecord(s32 b);
 extern S2 *ItemData_GetRecord(s32 a);
 extern s32 func_02045cc4(s32 b);
-extern s32 func_020456c8(s32 b);
+extern s32 Ability_UsesMapObjectPlacementTargeting(s32 b);
 extern s32 func_02045cfc(s32 b, s32 *p);
 extern s32 Battle_CollectFilteredDiamondTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 Battle_CollectCrossTiles(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
@@ -73,10 +73,10 @@ s32 Battle_BuildAbilityTileList(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 
         if (m == 0) {
             t = s->b0c;
             if (t == 0) t = 1;
-            return Battle_CollectFilteredDiamondTiles(out, ptr, t, 0xff0, a5, a6, fl, func_020456c8(pB));
+            return Battle_CollectFilteredDiamondTiles(out, ptr, t, 0xff0, a5, a6, fl, Ability_UsesMapObjectPlacementTargeting(pB));
         } else {
             a6 = func_02045cfc(pB, &loc);
-            return Battle_CollectFilteredDiamondTiles(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, func_020456c8(pB));
+            return Battle_CollectFilteredDiamondTiles(out, 0, loc, s->b0e << 4, (u8)a7, (u8)a8, a6, Ability_UsesMapObjectPlacementTargeting(pB));
         }
     case 1:
         if (m == 0) {

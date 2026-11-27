@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 func_02066f84(u32 a, u32 b);
+extern u8 Unit_GetRecordedBattleOutcomeByte(u32 a, u32 b);
 BOOL Unit_HasRecordedZeroHitChance(u32 a)
 {
-    return (func_02066f84(a, 3) & 0x40) != 0;
+    return (Unit_GetRecordedBattleOutcomeByte(a, 3) & 0x40) != 0;
 }

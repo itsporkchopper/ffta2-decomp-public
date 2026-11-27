@@ -9,7 +9,7 @@ extern O *Battle_FindAiAbilityUnitRecord(u32 *s, u32 a, u32 b);
 extern s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *s, u32 a, u32 b, O *o);
 extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
 extern s32 func_02062228(u32 a, u32 b);
-extern s32 func_02063414(u32 a, u32 b);
+extern s32 Unit_PassesObserverHiddenStateFilter(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(s32 t, s8 *x, s8 *y);
@@ -55,7 +55,7 @@ body:
         if (fl != 0) {
             if ((o->f20 & 1) == 0 && (o->f20 & 0x100) == 0) return 0;
             if (func_02062228(t, *s) != 0) {
-                if (func_02063414(*s, t) == 0) goto next;
+                if (Unit_PassesObserverHiddenStateFilter(*s, t) == 0) goto next;
             }
             {
                 u8 m = Unit_GetBattleSlotProperty(t, 0x30);
@@ -74,7 +74,7 @@ body:
         } else {
             if (o->f20 & 1) return 0;
             if (func_02062228(t, *s) != 0) {
-                if (func_02063414(*s, t) != 0) return 0;
+                if (Unit_PassesObserverHiddenStateFilter(*s, t) != 0) return 0;
             }
             k = 1;
         }

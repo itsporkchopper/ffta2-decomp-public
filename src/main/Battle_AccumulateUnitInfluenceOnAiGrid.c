@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 extern u32 func_02062228(u32 a, u32 b);
-extern s32 func_02063414(u32 a, u32 b);
+extern s32 Unit_PassesObserverHiddenStateFilter(u32 a, u32 b);
 extern s32 Unit_TestFlag(u32 a, s32 b);
 extern u32 Rand_NextU32(u32 a);
 extern s32 Unit_GetBattleSlotProperty(u32 a, s32 b);
@@ -25,7 +25,7 @@ void Battle_AccumulateUnitInfluenceOnAiGrid(u32 *o0, u32 q0)
     q = q0;
     f = func_02062228(*o, q);
     if (f != 0) {
-        if (func_02063414(*o, q) == 0) return;
+        if (Unit_PassesObserverHiddenStateFilter(*o, q) == 0) return;
     }
     if (Unit_TestFlag(*o, 0x1d) != 0) {
         if (Rand_NextU32(0) % 100 > 0x32) f ^= 1;

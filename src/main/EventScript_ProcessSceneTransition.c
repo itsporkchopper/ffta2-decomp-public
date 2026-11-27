@@ -19,7 +19,7 @@ extern void MenuWidget_StartEntryGroupDayCountdownThunk(s32, s32);
 extern s32 SystemData_GetEntryResourceRecord(s32);
 extern s32 func_020cb288(s32);
 extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
-extern void func_0209180c(void);
+extern void EventScript_GetTransitionQueuedScriptId(void);
 extern void EventScript_Enqueue(void);
 extern void SystemData_FreeTable(s32);
 extern s32 func_0206f084(void);
@@ -85,7 +85,7 @@ s32 EventScript_ProcessSceneTransition(void)
             a = SystemData_GetEntryResourceRecord(h);
             b = func_020cb288(h);
             EventScript_ResetAndSelectSceneResources(h, a, b);
-            func_0209180c();
+            EventScript_GetTransitionQueuedScriptId();
             EventScript_Enqueue();
             if (data_0212ee1e.fb != 0) {
                 SystemData_FreeTable(10);

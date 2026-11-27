@@ -3,7 +3,7 @@ typedef struct { u32 a, b, c, d, e; } E;
 typedef struct { u32 pad[2]; u32 f8, fc; } R;
 extern E gHeaps[];
 extern u8 gHeapEntryPools[];
-extern u8 data_0212f154[];
+extern u8 gGraphicsHeapDescriptors2Through10[];
 extern u8 gGraphicsSharedTextureHeapRange[];
 extern u8 data_0212f208[];
 extern u8 gGraphicsSharedTextureHeapListsAndId[];
@@ -13,7 +13,7 @@ extern void DList_Append(R *, void *);
 extern void GraphicsHeap_ResetById(u32);
 void GraphicsHeap_ConfigureDualScreenEffectLayout(void) {
     R *r;
-    Heap_ResetFreeRegions(data_0212f154, gHeapEntryPools, 4);
+    Heap_ResetFreeRegions(gGraphicsHeapDescriptors2Through10, gHeapEntryPools, 4);
     Heap_ResetFreeRegions(gGraphicsSharedTextureHeapRange, gHeapEntryPools, 4);
     Heap_ResetFreeRegions(data_0212f208, gHeapEntryPools, 3);
     GraphicsHeap_ResetById(1);

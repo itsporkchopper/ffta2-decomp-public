@@ -8,7 +8,7 @@ extern s32 FX_Div(s32 a, s32 b);
 extern void VEC_MultAdd(s32 k, V *a, V *b, V *r);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindUnitAtTile(void *a, s32 x, s32 z);
-extern s32 func_02063414(s32 a, s32 b);
+extern s32 Unit_PassesObserverHiddenStateFilter(s32 a, s32 b);
 extern u32 Unit_GetBattleSlotProperty(s32 w, s32 id);
 extern s32 Unit_GetFootprintTiles(u8 *buf, s32 w, u32 a, u32 b);
 extern s32 func_02065d94(s32 w);
@@ -73,7 +73,7 @@ loop:
     w = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, x, z);
     if (w == a) w = 0;
     if (w != 0) {
-        if (func_02063414(a, w) == 0) w = 0;
+        if (Unit_PassesObserverHiddenStateFilter(a, w) == 0) w = 0;
     }
     k18 = x;
     k14 = z;

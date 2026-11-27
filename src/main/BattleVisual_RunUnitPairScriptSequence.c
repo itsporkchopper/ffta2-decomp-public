@@ -8,8 +8,8 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void Battle_RequestFirstCachedOrderUnitPreviewAndWait(T *);
 extern void BattleVisual_BeginPresentationContext(u8 *, u32, T *);
 extern void UnitActorManager_SetPaletteUpdatesWithRefresh(void *, u32);
-extern u32 func_02024a34(void);
-extern u32 func_020249d4(void);
+extern u32 BattleVisual_RequestUnitPairEffectResourceMode2(void);
+extern u32 BattleVisual_RequestUnitPairEffectResourceMode3(void);
 extern void func_02024a48(u32, u32);
 extern void func_020249e8(u32, u32);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, T *);
@@ -43,7 +43,7 @@ extern const u8 gBattleCrideScriptPath[];
 extern const u8 gBattleVisualUnitPairScriptEntryArgumentFormat[];
 void BattleVisual_RunUnitPairScriptSequence(u8 *self, T *r9, u32 r8, u32 d, u32 e)
 {
-    u32 (*fa)(void) = e ? func_02024a34 : func_020249d4;
+    u32 (*fa)(void) = e ? BattleVisual_RequestUnitPairEffectResourceMode2 : BattleVisual_RequestUnitPairEffectResourceMode3;
     void (*fb)(u32, u32) = e ? func_02024a48 : func_020249e8;
     u8 bf, be, bd, bc;
     u32 sz;

@@ -15,8 +15,8 @@ extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void MenuWidget_CreateTimedEntryFlowIfAbsent(void);
 extern s32 MenuWidget_GetTimedEntryFlowStatus(void);
-extern void func_020f5f40(s32);
-extern void func_020f6074(s32);
+extern void MenuWidget_SetTextContentListGate(s32);
+extern void MenuWidget_SetMessageImageListBuiltFlag(s32);
 extern void Mem_Free(Q *);
 extern void UiTextPanel_ReleaseGroup(void);
 extern void UiResource_FreeLoadedData(u32);
@@ -66,8 +66,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         gMenuWidgetTimedEntryFlowState.q = Mem_AllocFromHeap(0, 0x67c, 5, 1);
         MI_CpuFill8(gMenuWidgetTimedEntryFlowState.q, 0, 0x67c);
         MI_CpuCopy8(gMenuWidgetHostListInitialStateTemplate, gMenuWidgetTimedEntryFlowState.q, 0xc);
-        func_020f5f40(0);
-        func_020f6074(0);
+        MenuWidget_SetTextContentListGate(0);
+        MenuWidget_SetMessageImageListBuiltFlag(0);
         EventScript_SetOverlayLoadHandshakeState(2);
         self[2] = 2;
         return;
@@ -85,8 +85,8 @@ void MenuWidget_RunHostListOverlayTask(u32 *self)
         switch (r) {
         case 0:
 
-            func_020f5f40(0);
-            func_020f6074(0);
+            MenuWidget_SetTextContentListGate(0);
+            MenuWidget_SetMessageImageListBuiltFlag(0);
             if (gMenuWidgetTimedEntryFlowState.q != 0) {
                 if (gMenuWidgetTimedEntryFlowState.q != 0) Mem_Free(gMenuWidgetTimedEntryFlowState.q);
                 gMenuWidgetTimedEntryFlowState.q = 0;

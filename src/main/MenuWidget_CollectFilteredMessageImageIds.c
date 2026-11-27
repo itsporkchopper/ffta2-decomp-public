@@ -3,8 +3,8 @@
 typedef struct { u8 p[4]; u8 b4; } C;
 extern struct { u32 p; u32 f4; u32 f8; } data_02131b60;
 extern s32 MenuWidget_GetMessageImageState(u32 id);
-extern s32 func_020f216c(s32 r, u32 a);
-extern C *func_020cb344(u32 id);
+extern s32 MenuWidget_StateMatchesFilterMask(s32 r, u32 a);
+extern C *SystemData_GetMenuMessageImageRecord(u32 id);
 s32 MenuWidget_CollectFilteredMessageImageIds(u32 a, u8 *out, s32 max)
 {
     u32 fl;
@@ -22,9 +22,9 @@ body:
         if (r == 0 || r == 2) {
             if (data_02131b60.f8 != 0) goto next;
         }
-        if (func_020f216c(r, a) == 0) goto next;
+        if (MenuWidget_StateMatchesFilterMask(r, a) == 0) goto next;
         if (filter != 0) {
-            if (func_020cb344((u16)i)->b4 != 4) goto next;
+            if (SystemData_GetMenuMessageImageRecord((u16)i)->b4 != 4) goto next;
         }
         if (out != 0) out[n] = i;
         n++;

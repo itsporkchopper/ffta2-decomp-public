@@ -15,7 +15,7 @@ extern void *Unit_ResolveSelector(u32 a);
 extern u32 Unit_GetFaceTextureId(void *object);
 extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
-extern u32 func_0210a5a8(void);
+extern u32 ItemMenu_GetEquipmentStateResetFlag(void);
 extern void func_0210a5e4(void);
 extern u32 SaveData_GetFlag(u32 a);
 extern void Shop_CreateMessageWindow(u32 *out, u32 a);
@@ -54,7 +54,7 @@ w0:
         goto w0;
     }
     gShopMainMessageWindowId = -1;
-    if (func_0210a5a8() == 0) {
+    if (ItemMenu_GetEquipmentStateResetFlag() == 0) {
         if (SaveData_GetFlag(0x4c) == 1) {
             Shop_CreateMessageWindow((u32 *)(gShopMainChoiceMessageStorage - 2), 0xc351);
             cn1 = 0;

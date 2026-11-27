@@ -3,7 +3,7 @@
 typedef struct { u8 pad0[8]; u8 f8; u8 pad9[0x1b]; u8 f24; u8 f25; } G;
 extern G *data_02131168;
 extern s32 abs(s32 v);
-extern s32 func_020c08a0(u16 *a, u16 *b);
+extern s32 Array_CompareGridIndicesByRandomKey(u16 *a, u16 *b);
 s32 Array_CompareGridIndicesByDistanceDescending(u16 *a, u16 *b)
 {
     G *g;
@@ -28,5 +28,5 @@ s32 Array_CompareGridIndicesByDistanceDescending(u16 *a, u16 *b)
     d2 = abs((s8)(y % n) - cx) + abs((s8)(y / n) - cy);
     if (d1 > d2) return -1;
     if (d1 < d2) return 1;
-    return func_020c08a0(a, b);
+    return Array_CompareGridIndicesByRandomKey(a, b);
 }

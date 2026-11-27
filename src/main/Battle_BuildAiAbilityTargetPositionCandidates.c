@@ -7,7 +7,7 @@ extern R *Battle_FindAiAbilityUnitRecord(u32 *a, u32 b, u32 c);
 extern T *AbilityData_GetRecord(u32 b);
 extern s32 Battle_BuildAiAbilityCandidateAtCurrentTile(u32 *a, u32 b, u32 c);
 extern s32 Battle_BuildAiPlacementPositionCandidates(u32 *a, u32 b, u32 c);
-extern s32 func_02046ea8(u32 b);
+extern s32 Ability_UsesSelfCenteredTargeting(u32 b);
 extern s32 func_02046ec4(u32 b);
 extern s32 Battle_BuildAiSelfTargetPositionCandidates(u32 *a, u32 b, s32 c);
 extern s32 Battle_BuildAiAbilityPositionCandidates(u32 *a, u32 b, u32 c, u32 d);
@@ -42,7 +42,7 @@ s32 Battle_BuildAiAbilityTargetPositionCandidates(u32 *a, u32 b, u32 c, u32 d)
     if (t->b == 5) {
         return Battle_BuildAiPlacementPositionCandidates(a, b, c);
     }
-    if (func_02046ea8(b) != 0) {
+    if (Ability_UsesSelfCenteredTargeting(b) != 0) {
         if (*a == c) {
             return Battle_BuildAiSelfTargetPositionCandidates(a, b, -1);
         }

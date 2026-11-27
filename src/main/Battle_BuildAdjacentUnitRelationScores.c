@@ -4,7 +4,7 @@ extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
-extern BOOL func_02063414(u32, u32);
+extern BOOL Unit_PassesObserverHiddenStateFilter(u32, u32);
 extern s32 Unit_GetFootprintTiles(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
 extern void Dir_GetDelta(u32, s8 *, s8 *);
@@ -41,7 +41,7 @@ ibody:
     e = arr[i];
     if (e == o) goto inext;
     if (Unit_TestFlagSafe(e, 2) != 0) goto inext;
-    if (!func_02063414(o, e)) goto inext;
+    if (!Unit_PassesObserverHiddenStateFilter(o, e)) goto inext;
     x = (u8)Unit_GetBattleSlotProperty(e, 0x2e);
     y = (u8)Unit_GetBattleSlotProperty(e, 0x2f);
     cntj = Unit_GetFootprintTiles(pair, e, x, y);
