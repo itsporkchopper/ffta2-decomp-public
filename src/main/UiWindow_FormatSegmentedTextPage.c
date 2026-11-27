@@ -7,7 +7,7 @@ typedef struct {
 } A;
 typedef struct { u8 p[0x21]; u8 f21; } C;
 typedef struct { u8 a[0x3e]; u8 b[0x3e]; } W;
-extern Row data_0211b53c[];
+extern Row gUiWindowSegmentedPageVariantOneRecordPrefix[];
 extern Row gUiWindowSegmentedPageVariantZeroRecordPrefix[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern C *SystemData_GetMenuEntryDefinition(u32);
@@ -51,7 +51,7 @@ s32 UiWindow_FormatSegmentedTextPage(A *a)
     c = SystemData_GetMenuEntryDefinition(a->f86);
     k = a->f91;
     if (k >= 2) return 0;
-    if (a->f8c != 0) t = &data_0211b53c[a->f92].e[k]; else t = &gUiWindowSegmentedPageVariantZeroRecordPrefix[a->f92].e[k];
+    if (a->f8c != 0) t = &gUiWindowSegmentedPageVariantOneRecordPrefix[a->f92].e[k]; else t = &gUiWindowSegmentedPageVariantZeroRecordPrefix[a->f92].e[k];
     switch (t->f1) {
     case 0:
         APP(w.a, t->f2, (u16)Unit_GetProperty(a->f80, 9))

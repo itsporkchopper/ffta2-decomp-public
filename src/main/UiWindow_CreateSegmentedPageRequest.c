@@ -36,7 +36,7 @@ typedef struct {
     u32 f120;
     u32 f124;
 } O;
-extern const u8 data_0211b53c[];
+extern const u8 gUiWindowSegmentedPageVariantOneRecordPrefix[];
 extern const u8 gUiWindowSegmentedPageVariantZeroRecordPrefix[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 UiWindow_FormatSegmentedTextPage(O *o);
@@ -74,7 +74,7 @@ void UiWindow_CreateSegmentedPageRequest(O *o, u32 b)
     }
     o->f120 = UiWindow_CreateSegmentedTextRequest(&w, b);
     if (((s32)(o->f8c << 31) >> 31) != 0) {
-        o->b90 = data_0211b53c[o->b92 * 30];
+        o->b90 = gUiWindowSegmentedPageVariantOneRecordPrefix[o->b92 * 30];
     } else {
         o->b90 = gUiWindowSegmentedPageVariantZeroRecordPrefix[o->b92 * 30];
     }

@@ -1,14 +1,14 @@
 #include "types.h"
 typedef struct {
-    u8 type; u8 b1; u8 f2_0 : 1; u8 f2_1 : 1; u8 f2_2 : 1; u8 pad2 : 5; u8 f3_0 : 1; u8 pad3 : 7;
+    u8 type; u8 b1; u8 f2_0 : 1; u8 f2_1 : 1; u8 borrowsNodeAndElementBlocks : 1; u8 pad2 : 5; u8 usesBoundResourceBlocks : 1; u8 pad3 : 7;
     u8 pad[0x23c - 4];
-    u8 *f23c; u8 *f240; u8 *f244; u8 *f248;
-} C;
+    u8 *packedNodeBlock; u8 *packedElementBlock; u8 *packedTransformBlock; u8 *packedSequenceBlock;
+} EfxResourceGroupBlockView;
 extern const char gEfxVersion10Magic[];
 extern const char gEfxVersion9Magic[];
 extern const char gEfxVersion8Magic[];
 extern s32 gEfxParseVersion;
-extern C *gEfxCurrentResourceGroup;
+extern EfxResourceGroupBlockView *gEfxCurrentResourceGroup;
 extern u32 gEfxResourceRelocationBaseScratch;
 extern s32 strcmp(const char *a, const char *b);
 extern u8 *Mem_AllocByCategory(s32 n, s32 i);
@@ -34,7 +34,7 @@ s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
     s32 blockBytes;
     s32 sourceSpanBytes;
     s32 t;
-    C *group;
+    EfxResourceGroupBlockView *group;
 
     if (strcmp((const char *)resourceData, gEfxVersion10Magic) == 0) {
         gEfxParseVersion = 10;
@@ -48,16 +48,16 @@ s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
     }
     chunk = resourceData + 0x10;
     resourceEnd = resourceData + sizeBytes;
-    gEfxCurrentResourceGroup->f3_0 = 0;
+    gEfxCurrentResourceGroup->usesBoundResourceBlocks = 0;
     group = gEfxCurrentResourceGroup;
     if (group->type < 4 && group->type != 1 && group->type != 3) {
-        group->f3_0 = 1;
+        group->usesBoundResourceBlocks = 1;
     }
     goto cond;
 body:
     chunkHeader = chunk + 4;
     len = *(s32 *)chunk;
-    if (*(u16 *)chunkHeader == 0x100 && gEfxCurrentResourceGroup->f3_0) {
+    if (*(u16 *)chunkHeader == 0x100 && gEfxCurrentResourceGroup->usesBoundResourceBlocks) {
         group = gEfxCurrentResourceGroup;
         switch (*(u16 *)(chunkHeader + 2)) {
         case 0x800:
@@ -70,13 +70,13 @@ body:
             if (*(u16 *)(chunkHeader + 2) == 0x800) goto b8;
         x8:
             blockBytes = (chunkHeader - chunk) - 4;
-            if (group->f2_2) {
-                group->f23c = chunk;
+            if (group->borrowsNodeAndElementBlocks) {
+                group->packedNodeBlock = chunk;
             } else {
-                gEfxCurrentResourceGroup->f23c = Mem_AllocByCategory(blockBytes, 0);
-                MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->f23c, (blockBytes / 16) * 16);
+                gEfxCurrentResourceGroup->packedNodeBlock = Mem_AllocByCategory(blockBytes, 0);
+                MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->packedNodeBlock, (blockBytes / 16) * 16);
             }
-            r6 = gEfxCurrentResourceGroup->f23c;
+            r6 = gEfxCurrentResourceGroup->packedNodeBlock;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
             gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
@@ -104,13 +104,13 @@ body:
             if (*(u16 *)(chunkHeader + 2) == 0xa00) goto ba;
         xa:
             blockBytes = (chunkHeader - chunk) - 4;
-            if (group->f2_2) {
-                group->f240 = chunk;
+            if (group->borrowsNodeAndElementBlocks) {
+                group->packedElementBlock = chunk;
             } else {
-                gEfxCurrentResourceGroup->f240 = Mem_AllocByCategory(blockBytes, 0);
-                MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->f240, (blockBytes / 16) * 16);
+                gEfxCurrentResourceGroup->packedElementBlock = Mem_AllocByCategory(blockBytes, 0);
+                MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->packedElementBlock, (blockBytes / 16) * 16);
             }
-            r6 = gEfxCurrentResourceGroup->f240;
+            r6 = gEfxCurrentResourceGroup->packedElementBlock;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
             gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
@@ -138,9 +138,9 @@ body:
             if (*(u16 *)(chunkHeader + 2) == 0x700) goto b7;
         x7:
             blockBytes = (chunkHeader - chunk) - 4;
-            gEfxCurrentResourceGroup->f244 = Mem_AllocByCategory(blockBytes, 0);
-            MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->f244, (blockBytes / 16) * 16);
-            r6 = gEfxCurrentResourceGroup->f244;
+            gEfxCurrentResourceGroup->packedTransformBlock = Mem_AllocByCategory(blockBytes, 0);
+            MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->packedTransformBlock, (blockBytes / 16) * 16);
+            r6 = gEfxCurrentResourceGroup->packedTransformBlock;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
             gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
@@ -184,11 +184,11 @@ body:
             t = *(u16 *)(chunkHeader + 2);
             if (t == 0x600 || t == 0x610 || t == 0x620) goto b1;
         d1:
-            gEfxCurrentResourceGroup->f248 = Mem_AllocByCategory(blockBytes, 0);
+            gEfxCurrentResourceGroup->packedSequenceBlock = Mem_AllocByCategory(blockBytes, 0);
             len = (s32)r6;
             chunkHeader = chunk + 4;
             r8 = 0;
-            r6 = gEfxCurrentResourceGroup->f248;
+            r6 = gEfxCurrentResourceGroup->packedSequenceBlock;
             goto c2;
         b2:
             MI_CpuCopy8(chunkHeader - 4, r6, (len / 16) * 16);
@@ -210,7 +210,7 @@ body:
             t = *(u16 *)(chunkHeader + 2);
             if (t == 0x600 || t == 0x610 || t == 0x620) goto b2;
         d2:
-            r6 = gEfxCurrentResourceGroup->f248;
+            r6 = gEfxCurrentResourceGroup->packedSequenceBlock;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
             gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);

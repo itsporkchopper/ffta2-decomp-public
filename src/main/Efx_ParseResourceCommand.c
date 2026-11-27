@@ -19,26 +19,26 @@ extern void Efx_ReadOrCreateResourcePayload(void *p);
 extern void Efx_IgnoreResourceCommand(void *p);
 extern void EfxTransform_SetSharedAttachmentOffset(s32 a, s32 b, s32 c);
 extern u8 gEfxResourceCommandInputTransformMatrix[];
-typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } EfxResourceCommandPrefix;
+typedef struct { u16 chunkClass; u16 commandId; u32 relocationBase; u8 payload[4]; } EfxResourceCommandPrefix;
 void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
 {
-    u8 a;
-    u8 metadataBuffer[0x40];
-    u32 e, d, c;
-    u16 t[2];
+    u8 attachmentOffsetSelector;
+    u8 inputTransformMatrix[0x40];
+    u32 e, attachmentOffsetYWord, attachmentOffsetXWord;
+    u16 resourceKeyWords[2];
     switch (chunk->commandId) {
     case 0x401:
-        MI_CpuCopy8(chunk->payload, metadataBuffer, 0x40);
-        Graphics_SetAndCachePostTransform(metadataBuffer);
-        MI_CpuCopy8(metadataBuffer, gEfxResourceCommandInputTransformMatrix, 0x40);
+        MI_CpuCopy8(chunk->payload, inputTransformMatrix, 0x40);
+        Graphics_SetAndCachePostTransform(inputTransformMatrix);
+        MI_CpuCopy8(inputTransformMatrix, gEfxResourceCommandInputTransformMatrix, 0x40);
         break;
     case 0x500: EfxSequenceResource_ClearTable(chunk); break;
     case 0x510: EfxTransformResource_ClearTable(chunk); break;
     case 0x520: EfxNodeResource_ClearTable(chunk); break;
     case 0x530: EfxElementResource_ClearTable(chunk); break;
     case 0x540:
-        MI_CpuCopy8(chunk->payload, t, 4);
-        Efx_UnlinkAndDestroyResourceByKey(t);
+        MI_CpuCopy8(chunk->payload, resourceKeyWords, 4);
+        Efx_UnlinkAndDestroyResourceByKey(resourceKeyWords);
         break;
     case 0x600: EfxSequenceResource_CopyHeader(chunk->payload); break;
     case 0x601: EfxSequenceResource_ProcessReleaseCommand(chunk->payload); break;
@@ -52,11 +52,11 @@ void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
     case 0xb00: Efx_ReadOrCreateResourcePayload(chunk->payload); break;
     case 0x1000: Efx_IgnoreResourceCommand(chunk->payload); break;
     case 0x5000:
-        MI_CpuCopy8(chunk->payload, &a, 1);
-        MI_CpuCopy8(chunk->payload + 1, &c, 4);
-        MI_CpuCopy8(chunk->payload + 5, &d, 4);
+        MI_CpuCopy8(chunk->payload, &attachmentOffsetSelector, 1);
+        MI_CpuCopy8(chunk->payload + 1, &attachmentOffsetXWord, 4);
+        MI_CpuCopy8(chunk->payload + 5, &attachmentOffsetYWord, 4);
         MI_CpuCopy8(chunk->payload + 9, &e, 4);
-        if (a == 0) EfxTransform_SetSharedAttachmentOffset(0, (s8)c, (s8)d);
+        if (attachmentOffsetSelector == 0) EfxTransform_SetSharedAttachmentOffset(0, (s8)attachmentOffsetXWord, (s8)attachmentOffsetYWord);
         break;
     }
 }

@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x7c]; u32 f7c; u8 b80; u8 pad1[0x22]; u8 ba3; u8 pad2[4
 typedef struct { s32 b0:1; s32 b1:1; s32 pad:5; s32 b7:1; s32 b8:1; } Fl;
 typedef struct { u16 h[8]; } Tab;
 typedef struct { u8 a; u8 b; u8 pad[2]; void *p; } S;
-extern const u8 data_0211b5e2[];
+extern const u8 gUiWindowSegmentedTextTransitionPreset[];
 extern void UiWindow_ResetRequestState();
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 ResourceLoad_Start(S *s, s32 a, void *o);
@@ -50,7 +50,7 @@ s32 UiWindow_HandleSegmentedTextRequest(O *o, M *m)
         else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 0, o);
         UiWindow_SetSegmentedTextVariant(o, d->f18, d->f1c);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        tab = *(Tab *)data_0211b5e2;
+        tab = *(Tab *)gUiWindowSegmentedTextTransitionPreset;
         UiObj_ConfigureTransitions(o, &tab);
         UiObj_SetVisible(o, 0);
         o->fa8 |= 0x80;
