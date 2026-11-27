@@ -1,0 +1,57 @@
+param	Obj_BuildListTextRows|param:MI_CpuFill8|p	destination	keep	The original clear passes the stack text descriptor as r0 to MI_CpuFill8.
+param	Obj_BuildListTextRows|param:MI_CpuFill8|v	fillByte	keep	The zero supplied in r1 is the byte-fill value for each row descriptor clear.
+param	Obj_BuildListTextRows|param:MI_CpuFill8|n	byteCount	keep	The original clear passes 0x160 as its byte count in r2.
+param	Obj_BuildListTextRows|param:Text_GetLineWidth|a	text	keep	Text_GetLineWidth walks the encoded text pointer supplied from the primary array or the secondary non-format branch.
+param	Obj_BuildListTextRows|param:Text_GetFormattedValueWidth|a	value	keep	Text_GetFormattedValueWidth takes the address of this value carrier for type-two formatting before measuring the encoded result.
+param	Obj_BuildListTextRows|param:Heap_AllocById|a	heapId	keep	Heap_AllocById selects its heap from this first argument and both row-buffer loops supply one.
+param	Obj_BuildListTextRows|param:Heap_AllocById|b	byteCount	keep	Heap_AllocById rounds this byte count for allocation and the builder supplies glyph-count multiples of 64.
+param	Obj_BuildListTextRows|param:_s32_div_f|a	numerator	keep	The original division numerator multiplies the visible-row byte by the scrollbar-track-height byte.
+param	Obj_BuildListTextRows|param:_s32_div_f|b	denominator	keep	The original division denominator is the total-row byte on the branch where total rows exceed visible rows.
+param	Obj_BuildListTextRows|param:TextObject_CreateFromParametersThunk|d	parameters	keep	The original thunk tail-jumps to TextObject_CreateFromParameters with the row descriptor still in physical r0.
+param	Obj_BuildListTextRows|param:TextObject_CountActiveGlyphSlots|h	textObject	keep	The receiver scans occupied flags in the supplied text object's glyph slots and returns their count.
+param	Obj_BuildListTextRows|param:Obj_RefreshListGlyphUploads|s	listWindow	keep	The refresh receiver reads this list window's text-object arrays and glyph destination pointer.
+field	Obj_BuildListTextRows|field:D.f4|f4	positionZ	keep	The descriptor word at offset four is copied to text-object Z and reaches the renderer's third translation coordinate.
+field	Obj_BuildListTextRows|field:D.f8|f8	revealDelay	keep	The descriptor word at offset eight becomes the text-object countdown that gates reveal timing.
+field	Obj_BuildListTextRows|field:D.fc|fc	textOrFormattedValue	keep	The descriptor word at offset twelve supplies encoded text or the numeric carrier selected by the unchanged formatting bit.
+field	Obj_BuildListTextRows|field:D.f14c|f14c	visibilityOwner	keep	The constructor stores this window pointer at text-object offset 0x120 and its flags determine the reveal-update gate and the forwarded draw visibility argument without changing the glyph renderer's existing handling.
+field	Obj_BuildListTextRows|field:D.f150|f150	alpha	keep	The constructor copies this byte to text-object offset 0x126 and the glyph renderer shifts it into the polygon-alpha operand.
+field	Obj_BuildListTextRows|field:D.f152|f152	vertexColor	keep	The constructor copies this halfword to text-object offset 0x124 and the glyph renderer writes it to the vertex-color register.
+field	Obj_BuildListTextRows|field:D.f158|f158	allocationHeapId	keep	The constructor uses this word as the allocation heap only when its unchanged custom-allocation bit is set.
+type	Obj_BuildListTextRows|type|D	ListRowTextParametersView	keep	The private 0x160-byte view holds the constructor's row-text operands while retaining all unnamed storage and the shared Fl layout.
+field	Obj_BuildListTextRows|field:C.f0|f0	rowCount	keep	This input byte becomes the window's row count and bounds both original row loops without a new capacity check.
+field	Obj_BuildListTextRows|field:C.p|p	primaryTextInputs	keep	These 128 word carriers supply encoded primary text to the width receiver and row constructor.
+field	Obj_BuildListTextRows|field:C.q|q	secondaryTextOrValues	keep	Nonzero entries in this 128-word array supply secondary text or values according to the original input bit.
+field	Obj_BuildListTextRows|field:C.f508|f508	textAllocationHeapId	keep	This word is copied to the text constructor's optional allocation-heap operand without reinterpreting the shared input flags.
+type	Obj_BuildListTextRows|type|C	ListTextRowsInputView	keep	The private input view retains both 128-word arrays and the shorter metadata array without asserting that unchecked row counts fit them.
+field	Obj_BuildListTextRows|field:S.a|a	primaryTextObjects	keep	Primary constructor results are written into this 128-pointer array and read again by glyph-upload refresh.
+field	Obj_BuildListTextRows|field:S.b|b	secondaryTextObjects	keep	Optional secondary constructor results are written into this 128-pointer array and read again by glyph-upload refresh.
+field	Obj_BuildListTextRows|field:S.f1b0|f1b0	primaryTitleSelector	keep	The title-graphics initializer stores its primary selector at this word and the row builder tests it for vertical placement.
+field	Obj_BuildListTextRows|field:S.f67c|f67c	listLayoutMode	keep	The constructor stores its configured layout mode here and the builder branches on values zero through two for row positions.
+field	Obj_BuildListTextRows|field:S.f684|f684	frameStyleSelector	keep	The constructor stores its configured frame style here and the builder tests zero to select its row insets.
+field	Obj_BuildListTextRows|field:S.f68c|f68c	rowCount	keep	This byte receives the input count and controls both the width scan and row-object creation loop.
+field	Obj_BuildListTextRows|field:S.f68d|f68d	visibleRowCount	keep	This byte defines the visible interval and the number of glyph slots plus two boundary slots.
+field	Obj_BuildListTextRows|field:S.f68e|f68e	selectedChoiceIndex	keep	The constructor initializes this selected-choice byte and the builder subtracts the within-view selection row from it.
+field	Obj_BuildListTextRows|field:S.f68f|f68f	selectionRowWithinView	keep	The constructor initializes this within-view selection byte and the builder subtracts it from the selected choice to position rows.
+field	Obj_BuildListTextRows|field:S.f698|f698	scrollbarEnabled	keep	The builder writes this byte from the scrolling condition and Obj_DrawListWindow tests it before drawing the scrollbar.
+field	Obj_BuildListTextRows|field:S.f699|f699	scrollbarTrackHeight	keep	The constructor derives this byte from the window height and layout and UiScrollbar_InitDrawInfo copies it as the track height.
+field	Obj_BuildListTextRows|field:S.f81c|f81c	rowGlyphDestinations	keep	This pointer addresses allocated glyph-upload destinations that Obj_RefreshListGlyphUploads assigns to row text objects.
+type	Obj_BuildListTextRows|type|S	ListTextRowsWindowView	keep	The sparse private window view retains its exact fields and gaps while exposing the row-object arrays and selection and glyph-upload state.
+field	Obj_BuildListTextRows|field:P.a|a	columnGapPixels	keep	The low packed byte is added after the maximum primary text width in secondary alignment mode one.
+field	Obj_BuildListTextRows|field:P.b|b	rightPaddingPixels	keep	The second packed byte is subtracted from the right edge before the secondary width in alignment mode two.
+field	Obj_BuildListTextRows|field:P.c|c	secondaryGlyphCountFloor	keep	The original signed halfword initializes the secondary glyph-count maximum when nonzero before actual counts can raise it.
+type	Obj_BuildListTextRows|type|P	ListTextColumnLayoutArguments	keep	The exact four-byte by-value record preserves two byte spacings and a signed halfword glyph-count floor.
+param	Obj_BuildListTextRows|param:Obj_BuildListTextRows|s	listWindow	keep	The first argument receives row text objects and provides placement and glyph-upload destination state.
+param	Obj_BuildListTextRows|param:Obj_BuildListTextRows|c	rowInputs	keep	The second argument provides row counts and text-or-value arrays plus unchanged metadata and allocation controls.
+param	Obj_BuildListTextRows|param:Obj_BuildListTextRows|mode	secondaryTextAlignmentMode	keep	The third physical word selects adjacent or right-aligned secondary placement while other values leave the existing X carrier unchanged.
+param	Obj_BuildListTextRows|param:Obj_BuildListTextRows|pp	columnLayoutArguments	keep	The packed fourth physical word provides both spacing bytes and the signed secondary glyph-count floor unchanged.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line102|d	textParameters	keep	This stack descriptor is cleared to 0x160 bytes and populated for each primary and optional secondary constructor call.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line103|maxa	maxPrimaryGlyphCount	keep	This signed maximum tracks primary occupied-glyph counts and is forced to at least one before allocating upload buffers.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line104|maxb	maxSecondaryGlyphCount	keep	This signed maximum starts from the optional floor and is raised by secondary occupied-glyph counts before positive-only allocation.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line105|pa	columnGapPixels	keep	This byte local preserves the packed column gap used after the maximum primary width in alignment mode one.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line107|cc	secondaryGlyphCountFloor	keep	This signed local receives the packed halfword that optionally seeds the secondary glyph-count maximum.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line109|mw	maxPrimaryTextWidth	keep	This unsigned maximum is raised from primary encoded-line widths before adjacent secondary positioning.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line110|off	extraTextInsetX	keep	This local is zero except for the six-pixel X inset selected by list layout mode two.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line111|tmp	activeGlyphCount	keep	This signed local receives each primary or secondary occupied-glyph count before its maximum comparison.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line113|fl	hasScrollableRows	keep	This Boolean records total rows exceeding visible rows and controls boundary-slot allocation and the scrollbar flag.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line133|w	primaryTextWidth	keep	This block-local word receives one primary line width for the original unsigned maximum comparison.
+local	Obj_BuildListTextRows|local:Obj_BuildListTextRows:line196|v	secondaryTextWidth	keep	This signed block local receives a formatted or encoded secondary width before right-aligned X subtraction and halfword storage.

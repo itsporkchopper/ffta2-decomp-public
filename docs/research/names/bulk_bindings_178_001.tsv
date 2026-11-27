@@ -1,0 +1,6 @@
+param	ItemInfo_BeginSharedGraphicsLoad|param:MI_CpuFill8|p	destination	keep	The original passes each shared character or OBJ-palette descriptor in r0 as the destination of its initial byte clear.
+param	ItemInfo_BeginSharedGraphicsLoad|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero through r1 for both descriptor fills before setting their separate sentinel and control words.
+param	ItemInfo_BeginSharedGraphicsLoad|param:MI_CpuFill8|n	byteCount	keep	The original clears exactly 0x24 descriptor bytes in each call through this size operand without altering the existing private views.
+param	ItemInfo_BeginSharedGraphicsLoad|param:MenuGraphics_BeginResourceLoad|p	resource	keep	The original load receiver writes the opened file handle and allocated read-buffer pointer to this descriptor at offsets zero and four.
+param	ItemInfo_BeginSharedGraphicsLoad|param:MenuGraphics_BeginResourceLoad|a	resourceIndex	keep	The original caller supplies entries 0x40 and 0x2a and the load receiver forwards this resource index to FileEntry_OpenPacked.
+param	ItemInfo_BeginSharedGraphicsLoad|param:MenuGraphics_BeginResourceLoad|b	allocationCategory	keep	The original caller supplies categories zero and two and the receiver forwards this unchanged signed-word carrier as the read-buffer allocation category.
