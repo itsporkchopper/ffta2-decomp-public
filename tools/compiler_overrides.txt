@@ -15,7 +15,7 @@ StdFormat_FormatVaList 2.0/sp1p2
 # 2026-11-16: sp1p6 matches current source; sp1p5 differs by 5.
 MenuWidget_DrawUnitPreviewListRow 2.0/sp1p6
 # 2026-11-16: this candidate matches sp1p6; sp1p5 scores 137.
-func_020fb4c4 2.0/sp1p6
+BattleMapObject_ProcessUnitTileInteractions 2.0/sp1p6
 # 2026-11-17: declaration-order candidate matches sp1p6; sp1p5 differs by 7.
 func_0202d250 2.0/sp1p6
 # 2026-11-23: the natural spelling matches sp1p6 and newer; sp1p5 scores 44.
