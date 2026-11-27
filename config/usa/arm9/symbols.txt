@@ -7611,7 +7611,8 @@ gCardEnabled kind:bss addr:0x02120aa0
 data_02120aa4 kind:bss addr:0x02120aa4
 gCardIpcArgumentBuffer kind:bss addr:0x02120ac0
 gCardCommonAndThreadStack kind:bss addr:0x02120b20
-data_02121140 kind:bss addr:0x02121140
+gCardRomBaseOffset kind:bss addr:0x02121140
+data_02121144 kind:bss addr:0x02121144
 gCardRomState kind:bss addr:0x02121160
 gCardPulledOutState kind:bss addr:0x02121380
 gCtrdgAccessEnabled kind:bss addr:0x02121388
