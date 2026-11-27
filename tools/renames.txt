@@ -9935,3 +9935,4 @@ func_020cad30 WorldMap_IsAreaEntryEnabled
 func_020e88e8 Auction_GetAssignedBidder
 func_020e8b6c Auction_GetBidderListCount
 data_021318a8 gAuctionBidderListCount
+func_ov004_02138288 Auction_HandleAreaAssignmentDisplayMessage
