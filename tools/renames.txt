@@ -9873,3 +9873,4 @@ data_02132c9c gItemInfoAbilityPageTextPositions
 data_02132cac gItemInfoGroupIconAndItemTextPositions
 data_02132cc6 gItemInfoItemAbilityIconYPositions
 data_02121140 gCardRomBaseOffset
+func_021132ac Setup_RunPostInitialEventSceneTask
