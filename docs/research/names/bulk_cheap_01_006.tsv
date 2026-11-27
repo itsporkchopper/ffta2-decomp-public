@@ -1,0 +1,28 @@
+func	func_0201db2c	Task_NoopCallback	keep	Task_Create installs this empty callback in the stackless-task callback slot, preserving its no-formal ABI.
+func	func_0201def8	CallbackQueue_ThreadMain	keep	Runs the indexed32-entry callback ring, invokes completion callbacks under interrupt exclusion, clears consumed entries and sleeps as an OS-thread entry.
+func	func_0201eeb4	Mem_InitializeDefaultHeaps	keep	Forwards to0201eff0, which resets heap bookkeeping and initializes the fixed default arena/heap layout.
+func	func_0201f1d4	Scene_NoopTask	keep	An empty callback registered as scene0 by Scene_InitTasks performs no operation.
+func	func_0201f850	FileEntry_ReadThreadMain	keep	The OS-thread entry consumes queued file reads, applies the chunk limit and supported decompression, then marks entries complete.
+func	func_02020070	FileEntry_SetReadChunkSize	keep	Stores the exact signed word used as the file-reading worker per-read chunk limit without adding validation.
+func	func_02021c94	Stub_ReturnOne	keep	The entire body returns u32 constant1 and uses no incoming value.
+func	func_020237f0	EfxMap_RequestReleaseThunk	keep	Directly forwards to EfxMap_RequestRelease while retaining its zero-formal void view and physical registers.
+func	func_02023e54	EfxMapController_LoadAndStartSequenceTask	keep	Creates the controller load request, yields until status2 and starts the selected sequence only after instance creation succeeds.
+func	func_020249c8	Efx_RequestHandleReleaseThunk	keep	Directly forwards to Efx_RequestHandleRelease without changing the existing no-formal argument or return view.
+func	func_0202532c	EfxPool_RequestReleaseThunk	keep	Returns EfxPool_RequestRelease for the unchanged handle.
+func	func_0202836c	Efx_IgnoreResourceCommand	keep	The empty handler is selected by Efx_ParseResourceCommand for command1000 and consumes no payload.
+func	func_02033e2c	EfxElement_ReleaseThunk	keep	Directly invokes EfxElement_Release while preserving its underdeclared physical arguments.
+func	func_020391f4	EfxNode_DrawAllThunk	keep	The complete body invokes EfxNode_DrawAll without additional work.
+func	func_02039ce4	EfxSequence_NoopCommandCleanup	keep	The empty helper is called before EfxSequence_ClearCommands and performs no cleanup effects.
+func	func_0203c2c8	SpriteFrame_DrawAtFullAlpha	keep	The complete wrapper chain supplies alpha31, unit scale and zero rotation while retaining the original flags and texture behavior.
+func	func_0203c30c	SpriteFrame_DrawUnrotated	keep	Forwards through the unit-scale wrapper with rotation0 and vertical offset8.
+func	func_0203c364	SpriteFrame_DrawUnscaled	keep	Supplies both scale operands1000, color7fff and depth offset0 to SpriteFrame_DrawTransformed.
+func	func_02041e74	Overlay_UnloadById	keep	Forwards the supplied overlay ID to FS_UnloadOverlay with processor0 without changing tracked overlay state.
+func	func_02045ac4	Dir_CompareManhattanDistances	keep	Orders signed-byte delta pairs by abs(x)+abs(y), with equality returning0.
+func	func_02046b28	Dir_CompareDeltaDirections	keep	Orders signed-byte delta pairs by the unsigned result of Dir_FromDelta.
+func	func_02049464	Task_ResumeAfterInputOrTimeout	keep	Yields until the original timeout or masked pad/hit input and resumes the stored task, including immediate resume for timeout0.
+func	func_0204a418	Graphics_HandleHBlankEffects	keep	Its registered HBlank IRQ body applies scanline horizontal offsets/display masks and sets IRQ check bit2.
+func	func_0204c8cc	TextObject_DestroyThunk	keep	Directly forwards its object pointer to TextObject_Destroy.
+func	func_0204d764	Mem_GetMainHeapBase	keep	Returns the fixed base used by Mem_InitializeArenaHeap for arena0 heap starts plus offsets.
+func	func_02057988	SpriteFrame_AllocateTextureStorage	keep	Forwards to02057a5c, which allocates TextureHeap storage from the sprite-resource size in16-byte blocks and writes the output address.
+func	func_02057994	SpriteFrame_QueueTextureUploadAndWait	keep	Forwards to02057a78, which retries the sprite upload while yielding and waits until the matching transfer is absent.
+func	func_0205d618	Battle_GetUnitTableEntry	keep	Returns the unchecked indexed u32 entry from Battle_GetUnitTable without adding bounds or null checks.

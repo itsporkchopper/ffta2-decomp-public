@@ -1,0 +1,18 @@
+func	func_02091a8c	Text_GetPrimaryArgument	keep	Reads the exact shared word written by Text_SetPrimaryArgument and used for primary value/message substitutions in Text_ResolveSubstitution.
+func	func_02091b10	Text_GetSecondaryArgument	keep	Returns the shared secondary word consumed by Text_ResolveSubstitution for numeric formatting and secondary message selection.
+func	func_02091b20	Text_SetSecondaryArgument	keep	Writes that same secondary substitution word, including the paired primary/secondary setup in0209a46c.
+func	func_02091b50	EventAudio_GetCurrentMidiId	keep	Reads the byte written by EventAudio_SetCurrentMidiId and inspected before unload/reset in EventScript_OpUnloadMidi.
+func	func_02099f1c	EventScript_UpdateChoiceWindowTask	keep	Creates a choice object through02054034, polls its state and physical choice result, then finalizes its script task context.
+func	func_0209a114	EventScript_UpdateMessageWindowTask	keep	Creates and polls an event-message window, conditionally loads/releases its texture and finalizes the task while preserving physical argument forwarding.
+func	func_0209a46c	EventScript_UpdateArgumentMessageWindowTask	keep	Sets text arguments, reads the selected message record, opens/polls/destroys its message window and finalizes the context.
+func	func_0209a774	EventScript_UpdateUnitPositionTask	keep	Interpolates the unit world-position coordinates with three steppers and forwards them through0206e0bc to UnitActor_SetWorldPosition.
+func	func_0209c2c8	EventMessage_HandleSegmentedTextPanelMessage	keep	Its initialization callback reads an event message and assigns successive text segments to the configured elements before showing the panel.
+func	func_020a0820	Efx_UpdateFrameTask	keep	Forwards to020264fc, which advances Efx loads/typed instances and the related actor/map effect interpolation state.
+func	func_020a4c54	UiObj_UpdateRootTreesTask	keep	Calls selector1 update pipeline020a4c2c, covering resource requests, root/descendant handler passes and ordering/visibility.
+func	func_020a4c64	UiObj_RenderOrthographicRootTreesTask	keep	Installs the orthographic projection and look-at matrix, then calls UiObj_RenderMatchingRootTrees with selector1.
+func	func_020afe10	UiElement_GetAssociatedMatchCount	keep	Reads the exact byte used as the parent-ID match count by UiElement_GetAssociatedRecordSpan, rather than that routine physical span result.
+func	func_020afe8c	UiElement_GetFollowingElement	keep	Indexes the owner element array at descriptor.elementIndex+1+index without filtering or added bounds checks.
+func	func_020b0b68	UiImage_SetPaletteBank	keep	Stores paletteBank at image+1d, which UiImage_GetPaletteAddress passes to UiTexture_GetPaletteAddress.
+func	func_020b0b70	UiImage_ResetPaletteBank	keep	Zeros that paletteBank byte while leaving the separate paletteIndex unchanged.
+func	func_020b0b98	UiImage_GetDescriptorTextureRectIndex	keep	Reads descriptor byte15, copied into runtime rectIndex by UiImage_InitFromDescriptor, without reading the runtime field.
+func	func_020b0c04	UiImage_SetTexture	keep	Replaces the image texture pointer at+14, consumed by UiImage_GetTextureAddress, without releasing or acquiring ownership.

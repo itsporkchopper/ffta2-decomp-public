@@ -1,0 +1,22 @@
+func	func_020f64b0	WorldMapMini_RunScene	keep	func_020f64b0.c loads overlay 6, calls WorldMapMini_Run, unloads it and requests the next scene; Scene_InitTasks registers this scene coroutine.
+func	func_020f64fc	AuctionSub_RunOverlayTask	keep	func_020f64fc.c waits for readiness, loads overlay 5, runs AuctionSub_Main, unloads it and forwards its result before yielding forever.
+func	func_020f8edc	DualScreen3D_RunEffectTask	keep	func_020f8edc.c drives gDualScreen3D preparation, graphics/audio effect phases and map restoration before setting effect status 5; DualScreen3D_StartEffectTask installs it.
+func	func_0210148c	MenuTransition_RunTask	keep	func_0210148c.c dispatches menu-view transition modes and readiness waits, then clears the busy word set by MenuTransition_Start.
+func	func_02104950	MenuGraphics_LoadSubTilemapsTask	keep	func_02104950.c loads three tilemaps, queues sub BG 0/2/3 transfers and waits for completion before setting the completion flag.
+func	func_02104b80	MenuGraphics_IsSubTilemapLoadComplete	keep	Returns data_02132240, cleared by func_02104b20 before task creation and set by func_02104950 after all tilemap transfers finish.
+func	func_02107120	ItemMenu_GetSharedLayoutResource	keep	Returns data_02132410.f4, passed directly to UiElements_BuildFromLayout by Shop_HandleSellCategoryPanelMessage.
+func	func_02107130	ItemMenu_SetSharedLayoutResource	keep	Writes exactly data_02132410.f4, the shared resource word returned by func_02107120 and used to build item-menu layouts.
+func	func_0210a3b0	ItemMenu_SetEquipmentListState	keep	Writes data_02132410.f20, initialized by ItemMenu_RequestEquipmentList and exchanged by ItemMenu_RunItemList throughout equipment mode.
+func	func_0210a3c0	ItemMenu_GetEquipmentListState	keep	Reads the same f20 handshake state that ItemMenu_RunItemList waits on when reopening the equipment panels.
+func	func_0210a748	ItemMenu_SetEquipmentListInputEnabled	keep	Writes f14, which ItemMenu_RunItemList equipment mode tests to enable hit testing and which PartyMenu_HandleEquipmentMessage clears during modal work.
+func	func_0210a758	ItemMenu_GetEquipmentListInputEnabled	keep	Returns f14, the equipment-list input gate checked by PartyMenu_HandleEquipmentMessage before processing its input.
+func	func_0210b2c0	ItemSelect_HandleCategoryPanelMessage	keep	ItemSelect_CreateCategoryPanel installs this handler, which builds category images and hit rectangles and processes panel show/hide/destruction messages.
+func	func_0210b5e4	ItemSelect_DrawItemListRow	keep	func_0210b5e4.c draws the indexed item icon, message, inventory quantity and selection markers; the list-panel handler registers it as the row callback.
+func	func_0210ba24	ItemSelect_HandleListPanelMessage	keep	ItemSelect_CreateListPanel installs this handler, which builds the list, installs its row callback, manages hit rectangles and frees the icon buffer.
+func	func_0210cc20	ItemSelect_SetSelectionConfirmationSuppressed	fix	Stores the byte whose value 1 skips all 0x8001 confirmation handling in ItemSelect_HandleWindowEvent, including both row-flag rejection and selection-state assignment.
+func	func_0210cea4	SaveMenu_GetOperationStatus	keep	Returns the signed status byte set after successful loading and checked for value 2 by SaveMenu_Shutdown.
+func	func_0210ceb4	SaveMenu_SetOperationStatus	keep	Stores that signed operation-status byte; SaveMenu_ShowMessageAndSetStatus writes 1 and SaveMenu_LoadSlot writes 2.
+func	func_0210cec4	SaveMenu_SetMode	keep	Stores data_021325e4.d, whose paired getter controls SaveMenu_Main load/write/rewrite dispatch.
+func	func_0210ced4	SaveMenu_GetMode	keep	Returns the signed mode used by SaveMenu_Main dispatch and passed to SaveMenu_SelectSlot by SaveMenu_LoadSlot.
+func	func_0210cee4	SaveMenu_GetRememberedSlotIndex	keep	Returns the signed remembered slot used as SaveMenu_LoadSlot initial selection and resolved from metadata when negative in SaveMenu_LoadSlotSummaries.
+func	func_0210cef4	SaveMenu_SetRememberedSlotIndex	keep	Writes the remembered slot after successful load/write selection; func_0210d460 resets this same signed byte to -1.

@@ -1,0 +1,27 @@
+func	func_0206c69c	BattleScript_DispatchBuiltinOrNative	keep	Tries the fixed battle dispatch table and invokes BattleScript_DispatchNative only when its result is negative, preserving the existing void/physical-return ABI.
+func	func_0206e654	UnitActor_ApplyPreviewAnimationByUnit	keep	Forwards selector1 to0206e544, which resolves the unit actor and preview animation before queuing or adjusting its looping/cache state.
+func	func_0206f948	Battle_PauseWorkerTasksTask	keep	Waits for the battle busy checks and actor queues, pauses task IDs a8 through ab and clears its stored task slot.
+func	func_0206fa3c	Battle_RunScriptTask	keep	Creates the battle context, resumes and optionally reloads/rebinds its VM program, yields between iterations and invokes battle teardown.
+func	func_0206fc34	Battle_DrawTask	keep	Draws battle-owned object/actor passes and SpriteAnim_DrawAll under the original context and state guards.
+func	func_02070074	BattleCalc_LoadResourcesTask	keep	The loader registered by020700dc reads five allocated resource buffers and marks completion, with BattleCalc_Release freeing those same buffer slots.
+func	func_0207c684	BattleVisual_PlayActorAnimationSoundsTask	keep	The task reads actor animation command events and plays the item-selected and fixed battle sounds once each before its owner kills it.
+func	func_020833bc	GraphicsTransfer_LoadMainBg2Tilemap	keep	Forwards to GX_LoadBG2Scr while retaining the zero-formal C view and physical transfer operands.
+func	func_020833c8	GraphicsTransfer_LoadSubBg2Tilemap	keep	Forwards to GXS_LoadBG2Scr while retaining the existing physical transfer operands and return view.
+func	func_020833d4	GraphicsTransfer_LoadSubBg3Tilemap	keep	Forwards to GXS_LoadBG3Scr while retaining the existing physical transfer operands and return view.
+func	func_020840a0	Scene_DrawUiTask	keep	The shared scene task establishes the orthographic UI view and runs root-tree and scene-dependent UI drawing passes.
+func	func_020845d8	Text_GetEncodedGlyphLimit	keep	Returns the font-data header limit that the two SaveMenu consumers use to reject out-of-range encoded glyph bytes.
+func	func_020880d8	Graphics_FadeToBlack	keep	Sends target -0x10000 to the brightness interpolator, whose signed result is clamped and applied as negative display blend brightness.
+func	func_02088108	Graphics_FadeToWhite	keep	Sends target +0x10000 to the brightness interpolator, whose signed result is applied as positive display blend brightness.
+func	func_020883e4	Bg_SetSubScrollEnabled	keep	Writes the exact indexed enable byte tested before corresponding sub BG scroll-register updates.
+func	func_02088db0	EventScript_RunScene	keep	The registered scene callback creates/services/destroys the event-script queue lifecycle and requests the encoded resulting scene transition.
+func	func_020894b8	EventScript_SetSceneTransitionState	keep	Writes the signed state dispatched by02088b58 for map setup, resource waits and scene-transition teardown.
+func	func_020894c8	EventScript_GetSceneTransitionState	keep	Reads that same signed scene-transition dispatch state without normalizing it.
+func	func_020894d8	EventScript_SetPendingSceneRequest	keep	Stores the full u16 pending scene request, including the flag bit later handled separately from the scene ID.
+func	func_020894e8	EventScript_GetPendingSceneRequest	keep	Returns the encoded pending scene request whose lower15 bits select Scene_RequestChange and whose high bit selects an additional action.
+func	func_02089578	SaveWrite_RunOverlayTask	keep	Loads overlay slot14, calls SaveWrite_Main with the original argument and unloads on return.
+func	func_0208f0f0	Map_RequestDefaultLoad	keep	Passes null options to Map_RequestLoad, selecting its explicit default option bytes0,0,ff under the existing readiness guards.
+func	func_0208f8f0	Map_UpdateTask	keep	Initializes map context once, then runs map lifecycle/view updates and the original optional effect update.
+func	func_0208f950	Map_SetupProjectionTask	keep	Forwards the current command context to0208f56c, which installs the map-scaled orthographic projection.
+func	func_0208f96c	Graphics_SubmitFrameCommandsTask	keep	Calls Graphics_SubmitAndResetCommands with selector0 and the current graphics command context.
+func	func_0208f984	Map_DrawTask	keep	Forwards to0208f614, which checks map visibility/readiness and runs its map geometry/layer draw passes.
+func	func_0208f990	Map_DrawScreenLayersTask	keep	Calls Scene3D_DrawScreenLayers only after the original map-loaded and drawing-bit guards.

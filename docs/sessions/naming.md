@@ -1,28 +1,34 @@
 # Naming campaign
 
-Goal active. Production changes use agent/naming.
-Evidence is under build/research/names/naming-pass1/.
+Goal active. Integrator worktree is agent/naming. Agents write proposal
+and verification tables under build/research/names/naming-pass1/.
 
-Main d09738ea landed twelve OV007 callback and movement names and
-40 scoped bindings with the names-smart tools. ROM verification e15b533b
-covers 29 sources, 12 function extents and 540 tracked data exports.
-All 7626 functions and 1508502 code bytes match. Original ROM SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001.
+Aim for at least 100 accepted names per landing. Start with anonymous
+one-statement functions and callbacks with named peers. Use
+names.py pack --units and keep each inferred unit in one pack.
+Rank the next functions with names.py next --by body --fresh.
+Defer data whose users are anonymous and defer BSS splits until the
+surrounding functions have names. Run names.py stale before reusing packs.
 
-Coverage is 4681/9968 global symbols, 4656 registry entries, 4271 canonical
-rows (4176 accepts, 95 drops), and 11755 scoped bindings across 82 maps
-(350afd4d). OV007 has 205/295 functions and 67/95 data names. Three
-OV007 functions stayed held. The six old scroll-indicator hold rows
-are preserved with the later positive resolution.
+Run 4–6 read-only proposers when slots permit. The current session has
+three worker slots. Assign one pack per agent with PROPOSE_PROMPT.txt.
+Run names.py high on each complete proposal table and give those rows to
+a different verifier with VERIFY_PROMPT.txt. Measured signals point to
+evidence. Confirm each name against source and original behavior.
 
-At b543edfc the ClanPub transition and mode ranges were named with a
-two-byte anonymous tail and original biased addressing. Evidence is
-under ov007_clan_boundary_round_02/, including linked_baseline_d09738ea
-(e61f46a9). Canonical BSS row345 stays held.
+Only the integrator runs names.py lint and rename.py apply. Resolve
+cross-overlay warnings and duplicate names before one combined apply.
+Commit the five-column verify tables under docs/research/names/.
+Run one tools/selftest.sh and check its exit before committing tools.
+Commit tools and docs separately from src. Run one tools/land.sh gate
+without pushing. Keep the verdict rows as the durable evidence.
 
-The resumed cohorts are ov008_remaining_data_round_01/ (ten names and
-four holds in review) and ov007_measured_fast_round_01/ (selected by
-body readiness and unlock count). The current 554-export baseline with
-OV008 coverage is db87410a. Use one multi-symbol brief per cohort,
-share the facts cache and exact earlier native receipts, and verify
-accepted names independently before grouping a ROM landing.
+The first bulk batch covers 116 functions from five 100-candidate packs
+and ten reviewed OV008 globals. The other four OV008 data rows stay held.
+The verified tables are bulk_cheap_01_{002,003,004,006,008}.tsv and
+ov008_remaining_data_01.tsv. This brings the tree to 4807/9968 names
+and leaves the existing 11755 scoped bindings unchanged.
+
+The remaining cheap packs and the next body-ranked packs are queued
+under bulk_cheap_01/ and bulk_body_01/. Finish the cheap pack reviews
+and check stale status before applying the next combined batch.

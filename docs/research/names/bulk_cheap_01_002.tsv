@@ -1,0 +1,21 @@
+func	func_020c0224	EventScript_QueryQueueNonempty	keep	Forwards the queue-count predicate whose physical result is tested by the script caller; retain the void wrapper ABI.
+func	func_020c56fc	Array_ReadSignedByteGridCell	keep	Returns a signed byte at the u16-narrowed row-major index width*y+x.
+func	func_020c9378	Array_CompareGridIndicesByManhattanDistance	keep	Compares decoded grid indices by Manhattan distance to two coordinate pairs in sequence, retaining signed-byte truncation.
+func	func_020ca4ac	Touch_ClearFlags	keep	Calls Touch_SetFlags with zero and preserves its enable guard and release-suppression side effect.
+func	func_020cab40	WorldMap_RunScene	keep	Registered scene task loads slot3 and runs the WorldMap initialization, main loop and exit before unloading.
+func	func_020d0f7c	EfxCommon_TryStartSequence	keep	Returns the mapped instance sequence-start result after the existing selector and handle checks.
+func	func_020da84c	Setup_RunScene	keep	Registered scene task loads slot2, advances Setup_SequenceStep and unloads before requesting scene9.
+func	func_020dcfa0	UiWindow_HandleNumberPairMessage	keep	Message callback builds two numeric-image displays from incoming byte values and handles their window lifecycle.
+func	func_020deb14	UiTextPanel_HandleMessage	keep	Message callback manages text-panel layout, hit registration, palette flashing and lifecycle state.
+func	func_020def9c	UiTextPanel_HandleGroupMessage	keep	Message callback creates six text-panel children and destroys the complete child group during teardown.
+func	func_020e21d8	UiWindow_HandleChoiceRequest	keep	Message callback manages a choice object and forwards choice changes, confirmation and cancellation to its parent.
+func	func_020e2588	UiWindow_HandleMessageRequest	keep	Message callback manages a message object, optional choices and the existing delayed input acknowledgement path.
+func	func_020e5224	ResourceLoad_GetStringTable	keep	Returns the type6 table payload consumed as the composite menu string table after its header.
+func	func_020e5260	ResourceLoad_FindUnitByKey	keep	Finds the eligible type12 keyed payload used as a runtime unit by the preview list.
+func	func_020e655c	UiElement_SetImageListPaletteIndex	keep	Mode3 walks the image list and applies UiImage_SetPaletteIndex to its type2 entries.
+func	func_020e883c	Auction_RunScene	keep	Registered scene task loads slot4, runs Auction_Main and unloads before the existing scene transition.
+func	func_020ea7c8	Text_DrawLineListTask	keep	Task walks the linked text-line list and draws nodes whose state byte exceeds one.
+func	func_020ec2a0	Efx_ForwardHandleReadyWait	keep	Veneer forwards physical arguments to the ready-or-absent wait; retain the zero-formal definition.
+func	func_020ec2ac	EventAudio_RunDelayedSoundEffectTask	keep	Task delays with the existing float accumulator, starts the loaded sound-effect player and signals completion.
+func	func_020ec878	EventAudio_RunTemporarySoundEffectPlayerTask	keep	Task loads a temporary sound-effect archive, waits for release and restores the previously present common bank.
+func	func_020ec9a0	EventAudio_GetLoadedSoundEffectPlayer	keep	Returns the shared player handle assigned by archive loading and consumed by SndPlayer_Start.
