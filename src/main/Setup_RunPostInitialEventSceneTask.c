@@ -4,7 +4,7 @@ extern char abs_0000000c[];
 extern void Overlay_LoadSlot(s32);
 extern void Overlay_UnloadCurrent(void);
 extern void Scene_RequestChange(s32);
-extern void func_ov012_02132fc0(void);
+extern void Setup_StepPostInitialEventScene(void);
 
 void Setup_RunPostInitialEventSceneTask(u8 *o)
 {
@@ -19,7 +19,7 @@ void Setup_RunPostInitialEventSceneTask(u8 *o)
         Scene_RequestChange(2);
         break;
     default:
-        func_ov012_02132fc0();
+        Setup_StepPostInitialEventScene();
         break;
     }
 }

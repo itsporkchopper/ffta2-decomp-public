@@ -1,99 +1,99 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct Obj Obj;
-struct Obj {
-    s32 pad0; Obj *next; s32 id; s32 type;
-    s16 x; s16 y; u16 w; u8 h;
+typedef struct ObjectUpdateBoundsAccessView ObjectUpdateBoundsAccessView;
+struct ObjectUpdateBoundsAccessView {
+    s32 pad0; ObjectUpdateBoundsAccessView *nextObject; s32 objectId; s32 objectKind;
+    s16 windowX; s16 windowY; u16 windowWidth; u8 windowHeight;
     u8 p1[0x1a4 - 0x17];
-    s32 st; s32 scale;
-    u8 p2[0x268 - 0x1ac]; s32 *f268; u32 pad270; u32 fl : 1;
+    s32 windowStatusCode; s32 frameScaleFx12;
+    u8 p2[0x268 - 0x1ac]; s32 *closeDestroyObjectIdInOut; u32 pad270; u32 destroyWhenClosed : 1;
     u8 p3[0x388 - 0x274]; s32 f388;
 };
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u8 cnt; u8 pad[3]; List *list; Obj *cur; } G;
-typedef struct { s16 x0, y0, x1, y1; } R;
-extern G gObjManager;
-extern R gObjBoundsRectangles[];
-extern s32 Obj_UpdateMessageWindow(Obj *o);
-extern s32 Obj_UpdateFramedWindow(Obj *o);
-extern s32 Obj_UpdateListWindow(Obj *o);
-extern void Obj_DestroyById(s32 *p);
+typedef struct { ObjectUpdateBoundsAccessView *head; u16 n; } ObjectUpdateListPrefixView;
+typedef struct { u8 boundsCount; u8 pad[3]; ObjectUpdateListPrefixView *objectList; ObjectUpdateBoundsAccessView *cur; } ObjectBoundsManagerPrefixView;
+typedef struct { s16 left, top, right, bottom; } ObjectBoundsRectS16;
+extern ObjectBoundsManagerPrefixView gObjManager;
+extern ObjectBoundsRectS16 gObjBoundsRectangles[];
+extern s32 Obj_UpdateMessageWindow(ObjectUpdateBoundsAccessView *messageWindow);
+extern s32 Obj_UpdateFramedWindow(ObjectUpdateBoundsAccessView *framedWindow);
+extern s32 Obj_UpdateListWindow(ObjectUpdateBoundsAccessView *listWindow);
+extern void Obj_DestroyById(s32 *objectIdInOut);
 void Obj_UpdateAllAndCollectBounds(void)
 {
-    Obj *next;
-    Obj *o;
-    s32 dx;
-    s32 dy;
-    s32 flag;
-    dx = 0;
-    dy = 0;
-    o = gObjManager.list->head;
+    ObjectUpdateBoundsAccessView *nextObject;
+    ObjectUpdateBoundsAccessView *object;
+    s32 boundsInsetX;
+    s32 boundsInsetY;
+    s32 collectBounds;
+    boundsInsetX = 0;
+    boundsInsetY = 0;
+    object = gObjManager.objectList->head;
     goto cond;
 body:
-    next = o->next;
-    flag = 0;
-    switch (o->type) {
+    nextObject = object->nextObject;
+    collectBounds = 0;
+    switch (object->objectKind) {
     case 0:
-        dx = 12;
-        dy = 6;
-        flag = 1;
-        if (Obj_UpdateMessageWindow(o) != 0) {
-            Obj_DestroyById((s32 *)((u8 *)o + 8));
-            flag = 0;
+        boundsInsetX = 12;
+        boundsInsetY = 6;
+        collectBounds = 1;
+        if (Obj_UpdateMessageWindow(object) != 0) {
+            Obj_DestroyById((s32 *)((u8 *)object + 8));
+            collectBounds = 0;
         }
         break;
     case 1:
-        dx = -2;
-        dy = -1;
-        if (o->f388 == 0) flag = 1;
-        if (Obj_UpdateFramedWindow(o) != 0) {
-            Obj_DestroyById((s32 *)((u8 *)o + 8));
-            flag = 0;
+        boundsInsetX = -2;
+        boundsInsetY = -1;
+        if (object->f388 == 0) collectBounds = 1;
+        if (Obj_UpdateFramedWindow(object) != 0) {
+            Obj_DestroyById((s32 *)((u8 *)object + 8));
+            collectBounds = 0;
         }
         break;
     case 2:
-        dx = -2;
-        dy = -1;
-        flag = 1;
-        if (Obj_UpdateListWindow(o) != 0) {
-            Obj_DestroyById((s32 *)((u8 *)o + 8));
-            flag = 0;
+        boundsInsetX = -2;
+        boundsInsetY = -1;
+        collectBounds = 1;
+        if (Obj_UpdateListWindow(object) != 0) {
+            Obj_DestroyById((s32 *)((u8 *)object + 8));
+            collectBounds = 0;
         }
         break;
     case 3:
         break;
     }
-    if (o->fl != 0 && o->st == 5) Obj_DestroyById(o->f268);
-    if (flag != 0 && gObjManager.cnt < 3 && o->st != 5) {
-        s32 scale = o->scale;
-        s32 n = gObjManager.cnt++;
-        R *r = &gObjBoundsRectangles[n];
-        s32 x0, x1, y0, y1, hx, hy, p, q;
-        s16 cx, cy;
-        r->x0 = o->x + dx;
-        r->y0 = o->y + dy;
-        r->x1 = o->x + o->w - dx;
-        r->y1 = o->y + o->h - dy;
-        if (r->x0 > r->x1) r->x0 = r->x1;
-        if (r->y0 > r->y1) r->y0 = r->y1;
-        x0 = r->x0;
-        x1 = r->x1;
-        y0 = r->y0;
-        y1 = r->y1;
-        x1 = (x1 - x0) << 15;
-        y1 = (y1 - y0) << 15;
-        cx = x0 + (x1 >> 16);
-        hx = x1 >> 16;
-        cy = y0 + (y1 >> 16);
-        hy = y1 >> 16;
-        p = hx * scale >> 12;
-        r->x0 = cx - p;
-        q = hy * scale >> 12;
-        r->x1 = p + cx;
-        r->y0 = cy - q;
-        r->y1 = q + cy;
+    if (object->destroyWhenClosed != 0 && object->windowStatusCode == 5) Obj_DestroyById(object->closeDestroyObjectIdInOut);
+    if (collectBounds != 0 && gObjManager.boundsCount < 3 && object->windowStatusCode != 5) {
+        s32 frameScaleFx12 = object->frameScaleFx12;
+        s32 boundsIndex = gObjManager.boundsCount++;
+        ObjectBoundsRectS16 *boundsRect = &gObjBoundsRectangles[boundsIndex];
+        s32 unscaledLeft, x1, unscaledTop, y1, halfWidth, halfHeight, scaledHalfWidth, scaledHalfHeight;
+        s16 centerX, centerY;
+        boundsRect->left = object->windowX + boundsInsetX;
+        boundsRect->top = object->windowY + boundsInsetY;
+        boundsRect->right = object->windowX + object->windowWidth - boundsInsetX;
+        boundsRect->bottom = object->windowY + object->windowHeight - boundsInsetY;
+        if (boundsRect->left > boundsRect->right) boundsRect->left = boundsRect->right;
+        if (boundsRect->top > boundsRect->bottom) boundsRect->top = boundsRect->bottom;
+        unscaledLeft = boundsRect->left;
+        x1 = boundsRect->right;
+        unscaledTop = boundsRect->top;
+        y1 = boundsRect->bottom;
+        x1 = (x1 - unscaledLeft) << 15;
+        y1 = (y1 - unscaledTop) << 15;
+        centerX = unscaledLeft + (x1 >> 16);
+        halfWidth = x1 >> 16;
+        centerY = unscaledTop + (y1 >> 16);
+        halfHeight = y1 >> 16;
+        scaledHalfWidth = halfWidth * frameScaleFx12 >> 12;
+        boundsRect->left = centerX - scaledHalfWidth;
+        scaledHalfHeight = halfHeight * frameScaleFx12 >> 12;
+        boundsRect->right = scaledHalfWidth + centerX;
+        boundsRect->top = centerY - scaledHalfHeight;
+        boundsRect->bottom = scaledHalfHeight + centerY;
     }
-    o = next;
+    object = nextObject;
 cond:
-    if (o != 0) goto body;
+    if (object != 0) goto body;
 }

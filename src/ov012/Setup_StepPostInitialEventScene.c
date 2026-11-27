@@ -37,7 +37,7 @@ extern void UiResource_ReleaseAllLoadRequests(void);
 extern void Scene_NoopUiCleanup(void);
 extern void GraphicsHeap_Shutdown(void);
 
-void func_ov012_02132fc0(u32 *self) {
+void Setup_StepPostInitialEventScene(u32 *self) {
     switch (self[2]) {
     case 0:
     case 1:
