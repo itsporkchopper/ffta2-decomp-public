@@ -1,59 +1,59 @@
 #include "types.h"
 
-typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
-typedef struct S {
-    u32 f0; u32 f4; u32 f8; u32 fc; u16 h10; u16 h12; u32 f14; u32 f18; u32 f1c;
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 2; u32 b6 : 1; u32 rest : 25;
-} S;
-typedef struct T2 { u32 w[4]; } T2;
+typedef struct ChoicePromptTaskCallbackView { u8 pad[0xc]; void (*yieldCallback)(u32); } ChoicePromptTaskCallbackView;
+typedef struct ChoicePromptWindowParametersView {
+    u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle; u16 xPlacementOperand; u16 yPlacementOperand; u32 f14; u32 titleSelector; u32 revealDelayMode;
+    u32 openSoundSuppressed : 1; u32 b1 : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 b4 : 2; u32 backgroundQuadEnabled : 1; u32 rest : 25;
+} ChoicePromptWindowParametersView;
+typedef struct ChoicePromptMessageRecordView { u32 messageRecordWords[4]; } ChoicePromptMessageRecordView;
 
-extern void Msg_CopyRecord(u16 a, T2 *o);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
+extern void Msg_CopyRecord(u16 messageId, ChoicePromptMessageRecordView *recordOut);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern u32 Obj_CreateMessageWindow(ChoicePromptWindowParametersView *windowParameters, ChoicePromptMessageRecordView *messageRecord);
 extern void Obj_RequestOpenById(void);
-extern u32 Obj_GetStateById(u32 h);
-extern u32 Obj_GetChoiceIndexById(u32 h);
-extern u32 Obj_GetWindowChoiceIndexById(u32 h);
-extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
+extern u32 Obj_GetStateById(u32 windowId);
+extern u32 Obj_GetChoiceIndexById(u32 windowId);
+extern u32 Obj_GetWindowChoiceIndexById(u32 windowId);
+extern void Obj_CloseAndDestroy(ChoicePromptTaskCallbackView *task, u32 *windowIdInOut, u32 skipCloseRequest);
 
-BOOL Obj_RunMessagePromptAndCompareChoice(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
+BOOL Obj_RunMessagePromptAndCompareChoice(ChoicePromptTaskCallbackView *task, u32 messageId, s32 yPlacementOperand, s32 useFramelessStyle, u32 backgroundQuadEnabled, u32 openSoundSuppressionFlags)
 {
-    T2 t2;
-    S s;
-    u32 h;
-    BOOL r;
-    Msg_CopyRecord(a, &t2);
-    MI_CpuFill8(&s, 0, 0x24);
-    s.f8 = 0;
-    s.b3 = 1;
-    s.f1c = 1;
-    s.fc = 0;
-    s.f18 = 0;
-    s.h10 = 0x7fff;
-    s.f0 = 1;
-    s.f4 = 0;
-    s.h12 = b;
-    s.b0 = (e & 1) != 0;
-    s.f18 = 0;
-    s.f8 = 1;
-    s.b1 = 0;
-    s.b6 = d;
-    if (c != 0) s.fc = 1;
-    h = Obj_CreateMessageWindow(&s, &t2);
+    ChoicePromptMessageRecordView messageRecord;
+    ChoicePromptWindowParametersView windowParameters;
+    u32 windowId;
+    BOOL comparisonResult;
+    Msg_CopyRecord(messageId, &messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.transitionMode = 0;
+    windowParameters.textAdvanceInputSuppressed = 1;
+    windowParameters.revealDelayMode = 1;
+    windowParameters.frameStyle = 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.sizeMode = 1;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.yPlacementOperand = yPlacementOperand;
+    windowParameters.openSoundSuppressed = (openSoundSuppressionFlags & 1) != 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.transitionMode = 1;
+    windowParameters.b1 = 0;
+    windowParameters.backgroundQuadEnabled = backgroundQuadEnabled;
+    if (useFramelessStyle != 0) windowParameters.frameStyle = 1;
+    windowId = Obj_CreateMessageWindow(&windowParameters, &messageRecord);
     Obj_RequestOpenById();
-    r = 1;
+    comparisonResult = 1;
     for (;;) {
-        if (Obj_GetStateById(h) == 7) {
-            r = Obj_GetChoiceIndexById(h);
-            if (r == Obj_GetWindowChoiceIndexById(h)) r = 0; else r = 1;
+        if (Obj_GetStateById(windowId) == 7) {
+            comparisonResult = Obj_GetChoiceIndexById(windowId);
+            if (comparisonResult == Obj_GetWindowChoiceIndexById(windowId)) comparisonResult = 0; else comparisonResult = 1;
             break;
         }
-        if (Obj_GetStateById(h) == 9) {
-            r = 1;
+        if (Obj_GetStateById(windowId) == 9) {
+            comparisonResult = 1;
             break;
         }
-        t->f0c(r);
+        task->yieldCallback(comparisonResult);
     }
-    Obj_CloseAndDestroy(t, &h, 1);
-    return r;
+    Obj_CloseAndDestroy(task, &windowId, 1);
+    return comparisonResult;
 }

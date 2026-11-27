@@ -1,25 +1,25 @@
 #include "types.h"
 
 typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    s16 f10;
-    s16 f12;
-    u8 f14;
-    u8 f15;
-    s32 f18;
-    s32 f1c;
+    s32 sizeMode;
+    s32 verticalAnchorMode;
+    s32 transitionMode;
+    s32 frameStyle;
+    s16 xPlacementOperand;
+    s16 yPlacementOperand;
+    u8 widthOperandPixels;
+    u8 heightPixels;
+    s32 titleSelector;
+    s32 revealDelayMode;
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
-    u32 b3 : 1;
-} St;
+    u32 textAdvanceInputSuppressed : 1;
+} MessageWindowCreationParameters;
 
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 Obj_CreateMessageWindow(St *, void *);
+extern s32 Obj_CreateMessageWindow(MessageWindowCreationParameters *, void *);
 extern void Obj_RequestOpenById(void);
 extern s32 Obj_GetStateById(s32);
 extern void Pad_ClearPressed(void);
@@ -29,49 +29,49 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern void Obj_CloseAndDestroy(u8 *, s32 *, s32);
 
 typedef struct {
-    u8 pr[2];
+    u8 touchPositionBytes[2];
     u8 pad[2];
-    s32 h;
-    St st;
-    u8 buf[16];
-} W;
+    s32 windowId;
+    MessageWindowCreationParameters windowParameters;
+    u8 messageRecord[16];
+} MessageWindowWaitWorkspace;
 
-void Obj_ShowMessageAndWaitForInput(u8 *o, s32 id, s16 v)
+void Obj_ShowMessageAndWaitForInput(u8 *taskContext, s32 messageId, s16 yPlacementOperand)
 {
-    W w;
-    s32 r;
+    MessageWindowWaitWorkspace messageWindowWorkspace;
+    s32 dismissInputMask;
 
-    Msg_CopyRecord((u16)id, w.buf);
-    MI_CpuFill8(&w.st, 0, 0x24);
-    w.st.f0 = 1;
-    w.st.b3 = 1;
-    w.st.fc = 0;
-    w.st.f10 = 0x7fff;
-    w.st.f12 = v;
-    w.st.fc = 0;
-    w.st.b0 = 1;
-    w.st.b1 = 0;
-    w.st.f1c = 1;
-    w.st.f4 = 0;
-    w.st.f0 = 1;
-    w.st.f14 = 0;
-    w.st.f15 = 0;
-    w.st.f18 = 0;
-    w.st.f8 = 1;
-    w.h = Obj_CreateMessageWindow(&w.st, w.buf);
+    Msg_CopyRecord((u16)messageId, messageWindowWorkspace.messageRecord);
+    MI_CpuFill8(&messageWindowWorkspace.windowParameters, 0, 0x24);
+    messageWindowWorkspace.windowParameters.sizeMode = 1;
+    messageWindowWorkspace.windowParameters.textAdvanceInputSuppressed = 1;
+    messageWindowWorkspace.windowParameters.frameStyle = 0;
+    messageWindowWorkspace.windowParameters.xPlacementOperand = 0x7fff;
+    messageWindowWorkspace.windowParameters.yPlacementOperand = yPlacementOperand;
+    messageWindowWorkspace.windowParameters.frameStyle = 0;
+    messageWindowWorkspace.windowParameters.b0 = 1;
+    messageWindowWorkspace.windowParameters.b1 = 0;
+    messageWindowWorkspace.windowParameters.revealDelayMode = 1;
+    messageWindowWorkspace.windowParameters.verticalAnchorMode = 0;
+    messageWindowWorkspace.windowParameters.sizeMode = 1;
+    messageWindowWorkspace.windowParameters.widthOperandPixels = 0;
+    messageWindowWorkspace.windowParameters.heightPixels = 0;
+    messageWindowWorkspace.windowParameters.titleSelector = 0;
+    messageWindowWorkspace.windowParameters.transitionMode = 1;
+    messageWindowWorkspace.windowId = Obj_CreateMessageWindow(&messageWindowWorkspace.windowParameters, messageWindowWorkspace.messageRecord);
     Obj_RequestOpenById();
     for (;;) {
-        if (Obj_GetStateById(w.h) == 2) break;
-        (*(void (**)(s32))(o + 0xc))(1);
+        if (Obj_GetStateById(messageWindowWorkspace.windowId) == 2) break;
+        (*(void (**)(s32))(taskContext + 0xc))(1);
     }
     Pad_ClearPressed();
     for (;;) {
-        r = Pad_GetPressed();
+        dismissInputMask = Pad_GetPressed();
         if ((Touch_GetFlags() & 2) != 0) {
-            if (Touch_GetPos(&w.pr[1], &w.pr[0]) != 0) r = 1;
+            if (Touch_GetPos(&messageWindowWorkspace.touchPositionBytes[1], &messageWindowWorkspace.touchPositionBytes[0]) != 0) dismissInputMask = 1;
         }
-        if ((r & 3) != 0) break;
-        (*(void (**)(s32))(o + 0xc))(1);
+        if ((dismissInputMask & 3) != 0) break;
+        (*(void (**)(s32))(taskContext + 0xc))(1);
     }
-    Obj_CloseAndDestroy(o, &w.h, 0);
+    Obj_CloseAndDestroy(taskContext, &messageWindowWorkspace.windowId, 0);
 }
