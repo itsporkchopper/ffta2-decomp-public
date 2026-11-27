@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x378 + 0x4400 - 0x378]; } Pre;
 typedef struct { u32 f0; u8 pad[0x510 - 4]; u32 f510; u8 pad2[0x520 - 0x514]; } S;
-extern struct { u8 pad[0x4774]; u32 cnt; S s[3]; } *data_0213050c;
+extern struct { u8 pad[0x4774]; u32 cnt; S s[3]; } *gMenuGraphicsUnitResourceState;
 extern struct { u8 pad[0x14]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern u32 *MenuGraphics_FindUnitResourceSlot(u32);
@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 s32 MenuGraphics_PollUnitResourceSlotCleanup(u32 a) {
     u32 *q;
     s32 i;
-    if (data_0213050c == 0) return 0;
+    if (gMenuGraphicsUnitResourceState == 0) return 0;
     if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10) return 0;
     if (data_02130510.f1b0 != 1) return 0;
     q = MenuGraphics_FindUnitResourceSlot(a);
@@ -26,7 +26,7 @@ cont:
     goto cond;
 body:
     {
-        S *s = &data_0213050c->s[i];
+        S *s = &gMenuGraphicsUnitResourceState->s[i];
         if (s->f0 != 2 && s->f0 != 1) goto skip;
         {
             if (s->f510 != 0) {

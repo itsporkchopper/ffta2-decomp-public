@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 b0; u8 pad[3]; s32 f4; s32 ids[9]; u8 b2c; u8 b2d; u8 pad2[2]; } Ent;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern Ent data_0213073c[];
+extern Ent gMenuGraphicsFirstQueuedUnitStripShiftActive[];
 typedef struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; u8 pad4[0xf7]; u32 f864; } G5;
 extern G5 data_02130510;
 extern s32 data_02130c04[];
@@ -25,7 +25,7 @@ body:
     if (i == 0x18) {
         return i;
     }
-    e = &data_0213073c[i];
+    e = &gMenuGraphicsFirstQueuedUnitStripShiftActive[i];
     e->b0 = 1;
     e->f4 = type;
     MI_CpuFill8(e->ids, 0, 0x24);

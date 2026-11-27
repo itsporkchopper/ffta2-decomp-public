@@ -6,7 +6,7 @@ extern u8 gFileEntryReadThreadStateAndPathHashSize;
 extern u32 gFileEntryReadThreadLockIdStorage;
 extern u8 gFileEntryReadThread[];
 extern u32 gFileEntryReadThreadEnabled;
-extern u8 data_02126e30[];
+extern u8 gFileEntryPackedPathIndexBuffer[];
 
 extern void FS_InitFile(u8 *p);
 extern void FileEntry_LoadIndicesAndResetSlots(void);
@@ -21,6 +21,6 @@ void FileEntry_Initialize(void)
     gFileEntryReadThreadStateAndPathHashSize = 0;
     FileEntry_LoadIndicesAndResetSlots();
     gFileEntryReadThreadLockIdStorage = OS_GetLockID();
-    OS_CreateThread(gFileEntryReadThread, FileEntry_ReadThreadMain, 0, data_02126e30 + 0x804, 0x800, 0x12);
+    OS_CreateThread(gFileEntryReadThread, FileEntry_ReadThreadMain, 0, gFileEntryPackedPathIndexBuffer + 0x804, 0x800, 0x12);
     gFileEntryReadThreadEnabled = 1;
 }

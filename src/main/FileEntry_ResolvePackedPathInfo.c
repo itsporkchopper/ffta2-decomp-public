@@ -17,7 +17,7 @@ typedef struct {
     u32 b;
 } E;
 
-extern u8 *data_02126e30[];
+extern u8 *gFileEntryPackedPathIndexBuffer[];
 extern struct {
     u32 pad;
     u32 f4;
@@ -50,7 +50,7 @@ void FileEntry_ResolvePackedPathInfo(u8 *a, u32 *o0, u32 *o1, u32 *o2)
     *(u32 *)((u8 *)pl + 8) = 0;
     n = strlen(a);
     idx = FileEntry_HashPath(a, gFileEntryReadThreadStateAndPathHashSize.f4);
-    MI_CpuCopy8(data_02126e30[0] + 8 + (u32)idx * 9, pl, 9);
+    MI_CpuCopy8(gFileEntryPackedPathIndexBuffer[0] + 8 + (u32)idx * 9, pl, 9);
     if (pl->flag == 0) {
         *o1 = pl->off << 2;
         a1 = pl->f1;
@@ -60,9 +60,9 @@ void FileEntry_ResolvePackedPathInfo(u8 *a, u32 *o0, u32 *o1, u32 *o2)
         return;
     }
     j = 0;
-    p = (u8 *)*(u32 *)data_02126e30 + pl->off;
+    p = (u8 *)*(u32 *)gFileEntryPackedPathIndexBuffer + pl->off;
     a1 = pl->f1;
-    cnt = data_02126e30[0][pl->off];
+    cnt = gFileEntryPackedPathIndexBuffer[0][pl->off];
     a0 = pl->hi;
     v = (a1 << 6) + a0;
     lr = pl->f2;

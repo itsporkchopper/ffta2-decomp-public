@@ -4,7 +4,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
-extern E16 *data_0213050c;
+extern E16 *gMenuGraphicsUnitResourceState;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H gMenuGraphicsSubDisplayTransitionOffsetX;
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
@@ -20,8 +20,8 @@ void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *key)
     goto c1;
 b1:
     {
-        E16 *e = &data_0213050c[i];
-        if (*((u8 *)data_0213050c + (i << 4)) == 0) {
+        E16 *e = &gMenuGraphicsUnitResourceState[i];
+        if (*((u8 *)gMenuGraphicsUnitResourceState + (i << 4)) == 0) {
             e->used = 1;
             ent = e;
             e->key = key;
@@ -37,7 +37,7 @@ d1:
     goto c2;
 b2:
     {
-        u8 *p = (u8 *)data_0213050c + 0x90 + i * 0x2f4;
+        u8 *p = (u8 *)gMenuGraphicsUnitResourceState + 0x90 + i * 0x2f4;
         if (*(void **)(p + 0x2e0) == key) {
             b = p;
             c = p + 0x2a0;

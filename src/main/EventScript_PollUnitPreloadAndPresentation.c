@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 f0; } R;
-extern u8 data_0212ef60;
+extern u8 gEventScriptScenePresentationState;
 extern s32 MenuGraphics_PollUnitResourcePreload(void);
 extern R *SaveData_GetSecondaryBlockThunk(void);
 extern void BattleVisual_StartUnitPresentationTask(s32 a, s32 b);
@@ -11,18 +11,18 @@ s32 EventScript_PollUnitPreloadAndPresentation(void)
 {
     R *r;
 
-    switch (data_0212ef60) {
+    switch (gEventScriptScenePresentationState) {
     case 0:
         if (MenuGraphics_PollUnitResourcePreload() != 0) {
             r = SaveData_GetSecondaryBlockThunk();
             r->f0 &= ~0x100;
             BattleVisual_StartUnitPresentationTask(1, 0);
-            data_0212ef60 = 1;
+            gEventScriptScenePresentationState = 1;
         }
         break;
     case 1:
         if (BattleVisual_IsPresentationTaskIdle() != 0) {
-            data_0212ef60 = 2;
+            gEventScriptScenePresentationState = 2;
             return 1;
         }
         break;

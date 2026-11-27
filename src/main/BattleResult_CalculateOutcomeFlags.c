@@ -11,7 +11,7 @@ extern void BattleResult_SumTargetValueChanges(E *, s32, s16 *, s16 *);
 extern s32 BitArray_Test(void *, s32);
 extern s32 BattleResult_HasUnitFlagAdditionBits(E *);
 extern s32 BattleResult_HasUnitFlagRemovalBits(E *);
-extern s32 func_02048e20(s32);
+extern s32 SystemData_TestTable20Record204EvenBit(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -60,7 +60,7 @@ body:
         goto c1;
 b1:
         if (BitArray_Test((u8 *)p + 0x1c, k)) {
-            if (func_02048e20(k) || k == 0x35) r |= 0x40;
+            if (SystemData_TestTable20Record204EvenBit(k) || k == 0x35) r |= 0x40;
             else r |= 0x80;
             goto d1;
         }
@@ -74,7 +74,7 @@ d1:;
         goto c2;
 b2:
         if (BitArray_Test((u8 *)p + 0x10, k)) {
-            if (func_02048e20(k)) r |= 0x880;
+            if (SystemData_TestTable20Record204EvenBit(k)) r |= 0x880;
             else r |= 0x40;
             goto d2;
         }

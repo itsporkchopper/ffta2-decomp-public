@@ -12,7 +12,7 @@ typedef struct {
 } B;
 typedef struct { s32 a; s32 b; } L;
 
-extern u8 data_0212ef60;
+extern u8 gEventScriptScenePresentationState;
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void Battle_ReleaseCurrentActionList();
 extern void UiWindow_CreateGameOverSequenceIfAbsent();
@@ -124,13 +124,13 @@ void *EventScript_BeginSceneModeSequence(u32 c)
             if (SaveData_GetSecondaryBlockThunk()->f13 == 0) return 0;
         }
         SaveData_GetSecondaryBlockThunk()->f13 = 1;
-        data_0212ef60 = 0;
+        gEventScriptScenePresentationState = 0;
         return (void *)EventScript_PollLowerSubDisplayMessagePresentation;
     case 13:
         if (SaveData_GetSecondaryBlockThunk()->f9 != 0) {
             if (SaveData_GetSecondaryBlockThunk()->f8 == 0) return 0;
         }
-        data_0212ef60 = 0;
+        gEventScriptScenePresentationState = 0;
         EventScript_NoopUnitPreloadStart();
         return (void *)EventScript_PollUnitPreloadAndPresentation;
     default:

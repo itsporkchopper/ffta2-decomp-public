@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x2e4]; u32 h; u32 f2e8; u32 g; u32 f2f0; } A;
 typedef struct { u8 pad[0x508]; u32 h; u32 f50c; u32 g; u8 p2[0x520 - 0x514]; } B;
 typedef struct { u32 h; u32 g; } C;
 typedef struct { u8 p0[0x90]; A a[0x18]; u8 p1[0x4778 - 0x90 - 0x18 * 0x2f4]; B b[3]; u8 p2[0x56dc - 0x4778 - 3 * 0x520]; C c[0x18]; } G;
-extern G *data_0213050c;
+extern G *gMenuGraphicsUnitResourceState;
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
@@ -16,12 +16,12 @@ s32 MenuGraphics_ReleaseStateWhenReadsComplete(void)
     B *b;
     C *c;
     s32 i;
-    if (data_0213050c == 0) return 1;
+    if (gMenuGraphicsUnitResourceState == 0) return 1;
     i = 0;
     goto cond_a;
 body_a:
     {
-        a = &data_0213050c->a[i];
+        a = &gMenuGraphicsUnitResourceState->a[i];
         if (a->h != 0) {
             if (FileEntry_IsDone(a->h) != 0) {
             FileEntry_Close(a->h);
@@ -43,7 +43,7 @@ cond_a:
     goto cond_b;
 body_b:
     {
-        b = &data_0213050c->b[i];
+        b = &gMenuGraphicsUnitResourceState->b[i];
         if (b->h != 0) {
             if (FileEntry_IsDone(b->h) != 0) {
             FileEntry_Close(b->h);
@@ -65,7 +65,7 @@ cond_b:
     goto cond_c;
 body_c:
     {
-        c = &data_0213050c->c[i];
+        c = &gMenuGraphicsUnitResourceState->c[i];
         if (c->h != 0) {
             if (FileEntry_IsDone(c->h) != 0) {
             FileEntry_Close(c->h);
@@ -83,7 +83,7 @@ body_c:
     i++;
 cond_c:
     if (i < 0x18) goto body_c;
-    ResourceHeap_Free(4, data_0213050c);
-    data_0213050c = 0;
+    ResourceHeap_Free(4, gMenuGraphicsUnitResourceState);
+    gMenuGraphicsUnitResourceState = 0;
     return 1;
 }

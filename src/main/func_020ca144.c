@@ -7,7 +7,7 @@ extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern s32 func_02062228(void *, s32);
 extern void *Unit_GetProperty(s32, s32);
 extern s32 BitArray_Test(void *, s32);
-extern s32 func_02048e20(s32);
+extern s32 SystemData_TestTable20Record204EvenBit(s32);
 
 s32 func_020ca144(A *a)
 {
@@ -31,7 +31,7 @@ ibody:
     goto jcond;
 jbody:
     if (BitArray_Test(e, j) != 0) {
-        if (func_02048e20(j) != 0) return 1;
+        if (SystemData_TestTable20Record204EvenBit(j) != 0) return 1;
     }
     j++;
 jcond:

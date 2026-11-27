@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u8 pad[0x14]; s32 f14; u8 pad2[0x38]; void *f50; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern void *data_0213050c;
+extern void *gMenuGraphicsUnitResourceState;
 extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void MenuGraphics_ResetStatusTextCache(s32);
 extern void MenuGraphics_ClearStatusTextObject(void);
@@ -21,7 +21,7 @@ void MenuTransition_BackupMenuAndReleaseGraphics(void) {
     MenuGraphics_ReleaseSharedSubResources();
     MenuGraphics_ReleaseCachedResourceCopies();
     gMenuGraphicsSubDisplayTransitionOffsetX.f50 = Mem_AllocSigned(5, 0x579c);
-    MI_CpuCopy8(data_0213050c, gMenuGraphicsSubDisplayTransitionOffsetX.f50, 0x579c);
-    ResourceHeap_Free(4, data_0213050c);
-    data_0213050c = 0;
+    MI_CpuCopy8(gMenuGraphicsUnitResourceState, gMenuGraphicsSubDisplayTransitionOffsetX.f50, 0x579c);
+    ResourceHeap_Free(4, gMenuGraphicsUnitResourceState);
+    gMenuGraphicsUnitResourceState = 0;
 }

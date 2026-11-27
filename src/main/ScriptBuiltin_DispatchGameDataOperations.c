@@ -250,7 +250,7 @@ extern const char gScriptBuiltinAdjustBoundedIntCounterArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Map_GetTileHeightForMovementProfile();
 extern s32 Map_GetMovementSurfaceHeight();
-extern s32 func_02048e20();
+extern s32 SystemData_TestTable20Record204EvenBit();
 extern s32 Unit_IsDisplacementBlocked();
 extern s32 Unit_IsTileTraversable(s32, s8, s8);
 extern s32 UnitActor_GetUnit();
@@ -1090,7 +1090,7 @@ s32 ScriptBuiltin_DispatchGameDataOperations(S *s, u32 op)
     }
     case 0x6a8: {
         ScriptVm_ReadArguments(s, gScriptBuiltinGameDataOperation1704ArgumentFormat, &G.l_d0);
-        s->f208 = func_02048e20(G.l_d0);
+        s->f208 = SystemData_TestTable20Record204EvenBit(G.l_d0);
         return 2;
     }
     case 0x6a9: {

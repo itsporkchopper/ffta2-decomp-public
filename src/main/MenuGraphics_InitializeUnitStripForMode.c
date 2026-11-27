@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x2e0]; s32 f2e0; s32 f2e4; s32 f2e8; s32 f2ec; u8 pad2[
 typedef struct { u8 b0; u8 pad[3]; s32 f4; u8 pad2[8]; } Slot;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern G5 data_02130510;
-extern struct { u8 pad[0x90]; E e[0x18]; } *data_0213050c;
+extern struct { u8 pad[0x90]; E e[0x18]; } *gMenuGraphicsUnitResourceState;
 extern s32 data_02130c04[];
 extern u8 gMenuGraphicsSharedSubObjResource8LoadPrefix[];
 extern struct { u8 pad[0x18]; void *f18; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
@@ -88,8 +88,8 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
     data_02130510.f6c1 = 0xff;
     goto c0;
 b0:
-    ((Slot *)*(u8 **)&data_0213050c)[i].b0 = 0;
-    ((Slot *)*(u8 **)&data_0213050c)[i].f4 = 0;
+    ((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].b0 = 0;
+    ((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[i].f4 = 0;
     i++;
 c0:
     if (i < 9) goto b0;
@@ -103,7 +103,7 @@ c0:
         ((G5 *)list)->f76c = j;
         goto c1;
     b1:
-        p = &data_0213050c->e[i];
+        p = &gMenuGraphicsUnitResourceState->e[i];
         p->f2e0 = data_02130c04[i];
         p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
@@ -119,7 +119,7 @@ c0:
         ((G5 *)list)->f76c = j;
         goto c2;
     b2:
-        p = &data_0213050c->e[i];
+        p = &gMenuGraphicsUnitResourceState->e[i];
         p->f2e0 = data_02130c04[i];
         p->f2ec = MenuGraphics_BeginUnitResourceRead(p->f2e0, &p->f2e4, &p->f2e8, 0);
         i++;
@@ -145,7 +145,7 @@ c0:
         e = 0;
         goto c3;
     b3:
-        p = &data_0213050c->e[j];
+        p = &gMenuGraphicsUnitResourceState->e[j];
         { s32 v = list[i];
         if (v != 0) {
             p->f2e0 = v;
@@ -209,7 +209,7 @@ b4:
 
         goto c5;
     b5:
-        q = &((Slot *)*(u8 **)&data_0213050c)[k];
+        q = &((Slot *)*(u8 **)&gMenuGraphicsUnitResourceState)[k];
         if (q->b0 == 0) {
             q->b0 = 1;
             q->f4 = e->id;

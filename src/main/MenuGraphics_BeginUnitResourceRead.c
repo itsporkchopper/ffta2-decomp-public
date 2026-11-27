@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x2f2]; u8 f2f2 : 1; u8 pad2[0x2f4 - 0x2f3]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
-extern G *data_0213050c;
+extern G *gMenuGraphicsUnitResourceState;
 extern char gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern char gAtlPakPath[];
 extern char abs_00000101[];
@@ -47,9 +47,9 @@ s32 MenuGraphics_BeginUnitResourceRead(void *o, void **hp, s32 *szp, s32 a3)
         }
     }
     if (Unit_TestFlagSafe(o, 3) != 0) {
-        data_0213050c->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 1;
+        gMenuGraphicsUnitResourceState->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 1;
     } else {
-        data_0213050c->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 0;
+        gMenuGraphicsUnitResourceState->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 0;
     }
     if (*hp != 0) {
         FileEntry_Close(*hp);

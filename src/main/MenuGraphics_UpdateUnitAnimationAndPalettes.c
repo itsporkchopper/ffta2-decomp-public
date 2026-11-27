@@ -5,7 +5,7 @@ typedef struct {
 } B;
 typedef struct { u8 p0[0x90]; B b[0x18]; } GG;
 typedef struct { u32 id; void *key; u32 f8; u32 fc; } E16;
-extern u8 *data_0213050c;
+extern u8 *gMenuGraphicsUnitResourceState;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H gMenuGraphicsSubDisplayTransitionOffsetX;
 extern u8 data_0211d304[];
@@ -39,10 +39,10 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
     E16 *e;
     B *b;
     u8 sp0;
-    g = data_0213050c;
+    g = gMenuGraphicsUnitResourceState;
     cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
     key = MenuGraphics_GetSelectedUnit();
-    if (data_0213050c == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || cur == 0) return;
+    if (gMenuGraphicsUnitResourceState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || cur == 0) return;
     if (cur->f4 == key) {
         switch (cur->f0) {
         case 1:
@@ -65,7 +65,7 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
                 if (e3 == 0) break;
                 if (Unit_TestFlagSafe(key, 0x16) != 0) lim >>= 1;
                 else if (Unit_TestFlagSafe(key, 0x17) != 0) lim <<= 1;
-                if (*(s32 *)(data_0213050c + 0x56d8) != 0) {
+                if (*(s32 *)(gMenuGraphicsUnitResourceState + 0x56d8) != 0) {
                     cur->f514++;
                     if (cur->f514 > lim) {
                         cur->f514 = 0;
@@ -91,8 +91,8 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
         i = 0;
         goto c0;
 b0:
-        if (r == (void *)((Cur *)(data_0213050c + 0x4778) + i)) {
-            *(u8 *)(data_0213050c + 0x4770) = i;
+        if (r == (void *)((Cur *)(gMenuGraphicsUnitResourceState + 0x4778) + i)) {
+            *(u8 *)(gMenuGraphicsUnitResourceState + 0x4770) = i;
             goto done;
         }
         i++;
@@ -105,7 +105,7 @@ done:
     goto c1;
 b1:
     {
-        b = &((GG *)data_0213050c)->b[i];
+        b = &((GG *)gMenuGraphicsUnitResourceState)->b[i];
         if (b->key == 0) goto nx;
         e = MenuGraphics_FindUnitTransferSlot(b->key);
         if (e == 0 || e->fc == 0) goto nx;

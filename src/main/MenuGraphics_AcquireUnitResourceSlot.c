@@ -3,7 +3,7 @@
 #pragma opt_loop_invariants off
 typedef struct { u32 f0; u32 f4; u8 pad[0x514 - 8]; u32 f514; u8 f518; u8 pad2[0x520 - 0x519]; } S;
 typedef struct { u8 pad[0x4774]; u32 cnt; S s[3]; } G;
-extern G *data_0213050c;
+extern G *gMenuGraphicsUnitResourceState;
 extern S *MenuGraphics_FindOrEvictUnitResourceSlot();
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 S *MenuGraphics_AcquireUnitResourceSlot(u32 key)
@@ -13,11 +13,11 @@ S *MenuGraphics_AcquireUnitResourceSlot(u32 key)
     u32 w;
     goto cond;
 body:
-    w = data_0213050c->s[i].f4;
+    w = gMenuGraphicsUnitResourceState->s[i].f4;
     if (w == key) {
-        data_0213050c->s[i].f514 = 0;
-        data_0213050c->s[i].f518 = 0;
-        return &data_0213050c->s[i];
+        gMenuGraphicsUnitResourceState->s[i].f514 = 0;
+        gMenuGraphicsUnitResourceState->s[i].f518 = 0;
+        return &gMenuGraphicsUnitResourceState->s[i];
     }
     i++;
 cond:
@@ -26,7 +26,7 @@ cond:
     MI_CpuFill8(p, 0, 0x520);
     p->f0 = 1;
     p->f4 = key;
-    *(u32 *)((u8 *)p + 0x51c) = data_0213050c->cnt;
-    data_0213050c->cnt++;
+    *(u32 *)((u8 *)p + 0x51c) = gMenuGraphicsUnitResourceState->cnt;
+    gMenuGraphicsUnitResourceState->cnt++;
     return p;
 }

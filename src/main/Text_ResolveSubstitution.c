@@ -8,7 +8,7 @@ extern u8 *Text_FormatValueToScratch(u8 *a);
 extern u8 *Msg_GetString(u32 a, s32 b, s32 c);
 extern void Text_FormatValueToBuffer(void *a, void *b);
 extern void Text_ExpandSubstitutions(void *a, void *b);
-extern u8 data_02131cbc[], gTextSubstitutionToken4MessageId[], gTextSubstitutionToken6MessageId[], gTextSubstitutionToken8MessageId[], gTextSubstitutionToken10MessageId[];
+extern u8 gTextSubstitutionToken18MessageId[], gTextSubstitutionToken4MessageId[], gTextSubstitutionToken6MessageId[], gTextSubstitutionToken8MessageId[], gTextSubstitutionToken10MessageId[];
 extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], gTextSubstitutionToken36MessageId[];
 extern u8 gTextSubstitutionToken13MessageId[], gTextSubstitutionToken15MessageId[];
 extern u8 gTextSubstitutionToken5Value[], gTextSubstitutionToken7Value[], gTextSubstitutionToken9Value[], gTextSubstitutionToken11Value[], gTextSubstitutionToken42Value[];
@@ -29,7 +29,7 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
     case 3:
         return Text_ResolveUnitName(0);
     case 18:
-        return Msg_GetString(*(u16 *)data_02131cbc, 0, arg);
+        return Msg_GetString(*(u16 *)gTextSubstitutionToken18MessageId, 0, arg);
     case 45:
         return Msg_GetString((u16)((s32)Text_GetPrimaryArgument() + 0x2ee0), 0, 0);
     case 19:

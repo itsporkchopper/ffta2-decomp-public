@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x2e0]; u32 key; u32 f2e4; u32 f2e8; u32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 typedef struct { u32 f0; u8 f4[0x2c]; } Slot;
-extern G *data_0213050c;
+extern G *gMenuGraphicsUnitResourceState;
 extern Slot data_02130510[];
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 MenuGraphics_FindUnitResourceSlot(u32);
@@ -17,7 +17,7 @@ void MenuGraphics_RefreshUnitResourceAndStatusIcons(u32 a) {
     goto cond;
 body:
     {
-        B *b = &data_0213050c->b[i];
+        B *b = &gMenuGraphicsUnitResourceState->b[i];
         if (a == b->key && b->key != 0) {
             if (b->f2e4 == 0 && b->f2ec == 0) {
                 b->f2ec = MenuGraphics_BeginUnitResourceRead(a, &b->f2e4, &b->f2e8, 0);

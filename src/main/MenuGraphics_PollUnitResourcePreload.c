@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x280]; u8 f280[0x20]; u8 f2a0[0x40]; u32 f2e0; u32 f2e4; u32 f2e8; u32 f2ec; u8 f2f0; u8 pad2[3]; } E;
 typedef struct { u8 pad[0x90]; E e[0x18]; } W;
-extern W *data_0213050c;
+extern W *gMenuGraphicsUnitResourceState;
 extern u32 gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
 extern void MenuGraphics_InitializeState(void);
@@ -32,20 +32,20 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
         i = 0;
         goto c1;
     b1:
-        e = &data_0213050c->e[i];
+        e = &gMenuGraphicsUnitResourceState->e[i];
         e->f2e0 = buf[i];
         e->f2ec = MenuGraphics_BeginUnitResourceRead(e->f2e0, &e->f2e4, &e->f2e8, 0);
         i++;
     c1:
         if (i < n) goto b1;
     }
-    if (data_0213050c != 0) {
+    if (gMenuGraphicsUnitResourceState != 0) {
         i = 0;
         goto c2;
     b2:
         {
             u32 t;
-            e = &data_0213050c->e[i];
+            e = &gMenuGraphicsUnitResourceState->e[i];
             if (e->f2e4 != 0) {
                 if (MenuGraphics_PollUnitResourceRead(&e->f2e4, e->f280, 0, e->f2ec) != 0) {
                     t = MenuGraphics_FindUnitTransferSlot(e->f2e0);

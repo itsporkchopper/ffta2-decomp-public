@@ -11,7 +11,7 @@ extern const u8 gFileEntryPcIndexReadPath[];
 extern const u8 gFileEntryEffectTableSizePath[];
 extern const u8 gFileEntryEffectTableReadPath[];
 extern const u8 gFileEntryPcArchiveOpenPath[];
-extern E *data_02126e30;
+extern E *gFileEntryPackedPathIndexBuffer;
 extern E *gFileEntryEffectTableBuffer;
 extern struct {
     u32 pad;
@@ -38,15 +38,15 @@ void FileEntry_LoadIndicesAndResetSlots(void)
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
-    data_02126e30 = Mem_AllocFromHeap(0, m, 1, f);
-    FileEntry_ReadFileBlocking(gFileEntryPcIndexReadPath, data_02126e30, n);
+    gFileEntryPackedPathIndexBuffer = Mem_AllocFromHeap(0, m, 1, f);
+    FileEntry_ReadFileBlocking(gFileEntryPcIndexReadPath, gFileEntryPackedPathIndexBuffer, n);
     n = FileEntry_GetFileSizeByPath(gFileEntryEffectTableSizePath);
     m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
     gFileEntryEffectTableBuffer = Mem_AllocFromHeap(0, m, 1, f);
     FileEntry_ReadFileBlocking(gFileEntryEffectTableReadPath, gFileEntryEffectTableBuffer, n);
-    gFileEntryReadThreadStateAndPathHashSize.f4 = data_02126e30->a;
+    gFileEntryReadThreadStateAndPathHashSize.f4 = gFileEntryPackedPathIndexBuffer->a;
     FS_OpenFile(gFileEntryArchiveFile, gFileEntryPcArchiveOpenPath);
     i = 0;
     goto c1;

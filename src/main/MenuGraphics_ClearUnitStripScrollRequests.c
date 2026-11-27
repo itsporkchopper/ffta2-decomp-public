@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { u32 w; u8 pad[0x2c]; } data_0213073c[];
+extern struct { u32 w; u8 pad[0x2c]; } gMenuGraphicsFirstQueuedUnitStripShiftActive[];
 extern struct { u32 w; u8 pad[0x2c]; } data_02130510[];
 typedef struct { u8 b; u8 pad[0x2f]; } B8;
 #pragma opt_propagation off
@@ -14,8 +14,8 @@ s32 MenuGraphics_ClearUnitStripScrollRequests(u32 *out) {
     i = 0;
     goto c1;
 b1:
-    if (*(u8 *)&data_0213073c[i].w == 1) r = 1;
-    *(u8 *)&data_0213073c[i].w = 0;
+    if (*(u8 *)&gMenuGraphicsFirstQueuedUnitStripShiftActive[i].w == 1) r = 1;
+    *(u8 *)&gMenuGraphicsFirstQueuedUnitStripShiftActive[i].w = 0;
     i++;
 c1:
     if (i < 0x18) goto b1;

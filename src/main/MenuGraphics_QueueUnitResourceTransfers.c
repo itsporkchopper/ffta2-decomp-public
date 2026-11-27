@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *data_0213050c;
+extern u8 *gMenuGraphicsUnitResourceState;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
 extern H gMenuGraphicsSubDisplayTransitionOffsetX;
 typedef struct { u32 f0; void *k; u32 f8; u32 fc; } S;
@@ -10,7 +10,7 @@ extern s32 GraphicsTransferQueue_ContainsTransfer(void *a, u32 b);
 void MenuGraphics_QueueUnitResourceTransfers(S *s)
 {
     u32 off = MenuGraphics_FindUnitResourceBufferIndex(s->k) * 0x2f4;
-    u8 *g = data_0213050c;
+    u8 *g = gMenuGraphicsUnitResourceState;
     u8 *p = g + 0x330;
     u8 *q = g + 0x90;
     if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10) return;
