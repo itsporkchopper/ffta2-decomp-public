@@ -1,0 +1,20 @@
+data	data_02125e50	gCallbackQueueFirstWorkerThread	keep	OS_CreateThread binds worker zero to the complete 0xc0-byte SDK OSThread, with cancellation indexing the adjacent second thread separately.
+data	data_0212619c	gFileEntryArchiveFile	keep	The full 0x48-byte SDK FSFile is initialized, opened on the archive and used for queued seek/read operations.
+data	data_021261e4	gFileEntryBlockingFile	keep	The whole 0x48-byte SDK FSFile is initialized and opened, queried or read, and closed by the blocking path helpers.
+data	data_02127634	gFileEntryReadThread	keep	The complete 0xc0-byte SDK OSThread is created with FileEntry_ReadThreadMain and targeted by both wake and yield wrappers.
+data	data_02128584	gEfxFirstActorPaletteTransitionByteCount	keep	The entire four-byte owner is the first actor palette-transition byte count, with later actors reached by the existing 20-byte stride.
+data	data_021298d2	gMapCursorSnapshotTileY	keep	Original byte stores save the third MapCursor_GetTilePosition output here and the snapshot readers consume that same one-byte tile Y.
+data	data_021298d3	gMapCursorSnapshotTileX	keep	Original byte stores save the first MapCursor_GetTilePosition output here and the snapshot readers consume that same one-byte tile X.
+data	data_021299ac	gTextInlineItemIconPaletteBuffers	keep	Initialization, palette allocation/upload and resource release cover both pointers in the complete eight-byte palette-buffer array.
+data	data_021299b4	gTextInlineItemIconTextureBuffers	keep	Initialization, icon texture reads/uploads and resource release cover both pointers in the complete eight-byte texture-buffer array.
+data	data_02129a88	gBattleActorResourceRefreshTask	keep	The whole word receives the actor-resource refresh Task_Create result, is cleared by that task and is tested for absence.
+data	data_0212eb58	gGraphicsFirstActorPaletteTransformBufferState	keep	All six words of the 24-byte first-actor buffer-state view are the byte count and five source, color-delta and output pointers, leaving later record fields outside it.
+data	data_0212ed98	gGraphicsMapPaletteTransformState	keep	The complete 32-byte first map-palette record contains its count, buffers, channel deltas, palette address and completion flags, while the weather record is reached separately.
+data	data_021301f4	gMenuGraphicsSubResourcePositionLoadState	keep	The full eight-byte state is initialized and consumed as the sub-resource-position file handle and allocated read buffer through polling and release.
+data	data_021301fc	gMenuGraphicsBufferCopyCacheEntries	keep	All twelve 12-byte entries are searched, populated and released as cached buffer copies, without assigning meaning to their unassigned halfword.
+data	data_02130bdc	gMenuGraphicsStatusTextObjectId	keep	The exact four-byte alias equals the signed status text object ID at data_02130510+0x6cc and is passed by address to Obj_DestroyById.
+data	data_02130e5c	gMenuGraphicsTilemapTemplateLoadState	keep	The full 40-byte tilemap-load record is initialized, completed, used to copy shared sub-screen tilemap templates and released through the tilemap helpers.
+data	data_02131b86	gTextSubstitutionToken17MessageId	keep	Text_ResolveSubstitution reads the complete halfword as message ID for token 17 and its UiWindow and PartyMenu writers store message IDs at that same width.
+data	data_02131cc8	gAuctionTextToken28Value	keep	All four bytes receive the auction runtime signed byte at +0x973 and are formatted by Text_ResolveSubstitution token 28.
+data	data_02131ccc	gAuctionTextToken27Value	keep	All four bytes receive the auction runtime signed byte at +0x972 plus one and are formatted by Text_ResolveSubstitution token 27.
+data	data_021322cc	gMenuGraphicsSubBg0TilemapLoadPrefix	keep	The exact 28-byte prefix covers the BG0 tilemap file, buffer, four header words and payload pointer, with later fields of the 40-byte load record remaining separate.

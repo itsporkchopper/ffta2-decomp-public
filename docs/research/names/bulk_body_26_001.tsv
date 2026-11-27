@@ -1,0 +1,4 @@
+func	func_020709c0	Battle_ConfigureAbilityCalculationFlags	keep	Clears and rebuilds battle-context bits0x3c from the acting unit, ability and raw call flags before actual and preview ability calculations.
+func	func_0209177c	EventScript_GetSceneCheckResult	keep	Returns the scene-check byte written by both scene-check producers and consumed by scene and entry-group result flows.
+func	func_0209c6b0	EventScript_TryRequestInputFadeOutTaskExit	keep	Requests exit only for an existing input-fade task in state4 by advancing it to state5, which its updater finalizes.
+func	func_0209fac8	EventScript_OpSetEntryResultRosterFallbackRequested	keep	Passes command byte2 as a Boolean to the roster-fallback request setter and returns interpreter status0x10.

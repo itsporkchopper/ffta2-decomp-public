@@ -1,0 +1,23 @@
+func	func_02034d14	Efx_ClearMeshResourcePayload	keep	Clears the mesh counts and payload pointers, freeing owned arrays and the separately allocated texture-resource pointer array.
+func	func_02034e48	Efx_ReadMeshResourcePayload	keep	The kind-0x54 reader replaces the mesh payload arrays, resolves kind-0x52 texture references and returns the advanced input pointer.
+func	func_02037298	Efx_ClearSpriteSequenceResourcePayload	keep	Frees owned sprite-sequence entries and resets their pointer, entry count and accumulated durations.
+func	func_020372e4	Efx_ReadSpriteSequenceResourcePayload	keep	The kind-0x51 reader copies sixteen-byte sequence entries, totals ordinary-entry durations and returns the advanced stream pointer.
+func	func_020387e8	EfxCommand_GetEntryBody	keep	Original instructions return entry+0x10, where scheduled-node resource IDs and timed-event counts begin.
+func	func_020456ec	Ability_IsReflectable	keep	Original instructions preserve the incoming ability ID and test record bit0x80, which gates caster redirection in action resolution.
+func	func_020634c8	Unit_IgnoresAbilityReflection	keep	Tests property0x29 against0x359, the acting-unit bypass used by both actual reflection and AI target exclusion.
+func	func_020635a4	Unit_CanReflectAbilities	keep	Tests equipment0x14c or flag8, which enables the target-to-caster redirection path for eligible abilities.
+func	func_02063fd0	UnitActor_SetTextureUploadOnReuseSuppressed	keep	Synchronizes actor bit2 and animation bit0x40000000, which skips texture transfer only when an existing allocation is reused.
+func	func_02064028	UnitActorManager_ClearTextureUploadOnReuseSuppression	keep	Walks every actor in the manager list and clears texture-upload-on-reuse suppression through the shared setter.
+func	func_02067050	Unit_HasRecordedAbilityReflection	keep	Tests history bit4 set on the reflecting target by the caster-redirection path and consumed by AI reflection exclusion.
+func	func_0206708c	Unit_HasRecordedReactionAbilityActivation	keep	Tests history bit8 set during actual reaction-ability activations and consulted by AI reaction evaluation.
+func	func_02067138	Unit_HasRecordedZeroHitChance	keep	Tests history bit0x40 whose producer records a zero calculated hit chance outside the preview path.
+func	func_0206e334	UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit	keep	Finds the unit actor and sets texture-upload suppression exactly when its palette-effect mode is1, returning early if absent.
+func	func_020c6374	Battle_ExcludeAiReflectedAbilityTarget	keep	Applies AI exclusion bit8 and clears the outcome for eligible reflecting targets unless the acting unit bypasses reflection.
+func	func_020f4b70	MenuWidget_GetMessageImageOrderStorage	keep	Bounds the ID below128 and returns its saved order byte at main save-block+0x3310.
+func	func_020f4b98	MenuWidget_EvaluateMessageImageConditions	keep	Evaluates table14 thresholds, flags, variables, calendar and selector conditions while retaining distinct0,1,2 results.
+func	func_020f4d04	MenuWidget_GetMessageImageState	keep	Classifies each message/image ID from its saved order, descriptor-controlled flag and condition result without redefining the raw states.
+func	func_020f4d88	MenuWidget_CollectFilteredMessageImageIds	keep	Collects byte IDs across128 message/image records using the state mask, list gate, optional category filter and requested maximum.
+func	func_020f4e38	MenuWidget_AssignMessageImageOrderIfAbsent	keep	Assigns a zero order one greater than the current maximum with saturation at255 and leaves existing nonzero orders unchanged.
+func	func_020f4e9c	MenuWidget_ClearMessageImageOrderAndFlag	keep	Clears the selected order and flag at ID+0x204, decrementing only the remaining orders above its former value.
+func	func_020f5f50	MenuWidget_GetMessageImageOrder	keep	Original instructions forward the incoming ID to the saved-order accessor and return the byte used by image-content sorting.
+func	func_020f5f8c	MenuWidget_AssignEligibleMessageImageOrder	keep	Original instructions preserve the ID and assign its order only when the state is2 and the shared list gate is clear.

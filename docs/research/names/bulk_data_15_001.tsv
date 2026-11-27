@@ -1,0 +1,42 @@
+data	data_0211aa3c	gUnitListBattleUnitSortComparators	keep	The full 20-byte allocation contains five callbacks selected by UnitList_BuildFilteredSortedBattleUnits for sorting battle-unit records.
+data	data_0211aa50	gArrayGridIndexSortComparators	keep	Array_SortGridIndicesByMode selects from all eleven pointers in the 44-byte allocation when sorting two-byte grid indices.
+data	data_0211b0dc	gUiWindowUnitSummaryLoadDescriptors	keep	UiWindow_HandleUnitSummaryMessage submits all five eight-byte descriptors in the 40-byte allocation.
+data	data_0211b12c	gUiWindowNumericLayoutLoadDescriptor	keep	UiWindow_HandleNumericWindowMessage copies the complete eight-byte descriptor and submits one resource-load entry.
+data	data_0211b1a8	gBattleScriptSecondaryNativeDispatchEntries	keep	The secondary battle-script dispatcher supplies all five ID/callback pairs to ScriptVm_DispatchNativeFunction.
+data	data_0211b3f4	gMenuWidgetTimedEntryFlowLoadDescriptors	keep	MenuWidget_HandleTimedEntryFlowMessage submits twenty eight-byte descriptors covering the entire 160-byte allocation.
+data	data_0211b5fc	gUiWindowSegmentedTextLayoutLoadDescriptor	keep	The segmented-text host conditionally submits the complete eight-byte layout descriptor.
+data	data_0211b660	gUiWindowEntryResultSequenceLoadDescriptors	keep	The entry-result sequence handler submits seventeen eight-byte descriptors covering the complete 136-byte allocation.
+data	data_0211b6e8	gUiWindowEntryGrowthAndRewardsLoadDescriptors	keep	The growth-and-item-rewards handler requests three or four entries from the complete four-descriptor allocation.
+data	data_0211b738	gMenuWidgetGridContentFlowLoadDescriptors	keep	The grid-content flow handler submits all twenty-three eight-byte descriptors in the 184-byte allocation.
+data	data_0211c118	gBattleDirectionalTileOffsetTables	keep	Battle_CollectDirectionalOffsetTiles selects among all four original table pointers before reading signed tile-offset pairs.
+data	data_0211c710	gBattleScriptProgramPathTable	keep	Battle_GetMaxScriptProgramFileSize opens every entry in the complete three-pointer program-path table.
+data	data_0211c71c	gBattleCalcProgramPaths	keep	BattleCalc_LoadResourcesTask loads all five original path pointers into its five program-resource slots.
+data	data_0211cba8	gMapResourceSectionTags	keep	Map_FindResourceSectionType searches all seven original section-tag pointers in the 28-byte allocation.
+data	data_0211d03c	gUiTextureLocalizedResourceNames	keep	UiTexture_UsesLocalizedPath compares its input against all twenty pointers in the 80-byte localized-name table.
+data	data_0211e0f8	gResourceLoadLocalizedTextPathFormats	keep	Original ResourceLoad_HandleMessage relocations cover all six localized path-format slots despite the biased C base spelling.
+data	data_0211e448	gBattleVisualIndicatorResourceNames	keep	BattleVisual_LoadIndicatorDisplayResources formats and opens each of the eight original resource-name pointers.
+data	data_0211e618	gBattleMapObjectTileInteractionProgramZeroArgumentFormat	keep	The tile-interaction handler passes the four-word format to program zero operation 0x4001, with its zero suffix retained as storage.
+data	data_0211e624	gBattleMapObjectPostInteractionEmptyArgumentFormat	keep	The tile-interaction handler uses the exact four-byte empty format before calling VM function three without arguments.
+data	data_0211e628	gBattleMapObjectSelectItemByCalculationArgumentFormat	keep	The item-calculation wrapper supplies two input words and literal one through this format, preserving its zero suffix as storage.
+data	data_0211e63c	gUiWindowSegmentedTextLayoutKeyStorage	keep	The segmented-text host looks up its page-request layout with this terminated key and zero suffix in the exact 12-byte owner.
+data	data_0211e648	gUiWindowItemRewardListLoadDescriptors	keep	The item-reward list handler submits four eight-byte descriptors covering the full 32-byte allocation.
+data	data_0211e668	gUiWindowEntryResultsListLoadDescriptors	keep	The entry-results list handler submits both eight-byte descriptors in the full 16-byte allocation.
+data	data_0211e678	gUiWindowInitialEntryResultsLayoutKeyStorage	keep	Entry-result state five uses this distinct 16-byte key storage to retrieve the initial results-list layout.
+data	data_0211e688	gUiWindowEntryResultGrowthLayoutKeyStorage	keep	Entry-result state ten uses this distinct 16-byte key storage for the entry-unit growth-results window.
+data	data_0211e698	gUiWindowFinalEntryResultsLayoutKeyStorage	keep	Entry-result state thirteen uses this distinct 16-byte key storage for the final results-list layout.
+data	data_0211e6b8	gUiWindowEntryGrowthLayoutKeyStorage	keep	The growth-and-rewards state driver retrieves its growth-window layout through this exact 16-byte key storage.
+data	data_0211e6c8	gUiWindowEntryItemRewardsLayoutKeyStorage	keep	The growth-and-rewards state driver retrieves its item-reward layout through this separate 16-byte key storage.
+data	data_0211e6e8	gEventScriptAdjustInventoryQuantityArgumentFormat	keep	EventScript operation 0x4000 decodes two raw words with this format before narrowing them for Inventory_AdjustQuantity.
+data	data_0211e6f0	gEventScriptNativeOperation16385ArgumentFormat	keep	EventScript operation 16385 decodes five raw words with this format and masks the final four operands to bytes.
+data	data_0211e776	gMenuGraphicsFirstSubTilemapSectionStartIndex	keep	The original halfword load reads this entire two-byte owner as the first tilemap-section start index before later stride-six accesses.
+data	data_0211e778	gMenuGraphicsFirstSubTilemapSectionWidth	keep	The original halfword load reads this entire two-byte owner as the first section width used for tile clearing and masks.
+data	data_0211e7f0	gMenuWidgetCompositeListOverlaySlotId	keep	The composite-list overlay task reads this complete initialized word as the Overlay_LoadSlot argument seven.
+data	data_0211e7f4	gMenuWidgetGridContentItemSelectionLayoutKeyStorage	keep	Grid-content state six retrieves the ItemSelect_CreateWindow payload with this exact 12-byte terminated key storage.
+data	data_0211e818	gMenuWidgetGridContentFlowLayoutKeyStorage	keep	The active grid-content flow layout getter retrieves its payload with this exact 12-byte terminated key storage.
+data	data_0211e824	gMenuWidgetCompositeListHelpLayoutKeyStorage	keep	The composite-list overlay task passes this exact eight-byte terminated key storage to its help-layout load.
+data	data_0211e838	gItemMenuListLayoutLoadKeyStorage	keep	ItemMenu_LoadListResources places this exact 12-byte key storage in its submitted layout-load descriptor.
+data	data_0211e844	gItemMenuHelpLayoutLoadKeyStorage	keep	ItemMenu_LoadListResources passes this exact eight-byte key storage to its help-layout load.
+data	data_0211e84c	gItemMenuQuantitySelectorIconTextureKeyStorage	keep	The quantity-selector handler resolves this exact 12-byte texture-key storage and assigns the result to its item icon.
+data	data_0211e858	gItemSelectWindowLayoutLoadKeyStorage	keep	ItemSelect_HandleWindowEvent puts this distinct 12-byte key storage in its fallback layout file-load descriptor.
+data	data_0211e864	gItemSelectWindowLayoutPayloadKeyStorage	keep	ItemSelect_HandleWindowEvent retrieves the loaded layout with this distinct 12-byte key storage before creating child panels.
+data	data_0211e874	gSaveMenuLanguageRecordSignatureStorage	keep	The language-record loader compares the saved tag against this eight-byte terminated signature storage without extending the five-byte backup record.
