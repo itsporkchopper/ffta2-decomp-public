@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 data_021318a8;
+extern u32 gAuctionBidderListCount;
 u32 Auction_GetBidderListCount(void)
 {
-    return data_021318a8;
+    return gAuctionBidderListCount;
 }

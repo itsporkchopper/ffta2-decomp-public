@@ -2,7 +2,7 @@
 
 extern u8 *gAuctionSub;
 extern u8 gAuctionFirstBidderId[];
-extern s32 data_021318a8;
+extern s32 gAuctionBidderListCount;
 extern u8 *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 Auction_GetBidderListCount(void);
@@ -26,7 +26,7 @@ c1:
 out:
     if (i != Auction_GetBidderListCount()) return;
     if (i >= *(s32 *)(gAuctionSub + 0xc)) return;
-    gAuctionFirstBidderId[data_021318a8] = v;
-    data_021318a8 = data_021318a8 + 1;
+    gAuctionFirstBidderId[gAuctionBidderListCount] = v;
+    gAuctionBidderListCount = gAuctionBidderListCount + 1;
 }
 #pragma opt_strength_reduction reset
