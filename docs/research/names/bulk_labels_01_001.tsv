@@ -1,0 +1,3 @@
+data	func_0201de78	Task_ReturnToSchedulerForRestart	keep	The restart caller uses this entry only for the current task and the assembly restores the saved scheduler context with r0 equal to one without saving the replaced continuation.
+data	func_0201de84	Task_SwitchResumeContext	keep	Task_RunAll passes scheduler and task contexts to this entry, which saves r4 through r11, sp and lr into the first context and restores them from the second.
+data	func_0201deb4	Thread_CallOnStackWithArgumentArray	keep	The temporary-stack caller supplies the callback, stack top and four-word array, and this entry loads that array into r0 through r3 before calling and restoring the original sp and lr.

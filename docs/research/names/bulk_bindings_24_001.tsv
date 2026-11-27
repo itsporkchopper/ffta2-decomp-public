@@ -1,0 +1,40 @@
+param	Map_DrawLayerQuadsIndividually|param:Map_DrawLayerQuadsIndividually|a	layer	keep	The named layer-draw caller supplies the layer view whose quad data, texture tables, mask and group counts control this draw pass.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line63|A_	quadVertexData	keep	This complete stack record receives four signed-halfword positions, four packed colors and four texture-coordinate triples before submission.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line64|P_	texturedDrawState	keep	The texture and palette configuration helpers populate this stack state that is passed to the quad submission receiver.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line65|X_	layerRenderState	keep	The builder supplies the matrix, translation and color state and each visible quad replaces its Z translation before submission.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line66|opt	quadSubmissionOptions	keep	This stack record supplies the original byte alpha and word polygon ID, mode and miscellaneous flags to the submission receiver.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line67|rect	quadBounds	keep	The first and third source XY pairs fill this signed-halfword rectangle for the viewport intersection test.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line68|tabB	textureTable	keep	The layer pointer at 0xd8 supplies twelve-byte entries selected by the group-leading quad texture byte.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line69|tabC	paletteTable	keep	The layer pointer at 0xdc supplies four-byte palette entries selected by the group-leading quad palette byte.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line70|base	quadTableData	keep	This pointer supplies the twelve-byte table header followed by the selected 0x3c-byte quad records.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line72|e	quadRecord	keep	This pointer advances one 0x3c-byte quad record per inner iteration and supplies vertices, visibility and draw selectors.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line73|r7	vertexZ	keep	The original signed-halfword result of the four-case depth selection is copied into every submitted vertex Z.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line74|n	packedVertexColor	keep	The builder-produced packed color is read as a halfword and copied into all four vertex-color slots.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line75|j	quadIndexInGroup	keep	This signed index counts inner iterations against the current group count loaded as a halfword.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line75|mx	maximumVisibleTranslationZ	keep	This zero-initialized accumulator retains the greatest visible translation-Z byte and is returned to Map_DrawLayers.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line76|m	vertexIndex	keep	This index runs through four vertices while copying positions, colors and texture coordinates.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line77|vp	textureCoordinate	keep	This pointer walks twelve-byte texture-coordinate triples whose first two words receive signed source halfwords scaled by 4096.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line78|hp	vertexPosition	keep	This pointer walks six-byte XYZ records receiving signed source XY halfwords and the selected Z halfword.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line79|s	sourceVertexData	keep	This pointer advances twelve bytes per source vertex while explicit halfword casts read its XY and texture operands.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line80|op	submissionOptions	keep	This alias addresses the stack options record whose polygon ID is updated before each visible quad submission.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line81|pp	drawState	keep	This alias passes the same stack texture and palette state through both configuration helpers.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line82|i	quadGroupIndex	keep	The outer index selects the layer halfword count for each group and advances after all its quads.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line111|vis	quadVisible	keep	This boolean combines visibility-mask rejection and the conditional viewport test before vertex construction.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line112|k	visibilityBitIndex	keep	This byte selects the visibility-mask byte by division by eight and its tested bit by remainder.
+local	Map_DrawLayerQuadsIndividually|local:Map_DrawLayerQuadsIndividually:line134|q	quadTranslationZ	keep	This zero-extended source byte becomes the render-state Z translation and participates in the returned maximum.
+field	Map_DrawLayerQuadsIndividually|field:A.h|h	vertexPositions	keep	The complete four-element array contains six-byte XYZ positions consumed by both direct and queued quad rendering.
+field	Map_DrawLayerQuadsIndividually|field:A.g|g	vertexColors	keep	The complete four-halfword array supplies the per-vertex packed color writes in the quad receiver.
+field	Map_DrawLayerQuadsIndividually|field:A.v|v	textureCoordinates	keep	The complete four-triple array supplies texture X and Y to rendering while the existing third components remain 4096.
+field	Map_DrawLayerQuadsIndividually|field:Opt.b0|b0	alpha	keep	The receiver reads this byte as polygon alpha and shifts it into attributes starting at bit sixteen.
+field	Map_DrawLayerQuadsIndividually|field:Opt.f4|f4	polygonId	keep	The receiver uses this word as the queued polygon ID and as the value shifted by twenty-four for direct attributes.
+field	Map_DrawLayerQuadsIndividually|field:Opt.f8|f8	polygonMode	keep	The direct draw path shifts this word by four into the polygon-mode portion of the attributes.
+field	Map_DrawLayerQuadsIndividually|field:Opt.fc|fc	polygonMiscFlags	keep	The direct draw path ORs this word unchanged with polygon mode, ID and alpha attributes.
+field	Map_DrawLayerQuadsIndividually|field:X.y|y	translationXY	keep	The builder initializes both words and the qualified graphics receiver reads them as the X and Y translation components.
+field	Map_DrawLayerQuadsIndividually|field:X.f2c|f2c	translationZ	keep	This signed word follows the XY components and receives the visible quad byte used as the graphics translation Z.
+field	Map_DrawLayerQuadsIndividually|field:X.f30|f30	packedVertexColor	keep	The builder stores BGR555 as a halfword here and this routine duplicates it into all four vertex colors.
+field	Map_DrawLayerQuadsIndividually|field:Rect.a|a	left	keep	The intersection receiver compares this signed-halfword coordinate against the viewport right edge as the rectangle left edge.
+field	Map_DrawLayerQuadsIndividually|field:Rect.b|b	top	keep	The intersection receiver compares this signed-halfword coordinate against the viewport bottom edge as the rectangle top edge.
+field	Map_DrawLayerQuadsIndividually|field:Rect.c|c	right	keep	The intersection receiver rejects this signed-halfword right edge when it is at or before the viewport left edge.
+field	Map_DrawLayerQuadsIndividually|field:Rect.d|d	bottom	keep	The intersection receiver rejects this signed-halfword bottom edge when it is at or before the viewport top edge.
+type	Map_DrawLayerQuadsIndividually|type|A	MapLayerQuadVertexData	keep	The complete 0x50-byte record comprises twenty-four position bytes, eight color bytes and forty-eight texture-coordinate bytes.
+type	Map_DrawLayerQuadsIndividually|type|X	MapLayerQuadRenderStateView	keep	This private view covers the 0x24-byte matrix, twelve translation bytes and packed color without interpreting the retained trailing halfword.
