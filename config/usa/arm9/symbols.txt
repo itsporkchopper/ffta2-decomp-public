@@ -7859,7 +7859,16 @@ data_02129a90 kind:bss addr:0x02129a90
 gSecondarySaveBlock kind:bss addr:0x02129aa0
 gMainSaveBlock kind:bss addr:0x0212b0a0
 gGraphicsTransferState kind:bss addr:0x0212e4a4
-data_0212e4b0 kind:bss addr:0x0212e4b0
+gTextFontPaletteBlockCount kind:bss addr:0x0212e4b0
+data_0212e4b1 kind:bss addr:0x0212e4b1
+gTextEncodedGlyphLimit kind:bss addr:0x0212e4b2
+gTextFontWidthTable kind:bss addr:0x0212e4b4
+gTextFontGlyphImageFileByteCount kind:bss addr:0x0212e4b8
+gTextFontCharacterTableBuffer kind:bss addr:0x0212e4bc
+gTextFontCharacterTableByteCount kind:bss addr:0x0212e4c0
+gTextFontActivePaletteBuffer kind:bss addr:0x0212e4c4
+gTextFontSourcePaletteBuffer kind:bss addr:0x0212e4c8
+gTextFontGlyphImageTable kind:bss addr:0x0212e4cc
 gTextFontResourceArenaState kind:bss addr:0x0212e4d0
 gMsgLocalizedArchiveIndex kind:bss addr:0x0212e4d8
 data_0212e4dc kind:bss addr:0x0212e4dc
