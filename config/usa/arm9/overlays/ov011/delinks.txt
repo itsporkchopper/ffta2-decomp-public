@@ -156,7 +156,7 @@ src/ov011/PartyMenu_BuildUnitFlagRows.c:
     complete
     .text       start:0x02136648 end:0x02136738
 
-src/ov011/func_ov011_02137d10.c:
+src/ov011/PartyMenu_UpdateAbilitySlotHelp.c:
     complete
     .text       start:0x02137d10 end:0x02137e28
 
@@ -228,7 +228,7 @@ src/ov011/PartyMenu_SortAbilityGroupRows.c:
     complete
     .text       start:0x0213af98 end:0x0213afcc
 
-src/ov011/func_ov011_02139740.c:
+src/ov011/PartyMenu_ProcessBankedItemSelection.c:
     complete
     .text       start:0x02139740 end:0x021399fc
 
@@ -248,7 +248,7 @@ src/ov011/func_ov011_02139d20.c:
     complete
     .text       start:0x02139d20 end:0x02139d68
 
-src/ov011/func_ov011_021352b4.c:
+src/ov011/PartyMenu_ProcessEquipmentSlotRemovalRequest.c:
     complete
     .text       start:0x021352b4 end:0x02135348
 
@@ -300,7 +300,7 @@ src/ov011/func_ov011_02135680.c:
     complete
     .text       start:0x02135680 end:0x02135740
 
-src/ov011/func_ov011_02135740.c:
+src/ov011/PartyMenu_ProcessEquipmentSlotSelection.c:
     complete
     .text       start:0x02135740 end:0x02135960
 
@@ -344,7 +344,7 @@ src/ov011/PartyMenu_UpdateItemLearningRow.c:
     complete
     .text       start:0x021370e0 end:0x02137258
 
-src/ov011/func_ov011_02135e6c.c:
+src/ov011/PartyMenu_PrepareAbilityCategoryWindow.c:
     complete
     .text       start:0x02135e6c end:0x02135fa0
 
@@ -588,7 +588,7 @@ src/ov011/PartyMenu_SelectUnitEntry.c:
     complete
     .text       start:0x0213e7fc end:0x0213e868
 
-src/ov011/func_ov011_0213fe90.c:
+src/ov011/PartyMenu_PollSelectedUnitWindowSetup.c:
     complete
     .text       start:0x0213fe90 end:0x0213ff04
 
@@ -720,7 +720,7 @@ src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c:
     complete
     .text       start:0x02143230 end:0x021432ac
 
-src/ov011/func_ov011_02143318.c:
+src/ov011/PartyMenu_StartTaskIfAbsent.c:
     complete
     .text       start:0x02143318 end:0x02143350
 
