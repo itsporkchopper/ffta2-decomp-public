@@ -318,7 +318,8 @@ gMenuWidgetImageStyleMappings kind:data(any) addr:0x02142340
 gMenuWidgetListImagePresets kind:data(any) addr:0x0214235b
 gMenuWidgetPanelImagePresets kind:data(any) addr:0x02142383
 gMenuWidgetCompositePageCountBase kind:data(any) addr:0x021423ab
-data_ov007_021423ac kind:data(any) addr:0x021423ac
+gMenuWidgetCompositePageRecordSuffixStorage kind:data(any) addr:0x021423ac
+data_ov007_021423dd kind:data(any) addr:0x021423dd
 gMenuWidgetListRowVisibilityPresets kind:data(any) addr:0x021423e0
 gMenuWidgetPanelVisibilityPresets kind:data(any) addr:0x021424d0
 gMenuWidgetThresholdFailureResultCodes kind:data(any) addr:0x021425c0
@@ -357,11 +358,11 @@ gMenuWidgetPanelValueElementIds kind:data(any) addr:0x02142780
 data_ov007_02142783 kind:data(any) addr:0x02142783
 gMenuWidgetContentPanelVisibilityRouteValues kind:data(any) addr:0x02142784
 data_ov007_02142786 kind:data(any) addr:0x02142786
-data_ov007_02142788 kind:data(any) addr:0x02142788
-data_ov007_0214278c kind:data(any) addr:0x0214278c
-data_ov007_02142790 kind:data(any) addr:0x02142790
-data_ov007_02142794 kind:data(any) addr:0x02142794
-data_ov007_02142798 kind:data(any) addr:0x02142798
+gMenuWidgetCompositeChoiceKindTwoResultCodes kind:data(any) addr:0x02142788
+gMenuWidgetCompositeChoiceKindThreeResultCodes kind:data(any) addr:0x0214278c
+gMenuWidgetCompositeChoiceKindFourResultCodes kind:data(any) addr:0x02142790
+gMenuWidgetCompositeChoiceKindFiveResultCodes kind:data(any) addr:0x02142794
+gMenuWidgetCompositeChoiceKindSevenResultCodes kind:data(any) addr:0x02142798
 data_ov007_0214279c kind:data(any) addr:0x0214279c
 gMenuWidgetChoiceAvailabilityTypeOrder kind:data(any) addr:0x021427a4
 data_ov007_021427a9 kind:data(any) addr:0x021427a9
@@ -397,7 +398,7 @@ gMenuWidgetListPresetRecordCountBase kind:data(any) addr:0x021428e5
 gMenuWidgetListPresetFirstRecordType kind:data(any) addr:0x021428e6
 data_ov007_021428e7 kind:data(any) addr:0x021428e7
 gMenuWidgetListPresetTextVariantCountBase kind:data(any) addr:0x021428e9
-data_ov007_021428ea kind:data(any) addr:0x021428ea
+gMenuWidgetListPresetRecordSuffixStorage kind:data(any) addr:0x021428ea
 gMenuWidgetEntryGridLoadResourceNameStorage kind:data(any) addr:0x02142920
 gMenuWidgetEntryGridInitialResourceNameStorage kind:data(any) addr:0x02142930
 gMenuWidgetEntryGridDetailResourceNameStorage kind:data(any) addr:0x02142940

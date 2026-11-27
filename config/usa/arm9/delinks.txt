@@ -14058,7 +14058,7 @@ src/main/UiElement_FindById.c:
     complete
     .text       start:0x020b1888 end:0x020b18c4
 
-src/main/func_020b18c4.c:
+src/main/UiElements_SetListRowTextYOffset.c:
     complete
     .text       start:0x020b18c4 end:0x020b18dc
 

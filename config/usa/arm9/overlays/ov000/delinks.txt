@@ -247,7 +247,7 @@ src/ov000/Curve_EvaluateTrack.c:
     complete
     .text       start:0x01fff070 end:0x01fff110
 
-src/ov000/func_ov000_01ffe35c.c:
+src/ov000/Rand_NextBelowForEffects.c:
     complete
     .text       start:0x01ffe35c end:0x01ffe3bc
 
