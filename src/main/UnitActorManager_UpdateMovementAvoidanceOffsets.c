@@ -5,100 +5,100 @@
 #pragma opt_propagation off
 
 
-typedef struct E { u8 b0, b1, b2, b3; } E;
+typedef struct UnitActorAvoidanceCommand { u8 direction, opcode, destinationTileX, destinationTileY; } UnitActorAvoidanceCommand;
 
-typedef struct T {
-    struct T *next;
+typedef struct UnitActorAvoidanceStateView {
+    struct UnitActorAvoidanceStateView *next;
     u8 p4[0x2c];
-    s16 s30;
+    s16 worldX;
     u8 p32[2];
-    s16 s34;
+    s16 worldZ;
     u8 p36[0x3e];
-    void *f74;
+    void *animationEntry;
     u8 p78[0x62];
     u16 flags;
-    s8 dx;
-    s8 dy;
-    s16 sx;
-    s16 sy;
-} T;
+    s8 avoidanceDirectionX;
+    s8 avoidanceDirectionZ;
+    s16 avoidanceOriginWorldX;
+    s16 avoidanceOriginWorldZ;
+} UnitActorAvoidanceStateView;
 
-typedef struct R {
+typedef struct UnitActorAvoidanceMovingActorView {
     u8 p0[0x30];
-    s16 s30;
+    s16 worldX;
     u8 p32[2];
-    s16 s34;
+    s16 worldZ;
     u8 p36[0x4a];
-    u16 h80;
+    u16 movementCommandIndex;
     u8 p82[6];
-    E *f88;
-} R;
+    UnitActorAvoidanceCommand *movementCommands;
+} UnitActorAvoidanceMovingActorView;
 
-extern void UnitActor_GetTilePosition(T *t, u8 *x, u8 *y);
-extern void UnitActor_CalculateAvoidanceOffsetDirection(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
-extern s32 abs(s32 v);
+extern void UnitActor_GetTilePosition(UnitActorAvoidanceStateView *actor, u8 *tileXOut, u8 *tileYOut);
+extern void UnitActor_CalculateAvoidanceOffsetDirection(s32 currentDirection, s32 nextDirection, s32 previousTileX, s32 previousTileY, s8 *directionXOut, s8 *directionZOut);
+extern s32 abs(s32 value);
 
-s32 UnitActorManager_UpdateMovementAvoidanceOffsets(u8 *self, R *r, s32 res, T *t)
+s32 UnitActorManager_UpdateMovementAvoidanceOffsets(u8 *actorManager, UnitActorAvoidanceMovingActorView *movingActor, s32 avoidanceResult, UnitActorAvoidanceStateView *otherActor)
 {
-    E *cur;
+    UnitActorAvoidanceCommand *currentCommand;
     s32 v;
-    E *prv;
-    u8 xy[2];
-    E *nxt;
-    s32 h;
-    s32 a;
+    UnitActorAvoidanceCommand *previousCommand;
+    u8 otherActorTileYX[2];
+    UnitActorAvoidanceCommand *nextCommand;
+    s32 avoidanceOffsetMagnitude;
+    s32 absoluteWorldXDistance;
 
-    res = 1;
-    cur = &r->f88[r->h80];
-    if (cur->b1 != 0xff) nxt = &r->f88[r->h80 + 1];
-    else nxt = cur;
-    prv = r->h80 != 0 ? &r->f88[r->h80 - 1] : cur;
+    avoidanceResult = 1;
+    currentCommand = &movingActor->movementCommands[movingActor->movementCommandIndex];
+    if (currentCommand->opcode != 0xff) nextCommand = &movingActor->movementCommands[movingActor->movementCommandIndex + 1];
+    else nextCommand = currentCommand;
+    previousCommand = movingActor->movementCommandIndex != 0 ? &movingActor->movementCommands[movingActor->movementCommandIndex - 1] : currentCommand;
 
-    if (cur->b1 != 0x30 && cur->b1 != 0x31 && cur->b1 != 0x32 &&
-        cur->b1 != 0x10 && cur->b1 != 0x11 && cur->b1 != 0x12) goto go;
+    if (currentCommand->opcode != 0x30 && currentCommand->opcode != 0x31 && currentCommand->opcode != 0x32 &&
+        currentCommand->opcode != 0x10 && currentCommand->opcode != 0x11 && currentCommand->opcode != 0x12) goto go;
     return 1;
 go:
-    t = *(T **)(self + 0x25a0);
+    otherActor = *(UnitActorAvoidanceStateView **)(actorManager + 0x25a0);
     goto cond;
 body:
     {
-        if (t == (T *)r || t->f74 == 0) goto next;
-        UnitActor_GetTilePosition(t, &xy[1], &xy[0]);
-        if (cur->b2 == xy[1] && cur->b3 == xy[0]) {
-            if (!(t->flags & 0x20)) {
-                UnitActor_CalculateAvoidanceOffsetDirection(cur->b0, nxt->b0, prv->b2, prv->b3, &t->dx, &t->dy);
-                t->flags |= 0x20;
-                t->sx = t->s30;
-                t->sy = t->s34;
+        if (otherActor == (UnitActorAvoidanceStateView *)movingActor || otherActor->animationEntry == 0) goto next;
+        UnitActor_GetTilePosition(otherActor, &otherActorTileYX[1], &otherActorTileYX[0]);
+        if (currentCommand->destinationTileX == otherActorTileYX[1] && currentCommand->destinationTileY == otherActorTileYX[0]) {
+            if (!(otherActor->flags & 0x20)) {
+                UnitActor_CalculateAvoidanceOffsetDirection(currentCommand->direction, nextCommand->direction, previousCommand->destinationTileX, previousCommand->destinationTileY, &otherActor->avoidanceDirectionX, &otherActor->avoidanceDirectionZ);
+                otherActor->flags |= 0x20;
+                otherActor->avoidanceOriginWorldX = otherActor->worldX;
+                otherActor->avoidanceOriginWorldZ = otherActor->worldZ;
             }
-            a = abs(cur->b2 * 32 + 16 - r->s30);
-            v = a + abs(cur->b3 * 32 + 16 - r->s34);
+            absoluteWorldXDistance = abs(currentCommand->destinationTileX * 32 + 16 - movingActor->worldX);
+            v = absoluteWorldXDistance + abs(currentCommand->destinationTileY * 32 + 16 - movingActor->worldZ);
             v = 0x1e - v;
             if (v < 0) v = 0;
             if (v > 0x1e) v = 0x1e;
-            h = v >> 1;
-            res = 0;
-            t->s30 = t->sx + t->dx * h;
-            t->s34 = t->sy + t->dy * h;
-        } else if (t->flags & 0x20) {
-            res = 0;
-            a = abs(xy[1] * 32 + 16 - r->s30);
-            v = a + abs(xy[0] * 32 + 16 - r->s34);
+            avoidanceOffsetMagnitude = v >> 1;
+            avoidanceResult = 0;
+            otherActor->worldX = otherActor->avoidanceOriginWorldX + otherActor->avoidanceDirectionX * avoidanceOffsetMagnitude;
+            otherActor->worldZ = otherActor->avoidanceOriginWorldZ + otherActor->avoidanceDirectionZ * avoidanceOffsetMagnitude;
+        } else if (otherActor->flags & 0x20) {
+            avoidanceResult = 0;
+            absoluteWorldXDistance = abs(otherActorTileYX[1] * 32 + 16 - movingActor->worldX);
+            v = absoluteWorldXDistance + abs(otherActorTileYX[0] * 32 + 16 - movingActor->worldZ);
             v = 0x1e - v;
             if (v < 0) v = 0;
             if (v > 0x1e) v = 0x1e;
-            h = v >> 1;
-            t->s30 = t->sx + t->dx * h;
-            t->s34 = t->sy + t->dy * h;
-            if (h == 0) {
-                t->flags &= ~0x20;
-                res = 1;
+            avoidanceOffsetMagnitude = v >> 1;
+            otherActor->worldX = otherActor->avoidanceOriginWorldX + otherActor->avoidanceDirectionX * avoidanceOffsetMagnitude;
+            otherActor->worldZ = otherActor->avoidanceOriginWorldZ + otherActor->avoidanceDirectionZ * avoidanceOffsetMagnitude;
+            if (avoidanceOffsetMagnitude == 0) {
+                otherActor->flags &= ~0x20;
+                avoidanceResult = 1;
             }
         }
     }
 next:
-    t = t->next;
+    otherActor = otherActor->next;
 cond:
-    if (t != 0) goto body;
-    return res;
+    if (otherActor != 0) goto body;
+    return avoidanceResult;
 }
