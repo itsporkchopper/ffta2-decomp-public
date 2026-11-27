@@ -8680,7 +8680,7 @@ src/main/ScriptBuiltin_SetCurrentUnit.c:
     complete
     .text       start:0x0206a960 end:0x0206a98c
 
-src/main/func_0206a98c.c:
+src/main/ScriptBuiltin_RecordUnitTurnStart.c:
     complete
     .text       start:0x0206a98c end:0x0206a9d4
 
@@ -15330,7 +15330,7 @@ src/main/UnitRoster_EvaluateEquipmentLearningProgress.c:
     complete
     .text       start:0x020bc078 end:0x020bc0cc
 
-src/main/func_020bc0cc.c:
+src/main/Unit_IncrementTurnStartCount.c:
     complete
     .text       start:0x020bc0cc end:0x020bc154
 
