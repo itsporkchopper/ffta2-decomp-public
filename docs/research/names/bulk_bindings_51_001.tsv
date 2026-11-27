@@ -1,0 +1,40 @@
+type	EfxCommand_ExecuteTimedEvents|type|E	EfxTimedEventRecordView	keep	The original indexes 0x34-byte event records and the private header view retains opcode-dependent payloads and trailing bytes.
+type	EfxCommand_ExecuteTimedEvents|type|A	EfxInstanceTimedEventStateView	keep	The private instance view preserves resource attachment and signal offsets while retaining unrelated gaps and raw flags.
+type	EfxCommand_ExecuteTimedEvents|type|B	EfxCommandAttachmentContextPrefix	keep	The command prefix exposes the signed selector at 0xc and preserves its minus-one sentinel behavior.
+type	EfxCommand_ExecuteTimedEvents|type|G40	EfxScenePaletteTransitionControlView	keep	The private scene-control view exposes the selected component steps and values with intervening storage unchanged.
+type	EfxCommand_ExecuteTimedEvents|type|V3	EfxPaletteRgbComponentsFx12	keep	The three unsigned words receive palette RGB components shifted left twelve and retain their original widths.
+field	EfxCommand_ExecuteTimedEvents|field:E.b0|b0	opcode	keep	The original byte selects the timed-event dispatch without interpreting unhandled opcode payloads.
+field	EfxCommand_ExecuteTimedEvents|field:E.w2|w2	triggerTick	keep	The unsigned halfword is compared with arithmetic playbackTimeFx12 shifted twelve in the original current-or-previous tick window.
+field	EfxCommand_ExecuteTimedEvents|field:E.b30|b30	lastAttachmentOnly	keep	The original gates only byte value one on the signed attachment selector equaling attachment count minus one.
+field	EfxCommand_ExecuteTimedEvents|field:A.p1d0|p1d0	resourceGroup	keep	Context restoration reads this word into the current resource group and derives its resource-table addresses.
+field	EfxCommand_ExecuteTimedEvents|field:A.b1ef|b1ef	attachmentCount	keep	The creator stores the copied attachment byte count here and dispatch uses it for scans and last-attachment tests.
+field	EfxCommand_ExecuteTimedEvents|field:A.b1f1|b1f1	signalProgressCount	keep	The original increments this byte even when a signal callback is suppressed and release advances it to the attachment count.
+field	EfxCommand_ExecuteTimedEvents|field:A.fn204|fn204	attachmentSignalCallback	keep	The optional four-word callback receives an attachment battle slot and preserves the distinct final-target and raw override argument forwarding.
+field	EfxCommand_ExecuteTimedEvents|field:A.p208|p208	attachmentSignalArgument	keep	This complete word is forwarded as the first attachment callback argument without imposing a pointer interpretation.
+field	EfxCommand_ExecuteTimedEvents|field:A.fn20c|fn20c	primarySignalCallback	keep	The optional callback receives the primary battle-slot byte with its stored argument and two trailing zeros.
+field	EfxCommand_ExecuteTimedEvents|field:A.p210|p210	primarySignalArgument	keep	This complete word is forwarded as the first primary callback argument without changing its type.
+field	EfxCommand_ExecuteTimedEvents|field:B.cur|cur	attachmentIndex	keep	The original reads this signed byte and maps minus one to zero before attachment signal dispatch.
+field	EfxCommand_ExecuteTimedEvents|field:Nd.b5a|b5a	alpha	keep	The transition reads actor byte 0x5a and the named alpha setter writes the same offset under its existing guard.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3ac|f3ac	layer0RedStepFx12	keep	The original stores layer 0 red distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3b0|f3b0	layer0RedValueFx12	keep	The original extracts layer 0 red from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3cc|f3cc	layer0GreenStepFx12	keep	The original stores layer 0 green distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3d0|f3d0	layer0GreenValueFx12	keep	The original extracts layer 0 green from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3ec|f3ec	layer0BlueStepFx12	keep	The original stores layer 0 blue distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3f0|f3f0	layer0BlueValueFx12	keep	The original extracts layer 0 blue from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3b4|f3b4	layer2RedStepFx12	keep	The original stores layer 2 red distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3b8|f3b8	layer2RedValueFx12	keep	The original extracts layer 2 red from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3d4|f3d4	layer2GreenStepFx12	keep	The original stores layer 2 green distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3d8|f3d8	layer2GreenValueFx12	keep	The original extracts layer 2 green from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3f4|f3f4	layer2BlueStepFx12	keep	The original stores layer 2 blue distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3f8|f3f8	layer2BlueValueFx12	keep	The original extracts layer 2 blue from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3bc|f3bc	layer1RedStepFx12	keep	The original stores layer 1 red distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3c0|f3c0	layer1RedValueFx12	keep	The original extracts layer 1 red from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3dc|f3dc	layer1GreenStepFx12	keep	The original stores layer 1 green distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3e0|f3e0	layer1GreenValueFx12	keep	The original extracts layer 1 green from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f3fc|f3fc	layer1BlueStepFx12	keep	The original stores layer 1 blue distance to 31 shifted twelve and divided by the event duration with unchanged unsigned storage and division.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f400|f400	layer1BlueValueFx12	keep	The original extracts layer 1 blue from Map_GetLayerColor and stores the channel shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f41c|f41c	layer1AlphaStepFx12	keep	The original stores the unsigned layer-one alpha distance to 31 shifted twelve and divided by the event duration without adding a clamp.
+field	EfxCommand_ExecuteTimedEvents|field:G40.f420|f420	layer1AlphaValueFx12	keep	The original stores the layer-one environment alpha byte shifted left twelve in this unsigned word.
+field	EfxCommand_ExecuteTimedEvents|field:V3.x|x	redFx12	keep	The unsigned word receives the source palette red bits shifted left twelve without changing the vector stride.
+field	EfxCommand_ExecuteTimedEvents|field:V3.y|y	greenFx12	keep	The unsigned word receives the source palette green bits shifted left twelve without changing the vector stride.
+field	EfxCommand_ExecuteTimedEvents|field:V3.z|z	blueFx12	keep	The unsigned word receives the source palette blue bits shifted left twelve without changing the vector stride.

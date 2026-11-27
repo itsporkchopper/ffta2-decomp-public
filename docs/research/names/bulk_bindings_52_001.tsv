@@ -1,0 +1,35 @@
+type	Efx_UpdateSceneRuntime|type|V3	EfxPaletteRgbFx12	keep	This private twelve-byte RGB vector stores three signed channels and steps accumulated with twelve fractional bits.
+field	Efx_UpdateSceneRuntime|field:V3.x|x	redFx12	keep	The original shifts this signed red component right twelve and packs its low five bits into the color word.
+field	Efx_UpdateSceneRuntime|field:V3.y|y	greenFx12	keep	The original shifts this signed green component right twelve and packs its low five bits at color bit five.
+field	Efx_UpdateSceneRuntime|field:V3.z|z	blueFx12	keep	The original shifts this signed blue component right twelve and packs its low five bits at color bit ten.
+type	Efx_UpdateSceneRuntime|type|PN	EfxPaletteByteCountStrideView	keep	This twenty-byte stride projection exposes only the byte-count word while preserving four unclassified words.
+field	Efx_UpdateSceneRuntime|field:PN.n|n	paletteByteCount	keep	This unsigned word supplies transfer byte length and its right shift by one bounds the original halfword-color loops.
+type	Efx_UpdateSceneRuntime|type|PV	EfxPaletteVectorPointerStrideView	keep	This twenty-byte stride projection exposes the RGB-vector pointer shared by step and accumulated-value tables without reclassifying its other words.
+field	Efx_UpdateSceneRuntime|field:PV.v|v	colorVectorsFx12	keep	This pointer indexes the original twelve-byte signed RGB vectors used as fixed-point steps or accumulated values.
+type	Efx_UpdateSceneRuntime|type|PH	EfxPaletteBufferPointerStrideView	keep	This twenty-byte stride projection exposes only the packed-color buffer pointer and retains the other four words.
+field	Efx_UpdateSceneRuntime|field:PH.h|h	paletteColors	keep	This pointer addresses the original halfword colors used to initialize steps and later packed for palette transfer.
+field	Efx_UpdateSceneRuntime|field|b0	actorAlphaTransitionPhase	keep	The original byte distinguishes alpha decrement phase one from increment phase two and returns to phase zero at their limits.
+field	Efx_UpdateSceneRuntime|field|b34	sceneActorAlphaFactor	keep	The original signed byte is stepped toward one or thirty-one and supplied to Battle_SetActorManagerAlphaFactor.
+field	Efx_UpdateSceneRuntime|field|h0	remainingTransitionAmount	keep	The original signed halfword is reduced by the shared step and remains the palette-step denominator without assigning it frame units.
+field	Efx_UpdateSceneRuntime|field|f0	paletteTransitionActive	keep	This exact bit gates the palette transition and is cleared after scalar restoration and transition-buffer cleanup.
+field	Efx_UpdateSceneRuntime|field|f1	actorPaletteTransfersEnabled	keep	This exact bit gates actor palette interpolation, transfers and final source-palette restoration.
+field	Efx_UpdateSceneRuntime|field|b	paletteTransferPhase	keep	The original byte preserves phase zero transfer polling, phase one step initialization and phase two interpolation.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line70|g	paletteGreen	keep	This byte extracts source color bits five through nine before initializing the green fixed-point channel.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line71|bl	paletteBlue	keep	This byte extracts source color bits ten through fourteen before initializing the blue fixed-point channel.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line72|key	excludedUnit	keep	The original temporarily locks each unit actor alpha factor so the manager-wide update excludes it before unlocking the same list.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line73|n	excludedUnitIndex	keep	This byte indexes the original zero-terminated alpha-exclusion list in each lock and unlock pass without adding a bound.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line74|oi	actorTransitionIndex	keep	This byte advances with the actor list and indexes scalar stride-32 and palette stride-20 records without imposing a capacity limit.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line75|list	restoreActor	keep	This pointer walks the original actor list while restoring color, alpha and the optional source palette.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line76|active	transitionActor	keep	This pointer walks actors during scalar interpolation and the original per-actor palette phase machine.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line77|sp8	actorPaletteSourceAddress	keep	The palette-data receiver writes this address and the restore branch forwards it as the original transfer source.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line78|base	battleContext	keep	This pointer receives Battle_GetContext for the actor-list and palette-manager addresses used during restoration.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line79|cnt	transferByteCount	keep	This unsigned byte count supplies both the halfword-loop bound and the final palette transfer length.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line80|d	alphaValueFx12	keep	This signed accumulator holds actor or environment-layer alpha in twelve-fractional-bit form before shifting and masking.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line207|dt	transitionStep	keep	This exact block-local copies the shared signed step used to multiply the actor color and alpha increments.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line208|a	actorRedFx12	keep	This exact block-local accumulates actor red in fixed-point form before storage and packed-color conversion.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line209|b	actorGreenFx12	keep	This exact block-local accumulates actor green in fixed-point form before storage and packed-color conversion.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line210|c	actorBlueFx12	keep	This exact block-local accumulates actor blue in fixed-point form before storage and packed-color conversion.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line229|col	sourcePaletteColor	keep	This halfword reads the transferred packed source color before its channels initialize new steps and accumulated values.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line230|r	paletteRed	keep	This byte extracts the packed source red channel before conversion to twelve-fractional-bit form.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line275|off	actorPaletteRecordByteOffset	keep	The original multiplies the byte actor index by twenty to recover its palette-buffer pointer for the transfer.
+local	Efx_UpdateSceneRuntime|local:Efx_UpdateSceneRuntime:line309|col	environmentLayerColor	keep	This exact nested-block halfword packs the RGB values passed to Map_SetLayerColor for environment layer one.
