@@ -1,0 +1,63 @@
+func	func_0209698c	Battle_ReadAndValidatePlacementTile	keep	Reads the clamped placement selector, writes optional coordinates and rejects sentinel, occupied, unavailable or masked tiles.
+func	func_02097464	Unit_UpdateAdjacentSavedTileFlags	keep	Updates each cardinal adjacent saved tile only after the fixed ability passes both tile-set tests.
+func	func_020976a0	Unit_ClearAssignedSelector	keep	Clears the same resolved unit selector byte written by Unit_AssignUnusedSelector within the original selector range.
+func	func_020977d0	EventScript_ResetSceneLocalVariablesAndFlags	keep	Clears the two saved flag ranges and two byte-variable ranges used during scene startup and resource reload.
+func	func_020990c0	UnitList_GetSavedSceneFilterMask	keep	Returns the saved-control-dependent mask three or seven passed to the unit collector by the current-filter count and strip initializer.
+func	func_0209be24	EventMessage_IsUnitEligibleForGroup51Message	keep	The group-51 script-message path uses this unit validity and raw group-flag eligibility predicate.
+func	func_0209becc	EventMessage_IsUnitEligibleForGroup51MessageThunk	keep	The original LDR-ip/BX-ip thunk forwards the physical operands unchanged to the group-51 eligibility predicate.
+func	func_0209c0b0	EventMessage_StartScriptGroup51UnitMessageTask	keep	The script caller starts the group-51 unit-message task through this wrapper with its final flag set.
+func	func_0209c0c0	EventMessage_StartActionListGroup51UnitMessageTask	keep	The action-list presenter starts the group-51 unit-message task through this wrapper with its final flag clear.
+func	func_0209d7e0	EventScript_OpPlaceTemplateUnitsAndObjectsAndWait	keep	Places template units and objects and installs the original actor/request-queue wait predicate on success.
+func	func_0209dc54	EventScript_OpSetQuadVisibilityOrWaitSavedAnimations	keep	Either changes and saves the selected quad group visibility or applies saved animations and waits on their completion predicate.
+func	func_0209ded0	EventScript_OpBeginOverlayLoadHandshakeAndWait	keep	Sets the overlay-load handshake to one and yields in the state resumed when the loader signals two.
+func	func_0209f5ec	EventScript_OpSetPendingSceneResourceEntry	keep	Original instructions forward the packed entry ID or fallback getter result into the pending scene-resource setter.
+func	func_020a2824	GraphicsHeap_IsSharedTextureHeapEmpty	keep	Tests the used size of logical heap one, also used for shared texture pixels, with the original scene-nine heap remapping.
+func	func_020ac120	MenuGraphics_InitializeClanPubUnitStrip	keep	The ClanPub script path uses this mode-two strip initializer, which collects mask-seven units and requests their resources.
+func	func_020ad230	MenuGraphics_ClearUnitStripScrollRequests	keep	Clears all twenty-four queued strip-scroll request flags, reports any prior request and optionally copies nine current unit entries.
+func	func_020af7e0	MenuGraphics_GetSubDisplayMessageTransitionState	keep	Reports the message-text transition state from the shared state and that text object's sub-BG layer.
+func	func_020af8a4	MenuGraphics_GetUpperSubDisplayTextTransitionState	keep	Reports the upper-text transition state from the shared state and that text object's sub-BG layer.
+func	func_020bc680	Unit_GetEventTemplateProperty	keep	Uses the unit's template index to read the selected field from the loaded event-template records, preserving zero-on-unavailable behavior.
+func	func_020bd0ac	Unit_ClearSavedIndexByteList	keep	Clears the exact eight-byte list populated by Unit_AppendIndexToSavedByteList.
+func	func_020bd174	Unit_ResetSavedBattleSlotDirectionStorage	keep	Clears twenty bytes starting at saved battle-slot direction storage without classifying the two bytes beyond the eighteen direction entries.
+func	func_020c13c0	ScriptBuiltin_ResetCurrentActionCommands	keep	The AI VM table wrapper resets the current action commands and returns continuation code two.
+func	func_020c18e0	ScriptBuiltin_BuildAiActionCandidatesForUnits	keep	Decodes the VM operand and current-unit flags, builds the AI action candidates and stores the returned result.
+func	func_020c19e4	ScriptBuiltin_SelectAiActionAbilityAndPosition	keep	Decodes the VM operands, delegates ability-and-position selection and copies the requested paired outputs.
+func	func_020c23b4	ScriptBuiltin_RemoveAiAbilityByKey	keep	Finds the decoded key in the current AI ability list and removes its node when present.
+func	func_020c2690	ScriptBuiltin_SelectAiActionForTargetUnit	keep	Delegates target-unit AI action selection and retains the original repeated first-output gate when copying paired coordinates.
+func	func_020c304c	Battle_AccumulateUnitInfluenceOnAiGrid	keep	Adds saturated Manhattan-distance-weighted unit contributions to the selected AI grid channel under the original relation and flag gates.
+func	func_020c31d8	Battle_AccumulateAiUnitInfluenceGrid	keep	Accumulates eligible other battle units into the influence grid and optionally yields after every three processed units.
+func	func_020c3554	Battle_MarkExcessAiAbilityCandidates	keep	Randomizes and sorts records for the derived limit before marking excess ability records except code 0x31f.
+func	func_020c4c64	Battle_GetAiPositionCandidate	keep	Returns the indexed AI position record with the existing upper-bound check and no added negative-index guard.
+func	func_020c4e50	Battle_BuildAiPlacementPositionCandidates	keep	Tests grid tiles for ability placement and allocates candidate records with the copied grid scores and target-unit tile.
+func	func_020c5758	Battle_CollectAiAbilityTilesForUnitFootprint	keep	Builds ability tiles around each unit-footprint tile and appends unique coordinates within the supplied destination limit.
+func	func_020c5850	Battle_ApplyAiTargetEligibilityToPositionGrid	keep	Applies target eligibility and the original reaction-distance mask to raise valid grid scores or mark them invalid.
+func	func_020c60ec	Battle_PushAiTileListLevel	keep	Increments the level selecting the nested 0x802-byte AI tile-list storage used by ability-position searches.
+func	func_020c60fc	Battle_PopAiTileListLevel	keep	Decrements that AI tile-list level while preserving the original unchecked arithmetic.
+func	func_020c629c	Battle_AccumulateAiEvaluationMasks	keep	ORs both three-word evaluation-mask arrays into the aggregate AI action record.
+func	func_020c63ec	Battle_ApplyAiReactionAbilityFlags	keep	Tests the target reaction ability against evaluation masks and updates candidate flags and values for the original code cases.
+func	func_020c7448	Battle_ScoreAndSortAiActionCandidates	keep	Recomputes candidate scores under the requested raw mode and modifiers, sorts their pointers and rebuilds the action list.
+func	func_020c7ea8	Battle_IsTileInAiAbilityTileList	keep	Builds the AI ability tile list and tests whether the supplied tile pair occurs in it.
+func	func_020c8240	Battle_SelectAiAbilityTargetPositionAndMarkFailure	keep	Delegates target-position selection and sets failure mask 0x40 on the matching action record when the return is nonpositive.
+func	func_020c8fc0	Battle_FindUnoccupiedAiAbilityTile	keep	Retains unoccupied ability tiles and chooses a sorted-grid coordinate with the original unchecked top-quarter random divisor.
+func	func_020c9968	Battle_InvalidateAiActionCandidatesByFlags	keep	Filters the original incoming-r10 candidate chain using signed-value and outcome-mask tests, setting matching scores to minus one.
+func	func_020c9d98	Battle_RandomizeAndSortAiAbilityRecordsForLimit	keep	When above the limit, assigns random keys and sorts the records through the comparator retaining the special 0x31f treatment.
+func	func_020cbab8	ResourceLoad_GetEntryDataHeader	keep	Returns the first loaded entry-data payload used as the placement and object-table header.
+func	func_020da0d0	BattleScriptNative_StartSingleUnitStripTransition	keep	The battle VM wrapper decodes one unit and starts a one-entry strip transition with the fixed final flag set.
+func	func_020da47c	BattleScriptNative_SetMapQuadGroupVisibleAndSaveState	keep	The battle VM wrapper decodes the group and visibility and forwards the narrowed group ID to the saved-state setter.
+func	func_020e0900	UiWindow_HideFixedPointValue	keep	Hides the shared fixed-point-value window only when present and outside the original inactive and closing states.
+func	func_020e6268	UiWindow_CreateResourceRequestDisplay	keep	Creates the object with the resource-request display handler and sets its full-screen rectangle.
+func	func_020e6380	UiWindow_IsDefaultNumericWindowPresent	keep	Tests the default numeric-window pointer shared with UiWindow_GetDefaultNumericWindowState.
+func	func_020e64d0	UiWindow_SetDefaultNumericWindowDrawPriority	keep	Sets the default numeric window's draw priority only when its shared pointer is nonnull.
+func	func_020ebd50	MenuGraphics_SetSubScreenLayoutResetPending	keep	Stores the flag that the sub-screen task consumes to configure its layout and reset the sub display.
+func	func_020ec018	BattleScript_CallFunctionWithUnitArguments	keep	Validates the unit and pushes it with the extra operand before calling BattleScript VM function one with frame preservation.
+func	func_020ec800	BattleVisual_StartUnitPresentationTask	keep	Starts the task that runs the unit-presentation sequence and clears its shared handle, packing both boolean operands into task data.
+func	func_020f0214	EfxElement_InitializeRibbonSegments	keep	The kind-fifteen initializer seeds the position-history channels and segment state consumed by the ribbon renderer.
+func	func_020f0314	EfxElement_UpdateRibbonSegments	keep	The kind-fifteen update advances common state and its position-history channels before ribbon drawing.
+func	func_020f354c	MenuWidget_CollectFilteredEntryIds	keep	Implements the bounded filtered entry-ID enumeration forwarded by MenuWidget_CollectFilteredEntryIdsThunk.
+func	func_020f4124	ClanPub_ApplyEntrySlotObjectAssociations	keep	Assigns the entry ID and association flags to each slot object, distinguishes slot zero and recomputes the saved association count.
+func	func_020f87d0	MenuWidget_RunHostListOverlayTask	keep	Runs the host-list overlay lifecycle, including resource loading, list selection, ClanPub snapshot handoff and queued-script transitions.
+func	func_020fa810	BattleMapObject_NormalizeAuxPlaybackSelectorThunk	keep	The original wrapper forwards its selector to BattleMapObject_NormalizeAuxPlaybackSelector for unit-list effect presentation.
+func	func_020faea8	BattleMapObject_HasEligibleFootprintInteraction	keep	Checks unit eligibility and searches every footprint tile for a type-zero interaction entry.
+func	func_020ffa54	UiWindow_HandleEntryResultsListMessage	keep	The registered handler loads and builds the entry-results list, applies and displays results, and handles dismissal and resource cleanup.
+func	func_021050fc	MenuWidget_CanStepCompositeListSelection	keep	Requires at least two choices in the active composite list or filtered entry set before selection stepping.
+func	func_02106558	MenuWidget_RunCompositeListOverlayTask	keep	Runs the composite-list overlay lifecycle, including resource loading, selection, ClanPub snapshot handoff and queued-script transitions.

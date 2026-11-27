@@ -1,0 +1,52 @@
+func	func_02022e8c	EfxAux_SetPlaybackBuffersSuspended	keep	Schedules delayed buffer release and suspension for nonzero input, while zero clears suspension and conditionally allocates playback buffers.
+func	func_02023f9c	EfxMapController_GetRectangleCutoutBuffer	keep	Returns the controller pointer allocated for rectangle cutouts and freed by its resource-release path.
+func	func_02024904	Efx_RequestUnitHideSequenceResource	keep	The original void wrapper requests resource 0xa7 variant 4 before the matched unit-hide sequences consume its physical return value.
+func	func_02026ec0	Efx_SetSceneRuntimeState	keep	Writes the word read by Efx_GetSceneRuntimeState and switched on by Efx_UpdateSceneRuntime.
+func	func_02027f10	Efx_BeginBattlePresentationOverrides	keep	The presentation entry path suspends strip and texture updates, adjusts audio controls and defers cutout disabling.
+func	func_02027fb8	Efx_EndBattlePresentationOverrides	keep	The paired presentation exit resumes strip and texture updates, restores audio controls and conditionally enables cutouts.
+func	func_02029384	EfxTransform_ReleaseExceptCurrentAndKey	keep	Unlinks and frees nodes whose byte key matches neither the current instance key nor the supplied low-byte key.
+func	func_02031740	EfxElement_BuildMotionAlignmentMatrix	keep	Returns the matrix built from current and previous positions through the helper that retains motion direction and constructs its basis.
+func	func_02032bb8	EfxElement_InitializeMesh	keep	The kind-five initializer sets common state, mesh curves and randomized mesh component state.
+func	func_02032cc0	EfxElement_UpdateMesh	keep	The kind-five updater advances common state and then the mesh curve and transform state when processing continues.
+func	func_020334f0	EfxElement_InitializeSprite	keep	The kind-two initializer sets common state, sprite curves and frame or sequence playback state.
+func	func_020337a0	EfxElement_UpdateSprite	keep	The kind-two updater advances common and sprite transforms and conditionally increments the sequence cursor by the time step.
+func	func_02034164	Efx_DrawSpriteResourceFrame	keep	Resolves frame pieces, applies color, alpha, flips and transforms, and submits textured quads while returning zero for a missing frame.
+func	func_020351ec	Efx_PrepareUnblendedMeshAttributes	keep	Allocates scratch attributes, modulates mesh colors and copies texture-coordinate and vertex arrays without interpolation.
+func	func_02036590	Efx_TransformScaledUTextureCoordinates	keep	Scales the first texture coordinate and adds offsets using the original unsigned arithmetic and second-coordinate mask.
+func	func_020365e8	Efx_TransformAndSwapScaledUTextureCoordinates	keep	Applies first-coordinate scaling and offsets, then writes the transformed texture coordinates in exchanged order.
+func	func_02036640	Efx_ScaleAndBiasTextureCoordinates	keep	Independently scales both texture coordinates and subtracts 0x800 from each component.
+func	func_02037498	Efx_GetSpriteSequenceEntryForPlaybackState	keep	Uses the playback-state bytes to walk timed entries and jumps with distinct hold, loop and stop handling.
+func	func_0203a008	EfxSequence_RequestReleaseOtherCommands	keep	Releases all but the specified command immediately below two or records that command and pending-release timing otherwise.
+func	func_02042d8c	Map_IsTileAllowedForMovementProfile	keep	Rejects invalid or blocked tiles and applies flag masks selected by the movement-profile byte.
+func	func_020444c0	Battle_CollectFilteredDiamondTiles	keep	Enumerates the center and Manhattan rings through the shared height, tile, footprint and optional occupancy filters.
+func	func_02044748	Battle_CollectHeightLimitedRayTiles	keep	Steps the supplied ray within map bounds and applies the remaining-range-dependent height envelope.
+func	func_020448fc	Battle_CollectCardinalHeightLimitedRayTiles	keep	Invokes the height-limited ray collector with four signed cardinal direction pairs and sums their counts.
+func	func_020449c0	Battle_CollectRayTilesWithinHeightDifference	keep	Collects ray tiles within an absolute height difference while retaining bounds, tile and optional footprint filtering.
+func	func_02044b74	Battle_CollectBidirectionalLineTiles	keep	Combines height-difference ray collection in the supplied direction and its negation.
+func	func_02044c4c	Battle_CollectCrossTiles	keep	Combines the horizontal and vertical bidirectional collectors around the same center.
+func	func_02044da4	Battle_CollectFootprintAdjacentTiles	keep	Collects a radius-one diamond excluding the small footprint or twelve filtered perimeter positions around the larger footprint.
+func	func_02044f84	Battle_CollectFilteredUnitPositions	keep	Collects battle-slot positions under the original raw eligibility masks and optional supplied-unit position substitution.
+func	func_02045088	Battle_CollectDirectionalOffsetTiles	keep	Selects a direction-specific four-offset table and collects positions passing the shared tile and height filter.
+func	func_02045178	Battle_CollectAllDirectionalOffsetTiles	keep	Runs the directional-offset collector toward all four cardinal targets and accumulates its results.
+func	func_02045218	Battle_CollectThreeParallelRayTiles	keep	Chooses the dominant cardinal direction and combines three parallel rays with the original starting offsets.
+func	func_0204540c	Battle_CollectFourDirectionalWideRayTiles	keep	Combines the three-parallel-ray operation for four cardinal targets.
+func	func_02046b68	Battle_CollectUnitFootprintTargetTiles	keep	Collects a qualifying footprint tile for each filtered unit and preserves origin inclusion and raw-mode ordering.
+func	func_0204717c	Battle_CalculateAbilityTargetCameraPosition	keep	Computes the camera position from the rendered actor or projected ability-tile centroid with the existing screen offsets.
+func	func_02048e3c	Unit_IsFlagDrivenAnimationId	keep	Scans unit-flag records for a matching animation halfword below 0xff.
+func	func_02048e9c	Unit_GetFirstFlagAnimationId	keep	Returns the first valid animation in flag-record order and its flag index, defaulting to animation one.
+func	func_02057958	UnitActorManager_AdjustUnitOrderReadinessCost	keep	Adds to the unit-order cost field, clamps it to zero through one hundred and stores the halfword.
+func	func_0205797c	UnitActorManager_SetUnitOrderReadinessCost	keep	Writes the halfword passed as the manager rebuild cost without applying the adjustment helper clamp.
+func	func_02057d30	UnitActorManager_SetRecycledAnimationCachePreference	keep	Writes the low-bit preference consumed by the recycled-animation-cache query.
+func	func_02058200	UnitActor_IsBaseOrFlagAnimationId	keep	Recognizes identifiers zero through five or 0x11 and animation identifiers present in unit-flag records.
+func	func_0205c400	Battle_FindTraversableTileBeyondUnit	keep	Searches increasing positive-Y rows beyond the reference unit for a free traversable tile under the original relation and height guards.
+func	func_0205c6bc	Battle_ChooseRandomTraversableDestination	keep	Enumerates free traversable tiles and randomly selects a distance group and member with an origin fallback.
+func	func_0205c904	Battle_FindNearbyTraversableUnitDestination	keep	Searches two nearby offset groups for the nearest traversable candidate while preserving occupancy testing at the reference coordinates.
+func	func_02060bfc	Unit_SetFlagCounter	keep	Writes the unit counter byte selected by the flag record counter index.
+func	func_02061370	Battle_SetUnitReadinessAboveOrderLeader	keep	Handles the leader priority flag and assigns signed readiness from the leader plus ten or the fixed value 110.
+func	func_02061da8	Unit_ClearReciprocalFlagRelation	keep	Clears the reciprocal flag pair and counters through the linked unit while preserving null guards and the recursive alternate-side case.
+func	func_020623ec	Unit_GetStateAnimationId	keep	Selects the first flag-provided animation with the existing flag-two override and fallback used by actor animation switching.
+func	func_020631c8	Battle_CollectUnitCenteredDiamondTiles	keep	Calls the fixed radius-sixteen diamond collector around the unit with the existing height threshold and footprint exclusion.
+func	func_02063204	Battle_SelectUnitsForFreeTiles	keep	Sorts remaining units for free candidate tiles, selects terrain-compatible units and compacts the resulting selections.
+func	func_02063d78	Battle_CheckReactionAbilityFromUnitFlags	keep	Passes the unit flag bitset to the reaction checker and preserves its reaction identifier output and eligibility result.
+func	func_02064b60	Battle_RefreshUnitDerivedProperties	keep	Collects the mode-five unit list and updates derived properties for each corresponding battle slot.
+func	func_020663d0	Battle_BuildAdjacentUnitRelationScores	keep	Merges qualifying traversable footprint-adjacent tiles and computes the original relation-sensitive counts and encoded scores.

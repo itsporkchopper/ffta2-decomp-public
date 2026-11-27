@@ -1,0 +1,4 @@
+func	func_ov007_0213da58	MenuWidget_CanChangeCompositeEntry	keep	Its active-state readiness, child, delay and close-state guards gate entry cycling in three main flow controllers whose calls explicitly target overlay seven.
+func	func_ov007_0213db68	MenuWidget_IsCompositeContentRefreshIdle	keep	Tests active state four and the refresh bit set by ReconfigureCompositeMenu and cleared after message-seven content refresh, with callers explicitly relocated to overlay seven.
+func	func_ov007_0213db9c	MenuWidget_SetCompositeInputEnabled	keep	Updates the child content-view gate and stores the low input-enable bit tested by composite message twelve, with all six main calls explicitly targeting overlay seven.
+func	func_ov007_0213e604	MenuWidget_FindPackedChoiceTypeByKey	keep	Searches six-byte choice records by key byte and returns their packed type or six, supplying the host list-view mapping through overlay-seven-qualified calls.

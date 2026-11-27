@@ -1,0 +1,56 @@
+func	func_020666e4	Battle_ApplyUnitAdjacencyTileFlags	keep	Builds footprint-adjacency records and writes their encoded scores into saved tile-flag layer two after filling its background.
+func	func_020667ec	Battle_ClearUnitAdjacencyTileFlags	keep	Clears saved tile-flag layer two across the map and calls Unit_MarkAllBattleSlotAdjacentTileCodes.
+func	func_02067370	BattleVisual_ReplaceUnitWithGeneratedUnit	keep	Creates and places a generated unit at the replaced unit's tile, presents the swap effect and removes the replaced unit.
+func	func_0206764c	Battle_RefreshUnitOrderStripAndWait	keep	Calls Battle_RefreshCurrentUnitOrderStrip and then UnitSelection_WaitUntilIdle with the supplied task.
+func	func_02068a48	ScriptBuiltin_GetFirstOrderedUnit	keep	Stores the first cached battle-order unit in the VM result, rebuilding a one-entry order when the cached entry is zero.
+func	func_02069080	ScriptBuiltin_IsUnitTileSearchDestinationAllowed	keep	Decodes a unit and destination, ensures the actor's tile-search request exists and stores its destination-allowed result.
+func	func_02069460	ScriptBuiltin_InitializeBattleOrderStripAndWait	keep	Clears the existing battle flag, yields until order-strip initialization succeeds and waits for unit selection to become idle.
+func	func_0206a8b4	ScriptBuiltin_RequestStatusIconVisibility	keep	Decodes a boolean that requests status-icon fade-in and selection rebuild or status-icon fade-out.
+func	func_0206a9d4	ScriptBuiltin_RunUnitActionCommand	keep	Decodes a unit and numeric command, dispatches the existing calculation and visual branches and waits for requested state transitions.
+func	func_0206b024	ScriptBuiltin_SetPresentationContextActive	keep	Decodes a boolean and begins or ends the battle presentation context using the current runtime task.
+func	func_0206c320	ScriptBuiltin_SetUnitStripEntryFlag	keep	Decodes an entry identifier and boolean and forwards a normalized value to MenuGraphics_SetUnitStripEntryFlag.
+func	func_0206c458	ScriptBuiltin_ResolveAndPresentUnitAction	keep	Builds the action descriptor from six VM operands, turns the unit, resolves its action sequence and presents the result list.
+func	func_0206c760	Battle_ExecuteAndPresentUnitAbility	keep	Builds the requested unit ability action, presents its results, updates derived properties and frees the action list before restoring icons.
+func	func_0206deec	UnitActor_GetEffectAttachmentPosition	keep	Gets the unit actor's effective render position and conditionally subtracts eight from its Y component for attachment callers.
+func	func_02070564	BattleResult_SumSelfValueChanges	keep	Accumulates the two signed value channels only from records marked as self effects, whose evaluator substitutes the source unit as recipient.
+func	func_02070630	BattleResult_CalculateAverageHitChance	keep	Averages nonzero effect probability fields that the evaluator uses for percent-chance tests, retaining minimum-one and byte-result behavior.
+func	func_020706b8	BattleResult_SumTargetValueChanges	keep	Accumulates the two signed value channels only from records without the evaluator's self-effect marker.
+func	func_02070acc	Battle_CalculateAbilityEffectResults	keep	Evaluates up to four ability components through BattleCalc and builds their result records under the existing simulation and mutation modes.
+func	func_02071d24	Battle_TestAbilityTargetArea	keep	Builds the ability area and tests its eligible unit, center-tile and map-object conditions under the existing selection modes.
+func	func_02072690	Battle_ReleaseActionResultNode	keep	Removes and frees nodes from all three unit-result lists, unlinks the owning action-result node and frees it.
+func	func_020751f8	Battle_RunAbilityTargetSelection	keep	Dispatches ability direction, unit and tile target selection and then restores highlighting, cursor-related state and unit selection.
+func	func_02075690	Battle_AppendResultNotifications	keep	Allocates typed result notifications whose list is presented as messages and unit summaries by BattleVisual_RunMessageAndUnitSummaryList.
+func	func_020758d8	BattleResult_BuildUnitPresentation	keep	Combines effect flags, signed value channels, state arrays and animation choices into the per-unit presentation record.
+func	func_02075f40	Battle_QueueUnitFollowupAction	keep	Creates or merges unit-keyed follow-up records, preserving the special accumulated-value and chained-record cases consumed by follow-up resolution.
+func	func_020760ac	BattleResult_HasNonemptyUnitPresentations	keep	Returns true when any counted unit-presentation entry lacks the empty-result mask set by the presentation builder.
+func	func_020760e8	BattleResult_SumPresentationValueChanges	keep	Adds or subtracts the two presentation value types across qualifying entries using the original signed-halfword accumulators.
+func	func_020764f0	Battle_FindFirstResultUnitSlot	keep	Finds the first eligible result unit through the override mapping or falls back to the first occupied battle slot.
+func	func_02076560	Battle_FindNextResultUnitSlot	keep	Continues eligible result-unit traversal after the requested slot or uses the next occupied slot when no result list is supplied.
+func	func_020766e8	Battle_AppendUnitStateChangeRecord	keep	Takes a work-buffer record, fills its unit, state-change category and flag fields and appends it to the state-change list.
+func	func_0207702c	Battle_FindEligibleAbilityTargetTile	keep	Returns the first supplied tile containing a direction-qualified unit with a nonzero ability target-result class.
+func	func_020770c4	Battle_ApplyAbilityResourceCost	keep	Applies the calculated ability cost or alternate resource adjustment, preserving the insufficient-resource failure and pre-adjustment return value.
+func	func_02077200	Battle_ResolveSelfAbilityEffects	keep	Evaluates source-only ability effects, builds their unit presentations and notifications and records resulting state changes.
+func	func_0207a444	Battle_ResolveActionWithWeaponOverride	keep	Saves equipped-weapon bytes, conditionally clears them for action resolution, restores them and finalizes the last result node.
+func	func_0207a874	Battle_DisplaceContiguousActionTargets	keep	Moves action targets and collected contiguous units by the action direction and queues and processes their tile interactions.
+func	func_0207b898	Battle_AppendActionResultNode	keep	Allocates and clears a 0x48-byte action-result node, assigns its list index and appends it to the owner's result list.
+func	func_0207b8dc	Battle_AppendUnitResultNode	keep	Allocates and clears a 0x17c-byte unit-result node and indexes and appends it to the selected action-result list.
+func	func_0207b978	Battle_GetActionNotificationList	keep	Returns the notification-list head that the action presenter passes to BattleVisual_RunMessageAndUnitSummaryList.
+func	func_0207b988	Battle_GetPreviousActionResultNode	keep	Returns the intrusive previous-node pointer used to reuse the preceding action-result node's target entries.
+func	func_0207bbfc	Battle_ResolveActionSequence	keep	Resolves the supplied action descriptors, merges special results, processes follow-ups and appends learned-ability notifications.
+func	func_02081b38	BattleVisual_ReconcileActorsAfterPresentation	keep	Releases or restores affected actors, refreshes changed resources and the order strip and performs deferred unit cleanup at presentation exit.
+func	func_02082f30	Battle_ApplyTemporaryUnitPositionOverrides	keep	Saves paired unit positions, invalidates the original unit's coordinates and moves its eligible replacement onto that tile temporarily.
+func	func_020831d8	Battle_RestoreTemporaryUnitPositions	keep	Restores both saved battle-slot tile-coordinate pairs for each temporary position-override record.
+func	func_02083260	Battle_FindPositionOverrideOriginalUnit	keep	Searches override records by replacement unit and returns the paired original unit or zero.
+func	func_02089d88	Scene_RunQueuedActionConfirmation	keep	Runs the choice prompt and on result zero calls the helper that clears the script queue, processes the scene action and enqueues its terminator.
+func	func_02089e6c	Scene_RunPartyMenuAndWait	keep	Starts the PartyMenu task if absent and yields until Scene_GetMenuTaskHandle reports zero.
+func	func_0208a2a8	Scene_RunMenuTaskThunk	keep	The registered task entry directly calls Scene_RunMenuTask without introducing any additional operation.
+func	func_020901dc	Map_IsTileCellValid	keep	Requires ready map data and a nonnull tile cell whose invalidation mask 0x80000000 is clear.
+func	func_02090424	Map_SetSavedTileHighBit	keep	Sets cell mask 0x20000000 when saved-state replay observes saved tile bit 0x80, after readiness and cell checks.
+func	func_0209046c	Map_ClearSavedTileHighBit	keep	Clears cell mask 0x20000000 when saved-state replay observes saved tile bit 0x80 clear, after readiness and cell checks.
+func	func_02091738	EventScript_SetEffectSignaledUnit	keep	Stores the effect-signaled unit supplied by timed effect events, with a null guard on the event-script manager.
+func	func_02092808	Battle_GetTileSearchNode	keep	Returns the six-byte tile-search node at the supplied coordinates using the request's grid width and embedded node base.
+func	func_02092820	Battle_GetTileSearchDropLimit	keep	Returns the movement profile's signed descending-height limit, substituting 255 for mode five.
+func	func_02092834	Battle_IsTileSearchHeightStepAllowed	keep	Checks signed tile-height differences against the profile's separate ascent and descent magnitudes and bypasses them in mode five.
+func	func_02092dbc	Battle_BuildTileSearchCostGrid	keep	Expands a tile-search queue through traversable neighbors and updates node costs, predecessor coordinates and the secondary tie-break metric.
+func	func_020931d0	Battle_ProcessTileSearchRequestQueue	keep	Marks each queued tile search active, builds its cost grid, marks completion, invokes its callback and removes it from the queue.
+func	func_02093bb8	EventScript_GetSceneResourceEntryId	keep	Returns the scene resource-selection entry written by EventScript_ResetAndSelectSceneResources, normalizing zero and 0xffff to zero.

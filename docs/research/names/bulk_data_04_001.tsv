@@ -1,0 +1,35 @@
+data	data_021197f0	gEfxAuxIndexedMagicResourceIds	keep	The 16-byte object contains four resource IDs returned by the indexed getter and passed to Efx_RequestMagicResource.
+data	data_0211b120	gUiWindowUnitSummaryItemVisibilityMasks	keep	The four mask bytes determine whether each unit-summary row item survives or becomes 0xffff.
+data	data_0211b5f4	gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor	keep	The full eight-byte type-eight descriptor starts the sequence host load group and routes through the sound-player loading path.
+data	data_0211b614	gUiObjPulsingImageElementIds	keep	The six bytes contain three halfword IDs passed to UiElement_FindById before pulsing image opacity updates.
+data	data_0211b710	gMenuGraphicsAnimatedSubSpriteYPositions	keep	The copied 20-byte table supplies the vertical offset argument consumed by MenuGraphics_DrawSubSprites.
+data	data_0211b868	gItemSelectRowIndicatorVisibilityFlags	keep	The 48-byte table contains four triples applied to visibility bit 22 of row elements nine through eleven.
+data	data_0211be1c	gFileEntryPcIndexSizePath	keep	The complete terminated 16-byte path storage is used to obtain the packed-index allocation size.
+data	data_0211be2c	gFileEntryPcIndexReadPath	keep	The separate terminated 16-byte path storage selects the packed-index blocking read.
+data	data_0211be3c	gFileEntryEffectTableSizePath	keep	The complete terminated 24-byte path storage sizes the effect-table allocation.
+data	data_0211be54	gFileEntryEffectTableReadPath	keep	The separate terminated 24-byte path storage selects the blocking read into the effect-table allocation.
+data	data_0211be6c	gFileEntryPcArchiveOpenPath	keep	The complete terminated 16-byte path storage is passed to FS_OpenFile for the packed archive.
+data	data_0211bec4	gEfxPoolCommonArchivePollingExclusionMarker	keep	The terminated marker and zero padding occupy all 16 bytes and exclude matching filenames from sound-archive polling.
+data	data_0211bed4	gEfxPoolSumnArchivePollingExclusionMarker	keep	The terminated eight-byte marker excludes matching filenames from polling without assigning an expanded meaning to its abbreviation.
+data	data_0211bedc	gEfxPoolResourceHeapOverrideIds	keep	The 16 bytes hold seven resource IDs and a zero terminator scanned for heap overrides, while biased accesses beyond the object remain distinct.
+data	data_0211beec	gEfxPoolSequenceMapSelectors	keep	The 81 signed bytes form nine nine-byte selector rows with explicit minus-one rejection in the mapped-sequence starter.
+data	data_0211bf3d	gEfxPoolMappedSequenceIds	keep	The 28 signed bytes form four seven-byte sequence-ID rows consumed with the original unchecked selector arithmetic.
+data	data_0211bf80	gEfxSceneColorTransitionStep	keep	The entire signed word steps the color-transition countdown and scales actor, palette and map-layer interpolation updates.
+data	data_0211bfb8	gEfxTextureResourceHeapId	keep	The full word is set or reset and passed as the texture allocation heap ID during resource uploads.
+data	data_0211c004	gScriptBuiltinDiscardArgumentFormat	keep	The four-byte terminated format supplies the single discarded argument to ScriptVm_ReadArguments.
+data	data_0211c008	gScriptBuiltinDiscardTwoArgumentsFormat	keep	The eight-byte terminated format contains the two conversions read into discarded arguments.
+data	data_0211c018	gScriptBuiltinGetMapDimensionsArgumentFormat	keep	The eight-byte terminated format reads the two destinations subsequently filled with map dimensions.
+data	data_0211c030	gScriptBuiltinDiscardFiveArgumentsFormat	keep	The 12-byte terminated format contains five conversions read into discarded argument locals.
+data	data_0211c03c	gScriptBuiltinDiscardFourArgumentsAndReturnZeroFormat	keep	The 12-byte terminated format reads four discarded arguments before the builtin stores result zero.
+data	data_0211c074	gScriptBuiltinDiscardArgumentAndReturnZeroFormat	keep	The four-byte terminated format reads one discarded argument before the builtin stores result zero.
+data	data_0211c110	gEfxOamSpriteGraphicsHeapSelector	keep	The entire word chooses the OBJ heap and transfer branch while reading OAM sprite graphics.
+data	data_0211c158	gEfxEventResourcePathPrefix	keep	The terminated prefix and padding fill 16 bytes and initialize the event-resource path before its numbered suffix is appended.
+data	data_0211c168	gEfxEventResourceFilenameFormat	keep	The complete 12-byte terminated format produces the numbered suffix for the event-resource size query.
+data	data_0211c174	gEfxMapCommonResourcePathPrefix	keep	The complete terminated 20-byte prefix initializes the map-common resource path before suffix concatenation.
+data	data_0211c188	gEfxMapCommonResourceFilenameFormat	keep	The complete 12-byte terminated format produces the numbered map-common resource filename suffix.
+data	data_0211c194	gEfxMagicResourcePathPrefix	keep	The terminated prefix and padding fill 16 bytes and initialize both magic-resource path branches.
+data	data_0211c1a4	gEfxMagicResourceFilenameFormat	keep	The complete 12-byte terminated format produces the numbered filename suffix for both magic-resource branches.
+data	data_0211c1b0	gEfxWorldMapCommonResourcePathFormat	keep	The 36-byte terminated path format incorporates the language resource code before opening the World Map common resource.
+data	data_0211c1d4	gEfxAuctionCommonResourcePathFormat	keep	The 36-byte terminated path format incorporates the language resource code before opening the Auction common resource.
+data	data_0211c1f8	gEfxTitleCommonResourceFilePath	keep	The complete terminated 32-byte path storage supplies the fixed title-common resource branch.
+data	data_0211c218	gEfxLocalizedTitleLoopDirectoryFormat	keep	The terminated directory format and padding fill 24 bytes and insert the language code before the numbered title-loop suffix.

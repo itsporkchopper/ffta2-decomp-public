@@ -23,12 +23,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first fifteen bulk landings covered 2320 verified aliases. The
-sixteenth adds 131 functions and 37 initialized data objects. The
-tree has 7169/9968 global names and 11755 scoped bindings. The verdict
+The first sixteen bulk landings covered 2488 verified aliases. The
+seventeenth adds 175 functions and 35 initialized data objects. The
+tree has 7379/9968 global names and 11755 scoped bindings. The verdict
 tables are under docs/research/names/.
 
-The active wave has 286 functions in bulk_body_16/ including four
-overlay functions, and 48 initialized main data candidates in
-bulk_data_04/. Review full linked extents and check stale status.
+The active wave has 111 functions in bulk_body_17/ including four
+overlay functions, and 56 initialized main data candidates in
+bulk_data_05/. Review full linked extents and check stale status.
 The five OV006/010/015 initialized data holds still need fuller evidence.
