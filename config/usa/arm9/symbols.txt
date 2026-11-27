@@ -6528,7 +6528,8 @@ gFileEntryPcArchiveOpenPath kind:data(any) addr:0x0211be6c
 gEfxScenePlaybackGateAndAuxAlphaStorage kind:data(any) addr:0x0211be7c
 gCommonCTrapPath kind:data(any) addr:0x0211be84
 gCommonCKirariPath kind:data(any) addr:0x0211bea0
-data_0211bebc kind:data(any) addr:0x0211bebc
+gEfxAuxTilePlaybackIndexBySelectorPrefix kind:data(any) addr:0x0211bebc
+data_0211bec1 kind:data(any) addr:0x0211bec1
 gEfxPoolCommonArchivePollingExclusionMarker kind:data(any) addr:0x0211bec4
 gEfxPoolSumnArchivePollingExclusionMarker kind:data(any) addr:0x0211bed4
 gEfxPoolResourceHeapOverrideIds kind:data(any) addr:0x0211bedc
@@ -6915,7 +6916,8 @@ gMenuGraphicsMessageLineTextObjectId kind:data(any) addr:0x0211d2b8
 gMenuGraphicsUnitStripFirstSlotX kind:data(any) addr:0x0211d2bc
 gMenuGraphicsUnitStripSlotXPositionsAfterFirst kind:data(any) addr:0x0211d2be
 data_0211d2e8 kind:data(any) addr:0x0211d2e8
-data_0211d304 kind:data(any) addr:0x0211d304
+gMenuGraphicsUnitAnimationPhaseTransferSelectors kind:data(any) addr:0x0211d304
+data_0211d308 kind:data(any) addr:0x0211d308
 gAtlPakPath kind:data(any) addr:0x0211d30c
 gMenuSubResPosLoadPathFmt kind:data(any) addr:0x0211d324
 gAtlRomIndexPath kind:data(any) addr:0x0211d344
