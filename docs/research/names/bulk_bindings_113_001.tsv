@@ -1,0 +1,47 @@
+field	Obj_ProcessListInput|field:S.f19c|f19c	hitRectStorage	keep	The hit initializer stores this registered rectangle storage and input processing uses it for row and scrollbar queries.
+field	Obj_ProcessListInput|field:S.f1a4|f1a4	listStatusCode	keep	This word receives input status codes and Obj_GetStateById returns the same offset 0x1a4.
+field	Obj_ProcessListInput|field:S.b4|b4	isCurrent	keep	Obj_SetCurrentById sets this bit at offset 0x270 and new list input is gated on it.
+field	Obj_ProcessListInput|field:S.b9|b9	confirmationSoundsSuppressed	keep	This bit skips both successful-confirmation and disabled-choice sounds after their status writes.
+field	Obj_ProcessListInput|field:S.b10|b10	cancellationSoundSuppressed	keep	This bit skips the cancellation sound after status nine and the narrowed input mask are stored.
+field	Obj_ProcessListInput|field:S.f688|f688	scrollPixelsRemaining	keep	This signed word starts at sixteen for a row scroll and decreases by four after each four-pixel translation.
+field	Obj_ProcessListInput|field:S.b68c|b68c	choiceCount	keep	The row builder stores the total choice count in this byte used for navigation bounds and wrap endpoints.
+field	Obj_ProcessListInput|field:S.b68d|b68d	visibleChoiceRowCount	keep	The constructor stores the configured visible-row count in this byte used for viewport and page calculations.
+field	Obj_ProcessListInput|field:S.b68e|b68e	selectedChoice	keep	This byte indexes the selected item and changes with directional, page and touch navigation.
+field	Obj_ProcessListInput|field:S.b68f|b68f	selectionRowWithinView	keep	This byte tracks the selected row within the view and its difference from the absolute choice identifies the first visible choice.
+field	Obj_ProcessListInput|field:S.f690|f690	rowScrollState	keep	States one and two translate rows in opposite directions before resetting this state to zero for input.
+field	Obj_ProcessListInput|field:S.b698|b698	scrollbarEnabled	keep	The row builder sets this byte when choices exceed visible rows and input processing gates scrollbar paging on it.
+field	Obj_ProcessListInput|field:S.b699|b699	scrollbarTrackHeight	keep	The constructor derives this byte from window height and the thumb calculation subtracts twenty-four from it.
+field	Obj_ProcessListInput|field:S.f820|f820	heldInputCallback	keep	The constructor defaults this no-argument callback to Pad_GetHeld and input processing uses its return for the page modifier.
+field	Obj_ProcessListInput|field:S.f824|f824	pressedInputCallback	keep	The constructor defaults this callback to Pad_GetPressed and its return supplies confirmation, cancellation and wrap-trigger tests.
+field	Obj_ProcessListInput|field:S.f828|f828	repeatInputCallback	keep	The constructor defaults this callback to Pad_GetRepeat and its return supplies repeated directional navigation.
+field	Obj_ProcessListInput|field:S.h82c|h82c	confirmButtonMask	keep	This halfword defaults to one and masks confirmation input or supplies a synthesized touch confirmation.
+field	Obj_ProcessListInput|field:S.h82e|h82e	cancelButtonMask	keep	This halfword defaults to two and masks cancellation input including the restricted outside-touch release path.
+field	Obj_ProcessListInput|field:S.h830|h830	lastChoiceKeyMask	keep	Confirm and cancel paths narrow the effective input word here and Obj_GetLastChoiceKeyMaskById returns this halfword.
+field	Obj_ProcessListInput|field:S.h900|h900	touchSelectionRow	keep	A row hit writes this signed halfword whose difference from the selected view row updates the absolute choice.
+field	Obj_ProcessListInput|field:S.h902|h902	touchConfirmationRow	keep	Touch release confirms an equal remembered row while row changes replace this signed halfword or invalidate it with minus one.
+field	Obj_ProcessListInput|field:S.b906|b906	outsideTouchPending	keep	A press missing all hit regions sets this byte and the original tests it on outside release before cancellation.
+field	Obj_ProcessListInput|field:S.b907|b907	outsideTouchCancelDisabled	keep	The constructor copies the configured bit to this byte and outside-release cancellation requires it to be zero.
+type	Obj_ProcessListInput|type|Fn	ListInputCallback	keep	This no-argument u32 function-pointer type matches the configured held, pressed and repeat input callbacks.
+type	Obj_ProcessListInput|type|S	ListWindowInputView	keep	The allocated 0x908-byte view retains every original gap and the 0x84-byte array at 0x79c crossing the separate row-upload pointer word at 0x81c.
+param	Obj_ProcessListInput|param:Obj_ProcessListInput|s0	window	keep	The active list-window updater passes this object for input handling and incremental row scrolling.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line56|b1	scrollReferenceChoiceIndex	keep	This signed-halfword reference starts at the old choice and adjusts on page wrap before deriving the narrowed row-translation distance.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line57|t4	visibleRowCount	keep	This signed word receives the visible-row byte in the page-down branch for page boundary arithmetic.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line58|c	controlHitIndex	keep	This carrier receives control-region indices and indexes the original twenty-byte hit record to read its Y origin.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line59|v8	thumbTrackHeight	keep	This signed span is the configured track-height byte minus twenty-four and supplies thumb size and offset calculations.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line60|r11	effectiveHeldButtons	keep	This word holds the held-input callback result or the synthesized 0x400 page-modifier mask.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line61|r4	touchHitIndex	keep	This carrier holds row or filtered scrollbar hit indices and the synthesized direction indices one and two.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line62|s	listWindow	keep	This local aliases the input list object throughout navigation, hit testing and scroll updates.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line63|r5	effectivePressedButtons	keep	This word begins with pressed input and touch handling replaces or augments it before action and wrap tests.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line64|b7	previousSelectionRowWithinView	keep	The page-scroll branch saves the previous selected view-row byte here before changing the selection relationship.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line65|d	firstVisibleChoiceIndex	keep	This signed difference between selected choice and selected view row supplies the thumb-offset calculation.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line66|t2	choiceCountByte	keep	The page-down branch saves the total-choice byte here for comparison with the next page boundary.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line67|r6	effectiveRepeatButtons	keep	This word starts with repeated input and receives synthesized touch direction bits through original u16 narrowing.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line68|t	thumbOffset	keep	The original narrows the calculated thumb offset to u16 before promoting it into the signed center calculation.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line71|pr	touchCoordinatesYX	keep	Touch_GetPos writes X at element one and Y at element zero before those bytes reach the rectangle queries.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line72|v4	thumbHeight	keep	This signed value divides visible rows times usable track height by total choices before thumb comparisons.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line73|h	scrollbarHitStorage	keep	This pointer aliases the registered hit storage for scrollbar queries and direct hit-record coordinate reads.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line74|r8	choiceCount	keep	The scrollbar branch promotes the total-choice byte into this signed word used as its thumb arithmetic divisor.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line75|d3	firstVisibleChoiceIndexByte	keep	The page-scroll branch narrows selected choice minus selected view row to this byte before page-boundary calculations.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line76|r9	touchFlags	keep	This word holds Touch_GetFlags for the original press, drag, release and repeat mask tests.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line77|t3	nextPageFirstChoiceIndex	keep	This signed sum adds visible rows to the narrowed first-visible index for the page-down boundary test.
+local	Obj_ProcessListInput|local:Obj_ProcessListInput:line78|m	thumbCenterOffset	keep	This signed word adds the promoted u16 thumb offset to signed thumb height divided by two without narrowing the sum.

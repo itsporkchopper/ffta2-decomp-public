@@ -24,12 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-six landings covered 5141 verified aliases.
-The sixty-seventh adds 2 global names and 113 scoped bindings.
-The overlay bounds, unbounded text writes and preview heap ownership are preserved.
-The tree has 9824/10213 global names and 15558 scoped bindings.
+The first sixty-seven landings covered 5143 verified aliases.
+The sixty-eighth adds 2 global names and 145 scoped bindings.
+The two reaction predicates describe original preview and presentation rules.
+The tree has 9826/10213 global names and 15703 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Map resource, list input and visual-native scopes are in bulk_bindings_112/ through bulk_bindings_114/.
-Fresh reaction-preview predicates are staged in bulk_reaction_preview_role_01/.
+Item selection, resource messages and arrow tasks are in bulk_bindings_115/ through bulk_bindings_117/.
+The scene-unit name-source VM wrapper has a fresh unit pack.
 Run names.py stale before reusing packs.

@@ -1,0 +1,47 @@
+field	Map_StepResourceLoadState|field:E.f0|f0	mapId	keep	Map_RequestLoad compares this record-start halfword with the requested map identifier using the original twenty-byte stride.
+field	Map_StepResourceLoadState|field:E.f2|f2	textureEntryCount	keep	This record byte contributes to the prefix sum selecting the map texture archive entry.
+field	Map_StepResourceLoadState|field:E.f3|f3	paletteEntryCount	keep	This record byte contributes to the palette archive prefix sum and bounds the current map palette variant selection.
+field	Map_StepResourceLoadState|field:E.f4|f4	textureTransferByteCount	keep	This record word becomes the total byte count passed to chunked texture transfer.
+field	Map_StepResourceLoadState|field:E.f8|f8	paletteTransferByteCount	keep	This record halfword becomes the total byte count passed to chunked palette transfer.
+type	Map_StepResourceLoadState|type|E	MapControlLoadRecord	keep	The original twenty-byte records contain the map identifier, archive entry counts and transfer lengths while the suffix stays unclassified.
+field	Map_StepResourceLoadState|field:T.e|e	mapRecords	keep	The record array begins after the twenty-byte header and retains its one-record declaration and unchecked dynamic indexing.
+type	Map_StepResourceLoadState|type|T	MapControlLoadTableView	keep	This forty-byte private view projects the twenty-byte header and first twenty-byte record without asserting the full table extent.
+field	Map_StepResourceLoadState|field:G.f0|f0	loadState	keep	This halfword drives load states through sixteen and the runtime handler also uses seventeen for unloading.
+field	Map_StepResourceLoadState|field:G.f4|f4	paletteVariantSelector	keep	This byte selects the palette variant and is also the first byte of the unchanged three-byte environment lookup key.
+field	Map_StepResourceLoadState|field:G.f7|f7	cursorTileX	keep	The initial-cursor search writes tile X here and tile Y to the following byte as corroborated by Map_SetCursorTile.
+field	Map_StepResourceLoadState|field:G.b5|b5	hasEnvironmentSelection	keep	The initializer result low bit is stored here and gates environment activation, updates and release with signed bitfield representation retained.
+field	Map_StepResourceLoadState|field:G.b8|b8	texturePaletteReloadRequested	keep	The original 0x100 request bit selects texture-palette reload routing and is cleared after transfers without map-data reinitialization.
+field	Map_StepResourceLoadState|field:G.fl|fl	runtimeFlags	keep	This word contains the original runtime and load-control bitfields whose remaining meanings and signed declarations stay raw.
+field	Map_StepResourceLoadState|field:G.p10|p10	tileBoundsAndHighlightState	keep	The tile-bound initializer clears and fills this exact sixteen-byte dimensions, bounds and highlight-grid-pointer block.
+field	Map_StepResourceLoadState|field:G.f20|f20	mapResourceStatePrefix	keep	This 180-byte array is only a prefix of the resource and render state whose initializer also accesses later context fields.
+field	Map_StepResourceLoadState|field:G.fd4|fd4	textureDestinationOffset	keep	This word supplies the destination base for texture chunk requests and unused-texture-memory range calculation.
+field	Map_StepResourceLoadState|field:G.fd8|fd8	textureFileByteCount	keep	This word receives the signed texture read-size output unconditionally and contributes to unused-memory range arithmetic.
+field	Map_StepResourceLoadState|field:G.fe0|fe0	paletteDestinationOffset	keep	This unsigned halfword supplies palette destination offsets and the palette address getter.
+field	Map_StepResourceLoadState|field:G.fe2|fe2	paletteFileByteCount	keep	This halfword receives the palette read-size output through unconditional narrowing and is returned by the palette size getter.
+field	Map_StepResourceLoadState|field:G.ff4|ff4	tileDataSection	keep	The resource parser stores section slot one here and the tile-bound initializer consumes its dimensions and cells.
+field	Map_StepResourceLoadState|field:G.f104|f104	environmentSection	keep	The resource parser stores section slot five here and passes it as the environment table.
+field	Map_StepResourceLoadState|field:G.f110|f110	environmentContextStorage	keep	The environment initializer clears exactly 0x98 bytes here and publishes this address as its context.
+field	Map_StepResourceLoadState|field:G.fa8|fa8	mapRecordIndex	keep	The map request stores the matched record index in this halfword used for archive selection and transfer metadata.
+field	Map_StepResourceLoadState|field:G.faa|faa	paletteTransferByteCount	keep	This halfword receives the control-record palette length and supplies the palette chunk total.
+field	Map_StepResourceLoadState|field:G.f1ac|f1ac	textureTransferByteCount	keep	This word receives the control-record texture length and supplies the texture chunk total.
+field	Map_StepResourceLoadState|field:G.f1b0|f1b0	lastTransferSource	keep	This word stores buffer plus byte offset before each attempted chunk and supplies the subsequent source-and-destination queue lookup.
+field	Map_StepResourceLoadState|field:G.f1b4|f1b4	lastTransferDestination	keep	This word stores destination base plus byte offset before each attempted chunk and supplies the subsequent queue lookup.
+field	Map_StepResourceLoadState|field:G.f1b8|f1b8	transferByteOffset	keep	The chunk helper advances this byte offset regardless of ignored submission results and the loader resets it between texture and palette stages.
+field	Map_StepResourceLoadState|field:G.f1bc|f1bc	mapDataBuffer	keep	This word holds the allocated map-data read buffer used for section parsing and freed during runtime unload.
+field	Map_StepResourceLoadState|field:G.f1c0|f1c0	textureReadBuffer	keep	This word holds the texture read buffer used as a chunk source and freed after the final pending transfer clears.
+field	Map_StepResourceLoadState|field:G.f1c4|f1c4	paletteReadBuffer	keep	This word holds the palette read buffer used as a chunk source and freed after the final pending transfer clears.
+field	Map_StepResourceLoadState|field:G.f1c8|f1c8	fileLoadRecordsPrefix	keep	This four-byte field is only the prefix passed to helpers that traverse four eight-byte file-load records beyond it.
+type	Map_StepResourceLoadState|type|G	MapResourceLoadContextPrefix	keep	This 0x1cc-byte private view projects the 0x1e8-byte allocation and retains file-load-record accesses beyond its final four-byte field.
+field	Map_StepResourceLoadState|field|p	context	keep	The global first word holds the map allocation created and cleared by Map_InitContext.
+field	Map_StepResourceLoadState|field|a	controlDataLoaded	keep	This global word records control-data load completion and is also set by the blocking loader.
+field	Map_StepResourceLoadState|field|b	archiveIndexesLoaded	keep	This global word records completion of the archive-index load group and bypasses later request stages.
+param	Map_StepResourceLoadState|param:fr|p	allocation	keep	The inline helper checks this pointer and passes it unchanged to Mem_Free.
+param	Map_StepResourceLoadState|param:idle|g	loadContext	keep	This helper argument supplies the context whose load-record prefix starts at offset 0x1c8.
+param	Map_StepResourceLoadState|param:idle|r4	fallbackResult	keep	The inline poll helper returns one when no records remain pending and otherwise returns this unchanged fallback value.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line59|r4	stopStepping	keep	The runtime caller repeats stepping while this returned value is zero and the original temporary archive-availability use is preserved.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line61|b90	mapEntryPathScratch	keep	The original formatter writes the map-entry path to this 64-byte scratch array while the packed request uses the archive and record index directly.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line62|b50	textureEntryPathScratch	keep	The original formatter writes the texture-entry path to this 64-byte scratch array while the packed request uses the independently summed index.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line63|b10	paletteEntryPathScratch	keep	The original formatter writes the palette-entry path to this 64-byte scratch array while the packed request uses the independently selected index.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line64|vc	textureReadByteCount	keep	The texture read receives this signed-word size-output address and its caller retains the unconditional context-word store.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line65|v8	paletteReadByteCount	keep	The palette read receives this signed-word size-output address and its caller retains the unconditional halfword narrowing store.
+local	Map_StepResourceLoadState|local:Map_StepResourceLoadState:line149|i	palettePrefixRecordIndex	keep	This loop index sums preceding palette counts and then selects the current record for the original variant-count test.
