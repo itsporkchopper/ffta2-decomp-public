@@ -102,4 +102,5 @@ gShopPreviewGroupLabelRightX kind:bss addr:0x02139c6c
 gShopPreviewIngredientLayoutParams kind:bss addr:0x02139c6e
 data_ov008_02139c7c kind:bss addr:0x02139c7c
 gShopSubBgIconFallbackBuffer kind:bss addr:0x02139c90
-data_ov008_02139d10 kind:bss addr:0x02139d10
+gItemMenuAbilityPreviewContext kind:bss addr:0x02139d10
+data_ov008_02139d14 kind:bss addr:0x02139d14

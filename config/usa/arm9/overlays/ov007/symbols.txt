@@ -406,4 +406,5 @@ gClanPubWindow kind:bss addr:0x02142960
 gMenuWidgetIndexedMessageHost kind:bss addr:0x02142968
 data_ov007_0214296c kind:bss addr:0x0214296c
 data_ov007_02142970 kind:bss addr:0x02142970
-data_ov007_02142984 kind:bss addr:0x02142984
+gMenuWidgetIndexedPanelTextPrefix kind:bss addr:0x02142984
+data_ov007_021429c2 kind:bss addr:0x021429c2
