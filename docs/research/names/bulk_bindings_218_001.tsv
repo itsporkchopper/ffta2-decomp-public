@@ -1,0 +1,4 @@
+field	ScriptBuiltin_RecordUnitTurnStart|field:S.f208|f208	scriptResult	keep	Original VM execution and integer-result producers use +0x208 as the result word while this native returns status two without writing it.
+type	ScriptBuiltin_RecordUnitTurnStart|type|S	ScriptVmResultPrefixView	keep	This private VM prefix ends after the known result word and leaves its preceding bytes opaque rather than claiming the complete VM layout.
+param	ScriptBuiltin_RecordUnitTurnStart|param:ScriptBuiltin_RecordUnitTurnStart|s	scriptVm	keep	Original incoming r0 is the VM passed to the one-operand decoder before the decoded unit is forwarded to the counter updater.
+local	ScriptBuiltin_RecordUnitTurnStart|local:ScriptBuiltin_RecordUnitTurnStart:line9|a	unit	keep	The original decoder writes the unit operand into this stack local and forwards it unchanged before the recorded-return and extra-argument clears.

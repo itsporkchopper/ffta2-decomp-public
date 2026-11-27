@@ -1,0 +1,25 @@
+field	EfxSequence_Restart|field:S.f1|f1	initialCommandIndex	keep	The original nonzero command index starts immediately when its signed trigger is zero and sequence update schedules the same index on a later trigger crossing.
+field	EfxSequence_Restart|field:S.f2|f2	timedCommandIndices	keep	The original six-byte selector array indexes command resources paired with the six signed timed-trigger halfwords.
+field	EfxSequence_Restart|field:S.f8|f8	completionCommandIndex	keep	The original sequence updater starts this resource command after active commands and node work have finished.
+field	EfxSequence_Restart|field:S.f9|f9	attachmentCommandIndex	keep	The original uses this resource selector to start the first eligible attachment command with the signed attachment cursor as context.
+field	EfxSequence_Restart|field:S.f18|f18	initialCommandTriggerTick	keep	The original signed halfword must be zero for immediate initial-command startup and is compared against whole sequence time by update.
+field	EfxSequence_Restart|field:S.f1a|f1a	timedCommandTriggerTicks	keep	The original six signed halfwords govern immediate or later startup of the corresponding six timed-command selectors.
+field	EfxSequence_Restart|field:S.pad26|pad26	firstAttachmentTriggerTick	keep	The original actively reads this signed halfword as the first attachment trigger in restart and subsequent sequence update.
+field	EfxSequence_Restart|field:S.p|p	commandResources	keep	The original sixteen-pointer array supplies initial, timed and attachment command resources through unchecked byte selectors.
+type	EfxSequence_Restart|type|S	EfxSequenceRestartResourceView	keep	This private resource view preserves the original command selectors, signed trigger halfwords and sixteen resource pointers without new index bounds.
+field	EfxSequence_Restart|field:O.a|a	commands	keep	The original visits all twenty-four command pointers during cleanup and the command starter searches the same array for a free slot.
+field	EfxSequence_Restart|field:O.f60|f60	sequenceResource	keep	Original initialization stores the sequence descriptor here and restart reads its command selectors and trigger configuration.
+field	EfxSequence_Restart|field:O.f64|f64	previousPositionWhole	keep	The original resets this word and sequence update records the prior whole position here for trigger-crossing comparisons.
+field	EfxSequence_Restart|field:O.f68|f68	positionFx12	keep	The original resets this word and sequence update adds the Fx12 increment before shifting right twelve for trigger checks.
+field	EfxSequence_Restart|field:O.b0|b0	attachmentPlaybackEnabled	keep	The original initializer derives this signed one-bit flag from the resource attachment flag and selector and restart uses it to gate attachment startup.
+field	EfxSequence_Restart|field:O.b1|b1	completionCommandStarted	keep	The original updater sets this bit after starting the completion command while restart preserves its existing value.
+field	EfxSequence_Restart|field:O.f6d|f6d	nextAttachmentIndex	keep	The original signed byte is reset and advanced through initial-or-external input queries before forwarding it as attachment context.
+field	EfxSequence_Restart|field:O.f6e|f6e	commandSerialCounter	keep	The original command starter reads and increments this signed byte for serial assignment while restart leaves the counter unchanged.
+type	EfxSequence_Restart|type|O	EfxSequenceRestartStatePrefixView	keep	This private state prefix preserves twenty-four command pointers, playback counters and signed fields without assigning meanings to later context words.
+field	EfxSequence_Restart|field|f1ef	attachmentCount	keep	The original compares the advancing signed attachment cursor with this unsigned instance count byte also consumed by timed events.
+field	EfxSequence_Restart|field|f1fc	firstTimedCommandSerial	keep	The original resets this word and records serial-counter minus one when timed-command slot zero starts while transform release preserves the same key.
+param	EfxSequence_Restart|param:EfxSequence_Restart|o	sequence	keep	The original input is the sequence context published and restarted through command cleanup, time reset and attachment startup.
+local	EfxSequence_Restart|local:EfxSequence_Restart:line65|s	sequenceResource	keep	This block-local pointer selects the sequence descriptor for the timed-command selector and trigger arrays.
+local	EfxSequence_Restart|local:EfxSequence_Restart:line66|q	timedCommandIndices	keep	The original local points at the six timed-command selector bytes before selecting the current byte.
+local	EfxSequence_Restart|local:EfxSequence_Restart:line67|k	commandResourceIndex	keep	The original unsigned local is the nonzero timed-command selector used to fetch its resource pointer.
+local	EfxSequence_Restart|local:EfxSequence_Restart:line81|s	sequenceResource	keep	This separate block-local pointer selects the sequence descriptor for its attachment command resource.

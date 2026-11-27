@@ -1,0 +1,28 @@
+field	EfxPool_PollSoundArchiveLoads|field:D.t|t	eventOpcode	keep	Original polling checks byte opcode five before using the archive operands in the 0x34-byte event record.
+field	EfxPool_PollSoundArchiveLoads|field:D.name|name	archiveNameStart	keep	Original polling searches the archive name at +0x12 and import appends that same name before retaining an archive while this declaration stays a one-byte prefix.
+field	EfxPool_PollSoundArchiveLoads|field:D.f2a|f2a	sequenceNumber	keep	Original playback loads byte +0x2a and subtracts one for SndPlayer_Start while import and polling gate on its nonzero value.
+field	EfxPool_PollSoundArchiveLoads|field:D.f2c|f2c	archivePlayerAddress	keep	Import writes EfxAudio_RetainArchive output to word +0x2c and original polling passes that word in r0 to SndPlayer_FinishArchiveLoad.
+field	EfxPool_PollSoundArchiveLoads|field:C.k|k	entryKind	keep	Original polling requires command-entry byte +1 to equal two before scanning events.
+field	EfxPool_PollSoundArchiveLoads|field:C.n|n	timedEventCount	keep	Original LDRB at command-entry+0x10 bounds the 0x34-byte timed-event loop.
+field	EfxPool_PollSoundArchiveLoads|field:C.d|d	timedEvents	keep	Original event base is command-entry+0x14 with 0x34-byte indexing and the declared one-element array remains unchanged.
+field	EfxPool_PollSoundArchiveLoads|field:B.n|n	commandEntryCount	keep	Original LDRB at command-resource+3 bounds entry traversal without substituting sixteen for zero.
+field	EfxPool_PollSoundArchiveLoads|field:B.c|c	commandEntries	keep	Original pointer loads from command-resource+0x14 select the entries checked for kind two.
+field	EfxPool_PollSoundArchiveLoads|field:A.b|b	commandResources	keep	Original traversal loads sixteen command-resource pointers from sequence-resource+0x2c.
+field	EfxPool_PollSoundArchiveLoads|field:P.a|a	sequenceResources	keep	Original outer traversal loads 128 sequence-resource pointers from resource-group+0x20.
+field	EfxPool_PollSoundArchiveLoads|field:S.p|p	resourceGroup	keep	Import stores the created resource group at pool-entry+4 and original polling scans that pointer before UpdateLoads advances state eight.
+type	EfxPool_PollSoundArchiveLoads|type|D	EfxPoolArchivePollingTimedEventView	keep	This 0x34-byte view exposes the original event opcode and guarded archive fields while leaving other event payload bytes raw.
+type	EfxPool_PollSoundArchiveLoads|type|C	EfxPoolArchivePollingCommandEntryView	keep	This partial command-entry view preserves the original kind and count bytes and inline 0x34-byte event array.
+type	EfxPool_PollSoundArchiveLoads|type|B	EfxPoolArchivePollingCommandResourceView	keep	This partial command-resource view preserves the original byte count and unchecked entry-pointer table.
+type	EfxPool_PollSoundArchiveLoads|type|A	EfxPoolArchivePollingSequenceResourceView	keep	This sequence-resource view preserves the original sixteen command-pointer slots beginning at +0x2c.
+type	EfxPool_PollSoundArchiveLoads|type|P	EfxPoolArchivePollingResourceGroupView	keep	This resource-group view preserves the original 128 sequence-pointer slots beginning at +0x20.
+type	EfxPool_PollSoundArchiveLoads|type|S	EfxPoolArchivePollingEntryPrefix	keep	This eight-byte pool-entry prefix exposes only the resource-group word at +4 while retaining the preceding word as raw storage.
+param	EfxPool_PollSoundArchiveLoads|param:EfxPool_PollSoundArchiveLoads|s	poolEntry	keep	UpdateLoads passes its current pool entry to this routine and original incoming r0 supplies the resource-group word at +4.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line53|i	sequenceResourceIndex	keep	Original outer loop traverses sequence-pointer indices zero through 127.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line54|j	commandResourceIndex	keep	Original second loop traverses sixteen command-resource slots per nonnull sequence resource.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line55|a	sequenceResource	keep	Original stack-held pointer identifies the nonnull sequence resource whose +0x2c table is scanned.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line56|b	commandResource	keep	Original pointer identifies the command resource supplying the byte entry count and +0x14 pointer table.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line57|k	commandEntryIndex	keep	Original third loop indexes command entries up to the command-resource byte count.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line58|base	timedEvents	keep	Original base is command-entry+0x14 before multiplication by the 0x34-byte event stride.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line59|m	timedEventIndex	keep	Original innermost loop indexes timed events up to the command-entry byte count.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line60|c	commandEntry	keep	Original pointer identifies the selected nonnull kind-two command entry and its event-count byte.
+local	EfxPool_PollSoundArchiveLoads|local:EfxPool_PollSoundArchiveLoads:line61|d	timedEvent	keep	Original pointer is the current 0x34-byte event record checked for opcode five and guarded archive loading.

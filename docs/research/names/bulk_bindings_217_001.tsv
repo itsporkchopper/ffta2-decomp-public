@@ -1,0 +1,12 @@
+param	Unit_IncrementTurnStartCount|param:Unit_GetProperty|o	unit	keep	The original forwards this unit pointer to property queries for the type, unit flags and battle-slot pointer.
+param	Unit_IncrementTurnStartCount|param:Unit_GetProperty|m	propertyId	keep	The original second operand selects properties six, eight and one for the unchanged eligibility and slot-pointer paths.
+param	Unit_IncrementTurnStartCount|param:Unit_TestFlagSafe|o	unit	keep	The original forwards the same unit pointer to the safe flag reader before any counter update.
+param	Unit_IncrementTurnStartCount|param:Unit_TestFlagSafe|k	flagId	keep	The original supplies flag index one to the safe bit-array reader without establishing a new policy meaning for that flag.
+param	Unit_IncrementTurnStartCount|param:BattleSlot_GetProperty|o	battleSlot	keep	The original nonnull unit slot pointer is passed to the receiver whose property 0x31 reads slot+0xb as an unsigned byte.
+param	Unit_IncrementTurnStartCount|param:BattleSlot_GetProperty|k	propertyId	keep	The original selector 0x31 obtains the byte subsequently incremented and stored back at the same slot offset.
+param	Unit_IncrementTurnStartCount|param:z|o	unit	keep	The inline original guard reads property six from this unit and returns whether the type value is zero.
+param	Unit_IncrementTurnStartCount|param:has|o	unit	keep	The inline original guard reads the unit flag word through property eight from this pointer.
+param	Unit_IncrementTurnStartCount|param:has|m	flagMask	keep	The inline original guard intersects this mask with unit property eight and this caller supplies 0x40.
+param	Unit_IncrementTurnStartCount|param:Unit_IncrementTurnStartCount|o	unit	keep	Original native 0x158 forwards its decoded unit to this guarded counter updater without changing its type, flag or slot-pointer exclusions.
+local	Unit_IncrementTurnStartCount|local:Unit_IncrementTurnStartCount:line12|p	battleSlot	keep	The original local retains the nonnull property-one battle-slot pointer for the property read and final byte store.
+local	Unit_IncrementTurnStartCount|local:Unit_IncrementTurnStartCount:line13|v	nextTurnStartCount	keep	The original unsigned value is the slot property 0x31 plus one capped at 255 before the unchanged byte store.

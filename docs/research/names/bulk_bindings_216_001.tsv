@@ -1,0 +1,23 @@
+type	EfxNode_ResetState|type|O	EfxNodeResetAccessView	keep	The exact reset declaration covers selected node fields through +0x134 with gaps and retained words, so an access-view name preserves its partial nature.
+field	EfxNode_ResetState|field:O.f0e|f0e	commandEntryId	keep	Initializer byte store +0xe and the byte comparison in EfxNode_Find establish this command-entry identity field before reset clears it.
+field	EfxNode_ResetState|field:O.f0f|f0f	nodeResourceId	keep	Initializer narrows resource+0x220 into node byte +0xf and EfxNode_Find compares that resource identity before reset clears it.
+field	EfxNode_ResetState|field:O.f10|f10	compoundKey	keep	Initializer stores the activation compound key at +0x10 and lookup and transform release read that same word before reset clears it.
+field	EfxNode_ResetState|field:O.f14|f14	elementCapacity	keep	Initializer copies resource+0x252 into halfword +0x14 and uses it for pool allocation and linking before reset clears it.
+field	EfxNode_ResetState|field:O.f16|f16	sequentialEmissionIndex	keep	Discrete-radial and point-table emission increment and wrap the unsigned halfword +0x16 for sequential selection before reset clears it.
+field	EfxNode_ResetState|field:O.f18|f18	emittedElementCount	keep	EfxNode_EmitElement increments +0x18 when taking a free element and uses count minus one for indexed rotation before reset clears it.
+field	EfxNode_ResetState|field:O.f1c|f1c	emissionLifetimeTicks	keep	EfxNode_Update compares its accumulator against lifetime +0x1c shifted twelve and reset zeros the original word.
+field	EfxNode_ResetState|field:O.f20|f20	emissionAccumulatorFx12	keep	EfxNode_Update adds its fixed-point increment to +0x20 and arithmetic-shifts it twelve for whole emission time before reset clears it.
+field	EfxNode_ResetState|field:O.f24|f24	wholeEmissionAccumulator	keep	EfxNode_Update stores the accumulator shifted twelve at +0x24 and emission checks that whole value for zero before reset clears it.
+field	EfxNode_ResetState|field:O.f28|f28	emissionCheckAccumulatorFx12	keep	EfxNode_Update compares the interval with the difference from +0x28 and saves the accumulator there on an emission check before reset clears it.
+field	EfxNode_ResetState|field:O.fec|fec	nodeResourceAddress	keep	Initializer stores the node-resource pointer at +0xec and update and emission dereference it before reset clears the u32 carrier.
+field	EfxNode_ResetState|field:O.pad_f0|pad_f0	elementResourceAddress	keep	Initializer stores the element-resource pointer at +0xf0 and common element initialization reads it while original reset has no store to that word.
+field	EfxNode_ResetState|field:O.pad100|pad100	activeElementTail	keep	Emission maintains the active-list tail at +0x100 and drawing starts reverse traversal there while original reset leaves that word untouched.
+field	EfxNode_ResetState|field:O.f104|f104	sourceElementAddress	keep	Activation stores the source element at +0x104 and initialization and update consume it for inheritance before reset clears the address word.
+field	EfxNode_ResetState|field:O.b0|b0	alternatingFlipX	keep	Sprite initialization toggles node +0x108 bit zero into the element X-flip value and reset sets that bit to one.
+field	EfxNode_ResetState|field:O.b1|b1	alternatingFlipY	keep	Sprite initialization toggles node +0x108 bit one into the element Y-flip value and reset sets that bit to one.
+field	EfxNode_ResetState|field:O.b2|b2	sequenceAttachmentPlaybackEnabled	keep	Without a source element initialization copies sequence attachment-playback state into node bit two and reset clears only that bit.
+field	EfxNode_ResetState|field:O.f109|f109	suppressNewEmission	keep	EfxNode_Update tests byte +0x109 after stepping active elements and returns before new emission when set while reset clears it.
+field	EfxNode_ResetState|field:O.f10b|f10b	contextIndex	keep	Initialization copies the command or source-node context byte to +0x10b and release reads it signed while this reset view retains its u8 declaration.
+field	EfxNode_ResetState|field:O.f12c|f12c	emissionBasisReferenceX	keep	Emission basis builders consume and may update the reference vector at +0x12c and original reset stores zero in its X word.
+field	EfxNode_ResetState|field:O.f130|f130	emissionBasisReferenceY	keep	Emission basis builders consume and may update the reference vector at +0x12c and original reset stores 0x1000 in its Y word.
+field	EfxNode_ResetState|field:O.f134|f134	emissionBasisReferenceZ	keep	Emission basis builders consume and may update the reference vector at +0x12c and original reset stores zero in its Z word.
