@@ -8330,5 +8330,8 @@ gResourceHeapAllocatedRegionBaseAndSize kind:bss addr:0x02132f78
 gResourceHeapAllocatedRegionFreeList kind:bss addr:0x02132f80
 gResourceHeapAllocatedRegionUsedListAndId kind:bss addr:0x02132f84
 gResourceHeap4BaseAndSize kind:bss addr:0x02132f8c
-data_02132f94 kind:bss addr:0x02132f94
+gResourceHeap4FreeList kind:bss addr:0x02132f94
+gResourceHeap4AllocatedRegionList kind:bss addr:0x02132f98
+gResourceHeap4Id kind:bss addr:0x02132f9c
+data_02132fa0 kind:bss addr:0x02132fa0
 gStaffRollReturnToTitleStorage kind:bss addr:0x02132fa4
