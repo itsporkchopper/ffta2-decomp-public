@@ -2,192 +2,192 @@
 
 typedef struct {
     u8 p0[0x7c];
-    u32 f7c;
-    u8 f80;
+    u32 callbackHostAddress;
+    u8 requestKind;
     u8 p1[0x22];
-    u8 fa3;
+    u8 requestState;
     s32 fa4;
     u32 fa8_0 : 1;
-    s32 fa8_1 : 1;
+    s32 advanceRequested : 1;
     u32 fa8_2 : 3;
-    s32 fa8_5 : 1;
+    s32 showTransitionComplete : 1;
     u32 fa8_6 : 1;
     u32 fa8_r : 25;
-    u16 fac;
-    u16 fae;
-    u16 fb0;
-    u16 fb2;
-    u16 fb4;
+    u16 messageId;
+    u16 advanceButtonMask;
+    u16 minimumAdvanceFrames;
+    u16 advanceFrameCount;
+    u16 lastChoiceIndex;
     u16 fb6;
-    u8 fb8[0x24];
-    s32 fdc;
-    s32 fe0_0 : 1;
-    s32 fe0_1 : 1;
+    u8 framedWindowParameters[0x24];
+    s32 messageWindowId;
+    s32 choiceCallbacksEnabled : 1;
+    s32 cancelCallbackSuppressed : 1;
     s32 fe0_2 : 1;
     s32 fe0_r : 29;
-} O;
+} UiMessageRequestStateView;
 
 typedef struct {
     u8 p0[0x24];
-    u16 f24;
+    u16 messageId;
     u8 p1[2];
-    u32 f28;
-    u16 f2c;
-    u16 f2e;
-    s32 f30_0 : 1;
-    s32 f30_1 : 1;
+    u32 callbackHostAddress;
+    u16 advanceButtonMask;
+    u16 minimumAdvanceFrames;
+    s32 choiceCallbacksEnabled : 1;
+    s32 cancelCallbackSuppressed : 1;
     s32 f30_2 : 1;
     s32 f30_r : 29;
-} D;
+} UiMessageRequestParametersView;
 
 typedef struct {
     u32 cmd;
-    D *d;
-} M;
+    UiMessageRequestParametersView *initializationParameters;
+} UiMessageRequestMessage;
 
 typedef struct {
     u32 cmd;
-    u32 a;
-} Req;
+    u32 choiceIndex;
+} UiMessageRequestChoiceCallback;
 
 typedef struct {
     u8 x;
     u8 y;
     u8 pad[2];
-    Req q;
+    UiMessageRequestChoiceCallback choiceCallback;
     u32 pad2;
-    Req p;
+    UiMessageRequestChoiceCallback initialChoiceCallback;
     u32 pad3;
-} L;
+} UiMessageRequestCallbackWorkspace;
 
-extern void UiWindow_ResetRequestState(O *o);
+extern void UiWindow_ResetRequestState(UiMessageRequestStateView *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern s32 Obj_GetChoiceIndexById(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
-extern void UiWindow_BeginMessageRequestClose(O *o);
-extern void UiWindow_FinalizeMessageRequest(O *o);
+extern void UiWindow_BeginMessageRequestClose(UiMessageRequestStateView *o);
+extern void UiWindow_FinalizeMessageRequest(UiMessageRequestStateView *o);
 extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
-extern void UiWindow_SetRequestMessageId(O *o, u16 v);
-extern s32 UiWindow_IsRequestReadyToAdvance(O *o);
+extern void UiWindow_SetRequestMessageId(UiMessageRequestStateView *o, u16 v);
+extern s32 UiWindow_IsRequestReadyToAdvance(UiMessageRequestStateView *o);
 extern u32 Pad_GetPressed(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void UiSequence_RequestAdvance(O *o);
+extern void UiSequence_RequestAdvance(UiMessageRequestStateView *o);
 
-s32 UiWindow_HandleMessageRequest(O *o, M *m)
+s32 UiWindow_HandleMessageRequest(UiMessageRequestStateView *request, UiMessageRequestMessage *message)
 {
-    L l;
-    D *d;
+    UiMessageRequestCallbackWorkspace callbackWorkspace;
+    UiMessageRequestParametersView *requestParameters;
     s32 r;
-    u32 v;
-    switch (m->cmd) {
+    u32 advanceInputMask;
+    switch (message->cmd) {
     case 1:
-        d = m->d;
-        UiWindow_ResetRequestState(o);
-        o->fac = 0xffff;
-        MI_CpuCopy8(d, o->fb8, 0x24);
-        o->fdc = -1;
-        o->f80 = 0x82;
-        o->f7c = d->f28;
-        o->fae = d->f2c;
-        o->fb0 = d->f2e;
-        o->fb2 = 0;
-        o->fb4 = 0;
-        o->fe0_0 = d->f30_0;
-        o->fe0_1 = d->f30_1;
-        o->fe0_2 = d->f30_2;
-        o->fa8_6 = 1;
-        if (o->fe0_0) {
-            *(u32 *)(o->fb8 + 0x20) |= 2;
+        requestParameters = message->initializationParameters;
+        UiWindow_ResetRequestState(request);
+        request->messageId = 0xffff;
+        MI_CpuCopy8(requestParameters, request->framedWindowParameters, 0x24);
+        request->messageWindowId = -1;
+        request->requestKind = 0x82;
+        request->callbackHostAddress = requestParameters->callbackHostAddress;
+        request->advanceButtonMask = requestParameters->advanceButtonMask;
+        request->minimumAdvanceFrames = requestParameters->minimumAdvanceFrames;
+        request->advanceFrameCount = 0;
+        request->lastChoiceIndex = 0;
+        request->choiceCallbacksEnabled = requestParameters->choiceCallbacksEnabled;
+        request->cancelCallbackSuppressed = requestParameters->cancelCallbackSuppressed;
+        request->fe0_2 = requestParameters->f30_2;
+        request->fa8_6 = 1;
+        if (request->choiceCallbacksEnabled) {
+            *(u32 *)(request->framedWindowParameters + 0x20) |= 2;
         }
-        UiWindow_SetRequestMessageId(o, d->f24);
+        UiWindow_SetRequestMessageId(request, requestParameters->messageId);
         break;
     case 5:
-        o->fa8_5 = 1;
+        request->showTransitionComplete = 1;
         break;
     case 8:
-        switch (o->fa3) {
+        switch (request->requestState) {
         case 1:
-            if (o->fa8_5) {
-                r = Obj_GetStateById(o->fdc);
+            if (request->showTransitionComplete) {
+                r = Obj_GetStateById(request->messageWindowId);
                 if (r == 2) {
-                    o->fa3 = 2;
-                    if (o->fe0_0 && o->f7c != 0) {
-                        l.p.cmd = 0xf;
-                        l.p.a = o->fb4;
-                        UiObj_CallHandler(o->f7c, &l.p);
+                    request->requestState = 2;
+                    if (request->choiceCallbacksEnabled && request->callbackHostAddress != 0) {
+                        callbackWorkspace.initialChoiceCallback.cmd = 0xf;
+                        callbackWorkspace.initialChoiceCallback.choiceIndex = request->lastChoiceIndex;
+                        UiObj_CallHandler(request->callbackHostAddress, &callbackWorkspace.initialChoiceCallback);
                     }
                 }
             }
             break;
         case 2:
-            if (o->fe0_2) {
-                r = Obj_GetStateById(o->fdc);
+            if (request->fe0_2) {
+                r = Obj_GetStateById(request->messageWindowId);
                 if (r == 4) {
-                    o->fa3 = 3;
+                    request->requestState = 3;
                 }
             } else {
-                if (o->fb2 < o->fb0) {
-                    o->fb2++;
+                if (request->advanceFrameCount < request->minimumAdvanceFrames) {
+                    request->advanceFrameCount++;
                 }
-                if (o->fa8_1) {
-                    UiWindow_BeginMessageRequestClose(o);
-                } else if (o->fe0_0 && o->f7c != 0) {
-                    r = Obj_GetChoiceIndexById(o->fdc);
-                    l.q.a = r;
-                    if (r != o->fb4) {
-                        o->fb4 = r;
-                        l.q.cmd = 0xf;
-                        UiObj_CallHandler(o->f7c, &l.q);
+                if (request->advanceRequested) {
+                    UiWindow_BeginMessageRequestClose(request);
+                } else if (request->choiceCallbacksEnabled && request->callbackHostAddress != 0) {
+                    r = Obj_GetChoiceIndexById(request->messageWindowId);
+                    callbackWorkspace.choiceCallback.choiceIndex = r;
+                    if (r != request->lastChoiceIndex) {
+                        request->lastChoiceIndex = r;
+                        callbackWorkspace.choiceCallback.cmd = 0xf;
+                        UiObj_CallHandler(request->callbackHostAddress, &callbackWorkspace.choiceCallback);
                     }
-                    r = Obj_GetStateById(o->fdc);
-                    l.q.cmd = 0;
+                    r = Obj_GetStateById(request->messageWindowId);
+                    callbackWorkspace.choiceCallback.cmd = 0;
                     switch (r) {
                     case 7:
                     case 8:
-                        l.q.cmd = 0x10;
+                        callbackWorkspace.choiceCallback.cmd = 0x10;
                         break;
                     case 9:
-                        if (!o->fe0_1) {
-                            l.q.cmd = 0x11;
+                        if (!request->cancelCallbackSuppressed) {
+                            callbackWorkspace.choiceCallback.cmd = 0x11;
                         }
                         break;
                     }
-                    if (l.q.cmd != 0) {
-                        UiObj_CallHandler(o->f7c, &l.q);
-                        UiWindow_BeginMessageRequestClose(o);
+                    if (callbackWorkspace.choiceCallback.cmd != 0) {
+                        UiObj_CallHandler(request->callbackHostAddress, &callbackWorkspace.choiceCallback);
+                        UiWindow_BeginMessageRequestClose(request);
                     }
                 }
             }
             break;
         case 3:
-            if (o->fdc != -1) {
-                r = Obj_GetStateById(o->fdc);
+            if (request->messageWindowId != -1) {
+                r = Obj_GetStateById(request->messageWindowId);
                 if (r != 5 && r != 6) {
                     goto e2;
                 }
-                UiWindow_FinalizeMessageRequest(o);
+                UiWindow_FinalizeMessageRequest(request);
             e2:;
             }
             break;
         }
         break;
     case 12:
-        if (!o->fe0_2) {
-            if (o->fae != 0) {
-                if (UiWindow_IsRequestReadyToAdvance(o) != 0) {
-                    if (o->fb2 >= o->fb0) {
-                        v = Pad_GetPressed();
+        if (!request->fe0_2) {
+            if (request->advanceButtonMask != 0) {
+                if (UiWindow_IsRequestReadyToAdvance(request) != 0) {
+                    if (request->advanceFrameCount >= request->minimumAdvanceFrames) {
+                        advanceInputMask = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {
-                            if (Touch_GetPos(&l.y, &l.x) != 0) {
-                                v = o->fae;
+                            if (Touch_GetPos(&callbackWorkspace.y, &callbackWorkspace.x) != 0) {
+                                advanceInputMask = request->advanceButtonMask;
                             }
                         }
-                        if (v & o->fae) {
-                            UiSequence_RequestAdvance(o);
+                        if (advanceInputMask & request->advanceButtonMask) {
+                            UiSequence_RequestAdvance(request);
                         }
                     }
                 }
@@ -195,15 +195,15 @@ s32 UiWindow_HandleMessageRequest(O *o, M *m)
         }
         break;
     case 6:
-        if (!o->fe0_0) {
-            Obj_RequestCloseIfNeeded(o->fdc);
+        if (!request->choiceCallbacksEnabled) {
+            Obj_RequestCloseIfNeeded(request->messageWindowId);
         }
         break;
     case 2:
-        if (o->fdc != -1) {
-            Obj_RequestCloseById(o->fdc);
-            Obj_DestroyById(&o->fdc);
-            o->fdc = -1;
+        if (request->messageWindowId != -1) {
+            Obj_RequestCloseById(request->messageWindowId);
+            Obj_DestroyById(&request->messageWindowId);
+            request->messageWindowId = -1;
         }
         break;
     }
