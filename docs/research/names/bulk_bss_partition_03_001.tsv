@@ -1,0 +1,2 @@
+data	data_02126e30	gFileEntryPackedPathIndexBuffer	keep	Conditional on cutting the current 0x804-byte owner at 0x02126e34 without changing bytes or references, the original loader stores the packed-path buffer pointer in the first word and the resolver dereferences only that word.
+data	data_02126e34	gFileEntryReadThreadStack	keep	Conditional on the exact cut at 0x02126e34 yielding 0x800 bytes through one-past 0x02127634, OS_CreateThread guards 0x02126e34 and 0x02127630 and clears the 0x7f8-byte interior while the original endpoint literal remains gFileEntryReadThread.

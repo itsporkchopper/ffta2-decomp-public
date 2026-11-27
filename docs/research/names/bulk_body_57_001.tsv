@@ -1,0 +1,1 @@
+func	func_02048e20	SystemData_TestTable20Record204EvenBit	keep	The original selects table 20 record 204 and tests bit 2*a without clamping a while preserving the physical Boolean r0 consumed by outcome and VM callers despite the void C declarations.

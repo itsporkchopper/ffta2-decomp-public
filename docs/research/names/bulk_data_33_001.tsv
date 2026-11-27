@@ -1,0 +1,1 @@
+data	data_0213050c	gMenuGraphicsUnitResourceState	keep	The exact four-byte released BSS object stores the shared MenuGraphics unit-resource state pointer whose separate 0x579c-byte heap allocation is initialized, backed up, restored and freed by the original lifecycle paths without expanding this export.

@@ -24,14 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first forty-five landings covered 5035 verified aliases.
-The forty-sixth adds 7 global names and 113 scoped bindings.
-File-scope static bindings use the same token, AST and native match checks.
-The tree has 9723/10128 global names and 13216 scoped bindings.
+The first forty-six landings covered 5042 verified aliases.
+The forty-seventh adds 8 global names and 100 scoped bindings.
+The five BSS boundaries separate accessed prefixes and the FileEntry read stack.
+The tree has 9731/10133 global names and 13316 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-FileEntry BSS partitions are verified in bulk_bss_partition_03/.
-Additional BSS prefixes are in bulk_bss_prefix_frontier_01/.
-The next scoped inventories are bulk_bindings_44/ and bulk_bindings_45/.
-New named references are in bulk_body_57/ and bulk_data_33/.
+The next data pack is bulk_bss_prefix_frontier_02/.
+Next scoped inventories are bulk_bindings_47/ and bulk_bindings_48/.
+The new function lead is in bulk_body_58/.
 Run names.py stale before reusing packs.
