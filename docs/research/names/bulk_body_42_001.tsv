@@ -1,0 +1,10 @@
+func	func_020375dc	EfxCommand_GetKindTwoEntryBody	keep	The kind-two dispatcher reaches this getter, whose original instructions return the entry plus 0x354 plus 0x34 times its byte-at-0x11 minus three.
+func	func_02039200	EfxCommand_GetKindOneEntryBody	keep	The kind-one dispatcher reaches this getter, whose original instructions preserve the entry across the common getter call and return entry plus 0x20.
+func	func_020a9cc8	MenuGraphics_IsSubDisplaySetupTaskComplete	keep	This reads the completion bit cleared by StartSubDisplaySetupTask and set at the end of RunSubDisplaySetupTask for EventScript polling.
+func	func_020f2330	MenuWidget_IsEntryRecordInStatesSevenEightOrTwelve	keep	This tests the saved record state nibble for seven, eight or twelve without attaching any additional gameplay identity.
+func	func_020f33cc	MenuWidget_CalculateEntryListingPriorityCutoff	keep	This computes a priority cutoff and quota consumed by CollectFilteredEntryIds, preserving byte-sized counts and the separate initial tier-zero-and-one threshold.
+func	func_020f40c8	MenuWidget_StartEntryCountdown	keep	For state-one records this enters state two, selects mode one and copies descriptor byte 0x0d into the byte decremented by UpdateEntryStateForCalendarDay.
+func	func_020f524c	MenuWidget_IsEntryInStatesSevenEightOrTwelve	keep	This rejects IDs at or above 512, resolves the saved record and applies the seven-eight-or-twelve state predicate.
+func	func_020f6094	MenuWidget_GetStateFourEntryResultFlag	keep	This reads saved mask 0x2000 set by the state-four transition path and consumed as mask two by PreparePendingEntryResultFlags.
+func	func_020f60cc	MenuWidget_GetEntryGroupResultProcessingPendingFlag	keep	This reads saved mask 0x4000 that PreparePendingEntryResultFlags tests before applying entry-group result countdowns and updating the flagged-entry count.
+func	func_020f60e8	MenuWidget_ClearEntryGroupResultProcessingPendingFlag	keep	This clears saved mask 0x4000 after PreparePendingEntryResultFlags finishes its pending entry-group result processing.

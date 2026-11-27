@@ -1,0 +1,3 @@
+func	func_02046f5c	Ability_UsesNegatedTargetValueForAiSelfEvaluation	keep	The original ability-flag getter forwards the ability ID, and its AI caller replaces only the first self-value channel with the s16-stored negation of the first target-value channel.
+func	func_0208a3ec	EventScript_NoOpNameEntryCompletionCallback	keep	The original body is an empty return registered as the NameEntry completion callback, which EventScript_UpdateTask invokes after successful polling and Wireless_Main also calls after UI teardown.
+func	func_0208a3f4	ScriptBuiltin_GameDataQueryB07ReturnZero	keep	This returns zero in original r0, which the operation-0xb07 dispatcher stores at VM result offset 0x208 before separately returning runner status two.

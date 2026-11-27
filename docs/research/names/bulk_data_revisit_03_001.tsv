@@ -1,0 +1,1 @@
+data	data_0211b4c4	gUiWindowSegmentedPageVariantZeroRecordPrefix	keep	The exact 120-byte allocation is four complete 30-byte records selected when the variant bit is zero, while both original consumers retain indexing beyond this bounded prefix.

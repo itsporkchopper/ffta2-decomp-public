@@ -1,0 +1,35 @@
+param	EfxElement_DrawMeshComponents|param:EfxElement_DrawMeshComponents|o	element	keep	This parameter supplies the active element and its exact uses include the single free o token in macro F while the unrelated prototype parameters remain untouched.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line90|t	drawParameters	keep	This complete stack record accumulates compacted component draw parameters passed to Efx_DrawTexturedMeshResource.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line91|sc	elementModulationColor	keep	EfxElement_InitColorModulation fills these four bytes before Color_MultiplyRgbaBytes combines them with the element color.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line92|q	elementResource	keep	This pointer loaded from element offset 0x10 supplies component records resource flags and mesh slots.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line93|head	componentFlags	keep	This pointer selects the packed per-component header whose individual bits populate renderer controls.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line94|i	sourceComponentIndex	keep	This counter visits the four source records and their corresponding headers and element parameter offsets.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line94|j	packedComponentIndex	keep	This counter advances only for accepted components and indexes the compacted draw-parameter arrays.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line96|rr	packedComponentColor	keep	The color-channel evaluator returns this packed four-byte value stored in the accepted component modulation slot.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line131|p	selectedComponentMesh	keep	This pointer selects a mesh from the active slot or component resource before texture-table validation.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line154|r	textureFrameRecord	keep	The kind-three resolver returns a sprite-frame record whose words at 0x64 supply the paired texture controls.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line217|v	drawControlValue64	keep	This s64 temporary sign-extends the evaluated linear-integer channel sample before its shared draw-control store.
+local	EfxElement_DrawMeshComponents|local:EfxElement_DrawMeshComponents:line218|b	drawControlCode	keep	This u32 temporary forwards the raw three-bit resource code into the shared draw-control mode without assigning a visual policy.
+field	EfxElement_DrawMeshComponents|field:OView.offsets|offsets	componentTextureParameterOffsets	keep	This complete four-pair member supplies the additive adjustments to each source component evaluated texture parameters.
+field	EfxElement_DrawMeshComponents|field:Q.e|e	components	keep	This complete four-record member is scanned to gather component mesh texture color and rendering controls.
+field	EfxElement_DrawMeshComponents|field:E.f34|f34	colorChannels	keep	This complete 68-byte member is the four-channel evaluator group including its control flags and retained alignment bytes.
+field	EfxElement_DrawMeshComponents|field:T.mat|mat	transformMatrix	keep	This complete 64-byte matrix is copied from the element transform and used in mesh preparation and primitive submission.
+field	EfxElement_DrawMeshComponents|field:T.f40|f40	elementColorModulationRgba	keep	Color_MultiplyRgbaBytes writes all four bytes of this member which modulates mesh or constant component colors.
+field	EfxElement_DrawMeshComponents|field:T.f44|f44	interpolationMeshAddress	keep	This complete signed word carries the next mesh address read as the other source by Efx_PrepareInterpolatedMeshAttributes.
+field	EfxElement_DrawMeshComponents|field:T.f48|f48	componentTextureCoordinateParameters	keep	These four complete pairs hold evaluated texture parameters used as coordinate offsets or scaling inputs by the renderer.
+field	EfxElement_DrawMeshComponents|field:T.f68|f68	componentTextureDescriptors	keep	These four complete twelve-byte descriptors hold the resolved texture palette format and dimension fields read by the renderer.
+field	EfxElement_DrawMeshComponents|field:T.a_f8|a_f8	componentDrawTypes	keep	These four bytes hold accepted draw types including the single-texture conversion and select component rendering branches.
+field	EfxElement_DrawMeshComponents|field:T.a_100|a_100	componentColorModulations	keep	These four complete words hold packed component colors used for constant or per-vertex modulation.
+field	EfxElement_DrawMeshComponents|field:T.a_168|a_168	useConstantComponentColors	keep	These four bytes select the renderer branch that computes one component color and repeats it across vertices.
+field	EfxElement_DrawMeshComponents|field:T.a_16c|a_16c	textureCoordinateTransformModes	keep	These four bytes combine pair swapping with the kind-three transform bit to select the exact coordinate-transform dispatch.
+field	EfxElement_DrawMeshComponents|field:T.f1a8|f1a8	interpolateMeshAttributes	keep	This complete word enables interpolated mesh preparation only after the next-slot compatibility checks accept it.
+field	EfxElement_DrawMeshComponents|field:T.cnt|cnt	componentCount	keep	This byte counts accepted packed components and is the renderer loop bound.
+field	EfxElement_DrawMeshComponents|field:T.b1_4|b1_4	skipVertexColorInterpolation	keep	This bit selects direct current-color modulation instead of interpolation with the next mesh colors.
+field	EfxElement_DrawMeshComponents|field:T.b1_5|b1_5	skipTextureCoordinateInterpolation	keep	This bit selects copying current texture coordinates instead of interpolating the paired arrays.
+field	EfxElement_DrawMeshComponents|field:T.b1_6|b1_6	skipDirectionInterpolation	keep	This bit selects copying current directions instead of Efx_PrepareInterpolatedMeshDirections.
+field	EfxElement_DrawMeshComponents|field:T.b1_7|b1_7	useComponentTextureCoordinateScaling	keep	This bit gates Efx_ScaleAndBiasTextureCoordinates with the selected component parameter pair.
+field	EfxElement_DrawMeshComponents|field:Q.f4d0_1|f4d0_1	skipVertexColorInterpolation	keep	This resource bit is forwarded into the exact draw-parameter bit that bypasses vertex-color interpolation.
+field	EfxElement_DrawMeshComponents|field:Q.f4d0_2|f4d0_2	skipTextureCoordinateInterpolation	keep	This resource bit is forwarded into the exact draw-parameter bit that copies current texture coordinates.
+field	EfxElement_DrawMeshComponents|field:Q.f4d0_3|f4d0_3	skipDirectionInterpolation	keep	This resource bit is forwarded into the exact draw-parameter bit that copies current mesh directions.
+field	EfxElement_DrawMeshComponents|field:H.h7|h7	useConstantComponentColor	keep	This complete one-bit header field supplies the component flag selecting one repeated modulated color.
+field	EfxElement_DrawMeshComponents|field:H.h3|h3	swapTextureCoordinatePairs	keep	This complete one-bit header field supplies the low transform-mode bit selecting pair swapping or transformed pair swapping.

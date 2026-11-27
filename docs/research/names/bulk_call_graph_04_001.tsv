@@ -1,0 +1,4 @@
+func	func_02059310	UnitActor_SetAlternateFrameAnimationStepEnabled	keep	This updates only the actor animation mask 0x08000000 used by SpriteAnim_Update with its alternating phase bit to skip alternate updates unless the normal-step override is active.
+func	func_02070a7c	BattleResult_AreOutcomeFlagsAllowedForAiTarget	keep	This applies the outcome-mask rejection rules shared with IsAiAbilityTargetRecordAllowed and is directly consulted during AI candidate evaluation.
+func	func_02070abc	BattleResult_IsAiTargetOutcomeAllowed	keep	The original instructions forward the incoming result buffer and count to GetOutcomeFlags, then pass its returned r0 into the AI outcome-mask predicate.
+func	func_020b50cc	Unit_IsType34	keep	This rejects property-six zero and compares property six with 0x34, with the original caller preserving and forwarding the actual unit in r0.

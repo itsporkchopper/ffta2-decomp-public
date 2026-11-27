@@ -1,0 +1,4 @@
+func	func_0204417c	Battle_FindEntrySlotByFormationPosition	keep	The original comparisons invert the six valid pairs emitted by Battle_GetEntrySlotFormationPosition and return minus one for every other pair.
+func	func_02066ea4	SaveData_ClearRecordedUnitAssociationStorageThunk	keep	The original tail target clears exactly 20 bytes from the secondary-save base used by SaveData_SetRecordedUnitAssociation and SaveData_GetRecordedUnitAssociation without changing its ABI.
+func	func_020918c4	EventScript_SetWorldMapShipLineTravelMode	keep	The original byte store updates the state read by WorldMap_Main to select ship-line travel and by WorldMap_Init to load its corresponding resources.
+func	func_020da504	SpriteInstance_ForceProjectedDepthTo3968	keep	The script wrapper installs this callback in the embedded sprite instance and its original halfword store sets projected depth to 3968 before returning one to preserve it.

@@ -1,0 +1,8 @@
+func	func_0208a3fc	ScriptBuiltin_ReturnZeroForGameDataOperation2824	keep	The original returns zero, and game-data operation 0xb08 stores that return in VM result offset 0x208 before separately returning runner status two.
+func	func_02093ea0	EventScript_NoopTaskIndexCleanup	keep	This original BX-LR stub is called with the task index by EventScript_DestroyTask immediately before clearing its index record and freeing the task.
+func	func_020a25c4	ItemIconRenderer_NoopPaletteAllocationFailure	keep	This original BX-LR stub is called only after the item-icon renderer palette allocation returns minus one, and the loader then continues.
+func	func_020af2e4	EventScript_NoopUnitPreloadStart	keep	This original BX-LR stub is called in scene-sequence mode thirteen before returning the unit-preload-and-presentation poller, with no actual preload side effect.
+func	func_020b5060	Unit_IsTypeRange5CTo61	keep	The original preserves the unit argument across property reads and accepts exactly property-six types 0x5c through 0x61 after rejecting empty units.
+func	func_020d0ca4	System_NoopApplicationServiceInitialization	keep	This original BX-LR stub is the final call in System_InitApplicationServices and performs no initialization or other side effect.
+func	func_020eea1c	BattleVisual_IsNegativeKindDisplayNode	keep	The original rejects numeric kinds zero and one and uses a signed comparison to reject every remaining kind at least two, leaving exactly negative kind words.
+func	func_02106a38	MenuWidget_HasMessageIndexSelectionRestriction	keep	This forwards indices below 65 to the message-index record getter and tests its first halfword, which the selection handler uses to disable choices under its restriction gate.
