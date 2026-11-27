@@ -7848,7 +7848,7 @@ src/main/UnitActor_PollPaletteReady.c:
     complete
     .text       start:0x0205eef0 end:0x0205ef2c
 
-src/main/func_02063100.c:
+src/main/Battle_CompareUnitsForDefaultFreeTilePlacement.c:
     complete
     .text       start:0x02063100 end:0x020631c8
 
@@ -8524,7 +8524,7 @@ src/main/ScriptBuiltin_SelectUnitDirection.c:
     complete
     .text       start:0x02069960 end:0x02069b40
 
-src/main/func_0206a0dc.c:
+src/main/ScriptBuiltin_HasRecordedNonzeroBattleScriptReturn.c:
     complete
     .text       start:0x0206a0dc end:0x0206a120
 
@@ -15854,7 +15854,7 @@ src/main/Battle_SelectAiAbilityTargetPositionAndMarkFailure.c:
     complete
     .text       start:0x020c8240 end:0x020c82bc
 
-src/main/func_020c8484.c:
+src/main/Battle_SetFilteredAiCandidateFootprintRejection.c:
     complete
     .text       start:0x020c8484 end:0x020c84f4
 
@@ -17242,7 +17242,7 @@ src/main/BattleScriptNative_QueueUnitActorPaletteTint.c:
     complete
     .text       start:0x020d9c30 end:0x020d9c88
 
-src/main/func_020d9c88.c:
+src/main/BattleScriptNative_GetActionSelectionArgument.c:
     complete
     .text       start:0x020d9c88 end:0x020d9ca0
 
