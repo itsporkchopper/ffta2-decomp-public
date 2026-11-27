@@ -604,7 +604,7 @@ src/ov007/MenuWidget_GetCompositePageView.c:
     complete
     .text       start:0x021362d0 end:0x02136304
 
-src/ov007/func_ov007_021364c0.c:
+src/ov007/MenuWidget_IsEntryDispatchAllowed.c:
     complete
     .text       start:0x021364c0 end:0x021364f8
 
@@ -620,7 +620,7 @@ src/ov007/MenuWidget_GetListPayloadValue.c:
     complete
     .text       start:0x02137b98 end:0x02137c24
 
-src/ov007/func_ov007_0213647c.c:
+src/ov007/MenuWidget_IsEntryCancellationAllowed.c:
     complete
     .text       start:0x0213647c end:0x021364c0
 
