@@ -24,13 +24,12 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first forty-three landings covered 5024 verified aliases.
-The forty-fourth adds 8 global names and 92 scoped bindings.
-The graph now reads explicit data widths and preserves zero-width aliases.
-The tree has 9713/10124 global names and 12989 scoped bindings.
+The first forty-four landings covered 5032 verified aliases.
+The forty-fifth adds 3 global names and 114 scoped bindings.
+The tree has 9716/10124 global names and 13103 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The four remaining DTCM spans have bounds and no distinct producer or consumer.
-Next function pack is bulk_body_55/. The battle-selection binding inventories
-are in bulk_bindings_37/ and bulk_bindings_38/.
+Exact initialized-data cuts are staged in bulk_init_prefix_bounds_01/.
+A function-only frontier pack is in bulk_operational_frontier_01/.
+The menu graphics binding inventory is in bulk_bindings_41/.
 Run names.py stale before reusing packs.

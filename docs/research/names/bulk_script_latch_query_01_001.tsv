@@ -1,0 +1,1 @@
+func	func_0206b6ac	ScriptBuiltin_HasPendingCurrentUnitSet	keep	Original dispatch entry 107 for opcode 0x178 stores the Boolean from the proved mask-0x20 current-unit-set latch in VM +0x208 and returns status two without clearing that latch or touching sibling mask 0x40.
