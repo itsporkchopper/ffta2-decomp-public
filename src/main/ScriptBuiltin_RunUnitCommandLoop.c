@@ -29,7 +29,7 @@ extern void UiWindow_AdvanceCurrentTextRequest(void);
 extern void MsgGroup_Unload(s32 a);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
 extern s32 Unit_FindAdjacentGeneratedReplacementTarget(s32);
-extern void func_02097f74(s32, u8 *, u8 *);
+extern void Unit_GetReplacementChanceAndStockRecordId(s32, u8 *, u8 *);
 extern s32 Battle_HasUnitPlacementCapacity(s32 a);
 extern void Unit_CommitPendingSaveFlag(void *a);
 extern u32 Rand_NextU32(u32 a);
@@ -256,7 +256,7 @@ top:
     case 15:
         UnitActor_CopyDirectionAndPlacementToBattleSlot(actingUnit);
         r4 = Unit_FindAdjacentGeneratedReplacementTarget(actingUnit);
-        func_02097f74(r4, &b2d, &b2c);
+        Unit_GetReplacementChanceAndStockRecordId(r4, &b2d, &b2c);
         if (Battle_HasUnitPlacementCapacity(-1) != 0) {
             u32 replacementRollSource = Rand_NextU32(0);
             if (ge(b2d, replacementRollSource % 99 + 1)) goto c15;

@@ -14,7 +14,7 @@ extern u8 UnitRoster_CalculateBiasedGrowthAverage(u16);
 extern void *Unit_FindOrCreateAndPlaceFromConfig(S *);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *, void *);
-extern void func_02097ecc(void *, s32, s32, s32);
+extern void Unit_ConfigureReplacementTarget(void *, s32, s32, s32);
 
 s32 EventScript_PlaceUnitFromCompactCommand(A *a, s32 flag)
 {
@@ -39,6 +39,6 @@ s32 EventScript_PlaceUnitFromCompactCommand(A *a, s32 flag)
         return 0;
     }
     UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, p);
-    func_02097ecc(p, a->b4, a->b5, w);
+    Unit_ConfigureReplacementTarget(p, a->b4, a->b5, w);
     return 1;
 }

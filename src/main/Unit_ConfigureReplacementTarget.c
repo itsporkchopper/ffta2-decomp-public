@@ -8,7 +8,7 @@ static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 static inline BOOL t1000(void *o) { return (Unit_GetProperty(o, 8) & 0x1000) != 0; }
 
-void func_02097ecc(void *a, u32 b, u32 c, u32 d)
+void Unit_ConfigureReplacementTarget(void *a, u32 b, u32 c, u32 d)
 {
     s32 fl;
     T *t;

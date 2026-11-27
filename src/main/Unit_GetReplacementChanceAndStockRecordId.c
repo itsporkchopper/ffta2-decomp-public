@@ -7,7 +7,7 @@ static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
 static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 static inline BOOL t1000(void *o) { return (Unit_GetProperty(o, 8) & 0x1000) != 0; }
 
-void func_02097f74(void *a, u8 *p1, u8 *p2)
+void Unit_GetReplacementChanceAndStockRecordId(void *a, u8 *p1, u8 *p2)
 {
     s32 fl;
     void *o;

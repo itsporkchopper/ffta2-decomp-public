@@ -1,22 +1,22 @@
 #include "types.h"
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-extern u32 Unit_TestFlagSafe(u8 *o, u32 k);
-extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
-static inline BOOL z(u8 *o) {
-    return Unit_GetProperty(o, 6) == 0;
+extern u32 Unit_GetProperty(u8 *unit, u32 propertyId);
+extern u32 Unit_TestFlagSafe(u8 *unit, u32 flagId);
+extern u32 BattleSlot_GetProperty(u8 *battleSlot, u32 propertyId);
+static inline BOOL z(u8 *unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(u8 *o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(u8 *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
-void Unit_IncrementTurnStartCount(u8 *o) {
-    u8 *p;
-    u32 v;
-    if (z(o)) return;
-    if (has(o, 0x40)) return;
-    if (Unit_TestFlagSafe(o, 1) != 0) return;
-    p = (u8 *)Unit_GetProperty(o, 1);
-    if (p == 0) return;
-    v = BattleSlot_GetProperty(p, 0x31) + 1;
-    if (v > 0xff) v = 0xff;
-    p[0xb] = v;
+void Unit_IncrementTurnStartCount(u8 *unit) {
+    u8 *battleSlot;
+    u32 nextTurnStartCount;
+    if (z(unit)) return;
+    if (has(unit, 0x40)) return;
+    if (Unit_TestFlagSafe(unit, 1) != 0) return;
+    battleSlot = (u8 *)Unit_GetProperty(unit, 1);
+    if (battleSlot == 0) return;
+    nextTurnStartCount = BattleSlot_GetProperty(battleSlot, 0x31) + 1;
+    if (nextTurnStartCount > 0xff) nextTurnStartCount = 0xff;
+    battleSlot[0xb] = nextTurnStartCount;
 }

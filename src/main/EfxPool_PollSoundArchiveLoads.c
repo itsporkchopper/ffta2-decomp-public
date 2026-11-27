@@ -1,46 +1,46 @@
 #include "types.h"
 
 typedef struct {
-    u8 t;
+    u8 eventOpcode;
     u8 pad1[0x11];
-    char name[1];
+    char archiveNameStart[1];
     u8 pad13[0x17];
-    u8 f2a;
+    u8 sequenceNumber;
     u8 pad2b;
-    u32 f2c;
+    u32 archivePlayerAddress;
     u32 pad30[1];
-} D;
+} EfxPoolArchivePollingTimedEventView;
 
 typedef struct {
     u8 pad0;
-    u8 k;
+    u8 entryKind;
     u8 pad2[0xe];
-    u8 n;
+    u8 timedEventCount;
     u8 pad11[3];
-    D d[1];
-} C;
+    EfxPoolArchivePollingTimedEventView timedEvents[1];
+} EfxPoolArchivePollingCommandEntryView;
 
 typedef struct {
     u8 pad0[3];
-    u8 n;
+    u8 commandEntryCount;
     u8 pad4[0x10];
-    C *c[1];
-} B;
+    EfxPoolArchivePollingCommandEntryView *commandEntries[1];
+} EfxPoolArchivePollingCommandResourceView;
 
 typedef struct {
     u8 pad0[0x2c];
-    B *b[16];
-} A;
+    EfxPoolArchivePollingCommandResourceView *commandResources[16];
+} EfxPoolArchivePollingSequenceResourceView;
 
 typedef struct {
     u8 pad0[0x20];
-    A *a[0x80];
-} P;
+    EfxPoolArchivePollingSequenceResourceView *sequenceResources[0x80];
+} EfxPoolArchivePollingResourceGroupView;
 
 typedef struct {
     u32 pad0;
-    P *p;
-} S;
+    EfxPoolArchivePollingResourceGroupView *resourceGroup;
+} EfxPoolArchivePollingEntryPrefix;
 
 extern char gEfxPoolSumnArchivePollingExclusionMarker[];
 extern char gEfxPoolCommonArchivePollingExclusionMarker[];
@@ -48,61 +48,61 @@ extern s32 strstr(char *, char *);
 extern s32 SndPlayer_FinishArchiveLoad(u32);
 
 #pragma opt_strength_reduction off
-u32 EfxPool_PollSoundArchiveLoads(S *s)
+u32 EfxPool_PollSoundArchiveLoads(EfxPoolArchivePollingEntryPrefix *poolEntry)
 {
-    u32 i;
-    u32 j;
-    A *a;
-    B *b;
-    u32 k;
-    D *base;
-    u32 m;
-    C *c;
-    D *d;
+    u32 sequenceResourceIndex;
+    u32 commandResourceIndex;
+    EfxPoolArchivePollingSequenceResourceView *sequenceResource;
+    EfxPoolArchivePollingCommandResourceView *commandResource;
+    u32 commandEntryIndex;
+    EfxPoolArchivePollingTimedEventView *timedEvents;
+    u32 timedEventIndex;
+    EfxPoolArchivePollingCommandEntryView *commandEntry;
+    EfxPoolArchivePollingTimedEventView *timedEvent;
 
-    i = 0;
+    sequenceResourceIndex = 0;
     goto ci;
 bi:
-    a = s->p->a[i];
-    if (a == 0) goto ni;
-    j = 0;
+    sequenceResource = poolEntry->resourceGroup->sequenceResources[sequenceResourceIndex];
+    if (sequenceResource == 0) goto ni;
+    commandResourceIndex = 0;
     goto cj;
 bj:
-    b = a->b[j];
-    if (b == 0) goto nj;
-    k = 0;
+    commandResource = sequenceResource->commandResources[commandResourceIndex];
+    if (commandResource == 0) goto nj;
+    commandEntryIndex = 0;
     goto ck;
 bk:
-    c = b->c[k];
-    if (c == 0 || c->k != 2) goto nk;
-    m = 0;
-    base = c->d;
+    commandEntry = commandResource->commandEntries[commandEntryIndex];
+    if (commandEntry == 0 || commandEntry->entryKind != 2) goto nk;
+    timedEventIndex = 0;
+    timedEvents = commandEntry->timedEvents;
     goto cm;
 bm:
-    d = &base[m];
-    if (d->t != 5) goto nm;
-    if (strstr(d->name, gEfxPoolCommonArchivePollingExclusionMarker) != 0) goto nm;
-    if (strstr(d->name, gEfxPoolSumnArchivePollingExclusionMarker) != 0) goto nm;
-    if (d->f2c != 0 && d->f2a != 0) {
-        if (SndPlayer_FinishArchiveLoad(d->f2c) == 0) {
+    timedEvent = &timedEvents[timedEventIndex];
+    if (timedEvent->eventOpcode != 5) goto nm;
+    if (strstr(timedEvent->archiveNameStart, gEfxPoolCommonArchivePollingExclusionMarker) != 0) goto nm;
+    if (strstr(timedEvent->archiveNameStart, gEfxPoolSumnArchivePollingExclusionMarker) != 0) goto nm;
+    if (timedEvent->archivePlayerAddress != 0 && timedEvent->sequenceNumber != 0) {
+        if (SndPlayer_FinishArchiveLoad(timedEvent->archivePlayerAddress) == 0) {
             return 0;
         }
     }
 nm:
-    m++;
+    timedEventIndex++;
 cm:
-    if (m < c->n) goto bm;
+    if (timedEventIndex < commandEntry->timedEventCount) goto bm;
 nk:
-    k++;
+    commandEntryIndex++;
 ck:
-    if (k < b->n) goto bk;
+    if (commandEntryIndex < commandResource->commandEntryCount) goto bk;
 nj:
-    j++;
+    commandResourceIndex++;
 cj:
-    if (j < 16) goto bj;
+    if (commandResourceIndex < 16) goto bj;
 ni:
-    i++;
+    sequenceResourceIndex++;
 ci:
-    if (i < 0x80) goto bi;
+    if (sequenceResourceIndex < 0x80) goto bi;
     return 1;
 }
