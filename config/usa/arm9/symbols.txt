@@ -6338,7 +6338,7 @@ gScene3DProjectionLookAtTarget kind:data(any) addr:0x0211a91c
 gScene3DProjectionLookAtUp kind:data(any) addr:0x0211a928
 data_0211a934 kind:data(any) addr:0x0211a934
 data_0211a944 kind:data(any) addr:0x0211a944
-data_0211a954 kind:data(any) addr:0x0211a954
+gTitleSubBgCharacterHeapSizes kind:data(any) addr:0x0211a954
 gUiObjOrthographicCameraTarget kind:data(any) addr:0x0211a964
 gUiObjOrthographicCameraUpVector kind:data(any) addr:0x0211a970
 gMenuGraphicsItemPropertyIconPriorities kind:data(any) addr:0x0211a97c
