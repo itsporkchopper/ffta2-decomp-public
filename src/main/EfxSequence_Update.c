@@ -2,27 +2,27 @@
 #pragma opt_common_subs off
 
 typedef struct {
-    u8 pad0;
+    u8 resourceIndex;
     u8 initialCommandIndex;
     u8 timedCommandIndices[6];
     u8 completionCommandIndex;
     u8 attachmentCommandIndex;
-    u8 pad[0xb];
-    u8 f15;
+    u8 selectorCommandIndices[0xb];
+    u8 allowCompletionAfterAttachments;
     u8 pad16[2];
     s16 initialCommandTriggerTick;
     s16 timedCommandTriggerTicks[6];
     s16 firstAttachmentTriggerTick;
     u8 pad28[4];
     void *commandResources[16];
-} S;
+} EfxSequenceUpdateDescriptorView;
 typedef struct {
     void *commands[0x18];
-    S *descriptor;
+    EfxSequenceUpdateDescriptorView *descriptor;
     s32 previousPositionWhole;
     s32 positionFx12;
     s8 attachmentPlaybackEnabled : 1;
-    s8 completionCommandStarted : 1;
+    s8 completionCommandIssued : 1;
     s8 b2 : 1;
     s8 pad6c : 5;
     s8 nextAttachmentIndex;
@@ -30,31 +30,31 @@ typedef struct {
     u8 pad6f;
     s32 attachmentIntervalTicks;
     s32 attachmentTickAccumulator;
-} O;
+} EfxSequenceUpdateStateView;
 typedef struct {
     u8 pad0[0x14];
     u8 useEntryIdInTransformKey : 1;
     u8 pad1[0x13];
-} Sub;
+} EfxSequenceTransformReleaseEntryPrefixView;
 typedef struct {
     u8 pad0[3];
     u8 commandEntryCount;
     u8 pad4[0x10];
-    Sub *commandEntries[1];
-} Tbl;
+    EfxSequenceTransformReleaseEntryPrefixView *commandEntries[1];
+} EfxSequenceCommandResourcePrefixView;
 typedef struct {
-    Tbl *descriptor;
+    EfxSequenceCommandResourcePrefixView *descriptor;
     s16 serial;
     u8 pad6[6];
     s8 contextIndex;
-} E;
+} EfxSequenceCommandContextPrefixView;
 typedef struct {
     u8 pad0[0x10];
     u8 f10[0x1df];
     u8 attachmentCount;
     u8 pad1f0[2];
     u16 pad1f2_0 : 10;
-    u16 f1f2_10 : 1;
+    u16 automaticCommandSchedulingSuppressed : 1;
     u16 pad1f2_11 : 5;
     u8 pad1f4[8];
     s32 firstTimedCommandSerial;
@@ -63,27 +63,27 @@ typedef struct {
     u32 attachmentSignalArgument;
     u8 pad20c[0x18];
     u32 attachmentSignalMask;
-} G;
-extern O *gEfxCurrentSequenceContext;
-extern G *gEfxCurrentInstance;
-extern struct { u32 f0; u32 f4; } *gEfxCurrentNodeContext;
+} EfxSequenceUpdateInstanceAccessView;
+extern EfxSequenceUpdateStateView *gEfxCurrentSequenceContext;
+extern EfxSequenceUpdateInstanceAccessView *gEfxCurrentInstance;
+extern struct { u32 f0; u32 activeNodeHeadAddress; } *gEfxCurrentNodeContext;
 extern s32 EfxCommand_AdvancePlayback(void *, s32, s32);
 extern s32 EfxNode_RequestTransformKeyRelease(s32, s32);
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
-extern void EfxSequence_StartUntaggedCommand(O *, void *, s32);
+extern void EfxSequence_StartUntaggedCommand(EfxSequenceUpdateStateView *, void *, s32);
 extern s32 Efx_GetInitialOrExternalInputValue(s32);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-s32 EfxSequence_Update(O *sequence, s32 deltaFx12)
+s32 EfxSequence_Update(EfxSequenceUpdateStateView *sequence, s32 deltaFx12)
 {
     s32 commandEntryIndex;
     s32 entryCount;
     s32 contextIndex;
     s32 i;
-    E *command;
+    EfxSequenceCommandContextPrefixView *command;
     s32 serial;
     s32 playbackActivityFlags = 0;
     s32 positionWhole;
@@ -105,7 +105,7 @@ b0:
                     goto ck;
 bk:
                     {
-                        Sub *transformEntry = command->descriptor->commandEntries[commandEntryIndex];
+                        EfxSequenceTransformReleaseEntryPrefixView *transformEntry = command->descriptor->commandEntries[commandEntryIndex];
                         if (transformEntry != 0 && ((u8 *)transformEntry)[1] == 1) {
                             if (transformEntry->useEntryIdInTransformKey == 1) {
                                 EfxTransform_ReleaseByKeyAndContext(command->serial | (((u8 *)transformEntry)[0] << 8), command->contextIndex);
@@ -131,9 +131,9 @@ ck:
     i++;
 c0:
     if (i < 0x18) goto b0;
-    if (gEfxCurrentInstance->f1f2_10) goto finish;
+    if (gEfxCurrentInstance->automaticCommandSchedulingSuppressed) goto finish;
     {
-        S *descriptor = sequence->descriptor;
+        EfxSequenceUpdateDescriptorView *descriptor = sequence->descriptor;
         if (descriptor->initialCommandIndex != 0 && descriptor->initialCommandTriggerTick > sequence->previousPositionWhole) {
             if (descriptor->initialCommandTriggerTick > positionWhole) {
                 playbackActivityFlags |= 2;
@@ -147,7 +147,7 @@ c0:
     goto c1;
 b1:
     {
-        S *descriptor = sequence->descriptor;
+        EfxSequenceUpdateDescriptorView *descriptor = sequence->descriptor;
         u8 *timedCommandIndexBytes = (u8 *)descriptor + 2;
         u32 commandResourceIndex = timedCommandIndexBytes[i];
         if (commandResourceIndex != 0 && descriptor->timedCommandTriggerTicks[i] > sequence->previousPositionWhole) {
@@ -163,7 +163,7 @@ b1:
     i++;
 c1:
     if (i < 6) goto b1;
-    if (sequence->completionCommandStarted) {
+    if (sequence->completionCommandIssued) {
         i = 0;
         goto c2;
 b2:
@@ -174,7 +174,7 @@ c2:
         return 0;
     }
     if (playbackActivityFlags != 0 || sequence->attachmentPlaybackEnabled) {
-        if (playbackActivityFlags > 1 || sequence->descriptor->f15 == 0 || sequence->nextAttachmentIndex != gEfxCurrentInstance->attachmentCount) goto b4c;
+        if (playbackActivityFlags > 1 || sequence->descriptor->allowCompletionAfterAttachments == 0 || sequence->nextAttachmentIndex != gEfxCurrentInstance->attachmentCount) goto b4c;
     }
 L2:
     i = 0;
@@ -184,12 +184,12 @@ b3:
     i++;
 c3:
     if (i < 0x18) goto b3;
-    if (gEfxCurrentNodeContext->f4 != 0) goto finish;
+    if (gEfxCurrentNodeContext->activeNodeHeadAddress != 0) goto finish;
     {
-        S *descriptor = sequence->descriptor;
+        EfxSequenceUpdateDescriptorView *descriptor = sequence->descriptor;
         if (descriptor->completionCommandIndex != 0) {
             EfxSequence_StartUntaggedCommand(sequence, descriptor->commandResources[descriptor->completionCommandIndex], -1);
-            sequence->completionCommandStarted = 1;
+            sequence->completionCommandIssued = 1;
             goto finish;
         }
         return 0;
@@ -202,7 +202,7 @@ b4c:
     } else {
         if (!sequence->attachmentPlaybackEnabled) goto finish;
         {
-            S *descriptor = sequence->descriptor;
+            EfxSequenceUpdateDescriptorView *descriptor = sequence->descriptor;
             if (descriptor->firstAttachmentTriggerTick <= sequence->previousPositionWhole) goto finish;
             if (descriptor->firstAttachmentTriggerTick > positionWhole) goto finish;
         }
@@ -212,7 +212,7 @@ b4c:
         if (Efx_GetInitialOrExternalInputValue(sequence->nextAttachmentIndex) != -1) {
             s32 attachmentIndex = sequence->nextAttachmentIndex;
             s32 nextAttachmentIndex = attachmentIndex + 1;
-            G *instance = gEfxCurrentInstance;
+            EfxSequenceUpdateInstanceAccessView *instance = gEfxCurrentInstance;
             u32 attachmentSignalMask;
             s32 attachmentSignalShift;
             u32 signaledBattleSlot;
@@ -226,7 +226,7 @@ b4c:
                     attachmentCount = instance->attachmentCount;
                     signaledBattleSlot = instance->f10[attachmentIndex];
                     if (attachmentCount == 1 || attachmentIndex == attachmentCount - 1) {
-                        attachmentSignalCallback((*(G *volatile *)&gEfxCurrentInstance)->attachmentSignalArgument, signaledBattleSlot, 0, attachmentCount - 1);
+                        attachmentSignalCallback((*(EfxSequenceUpdateInstanceAccessView *volatile *)&gEfxCurrentInstance)->attachmentSignalArgument, signaledBattleSlot, 0, attachmentCount - 1);
                     } else {
                         attachmentSignalCallback(instance->attachmentSignalArgument, signaledBattleSlot, instance->f10[nextAttachmentIndex], attachmentIndex);
                     }

@@ -7,7 +7,7 @@ typedef struct EfxSceneColorActorLinkView {
     u8 p10[0xca];
     u16 hda;
     u8 pdc[0x13];
-    u8 fef;
+    u8 alphaFactor;
 } EfxSceneColorActorLinkView;
 typedef struct {
     u8 p0[0x8];
@@ -19,7 +19,7 @@ typedef struct {
     u8 p1f0[2];
     struct { u16 lo : 9; u16 useSharedAttachmentSlots : 1; } h1f2;
     u8 p1f4[0x34];
-    struct { u32 f0 : 1; } f228;
+    struct { u32 collectAttachmentAlphaExclusions : 1; } attachmentAlphaExclusionControl;
 } EfxSceneColorAttachmentInstanceView;
 typedef struct {
     u8 actorAlphaTransitionPhase;
@@ -31,7 +31,7 @@ typedef struct {
 typedef struct {
     u8 p0[0xfc];
     u8 affectedColorLayerMask;
-    u8 pfd;
+    u8 sceneColorMode;
     u8 layerColorRestoreEnabled;
     u8 sceneColorUpdatesDisabled : 1;
 } EfxSceneColorResourceControlView;
@@ -105,7 +105,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(EfxSceneColorSnapshotElementVi
     gEfxSceneActorAlphaTransitionPhaseStorage.actorAlphaTransitionPhase = 1;
     gEfxSceneActorAlphaTransitionPhaseStorage.sceneActorAlphaFactor = 0x1f;
     currentInstance = gEfxCurrentInstance;
-    if (currentInstance->f228.f0) {
+    if (currentInstance->attachmentAlphaExclusionControl.collectAttachmentAlphaExclusions) {
         if (currentInstance->h1f2.useSharedAttachmentSlots == 0) {
             t = Util_ZeroToOne(currentInstance->primaryAttachmentSlotCode);
         } else {
@@ -138,7 +138,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(EfxSceneColorSnapshotElementVi
     actorCursor = *(EfxSceneColorActorLinkView **)(Battle_GetContext() + 0xc358);
     goto c3;
 b3:
-    if (actorCursor->fef <= 1) {
+    if (actorCursor->alphaFactor <= 1) {
         if ((actorCursor->hda & 0x40) == 0) {
             t = actorCursor->unit;
             nextExclusionIndex = exclusionWriteIndex + 1;

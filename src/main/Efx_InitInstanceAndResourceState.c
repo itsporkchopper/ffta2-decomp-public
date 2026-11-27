@@ -27,30 +27,30 @@ extern void MI_CpuFill8(void *, u32, u32);
 
 void Efx_InitInstanceAndResourceState(void)
 {
-    s32 i;
+    s32 clearWordIndex;
 
     MI_CpuFill8(&gEfxResourceGroupsByType, 0, 0x58);
-    i = 0;
+    clearWordIndex = 0;
     goto c1;
 b1:
-    ((u32 *)&gEfxResourceGroupsByType)[i] = 0;
-    gEfxInstancesByType[i] = 0;
-    i++;
+    ((u32 *)&gEfxResourceGroupsByType)[clearWordIndex] = 0;
+    gEfxInstancesByType[clearWordIndex] = 0;
+    clearWordIndex++;
 c1:
-    if (i < 4) goto b1;
+    if (clearWordIndex < 4) goto b1;
     gEfxResourceGroupsByType.fullUpdateTypeMask = 0xf;
     gEfxResourceGroupsByType.h2a = 0xf;
     gEfxResourceGroupsByType.h2c = 0xf;
     gEfxResourceGroupsByType.h2e = 0;
     gEfxResourceGroupsByType.h30 = 0;
     gEfxResourceGroupsByType.w34 = 0;
-    i = 0;
+    clearWordIndex = 0;
     goto c2;
 b2:
-    data_02128a00[i] = 0;
-    i++;
+    data_02128a00[clearWordIndex] = 0;
+    clearWordIndex++;
 c2:
-    if (i < 2) goto b2;
+    if (clearWordIndex < 2) goto b2;
     gEfxResourceGroupsByType.w38 = 0;
     gEfxResourceGroupsByType.b3c = 0;
     gEfxResourceGroupsByType.b3d = 0;

@@ -3,8 +3,8 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 
-typedef struct { u32 f0 : 1; u32 f1 : 1; s32 f2 : 1; } Fl;
-typedef struct { u8 opcode; u8 operandByte; union { s16 h[7]; u16 u[7]; }; } Cmd;
+typedef struct { u32 f0 : 1; u32 f1 : 1; s32 backdropBoundsOverrideActive : 1; } Fl;
+typedef struct { u8 opcode; u8 operandByte; union { s16 h[7]; u16 u[7]; }; } Scene3DEnvironmentCommandCarrier;
 typedef struct { u8 id; u8 pad[0xb]; } Ec_;
 
 typedef struct EnvironmentBoundsGroup {
@@ -20,7 +20,7 @@ typedef struct EnvironmentMotionState {
 } EnvironmentMotionState;
 
 typedef struct EnvironmentTextureElement {
-    u8 elementId; u8 boundsGroupId; u8 textureRectIndex; u8 alpha : 5; u8 m3 : 3;
+    u8 elementId; u8 boundsGroupId; u8 textureRectIndex; u8 alpha : 5; u8 vertexOriginMode : 3;
     s16 xPosition, yPosition, vertex0X, vertex0Y, vertex1X, vertex1Y, vertex2X, vertex2Y, vertex3X, vertex3Y;
     u16 textureWidthPixels, textureHeightPixels;
     u16 vertexColors[4];
@@ -34,37 +34,37 @@ typedef struct EnvironmentCommandContextPrefix {
     u8 p0[4];
     s16 defaultMinimumX, defaultMinimumY, defaultMaximumX, defaultMaximumY;
     u8 pc[4];
-    s16 h10, h12, h14, h16;
+    s16 backdropMinimumX, backdropMinimumY, backdropMaximumX, backdropMaximumY;
     u8 p18[0x20];
     u8 weatherTextureResourceId, f39, elementCount, elementCapacity, motionStateCount, motionStateCapacity, boundsGroupCount, boundsGroupCapacity;
     u32 flags;
     u8 p44[2];
-    u8 elementPositionMode, elementVertexOriginMode, mappingCount, p49;
-    u16 mappingKeys[8];
-    u16 mappingValues[8];
+    u8 elementPositionMode, elementVertexOriginMode, gradientStopCount, p49;
+    u16 gradientStopPositionsFx12[8];
+    u16 gradientStopColorsBgr555[8];
     EnvironmentMotionState *weatherTextureDataBuffer;
-    void *texture;
+    void *weatherTexture;
     EnvironmentTextureElement *elements;
     EnvironmentMotionState *motionStates;
     EnvironmentBoundsGroup *boundsGroups;
 } EnvironmentCommandContextPrefix;
 
 extern const char gWeatherDstFileNameFmt[];
-extern u32 Scene3D_ReadEnvironmentCommand(void *rd, Cmd *c);
-extern EnvironmentTextureElement *Scene3D_FindEnvironmentElement(EnvironmentCommandContextPrefix *s, u32 id);
-extern EnvironmentBoundsGroup *Scene3D_FindEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *s, u32 id);
-extern EnvironmentBoundsGroup *Scene3D_AllocateEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *s, u8 id);
-extern EnvironmentMotionState *Scene3D_GetOrAllocateEnvironmentMotionState(EnvironmentCommandContextPrefix *s, EnvironmentTextureElement *e);
-extern EnvironmentMotionState *Map_QueueBackgroundReadByName(u8 *buf);
+extern u32 Scene3D_ReadEnvironmentCommand(void *commandReader, Scene3DEnvironmentCommandCarrier *commandOut);
+extern EnvironmentTextureElement *Scene3D_FindEnvironmentElement(EnvironmentCommandContextPrefix *environmentContext, u32 elementId);
+extern EnvironmentBoundsGroup *Scene3D_FindEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *environmentContext, u32 boundsGroupId);
+extern EnvironmentBoundsGroup *Scene3D_AllocateEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *environmentContext, u8 boundsGroupId);
+extern EnvironmentMotionState *Scene3D_GetOrAllocateEnvironmentMotionState(EnvironmentCommandContextPrefix *environmentContext, EnvironmentTextureElement *element);
+extern EnvironmentMotionState *Map_QueueBackgroundReadByName(u8 *fileName);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void LineStepper_Init(void *p, s16 a, s16 b, s16 c, s16 d);
+extern void LineStepper_Init(void *stepper, s16 startX, s16 startY, s16 endX, s16 endY);
 extern EnvironmentTextureRectSizeView *UiTexture_GetRect(void *, u32);
 
 u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environmentContext, void *commandReader)
 {
-    Cmd command;
+    Scene3DEnvironmentCommandCarrier command;
     u8 backgroundFileName[0x40];
     EnvironmentTextureElement *element = 0;
     EnvironmentMotionState *motionState;
@@ -92,11 +92,11 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         environmentContext->defaultMinimumY = command.h[1] + 0x100;
         environmentContext->defaultMaximumX = command.h[2] + 0x200;
         environmentContext->defaultMaximumY = command.h[3] + 0x100;
-        if (((Fl *)&environmentContext->flags)->f2 == 0) {
-            environmentContext->h10 = environmentContext->defaultMinimumX;
-            environmentContext->h12 = environmentContext->defaultMinimumY;
-            environmentContext->h14 = environmentContext->defaultMaximumX;
-            environmentContext->h16 = environmentContext->defaultMaximumY;
+        if (((Fl *)&environmentContext->flags)->backdropBoundsOverrideActive == 0) {
+            environmentContext->backdropMinimumX = environmentContext->defaultMinimumX;
+            environmentContext->backdropMinimumY = environmentContext->defaultMinimumY;
+            environmentContext->backdropMaximumX = environmentContext->defaultMaximumX;
+            environmentContext->backdropMaximumY = environmentContext->defaultMaximumY;
         }
         break;
     case 1:
@@ -160,8 +160,8 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         element->elementId = command.operandByte;
         element->boundsGroupId = ((u8 *)command.h)[1];
         element->textureRectIndex = ((u8 *)command.h)[0];
-        if (environmentContext->texture != 0) {
-            textureRect = UiTexture_GetRect(environmentContext->texture, element->textureRectIndex);
+        if (environmentContext->weatherTexture != 0) {
+            textureRect = UiTexture_GetRect(environmentContext->weatherTexture, element->textureRectIndex);
         }
         if (textureRect == 0) {
             break;
@@ -194,7 +194,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
     c4:
         if (i < 4) goto b4;
         element->alpha = 0x1f;
-        element->m3 = environmentContext->elementVertexOriginMode;
+        element->vertexOriginMode = environmentContext->elementVertexOriginMode;
         element->scaleXFx12 = 0x1000;
         element->scaleYFx12 = 0x1000;
         element->motionState = 0;
@@ -213,7 +213,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         i = 0;
         goto c6;
     b6:
-        element->vertexColors[i] = ((volatile Cmd *)&command)->u[0];
+        element->vertexColors[i] = ((volatile Scene3DEnvironmentCommandCarrier *)&command)->u[0];
         i++;
     c6:
         if (i < 4) goto b6;
@@ -298,44 +298,44 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
             }
         }
         {
-            s32 a;
+            s32 leftBoundsExtent;
             s32 b;
-            s32 d;
+            s32 upperBoundsExtent;
             s32 f;
             boundsGroup->depth = command.h[0];
-            a = 0x200 - environmentContext->defaultMinimumX;
+            leftBoundsExtent = 0x200 - environmentContext->defaultMinimumX;
             b = environmentContext->defaultMaximumX - 0x200;
-            d = 0x100 - environmentContext->defaultMinimumY;
+            upperBoundsExtent = 0x100 - environmentContext->defaultMinimumY;
             f = environmentContext->defaultMaximumY - 0x100;
-            a = a + a * (100 - boundsGroup->depth) / 100;
+            leftBoundsExtent = leftBoundsExtent + leftBoundsExtent * (100 - boundsGroup->depth) / 100;
             b = b + b * (100 - boundsGroup->depth) / 100 + 0x200;
-            d = d + d * (100 - boundsGroup->depth) / 100;
+            upperBoundsExtent = upperBoundsExtent + upperBoundsExtent * (100 - boundsGroup->depth) / 100;
             f = f + f * (100 - boundsGroup->depth) / 100 + 0x100;
-            boundsGroup->minimumX = 0x200 - a;
+            boundsGroup->minimumX = 0x200 - leftBoundsExtent;
             boundsGroup->maximumX = b;
-            boundsGroup->minimumY = 0x100 - d;
+            boundsGroup->minimumY = 0x100 - upperBoundsExtent;
             boundsGroup->maximumY = f;
         }
         break;
     case 15:
-        environmentContext->h10 = command.h[0] + 0x200;
-        environmentContext->h12 = command.h[1] + 0x100;
-        environmentContext->h14 = command.h[2] + 0x200;
-        environmentContext->h16 = command.h[3] + 0x100;
+        environmentContext->backdropMinimumX = command.h[0] + 0x200;
+        environmentContext->backdropMinimumY = command.h[1] + 0x100;
+        environmentContext->backdropMaximumX = command.h[2] + 0x200;
+        environmentContext->backdropMaximumY = command.h[3] + 0x100;
         environmentContext->flags |= 4;
         break;
     case 16:
         i = 0;
         goto c1;
     b1:
-        if (command.u[0] == environmentContext->mappingKeys[i]) goto x1;
+        if (command.u[0] == environmentContext->gradientStopPositionsFx12[i]) goto x1;
         i++;
     c1:
-        mappingCount = environmentContext->mappingCount;
+        mappingCount = environmentContext->gradientStopCount;
         if (i < mappingCount) goto b1;
     x1:
         if (i < mappingCount) {
-            environmentContext->mappingValues[i] = command.u[1];
+            environmentContext->gradientStopColorsBgr555[i] = command.u[1];
             break;
         }
         if (mappingCount >= 8) {
@@ -344,7 +344,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         i = 0;
         goto c2;
     b2:
-        if (command.u[0] < environmentContext->mappingKeys[i]) goto x2;
+        if (command.u[0] < environmentContext->gradientStopPositionsFx12[i]) goto x2;
         i++;
     c2:
         if (i < mappingCount) goto b2;
@@ -353,14 +353,14 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         i = mappingCount - 1;
         goto c3;
     b3:
-        environmentContext->mappingKeys[i + 1] = environmentContext->mappingKeys[i];
-        environmentContext->mappingValues[i + 1] = environmentContext->mappingValues[i];
+        environmentContext->gradientStopPositionsFx12[i + 1] = environmentContext->gradientStopPositionsFx12[i];
+        environmentContext->gradientStopColorsBgr555[i + 1] = environmentContext->gradientStopColorsBgr555[i];
         i--;
     c3:
         if (i >= insertionIndex) goto b3;
-        environmentContext->mappingKeys[insertionIndex] = command.u[0];
-        environmentContext->mappingValues[insertionIndex] = command.u[1];
-        environmentContext->mappingCount = environmentContext->mappingCount + 1;
+        environmentContext->gradientStopPositionsFx12[insertionIndex] = command.u[0];
+        environmentContext->gradientStopColorsBgr555[insertionIndex] = command.u[1];
+        environmentContext->gradientStopCount = environmentContext->gradientStopCount + 1;
         break;
     case 17:
         environmentContext->elementVertexOriginMode = command.operandByte;

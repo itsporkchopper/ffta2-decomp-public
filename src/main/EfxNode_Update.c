@@ -1,8 +1,8 @@
 #include "types.h"
 #pragma opt_propagation off
 
-typedef struct { s32 a, b; } P;
-typedef struct { s32 x, y, z, w; } V16;
+typedef struct { s32 x, y; } EfxNodeEmissionDirectionXYView;
+typedef struct { s32 x, y, z, w; } EfxNodeUpdateVectorWords;
 typedef struct { s32 x, y, z; } V12;
 
 typedef struct EfxActiveElementLinkView { u8 pad[0x18]; struct EfxActiveElementLinkView *nextElement; } EfxActiveElementLinkView;
@@ -19,8 +19,8 @@ typedef struct {
 } Dummy;
 
 typedef struct {
-    u8 pad0[0x10];
-    u8 pad10[0x10];
+    u8 emissionCountCurve[0x10];
+    u8 emissionIntervalTicksCurve[0x10];
     u8 pad20[0x223 - 0x20];
     u8 attachmentTransformMode;
     u8 pad224[0x226 - 0x224];
@@ -38,22 +38,22 @@ typedef struct {
     u8 pad2c[0xec - 0x2c];
     EfxNodeTransformResourceAccessView *nodeResource;
     u32 pad_f0;
-    u32 ff4;
+    u32 elementPoolStorageAddress;
     EfxActiveElementLinkView *activeHead;
     u8 padfc[0x104 - 0xfc];
     u8 *sourceElement;
     u8 pad108;
     u8 suppressNewEmission;
     u8 pad10a[0x10c - 0x10a];
-    V16 f10c;
-    P f11c;
-    s32 f124;
+    EfxNodeUpdateVectorWords previousEmissionPositionSample;
+    EfxNodeEmissionDirectionXYView emissionDirectionXY;
+    s32 emissionDirectionZ;
     u8 pad128[0x12c - 0x128];
     s32 emissionBasisReferenceX, emissionBasisReferenceY, emissionBasisReferenceZ;
 } EfxNodeUpdateAccessView;
 
 extern void EfxElement_UpdateByKind(EfxActiveElementLinkView *, void *, s32);
-extern V16 Curve_EvaluateVector(void *, s32);
+extern EfxNodeUpdateVectorWords Curve_EvaluateVector(void *, s32);
 extern u32 EfxNode_GetSourceTransformId(void *);
 extern void *EfxTransform_Find(u32, u32);
 extern void Mtx_SetCurrent(void *);
@@ -63,14 +63,14 @@ extern float _fflt(s32);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
 extern void EfxNode_EmitElement(void *, s32, s32);
 
-typedef struct { u8 pad[0x264]; u8 a0 : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } EfxNodeResourceFlagAccessView;
+typedef struct { u8 pad[0x264]; u8 activeInsertionMode : 2; u8 a2 : 2; u8 a4 : 2; u8 a6 : 2; } EfxNodeResourceFlagAccessView;
 
 u32 EfxNode_Update(EfxNodeUpdateAccessView *node, s32 increment)
 {
     EfxActiveElementLinkView *element;
     EfxActiveElementLinkView *nextElement;
-    V16 evaluatedVector;
-    V16 vectorDifference;
+    EfxNodeUpdateVectorWords evaluatedVector;
+    EfxNodeUpdateVectorWords vectorDifference;
     s32 nullSourceElementAddress, emissionLoopIndex, base;
     u32 transformResourceId;
     u8 attachmentTransformMode;
@@ -105,9 +105,9 @@ after:
             transformResourceId = node->nodeResource->transformResourceId;
         chk:
             if (transformResourceId != 0) {
-                void *transform = EfxTransform_Find(node->compoundKey, transformResourceId);
-                if (transform != 0) {
-                    Mtx_SetCurrent(transform);
+                void *attachmentTransformMatrix = EfxTransform_Find(node->compoundKey, transformResourceId);
+                if (attachmentTransformMatrix != 0) {
+                    Mtx_SetCurrent(attachmentTransformMatrix);
                     Mtx_TransformPoint(&evaluatedVector, &evaluatedVector);
                 }
             }
@@ -120,22 +120,22 @@ after:
         }
         if (node->wholeAccumulator != 0) {
             *(s64 *)&vectorDifference = *(s64 *)&evaluatedVector;
-            Vec3_SubtractInPlace(&vectorDifference, &node->f10c);
+            Vec3_SubtractInPlace(&vectorDifference, &node->previousEmissionPositionSample);
             if (0.0f != _fflt(vectorDifference.x) || 0.0f != _fflt(vectorDifference.y) || 0.0f != _fflt(vectorDifference.z)) {
-                *(s64 *)&node->f11c = *(s64 *)&vectorDifference;
-                *(s64 *)&node->f10c = *(s64 *)&evaluatedVector;
+                *(s64 *)&node->emissionDirectionXY = *(s64 *)&vectorDifference;
+                *(s64 *)&node->previousEmissionPositionSample = *(s64 *)&evaluatedVector;
             }
         } else {
             sourceElement = node->sourceElement;
             if (sourceElement != 0) {
                 *(s64 *)&vectorDifference = *(s64 *)(sourceElement + 0x50);
                 Vec3_SubtractInPlace(&vectorDifference, node->sourceElement + 0x60);
-                *(s64 *)&node->f11c = *(s64 *)&vectorDifference;
+                *(s64 *)&node->emissionDirectionXY = *(s64 *)&vectorDifference;
             } else {
-                node->f11c.a = 0;
-                node->f11c.b = 0;
+                node->emissionDirectionXY.x = 0;
+                node->emissionDirectionXY.y = 0;
             }
-            node->f10c = evaluatedVector;
+            node->previousEmissionPositionSample = evaluatedVector;
             node->emissionBasisReferenceX = 0;
             node->emissionBasisReferenceY = 0x1000;
             node->emissionBasisReferenceZ = 0;

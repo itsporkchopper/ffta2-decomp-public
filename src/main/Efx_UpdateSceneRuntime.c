@@ -31,7 +31,7 @@ extern EfxPaletteVectorPointerStrideView gEfxFirstActorPaletteTransitionSteps[];
 extern EfxPaletteVectorPointerStrideView gEfxFirstActorPaletteTransitionValues[];
 extern EfxPaletteBufferPointerStrideView gEfxFirstActorPaletteTransitionBuffer[];
 extern struct { u8 paletteTransferPhase; u8 p[0x13]; } gEfxFirstActorPaletteTransitionState[];
-typedef struct { s32 v; u32 p[7]; } E32;
+typedef struct { s32 componentFx12; u32 p[7]; } EfxActorColorComponentStrideView;
 
 extern void Efx_SetTextureResourceHeapId(u32);
 extern void Mem_SetAllocMode(u32);
@@ -158,8 +158,8 @@ void Efx_UpdateSceneRuntime(void)
             UnitActor_SetColor(restoreActor, 0x7fff);
             UnitActor_SetAlpha(restoreActor, 0x1f);
             if (gEfxScenePaletteTransitionControlStorage.actorPaletteTransfersEnabled == 1) {
-                u32 r6 = UnitActor_GetPaletteData(battleContext + 0x1b8 + 0x9c00, restoreActor, &actorPaletteSourceAddress);
-                TransferQueue_Push(1, UnitActor_GetPaletteAddress(restoreActor), actorPaletteSourceAddress, r6);
+                u32 restorePaletteByteCount = UnitActor_GetPaletteData(battleContext + 0x1b8 + 0x9c00, restoreActor, &actorPaletteSourceAddress);
+                TransferQueue_Push(1, UnitActor_GetPaletteAddress(restoreActor), actorPaletteSourceAddress, restorePaletteByteCount);
                 UnitActor_SetPaletteUpdatesEnabled(restoreActor, 1);
             }
             restoreActor = (u32 *)*restoreActor;
@@ -205,14 +205,14 @@ void Efx_UpdateSceneRuntime(void)
         eb:
             {
                 s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 actorRedFx12 = transitionStep * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 4))[actorTransitionIndex].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[actorTransitionIndex].v;
-                s32 actorGreenFx12 = transitionStep * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 12))[actorTransitionIndex].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[actorTransitionIndex].v;
-                s32 actorBlueFx12 = transitionStep * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 20))[actorTransitionIndex].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[actorTransitionIndex].v;
-                alphaValueFx12 = transitionStep * ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 28))[actorTransitionIndex].v + ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[actorTransitionIndex].v;
-                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[actorTransitionIndex].v = actorRedFx12;
-                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[actorTransitionIndex].v = actorGreenFx12;
-                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[actorTransitionIndex].v = actorBlueFx12;
-                ((E32 *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[actorTransitionIndex].v = alphaValueFx12;
+                s32 actorRedFx12 = transitionStep * ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 4))[actorTransitionIndex].componentFx12 + ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[actorTransitionIndex].componentFx12;
+                s32 actorGreenFx12 = transitionStep * ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 12))[actorTransitionIndex].componentFx12 + ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[actorTransitionIndex].componentFx12;
+                s32 actorBlueFx12 = transitionStep * ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 20))[actorTransitionIndex].componentFx12 + ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[actorTransitionIndex].componentFx12;
+                alphaValueFx12 = transitionStep * ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 28))[actorTransitionIndex].componentFx12 + ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[actorTransitionIndex].componentFx12;
+                ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 8))[actorTransitionIndex].componentFx12 = actorRedFx12;
+                ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 16))[actorTransitionIndex].componentFx12 = actorGreenFx12;
+                ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 24))[actorTransitionIndex].componentFx12 = actorBlueFx12;
+                ((EfxActorColorComponentStrideView *)((u8 *)&gEfxScenePaletteTransitionControlStorage + 32))[actorTransitionIndex].componentFx12 = alphaValueFx12;
                 UnitActor_SetColor(transitionActor, (u16)((actorRedFx12 >> 12 & 0x1f) | ((actorGreenFx12 >> 12 & 0x1f) << 5) | ((actorBlueFx12 >> 12 & 0x1f) << 10)));
                 UnitActor_SetAlpha(transitionActor, (alphaValueFx12 >> 12) & 0xff);
             }
@@ -242,34 +242,34 @@ void Efx_UpdateSceneRuntime(void)
                     if (k < (((volatile u32 *)&gEfxFirstActorPaletteTransitionByteCount[actorTransitionIndex].paletteByteCount)[0] >> 1)) goto fb;
                     gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase = 2;
                 } else if (gEfxFirstActorPaletteTransitionState[actorTransitionIndex].paletteTransferPhase == 2) {
-                    EfxPaletteVectorPointerStrideView *b88; EfxPaletteVectorPointerStrideView *b8c; EfxPaletteBufferPointerStrideView *b90; EfxPaletteVectorPointerStrideView *e88; EfxPaletteVectorPointerStrideView *e8c; EfxPaletteBufferPointerStrideView *e90; EfxPaletteByteCountStrideView *b84; EfxPaletteByteCountStrideView *e84;
+                    EfxPaletteVectorPointerStrideView *paletteStepRecords; EfxPaletteVectorPointerStrideView *paletteValueRecords; EfxPaletteBufferPointerStrideView *paletteBufferRecords; EfxPaletteVectorPointerStrideView *actorPaletteStepRecord; EfxPaletteVectorPointerStrideView *actorPaletteValueRecord; EfxPaletteBufferPointerStrideView *actorPaletteBufferRecord; EfxPaletteByteCountStrideView *paletteByteCountRecords; EfxPaletteByteCountStrideView *actorPaletteByteCountRecord;
                     k = 0;
                     goto gc;
                 gb:
                     {
-                        s32 dt; s32 py; s32 x; s32 y; s32 z; u32 kk;
-                        kk = k * 12;
-                        b88 = gEfxFirstActorPaletteTransitionSteps;
-                        e88 = b88 + actorTransitionIndex;
-                        dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                        b8c = gEfxFirstActorPaletteTransitionValues;
-                        e8c = b8c + actorTransitionIndex;
-                        x = e88->colorVectorsFx12[k].redFx12 * dt + e8c->colorVectorsFx12[k].redFx12;
-                        py = ((EfxPaletteRgbFx12 *)((u8 *)e8c->colorVectorsFx12 + kk))->greenFx12;
-                        y = ((EfxPaletteRgbFx12 *)((u8 *)e88->colorVectorsFx12 + kk))->greenFx12 * dt + py;
-                        z = ((EfxPaletteRgbFx12 *)((u8 *)e88->colorVectorsFx12 + kk))->blueFx12 * dt + ((EfxPaletteRgbFx12 *)((u8 *)e8c->colorVectorsFx12 + kk))->blueFx12;
-                        e8c->colorVectorsFx12[k].redFx12 = x;
-                        e8c->colorVectorsFx12[k].greenFx12 = y;
-                        e8c->colorVectorsFx12[k].blueFx12 = z;
-                        b90 = gEfxFirstActorPaletteTransitionBuffer;
-                        e90 = b90 + actorTransitionIndex;
-                        e90->paletteColors[k] = (u16)((x >> 12 & 0x1f) | ((y >> 12 & 0x1f) << 5) | ((z >> 12 & 0x1f) << 10));
+                        s32 transitionStep; s32 previousGreenFx12; s32 updatedRedFx12; s32 updatedGreenFx12; s32 updatedBlueFx12; u32 paletteRgbVectorByteOffset;
+                        paletteRgbVectorByteOffset = k * 12;
+                        paletteStepRecords = gEfxFirstActorPaletteTransitionSteps;
+                        actorPaletteStepRecord = paletteStepRecords + actorTransitionIndex;
+                        transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
+                        paletteValueRecords = gEfxFirstActorPaletteTransitionValues;
+                        actorPaletteValueRecord = paletteValueRecords + actorTransitionIndex;
+                        updatedRedFx12 = actorPaletteStepRecord->colorVectorsFx12[k].redFx12 * transitionStep + actorPaletteValueRecord->colorVectorsFx12[k].redFx12;
+                        previousGreenFx12 = ((EfxPaletteRgbFx12 *)((u8 *)actorPaletteValueRecord->colorVectorsFx12 + paletteRgbVectorByteOffset))->greenFx12;
+                        updatedGreenFx12 = ((EfxPaletteRgbFx12 *)((u8 *)actorPaletteStepRecord->colorVectorsFx12 + paletteRgbVectorByteOffset))->greenFx12 * transitionStep + previousGreenFx12;
+                        updatedBlueFx12 = ((EfxPaletteRgbFx12 *)((u8 *)actorPaletteStepRecord->colorVectorsFx12 + paletteRgbVectorByteOffset))->blueFx12 * transitionStep + ((EfxPaletteRgbFx12 *)((u8 *)actorPaletteValueRecord->colorVectorsFx12 + paletteRgbVectorByteOffset))->blueFx12;
+                        actorPaletteValueRecord->colorVectorsFx12[k].redFx12 = updatedRedFx12;
+                        actorPaletteValueRecord->colorVectorsFx12[k].greenFx12 = updatedGreenFx12;
+                        actorPaletteValueRecord->colorVectorsFx12[k].blueFx12 = updatedBlueFx12;
+                        paletteBufferRecords = gEfxFirstActorPaletteTransitionBuffer;
+                        actorPaletteBufferRecord = paletteBufferRecords + actorTransitionIndex;
+                        actorPaletteBufferRecord->paletteColors[k] = (u16)((updatedRedFx12 >> 12 & 0x1f) | ((updatedGreenFx12 >> 12 & 0x1f) << 5) | ((updatedBlueFx12 >> 12 & 0x1f) << 10));
                     }
                     k++;
                 gc:
-                    b84 = gEfxFirstActorPaletteTransitionByteCount;
-                    e84 = b84 + actorTransitionIndex;
-                    transferByteCount = e84->paletteByteCount;
+                    paletteByteCountRecords = gEfxFirstActorPaletteTransitionByteCount;
+                    actorPaletteByteCountRecord = paletteByteCountRecords + actorTransitionIndex;
+                    transferByteCount = actorPaletteByteCountRecord->paletteByteCount;
                     if (k < (transferByteCount >> 1)) goto gb;
                     {
                         u32 actorPaletteRecordByteOffset = actorTransitionIndex * 20;
@@ -282,36 +282,36 @@ void Efx_UpdateSceneRuntime(void)
         ec:
             if (transitionActor != 0) goto eb;
             {
-                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = gEfxScenePaletteTransitionControlStorage.w[0] * dt + gEfxScenePaletteTransitionControlStorage.w[1];
-                s32 b = gEfxScenePaletteTransitionControlStorage.w[8] * dt + gEfxScenePaletteTransitionControlStorage.w[9];
-                s32 c = gEfxScenePaletteTransitionControlStorage.w[16] * dt + gEfxScenePaletteTransitionControlStorage.w[17];
-                gEfxScenePaletteTransitionControlStorage.w[1] = a;
-                gEfxScenePaletteTransitionControlStorage.w[9] = b;
-                gEfxScenePaletteTransitionControlStorage.w[17] = c;
-                Map_SetLayerColor(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[0] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[1];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[8] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[9];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[16] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[17];
+                gEfxScenePaletteTransitionControlStorage.w[1] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.w[9] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.w[17] = layerBlueFx12;
+                Map_SetLayerColor(0, (u16)((layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = gEfxScenePaletteTransitionControlStorage.w[2] * dt + gEfxScenePaletteTransitionControlStorage.w[3];
-                s32 b = gEfxScenePaletteTransitionControlStorage.w[10] * dt + gEfxScenePaletteTransitionControlStorage.w[11];
-                s32 c = gEfxScenePaletteTransitionControlStorage.w[18] * dt + gEfxScenePaletteTransitionControlStorage.w[19];
-                gEfxScenePaletteTransitionControlStorage.w[3] = a;
-                gEfxScenePaletteTransitionControlStorage.w[11] = b;
-                gEfxScenePaletteTransitionControlStorage.w[19] = c;
-                Map_SetLayerColor(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[2] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[3];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[10] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[11];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[18] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[19];
+                gEfxScenePaletteTransitionControlStorage.w[3] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.w[11] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.w[19] = layerBlueFx12;
+                Map_SetLayerColor(2, (u16)((layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10)));
             }
             {
-                s32 dt = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 a = gEfxScenePaletteTransitionControlStorage.w[4] * dt + gEfxScenePaletteTransitionControlStorage.w[5];
-                s32 b = gEfxScenePaletteTransitionControlStorage.w[12] * dt + gEfxScenePaletteTransitionControlStorage.w[13];
-                s32 c = gEfxScenePaletteTransitionControlStorage.w[20] * dt + gEfxScenePaletteTransitionControlStorage.w[21];
+                s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[4] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[5];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[12] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[13];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[20] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[21];
                 u16 environmentLayerColor;
-                gEfxScenePaletteTransitionControlStorage.w[5] = a;
-                gEfxScenePaletteTransitionControlStorage.w[13] = b;
-                gEfxScenePaletteTransitionControlStorage.w[21] = c;
-                environmentLayerColor = (a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10);
-                alphaValueFx12 = gEfxScenePaletteTransitionControlStorage.w[28] * dt + gEfxScenePaletteTransitionControlStorage.w[29];
+                gEfxScenePaletteTransitionControlStorage.w[5] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.w[13] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.w[21] = layerBlueFx12;
+                environmentLayerColor = (layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10);
+                alphaValueFx12 = gEfxScenePaletteTransitionControlStorage.w[28] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[29];
                 gEfxScenePaletteTransitionControlStorage.w[29] = alphaValueFx12;
                 Map_SetLayerColor(1, environmentLayerColor);
                 Map_SetEnvironmentLayerAlpha(1, (alphaValueFx12 >> 12) & 0xff);
@@ -323,20 +323,20 @@ void Efx_UpdateSceneRuntime(void)
     case 0:
         return;
     case 1: {
-        s8 v = Map_GetEnvironmentLayerAlpha(1);
-        v = v - 1;
-        if (v <= 1) v = 1;
-        Map_SetEnvironmentLayerAlpha(1, (u8)v);
+        s8 environmentAlpha = Map_GetEnvironmentLayerAlpha(1);
+        environmentAlpha = environmentAlpha - 1;
+        if (environmentAlpha <= 1) environmentAlpha = 1;
+        Map_SetEnvironmentLayerAlpha(1, (u8)environmentAlpha);
         break;
     }
     case 2: {
-        s8 v = Map_GetEnvironmentLayerAlpha(1);
-        v = v + 1;
-        if (v > 0x1f) {
+        s8 environmentAlpha = Map_GetEnvironmentLayerAlpha(1);
+        environmentAlpha = environmentAlpha + 1;
+        if (environmentAlpha > 0x1f) {
             gEfxSceneRuntimeControl = 0;
-            v = 0x1f;
+            environmentAlpha = 0x1f;
         }
-        Map_SetEnvironmentLayerAlpha(1, (u8)v);
+        Map_SetEnvironmentLayerAlpha(1, (u8)environmentAlpha);
         break;
     }
     }

@@ -2,8 +2,8 @@
 
 typedef struct EfxPoolHandleBits {
     u32 slotIndex : 6;
-    u32 mid : 22;
-    u32 f : 4;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
 } EfxPoolHandleBits;
 
 typedef struct EfxPoolEntryAccess {
@@ -19,14 +19,14 @@ typedef struct EfxPoolEntryAccess {
     struct EfxPoolEntryAccess *prev;
     u8 sequenceResourceIndex;
     u8 pad21[3];
-    u32 w24;
+    u32 resourceKind;
 } EfxPoolEntryAccess;
 
 typedef struct {
     EfxPoolEntryAccess entries[16];
-    EfxPoolEntryAccess *first;
-    EfxPoolEntryAccess *last;
-    EfxPoolEntryAccess *free;
+    EfxPoolEntryAccess *activeHead;
+    EfxPoolEntryAccess *activeTail;
+    EfxPoolEntryAccess *freeHead;
 } EfxPoolAccess;
 
 typedef struct {
@@ -71,7 +71,7 @@ typedef struct EfxInstanceAccess {
     u8 pad1c8[8];
     u32 resourceGroup;
     u8 pad1d4[0x18];
-    u8 f1ec : 1;
+    u8 requestReleaseAfterSequenceCompletion : 1;
     u8 g1ec : 7;
     u8 playbackState;
     u8 b1ee;
@@ -90,7 +90,7 @@ typedef struct EfxInstanceAccess {
     u8 cameraFocusTileY;
     u8 pad21e[6];
     u32 attachmentSignalMask;
-    u32 f0 : 1;
+    u32 collectAttachmentAlphaExclusions : 1;
     u32 f1 : 1;
     u32 f2 : 1;
     u32 f3 : 1;
@@ -162,7 +162,7 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
     instance->resourceGroup = entry->resourceGroup;
     instance->playbackState = 2;
     instance->b1ee = 1;
-    instance->f1ec = 1;
+    instance->requestReleaseAfterSequenceCompletion = 1;
     instance->h1f2 |= 0x100;
     instance->sequenceResourceIndex = entry->sequenceResourceIndex;
     instance->attachmentSignalCallbackAddress = request->attachmentSignalCallbackAddress;
@@ -174,9 +174,9 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
     instance->cameraFocusTileX = request->cameraFocusTileX;
     instance->cameraFocusTileY = request->cameraFocusTileY;
     if (request->instanceCreationFlags & 1) {
-        instance->f0 = 1;
+        instance->collectAttachmentAlphaExclusions = 1;
     } else {
-        instance->f0 = 0;
+        instance->collectAttachmentAlphaExclusions = 0;
     }
     if (request->instanceCreationFlags & 2) {
         instance->f1 = 1;

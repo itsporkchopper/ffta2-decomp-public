@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct {
-    u8 type; u8 b1; u8 f2_0 : 1; u8 f2_1 : 1; u8 borrowsNodeAndElementBlocks : 1; u8 pad2 : 5; u8 usesBoundResourceBlocks : 1; u8 pad3 : 7;
+    u8 resourceGroupTypeIndex; u8 b1; u8 f2_0 : 1; u8 f2_1 : 1; u8 borrowsNodeAndElementBlocks : 1; u8 pad2 : 5; u8 usesBoundResourceBlocks : 1; u8 pad3 : 7;
     u8 pad[0x23c - 4];
     u8 *packedNodeBlock; u8 *packedElementBlock; u8 *packedTransformBlock; u8 *packedSequenceBlock;
 } EfxResourceGroupBlockView;
@@ -11,16 +11,16 @@ extern s32 gEfxParseVersion;
 extern EfxResourceGroupBlockView *gEfxCurrentResourceGroup;
 extern u32 gEfxResourceRelocationBaseScratch;
 extern s32 strcmp(const char *a, const char *b);
-extern u8 *Mem_AllocByCategory(s32 n, s32 i);
-extern void Efx_ParseResourceChunk(u8 *p, s32 n);
-extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
-extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
-extern void EfxNodeResource_Bind(u8 *a, s32 n);
-extern void EfxElementResource_Bind(u8 *a, s32 n);
-extern void EfxTransformResource_Bind(u8 *a, s32 n);
-extern void EfxSequenceResource_BindDescriptor(u8 *a);
-extern void EfxSequenceResource_BindCommandDescriptor(u8 *a, s32 n);
-extern void EfxSequenceResource_BindCommandEntry(u8 *a, s32 n);
+extern u8 *Mem_AllocByCategory(s32 signedByteCount, s32 allocationCategory);
+extern void Efx_ParseResourceChunk(u8 *chunkHeader, s32 chunkByteCount);
+extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 byteCount);
+extern void MI_CpuFill8(u8 *dst, s32 fillValue, s32 byteCount);
+extern void EfxNodeResource_Bind(u8 *packedRecord, s32 payloadByteCount);
+extern void EfxElementResource_Bind(u8 *packedRecord, s32 payloadByteCount);
+extern void EfxTransformResource_Bind(u8 *packedRecord, s32 payloadByteCount);
+extern void EfxSequenceResource_BindDescriptor(u8 *packedDescriptor);
+extern void EfxSequenceResource_BindCommandDescriptor(u8 *packedCommandDescriptor, s32 sourceByteCount);
+extern void EfxSequenceResource_BindCommandEntry(u8 *packedCommandEntry, s32 sourceByteCount);
 
 #pragma opt_lifetimes off
 s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
@@ -34,7 +34,7 @@ s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
     s32 blockBytes;
     s32 sourceSpanBytes;
     s32 t;
-    EfxResourceGroupBlockView *group;
+    EfxResourceGroupBlockView *resourceGroup;
 
     if (strcmp((const char *)resourceData, gEfxVersion10Magic) == 0) {
         gEfxParseVersion = 10;
@@ -49,16 +49,16 @@ s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
     chunk = resourceData + 0x10;
     resourceEnd = resourceData + sizeBytes;
     gEfxCurrentResourceGroup->usesBoundResourceBlocks = 0;
-    group = gEfxCurrentResourceGroup;
-    if (group->type < 4 && group->type != 1 && group->type != 3) {
-        group->usesBoundResourceBlocks = 1;
+    resourceGroup = gEfxCurrentResourceGroup;
+    if (resourceGroup->resourceGroupTypeIndex < 4 && resourceGroup->resourceGroupTypeIndex != 1 && resourceGroup->resourceGroupTypeIndex != 3) {
+        resourceGroup->usesBoundResourceBlocks = 1;
     }
     goto cond;
 body:
     chunkHeader = chunk + 4;
     len = *(s32 *)chunk;
     if (*(u16 *)chunkHeader == 0x100 && gEfxCurrentResourceGroup->usesBoundResourceBlocks) {
-        group = gEfxCurrentResourceGroup;
+        resourceGroup = gEfxCurrentResourceGroup;
         switch (*(u16 *)(chunkHeader + 2)) {
         case 0x800:
             goto t8;
@@ -70,8 +70,8 @@ body:
             if (*(u16 *)(chunkHeader + 2) == 0x800) goto b8;
         x8:
             blockBytes = (chunkHeader - chunk) - 4;
-            if (group->borrowsNodeAndElementBlocks) {
-                group->packedNodeBlock = chunk;
+            if (resourceGroup->borrowsNodeAndElementBlocks) {
+                resourceGroup->packedNodeBlock = chunk;
             } else {
                 gEfxCurrentResourceGroup->packedNodeBlock = Mem_AllocByCategory(blockBytes, 0);
                 MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->packedNodeBlock, (blockBytes / 16) * 16);
@@ -104,8 +104,8 @@ body:
             if (*(u16 *)(chunkHeader + 2) == 0xa00) goto ba;
         xa:
             blockBytes = (chunkHeader - chunk) - 4;
-            if (group->borrowsNodeAndElementBlocks) {
-                group->packedElementBlock = chunk;
+            if (resourceGroup->borrowsNodeAndElementBlocks) {
+                resourceGroup->packedElementBlock = chunk;
             } else {
                 gEfxCurrentResourceGroup->packedElementBlock = Mem_AllocByCategory(blockBytes, 0);
                 MI_CpuCopy8(chunk, gEfxCurrentResourceGroup->packedElementBlock, (blockBytes / 16) * 16);
