@@ -1,6 +1,6 @@
 ; Reset_ClearSharedStateAndJumpToEntry: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_027e0000
+    .extern gOsIrqHandlerTable
     .extern Reset_FillWords
     .global Reset_ClearSharedStateAndJumpToEntry
     .type Reset_ClearSharedStateAndJumpToEntry, @function
@@ -52,7 +52,7 @@ Reset_ClearSharedStateAndJumpToEntry:
     mov r11, #0x0
     bx r12
 .L_01ff82c4:
-    .word data_027e0000
+    .word gOsIrqHandlerTable
 .L_01ff82c8:
     .word 0x04000180
 .L_01ff82cc:

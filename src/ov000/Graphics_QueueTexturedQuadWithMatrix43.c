@@ -80,7 +80,7 @@ static inline u32 pk(s32 hi, s32 lo)
 extern Pool *gGraphicsCommandContext;
 extern Blk gGraphicsCommandTemplateHeader;
 extern u32 gGraphicsCommandTrailer[];
-extern u32 data_027e1068;
+extern u32 gGraphicsForcedPolygonFogOverride;
 extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_MultMtx43(u32);
 extern u32 G3X_GetPositionTestResult(void *, void *);
@@ -102,7 +102,7 @@ void Graphics_QueueTexturedQuadWithMatrix43(Src *p, u32 a1, u16 *a2, u16 *a3, s3
     *(Blk *)r4 = gGraphicsCommandTemplateHeader;
     al = a5;
     fl = 0;
-    if (data_027e1068 == 0 && p->f8 == 0) {} else fl = 0x8000;
+    if (gGraphicsForcedPolygonFogOverride == 0 && p->f8 == 0) {} else fl = 0x8000;
     if (al == 0x20) al = Graphics_AdvancePolygonId();
     r4->f4 = (p->f0 << 4) | 0xc0 | fl | (al << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)

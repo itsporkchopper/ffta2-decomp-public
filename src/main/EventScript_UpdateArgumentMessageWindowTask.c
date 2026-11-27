@@ -16,7 +16,7 @@ extern s32 Text_LoadInlineItemIcon(u32 a, u32 b);
 extern void Text_ReleaseInlineItemIconResources(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 EventScript_GetMessageData(void);
-extern u32 func_02093c1c(void);
+extern u32 EventScript_GetSecondaryResourceSection(void);
 extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern void Msg_CopyRecord(u32 a, void *b);
 extern u32 Obj_CreateMessageWindow(void *a, void *b);
@@ -77,7 +77,7 @@ void EventScript_UpdateArgumentMessageWindowTask(S *s)
             break;
         }
         if (o->f10 == 0x400) {
-            EventMessage_ReadRecord(EventScript_GetMessageData(), func_02093c1c(), n, b);
+            EventMessage_ReadRecord(EventScript_GetMessageData(), EventScript_GetSecondaryResourceSection(), n, b);
         } else {
             Msg_CopyRecord(n, b);
         }

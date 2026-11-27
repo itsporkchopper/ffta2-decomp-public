@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void EfxElementResource_RelocateByKind(void *o, void *p);
-extern s32 data_027e1368;
+extern s32 gEfxResourceRelocationBaseScratch;
 
 typedef struct { u8 pad[0x42]; u16 id; u8 kind; } O;
 typedef struct { O **tab; } G;
@@ -16,6 +16,6 @@ void *EfxElementResource_Bind(u8 *packedRecord, s32 payloadBytes)
     resource->kind = kindValue;
     resource->id = id;
     gEfxCurrentElementResourceTableSlot->tab[id] = resource;
-    EfxElementResource_RelocateByKind(resource, (u8 *)resource + data_027e1368);
+    EfxElementResource_RelocateByKind(resource, (u8 *)resource + gEfxResourceRelocationBaseScratch);
     return packedRecord + 4 + payloadBytes;
 }

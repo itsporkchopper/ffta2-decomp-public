@@ -5,7 +5,7 @@ typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void EventScript_SetLastWindowChoiceIndex();
 extern u32 EventScript_GetMessageData(void);
-extern u32 func_02093c1c(void);
+extern u32 EventScript_GetSecondaryResourceSection(void);
 extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern u32 Obj_CreateSideSlidingMessageWindow(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
@@ -30,7 +30,7 @@ void EventScript_UpdateChoiceWindowTask(S *s)
         if (w.f0 <= 1) w.f4 = 0x12;
         EventScript_SetLastWindowChoiceIndex(0);
         t = EventScript_GetMessageData();
-        EventMessage_ReadRecord(t, func_02093c1c(), *(u16 *)((u8 *)o + 0x10), b);
+        EventMessage_ReadRecord(t, EventScript_GetSecondaryResourceSection(), *(u16 *)((u8 *)o + 0x10), b);
         o->f8 = Obj_CreateSideSlidingMessageWindow(&w, b);
         o->fd = 2;
         break;

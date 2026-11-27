@@ -1,6 +1,6 @@
 ; Interrupt_DispatchPendingHandler: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_027e0000
+    .extern gOsIrqHandlerTable
     .extern Interrupt_ResumeWithThreadScheduling
     .global Interrupt_DispatchPendingHandler
     .type Interrupt_DispatchPendingHandler, @function
@@ -36,7 +36,7 @@ Interrupt_DispatchPendingHandler:
     ldr lr, .L_01ff8064
     bx r0
 .L_01ff8060:
-    .word data_027e0000
+    .word gOsIrqHandlerTable
 .L_01ff8064:
     .word Interrupt_ResumeWithThreadScheduling
     .size Interrupt_DispatchPendingHandler, .-Interrupt_DispatchPendingHandler

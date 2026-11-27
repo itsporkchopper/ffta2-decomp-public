@@ -11,8 +11,8 @@ extern u32 gOsThreadInfo[];
 extern u32 gCallbackQueueInitializingThread;
 extern u8 gCallbackQueueFirstWorkerThread[];
 extern u8 gCallbackQueueSecondWorkerThread[];
-extern u8 data_027e0868[];
-extern u8 data_027e1068[];
+extern u8 gCallbackQueueThread1StackPrefix[];
+extern u8 gGraphicsForcedPolygonFogOverride[];
 extern void OS_InitThread(void);
 extern void OS_SetThreadStackWarningOffset(u32 a, u32 b);
 extern void CallbackQueue_ThreadMain(s32 i);
@@ -42,6 +42,6 @@ ocond:
     OS_InitThread();
     gCallbackQueueInitializingThread = gOsThreadInfo[1];
     OS_SetThreadStackWarningOffset(gOsThreadInfo[1], a);
-    OS_CreateThread(gCallbackQueueFirstWorkerThread, CallbackQueue_ThreadMain, 0, data_027e0868, 0x800, 0x14);
-    OS_CreateThread(gCallbackQueueSecondWorkerThread, CallbackQueue_ThreadMain, 1, data_027e1068, 0x800, 0x16);
+    OS_CreateThread(gCallbackQueueFirstWorkerThread, CallbackQueue_ThreadMain, 0, gCallbackQueueThread1StackPrefix, 0x800, 0x14);
+    OS_CreateThread(gCallbackQueueSecondWorkerThread, CallbackQueue_ThreadMain, 1, gGraphicsForcedPolygonFogOverride, 0x800, 0x16);
 }

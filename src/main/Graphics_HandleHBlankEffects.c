@@ -2,7 +2,7 @@
 typedef struct { u32 f0, f4; u8 *p; s32 fc, f10, f14; u32 f18; s32 f1c; } G;
 extern G gGraphicsHBlankEffectState;
 extern const s16 gFxSinCosFirstQuadrantView[];
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern s32 DualScreen3D_GetSwapParity(void);
 extern void G3X_SetHOffset(u32 a);
 extern u32 Graphics_GetBg3AffineXOffset(void);
@@ -47,5 +47,5 @@ void Graphics_HandleHBlankEffects(void)
     } else {
         SETD(0x1f00);
     }
-    ((u32 *)data_027e0000)[0xffe] |= 2;
+    ((u32 *)gOsIrqHandlerTable)[0xffe] |= 2;
 }

@@ -80,11 +80,11 @@ static inline u32 pk(s32 hi, s32 lo)
     return (u16)l | ((u32)(u16)h << 16);
 }
 
-extern u32 *data_027e005c;
+extern u32 *gGraphicsVertexColoredTexturedQuadSubmissionGate;
 extern Pool *gGraphicsCommandContext;
 extern Blk gGraphicsCommandTemplateHeader;
 extern u32 gGraphicsCommandTrailer[];
-extern u32 data_027e1068;
+extern u32 gGraphicsForcedPolygonFogOverride;
 extern u32 Graphics_AdvancePolygonId(void);
 extern void MTX_Copy33To44_(u32, void *);
 extern void G3_MultMtx44(void *);
@@ -100,14 +100,14 @@ void Graphics_QueueVertexColoredTexturedQuad(Src *p, u32 a1, V3 *a8, u16 *a2, u1
     u32 q;
     Tmp t;
 
-    if (data_027e005c == 0) return;
+    if (gGraphicsVertexColoredTexturedQuadSubmissionGate == 0) return;
     r4 = (Cmd *)gGraphicsCommandContext->f8;
     gGraphicsCommandContext->f8 = (u32)r4 + 0xac;
     if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;
     *(Blk *)r4 = gGraphicsCommandTemplateHeader;
     packed_id = a5;
     fl = 0;
-    if (data_027e1068 == 0 && p->f8 == 0) {} else fl = 0x8000;
+    if (gGraphicsForcedPolygonFogOverride == 0 && p->f8 == 0) {} else fl = 0x8000;
     if (packed_id == 0x20) packed_id = Graphics_AdvancePolygonId();
     r4->f4 = (p->f0 << 4) | 0xc0 | fl | (packed_id << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)

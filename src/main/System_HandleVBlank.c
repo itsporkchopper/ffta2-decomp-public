@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 gSystemVBlankDeferredWorkRequested;
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern void GraphicsTransferQueue_ProcessVBlank(void);
 extern void Wireless_TryBuildSendPacket(void);
 extern void Bg_ApplySubScrollRegisters(void);
@@ -20,6 +20,6 @@ void System_HandleVBlank(void)
     }
     Bg_ApplySubScrollRegisters();
     DualScreen3D_SwapOnVBlank();
-    ((u32 *)data_027e0000)[0xffe] |= 1;
+    ((u32 *)gOsIrqHandlerTable)[0xffe] |= 1;
     System_WakeThreadsOnVBlank();
 }

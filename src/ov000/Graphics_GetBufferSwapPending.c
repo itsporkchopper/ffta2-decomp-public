@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u32 data_027e106c;
+extern u32 gGraphicsBufferSwapPendingState;
 
 u32 Graphics_GetBufferSwapPending(void) {
-    return data_027e106c;
+    return gGraphicsBufferSwapPendingState;
 }

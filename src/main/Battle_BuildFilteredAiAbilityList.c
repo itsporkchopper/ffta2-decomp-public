@@ -13,7 +13,7 @@ extern void Battle_PrependMatchingLoadoutAiAbilityEntries(u32 a, L *l, u32 b);
 extern void func_020ca010(L *l);
 extern void Battle_PrependUnmarkedAiAbilityEntries(L *l);
 extern void List_RemoveAndUpdateHead(L *l, N *n);
-extern s32 func_02045728(u32 a);
+extern s32 Ability_PassesRestrictedAiAbilityFilter(u32 a);
 extern s32 Ability_IsKindTen(u32 a);
 extern Q *AbilityData_GetRecord(u32 a);
 extern s16 List_Count(N *n);
@@ -40,7 +40,7 @@ s32 Battle_BuildFilteredAiAbilityList(O *o, u32 fl)
 body:
     nx = n->next;
     if (o->ha & 0x10) {
-        if (func_02045728(n->h) == 0) {
+        if (Ability_PassesRestrictedAiAbilityFilter(n->h) == 0) {
             List_RemoveAndUpdateHead(l, n);
             goto next;
         }

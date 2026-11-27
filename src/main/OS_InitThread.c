@@ -34,7 +34,7 @@ extern u8 gOsLauncherThread[];
 extern u8 gOsThreadInfo[];
 extern u8 gOsIdleThread[];
 extern u8 gOsArenaState[];
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern char abs_00001000[];
 extern char abs_00000400[];
 
@@ -62,8 +62,8 @@ void OS_InitThread(void)
     gOsThreadState.f2c = (u32)gOsLauncherThread;
     gOsThreadState.f28 = (u32)gOsLauncherThread;
     sz = (s32)abs_00001000;
-    stackLo = (sz <= 0) ? (0x27e1380 - sz) : ((u32)data_027e0000 + 0x3f80 - (u32)abs_00000400 - sz);
-    gOsThreadState.f188 = (u32)data_027e0000 + 0x3f80 - (u32)abs_00000400;
+    stackLo = (sz <= 0) ? (0x27e1380 - sz) : ((u32)gOsIrqHandlerTable + 0x3f80 - (u32)abs_00000400 - sz);
+    gOsThreadState.f188 = (u32)gOsIrqHandlerTable + 0x3f80 - (u32)abs_00000400;
     gOsThreadState.f184 = stackLo;
     gOsThreadState.f18c = 0;
     *(u32 *)(gOsThreadState.f188 - 4) = 0xfddb597d;

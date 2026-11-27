@@ -2,26 +2,26 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-typedef struct R { u32 p; u32 pad[3]; } R;
+typedef struct R { u32 keyframeData; u32 pad[3]; } R;
 typedef struct S {
     u8 pad0[0xc];
     u32 fc;
     s32 f10;
     u8 pad14[0x1c - 0x14];
-    R a[3];
-    R b[3];
-    R c[3];
-    s32 fac;
-    s32 fb0;
-    s32 fb4;
+    R scalePhaseCurves[3];
+    R xOffsetPhaseCurves[3];
+    R yOffsetPhaseCurves[3];
+    s32 scaleFx12;
+    s32 xOffsetFx12;
+    s32 yOffsetFx12;
     u8 b8_0 : 1;
     u8 b8_1 : 1;
-    u8 b8_2 : 1;
+    u8 removalRequested : 1;
 } S;
 typedef struct A {
     u32 f0;
     u32 f4;
-    S *f8;
+    S *visualState;
     void (*fc)(s32);
 } A;
 typedef struct Q {
@@ -88,211 +88,211 @@ static inline void Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u
 static inline void Trans(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
 static inline void Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
 
-void MenuGraphics_RunKeyedVisualTask(A *a)
+void MenuGraphics_RunKeyedVisualTask(A *taskContext)
 {
-    u32 hs[3];
-    u32 b54[3];
-    void *b48[3];
-    struct { C3 c; s16 y3c; s16 x3e; s16 bf[4]; } L;
+    u32 curveFileHandles[3];
+    u32 curveFileByteCounts[3];
+    void *curveFileBuffers[3];
+    struct { C3 c; s16 y3c; s16 x3e; s16 bf[4]; } drawWorkspace;
     s32 i;
-    s32 ok;
+    s32 noPendingReads;
     s32 red, green, blue;
-    u32 x;
-    u32 h;
+    u32 curveFileByteCount;
+    u32 fileHandle;
     void *p;
-    u32 b10;
-    u16 q14;
-    u16 q10;
-    u32 pal;
-    u32 n;
-    u16 *buf;
-    void *pp;
+    u32 textureWidthCode;
+    u16 halfRectWidth;
+    u16 halfRectHeight;
+    u32 paletteAddress;
+    u32 paletteByteCount;
+    u16 *paletteBuffer;
+    void *curveFileBuffer;
 
-    void *g = gMenuGraphicsIconAnimationIndexStorage;
-    char *nm = gMenuGraphicsKeyedVisualArchivePathStorage;
-    switch (a->f8->f10) {
+    void *animationArchiveIndexData = gMenuGraphicsIconAnimationIndexStorage;
+    char *animationArchivePath = gMenuGraphicsKeyedVisualArchivePathStorage;
+    switch (taskContext->visualState->f10) {
     case 0:
-        hs[0] = FileEntry_OpenPacked(g, nm, 0, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 1, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 2, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 0, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 1, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 2, 1);
         break;
     case 1:
-        hs[0] = FileEntry_OpenPacked(g, nm, 3, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 4, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 5, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 3, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 4, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 5, 1);
         break;
     case 2:
-        hs[0] = FileEntry_OpenPacked(g, nm, 6, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 7, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 8, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 6, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 7, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 8, 1);
         break;
     case 3:
-        hs[0] = FileEntry_OpenPacked(g, nm, 9, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 10, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 11, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 9, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 10, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 11, 1);
         break;
     case 4:
-        hs[0] = FileEntry_OpenPacked(g, nm, 12, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 13, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 14, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 12, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 13, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 14, 1);
         break;
     case 5:
-        hs[0] = FileEntry_OpenPacked(g, nm, 15, 1);
-        hs[1] = FileEntry_OpenPacked(g, nm, 16, 1);
-        hs[2] = FileEntry_OpenPacked(g, nm, 17, 1);
+        curveFileHandles[0] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 15, 1);
+        curveFileHandles[1] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 16, 1);
+        curveFileHandles[2] = FileEntry_OpenPacked(animationArchiveIndexData, animationArchivePath, 17, 1);
         break;
     }
     i = 0;
     goto c1;
 b1:
-    h = hs[i];
-    x = b54[i] = FileEntry_GetSize(h);
-    b48[i] = Mem_AllocSigned(5, x);
-    FileEntry_StartRead(h, b48[i], x);
+    fileHandle = curveFileHandles[i];
+    curveFileByteCount = curveFileByteCounts[i] = FileEntry_GetSize(fileHandle);
+    curveFileBuffers[i] = Mem_AllocSigned(5, curveFileByteCount);
+    FileEntry_StartRead(fileHandle, curveFileBuffers[i], curveFileByteCount);
     i++;
 c1:
     if (i < 3) goto b1;
 w0:
-    ok = 1;
+    noPendingReads = 1;
     i = 0;
     goto c2;
 b2:
-    h = hs[i];
-    if (h != 0) {
-        if (FileEntry_IsDone(h) == 0) {
-            ok = 0;
+    fileHandle = curveFileHandles[i];
+    if (fileHandle != 0) {
+        if (FileEntry_IsDone(fileHandle) == 0) {
+            noPendingReads = 0;
             goto n2;
         }
     }
-    if (h != 0) {
-        FileEntry_Close(h);
-        hs[i] = 0;
+    if (fileHandle != 0) {
+        FileEntry_Close(fileHandle);
+        curveFileHandles[i] = 0;
     }
 n2:
     i++;
 c2:
     if (i < 3) goto b2;
-    if (ok == 0) {
-        a->fc(1);
+    if (noPendingReads == 0) {
+        taskContext->fc(1);
         goto w0;
     }
     i = 0;
     goto c3;
 b3:
-    if (hs[i] != 0) FileEntry_Close(hs[i]);
-    pp = b48[i];
-    MenuGraphics_ReadKeyedVisualPhaseCurves(pp, a->f8, i);
-    Mem_FreeThunk(pp);
+    if (curveFileHandles[i] != 0) FileEntry_Close(curveFileHandles[i]);
+    curveFileBuffer = curveFileBuffers[i];
+    MenuGraphics_ReadKeyedVisualPhaseCurves(curveFileBuffer, taskContext->visualState, i);
+    Mem_FreeThunk(curveFileBuffer);
     i++;
 c3:
     if (i < 3) goto b3;
-    a->f8->b8_1 = 1;
-    if (Graphics_HasScenePaletteTransform() != 0 && a->f8->b8_0 == 0) {
-        P *pe = UiTexture_FindByName(gMenuGraphicsKeyedVisualPaletteTextureKeyStorage);
-        pal = UiTexture_GetPaletteAddress(pe, 0);
-        n = *(u16 *)((u8 *)pe + 0x12);
-        buf = Mem_AllocSigned(5, n);
-        TransferQueue_Push(0x24, buf, pal + 0x6894000, n);
+    taskContext->visualState->b8_1 = 1;
+    if (Graphics_HasScenePaletteTransform() != 0 && taskContext->visualState->b8_0 == 0) {
+        P *paletteTexture = UiTexture_FindByName(gMenuGraphicsKeyedVisualPaletteTextureKeyStorage);
+        paletteAddress = UiTexture_GetPaletteAddress(paletteTexture, 0);
+        paletteByteCount = *(u16 *)((u8 *)paletteTexture + 0x12);
+        paletteBuffer = Mem_AllocSigned(5, paletteByteCount);
+        TransferQueue_Push(0x24, paletteBuffer, paletteAddress + 0x6894000, paletteByteCount);
         goto cw;
     bw:
-        a->fc(1);
+        taskContext->fc(1);
     cw:
-        if (GraphicsTransferQueue_ContainsTransfer(pal + 0x6894000, buf) != 0) goto bw;
+        if (GraphicsTransferQueue_ContainsTransfer(paletteAddress + 0x6894000, paletteBuffer) != 0) goto bw;
         i = 0;
         goto c4;
     b4:
-        red = ((volatile u16 *)buf)[i] & 0x1f;
-        L.c.r = red;
-        green = ((((volatile u16 *)buf)[i] & 0x3e0) >> 5) & 0xff;
-        L.c.g = green;
-        blue = ((((volatile u16 *)buf)[i] & 0x7c00) >> 10) & 0xff;
-        L.c.b = blue;
-        Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(red, green, blue), -0x2d2b, 0x1bbb, &L.c.r, &L.c.g, &L.c.b);
-        buf[i] = L.c.r | (L.c.g << 5) | (L.c.b << 10);
+        red = ((volatile u16 *)paletteBuffer)[i] & 0x1f;
+        drawWorkspace.c.r = red;
+        green = ((((volatile u16 *)paletteBuffer)[i] & 0x3e0) >> 5) & 0xff;
+        drawWorkspace.c.g = green;
+        blue = ((((volatile u16 *)paletteBuffer)[i] & 0x7c00) >> 10) & 0xff;
+        drawWorkspace.c.b = blue;
+        Color_ConvertLumaChromaToBgr555(Color_CalculateLumaFx32(red, green, blue), -0x2d2b, 0x1bbb, &drawWorkspace.c.r, &drawWorkspace.c.g, &drawWorkspace.c.b);
+        paletteBuffer[i] = drawWorkspace.c.r | (drawWorkspace.c.g << 5) | (drawWorkspace.c.b << 10);
         i++;
     c4:
-        if (i < (n >> 1)) goto b4;
-        GraphicsTransfer_QueuePaletteBuffer(buf, pal, n, 1);
+        if (i < (paletteByteCount >> 1)) goto b4;
+        GraphicsTransfer_QueuePaletteBuffer(paletteBuffer, paletteAddress, paletteByteCount, 1);
     }
     goto cl;
 bl:
     {
-        Q *q;
-        s32 z;
-        L.x3e = 0;
-        L.y3c = 0;
+        Q *textureRect;
+        s32 drawDepth;
+        drawWorkspace.x3e = 0;
+        drawWorkspace.y3c = 0;
         {
-            u32 b6;
-            u32 b11;
-            u32 w38;
-            T *t;
-            u32 v;
-            if (a->f8->b8_0 == 0) t = UiTexture_FindByName(gMenuGraphicsKeyedVisualDrawTextureKeyStorage);
-            else t = UiTexture_FindByName(gMenuGraphicsPairedKeyVisualDrawTextureKeyStorage);
-            b10 = t->b10;
-            b6 = t->b6;
-            b11 = t->b11;
-            w38 = t->w38;
-            v = UiTexture_GetPaletteAddress(t, 0);
-            MenuGraphics_StepKeyedVisualCurves(a->f8);
-            if (a->f8->b8_0 == 0) {
-                if (Map_IsInitialized() != 0) Map_GetViewPosition(&L.x3e, &L.y3c);
+            u32 textureFormat;
+            u32 textureHeightCode;
+            u32 textureAddress;
+            T *drawTexture;
+            u32 drawPaletteAddress;
+            if (taskContext->visualState->b8_0 == 0) drawTexture = UiTexture_FindByName(gMenuGraphicsKeyedVisualDrawTextureKeyStorage);
+            else drawTexture = UiTexture_FindByName(gMenuGraphicsPairedKeyVisualDrawTextureKeyStorage);
+            textureWidthCode = drawTexture->b10;
+            textureFormat = drawTexture->b6;
+            textureHeightCode = drawTexture->b11;
+            textureAddress = drawTexture->w38;
+            drawPaletteAddress = UiTexture_GetPaletteAddress(drawTexture, 0);
+            MenuGraphics_StepKeyedVisualCurves(taskContext->visualState);
+            if (taskContext->visualState->b8_0 == 0) {
+                if (Map_IsInitialized() != 0) Map_GetViewPosition(&drawWorkspace.x3e, &drawWorkspace.y3c);
             }
-            *(vu32 *)0x40004a8 = (w38 >> 3) | (b6 << 26) | 0x40000000 | (b10 << 20) | (b11 << 23) | 0x20000000;
+            *(vu32 *)0x40004a8 = (textureAddress >> 3) | (textureFormat << 26) | 0x40000000 | (textureWidthCode << 20) | (textureHeightCode << 23) | 0x20000000;
             *(vu32 *)0x40004a4 = 0x1f1f00c0;
             *(vu32 *)0x4000480 = 0x7fff;
             *(vu32 *)0x4000500 = 1;
-            *(vu32 *)0x40004ac = v >> (4 - (b6 == 2));
-            if (a->f8->b8_0 == 0) q = UiTexture_GetRect(t, a->f8->f10);
-            else q = UiTexture_GetRect(t, a->f8->f10 - 3);
+            *(vu32 *)0x40004ac = drawPaletteAddress >> (4 - (textureFormat == 2));
+            if (taskContext->visualState->b8_0 == 0) textureRect = UiTexture_GetRect(drawTexture, taskContext->visualState->f10);
+            else textureRect = UiTexture_GetRect(drawTexture, taskContext->visualState->f10 - 3);
         }
         {
-            u32 u0;
-            u32 w;
-            u32 hh;
-            u32 v0;
-            s32 s;
-            w = q ? q->h4 : 0;
-            hh = q ? q->h6 : 0;
-            u0 = (q ? q->h0 : 0) << 12;
-            v0 = (q ? q->h2 : 0) << 12;
-            q14 = w >> 1;
-            q10 = hh >> 1;
-            if (a->f8->b8_0 == 0) {
-                UnitActor_GetRenderPositionByUnit(a->f8->fc, L.bf);
-                z = -0xa000;
+            u32 textureUStartFx12;
+            u32 rectWidth;
+            u32 rectHeight;
+            u32 textureVStartFx12;
+            s32 uniformScaleFx12;
+            rectWidth = textureRect ? textureRect->h4 : 0;
+            rectHeight = textureRect ? textureRect->h6 : 0;
+            textureUStartFx12 = (textureRect ? textureRect->h0 : 0) << 12;
+            textureVStartFx12 = (textureRect ? textureRect->h2 : 0) << 12;
+            halfRectWidth = rectWidth >> 1;
+            halfRectHeight = rectHeight >> 1;
+            if (taskContext->visualState->b8_0 == 0) {
+                UnitActor_GetRenderPositionByUnit(taskContext->visualState->fc, drawWorkspace.bf);
+                drawDepth = -0xa000;
             } else {
-                u32 f = a->f8->fc;
-                z = 0;
-                L.bf[1] = f;
-                L.bf[0] = (f & 0xffff0000) >> 16;
+                u32 packedPosition = taskContext->visualState->fc;
+                drawDepth = 0;
+                drawWorkspace.bf[1] = packedPosition;
+                drawWorkspace.bf[0] = (packedPosition & 0xffff0000) >> 16;
             }
             REG(0x4000444) = 0;
-            Trans(L.bf[0] - L.x3e + (a->f8->fb0 >> 12), L.bf[1] - L.y3c - (a->f8->fb4 >> 12), z);
-            s = a->f8->fac; Scale(s, s, 0x1000);
-            TC(u0, v0);
-            Vtx(-q14, -q10, 0);
-            TC(u0, v0 + (hh << 12));
-            Vtx(-q14, q10, 0);
-            TC(u0 + (w << 12), v0 + (hh << 12));
-            Vtx(q14, q10, 0);
-            TC(u0 + (w << 12), v0);
-            Vtx(q14, -q10, 0);
+            Trans(drawWorkspace.bf[0] - drawWorkspace.x3e + (taskContext->visualState->xOffsetFx12 >> 12), drawWorkspace.bf[1] - drawWorkspace.y3c - (taskContext->visualState->yOffsetFx12 >> 12), drawDepth);
+            uniformScaleFx12 = taskContext->visualState->scaleFx12; Scale(uniformScaleFx12, uniformScaleFx12, 0x1000);
+            TC(textureUStartFx12, textureVStartFx12);
+            Vtx(-halfRectWidth, -halfRectHeight, 0);
+            TC(textureUStartFx12, textureVStartFx12 + (rectHeight << 12));
+            Vtx(-halfRectWidth, halfRectHeight, 0);
+            TC(textureUStartFx12 + (rectWidth << 12), textureVStartFx12 + (rectHeight << 12));
+            Vtx(halfRectWidth, halfRectHeight, 0);
+            TC(textureUStartFx12 + (rectWidth << 12), textureVStartFx12);
+            Vtx(halfRectWidth, -halfRectHeight, 0);
             *(vu32 *)0x4000448 = 1;
             *(vu32 *)0x4000504 = 0;
         }
-        a->fc(1);
+        taskContext->fc(1);
     }
 cl:
-    if (a->f8->b8_2 == 0) goto bl;
+    if (taskContext->visualState->removalRequested == 0) goto bl;
     i = 0;
     goto c5;
 b5:
-    if (a->f8->a[i].p != 0) Mem_FreeThunk((void *)a->f8->a[i].p);
-    if (a->f8->b[i].p != 0) Mem_FreeThunk((void *)a->f8->b[i].p);
-    if (a->f8->c[i].p != 0) Mem_FreeThunk((void *)a->f8->c[i].p);
+    if (taskContext->visualState->scalePhaseCurves[i].keyframeData != 0) Mem_FreeThunk((void *)taskContext->visualState->scalePhaseCurves[i].keyframeData);
+    if (taskContext->visualState->xOffsetPhaseCurves[i].keyframeData != 0) Mem_FreeThunk((void *)taskContext->visualState->xOffsetPhaseCurves[i].keyframeData);
+    if (taskContext->visualState->yOffsetPhaseCurves[i].keyframeData != 0) Mem_FreeThunk((void *)taskContext->visualState->yOffsetPhaseCurves[i].keyframeData);
     i++;
 c5:
     if (i < 3) goto b5;
-    DList_RemoveAndFree(a->f8, gMenuGraphicsKeyedVisualListHead);
+    DList_RemoveAndFree(taskContext->visualState, gMenuGraphicsKeyedVisualListHead);
 }

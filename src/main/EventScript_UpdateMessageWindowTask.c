@@ -16,7 +16,7 @@ extern s32 UiTexture_IsLoadRequestInactive();
 extern void UiTexture_Release();
 extern void EventScript_SetLastWindowChoiceIndex();
 extern u32 EventScript_GetMessageData(void);
-extern u32 func_02093c1c(void);
+extern u32 EventScript_GetSecondaryResourceSection(void);
 extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern u32 Obj_CreateMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById();
@@ -65,7 +65,7 @@ void EventScript_UpdateMessageWindowTask(S *s)
         if (o->f16 != 0) w.f8 = 1; else w.f8 = 0;
         w.f12 = (s8)o->f14 + 0x10;
         t = EventScript_GetMessageData();
-        EventMessage_ReadRecord(t, func_02093c1c(), o->f10, b);
+        EventMessage_ReadRecord(t, EventScript_GetSecondaryResourceSection(), o->f10, b);
         o->f8 = Obj_CreateMessageWindow(&w, b);
         Obj_RequestOpenById();
         o->fd = 2;

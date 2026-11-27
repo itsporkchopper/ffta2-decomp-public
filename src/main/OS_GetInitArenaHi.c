@@ -3,7 +3,7 @@
 extern struct { u32 w0; u32 w4; } gOsArenaState;
 
 extern u32 OS_GetConsoleType(void);
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern char abs_00001000[];
 extern char abs_00000400[];
 extern char abs_027e1380[];
@@ -21,10 +21,10 @@ u32 OS_GetInitArenaHi(u32 n)
     case 3:
         return 0x2000000;
     case 4: {
-        u32 irq = (u32)data_027e0000 + 0x3f80 - (s32)abs_00000400;
+        u32 irq = (u32)gOsIrqHandlerTable + 0x3f80 - (s32)abs_00000400;
         u32 sys;
         if ((s32)abs_00001000 == 0) {
-            sys = (u32)data_027e0000;
+            sys = (u32)gOsIrqHandlerTable;
             if (sys < (u32)abs_027e1380) {
                 sys = (u32)abs_027e1380;
             }

@@ -2,11 +2,11 @@
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-typedef struct { u8 p[0x10]; u32 f10; u16 h14; u16 h16; u8 b18; u8 b19; u8 b1a; u8 b1b; u32 f1c; u8 b20; } T;
-typedef struct { u8 p[0x20]; u32 f20; u16 h24; } E;
+typedef struct { u8 p[0x10]; u32 selectionResult; u16 listedAbilityValue; u16 abilityId; u8 targetTileX; u8 targetTileY; u8 b1a; u8 b1b; u32 selectionArgument; u8 selectionKind; } T;
+typedef struct { u8 p[0x20]; u32 candidateFlags; u16 abilityId; } E;
 typedef struct { u8 p[0x20]; u32 bits; } R;
-typedef struct { u32 u; u8 b4; u8 b5; u8 b6[4]; u16 ha; u8 pc[0x70]; u16 h7c; } O;
-typedef struct { u32 w; u8 pad[0xc]; u32 f10; u8 p14[4]; u8 b18; u8 b19; } LN;
+typedef struct { u32 actingUnit; u8 sourceTileX; u8 sourceTileY; u8 b6[4]; u16 ha; u8 pc[0x70]; u16 remainingCostBudget; } O;
+typedef struct { u32 w; u8 pad[0xc]; u32 selectionResult; u8 p14[4]; u8 targetTileX; u8 targetTileY; } LN;
 typedef struct { u32 pad : 12; u32 b12 : 1; } BF;
 extern s32 Battle_GetListedAiAbilityValue(O *o, u32 id);
 extern s32 Unit_CalculateAbilityCost(u32 u, u32 id);
@@ -19,7 +19,7 @@ extern void Dir_ShufflePositions(u8 *p, s32 v);
 extern R *AbilityData_GetRecord(u32 id);
 extern u32 Unit_GetRandomStockItem(u32 u);
 extern u32 Battle_GetAiAbilityEvaluationFlags(O *o);
-extern s32 func_02046e88(u32 id);
+extern s32 Ability_AllowsAiReferenceAbilityComparison(u32 id);
 extern s32 Unit_GetNthWeapon(u32 u, s32 v);
 extern u8 *Unit_GetProperty(u32 u, s32 v);
 extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
@@ -27,101 +27,101 @@ extern s32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 Battle_FindAiActionCandidateIndexByKey(O *o, s32 n);
 extern E *Battle_GetAiActionCandidateByIndex(O *o, s32 k);
 extern s32 Battle_FindNextAiActionCandidateForUnit(O *o, s32 k, s32 n);
-s32 Battle_QueueAiAbilityAction(O *o, u32 id, u32 x, u32 y)
+s32 Battle_QueueAiAbilityAction(O *aiContext, u32 abilityId, u32 targetTileX, u32 targetTileY)
 {
-    s32 lo, v;
-    T *t;
-    u8 *p;
-    lo = Battle_GetListedAiAbilityValue(o, id);
-    v = Unit_CalculateAbilityCost(o->u, id);
-    if (v != 0) {
-        s32 s = o->h7c - v;
-        if (s < 0) s = 0;
-        o->h7c = s;
+    s32 listedAbilityValue, abilityCost;
+    T *queuedCommand;
+    u8 *targetTileCandidates;
+    listedAbilityValue = Battle_GetListedAiAbilityValue(aiContext, abilityId);
+    abilityCost = Unit_CalculateAbilityCost(aiContext->actingUnit, abilityId);
+    if (abilityCost != 0) {
+        s32 remainingBudgetAfterCost = aiContext->remainingCostBudget - abilityCost;
+        if (remainingBudgetAfterCost < 0) remainingBudgetAfterCost = 0;
+        aiContext->remainingCostBudget = remainingBudgetAfterCost;
     }
-    t = Battle_FindFreeActionCommand(Battle_GetContext());
-    t->b1b |= 1;
-    Battle_AppendActionCommand(Battle_GetContext(), t);
-    t->f10 = 0x80000000;
-    t->h16 = id;
-    t->h14 = lo;
-    t->b18 = x;
-    t->b19 = y;
-    t->f1c = 0;
-    t->b20 = 0;
-    if (Ability_HasOperation0FWithTargetModeNineteen(id) != 0) {
-        u32 w = o->b5;
-        u32 hx = o->b4;
-        s32 rr;
-        p = (u8 *)o + 8 + 0x10000;
-        rr = Battle_BuildAbilityTileList(p, o->u, 0, id, 0, hx, w, (s8)hx, (s8)w);
-        if (rr != 0) {
-            Dir_ShufflePositions(p, rr);
-            t->b18 = p[0];
-            t->b19 = p[1];
+    queuedCommand = Battle_FindFreeActionCommand(Battle_GetContext());
+    queuedCommand->b1b |= 1;
+    Battle_AppendActionCommand(Battle_GetContext(), queuedCommand);
+    queuedCommand->selectionResult = 0x80000000;
+    queuedCommand->abilityId = abilityId;
+    queuedCommand->listedAbilityValue = listedAbilityValue;
+    queuedCommand->targetTileX = targetTileX;
+    queuedCommand->targetTileY = targetTileY;
+    queuedCommand->selectionArgument = 0;
+    queuedCommand->selectionKind = 0;
+    if (Ability_HasOperation0FWithTargetModeNineteen(abilityId) != 0) {
+        u32 sourceTileY = aiContext->sourceTileY;
+        u32 sourceTileX = aiContext->sourceTileX;
+        s32 targetTileCount;
+        targetTileCandidates = (u8 *)aiContext + 8 + 0x10000;
+        targetTileCount = Battle_BuildAbilityTileList(targetTileCandidates, aiContext->actingUnit, 0, abilityId, 0, sourceTileX, sourceTileY, (s8)sourceTileX, (s8)sourceTileY);
+        if (targetTileCount != 0) {
+            Dir_ShufflePositions(targetTileCandidates, targetTileCount);
+            queuedCommand->targetTileX = targetTileCandidates[0];
+            queuedCommand->targetTileY = targetTileCandidates[1];
         }
     }
-    t->b20 = AbilityData_GetRecord(t->h16)->p[0xf];
-    if (t->b20 == 6) *(u16 *)&t->f1c = Unit_GetRandomStockItem(o->u);
-    if (o->ha & 4) {
-        t->b20 = 9;
+    queuedCommand->selectionKind = AbilityData_GetRecord(queuedCommand->abilityId)->p[0xf];
+    if (queuedCommand->selectionKind == 6) *(u16 *)&queuedCommand->selectionArgument = Unit_GetRandomStockItem(aiContext->actingUnit);
+    if (aiContext->ha & 4) {
+        queuedCommand->selectionKind = 9;
         goto end;
     }
-    if ((Battle_GetAiAbilityEvaluationFlags(o) & 0x40) == 0) goto end;
-    if ((o->ha & 8) == 0) goto end;
-    if (func_02046e88(id) == 0) goto end;
+    if ((Battle_GetAiAbilityEvaluationFlags(aiContext) & 0x40) == 0) goto end;
+    if ((aiContext->ha & 8) == 0) goto end;
+    if (Ability_AllowsAiReferenceAbilityComparison(abilityId) == 0) goto end;
     {
-        s32 cnt;
-        u32 sx;
-        u32 sy;
-        u8 *pp;
-        s32 i;
-        s32 fl;
-        s32 k;
-        u8 *q;
-        s32 nb;
-        s32 r;
-        LN *n;
-        E *e;
-        pp = (u8 *)o + 8 + 0x10000;
-        r = Unit_GetNthWeapon(o->u, 0);
-        cnt = Battle_BuildAbilityTileList(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
-        fl = 1;
-        q = Unit_GetProperty(o->u, 1);
-        sx = Unit_GetBattleSlotProperty(o->u, 0x2e) & 0xff;
-        sy = Unit_GetBattleSlotProperty(o->u, 0x2f) & 0xff;
-        n = *(LN **)(Battle_GetContext() + 0xc000 + 0x92c);
+        s32 affectedTileCount;
+        u32 savedTileX;
+        u32 savedTileY;
+        u8 *affectedTiles;
+        s32 affectedTileIndex;
+        s32 candidateFlagCheckPassed;
+        s32 candidateIndex;
+        u8 *battleSlot;
+        s32 targetUnit;
+        s32 weaponId;
+        LN *queuedCommandCursor;
+        E *actionCandidate;
+        affectedTiles = (u8 *)aiContext + 8 + 0x10000;
+        weaponId = Unit_GetNthWeapon(aiContext->actingUnit, 0);
+        affectedTileCount = Battle_BuildAbilityTileList(affectedTiles, aiContext->actingUnit, weaponId, abilityId, 1, targetTileX, targetTileY, (s8)targetTileX, (s8)targetTileY);
+        candidateFlagCheckPassed = 1;
+        battleSlot = Unit_GetProperty(aiContext->actingUnit, 1);
+        savedTileX = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2e) & 0xff;
+        savedTileY = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2f) & 0xff;
+        queuedCommandCursor = *(LN **)(Battle_GetContext() + 0xc000 + 0x92c);
         goto c0;
     b0:
-        if (n->f10 == 0x40000000) {
-            q[8] = n->b18;
-            q[9] = n->b19;
+        if (queuedCommandCursor->selectionResult == 0x40000000) {
+            battleSlot[8] = queuedCommandCursor->targetTileX;
+            battleSlot[9] = queuedCommandCursor->targetTileY;
         }
-        n = *(LN **)n;
+        queuedCommandCursor = *(LN **)queuedCommandCursor;
     c0:
-        if (n != 0) goto b0;
-        i = 0;
+        if (queuedCommandCursor != 0) goto b0;
+        affectedTileIndex = 0;
         goto c1;
     b1:
-        nb = Unit_FindAtTile(pp[i * 2], pp[i * 2 + 1]);
-        if (nb == 0) goto n1;
-        k = Battle_FindAiActionCandidateIndexByKey(o, nb);
+        targetUnit = Unit_FindAtTile(affectedTiles[affectedTileIndex * 2], affectedTiles[affectedTileIndex * 2 + 1]);
+        if (targetUnit == 0) goto n1;
+        candidateIndex = Battle_FindAiActionCandidateIndexByKey(aiContext, targetUnit);
         goto c2;
     b2:
-        e = Battle_GetAiActionCandidateByIndex(o, k);
-        if (e->h24 == id) {
-            if ((e->f20 & 4) == 0) { fl = 0; goto n1; }
+        actionCandidate = Battle_GetAiActionCandidateByIndex(aiContext, candidateIndex);
+        if (actionCandidate->abilityId == abilityId) {
+            if ((actionCandidate->candidateFlags & 4) == 0) { candidateFlagCheckPassed = 0; goto n1; }
         }
-        k = Battle_FindNextAiActionCandidateForUnit(o, k, nb);
+        candidateIndex = Battle_FindNextAiActionCandidateForUnit(aiContext, candidateIndex, targetUnit);
     c2:
-        if (k >= 0) goto b2;
+        if (candidateIndex >= 0) goto b2;
     n1:
-        i++;
+        affectedTileIndex++;
     c1:
-        if (i < cnt && fl != 0) goto b1;
-        q[8] = sx;
-        q[9] = sy;
-        if (fl != 0) t->b20 = 2;
+        if (affectedTileIndex < affectedTileCount && candidateFlagCheckPassed != 0) goto b1;
+        battleSlot[8] = savedTileX;
+        battleSlot[9] = savedTileY;
+        if (candidateFlagCheckPassed != 0) queuedCommand->selectionKind = 2;
     }
     end:
     return 1;

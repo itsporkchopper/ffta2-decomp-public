@@ -5,7 +5,7 @@ extern W OSi_IrqCallbackInfo[];
 extern W gOsIrqCallbackEnableView[];
 extern W gOsIrqCallbackArgumentView[];
 extern u16 OSi_IrqCallbackInfoIndex[];
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern void OS_DisableIrqMask(u32);
 void OSi_IrqCallback(u32 i)
 {
@@ -19,7 +19,7 @@ void OSi_IrqCallback(u32 i)
     if (fn != 0) {
         fn(gOsIrqCallbackArgumentView[i].v);
     }
-    ((u32 *)data_027e0000)[0xffe] |= m;
+    ((u32 *)gOsIrqHandlerTable)[0xffe] |= m;
     if (gOsIrqCallbackEnableView[i].v == 0) {
         OS_DisableIrqMask(m);
     }

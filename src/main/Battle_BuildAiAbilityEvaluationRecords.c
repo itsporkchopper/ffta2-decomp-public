@@ -16,7 +16,7 @@ extern s32 Ability_HasOperation0FWithTargetModeNineteen(u32);
 extern s32 Battle_BuildAbilityTileList(s32, s32, s32, u32, s32, s32, s32, s32, s32);
 extern s32 Ability_IsKindTwo(u32);
 extern s32 Ability_IsKindEight(u32);
-extern s32 func_02045728(u32);
+extern s32 Ability_PassesRestrictedAiAbilityFilter(u32);
 extern s32 Battle_CalculateAiAbilityRangeEstimate(void *, void *, u32, s32);
 
 s32 Battle_BuildAiAbilityEvaluationRecords(E *out, s32 max, void *x, u16 t, T *tab, s32 cnt, u16 *flags, s32 d, s32 h)
@@ -47,7 +47,7 @@ body:
     if (Ability_IsKindNine(tab[i].id) != 0) goto next;
     if (Ability_IsKindTwo(tab[i].id) != 0) goto next;
     if (Ability_IsKindEight(tab[i].id) != 0) goto next;
-    if (d != 0 && func_02045728(tab[i].id) == 0) goto next;
+    if (d != 0 && Ability_PassesRestrictedAiAbilityFilter(tab[i].id) == 0) goto next;
     o = n * 0x1c;
     *(T *)((u8 *)out + o + 0x10) = tab[i];
     *(u32 *)((u8 *)out + o + 0xc) = tab[i].id;

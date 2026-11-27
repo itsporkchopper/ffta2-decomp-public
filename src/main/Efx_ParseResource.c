@@ -9,7 +9,7 @@ extern const char gEfxVersion9Magic[];
 extern const char gEfxVersion8Magic[];
 extern s32 gEfxParseVersion;
 extern C *gEfxCurrentResourceGroup;
-extern u32 data_027e1368;
+extern u32 gEfxResourceRelocationBaseScratch;
 extern s32 strcmp(const char *a, const char *b);
 extern u8 *Mem_AllocByCategory(s32 n, s32 i);
 extern void Efx_ParseResourceChunk(u8 *p, s32 n);
@@ -79,7 +79,7 @@ body:
             r6 = gEfxCurrentResourceGroup->f23c;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             len = (s32)(r6 + blockBytes);
             goto tt8;
         bb8:
@@ -87,7 +87,7 @@ body:
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             if (r6 == (u8 *)len) goto xx8;
         tt8:
             if (*(u16 *)(chunkHeader + 2) == 0x800) goto bb8;
@@ -113,7 +113,7 @@ body:
             r6 = gEfxCurrentResourceGroup->f240;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             len = (s32)(r6 + blockBytes);
             goto tta;
         bba:
@@ -121,7 +121,7 @@ body:
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             if (r6 == (u8 *)len) goto xxa;
         tta:
             if (*(u16 *)(chunkHeader + 2) == 0xa00) goto bba;
@@ -143,7 +143,7 @@ body:
             r6 = gEfxCurrentResourceGroup->f244;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             len = (s32)(r6 + blockBytes);
             goto tt7;
         bb7:
@@ -151,7 +151,7 @@ body:
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             if (r6 == (u8 *)len) goto xx7;
         tt7:
             if (*(u16 *)(chunkHeader + 2) == 0x700) goto bb7;
@@ -213,7 +213,7 @@ body:
             r6 = gEfxCurrentResourceGroup->f248;
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             len = (s32)(r6 + blockBytes);
             goto c3;
         b3:
@@ -231,7 +231,7 @@ body:
             }
             chunkHeader = r6 + 4;
             r8 = *(s32 *)r6;
-            data_027e1368 = *(u32 *)(chunkHeader + 4);
+            gEfxResourceRelocationBaseScratch = *(u32 *)(chunkHeader + 4);
             if (r6 == (u8 *)len) goto d3;
         c3:
             t = *(u16 *)(chunkHeader + 2);

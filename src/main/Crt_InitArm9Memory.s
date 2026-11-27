@@ -1,7 +1,7 @@
 ; Crt_InitArm9Memory: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_027e0000
-    .extern data_027e0021
+    .extern gOsIrqHandlerTable
+    .extern gCrtArm9DtcmMpuRegionConfigValueAlias
     .global Crt_InitArm9Memory
     .type Crt_InitArm9Memory, @function
     .arm
@@ -59,11 +59,11 @@ Crt_InitArm9Memory:
 .L_02000b70:
     .word 0x0200002d
 .L_02000b74:
-    .word data_027e0021
+    .word gCrtArm9DtcmMpuRegionConfigValueAlias
 .L_02000b78:
     .word 0x08000035
 .L_02000b7c:
-    .word data_027e0000
+    .word gOsIrqHandlerTable
 .L_02000b80:
     .word 0x0100002f
 .L_02000b84:

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u16 data_027e12c0[];
+extern u16 gGraphicsNormalizedSecondColumn[];
 
 u16 *Graphics_GetNormalizedSecondColumn(void) {
-    return data_027e12c0;
+    return gGraphicsNormalizedSecondColumn;
 }

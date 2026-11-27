@@ -2,7 +2,7 @@
 
 typedef struct { void *head; u16 h4; s16 n; } A;
 
-extern s32 func_02046e88(s32);
+extern s32 Ability_AllowsAiReferenceAbilityComparison(s32);
 extern void *List_Prepend(void *, void *);
 extern u16 List_Count(void *);
 
@@ -14,7 +14,7 @@ void func_020ca010(A *a)
     goto cond;
 body:
     o = i * 0x1c;
-    if (func_02046e88(*(u16 *)((u8 *)a + o + 0x18)) != 0 && *((u8 *)a + o + 0x21) == 0) {
+    if (Ability_AllowsAiReferenceAbilityComparison(*(u16 *)((u8 *)a + o + 0x18)) != 0 && *((u8 *)a + o + 0x21) == 0) {
         a->head = List_Prepend(a->head, (u8 *)a + 8 + o);
     }
     i++;

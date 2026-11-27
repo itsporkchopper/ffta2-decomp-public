@@ -7,9 +7,9 @@ extern void UnitList_BuildFilteredSortedBattleUnits(S *, s32, s32);
 extern void *UnitList_GetFilteredBattleUnitAtIndex(S *, s32);
 extern L *Battle_GetCurrentAiAbilityList(S *);
 extern s32 Unit_GetBattleSlotProperty(void *, s32);
-extern s32 func_02046f3c(u32);
-extern s32 func_02046efc(u32);
-extern s32 func_02046f1c(u32);
+extern s32 Ability_PassesAiFilterModeOne(u32);
+extern s32 Ability_PassesAiFilterModeFour(u32);
+extern s32 Ability_PassesAiFilterModeThree(u32);
 extern s32 abs(s32);
 
 #pragma opt_strength_reduction off
@@ -46,9 +46,9 @@ b1:
     {
         e = &l->e[i];
         if (e->f10 == 0x31f) goto n1;
-        if (func_02046f3c(e->f10) != 0 || func_02046efc(e->f10) != 0) {
+        if (Ability_PassesAiFilterModeOne(e->f10) != 0 || Ability_PassesAiFilterModeFour(e->f10) != 0) {
             cb++;
-        } else if (func_02046f1c(e->f10) != 0) {
+        } else if (Ability_PassesAiFilterModeThree(e->f10) != 0) {
             ca++;
         }
     }
@@ -62,7 +62,7 @@ b2:
     {
         e = &l->e[i];
         if (e->f10 == 0x31f) goto n2;
-        if (func_02046f3c(e->f10) != 0 || func_02046efc(e->f10) != 0) {
+        if (Ability_PassesAiFilterModeOne(e->f10) != 0 || Ability_PassesAiFilterModeFour(e->f10) != 0) {
             if (ob != 0 && cb > 1) {
                 if (abs(bx - s->f4) + abs(by - s->f5) > e->f18) {
                     e->f19 = 1;
@@ -70,7 +70,7 @@ b2:
                     cb--;
                 }
             }
-        } else if (func_02046f1c(e->f10) != 0 && oa != 0) {
+        } else if (Ability_PassesAiFilterModeThree(e->f10) != 0 && oa != 0) {
             if (ca > 1) {
                 if (abs(ax - s->f4) + abs(ay - s->f5) > e->f18) {
                     e->f19 = 1;

@@ -10,7 +10,7 @@ typedef struct A {
     u32 st_lo, st_hi;
 } A;
 extern struct { u32 pad; A *head; A *tail; } gOsAlarmState;
-extern u8 data_027e0000[];
+extern u8 gOsIrqHandlerTable[];
 extern u64 OS_GetTick(void);
 extern void OS_DisableIrqMask(u32);
 extern void OSi_SetTimer(A *);
@@ -22,7 +22,7 @@ void OSi_ArrangeTimer(void) {
     u64 now;
     *(vu16 *)0x04000106 = 0;
     OS_DisableIrqMask(0x10);
-    ((u32 *)data_027e0000)[0xffe] |= 0x10;
+    ((u32 *)gOsIrqHandlerTable)[0xffe] |= 0x10;
     now = OS_GetTick();
     a = gOsAlarmState.head;
     if (a == 0) return;

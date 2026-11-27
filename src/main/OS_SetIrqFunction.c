@@ -2,7 +2,7 @@
 
 typedef struct { u32 fn; u32 flag; u32 arg; } Ent;
 extern Ent OSi_IrqCallbackInfo[];
-extern u32 data_027e0000[];
+extern u32 gOsIrqHandlerTable[];
 
 void OS_SetIrqFunction(u32 mask, u32 val)
 {
@@ -15,7 +15,7 @@ void OS_SetIrqFunction(u32 mask, u32 val)
             } else if (i >= 3 && i <= 6) {
                 e = &OSi_IrqCallbackInfo[i + 1];
             } else {
-                data_027e0000[i] = val;
+                gOsIrqHandlerTable[i] = val;
             }
             if (e != 0) {
                 e->fn = val;

@@ -23,7 +23,7 @@ typedef struct { u32 f0, f4; } P;
 extern Ctx *gGraphicsCommandContext;
 extern K gGraphicsCommandTemplateHeader;
 extern P gGraphicsCommandTrailer;
-extern u32 data_027e1068;
+extern u32 gGraphicsForcedPolygonFogOverride;
 extern u8 gGraphicsCommandTemplateBody[];
 extern u8 gGraphicsToonTable[];
 extern u8 gGraphicsCenteredQuadProjectionMatrix[];
@@ -107,5 +107,5 @@ void Graphics_InitializeCommandContext(void)
     *(vu32 *)0x4000448 = 1;
     MTX_ScaleApply43(gGraphicsDepthScaledViewMatrix, gGraphicsDepthScaledViewMatrix, 0x1000, 0x1000, 0x5000);
     MI_CpuFill8(&gGraphicsToonTable[0], 0, 0x40);
-    data_027e1068 = 0;
+    gGraphicsForcedPolygonFogOverride = 0;
 }

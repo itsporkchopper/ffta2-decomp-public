@@ -52,7 +52,7 @@ extern void BattleResult_SumSelfValueChanges(void *buf, u32 n, s16 *x, s16 *y);
 extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 id);
 extern s32 Battle_TestAiAbilityTargetPositions(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 Battle_GetAiAbilityEvaluationFlags(A *a);
-extern s32 func_02046e88(u32 id);
+extern s32 Ability_AllowsAiReferenceAbilityComparison(u32 id);
 extern s16 List_Count(Ent *h);
 extern s32 BattleResult_AreOutcomeFlagsAllowedForAiTarget(u32 v);
 extern void func_02067100(u32 o, u32 v);
@@ -268,7 +268,7 @@ ck:
         goto cx;
     bx:
         if (flagUpdateCandidate->f20 & 4) goto nx;
-        if (func_02046e88(flagUpdateCandidate->abilityId) == 0) goto nx;
+        if (Ability_AllowsAiReferenceAbilityComparison(flagUpdateCandidate->abilityId) == 0) goto nx;
         {
             Ent *comparisonAbilityCandidate;
             s32 candidateIndex;

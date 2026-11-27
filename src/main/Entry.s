@@ -1,7 +1,7 @@
 ; Entry: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
     .extern INITi_CpuClear32
-    .extern data_027e0000
+    .extern gOsIrqHandlerTable
     .extern Interrupt_DispatchPendingHandler
     .extern MIi_UncompressBackward
     .extern Crt_LoadAutoloadSections
@@ -100,7 +100,7 @@ Entry:
 .L_0200092c:
     bx r1
 .L_02000930:
-    .word data_027e0000
+    .word gOsIrqHandlerTable
 .L_02000934:
     .word 0x00000400
 .L_02000938:
