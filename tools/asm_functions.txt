@@ -1,6 +1,6 @@
 # Functions confirmed to be hand-written assembly (not compiled by mwcc).
 # tools/batches_by_score.py skips these. One name per line.
-func_0210aca0
+ItemMenu_SortItemIds
 DC_WaitWriteBufferEmpty
 IC_InvalidateAll
 IC_InvalidateRange
