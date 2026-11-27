@@ -1,0 +1,13 @@
+func	func_020dbac8	UiWindow_HandleMessageIndexSelectionMessage	keep	Builds the flag-enabled message-index choices, handles selection and confirmation, persists the confirmed index and advances its lower-display text and destruction lifecycle.
+func	func_020dfab8	UiWindow_CreateMessageIndexSelectionWindowIfAbsent	keep	Guards gUiWindows slot 14 and creates the verified message-index selection handler with the supplied descriptor or its default.
+func	func_020dfb08	UiWindow_IsMessageIndexSelectionWindowAbsent	keep	Returns whether slot 14 is null, matching the selection handler registration and clearing plus the scene-mode wait callback.
+func	func_020f25b4	MenuWidget_BuildEntryGroupSummaryFromSceneParameters	keep	Builds the entry-group filter summary from packed scene parameters, using a singleton fallback or up to eight IDs and aggregating the member substates.
+func	func_020f2d3c	MenuWidget_CompactSavedEntryStateOrders	keep	Renumbers matching saved entry-order bytes into successive ranks and refreshes the corresponding counter used by MenuWidget_TransitionEntryState.
+func	func_020f2e58	MenuWidget_DecrementSavedEntryStateOrders	keep	Decrements matching saved order bytes above one when the state transition code would overflow its byte order counter.
+func	func_020f4334	MenuWidget_InitializeEntryGroupCountdown	keep	Initializes the group members' countdown bytes under the original type and state guards, with the same bytes decremented by the calendar-linked update path.
+func	func_020ff268	UiWindow_HandleEntryResultsMessageChild	keep	The existing entry-results message-child constructor installs this handler to build its text layout and process the child lifecycle.
+func	func_020fff5c	UiWindow_EnterEntryResultFlowState	keep	Runs the requested results-flow state's group, segmented-text, results-list or unit-growth entry actions before recording the new state.
+func	func_02100d90	UiWindow_SetEntryUnitGrowthResultsFlowMode	keep	Writes staged growth-results flow mode two or four from the second argument while leaving the first argument unused.
+func	func_02100dac	UiWindow_CreateEntryUnitGrowthResultsFlowIfAbsent	keep	Creates the guarded flow handler with entry ID, staged mode and capped saved byte, whose state helpers sequence unit-growth results and an optional follow-up child.
+func	func_02100e18	UiWindow_IsEntryUnitGrowthResultsFlowAbsent	keep	Tests the exact shared pointer registered and cleared by the unit-growth-results flow handler and used as the scene-mode wait predicate.
+func	func_021139ac	EventScript_QueryUnitPlacementCapacity	keep	The value-query table target sign-extends its argument to sixteen bits, calls Battle_HasUnitPlacementCapacity and normalizes the return to Boolean.

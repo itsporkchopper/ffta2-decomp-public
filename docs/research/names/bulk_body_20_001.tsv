@@ -1,0 +1,24 @@
+func	func_02023188	EfxAux_RunSharedPlaybackBufferSuspensionTask	keep	The registered suspension task yields through its shared countdown, frees playback buffers and sets the shared instance suspension bit.
+func	func_020249b8	Efx_IsHandleSequenceTagOneActive	keep	The original tail forwarding supplies tag selector 1 to the handle-resolving sequence predicate and preserves its physical r0 result.
+func	func_02044294	Battle_IsTileAllowedForCollection	keep	It fetches tile information, returns false on lookup failure and otherwise applies the collection-eligibility predicate used by AI tile collection.
+func	func_0206a120	ScriptBuiltin_RunUnitPresentationAndWait	keep	It saves the cursor mode, starts unit presentation, yields until the presentation task is idle and restores that mode.
+func	func_0206a1bc	ScriptBuiltin_TryGetEntryPlacementTile	keep	It decodes an index and two output pointers, reports upper-bound failure or writes placement coordinates, retaining the absent negative-index guard.
+func	func_0206b47c	ScriptBuiltin_SelectUnitAboveOrderLeaderWhenNonzero	keep	Original instructions forward the decoded nonzero unit word in r0 to the readiness setter that also selects the current unit.
+func	func_02076638	Battle_MoveUnitDisplacementMarkToFinalStep	keep	It removes bit 0x400 from earlier unit-result steps and transfers any such mark to the final step.
+func	func_0207a624	Battle_CompareDisplacementSortKeys	keep	The displacement sorter registers this comparator to order the signed second-word keys ascending.
+func	func_02083234	Battle_FindPositionOverrideReplacementUnit	keep	The producer stores original and replacement units at node offsets 0x10 and 0x14, and this lookup returns the latter for a matching original.
+func	func_020924d0	Battle_ClearTileSearchQueueAndReleaseBuffer	keep	Original instructions pass each current queue head to removal, then free and zero the separate shared buffer pointer.
+func	func_02097a0c	Battle_CompareEntryPlacementUnitsByBattleSlotIndex	keep	The entry-placement sorter compares unit byte 4 ascending, whose binding producer explicitly stores the battle-slot index plus one.
+func	func_0209d348	EventScript_OpBeginSceneModeSequence	keep	The opcode stores the requested scene mode, handles modes 2 and 16 separately and otherwise starts the scene sequence with its returned wait predicate.
+func	func_0209e9d0	EventScript_OpInterruptOrRestoreMapEfxSequence	keep	The opcode conditionally forwards inverted operand bits 0 and 1 to the map-effect interrupt-or-restore controller.
+func	func_0209ee74	EventScript_OpAssociateEntrySlotUnit	keep	The opcode resolves one unit selector and submits a one-record association with the decoded entry-slot ID.
+func	func_0209f118	EventScript_OpResetUnitTypeAndBaseProperties	keep	Original consecutive calls forward the resolved selector result in r0 into Unit_ResetTypeAndBaseProperties before returning 16.
+func	func_0209f404	EventScript_OpSetSelectedUnitReadinessAboveOrderLeader	keep	Original consecutive calls forward the selected unit in r0 into the readiness setter, which also records that unit as current.
+func	func_0209faf8	EventScript_OpReleaseCurrentActionList	keep	The opcode calls Battle_ReleaseCurrentActionList without decoding operands and returns 16.
+func	func_020bc9d0	Battle_ResetMarkedRosterUnitState	keep	For nonempty roster units carrying flag 0x800 it clears that marker and placement binding, restores one state halfword and clears the remaining inspected state.
+func	func_020c1ce8	ScriptBuiltin_SelectPairedAiAbilitiesAndPositions	keep	It decodes paired AI selection arguments, invokes the paired ability-and-position selector and copies two ability IDs and optional coordinate pairs to script outputs.
+func	func_020c1e54	ScriptBuiltin_TestAiTraversalBeyondFilteredUnit	keep	It tests collected units through the raw eligibility and direction predicates, then reports whether any has a traversable tile beyond it.
+func	func_020c72e8	Battle_CalculateAiActionSignedScoreComponent	keep	Flags 0x40 and 0x80 select a randomized weighted component or its negation, while the fallback returns an ability-category predicate.
+func	func_020c9f0c	Battle_ToggleAiWorkingListBank	keep	It increments and masks context halfword 0x72 to one bit, and both AI list getters use that halfword to select their storage bank.
+func	func_020cce30	ScriptBuiltin_WriteEntryPlacementTileOutputs	keep	It writes entry placement coordinates to decoded pointers for nonnegative indices, retaining the negative path that only queries a count.
+func	func_020cceb0	ScriptBuiltin_DispatchGameDataOperations	keep	The complete opcode switch handles unit and slot data, item and ability fields and inventory operations, then delegates unknown IDs to unit-data queries.

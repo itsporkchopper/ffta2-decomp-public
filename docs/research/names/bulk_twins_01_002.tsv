@@ -1,0 +1,6 @@
+func	func_02027eb4	Efx_SetHandleDrawingSuppressed	keep	The two relocated handle-type dispatches set instance mask 0x80, which Efx_DrawInstancesByType tests to suppress drawing without changing playback state.
+func	func_0206e294	UnitActor_QueueCommand0BByUnit	keep	The actor lookup forwards to the distinct producer that enqueues kind 0x0b with count one and the requested byte, as used by the matching battle-native entry.
+func	func_0206e3c8	UnitActor_QueueStateChangeSoundEffectByUnit	keep	The original calls from BattleVisual_RunUnitStateChangeSequence use this distinct actor-by-unit wrapper to enqueue their sound ID and delay through UnitActor_QueueSoundEffect.
+func	func_02083314	Battle_IsActorResourceRefreshTaskAbsent	keep	The predicate tests the exact task handle stored by Battle_StartActorResourceRefreshTask and cleared by its resource-refresh task, matching both polling consumers.
+func	func_020d9054	BattleScriptNative_DiscardArgument	keep	The battle-native table points to this one-argument decoder-and-discard body, which returns status two independently of the ScriptBuiltin twin.
+func	func_020fd914	UiWindow_CreateEntryResultsLayoutChild	keep	The original constructor forwards UiObj_Create physical r0 to the unit-growth results parent while its distinct handler builds layout zero and configures the child transitions.
