@@ -1,0 +1,8 @@
+func	func_ov011_021339a0	PartyMenu_BeginSelectionWindowExit	keep	func_ov011_02133aa8 uses this exit branch to choose confirmation state9 or hide the selection parent and enter state8.
+func	func_ov011_02138e4c	PartyMenu_CountNonemptyBanks	keep	func_ov011_02138e4c counts bank records with signed count>0, and the companion UI uses that count to gate bank navigation.
+func	func_ov011_02138e8c	PartyMenu_FindLastNonemptyBank	keep	func_ov011_02138e8c retains the final bank index with signed count>0 and returns-1 when no such bank exists.
+func	func_ov011_02139660	PartyMenu_SelectItemValidationMessageId	keep	func_ov011_02133d18 forwards validation results into this message-ID mapper; the mapper preserves sequential flag precedence and the ItemData byte6 cases.
+func	func_ov011_0213dad0	PartyMenu_LoadViewMessageGroups	keep	func_ov011_0213dad0 switches on viewCode+5ec, loads message groups and stores the two IDs consumed by PartyMenu_UnloadStoredMessageGroups, with an extra load for view22.
+func	func_ov011_0213e7fc	PartyMenu_SelectUnitEntry	keep	func_ov011_0213e7fc matches entry pointers to update selection and ItemInfo_SetUnit, clears on null and preserves missing-pointer and duplicate-match behavior.
+func	func_ov011_02140d58	PartyMenu_RenumberUnitEntries	keep	func_ov011_02140d58 writes each referenced unit byte9 to its one-based array position then requests refresh, matching Battle_RenumberUnits numbering storage.
+func	func_ov011_0214104c	Unit_CountEquippedItemCopies	keep	func_ov011_0214104c counts full-width query matches across five equipment halfwords at unit+44, including zero entries for query0.

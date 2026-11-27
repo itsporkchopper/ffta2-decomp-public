@@ -1,0 +1,49 @@
+func	func_020c6328	Unit_GetMaximumListedAbilityCost	keep	func_020c6328 takes the zero-based maximum Unit_CalculateAbilityCost across signed-count1c-byte records, preserving zero when every cost is negative.
+func	func_020c9f40	List_RemoveAllAndUpdateHead	keep	func_020c9f40 repeatedly unlinks through List_RemoveAndUpdateHead until the head is null, without freeing nodes or supplying an explicit C return.
+func	func_020d7034	Color_PackAlphaModulatedBgr555	keep	func_020d7034 packs five-bit RGB and, except for alpha31, first multiplies channels by alpha/31 with byte narrowing.
+func	func_020d7208	LineStepper_InitYMajor	keep	func_020d7208 stores signed step directions, absolute deltas, a Y-step count and half-Y rounding; zero Y distance immediately selects final X.
+func	func_020d7280	LineStepper_StepYMajor	keep	func_020d7280 advances one Y count and updates X through its error accumulator, matching020d7208 and the numeric-window interpolation caller.
+func	func_020d9d18	BattleScriptNative_AreEffectSequencesInactive	keep	func_020d9d18 writes the VM result true only when sequences1..6 are inactive on its effect handle, returning builtin status2 on every path.
+func	func_020de878	UiTextPanel_SetNormalBrightness	keep	func_020de878 inversely sets panel bit18 and element bit27; UiElements_Draw halves intensity for bit27 and the named ById API delegates here.
+func	func_020df488	UiWindow_UpdateUnitSummary	keep	func_020df488 updates a unit-summary number from propertye and two text labels from property9 and property6+3e8.
+func	func_020dfd10	UiWindow_CreateNumberPair	keep	func_020dfd10 creates the empty singleton slot with UiWindow_HandleNumberPairMessage, whose handler displays the two supplied values separately.
+func	func_020dfdf4	UiWindow_SetFirstNumberPairValue	keep	func_020dfdf4 writes number-pair byte7e and updates element2, the same first value initialized by UiWindow_HandleNumberPairMessage.
+func	func_020e065c	UiWindow_GetPercentValueBounds	keep	func_020e065c returns slot8 origin and origin-plus-size bounds; UiWindow_SetPercentAndValue uses that same singleton slot.
+func	func_020e0bc8	UiTextPanel_HideGroup	keep	func_020e0bc8 resolves selectors(group,0..2) and calls UiTextPanel_HideById for each.
+func	func_020e0d24	UiTextPanel_SetMessageById	keep	func_020e0d24 stores the narrowed panel message ID and forwards the original operand to UiText_SetMessage on element2.
+func	func_020e0d58	UiTextPanel_SetStringById	keep	func_020e0d58 marks the stored message IDffff and calls UiText_SetString on panel element2, ignoring missing panels.
+func	func_020e0d94	UiTextPanel_SetContentVisibleById	keep	func_020e0d94 changes every panel element enabled bit and its hit-rectangle enable value; UiElements_Draw consumes that same drawing gate.
+func	func_020e0e1c	UiTextPanel_AreAllRegisteredSlotsUnused	keep	func_020e0e1c checks UiTextPanel_IsInUse across all six stored slots and requires all unused, returning false when the registry is absent.
+func	func_020e1ba8	UiSequence_StepOpacityFadeIn	keep	func_020e1ba8 advances progress toward duration and writes128*progress/duration to byte6a, consumed as opacity by UiObj_GetTransitionRenderParameters.
+func	func_020e1bf4	UiSequence_StepOpacityFadeOut	keep	func_020e1bf4 advances progress and writes128-128*progress/duration to opacity byte6a, leaving null or already-complete objects unchanged.
+func	func_020e1c44	UiWindow_GetRequestLifecycleCode	keep	func_020e1c44 translates request statea3 into lifecycle codes and distinguishes closing by child ID-1;020e5db4 supplies that child ID.
+func	func_020e1df4	UiWindow_BeginTextRequestClose	keep	func_020e1df4 hides the text request, conditionally closes/finalizes its child atf4 and sets closing state3.
+func	func_020e2184	UiWindow_BeginChoiceRequestClose	keep	func_020e2184 hides the choice request, conditionally closes/finalizes its child at100 and sets state3 polled by UiWindow_HandleChoiceRequest.
+func	func_020e2464	UiWindow_OpenQueuedMessageRequest	keep	func_020e2464 copies the queued message, creates/opens its child and resets state/progress before showing the tree, preserving physical-r0 forwarding.
+func	func_020e2534	UiWindow_BeginMessageRequestClose	keep	func_020e2534 hides the message request, conditionally closes/finalizes its child atdc and sets state3 polled by UiWindow_HandleMessageRequest.
+func	func_020e4dd8	ResourceLoad_FindEntryByTypeAndKey	keep	func_020e4dd8 searches type/key among eligible load entries, preserving string versus numeric comparison and the type11 keyless case.
+func	func_020e54b0	UiWindow_SetRequestObjectCurrent	keep	func_020e54b0 resolves request-kind-specific child IDs and selects Obj_SetCurrentById or Obj_ClearCurrentById after clearing request bit1.
+func	func_020e5574	UiWindow_PollAndDestroyCompletedRequest	keep	func_020e5574 retains incomplete requests, destroys completed requests and returns null, using UiWindow_IsRequestComplete and UiWindow_DestroyRequest.
+func	func_020e860c	EfxElement_QueueBg3ResourceUploads	keep	func_020e7f04 configures main BG3 before this uploader; original table entries13/15 target main BG3 tilemap upload and GX_LoadBGPltt.
+func	func_020e8778	EfxElement_ModulateAndQueueBgPalette	keep	func_020e8778 modulates256 packed colors by the supplied RGB factors and queues200 bytes through original transfer15 to GX_LoadBGPltt.
+func	func_020ea810	Text_InitLineList	keep	func_020ea810 clears the sized buffer, stores capacity, starts Text_DrawLineListTask with its backpointer and initializes each line allocation handle to-1.
+func	func_020ea88c	Text_ReleaseLineList	keep	func_020ea88c kills the draw task, frees non--1 line handles and clears the caller-owned buffer while restoring its narrowed count.
+func	func_020ebdbc	BattleScript_LoadLowScriptBlocking	keep	func_020ebdbc opens the gBattleLowScriptPathFmt file, allocates through the callback, yields until reading completes and returns the closed-file buffer.
+func	func_020ebf64	BattleScript_ReleaseRuntime	keep	func_020ebf64 kills its pending loader, destroys/frees its VM and decrements the script-instance byte incremented by020ebef4.
+func	func_020ecb28	BattleVisual_StepArrowOrientation	keep	func_020ecb28 moves one wrapped16-direction step toward the target; BattleVisual_RunArrowCurveTask uses it to smooth segment orientation.
+func	func_020ecd60	BattleVisual_DecayArrowCardInstances	keep	func_020ecd60 decrements card decay bytes and compacts away zero entries in the shared arrow container, preserving the original copy length.
+func	func_020ecdf4	BattleVisual_AppendProjectedArrowCard	keep	func_020ecdf4 appends up to32 projected arrow entries, adjusts colliding depth values and stores its raw frame/color/decay operands.
+func	func_020ecea8	BattleVisual_DrawArrowCardInstances	keep	func_020ecea8 draws the stored arrow instances through SpriteFrame_DrawUnscaled with cycling polygon IDs, skipping all work without a frame.
+func	func_020ee278	FileEntry_PollAndCloseArray	keep	func_020ee278 polls each nonzero handle, closes and clears completed entries and returns false while any remain pending.
+func	func_020f011c	Unit_GetStockRecordCodeForGrowthAverage	keep	Unit_BuildAvailableItemList and Unit_GetRandomStockItem pass growth average here and use the returned6a..73 stock code to read items.
+func	func_020f3a0c	SaveData_ApplyFlagAndByteVariableOperation	keep	func_020f3a0c optionally assigns a save flag and performs byte assignment or saturating addition/subtraction, with zero indices suppressing each operation.
+func	func_020f8cd8	DualScreen3D_FinishCommonBankLoads	keep	func_020f8cd8 finishes common-bank masks1 and2 and returns their nonzero product; DualScreen3D_RunEffectTask waits on it during restoration.
+func	func_020f8dc8	DualScreen3D_RequestEffectResourceLoad	keep	func_020f8dc8 requests the stored DualScreen3D effect resource and saves its handle for the task readiness and instance-creation stages.
+func	func_020f8df0	DualScreen3D_IsEffectResourceReady	keep	func_020f8df0 requires a nonzero stored handle with status2, the ready-resource value used before EfxPool_CreateInstance.
+func	func_020f8e20	DualScreen3D_CreateEffectInstance	keep	func_020f8e20 zeroes the30-byte request, places the stored handle at+c and calls EfxPool_CreateInstance only for a nonzero handle.
+func	func_020f8e6c	DualScreen3D_PollEffectFinished	keep	func_020f8e6c requires effect status5, clears the handle on that completion path and otherwise reports false.
+func	func_020f8eac	DualScreen3D_IsEffectActive	keep	func_020f8eac requires a nonzero handle with active status3; both the effect task and VBlank display swapper use it.
+func	func_0210b118	ItemSelect_PollAndDestroyClosed	keep	func_0210b118 returns an open ItemSelect unchanged, destroys a closed one and returns null, preserving the null input path.
+func	func_0210cc30	ItemSelect_IsReady	keep	ItemSelect_HandleWindowEvent sets this readiness bit after child panels become ready and tests it before input;0210cc30 returns that bit or true for null.
+func	func_0210d230	SaveMenu_HasInvalidDirectoryMarkers	keep	func_0210d230 checks all eight directory markers across two blocks and reports the first mismatch;0210d460 rebuilds when invalid.
+func	func_0210d3cc	SaveMenu_InitializeEmptyDirectoryBlocks	keep	func_0210d3cc clears1b8 bytes, initializes four record markers in eachdc-byte directory and writes both checksums before the backup writer consumes them.

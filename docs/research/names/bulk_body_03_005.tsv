@@ -1,0 +1,44 @@
+func	func_0206ec2c	UnitActor_SyncAllBattleSlotDirectionsAndPlacements	keep	func_0206ec2c walks the actor-manager list at battle+c358 and synchronizes each actor unit through the named direction/placement helper.
+func	func_0206f1a0	UnitActor_NextRandomU16ByUnit	keep	func_0206f1a0 uses UnitActor_NextRandomU16 for the matching actor and narrows Rand_NextU32 when the unit, context or actor is absent.
+func	func_02072a84	UnitList_FindIndexAtTile	keep	func_02072a84 compares Unit_GetTilePosition against both supplied coordinates and returns the first matching array index or-1.
+func	func_0207a558	Battle_CollectContiguousUnitsAlongTileStep	keep	func_0207a558 advances signed-byte tile steps until an empty tile, appends distinct nonsource units and leaves its capacity argument unused.
+func	func_0208364c	TransferQueue_PushPriority	keep	func_0208364c submits without freeing to ring+808, which GraphicsTransferQueue_ProcessVBlank drains before the ordinary ring.
+func	func_02083834	Graphics_QueueBg3AffineUpdate	keep	func_02083834 stores the affine pending flag and matrix/operands consumed by ProcessVBlank through G2x_SetBGyAffine_ at main BG3 register04000030.
+func	func_02085224	Msg_GetStringFromTable	keep	func_02085224 reads a relative offset from a ten-byte record; MenuWidget_CollectStringSegments consumes the returned base-relative string address.
+func	func_02085b60	Graphics_ConvertIndexedPixelData	keep	func_02085b60 copies compatible indexed formats or expands four2-bit pixels into two4-bit bytes with nonzero-pixel palette bias.
+func	func_020860b8	Mem_AllocAbsoluteSizeFromHeapTail	keep	func_020860b8 passes the signed-size magnitude and fromFront0 to Mem_AllocFromHeap, whose negative alignment selects heap-tail allocation.
+func	func_0208a410	Graphics_SetScreenBlendBrightness	keep	func_0208a410 clamps brightness to[-16,16] and applies it to the selected main/sub blend registers, resetting both for mask0.
+func	func_0208a6ec	Array_InsertionSortRecordsWithWorkspace	keep	func_0208a6ec insertion-sorts fixed-size records through the temporary record and shifts only strictly greater predecessors.
+func	func_0208acf4	FileEntry_QueueAllocatedRead	keep	func_0208acf4 reaps four tracked reads, opens in a free record, allocates the read buffer and starts reading with optional size output.
+func	func_0208af4c	TransferQueue_QueueNextChunk	keep	func_0208af4c queues at most40000 bytes from the accumulated offset and advances the offset without waiting for transfer completion.
+func	func_0208b1bc	Map_SetCellFlags	keep	func_0208b1bc obtains the tile cell after readiness guards and ORs or clears the supplied mask in its flag word.
+func	func_0208f56c	Map_ConfigureScaledOrthographicProjection	keep	func_0208f56c divides orthographic bounds by map view scale and calls G3i_OrthoW_ with those bounds and the unchanged final operand.
+func	func_0208f8b8	Map_PollPendingFileLoadsComplete	keep	func_0208f8b8 reaps the map four-record load set and returns whether none remain, treating an uninitialized map as complete.
+func	func_02090184	Map_GetTileBounds	keep	func_02090184 copies four tile-bound bytes after readiness; MapCursor_InitForMap and02090b20 use them as origins and dimensions.
+func	func_02090aa4	Map_RequestTexturePaletteReload	keep	func_02090aa4 sets reload bit8 and state3;0208e6cc skips map-data loading, reloads texture/palette data and clears that bit on completion.
+func	func_02090ae8	Map_IsTexturePaletteReloadPending	keep	func_02090ae8 returns the initialized map reload bit8 set by02090aa4 and cleared after texture/palette transfers in0208e6cc.
+func	func_02090e34	Map_IsFittedViewMoving	keep	func_02090b20 establishes fit state bit2 and interpolation bit3;02090e34 reports interpolation or Map_IsViewMoving only within that fit state.
+func	func_02090e90	Map_ClearViewFitAndResetScale	keep	func_02090e90 clears the active fit-control word and sets view scale1000 while leaving the view position unchanged.
+func	func_02091a04	EventScript_SetSavedCursorTilePosition	keep	EventScript_UpdateTask supplies MapCursor_GetTilePosition before destroying the transitioning task;02091a04 stores the narrowed byte pair.
+func	func_0209220c	Map_ProjectTilePositionVector	keep	func_0209220c converts the supplied tile vector through Map_TileToWorldPositionVector before Map_ProjectWorldPositionVector.
+func	func_020943ec	Battle_RemoveAllUnits	keep	func_020943ec checks all18 battle slots and calls Unit_RemoveFromBattleWithActor for each unit with nonzero property6.
+func	func_02094d6c	EventScript_SetUnitAlphaFactorLocked	keep	func_02094d6c mirrors the enabled value in runtime flag4 and calls the corresponding UnitActor alpha-factor lock or unlock helper.
+func	func_0209a068	EventScript_CreateMessageWindowTask	keep	func_0209a068 creates EventScript_UpdateMessageWindowTask and decodes its message ID, options and placement bytes into the task context.
+func	func_0209a3b4	EventScript_CreateArgumentMessageWindowTask	keep	func_0209a3b4 creates EventScript_UpdateArgumentMessageWindowTask and stores its message-kind selector, primary argument and secondary byte.
+func	func_0209a408	EventScript_CreateCustomArgumentMessageWindowTask	keep	func_0209a408 selects argument-message mode400; its callback uses the stored explicit message ID and both argument fields.
+func	func_0209a6e4	EventScript_CreateUnitPositionTask	keep	func_0209a6e4 creates EventScript_UpdateUnitPositionTask with a resolved unit and decoded position/timing/raw-mode operands.
+func	func_0209ddf0	EventScript_OpQueueUnitPositionMove	keep	func_0209ddf0 decodes move operands into EventScript_QueueUnitPositionMove and enters the existing wait state only for a nonzero returned handle.
+func	func_0209fb2c	EventScript_OpSetStaffRollReturnToTitle	keep	func_0209fb2c calls StaffRoll_SetReturnToTitle(1) and returns opcode completion10.
+func	func_020a193c	GraphicsHeap_ResolveVramAddress	keep	func_020a193c maps supported heap IDs and offsets to06600000/06800000/06820000 VRAM regions, preserving the scene9 remap and zero fallback.
+func	func_020a2eb4	UiTexture_AllocateAndQueuePaletteUpload	keep	func_020a2eb4 allocates the rounded palette size from UiTexture_GetPaletteHeapId and queues the source only when the allocation is not-1.
+func	func_020a2f38	UiTexture_ResolveHardwareFormat	keep	func_020a3250 stores this source-format mapping, and UiTexture_DrawTexturedQuad writes the resulting hardware texture-format field.
+func	func_020a2f90	UiTexture_GetWidthExponent	keep	func_020a2f90 maps texture widths8..1024 to exponents0..7 consumed by the texture-image register writer, with zero fallback.
+func	func_020a3064	UiTexture_GetPaddedHeight	keep	func_020a3064 rounds height to a supported power of two from8 through1024 and returns0 for null or larger input.
+func	func_020a31e8	UiTexture_GetPaletteBankByteSize	keep	func_020a31e8 computes the per-format palette-byte stride that UiTexture_DrawTexturedQuad multiplies by the requested palette bank.
+func	func_020a362c	UiTexture_QueuePixelUpload	keep	func_020a362c stores the pixel source and queues its complete size to the allocated texture address in chunks no larger than2000 bytes.
+func	func_020a36ac	UiTexture_QueuePaletteSlotUpload	keep	func_020a36ac clamps slot0..7, stores its palette source and queues it after reserved-slot and allocation-sentinel guards.
+func	func_020a4600	UiTexture_DrawFullTexture	keep	func_020a4600 constructs a zero-origin source rectangle covering the texture dimensions and forwards the descriptor to UiTexture_DrawTexturedQuad.
+func	func_020a4698	UiTexture_DrawIndexedRect	keep	func_020a4698 obtains UiTexture_GetRect and copies its source extent into a draw descriptor with the supplied placement and palette/polygon operands.
+func	func_020a49d4	UiTexture_DrawPairedRectList	keep	func_020a49d4 pairs first-half source rectangles with second-half placement records and preserves mirrored X placement and the ignored argument.
+func	func_020b0bd0	UiElement_SetIntensityWeight	keep	func_020b0bd0 writes the masked five-bit intensity weight multiplied by the context intensity factor in UiElements_Draw.
+func	func_020b517c	Unit_IsOnTileWithFlags	keep	func_020b517c rejects empty units then tests the supplied mask against Map_GetMaskedTileFlags at Unit_GetTilePosition.

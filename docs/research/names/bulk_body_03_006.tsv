@@ -1,0 +1,38 @@
+func	func_0201ddf0	Task_SetPreCallback	keep	Stores the callback Task_RunAll invokes before resuming the coroutine, paired with the post-callback slot.
+func	func_0201e698	Obj_ShowMessageAndWaitForClose	keep	Creates and opens the message window, optionally waits for acknowledgement, then yields until close and destruction complete.
+func	func_02027668	Efx_DestroyAllInstances	keep	Destroys each instance in all four type lists and clears their heads.
+func	func_02036454	Color_InterpolateRgbaArray	keep	Interpolates four byte channels with complementary fixed-point weights and preserves upper-only clamping to 31.
+func	func_02036508	Array_InterpolateWordPairs	keep	Interpolates both words of each pair using wrapped 32-bit arithmetic and a signed shift by 12.
+func	func_0203cf90	SpriteResource_FindFreeFrameTableEntry	keep	Finds a free payload slot used and linked as a frame-table entry by SpriteResource_UpdateLoads.
+func	func_0203ed9c	SpriteAnim_SetFogEnabled	keep	Updates the animation fog flag forwarded by UnitActor_SetFogEnabled into the drawing flags.
+func	func_02040d84	Color_ModulateBgr555AndQueueTransfer	keep	Modulates packed five-bit RGB components into the output buffer then queues the existing transfer kind 14.
+func	func_02042858	Dir_DecodeAxisStep	keep	Decodes the four axis-step codes into signed unit deltas, with other codes yielding zero.
+func	func_02045b18	Dir_SortPositionsByManhattanDistance	keep	Translates byte positions around the reference, sorts signed wrapped Manhattan distances, and translates them back.
+func	func_02045bc4	Dir_AppendUniquePosition	keep	Appends the coordinate pair only if not already present and below capacity, preserving full-width comparisons and byte stores.
+func	func_0204aec4	Text_AreFirstLinesEqual	keep	Compares the byte-narrowed first-line lengths and their bytes including one boundary byte.
+func	func_0204b48c	TextObject_DrawGlyphQuads	keep	Emits glyph texture, palette and quad commands only for enabled text with expired reveal counters.
+func	func_0204b678	TextObject_UpdateRevealTimers	keep	Decrements the initial delay or glyph reveal counters and optionally plays the reveal sound when a counter reaches zero.
+func	func_0204baac	TextObject_AllocInlineGraphicSlot	keep	Claims an inactive inline-graphic slot that the text builder fills and UiInlineGraphic_DrawQuad consumes.
+func	func_0204c9c8	TextObject_SetIdArrayPosition	keep	Sets both coordinates of each found text ID and adjusts X according to its stored alignment mode.
+func	func_0204cad4	TextObject_SetIdArrayX	keep	Sets X for each matching nonsentinel ID in the text-object list.
+func	func_0204fc38	Obj_TranslateMessageWindow	keep	Translates the type-0 message window and its three text IDs by the supplied deltas.
+func	func_0204ff50	Obj_FastForwardMessageText	keep	Clears delays, reduces glyph reveal counters and disables reveal sounds for the type-0 message text.
+func	func_02050240	Obj_TranslateFramedWindow	fix	Translates the type-1 framed window and ten text IDs; Obj_CreateMessageWindow also uses this type for ordinary messages.
+func	func_020507e4	Obj_FastForwardFramedWindowText	fix	Fast-forwards the type-1 framed window text; its message constructor does not restrict it to choices.
+func	func_02051614	Obj_TranslateListWindow	keep	Translates the list window, both counted text arrays and the auxiliary text ID.
+func	func_02051ca0	Obj_DestroyListTextObjects	keep	Destroys and clears the list text arrays and auxiliary ID while retaining the first-array null stop.
+func	func_02052fd4	Obj_FreeSubBgCharacterTiles	keep	Optionally queues zero buffers then frees every stored sub-background character-tile range.
+func	func_02053754	Obj_RequestCloseAndDestroyByIdPointer	keep	Requests close and records the handle address for destruction once the flagged object reaches state 5.
+func	func_02053d5c	Obj_GetChoiceDisplayRowById	keep	Returns the choice index for types 0 and 1 or the clamped visible display row for list type 2.
+func	func_02057918	UnitActorManager_Init	keep	Clears the actor manager, retains its sprite-animation manager and initializes the flags and alpha field.
+func	func_02057bc8	SpriteFrame_UploadGraphicsAndWait	keep	Retries texture and palette upload queueing then yields until both associated transfers are absent.
+func	func_02057d50	UnitActorManager_ReleaseActorsAndFrames	keep	Frees shared frame runtimes and all actors while preserving the shadow-palette sentinel and returning the animation manager.
+func	func_02057e7c	UnitActor_RecycleAnimationCacheEntry	keep	Unlinks an eligible noncurrent ready cache entry, releases its animation and clears its reusable key and animation fields.
+func	func_02058ba4	UnitActor_FindCacheEntryWithoutInstance	keep	Returns a cache entry whose animation instance list lacks the actor instance key, retaining the unchecked traversal.
+func	func_02059378	UnitActorManager_SetProjectionDoubleStepEnabled	keep	Updates actor double stepping and the same flag on the five projection animation entries.
+func	func_0205ea30	Unit_ClearEquippedWeapons	keep	Clears each equipment entry classified as a weapon by ItemData_IsWeapon.
+func	func_02064bd4	Map_GetTileInputScreenPosition	keep	Projects the tile surface and subtracts the view and Y adjustment used as the touch-direction reference.
+func	func_02066eb0	Unit_CloneRecord	keep	Copies a full unit record into a free auxiliary-pool record then resets selected identity and association flags.
+func	func_0206bf88	ScriptBuiltin_CountWorkingEntrySlots	keep	Counts nonzero values among six copied working entry slots into the VM result field and returns 2.
+func	func_0206d518	Battle_SetSpriteDepthOffset	keep	Writes the embedded sprite-manager depth-offset field passed by SpriteAnim_DrawAll into SpriteAnim_Draw.
+func	func_0206e460	UnitActor_QueueWeaponAnimationInDirectionByUnit	keep	Adds the requested direction delta to the unit tile with byte wrap and queues the weapon animation at that tile.

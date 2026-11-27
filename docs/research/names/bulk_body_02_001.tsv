@@ -1,0 +1,7 @@
+func	func_02104cf0	UiWindow_FindChoiceIndexByValue	keep	Finds the requested value in the counted two-byte choice entries and supplies the initial choice index.
+func	func_02104d74	UiWindow_DestroyChoiceHostIfClosed	keep	Destroys the choice-request host only after its message-6 close flag is set, retaining the original return ABI.
+func	func_0210cbe8	ItemSelect_SetInputEnabled	keep	Sets the input-suppression bit from enabled==0 and forwards the same operand to the list panel.
+func	func_0210cd2c	ItemSelect_DestroyWindow	keep	Null-checks and destroys the selector window used by Shop_CloseItemSelector.
+func	func_0210d28c	Language_InitializeResourceIndexFromOwnerInfo	keep	Remaps the owner-info language byte through the existing fallbacks and sets the resource-language index.
+func	func_0210d6c4	SaveMenu_FindFreePayloadIndex	keep	Returns the first of four payload records marked free, or 4, matching directory initialization and save allocation.
+func	func_02112168	ItemInfo_BeginItemViewTransition	keep	Starts menu transition 2 and stores the item ID used by the item-view transition path.
