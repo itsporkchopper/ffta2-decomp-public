@@ -8,11 +8,11 @@ src/ov007/ClanPub_BeginEntryResourceLoads.c:
     complete
     .text       start:0x02132fc0 end:0x02132ff4
 
-src/ov007/func_ov007_02132ff4.c:
+src/ov007/ClanPub_UpdateSubDisplayTransitionStateTask.c:
     complete
     .text       start:0x02132ff4 end:0x02133000
 
-src/ov007/func_ov007_02133000.c:
+src/ov007/ClanPub_DrawSharedSubDisplayTask.c:
     complete
     .text       start:0x02133000 end:0x0213300c
 

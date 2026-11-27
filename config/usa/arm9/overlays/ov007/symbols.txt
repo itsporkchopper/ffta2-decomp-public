@@ -1,6 +1,6 @@
 ClanPub_BeginEntryResourceLoads kind:function(arm,size=0x34) addr:0x02132fc0
-func_ov007_02132ff4 kind:function(arm,size=0xc) addr:0x02132ff4
-func_ov007_02133000 kind:function(arm,size=0xc) addr:0x02133000
+ClanPub_UpdateSubDisplayTransitionStateTask kind:function(arm,size=0xc) addr:0x02132ff4
+ClanPub_DrawSharedSubDisplayTask kind:function(arm,size=0xc) addr:0x02133000
 func_ov007_0213300c kind:function(arm,size=0x8c) addr:0x0213300c
 ClanPub_BuildEntryEvaluationThresholds kind:function(arm,size=0x88) addr:0x02133098
 ClanPub_AreCappedThresholdsMet kind:function(arm,size=0xb4) addr:0x02133120
