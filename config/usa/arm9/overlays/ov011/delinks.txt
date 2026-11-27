@@ -4,7 +4,7 @@
     .data       start:0x02143c40 end:0x02143ca0 kind:data align:32
     .bss        start:0x02143ca0 end:0x02143e20 kind:bss align:32
 
-src/ov011/func_ov011_021339c4.c:
+src/ov011/PartyMenu_ApplySelectedUnitSort.c:
     complete
     .text       start:0x021339c4 end:0x02133a04
 
@@ -288,7 +288,7 @@ src/ov011/func_ov011_0213b710.c:
     complete
     .text       start:0x0213b710 end:0x0213b864
 
-src/ov011/func_ov011_02138abc.c:
+src/ov011/PartyMenu_BuildBankedItemRows.c:
     complete
     .text       start:0x02138abc end:0x02138e4c
 
@@ -308,7 +308,7 @@ src/ov011/func_ov011_0213bbf8.c:
     complete
     .text       start:0x0213bbf8 end:0x0213bc34
 
-src/ov011/func_ov011_0213bc34.c:
+src/ov011/PartyMenu_SortUnitTypeRows.c:
     complete
     .text       start:0x0213bc34 end:0x0213bc64
 
@@ -356,7 +356,7 @@ src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c:
     complete
     .text       start:0x02135fa0 end:0x02136088
 
-src/ov011/func_ov011_02138fa0.c:
+src/ov011/PartyMenu_SortInventoryAndRebuildBanks.c:
     complete
     .text       start:0x02138fa0 end:0x02139078
 
@@ -392,7 +392,7 @@ src/ov011/func_ov011_021393a4.c:
     complete
     .text       start:0x021393a4 end:0x021394a0
 
-src/ov011/func_ov011_02135348.c:
+src/ov011/PartyMenu_PrepareEquipmentComparisonList.c:
     complete
     .text       start:0x02135348 end:0x021355d4
 
@@ -524,7 +524,7 @@ src/ov011/PartyMenu_BuildAbilityRows.c:
     complete
     .text       start:0x02137258 end:0x02137600
 
-src/ov011/func_ov011_02140fc4.c:
+src/ov011/PartyMenu_CommitUnitTypeChangeAndRefreshSprite.c:
     complete
     .text       start:0x02140fc4 end:0x02141014
 
@@ -636,11 +636,11 @@ src/ov011/PartyMenu_PollUnitCycleInput.c:
     complete
     .text       start:0x0213ea98 end:0x0213eaa8
 
-src/ov011/func_ov011_0213eaa8.c:
+src/ov011/PartyMenu_EnsureSharedWindowTextAllocation.c:
     complete
     .text       start:0x0213eaa8 end:0x0213ead8
 
-src/ov011/func_ov011_0213ead8.c:
+src/ov011/PartyMenu_ReleaseSharedWindowTextAllocation.c:
     complete
     .text       start:0x0213ead8 end:0x0213eb10
 
@@ -652,7 +652,7 @@ src/ov011/PartyMenu_SelectBank.c:
     complete
     .text       start:0x02139c18 end:0x02139cd0
 
-src/ov011/func_ov011_0213eb10.c:
+src/ov011/PartyMenu_BeginItemViewWithLowestCategoryItem.c:
     complete
     .text       start:0x0213eb10 end:0x0213eb70
 
@@ -684,11 +684,11 @@ src/ov011/func_ov011_02142e84.c:
     complete
     .text       start:0x02142e84 end:0x02142e90
 
-src/ov011/func_ov011_02142e90.c:
+src/ov011/MenuUnitList_ReleaseSharedUiResources.c:
     complete
     .text       start:0x02142e90 end:0x02142edc
 
-src/ov011/func_ov011_02142edc.c:
+src/ov011/MenuUnitList_ReleaseSceneResources.c:
     complete
     .text       start:0x02142edc end:0x02142f60
 
@@ -840,7 +840,7 @@ src/ov011/PartyMenu_ProcessTask.c:
     complete
     .text       start:0x0214158c end:0x0214278c
 
-src/ov011/func_ov011_0213ca74.c:
+src/ov011/PartyMenu_CreateChildWindows.c:
     complete
     .text       start:0x0213ca74 end:0x0213d238
 
@@ -880,7 +880,7 @@ src/ov011/PartyMenu_HandleBankedListMessage.c:
     complete
     .text       start:0x02139d68 end:0x0213a7f4
 
-src/ov011/func_ov011_02133d18.c:
+src/ov011/PartyMenu_GetEquipmentValidationMessage.c:
     complete
     .text       start:0x02133d18 end:0x02133d98
 
