@@ -3,7 +3,7 @@
 typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 typedef struct { Ent e[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x864 - 0x6c1]; u32 pad3 : 10; u32 b10 : 1; u32 pad4 : 21; } G5;
-extern G5 data_02130510;
+extern G5 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern struct { u8 pad[0x10]; s16 f10; u8 pad2[6]; s16 f18; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern s16 gMenuGraphicsUnitStripSlotXPositionsAfterFirst[];
@@ -28,14 +28,14 @@ s32 MenuGraphics_RefreshUnitStripFromCachedOrder(void) {
     if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
-    if (data_02130510.f1b0 != 1) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b0 != 1) {
         return 0;
     }
     id = MenuGraphics_GetSelectedUnit();
     Battle_CopyCachedUnitOrder(buf, -4, 9);
     buf[0] = id;
-    if (data_02130510.b10 == 1) {
-        data_02130510.b10 = 0;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b10 == 1) {
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b10 = 0;
         MenuGraphics_RebuildStripStatusIconSelections();
         MenuGraphics_ClearStatusTextObject();
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
@@ -44,8 +44,8 @@ s32 MenuGraphics_RefreshUnitStripFromCachedOrder(void) {
     i = 0;
     goto c1;
 b1:
-    if (Array_ContainsPointer(data_02130510.e[i].id, buf, 9) == 0) {
-        MenuGraphics_ReleaseUnitTransferSlot(data_02130510.e[i].id);
+    if (Array_ContainsPointer(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.e[i].id, buf, 9) == 0) {
+        MenuGraphics_ReleaseUnitTransferSlot(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.e[i].id);
     }
     i++;
 c1:
@@ -54,9 +54,9 @@ c1:
     i = 0;
     goto c2;
 b2:
-    e = &data_02130510.e[i];
+    e = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.e[i];
     e->id = buf[i];
-    e = &data_02130510.e[i];
+    e = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.e[i];
     e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
     e->f4 = i == 0 ? gMenuGraphicsLowerSubDisplayTextObjectId.f18 : gMenuGraphicsUnitStripSlotXPositionsAfterFirst[i];
     e->fa = i == 0 ? gMenuGraphicsLowerSubDisplayTextObjectId.f10 : gMenuGraphicsUnitStripFirstSlotX[i];
@@ -65,7 +65,7 @@ b2:
     i++;
 c2:
     if (i < 9) goto b2;
-    data_02130510.f6c0 = 1;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6c0 = 1;
     MenuGraphics_BeginUnitStripRecenter(0);
     return 1;
 }

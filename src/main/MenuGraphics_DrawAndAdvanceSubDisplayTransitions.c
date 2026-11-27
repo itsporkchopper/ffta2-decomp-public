@@ -17,7 +17,7 @@ extern struct {
     MenuGraphicsUnitStripAffineEntryView stripEntries[9]; u32 pad1b0[2]; s32 primarySpriteScaleFx12; u32 pad1bc; s32 secondarySpriteScaleFx12; u8 pad1c4[0x6c0 - 0x1c4];
     u8 selectedOrderPosition; u8 pad1[0x15]; u8 stripDisplayMode; u8 pad2[0x76e - 0x6d7]; u8 previewCount; u8 pad3[0x864 - 0x76f];
     u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 stripSpriteGroupsAbsent : 1;
-} data_02130510;
+} gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
 extern void MTX_Scale22_(s32 *, u32, u32);
@@ -229,21 +229,21 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
             }
             entryIndex++;
         c6:
-            if (entryIndex < data_02130510.previewCount) goto b6;
+            if (entryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewCount) goto b6;
         } else if (gMenuGraphicsLowerSubDisplayTextObjectId.upperLabelTextObjectId != -1) {
-            MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x68, 0xec, 0x40, -1, data_02130510.b7 == 0 ? 1 : 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x68, 0xec, 0x40, -1, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b7 == 0 ? 1 : 3, -1);
         }
         break;
     case 7:
-        if (data_02130510.b3 * data_02130510.stripScrollingEnabled != 0) {
-            if (data_02130510.stripDisplayMode != 0) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b3 * gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripScrollingEnabled != 0) {
+            if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode != 0) {
                 { u8 *leftNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x178; MenuGraphics_DrawSubSpriteGroup(leftNavigationSpriteGroup, 0x60, 0xa9, -1, 1, -1); }
                 { u8 *rightNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x180; MenuGraphics_DrawSubSpriteGroup(rightNavigationSpriteGroup, 0x90, 0xa9, -1, 1, -1); }
             } else {
-                if (data_02130510.selectedOrderPosition != 1) {
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition != 1) {
                     { u8 *leftNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x178; MenuGraphics_DrawSubSpriteGroup(leftNavigationSpriteGroup, 0x60, 0xa9, -1, 1, -1); }
                 }
-                if (data_02130510.selectedOrderPosition != 0x14) {
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition != 0x14) {
                     { u8 *rightNavigationSpriteGroup = gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x180; MenuGraphics_DrawSubSpriteGroup(rightNavigationSpriteGroup, 0x90, 0xa9, -1, 1, -1); }
                 }
             }
@@ -252,7 +252,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
             MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups + 0x68, 0xec, 0x40, -1, 3, -1);
         }
         MenuGraphics_DrawUnitStripAndPreviews();
-        if (data_02130510.b0 == 1 && data_02130510.stripSpriteGroupsAbsent == 0) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b0 == 1 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSpriteGroupsAbsent == 0) {
             MenuGraphics_QueueSubBg1TilePairUpdateFromBuffers();
         } else {
             MenuGraphics_QueueSubBg1TilePairUpdate();
@@ -272,7 +272,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
     H(subOamBuffer, 0x8e) = H(data_021301cc, 0xe);
     H(subOamBuffer, 0x96) = H(data_021301cc, 0x16);
     H(subOamBuffer, 0x9e) = H(data_021301cc, 0x1e);
-    inverseScaleFx12 = FX_Div(0x1000, data_02130510.primarySpriteScaleFx12);
+    inverseScaleFx12 = FX_Div(0x1000, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primarySpriteScaleFx12);
     MTX_Scale22_(drawWorkspace.reciprocalScaleMatrix.componentsFx12, inverseScaleFx12, inverseScaleFx12);
     matrixComponentFx12 = drawWorkspace.reciprocalScaleMatrix.componentsFx12[0]; affinePa = matrixComponentFx12 >> 4;
     matrixComponentFx12 = drawWorkspace.reciprocalScaleMatrix.componentsFx12[1]; affinePb = matrixComponentFx12 >> 4;
@@ -286,7 +286,7 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
     HU(subOamBuffer, 0xae) = (u16)affinePb;
     HU(subOamBuffer, 0xb6) = (u16)affinePc;
     HU(subOamBuffer, 0xbe) = (u16)affinePd;
-    inverseScaleFx12 = FX_Div(0x1000, data_02130510.secondarySpriteScaleFx12);
+    inverseScaleFx12 = FX_Div(0x1000, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondarySpriteScaleFx12);
     MTX_Scale22_(drawWorkspace.reciprocalScaleMatrix.componentsFx12, inverseScaleFx12, inverseScaleFx12);
     affinePa = drawWorkspace.reciprocalScaleMatrix.componentsFx12[0] >> 4;
     affinePb = drawWorkspace.reciprocalScaleMatrix.componentsFx12[1] >> 4;
@@ -303,9 +303,9 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
     HU(subOamBuffer, 0xde) = (u16)affinePd;
     goto cl;
 bl:
-    if (data_02130510.stripEntries[entryIndex].statusIconCount != 0) {
-        if (data_02130510.stripEntries[entryIndex].spriteScaleFx12 != 0) {
-            inverseScaleFx12 = FX_Div(0x1000, data_02130510.stripEntries[entryIndex].spriteScaleFx12);
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[entryIndex].statusIconCount != 0) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[entryIndex].spriteScaleFx12 != 0) {
+            inverseScaleFx12 = FX_Div(0x1000, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[entryIndex].spriteScaleFx12);
         } else {
             inverseScaleFx12 = 0;
         }

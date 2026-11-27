@@ -1,20 +1,20 @@
 #include "types.h"
 
-typedef struct I { s16 a; s8 b; s8 c; } I;
-typedef struct O { u32 f0, f4, f8; s16 fc; s8 fe; s8 ff; u8 pad[0x10]; u32 f20, f24, f28, f2c; } O;
-extern void Efx_ReleaseBg3PayloadBuffers(O *o);
+typedef struct EfxBg3PayloadKeyRecord { s16 resourceKeyId; s8 resourceKind; s8 resourceId; } EfxBg3PayloadKeyRecord;
+typedef struct EfxBg3PayloadInitializationView { u32 nextResourceAddress, previousResourceAddress, f8; s16 resourceKeyId; s8 resourceKind; s8 resourceId; u8 pad[0x10]; u32 sourcePaletteAddress, modulatedPaletteAddress, palettedScreenDataAddress, screenDataAddress; } EfxBg3PayloadInitializationView;
+extern void Efx_ReleaseBg3PayloadBuffers(EfxBg3PayloadInitializationView *payloadState);
 
-void Efx_InitializeBg3PayloadState(O *o, I *i)
+void Efx_InitializeBg3PayloadState(EfxBg3PayloadInitializationView *payloadState, EfxBg3PayloadKeyRecord *resourceKey)
 {
-    o->f0 = 0;
-    o->f4 = 0;
-    o->f8 = 0;
-    o->fc = i->a;
-    o->fe = i->b;
-    o->ff = i->c;
-    o->f20 = 0;
-    o->f24 = 0;
-    o->f28 = 0;
-    o->f2c = 0;
-    Efx_ReleaseBg3PayloadBuffers(o);
+    payloadState->nextResourceAddress = 0;
+    payloadState->previousResourceAddress = 0;
+    payloadState->f8 = 0;
+    payloadState->resourceKeyId = resourceKey->resourceKeyId;
+    payloadState->resourceKind = resourceKey->resourceKind;
+    payloadState->resourceId = resourceKey->resourceId;
+    payloadState->sourcePaletteAddress = 0;
+    payloadState->modulatedPaletteAddress = 0;
+    payloadState->palettedScreenDataAddress = 0;
+    payloadState->screenDataAddress = 0;
+    Efx_ReleaseBg3PayloadBuffers(payloadState);
 }

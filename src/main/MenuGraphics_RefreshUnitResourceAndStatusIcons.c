@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x2e0]; u32 key; u32 f2e4; u32 f2e8; u32 f2ec; u8 pad2[0
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 typedef struct { u32 f0; u8 f4[0x2c]; } Slot;
 extern G *gMenuGraphicsUnitResourceState;
-extern Slot data_02130510[];
+extern Slot gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[];
 extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
 extern s32 MenuGraphics_FindUnitResourceSlot(u32);
 extern void MenuGraphics_ResetUnitResourceSlot(void);
@@ -36,7 +36,7 @@ second:
     goto cond2;
 body2:
     {
-        Slot *s = &data_02130510[i];
+        Slot *s = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[i];
     if (s->f0 == a) {
         MenuGraphics_RebuildUnitStatusIconSelection(&s->f4[0xc]);
         return;

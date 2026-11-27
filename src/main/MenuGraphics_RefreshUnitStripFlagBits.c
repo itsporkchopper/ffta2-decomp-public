@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x6d6]; u8 f6d6; u8 f6d7; } H;
 typedef struct { u8 f0 : 1; } F;
-extern H data_02130510;
+extern H gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern F gMenuGraphicsUnitStripFlagOneStorage[];
 extern void Battle_CopyCachedUnitOrder(u32 *out, u32 i, u32 n);
 extern u32 Unit_GetProperty(u32 o, u32 n);
@@ -10,7 +10,7 @@ void MenuGraphics_RefreshUnitStripFlagBits(void)
 {
     u32 o;
     u8 i;
-    if (data_02130510.f6d6 != 0) return;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d6 != 0) return;
     i = 0;
     goto cond;
 body:
@@ -22,5 +22,5 @@ body:
     }
     i++;
 cond:
-    if (i < data_02130510.f6d7) goto body;
+    if (i < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d7) goto body;
 }

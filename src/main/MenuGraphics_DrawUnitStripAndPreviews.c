@@ -16,7 +16,7 @@ typedef struct {
     u8 selectedOrderPosition; u8 pad6c1[0xb]; s32 statusTextObjectId; s32 detailTextObjectId; u8 cachedStatusFlag; u8 pad6d5; u8 stripDisplayMode; u8 pad6d7[0x76e - 0x6d7]; u8 previewCount; u8 pad76f[0x864 - 0x76f];
     u32 b0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 unitPreviewPresentationActive : 1; u32 stripSpriteGroupsAbsent : 1; u32 b10 : 1; u32 b11 : 1;
 } MenuGraphicsUnitStripRenderStateView;
-extern MenuGraphicsUnitStripRenderStateView data_02130510;
+extern MenuGraphicsUnitStripRenderStateView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern MenuGraphicsSharedSpriteGroupResourcePrefixView gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern u8 gMenuGraphicsStatusTextObjectId[];
 extern MenuGraphicsUnitStripMarkerStatePrefix gMenuGraphicsUnitStripMarkerState;
@@ -58,7 +58,7 @@ extern MenuGraphicsBufferCopyCacheEntryView *MenuGraphics_FindCachedBufferCopyBy
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((data_02130510.selectedOrderPosition - 1) << 3)))
+#define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1) << 3)))
 #define FC (gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups)
 void MenuGraphics_DrawUnitStripAndPreviews(void)
 {
@@ -83,26 +83,26 @@ void MenuGraphics_DrawUnitStripAndPreviews(void)
     u8 *indicatorSpriteGroup;
     s32 cc;
     s32 previewByteOffset;
-    unitStripState = &data_02130510;
+    unitStripState = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
     drawWorkspace.noStripSpriteGroups = 1;
     centerUnit = unitStripState->stripEntries[4].unit;
     drawEntryIndex = 0;
     goto cond;
 body:
-    stripEntry = &data_02130510.stripEntries[drawEntryIndex];
+    stripEntry = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[drawEntryIndex];
     unitSpriteGroup = MenuGraphics_FindUnitSpriteGroup(stripEntry);
     if (unitSpriteGroup == 0) goto next;
     ((volatile MenuGraphicsUnitStripDrawWorkspace *)&drawWorkspace)->noStripSpriteGroups = 0;
-    unitStripState = &data_02130510;
+    unitStripState = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
     if (((volatile MenuGraphicsUnitStripRenderStateView *)unitStripState)->stripDisplayMode == 0) {
         if (unitStripState->selectedOrderPosition + drawEntryIndex - 5 >= 0x14) goto after;
     }
-    if (data_02130510.statusDisplayEnabled != 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusDisplayEnabled != 0) {
         r6 = UnitActor_StepStatusIconAnimation(stripEntry->statusIconAnimationPrefix);
         r4 = UnitActor_GetStatusIconIndex(stripEntry->selectedStatusFlag, stripEntry->unit);
         if (drawEntryIndex == 4) {
             if (stripEntry->statusIconCount == 0) {
-                if (data_02130510.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
                 goto L7398;
             }
             if ((stripEntry->statusIconCount == 1 || r6 != 0) && r4 != -1) {
@@ -124,9 +124,9 @@ body:
             MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
             MenuGraphics_DrawSubSpriteGroup(FC + 0x230, 0x80, 0x5f, -1, 2, -1);
             if (stripEntry->statusIconCount == 1 || r6 != 0) {
-                if (data_02130510.cachedStatusFlag == stripEntry->selectedStatusFlag && data_02130510.statusTextObjectId != -1) goto L7398;
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.cachedStatusFlag == stripEntry->selectedStatusFlag && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) goto L7398;
                 r4 = (u16)(stripEntry->selectedStatusFlag + 0x2ee0);
-                if (data_02130510.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
                 MI_CpuFill8(&drawWorkspace.statusTextParameters, 0, 0x28);
                 drawWorkspace.statusTextParameters.subBgIndex = 1;
                 drawWorkspace.statusTextParameters.fontPaletteEntryIndex = 0;
@@ -134,10 +134,10 @@ body:
                 drawWorkspace.statusTextParameters.textY = 0x68;
                 Msg_GetString(r4, &drawWorkspace.statusTextParameters.text, &drawWorkspace.statusTextParameters.f14);
                 drawWorkspace.statusTextParameters.messageId = r4;
-                data_02130510.statusTextObjectId = Obj_CreateTileText(&drawWorkspace.statusTextParameters);
-                data_02130510.cachedStatusFlag = stripEntry->selectedStatusFlag;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId = Obj_CreateTileText(&drawWorkspace.statusTextParameters);
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.cachedStatusFlag = stripEntry->selectedStatusFlag;
             } else if (stripEntry->statusIconCount != 1) {
-                if (data_02130510.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
             }
         } else {
             if (r6 != 0 && r4 != -1) {
@@ -146,7 +146,7 @@ body:
         }
     }
 L7398:
-    if (drawEntryIndex == 4 && data_02130510.unitDetailsEnabled != 0) {
+    if (drawEntryIndex == 4 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitDetailsEnabled != 0) {
         r6 = (u16)Unit_GetProperty(centerUnit, 0xc);
         r4 = 0;
         unitFlagTestPassed = ((Unit_GetProperty(centerUnit, 8) & 0x20) != 0) ? 1 : r4;
@@ -163,7 +163,7 @@ L7398:
             MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
             r4 = decimalQuotient;
             MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
-            if (data_02130510.stripEntries[4].alternateSpriteVariant == 1) {
+            if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[4].alternateSpriteVariant == 1) {
                 MenuGraphics_DrawSubSpriteGroup(FC + 0x250, 0x80, 0x5f, -1, 2, -1);
             } else {
                 MenuGraphics_DrawSubSpriteGroup(FC + 0x1d8, 0x80, 0x5f, -1, 2, -1);
@@ -177,7 +177,7 @@ L7398:
                 if (unitFlagTestPassed != 0) r4 = 1;
             }
             if (r4 == 0) goto L7754;
-            if (data_02130510.b11 != 1) goto L7754;
+            if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b11 != 1) goto L7754;
         }
         MenuGraphics_ResetStatusTextCache(r6);
         MI_CpuFill8(&drawWorkspace.detailTextParameters, 0, 0x28);
@@ -202,7 +202,7 @@ L7398:
             { s32 cachedOrderUnit = cachedUnitOrder[r6]; if (cachedOrderUnit == centerUnit) r4++; }
             r6++;
         c7654:
-            unitStripState = &data_02130510;
+            unitStripState = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
             if ((s32)r6 < (s32)unitStripState->selectedOrderPosition) goto b7644;
             drawWorkspace.formattedOrderValue = drawWorkspace.formattedOrderValue + r4;
             MI_CpuFill8(&drawWorkspace.valueFormat, 0, 0x18);
@@ -213,7 +213,7 @@ L7398:
             Text_Concat(gMenuGraphicsUnitStripFormattedValueTextBuffer, r9, drawWorkspace.formattedValueText);
             drawWorkspace.detailTextParameters.text = (u32)gMenuGraphicsUnitStripFormattedValueTextBuffer;
             drawWorkspace.detailTextParameters.textX = 0xb8 - (Text_GetLineWidth(gMenuGraphicsUnitStripFormattedValueTextBuffer, 0) >> 1);
-            data_02130510.detailTextObjectId = Obj_CreateTileText(&drawWorkspace.detailTextParameters);
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.detailTextObjectId = Obj_CreateTileText(&drawWorkspace.detailTextParameters);
         } else {
             drawWorkspace.detailTextParameters.messageId = r6;
             Msg_GetString(r6, &drawWorkspace.detailTextParameters.text, &drawWorkspace.detailTextParameters.f14);
@@ -222,7 +222,7 @@ L7398:
                 MenuGraphicsBufferCopyCacheEntryView *cachedTextBufferEntry = MenuGraphics_FindCachedBufferCopyById(drawWorkspace.detailTextParameters.messageId);
                 if (cachedTextBufferEntry != 0) drawWorkspace.detailTextParameters.cachedGraphicsBuffer = (u32)cachedTextBufferEntry->buffer;
                 cc = Obj_CreateTileText(&drawWorkspace.detailTextParameters);
-                data_02130510.detailTextObjectId = cc;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.detailTextObjectId = cc;
                 if (cachedTextBufferEntry == 0) {
                     MenuGraphicsTileTextObjectPrefix *textObject = Obj_FindById(cc);
                     MenuGraphics_StoreBufferCopyById(drawWorkspace.detailTextParameters.messageId, textObject->renderedTextBytes, textObject->renderedTextBuffer);
@@ -231,7 +231,7 @@ L7398:
         }
     }
 L7754:
-    if (drawEntryIndex == 4 && data_02130510.statusDisplayEnabled != 0) {
+    if (drawEntryIndex == 4 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusDisplayEnabled != 0) {
         propertyIconGroupCounts = drawWorkspace.propertyIconCounts;
         propertyIconGroupCounts[0] = 0;
         propertyIconGroupCounts[1] = 0;
@@ -271,22 +271,22 @@ L7754:
     if (stripEntry->drawY >= 0xe6) goto next;
     if (drawEntryIndex == 4 && stripEntry->xStep == 0) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 5; else stripEntry->affineIndex = 1;
-        if (data_02130510.stripDisplayMode == 2) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
             if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 5);
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
-        } else if (data_02130510.stripDisplayMode == 1) {
+        } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
         }
         MenuGraphics_DrawSubSpritesWithFixedPointYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
         goto next;
     }
-    if ((drawEntryIndex == 3 && stripEntry->xStep < 0) || (data_02130510.stripState == 2 && data_02130510.stripScrollMode == 0 && drawEntryIndex == 0)) {
+    if ((drawEntryIndex == 3 && stripEntry->xStep < 0) || (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState == 2 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripScrollMode == 0 && drawEntryIndex == 0)) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
-        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, data_02130510.secondaryScaleStepFx12, 0x1000);
-        if (data_02130510.stripDisplayMode == 2) {
+        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleStepFx12, 0x1000);
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
             if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
-        } else if (data_02130510.stripDisplayMode == 1) {
+        } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
@@ -294,11 +294,11 @@ L7754:
     }
     if (drawEntryIndex == 5 && stripEntry->xStep > 0) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
-        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, data_02130510.secondaryScaleStepFx12, 0x1000);
-        if (data_02130510.stripDisplayMode == 2) {
+        Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleStepFx12, 0x1000);
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
             if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
-        } else if (data_02130510.stripDisplayMode == 1) {
+        } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
             if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
@@ -307,10 +307,10 @@ L7754:
     if (stripEntry->affineIndex != 3 && stripEntry->affineIndex != 7) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 4; else stripEntry->affineIndex = 0;
     }
-    if (data_02130510.stripDisplayMode == 2) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
         if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
         if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
-    } else if (data_02130510.stripDisplayMode == 1) {
+    } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
         if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
     }
     MenuGraphics_DrawSubSpriteGroup((u8 *)unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, (s8)stripEntry->affineIndex, 1, -1);
@@ -320,19 +320,19 @@ cond:
     if (drawEntryIndex < 9) goto body;
 after:
     if (drawWorkspace.noStripSpriteGroups != 0) {
-        data_02130510.stripSpriteGroupsAbsent = 1;
-        if (data_02130510.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSpriteGroupsAbsent = 1;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) Obj_DestroyById(gMenuGraphicsStatusTextObjectId);
         MenuGraphics_ResetStatusTextCache(0);
     } else {
-        data_02130510.stripSpriteGroupsAbsent = 0;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSpriteGroupsAbsent = 0;
     }
-    if (data_02130510.stripSpriteGroupsAbsent == 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSpriteGroupsAbsent == 0) {
         stripMarkerState = &gMenuGraphicsUnitStripMarkerState;
         stripMarkerState->markerY += stripMarkerState->markerYStep;
         if (stripMarkerState->markerY == stripMarkerState->markerTargetY) stripMarkerState->markerYStep = 0;
-        if (data_02130510.stripDisplayMode != 0) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode != 0) {
             markerSpriteData = FC;
-            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x188, XP((s16)(data_02130510.selectedOrderPosition - 1)), stripMarkerState->markerY, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x188, XP((s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1)), stripMarkerState->markerY, -1, 3, -1);
             if (stripMarkerState->markerEntryCount > 1) {
                 hasMoreMarkerEntries = 1;
                 drawEntryIndex = 0;
@@ -342,7 +342,7 @@ after:
                     hasMoreMarkerEntries = 0;
                     goto L7f3c;
                 }
-                markerIndex = (s16)(data_02130510.selectedOrderPosition - 2 - drawEntryIndex);
+                markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 2 - drawEntryIndex);
                 if (markerIndex < 0) {
                     markerIndex = (s16)(markerIndex + stripMarkerState->markerEntryCount);
                     if (stripMarkerState->markerEntryCount <= 8) {
@@ -365,7 +365,7 @@ after:
                         hasMoreMarkerEntries = 0;
                         goto L8070;
                     }
-                    markerIndex = (s16)(data_02130510.selectedOrderPosition + drawEntryIndex);
+                    markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition + drawEntryIndex);
                     if (stripMarkerState->markerEntryCount <= markerIndex) {
                         markerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
@@ -384,7 +384,7 @@ after:
                 if (hasMoreMarkerEntries != 0) {
                     u8 *edgeMarkerSpriteData;
                     edgeMarkerSpriteData = FC;
-                    markerIndex = (s16)(data_02130510.selectedOrderPosition - 5);
+                    markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 5);
                     if (markerIndex < 0) {
                         wrappedMarkerIndex = (s16)(markerIndex + stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
@@ -400,7 +400,7 @@ after:
                         }
                     }
                     edgeMarkerSpriteData = FC;
-                    markerIndex = (s16)(data_02130510.selectedOrderPosition + 3);
+                    markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition + 3);
                     if (stripMarkerState->markerEntryCount <= markerIndex) {
                         wrappedMarkerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
@@ -419,7 +419,7 @@ after:
                         drawEntryIndex = 0;
                         goto c835c;
                     b82cc:
-                        markerIndex = (s16)(data_02130510.selectedOrderPosition + 4 + drawEntryIndex);
+                        markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition + 4 + drawEntryIndex);
                         if (stripMarkerState->markerEntryCount <= markerIndex) markerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
                             MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
@@ -439,7 +439,7 @@ after:
             {
                 u32 markerVariantOffset = 0;
                 if (stripMarkerState->markerFlagsPrefix[drawEntryIndex].alternateMarkerSprites == 1) markerVariantOffset = 4;
-                cc = data_02130510.selectedOrderPosition;
+                cc = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition;
                 if (drawEntryIndex == cc - 5) {
                     indicatorSpriteGroup = FC + ((markerVariantOffset + 0x35) << 3);
                 } else if (drawEntryIndex == cc - 1) {
@@ -459,7 +459,7 @@ after:
         }
     }
     drawEntryIndex = 0;
-    cc = data_02130510.previewCount;
+    cc = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewCount;
     goto c84dc;
 b8480:
     previewByteOffset = drawEntryIndex * 0x28;
@@ -480,5 +480,5 @@ b8504:
     }
     drawEntryIndex++;
 c854c:
-    if (drawEntryIndex < data_02130510.previewCount) goto b8504;
+    if (drawEntryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewCount) goto b8504;
 }

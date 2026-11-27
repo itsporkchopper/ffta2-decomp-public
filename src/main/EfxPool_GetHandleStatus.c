@@ -1,63 +1,63 @@
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-} H;
+typedef struct EfxPoolStatusHandleBits {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+} EfxPoolStatusHandleBits;
 
-typedef struct O {
+typedef struct EfxPoolStatusInstanceView {
     u8 pad[0x1ed];
-    u8 b1ed;
+    u8 playbackState;
     u8 pad2[0x1f2 - 0x1ee];
     u16 h1f2;
-} O;
+} EfxPoolStatusInstanceView;
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    O *o;
+typedef struct EfxPoolStatusEntryView {
+    u32 handle;
+    u32 resourceGroupAddress;
+    EfxPoolStatusInstanceView *instance;
     u32 pad[2];
-    u16 h14;
-    u8 b16 : 4;
+    u16 resourceId;
+    u8 entryState : 4;
     u8 b16h : 4;
     u8 b17;
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolStatusEntryView *next;
+    struct EfxPoolStatusEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolStatusEntryView;
 
 typedef struct {
-    N t[16];
-} G;
+    EfxPoolStatusEntryView entries[16];
+} EfxPoolStatusTableView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolStatusTableView gEfxPoolEntryAndLoadStatePrefix;
 
-static inline N *find(u32 w)
+static inline EfxPoolStatusEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxPoolStatusEntryView *entry;
+    EfxPoolStatusHandleBits *handleBits = (EfxPoolStatusHandleBits *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
-u32 EfxPool_GetHandleStatus(u32 h)
+u32 EfxPool_GetHandleStatus(u32 handle)
 {
-    N *n;
-    O *o;
+    EfxPoolStatusEntryView *entry;
+    EfxPoolStatusInstanceView *instance;
 
-    n = find(h);
-    if (n == 0) {
+    entry = find(handle);
+    if (entry == 0) {
         return 0;
     }
-    switch (n->b16) {
+    switch (entry->entryState) {
     case 0:
         return 0;
     case 2:
@@ -70,14 +70,14 @@ u32 EfxPool_GetHandleStatus(u32 h)
     case 7:
         return 5;
     }
-    o = n->o;
-    if (o == 0) {
+    instance = entry->instance;
+    if (instance == 0) {
         return 0;
     }
-    if ((((u32)o->h1f2 << 23) >> 31) == 0) {
+    if ((((u32)instance->h1f2 << 23) >> 31) == 0) {
         return 1;
     }
-    switch (o->b1ed) {
+    switch (instance->playbackState) {
     case 0:
         return 4;
     case 1:

@@ -2,8 +2,8 @@
 #pragma opt_loop_invariants off
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0x50]; s32 f50; } gMenuGraphicsLowerSubDisplayTextObjectId;
-extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } data_02130510;
-extern s32 data_02130c04[];
+extern struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+extern s32 gMenuGraphicsCollectedUnitStripUnits[];
 extern s32 MenuGraphics_GetSelectedUnit(void);
 extern void MenuGraphics_ClearStatusTextObject(void);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
@@ -21,7 +21,7 @@ s32 MenuGraphics_RequestUnitSelection(s32 a) {
     }
     gMenuGraphicsSubDisplayTransitionOffsetX.f54 = a;
     MenuGraphics_ClearStatusTextObject();
-    if (data_02130510.f6d6 == 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d6 == 0) {
         i = Battle_FindCachedUnitOrderIndex(a, 0) + 1;
         if (i > 0x14 || i == 0) {
             i = 1;
@@ -31,17 +31,17 @@ s32 MenuGraphics_RequestUnitSelection(s32 a) {
         i = 0;
         goto cond;
     body:
-        w = data_02130c04[i]; if (w == a) goto out;
+        w = gMenuGraphicsCollectedUnitStripUnits[i]; if (w == a) goto out;
         i++;
     cond:
-        if (i < data_02130510.f76c) goto body;
+        if (i < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76c) goto body;
     out:
-        if (i >= data_02130510.f76c) {
+        if (i >= gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76c) {
             return 0;
         }
         i++;
     }
-    d = (s8)(i - data_02130510.f6c0);
+    d = (s8)(i - gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6c0);
     if (d == 0) {
         return 1;
     }

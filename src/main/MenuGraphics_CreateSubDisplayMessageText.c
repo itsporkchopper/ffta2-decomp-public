@@ -2,7 +2,7 @@
 typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 fe[2]; u32 f10; u32 f14; u32 f18; u16 f1c; u8 pad[0x28 - 0x1e]; } S;
 extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
 extern s32 gMenuGraphicsSubDisplayTransitionOffsetX[];
-extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
+extern struct { u8 pad[0x76d]; u8 f76d; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void Msg_GetString(u32 a, u32 *b, u32 *c);
 extern u32 Obj_CreateTileText(S *s);
@@ -35,7 +35,7 @@ void MenuGraphics_CreateSubDisplayMessageText(u32 a, u32 b)
     }
     s.fc = 0;
     s.fd = 0;
-    if (data_02130510.f76d == 1) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76d == 1) {
         s.f10 = 5;
     } else {
         s.f10 = 1;

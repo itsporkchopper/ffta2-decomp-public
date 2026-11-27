@@ -1,32 +1,32 @@
 #include "types.h"
 
-typedef struct H {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-} H;
+typedef struct EfxPoolMappedSequenceHandleBits {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+} EfxPoolMappedSequenceHandleBits;
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    u8 *w8;
+typedef struct EfxPoolMappedSequenceEntryView {
+    u32 handle;
+    u32 resourceGroup;
+    u8 *instance;
     u32 pad[2];
-    u16 h14;
+    u16 resourceId;
     u8 b16;
     u8 b17;
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolMappedSequenceEntryView *next;
+    struct EfxPoolMappedSequenceEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolMappedSequenceEntryView;
 
 typedef struct {
-    N t[16];
-    N *first;
-    N *last;
-    N *free;
-} G;
+    EfxPoolMappedSequenceEntryView entries[16];
+    EfxPoolMappedSequenceEntryView *activeHead;
+    EfxPoolMappedSequenceEntryView *activeTail;
+    EfxPoolMappedSequenceEntryView *freeHead;
+} EfxPoolMappedSequencePoolPrefixView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolMappedSequencePoolPrefixView gEfxPoolEntryAndLoadStatePrefix;
 extern s8 gEfxPoolSequenceMapSelectors[];
 extern s8 gEfxPoolMappedSequenceIds[];
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -35,57 +35,57 @@ extern void Mem_ResetAllocMode(void);
 extern void Efx_SetNewSpriteTextureXFlipEnabled(u32);
 extern s32 Efx_StartInstanceSequence(u8 *, s32);
 
-static inline N *find(u32 w)
+static inline EfxPoolMappedSequenceEntryView *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
-    if (h->idx >= 16) {
-        n = 0;
+    EfxPoolMappedSequenceEntryView *entry;
+    EfxPoolMappedSequenceHandleBits *handleBits = (EfxPoolMappedSequenceHandleBits *)&handle;
+    if (handleBits->slotIndex >= 16) {
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.t[h->idx];
-        if (n->w0 != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
+        if (entry->handle != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
-u32 EfxPool_StartMappedSequenceWithInitialData(u32 h, s32 idx, u8 c, void *src, u32 len, u32 x)
+u32 EfxPool_StartMappedSequenceWithInitialData(u32 handle, s32 sequenceMapIndex, u8 primaryBattleSlot, void *initialData, u32 initialDataByteCount, u32 spriteTextureXFlipEnabled)
 {
-    N *n;
-    s32 a;
-    s32 b;
-    s8 *row;
+    EfxPoolMappedSequenceEntryView *entry;
+    s32 sequenceMapRowIndex;
+    s32 mappedSequenceSelector;
+    s8 *mappingRow;
 
-    if (idx <= 0) {
+    if (sequenceMapIndex <= 0) {
         return 0;
     }
-    if (idx >= 11) {
+    if (sequenceMapIndex >= 11) {
         return 0;
     }
-    n = find(h);
-    if (n == 0) {
+    entry = find(handle);
+    if (entry == 0) {
         return 0;
     }
-    if (n->w8 == 0) {
+    if (entry->instance == 0) {
         return 0;
     }
-    n->w8[8] = c;
-    MI_CpuCopy8(src, n->w8 + 0x10, len);
-    n->w8[0x1ef] = len;
-    row = gEfxPoolSequenceMapSelectors + (n->h14 - 0x176) * 9;
-    a = row[n->w8[0x1f0]];
-    if (a == -1) {
+    entry->instance[8] = primaryBattleSlot;
+    MI_CpuCopy8(initialData, entry->instance + 0x10, initialDataByteCount);
+    entry->instance[0x1ef] = initialDataByteCount;
+    mappingRow = gEfxPoolSequenceMapSelectors + (entry->resourceId - 0x176) * 9;
+    sequenceMapRowIndex = mappingRow[entry->instance[0x1f0]];
+    if (sequenceMapRowIndex == -1) {
         return 0;
     }
-    row = gEfxPoolMappedSequenceIds + a * 7;
-    b = row[idx];
-    if (b == -1) {
+    mappingRow = gEfxPoolMappedSequenceIds + sequenceMapRowIndex * 7;
+    mappedSequenceSelector = mappingRow[sequenceMapIndex];
+    if (mappedSequenceSelector == -1) {
         return 0;
     }
     Mem_SetAllocMode(5);
-    Efx_SetNewSpriteTextureXFlipEnabled(x);
-    if (Efx_StartInstanceSequence(n->w8, b) == 0) {
+    Efx_SetNewSpriteTextureXFlipEnabled(spriteTextureXFlipEnabled);
+    if (Efx_StartInstanceSequence(entry->instance, mappedSequenceSelector) == 0) {
         Efx_SetNewSpriteTextureXFlipEnabled(0);
         Mem_ResetAllocMode();
         return 0;

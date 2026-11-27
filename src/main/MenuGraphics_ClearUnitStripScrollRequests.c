@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u32 w; u8 pad[0x2c]; } gMenuGraphicsFirstQueuedUnitStripShiftActive[];
-extern struct { u32 w; u8 pad[0x2c]; } data_02130510[];
+extern struct { u32 w; u8 pad[0x2c]; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[];
 typedef struct { u8 b; u8 pad[0x2f]; } B8;
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -23,7 +23,7 @@ c1:
         i = 0;
         goto c2;
     b2:
-        out[i] = data_02130510[i].w;
+        out[i] = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[i].w;
         i++;
     c2:
         if (i < 9) goto b2;

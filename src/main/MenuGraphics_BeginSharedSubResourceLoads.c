@@ -13,7 +13,7 @@ extern S24 gMenuGraphicsSharedSubObjPaletteResource7;
 extern S28 gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern S28 gMenuGraphicsSharedSubObjResource8LoadPrefix;
 extern struct { u32 pad[5]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
+extern struct { u8 pad[0x76d]; u8 f76d; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void MenuGraphics_BeginSubResourcePositionLoad(void);
@@ -58,7 +58,7 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     gMenuGraphicsSharedSubObjResource8LoadPrefix.f20 = 5;
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBgPaletteResource, 0, 2);
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0CharacterResource, 1, 2);
-    if (data_02130510.f76d == 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76d == 0) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource, 2, 2);
     } else {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource, 9, 2);
@@ -68,7 +68,7 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource6, 6, 2);
     }
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSubDigitCharacterResource, 1, 2);
-    if (data_02130510.f76d == 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76d == 0) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsUnitStripObjPaletteResource, 4, 2);
     } else {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsUnitStripObjPaletteResource, 0xa, 2);

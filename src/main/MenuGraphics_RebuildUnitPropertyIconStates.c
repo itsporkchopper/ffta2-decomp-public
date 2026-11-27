@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 p[0x6b8]; u32 f6b8; } G;
-extern G data_02130510;
+extern G gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern u8 gMenuGraphicsUnitPropertyIconStates[];
 typedef struct { u8 f0, f1, f2, f3, f4; u8 p[0xd]; u8 f12; } O;
 extern void *Unit_GetProperty(u32 a, u32 b);
@@ -17,8 +17,8 @@ void MenuGraphics_RebuildUnitPropertyIconStates(u32 a, s32 b)
     u16 *q;
     u8 buf[9];
     if (a == 0) return;
-    if (b == 0 && a == data_02130510.f6b8) return;
-    data_02130510.f6b8 = a;
+    if (b == 0 && a == gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6b8) return;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6b8 = a;
     MI_CpuCopy8(Unit_GetProperty(a, 0x13), gMenuGraphicsUnitPropertyIconStates, 9);
     q = Unit_GetProperty(a, 0x25);
     i = 0;

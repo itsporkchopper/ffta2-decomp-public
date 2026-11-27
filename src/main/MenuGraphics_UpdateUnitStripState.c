@@ -16,7 +16,7 @@ typedef struct { u8 pad[0x2e0]; u32 unitKey; u32 fileHandle; u32 readByteCount; 
 typedef struct { u32 fileHandle; u32 readBuffer; } MenuGraphicsRetiredResourceRead;
 typedef struct { u8 pad[0x90]; MenuGraphicsUnitResourceBufferEntryView unitResourceEntries[0x18]; u8 p1[0x2dc + 0x5400 - 0x90 - 0x18 * 0x2f4]; MenuGraphicsRetiredResourceRead retiredReads[0x18]; } MenuGraphicsUnitResourceStateView;
 extern MenuGraphicsUnitResourceStateView *gMenuGraphicsUnitResourceState;
-extern MenuGraphicsUnitStripTransitionStateView (data_02130510);
+extern MenuGraphicsUnitStripTransitionStateView (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix);
 extern u32 (gMenuGraphicsUnitListTransitionPayload[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftActive[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftMode[]);
@@ -96,24 +96,24 @@ bq:
     entryIndex++;
 cq:
     if (entryIndex < 0x18) goto bq;
-    switch (data_02130510.stripState) {
+    switch (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState) {
     case 0:
         return;
     case 1:
     L1:
-        if (data_02130510.transitionPending != 0) {
-            data_02130510.stripState = 3;
-            centerUnit = data_02130510.stripSlots[4].unit;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.transitionPending != 0) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState = 3;
+            centerUnit = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[4].unit;
             scanIndex = 0;
             goto c1;
 b1:
             if (centerUnit != gMenuGraphicsUnitListTransitionPayload[scanIndex]) {
-                data_02130510.centerScaleUpdateEnabled = 0;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled = 0;
                 goto L3;
             }
             scanIndex++;
 c1:
-            if (scanIndex < data_02130510.transitionUnitCount) goto b1;
+            if (scanIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.transitionUnitCount) goto b1;
             centerUnit = 0;
             goto L3;
         }
@@ -128,10 +128,10 @@ b1b:
             shiftStepIndex = gMenuGraphicsFirstQueuedUnitStripShiftStepIndex[entryIndex * 0x30];
             if (shiftStepIndex < shiftStepCount / 2) shiftWeight = shiftStepIndex + 1; else shiftWeight = shiftStepCount - shiftStepIndex;
             if (shiftStepIndex == shiftStepCount - 1) {
-                data_02130510.centerScaleUpdateEnabled = 1;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled = 1;
                 shiftWeightFx12 = (u32)shiftWeight << 12;
             } else {
-                data_02130510.centerScaleUpdateEnabled = 0;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled = 0;
                 shiftWeightFx12 = (u32)shiftWeight << 12;
             }
             MenuGraphics_ShiftUnitStripEntries(*(u32 *)(gMenuGraphicsFirstQueuedUnitStripShiftMode + (u32)entryIndex * 0x30), gMenuGraphicsFirstQueuedUnitStripShiftUnits + (u32)entryIndex * 0x30, (s32)shiftWeightFx12);
@@ -141,17 +141,17 @@ b1b:
         entryIndex++;
 c1b:
         if (entryIndex < 0x18) goto b1b;
-        if (data_02130510.displayRestoreDelayCount != 0) {
-            data_02130510.displayRestoreDelayCount--;
-        } else if (data_02130510.fb7 == 0) {
-            data_02130510.statusDisplayEnabled = 1;
-            data_02130510.unitDetailsEnabled = 1;
-            data_02130510.fb0 = 1;
-            data_02130510.fb3 = 1;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.displayRestoreDelayCount != 0) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.displayRestoreDelayCount--;
+        } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fb7 == 0) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusDisplayEnabled = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitDetailsEnabled = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fb0 = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fb3 = 1;
         }
-        data_02130510.primaryScaleFx12 = 0x2000;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 = 0x2000;
         MenuGraphics_UpdateUnitAnimationAndPalettes();
-        data_02130510.fb11 = 0;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fb11 = 0;
         return;
     case 2:
     L2:
@@ -159,17 +159,17 @@ c1b:
         entryIndex = 0;
         goto c2;
 b2:
-        stripSlot = &data_02130510.stripSlots[entryIndex];
+        stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[entryIndex];
         horizontalStep = stripSlot->xStep;
         if (horizontalStep == 0) {
-            if (entryIndex == 4 && data_02130510.centerScaleUpdateEnabled != 0) {
+            if (entryIndex == 4 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled != 0) {
                 resumeIdleState = 0;
-                data_02130510.primaryScaleFx12 += (u32)data_02130510.primaryScaleStepFx12;
-                if (data_02130510.primaryScaleFx12 >= 0x2000 && data_02130510.primaryScaleStepFx12 >= 0) {
-                    if (data_02130510.primaryScaleStepFx12 != 0) Sound_PlayMenuEffect(8);
-                    data_02130510.primaryScaleFx12 = 0x2000;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 += (u32)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleStepFx12;
+                if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 >= 0x2000 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleStepFx12 >= 0) {
+                    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleStepFx12 != 0) Sound_PlayMenuEffect(8);
+                    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 = 0x2000;
                     resumeIdleState = 1;
-                    data_02130510.primaryScaleStepFx12 = 0;
+                    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleStepFx12 = 0;
                 }
             }
         } else {
@@ -185,17 +185,17 @@ b2:
 c2:
         if (entryIndex < 9) goto b2;
         if (resumeIdleState != 0) {
-            data_02130510.centerScaleUpdateEnabled = 1;
-            data_02130510.stripState = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState = 1;
             MenuGraphics_EnableUnitAnimationAdvance();
             MenuGraphics_RefreshUnitStripFlagBits();
             goto L1;
         }
-        data_02130510.fb11 = 1;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fb11 = 1;
         return;
     case 3:
     L3:
-        transitionContext = (MenuGraphicsUnitListTransitionView *)&data_02130510.transitionPending;
+        transitionContext = (MenuGraphicsUnitListTransitionView *)&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.transitionPending;
         allExitingSlotsReachedThreshold = 1;
         transitionUnitIndex = 0;
         goto c3;
@@ -204,7 +204,7 @@ b3:
         scanIndex = 0;
         goto c3b;
 b3b:
-        stripSlot = &data_02130510.stripSlots[scanIndex];
+        stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[scanIndex];
         if (stripSlot->unit == h) {
             stripSlot->y += stripSlot->yVelocity;
             stripSlot->yVelocity += 1;
@@ -213,31 +213,31 @@ b3b:
         scanIndex++;
 c3b:
         if (scanIndex < 9) goto b3b;
-        if (h == data_02130510.stripSlots[4].unit) {
-            data_02130510.statusDisplayEnabled = 0;
+        if (h == gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[4].unit) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusDisplayEnabled = 0;
             MenuGraphics_ClearStatusTextObject();
             MenuGraphics_ResetStatusTextCache(0);
-            data_02130510.unitDetailsEnabled = 0;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitDetailsEnabled = 0;
         }
         transitionUnitIndex++;
 c3:
         if (transitionUnitIndex < transitionContext->transitionUnitCount) goto b3;
         if (allExitingSlotsReachedThreshold == 0) return;
-        if (data_02130510.unitPreviewPresentationEnabled == 1) {
-            data_02130510.stripState = 5;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitPreviewPresentationEnabled == 1) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState = 5;
             goto L5;
         }
     L3b:
         scanIndex = 0;
         goto c3c;
 b3c:
-        stripSlot = &data_02130510.stripSlots[scanIndex];
+        stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[scanIndex];
         stripSlot->y = 0xb8;
         stripSlot->yVelocity = 0;
         scanIndex++;
 c3c:
         if (scanIndex < 9) goto b3c;
-        transitionContext = (MenuGraphicsUnitListTransitionView *)&data_02130510.transitionPending;
+        transitionContext = (MenuGraphicsUnitListTransitionView *)&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.transitionPending;
         scanIndex = 0;
         goto c3d;
 b3d:
@@ -255,8 +255,8 @@ c3d:
         scanIndex = 0;
         goto c3e;
 b3e:
-        if (Array_ContainsPointer(data_02130510.stripSlots[scanIndex].unit, transitionContext->replacementUnits, 9) == 0) {
-            MenuGraphics_ReleaseUnitTransferSlot(data_02130510.stripSlots[scanIndex].unit);
+        if (Array_ContainsPointer(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[scanIndex].unit, transitionContext->replacementUnits, 9) == 0) {
+            MenuGraphics_ReleaseUnitTransferSlot(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[scanIndex].unit);
         }
         scanIndex++;
 c3e:
@@ -266,7 +266,7 @@ c3e:
         scanIndex = 0;
         goto c3f;
 b3f:
-        stripSlot = &data_02130510.stripSlots[scanIndex];
+        stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[scanIndex];
         if (scanIndex < 4) {
             stripSlot->unit = 0;
         } else {
@@ -276,7 +276,7 @@ b3g:
             k = transitionContext->transitionUnits[transitionUnitIndex];
             h = transitionUnitSkipCount + scanIndex;
             if ((s32)h < 9) {
-                { u32 shiftedSlotUnit = data_02130510.stripSlots[h].unit; if (shiftedSlotUnit == k) transitionUnitSkipCount = transitionUnitSkipCount + 1; }
+                { u32 shiftedSlotUnit = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[h].unit; if (shiftedSlotUnit == k) transitionUnitSkipCount = transitionUnitSkipCount + 1; }
             }
             transitionUnitIndex++;
 c3g:
@@ -296,13 +296,13 @@ c3g:
         scanIndex++;
 c3f:
         if (scanIndex < 9) goto b3f;
-        data_02130510.stripState = 2;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState = 2;
         transitionContext->transitionPending = 0;
-        if (data_02130510.centerScaleUpdateEnabled != 0) {
-            data_02130510.primaryScaleFx12 = 0x1000;
-            data_02130510.primaryScaleStepFx12 = 0x500;
-            data_02130510.secondaryScaleFx12 = 0x2000;
-            data_02130510.secondaryScaleStepFx12 = 0x200;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled != 0) {
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 = 0x1000;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleStepFx12 = 0x500;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleFx12 = 0x2000;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleStepFx12 = 0x200;
         }
         MenuGraphics_RefreshUnitStripFlagBits();
         return;
@@ -311,7 +311,7 @@ c3f:
         exitSlotIndex = 0;
         goto c4;
 b4:
-        stripSlot = &data_02130510.stripSlots[exitSlotIndex];
+        stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripSlots[exitSlotIndex];
         if (stripSlot->xStep != 0) {
             exitMovementComplete = 0;
             if ((s32)((u32)(stripSlot->x + stripSlot->xStep - stripSlot->targetX) * (u32)(stripSlot->x - stripSlot->targetX)) <= 0) {
@@ -325,10 +325,10 @@ b4:
 c4:
         if (exitSlotIndex < 9) goto b4;
         if (exitMovementComplete != 0) {
-            data_02130510.centerScaleUpdateEnabled = 1;
-            data_02130510.stripState = 0;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.centerScaleUpdateEnabled = 1;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripState = 0;
             gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState = 6;
-            MI_CpuFill8(&data_02130510, 0, 0x1b0);
+            MI_CpuFill8(&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix, 0, 0x1b0);
             MenuGraphics_ReleaseStateWhenReadsComplete();
             MenuGraphics_InitializeState();
         }
@@ -336,8 +336,8 @@ c4:
         return;
     case 5:
     L5:
-        if (data_02130510.previewTaskHandle == 0) {
-            previewTransitionContext = (MenuGraphicsUnitListTransitionView *)&data_02130510.transitionPending;
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewTaskHandle == 0) {
+            previewTransitionContext = (MenuGraphicsUnitListTransitionView *)&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.transitionPending;
             previewRequested = 0;
             isFirstPreviewRequest = 1;
             transitionUnitIndex = 0;
@@ -353,11 +353,11 @@ b5:
 c5:
             if (transitionUnitIndex < previewTransitionContext->transitionUnitCount) goto b5;
             if (previewRequested == 0) goto L3b;
-            data_02130510.previewTaskHandle = Task_Create(3, MenuGraphics_RunMirroredUnitPreviewSequence, 0x2000, 0xaf);
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewTaskHandle = Task_Create(3, MenuGraphics_RunMirroredUnitPreviewSequence, 0x2000, 0xaf);
             gMenuGraphicsSubDisplayTransitionOffsetX.mirroredPreviewSequenceComplete = 0;
         }
         if (gMenuGraphicsSubDisplayTransitionOffsetX.mirroredPreviewSequenceComplete == 0) return;
-        *(volatile s32 *)&data_02130510.previewTaskHandle = 0;
+        *(volatile s32 *)&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewTaskHandle = 0;
         goto L3b;
     }
 }

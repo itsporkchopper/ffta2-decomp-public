@@ -3,7 +3,7 @@
 #include "types.h"
 typedef struct { u32 f0; s16 f4; u8 p6[4]; s16 fa; s16 fc; u8 pe[0x1f]; u8 fl : 1; u8 pad[2]; } Slot;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { Slot s[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x864 - 0x1c8]; u32 b0:1; u32 b1:1; u32 b2:1; u32 b3:1; } data_02130510;
+extern struct { Slot s[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x864 - 0x1c8]; u32 b0:1; u32 b1:1; u32 b2:1; u32 b3:1; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern struct { u32 w; u8 pad[0x2c]; } gMenuGraphicsUnitStripSlotsAfterFirstStorage[];
 extern s16 gMenuGraphicsUnitStripSlotXPositionsAfterFirst[];
 extern u32 Unit_GetProperty(u32, s32);
@@ -17,14 +17,14 @@ s32 MenuGraphics_BeginUnitStripExit(void) {
     if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
-    if (data_02130510.f1b0 != 1) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b0 != 1) {
         return 0;
     }
     i = 0;
     goto cond;
 body:
     {
-        Slot *p = &data_02130510.s[i];
+        Slot *p = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i];
         if (i == 8) {
             p->f0 = 0;
         } else {
@@ -38,17 +38,17 @@ body:
     i++;
 cond:
     if (i < 9) goto body;
-    data_02130510.f1b0 = 4;
-    data_02130510.f1b8 = 0x1000;
-    data_02130510.f1bc = 0x500;
-    data_02130510.f1c0 = 0x2000;
-    data_02130510.f1c4 = 0x200;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b0 = 4;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b8 = 0x1000;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1bc = 0x500;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1c0 = 0x2000;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1c4 = 0x200;
     MenuGraphics_QueueSubBg1TilePairUpdate();
-    data_02130510.b0 = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b0 = 0;
     MenuGraphics_ResetStatusTextCache(0);
-    data_02130510.b2 = 0;
-    data_02130510.b1 = 0;
-    data_02130510.b3 = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b2 = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b1 = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b3 = 0;
     MenuGraphics_BeginUnitStripMarkerDrop();
     MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     return 1;

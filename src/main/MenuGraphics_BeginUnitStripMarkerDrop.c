@@ -1,7 +1,7 @@
 #include "types.h"
-extern struct { u8 pad[0x6d8]; u8 f6d8; u8 f6d9; u8 f6da; } data_02130510;
+extern struct { u8 pad[0x6d8]; u8 f6d8; u8 f6d9; u8 f6da; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 void MenuGraphics_BeginUnitStripMarkerDrop(void) {
-    data_02130510.f6d8 = 0xc0;
-    data_02130510.f6da = 0xc8;
-    data_02130510.f6d9 = 1;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d8 = 0xc0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6da = 0xc8;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d9 = 1;
 }

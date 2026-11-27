@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; s16 f4; u8 p6[4]; s16 fa; s16 fc; u8 pe[2]; u8 f10[0x1d]; u8 fl : 1; u8 pad[2]; } Slot;
 extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { Slot s[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; } data_02130510;
+extern struct { Slot s[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Battle_FindCachedUnitOrderIndex(s32, s32);
@@ -24,10 +24,10 @@ s32 MenuGraphics_RecenterUnitOrderStrip(s32 a) {
     if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
-    if (data_02130510.f1b0 != 1) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b0 != 1) {
         return 0;
     }
-    if (data_02130510.f6d6 != 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d6 != 0) {
         return 0;
     }
     n = 0;
@@ -36,12 +36,12 @@ s32 MenuGraphics_RecenterUnitOrderStrip(s32 a) {
         if (n == -1) n = 0;
     }
     Battle_CopyCachedUnitOrder(buf, n - 4, 9);
-    data_02130510.f6c0 = n + 1;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6c0 = n + 1;
     i = 0;
     goto c1;
 b1:
-    if (Array_ContainsPointer(data_02130510.s[i].f0, buf, 9) == 0) {
-        MenuGraphics_ReleaseUnitTransferSlot(data_02130510.s[i].f0);
+    if (Array_ContainsPointer(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f0, buf, 9) == 0) {
+        MenuGraphics_ReleaseUnitTransferSlot(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f0);
     }
     i++;
 c1:
@@ -51,13 +51,13 @@ c1:
     goto c2;
 b2:
     {
-        Slot *p = &data_02130510.s[i];
+        Slot *p = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i];
         p->f0 = buf[i];
     }
-    data_02130510.s[i].fl = (Unit_GetProperty(buf[i], 8) & 1) != 0;
-    data_02130510.s[i].fa = data_02130510.s[i].f4 = gMenuGraphicsUnitStripFirstSlotX[i];
-    data_02130510.s[i].fc = FX_DivS32(gMenuGraphicsUnitStripFirstSlotX[i] - data_02130510.s[i].f4, 10);
-    MenuGraphics_RebuildUnitStatusIconSelection(data_02130510.s[i].f10, data_02130510.s[i].f0);
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].fl = (Unit_GetProperty(buf[i], 8) & 1) != 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].fa = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f4 = gMenuGraphicsUnitStripFirstSlotX[i];
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].fc = FX_DivS32(gMenuGraphicsUnitStripFirstSlotX[i] - gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f4, 10);
+    MenuGraphics_RebuildUnitStatusIconSelection(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f10, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.s[i].f0);
     i++;
 c2:
     if (i < 9) goto b2;

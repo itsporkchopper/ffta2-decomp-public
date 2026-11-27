@@ -6,7 +6,7 @@ typedef struct { u32 pad : 13; u32 m : 3; u32 rest : 16; u8 p4[0x3c]; u16 w40; u
 typedef struct { u16 v : 6; } W6;
 typedef struct { u16 priority : 2; } MenuGraphicsBgPriorityRegisterView;
 extern MenuGraphicsUnitPreviewStateView gMenuGraphicsFirstUnitPreviewState[];
-extern struct { u8 pad[0x76f]; u8 previewScrollStepIndex; } data_02130510;
+extern struct { u8 pad[0x76f]; u8 previewScrollStepIndex; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern struct { u8 pad[0x10]; u32 mirroredPreviewSequenceComplete; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern MenuGraphicsPreviewSoundSaveFlagsView *SaveData_GetSecondaryBlockThunk(void);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
@@ -84,7 +84,7 @@ c2:
     if (firstPreviewSoundPending == 0) {
         SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 3);
     }
-    data_02130510.previewScrollStepIndex = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewScrollStepIndex = 0;
     goto c3;
 b3:
     taskContext->yieldToScheduler(1);

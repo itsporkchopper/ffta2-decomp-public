@@ -3,7 +3,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; void (*cb)(s32); } T;
 typedef struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } ZZ;
 extern ZZ gMenuGraphicsSubDisplaySetupStateStorage;
 extern struct { u8 pad[0x14]; u32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
+extern struct { u8 pad[0x1b0]; s32 f1b0; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
 extern void MenuGraphics_ClearUnitPreviewEntries(void);
 extern void MenuGraphics_EnableAndLoadSharedSubResources(void);
@@ -35,7 +35,7 @@ b1: s->cb(1);
 c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
     gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 0xc;
     if (gMenuGraphicsSubDisplaySetupStateStorage.b == 1) {
-        *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;
+        *(u8 *)((u8 *)&gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix + 0x76d) = 1;
         MenuGraphics_ClearUnitPreviewEntries();
     }
     MenuGraphics_EnableAndLoadSharedSubResources();
@@ -67,7 +67,7 @@ c6: if (MenuGraphics_InitializeCollectedUnitStrip() == 0) goto b6;
     if (gMenuGraphicsSubDisplaySetupStateStorage.b == 1) {
 goto c7;
 b7: s->cb(1);
-c7: if (data_02130510.f1b0 != 1) goto b7;
+c7: if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b0 != 1) goto b7;
         Bg_SetSubScroll(2, -4, 0);
         UnitList_CollectUnits(2, 0, buf, 6);
         i = 0;

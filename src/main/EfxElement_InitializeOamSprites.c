@@ -2,46 +2,46 @@
 
 typedef struct {
     u8 pad[0x14];
-    u32 f14;
-} Q;
+    u32 spriteFramesAddress;
+} EfxOamInitializationFrameTableView;
 
 typedef struct {
     u8 pad[0x152];
-    u8 f152;
+    u8 oneBasedSpriteFrameIndex;
     u8 pad2[5];
-    Q *f158;
-} P;
+    EfxOamInitializationFrameTableView *oamSpriteResource;
+} EfxOamInitializationResourceView;
 
 typedef struct {
     u8 pad[0x10];
-    P *f10;
+    EfxOamInitializationResourceView *resourceParameters;
     u8 pad2[0x1f8 - 0x14];
     u8 pad3[0x10];
-    u32 f208;
+    u32 spriteFrameAddress;
     u32 f20c;
-    u32 f210;
-    u32 f214;
-} S;
+    u32 blendCoefficientA;
+    u32 blendCoefficientB;
+} EfxOamInitializationElementView;
 
 extern s32 EfxElement_InitializeCommonState(void);
-extern void EfxElement_UpdateOamSpriteCurves(S *s);
+extern void EfxElement_UpdateOamSpriteCurves(EfxOamInitializationElementView *element);
 extern s32 DualScreen3D_IsEnabled(void);
-extern void Graphics_SetHBlankEffectsEnabled(s32 a);
+extern void Graphics_SetHBlankEffectsEnabled(s32 enableRequest);
 
-s32 EfxElement_InitializeOamSprites(S *s)
+s32 EfxElement_InitializeOamSprites(EfxOamInitializationElementView *element)
 {
-    P *p;
+    EfxOamInitializationResourceView *resourceParameters;
     if (EfxElement_InitializeCommonState() == 0) {
         return 0;
     }
-    p = s->f10;
-    if (p->f158 == 0 || p->f152 == 0) {
+    resourceParameters = element->resourceParameters;
+    if (resourceParameters->oamSpriteResource == 0 || resourceParameters->oneBasedSpriteFrameIndex == 0) {
         return 0;
     }
-    s->f208 = p->f158->f14 + (p->f152 - 1) * 8;
-    s->f210 = 0;
-    s->f214 = 0;
-    EfxElement_UpdateOamSpriteCurves(s);
+    element->spriteFrameAddress = resourceParameters->oamSpriteResource->spriteFramesAddress + (resourceParameters->oneBasedSpriteFrameIndex - 1) * 8;
+    element->blendCoefficientA = 0;
+    element->blendCoefficientB = 0;
+    EfxElement_UpdateOamSpriteCurves(element);
     if (DualScreen3D_IsEnabled() != 0) {
         Graphics_SetHBlankEffectsEnabled(1);
     }

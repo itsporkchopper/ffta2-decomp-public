@@ -5,7 +5,7 @@ extern struct { u32 pad[3]; u32 messageLineTextObjectId; } gMenuGraphicsLowerSub
 extern u8 gMenuGraphicsUpperLabelTextObjectId, gMenuGraphicsMessageLineTextObjectId;
 extern u8 gJobLabelTextureCacheKeyStorage;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
-extern struct { u8 pad[0x864]; u32 f0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 previewPresentationActive : 1; } data_02130510;
+extern struct { u8 pad[0x864]; u32 f0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 previewPresentationActive : 1; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
 extern u32 gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern void MenuGraphics_BeginUnitStripMarkerDrop(void);
@@ -191,7 +191,7 @@ c3:
     MenuGraphics_DestroySubDisplayMessageTextIfValid(&temporaryMessageObjectId);
     MenuGraphics_ReleaseSubObjPalette(&gMenuGraphicsSharedSubObjPaletteResource7, 0);
     MenuGraphics_ReleaseSubBgTilemap(bg2TilemapLoadState, 0, 0);
-    data_02130510.previewPresentationActive = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewPresentationActive = 0;
     for (;;) {
         taskContext->yieldToScheduler(1);
     }

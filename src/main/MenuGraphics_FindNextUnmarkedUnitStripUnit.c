@@ -1,72 +1,72 @@
 #include "types.h"
 #pragma opt_loop_invariants off
-typedef struct { u8 b0 : 1; } Fl;
-extern struct { u8 pad[0xc0]; u32 fc0; u8 pad2[0x6d6 - 0xc4]; u8 f6d6; u8 pad3[0x76c - 0x6d7]; u8 f76c; } data_02130510;
-extern u32 data_02130c04[];
-extern Fl data_02130c64[];
+typedef struct { u8 marked : 1; } MenuGraphicsCollectedUnitStripEntryFlagByteView;
+extern struct { u8 pad[0xc0]; u32 selectedUnit; u8 pad2[0x6d6 - 0xc4]; u8 stripDisplayMode; u8 pad3[0x76c - 0x6d7]; u8 collectedUnitCount; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+extern u32 gMenuGraphicsCollectedUnitStripUnits[];
+extern MenuGraphicsCollectedUnitStripEntryFlagByteView gMenuGraphicsCollectedUnitStripEntryFlagBytes[];
 extern u32 ClanPub_HasValueInOtherEntries(u32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 u32 MenuGraphics_FindNextUnmarkedUnitStripUnit(void) {
-    s32 i;
-    s32 found;
-    s32 v;
-    found = 0;
-    if (data_02130510.f6d6 == 1) {
-        i = 0;
+    s32 entryIndex;
+    s32 selectedUnitSeen;
+    s32 candidateUnit;
+    selectedUnitSeen = 0;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
+        entryIndex = 0;
         goto c1;
     b1:
-        v = data_02130c04[i];
-        if (v == data_02130510.fc0) {
-            found = 1;
+        candidateUnit = gMenuGraphicsCollectedUnitStripUnits[entryIndex];
+        if (candidateUnit == gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedUnit) {
+            selectedUnitSeen = 1;
             goto n1;
         }
-        if (found != 0) {
-            if (data_02130c64[i].b0 == 0) return data_02130c04[i];
+        if (selectedUnitSeen != 0) {
+            if (gMenuGraphicsCollectedUnitStripEntryFlagBytes[entryIndex].marked == 0) return gMenuGraphicsCollectedUnitStripUnits[entryIndex];
         }
     n1:
-        i++;
+        entryIndex++;
     c1:
-        if (i < data_02130510.f76c) goto b1;
-        i = 0;
+        if (entryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collectedUnitCount) goto b1;
+        entryIndex = 0;
         goto c2;
     b2:
-        v = data_02130c04[i];
-        if (data_02130c64[i].b0 == 0) return v;
-        i++;
+        candidateUnit = gMenuGraphicsCollectedUnitStripUnits[entryIndex];
+        if (gMenuGraphicsCollectedUnitStripEntryFlagBytes[entryIndex].marked == 0) return candidateUnit;
+        entryIndex++;
     c2:
-        if (i < data_02130510.f76c) goto b2;
-        v = 0;
+        if (entryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collectedUnitCount) goto b2;
+        candidateUnit = 0;
         goto done;
     }
-    if (data_02130510.f6d6 == 2) {
-        i = 0;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
+        entryIndex = 0;
         goto c3;
     b3:
-        v = data_02130c04[i];
-        if (v == data_02130510.fc0) {
-            found = 1;
+        candidateUnit = gMenuGraphicsCollectedUnitStripUnits[entryIndex];
+        if (candidateUnit == gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedUnit) {
+            selectedUnitSeen = 1;
             goto n3;
         }
-        if (found != 0) {
-            if (ClanPub_HasValueInOtherEntries(v) == 0) {
-                if (data_02130c64[i].b0 == 0) return v;
+        if (selectedUnitSeen != 0) {
+            if (ClanPub_HasValueInOtherEntries(candidateUnit) == 0) {
+                if (gMenuGraphicsCollectedUnitStripEntryFlagBytes[entryIndex].marked == 0) return candidateUnit;
             }
         }
     n3:
-        i++;
+        entryIndex++;
     c3:
-        if (i < data_02130510.f76c) goto b3;
-        i = 0;
+        if (entryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collectedUnitCount) goto b3;
+        entryIndex = 0;
         goto c4;
     b4:
-        v = data_02130c04[i];
-        if (ClanPub_HasValueInOtherEntries(v) == 0) {
-            if (data_02130c64[i].b0 == 0) return v;
+        candidateUnit = gMenuGraphicsCollectedUnitStripUnits[entryIndex];
+        if (ClanPub_HasValueInOtherEntries(candidateUnit) == 0) {
+            if (gMenuGraphicsCollectedUnitStripEntryFlagBytes[entryIndex].marked == 0) return candidateUnit;
         }
-        i++;
+        entryIndex++;
     c4:
-        if (i < data_02130510.f76c) goto b4;
+        if (entryIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collectedUnitCount) goto b4;
     }
 done:
     return 0;

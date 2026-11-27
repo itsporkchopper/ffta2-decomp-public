@@ -10,7 +10,7 @@ typedef struct {
     u8 pad2[0x864 - 0x76e];
     u32 b0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 unitPreviewPresentationActive : 1;
 } MenuGraphicsTransitionRenderStateView;
-extern MenuGraphicsTransitionRenderStateView data_02130510;
+extern MenuGraphicsTransitionRenderStateView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 
 
 /* Two adjacent functions of one original translation unit share this file,
@@ -29,13 +29,13 @@ extern char gMenuGraphicsSharedSubObjPaletteResource7[];
 
 void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void)
 {
-    if (data_02130510.stripDisplayMode == 0) {
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 0) {
         MenuGraphics_ReleaseSubObjPalette(gMenuGraphicsSharedSubObjPaletteResource7, 0);
     }
     gMenuGraphicsUnitStripObjPaletteResource.paletteUploadOffset = 0;
     DC_FlushRange(gMenuGraphicsUnitStripObjPaletteResource.paletteBufferAddress, gMenuGraphicsUnitStripObjPaletteResource.paletteByteCount);
     GXS_LoadOBJPltt(gMenuGraphicsUnitStripObjPaletteResource.paletteBufferAddress, gMenuGraphicsUnitStripObjPaletteResource.paletteUploadOffset, gMenuGraphicsUnitStripObjPaletteResource.paletteByteCount);
-    if (data_02130510.stripDisplayMode != 0) return;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode != 0) return;
     Mem_FreeThunk((void *)gMenuGraphicsUnitStripObjPaletteResource.paletteBufferAddress);
     gMenuGraphicsUnitStripObjPaletteResource.paletteBufferAddress = 0;
 }
@@ -118,7 +118,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
     static void *unitBg2PaletteScratch = 0;
     static s32 loadMessageGroupsOnEntry = 1;     /* gMenuGraphicsLowerSubDisplayTextObjectId + 0x38: used by this function only */
 
-    if (data_02130510.b6 == 1 && data_02130510.unitPreviewPresentationActive == 0 && subDisplayState != 9) return;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.b6 == 1 && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitPreviewPresentationActive == 0 && subDisplayState != 9) return;
     if (subDisplayState == 10) return;
     switch (subDisplayState) {
     case 1:
@@ -157,21 +157,21 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
             {
                 s32 primaryScaleFx12;
                 primaryScaleFx12 = 0x1000 - (s32)((u32)r4 << 6);
-                data_02130510.primaryScaleFx12 = primaryScaleFx12;
-                data_02130510.secondaryScaleFx12 = -primaryScaleFx12;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 = primaryScaleFx12;
+                gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleFx12 = -primaryScaleFx12;
             }
             transitionOffsetY = r4 + 1;
             if (transitionOffsetY > 0) transitionOffsetY = 0;
         } else {
             t = 0x1000;
-            data_02130510.primaryScaleFx12 = t;
-            data_02130510.secondaryScaleFx12 = -t;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primaryScaleFx12 = t;
+            gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleFx12 = -t;
         }
         return;
     case 7:
         MenuGraphics_UpdateUnitStripState();
         MenuGraphics_UpdateTwoDigitTileIndices(0);
-        MenuGraphics_RebuildUnitPropertyIconStates(data_02130510.stripEntries[4].unit, 0);
+        MenuGraphics_RebuildUnitPropertyIconStates(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[4].unit, 0);
         return;
     case 10:
         MenuGraphics_UpdateUnitStripState();
@@ -214,7 +214,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
             unitIndex = 0;
             goto c1;
         b1:
-            if ((unitTransferSlot = MenuGraphics_FindUnitTransferSlot((void *)data_02130510.stripEntries[unitIndex].unit)) != 0) MenuGraphics_QueueUnitResourceTransfers(unitTransferSlot);
+            if ((unitTransferSlot = MenuGraphics_FindUnitTransferSlot((void *)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[unitIndex].unit)) != 0) MenuGraphics_QueueUnitResourceTransfers(unitTransferSlot);
             unitIndex++;
         c1:
             if (unitIndex < 9) goto b1;
@@ -245,7 +245,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
         unitIndex = 0;
         goto c2;
     b2:
-        if ((unitTransferSlot = MenuGraphics_FindUnitTransferSlot((void *)data_02130510.stripEntries[unitIndex].unit)) != 0) {
+        if ((unitTransferSlot = MenuGraphics_FindUnitTransferSlot((void *)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[unitIndex].unit)) != 0) {
             if (MenuGraphics_AreUnitResourceTransfersInactive(unitTransferSlot) == 0) goto d2;
         }
         unitIndex++;
@@ -253,7 +253,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
         if (unitIndex < 9) goto b2;
     d2:
         if (unitIndex != 9) return;
-        if (data_02130510.unitPreviewPresentationMode == 1) {
+        if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.unitPreviewPresentationMode == 1) {
             if (unitBg2ImageScratch == 0 && unitBg2PaletteScratch == 0) {
                 unitBg2ImageScratch = Mem_AllocSigned(5, 0xf00);
                 unitBg2PaletteScratch = Mem_AllocSigned(5, 0xc0);

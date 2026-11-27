@@ -3,7 +3,7 @@ typedef struct { s16 x; s16 y; u8 f4; u8 f5; u8 f6; u8 f7; u8 f8; u8 f9; u8 fa; 
 typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
 typedef struct { u32 w; u16 h; u16 pad; } Out;
 typedef struct { u8 p[0x1c0]; s32 f1c0; } G;
-extern G data_02130510;
+extern G gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern s32 ObjShapeSize_GetWidth(u32 v);
 extern s32 ObjShapeSize_GetHeight(u32 v);
@@ -38,7 +38,7 @@ body:
     y0 = e->y;
     yy = (s16)(y0 + (w >> 1));
     yf = (float)yy;
-    yf = yf * ((float)data_02130510.f1c0 / 4096.0f);
+    yf = yf * ((float)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1c0 / 4096.0f);
     d = (s32)(yf - (float)yy);
     X = (s16)((u32)x + (u32)(*(s16 *)((u8 *)t0 + off) - (A >> 1)));
     Y = (s16)((u32)y + (u32)((y0 - (w >> 1)) + (s16)d));

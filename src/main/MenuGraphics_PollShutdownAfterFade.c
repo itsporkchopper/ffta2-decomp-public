@@ -24,7 +24,7 @@ extern GC gMenuGraphicsLowerSubDisplayTextObjectId;
 extern char gMenuGraphicsUpperLabelTextObjectId[];
 extern char gMenuGraphicsMessageLineTextObjectId[];
 typedef struct { u8 pad[0x1b0]; u32 f1b0; } GB;
-extern GB data_02130510;
+extern GB gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 
 s32 MenuGraphics_PollShutdownAfterFade(void)
 {
@@ -66,7 +66,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     s32 one;
     z = 0;
     pa = &gMenuGraphicsSubDisplayTransitionOffsetX;
-    pb = &data_02130510;
+    pb = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
     pc = &gMenuGraphicsLowerSubDisplayTextObjectId;
     one = 1;
     pa->f14 = z;

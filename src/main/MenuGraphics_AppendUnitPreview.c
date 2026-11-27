@@ -4,7 +4,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } P;
 extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x1c]; u32 f1c; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern struct { u8 pad[0x18]; u32 f18; } gMenuGraphicsUnitStripObjPaletteResource;
-extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
+extern struct { u8 pad[0x76e]; u8 f76e; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern u32 Unit_GetProperty(u32, s32);
 extern void MenuGraphics_QueueUnitResourceTransfers(P *);
 extern u32 G2S_GetBG2ScrPtr(void);
@@ -41,8 +41,8 @@ body:
         }
         e->f8 = 0;
         e->f20 = 0;
-        e->f1c = data_02130510.f76e * 0x280 + 0x20;
-        n = data_02130510.f76e * 20;
+        e->f1c = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 0x280 + 0x20;
+        n = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 20;
         i += 2;
         r = 0;
         goto rc;
@@ -58,13 +58,13 @@ body:
         r++;
     rc:
         if (r < 5) goto rb;
-        MI_CpuCopy8(m[0], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0x81) * 2, 8);
-        MI_CpuCopy8(m[1], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xa1) * 2, 8);
-        MI_CpuCopy8(m[2], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xc1) * 2, 8);
-        MI_CpuCopy8(m[3], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xe1) * 2, 8);
-        MI_CpuCopy8(m[4], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0x101) * 2, 8);
+        MI_CpuCopy8(m[0], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0x81) * 2, 8);
+        MI_CpuCopy8(m[1], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xa1) * 2, 8);
+        MI_CpuCopy8(m[2], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xc1) * 2, 8);
+        MI_CpuCopy8(m[3], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xe1) * 2, 8);
+        MI_CpuCopy8(m[4], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0x101) * 2, 8);
         Unit_AppendIndexToSavedByteList(a);
-        data_02130510.f76e++;
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e++;
         return;
     }
 next:
