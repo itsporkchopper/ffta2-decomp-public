@@ -1,0 +1,43 @@
+func	func_02021c5c	EfxCommon_CreateAndStartSingleTargetInstance	keep	Creates an EfxCommon instance from one target byte, starts sequence 2 and returns its handle to the unit effect caller.
+func	func_020228d4	EfxAux_FindPlaybackResourceIndex	keep	Scans the playback resource-key bytes for key plus one and returns the index used by the sprite-resource renderer.
+func	func_02029d7c	Efx_GetAttachmentBattleSlot	keep	Resolves the current or shared attachment slot consumed by Unit_GetByBattleSlot in attached-position evaluation.
+func	func_0202befc	EfxElementResource_RelocateSpriteCurves	keep	Rebases the kind-2 resource pointers and its sprite-related curve channels before sprite-resource drawing.
+func	func_02035388	Efx_PrepareInterpolatedMeshAttributes	keep	Prepares weighted positions and interpolated color and other mesh attributes consumed by Efx_DrawTexturedMeshResource.
+func	func_02040740	SpriteAnim_ResourceDisablesDirectionFlips	keep	Tests the resource set whose animation and ground-effect draw paths clear direction flip masks and whose turn wrapper rejects turning.
+func	func_020419f0	Efx_ReleaseOamSpriteEntryBuffer	keep	Null-checks and frees the entry buffer then zeros its pointer and count during OAM-sprite resource release.
+func	func_020428e0	Map_GetTileHeightForMovementProfile	keep	Calculates tile height scaled by 16 with the movement-profile and tile-surface adjustments used by movement paths.
+func	func_020455fc	Battle_IsTileInBothAbilityTileSets	keep	Builds both ability tile lists and requires the supplied coordinates to occur in each.
+func	func_02057330	Obj_GetTileTextMessageId	keep	Returns the tile-text u16 populated from the message ID alongside Msg_GetString and reused to recreate that text.
+func	func_02057344	Obj_GetTileTextSubBgLayer	keep	Returns the tile-text layer value used by SubBgChar_AllocTiles and the corresponding sub-BG upload selectors.
+func	func_0205915c	UnitActor_HasFirstLayerEvent9	keep	Scans collected first-layer animation events for literal 9 and supplies the existing unit-level wrapper.
+func	func_0205da50	UnitActor_ConvertPathToAirborneCommands	keep	Rewrites a path into launch, airborne travel and landing commands implemented by the movement interpreter.
+func	func_0205f450	UnitActor_StepMovementCommands	keep	Processes the actor movement stream and advances its command, position and presentation state until completion.
+func	func_02060bcc	Battle_IsUnitOrderCandidate	keep	Combines the unit-order eligibility predicate with a positive signed order-rate test before order-record insertion.
+func	func_02060c90	Battle_InitializeUnitOrderRecord	keep	Initializes the unit pointer, readiness and condition bytes in the record appended by Battle_BuildUnitOrderRecords.
+func	func_02060dc4	Battle_CompareUnitOrderRecords	keep	Compares unit-order records with the original asymmetric byte gates, signed readiness ordering and unit-ID fallback.
+func	func_02060f18	Battle_GetUnitOrderReadinessIncrement	keep	Computes the signed rate contribution and modifiers added by Battle_AdvanceUnitOrderReadiness.
+func	func_02064dcc	Battle_GetPreferredUnitFacingDirection	keep	Selects an eligible preferred unit and forwards Dir_FromDelta or the nearest-filtered-or-random fallback result in physical r0.
+func	func_020662ac	UnitActorManager_QueueFrameSequenceAtTile	keep	Projects the tile position into an available entry, initializes its frame-sequence state and prepends it to the manager list.
+func	func_02067174	UnitActorManager_RefreshActorResources	keep	Releases and reloads shared sprite storage and actor palettes while preserving the existing tile-request and actor-state gates.
+func	func_0206776c	ScriptBuiltin_RunUnitCommandLoop	keep	Runs unit-command and target selection, retry and script execution paths before queue and selection cleanup.
+func	func_020694ac	ScriptBuiltin_SelectUnitWindowAndTrackUnit	keep	Reads a script unit and requests primary unit-window selection with the tracking flag enabled.
+func	func_020695c8	ScriptBuiltin_ClearUnitWindowSelection	keep	Passes unit zero to the primary unit-window selector with tracking enabled and returns script status 2.
+func	func_0206a040	ScriptBuiltin_SelectUnitWindow	keep	Reads a script unit and selects its primary unit window with tracking disabled.
+func	func_0206cf80	BattleVisual_RunUnitStateChangeSequence	keep	Sequences unit state-change animations, effects and indicators with waits and conditional hide or removal presentation paths.
+func	func_0206d990	UnitActor_BeginMovementPathByUnit	keep	Finds the actor and initializes its movement stream through the receiver that resets progress and enables movement processing.
+func	func_0206daa0	UnitActor_AnnotateMovementPathByUnit	keep	Finds the actor and annotates the supplied movement path from its battle-slot tile coordinates.
+func	func_0206e20c	UnitActor_QueuePaletteOverrideUpdateByUnit	keep	Finds the actor and queues opcode 14, whose command handler calls UnitActor_UpdatePaletteOverride.
+func	func_0206ed34	BattleVisual_EnsureDisplayRuntime	keep	Allocates the battle display runtime only when absent and initializes its indicator display resources.
+func	func_02071c1c	Battle_GetAbilityTargetResultClass	keep	Classifies evaluated target results into raw classes 0 through 3 using result presence and the two existing masks.
+func	func_02072804	Battle_CollectAbilityTargetUnits	keep	Collects unique eligible units from ability tiles with the source and result filters used by target confirmation.
+func	func_02072af0	Battle_CheckPreviewReactionAbility	keep	Checks the target reaction ability against preview flags and a cleared-condition view while preserving the output ability ID.
+func	func_02072d60	Battle_CheckFallbackPreviewReactionAbility	keep	Evaluates the fixed fallback preview then tests its reaction ability and the existing reaction-ID exclusions.
+func	func_02072ffc	Battle_CalculateAbilityTargetPreview	keep	Calculates target preview outputs and sentinel cases, restores source coordinates and refreshes the associated result records.
+func	func_02073f44	Battle_ConfirmAbilityTargetWithCamera	keep	Wraps target confirmation in conditional camera framing and restoration while forwarding the confirmation result.
+func	func_02074614	Battle_RunAbilityTargetSelectionByType	keep	Dispatches ability targeting by type and flags to choice, unit or camera-aware confirmation paths.
+func	func_02074a34	Battle_RunAbilityDirectionSelection	keep	Handles directional input, target previews and confirmation, then restores cursor and highlight resources.
+func	func_020817a0	BattleVisual_RunUnitHideAndDropEffects	keep	Processes result-unit hide or fade effects and item-drop bounces with camera waits and temporary effect cleanup.
+func	func_02082618	BattleVisual_RunActionListUnitEffectsWithContext	keep	Enters and leaves the presentation context around filtered type-2 action-list entries and their unit effects.
+func	func_020832b8	Battle_RunActorResourceRefreshTask	keep	Runs the actor-resource refresh task installed by Battle_StartActorResourceRefreshTask and clears its shared handle.
+func	func_0208a2b4	Scene_StartMenuTaskIfAbsent	keep	Creates the scene menu task only for an empty task slot, which Scene_RunMenuTask clears after its menu loop.
+func	func_0208ab40	PartyMenu_StartOverlayTaskIfAbsent	keep	Creates the PartyMenu task only for an empty slot and supplies the unit and mode consumed by the overlay-11 task.

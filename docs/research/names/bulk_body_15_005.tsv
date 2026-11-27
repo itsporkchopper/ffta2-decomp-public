@@ -1,0 +1,1 @@
+func	func_ov000_01ffd05c	Graphics_SetForcedPolygonFogEnabled	keep	Sets the global override ORed with each quad fog input into polygon mask 0x8000, with Map_DrawLayers bracketing its layer draws with that override.

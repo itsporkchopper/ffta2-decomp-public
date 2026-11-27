@@ -1,0 +1,1 @@
+func	func_ov007_02135648	ClanPub_ApplyCurrentEntrySlotAssociations	keep	The qualified OV007 wrapper applies slot associations for the current ClanPub window with flag zero and then sets its state-9 completion bit, preserving its null guard and the original main-to-overlay-7 call.

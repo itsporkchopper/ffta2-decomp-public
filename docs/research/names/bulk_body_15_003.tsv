@@ -1,0 +1,42 @@
+func	func_0208afa0	Map_FindResourceSectionType	keep	Compares the section signature against seven records and returns the index used to assign map resource sections.
+func	func_0208b084	Map_IsTileAllowedForHighlightBounds	keep	Requires a valid tile with masked flags 0x0d clear before the highlight initializer includes its height in the bounds.
+func	func_0208b408	Map_GetWorldPositionDepthOffset	keep	Projects the world position and selects the neighboring tile-boundary offset returned by the existing depth-offset thunk.
+func	func_0208b840	Map_SortLayerQuadsAndRemapAnimations	keep	Partitions and sorts the layer-quad records, accumulates their groups and remaps animation indices through the reordered index array.
+func	func_0209097c	Map_GetUnusedTextureMemoryRange	keep	Returns the loaded texture end and remaining configured capacity used to establish unused map graphics bounds.
+func	func_020909e4	Map_GetUnusedPaletteMemoryRange	keep	Returns the loaded palette end and remaining configured capacity used to establish unused map graphics bounds.
+func	func_020917cc	EventScript_GetOverlayLoadHandshakeState	keep	Reads the same u16 handshake state set by EventScript_SetOverlayLoadHandshakeState and polled by overlay tasks.
+func	func_02091c6c	EventScript_ApplySceneUnitCountAndFlagChecks	keep	Uses saved scene mode, filtered unit counts and flags 0x61a and 0x61b to set the status byte and conditionally return 0x10.
+func	func_02091de4	EventScript_ProcessSceneAction	keep	Dispatches positive scene action codes to indexed programs or saved scene-resource selection and loading paths.
+func	func_02091f4c	EventScript_ProcessSceneActionWithStatusChecks	keep	Processes the scene action and applies count and flag checks before its conditional requeue or fallback action.
+func	func_020934d0	Battle_FindTileSearchDestinationAlongPath	keep	Follows predecessor coordinates until the destination passes the requested tile-search test, retaining the zero-cost fallback.
+func	func_02094264	EventScript_RemoveBattleUnitsByMode	keep	Scans eighteen battle slots and removes units selected by the raw mode masks while respecting the flag-one exclusion.
+func	func_0209475c	Unit_SaveAllBattleSlotDirections	keep	Walks all eighteen battle slots and invokes Unit_SaveBattleSlotDirection for each.
+func	func_020967dc	EventScript_ResolvePlacementTemplateIndex	keep	Resolves selectors 0x7f and 0x80 against the placement-template array with the original filters and unchecked zero-count modulo.
+func	func_02097db0	Unit_MarkAllBattleSlotAdjacentTileCodes	keep	Walks eighteen battle slots and passes each unit to Unit_MarkAdjacentTileFlagCodes.
+func	func_02098e10	EventScript_StartSavedSubDisplaySetup	keep	Derives setup operands from saved values and enable bits before calling MenuGraphics_StartSubDisplaySetupTask.
+func	func_0209b99c	EventMessage_IsUnitEligibleForGroup40Message	keep	Checks the unit and raw property guards before data property 0xb5 enables the group-40 hide-sequence message path.
+func	func_0209bacc	EventMessage_StartGroup40UnitMessageTask	keep	Creates the shared group-40 message task when absent and initializes its unit, face, direction and message-selection fields.
+func	func_0209bc98	EventMessage_IsSharedUnitMessageTaskAbsent	keep	Tests whether the shared handle used by both unit-message task producers and cleared by their completion paths is null.
+func	func_0209bed8	EventMessage_StartGroup51UnitMessageTask	keep	Creates the shared group-51 message task when absent and initializes its unit, face, direction and flag-dependent message selection.
+func	func_0209d5ec	EventScript_OpQueueUnitMoveFromPathAndWait	keep	Decodes packed path flags, queues unit movement and returns wait state 0x1d with the request stored when successful.
+func	func_0209f154	EventScript_OpStartUnitEntranceAndWait	keep	Forwards physical r0 and r1 to EventScript_CreateUnitEntranceTask and returns its completion wait state 0x13.
+func	func_0209f310	EventScript_OpPlaceUnitAndWaitForActorQueues	keep	Places the unit and installs the all-actor-queues predicate before returning wait state 0x15 on success.
+func	func_0209f368	EventScript_OpStartSavedSubDisplaySetupAndWait	keep	Starts the saved sub-display setup, requests common resources and returns setup-resource wait state 0x21.
+func	func_020a6c48	MenuGraphics_ApplyItemPropertyIconState	keep	Uses the equipped item record property byte to update the unit-property icon state under the original precedence rule.
+func	func_020a90bc	MenuGraphics_QueueSubBg1TilePairUpdateFromBuffers	keep	Queues two two-byte transfers from separate buffers through dispatch 0x19, which selects GXS_LoadBG1Scr.
+func	func_020aa18c	MenuGraphics_ReallocateAndUploadSubObjPixels	keep	Releases the mode-selected sprite allocation, allocates replacement OBJ storage and uploads the staged pixels with conditional staging cleanup.
+func	func_020adbf4	MenuGraphics_SetUnitStripCountAndResetState	keep	Stores the unit-strip count and resets the companion control bytes before refreshing strip flag bits.
+func	func_020af478	MenuGraphics_CreateUpperSubDisplayText	keep	Creates tile text at y 0x18 with style 2 and stores the upper sub-display text handle.
+func	func_020af508	MenuGraphics_DestroyUpperSubDisplayTextIfValid	keep	Guards null pointers and -1 handles before destroying the object used by upper sub-display text cleanup.
+func	func_020af528	MenuGraphics_UploadUpperSubDisplayTextTilemap	keep	Copies the upper stored tilemap to sub-BG0 offset 0x80 when its text handle is valid.
+func	func_020af564	MenuGraphics_CreateLowerSubDisplayText	keep	Creates tile text at y 0x30 with style 3 and stores the lower sub-display text handle.
+func	func_020af5f4	MenuGraphics_DestroyLowerSubDisplayTextIfValid	keep	Guards null pointers and -1 handles before destroying the object used by lower sub-display text cleanup.
+func	func_020af614	MenuGraphics_UploadLowerSubDisplayTextTilemap	keep	Copies the lower stored tilemap to sub-BG0 offset 0x140 when its text handle is valid.
+func	func_020af750	MenuGraphics_DestroySubDisplayMessageTextIfValid	keep	Guards null pointers and -1 handles before destroying the object used by sub-display message-text cleanup.
+func	func_020bcae0	SaveData_UpdateSceneLoadParameters	keep	Copies entry fields into the saved scene-load parameters and secondary state, or clears the parameter block for null input.
+func	func_020bd194	Unit_SetSavedBattleSlotDirection	keep	Stores the direction supplied by Unit_SaveBattleSlotDirection in its saved slot after clamping the index to seventeen.
+func	func_020bd420	SaveData_SetCounterAdjustmentRecordId	keep	Accepts IDs below 0x80 into saved storage before the counter-adjustment message handler applies that record.
+func	func_020be118	BattleMenu_BuildSelectedGroupAbilityChoices	keep	Forwards mode zero to the builder whose selected group controls the ability rows and title.
+func	func_020be370	BattleMenu_BuildFilteredLoadoutAbilityChoices	keep	Forwards mode one to the builder that produces filtered loadout ability rows and the corresponding title.
+func	func_020be684	BattleMenu_BuildGroup87AbilityChoices	keep	Sets ability group 0x57, builds its choices through mode zero and replaces the header with the loadout-style title.
+func	func_020c173c	ScriptBuiltin_BuildScoredAiTargetTileList	keep	Reads three VM arguments, narrows the middle value to u16 and stores the scored AI target-tile builder result before returning 2.

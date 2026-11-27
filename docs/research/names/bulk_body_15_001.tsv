@@ -1,0 +1,2 @@
+func	func_ov011_0213bbf8	PartyMenu_CompareUnitTypeRows	keep	The OV011 sort callback compares requirement-record byte +2 ascending and then row unit-type ID ascending, exactly as installed by PartyMenu_SortUnitTypeRows.
+func	func_ov011_0213c4d8	PartyMenu_ProcessUnitTypeSelection	keep	The configured OV011 unit-type selection callback rejects disabled rows or prepares the task state and conditional message queue, stores the selected unit-type byte and begins linked-window hiding.

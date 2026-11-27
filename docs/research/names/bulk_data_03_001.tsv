@@ -1,0 +1,37 @@
+data	data_02119800	gEfxAudioArchivePathTemplateStorage	keep	The full 256-byte object initializes the archive-path buffer copied by EfxPool_ImportLoadedResource before concatenation.
+data	data_02119aa4	gSpriteInstanceFirstDepthCornerXOffset	keep	The complete signed halfword is the first X offset in the four-corner depth calculation, with later reads outside this export.
+data	data_02119aa6	gSpriteInstanceDepthCornerOffsetTail	keep	All seven halfwords supply the remaining interleaved X/Z corner offsets through the two strided bases.
+data	data_02119c70	gUnitActorProjectionSpriteResourceIds	keep	All five halfwords select sprite resources in projection-animation cache loading, binding, and release.
+data	data_02119c7a	gUnitNineTileFootprintOffsets	keep	All eight signed offset pairs are emitted around the origin by the nine-tile footprint branch.
+data	data_02119c8a	gUnitSixTileFootprintOffsets	keep	All five signed offset pairs form the six-tile footprint and are reused by projection-copy placement.
+data	data_02119c94	gUnitThreeTileFootprintOffsets	keep	Both signed offset pairs are emitted around the origin by the three-tile footprint branch.
+data	data_02119cc0	gUnitActorRelativeDirectionAnimationFlags	keep	The complete sixteen-byte object is the four-by-four lookup used by the relative-direction animation flag getter.
+data	data_02119cd0	gUnitActorFirstDepthCornerXOffset	keep	The whole halfword supplies the first X depth-corner offset while the second strided read lies outside this scalar export.
+data	data_02119cd2	gUnitActorDepthCornerOffsetTail	keep	All three halfwords supply the remaining Z/X/Z components of the two depth-sampling corners.
+data	data_02119cd8	gUnitActorDefaultGroundEffectFrames	keep	The default ground-effect branch selects all four halfword frame entries in this eight-byte sequence.
+data	data_02119ce0	gUnitActorGroundEffectFrames3To5	keep	The selected ground-effect branch cycles over all four halfwords whose frame indices span three through five.
+data	data_02119ce8	gUnitActorGroundEffectFrames6To8	keep	The selected ground-effect branch cycles over all four halfwords whose frame indices span six through eight.
+data	data_02119cf0	gUnitActorGroundEffectFrames9To11	keep	The selected ground-effect branch cycles over all four halfwords whose frame indices span nine through eleven.
+data	data_0211a31c	gEventMessageSegmentTextElementIds	keep	The segmented-text handler copies all fourteen bytes and uses each of the seven element IDs for clearing or assigning text.
+data	data_0211a9e0	gUiObjInputDispatchMessageTemplate	keep	The input dispatcher copies the full three-word message template and sends it to eligible root and descendant handlers.
+data	data_0211aa7c	gBattleAiRandomSortComparator	keep	The whole word relocates to Rand_GetTernarySign and supplies its comparator pointer to AI ability sorting.
+data	data_0211af78	gUiWindowUnitFaceTextVariantElementIds	keep	The two complete fifty-byte records supply the layout and element IDs consumed by the face-text handler and update/clear helpers.
+data	data_0211afdc	gUiWindowChildRequestConstructors	keep	All three relocated constructor pointers are copied and installed in the corresponding child request records.
+data	data_0211b044	gUiWindowSavedCounterLoadDescriptor	keep	The complete eight-byte descriptor is passed as the single resource-load entry by the saved-counter adjustment handler.
+data	data_0211b118	gUiWindowUnitFaceTextPaletteCycle	keep	The face-text handler indexes all eight palette bytes using its wrapping sixty-four-step phase divided by eight.
+data	data_0211b3c2	gMenuWidgetTimedMessageResultCodes	keep	The complete forty-two-byte object provides the two twenty-one-byte result-code rows indexed by the timed-message host.
+data	data_0211b82a	gItemSelectFirstSelectedTabElementId	keep	The whole halfword is the first selected-tab element ID, with later six-byte-stride reads outside this scalar export.
+data	data_0211b82c	gItemSelectCategoryTabElementIdTail	keep	All twenty-two halfwords provide the first unselected ID and the remaining seven category-tab ID triples through biased bases.
+data	data_0211be18	gFileEntryReadChunkSize	keep	The setter writes the whole word and the read thread uses it to limit each file-read chunk.
+data	data_0211c10c	gEfxOamSpriteDrawingEnabled	keep	The whole enable word is written from inverted suppression state and tested before OAM sprite drawing.
+data	data_0211cb68	gGraphicsLastRequestedFadeScreen	keep	The fade request stores its resolved screen selector in this word and the completion query reads the same selector.
+data	data_0211cf30	gGraphicsHeapGlyphUploadCursor	keep	The whole word is initialized as the glyph-upload cursor and conditionally advanced within the configured buffer end.
+data	data_0211d2b4	gMenuGraphicsUpperLabelTextObjectId	keep	The upper-label constructor stores its tile-text handle here and transition and shutdown paths replace or destroy it.
+data	data_0211d2b8	gMenuGraphicsMessageLineTextObjectId	keep	The sub-display message constructor stores its tile-text handle here and transition and shutdown paths replace or destroy it.
+data	data_0211e1ec	gItemIconTextureNameStorage	keep	The complete twelve-byte name storage identifies the texture strip cached or created by ItemIcon_CreateTextureStrip.
+data	data_0211e1f8	gUnitActorFirstStatusIconFlag	keep	The complete byte is the first status-flag ID tested by the icon lookup loops, whose later stride accesses leave this export.
+data	data_0211e1f9	gUnitActorFirstStatusIconIndex	keep	The complete byte is the first icon index returned or compared by the status-icon lookup functions.
+data	data_0211e2d4	gMenuGraphicsSubScreenHeadingTextObjectId	keep	The sub-screen task stores its initial heading tile-text handle in this whole word and cleanup destroys that handle.
+data	data_0211e2d8	gMenuGraphicsSubScreenEncodedValueTextObjectId	keep	This whole word holds the sub-screen text handle created from encoded-value formatting and released by cleanup.
+data	data_0211e2dc	gMenuGraphicsSubScreenCombinedMessageTextObjectId	keep	This whole word holds the sub-screen text handle built by concatenating the selected messages and separator.
+data	data_0211e2e0	gMenuGraphicsSubScreenVariableMessageTextObjectId	keep	This whole word holds the sub-screen text handle rebuilt from a saved byte variable and destroyed by cleanup.

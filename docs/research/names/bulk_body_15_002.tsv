@@ -1,0 +1,42 @@
+func	func_020c180c	ScriptBuiltin_FindUnitDestinationTowardTile	keep	Reads VM operands, calls the unit-to-tile destination finder, and stores its status and output coordinates.
+func	func_020c262c	ScriptBuiltin_FindDestinationNearTile	keep	The original call forwards the decoded coordinates and both output operands to the near-tile destination finder.
+func	func_020c5f50	Battle_BuildAiAbilityOriginTileList	keep	Builds ability-origin candidates, filters them through actor and distance-limit tests, and appends their tile indexes.
+func	func_020c89d4	Battle_SelectAiMapObjectFreeAbilityPosition	keep	Selects ability positions after excluding map-object tiles while preserving unit occupancy tests and fallback results.
+func	func_020c912c	Battle_FindAiDestinationByUnitDistance	keep	Sorts eligible tiles by distance from the specified unit and applies the existing reachability fallback.
+func	func_020ca254	Battle_TestAiAbilityTargetPositions	keep	Tests ability-derived target and origin positions while retaining the repeated q[i] access in the inner loop.
+func	func_020cb444	SystemData_GetExtendedItemRecord	keep	Returns clamped eight-byte extended-item records used for sell prices and item-selection metadata.
+func	func_020d3bf4	Scene3D_ReadEnvironmentCommand	keep	Copies the next opcode-sized environment command and advances its reader offset with the original termination behavior.
+func	func_020d3d74	Scene3D_FindEnvironmentElement	keep	Searches the environment element array by the ID used by the command dispatcher.
+func	func_020d3dac	Scene3D_FindEnvironmentBoundsGroup	keep	Finds the ID-indexed bounds record used to wrap moving environment elements.
+func	func_020d3de4	Scene3D_AllocateEnvironmentBoundsGroup	keep	Appends a bounds-group record within capacity and initializes its ID and default parameter.
+func	func_020d3ed4	Scene3D_GetOrAllocateEnvironmentMotionState	keep	Reuses an element motion record or reserves another record that the dispatcher configures and attaches.
+func	func_020dc0d4	UiWindow_HandleFiveChoiceMessage	keep	The window handler constructs five choice entries and handles their selection, message output, and closure.
+func	func_020dca18	UiWindow_CreateBattleClearSequenceChild	keep	The battle-clear sequence invokes this constructor to create its command-processing child object.
+func	func_020dfba4	UiWindow_CreateSavedCounterAdjustmentWindow	keep	Creates the saved-counter adjustment handler with the supplied selector when its shared slot is empty.
+func	func_020e0274	UiWindow_GetTargetConfirmationHitRect	keep	Writes the rectangle registered by ability-target confirmation and returns zero for a null output pointer.
+func	func_020e06b0	UiWindow_HidePercentAndValue	keep	Hides the shared percent-and-value window except in the original excluded lifecycle states.
+func	func_020e8900	Auction_GetEffectiveAssignmentCode	keep	Original register forwarding resolves the assignment group and returns the override or saved code matched against bidders.
+func	func_020ebe60	BattleScript_CreateVmContextWithAllocator	keep	Uses the supplied allocator to create and clear a VM context before binding the BattleScript program and dispatcher.
+func	func_020ec408	BattleVisual_RunUnitPresentationSequence	keep	Runs the unit-presentation display, audio, and effect sequence and releases its temporary resources afterward.
+func	func_020ed594	BattleVisual_TracePolylineCollisions	keep	Traces successive vector segments against terrain and unit bounds and returns the original segment-plus-fraction result.
+func	func_020ed62c	BattleVisual_TryBuildItemArcBetweenUnits	keep	For eligible items, reads both units' tiles and delegates arc construction with the item parameter.
+func	func_020ee504	BattleVisual_ReleaseDisplayResources	keep	The display-runtime cleanup drains active displays and releases shared resource buffers and palette allocations.
+func	func_020ee5f0	BattleVisual_ReleaseActiveDisplayNode	keep	Releases a display node's resources and shared reference before unlinking it without freeing the node itself.
+func	func_020ef40c	SaveData_GetCalendarDayIndex	keep	Returns the saved calendar byte used by the date display and advanced with the existing 240-day wrap.
+func	func_020ef41c	SaveData_GetCalendarDayOfMonth	keep	Derives the twenty-day calendar day from the saved byte with remainder zero represented as twenty.
+func	func_020ef450	SaveData_GetCalendarMonth	keep	Derives the calendar month from the saved byte for date display and auction-period comparisons.
+func	func_020ef4c8	SaveData_GetDaysUntilCalendarDate	keep	Computes the requested month/day distance from the saved day using the existing single 240-day wrap adjustment.
+func	func_020ef500	SaveData_GetNextCalendarMonth	keep	Advances the calendar month with twelve wrapping to one for the scheduling caller.
+func	func_020f018c	EfxElementResource_RelocatePositionHistoryChannels	keep	Relocates the channels and component blocks used by the corresponding position-history element update.
+func	func_020f2088	ItemMenu_SetItemListingFlag	keep	Writes the clamped item-listing bit initialized from item records and changed by equipment retention and release.
+func	func_020f5e4c	MenuWidget_GetEntryGridOrder	keep	Returns an enabled entry's ordering halfword used by grid selection and adjacent-entry navigation.
+func	func_020f7274	MenuWidget_EnterTimedEntryFlowState	keep	Enters the timed-entry host states by creating or closing the corresponding child windows and updating state.
+func	func_020f795c	MenuWidget_ProcessTimedEntryFlowState	keep	Processes timed-entry child results and returns the next state while retaining the original saved-value adjustments.
+func	func_020fafb8	BattleMapObject_ApplyTileInteractionUnitEffects	keep	The tile-interaction callback resolves its unit and applies state-change visuals or animation with the existing waits.
+func	func_020fb060	BattleMapObject_RunTileInteractionEffect	keep	Starts the tile-interaction effect with its unit callbacks and waits for the effect and actor/display queues.
+func	func_020fdfb0	UiWindow_CreateUnitGrowthResult	keep	Creates an object with the unit-growth result handler and forwards the supplied record.
+func	func_020ff458	UiWindow_ApplyAndDisplayEntryResults	keep	Applies the existing item and saved-value adjustment requests while constructing their result list and displayed values.
+func	func_02104ba0	MenuWidget_BuildGridContentChoiceAvailability	keep	Builds seven code-and-availability records consumed by the grid-content flow's choice host.
+func	func_02105460	MenuWidget_EnterGridContentFlowState	keep	Enters grid-content states by creating or closing their choice, list, composite, and grid children.
+func	func_02105a00	MenuWidget_ProcessGridContentFlowState	keep	Consumes grid-content child results and preserves selection and scroll snapshots while returning the next state.
+func	func_0210ce94	System_SetAgbCartridgeCompatibilityFlag	keep	Stores the signed-byte flag set by the caller after its AGB maker-code and game-code checks.
