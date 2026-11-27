@@ -1,0 +1,56 @@
+func	func_0201e1b8	System_WakeThreadsOnVBlank	keep	System_HandleVBlank invokes the counter update and the existing conditional file-reader or audio-stream wake path.
+func	func_0201e25c	Graphics_RequestSwapAndWaitForVBlankCount	keep	Repeatedly requests a buffer swap and yields until the VBlank counter reaches the supplied count, then clears the counter.
+func	func_0201e490	System_UpdateAgbCartridgeCompatibilityFlag	keep	Resets the stored cartridge flag and sets it only when both probed maker and game codes match the existing pair.
+func	func_0201e544	System_SetBackupInitializationResult	keep	Writes the status word populated by SaveMenu_InitializeBackupStorage and returned by the backup-status fallback.
+func	func_0201f1e4	Scene_UpdateFadesAndPlayTimeTask	keep	Scene_InitTasks installs this callback to update graphics fades and palette transforms together with saved play time.
+func	func_02021d04	EfxAux_ReadScalarTrack	keep	Reads a counted scalar track's header and eight-byte entries, including the separate components assembled by EfxAux_ReadColorCurve.
+func	func_02021da0	EfxAux_ReleaseScalarTrack	keep	Releases and clears the track allocation used by scalar and color-curve resource cleanup.
+func	func_02021dc4	EfxAux_ReadVectorComponentTrack	keep	Reads the counted time/value track used independently for each vector component by EfxAux_ReadVectorCurve.
+func	func_02021e60	EfxAux_ReleaseVectorComponentTrack	keep	Releases and clears each component-track allocation selected by EfxAux_ReleaseVectorCurve.
+func	func_02022b14	EfxAux_DrawPlaybackNode	keep	Updates the selected playback transform and submits its textured primitive when called from EfxAux_DrawSharedPlaybackLists.
+func	func_02022ca0	EfxAux_AppendTilePlaybackNode	keep	Allocates and appends the map-tile playback node, derives its key from the tile selectors and projects its position only when the map is loaded.
+func	func_02022eec	EfxAux_ReleaseTilePlaybackListAndBuffers	keep	Frees the tile playback buffers and every node belonging to the matching tile list.
+func	func_02022f40	EfxAux_CreateKeyedPlaybackNode	keep	Rejects duplicate keys and otherwise allocates and appends a new keyed playback node.
+func	func_020246e4	EfxPool_CreateInstanceFromArguments	keep	Builds the zeroed pooled-instance request from the arguments and creates it between allocation-mode setup and reset.
+func	func_02024d9c	EfxPool_BeginSharedEfxLoad	keep	Starts the shared load only with no existing handle and a signed selector below eight, preserving the unguarded negative-selector case.
+func	func_02024dd8	EfxPool_IsSharedEfxLoadReady	keep	Treats an absent shared handle as ready and otherwise checks the existing ready status value two.
+func	func_02024ea0	EfxPool_PollSharedEfxFadeOut	keep	Polls the shared fade request, decreases its signed alpha and requests release while clearing the shared state at zero.
+func	func_02025fb4	Efx_PollCurrentPlaybackComplete	keep	Implements the current-effect wait predicate with its explicit bypass flag, terminal-status cleanup and optional sequence-inactive completion.
+func	func_02033e84	Efx_ReleaseSpriteResourcePayloadThunk	keep	Forwards the sprite-resource destruction branch to Efx_ReleaseSpriteResourcePayload with the original underdeclared ABI.
+func	func_02036c9c	Efx_ResetTextureResourceHeapSelection	keep	Resets the selector consumed as the texture heap identifier in Efx_QueueTextureResourceUploads to one.
+func	func_02036d04	Efx_ReleaseTextureResourcePayloadThunk	keep	Forwards the texture-resource destruction branch to Efx_ReleaseTextureResourcePayload without changing its original ABI.
+func	func_02040c0c	Color_ReleaseTransferResourcePayloadThunk	keep	Forwards the color-resource payload unchanged to Color_ReleaseTransferResourcePayload.
+func	func_02041a5c	Efx_ReleaseOamSpriteResourcePayloadThunk	keep	Forwards the OAM sprite-resource payload to its complete release helper.
+func	func_02041a68	Efx_ReleaseOamSpriteResourcePayload	keep	Releases the OAM subentry buffers, containing and auxiliary allocations, and optional heap-four range while resetting the associated bookkeeping.
+func	func_020477d4	Battle_RequestFirstCachedOrderUnitPreview	keep	Requests the first cached-order unit through MenuGraphics_RequestFirstCachedOrderUnit in the battle movement-selection path.
+func	func_020479fc	Battle_SetUnitWindowSelectionFromUnit	keep	Builds the unit-name selection descriptor or passes null for unit zero before calling Battle_SetUnitWindowSelection.
+func	func_0204a934	Text_GetWindowResumeRequest	keep	Returns the word consumed and cleared by Obj_StepWindowTextAndChoiceState when resuming its control-code wait.
+func	func_0204a944	Text_SetWindowResumeRequest	keep	Sets the word which Obj_StepWindowTextAndChoiceState consumes to resume its control-code wait.
+func	func_0204adf8	Text_ConcatenateControlTerminatedStrings	keep	Appends the two encoded inputs while preserving two-byte controls and the original zero or control-one termination checks.
+func	func_0204b7b4	Text_ReleaseInlineGraphicsTexture	keep	Looks up the inline graphics texture at data_0211c378 and invokes its release through the original underdeclared call sequence.
+func	func_0204ca68	TextObject_OffsetGlyphXPositionsById	keep	Adds the supplied byte X offset to valid glyphs from the requested index on the matching text object.
+func	func_0204cb84	TextObject_IsRevealCompleteById	keep	Requires the object delay and all valid glyph reveal counters to be zero, returning false if the object is absent.
+func	func_0204cc58	TextObject_IsGlyphRevealCompleteById	keep	Requires an existing object with zero delay and tests the indexed glyph reveal counter without adding a new bounds check.
+func	func_0204f6ac	Obj_ResetMessageMarkerBouncePhase	keep	Clears the halfword phase advanced through the sine table by Obj_DrawBouncingMessageMarker.
+func	func_02054fa8	Obj_FlipListFramePieceHorizontal	keep	Swaps the frame piece's U-coordinate edges initialized by Obj_CreateListWindow and applies its existing one-pixel adjustments.
+func	func_02055018	Obj_FlipListFramePieceVertical	keep	Swaps the frame piece's V-coordinate edges initialized by Obj_CreateListWindow and applies its existing piece-dependent adjustments.
+func	func_02055088	Obj_CalculateListWindowWidth	keep	Measures row, value and title widths and stores the constrained frame width with the existing scrollbar and frame margins.
+func	func_020552a8	Obj_ConfigureListWindowHeightAndPlacement	keep	Calculates height from the visible-row and title/frame modes and initializes the anchored position and slide offsets.
+func	func_02056830	Obj_InitializeTileTextTransferLayout	keep	Computes the encoded text advance and initializes the tile text's two transfer rows, horizontal tile count and tilemap offsets.
+func	func_02057468	Wireless_IsCommunicationActive	keep	Returns the signed communication-active byte that gates packet building and the wireless sleep handshakes.
+func	func_020574dc	Wireless_RunOverlayTask	keep	Waits for the control-mode handoff, runs Wireless_Main under physical overlay thirteen, records the result and unloads before yielding forever.
+func	func_0205dac0	UnitActor_AnnotateMovementPath	keep	Annotates movement path entries with directions and movement or terrain command codes while preserving the specialized rewrite path.
+func	func_020607ac	UnitActorManager_StepActorMovement	keep	Steps actor movement and also steps other actors' avoidance offsets outside an active event queue before returning its status.
+func	func_02060d38	Battle_BuildUnitOrderRecords	keep	Scans the eighteen unit slots, applies the existing eligibility and exclusion tests and builds twelve-byte order records.
+func	func_02060e5c	Battle_ConsumeUnitOrderReadiness	keep	Consumes priority flags and the supplied or flagged-unit readiness cost, clamping the resulting signed readiness at zero.
+func	func_02060ec4	Battle_SortUnitOrderRecords	keep	Sorts twelve-byte order records with the existing priority, descending readiness and unit-identifier comparator.
+func	func_02061098	Battle_AdvanceUnitOrderReadiness	keep	Advances an order record's signed readiness and optionally copies it to the unit's battle-slot readiness field.
+func	func_02062270	Unit_ResolveSpriteResourceWithFlagOverride	keep	Resolves the permitted flag-based sprite override before selecting the appropriate unit-data sprite field.
+func	func_02064f50	Battle_GetDirectionTowardNearestFilteredUnitOrRandom	keep	Uses the existing relation filter and signed-byte Manhattan differences to choose a direction toward the nearest candidate or the random fallback.
+func	func_02065780	UnitActor_DrawGroundEffects	keep	Draws the actor-specific ground and surface primitives using terrain, visibility, animation and fog conditions.
+func	func_020672fc	Battle_RefreshCurrentUnitStripAndWait	keep	Validates the current unit, retries the cached-order strip refresh and waits for unit selection to become idle.
+func	func_02068c58	ScriptBuiltin_MoveUnitOneAxisStep	keep	Decodes the axis step, annotates its one-step path, runs camera-tracked movement and synchronizes the actor's tile placement.
+func	func_02068ea4	ScriptBuiltin_RefreshUnitStripAndResumeAnimations	keep	Refreshes the current unit strip through the blocking helper and re-enables unit animation advance.
+func	func_02069b88	ScriptBuiltin_RequestUnitStripVisibilityAndWait	fix	Requests strip entry or exit and waits for request acceptance and related state without guaranteeing that the visual transition has finished.
+func	func_02069c28	ScriptBuiltin_ScrollUnitStripFromPadMasks	keep	Translates the two pad masks into strip-scroll requests with the original bit-test precedence.
+func	func_0206a068	ScriptBuiltin_RequestUnitStripSelection	keep	Conditionally invokes the unit-strip selection request and stores its returned value while preserving the original argument-forwarding ABI.

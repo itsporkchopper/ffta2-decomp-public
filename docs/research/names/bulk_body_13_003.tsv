@@ -1,0 +1,81 @@
+func	func_0206cdf8	BattleVisual_ApplyUnitStateChangeEffectsByUnit	keep	Applies the shared unit-state effects using the battle context, then performs the returned actor-refresh and sound actions.
+func	func_0206d4e8	UnitActor_HasFirstLayerEvent9ByUnit	keep	Finds the unit actor and forwards it through the original ABI to the first-layer event scan for code nine.
+func	func_0206d578	Battle_RebuildUnitOrderByMode	keep	Passes the battle actor manager and raw mode to the unit-order rebuilding helper.
+func	func_0206ec8c	UnitActor_ConfigureVisibilityAndAlphaByUnit	keep	Finds the actor, updates its visibility-related override, applies inverse visibility and sets alpha to thirty-one.
+func	func_0206ed84	BattleVisual_ReleaseDisplayRuntime	keep	Releases the display runtime's internal resources, frees the context and clears the battle context pointer.
+func	func_0206ef78	Battle_SetUnusedMapGraphicsRangeBounds	keep	Stores the remaining map texture and palette starts and their computed ends in the battle graphics descriptors, preserving the unchecked query results.
+func	func_02072368	Battle_DimInvalidAbilityTargetActors	keep	Dims actors failing the unit ability-target predicate while iterating target tiles and retaining periodic yields and cursor restoration.
+func	func_02072e3c	Battle_UpdateAbilityTargetWindowAndCursor	keep	Configures the target unit window descriptor and sets the cursor from the actor's tile or supplied fallback coordinates.
+func	func_020733c8	Battle_RunAbilityTargetConfirmation	keep	Runs target cycling and confirmation with ability highlights, unit windows, hit rectangles, validation and the original cleanup paths.
+func	func_0207413c	Battle_RunAbilityChoiceTargetSelection	keep	Runs the ability choice menu and retries the target confirmation stage while preserving cursor and unit-selection state.
+func	func_020743ac	Battle_RunTargetUnitAbilitySelection	keep	Resolves the unit at the chosen tile, selects one of its usable abilities and continues ability-target selection.
+func	func_02074740	Battle_RunAbilityTargetTileSelection	keep	Runs the validated ability target-tile confirm/cancel loop and continues the next selection stage on acceptance.
+func	func_0208158c	BattleVisual_RunUnitHideOrEffectSequence	keep	Sequences the supported animation and effect modes, either hiding the unit or starting and waiting for the supplied effect sequence.
+func	func_02081af8	BattleVisual_RunActionListUnitEffects	keep	Initializes the local carrier and forwards to the action-list unit-effect presenter with its camera, fade and item-drop handling.
+func	func_02082a50	Battle_FindFreeActionCommand	keep	Returns the first unoccupied action-command record from the fixed four-record pool or null when full.
+func	func_02082ac4	Battle_RemoveFirstActionCommand	keep	Clears the first queued action command's occupancy byte and removes that head from the list.
+func	func_020832e8	Battle_StartActorResourceRefreshTask	keep	Creates and retains the task whose body refreshes the actor manager's resource buffers and existing tile-search request paths.
+func	func_020847ac	Text_GetWindowPaletteOverride	keep	Returns the signed palette override consumed before Obj_GetWindowPaletteIndex selects a scene-dependent default.
+func	func_0208891c	Scene_RequestCommonResources	keep	Requests the common sound banks and five system-data tables once per guarded resource-load state.
+func	func_02089438	Scene_SetMenuTaskHandle	keep	Stores the menu task handle in the runtime-task table slot used by character creation and party-menu task lifecycles.
+func	func_02089ea8	Obj_RunSceneMenuChoiceList	keep	Runs the scene's five-choice list with disabled-entry tests, numeric-window handling and the original selected-value or cancellation result.
+func	func_0208a404	Scene_GetRuntimeTaskTable	keep	Returns the task table filled by Scene_StartRuntimeTasks and scanned by Scene_HasRuntimeTasks.
+func	func_0208bcf4	Map_InitializeResourceSectionsAndAnimations	keep	Indexes map sections, derives projected bounds and initializes runtime records for the resource's texture animations.
+func	func_0208bef0	Map_InitializeTileBoundsAndHighlightGrid	keep	Computes the permitted tile and height bounds and allocates the cleared byte-per-tile highlight grid.
+func	func_0208c474	Map_ApplyTextureAnimationCoordinates	keep	Moves the resource quad's texture-coordinate rectangle to the selected animation point while preserving its coordinate extents.
+func	func_0208dde0	Map_ConfigureTileHighlightTexture	keep	Builds the named texture and initial palette descriptor used by Map_DrawVisibleTileGeometry.
+func	func_0208de6c	Map_ApplyTileHighlightPalette	keep	Selects the highlight palette from the tile-grid state and highlight mode and writes its graphics register value.
+func	func_0208df08	Map_InitTileHighlightGeometry	keep	Initializes the highlight color and geometry metadata and selects shape and texture coordinates from the tile's slope flags.
+func	func_0208e32c	Map_ConfigureCursorTileTexture	keep	Builds the cursor-tile texture descriptor and fixed palette selection used by Map_DrawTileGeometry.
+func	func_0208e3b8	Map_InitCursorTileGeometry	keep	Initializes cursor-tile color and geometry metadata and selects the texture rectangle and shape from tile flags.
+func	func_0208fb5c	Map_GetWorldPositionDepthOffsetThunk	keep	Forwards the position to the map depth-offset calculation used by projected actor and sprite drawing.
+func	func_020902ec	Map_GetTileSlopeCodes	keep	Extracts the tile's two slope codes into the extra Map_GetTileInfo surface fields under the original readiness and cell guards.
+func	func_02090550	Map_SetTileHighlightDrawingEnabled	keep	Changes the initialized map flag checked before drawing the highlighted tile grid in Map_DrawLayers.
+func	func_02090640	Map_ClearAllTileHighlightCodes	keep	Clears the highlight code at every map coordinate and resets the highlighted-tile count.
+func	func_02090f8c	Map_GetActiveRectangleCutouts	keep	Returns the rectangle array only when Map_HasActiveRectangleCutouts accepts the loaded map state.
+func	func_02092554	Battle_QueueTileSearchWorker	keep	Enqueues the tile-search worker when a request list exists, no earlier worker handle is pending and queue capacity permits it.
+func	func_02093c3c	EventScript_GetSavedEntryDataSelection	keep	Returns the saved halfword used as the default selector by EventScript_OpBeginEntryDataPairLoads.
+func	func_02094458	EventScript_RemoveUnitsByMode	keep	Selects the flag-filtered removal pass, all units and map objects, or a single resolved unit from the original mode operands.
+func	func_0209478c	Unit_SaveBattleSlotDirection	keep	Copies the eligible battle slot's direction to the saved per-unit direction entry selected by its unit key.
+func	func_02095470	EventScript_QueueUnitMoveFromPath	keep	Resolves the unit, copies and optionally filters the event path, then prepares and queues its actor movement.
+func	func_02097bf0	Unit_MarkAdjacentTileFlagCodes	keep	Tests the eligible unit's four cardinal neighbors and marks accepted tiles with the existing saved flag code fifteen.
+func	func_02097dec	EventScript_PlaceUnitFromCompactCommand	keep	Builds the placement configuration from compact operands, creates the unit and default actor, and applies the remaining placement fields.
+func	func_02098030	Unit_ClearAdjacentTileFlagCodes	keep	Clears the eligible unit's four cardinal neighboring saved tile codes and its associated byte.
+func	func_020989b0	Unit_ApplyMappedTypeFromSource	keep	Maps the source type to the destination type, resets derived fields, teaches the fixed abilities and refreshes battle-slot derived state.
+func	func_02099f0c	EventScript_GetChoiceFaceTexture	keep	Returns the pointer initialized by EventScript_EnsureChoiceFaceTexture and used by the paired-rectangle face drawing path.
+func	func_0209a920	EventScript_CreateEffectPositionOffsetTask	keep	Creates EventScript_UpdateEffectPositionOffsetTask and stores the four little-endian command operands in its context.
+func	func_0209b214	EventScript_CreateUnitEntranceTask	keep	Creates the unit-entrance task and initializes its variable-resolved placement operands and raw mode fields.
+func	func_0209bcb4	EventMessage_UpdateGroup40UnitMessageTask	keep	Runs the message task lifecycle whose creator stores message group 0x28, including optional face handling and owned-load cleanup.
+func	func_0209c0ec	EventMessage_UpdateGroup51UnitMessageTask	keep	Runs the corresponding message task lifecycle whose distinct creator stores message group 0x33.
+func	func_0209f41c	EventScript_OpOpenDefaultNumericWindowAndWait	keep	Requests the default numeric window and installs its ready predicate as the event-script wait callback.
+func	func_0209f440	EventScript_OpCloseDefaultNumericWindowAndWait	keep	Requests the default numeric window's closure and installs its closed predicate as the event-script wait callback.
+func	func_020a5a88	MenuGraphics_RefreshUnitStripFlagBits	keep	Refreshes the unit flag bit on each cached-order strip entry while retaining the strip-mode guard.
+func	func_020a66a4	MenuGraphics_DrawSubSpritesWithFixedPointYScale	keep	Builds sub-OAM entries with fixed-point vertical position scaling and the existing affine flags and clipping test.
+func	func_020a67a4	MenuGraphics_DrawSubSpritesWithFloatYScale	keep	Builds sub-OAM entries with floating-point vertical position scaling and the existing narrowing, affine flags and clipping test.
+func	func_020a6b64	MenuGraphics_ResetStatusTextCache	keep	Destroys the cached status text when present and stores the replacement comparison value used by strip drawing.
+func	func_020a6ce8	MenuGraphics_RebuildUnitPropertyIconStates	keep	Copies the nine unit property-icon states and combines their equipped-item modifications for the strip renderer.
+func	func_020a9c48	MenuGraphics_StartSubDisplaySetupTask	keep	Clears and fills the shared setup arguments and creates MenuGraphics_RunSubDisplaySetupTask.
+func	func_020aa05c	MenuGraphics_FinishAndUploadSharedResourcesThunk	keep	Returns MenuGraphics_FinishAndUploadSharedResources through the unchanged forwarding wrapper.
+func	func_020aa33c	MenuGraphics_UpdateSubDisplayTransitionState	keep	Advances the shared sub-display transition states and their resource-load, upload and unit-strip refresh paths.
+func	func_020aa964	MenuGraphics_DrawAndAdvanceSubDisplayTransitions	keep	Draws the sub-display state and advances the existing scroll, scale and resource transitions before queuing sub-OAM.
+func	func_020adbc0	MenuGraphics_GetUnitStripUnitByWrappedIndex	keep	Returns the collected strip unit at the wrapped index under the original nonzero-count assumption.
+func	func_020b2968	UiObj_UpdateTreesAndReleasePending	keep	Dispatches update message eight through matching trees, releases pending roots and updates enabled image offsets.
+func	func_020b2aac	UiObj_DispatchInputToActiveTrees	keep	Dispatches the original message-twelve template through active matching trees, where widget handlers consume it as focus input.
+func	func_020bcacc	BattleMapObject_GetTileDataRecordPool	keep	Returns the secondary-save tile-data pool scanned by BattleMapObject_AcquireTileDataRecord and the entry accessors.
+func	func_020bcb88	SaveData_GetSceneLoadParameters	keep	Returns the saved scene parameter record read by scene transitions, map selection and the scene-load parameter accessors.
+func	func_020bcea8	SaveData_UpdateSavedBattleSlotIndexForUnit	keep	Stores the battle-slot index of a matching unit in saved state, retaining the scan's last-match behavior.
+func	func_020bd0cc	Unit_AppendIndexToSavedByteList	keep	Marks the eligible unit and places its index plus one into the first empty slot of the saved eight-byte list.
+func	func_020bd290	SaveData_AdjustChargeAmountClamped	keep	Narrows the adjusted saved charge to signed sixteen bits before clamping to zero through 9999 and returning the signed excess.
+func	func_020bdd30	BattleMenu_BuildAbilityChoicesByMode	keep	Builds mode-selected ability text and value choices and applies the original availability and disable tests.
+func	func_020bf380	BattleMenu_ProcessRootChoiceExit	keep	Processes the root-choice exit by clearing the active object, releasing message groups and help UI, and storing the exit result.
+func	func_020c00ec	BattleMenu_SetChoiceResult	keep	Copies the four-word menu choice result into shared state or clears it for a null argument.
+func	func_020c020c	Scene_StartMenuTaskThunk	keep	Forwards to the guarded scene-menu task creator used by ScriptBuiltin_RunSceneMenu.
+func	func_020c09ec	Battle_IsActorTileAllowedBySearchAndObjects	keep	Applies actor tile-search and map-object restrictions while retaining the original fallback coordinate condition and raw cost limit.
+func	func_020c0d74	Battle_GetAiTargetTileIndexList	keep	Returns the selected AI target tile-index array with the count halfword consumed by sorting and membership helpers.
+func	func_020c2a20	Battle_ResolveUnitAiProgramIndex	keep	Resolves the configured AI program index with the existing flag overrides before Battle_InitializeUnitAiRuntime loads that program.
+func	func_020c2fec	Battle_MarkUnitAiScriptWorkerComplete	keep	Sets the AI worker completion flag which prevents Battle_QueueUnitAiScriptWorker from re-enqueuing it.
+func	func_020c3980	Battle_GetListedAiAbilityValue	keep	Finds the ability in either AI list and returns its associated halfword later copied to the queued action command.
+func	func_020c4110	Battle_SortAiAbilityListByMode	keep	Detaches the selected AI ability list, sorts its node pointers with the mode comparator and rebuilds the list in sorted order.
+func	func_020c4364	Battle_BuildScoredAiTargetTileList	keep	Builds the scored unique AI target-tile list under the original ability, footprint, reachability and mode-specific guards.
+func	func_020c4c84	Battle_BuildAiAbilityCandidateAtCurrentTile	keep	Adds the scored current-tile ability candidate when its footprint intersects the target unit.
+func	func_020c4f6c	Battle_BuildAiAbilityCandidatesForUnitTarget	keep	Enumerates permitted ability positions for the target unit and appends the scored candidates after footprint and optional arc tests.

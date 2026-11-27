@@ -1,0 +1,54 @@
+func	func_020c610c	Battle_FindUnitReachableDestinationTowardTile	keep	func_020c610c follows path predecessors within the unit's movement limit and tile filters, returning the actor tile when no path grid exists.
+func	func_020c61e4	Battle_ClassifyUnitAiTileReachability	keep	The body returns the four raw classifications from full reachability, movement-limited reachability and equality with the unit's current tile.
+func	func_020c9488	Battle_FindReachableDestinationNearTile	keep	The body sorts grid indices by distance to the supplied tile and tries the reachable-destination helper, preserving its unusual initial count.
+func	func_020c965c	Battle_FindAiActionCandidateIndexByKey	keep	The wrapper searches Battle_FindAiActionCandidateIndex from zero using the primary key and disabled secondary key.
+func	func_020d1020	BattleEffect_InitializeActorPaletteAndTransforms	keep	The body initializes common effect state, selects actor records, prepares optional palette copies and calls BattleEffect_UpdateActorPaletteAndTransforms.
+func	func_020d3be4	Scene3D_InitEnvironmentCommandReader	keep	The body stores the command-buffer pointer and its initial byte cursor, which func_020d3bf4 then advances while reading commands.
+func	func_020d3e28	Scene3D_SortEnvironmentGroups	keep	The body stably bubble-sorts the environment-group records by their signed halfword ordering field.
+func	func_020d3f10	Scene3D_ExecuteEnvironmentCommand	keep	The command reader dispatches allocation, resource loading, background instance, transform, color and group configuration cases for Scene3D_ProcessEnvironmentCommandStream.
+func	func_020d47f8	Scene3D_StepWrappingBackgroundMotion	keep	The body advances both position interpolators, wraps against the selected group's bounds and restarts interpolation after completion or wrapping.
+func	func_020d6c9c	EfxElement_SetSceneOffsetScale	keep	The stored multiplier scales scene-effect offsets before the map, battle-view and projection offset setters in EfxElement_ApplySceneColorAndTransforms.
+func	func_020d7318	BattleScriptNative_RunCounterTask	keep	BattleScriptNative_StartCounterTask resets the shared counter and installs this task body, which increments it on each invocation.
+func	func_020d8b00	BattleScriptNative_PauseUnitAnimationAtLayerEvents	keep	The builtin optionally queues an animation, pauses selected layers at matching events, clears those layer pauses and finally pauses the actor animation.
+func	func_020da22c	BattleScriptNative_SetSharedAttachmentOffset	keep	The builtin passes its byte index and signed-byte coordinates to EfxTransform_SetSharedAttachmentOffset.
+func	func_020da3d8	BattleScriptNative_ReadConfiguredPositionAndFlag	keep	The builtin writes the coordinates returned by Dir_ReadPositionAndTestFlag and stores that function's flag in the VM result.
+func	func_020da434	BattleScriptNative_FindConfiguredPositionGroup	keep	The builtin narrows its two coordinates to bytes and stores Dir_FindConfiguredPositionGroup's result in the VM result.
+func	func_020daac8	UiWindow_BuildChildRequestSequence	keep	The body builds child-request descriptors and command entries, queries the parent's handler for child data and shows the full-screen sequence host.
+func	func_020dc5e4	UiWindow_HandleSavedCounterAdjustmentMessage	keep	The message handler loads the adjustment resource, applies four saved-counter adjustments when ready and destroys the host and its resource through lifecycle messages.
+func	func_020dca44	UiWindow_BuildBattleClearSequence	keep	The body uses the keyed resource data_0211e070 to assemble the battle-clear sequence's request, resource, delay and fade commands.
+func	func_020dd344	UiWindow_IsUnitFaceTexturePending	keep	The body returns the matching shared face slot's signed pending bit, which the face-text handler polls before replacing text.
+func	func_020dd3b4	UiWindow_CountSharedFaceTextureSlotsByMode	keep	The body counts the two shared face slots under the raw empty, pending or occupied-nonpending mode selector.
+func	func_020dd6f8	UiWindow_UpdateUnitFaceTextStats	keep	The body updates the selected unit's numeric values, palette choices, status image and percentage gauge in the face/text layout.
+func	func_020de63c	UiTextPanel_PositionForMessage	keep	The body positions the panel using layout and group offsets, then adjusts for measured message width and the anchored side.
+func	func_020df370	UiWindow_DrawUnitSummaryRow	keep	The row callback assigns the unit-summary label and value messages and mirrors the value helper's flag onto both text elements.
+func	func_020e6570	UnitActor_SelectNextStatusIcon	keep	The body advances and wraps the current status-icon index within 73 positions until reaching a selected bit.
+func	func_020e6d14	UnitActor_GetSelectedStatusIconOrdinal	keep	The body counts selected icon bits through the current index and the unit-strip renderer displays the resulting ordinal.
+func	func_020e71b0	MenuGraphics_StepKeyedVisualCurves	keep	The body evaluates the keyed visual's three phase curves, advances their clock by two and resets the middle-phase clock when its completion predicate holds.
+func	func_020e7230	MenuGraphics_ReadKeyedVisualCurve	keep	The body allocates counted time/value pairs, arithmetic-shifts each serialized time right by twelve and returns the next source position.
+func	func_020e8bd4	Graphics_QueueDisplayResourceEntryTransfer	keep	The body resolves an entry payload, queues its calculated byte count to the supplied graphics address and returns that payload pointer.
+func	func_020e91e8	Graphics_TraverseAnimatedDisplayNodes	keep	The body evaluates keyframes, builds transforms and opacity, applies palette operations, invokes the selected callback and recursively visits child and sibling display nodes.
+func	func_020ea514	Text_UpdateLineListEntryScreenPosition	keep	The installed line-list callback writes screen coordinates relative to the map view and preserves the alignment and attribute adjustments.
+func	func_020eae64	MenuGraphics_RunSubScreenMenuTask	keep	The task initializes sub-screen resources and tile text, then continuously renders menu counters, sprites, scrolling background and changing saved-state text.
+func	func_020ebcf8	MenuGraphics_IsSubScreenMenuTaskReady	keep	The getter returns the initialization-complete flag written by the sub-screen menu task before its rendering loop.
+func	func_020ebeac	BattleScript_LoadRuntimeTask	keep	The task loads the low script using the heap-five allocator, binds its VM and runtime owner and clears the owner's loading-task pointer.
+func	func_020ebef4	BattleScript_StartRuntimeLoad	keep	The body clears the runtime owner, stores its script selector, increments the battle runtime count and creates the load task with that owner.
+func	func_020ed764	BattleVisual_BuildTileToTileArc	keep	The body builds three floating-point arc controls between tile surfaces and samples collision/end state, including the alternate-height attempt.
+func	func_020ee3ac	BattleVisual_LoadIndicatorDisplayResources	keep	The body loads eight localized display resources, waits for reads, allocates texture and palette ranges and acquires the initial indicator resource.
+func	func_020eee24	BattleVisual_AcquireIndicatorQueueEntry	keep	The body clears a free indicator slot or removes a queued head for reuse, and BattleVisual_EnqueueUnitIndicator fills and links the returned entry.
+func	func_020ef2f8	BattleVisual_UpdateActiveDisplaysAndIndicatorQueues	keep	The body advances or releases each active display before calling BattleVisual_ProcessIndicatorQueues.
+func	func_020efa24	Unit_CheckInventoryEquipmentCandidate	keep	The body checks an inventory entry in the caller's copied equipment layout and adds stock and already-equipped-slot flags to Unit_CheckEquipment's result.
+func	func_020f1c18	Inventory_MatchesItemSelectionFilter	keep	The available-item list callers supply the item and selector to this item-data flag filter, whose combined case and permissive default are preserved.
+func	func_020fad24	BattleMapObject_IsTileAuxPlaybackAllowed	keep	The body derives auxiliary-playback permission from tile occupancy, the raw override bit and the saved selector consumed by BattleMapObject_RefreshAuxPlayback.
+func	func_020fbcf8	BattleMapObject_EnableAllTileAuxPlaybackOverrides	keep	The body sets every entry's tile override bit, bypassing the saved-selector requirement while leaving the permission predicate's occupancy exclusion intact.
+func	func_020fc46c	UiWindow_FormatSegmentedTextPage	keep	The body assembles the segmented page from unit and entry messages with table-selected suffixes and control codes, rejecting oversized encoded results.
+func	func_020fd3bc	UiWindow_PollSegmentedTextAdvance	keep	The poll advances its timer and tests allowed pad or touch input, including the last-page fade and delayed advance path.
+func	func_020fddb8	UiWindow_HandleUnitGrowthResultMessage	keep	The lifecycle handler builds and shows the unit growth-result layout, whose initializer applies Unit_AddGrowthProgress, then manages pulsing and render counters.
+func	func_0210486c	MenuGraphics_ReleaseSubTilemapSceneResources	keep	The body releases all sub-tilemap scene palettes, character resources, four tilemaps and sprites, resets scene state and releases the optional allocation through the original thunk ABI.
+func	func_02106de4	ItemMenu_InitializeItemListingFlags	keep	The body initializes each equipment item's listing bit from its item-data flag through the same stored bit read by ItemMenu_IsItemListed.
+func	func_02108378	ItemMenu_HandleItemListMessageHost	keep	The item-list host callback shows or hides its text panel and updates the existing lifecycle bits for its message cases.
+func	func_0210a5b8	ItemMenu_ResetEquipmentItemState	keep	The body clears the per-item retained equipment-state array and raises the refresh flag used when the shop exits to its queued script.
+func	func_0210a934	ItemMenu_UpdateEquipmentCostColorsTask	keep	The installed task waits for numeric-window kind 3 and changes its image colors according to the stored equipment cost versus saved balance.
+func	func_0210b070	ItemSelect_CollectOwnedItemsByCategory	keep	The body collects owned IDs in the selector's item range with an optional category filter and preserves its byte count and capacity rules.
+func	func_0210cf6c	SaveMenu_SetEncodingSeed	keep	The setter stores the byte advanced by SaveMenu_NextEncodingByte's multiply-by-five-plus-one encoding recurrence.
+func	func_0210d52c	SaveMenu_ReadDirectoryBlocks	keep	The wrapper passes the fixed directory length and zero backup offset to the blocking backup-read helper, preserving its result and follow-up-command handling.
+func	func_0211396c	EventScript_QueryAllocatedMapObjectTileCount	keep	The event-script value-query entry forwards to BattleMapObject_CountAllocatedTileDataRecords through its unchanged underdeclared ABI.
