@@ -1,0 +1,10 @@
+func	func_ov011_02133a04	PartyMenu_PollSelectionWindowFocus	keep	The OV011 selection-window state machine waits for map movement, acquires window focus when absent and returns its input-state code only after that acquisition.
+func	func_ov011_02134aec	PartyMenu_ShowSharedMessagePanelIfNeeded	keep	The OV011 list initializers show shared text panel 0x20 through this helper unless its state is already four.
+func	func_ov011_021363e8	PartyMenu_ProcessAbilityCategoryClearConfirmation	keep	The configured category-window result callback forwards the current grid index to ability-category clearing only for result zero and retains its zero return and original argument forwarding.
+func	func_ov011_02137f44	PartyMenu_ProcessAbilitySlotConfirmation	keep	The configured preview-window result callback applies the current ability-slot index only for result zero and returns the original close indicator.
+func	func_ov011_02139d20	PartyMenu_SelectPreviousNonemptyBank	keep	The banked-list input path scans backward with wraparound past empty banks and delegates the resulting index to PartyMenu_SelectBank.
+func	func_ov011_0213e8f8	PartyMenu_RetreatUnitEntryIndex	keep	The reverse unit-cycle path decrements and wraps the entry index while skipping empty units and conditionally property-mask 0x200 units.
+func	func_ov011_0213fd48	PartyMenu_MoveMapViewForLayout	keep	The party layout callers project the selected or fixed tile and request the original offset map-view move before clearing the one-shot flag.
+func	func_ov011_02140d24	PartyMenu_SetAllEntrySpritesWhiteColor	keep	The unit-record action flow applies the guarded PartyMenu_SetEntrySpriteWhiteColor helper to every entry in the signed context count.
+func	func_ov011_02142af8	MenuUnitSprite_UpdateWorldPositionFromTile	keep	The OV011 animation creation, transfer and reorder paths position the sprite instance at tile centers with map height scaled by sixteen.
+func	func_ov011_02142e84	Efx_InitializeSceneRuntimeThunk	keep	The OV011-qualified scene-lifecycle call reaches this exact Efx_InitializeSceneRuntime thunk without establishing any broader scene-owner identity.

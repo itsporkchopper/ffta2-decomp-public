@@ -1,0 +1,10 @@
+func	func_02042778	Mem_AllocateAndFreeLargestHeap6Block	keep	The heap-six wrapper queries that heap's largest block and allocates then frees it between the sprite cache evacuation and reallocation passes.
+func	func_020620c4	Unit_IsEligibleForCurrentOrderSelection	keep	The current-order refresh paths retain the selected unit only when this type-and-flag predicate succeeds, without testing the readiness getter result.
+func	func_02068ec4	ScriptBuiltin_ReleaseUnitTileSearchRequest	keep	The original instructions pass the actor's tile-search request to cancellation, then free it and clear the stored pointer before returning VM status two.
+func	func_0209570c	EventScript_PollLowerSubDisplayMessagePresentation	keep	The scene-mode callback loads the message group, starts the saved lower-subdisplay text transition and reports completion after the transition poll and group unload.
+func	func_02096a58	EventScript_GetEntryDataHeaderValue	keep	Reads the selected byte or little-endian halfword from the loaded entry header for placement and event-script callers, with zero for missing data or an invalid selector.
+func	func_0209cda4	EventScript_OpDeferSelectedUnitRemovalUntilQueuesEmpty	keep	The queue-empty continuation removes the operand-selected unit in reset mode zero, retaining selector 255's all-units and map-object cleanup branch.
+func	func_0209e188	EventScript_OpSetRemappedSceneActionMode	keep	Maps the opcode operand through the original mode remapping and writes the resulting byte with EventScript_SetSceneActionMode.
+func	func_0209e85c	EventScript_OpDeferFilteredBattleUnitRemovalUntilQueuesEmpty	keep	Installs removal mode one, the operand filter and the queue-empty predicate before the task dispatcher performs filtered battle-unit removal.
+func	func_0209ecb8	EventScript_OpPlaceMarkedRosterUnitsAndWait	keep	Places the marked roster units through Battle_PlaceFlaggedRosterUnitsAtEntryTiles and waits for resource and actor queues only when placement occurred.
+func	func_0209f0d4	EventScript_OpOpenFiveChoiceWindowAndWait	keep	Creates the five-choice window if absent and installs the callback that completes when its gUiWindows slot becomes null.

@@ -1,0 +1,21 @@
+func	func_0209f7e4	EventScript_OpWaitForResourceAndActorQueues	keep	The registered opcode installs Battle_AreResourceAndActorQueuesEmpty as its completion callback and returns wait status 0x15.
+func	func_0209f7f8	EventScript_OpAdvanceCalendarDays	keep	The registered opcode passes its day-count byte to SaveData_AdvanceCalendarDays and returns normal continuation status.
+func	func_020dc91c	UiWindow_BeginBattleClearSequenceChild	keep	The battle-clear child handler calls this initializer to set its four sequence commands, open the request and hide the selected element.
+func	func_020dfbe8	UiWindow_IsSavedCounterAdjustmentWindowAbsent	keep	The saved-counter adjustment opcode waits on this exact null test for the same window slot used by its constructor.
+func	func_020ef480	SaveData_AdvanceCalendarDay	keep	The calendar-advance and world-route callers increment the saved day through this helper, which wraps 241 to one and runs daily entry updates.
+func	func_020f2130	SaveData_ConvertClampedCalendarDateToDayIndex	keep	The countdown resolver uses this date conversion with zero rejection, month and day upper clamps and twenty-day-month indexing.
+func	func_020f2478	MenuWidget_BuildEntryGroupSummaryFromRecords	keep	The group-summary wrapper uses this record scan to collect matching group IDs, select the representative and incorporate saved state with the original indexing behavior.
+func	func_020f26a0	MenuWidget_DecodeEntryResultValues	keep	The entry-result getter uses this decoder to expand packed item counts and copy the scalar results and four signed counter changes.
+func	func_020f2824	MenuWidget_HasEntryResultValues	keep	The result filters test decoded scalar amounts, item count and signed counter changes through this null-safe predicate.
+func	func_020f2ec0	MenuWidget_TransitionEntryState	keep	The helper changes the saved entry state while maintaining ordering counters and conditionally setting group and result notification flags.
+func	func_020f4044	MenuWidget_ApplyEntryDayCountdown	keep	The helper applies the resolved countdown, dispatches its zero and negative sentinels and stores a positive countdown after the original state transition.
+func	func_020f4838	MenuWidget_RefreshEntryConditionState	keep	The daily and bulk refresh callers update saved entry state through prerequisite classification and the guarded group save-flag check.
+func	func_020f4f40	MenuWidget_GetEntryRequiredAmount	keep	The group-data builder compares this scaled, capped and optionally reduced amount against the selected saved counter.
+func	func_020f54d0	MenuWidget_RefreshAllEntryConditionStates	keep	The loaded-table guard precedes a loop refreshing all 512 entries through the same condition-state updater used by daily processing.
+func	func_020f5e38	MenuWidget_GetEntryResultBonusSelector	keep	The result-bonus and growth-bonus consumers interpret this saved selector while retaining its raw code domains.
+func	func_020fbfc0	UiWindow_SelectGroupedResultEntry	keep	The result sequence selects a stored related group entry when present or a reverse-scanned member with assigned units, otherwise returning the sentinel.
+func	func_020fc1b4	UiWindow_CalculateEntryUnitGrowthGain	keep	The growth-result child receives this mode-gated and stage-adjusted byte gain as the base component passed to Unit_AddGrowthProgress.
+func	func_020fc23c	UiWindow_CalculateEntryUnitGrowthBonus	keep	The growth-result child adds this capped slot-derived and selector-adjusted bonus to its base gain before Unit_AddGrowthProgress.
+func	func_020fe260	UiWindow_HandleEntryUnitGrowthResultsMessage	keep	The entry-growth result host creates its unit children and manages their input readiness, closing waits, sound and resource cleanup.
+func	func_020ffe08	UiWindow_BuildEntryResultGroupSelection	keep	The result sequence uses this helper to select an entry group, filter its members and initialize the original sequence flags.
+func	func_0210699c	MenuWidget_CollectFlagEnabledMessageIndices	keep	The message-index presence wrapper uses this enumeration of descriptor-selected saved flags with optional output and limit handling.
