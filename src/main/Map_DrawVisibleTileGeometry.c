@@ -5,119 +5,119 @@
 #pragma opt_lifetimes off
 
 
-typedef struct { u8 lo : 4; u8 hi : 4; } N;
-typedef struct { s16 a, b, c, d; } Rect;
-typedef struct { s16 v; u16 f : 1; } Cell;
+typedef struct { u8 lo : 4; u8 hi : 4; } MapHighlightPackedNibbleView;
+typedef struct { s16 left, top, right, bottom; } MapHighlightViewportRect16;
+typedef struct { s16 baseDepth; u16 largerDepthBias : 1; } MapHighlightMergeCellView;
 typedef struct {
-    u32 f0; u8 f4; u8 pad[7];
-    u32 f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30;
-} OO;
+    u32 polygonMode; u8 alpha; u8 pad[7];
+    u32 textureFormat, textureCoordinateGeneration, textureWidthCode, textureHeightCode, textureRepeatMode, textureFlipMode, paletteZeroTransparent, textureAddress, paletteFormat, paletteAddress;
+} MapHighlightMaterialView;
 typedef struct {
     s16 x, y;
-    u16 f4, f6, f8;
-    u8 fa, fb;
+    u16 textureU, textureV, vertexColorBgr555;
+    u8 fa, bandCount;
     u32 w;
-    Cell c[4][2];
-} S;
-typedef struct { u8 w, h; u16 pad[4]; u16 cnt; } Hd;
+    MapHighlightMergeCellView mergeCells[4][2];
+} MapHighlightMergeBlockView;
+typedef struct { u8 widthTiles, heightTiles; u16 pad[4]; u16 highlightTileCount; } MapHighlightGridHeaderPrefix;
 typedef struct { u8 p[0x20]; } Pp;
 typedef struct { Pp *p; } Gp;
-typedef struct { u8 pad[8]; u8 d[2]; u8 pad2[2]; } C12;
+typedef struct { u8 pad[8]; u8 packedHalfBandDepthControls[2]; u8 pad2[2]; } MapHighlightCellDepthControlView;
 
 extern u8 *gMapControl;
-extern void *Map_ConfigureTileHighlightTexture(OO *, void *);
+extern void *Map_ConfigureTileHighlightTexture(MapHighlightMaterialView *, void *);
 extern u8 *Map_GetTileByteGridCell(void *, u32, u32);
-extern void Map_ApplyTileHighlightPalette(void *, void *, OO *, s32);
+extern void Map_ApplyTileHighlightPalette(void *, void *, MapHighlightMaterialView *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
-extern C12 *Map_GetCell(void *, u32, u32);
-extern s32 Map_InitTileHighlightGeometry(S *, C12 *, s32);
+extern MapHighlightCellDepthControlView *Map_GetCell(void *, u32, u32);
+extern s32 Map_InitTileHighlightGeometry(MapHighlightMergeBlockView *, MapHighlightCellDepthControlView *, s32);
 extern BOOL Map_IntersectsViewportRectangle(void *, void *);
-extern void Map_EmitMergedTileQuads(s32, S *, s32);
+extern void Map_EmitMergedTileQuads(s32, MapHighlightMergeBlockView *, s32);
 
-void Map_DrawVisibleTileGeometry(Hd *a0, void *b0)
+void Map_DrawVisibleTileGeometry(MapHighlightGridHeaderPrefix *highlightGridHeader, void *tileData)
 {
-    OO o;
-    S s;
-    Hd *l_a;
-    void *l_b;
-    u32 l_count;
-    s32 l_ret;
-    void *l_r;
-    s16 av_;
-    s16 bb_;
-    s16 c_;
-    Rect rc_;
-    s32 ret;
-    u8 x;
-    u8 *np;
-    C12 *cp;
-    u8 y, row, col;
+    MapHighlightMaterialView highlightMaterial;
+    MapHighlightMergeBlockView mergeBlock;
+    MapHighlightGridHeaderPrefix *highlightGrid;
+    void *tileDataForLookup;
+    u32 processedHighlightTileCount;
+    s32 geometryInitResult;
+    void *highlightTexture;
+    s16 worldX;
+    s16 worldHeight;
+    s16 worldZ;
+    MapHighlightViewportRect16 tileBounds;
+    s32 tileHeight;
+    u8 tileX;
+    u8 *tileCodeByte;
+    MapHighlightCellDepthControlView *tileCell;
+    u8 tileY, halfIndex, bandIndex;
 
-    l_a = a0;
-    l_b = b0;
-    l_count = 0;
-    l_r = Map_ConfigureTileHighlightTexture(&o, l_a);
-    if (l_r == 0) return;
-    *(vu32 *)0x40004a8 = (o.f28 >> 3) | (o.f0c << 26) | (o.f10 << 30) | (o.f14 << 20)
-        | (o.f18 << 23) | (o.f1c << 16) | (o.f20 << 18) | (o.f24 << 29);
-    *(vu32 *)0x40004a4 = (o.f4 << 16) | ((o.f0 << 4) | 0xc0);
+    highlightGrid = highlightGridHeader;
+    tileDataForLookup = tileData;
+    processedHighlightTileCount = 0;
+    highlightTexture = Map_ConfigureTileHighlightTexture(&highlightMaterial, highlightGrid);
+    if (highlightTexture == 0) return;
+    *(vu32 *)0x40004a8 = (highlightMaterial.textureAddress >> 3) | (highlightMaterial.textureFormat << 26) | (highlightMaterial.textureCoordinateGeneration << 30) | (highlightMaterial.textureWidthCode << 20)
+        | (highlightMaterial.textureHeightCode << 23) | (highlightMaterial.textureRepeatMode << 16) | (highlightMaterial.textureFlipMode << 18) | (highlightMaterial.paletteZeroTransparent << 29);
+    *(vu32 *)0x40004a4 = (highlightMaterial.alpha << 16) | ((highlightMaterial.polygonMode << 4) | 0xc0);
     *(vu32 *)0x4000480 = 0x7fff;
-    y = 0;
+    tileY = 0;
     goto ycond;
 ybody:
-    x = 0;
+    tileX = 0;
     goto xcond;
 xbody:
-    np = Map_GetTileByteGridCell(l_a, x, y);
-    if (np == 0) goto xnext;
-    if (((N *)np)->lo == 0) goto xnext;
-    Map_ApplyTileHighlightPalette(l_a, l_r, &o, ((N *)np)->lo);
-    MI_CpuFill8(&s, 0, 0x30);
-    s.f8 = 0x7fff;
-    s.fa = 0x1f;
-    ret = Map_GetTileHeight(x, y);
-    Map_TileToWorldPosition(&av_, &bb_, &c_, x, ret, y);
-    cp = Map_GetCell(l_b, x, y);
-    l_ret = Map_InitTileHighlightGeometry(&s, cp, ((N *)np)->lo);
-    row = 0;
+    tileCodeByte = Map_GetTileByteGridCell(highlightGrid, tileX, tileY);
+    if (tileCodeByte == 0) goto xnext;
+    if (((MapHighlightPackedNibbleView *)tileCodeByte)->lo == 0) goto xnext;
+    Map_ApplyTileHighlightPalette(highlightGrid, highlightTexture, &highlightMaterial, ((MapHighlightPackedNibbleView *)tileCodeByte)->lo);
+    MI_CpuFill8(&mergeBlock, 0, 0x30);
+    mergeBlock.vertexColorBgr555 = 0x7fff;
+    mergeBlock.fa = 0x1f;
+    tileHeight = Map_GetTileHeight(tileX, tileY);
+    Map_TileToWorldPosition(&worldX, &worldHeight, &worldZ, tileX, tileHeight, tileY);
+    tileCell = Map_GetCell(tileDataForLookup, tileX, tileY);
+    geometryInitResult = Map_InitTileHighlightGeometry(&mergeBlock, tileCell, ((MapHighlightPackedNibbleView *)tileCodeByte)->lo);
+    halfIndex = 0;
     goto rowcond;
 rowbody:
-    col = 0;
+    bandIndex = 0;
     goto colcond;
 colbody:
-    av_ = (((N *)&cp->d[row])->lo & (1 << col)) ? (s16)(((x + 1) << 5) + 0x10) : (s16)((x << 5) + 0x10);
-    s.c[col][row].v = av_ + c_;
-    if (((N *)&cp->d[row])->hi & (1 << col)) {
-        s.c[col][row].f = 1;
+    worldX = (((MapHighlightPackedNibbleView *)&tileCell->packedHalfBandDepthControls[halfIndex])->lo & (1 << bandIndex)) ? (s16)(((tileX + 1) << 5) + 0x10) : (s16)((tileX << 5) + 0x10);
+    mergeBlock.mergeCells[bandIndex][halfIndex].baseDepth = worldX + worldZ;
+    if (((MapHighlightPackedNibbleView *)&tileCell->packedHalfBandDepthControls[halfIndex])->hi & (1 << bandIndex)) {
+        mergeBlock.mergeCells[bandIndex][halfIndex].largerDepthBias = 1;
     }
-    col++;
+    bandIndex++;
 colcond:
-    if (col < s.fb) goto colbody;
-    row++;
+    if (bandIndex < mergeBlock.bandCount) goto colbody;
+    halfIndex++;
 rowcond:
-    if (row < 2) goto rowbody;
-    av_ = (x << 5) + 0x10;
-    s.x = (av_ - c_) >> 1;
-    s.y = ((av_ + c_) >> 2) - (bb_ >> 1);
-    s.x += 0x200;
-    s.y += 0x100;
-    s.x -= 0x10;
-    s.y -= 8;
-    rc_.a = s.x;
-    rc_.b = s.y;
-    rc_.c = s.x + 0x20;
-    rc_.d = s.y + s.fb * 8;
-    if (Map_IntersectsViewportRectangle(gMapControl + 0x20, &rc_) == 0) goto xnext;
-    Map_EmitMergedTileQuads(l_ret, &s, 0);
-    l_count = (u16)(l_count + 1);
-    if (l_count == l_a->cnt) return;
+    if (halfIndex < 2) goto rowbody;
+    worldX = (tileX << 5) + 0x10;
+    mergeBlock.x = (worldX - worldZ) >> 1;
+    mergeBlock.y = ((worldX + worldZ) >> 2) - (worldHeight >> 1);
+    mergeBlock.x += 0x200;
+    mergeBlock.y += 0x100;
+    mergeBlock.x -= 0x10;
+    mergeBlock.y -= 8;
+    tileBounds.left = mergeBlock.x;
+    tileBounds.top = mergeBlock.y;
+    tileBounds.right = mergeBlock.x + 0x20;
+    tileBounds.bottom = mergeBlock.y + mergeBlock.bandCount * 8;
+    if (Map_IntersectsViewportRectangle(gMapControl + 0x20, &tileBounds) == 0) goto xnext;
+    Map_EmitMergedTileQuads(geometryInitResult, &mergeBlock, 0);
+    processedHighlightTileCount = (u16)(processedHighlightTileCount + 1);
+    if (processedHighlightTileCount == highlightGrid->highlightTileCount) return;
 xnext:
-    x++;
+    tileX++;
 xcond:
-    if (x < l_a->w) goto xbody;
-    y++;
+    if (tileX < highlightGrid->widthTiles) goto xbody;
+    tileY++;
 ycond:
-    if (y < l_a->h) goto ybody;
+    if (tileY < highlightGrid->heightTiles) goto ybody;
 }

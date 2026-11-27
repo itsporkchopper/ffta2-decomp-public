@@ -3,7 +3,7 @@ typedef struct { u8 p[0x18]; u16 h; } T;
 extern s32 Unit_ResolveSelector(u32 a);
 extern s32 Unit_GetProperty(s32 o, s32 m);
 static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
-s32 func_0209efd0(void *s, u8 *a) {
+s32 EventScript_OpSetUnitAiProgramIndex(void *s, u8 *a) {
     T *t;
     s32 o = Unit_ResolveSelector(a[2]);
     if (z(o)) return 0x10;
