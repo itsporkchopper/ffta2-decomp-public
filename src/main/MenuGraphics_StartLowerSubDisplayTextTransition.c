@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_02130174[];
+extern u32 gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
 extern struct { u32 pad[3]; u8 *fc; } gMenuGraphicsSharedSubObjResource8LoadPrefix;
 extern void Bg_SetSubScroll(s32, s32, s32);
@@ -22,19 +22,19 @@ void MenuGraphics_StartLowerSubDisplayTextTransition(u32 a)
     s32 r6;
     s32 r7;
     vu16 *vc;
-    if (data_02130174[5] != 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX[5] != 6) {
         gMenuGraphicsLowerSubDisplayTextObjectId[1] = 0;
         r5 = 4;
     } else {
         gMenuGraphicsLowerSubDisplayTextObjectId[1] = 1;
         r5 = 4;
     }
-    data_02130174[5] = r5;
+    gMenuGraphicsSubDisplayTransitionOffsetX[5] = r5;
     Bg_SetSubScroll(2, 0x100, 0xc0);
-    ((s16 *)data_02130174)[0] = 0x100;
-    ((s16 *)data_02130174)[1] = 0;
+    ((s16 *)gMenuGraphicsSubDisplayTransitionOffsetX)[0] = 0x100;
+    ((s16 *)gMenuGraphicsSubDisplayTransitionOffsetX)[1] = 0;
     MenuGraphics_CreateLowerSubDisplayText(2, a);
-    data_02130174[8] = 1;
+    gMenuGraphicsSubDisplayTransitionOffsetX[8] = 1;
     if (gMenuGraphicsLowerSubDisplayTextObjectId[1] == 0) {
         return;
     }

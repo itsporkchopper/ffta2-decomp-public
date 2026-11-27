@@ -19,7 +19,7 @@ extern T510 data_02130510;
    base + offset, with function-scope statics), and they must be defined after
    MenuGraphics_UploadSubObjPaletteWithConditionalRelease to land at the ROM's offsets. This file owns .bss
    0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
-   the unit reach them through data_02130174 and gMenuGraphicsLowerSubDisplayTextObjectId. */
+   the unit reach them through gMenuGraphicsSubDisplayTransitionOffsetX and gMenuGraphicsLowerSubDisplayTextObjectId. */
 extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJPltt(u32, u32, u32);
@@ -41,7 +41,7 @@ void MenuGraphics_UploadSubObjPaletteWithConditionalRelease(void)
 }
 
 /* .bss block of the TU: 0x02130174 */
-s16 data_02130174 = 0;      /* +0x00 */
+s16 gMenuGraphicsSubDisplayTransitionOffsetX = 0;      /* +0x00 */
 static s16 v2 = 0;          /* +0x02 */
 static s32 b04 = 0;
 static s32 b08 = 0;
@@ -110,7 +110,7 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
     s32 r4;
     s32 t;
     void *entry;
-    static u32 v30 = 0;     /* data_02130174 + 0x30..0x44: used by this function only */
+    static u32 v30 = 0;     /* gMenuGraphicsSubDisplayTransitionOffsetX + 0x30..0x44: used by this function only */
     static s32 v34 = 0;
     static s32 v38 = 0;
     static s32 v3c = 0;
@@ -131,21 +131,21 @@ void MenuGraphics_UpdateSubDisplayTransitionState(void)
         MenuGraphics_DestroySubDisplayMessageTextIfValid(&x4);
         return;
     case 2:
-        data_02130174 -= 4;
-        if (data_02130174 > 0) return;
-        data_02130174 = 0;
+        gMenuGraphicsSubDisplayTransitionOffsetX -= 4;
+        if (gMenuGraphicsSubDisplayTransitionOffsetX > 0) return;
+        gMenuGraphicsSubDisplayTransitionOffsetX = 0;
         t = v30;
         v30 = t + 1;
         if ((u32)t <= 0x14) return;
         v30 = 0;
-        data_02130174 = 0x100;
+        gMenuGraphicsSubDisplayTransitionOffsetX = 0x100;
         state = 3;
         return;
     case 3:
-        data_02130174 -= 0xc;
-        if (data_02130174 > 0) return;
+        gMenuGraphicsSubDisplayTransitionOffsetX -= 0xc;
+        if (gMenuGraphicsSubDisplayTransitionOffsetX > 0) return;
         r4 = Obj_GetTileTextMessageId(gMenuGraphicsUpperLabelTextObjectId);
-        data_02130174 = 0;
+        gMenuGraphicsSubDisplayTransitionOffsetX = 0;
         if (Obj_GetTileTextSubBgLayer(gMenuGraphicsUpperLabelTextObjectId) == 1) return;
         x0 = gMenuGraphicsUpperLabelTextObjectId;
         MenuGraphics_CreateUpperSubDisplayText(1, r4);

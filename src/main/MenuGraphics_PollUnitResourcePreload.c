@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x280]; u8 f280[0x20]; u8 f2a0[0x40]; u32 f2e0; u32 f2e4; u32 f2e8; u32 f2ec; u8 f2f0; u8 pad2[3]; } E;
 typedef struct { u8 pad[0x90]; E e[0x18]; } W;
 extern W *data_0213050c;
-extern u32 data_02130174[];
+extern u32 gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern u32 gMenuGraphicsLowerSubDisplayTextObjectId[];
 extern void MenuGraphics_InitializeState(void);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
@@ -22,7 +22,7 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
     s32 ok;
     E *e;
     ok = 1;
-    if (data_02130174[5] != 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX[5] != 6) {
         return 0;
     }
     if (gMenuGraphicsLowerSubDisplayTextObjectId[0x15] != 0) {
@@ -66,8 +66,8 @@ s32 MenuGraphics_PollUnitResourcePreload(void)
     }
     if (ok != 0) {
         gMenuGraphicsLowerSubDisplayTextObjectId[0x15] = 1;
-        data_02130174[5] = 7;
-        data_02130174[7] = 1;
+        gMenuGraphicsSubDisplayTransitionOffsetX[5] = 7;
+        gMenuGraphicsSubDisplayTransitionOffsetX[7] = 1;
     }
     return ok;
 }

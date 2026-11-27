@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u32 pad[2]; u32 f8; } data_02130174;
+extern struct { u32 pad[2]; u32 f8; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern u8 gAtlRomIndexPath[];
 extern u32 FileEntry_Open(void *);
 extern u32 FileEntry_GetSize(u32);
@@ -11,7 +11,7 @@ void MenuGraphics_LoadUnitArchiveIndex(void)
     u32 h, n;
     h = FileEntry_Open(gAtlRomIndexPath);
     n = FileEntry_GetSize(h);
-    data_02130174.f8 = Mem_AllocFromHeap(0, n, 6, 0);
-    FileEntry_ReadBlocking(h, data_02130174.f8, n);
+    gMenuGraphicsSubDisplayTransitionOffsetX.f8 = Mem_AllocFromHeap(0, n, 6, 0);
+    FileEntry_ReadBlocking(h, gMenuGraphicsSubDisplayTransitionOffsetX.f8, n);
     FileEntry_Close(h);
 }

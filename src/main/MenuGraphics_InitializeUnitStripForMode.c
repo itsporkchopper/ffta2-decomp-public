@@ -3,7 +3,7 @@ typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 s
 typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 f6c1; u8 pad2[0x14]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } G5;
 typedef struct { u8 pad[0x2e0]; s32 f2e0; s32 f2e4; s32 f2e8; s32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } E;
 typedef struct { u8 b0; u8 pad[3]; s32 f4; u8 pad2[8]; } Slot;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[4]; s32 f1c; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern G5 data_02130510;
 extern struct { u8 pad[0x90]; E e[0x18]; } *data_0213050c;
 extern s32 data_02130c04[];
@@ -43,33 +43,33 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
     s32 j;
     E *p;
     s32 buf[9];
-    if (data_02130174.fc == 0) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0) {
         return 0;
     }
-    switch (data_02130174.f14) {
+    switch (gMenuGraphicsSubDisplayTransitionOffsetX.f14) {
     case 0:
         MenuGraphics_StartSubDisplayMessageTransition(0);
         return 0;
     case 1:
         if (MenuGraphics_GetSubDisplayMessageTransitionState() == 2) {
-            data_02130174.f14 = 5;
-            *(s16 *)((u8 *)&data_02130174 + 2) = -30;
+            gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 5;
+            *(s16 *)((u8 *)&gMenuGraphicsSubDisplayTransitionOffsetX + 2) = -30;
         }
         return 0;
     case 2:
     case 3:
         if (MenuGraphics_GetUpperSubDisplayTextTransitionState() == 2) {
-            data_02130174.f14 = 5;
-            *(s16 *)((u8 *)&data_02130174 + 2) = -30;
+            gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 5;
+            *(s16 *)((u8 *)&gMenuGraphicsSubDisplayTransitionOffsetX + 2) = -30;
         }
         return 0;
     case 4:
     case 5:
         return 0;
     case 6:
-        if (data_02130174.f1c != 0) {
+        if (gMenuGraphicsSubDisplayTransitionOffsetX.f1c != 0) {
             MenuGraphics_InitializeState();
-            data_02130174.f1c = 0;
+            gMenuGraphicsSubDisplayTransitionOffsetX.f1c = 0;
         }
         break;
     case 12:
@@ -82,7 +82,7 @@ s32 MenuGraphics_InitializeUnitStripForMode(s32 mode) {
     default:
         return 1;
     }
-    data_02130174.f14 = 7;
+    gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 7;
     i = 0;
     data_02130510.f6c0 = 1;
     data_02130510.f6c1 = 0xff;

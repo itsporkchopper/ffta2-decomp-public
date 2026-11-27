@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x2f2]; u8 f2f2 : 1; u8 pad2[0x2f4 - 0x2f3]; } B;
 typedef struct { u8 e[0x90]; B b[0x18]; } G;
 extern G *data_0213050c;
-extern char data_02130174[];
+extern char gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern char gAtlPakPath[];
 extern char abs_00000101[];
 extern char abs_00000102[];
@@ -55,7 +55,7 @@ s32 MenuGraphics_BeginUnitResourceRead(void *o, void **hp, s32 *szp, s32 a3)
         FileEntry_Close(*hp);
         *hp = 0;
     }
-    *hp = FileEntry_OpenPacked(*(void **)(data_02130174 + 8), gAtlPakPath, r4, 1);
+    *hp = FileEntry_OpenPacked(*(void **)(gMenuGraphicsSubDisplayTransitionOffsetX + 8), gAtlPakPath, r4, 1);
     *szp = FileEntry_GetSize();
     if (a3 == 0) {
         a3 = Mem_AllocSigned(5, *szp);

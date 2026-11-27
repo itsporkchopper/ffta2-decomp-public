@@ -23,68 +23,68 @@ extern void ScriptVm_PushArguments(u32 a, const char *b, u32 c);
 extern void ScriptVm_CallFunction(u32 a, u32 b, u32 c);
 extern const char gBattleAbilityTargetSelectionCompletionArgumentFormat[];
 
-typedef struct { u32 w[4]; } S16;
-typedef struct { u8 pad[0xc]; S16 s; } O;
-typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; u32 w910; u8 pad2[0x18]; u32 w92c; } W;
-typedef struct { u32 a; u32 b; u32 c; u32 d; } B;
+typedef struct { u32 selectionWords[4]; } BattleCommandSelectionWordsView;
+typedef struct { u8 pad[0xc]; BattleCommandSelectionWordsView selection; } BattleTargetActionCommandView;
+typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*waitCallback)(u32); } *taskContext; u32 battleScriptVm; u8 pad2[0x18]; u32 queuedCommandHead; } BattleTargetSelectionContextView;
+typedef struct { u32 abilityId; u32 abilityEntryIndex; u32 c; u32 d; } BattleDirectionAbilitySelectionView;
 
-u32 Battle_RunAbilityTargetSelection(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
+u32 Battle_RunAbilityTargetSelection(BattleTargetActionCommandView *actionCommand, u8 *battleContext, u32 actingUnit, u32 d, BattleCommandSelectionWordsView *commandSelection, u32 choiceConfiguration, u32 g, u32 inputPolicyUnit)
 {
-    u32 r;
-    s8 v1;
-    s32 v2;
-    u8 *p;
-    B buf;
+    u32 targetSelectionResult;
+    s8 targetTileX;
+    s32 targetTileY;
+    u8 *unitActor;
+    BattleDirectionAbilitySelectionView directionSelection;
 
-    a->s = *e;
+    actionCommand->selection = *commandSelection;
     Map_SetTileHighlightDrawingEnabled(0);
     if (g != 0) {
-        MI_CpuFill8(&buf, 0, 0x10);
-        buf.a = 0x31f;
-        buf.b = 0;
-        r = Battle_RunAbilityDirectionSelection((u32)a, b, c, &buf, f, 1, h);
-    } else if (d == 0 && Ability_PrefersDirectionTargetSelection((u16)e->w[0]) != 0) {
-        r = Battle_RunAbilityDirectionSelection((u32)a, b, c, e, f, 0, h);
-    } else if (d != 0 || Ability_PrefersActorCenteredTargetSelection((u16)e->w[0]) != 0 || (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && Battle_UsesAutomaticUnitCommandInput(c) != 0) || Ability_UsesTargetModeEighteen((u16)e->w[0]) != 0) {
-        s16 sx;
-        s16 sy;
-        p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
-        sx = *(s16 *)(p + 0x30);
-        sy = *(s16 *)(p + 0x34);
-        v1 = (s8)(sx / 32);
-        v2 = (s8)(sy / 32);
-        if (Ability_HasOperation0FWithTargetModeNineteen((u16)e->w[0]) != 0 && Battle_UsesAutomaticUnitCommandInput(h) != 0) {
-            u8 *q = (u8 *)((W *)(b + 0xc000))->w92c;
-            v1 = (s8)q[0x18];
-            v2 = (s8)q[0x19];
+        MI_CpuFill8(&directionSelection, 0, 0x10);
+        directionSelection.abilityId = 0x31f;
+        directionSelection.abilityEntryIndex = 0;
+        targetSelectionResult = Battle_RunAbilityDirectionSelection((u32)actionCommand, battleContext, actingUnit, &directionSelection, choiceConfiguration, 1, inputPolicyUnit);
+    } else if (d == 0 && Ability_PrefersDirectionTargetSelection((u16)commandSelection->selectionWords[0]) != 0) {
+        targetSelectionResult = Battle_RunAbilityDirectionSelection((u32)actionCommand, battleContext, actingUnit, commandSelection, choiceConfiguration, 0, inputPolicyUnit);
+    } else if (d != 0 || Ability_PrefersActorCenteredTargetSelection((u16)commandSelection->selectionWords[0]) != 0 || (Ability_HasOperation0FWithTargetModeNineteen((u16)commandSelection->selectionWords[0]) != 0 && Battle_UsesAutomaticUnitCommandInput(actingUnit) != 0) || Ability_UsesTargetModeEighteen((u16)commandSelection->selectionWords[0]) != 0) {
+        s16 actorWorldX;
+        s16 actorWorldZ;
+        unitActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, actingUnit);
+        actorWorldX = *(s16 *)(unitActor + 0x30);
+        actorWorldZ = *(s16 *)(unitActor + 0x34);
+        targetTileX = (s8)(actorWorldX / 32);
+        targetTileY = (s8)(actorWorldZ / 32);
+        if (Ability_HasOperation0FWithTargetModeNineteen((u16)commandSelection->selectionWords[0]) != 0 && Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0) {
+            u8 *queuedAction = (u8 *)((BattleTargetSelectionContextView *)(battleContext + 0xc000))->queuedCommandHead;
+            targetTileX = (s8)queuedAction[0x18];
+            targetTileY = (s8)queuedAction[0x19];
         }
-        r = Battle_RunAbilityTargetSelectionByType((u32)a, b, c, p, (u32 *)e, f, (u8)v1, (u8)v2, 0, 0, 0, d, h);
+        targetSelectionResult = Battle_RunAbilityTargetSelectionByType((u32)actionCommand, battleContext, actingUnit, unitActor, (u32 *)commandSelection, choiceConfiguration, (u8)targetTileX, (u8)targetTileY, 0, 0, 0, d, inputPolicyUnit);
     } else {
-        p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
-        if (Battle_UsesAutomaticUnitCommandInput(h) == 0) {
-            MapCursor_SetModeForAbility(h, (u16)e->w[0], 1);
+        unitActor = UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, actingUnit);
+        if (Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) == 0) {
+            MapCursor_SetModeForAbility(inputPolicyUnit, (u16)commandSelection->selectionWords[0], 1);
             Battle_SetUnitSelectionEnabled(1);
-            ((W *)(b + 0xc000))->t->f(1);
+            ((BattleTargetSelectionContextView *)(battleContext + 0xc000))->taskContext->waitCallback(1);
         } else {
-            MapCursor_SetModeForAbility(h, (u16)e->w[0], 4);
+            MapCursor_SetModeForAbility(inputPolicyUnit, (u16)commandSelection->selectionWords[0], 4);
             Battle_SetUnitSelectionEnabled(0);
-            Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+            Task_WaitForInputOrTimeout(*(u32 *)(battleContext + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         }
-        r = Battle_RunAbilityTargetTileSelection((u32)a, b, c, p, (u32 *)e, f, h);
+        targetSelectionResult = Battle_RunAbilityTargetTileSelection((u32)actionCommand, battleContext, actingUnit, unitActor, (u32 *)commandSelection, choiceConfiguration, inputPolicyUnit);
     }
-    UnitActor_ResetLinkedListColors(b + 0x1b8 + 0x9c00);
+    UnitActor_ResetLinkedListColors(battleContext + 0x1b8 + 0x9c00);
     Map_ClearAllTileHighlightCodes();
     Map_SetTileHighlightDrawingEnabled(0);
     Battle_SetUnitWindowSelectionFromUnit(0, 1);
-    if (Battle_UsesAutomaticUnitCommandInput(h) != 0) {
-        Battle_RemoveFirstActionCommand(b);
-        Task_WaitForInputOrTimeout(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
+    if (Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0) {
+        Battle_RemoveFirstActionCommand(battleContext);
+        Task_WaitForInputOrTimeout(*(u32 *)(battleContext + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
-        ((W *)(b + 0xc000))->t->f(1);
+        ((BattleTargetSelectionContextView *)(battleContext + 0xc000))->taskContext->waitCallback(1);
     }
     MapCursor_SetMode(0);
     Battle_SetUnitSelectionEnabled(0);
-    ScriptVm_PushArguments(((W *)(b + 0xc000))->w910, gBattleAbilityTargetSelectionCompletionArgumentFormat, c);
-    ScriptVm_CallFunction(((W *)(b + 0xc000))->w910, 5, 1);
-    return r;
+    ScriptVm_PushArguments(((BattleTargetSelectionContextView *)(battleContext + 0xc000))->battleScriptVm, gBattleAbilityTargetSelectionCompletionArgumentFormat, actingUnit);
+    ScriptVm_CallFunction(((BattleTargetSelectionContextView *)(battleContext + 0xc000))->battleScriptVm, 5, 1);
+    return targetSelectionResult;
 }

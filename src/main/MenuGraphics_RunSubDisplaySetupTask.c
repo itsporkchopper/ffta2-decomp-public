@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u32 f4; u32 f8; void (*cb)(s32); } T;
 typedef struct { u16 h0; u16 h2; u8 a : 1; u8 b : 1; u8 c : 1; } ZZ;
 extern ZZ gMenuGraphicsSubDisplaySetupStateStorage;
-extern struct { u8 pad[0x14]; u32 f14; } data_02130174;
+extern struct { u8 pad[0x14]; u32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern s32 MenuGraphics_PrepareSubDisplayForMenu(s32);
 extern void MenuGraphics_ClearUnitPreviewEntries(void);
@@ -33,7 +33,7 @@ void MenuGraphics_RunSubDisplaySetupTask(T *s)
 goto c1;
 b1: s->cb(1);
 c1: if (MenuGraphics_PrepareSubDisplayForMenu(1) == 0) goto b1;
-    data_02130174.f14 = 0xc;
+    gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 0xc;
     if (gMenuGraphicsSubDisplaySetupStateStorage.b == 1) {
         *(u8 *)((u8 *)&data_02130510 + 0x76d) = 1;
         MenuGraphics_ClearUnitPreviewEntries();

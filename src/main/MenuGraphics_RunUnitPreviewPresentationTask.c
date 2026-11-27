@@ -7,7 +7,7 @@ extern u8 gJobLabelTextureCacheKeyStorage;
 extern u8 gMenuGraphicsSharedSubObjPaletteResource7;
 extern struct { u8 pad[0x864]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 f3 : 1; u32 f4 : 1; u32 f5 : 1; u32 f6 : 1; u32 f7 : 1; u32 f8 : 1; } data_02130510;
 extern struct { u32 pad[7]; u32 f1c; } data_02130174x;
-extern u32 data_02130174[];
+extern u32 gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern void MenuGraphics_BeginUnitStripMarkerDrop(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
@@ -172,7 +172,7 @@ after:
         *p = *p & ~3;
         p[1] = (p[1] & ~3) | 2;
     }
-    if (data_02130174[7] != 0) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX[7] != 0) {
         UnitList_CollectUnits(8, 0, buf, 6);
     } else {
         UnitList_CollectUnits(2, 0, buf, 6);

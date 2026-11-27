@@ -2,37 +2,37 @@
 
 #pragma opt_common_subs off
 
-typedef struct C {
+typedef struct BattleMovementWaitContextView {
     u8 p0[0xc];
-    void (*fn)(s32 a);
-} C;
+    void (*waitCallback)(s32 a);
+} BattleMovementWaitContextView;
 
-typedef struct S {
+typedef struct BattleQueuedActionTargetTileView {
     u8 p0[0x18];
-    u8 b18, b19;
-} S;
+    u8 targetTileX, targetTileY;
+} BattleQueuedActionTargetTileView;
 
-typedef struct Q {
+typedef struct BattleTileSearchRequestPrefixView {
     u8 p0[0x14];
-    u8 b14;
-} Q;
+    u8 movementMode;
+} BattleTileSearchRequestPrefixView;
 
-typedef struct P {
+typedef struct UnitActorTileSearchPrefixView {
     u8 p0[0xc0];
-    Q *c0;
-} P;
+    BattleTileSearchRequestPrefixView *tileSearchRequest;
+} UnitActorTileSearchPrefixView;
 
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void MapCursor_SetMode(s32 a);
-extern P *UnitActor_FindByUnit(s32 a, s32 b);
-extern s32 Battle_IsTileSearchRequestQueued(Q *q);
+extern UnitActorTileSearchPrefixView *UnitActor_FindByUnit(s32 a, s32 b);
+extern s32 Battle_IsTileSearchRequestQueued(BattleTileSearchRequestPrefixView *q);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
-extern void Battle_HighlightTileSearchResults(Q *q, s32 a, s32 b);
-extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, C *d);
+extern void Battle_HighlightTileSearchResults(BattleTileSearchRequestPrefixView *q, s32 a, s32 b);
+extern void Battle_MoveCameraToUnitAndWait(s32 a, s32 b, s32 c, BattleMovementWaitContextView *d);
 extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
 extern u8 *Battle_GetContext(void);
-extern void Task_WaitForInputOrTimeout(C *c, s32 a, s32 b, s32 d, s32 e);
+extern void Task_WaitForInputOrTimeout(BattleMovementWaitContextView *c, s32 a, s32 b, s32 d, s32 e);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
@@ -46,67 +46,67 @@ extern s32 Pad_GetPressed(void);
 extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
 extern void UiTextPanel_HideGroup(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);
-extern s32 Battle_IsTileSearchDestinationAllowed(Q *q, s32 x, s32 y, s32 t);
+extern s32 Battle_IsTileSearchDestinationAllowed(BattleTileSearchRequestPrefixView *q, s32 x, s32 y, s32 t);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Map_SetTileHighlightCode(s32 a, s32 b, s32 c);
 extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 extern void Battle_RequestFirstCachedOrderUnitPreview();
-extern s32 Battle_BuildTileSearchPath(Q *q, u8 *buf, s32 x, s32 y);
+extern s32 Battle_BuildTileSearchPath(BattleTileSearchRequestPrefixView *q, u8 *buf, s32 x, s32 y);
 extern s32 abs(s32 v);
-extern void UnitActor_AnnotateMovementPath(P *p, u8 *buf, s32 x, s32 y, s32 z);
-extern void UnitActor_RunMovementWithCameraTracking(s32 a, P *p, u8 *buf, s32 d, C *c);
-extern void UnitActor_QueueStateAnimation(s32 a, P *p, s32 b);
+extern void UnitActor_AnnotateMovementPath(UnitActorTileSearchPrefixView *p, u8 *buf, s32 x, s32 y, s32 z);
+extern void UnitActor_RunMovementWithCameraTracking(s32 a, UnitActorTileSearchPrefixView *p, u8 *buf, s32 d, BattleMovementWaitContextView *c);
+extern void UnitActor_QueueStateAnimation(s32 a, UnitActorTileSearchPrefixView *p, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
-extern void UnitActor_SyncTilePlacementFromWorldPosition(P *p);
+extern void UnitActor_SyncTilePlacementFromWorldPosition(UnitActorTileSearchPrefixView *p);
 
-s32 Battle_RunUnitMovementSelection(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
+s32 Battle_RunUnitMovementSelection(s32 actorManager, s32 movingUnit, s32 c, s32 d, s32 p5, s32 p6, s32 p7, BattleMovementWaitContextView *waitContext)
 {
-    s32 x0;
-    s32 y0;
-    struct { u8 c10, c11, y12, x13; s16 v14[3]; u8 buf[0x80]; } w;
-    s32 r6;
-    s32 r5;
+    s32 initialSlotTileX;
+    s32 initialSlotTileY;
+    struct { u8 sourceTileY, sourceTileX, destinationTileY, destinationTileX; s16 cameraViewOffset[3]; u8 movementCommands[0x80]; } movementWork;
+    s32 movementSelected;
+    s32 destinationCostLimit;
     u8 *py;
     s32 r4;
-    s32 t34;
+    s32 unitMovementCostLimit;
     u8 *px;
-    P *p;
-    S *s;
-    u8 *tb;
+    UnitActorTileSearchPrefixView *unitActor;
+    BattleQueuedActionTargetTileView *queuedAction;
+    u8 *battleContext;
 
-    x0 = (u8)Unit_GetBattleSlotProperty(b, 0x2e);
-    y0 = (u8)Unit_GetBattleSlotProperty(b, 0x2f);
-    MapCursor_SetTilePosition(x0, y0);
+    initialSlotTileX = (u8)Unit_GetBattleSlotProperty(movingUnit, 0x2e);
+    initialSlotTileY = (u8)Unit_GetBattleSlotProperty(movingUnit, 0x2f);
+    MapCursor_SetTilePosition(initialSlotTileX, initialSlotTileY);
     MapCursor_SetMode(4);
-    p = UnitActor_FindByUnit(a, b);
+    unitActor = UnitActor_FindByUnit(actorManager, movingUnit);
 w1:
-    if (Battle_IsTileSearchRequestQueued(p->c0) != 0) {
-        cb->fn(1);
+    if (Battle_IsTileSearchRequestQueued(unitActor->tileSearchRequest) != 0) {
+        waitContext->waitCallback(1);
         goto w1;
     }
-    t34 = Unit_GetBattleSlotProperty(b, 0x34);
-    Battle_HighlightTileSearchResults(p->c0, (u8)Battle_GetUnitTileHighlightCode(b), (u16)t34);
-    Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
-    if (Battle_UsesAutomaticUnitCommandInput(b) != 0) {
-        s = *(S **)(Battle_GetContext() + 0xc92c);
-        Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
-        w.x13 = s->b18;
-        w.y12 = s->b19;
-        r6 = 1;
-        MapCursor_SetTilePosition(w.x13, w.y12);
+    unitMovementCostLimit = Unit_GetBattleSlotProperty(movingUnit, 0x34);
+    Battle_HighlightTileSearchResults(unitActor->tileSearchRequest, (u8)Battle_GetUnitTileHighlightCode(movingUnit), (u16)unitMovementCostLimit);
+    Battle_MoveCameraToUnitAndWait(actorManager, movingUnit, p5, waitContext);
+    if (Battle_UsesAutomaticUnitCommandInput(movingUnit) != 0) {
+        queuedAction = *(BattleQueuedActionTargetTileView **)(Battle_GetContext() + 0xc92c);
+        Task_WaitForInputOrTimeout(waitContext, 8, 1, 0xa9, 0);
+        movementWork.destinationTileX = queuedAction->targetTileX;
+        movementWork.destinationTileY = queuedAction->targetTileY;
+        movementSelected = 1;
+        MapCursor_SetTilePosition(movementWork.destinationTileX, movementWork.destinationTileY);
         Sound_PlayMenuEffect(6);
         Battle_SetUnitWindowSelectionFromUnit(0, 0);
-        Unit_GetTilePosition(b, &w.c11, &w.c10);
-        Map_CalculateTilePairViewOffset(w.v14, w.c11, w.c10, w.x13, w.y12);
-        Battle_StartFourPointCameraMove(w.v14[0], w.v14[1], 0x14);
-        r4 = r6;
+        Unit_GetTilePosition(movingUnit, &movementWork.sourceTileX, &movementWork.sourceTileY);
+        Map_CalculateTilePairViewOffset(movementWork.cameraViewOffset, movementWork.sourceTileX, movementWork.sourceTileY, movementWork.destinationTileX, movementWork.destinationTileY);
+        Battle_StartFourPointCameraMove(movementWork.cameraViewOffset[0], movementWork.cameraViewOffset[1], 0x14);
+        r4 = movementSelected;
         goto c2;
 w2:
-        cb->fn(r4);
+        waitContext->waitCallback(r4);
 c2:
         if (Battle_GetCameraMoveState() != 0) goto w2;
-        Task_WaitForInputOrTimeout(cb, 8, 1, 0xa9, 0);
+        Task_WaitForInputOrTimeout(waitContext, 8, 1, 0xa9, 0);
         Battle_GetContext();
         Battle_RemoveFirstActionCommand();
         Sound_PlayMenuEffect(1);
@@ -115,63 +115,63 @@ c2:
         UiTextPanel_Show(0, 3, 0x23de, 0);
         MapCursor_SetMode(1);
         Battle_SetUnitSelectionEnabled(1);
-        cb->fn(1);
-        r5 = t34;
-        r5 &= 0xffff;
+        waitContext->waitCallback(1);
+        destinationCostLimit = unitMovementCostLimit;
+        destinationCostLimit &= 0xffff;
         for (;;) {
             r4 = Battle_ApplyTouchConfirmCancel(Pad_GetPressed());
             if (r4 & 2) {
-                r6 = 0;
+                movementSelected = 0;
                 Sound_PlayMenuEffect(4);
                 UiTextPanel_HideGroup(0);
                 break;
             }
             if (r4 & 1) {
-                Map_GetCursorTile(&w.x13, &w.y12);
-                if (Battle_IsTileSearchDestinationAllowed(p->c0, w.x13, w.y12, r5) != 0) {
-                    r6 = 1;
+                Map_GetCursorTile(&movementWork.destinationTileX, &movementWork.destinationTileY);
+                if (Battle_IsTileSearchDestinationAllowed(unitActor->tileSearchRequest, movementWork.destinationTileX, movementWork.destinationTileY, destinationCostLimit) != 0) {
+                    movementSelected = 1;
                     Sound_PlayMenuEffect(1);
                     UiTextPanel_HideGroup(0);
                     break;
                 }
                 Sound_PlayMenuEffect(10);
             }
-            cb->fn(1);
+            waitContext->waitCallback(1);
         }
         Battle_SetUnitSelectionEnabled(0);
     }
-    if (r6 != 0) {
-        if ((u8)Unit_GetBattleSlotProperty(b, 0x2e) == w.x13 && (u8)Unit_GetBattleSlotProperty(b, 0x2f) == w.y12) {
-            r6 = 0;
+    if (movementSelected != 0) {
+        if ((u8)Unit_GetBattleSlotProperty(movingUnit, 0x2e) == movementWork.destinationTileX && (u8)Unit_GetBattleSlotProperty(movingUnit, 0x2f) == movementWork.destinationTileY) {
+            movementSelected = 0;
         } else {
-            MI_CpuFill8(w.buf, 0, 0x80);
+            MI_CpuFill8(movementWork.movementCommands, 0, 0x80);
             Map_ClearAllTileHighlightCodes();
-            Map_SetTileHighlightCode(w.x13, w.y12, (u8)Battle_GetUnitTileHighlightCode(b));
+            Map_SetTileHighlightCode(movementWork.destinationTileX, movementWork.destinationTileY, (u8)Battle_GetUnitTileHighlightCode(movingUnit));
             Map_SetTileHighlightDrawingEnabled(1);
             MapCursor_SetMode(0);
             Battle_SetUnitWindowSelectionFromUnit(0, 1);
             Battle_RequestFirstCachedOrderUnitPreview();
-            Battle_MoveCameraToUnitAndWait(a, b, p5, cb);
-            tb = Battle_GetContext();
-            *(s16 *)(tb + 0xc900 + 0x3e) = Battle_BuildTileSearchPath(p->c0, w.buf, w.x13, w.y12) - 1;
-            if (p->c0 == 0 || (p->c0 != 0 && p->c0->b14 == 3)) {
-                tb = Battle_GetContext();
-                r4 = abs(x0 - w.x13);
-                *(s16 *)(tb + 0xc900 + 0x3e) = r4 + abs(y0 - w.y12);
+            Battle_MoveCameraToUnitAndWait(actorManager, movingUnit, p5, waitContext);
+            battleContext = Battle_GetContext();
+            *(s16 *)(battleContext + 0xc900 + 0x3e) = Battle_BuildTileSearchPath(unitActor->tileSearchRequest, movementWork.movementCommands, movementWork.destinationTileX, movementWork.destinationTileY) - 1;
+            if (unitActor->tileSearchRequest == 0 || (unitActor->tileSearchRequest != 0 && unitActor->tileSearchRequest->movementMode == 3)) {
+                battleContext = Battle_GetContext();
+                r4 = abs(initialSlotTileX - movementWork.destinationTileX);
+                *(s16 *)(battleContext + 0xc900 + 0x3e) = r4 + abs(initialSlotTileY - movementWork.destinationTileY);
             }
-            r4 = Unit_GetBattleSlotProperty(b, 0x2e);
-            UnitActor_AnnotateMovementPath(p, w.buf, (u8)r4, (u8)Unit_GetBattleSlotProperty(b, 0x2f), 0);
-            UnitActor_RunMovementWithCameraTracking(a, p, w.buf, 2, cb);
-            UnitActor_QueueStateAnimation(a, p, 0);
+            r4 = Unit_GetBattleSlotProperty(movingUnit, 0x2e);
+            UnitActor_AnnotateMovementPath(unitActor, movementWork.movementCommands, (u8)r4, (u8)Unit_GetBattleSlotProperty(movingUnit, 0x2f), 0);
+            UnitActor_RunMovementWithCameraTracking(actorManager, unitActor, movementWork.movementCommands, 2, waitContext);
+            UnitActor_QueueStateAnimation(actorManager, unitActor, 0);
 w3:
-            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, b) == 0) {
-                cb->fn(1);
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, movingUnit) == 0) {
+                waitContext->waitCallback(1);
                 goto w3;
             }
-            Battle_RequestFirstCachedOrderUnitPreview(cb);
+            Battle_RequestFirstCachedOrderUnitPreview(waitContext);
         }
     }
     Map_ClearAllTileHighlightCodes();
-    if (Battle_UsesAutomaticUnitCommandInput(b) != 0) UnitActor_SyncTilePlacementFromWorldPosition(p);
-    return r6;
+    if (Battle_UsesAutomaticUnitCommandInput(movingUnit) != 0) UnitActor_SyncTilePlacementFromWorldPosition(unitActor);
+    return movementSelected;
 }

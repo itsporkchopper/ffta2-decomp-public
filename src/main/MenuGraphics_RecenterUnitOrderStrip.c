@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0; s16 f4; u8 p6[4]; s16 fa; s16 fc; u8 pe[2]; u8 f10[0x1d]; u8 fl : 1; u8 pad[2]; } Slot;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { Slot s[9]; s32 f1b0; u8 pad[0x6c0 - 0x1b4]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; } data_02130510;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern void MI_CpuFill8(void *, s32, s32);
@@ -21,7 +21,7 @@ s32 MenuGraphics_RecenterUnitOrderStrip(s32 a) {
     s32 n;
     s32 i;
     MI_CpuFill8(buf, 0, 0x24);
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
     if (data_02130510.f1b0 != 1) {

@@ -7,7 +7,7 @@ typedef struct { u16 v : 6; } W6;
 typedef struct { u16 p : 2; } P2;
 extern Ent gMenuGraphicsFirstUnitPreviewState[];
 extern struct { u8 pad[0x76f]; u8 f76f; } data_02130510;
-extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
+extern struct { u8 pad[0x10]; u32 f10; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern B *SaveData_GetSecondaryBlockThunk(void);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
@@ -103,5 +103,5 @@ b4:
 c4:
     if (EventAudio_IsTemporarySoundEffectPlayerTaskIdle() == 0) goto b4;
     }
-    data_02130174.f10 = 1;
+    gMenuGraphicsSubDisplayTransitionOffsetX.f10 = 1;
 }

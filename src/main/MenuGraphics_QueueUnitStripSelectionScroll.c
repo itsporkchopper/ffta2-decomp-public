@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 b0; u8 pad[3]; s32 f4; s32 ids[9]; u8 b2c; u8 b2d; u8 pad2[2]; } Ent;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern Ent data_0213073c[];
 typedef struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; u8 pad4[0xf7]; u32 f864; } G5;
 extern G5 data_02130510;
@@ -15,7 +15,7 @@ s32 MenuGraphics_QueueUnitStripSelectionScroll(s32 type, u32 count) {
     u8 j;
     s32 x;
     Ent *e;
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
     MenuGraphics_ClearUnitStripScrollRequests(0);

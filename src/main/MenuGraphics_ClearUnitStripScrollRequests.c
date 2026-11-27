@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u32 w; u8 pad[0x2c]; } data_0213073c[];
 extern struct { u32 w; u8 pad[0x2c]; } data_02130510[];
 typedef struct { u8 b; u8 pad[0x2f]; } B8;
@@ -8,7 +8,7 @@ typedef struct { u8 b; u8 pad[0x2f]; } B8;
 s32 MenuGraphics_ClearUnitStripScrollRequests(u32 *out) {
     u8 i;
     s32 r = 0;
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
     i = 0;

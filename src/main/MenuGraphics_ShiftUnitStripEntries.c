@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
 typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; u8 f76c; } G5;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern G5 data_02130510;
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
@@ -16,7 +16,7 @@ extern void MenuGraphics_ClearStatusTextObject(void);
 s32 MenuGraphics_ShiftUnitStripEntries(s32 a, s32 *buf, s32 c) {
     u8 i;
     Ent *e;
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
     if (data_02130510.f1b0 != 1) {

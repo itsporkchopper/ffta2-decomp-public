@@ -2,7 +2,7 @@
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } Fl;
 typedef struct { u8 on; u8 cnt; u8 pad[2]; u32 w[12]; u8 pad2[0x58 - 0x34]; Fl fl[12]; } G;
 extern G data_021306d8;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0xc0]; u32 fc0; u8 pad2[0x864 - 0xc4]; u32 f864; } data_02130510;
 extern void MenuGraphics_ResumeUnitStripUpdates(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
@@ -19,7 +19,7 @@ void MenuGraphics_StartUnitStripUnitListTransition(u32 *list, s32 n, u8 flag) {
     s32 i;
     Fl *f;
     cur = data_02130510.fc0;
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) return;
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) return;
     MenuGraphics_ResumeUnitStripUpdates();
     MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
     g->on = 1;

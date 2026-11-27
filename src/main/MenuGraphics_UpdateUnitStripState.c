@@ -24,7 +24,7 @@ extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftUnits[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepCount[]);
 extern u8 (gMenuGraphicsFirstQueuedUnitStripShiftStepIndex[]);
 extern s16 (gMenuGraphicsUnitStripFirstSlotX[]);
-extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_02130174;
+extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern s32 MenuGraphics_PollCachedUnitResourceLoads(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
@@ -327,7 +327,7 @@ c4:
         if (exitMovementComplete != 0) {
             data_02130510.f6bc = 1;
             data_02130510.stripState = 0;
-            data_02130174.f14 = 6;
+            gMenuGraphicsSubDisplayTransitionOffsetX.f14 = 6;
             MI_CpuFill8(&data_02130510, 0, 0x1b0);
             MenuGraphics_ReleaseStateWhenReadsComplete();
             MenuGraphics_InitializeState();
@@ -354,9 +354,9 @@ c5:
             if (transitionUnitIndex < previewTransitionContext->b1) goto b5;
             if (previewRequested == 0) goto L3b;
             data_02130510.previewTaskHandle = Task_Create(3, MenuGraphics_RunMirroredUnitPreviewSequence, 0x2000, 0xaf);
-            data_02130174.f10 = 0;
+            gMenuGraphicsSubDisplayTransitionOffsetX.f10 = 0;
         }
-        if (data_02130174.f10 == 0) return;
+        if (gMenuGraphicsSubDisplayTransitionOffsetX.f10 == 0) return;
         *(volatile s32 *)&data_02130510.previewTaskHandle = 0;
         goto L3b;
     }

@@ -7,7 +7,7 @@ typedef struct { u8 p0[0x90]; B b[0x18]; } GG;
 typedef struct { u32 id; void *key; u32 f8; u32 fc; } E16;
 extern u8 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
-extern H data_02130174;
+extern H gMenuGraphicsSubDisplayTransitionOffsetX;
 extern u8 data_0211d304[];
 extern void *MenuGraphics_GetSelectedUnit(void);
 extern void *MenuGraphics_FindUnitTransferSlot(void *k);
@@ -42,7 +42,7 @@ void MenuGraphics_UpdateUnitAnimationAndPalettes(void)
     g = data_0213050c;
     cur = (Cur *)(g + 0x4778) + *(u8 *)(g + 0x4770);
     key = MenuGraphics_GetSelectedUnit();
-    if (data_0213050c == 0 || data_02130174.f14 == 10 || cur == 0) return;
+    if (data_0213050c == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || cur == 0) return;
     if (cur->f4 == key) {
         switch (cur->f0) {
         case 1:

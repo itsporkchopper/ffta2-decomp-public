@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 id; s16 f4; s16 f6; u16 f8; s16 fa; s16 fc; u8 pad[2]; u8 sub[0x1c]; u8 f2c; u8 b2d : 1; u8 pad3[2]; } Ent;
 typedef struct { Ent e[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x6c0 - 0x1c8]; u8 f6c0; u8 pad2[0x14]; u8 f6d5; u8 f6d6; u8 pad3[0x1d]; s32 f6f4; u8 pad4[0x76c - 0x6f8]; u8 f76c; u8 pad5[0x864 - 0x76d]; u32 f864; } G5;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } data_02130174;
+extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; u8 pad3[0x3c]; s32 f54; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern G5 data_02130510;
 extern s32 data_02130c04[];
 extern s16 gMenuGraphicsUnitStripFirstSlotX[];
@@ -34,7 +34,7 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
     s32 a[4];
     MI_CpuFill8(b, 0, 0x24);
     MI_CpuFill8(a, 0, 0x10);
-    if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) {
         return 0;
     }
     if (data_02130510.f1b0 != 1) {
@@ -180,7 +180,7 @@ s32 MenuGraphics_RequestUnitStripScroll(s32 mode) {
         break;
     }
     MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
-    data_02130174.f54 = b[4];
+    gMenuGraphicsSubDisplayTransitionOffsetX.f54 = b[4];
     switch (mode) {
     case 0:
         break;

@@ -6,7 +6,7 @@
 typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
 extern E16 *data_0213050c;
 typedef struct { u8 pad[0x14]; s32 f14; } H;
-extern H data_02130174;
+extern H gMenuGraphicsSubDisplayTransitionOffsetX;
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *key)
 {
@@ -49,7 +49,7 @@ c2:
     if (i < 0x18) goto b2;
     }
 d2:
-    if (data_02130174.f14 == 10 || ent == 0) return;
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || ent == 0) return;
     TransferQueue_Push(0x23, ent->f8, b, 0x280);
     TransferQueue_Push(0x1e, ent->fc, c, 0x20);
 }

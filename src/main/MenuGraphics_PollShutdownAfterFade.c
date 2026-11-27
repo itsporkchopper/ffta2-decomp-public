@@ -18,7 +18,7 @@ extern s32 MenuGraphics_RequestSharedSubDisplayRelease(void);
 extern void MenuGraphics_ReleaseCachedResourceCopies(void);
 extern void MenuGraphics_ClearUnitStripTextObjects(void);
 typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } GA;
-extern GA data_02130174;
+extern GA gMenuGraphicsSubDisplayTransitionOffsetX;
 typedef struct { u32 pad[18]; s32 f48; } GC;
 extern GC gMenuGraphicsLowerSubDisplayTextObjectId;
 extern char gMenuGraphicsUpperLabelTextObjectId[];
@@ -31,7 +31,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     s32 v;
     if (Scene_GetCurrentId() == 2) {
         if (Scene_GetSubmode() != 0) {
-            if (data_02130174.f28 == 0) {
+            if (gMenuGraphicsSubDisplayTransitionOffsetX.f28 == 0) {
                 return 1;
             }
         }
@@ -47,10 +47,10 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     MenuGraphics_DestroyLowerSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId - 8);
     MenuGraphics_DestroySubDisplayMessageTextIfValid(gMenuGraphicsMessageLineTextObjectId);
     MenuGraphics_QueueSubBg1TilePairUpdate();
-    v = data_02130174.f4;
+    v = gMenuGraphicsSubDisplayTransitionOffsetX.f4;
     if (v != 0) {
         ResourceHeap_Free(4, v);
-        data_02130174.f4 = 0;
+        gMenuGraphicsSubDisplayTransitionOffsetX.f4 = 0;
     }
     SubOam_ClearRange(0, -1);
     DC_FlushRange(SubOam_GetBuffer(), 0x400);
@@ -65,7 +65,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     s32 z;
     s32 one;
     z = 0;
-    pa = &data_02130174;
+    pa = &gMenuGraphicsSubDisplayTransitionOffsetX;
     pb = &data_02130510;
     pc = &gMenuGraphicsLowerSubDisplayTextObjectId;
     one = 1;

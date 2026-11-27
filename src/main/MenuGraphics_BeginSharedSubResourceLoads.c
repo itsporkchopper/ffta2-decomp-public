@@ -12,7 +12,7 @@ extern S24 gMenuGraphicsUnitStripObjPaletteResource;
 extern S24 gMenuGraphicsSharedSubObjPaletteResource7;
 extern S28 gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern S28 gMenuGraphicsSharedSubObjResource8LoadPrefix;
-extern struct { u32 pad[5]; s32 f14; } data_02130174;
+extern struct { u32 pad[5]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
@@ -39,7 +39,7 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     MI_CpuFill8(&gMenuGraphicsUnitStripObjPaletteResource, 0, 0x24);
     gMenuGraphicsUnitStripObjPaletteResource.f18 = -1;
     gMenuGraphicsUnitStripObjPaletteResource.f1c = 5;
-    if (data_02130174.f14 != 0xd) gMenuGraphicsUnitStripObjPaletteResource.f20 |= 1;
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xd) gMenuGraphicsUnitStripObjPaletteResource.f20 |= 1;
     gMenuGraphicsUnitStripObjPaletteResource.f1c = 5;
     MI_CpuFill8(&gMenuGraphicsSharedSubObjPaletteResource7, 0, 0x24);
     gMenuGraphicsSharedSubObjPaletteResource7.f18 = -1;
@@ -49,7 +49,7 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     MI_CpuFill8(&gMenuGraphicsSharedSubObjResource5LoadPrefix, 0, 0x28);
     gMenuGraphicsSharedSubObjResource5LoadPrefix.f1c = -1;
     gMenuGraphicsSharedSubObjResource5LoadPrefix.f20 = 5;
-    if (data_02130174.f14 != 0xd) gMenuGraphicsSharedSubObjResource5LoadPrefix.f24 |= 1;
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xd) gMenuGraphicsSharedSubObjResource5LoadPrefix.f24 |= 1;
     gMenuGraphicsSharedSubObjResource5LoadPrefix.f20 = 5;
     MI_CpuFill8(&gMenuGraphicsSharedSubObjResource8LoadPrefix, 0, 0x28);
     gMenuGraphicsSharedSubObjResource8LoadPrefix.f1c = -1;
@@ -64,7 +64,7 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource, 9, 2);
     }
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsTilemapTemplateLoadState, 3, 2);
-    if (data_02130174.f14 != 0xc && data_02130174.f14 != 0xd) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xc && gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xd) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubBg0TilemapResource6, 6, 2);
     }
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSubDigitCharacterResource, 1, 2);
@@ -73,11 +73,11 @@ void MenuGraphics_BeginSharedSubResourceLoads(void)
     } else {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsUnitStripObjPaletteResource, 0xa, 2);
     }
-    if (data_02130174.f14 != 0xd) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xd) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjPaletteResource7, 7, 2);
     }
     MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjResource5LoadPrefix, 5, 2);
-    if (data_02130174.f14 != 0xd) {
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 != 0xd) {
         MenuGraphics_BeginResourceLoad(&gMenuGraphicsSharedSubObjResource8LoadPrefix, 8, 2);
     }
     MenuGraphics_BeginSubResourcePositionLoad();
