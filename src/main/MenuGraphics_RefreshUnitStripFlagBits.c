@@ -1,26 +1,26 @@
 #include "types.h"
-typedef struct { u8 pad[0x6d6]; u8 f6d6; u8 f6d7; } H;
-typedef struct { u8 f0 : 1; } F;
-extern H gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
-extern F gMenuGraphicsUnitStripFlagOneStorage[];
-extern void Battle_CopyCachedUnitOrder(u32 *out, u32 i, u32 n);
-extern u32 Unit_GetProperty(u32 o, u32 n);
-static inline s32 f1(u32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+typedef struct { u8 pad[0x6d6]; u8 stripDisplayMode; u8 stripEntryCount; } MenuGraphicsStripFlagRefreshStateView;
+typedef struct { u8 unitMaskOneSet : 1; } MenuGraphicsCachedOrderUnitFlagByteView;
+extern MenuGraphicsStripFlagRefreshStateView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+extern MenuGraphicsCachedOrderUnitFlagByteView gMenuGraphicsUnitStripFlagOneStorage[];
+extern void Battle_CopyCachedUnitOrder(u32 *unitsOut, u32 startIndex, u32 unitCount);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+static inline s32 f1(u32 unit) { return (Unit_GetProperty(unit, 8) & 1) != 0; }
 void MenuGraphics_RefreshUnitStripFlagBits(void)
 {
-    u32 o;
-    u8 i;
-    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d6 != 0) return;
-    i = 0;
+    u32 cachedOrderUnit;
+    u8 orderIndex;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode != 0) return;
+    orderIndex = 0;
     goto cond;
 body:
-    Battle_CopyCachedUnitOrder(&o, i, 1);
-    if (f1(o)) {
-        gMenuGraphicsUnitStripFlagOneStorage[i].f0 = 1;
+    Battle_CopyCachedUnitOrder(&cachedOrderUnit, orderIndex, 1);
+    if (f1(cachedOrderUnit)) {
+        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].unitMaskOneSet = 1;
     } else {
-        gMenuGraphicsUnitStripFlagOneStorage[i].f0 = 0;
+        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].unitMaskOneSet = 0;
     }
-    i++;
+    orderIndex++;
 cond:
-    if (i < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f6d7) goto body;
+    if (orderIndex < gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntryCount) goto body;
 }

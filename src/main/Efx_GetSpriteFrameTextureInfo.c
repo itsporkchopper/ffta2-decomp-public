@@ -1,12 +1,12 @@
 #include "types.h"
-typedef struct { u8 p[0xb8]; u32 fb8, fbc; u8 fc0, fc1; u8 pc2[2]; u32 fc4; } E;
-typedef struct { u8 p[0x18]; E **tab; } A;
-typedef struct { u32 a, b; u8 c, d, e; } R;
-void Efx_GetSpriteFrameTextureInfo(A *a, u8 *b, R *r) {
-    E *e = a->tab[b[0x6d]];
-    r->a = e->fb8;
-    r->b = e->fbc;
-    r->c = e->fc4;
-    r->d = e->fc0;
-    r->e = e->fc1;
+typedef struct { u8 p[0xb8]; u32 textureByteOffset, paletteByteOffset; u8 textureWidthExponent, textureHeightExponent; u8 pc2[2]; u32 textureFormat; } EfxSpriteFrameTextureResourceView;
+typedef struct { u8 p[0x18]; EfxSpriteFrameTextureResourceView **textureResources; } EfxSpriteFrameTextureTablePrefixView;
+typedef struct { u32 textureByteOffset, paletteByteOffset; u8 textureFormat, textureWidthExponent, textureHeightExponent; } EfxSpriteFrameTextureInfoView;
+void Efx_GetSpriteFrameTextureInfo(EfxSpriteFrameTextureTablePrefixView *spriteResource, u8 *frameRecord, EfxSpriteFrameTextureInfoView *textureInfoOut) {
+    EfxSpriteFrameTextureResourceView *textureResource = spriteResource->textureResources[frameRecord[0x6d]];
+    textureInfoOut->textureByteOffset = textureResource->textureByteOffset;
+    textureInfoOut->paletteByteOffset = textureResource->paletteByteOffset;
+    textureInfoOut->textureFormat = textureResource->textureFormat;
+    textureInfoOut->textureWidthExponent = textureResource->textureWidthExponent;
+    textureInfoOut->textureHeightExponent = textureResource->textureHeightExponent;
 }

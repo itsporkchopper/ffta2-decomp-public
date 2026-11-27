@@ -1,42 +1,42 @@
 #include "types.h"
 
-typedef struct N {
-    u32 w0;
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u32 w10;
-    u16 h14;
-    u8 b16 : 4;
+typedef struct EfxPoolResourceLoadEntryView {
+    u32 handle;
+    u32 resourceGroupAddress;
+    u32 instanceAddress;
+    u32 loadRequestIndex;
+    u32 resourceByteCount;
+    u16 resourceId;
+    u8 entryState : 4;
     u8 b16h : 4;
     u8 b17;
-    u32 w18;
-    u32 w1c;
-    u8 b20;
+    u32 nextEntryAddress;
+    u32 previousEntryAddress;
+    u8 sequenceResourceIndex;
     u8 pad21[3];
-    u32 w24;
-} N;
+    u32 resourceKind;
+} EfxPoolResourceLoadEntryView;
 
 extern struct {
     u8 pad[0x290];
-    u8 b290;
+    u8 resourceLoadActive;
 } gEfxPoolEntryAndLoadStatePrefix;
 extern u32 Efx_GetResourceFileSize(u32, u32);
 extern u32 Efx_AcquireLoadRequest(void);
 extern s32 Efx_StartLoadRequest(u32, u32, u32, u32);
 
-u32 EfxPool_BeginResourceLoad(N *n)
+u32 EfxPool_BeginResourceLoad(EfxPoolResourceLoadEntryView *entry)
 {
-    if (gEfxPoolEntryAndLoadStatePrefix.b290 != 0) {
-        n->b16 = 1;
+    if (gEfxPoolEntryAndLoadStatePrefix.resourceLoadActive != 0) {
+        entry->entryState = 1;
         return 1;
     }
-    n->w10 = Efx_GetResourceFileSize(n->w24, n->h14);
-    n->wc = Efx_AcquireLoadRequest();
-    if (Efx_StartLoadRequest(n->w24, n->h14, n->w10, n->wc) == 0) {
-        n->b20 = 1;
+    entry->resourceByteCount = Efx_GetResourceFileSize(entry->resourceKind, entry->resourceId);
+    entry->loadRequestIndex = Efx_AcquireLoadRequest();
+    if (Efx_StartLoadRequest(entry->resourceKind, entry->resourceId, entry->resourceByteCount, entry->loadRequestIndex) == 0) {
+        entry->sequenceResourceIndex = 1;
     }
-    n->b16 = 2;
-    gEfxPoolEntryAndLoadStatePrefix.b290 = 1;
+    entry->entryState = 2;
+    gEfxPoolEntryAndLoadStatePrefix.resourceLoadActive = 1;
     return 1;
 }

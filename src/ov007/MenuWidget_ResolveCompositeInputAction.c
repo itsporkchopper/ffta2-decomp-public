@@ -4,8 +4,8 @@ typedef struct { u8 pad[5]; u8 f5_0 : 6; u8 f5_6 : 1; } Q;
 
 extern u8 data_ov007_02142970;
 extern u32 MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount(void);
-extern u32 func_ov007_021364c0(u32);
-extern u32 func_ov007_0213647c(u32, u32);
+extern u32 MenuWidget_IsEntryDispatchAllowed(u32);
+extern u32 MenuWidget_IsEntryCancellationAllowed(u32, u32);
 extern Q *SystemData_GetMenuMessageImageRecord(u32);
 
 u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
@@ -30,7 +30,7 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
             return 0x11;
         }
         if (MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount() < 0xf) {
-            if (func_ov007_021364c0(*(u16 *)(o + 0x86)) != 0) {
+            if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(o + 0x86)) != 0) {
                 return 2;
             }
             return 3;
@@ -46,15 +46,15 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
             return 0x12;
         }
         if (data_ov007_02142970 == 0) {
-            if (func_ov007_0213647c(*(u16 *)(o + 0x86), 1) == 0) {
+            if (MenuWidget_IsEntryCancellationAllowed(*(u16 *)(o + 0x86), 1) == 0) {
                 return 6;
             }
-            if (func_ov007_021364c0(*(u16 *)(o + 0x86)) != 0) {
+            if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(o + 0x86)) != 0) {
                 return 4;
             }
             return 5;
         }
-        if (func_ov007_021364c0(*(u16 *)(o + 0x86)) != 0) {
+        if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(o + 0x86)) != 0) {
             return 7;
         }
         return 8;
@@ -63,7 +63,7 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *o, u32 r4)
             return 0x12;
         }
         if (data_ov007_02142970 == 0) {
-            if (func_ov007_0213647c(*(u16 *)(o + 0x86), 1) != 0) {
+            if (MenuWidget_IsEntryCancellationAllowed(*(u16 *)(o + 0x86), 1) != 0) {
                 return 5;
             }
             break;

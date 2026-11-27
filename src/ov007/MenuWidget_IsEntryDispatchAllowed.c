@@ -2,7 +2,7 @@
 
 extern u8 *SystemData_GetMenuEntryDefinition(void);
 
-u32 func_ov007_021364c0(void)
+u32 MenuWidget_IsEntryDispatchAllowed(void)
 {
     u8 *p = SystemData_GetMenuEntryDefinition();
     if (p == 0) {

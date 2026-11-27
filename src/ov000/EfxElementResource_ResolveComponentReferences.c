@@ -2,44 +2,44 @@
 
 typedef struct {
     u8 pad0[0x88];
-    u8 f88, f89, f8a, f8b, f8c, f8d, f8e;
+    u8 componentKind, meshResourceId, textureResourceId, f8b, f8c, spriteResourceId, spriteSequenceResourceId;
     u8 pad8f[9];
-    void *f98, *f9c, *fa0, *fa4, *fa8;
-} O;
+    void *meshResource, *textureResource, *fa0, *spriteResource, *spriteSequenceResource;
+} EfxComponentReferenceResolutionView;
 extern void *Efx_FindResourceNodeByKeyParts(void *, s32, s32);
 
-void EfxElementResource_ResolveComponentReferences(O *o) {
-    switch (o->f88) {
+void EfxElementResource_ResolveComponentReferences(EfxComponentReferenceResolutionView *componentResource) {
+    switch (componentResource->componentKind) {
     case 0:
         break;
     case 1:
-        o->f98 = 0;
-        if (o->f89 != 0) {
-            o->f98 = Efx_FindResourceNodeByKeyParts(0, 0x54, o->f89);
+        componentResource->meshResource = 0;
+        if (componentResource->meshResourceId != 0) {
+            componentResource->meshResource = Efx_FindResourceNodeByKeyParts(0, 0x54, componentResource->meshResourceId);
         }
         break;
     case 2:
-        o->f9c = 0;
-        o->fa0 = 0;
-        if (o->f8a != 0) {
-            o->f9c = Efx_FindResourceNodeByKeyParts(0, 0x52, o->f8a);
+        componentResource->textureResource = 0;
+        componentResource->fa0 = 0;
+        if (componentResource->textureResourceId != 0) {
+            componentResource->textureResource = Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->textureResourceId);
         }
-        if (o->f8b != 0) {
-            if (o->f8b & 0x80) {
-                o->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x53, o->f8b & 0x7f);
+        if (componentResource->f8b != 0) {
+            if (componentResource->f8b & 0x80) {
+                componentResource->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x53, componentResource->f8b & 0x7f);
             } else {
-                o->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x52, o->f8b);
+                componentResource->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->f8b);
             }
         }
         break;
     case 3:
-        o->fa4 = 0;
-        o->fa8 = 0;
-        if (o->f8d != 0) {
-            o->fa4 = Efx_FindResourceNodeByKeyParts(0, 0x50, o->f8d);
+        componentResource->spriteResource = 0;
+        componentResource->spriteSequenceResource = 0;
+        if (componentResource->spriteResourceId != 0) {
+            componentResource->spriteResource = Efx_FindResourceNodeByKeyParts(0, 0x50, componentResource->spriteResourceId);
         }
-        if (o->f8e != 0) {
-            o->fa8 = Efx_FindResourceNodeByKeyParts(0, 0x51, o->f8e);
+        if (componentResource->spriteSequenceResourceId != 0) {
+            componentResource->spriteSequenceResource = Efx_FindResourceNodeByKeyParts(0, 0x51, componentResource->spriteSequenceResourceId);
         }
         break;
     case 4:

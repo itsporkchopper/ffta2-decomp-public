@@ -1,35 +1,35 @@
 #include "types.h"
 
 typedef struct {
-    u8 b0;
+    u8 primaryBattleSlot;
     u8 pad1[3];
-    u32 w4;
-    u32 w8;
-    u32 wc;
-    u32 w10;
-    u32 w14;
+    u32 initialDataAddress;
+    u32 initialDataByteCount;
+    u32 handle;
+    u32 attachmentSignalCallbackAddress;
+    u32 attachmentSignalArgument;
     u8 pad18[8];
-    u8 b20;
-    u8 b21;
+    u8 cameraFocusTileX;
+    u8 cameraFocusTileY;
     u8 pad22[0x30 - 0x22];
-} Req;
+} EfxPoolSharedTileInstanceRequestView;
 
 extern u32 gEfxPoolSharedMagicResourceHandle;
 extern u32 gEfxPoolSharedTileInitialByteStorage;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void EfxPool_CreateInstance(Req *);
+extern void EfxPool_CreateInstance(EfxPoolSharedTileInstanceRequestView *);
 
-void EfxPool_CreateTileInstanceFromSharedHandle(u8 a, u8 b, u32 c, u32 d)
+void EfxPool_CreateTileInstanceFromSharedHandle(u8 cameraFocusTileX, u8 cameraFocusTileY, u32 attachmentSignalCallbackAddress, u32 attachmentSignalArgument)
 {
-    Req q;
+    EfxPoolSharedTileInstanceRequestView instanceRequest;
 
-    MI_CpuFill8(&q, 0, 0x30);
-    q.wc = gEfxPoolSharedMagicResourceHandle;
-    q.b20 = a;
-    q.b21 = b;
-    q.w10 = c;
-    q.w14 = d;
-    q.w8 = 1;
-    q.w4 = (u32)&gEfxPoolSharedTileInitialByteStorage;
-    EfxPool_CreateInstance(&q);
+    MI_CpuFill8(&instanceRequest, 0, 0x30);
+    instanceRequest.handle = gEfxPoolSharedMagicResourceHandle;
+    instanceRequest.cameraFocusTileX = cameraFocusTileX;
+    instanceRequest.cameraFocusTileY = cameraFocusTileY;
+    instanceRequest.attachmentSignalCallbackAddress = attachmentSignalCallbackAddress;
+    instanceRequest.attachmentSignalArgument = attachmentSignalArgument;
+    instanceRequest.initialDataByteCount = 1;
+    instanceRequest.initialDataAddress = (u32)&gEfxPoolSharedTileInitialByteStorage;
+    EfxPool_CreateInstance(&instanceRequest);
 }

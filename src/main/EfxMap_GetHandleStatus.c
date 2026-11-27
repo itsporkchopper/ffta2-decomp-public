@@ -3,37 +3,37 @@
 typedef struct {
     u8 pad0[0x1ec];
     u8 f1ec;
-    u8 f1ed;
+    u8 playbackState;
     u8 pad1ee[4];
     u16 lo : 8;
     u16 b8 : 1;
-} Obj;
+} EfxMapStatusInstancePrefixView;
 
 typedef struct {
-    u32 id;
-    u32 f4;
-    u32 f8;
-    Obj *fc;
+    u32 handle;
+    u32 resourceId;
+    u32 resourceGroupAddress;
+    EfxMapStatusInstancePrefixView *instance;
     u8 pad10[8];
-    s8 f18;
+    s8 entryState;
     u8 pad19[3];
-} Slot;
+} EfxMapStatusEntryView;
 
-extern Slot gEfxMapHandleEntries[8];
+extern EfxMapStatusEntryView gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
-s32 EfxMap_GetHandleStatus(u32 id)
+s32 EfxMap_GetHandleStatus(u32 handle)
 {
-    s32 i;
-    Slot *s;
+    s32 entryIndex;
+    EfxMapStatusEntryView *entry;
 
-    i = 0;
+    entryIndex = 0;
     goto c;
 b:
-    s = &gEfxMapHandleEntries[i];
-    if (s->id == 0) return 0;
-    if (s->id == id) {
-        switch (s->f18) {
+    entry = &gEfxMapHandleEntries[entryIndex];
+    if (entry->handle == 0) return 0;
+    if (entry->handle == handle) {
+        switch (entry->entryState) {
         case 0:
             return 0;
         case 1:
@@ -48,9 +48,9 @@ b:
         default:
             break;
         }
-        if (s->fc == 0) return 0;
-        if (s->fc->b8 == 0) return 1;
-        switch (s->fc->f1ed) {
+        if (entry->instance == 0) return 0;
+        if (entry->instance->b8 == 0) return 1;
+        switch (entry->instance->playbackState) {
         case 0:
             return 4;
         case 1:
@@ -71,8 +71,8 @@ b:
             return 1;
         }
     }
-    i++;
+    entryIndex++;
 c:
-    if (i < 8) goto b;
+    if (entryIndex < 8) goto b;
     return 0;
 }

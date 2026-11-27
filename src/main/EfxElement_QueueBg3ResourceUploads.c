@@ -1,21 +1,21 @@
 #include "types.h"
 
-typedef struct O { u8 pad[0x18]; u16 f18; u16 pad2; u32 f1c, f20, f24, f28, f2c; } O;
-extern void TransferQueue_Push(s32 a, s32 b, u32 c, u32 d);
+typedef struct EfxBg3ResourceUploadView { u8 pad[0x18]; u16 screenFormatCode; u16 pad2; u32 screenDataByteCount, sourcePaletteAddress, modulatedPaletteAddress, palettedScreenDataAddress, screenDataAddress; } EfxBg3ResourceUploadView;
+extern void TransferQueue_Push(s32 transferKind, s32 destinationByteOffset, u32 sourceAddress, u32 byteCount);
 
-s32 EfxElement_QueueBg3ResourceUploads(O *o)
+s32 EfxElement_QueueBg3ResourceUploads(EfxBg3ResourceUploadView *bg3Resource)
 {
-    if (o == 0) return 0;
-    if (o->f18 == 8) {
-        if (o->f20 != 0) {
-            TransferQueue_Push(0xf, 0, o->f20, 0x200);
+    if (bg3Resource == 0) return 0;
+    if (bg3Resource->screenFormatCode == 8) {
+        if (bg3Resource->sourcePaletteAddress != 0) {
+            TransferQueue_Push(0xf, 0, bg3Resource->sourcePaletteAddress, 0x200);
         }
-        if (o->f28 != 0) {
-            TransferQueue_Push(0xd, 0, o->f28, o->f1c);
+        if (bg3Resource->palettedScreenDataAddress != 0) {
+            TransferQueue_Push(0xd, 0, bg3Resource->palettedScreenDataAddress, bg3Resource->screenDataByteCount);
         }
-    } else if (o->f18 == 0x18) {
-        if (o->f2c != 0) {
-            TransferQueue_Push(0xd, 0, o->f2c, o->f1c);
+    } else if (bg3Resource->screenFormatCode == 0x18) {
+        if (bg3Resource->screenDataAddress != 0) {
+            TransferQueue_Push(0xd, 0, bg3Resource->screenDataAddress, bg3Resource->screenDataByteCount);
         }
     }
     return 1;

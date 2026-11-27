@@ -13,7 +13,7 @@ extern u32 MenuWidget_GetSavedEntryState(u32 id);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 id);
 extern u32 MenuWidget_GetEntryRequiredAmount(u32 id, u32 a);
 extern void UiImage_SetTextureRectIndex(B *b, u32 v);
-extern u32 func_ov007_021364c0(u32 id);
+extern u32 MenuWidget_IsEntryDispatchAllowed(u32 id);
 extern u32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 id);
 extern u8 gMenuWidgetEntryValueZeroPlaceholderElementIds[];
 extern u32 data_ov007_02142970[];
@@ -68,7 +68,7 @@ cond:
         break;
     case 4:
     case 5:
-        if (func_ov007_021364c0(id) != 0) {
+        if (MenuWidget_IsEntryDispatchAllowed(id) != 0) {
             b = UiElement_FindById(l, 0x13);
             b->f = 1;
             UiImage_SetTextureRectIndex(b, 8);
