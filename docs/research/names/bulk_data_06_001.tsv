@@ -1,0 +1,63 @@
+data	data_02119ba4	gBattleCardinalHeightRayDirections	keep	The full eight-byte object contains four signed XY directions copied and used by the cardinal height-ray collector.
+data	data_02119bcc	gBattleDirectionalSweepFirstXOffset	keep	The entire one-byte owner supplies the first sweep X offset while later strided X accesses lie beyond this owner.
+data	data_02119bcd	gBattleDirectionalSweepOffsetTail	keep	All seven bytes supply the first sweep Y and remaining XY pairs through the two biased bases in both directional collectors.
+data	data_02119ca8	gBattleNearbyDestinationTileOffsets	keep	The full 24-byte object supplies both six-pair signed offset groups searched by the nearby-destination finder.
+data	data_0211a2fc	gBattleTileSearchNeighborOffsets	keep	The full 32-byte table supplies eight signed halfword XY steps including the longer cardinal steps used in tile-search cost expansion.
+data	data_0211b23c	gMenuWidgetHostListInitialStateTemplate	keep	All twelve initialized bytes are copied into the allocated host-list state before the overlay task advances its setup.
+data	data_0211c51c	gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat	keep	The complete 8-byte format storage reads 3 raw VM words in ScriptBuiltinIsUnitTileSearchDestinationAllowed and retains its zero suffix.
+data	data_0211c550	gScriptBuiltinYieldArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinYield and retains its zero suffix.
+data	data_0211c554	gScriptBuiltinSetUnitSelectionEnabledArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSetUnitSelectionEnabled and retains its zero suffix.
+data	data_0211c564	gScriptBuiltinRunEventQueueAndWaitForSceneRequestArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinRunEventQueueAndWaitForSceneRequest and retains its zero suffix.
+data	data_0211c56c	gScriptBuiltinPreviewUnitMovementRangeArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinPreviewUnitMovementRange and retains its zero suffix.
+data	data_0211c570	gScriptBuiltinSelectUnitDirectionArgumentFormat	keep	The complete 12-byte format storage reads 4 raw VM words in ScriptBuiltinSelectUnitDirection and retains its zero suffix.
+data	data_0211c57c	gScriptBuiltinRequestUnitStripVisibilityAndWaitArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinRequestUnitStripVisibilityAndWait and retains its zero suffix.
+data	data_0211c580	gScriptBuiltinScrollUnitStripFromPadMasksArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinScrollUnitStripFromPadMasks and retains its zero suffix.
+data	data_0211c588	gScriptBuiltinPlaceOrRepositionUnitArgumentFormat	keep	The complete 16-byte format storage reads 6 raw VM words in ScriptBuiltinPlaceOrRepositionUnit and retains its zero suffix.
+data	data_0211c598	gScriptBuiltinFadeOutAndRemoveUnitArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinFadeOutAndRemoveUnit and retains its zero suffix.
+data	data_0211c5a0	gScriptBuiltinHasUnitActorArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinHasUnitActor and retains its zero suffix.
+data	data_0211c5a4	gScriptBuiltinSelectUnitWindowArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSelectUnitWindow and retains its zero suffix.
+data	data_0211c5a8	gScriptBuiltinRequestUnitStripSelectionArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinRequestUnitStripSelection and retains its zero suffix.
+data	data_0211c5b8	gScriptBuiltinSetTileHighlightCodeArgumentFormat	keep	The complete 8-byte format storage reads 3 raw VM words in ScriptBuiltinSetTileHighlightCode and retains its zero suffix.
+data	data_0211c5c0	gScriptBuiltinRunDismissibleMessagePromptArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinRunDismissibleMessagePrompt and retains its zero suffix.
+data	data_0211c5cc	gScriptBuiltinCreateTwoNumberWindowArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinCreateTwoNumberWindow and retains its zero suffix.
+data	data_0211c5d4	gScriptBuiltinSetFirstNumberPairValueArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSetFirstNumberPairValue and retains its zero suffix.
+data	data_0211c5d8	gScriptBuiltinGetUnitSelectionListEntryArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinGetUnitSelectionListEntry and retains its zero suffix.
+data	data_0211c5dc	gBattleScriptNativeMoveUnitActorToTileArgumentFormat	keep	The complete 12-byte format storage reads 4 raw VM words in BattleScriptNativeMoveUnitActorToTile and retains its zero suffix.
+data	data_0211c5e8	gScriptBuiltinShowTextPanelBlockingArgumentFormat	keep	The complete 8-byte format storage reads 3 raw VM words in ScriptBuiltinShowTextPanelBlocking and retains its zero suffix.
+data	data_0211c5f0	gScriptBuiltinAssignTextPanelMessageBlockingArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinAssignTextPanelMessageBlocking and retains its zero suffix.
+data	data_0211c5f8	gScriptBuiltinHideTextPanelArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinHideTextPanel and retains its zero suffix.
+data	data_0211c600	gScriptBuiltinRequestStatusIconVisibilityArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinRequestStatusIconVisibility and retains its zero suffix.
+data	data_0211c614	gScriptBuiltinRunUnitActionCommandArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinRunUnitActionCommand and retains its zero suffix.
+data	data_0211c61c	gBattleUnitActionDirectValueQueryArgumentFormat	keep	The full four-byte terminated format passes the unit to the value query whose result is used directly in action-command presentation.
+data	data_0211c620	gBattleUnitActionNegatedValueQueryArgumentFormat	keep	The full four-byte terminated format passes the unit to the value query whose result the alternate action branch negates.
+data	data_0211c624	gBattleUnitActionApplyValueArgumentFormat	keep	The full eight-byte terminated format passes unit, calculated value and zero to the state-changing calculation used for presentation.
+data	data_0211c62c	gScriptBuiltinSetPresentationContextActiveArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSetPresentationContextActive and retains its zero suffix.
+data	data_0211c630	gScriptBuiltinRunUnitBattleScriptArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinRunUnitBattleScript and retains its zero suffix.
+data	data_0211c644	gScriptBuiltinSetTextPanelNormalBrightnessArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinSetTextPanelNormalBrightness and retains its zero suffix.
+data	data_0211c654	gScriptBuiltinSetCursorHeightWindowEnabledArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSetCursorHeightWindowEnabled and retains its zero suffix.
+data	data_0211c658	gScriptBuiltinCallSpCalcEntryArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinCallSpCalcEntry and retains its zero suffix.
+data	data_0211c65c	gScriptBuiltinTryShowUnitMessageAndWaitArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinTryShowUnitMessageAndWait and retains its zero suffix.
+data	data_0211c660	gScriptBuiltinSetMapCursorModeReturningPreviousArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinSetMapCursorModeReturningPrevious and retains its zero suffix.
+data	data_0211c668	gScriptBuiltinWaitForTextPanelInactiveArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinWaitForTextPanelInactive and retains its zero suffix.
+data	data_0211c674	gScriptBuiltinGetWorkingEntrySlotArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinGetWorkingEntrySlot and retains its zero suffix.
+data	data_0211c678	gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinReplaceWorkingEntrySlot and retains its zero suffix.
+data	data_0211c680	gScriptBuiltinApplyWorkingEntryAnimationsArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinApplyWorkingEntryAnimations and retains its zero suffix.
+data	data_0211c690	gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat	keep	The complete 8-byte format storage reads 3 raw VM words in ScriptBuiltinRunMessagePromptUntilClosed and retains its zero suffix.
+data	data_0211c698	gScriptBuiltinGetEntrySlotFormationPositionArgumentFormat	keep	The complete 8-byte format storage reads 3 raw VM words in ScriptBuiltinGetEntrySlotFormationPosition and retains its zero suffix.
+data	data_0211c6a8	gScriptBuiltinSetUnitStripEntryFlagArgumentFormat	keep	The complete 8-byte format storage reads 2 raw VM words in ScriptBuiltinSetUnitStripEntryFlag and retains its zero suffix.
+data	data_0211c6b0	gScriptBuiltinTryProcessUnitTileInteractionsArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinTryProcessUnitTileInteractions and retains its zero suffix.
+data	data_0211c6b4	gScriptBuiltinResolveAndPresentUnitActionArgumentFormat	keep	The complete 16-byte format storage reads 6 raw VM words in ScriptBuiltinResolveAndPresentUnitAction and retains its zero suffix.
+data	data_0211c6c4	gScriptBuiltinShowSegmentedTextPanelBlockingArgumentFormat	keep	The complete 4-byte format storage reads 1 raw VM word in ScriptBuiltinShowSegmentedTextPanelBlocking and retains its zero suffix.
+data	data_0211c6c8	gBattleUnitStateChangeDropQueryArgumentFormat	keep	The full four-byte terminated format passes the unit to the calculation whose returned item ID drives the increment and drop request.
+data	data_0211c730	gBattleLoadedScriptEntryArgumentFormat	keep	The full four-byte terminated format supplies the initial zero argument when the loaded battle script entry is prepared.
+data	data_0211c7a4	gBattleReplacementScriptEntryArgumentFormat	keep	The full four-byte terminated format supplies zero when the replacement battle script program is bound and its entry prepared.
+data	data_0211c824	gBattleCalcSetNativeStateArgumentFormat	keep	The full twelve-byte terminated format reads the five raw words used by the calculation native-state setter branch.
+data	data_0211c830	gBattleCalcGetNativeStateArgumentFormat	keep	The full twelve-byte terminated format reads the four raw words used by the calculation native-state query branch.
+data	data_0211c83c	gBattleEffectEligibilityArgumentFormat	keep	The full twelve-byte terminated format passes source, recipient, ability and simulation mode to the initial eligibility calculation.
+data	data_0211c848	gBattleEffectRetryEligibilityArgumentFormat	keep	The full twelve-byte terminated format passes four operands to the eligibility retry with recipient flags one and two temporarily cleared.
+data	data_0211c854	gBattleEffectHitChanceArgumentFormat	keep	The full twelve-byte terminated format passes four operands to the calculation whose result controls percentage chance testing.
+data	data_0211c860	gBattleEffectValueArgumentFormat	fix	The full twelve-byte terminated format supplies four operands to the signed value calculation, whose result may remain negative.
+data	data_0211c86c	gBattleEffectPreviewOperationArgumentFormat	keep	The full twelve-byte terminated format passes five operands with simulation forced on to obtain the value-operation flags.
+data	data_0211c878	gBattleEffectUnsuccessfulOperationArgumentFormat	keep	The full twelve-byte terminated format passes five operands with simulation forced on after an unsuccessful chance test.
+data	data_0211c884	gBattleEffectPrimaryOperationArgumentFormat	keep	The full twelve-byte terminated format passes five operands to the primary effect operation with the current simulation mode.
+data	data_0211c890	gBattleEffectRemainderOperationArgumentFormat	keep	The full twelve-byte terminated format passes five operands to the additional operation using a positive adjusted-value remainder.

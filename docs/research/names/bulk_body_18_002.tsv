@@ -1,0 +1,32 @@
+func	func_02022e14	EfxAux_RunPlaybackBufferSuspensionTask	keep	The task selected by EfxAux_SetPlaybackBuffersSuspended counts down with yields, frees its playback buffers and sets their suspension bit.
+func	func_02023200	EfxAux_SetSharedPlaybackBuffersSuspended	keep	The paired presentation override callers suspend the shared playback instance through a delayed task or clear its bit and conditionally reallocate buffers.
+func	func_02023f58	EfxMapController_InterruptOrRestoreSequence	keep	The controller stores the override state, requests sequence ten or release on interruption and reissues the remembered sequence on restoration.
+func	func_0203bef4	ScriptBuiltin_GetUnitEventTemplateProperty	keep	The builtin decodes a unit and selector, maps unsupported selectors to zero and writes Unit_GetEventTemplateProperty to the VM result.
+func	func_020428b4	Map_GetTileInfoSurfaceHeight	keep	Map_GetTileInfo supplies the height and slope bytes used to return height times sixteen minus the original half-slope adjustment.
+func	func_02044270	Battle_IsTileInfoAllowedForCollection	keep	Tile collectors use this predicate to reject invalid tile-info records and any flags in mask 0x2000000d.
+func	func_02044344	Battle_IsDiamondTileCandidateAllowed	keep	The diamond collector uses this predicate for radius, bounds, height, tile flags, footprint and optional actor occupancy checks.
+func	func_02044cd4	Battle_TestAndStoreHeightLimitedTile	keep	The helper validates bounds, tile flags and surface-height difference before optionally storing the accepted XY bytes.
+func	func_020455c4	Battle_CollectRadiusSixteenDiamondTiles	keep	The unit-centered collector forwards through this wrapper to the filtered diamond collector with radius sixteen and the original fixed arguments.
+func	func_02046a84	Battle_AreTilesWithinOneStepAndHeightLimit	keep	The predicate accepts Manhattan distance at most one and a movement-profile-to-surface height difference at most 0x30.
+func	func_0205c53c	Unit_IsTileOutsidePositiveYDirection	keep	Dir_FromDelta confirms that this narrowed tile delta test rejects its positive-Y or zero default direction and accepts the other three directions.
+func	func_0205c594	Battle_CompareDestinationOffsetsByDistanceBand	keep	The destination comparator orders distances at least three first in ascending order and shorter distances afterward in descending order.
+func	func_0205d654	Unit_ClearBattlePlacementState	keep	The removal and presentation callers clear unit halfword +0x34 and invalidate battle tile bytes unless property-eight mask 0x1 is set.
+func	func_02062f24	Unit_FindReciprocalFlagRelationPartner	keep	Reciprocal-relation cleanup uses this scan to return the last eligible flag-0x14 unit whose stored low-byte key matches the supplied unit.
+func	func_02064a78	Battle_CalculateAndTestAbilityTargetOutcome	keep	The function calculates a unit-pair ability request and tests its outcome, with original instructions preserving the final predicate result in physical r0.
+func	func_020669c4	Unit_GetReciprocalFlagRelationPartner	keep	Reciprocal-relation cleanup resolves the stored low-byte partner slot through Battle_GetUnitBySlotIndex after rejecting slot zero.
+func	func_0206955c	ScriptBuiltin_SyncUnitPlacementAndAdjustReadinessCost	keep	The builtin conditionally adjusts manager order-readiness costs by minus thirty, synchronizes the decoded unit and refreshes animation and order-strip state.
+func	func_0206b2f0	ScriptBuiltin_ClearUnitAdjacencyTileFlags	keep	The script-dispatch entry calls Battle_ClearUnitAdjacencyTileFlags and returns continuation status two.
+func	func_0206c800	Battle_CreateAndResolveUnitAbilityActionList	keep	The function allocates the current action list, resolves one unit ability request, stores its first action-node type and yields once.
+func	func_0206d530	Battle_ReleaseCurrentActionList	keep	The helper checks the battle context and current action-list pointer, releases the list and clears the pointer.
+func	func_0206d598	Battle_SetCurrentUnitReadinessAboveOrderLeader	keep	The helper clears the context current-unit pointer, raises the supplied unit above the order leader and stores that unit as current.
+func	func_0207261c	Battle_ReleaseUnitResultNode	keep	Battle_ReleaseActionResultNode uses this helper to unlink a unit-result node from one of its three lists and free it.
+func	func_02075578	Battle_ReserveStateChangeOrTileInteractionRecord	keep	State-change and tile-interaction producers use this unchecked signed-cursor increment to obtain the next 24-byte record.
+func	func_02075594	Battle_ReserveUnitFollowupActionRecord	keep	Battle_QueueUnitFollowupAction uses this unchecked signed-cursor increment to reserve its next 32-byte record.
+func	func_020755ac	Battle_FindNextFollowupActionForSameUnit	keep	The followup producer uses this forward scan to find the next node with the same unit field as the starting node.
+func	func_020755dc	Battle_FindUnitFollowupAction	keep	The followup producer and presentation builder search the list head for the first node with the requested unit field.
+func	func_02076404	Battle_ResolveResultNodeIterationUnit	keep	Result-unit slot iteration uses this resolver for marked-node guards, position overrides and duplicate suppression.
+func	func_020766b0	Battle_MoveDisplacementMarksToFinalUnitResults	keep	The iterator visits every unit-result node and transfers earlier embedded 0x400 displacement marks to its final result entry.
+func	func_0207a228	Battle_ApplyUnitResultTileDisplacement	keep	The displacement caller updates the result unit tile coordinates, records them and calculates the original invalid-tile outcome when required.
+func	func_0207a3a4	Battle_DeferSuccessorsOfMarkedUnitResults	keep	The weapon-override resolver moves successors of marked unit-result nodes into a temporary list and appends it after the retained nodes.
+func	func_0207a644	Battle_CompactAndSortDisplacementUnits	keep	The displacement routine removes duplicate and zero unit IDs, sorts the retained prefix by its original mode-dependent keys and returns its size.
+func	func_0207a804	Battle_CancelQueuedUnitStateChanges	keep	The displacement caller cancels matching active state-change records, conditionally clears the unit state bit and zeros their queued flags and type.

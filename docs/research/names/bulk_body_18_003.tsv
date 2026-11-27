@@ -1,0 +1,46 @@
+func	func_02082ea4	BattleVisual_RequestUnitReplacementHideResource	keep	The generated-unit replacement presentation requests its hide-sequence resource through this thunk before constructing the effect instance.
+func	func_02082ee4	BattleVisual_IsUnitReplacementSequenceActive	keep	Original tail branches forward the effect handle to the sequence-one active query whose physical r0 controls the replacement wait.
+func	func_02082ef0	BattleVisual_RequestUnitReplacementEfxRelease	keep	The replacement presentation uses this tail thunk to request effect-handle release after its sequence wait.
+func	func_02082efc	Battle_FindUnusedUnitPositionOverrideRecord	keep	The temporary position-override producer uses this six-record scan to find the first record with a nonpositive activity counter.
+func	func_02092638	Battle_RemoveTileSearchRequestFromQueue	keep	The helper removes the supplied tile-search request from the shared queue with List_Remove without freeing it.
+func	func_02092c9c	Battle_FindQueuedTileSearchNode	keep	The cost-grid builder scans this circular queue from its head for matching XY bytes until an unused cost slot or the scan limit.
+func	func_02092cfc	Battle_ShouldReplaceTileSearchPath	keep	The cost-grid builder uses this predicate to choose replacement paths by cost, predecessor distance and accumulated height and occupancy penalties.
+func	func_02095870	EventScript_BeginSceneModeSequence	keep	The scene-mode opcode invokes this raw-mode dispatcher to initialize the selected sequence and obtain its completion callback.
+func	func_02096b14	ResourceLoad_GetEntryPlacementTileCount	keep	The helper counts at most twelve entry-header XY pairs by stopping at the first x-byte sentinel 0xff.
+func	func_02096bec	ResourceLoad_GetEntryPlacementTile	keep	The roster-placement caller reads one of twelve entry-header XY pairs through this guarded index switch.
+func	func_02097a24	Battle_PlaceFlaggedRosterUnitsAtEntryTiles	keep	The function collects flagged roster units, clears their bookkeeping flags and attempts placement with actor creation at unoccupied entry-header tiles.
+func	func_020984d8	Battle_HasUnitPlacementCapacity	keep	Placement callers use this predicate to compare matching-unit counts with the supplied or computed limit and its original mode adjustment.
+func	func_02098554	Unit_CreateGeneratedReplacementAtTile	keep	The replacement presentation creates a generated unit from source growth stage and supplied tile and facing, then initializes number, learning and slot values.
+func	func_02098bf8	Unit_ResetTypeAndBaseProperties	keep	The mapped-type counterpart clears primary learning, restores type 0x34 and reloads data properties before refreshing derived slot values.
+func	func_0209edb4	EventScript_OpStartUnitPresentationAndWait	keep	The registered event opcode starts the unit presentation task and installs its idle predicate as the completion callback.
+func	func_0209ef70	EventScript_OpUpdateAdjacentSavedTileFlags	keep	The registered opcode resolves its unit selector and forwards the original operands to Unit_UpdateAdjacentSavedTileFlags for a nonempty unit.
+func	func_0209f0f8	EventScript_OpSetEfxSceneRuntimeState	keep	The event opcode maps its byte operand to Efx runtime state two when nonzero and state one otherwise.
+func	func_020c08e4	Battle_CompareAiActionScoresDescending	keep	The AI sorter compares signed primary scores descending and signed secondary scores descending, returning zero on equal keys.
+func	func_020c1508	ScriptBuiltin_IsTileInAiAbilityTileList	keep	The VM builtin decodes five arguments, preserves the original narrowing and stores Battle_IsTileInAiAbilityTileList in its result.
+func	func_020c1954	ScriptBuiltin_ScoreAndSortAiActionCandidates	keep	The VM builtin decodes a mode and invokes Battle_ScoreAndSortAiActionCandidates on the working AI context.
+func	func_020c1f2c	ScriptBuiltin_SelectAiAbilityTargetPosition	keep	The VM builtin iterates working units through the target-position selector and copies selected or fallback coordinates and its result code.
+func	func_020c248c	ScriptBuiltin_FindUnoccupiedAiAbilityTile	keep	The VM builtin forwards decoded ability and search arguments plus an optional coordinate pair to Battle_FindUnoccupiedAiAbilityTile.
+func	func_020c25fc	ScriptBuiltin_InvalidateAiActionCandidatesByFlags	keep	The VM builtin decodes a flag mask and invokes Battle_InvalidateAiActionCandidatesByFlags on the current AI context.
+func	func_020c329c	Battle_GetAiAbilityCandidateLimit	keep	The excess-candidate marker uses this flag-and-selector decision to obtain candidate limits of one, four, thirty-two or eight.
+func	func_020c7334	Battle_ApplyRandomizedAiActionScorePolarity	keep	The AI scorer uses generated signed offsets and candidate bias to adjust score polarity and rejection flags while retaining its zero-result special case.
+func	func_020c84f4	Battle_SelectPairedAiAbilitiesAndPositions	keep	The paired-selection builtin uses this routine to evaluate candidate abilities, simulate subsequent actions and return paired ability and position outputs.
+func	func_020c9d50	Battle_CompareAiAbilityLimitPriority	keep	The ability-limit sorter prioritizes ability 0x31f before ascending signed record keys, retaining the original equal-priority asymmetry.
+func	func_020daa9c	UiWindow_CreateAndOpenResourceRequestDisplay	keep	The sequence helper creates a resource-request display, copies the sequence control byte, opens the request and returns the object.
+func	func_020ebd3c	MenuGraphics_ClearEntryResultCounterChangesPending	keep	The entry-results dismissal path uses this helper to clear only the pending byte set by MenuGraphics_SetEntryResultCounterChanges.
+func	func_020ec7f0	BattleVisual_StartUnitPresentation	keep	The wrapper starts the requested unit-presentation mode with the second task option fixed to zero.
+func	func_020f28a0	MenuWidget_MatchesEntryFilter	keep	The entry collector uses this mask predicate for saved entry and group conditions while retaining all raw type and flag tests.
+func	func_020f3490	MenuWidget_AppendEntryPassingAdditionalFilters	keep	The entry collector uses this helper to apply additional entry and result filters, optionally append the ID and advance the count.
+func	func_020f5580	ClanPub_AssociateEntrySlotObjectsAndRefreshState	keep	The helper applies slot-object associations and either refreshes entry state immediately or records the deferred entry and countdown.
+func	func_020f613c	SaveData_UpdateFlaggedEntryCount	keep	The function recounts descriptor-flagged entries with saved flags, stores the thirteen-bit total and sets the threshold flag at three hundred.
+func	func_020f867c	MenuWidget_CreateTimedEntryFlowIfAbsent	keep	The host-list overlay task creates its timed-entry flow handler through this helper only when the shared host pointer is absent.
+func	func_020f86b0	MenuWidget_GetTimedEntryFlowStatus	keep	The host-list task polls this helper for the terminal result, zero when absent or pending code three.
+func	func_020f86dc	MenuWidget_RequestTimedEntryFlowDestroy	keep	The host-list overlay task uses this helper to request asynchronous destruction of the shared timed-entry flow object.
+func	func_020f8780	MenuWidget_SetHostListViewByChoiceKey	keep	The setter mirrors MenuWidget_GetHostListView by resolving a packed choice key and writing the selected host-list view byte.
+func	func_020fc3fc	UiWindow_RequestEntryResultsChildDestroy	keep	The entry-results parent uses this helper to mark its ready text child closing and request asynchronous destruction.
+func	func_020ff330	UiWindow_CreateEntryResultsMessageChild	keep	The entry-results parent creates this child whose handler builds layout three, assigns its fixed message and shows the object.
+func	func_020ff364	UiWindow_DrawEntryResultsListRow	keep	The entry-results list installs this row callback to display the result message and conditionally upload item graphics, palette and quantity.
+func	func_020ff910	UiWindow_AnimateEntryResultCounterIndicators	keep	The entry-results update uses this routine to animate signed counter-change indicators with vertical oscillation and phase counters.
+func	func_020ffdcc	UiWindow_CreateEntryResultsList	keep	The creator instantiates UiWindow_HandleEntryResultsListMessage with the supplied entry ID, mode and layout initialization values.
+func	func_0210641c	MenuWidget_CreateGridContentFlowIfAbsent	keep	The composite-list overlay task creates its grid-content flow handler through this helper only when its shared object pointer is absent.
+func	func_02106450	MenuWidget_GetGridContentFlowStatus	keep	The composite-list task polls this helper for the terminal result, zero when absent or pending code four.
+func	func_0210647c	MenuWidget_RequestGridContentFlowDestroy	keep	The composite-list overlay task uses this helper to request asynchronous destruction of the shared grid-content flow object.
