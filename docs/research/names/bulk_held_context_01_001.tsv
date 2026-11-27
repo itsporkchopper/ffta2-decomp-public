@@ -1,0 +1,5 @@
+func	func_02042744	Mem_AllocateAndFreeLargestBlock	keep	The original largest-size query and allocate/free calls prove the bounded heap-block cycle without establishing the earlier rejected compaction purpose.
+func	func_0205967c	UnitActor_SetHideMark	keep	The matching hide-mark getter and both actor-restoration paths prove this mask is a separately cleared hide mark while UnitActor_SetVisible writes a different field.
+func	func_0207b998	Battle_GetPrimaryActionUnitList	keep	The result-node producer appends ordinary unit results at offset 0x3c and the named count and indexed-entry consumers distinguish that primary list from fallback offset 0x40.
+func	func_020bca7c	SaveData_GetSecondaryBlockThunk	keep	The original indirect tail forwards SaveData_GetSecondaryBlock unchanged and the same block is copied in full by SaveMenu_BuildEncodedSecondaryBlock without imposing a battle-only ownership claim.
+func	func_0211196c	ItemInfo_GetSharedTexturePaletteSource	keep	The completed shared-palette load and JobLabel texture-palette copy establish this loaded-palette-plus-0x0e or sub-OBJ-memory source without assigning a displayed color role.

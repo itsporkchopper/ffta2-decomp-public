@@ -1,0 +1,2 @@
+func	func_0207638c	BattleResult_HasAnyOutcomeFlag	keep	The original signed-count loop tests the supplied mask against each 0x2c-byte result record first word and returns one on any intersection or zero after exhaustion including nonpositive counts.
+func	func_020eeaa0	BattleVisual_FindActiveNegativeKindDisplayByKey	keep	The original search follows active matching-key nodes until the signed-kind predicate accepts a negative kind and returns that node or null after exhaustion as used to gate queued resource displays.

@@ -1,0 +1,1 @@
+func	func_ov011_021429cc	MenuUnitSprite_DisableAnimationTwentyFiveLooping	keep	Both original OV011 calls reach the null-guarded helper which clears the true animation-loop mask only for stored ID 0x19 and resets that ID without reloading the animation.

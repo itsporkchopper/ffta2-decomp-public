@@ -1,0 +1,3 @@
+data	data_0211b828	gItemSelectFirstHiddenCategoryElementId	keep	The exact initialized halfword is the first element ID hidden by the absent-category loop, while its stride-six accesses continue into separate neighboring owners rather than enlarging this allocation.
+data	data_0211e890	gItemInfoItemNameCleanupObjectId	keep	The exact initialized four-byte minus-one handle is independently passed by ItemInfo_ClearItemName to Obj_DestroyById, whose complete implementation reads and resets that full signed object ID.
+data	data_02126194	gFileEntryReadThreadStateAndPathHashSize	keep	The exact eight-byte BSS owner contains the read-thread/VBlank state byte and the offset-four index-header word passed to FileEntry_HashPath, with the intervening bytes left unclassified.

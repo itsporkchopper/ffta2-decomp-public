@@ -1,0 +1,2 @@
+data	data_0211e2e4	gBattleScriptRuntimeOperation12ArgumentFormatStorage	keep	The released twelve-byte owner supplies four discarded word arguments to runtime operation 0x12 and retains the complete four-byte zero suffix without extending its allocation.
+data	data_021301ec	gMenuGraphicsSubDisplaySetupStateStorage	keep	The released eight-byte BSS owner holds two setup message IDs and the setup-completion flag byte while its three remaining bytes stay unclassified despite the six-byte clear.

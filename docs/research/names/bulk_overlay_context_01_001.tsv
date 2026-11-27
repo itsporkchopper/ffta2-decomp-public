@@ -1,0 +1,1 @@
+func	func_ov003_02132fe8	WorldMap_RunSaveLoadOptionsMenu	keep	Original OV003 choices0/1 set save modes1/0 before registered scene8 reaches the verified write/load slot branches, while choice2 returns1 to WorldMap_RunMenu for System_RunOptionsMenu, preserving both raw signed-byte disabling gates.
