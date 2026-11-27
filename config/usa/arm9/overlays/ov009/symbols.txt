@@ -23,7 +23,8 @@ gSaveMenuWinTitleTextureName kind:data(any) addr:0x02134e24
 gSaveMenuComSignalTextureName kind:data(any) addr:0x02134e30
 gSaveMenuDataLayoutName kind:data(any) addr:0x02134e3c
 gSaveMenuHelpLayoutName kind:data(any) addr:0x02134e44
-data_ov009_02134e60 kind:bss addr:0x02134e60
+gSaveMenuReturnSceneId kind:bss addr:0x02134e60
+data_ov009_02134e61 kind:bss addr:0x02134e61
 gSaveMenuBackupLockId kind:bss addr:0x02134e62
 gSaveMenuRewriteSourceBuffer kind:bss addr:0x02134e64
 gSaveMenuSlotIoBuffer kind:bss addr:0x02134e68
