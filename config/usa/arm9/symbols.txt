@@ -8088,7 +8088,8 @@ gMenuGraphicsTilemapTemplateLoadState kind:bss addr:0x02130e5c
 gMenuGraphicsSharedSubBg0TilemapResource kind:bss addr:0x02130e84
 gMenuGraphicsSharedSubBg0CharacterResource kind:bss addr:0x02130eac
 gMenuGraphicsSharedSubBgPaletteResource kind:bss addr:0x02130ed0
-data_02130ef4 kind:bss addr:0x02130ef4
+gMenuGraphicsUnitStripPropertyIconLayout kind:bss addr:0x02130ef4
+data_02130f06 kind:bss addr:0x02130f06
 gMenuGraphicsUnitStripFormattedValueTextBuffer kind:bss addr:0x02130f0c
 gUiObjectPoolAndSavedRenderCounters kind:bss addr:0x02130f4c
 gUiRenderScratchContext kind:bss addr:0x02130f58
@@ -8185,7 +8186,10 @@ gBattleVisualUnitPresentationTask kind:bss addr:0x02131b50
 gEventAudioTemporarySoundEffectPlayer kind:bss addr:0x02131b54
 gEventAudioTemporarySoundEffectPlayerTask kind:bss addr:0x02131b58
 data_02131b5c kind:bss addr:0x02131b5c
-data_02131b60 kind:bss addr:0x02131b60
+gMenuWidgetDeferredCountdownEntryCount kind:bss addr:0x02131b60
+data_02131b61 kind:bss addr:0x02131b61
+gMenuWidgetTextContentListGate kind:bss addr:0x02131b64
+gMenuWidgetMessageImageListBuiltFlag kind:bss addr:0x02131b68
 gMenuWidgetDeferredCountdownEntryIds kind:bss addr:0x02131b6c
 gMenuWidgetEntryOrderCompactionPending kind:bss addr:0x02131b78
 gMenuWidgetTimedEntryFlowState kind:bss addr:0x02131b7c
@@ -8237,7 +8241,8 @@ gMenuGraphicsSceneTaskDescriptorIndices kind:bss addr:0x02132110
 gMenuGraphicsSceneTaskDescriptors kind:bss addr:0x02132164
 data_02132204 kind:bss addr:0x02132204
 gMenuGraphicsSubTilemapSceneControl kind:bss addr:0x02132208
-data_0213221c kind:bss addr:0x0213221c
+gMenuGraphicsSubBgPaletteCycleUploadBuffer kind:bss addr:0x0213221c
+data_0213223a kind:bss addr:0x0213223a
 gMenuGraphicsSubTilemapLoadComplete kind:bss addr:0x02132240
 gMenuGraphicsSubBgPaletteCycleColors kind:bss addr:0x02132244
 gMenuGraphicsSubBgPaletteCycleRepeatColors kind:bss addr:0x02132262
@@ -8252,7 +8257,8 @@ gMenuGraphicsSubTilemapSceneBg3TilemapResource kind:bss addr:0x02132344
 gMenuGraphicsSubTilemapSceneBg2CharacterResource kind:bss addr:0x0213236c
 gMenuGraphicsSubTilemapSceneBg0CharacterResource kind:bss addr:0x02132390
 gMenuGraphicsSubTilemapSceneAnimatedPaletteResource kind:bss addr:0x021323b4
-data_021323d8 kind:bss addr:0x021323d8
+gMenuGraphicsSubTilemapSceneBgPaletteResource kind:bss addr:0x021323d8
+data_021323fc kind:bss addr:0x021323fc
 gMenuWidgetGridContentFlowObject kind:bss addr:0x02132400
 gMenuWidgetCompositeListElementsHidden kind:bss addr:0x02132404
 gMenuWidgetCompositeListState kind:bss addr:0x02132408
