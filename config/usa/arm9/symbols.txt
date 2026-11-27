@@ -7764,7 +7764,8 @@ data_02128595 kind:bss addr:0x02128595
 data_02128768 kind:bss addr:0x02128768
 data_0212876c kind:bss addr:0x0212876c
 gEfxInstanceContextStateSnapshotStorage kind:bss addr:0x02128770
-data_02128780 kind:bss addr:0x02128780
+gEfxInstanceRotationOffsetSnapshot kind:bss addr:0x02128780
+data_0212878c kind:bss addr:0x0212878c
 data_02128790 kind:bss addr:0x02128790
 data_021287a0 kind:bss addr:0x021287a0
 data_02128854 kind:bss addr:0x02128854
