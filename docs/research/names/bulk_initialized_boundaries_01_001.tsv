@@ -1,0 +1,2 @@
+data	data_0211c638	gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat	keep	Requires cut 0x0211c63b because original opcode 0x15f passes this single-integer descriptor to the bytewise decoder that stops at its third-byte terminator while preserving the following anonymous byte.
+data	data_0211c640	gScriptBuiltinSetPrimaryTextArgumentOpcode162ArgumentFormat	keep	Requires cut 0x0211c643 because original opcode 0x162 passes this single-integer descriptor to the bytewise decoder that stops at its third-byte terminator while preserving the following anonymous byte.

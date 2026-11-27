@@ -1,0 +1,40 @@
+param	Obj_CreateSideSlidingMessageWindow|param:Obj_CreateSideSlidingMessageWindow|p0	inputWindowParams	keep	This configuration supplies the placement selector, signed vertical offset, face-texture gate and requested-width byte.
+param	Obj_CreateSideSlidingMessageWindow|param:Obj_CreateSideSlidingMessageWindow|q0	inputMessageRecord	keep	This message record supplies the automatic-width byte and is forwarded unchanged to Obj_SetMessageWindowText.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line63|i	initializationIndex	keep	This index first enables two frame pieces and is then reset to initialize three signed-halfword sentinels.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line64|a	textureUFx12	keep	Both rectangle passes shift the unsigned texture X coordinate by twelve to construct frame U coordinates.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line64|b	textureVFx12	keep	Both rectangle passes shift the unsigned texture Y coordinate by twelve to construct frame V coordinates.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line64|c	sourceWidth	keep	Both rectangle passes load the unsigned source width used to construct the right texture edge.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line64|d	sourceHeight	keep	Both rectangle passes load the unsigned source height used to construct the lower texture edge.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line65|t	windowTexture	keep	The named texture lookup returns this record used for both source rectangles and the texture and palette setup.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line66|r5	firstTextureRect	keep	The rectangle returned for texture index zero supplies the second frame piece.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line67|r6	secondTextureRect	keep	The rectangle returned for texture index one supplies the first frame piece.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line68|o	window	keep	This pointer receives the cleared 0x368-byte window allocation that is appended to the object list before its ID is returned.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line69|q	messageRecord	keep	This saved alias preserves the input message record for automatic width and the final text initialization call.
+local	Obj_CreateSideSlidingMessageWindow|local:Obj_CreateSideSlidingMessageWindow:line70|p	windowParams	keep	This saved alias supplies placement, width, face-texture state and copied policy bits throughout construction.
+field	Obj_CreateSideSlidingMessageWindow|field:Rect.x|x	textureX	keep	This unsigned halfword is shifted left twelve to form the rectangle texture U origin.
+field	Obj_CreateSideSlidingMessageWindow|field:Rect.y|y	textureY	keep	This unsigned halfword is shifted left twelve to form the rectangle texture V origin.
+field	Obj_CreateSideSlidingMessageWindow|field:Rect.w|w	width	keep	This unsigned halfword supplies the source rectangle width and right texture-coordinate edge.
+field	Obj_CreateSideSlidingMessageWindow|field:Rect.h|h	height	keep	This unsigned halfword supplies the source rectangle height and lower texture-coordinate edge.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a0|a0	enabled	keep	The constructor sets this byte for both pieces and the frame renderer stops scanning at a zero piece byte.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a1|a1	offsetX	keep	The placement switch writes this unsigned byte and the frame renderer uses it as the piece X translation.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a2|a2	offsetY	keep	This unsigned byte is cleared for both pieces and supplies their Y translation in the frame renderer.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a3|a3	sourceWidth	keep	This byte receives the source rectangle width before the destination width is chosen.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a4|a4	sourceHeight	keep	This byte receives the source rectangle height before the destination height is chosen.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a5|a5	drawWidth	keep	This byte holds the piece destination width and supplies the rendered vertex X extent after the first piece is stretched.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.a6|a6	drawHeight	keep	This byte receives source height and supplies the rendered vertex Y extent.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w8|w8	textureU0Fx12	keep	The frame renderer reads this signed word as the first vertex U coordinate before conversion from Fx12 to texture-register units.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.wc|wc	textureU1Fx12	keep	The frame renderer reads this signed word as the second vertex U coordinate before conversion from Fx12 to texture-register units.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w10|w10	textureU2Fx12	keep	The frame renderer reads this signed word as the third vertex U coordinate before conversion from Fx12 to texture-register units.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w14|w14	textureU3Fx12	keep	The frame renderer reads this signed word as the fourth vertex U coordinate before conversion from Fx12 to texture-register units.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w18|w18	textureV0Fx12	keep	The frame renderer reads this signed word as the first vertex V coordinate while the first piece retains its cleared zero value.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w1c|w1c	textureV1Fx12	keep	The frame renderer reads this signed word as the second vertex V coordinate initialized from the lower texture edge.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w20|w20	textureV2Fx12	keep	The frame renderer reads this signed word as the third vertex V coordinate initialized from the lower texture edge.
+field	Obj_CreateSideSlidingMessageWindow|field:Ent.w24|w24	textureV3Fx12	keep	The frame renderer reads this signed word as the fourth vertex V coordinate initialized from the texture origin.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.x10|x10	windowX	keep	This signed halfword starts beyond the selected horizontal screen edge and the message-window updater slides it to the visible bound.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.x12|x12	windowY	keep	This signed halfword receives top or bottom placement plus the signed input offset and supplies the frame Y origin.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.w14|w14	windowWidth	keep	This unsigned halfword receives requested or message-derived width, is clamped to at least 0x88 and controls drawing and slide bounds.
+field	Obj_CreateSideSlidingMessageWindow|field:Obj.b16|b16	windowHeight	keep	This byte receives 0x40 and participates in bottom placement and the window vertical extent.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.f0|f0	placementMode	keep	This word selector chooses the four left or right and top or bottom placement cases and is retained in the window.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.f4|f4	verticalOffset	keep	This signed halfword offsets the top placement or the screen height minus window height.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.f8|f8	faceTextureEnabled	keep	This word controls the wider face-texture layout and its copied value gates EventScript_DrawChoiceFaceTexture.
+field	Obj_CreateSideSlidingMessageWindow|field:Par.f10|f10	requestedWidth	keep	This nonzero byte overrides automatic message-derived width before the common minimum-width clamp.
