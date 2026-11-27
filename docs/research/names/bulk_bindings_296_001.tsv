@@ -1,0 +1,11 @@
+field	EfxMap_GetHandleStatus|field:Obj.f1ed|f1ed	playbackState	keep	The original maps the instance byte at 0x1ed to public status only after the separate entry-state and raw control-bit gates.
+type	EfxMap_GetHandleStatus|type|Obj	EfxMapStatusInstancePrefixView	keep	The private 0x1f4-byte instance prefix retains the playback byte and leaves the mixed control byte and halfword bitfields unchanged.
+field	EfxMap_GetHandleStatus|field:Slot.id|id	handle	keep	The original compares the complete handle word with the requested map handle and returns immediately on the first zero entry.
+field	EfxMap_GetHandleStatus|field:Slot.f4|f4	resourceId	keep	The original map request creator stores the resource ID in this word and the loader uses its low halfword for file selection.
+field	EfxMap_GetHandleStatus|field:Slot.f8|f8	resourceGroupAddress	keep	The original importer stores the created group address here and map-instance creation installs the same address into the instance.
+field	EfxMap_GetHandleStatus|field:Slot.fc|fc	instance	keep	The original map-instance creator stores its effect-instance pointer here and status lookup null-checks it before accessing instance fields.
+field	EfxMap_GetHandleStatus|field:Slot.f18|f18	entryState	keep	The original reads this signed state byte to select the load-state status mapping before considering instance playback.
+type	EfxMap_GetHandleStatus|type|Slot	EfxMapStatusEntryView	keep	The private twenty-eight-byte entry view preserves the handle and resource words, instance pointer, signed state and unclassified eight-byte interval.
+param	EfxMap_GetHandleStatus|param:EfxMap_GetHandleStatus|id	handle	keep	The original requested handle is compared against at most eight complete entry handles with the first zero entry ending the search.
+local	EfxMap_GetHandleStatus|local:EfxMap_GetHandleStatus:line27|i	entryIndex	keep	The original signed index advances through eight entries at stride 0x1c until a zero sentinel or matching handle returns.
+local	EfxMap_GetHandleStatus|local:EfxMap_GetHandleStatus:line28|s	entry	keep	The original local retains the current entry for complete-handle comparison, signed state dispatch and guarded instance access.

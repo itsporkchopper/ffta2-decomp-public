@@ -1,0 +1,6 @@
+field	MenuGraphics_IsUnitStripEntryFlagSet|field:G.n|n	collectedUnitCount	keep	Original 0x020a6e60 loads the byte at preserved base offset 0x76c to bound its collected-unit search without checking display mode.
+type	MenuGraphics_IsUnitStripEntryFlagSet|type|G	MenuGraphicsCollectedUnitCountAccessView	keep	This private biased 0x76d-byte access view exposes only the collected count and leaves its earlier bytes opaque without claiming the linked base allocation.
+field	MenuGraphics_IsUnitStripEntryFlagSet|field:F.f|f	marked	keep	The original getter returns whether only bit zero is set in the flag byte belonging to the first matching collected unit.
+type	MenuGraphics_IsUnitStripEntryFlagSet|type|F	MenuGraphicsCollectedUnitFlagByteView	keep	This private one-byte bitfield view exposes the collected-entry mark bit while retaining the other seven bits without a policy claim.
+param	MenuGraphics_IsUnitStripEntryFlagSet|param:MenuGraphics_IsUnitStripEntryFlagSet|key	unit	keep	The original argument is compared against collected unit pointers before the corresponding flag byte is inspected.
+local	MenuGraphics_IsUnitStripEntryFlagSet|local:MenuGraphics_IsUnitStripEntryFlagSet:line11|i	entryIndex	keep	This signed index walks the paired unit words and flag bytes and the original returns zero if no unit matches within the count.

@@ -1,0 +1,14 @@
+type	EfxPool_BeginResourceLoad|type|N	EfxPoolResourceLoadEntryView	keep	This declared forty-byte entry retains handle, resource, request and list words while the high state nibble and other raw bytes remain unnamed.
+field	EfxPool_BeginResourceLoad|field:N.w0|w0	handle	keep	Original initialization and request creation maintain the packed handle word used by full-word pool lookups.
+field	EfxPool_BeginResourceLoad|field:N.w4|w4	resourceGroupAddress	keep	Original import stores the resource-group address at entry+4 and creation copies it to the associated instance.
+field	EfxPool_BeginResourceLoad|field:N.w8|w8	instanceAddress	keep	Original pool instance creation stores its instance pointer at entry+8 for later status and release paths.
+field	EfxPool_BeginResourceLoad|field:N.wc|wc	loadRequestIndex	keep	Original stores the acquired request index at entry+0xc and forwards it unchanged even when acquisition can return minus one.
+field	EfxPool_BeginResourceLoad|field:N.w10|w10	resourceByteCount	keep	Original entry+0x10 receives the file byte count and load start uses it for request allocation and reading.
+field	EfxPool_BeginResourceLoad|field:N.h14|h14	resourceId	keep	Original LDRH reads the resource ID at entry+0x14 for both size lookup and load start.
+field	EfxPool_BeginResourceLoad|field:N.b16|b16	entryState	keep	Original changes only the low state nibble to one when deferred or two after load start with the upper nibble retained.
+field	EfxPool_BeginResourceLoad|field:N.w18|w18	nextEntryAddress	keep	Original initialization and request creation use entry+0x18 as the next link in the free and active lists.
+field	EfxPool_BeginResourceLoad|field:N.w1c|w1c	previousEntryAddress	keep	Original initialization and request creation use entry+0x1c as the previous link in those same lists.
+field	EfxPool_BeginResourceLoad|field:N.b20|b20	sequenceResourceIndex	keep	Original creation stores the sequence selector here and this routine preserves its index-one fallback when load start returns zero.
+field	EfxPool_BeginResourceLoad|field:N.w24|w24	resourceKind	keep	Original resource-kind word is forwarded to size lookup and load start to select their existing resource paths.
+field	EfxPool_BeginResourceLoad|field|b290	resourceLoadActive	keep	Original pool+0x290 byte gates new loads and remains set through polling, transfer and archive completion or cancellation.
+param	EfxPool_BeginResourceLoad|param:EfxPool_BeginResourceLoad|n	entry	keep	Original incoming entry supplies the resource kind and ID and receives the request index, byte count and low-nibble state.

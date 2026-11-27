@@ -1,0 +1,14 @@
+field	EfxMap_ImportLoadedResource|field:E.a|a	handle	keep	The original map-request creator builds the full handle in this word and the map lookup and update paths preserve its zero sentinel and full-word comparison.
+field	EfxMap_ImportLoadedResource|field:E.b|b	resourceId	keep	The original loader uses this resource word low halfword for file selection and import writes that halfword into the group prototype.
+field	EfxMap_ImportLoadedResource|field:E.c|c	resourceGroupAddress	keep	The original importer stores the created group address here and map-instance creation installs the same address into its instance.
+field	EfxMap_ImportLoadedResource|field:E.d|d	instanceAddress	keep	The original map-instance creator stores its created pointer here and the status receiver guards it before reading instance state.
+field	EfxMap_ImportLoadedResource|field:E.e|e	loadRequestIndex	keep	The original loader stores the acquired request index here and import uses it for buffer lookup and request reset without adding validation.
+field	EfxMap_ImportLoadedResource|field:E.f|f	resourceByteCount	keep	The original loader stores the file byte count here and import forwards it unchanged to the resource parser.
+field	EfxMap_ImportLoadedResource|field:E.st|st	entryState	keep	The original map lifecycle dispatches this signed byte and import writes state five after parsing and resetting the request.
+type	EfxMap_ImportLoadedResource|type|E	EfxMapImportEntryView	keep	The private twenty-eight-byte entry view preserves its six words, signed state byte and original three-byte gap.
+field	EfxMap_ImportLoadedResource|field:R.ptrs|ptrs	sequenceResources	keep	The original scans the 128 pointers at group offset 0x20 and the sequence-table initializer and descriptor binder establish that same table.
+type	EfxMap_ImportLoadedResource|type|R	EfxMapImportResourceGroupPrefixView	keep	The private 0x220-byte group prefix exposes its complete sequence-pointer array while leaving the copied nibbles and preceding bytes raw.
+param	EfxMap_ImportLoadedResource|param:EfxMap_ImportLoadedResource|e	entry	keep	The original input entry supplies its load index and byte count and receives the created resource-group address and final state.
+local	EfxMap_ImportLoadedResource|local:EfxMap_ImportLoadedResource:line37|buf	resourceGroupPrototypeBytes	keep	The original clears all 0x24c prototype bytes before storing group type three and the narrowed resource ID for group creation.
+local	EfxMap_ImportLoadedResource|local:EfxMap_ImportLoadedResource:line38|r	resourceGroup	keep	The local receives the created resource group and supplies its sequence table and destination nibble after the original null check.
+local	EfxMap_ImportLoadedResource|local:EfxMap_ImportLoadedResource:line39|i	sequenceResourceIndex	keep	The original signed index scans up to 128 sequence pointers and stops at the first nonnull descriptor before copying its raw high nibble.

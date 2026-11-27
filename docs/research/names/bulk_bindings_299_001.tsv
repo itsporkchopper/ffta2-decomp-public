@@ -1,0 +1,12 @@
+field	Efx_ReadSpriteResourcePayload|field:O.f10|f10	frameRecords	keep	Original allocates 0x80 bytes per runtime frame and copies only each serialized 0x70-byte record with the last sixteen bytes left unwritten.
+field	Efx_ReadSpriteResourcePayload|field:O.f14|f14	textureResourceIds	keep	Original copies the texture-ID byte list here and passes each unsigned byte into the kind-0x52 resource lookup.
+field	Efx_ReadSpriteResourcePayload|field:O.f18|f18	textureResourceAddresses	keep	Original allocates one address word per texture ID and frame texture lookup later indexes this parallel pointer table.
+field	Efx_ReadSpriteResourcePayload|field:O.f1c|f1c	frameRecordCount	keep	Original unsigned halfword controls runtime frame allocation and the number of serialized 0x70-byte records consumed.
+field	Efx_ReadSpriteResourcePayload|field:O.f1e|f1e	textureResourceCount	keep	Original stores the signed header read into this byte then reloads it unsigned for allocations, copy length and texture resolution.
+field	Efx_ReadSpriteResourcePayload|field:O.f20|f20	logicalFrameCount	keep	Original frame lookup uses this word for logical-index clamp or wrapping while counting boundary-marked records within the separate physical record count.
+type	Efx_ReadSpriteResourcePayload|type|O	EfxSpritePayloadReadView	keep	This declared sprite-resource prefix exposes frame and texture tables with their counts while retaining the node prefix and unknown header byte.
+param	Efx_ReadSpriteResourcePayload|param:Efx_ReadSpriteResourcePayload|o	spriteResource	keep	Original destination receives decoded sprite header fields and allocated tables after the prior payload release.
+param	Efx_ReadSpriteResourcePayload|param:Efx_ReadSpriteResourcePayload|in	payload	keep	Original source supplies the eight-byte header followed by serialized frame records and texture-ID bytes without new bounds checks.
+local	Efx_ReadSpriteResourcePayload|local:Efx_ReadSpriteResourcePayload:line10|src	payloadCursor	keep	Original cursor starts after the header and advances 0x70 bytes per physical record before the ID-list copy and returned endpoint.
+local	Efx_ReadSpriteResourcePayload|local:Efx_ReadSpriteResourcePayload:line11|i	tableIndex	keep	Original signed counter is reused for frame-record decoding and the reset texture-resource resolution loop.
+local	Efx_ReadSpriteResourcePayload|local:Efx_ReadSpriteResourcePayload:line11|n	textureResourceCount	keep	Original local retains the unsigned texture count for pointer-table allocation and the returned source endpoint after the ID list.

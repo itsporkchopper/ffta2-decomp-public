@@ -1,0 +1,7 @@
+field	MenuGraphics_SetUnitStripEntryFlag|field|f6d6	stripDisplayMode	keep	Original 0x020adca4 reads this mode byte at the preserved base offset 0x6d6 and returns before searching or writing when it is zero.
+field	MenuGraphics_SetUnitStripEntryFlag|field|f76c	collectedUnitCount	keep	The original byte at preserved base offset 0x76c bounds the paired collected-unit word and flag-byte search established by the strip collector.
+field	MenuGraphics_SetUnitStripEntryFlag|field|b0	marked	keep	The original matched-entry store preserves the other seven flag bits while setting or clearing only byte bit zero.
+param	MenuGraphics_SetUnitStripEntryFlag|param:MenuGraphics_SetUnitStripEntryFlag|a	unit	keep	The original first argument is compared with each collected unit word before the first matching flag byte can be modified.
+param	MenuGraphics_SetUnitStripEntryFlag|param:MenuGraphics_SetUnitStripEntryFlag|b	markValue	keep	The original signed second argument clears the mark bit only for zero and sets it for every nonzero value.
+local	MenuGraphics_SetUnitStripEntryFlag|local:MenuGraphics_SetUnitStripEntryFlag:line7|i	entryIndex	keep	This signed local advances through matching unit-word and flag-byte indices up to the existing collected count.
+local	MenuGraphics_SetUnitStripEntryFlag|local:MenuGraphics_SetUnitStripEntryFlag:line8|v	entryUnit	keep	This local loads the current collected unit word for comparison with the requested unit before the first matching update returns.

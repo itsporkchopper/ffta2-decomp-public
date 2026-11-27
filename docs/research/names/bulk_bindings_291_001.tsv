@@ -1,0 +1,18 @@
+field	Efx_GetSpriteFrameTextureInfo|field:E.fb8|fb8	textureByteOffset	keep	The original texture upload stores the heap allocation byte offset at resource 0xb8 and this getter copies that word into the draw descriptor.
+field	Efx_GetSpriteFrameTextureInfo|field:E.fbc|fbc	paletteByteOffset	keep	The original palette upload stores its allocation byte offset at resource 0xbc and this getter copies that word into the draw descriptor.
+field	Efx_GetSpriteFrameTextureInfo|field:E.fc0|fc0	textureWidthExponent	keep	The original uploader stores the width-dimension exponent here and sprite drawing uses the byte for U scaling and the width size code.
+field	Efx_GetSpriteFrameTextureInfo|field:E.fc1|fc1	textureHeightExponent	keep	The original uploader stores the height-dimension exponent here and sprite drawing uses the byte for V scaling and the height size code.
+field	Efx_GetSpriteFrameTextureInfo|field:E.fc4|fc4	textureFormat	keep	The original texture parser maps payload formats into this renderer format word and the getter narrows it to the output byte.
+type	Efx_GetSpriteFrameTextureInfo|type|E	EfxSpriteFrameTextureResourceView	keep	The private texture prefix retains the original two offset words, exponent bytes and format word through offset 0xc8 while preserving earlier storage and the two-byte gap.
+field	Efx_GetSpriteFrameTextureInfo|field:A.tab|tab	textureResources	keep	The original sprite parser fills the pointer table at offset 0x18 and this getter indexes it with the frame byte at 0x6d without a new bound.
+type	Efx_GetSpriteFrameTextureInfo|type|A	EfxSpriteFrameTextureTablePrefixView	keep	The private sprite-resource prefix exposes only the original pointer table following its unchanged twenty-four-byte prefix.
+field	Efx_GetSpriteFrameTextureInfo|field:R.a|a	textureByteOffset	keep	The original getter copies the resolved texture allocation offset word to output offset zero for the draw material.
+field	Efx_GetSpriteFrameTextureInfo|field:R.b|b	paletteByteOffset	keep	The original getter copies the resolved palette allocation offset word to output offset four for the draw material.
+field	Efx_GetSpriteFrameTextureInfo|field:R.c|c	textureFormat	keep	The original getter loads the resource format word and writes only its low byte at output offset eight.
+field	Efx_GetSpriteFrameTextureInfo|field:R.d|d	textureWidthExponent	keep	The original getter copies the width exponent byte to output offset nine and the draw consumer subtracts three for its hardware size code.
+field	Efx_GetSpriteFrameTextureInfo|field:R.e|e	textureHeightExponent	keep	The original getter copies the height exponent byte to output offset ten and the draw consumer subtracts three for its hardware size code.
+type	Efx_GetSpriteFrameTextureInfo|type|R	EfxSpriteFrameTextureInfoView	keep	The private output view retains two words and three bytes with the original trailing alignment byte left unwritten.
+param	Efx_GetSpriteFrameTextureInfo|param:Efx_GetSpriteFrameTextureInfo|a	spriteResource	keep	The original first argument supplies the texture-pointer table used to resolve the sprite frame texture.
+param	Efx_GetSpriteFrameTextureInfo|param:Efx_GetSpriteFrameTextureInfo|b	frameRecord	keep	The original second argument supplies the unsigned byte at frame offset 0x6d used as the unchecked texture-table index.
+param	Efx_GetSpriteFrameTextureInfo|param:Efx_GetSpriteFrameTextureInfo|r	textureInfoOut	keep	The original third argument receives exactly two words and three descriptor bytes without any write to its padding.
+local	Efx_GetSpriteFrameTextureInfo|local:Efx_GetSpriteFrameTextureInfo:line6|e	textureResource	keep	The original local receives the resolved texture pointer and supplies the five copied descriptor values.

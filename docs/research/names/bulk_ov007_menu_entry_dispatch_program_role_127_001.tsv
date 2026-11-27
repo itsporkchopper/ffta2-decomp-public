@@ -1,0 +1,1 @@
+func	func_ov007_021364c0	MenuWidget_IsEntryDispatchAllowed	keep	The original OV007 predicate preserves the incoming entry ID in physical r0 for lookup and selects verified dispatch-permission versus refusal detail and choice paths while requiring a nonnull definition, nonzero byte 0x2a and metadata type two.

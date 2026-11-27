@@ -1,0 +1,5 @@
+field	MenuGraphics_GetSelectedUnit|field|f14	subDisplayState	keep	Original 0x020adb74 selects the cached battle-order path only when the signed sub-display state word at preserved offset 0x14 is zero.
+field	MenuGraphics_GetSelectedUnit|field|f54	requestedUnit	keep	MenuGraphics_RequestUnitSelection stores its requested unit at preserved offset 0x54 and the original getter returns that word during exact strip state two.
+field	MenuGraphics_GetSelectedUnit|field|fc0	selectedUnit	keep	The original getter returns the center strip-slot unit word at preserved base offset 0xc0 when the sub-display is active outside strip state two.
+field	MenuGraphics_GetSelectedUnit|field|f1b0	stripState	keep	The original signed state word at preserved base offset 0x1b0 selects the pending requested unit only when it equals two.
+local	MenuGraphics_GetSelectedUnit|local:MenuGraphics_GetSelectedUnit:line7|v	cachedOrderUnit	keep	The original inactive-sub-display branch requests one cached-order word from index zero into this local and returns it without adding a receiver no-write guard.
