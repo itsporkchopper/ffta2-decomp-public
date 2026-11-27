@@ -1,0 +1,1 @@
+func	func_0206bf00	ScriptBuiltin_UsesAutomaticUnitCommandInput	keep	The original dispatch-table entry 126 writes the unit predicate to VM offset 0x208 and returns two while Battle_SelectUnitCommand proves that predicate selects AI-runtime command input instead of the manual menu.

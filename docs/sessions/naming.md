@@ -24,14 +24,15 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first thirty-three landings covered 4614 verified aliases.
-The thirty-fourth adds 65 functions, 9 initialized objects,
-30 intact BSS objects and 71 scoped bindings. The tree has
-9399/9968 global names and 12168 scoped bindings.
+The first thirty-four landings covered 4718 verified aliases.
+The thirty-fifth adds 51 functions, 20 initialized objects,
+26 intact BSS objects and 80 scoped bindings. The tree has
+9496/9968 global names and 12248 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-The next wave includes two earlier holds in bulk_held_context_04/,
-seven functions in bulk_body_48/, 13 data objects in bulk_data_26/,
-and strip-renderer bindings in bulk_bindings_14/.
+The next wave examines private record type names in bulk_bindings_16/
+and bulk_bindings_17/ using fields verified in this batch.
+New qualified references also opened four functions in bulk_body_50/
+and eight exact data extents in bulk_data_27/.
 OV000 has one held duplicate RNG function. Five OV006/010/015 data holds
 need fuller evidence. Run names.py stale before reusing packs.

@@ -1,0 +1,5 @@
+func	func_02030180	Efx_NoopSceneRuntimeCleanupHook	keep	The original body is only BX LR, and Efx_ReleaseSceneRuntimeResources calls it between releasing resources and resetting the audio and common caches.
+func	func_02062034	MenuGraphics_ClearEligibleUnitStripExitMarks	keep	The original collects mode-five units, filters current-order eligibility and clears their matching resource bit 0x4, which the strip state machine sets after exit movement.
+func	func_020adc78	MenuGraphics_IsUnitStripScrollDisplayEnabled	keep	The original returns the conjunction of control bits three and four, exactly the gate used to draw the strip scrolling controls while the scrolling setter changes bit four alone.
+func	func_020f21e0	MenuWidget_ClearTypeThreeSavedEntryRecord	keep	Original r0 reaches the metadata lookup unchanged, and metadata type three alone triggers a four-byte zero fill of that entry ID’s saved record.
+func	func_020f22b0	MenuWidget_IsEntryRecordInStatesFiveSixEightTenToTwelveOrFourteen	keep	The original masks the pointed record byte to its low nibble and returns true only for states five, six, eight, ten, eleven, twelve and fourteen.

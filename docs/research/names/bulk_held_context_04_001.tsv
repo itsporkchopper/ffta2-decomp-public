@@ -1,0 +1,2 @@
+func	func_020cb7a8	Auction_GetAssignmentGroupData	keep	The original returns clamped table32 rows of sixteen bytes, whose group-index lookup, saved assignment/reward processing and area-member visual paths establish the assignment-group role.
+func	func_021125e4	ItemInfo_RunUnitTypeEquipmentPermissionViewTask	keep	Task_Create registers this resource-loading and transfer task whose repeated updater uses unit-type equipment-class permission properties and whose paired stop flag ends the active view.

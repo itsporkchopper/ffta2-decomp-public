@@ -1,0 +1,1 @@
+func	func_ov004_02133d98	Auction_ReplaceRecordOrItemTextObject	keep	Qualified OV004 record-choice callers supply the record index, whose nonzero path replaces gAuction+0xb0 with record-index+0xfa0 or saved-item-ID+0x2af8 text at distinct constructor coordinates, while zero preserves the existing object.

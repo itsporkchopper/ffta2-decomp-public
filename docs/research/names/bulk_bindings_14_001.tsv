@@ -1,0 +1,40 @@
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f0|f0	unit	keep	The signed word is the strip unit reference passed to UnitActor and ClanPub unit operations.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.h4|h4	drawX	keep	The complete signed halfword supplies the X operand of the strip sprite drawing calls.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.h6|h6	drawY	keep	The complete signed halfword supplies the Y operand of the strip sprite drawing calls and the 0xe6 clipping comparison.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f10|f10	statusIconAnimationPrefix	keep	The whole sixteen-byte array is the prefix passed to both status-animation helpers, while their count, selection and bobbing fields overlap later E30 members and remain separate.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f24|f24	statusIconCount	keep	UnitActor_RebuildStatusIconSelection increments the byte at this animation-view offset for each included status flag, and this function displays that total.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f25|f25	selectedStatusFlag	keep	The byte at animation-view offset 0x15 stores the selected raw status flag consumed by UnitActor_GetStatusIconIndex and the status-message calculation.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f26|f26	statusIconYOffset	keep	The complete signed byte is added to 0x86 for icon Y and is written by UnitActor_StepStatusIconAnimation as its bobbing offset.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f2c|f2c	affineIndex	keep	The byte selects the affine index passed to sprite draw routines, whose original OAM packing places that operand in the affine-index bits.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:E30.f2d|f2d	alternateSpriteVariant	keep	The one-bit member selects alternate affine slots 4 through 6 and the alternate center-unit badge without naming the underlying unit category.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:T.h0|h0	textX	keep	Obj_CreateTileText consumes this complete signed halfword as the text object X coordinate.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:T.h2|h2	textY	keep	Obj_CreateTileText consumes this complete signed halfword as the text object Y coordinate.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:T.f8|f8	text	keep	Msg_GetString or the formatted-value branch supplies the text pointer read by Obj_CreateTileText.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:T.f1c|f1c	messageId	keep	The complete halfword receives the message identifier and keys MenuGraphics_FindCachedBufferCopyById and MenuGraphics_StoreBufferCopyById.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:T.f20|f20	cachedGraphicsBuffer	keep	The complete word carries the cached text graphics pointer into the optional buffer argument of Obj_BuildAndUploadTileTextGraphics.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:B1.b0|b0	alternateMarkerSprites	keep	This single bit adds four to the marker sprite variant offset while the other seven declared bits remain unclassified.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:SL.n|n	markerEntryCount	keep	The byte bounds marker iteration and supplies the circular marker-index wrap count.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:SL.pos|pos	markerY	keep	The byte is updated by the signed marker step and passed directly as every strip marker sprite Y coordinate.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:SL.dir|dir	markerYStep	keep	The signed byte is added to marker Y and cleared when that position equals the target byte.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:SL.target|target	markerTargetY	keep	The byte is compared with the updated marker Y to stop its signed step.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:PP.fc|fc	spriteGroups	keep	Every FC macro expansion resolves this PP pointer on data_02130da0, and eight-byte group indexing feeds the same sprite draw receivers without another member binding.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.all|all	noStripSpriteGroups	keep	This workspace flag starts at one and is cleared only after a nonnull MenuGraphics_FindUnitSpriteGroup result.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.cnt|cnt	propertyIconCounts	keep	All four bytes count the four displayed property-icon groups selected by codes zero, two, three and four.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.w18|w18	formattedOrderValue	keep	The complete signed word combines battle-slot property 0x31 with preceding cached-order matches and is the operand formatted by Text_FormatEncodedValue.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.a|a	valueFormat	keep	The complete twenty-four-byte record is zeroed and configured with format type two and a pointer to the formatted order value before Text_FormatEncodedValue.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.buf34|buf34	formattedValueText	keep	The complete sixty-four-byte array receives Text_FormatEncodedValue output before concatenation into the shared value text buffer.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.b|b	detailTextParameters	keep	The complete forty-byte record supplies Obj_CreateTileText for the center unit detail message or formatted value.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.c|c	statusTextParameters	keep	The complete forty-byte record supplies Obj_CreateTileText for the selected status message.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:W.arr|arr	cachedOrderUnits	keep	Battle_CopyCachedUnitOrder fills the complete twenty-element signed-word array before its entries are compared with the center unit.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:Z.f38c|f38c	renderedTextBytes	keep	The tile-text builder writes the rendered graphics byte count at0x38c, and this caller forwards that full word as the cache copy size.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:Z.f390|f390	renderedTextBuffer	keep	The tile-text builder stores the generated graphics buffer pointer at0x390, and this caller forwards that full word as the cache copy source.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.e|e	stripEntries	keep	The complete nine-element E30 array supplies the rendered strip entries with element four used as the center unit.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f6c0|f6c0	selectedOrderPosition	keep	Recenter stores the cached-order index plus one in this byte, and every XP macro expansion resolves the same D510 member for marker positioning.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f6cc|f6cc	statusTextObjectId	keep	The complete signed word stores the object ID returned when creating the selected status message and is tested against minus one.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f6d0|f6d0	detailTextObjectId	keep	The complete signed word stores the Obj_CreateTileText result for the center unit detail text.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f6d4|f6d4	cachedStatusFlag	keep	The complete byte remembers the selected raw status flag used to avoid recreating an unchanged status message.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f6d6|f6d6	stripDisplayMode	keep	The byte selects the existing zero, one and two strip marker and badge paths without assigning an unproved gameplay enum.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.f76e|f76e	previewCount	keep	The complete byte bounds both scans of the unit preview records using the original 0x28-byte stride.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.b1|b1	statusDisplayEnabled	keep	This single bit gates status animation, status counters and the grouped property-icon drawing paths.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.b2|b2	unitDetailsEnabled	keep	This single bit gates the center unit numerical indicators and its detail-text creation path.
+field	MenuGraphics_DrawUnitStripAndPreviews|field:D510.b9|b9	stripSpriteGroupsAbsent	keep	This single bit is assigned from the absence of nonnull strip sprite groups and gates marker drawing.

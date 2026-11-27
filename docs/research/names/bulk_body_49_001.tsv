@@ -1,0 +1,14 @@
+func	func_02036780	Efx_NoopSequenceSelectionHook	keep	The original BX-LR-only routine is called directly by Efx_SelectSequenceResource between sequence-context clearing and resource attachment or restart.
+func	func_0204570c	Ability_IsKindNine	keep	The original preserves the incoming ability ID into AbilityData_GetRecord and returns whether its actual kind byte at0x0f is nine.
+func	func_02045748	Ability_IsKindTen	keep	The original preserves the incoming ability ID and tests the same kind byte routed by target selection for the exact value ten.
+func	func_0204588c	Ability_IsKindTwo	keep	The original returns the equality test of ability-record kind byte0x0f with two, whose menu and AI consumers distinguish that raw kind.
+func	func_02046e6c	Ability_IsKindEight	keep	The original returns whether ability-record kind byte0x0f equals eight, preserving its distinct menu mapping and AI-record exclusion.
+func	func_02048bb4	ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour	keep	The original item-type halfword jump table returns true exactly for15,16,17,19,20 and24 and false for all other values.
+func	func_02048c64	Battle_UsesTypeTwentyFourItemArrowCurve	keep	The predicate requires item type24, visual halfword4 equal to0xffff and visual byte0x16 mask0x10, and its presentation branch runs the unit-arrow-curve task.
+func	func_0205934c	UnitActorManager_SetAlternateFrameAnimationStepEnabled	keep	The original routes the projection actor to the five-layer alternate-step helper and others to the actor setter, retaining the projection helper extra base double-step write.
+func	func_02062208	Unit_UsesMovementModeTwo	keep	The original compares movement-profile byte one from battle-slot property0x45 with two, matching the same byte used by map movement filtering.
+func	func_02062fc8	Battle_CompareUnitsByMovementModeThreeThenFour	keep	The free-tile sorting callback orders nonnull movement modes three then four, treats remaining modes equally and places null units last.
+func	func_02063058	Battle_CompareUnitsByMovementModeTwoThenThreeThenFour	keep	The free-tile sorting callback orders nonnull movement modes two then three then four, treats remaining modes equally and places null units last.
+func	func_020634ec	Unit_IsFlagFiveSet	keep	The original forwards the unit to Unit_TestFlag with literal five and normalizes its returned value to a boolean without guessing the flag meaning.
+func	func_02064bb4	Unit_UsesMovementModeFour	keep	The original tests movement-profile byte one against four, matching the map filter and free-tile selector special-mode branch.
+func	func_02066fa8	Unit_RecordAbilityFiveOutcome	keep	The action-result caller supplies target unit and ability ID, and the original sets recorded outcome byte3 mask1 only for ability five and a nonnull battle slot.
