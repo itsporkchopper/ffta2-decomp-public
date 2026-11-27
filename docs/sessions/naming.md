@@ -24,13 +24,13 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first sixty-one landings covered 5109 verified aliases.
-The sixty-second adds 16 global names and 102 scoped bindings.
-Named sound-capture fields have exact spans. The AI opcode names reflect confirmed mode behavior.
-The tree has 9806/10200 global names and 14995 scoped bindings.
+The first sixty-two landings covered 5125 verified aliases.
+The sixty-third adds 5 global names and 108 scoped bindings.
+Effect-load request and AI runtime fields have exact spans. The remaining four effect-load bytes stay anonymous.
+The tree has 9811/10203 global names and 15103 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
-Environment commands and text pages are in bulk_bindings_102/ and bulk_bindings_103/.
-The effect-load request storage audit is in bulk_efx_request_layout_audit_01/.
-The shared AI storage has 68 named users. See bulk_ai_runtime_storage_audit_01/.
+Action-result and animation scopes are in bulk_bindings_104/ and bulk_bindings_105/.
+Next Efx functions are in bulk_efx_mesh_control_reset_01/.
+Auction storage is under review in bulk_auction_slot_storage_audit_01/.
 Run names.py stale before reusing packs.

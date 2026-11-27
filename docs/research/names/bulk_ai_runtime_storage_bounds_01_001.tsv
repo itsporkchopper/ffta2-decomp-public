@@ -1,0 +1,2 @@
+data	data_02131168	gBattleCurrentUnitAiRuntime	keep	Requires cut 0213116c for the four-byte published runtime pointer used by VM, worker and comparison paths while preserving all 68 original main-qualified base carriers and the aggregate cleanup accesses.
+data	data_0213116c	gBattleInitializingUnitAiRuntime	keep	Requires cut 0213116c for the four-byte initializing-runtime pointer stored before filling and cleared before publication, with release moving it from base+4 into current for recursive cleanup without changing either aggregate access.
