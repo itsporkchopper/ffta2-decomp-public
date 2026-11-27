@@ -111,7 +111,7 @@ _ll_mod
 _ll_udiv
 _s32_div_f
 _u32_div_f
-func_0201de40
+Task_InitializeResumeContext
 MTX_RotX44_
 MTX_RotY44_
 MTX_RotZ44_
