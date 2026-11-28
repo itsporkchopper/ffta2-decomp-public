@@ -348,7 +348,7 @@ gMenuWidgetChoiceWindowMessageIds kind:data(any) addr:0x0214270c
 gMenuWidgetChoiceWindowCallbackFlags kind:data(any) addr:0x0214272c
 gMenuWidgetEntryValueZeroPlaceholderElementIds kind:data(any) addr:0x0214276c
 data_ov007_0214276f kind:data(any) addr:0x0214276f
-data_ov007_02142770 kind:data(any) addr:0x02142770
+gMenuWidgetPanelDisplayVariantTextureRectIndexBase kind:data(any) addr:0x02142770
 gMenuWidgetPanelDisplayVariantTextureRectIndices kind:data(any) addr:0x02142771
 data_ov007_02142776 kind:data(any) addr:0x02142776
 data_ov007_02142778 kind:data(any) addr:0x02142778
@@ -386,7 +386,7 @@ data_ov007_0214286e kind:data(any) addr:0x0214286e
 gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase kind:data(any) addr:0x02142870
 gMenuWidgetItemIconTextListDisplayVariantPaletteIndices kind:data(any) addr:0x02142871
 data_ov007_02142876 kind:data(any) addr:0x02142876
-data_ov007_02142878 kind:data(any) addr:0x02142878
+gMenuWidgetEntryDisplayVariantGridNibbleCodeBase kind:data(any) addr:0x02142878
 gMenuWidgetEntryDisplayVariantGridNibbleCodes kind:data(any) addr:0x02142879
 data_ov007_0214287e kind:data(any) addr:0x0214287e
 gClanPubEntryHeaderDslKeyStorage kind:data(any) addr:0x021428a0
