@@ -1,0 +1,15 @@
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Unit_PassesObserverHiddenStateFilter|a	observerUnit	keep	The original passes the context acting unit first and the receiver checks that observer's hidden-state filtering policy.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Unit_PassesObserverHiddenStateFilter|b	candidateUnit	keep	The original passes the collected unit second and the receiver tests that candidate's hidden flag when required by the observer.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Unit_GetProperty|a	unit	keep	The original passes the collected unit in r0 for its metadata property query.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Unit_GetProperty|b	propertyId	keep	The original passes signed selector 8 in r1 before testing the retained raw metadata mask 0x20.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:func_020621f8|a	unit	keep	The original passes the collected unit to the safe flag-1 helper without changing or classifying that flag.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Battle_AccumulateUnitInfluenceOnAiGrid|o	aiContext	keep	The original accumulator receiver uses this context's acting unit, grid dimensions and four-byte cell storage.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Battle_AccumulateUnitInfluenceOnAiGrid|p	influencingUnit	keep	The original accumulator receiver uses this unit's tile coordinates and property-0x34-derived radius for its influence contributions.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:chk|p	unit	keep	The inline predicate supplies this unit to property 8 and retains its raw mask-0x20 test.
+field	Battle_AccumulateAiUnitInfluenceGrid|field:CB.cb|cb	yieldCallback	keep	The original optional context callback at 0xc is called with 1 after the third admitted unit and the batch count is reset.
+type	Battle_AccumulateAiUnitInfluenceGrid|type|CB	AiInfluenceYieldContextView	keep	This sixteen-byte callback projection preserves twelve raw preceding bytes and the callback word accessed at 0xc.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Battle_AccumulateAiUnitInfluenceGrid|o	aiContext	keep	The original first argument supplies the observer unit and is forwarded to the influence accumulator for each admitted unit.
+param	Battle_AccumulateAiUnitInfluenceGrid|param:Battle_AccumulateAiUnitInfluenceGrid|cb	yieldContext	keep	The original optional second pointer supplies the callback at 0xc used after batches of three admitted units.
+local	Battle_AccumulateAiUnitInfluenceGrid|local:Battle_AccumulateAiUnitInfluenceGrid:line11|p	candidateUnit	keep	The original local retains each battle-table unit across null, observer, raw-flag and reference-unit exclusions.
+local	Battle_AccumulateAiUnitInfluenceGrid|local:Battle_AccumulateAiUnitInfluenceGrid:line12|i	unitTableIndex	keep	The original signed loop counter scans the eighteen battle-unit table entries.
+local	Battle_AccumulateAiUnitInfluenceGrid|local:Battle_AccumulateAiUnitInfluenceGrid:line13|n	processedUnitsSinceYield	keep	The original count increments after each accumulation and resets only before invoking the optional callback once it reaches three.
