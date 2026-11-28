@@ -1,0 +1,54 @@
+param	MenuWidget_CreateContentPanel|param:UiObj_Create|a	existingObject	keep	Original r0 is zero for this constructor and UiObj_Create treats it as optional storage for an existing object.
+param	MenuWidget_CreateContentPanel|param:UiObj_Create|b	objectSize	keep	Original r1 supplies 0x88 to the content-panel allocation and initialization path.
+param	MenuWidget_CreateContentPanel|param:UiObj_Create|fn	messageHandler	keep	Original OV007 literal 0x02139538 supplies MenuWidget_HandleContentPanelMessage as the object's dispatch handler.
+param	MenuWidget_CreateContentPanel|param:UiObj_Create|c	initialMessage	keep	Original r3 points at creation-message storage whose argument pointer is copied by UiObj_InitRecord.
+param	MenuWidget_CreateContentPanel|param:MenuWidget_CreateContentPanel|a	menuKind	keep	Original STRB stores this operand at initializer+0, which the handler forwards to SetContentPanelVariant as menuKind.
+param	MenuWidget_CreateContentPanel|param:MenuWidget_CreateContentPanel|b	contentId	keep	Original STRH stores this operand at initializer+2, which the handler forwards to SetContentPanelVariant as contentId.
+field	MenuWidget_CreateContentPanel|field|a	menuKind	keep	Original initialization reads byte zero of this record as the menu-kind operand for SetContentPanelVariant.
+field	MenuWidget_CreateContentPanel|field|b	contentId	keep	Original initialization reads the halfword at record+2 as the content-ID operand for SetContentPanelVariant.
+local	MenuWidget_CreateContentPanel|local:MenuWidget_CreateContentPanel:line11|args	initArgs	keep	Original stack address points to the byte-and-halfword initialization record consumed by HandleContentPanelMessage.
+param	MenuWidget_GetSelectedIconGridCellCenter|param:MenuWidget_GetIconGridCellRectangle|o	iconGrid	keep	Original r0 passes the same guarded icon-grid object to the rectangle routine before center calculation.
+param	MenuWidget_GetSelectedIconGridCellCenter|param:MenuWidget_GetIconGridCellRectangle|idx	cellIndex	keep	Original r1 carries the signed flattened list selection index to the cell-rectangle routine.
+param	MenuWidget_GetSelectedIconGridCellCenter|param:MenuWidget_GetIconGridCellRectangle|out	rectangleOut	keep	Original r2 points to the four signed-halfword rectangle output used for center calculation.
+param	MenuWidget_GetSelectedIconGridCellCenter|param:MenuWidget_GetSelectedIconGridCellCenter|o	iconGrid	keep	Original receiver provides its list pointer at 0x88 and signed dimensions at 0x90 and 0x92.
+param	MenuWidget_GetSelectedIconGridCellCenter|param:MenuWidget_GetSelectedIconGridCellCenter|out	centerOut	keep	Original guarded output receives the rectangle origin plus signed half-width and half-height as two halfwords.
+local	MenuWidget_GetSelectedIconGridCellCenter|local:MenuWidget_GetSelectedIconGridCellCenter:line7|t	cellRectangle	keep	Original four-halfword scratch receives the cell bounds before its first two coordinates are used for the center.
+local	MenuWidget_GetSelectedIconGridCellCenter|local:MenuWidget_GetSelectedIconGridCellCenter:line8|p	iconList	keep	Original grid+0x88 supplies the list whose signed cursor and scroll coordinates determine the selected cell.
+local	MenuWidget_GetSelectedIconGridCellCenter|local:MenuWidget_GetSelectedIconGridCellCenter:line9|idx	selectedCellIndex	keep	Original signed coordinate formula forms the selected cell index and retains zero when the icon-list pointer is null.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_GetSelectedIconGridCellCenter|o	iconGrid	keep	Original r0 passes grid+0x720 to the selected-cell center query.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_GetSelectedIconGridCellCenter|out	centerOut	keep	Original r1 points to two signed-halfword center coordinates used by the following visible-bound comparisons.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_GetIconGridCellSize|o	iconGrid	keep	Original r0 passes grid+0x720 to the cell-dimension query.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_GetIconGridCellSize|out	sizeOut	keep	Original r1 points to the two signed-halfword cell dimensions filled by GetIconGridCellSize.
+param	MenuWidget_ScrollGridSelectionIntoView|param:FX_Sqrt|v	radicand	keep	Original FX_Sqrt input is the squared-coordinate expression shifted left twelve with the existing arithmetic width.
+param	MenuWidget_ScrollGridSelectionIntoView|param:LineStepper_Init|p	lineStepper	keep	Original receiver points to a 0x16-byte line-stepper at grid+0x6d8 or grid+0x6ee.
+param	MenuWidget_ScrollGridSelectionIntoView|param:LineStepper_Init|a	startX	keep	Original r1 provides the current signed offset stored as the line-stepper start-X halfword.
+param	MenuWidget_ScrollGridSelectionIntoView|param:LineStepper_Init|b	startY	keep	Original r2 provides zero for the line-stepper start-Y halfword.
+param	MenuWidget_ScrollGridSelectionIntoView|param:LineStepper_Init|c	endX	keep	Original r3 provides the target offset narrowed to the line-stepper end-X halfword.
+param	MenuWidget_ScrollGridSelectionIntoView|param:LineStepper_Init|d	endY	keep	Original fifth physical argument is loaded as a signed halfword from the stack and stored as line-stepper endY.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MI_CpuFill8|p	destination	keep	Original MI_CpuFill8 r0 points to the line-stepper record being cleared on the immediate path.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MI_CpuFill8|v	fillValue	keep	Original MI_CpuFill8 r1 supplies the zero fill byte.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MI_CpuFill8|n	byteCount	keep	Original MI_CpuFill8 r2 supplies 0x16 bytes for each line-stepper clear.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_ApplyGridScrollOffset|p	gridWindow	keep	Original immediate path passes the same entry-grid window to ApplyGridScrollOffset.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_ApplyGridScrollOffset|a	offsetX	keep	Original immediate path sign-narrows the target horizontal offset into r1 for ApplyGridScrollOffset.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_ApplyGridScrollOffset|b	offsetY	keep	Original immediate path sign-narrows the target vertical offset into r2 for ApplyGridScrollOffset.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_ScrollGridSelectionIntoView|p	gridWindow	keep	Original receiver supplies the grid bounds, child pointer and two signed scroll-line-stepper values.
+param	MenuWidget_ScrollGridSelectionIntoView|param:MenuWidget_ScrollGridSelectionIntoView|a	animateScroll	keep	Original zero test chooses immediate application while a nonzero operand selects line-stepper interpolation.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line13|pt	selectedCellCenter	keep	Original center query fills these two halfwords before signed comparisons against visible X and Y bounds.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line14|sz	cellSize	keep	Original size query fills both halfwords while the later threshold uses only the first signed width.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line15|cx	currentOffsetX	keep	Original LDRSH from grid+0x6d8 supplies the current horizontal offset.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line15|cy	currentOffsetY	keep	Original LDRSH from grid+0x6ee supplies the current vertical offset.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line16|xl	centerMinX	keep	Original subtraction forms 0x2f minus the current horizontal offset as the lower center bound.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line16|xh	centerMaxX	keep	Original subtraction forms 0xd1 minus the current horizontal offset as the upper center bound.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line16|yl	centerMinY	keep	Original subtraction forms 0x30 minus the current vertical offset as the lower center bound.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line16|yh	centerMaxY	keep	Original subtraction forms 0x5b minus the current vertical offset as the upper center bound.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line17|nx	targetOffsetX	keep	Original horizontal target is clamped in the inverse-scroll sign and then negated before interpolation or application.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line18|ny	targetOffsetY	keep	Original vertical target is clamped in the inverse-scroll sign and then negated before interpolation or application.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line19|r6	scrollDuration	keep	Original signed-halfword duration initializes the stepper's Y endpoint and is returned as u16 for accompanying cell-overlay movement.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line20|flag	scrollNeeded	keep	Original Boolean is set when either selected-center coordinate requires a visible-bound adjustment.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line21|len	scrollDistance	keep	Original squared target-minus-current deltas feed fixed-point square root and signed division before unsigned distance storage.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line22|rr	cellWidthDistanceThreshold	keep	Original threshold uses twice the square of the signed cell width and retains the existing fixed-point square-root calculation.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line63|dx	offsetXDeltaMagnitude	keep	Original horizontal target-minus-current difference is conditionally negated before being squared.
+local	MenuWidget_ScrollGridSelectionIntoView|local:MenuWidget_ScrollGridSelectionIntoView:line64|dy	offsetYDeltaMagnitude	keep	Original vertical target-minus-current difference is conditionally negated before being squared.
+param	MenuWidget_GetIconGridCellRectangle|param:MenuWidget_GetIconGridCellRectangle|p	iconGrid	keep	Original guarded receiver supplies the signed origin and cell-dimension halfwords for rectangle calculation.
+param	MenuWidget_GetIconGridCellRectangle|param:MenuWidget_GetIconGridCellRectangle|v	cellIndex	keep	Original unchecked signed index is divided by twenty and its remainder supplies the cell column.
+param	MenuWidget_GetIconGridCellRectangle|param:MenuWidget_GetIconGridCellRectangle|o	rectangleOut	keep	Original guarded output receives four halfwords for left, top, right and bottom with the existing intermediate narrowing.

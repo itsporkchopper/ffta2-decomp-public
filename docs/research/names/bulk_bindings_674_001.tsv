@@ -1,0 +1,42 @@
+field	UiList_UpdateSelectedRowMarker|field:W.f7c|f7c	rowRenderObject	keep	The original loads the row-render child pointer at 0x7c created with UiList_RenderHandler and uses its element storage for the selection marker.
+field	UiList_UpdateSelectedRowMarker|field:W.f9e|f9e	columnCount	keep	The original signed halfword at 0x9e multiplies the combined cursor and scroll row when flattening the selected index.
+field	UiList_UpdateSelectedRowMarker|field:W.fa2|fa2	cursorColumn	keep	The original signed halfword at 0xa2 supplies the cursor column added to the scroll column.
+field	UiList_UpdateSelectedRowMarker|field:W.fa4|fa4	cursorRow	keep	The original signed halfword at 0xa4 supplies the cursor row added to the scroll row.
+field	UiList_UpdateSelectedRowMarker|field:W.fa6|fa6	scrollRow	keep	The original signed halfword at 0xa6 supplies the scroll row added before multiplication by the column count.
+field	UiList_UpdateSelectedRowMarker|field:W.fa8|fa8	scrollColumn	keep	The original signed halfword at 0xa8 supplies the scroll column in the flattened selected index.
+type	UiList_UpdateSelectedRowMarker|type|W	UiListSelectedMarkerPrefixView	keep	This exact list prefix exposes the row-render pointer and signed selection fields through 0xa8 while preserving all raw intervals and alignment padding.
+type	UiList_UpdateSelectedRowMarker|type|O	UiListMarkerImagePrefixView	keep	This exact twelve-byte image prefix retains the complete raw flag word while its helpers retain their original wider accesses.
+param	UiList_UpdateSelectedRowMarker|param:UiElement_SetVisibleWithChildren|p	element	keep	The original passes the first row element in r0 to update its visibility and that of its children.
+param	UiList_UpdateSelectedRowMarker|param:UiElement_SetVisibleWithChildren|f	visible	keep	The original passes one in r1 exactly when the supplied item index equals the flattened selection.
+param	UiList_UpdateSelectedRowMarker|param:UiElement_GetFollowingElement|p	element	keep	The original passes the root element whose descriptor and owner table locate the following image element.
+param	UiList_UpdateSelectedRowMarker|param:UiElement_GetFollowingElement|a	followingIndex	keep	The original passes three as the relative following-element index used after the receiver descriptor index plus one.
+param	UiList_UpdateSelectedRowMarker|param:UiImage_GetDescriptorTextureRectIndex|o	imageElement	keep	The original passes the following image element whose descriptor provides the default texture-rectangle byte.
+param	UiList_UpdateSelectedRowMarker|param:UiImage_SetTextureRectIndex|o	imageElement	keep	The original passes the same following image element to replace its texture-rectangle byte.
+param	UiList_UpdateSelectedRowMarker|param:UiImage_SetTextureRectIndex|v	textureRectIndex	keep	The original forwards the descriptor texture index or its selected-row increment narrowed to u8 as the texture-rectangle operand.
+param	UiList_UpdateSelectedRowMarker|param:pos|w	listWidget	keep	The inline helper reads this list widget signed cursor, scroll and column fields to flatten its selection.
+param	UiList_UpdateSelectedRowMarker|param:UiList_UpdateSelectedRowMarker|w	listWidget	keep	The original reads this list widget row-render child and selected cursor and scroll state before updating the marker.
+param	UiList_UpdateSelectedRowMarker|param:UiList_UpdateSelectedRowMarker|k	itemIndex	keep	The original compares this signed r2 item index from row callbacks with the flattened selected index.
+local	UiList_UpdateSelectedRowMarker|local:UiList_UpdateSelectedRowMarker:line35|lr	rowRenderObject	keep	The original local receives the row-render child pointer before adding 0x24 for its element storage.
+local	UiList_UpdateSelectedRowMarker|local:UiList_UpdateSelectedRowMarker:line37|q	elementStorage	keep	The original local holds child plus 0x24 while preserving the existing pointer arithmetic and null comparison.
+local	UiList_UpdateSelectedRowMarker|local:UiList_UpdateSelectedRowMarker:line38|s	selectionMarkerRoot	keep	The original local holds the first row element whose visibility and children follow the selected-index comparison.
+local	UiList_UpdateSelectedRowMarker|local:UiList_UpdateSelectedRowMarker:line39|o	imageElement	keep	The original local holds the following image element whose descriptor texture index and visibility are updated.
+field	UiList_BacktrackRowsPastItemEnd|field:O.f9e|f9e	columnCount	keep	The original signed halfword at 0x9e supplies the column count in the flattened selection calculation.
+field	UiList_BacktrackRowsPastItemEnd|field:O.fa0|fa0	itemCount	keep	The original signed halfword at 0xa0 supplies the item count before subtraction of one for the final-index test.
+field	UiList_BacktrackRowsPastItemEnd|field:O.fa2|fa2	cursorColumn	keep	The original signed halfword at 0xa2 contributes the relative cursor column to the selected index.
+field	UiList_BacktrackRowsPastItemEnd|field:O.fa4|fa4	cursorRow	keep	The original signed halfword at 0xa4 supplies the cursor row and is decremented first when positive during backtracking.
+field	UiList_BacktrackRowsPastItemEnd|field:O.fa6|fa6	scrollRow	keep	The original signed halfword at 0xa6 supplies the scroll row and is decremented after the cursor row cannot move back.
+field	UiList_BacktrackRowsPastItemEnd|field:O.fa8|fa8	scrollColumn	keep	The original signed halfword at 0xa8 contributes the scroll column to the selected index.
+type	UiList_BacktrackRowsPastItemEnd|type|O	UiListRowBacktrackPrefixView	keep	This exact 0xaa-byte prefix retains the raw leading bytes and six signed halfwords used by row backtracking.
+param	UiList_BacktrackRowsPastItemEnd|param:UiList_BacktrackRowsPastItemEnd|o	listWidget	keep	The original reads and mutates this list widget signed row fields while preserving the existing null branch behavior.
+param	UiList_BacktrackRowsPastItemEnd|param:UiList_BacktrackRowsPastItemEnd|r	changed	keep	The original carries this signed input result unchanged until a row decrement sets it to one.
+local	UiList_BacktrackRowsPastItemEnd|local:UiList_BacktrackRowsPastItemEnd:line15|n	selectedIndex	keep	The original recomputes this flattened selected index before each comparison with item count minus one.
+local	UiList_BacktrackRowsPastItemEnd|local:UiList_BacktrackRowsPastItemEnd:line16|lim	itemCount	keep	The original local receives the signed item count or zero on the existing null branch before the item-end comparison.
+param	UiList_SetVisibleRowCount|param:UiList_GetVisibleRowCount|o	listWidget	keep	The original passes this list widget to obtain the previous visible-row byte from its row-render child.
+param	UiList_SetVisibleRowCount|param:UiObj_SetRect|o	object	keep	The original passes the list widget as the rectangle receiver when changing its visible-row height.
+param	UiList_SetVisibleRowCount|param:UiObj_SetRect|a	x	keep	The original forwards the list signed X halfword in r1 to the rectangle receiver.
+param	UiList_SetVisibleRowCount|param:UiObj_SetRect|b	y	keep	The original forwards the list signed Y halfword in r2 to the rectangle receiver.
+param	UiList_SetVisibleRowCount|param:UiObj_SetRect|c	width	keep	The original forwards the list unsigned width halfword in r3 to the rectangle receiver.
+param	UiList_SetVisibleRowCount|param:UiObj_SetRect|d	height	keep	The original passes cell height times the clamped signed row count narrowed to u16 as the fifth rectangle argument.
+param	UiList_SetVisibleRowCount|param:UiElements_RebuildTextBuffers|p	elementStorage	keep	The original passes row-render child plus 0x24 to rebuild text buffers after the visible-row byte changes.
+local	UiList_SetVisibleRowCount|local:UiList_SetVisibleRowCount:line11|child	rowRenderObject	keep	The original local receives the row-render child at 0x7c before its null check and text-buffer rebuild.
+param	UiList_PlayActionSound|param:Sound_PlayMenuEffect|a	soundId	keep	The original sign-extends the selected sound byte or uses sound nine and forwards it after rejecting the -1 sentinel.

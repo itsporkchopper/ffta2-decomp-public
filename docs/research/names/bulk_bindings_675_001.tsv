@@ -1,0 +1,28 @@
+param	MenuWidget_CreateScrollIndicator|param:UiObj_Create|a	objectStorage	keep	UiObj_Create reuses nonzero r0 storage or allocates when this constructor passes zero.
+param	MenuWidget_CreateScrollIndicator|param:UiObj_Create|b	byteCount	keep	UiObj_Create forwards r1 to object clearing and allocation while this constructor supplies 0x84.
+param	MenuWidget_CreateScrollIndicator|param:UiObj_Create|c	messageHandler	keep	The qualified OV007 literal at 0x0213efc8 supplies the handler stored by UiObj_InitRecord.
+param	MenuWidget_CreateScrollIndicator|param:UiObj_Create|d	initMessage	keep	Original r3 addresses stack+4 and UiObj_InitRecord copies its two payload words into the initialization message.
+param	MenuWidget_CreateScrollIndicator|param:MenuWidget_HandleScrollIndicatorMessage|a	indicator	keep	The handler receives the created indicator and initializes its layout before show, hide and destruction handling.
+param	MenuWidget_CreateScrollIndicator|param:MenuWidget_HandleScrollIndicatorMessage|b	message	keep	The handler dispatches on message word zero and obtains its initialization resource through word one.
+param	MenuWidget_CreateScrollIndicator|param:MenuWidget_CreateScrollIndicator|a	layoutResource	keep	The constructor saves this input for the initialization handler to pass to UiElements_BuildFromLayout with layout 6.
+field	MenuWidget_CreateScrollIndicator|field|a	layoutResource	keep	This stack word holds the resource dereferenced by the initialization handler before layout construction.
+field	MenuWidget_CreateScrollIndicator|field|c	initArguments	keep	The word at stack+8 points to the resource word and becomes the initialization message argument pointer.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetMaskedIconListScrollOffset|a	maskedIconList	keep	Original r0 loads grid+0x720 while r1 and r2 retain the offsets despite the one-parameter declaration.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetListHostScrollOffset|a	listHost	keep	Original r0 loads grid+0x724 for the receiver that stores the list position and inverse viewport bounds.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetListHostScrollOffset|b	offsetX	keep	The receiver stores r1 at 0x1c and uses its negation for horizontal viewport bounds.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetListHostScrollOffset|c	offsetY	keep	The receiver stores r2 at 0x1e and uses its negation for vertical viewport bounds.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetScrollIndicatorVisibility|a	scrollIndicator	keep	Original r0 selects grid+0x70c before the receiver looks up an indicator layout element.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetScrollIndicatorVisibility|b	indicatorIndex	keep	The receiver accepts indices zero through three and selects the corresponding element ID.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetScrollIndicatorVisibility|c	visible	keep	The receiver replaces element visibility bit 22 with the low bit of r2.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetOscillatingCellOverlayOrigin|a	cellOverlay	keep	Original r0 selects grid+0x718 whose origin feeds the oscillating overlay position update.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetOscillatingCellOverlayOrigin|b	originX	keep	The receiver stores r1 as the origin halfword at 0x88 before applying the oscillating position.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetOscillatingCellOverlayOrigin|c	originY	keep	The receiver stores r2 as the origin halfword at 0x8a before applying the oscillating position.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetCellOverlayOrigin|a	cellOverlay	keep	Original r0 selects grid+0x71c whose origin feeds the cell overlay position update.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetCellOverlayOrigin|b	originX	keep	The receiver stores r1 at 0x88 before combining the signed origin with the cell position.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_SetCellOverlayOrigin|c	originY	keep	The receiver stores r2 at 0x8a before combining the signed origin with the cell position.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_ApplyGridScrollOffset|p	grid	keep	This object supplies child pointers and signed scroll bounds and receives the negated scroll halfwords.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_ApplyGridScrollOffset|a	offsetX	keep	Original r1 is forwarded to horizontal child positions and negated for horizontal bound comparisons.
+param	MenuWidget_ApplyGridScrollOffset|param:MenuWidget_ApplyGridScrollOffset|b	offsetY	keep	Original r2 is forwarded to vertical child positions and negated for vertical bound comparisons.
+local	MenuWidget_ApplyGridScrollOffset|local:MenuWidget_ApplyGridScrollOffset:line11|na	scrollX	keep	The negated horizontal offset is compared with signed bounds and stored as a halfword at 0x706.
+local	MenuWidget_ApplyGridScrollOffset|local:MenuWidget_ApplyGridScrollOffset:line12|nb	scrollY	keep	The negated vertical offset is compared with signed bounds and stored as a halfword at 0x708.
+field	MenuWidget_HandleListFocusInput|field:MenuWidgetListFocusWindowView.f4|f4	attachedRowHideOnSelectionPending	keep	Focus input clears bit 4 at 0x2ec before selection notification while the content-list handler sets and consumes it to hide the attached row.
