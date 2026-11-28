@@ -6,8 +6,12 @@ wibo) -> generate LCF (dsd) -> link (mwldarm) -> rom config + rom build (dsd)
 -> fix header CRCs -> SHA-1 check.
 
 Usage: python3 tools/configure.py && ninja
+       python3 tools/configure.py --bugfix && ninja
+
+The bugfix build defines BUGFIX and writes build/ffta2_usa_bugfix.nds.
 """
 from __future__ import annotations
+import argparse
 import json
 import re
 import os
@@ -51,6 +55,7 @@ CONFIG = f"config/{VERSION}/arm9/config.yaml"
 EXTRACT = f"extract/{VERSION}"
 BUILD = f"build/{VERSION}"
 ROM_OUT = "build/ffta2_usa.nds"
+BUGFIX_ROM_OUT = "build/ffta2_usa_bugfix.nds"
 
 CC_FLAGS = [
     "-O4,p",          # optimize for speed
@@ -159,9 +164,10 @@ def write_abs_syms(srcs) -> None:
 
 
 def main() -> int:
-    if sys.argv[1:]:
-        print(__doc__ or "configure.py takes no arguments", file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(description="Generate build.ninja for the DS target.")
+    parser.add_argument("--bugfix", action="store_true",
+                        help=f"define BUGFIX and build {BUGFIX_ROM_OUT} without the matching check")
+    args = parser.parse_args()
     for tool in (WIBO, DSD, CC, LD):
         if not Path(tool).exists():
             print(f"missing {tool}; run: python3 tools/setup.py", file=sys.stderr)
@@ -176,7 +182,10 @@ def main() -> int:
     cfgs = config_files("delinks.txt") + config_files("symbols.txt") + config_files("relocs.txt")
 
     n = Ninja()
-    n.var("cc_flags", " ".join(CC_FLAGS) + " " + " ".join(f"-i {d}" for d in include_dirs()))
+    cc_flags = CC_FLAGS.copy()
+    if args.bugfix:
+        cc_flags.append("-DBUGFIX=1")
+    n.var("cc_flags", " ".join(cc_flags) + " " + " ".join(f"-i {d}" for d in include_dirs()))
     n.var("cc", CC)
     cache = cc_cache_dir()
     n.rule("mwcc", (f"{PYTHON} tools/cc_cache.py {shlex.quote(cache)} " if cache else "")
@@ -193,7 +202,8 @@ def main() -> int:
            description="rom build")
     n.rule("check", f"{DSD} check modules --config-path {CONFIG} --fail && {PYTHON} tools/check.py $in",
            description="check")
-    n.rule("configure", f"{PYTHON} tools/configure.py", generator="1", description="configure")
+    n.rule("configure", f"{PYTHON} tools/configure.py" + (" --bugfix" if args.bugfix else ""),
+           generator="1", description="configure")
 
     n.build(["build.ninja"], "configure", implicit=["tools/configure.py", OVERRIDES, *cfgs, *map(str, sources())])
     n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml", DSD])
@@ -238,9 +248,13 @@ def main() -> int:
             implicit=[delinks["arm9_lcf_file"], delinks["arm9_objects_file"], WIBO, LD])
     rom_cfg = f"{BUILD}/build/rom_config.yaml"
     n.build([rom_cfg], "rom_config", inputs=[elf])
-    n.build([ROM_OUT], "rom_build", inputs=[rom_cfg], implicit=[DSD, "tools/fix_header.py"])
-    n.build(["check"], "check", inputs=[ROM_OUT])
-    n.lines.append("default check")
+    rom_out = BUGFIX_ROM_OUT if args.bugfix else ROM_OUT
+    n.build([rom_out], "rom_build", inputs=[rom_cfg], implicit=[DSD, "tools/fix_header.py"])
+    if args.bugfix:
+        n.lines.append(f"default {rom_out}")
+    else:
+        n.build(["check"], "check", inputs=[rom_out])
+        n.lines.append("default check")
     Path("build.ninja").write_text(n.text())
     print(f"wrote build.ninja ({len(sources())} sources, {len(link_objs)} link objects)")
     return 0
