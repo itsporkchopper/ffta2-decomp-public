@@ -1,3 +1,4 @@
+#include "script_vm_native.h"
 #include "types.h"
 typedef struct N { struct N *next; u32 a; s32 cnt; u32 key; void *h; } N;
 typedef struct { u8 pad[0x220]; void *list; } S;
@@ -9,8 +10,9 @@ extern N *ScriptVm_FindFreeFunctionTaskSlot(S *);
 extern void *Task_Create(u32, void *, u32, u32);
 extern void Task_Kill(void *);
 extern void ScriptVm_RunFunctionTask(void *);
-s32 ScriptBuiltin_SetFunctionTaskEnabled(S *s)
+s32 ScriptBuiltin_SetFunctionTaskEnabled(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     u32 a;
     s32 b;
     N *n;

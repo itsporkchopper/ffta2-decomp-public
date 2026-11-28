@@ -4,8 +4,9 @@ extern const char gScriptBuiltinReadAiActionCandidateArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_ReadAiActionCandidate(void *, s32, s32, u16 *);
-s32 ScriptBuiltin_ReadAiActionCandidate(S *s)
+s32 ScriptBuiltin_ReadAiActionCandidate(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     s32 *c;
     u16 x;

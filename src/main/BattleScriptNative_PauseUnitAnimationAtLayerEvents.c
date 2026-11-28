@@ -11,8 +11,9 @@ extern s32 UnitActor_IsAnimationFinished(void *);
 extern void UnitActorManager_SetAnimationPaused(void *, void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
-s32 BattleScriptNative_PauseUnitAnimationAtLayerEvents(S *s)
+s32 BattleScriptNative_PauseUnitAnimationAtLayerEvents(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s16 buf[8];
     s32 a, b, c, d, e;
     W *w;

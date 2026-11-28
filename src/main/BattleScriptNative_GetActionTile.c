@@ -8,8 +8,9 @@ extern void Mem_Free(void *);
 typedef struct { u8 pad[0x10]; s8 f10, f11; u8 pad2[10]; u32 f1c; u8 pad3[0xe]; u16 f2e; u8 pad4[6]; void *f38; } Q;
 typedef struct { u8 pad[8]; Q *f8; } W;
 typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xc4]; W *f2d0; } S;
-s32 BattleScriptNative_GetActionTile(S *s)
+s32 BattleScriptNative_GetActionTile(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c;
     u8 u1, u0;
     u8 v1, v0;

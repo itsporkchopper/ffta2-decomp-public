@@ -5,8 +5,9 @@ extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinAssignTextPanelMessageBlockingArgumentFormat[];
 extern s32 UiTextPanel_AssignMessageById(s32, s32, s32);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-s32 ScriptBuiltin_AssignTextPanelMessageBlocking(S *s)
+s32 ScriptBuiltin_AssignTextPanelMessageBlocking(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinAssignTextPanelMessageBlockingArgumentFormat, &a, &b);
     for (;;) {

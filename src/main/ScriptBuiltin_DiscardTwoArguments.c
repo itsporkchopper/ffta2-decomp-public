@@ -1,9 +1,11 @@
+#include "script_vm_native.h"
 #include "types.h"
 typedef struct { u8 pad[0x2d8]; u8 f2d8; } S;
 extern const char gScriptBuiltinDiscardTwoArgumentsFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 ScriptBuiltin_DiscardTwoArguments(S *s)
+s32 ScriptBuiltin_DiscardTwoArguments(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     if (s->f2d8 != 0) *(s32 *)0 = 1;
     ScriptVm_ReadArguments(s, gScriptBuiltinDiscardTwoArgumentsFormat, &a, &b);

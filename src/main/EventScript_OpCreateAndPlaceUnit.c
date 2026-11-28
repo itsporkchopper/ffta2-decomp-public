@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct {
     u8 b0, b1, b2, b3;
     u8 pad4[0xa];
@@ -15,8 +15,9 @@ extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
 extern void Battle_AreResourceAndActorQueuesEmpty(void);
-s32 EventScript_OpCreateAndPlaceUnit(u32 *o, u8 *p)
+s32 EventScript_OpCreateAndPlaceUnit(EventScriptContext *opcodeContext, u8 *p)
 {
+    u32 *o = (u32 *)opcodeContext;
     L l;
     s32 r6;
     u32 fl;

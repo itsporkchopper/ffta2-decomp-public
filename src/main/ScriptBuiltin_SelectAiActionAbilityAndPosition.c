@@ -4,8 +4,9 @@ extern const char gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat[]
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectAiActionAbilityAndPosition(void *, s32, s32, s32, u16 *, u8 *, u8 *);
-s32 ScriptBuiltin_SelectAiActionAbilityAndPosition(S *s)
+s32 ScriptBuiltin_SelectAiActionAbilityAndPosition(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c;
     s32 *p0, *p1, *p2, *p3, *p4;
     u8 *r4, *r5;

@@ -4,7 +4,7 @@ extern void Battle_ClearCurrentUnitSetMarker(void);
 extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
 extern u8 *Battle_GetContext(void);
 extern void UnitSelection_WaitUntilIdle(u32 taskContextAddress);
-s32 ScriptBuiltin_InitializeBattleOrderStripAndWait(void)
+s32 ScriptBuiltin_InitializeBattleOrderStripAndWait(void *vmContext, u32 functionId)
 {
     s32 yieldDelay;
     Battle_ClearCurrentUnitSetMarker();

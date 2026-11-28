@@ -5,14 +5,14 @@ extern const char gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *self, s32 x);
+extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *, u32);
 extern s32 Battle_IsTileSearchRequestQueued(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Battle_BuildTileSearchPath(void *h, void *buf, s32 a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void UnitActor_AnnotateMovementPath(H *h, void *buf, s32 a, s32 b, s32 c);
 extern void UnitActor_RunMovementWithCameraTracking(u8 *a, H *h, void *buf, s32 d, void *v);
-s32 ScriptBuiltin_MoveUnitAlongTileSearchPath(void *self)
+s32 ScriptBuiltin_MoveUnitAlongTileSearchPath(void *self, u32 functionId)
 {
     s32 a, b, c, d;
     u8 buf[0x100];

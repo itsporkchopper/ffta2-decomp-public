@@ -8,8 +8,9 @@ extern void BattleScript_StartRuntimeLoad(void *, s32);
 extern s32 BattleScript_IsRuntimeTaskAbsent(void *);
 extern s32 BattleScript_CallFunctionWithUnitArguments(void *, s32, s32);
 extern void BattleScript_ReleaseRuntime(void *);
-s32 ScriptBuiltin_RunUnitBattleScript(S *s)
+s32 ScriptBuiltin_RunUnitBattleScript(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     u8 buf[16];
     s32 r;

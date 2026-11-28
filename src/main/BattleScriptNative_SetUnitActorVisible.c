@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptNativeSetUnitActorVisibleArgumentFormat[];
 extern void UnitActor_SetVisible(void *, s32);
-s32 BattleScriptNative_SetUnitActorVisible(void *s)
+s32 BattleScriptNative_SetUnitActorVisible(void *s, u32 functionId)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gBattleScriptNativeSetUnitActorVisibleArgumentFormat, &a, &b);

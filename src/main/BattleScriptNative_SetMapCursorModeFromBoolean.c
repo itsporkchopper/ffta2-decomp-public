@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeSetMapCursorModeFromBooleanArgumentFormat[];
 extern void MapCursor_SetMode(u32);
 extern void Map_SetCursorTileDrawEnabled(s32);
-s32 BattleScriptNative_SetMapCursorModeFromBoolean(void *s)
+s32 BattleScriptNative_SetMapCursorModeFromBoolean(void *s, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(s, gBattleScriptNativeSetMapCursorModeFromBooleanArgumentFormat, &a);

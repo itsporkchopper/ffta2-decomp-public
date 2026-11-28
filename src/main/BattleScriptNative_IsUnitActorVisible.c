@@ -5,8 +5,9 @@ extern void *UnitActor_FindByUnit(void *, s32);
 typedef struct { u8 pad[0x208]; u32 result; } S;
 extern const char gBattleScriptNativeIsUnitActorVisibleArgumentFormat[];
 extern u32 UnitActor_IsVisible(void *);
-s32 BattleScriptNative_IsUnitActorVisible(S *vm)
+s32 BattleScriptNative_IsUnitActorVisible(void *vmContext, u32 functionId)
 {
+    S *vm = vmContext;
     s32 unit;
     void *actor;
     u32 visible;

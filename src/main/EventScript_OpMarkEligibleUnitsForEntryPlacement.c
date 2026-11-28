@@ -1,3 +1,3 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void Battle_MarkEligibleUnitsForEntryPlacement(void);
-s32 EventScript_OpMarkEligibleUnitsForEntryPlacement(void) { Battle_MarkEligibleUnitsForEntryPlacement(); return 0x10; }
+s32 EventScript_OpMarkEligibleUnitsForEntryPlacement(EventScriptContext *context, u8 *command) { Battle_MarkEligibleUnitsForEntryPlacement(); return 0x10; }

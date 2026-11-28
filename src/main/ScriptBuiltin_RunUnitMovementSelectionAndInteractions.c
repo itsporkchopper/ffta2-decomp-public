@@ -10,8 +10,9 @@ extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
 extern void BattleMapObject_ProcessUnitTileInteractions(u8 *p, s32 a, s32 b, s32 c, u32 d);
 extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
 extern void Battle_RefreshUnitOrderStripAndWait(u32 a);
-s32 ScriptBuiltin_RunUnitMovementSelectionAndInteractions(S *self)
+s32 ScriptBuiltin_RunUnitMovementSelectionAndInteractions(void *vmContext, u32 functionId)
 {
+    S *self = vmContext;
     s32 a, b, c, d, e, f;
     u8 x, y;
     u8 *g;

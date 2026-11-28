@@ -1,12 +1,12 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct S {
     u8 pad0[0x10];
     s32 f10;
     u8 *f14;
     s32 flag : 1;
 } S;
-extern s32 EventScript_MeasureCommandBlock(u8 *cmd, void *fn);
-extern void EventScript_OpEnd(void);
+extern s32 EventScript_MeasureCommandBlock(u8 *firstCommand, EventScriptOpcodeHandler terminatingHandler);
+extern s32 EventScript_OpEnd(EventScriptContext *, u8 *);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void EventScript_GetSavedCursorTilePosition(u8 *a, u8 *b);
@@ -32,12 +32,13 @@ extern s32 EventScript_GetResumeCommandOffset(void);
 extern void EventScript_SetSceneResumeFlag(s32 a);
 extern void EventScript_SetSceneMode(s32 a);
 extern void MapCursor_SetSuspended(s32 a);
-s32 EventScript_OpRestoreSceneAndResumeScript(S *self, u8 *cmd) {
+s32 EventScript_OpRestoreSceneAndResumeScript(EventScriptContext *opcodeContext, u8 *cmd) {
+    S *self = (S *)opcodeContext;
     switch (cmd[2]) {
     case 0: {
         u8 b[2];
         s16 c[2];
-        s32 r = EventScript_MeasureCommandBlock(cmd, (void *)EventScript_OpEnd);
+        s32 r = EventScript_MeasureCommandBlock(cmd, EventScript_OpEnd);
         s32 fl;
         s32 m = r;
         fl = r < 0 ? 0 : (m = r, 1);

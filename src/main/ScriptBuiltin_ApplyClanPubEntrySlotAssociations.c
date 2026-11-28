@@ -5,7 +5,7 @@ extern G *Battle_GetContext(void);
 extern void ClanPub_Noop(void);
 extern void ClanPub_ApplyCurrentEntrySlotAssociations(void);
 extern s32 MenuGraphics_InitializeClanPubUnitStrip(void);
-s32 ScriptBuiltin_ApplyClanPubEntrySlotAssociations(void)
+s32 ScriptBuiltin_ApplyClanPubEntrySlotAssociations(void *vmContext, u32 functionId)
 {
     ClanPub_Noop();
     for (;;) {

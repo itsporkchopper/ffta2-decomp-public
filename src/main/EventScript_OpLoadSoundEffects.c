@@ -1,12 +1,14 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 EventAudio_GetPlayer(u32);
 extern void Sound_UnloadCommonBanks(u32);
 extern u32 EventAudio_GetSoundEffectArchiveIndex(void);
 extern s32 SndPlayer_LoadPackedArchive(u32, const char *, u32, u32);
 extern const char gEventSePakPath[];
 extern void EventAudio_SetPlayer(u32, s32);
-s32 EventScript_OpLoadSoundEffects(u32 *o, u32 p)
+s32 EventScript_OpLoadSoundEffects(EventScriptContext *opcodeContext, u8 *opcodeCommand)
 {
+    u32 *o = (u32 *)opcodeContext;
+    u32 p = (u32)opcodeCommand;
     s32 r;
     r = EventAudio_GetPlayer(1);
     p = ((u8 *)p)[2];

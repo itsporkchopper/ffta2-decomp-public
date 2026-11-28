@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 EventScript_GetSelectionCount(void);
 extern s32 EventScript_IsEffectLoadRequestAccepted(void);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
@@ -13,7 +13,7 @@ extern void EventScript_ClearSelectionValues(void);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-s32 EventScript_OpCreateSelectedEfxInstance(u8 *self, u8 *p) {
+s32 EventScript_OpCreateSelectedEfxInstance(EventScriptContext *self, u8 *p) {
     u8 buf[0x12];
     u8 first = 1;
     s32 j;

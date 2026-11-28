@@ -10,8 +10,9 @@ extern s32 ClanPub_CanReadEntrySelectionResult(void);
 extern s32 ClanPub_HasEntrySelectionResult(void);
 extern s32 ClanPub_GetSelectedEntryIndex(void);
 extern void ClanPub_CopyWorkingEntrySlots(u8 *, s32);
-s32 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots(S *s)
+s32 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage, &a);
     if (a != 0) ClanPub_RequestEntryHeaderCloseFromStateThree();

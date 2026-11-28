@@ -13,8 +13,9 @@ extern s32 Ability_HasEffectOperation2COr3DOr0C(s32);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-s32 ScriptBuiltin_FindAiAbilityByFilter(S *s)
+s32 ScriptBuiltin_FindAiAbilityByFilter(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 mode;
     s32 i;
     H *h;

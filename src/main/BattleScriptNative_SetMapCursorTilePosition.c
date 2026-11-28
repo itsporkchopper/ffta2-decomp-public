@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeSetMapCursorTilePositionArgumentFormat[];
 extern void MapCursor_SetTilePosition(u32, u32);
-s32 BattleScriptNative_SetMapCursorTilePosition(void *s)
+s32 BattleScriptNative_SetMapCursorTilePosition(void *s, u32 functionId)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gBattleScriptNativeSetMapCursorTilePositionArgumentFormat, &a, &b);

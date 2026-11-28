@@ -3,8 +3,9 @@ extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern void *Battle_GetUnitTable(void);
 extern u32 Unit_GetBattleSlotProperty(void *, u32);
 extern const u8 gScriptBuiltinFindUnitAtTileExceptArgumentFormat[];
-s32 ScriptBuiltin_FindUnitAtTileExcept(u8 *self)
+s32 ScriptBuiltin_FindUnitAtTileExcept(void *vmContext, u32 functionId)
 {
+    u8 *self = vmContext;
     u32 sc, s8;
     void *s4;
     void **tab = Battle_GetUnitTable();

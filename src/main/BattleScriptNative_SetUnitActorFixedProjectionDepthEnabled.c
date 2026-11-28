@@ -4,7 +4,7 @@ extern const char gBattleScriptNativeSetUnitActorFixedProjectionDepthEnabledArgu
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, s32);
 extern s32 SpriteInstance_ForceProjectedDepthTo3968(u8 *);
-s32 BattleScriptNative_SetUnitActorFixedProjectionDepthEnabled(void *s)
+s32 BattleScriptNative_SetUnitActorFixedProjectionDepthEnabled(void *s, u32 functionId)
 {
     s32 a, b;
     u8 *e;

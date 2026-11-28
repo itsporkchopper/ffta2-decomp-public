@@ -1,8 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 EventScript_GetSelectionCount(void);
 extern void EventScript_SetSelectionValue(u32 a, u32 b);
 extern void EventScript_SetSelectionCount(u32 a);
-s32 EventScript_OpAppendSelectionValues(u8 *self, u8 *p) {
+s32 EventScript_OpAppendSelectionValues(EventScriptContext *self, u8 *p) {
     u32 r0 = EventScript_GetSelectionCount();
     u32 n = r0;
     if (n >= 0x18) return 0x10;

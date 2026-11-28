@@ -2,7 +2,7 @@
 extern const char gScriptBuiltinScrollUnitStripFromPadMasksArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MenuGraphics_RequestUnitStripScroll(s32 a);
-s32 ScriptBuiltin_ScrollUnitStripFromPadMasks(void *self)
+s32 ScriptBuiltin_ScrollUnitStripFromPadMasks(void *self, u32 functionId)
 {
     s32 a, b;
     ScriptVm_ReadArguments(self, gScriptBuiltinScrollUnitStripFromPadMasksArgumentFormat, &a, &b);

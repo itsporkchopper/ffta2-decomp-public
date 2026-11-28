@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern const char gBattleScriptNativeSetUnitActorHideMarkArgumentFormatStorage[];
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_SetHideMark(void *, s32);
-s32 BattleScriptNative_SetUnitActorHideMark(void *s)
+s32 BattleScriptNative_SetUnitActorHideMark(void *s, u32 functionId)
 {
     s32 a, b;
     void *o;

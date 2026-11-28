@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char gScriptBuiltinYieldArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-s32 ScriptBuiltin_Yield(void *self)
+s32 ScriptBuiltin_Yield(void *self, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(self, gScriptBuiltinYieldArgumentFormat, &a);

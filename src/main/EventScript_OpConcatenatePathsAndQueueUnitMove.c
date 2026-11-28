@@ -1,9 +1,10 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void Battle_SetActorPaletteTintMode(u32 a);
 extern void EventPath_Concatenate(u8 a, u8 b, u8 c);
 extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
 #pragma opt_common_subs off
-s32 EventScript_OpConcatenatePathsAndQueueUnitMove(u8 *self, u8 *p) {
+s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeContext, u8 *p) {
+    u8 *self = (u8 *)opcodeContext;
     s8 hi;
     s32 k;
     s8 t;

@@ -2,7 +2,7 @@
 extern const char gScriptBuiltinSetUnitStripEntryFlagArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MenuGraphics_SetUnitStripEntryFlag(s32, s32);
-s32 ScriptBuiltin_SetUnitStripEntryFlag(void *s)
+s32 ScriptBuiltin_SetUnitStripEntryFlag(void *s, u32 functionId)
 {
     s32 b;
     s32 a;

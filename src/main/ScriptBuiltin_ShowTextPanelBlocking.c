@@ -5,8 +5,9 @@ extern s32 Battle_GetContext(void);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char gScriptBuiltinShowTextPanelBlockingArgumentFormat[];
 extern s32 UiTextPanel_Show(s32, s32, s32, s32);
-s32 ScriptBuiltin_ShowTextPanelBlocking(S *s)
+s32 ScriptBuiltin_ShowTextPanelBlocking(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c;
     ScriptVm_ReadArguments(s, gScriptBuiltinShowTextPanelBlockingArgumentFormat, &a, &b, &c);
     for (;;) {

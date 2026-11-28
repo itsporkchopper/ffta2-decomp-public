@@ -5,8 +5,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinSelectAiMapObjectFreeAbilityPositionArgumentFormat[];
 extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_SelectAiMapObjectFreeAbilityPosition(void *, u16 *, s32, s32, u8 *, u8 *, s32);
-s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(S *s)
+s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 *A;
     s32 B, C;
     s32 *D, *E, *F, *G;

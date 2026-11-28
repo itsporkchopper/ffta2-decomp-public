@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern const char gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat[];
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_SetAnimationLayerVisible(void *, u32, s32, s32);
-s32 BattleScriptNative_SetUnitActorAnimationLayerVisible(void *vm)
+s32 BattleScriptNative_SetUnitActorAnimationLayerVisible(void *vm, u32 functionId)
 {
     s32 unitKey, animationId, layerIndex, visibleRequest;
     void *actor;

@@ -1,8 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 EventAudio_GetPlayer(u32);
 extern void SndPlayer_FadeVolume(u32, u32, u32);
 extern void SndPlayer_Start(u32, u32);
-s32 EventScript_OpStartMidi(void *o, void *p)
+s32 EventScript_OpStartMidi(EventScriptContext *o, u8 *p)
 {
     u32 r = EventAudio_GetPlayer(0);
     if (r != 0) {

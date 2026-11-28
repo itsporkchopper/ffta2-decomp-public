@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u32 pad : 9; s32 f : 1; } B;
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6, b7; u16 h8; u16 ha; } T;
 typedef struct { u8 pad[0x42]; u8 b42; } W;
@@ -10,8 +10,9 @@ extern W *SaveData_GetMetadata(void);
 extern void EventScript_SetSelectedMapId(u16 a);
 extern void EventScript_SetSceneLoadParameters(u8 a, u8 b, u8 c, u8 d);
 extern void EventScript_SetSceneTransitionState(s16 a);
-s32 EventScript_OpRequestSceneTransition(void *self, u32 c0)
+s32 EventScript_OpRequestSceneTransition(EventScriptContext *self, u8 *opcodeCommand)
 {
+    u32 c0 = (u32)opcodeCommand;
     T *t;
     u16 id;
     u8 c;

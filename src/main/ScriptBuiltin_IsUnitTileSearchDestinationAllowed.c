@@ -5,10 +5,11 @@ extern const char gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *self, s32 x);
+extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *, u32);
 extern s32 Battle_IsTileSearchDestinationAllowed(void *h, s32 a, s32 b, s32 c);
-s32 ScriptBuiltin_IsUnitTileSearchDestinationAllowed(S *self)
+s32 ScriptBuiltin_IsUnitTileSearchDestinationAllowed(void *vmContext, u32 functionId)
 {
+    S *self = vmContext;
     s32 a, b, c;
     H *h;
     ScriptVm_ReadArguments(self, gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat, &a, &b, &c);

@@ -5,8 +5,9 @@ extern const char gScriptBuiltinSelectPairedAiAbilitiesAndPositionsArgumentForma
 extern ScriptPairedAiResultContextPrefixView *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectPairedAiAbilitiesAndPositions(void *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
-s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(ScriptPairedAiResultContextPrefixView *scriptContext)
+s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(void *vmContext, u32 functionId)
 {
+    ScriptPairedAiResultContextPrefixView *scriptContext = vmContext;
     s32 primarySortMode, secondarySortMode, secondCandidateLimit, scoreModeAndFlags;
     s32 *firstAbilityIdOut, *firstTargetTileXOut, *firstTargetTileYOut, *firstOriginOrFallbackTileXOut, *firstOriginOrFallbackTileYOut, *secondAbilityIdOut, *secondTargetTileXOut, *secondTargetTileYOut;
     u16 firstAbilityId;

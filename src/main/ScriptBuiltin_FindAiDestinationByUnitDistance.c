@@ -5,8 +5,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinFindAiDestinationByUnitDistanceArgumentFormat[];
 extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindAiDestinationByUnitDistance(void *, s32, u8 *);
-s32 ScriptBuiltin_FindAiDestinationByUnitDistance(S *s)
+s32 ScriptBuiltin_FindAiDestinationByUnitDistance(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 *P, *Q;
     s32 X;
     u8 a0[2];

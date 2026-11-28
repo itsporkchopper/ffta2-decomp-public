@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void ClanPub_SetWorkingEntrySlots(void *, s32);
-s32 ScriptBuiltin_ApplyWorkingEntrySlots(void)
+s32 ScriptBuiltin_ApplyWorkingEntrySlots(void *vmContext, u32 functionId)
 {
     ClanPub_SetWorkingEntrySlots(Battle_GetContext()->f940, 6);
     return 2;

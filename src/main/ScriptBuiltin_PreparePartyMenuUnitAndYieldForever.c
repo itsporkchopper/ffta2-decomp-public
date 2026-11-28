@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinPreparePartyMenuUnitAndYieldForeverArgumentFormatStorage[];
 extern void Battle_SaveAndHideUnitWindows(Vt *, u8 *, u8 *, u8 *, u32 *, u32 *);
 extern void EventScript_PreparePartyMenuUnit(s32);
-s32 ScriptBuiltin_PreparePartyMenuUnitAndYieldForever(void *s)
+s32 ScriptBuiltin_PreparePartyMenuUnitAndYieldForever(void *s, u32 functionId)
 {
     s32 a;
     u32 d, e;

@@ -3,8 +3,9 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char gScriptBuiltinProcessSceneActionWithStatusChecksArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 EventScript_ProcessSceneActionWithStatusChecks(s32 a);
-s32 ScriptBuiltin_ProcessSceneActionWithStatusChecks(S *self)
+s32 ScriptBuiltin_ProcessSceneActionWithStatusChecks(void *vmContext, u32 functionId)
 {
+    S *self = vmContext;
     s32 a;
     s32 v;
     ScriptVm_ReadArguments(self, gScriptBuiltinProcessSceneActionWithStatusChecksArgumentFormat, &a);

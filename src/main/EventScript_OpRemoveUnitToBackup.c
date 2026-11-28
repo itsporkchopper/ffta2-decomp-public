@@ -1,6 +1,6 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void UnitRoster_RemoveUnitToBackup(s32 a);
-s32 EventScript_OpRemoveUnitToBackup(u8 *self, u8 *cmd) {
+s32 EventScript_OpRemoveUnitToBackup(EventScriptContext *self, u8 *cmd) {
     UnitRoster_RemoveUnitToBackup(cmd[2]);
     return 0x10;
 }

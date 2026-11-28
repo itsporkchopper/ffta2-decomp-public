@@ -5,8 +5,9 @@ extern u32 Unit_GetProperty(s32, s32);
 extern u32 EfxCommon_CreateInstance(u32, u8 *, s32, s32);
 extern void EfxCommon_StartSequence(u32, s32);
 typedef struct { u8 pad[0x208]; u32 result; } BattleScriptVmAccess;
-s32 BattleScriptNative_StartCommonEffect(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_StartCommonEffect(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 secondUnitKey, firstUnitKey, c, sequenceIndex;
     u32 firstUnitProperty;
     u8 unitPropertyBytes[1];

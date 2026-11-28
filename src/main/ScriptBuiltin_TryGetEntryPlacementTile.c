@@ -4,8 +4,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinTryGetEntryPlacementTileArgumentFormat[];
 extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
 extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
-s32 ScriptBuiltin_TryGetEntryPlacementTile(S *s)
+s32 ScriptBuiltin_TryGetEntryPlacementTile(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 n;
     s32 *p1;
     s32 *p2;

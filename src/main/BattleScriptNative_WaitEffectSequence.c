@@ -3,8 +3,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeWaitEffectSequenceArgumentFormat[];
 extern s32 Efx_IsHandleSequenceActive(s32, s32);
 typedef struct V { u8 pad[0xc]; void (*f)(s32); } V;
-s32 BattleScriptNative_WaitEffectSequence(u8 *s)
+s32 BattleScriptNative_WaitEffectSequence(void *vmContext, u32 functionId)
 {
+    u8 *s = vmContext;
     V **t = *(V ***)(s + 0x2d0);
     s32 a, b;
     s32 k;

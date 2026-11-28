@@ -5,8 +5,9 @@ extern void **gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Unit_TestFlag(void *, s32);
 extern s32 Battle_BuildAiActionCandidatesForUnits(void *, s32, s32, s32, void *);
-s32 ScriptBuiltin_BuildAiActionCandidatesForUnits(S *s)
+s32 ScriptBuiltin_BuildAiActionCandidatesForUnits(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     void *p;
     s32 x, y;

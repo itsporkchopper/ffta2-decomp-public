@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 Unit_ResolveSelector(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 EventScript_GetEntryDataHeaderValue(u32 a);
@@ -8,7 +8,8 @@ extern u32 EventScript_GetDirectionTowardTile(u32 a, u32 b, u32 c);
 extern u32 EventScript_QueueUnitTurn(u32 a, u32 b);
 #pragma opt_lifetimes off
 static inline s32 z(u32 a) { return Unit_GetProperty(a, 6) == 0; }
-s32 EventScript_OpSelectUnitFacing(u8 *self, u8 *p) {
+s32 EventScript_OpSelectUnitFacing(EventScriptContext *opcodeContext, u8 *p) {
+    u8 *self = (u8 *)opcodeContext;
     u32 h;
     u32 a;
     u32 flag;

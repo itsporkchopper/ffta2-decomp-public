@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
 extern s32 Unit_ResolveSelector(u32 a);
 extern s32 Unit_GetProperty(s32 o, s32 m);
@@ -8,7 +8,8 @@ extern s32 Unit_GetDirection(s32 o);
 extern void UnitActor_QueueWeaponAnimationInDirectionByUnit(s32 o, s32 b);
 extern void UnitActor_HasFirstLayerEvent9ByUnit(void);
 static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
-s32 EventScript_OpQueueWeaponAnimation(S *s, u8 *a) {
+s32 EventScript_OpQueueWeaponAnimation(EventScriptContext *opcodeContext, u8 *a) {
+    S *s = (S *)opcodeContext;
     s32 o = Unit_ResolveSelector(a[2]);
     u32 m = a[3];
     if (z(o)) return 0x10;

@@ -7,7 +7,7 @@ extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *p, s32 a);
 extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
 extern void Battle_RefreshUnitOrderStripAndWait(u32 a);
-s32 ScriptBuiltin_SyncUnitPlacementAndAdjustReadinessCost(void *self)
+s32 ScriptBuiltin_SyncUnitPlacementAndAdjustReadinessCost(void *self, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(self, gScriptBuiltinSyncUnitPlacementAndAdjustReadinessCostArgumentFormat, &a);

@@ -4,8 +4,9 @@ extern const char gScriptBuiltinQueryAiGridCellArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_QueryAiGridCell(void *, s32, s32, s32);
-s32 ScriptBuiltin_QueryAiGridCell(S *s)
+s32 ScriptBuiltin_QueryAiGridCell(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c;
     s32 d;
     ScriptVm_ReadArguments(s, gScriptBuiltinQueryAiGridCellArgumentFormat, &a, &b, &c);

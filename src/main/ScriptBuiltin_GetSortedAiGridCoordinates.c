@@ -3,8 +3,9 @@ extern u8 gScriptBuiltinGetSortedAiGridCoordinatesArgumentFormat[];
 extern u8 *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p, u32 *q, u32 **r);
 extern u32 Array_GetSortedGridCoordinates(u8 *g, u32 a, u8 *b, u8 *c);
-s32 ScriptBuiltin_GetSortedAiGridCoordinates(u8 *o)
+s32 ScriptBuiltin_GetSortedAiGridCoordinates(void *vmContext, u32 functionId)
 {
+    u8 *o = vmContext;
     u32 *p, *q;
     u32 v;
     u8 b5, b4;

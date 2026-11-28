@@ -4,8 +4,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char gScriptMovementTileInteractionQueryArgumentFormat[];
 extern s32 Battle_HasMovementTileInteractionResult(void);
-s32 ScriptBuiltin_QueryMovementTileInteractionStatus(S *s)
+s32 ScriptBuiltin_QueryMovementTileInteractionStatus(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptMovementTileInteractionQueryArgumentFormat, &a, &b);
     switch (b) {

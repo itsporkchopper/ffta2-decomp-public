@@ -4,7 +4,8 @@
 #include "types.h"
 
 typedef struct EventScriptContext EventScriptContext;
-typedef s32 (*EventScriptOpcodeHandler)(EventScriptContext *, u8 *);
+typedef s32 EventScriptOpcodeFunction(EventScriptContext *, u8 *);
+typedef EventScriptOpcodeFunction *EventScriptOpcodeHandler;
 
 typedef struct {
     u32 byteLength;

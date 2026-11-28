@@ -6,7 +6,7 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 typedef struct { u8 pad[0xa]; u16 fa; } E;
 extern const char gScriptBuiltinReplaceWorkingEntrySlotArgumentFormat[];
-s32 ScriptBuiltin_ReplaceWorkingEntrySlot(void *s)
+s32 ScriptBuiltin_ReplaceWorkingEntrySlot(void *s, u32 functionId)
 {
     s32 a, b;
     E *e;

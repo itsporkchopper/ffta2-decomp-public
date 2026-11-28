@@ -6,7 +6,7 @@ extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void Battle_CancelTileSearchRequest(void);
 extern void Mem_Free(void *p);
-s32 ScriptBuiltin_ReleaseUnitTileSearchRequest(void *self)
+s32 ScriptBuiltin_ReleaseUnitTileSearchRequest(void *self, u32 functionId)
 {
     s32 x;
     H *h;

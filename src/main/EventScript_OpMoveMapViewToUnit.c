@@ -1,12 +1,13 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 Unit_ResolveSelector(u32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern u32 Map_GetTileHeight(u32, u32);
 extern void Map_ProjectTilePosition(s16 *, s16 *, u8 *, u32, ...);
 extern s32 EventScript_MoveMapView(s32, s32, u32, u32);
 extern void EventScript_IsMapViewMoveDone(void);
-s32 EventScript_OpMoveMapViewToUnit(u32 *o, u8 *p)
+s32 EventScript_OpMoveMapViewToUnit(EventScriptContext *opcodeContext, u8 *p)
 {
+    u32 *o = (u32 *)opcodeContext;
     s16 xy[2];
     u8 pad[2];
     u8 a[2];

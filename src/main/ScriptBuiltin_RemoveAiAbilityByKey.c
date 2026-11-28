@@ -8,8 +8,9 @@ extern void *gBattleCurrentUnitAiRuntime;
 extern H *Battle_GetCurrentAiAbilityList(void *);
 extern s32 List_FindByKey(s32, s32);
 extern void List_RemoveAndUpdateHead(H *, s32);
-s32 ScriptBuiltin_RemoveAiAbilityByKey(S *s)
+s32 ScriptBuiltin_RemoveAiAbilityByKey(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     void *g = gBattleCurrentUnitAiRuntime;
     s32 a;
     H *h;

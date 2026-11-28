@@ -5,8 +5,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat[];
 extern void *gBattleCurrentUnitAiRuntime;
 extern void Battle_InvalidateAiActionCandidatesByFlags(void *, s32);
-s32 ScriptBuiltin_InvalidateAiActionCandidatesByFlags(S *s)
+s32 ScriptBuiltin_InvalidateAiActionCandidatesByFlags(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat, &a);
     Battle_InvalidateAiActionCandidatesByFlags(gBattleCurrentUnitAiRuntime, a);

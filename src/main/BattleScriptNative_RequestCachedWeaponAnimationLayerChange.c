@@ -9,7 +9,7 @@ extern Inf *ItemData_GetRecord(void *);
 extern O *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_RequestCachedAnimationLayerChange(void *, O *, u32, u32, u32, u32, u32, u32, u32);
 extern void UnitActor_SetCachedAnimationLayerItemPaletteOffset(O *, u32, void *, s32, s32);
-s32 BattleScriptNative_RequestCachedWeaponAnimationLayerChange(void *s)
+s32 BattleScriptNative_RequestCachedWeaponAnimationLayerChange(void *s, u32 functionId)
 {
     s32 a, b, c, d;
     void *r4;

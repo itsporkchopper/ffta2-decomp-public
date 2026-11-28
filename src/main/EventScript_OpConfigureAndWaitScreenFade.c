@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[0x10]; void *f1c; } O;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Graphics_ConfigureScreenFadeFromDescriptor(void *p);
@@ -6,8 +6,9 @@ extern s32 Graphics_QueryScreenFadeComplete(u32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-s32 EventScript_OpConfigureAndWaitScreenFade(O *o, u8 *p)
+s32 EventScript_OpConfigureAndWaitScreenFade(EventScriptContext *opcodeContext, u8 *p)
 {
+    O *o = (O *)opcodeContext;
     struct { u32 a, b; u8 c; u8 pad; u16 d; u32 e; } s;
     u32 b;    u8 a;    u32 d;    u32 c;    s32 t;
 

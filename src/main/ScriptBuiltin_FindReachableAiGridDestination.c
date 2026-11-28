@@ -4,8 +4,9 @@ extern const char gScriptBuiltinFindReachableAiGridDestinationArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_FindReachableSortedGridDestination(void *, s32, s32, u8 *);
-s32 ScriptBuiltin_FindReachableAiGridDestination(S *s)
+s32 ScriptBuiltin_FindReachableAiGridDestination(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     s32 *c;
     s32 *d;

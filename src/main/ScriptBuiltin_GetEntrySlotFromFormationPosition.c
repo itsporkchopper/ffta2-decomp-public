@@ -6,8 +6,9 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage[];
 extern s32 Battle_FindEntrySlotByFormationPosition(u32, u32);
-s32 ScriptBuiltin_GetEntrySlotFromFormationPosition(S *s)
+s32 ScriptBuiltin_GetEntrySlotFromFormationPosition(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     u32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinGetEntrySlotFromFormationPositionArgumentFormatStorage, &a, &b);
     s->f208 = Battle_FindEntrySlotByFormationPosition((u8)a, (u8)b);

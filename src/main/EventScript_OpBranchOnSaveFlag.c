@@ -1,6 +1,7 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 SaveData_GetFlag(u32 a);
-s32 EventScript_OpBranchOnSaveFlag(u8 *self, u8 *p) {
+s32 EventScript_OpBranchOnSaveFlag(EventScriptContext *opcodeContext, u8 *p) {
+    u8 *self = (u8 *)opcodeContext;
     u32 v = (u16)(p[2] | (p[3] << 8));
     s32 flag = ((s32)v >> 15) & 1;
     flag = flag != 0;

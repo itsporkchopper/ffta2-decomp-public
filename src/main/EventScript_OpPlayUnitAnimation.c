@@ -1,7 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 Unit_ResolveSelector(u32 a);
 extern s32 EventScript_QueueUnitAnimation(s32 a, u16 b, s32 c, s32 d, s32 e, s32 f);
-s32 EventScript_OpPlayUnitAnimation(u8 *a0, u8 *a1) {
+s32 EventScript_OpPlayUnitAnimation(EventScriptContext *opcodeContext, u8 *a1) {
+    u8 *a0 = (u8 *)opcodeContext;
     s32 flag;
     u8 * pp;
     u8 * ss;

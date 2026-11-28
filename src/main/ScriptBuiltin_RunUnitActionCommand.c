@@ -73,7 +73,7 @@ extern void UnitActorManager_QueueStateAnimationTransitions(s32, s32, s32);
     c##__LINE__: \
     if (cond) goto b##__LINE__;
 
-s32 ScriptBuiltin_RunUnitActionCommand(void *self)
+s32 ScriptBuiltin_RunUnitActionCommand(void *self, u32 functionId)
 {
     s32 unit, commandId;
     s32 done;

@@ -4,7 +4,7 @@ typedef struct { u16 pad0[5]; u16 pad : 2; u16 f4 : 1; } X;
 extern const char gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat[];
 extern G *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 ScriptBuiltin_SetAiSecondAbilitySelectionEnabled(void *s)
+s32 ScriptBuiltin_SetAiSecondAbilitySelectionEnabled(void *s, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat, &a);

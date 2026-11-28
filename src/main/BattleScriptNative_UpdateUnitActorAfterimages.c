@@ -5,8 +5,9 @@ extern void *List_FindByKey(void *, s32);
 extern void UnitActorAfterimage_Update(void *);
 typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
 typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_UpdateUnitActorAfterimages(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_UpdateUnitActorAfterimages(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 unit, mode;
     AfterimageContextAccess *context = vm->context;
     void *afterimages;

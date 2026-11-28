@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeStartSoundSequenceArgumentFormat[];
 extern void SndPlayer_Start(s32, s32);
-s32 BattleScriptNative_StartSoundSequence(void *s)
+s32 BattleScriptNative_StartSoundSequence(void *s, u32 functionId)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gBattleScriptNativeStartSoundSequenceArgumentFormat, &a, &b);

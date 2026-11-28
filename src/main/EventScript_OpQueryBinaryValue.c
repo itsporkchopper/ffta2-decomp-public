@@ -1,7 +1,7 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventScript_DispatchValueQuery(u32, u32, u32, u32);
 extern void EventScript_SetResult(void);
-s32 EventScript_OpQueryBinaryValue(void *o, u8 *p)
+s32 EventScript_OpQueryBinaryValue(EventScriptContext *o, u8 *p)
 {
     EventScript_DispatchValueQuery(p[2], (u16)(p[3] | (p[4] << 8)), (u16)(p[5] | (p[6] << 8)), 0);
     EventScript_SetResult();

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 EventScript_GetSceneResourceEntryId(void);
 extern u8 *SaveData_GetSecondaryBlockThunk(void);
 extern s32 Scene_GetCurrentId(void);
@@ -6,7 +6,7 @@ extern s32 EventScript_GetSceneActionMode(void);
 extern void EventScript_ApplySceneFlagChecks(void);
 extern s32 EventScript_GetSceneCheckResult(void);
 extern void MenuWidget_ApplyEntryGroupResult(u32 a, u8 *b, s32 c);
-s32 EventScript_OpApplyEntryGroupResult(void) {
+s32 EventScript_OpApplyEntryGroupResult(EventScriptContext *context, u8 *command) {
     u32 a = EventScript_GetSceneResourceEntryId();
     u8 *b = SaveData_GetSecondaryBlockThunk();
     if (a != 0) {

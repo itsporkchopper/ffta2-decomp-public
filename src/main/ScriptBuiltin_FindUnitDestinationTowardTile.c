@@ -4,8 +4,9 @@ extern const char gScriptBuiltinFindUnitDestinationTowardTileArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_FindUnitReachableDestinationTowardTile(void *, s32, s32, u8 *, u8 *);
-s32 ScriptBuiltin_FindUnitDestinationTowardTile(S *s)
+s32 ScriptBuiltin_FindUnitDestinationTowardTile(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     s32 *c, *d;
     u8 x, y;

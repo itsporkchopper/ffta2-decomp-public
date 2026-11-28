@@ -4,8 +4,9 @@ extern const char gBattleScriptNativeLoadSoundArchiveArgumentFormat[];
 extern s32 SndPlayer_LoadArchiveAuto(s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 typedef struct V { u8 pad[0xc]; void (*f)(s32); } V;
-s32 BattleScriptNative_LoadSoundArchive(u8 *s)
+s32 BattleScriptNative_LoadSoundArchive(void *vmContext, u32 functionId)
 {
+    u8 *s = vmContext;
     V **t = *(V ***)(s + 0x2d0);
     s32 a, r;
     ScriptVm_ReadArguments(s, gBattleScriptNativeLoadSoundArchiveArgumentFormat, &a);

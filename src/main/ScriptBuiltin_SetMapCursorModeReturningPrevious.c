@@ -4,8 +4,9 @@ extern const char gScriptBuiltinSetMapCursorModeReturningPreviousArgumentFormat[
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 MapCursor_GetMode(void);
 extern void MapCursor_SetMode(u32);
-s32 ScriptBuiltin_SetMapCursorModeReturningPrevious(S *s)
+s32 ScriptBuiltin_SetMapCursorModeReturningPrevious(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     u32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetMapCursorModeReturningPreviousArgumentFormat, &a);
     s->f208 = MapCursor_GetMode();

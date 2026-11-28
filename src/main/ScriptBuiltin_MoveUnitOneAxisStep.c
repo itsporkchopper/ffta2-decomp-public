@@ -8,8 +8,9 @@ extern void UnitActor_AnnotateMovementPath(u8 *, u8 *, u8, u8, u32);
 extern void UnitActor_RunMovementWithCameraTracking(u8 *, u8 *, u8 *, u32, u32);
 extern void UnitActor_SyncTilePlacementFromWorldPosition(u8 *);
 extern const u8 gScriptBuiltinMoveUnitOneAxisStepArgumentFormat[];
-s32 ScriptBuiltin_MoveUnitOneAxisStep(u8 *self)
+s32 ScriptBuiltin_MoveUnitOneAxisStep(void *vmContext, u32 functionId)
 {
+    u8 *self = vmContext;
     struct { u8 s4, s5; s8 s6, s7; struct { u8 b0, b1; s8 b2, b3; u8 b4, b5; u8 b6, b7; } buf; u32 s10, s14, s18; } L;
     u8 *h;
     u32 x, y, z;

@@ -4,8 +4,9 @@ extern const char gScriptBuiltinClassifyAiTileReachabilityArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_ClassifyUnitAiTileReachability(void *, s32, s32);
-s32 ScriptBuiltin_ClassifyAiTileReachability(S *s)
+s32 ScriptBuiltin_ClassifyAiTileReachability(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinClassifyAiTileReachabilityArgumentFormat, &a, &b);
     s->f208 = Battle_ClassifyUnitAiTileReachability(gBattleCurrentUnitAiRuntime, (u8)a, (u8)b);

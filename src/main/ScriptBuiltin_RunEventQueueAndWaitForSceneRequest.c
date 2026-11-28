@@ -9,7 +9,7 @@ extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
 extern s32 EventScript_GetPendingSceneRequest(void);
 extern void Battle_EnableCursorHeightWindow(void);
-s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self)
+s32 ScriptBuiltin_RunEventQueueAndWaitForSceneRequest(void *self, u32 functionId)
 {
     s32 a;
     s32 f, t;

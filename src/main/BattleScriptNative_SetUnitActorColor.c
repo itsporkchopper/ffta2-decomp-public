@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptNativeSetUnitActorColorArgumentFormat[];
 extern void UnitActor_SetColor(void *, u16);
-s32 BattleScriptNative_SetUnitActorColor(void *vm)
+s32 BattleScriptNative_SetUnitActorColor(void *vm, u32 functionId)
 {
     s32 unit, color;
     ScriptVm_ReadArguments(vm, gBattleScriptNativeSetUnitActorColorArgumentFormat, &unit, &color);

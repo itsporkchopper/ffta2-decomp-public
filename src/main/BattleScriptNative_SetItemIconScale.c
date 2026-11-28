@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeSetItemIconScaleArgumentFormat[];
 typedef struct { u8 pad[0x30]; s32 scaleX; s32 scaleY; } T;
-s32 BattleScriptNative_SetItemIconScale(void *vm)
+s32 BattleScriptNative_SetItemIconScale(void *vm, u32 functionId)
 {
     T *instance;
     float scaleX;

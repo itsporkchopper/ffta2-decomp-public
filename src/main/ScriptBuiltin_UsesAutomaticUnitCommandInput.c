@@ -6,8 +6,9 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat[];
 extern s32 Battle_UsesAutomaticUnitCommandInput(s32);
-s32 ScriptBuiltin_UsesAutomaticUnitCommandInput(S *s)
+s32 ScriptBuiltin_UsesAutomaticUnitCommandInput(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat, &a);
     s->f208 = Battle_UsesAutomaticUnitCommandInput(a);

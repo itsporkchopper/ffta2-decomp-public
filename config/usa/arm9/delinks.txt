@@ -24928,3 +24928,27 @@ src/main/OverlaySlots.c:
     complete
     .text       start:0x02041dd0 end:0x02041e44
     .data       start:0x0211c114 end:0x0211c118
+
+src/main/ScriptVmBuiltinTable.c:
+    complete
+    .rodata     start:0x021199c4 end:0x02119aa4
+
+src/main/BattleAiVmNativeTable.c:
+    complete
+    .rodata     start:0x0211aa80 end:0x0211abe0
+
+src/main/BattleScriptNativeTable.c:
+    complete
+    .rodata     start:0x0211abe0 end:0x0211af78
+
+src/main/BattleScriptBuiltinTable.c:
+    complete
+    .rodata     start:0x02119d20 end:0x0211a170
+
+src/main/BattleScriptSecondaryNativeTable.c:
+    complete
+    .rodata     start:0x0211b1a8 end:0x0211b1d0
+
+src/main/EventScriptOpcodeTable.c:
+    complete
+    .rodata     start:0x0211a33c end:0x0211a904

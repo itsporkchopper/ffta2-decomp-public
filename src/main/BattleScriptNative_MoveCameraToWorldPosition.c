@@ -5,7 +5,7 @@ extern s32 Map_GetSurfaceHeightAtWorldPosition(s16, s16);
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s16, s16, s16);
 extern void Battle_StartThreePointCameraMove(s32, s32, s32);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
-s32 BattleScriptNative_MoveCameraToWorldPosition(void *vm)
+s32 BattleScriptNative_MoveCameraToWorldPosition(void *vm, u32 functionId)
 {
     s32 worldX, worldHeight, worldZ, stepCount, curveMode;
     s16 projectedX, projectedY, projectedZ;

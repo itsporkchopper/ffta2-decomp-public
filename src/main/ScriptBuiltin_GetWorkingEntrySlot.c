@@ -5,8 +5,9 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinGetWorkingEntrySlotArgumentFormat[];
-s32 ScriptBuiltin_GetWorkingEntrySlot(S *s)
+s32 ScriptBuiltin_GetWorkingEntrySlot(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinGetWorkingEntrySlotArgumentFormat, &a);
     s->f208 = 0;

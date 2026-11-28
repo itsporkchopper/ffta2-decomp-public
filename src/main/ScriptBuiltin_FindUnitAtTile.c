@@ -3,8 +3,9 @@ extern u8 *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern u32 UnitActor_FindUnitAtTile(u8 *, u8, u8);
 extern const u8 gScriptBuiltinFindUnitAtTileArgumentFormat[];
-s32 ScriptBuiltin_FindUnitAtTile(u8 *self)
+s32 ScriptBuiltin_FindUnitAtTile(void *vmContext, u32 functionId)
 {
+    u8 *self = vmContext;
     u32 a;
     u32 b;
     ScriptVm_ReadArguments(self, gScriptBuiltinFindUnitAtTileArgumentFormat, &a, &b);

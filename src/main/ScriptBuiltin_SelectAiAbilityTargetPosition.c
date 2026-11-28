@@ -5,8 +5,9 @@ extern const char gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat[];
 extern G *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
-s32 ScriptBuiltin_SelectAiAbilityTargetPosition(S *s)
+s32 ScriptBuiltin_SelectAiAbilityTargetPosition(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     G *g = gBattleCurrentUnitAiRuntime;
     s32 A, B, C, D;
     s32 *E, *F, *G_, *H;

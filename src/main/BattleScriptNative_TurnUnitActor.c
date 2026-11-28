@@ -6,8 +6,9 @@ extern void UnitActor_QueueTurnByUnit(s32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } BattleScriptContextAccess;
 typedef struct { u8 pad[0x2d0]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_TurnUnitActor(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_TurnUnitActor(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 unitKey, directionCode, c;
     BattleScriptContextAccess *context = vm->context;
     ScriptVm_ReadArguments(vm, gBattleScriptTurnUnitActorArgumentFormat, &unitKey, &directionCode, &c);

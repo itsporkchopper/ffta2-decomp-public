@@ -5,7 +5,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void UnitActorManager_SetDoubleAnimationStepEnabled(u8 *, s32, s32);
 extern void UnitActorManager_SetAlternateFrameAnimationStepEnabled(u8 *, s32, s32);
-s32 BattleScriptNative_SetUnitActorAnimationStepMode(void *s)
+s32 BattleScriptNative_SetUnitActorAnimationStepMode(void *s, u32 functionId)
 {
     s32 a, b;
     s32 e;

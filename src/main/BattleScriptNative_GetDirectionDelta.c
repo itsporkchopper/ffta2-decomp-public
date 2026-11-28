@@ -1,7 +1,7 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptGetDirectionDeltaArgumentFormat[];
-s32 BattleScriptNative_GetDirectionDelta(void *vm)
+s32 BattleScriptNative_GetDirectionDelta(void *vm, u32 functionId)
 {
     s32 directionCode;
     s32 *b, *c;

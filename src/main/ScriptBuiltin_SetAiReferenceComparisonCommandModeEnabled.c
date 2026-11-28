@@ -5,8 +5,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 typedef struct { u16 pad0[5]; u16 pad : 3; u16 f3 : 1; } X;
 extern const char gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgumentFormat[];
 extern X *gBattleCurrentUnitAiRuntime;
-s32 ScriptBuiltin_SetAiReferenceComparisonCommandModeEnabled(S *s)
+s32 ScriptBuiltin_SetAiReferenceComparisonCommandModeEnabled(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgumentFormat, &a);
     if (a != 0) {

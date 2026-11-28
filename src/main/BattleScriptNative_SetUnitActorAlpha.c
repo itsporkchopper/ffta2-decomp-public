@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptNativeSetUnitActorAlphaArgumentFormat[];
 extern void UnitActor_SetAlpha(void *, u32);
-s32 BattleScriptNative_SetUnitActorAlpha(void *vm)
+s32 BattleScriptNative_SetUnitActorAlpha(void *vm, u32 functionId)
 {
     s32 unit, alpha;
     ScriptVm_ReadArguments(vm, gBattleScriptNativeSetUnitActorAlphaArgumentFormat, &unit, &alpha);

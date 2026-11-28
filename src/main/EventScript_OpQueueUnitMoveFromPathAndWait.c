@@ -1,9 +1,10 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void Battle_SetActorPaletteTintMode(u32);
 extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
 #pragma opt_common_subs off
-s32 EventScript_OpQueueUnitMoveFromPathAndWait(u8 *o, u8 *p)
+s32 EventScript_OpQueueUnitMoveFromPathAndWait(EventScriptContext *opcodeContext, u8 *p)
 {
+    u8 *o = (u8 *)opcodeContext;
     s8 t;
     s32 r;
     t = p[4] & 0x1f;

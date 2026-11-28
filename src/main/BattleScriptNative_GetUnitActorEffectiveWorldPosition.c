@@ -7,7 +7,7 @@ extern u8 *Battle_GetContext(void);
 extern O *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_GetWorldPosition(O *, s16 *, s16 *, s16 *);
 #pragma opt_propagation off
-s32 BattleScriptNative_GetUnitActorEffectiveWorldPosition(void *vm)
+s32 BattleScriptNative_GetUnitActorEffectiveWorldPosition(void *vm, u32 functionId)
 {
     s32 unit, *worldXOut, *worldHeightOut, *worldZOut;
     s16 worldPosition[3];

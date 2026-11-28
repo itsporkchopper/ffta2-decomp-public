@@ -2,8 +2,9 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeReadConfiguredPositionAndFlagArgumentFormat[];
 extern s32 Dir_ReadPositionAndTestFlag(u8 *, s32);
-s32 BattleScriptNative_ReadConfiguredPositionAndFlag(u8 *s)
+s32 BattleScriptNative_ReadConfiguredPositionAndFlag(void *vmContext, u32 functionId)
 {
+    u8 *s = vmContext;
     s32 a;
     s32 *b, *c;
     u8 buf[2];

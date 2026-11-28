@@ -9,7 +9,7 @@ extern void Scene_StartMenuTaskThunk(void);
 extern s32 EventScript_IsSaveTaskIdleThunk(void);
 extern s32 EventScript_QueryQueueNonempty(void);
 extern void EventScript_RequestQueueStart(void);
-s32 ScriptBuiltin_RunSceneMenu(void)
+s32 ScriptBuiltin_RunSceneMenu(void *vmContext, u32 functionId)
 {
     u32 d, e;
     u8 c[0x10];

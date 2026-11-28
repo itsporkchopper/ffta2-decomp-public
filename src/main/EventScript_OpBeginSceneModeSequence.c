@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventScript_SetSceneMode(u32);
 extern void Battle_RenumberUnits(void);
 extern void EventScript_SetResumeCommandOffset(u32);
@@ -9,8 +9,9 @@ extern void MapCursor_SetSuspended(u32);
 extern void EventScript_RequestInputFadeOutResourceCleanup(void);
 extern void EventScript_GetSceneMode(void);
 extern u32 EventScript_BeginSceneModeSequence(void);
-s32 EventScript_OpBeginSceneModeSequence(u32 *o, u8 *p)
+s32 EventScript_OpBeginSceneModeSequence(EventScriptContext *opcodeContext, u8 *p)
 {
+    u32 *o = (u32 *)opcodeContext;
     EventScript_SetSceneMode(p[2]);
     if (p[2] == 2) {
         Battle_RenumberUnits();

@@ -1,6 +1,7 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 EventAudio_IsStreamActive(void);
-s32 EventScript_OpSetReadChunkSizeAfterPendingReads(u8 *self, u8 *cmd) {
+s32 EventScript_OpSetReadChunkSizeAfterPendingReads(EventScriptContext *opcodeContext, u8 *cmd) {
+    u8 *self = (u8 *)opcodeContext;
     if (cmd[2] != 0) {
         if (EventAudio_IsStreamActive() != 0) {
             *(s32 *)(self + 8) = 0x800;

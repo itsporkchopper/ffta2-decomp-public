@@ -5,7 +5,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern T *Unit_GetProperty(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 static inline s32 z(s32 a) { return Unit_GetProperty(a, 6) == 0; }
-s32 ScriptBuiltin_SubtractUnitReadiness(void *self)
+s32 ScriptBuiltin_SubtractUnitReadiness(void *self, u32 functionId)
 {
     s32 a, b;
     T *t;

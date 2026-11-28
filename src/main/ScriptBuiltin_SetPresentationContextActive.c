@@ -5,8 +5,9 @@ extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinSetPresentationContextActiveArgumentFormat[];
 extern void BattleVisual_BeginPresentationContext(s32, s32, s32);
 extern void BattleVisual_EndPresentationContext(s32, s32, s32, s32, s32);
-s32 ScriptBuiltin_SetPresentationContextActive(S *s)
+s32 ScriptBuiltin_SetPresentationContextActive(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetPresentationContextActiveArgumentFormat, &b);
     if (b != 0) {

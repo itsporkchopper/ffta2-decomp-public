@@ -1,8 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u8 b0, b1; } Q;
 extern Q *EventScript_GetSceneLoadParameters(void);
 extern void EfxMapController_InterruptOrRestoreSequence(u32 a, u32 b);
-s32 EventScript_OpInterruptOrRestoreMapEfxSequence(void *s, u8 *a) {
+s32 EventScript_OpInterruptOrRestoreMapEfxSequence(EventScriptContext *s, u8 *a) {
     s32 x, f;
     Q *q = EventScript_GetSceneLoadParameters();
     x = a[2];

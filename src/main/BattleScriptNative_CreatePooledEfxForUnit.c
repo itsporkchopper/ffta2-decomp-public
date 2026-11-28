@@ -7,8 +7,9 @@ extern void Efx_WaitForHandleReadyOrAbsent(s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern void EfxPool_CreateInstanceWithInitialData(s32, u8 *, s32);
 typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; s32 *f2d0; } S;
-s32 BattleScriptNative_CreatePooledEfxForUnit(S *s)
+s32 BattleScriptNative_CreatePooledEfxForUnit(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 *t = s->f2d0;
     s32 a, b;
     u8 v;

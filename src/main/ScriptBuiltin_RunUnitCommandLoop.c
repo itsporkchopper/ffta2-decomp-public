@@ -104,8 +104,9 @@ static inline s32 ge(u32 chanceThreshold, u32 rollValue)
     return chanceThreshold >= rollValue;
 }
 
-s32 ScriptBuiltin_RunUnitCommandLoop(u8 *scriptVm)
+s32 ScriptBuiltin_RunUnitCommandLoop(void *vmContext, u32 functionId)
 {
+    u8 *scriptVm = vmContext;
     u32 commandSelectionFlags;
     u32 originalUnit;
     u8 r5;

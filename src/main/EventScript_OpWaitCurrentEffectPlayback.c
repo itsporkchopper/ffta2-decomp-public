@@ -1,7 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 EventScript_IsEffectLoadRequestAccepted(void);
 extern s32 Efx_PollCurrentPlaybackComplete(void);
-s32 EventScript_OpWaitCurrentEffectPlayback(u8 *self) {
+s32 EventScript_OpWaitCurrentEffectPlayback(EventScriptContext *opcodeContext, u8 *command) {
+    u8 *self = (u8 *)opcodeContext;
     if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
     switch (Efx_PollCurrentPlaybackComplete()) {
     default: return 0x10;

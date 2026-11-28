@@ -9,8 +9,9 @@ extern void UiWindow_HideSharedMessageWindow(s32);
 extern void Battle_SetUnitSelectionEnabled(s32);
 extern void MapCursor_SetMode(s32);
 extern void PartyMenu_StartOverlayTaskIfAbsent(s32, s32);
-s32 ScriptBuiltin_OpenPartyMenuForUnit(S *s)
+s32 ScriptBuiltin_OpenPartyMenuForUnit(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     u8 b1, b0;
     ScriptVm_ReadArguments(s, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);

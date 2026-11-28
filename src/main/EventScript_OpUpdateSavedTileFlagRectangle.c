@@ -1,6 +1,6 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void SaveData_UpdateTileFlagRectangle(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-s32 EventScript_OpUpdateSavedTileFlagRectangle(u8 *self, u8 *p) {
+s32 EventScript_OpUpdateSavedTileFlagRectangle(EventScriptContext *self, u8 *p) {
     u8 a1;
     u8 a2;
     u8 a3;

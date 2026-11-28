@@ -7,8 +7,9 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(void);
-s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(S *s)
+s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage, &a);
     if (a >= 0x400) {

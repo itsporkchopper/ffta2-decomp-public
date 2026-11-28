@@ -13,8 +13,9 @@ extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 extern void Unit_PlaceInBattle(s32 a, s32 b, s32 c, s32 d);
 extern void *UnitActor_GetOrCreateDefault(u8 *p, s32 a);
 extern void UnitActor_SetAlpha(void *p, s32 a);
-s32 ScriptBuiltin_PlaceOrRepositionUnit(S *self)
+s32 ScriptBuiltin_PlaceOrRepositionUnit(void *vmContext, u32 functionId)
 {
+    S *self = vmContext;
     s32 a, b, c, d, e, f;
     s32 id;
     void *p;

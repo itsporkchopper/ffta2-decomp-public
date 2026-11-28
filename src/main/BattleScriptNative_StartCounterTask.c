@@ -5,8 +5,9 @@ extern struct { u32 f0; u32 f4; } gBattleScriptCounterTaskState;
 extern void Task_Resume(void);
 extern u32 Task_Create(s32, void *, s32, s32);
 extern void BattleScriptNative_RunCounterTask(void);
-s32 BattleScriptNative_StartCounterTask(S *s)
+s32 BattleScriptNative_StartCounterTask(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     if (s->f2d0->f4 != 0) {
         Task_Resume();
         gBattleScriptCounterTaskState.f4 = 0;

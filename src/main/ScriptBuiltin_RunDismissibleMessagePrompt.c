@@ -4,8 +4,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinRunDismissibleMessagePromptArgumentFormat[];
 extern s32 Obj_RunDismissibleMessagePrompt(s32, s32, s32);
-s32 ScriptBuiltin_RunDismissibleMessagePrompt(S *s)
+s32 ScriptBuiltin_RunDismissibleMessagePrompt(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinRunDismissibleMessagePromptArgumentFormat, &a, &b);
     s->f208 = Obj_RunDismissibleMessagePrompt(a, b, *(s32 *)(Battle_GetContext() + 0xc90c));

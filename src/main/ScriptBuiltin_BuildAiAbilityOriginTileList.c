@@ -4,8 +4,9 @@ extern const char gScriptBuiltinBuildAiAbilityOriginTileListArgumentFormat[];
 extern S *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_BuildAiAbilityOriginTileList(void *, s32, s32, s32, s32);
-s32 ScriptBuiltin_BuildAiAbilityOriginTileList(S *s)
+s32 ScriptBuiltin_BuildAiAbilityOriginTileList(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c, d;
     ScriptVm_ReadArguments(s, gScriptBuiltinBuildAiAbilityOriginTileListArgumentFormat, &a, &b, &c, &d);
     s->f208 = Battle_BuildAiAbilityOriginTileList(gBattleCurrentUnitAiRuntime, (u16)a, (u8)b, (u8)c, d);

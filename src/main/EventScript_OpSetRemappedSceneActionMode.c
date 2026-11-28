@@ -1,6 +1,6 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventScript_SetSceneActionMode(u32 a);
-s32 EventScript_OpSetRemappedSceneActionMode(u8 *self, u8 *p) {
+s32 EventScript_OpSetRemappedSceneActionMode(EventScriptContext *self, u8 *p) {
     u32 v = 4;
     switch (p[2]) {
     case 2: v = 2;

@@ -5,7 +5,7 @@ extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptGetUnitActorAnimationAndDirectionArgumentFormat[];
 extern s32 UnitActor_GetAnimationId(void);
 extern s32 UnitActor_GetDirection(void *);
-s32 BattleScriptNative_GetUnitActorAnimationAndDirection(void *vm)
+s32 BattleScriptNative_GetUnitActorAnimationAndDirection(void *vm, u32 functionId)
 {
     s32 unitKey;
     s32 *animationIdOut, *directionOut;

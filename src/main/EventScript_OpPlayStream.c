@@ -1,7 +1,7 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u8 *SaveData_GetSceneLoadParameters(void);
 extern void EventAudio_PlayStream(u32, u32);
-s32 EventScript_OpPlayStream(void *o, u8 *p)
+s32 EventScript_OpPlayStream(EventScriptContext *o, u8 *p)
 {
     u8 *g = SaveData_GetSceneLoadParameters();
     u32 a = p[2];

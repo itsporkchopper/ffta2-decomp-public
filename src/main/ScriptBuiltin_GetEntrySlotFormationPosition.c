@@ -2,7 +2,7 @@
 extern const char gScriptBuiltinGetEntrySlotFormationPositionArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Battle_GetEntrySlotFormationPosition(s32, u8 *, u8 *);
-s32 ScriptBuiltin_GetEntrySlotFormationPosition(void *s)
+s32 ScriptBuiltin_GetEntrySlotFormationPosition(void *s, u32 functionId)
 {
     u8 pr[2];
     u32 *ac;

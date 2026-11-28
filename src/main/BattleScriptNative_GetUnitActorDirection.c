@@ -5,8 +5,9 @@ extern void *UnitActor_FindByUnit(void *, s32);
 typedef struct { u8 pad[0x208]; u32 result; } BattleScriptVmAccess;
 extern const char gBattleScriptGetUnitActorDirectionArgumentFormat[];
 extern u32 UnitActor_GetDirection(void *);
-s32 BattleScriptNative_GetUnitActorDirection(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_GetUnitActorDirection(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 unitKey;
     ScriptVm_ReadArguments(vm, gBattleScriptGetUnitActorDirectionArgumentFormat, &unitKey);
     vm->result = UnitActor_GetDirection(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unitKey));

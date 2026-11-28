@@ -5,8 +5,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat[];
 extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindUnoccupiedAiAbilityTile(void *, u16, s32, u8 *);
-s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(S *s)
+s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     void *g = gBattleCurrentUnitAiRuntime;
     s32 A, B;
     s32 *C, *D;

@@ -8,8 +8,9 @@ extern void ItemIconRenderer_DestroyOwned(void *);
 typedef struct { void (*f)(s32); } X;
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad[0x11c]; void *itemIconRenderer; } BattleScriptContextAccess;
 typedef struct { u8 pad[0x2d0]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_SetItemIconRendererEnabled(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_SetItemIconRendererEnabled(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 enableRequest;
     BattleScriptContextAccess *context = vm->context;
     ScriptVm_ReadArguments(vm, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &enableRequest);

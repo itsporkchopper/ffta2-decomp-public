@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct {
     u32 lo : 8;
     u32 mid : 8;
@@ -12,7 +12,8 @@ extern void Map_StartTextureAnimationRange(u32 a, s32 b, s32 c);
 extern W *Map_GetSavedAnimationStateByIndex(u32 a);
 extern s32 Map_IsTextureAnimationLooping(u32 a);
 extern s32 Map_IsTextureAnimationDoneOrMissing(u32 a);
-s32 EventScript_OpStartMapTextureAnimation(u8 *self, u8 *p) {
+s32 EventScript_OpStartMapTextureAnimation(EventScriptContext *opcodeContext, u8 *p) {
+    u8 *self = (u8 *)opcodeContext;
     u32 id = p[2];
     s32 b = (s8)p[3];
     s32 c = (s8)p[4];

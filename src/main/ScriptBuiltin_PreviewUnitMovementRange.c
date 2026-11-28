@@ -22,7 +22,7 @@ extern void UnitActorManager_SetPaletteEffectsEnabled(u8 *p, s32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(s32 a);
 extern void Mem_Free(void *p);
-s32 ScriptBuiltin_PreviewUnitMovementRange(void *self)
+s32 ScriptBuiltin_PreviewUnitMovementRange(void *self, u32 functionId)
 {
     s32 a;
     u8 x, y;

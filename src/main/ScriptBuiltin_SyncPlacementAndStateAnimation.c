@@ -6,7 +6,7 @@ extern u8 *Battle_GetContext(void);
 extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *a, s32 b, s32 c);
-s32 ScriptBuiltin_SyncPlacementAndStateAnimation(void *self)
+s32 ScriptBuiltin_SyncPlacementAndStateAnimation(void *self, u32 functionId)
 {
     s32 a;
     s32 t;

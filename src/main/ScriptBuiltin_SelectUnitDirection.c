@@ -17,8 +17,9 @@ extern s32 Battle_RunUnitDirectionSelection(u8 *a, u8 *h, s32 b, s32 c, s32 d, u
 extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 #pragma opt_propagation off
-s32 ScriptBuiltin_SelectUnitDirection(S *self)
+s32 ScriptBuiltin_SelectUnitDirection(void *vmContext, u32 functionId)
 {
+    S *self = vmContext;
     s32 a, c, b, d;
     u8 *h;
     u8 *g;

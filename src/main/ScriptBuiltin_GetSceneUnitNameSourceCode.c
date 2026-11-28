@@ -4,8 +4,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat[];
 extern s32 EventScript_SelectSceneUnitNameSourceCode(s32);
-s32 ScriptBuiltin_GetSceneUnitNameSourceCode(S *s)
+s32 ScriptBuiltin_GetSceneUnitNameSourceCode(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat, &a);
     s->f208 = EventScript_SelectSceneUnitNameSourceCode((u8)a);

@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptSetUnitActorAnimationPausedArgumentFormat[];
 extern void UnitActorManager_SetAnimationPaused(void *, void *, s32);
-s32 BattleScriptNative_SetUnitActorAnimationPaused(void *vm)
+s32 BattleScriptNative_SetUnitActorAnimationPaused(void *vm, u32 functionId)
 {
     s32 unitKey, pausedArgument;
     void *actor;

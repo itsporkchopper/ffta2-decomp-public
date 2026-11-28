@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 Efx_BeginCurrentResourceLoad(u32 a, u32 b, u32 c);
 extern void EventScript_SetEffectLoadRequestAccepted(u32 a);
 extern void EventScript_SetSelectionCount(u32 a);
@@ -6,7 +6,8 @@ extern void EventScript_ClearSelectionValues(void);
 extern s32 Efx_IsCurrentResourceReady(void);
 extern s32 Scene_GetCommonResourceRequestFlag(void);
 extern void Scene_ReleaseSharedWindowTextures(void);
-s32 EventScript_OpLoadCurrentEffectResource(u8 *self, u8 *p) {
+s32 EventScript_OpLoadCurrentEffectResource(EventScriptContext *opcodeContext, u8 *p) {
+    u8 *self = (u8 *)opcodeContext;
     u32 b = (Efx_BeginCurrentResourceLoad(p[2], (u16)(p[3] | (p[4] << 8)), p[5]) != 0) ? 1 : 0;
     EventScript_SetEffectLoadRequestAccepted((u8)b);
     EventScript_SetSelectionCount(0);

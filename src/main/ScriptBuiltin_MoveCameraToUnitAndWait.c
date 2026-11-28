@@ -7,7 +7,7 @@ extern void MapCursor_SetMode(s32 a);
 extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void Battle_MoveCameraToUnitAndWait(u8 *p, s32 a, s32 b, u32 c);
-s32 ScriptBuiltin_MoveCameraToUnitAndWait(void *self)
+s32 ScriptBuiltin_MoveCameraToUnitAndWait(void *self, u32 functionId)
 {
     s32 a, b;
     u8 x, y;

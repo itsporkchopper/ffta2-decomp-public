@@ -6,8 +6,9 @@ extern const char gScriptBuiltinRequestStatusIconVisibilityArgumentFormat[];
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
-s32 ScriptBuiltin_RequestStatusIconVisibility(S *s)
+s32 ScriptBuiltin_RequestStatusIconVisibility(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinRequestStatusIconVisibilityArgumentFormat, &a);
     if (a != 0) {

@@ -9,7 +9,7 @@ extern void *Battle_AllocateTileSearchRequest(u8 a, u8 b);
 extern void Battle_InitializeTileSearchRequestFromUnit(void *p, s32 x);
 extern u8 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void Battle_EnqueueTileSearchRequest(void *p);
-s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *self)
+s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *self, u32 functionId)
 {
     s32 x;
     u8 a, b;

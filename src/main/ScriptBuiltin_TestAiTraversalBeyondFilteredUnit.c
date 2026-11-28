@@ -6,8 +6,9 @@ extern s32 Unit_IsEligibleForCommandLoopSelection(s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Unit_IsTileOutsidePositiveYDirection(void *, s32, s32);
 extern s32 Battle_FindTraversableTileBeyondUnit(void *, s32, u8 *, u8 *);
-s32 ScriptBuiltin_TestAiTraversalBeyondFilteredUnit(S *s)
+s32 ScriptBuiltin_TestAiTraversalBeyondFilteredUnit(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     void **g = gBattleCurrentUnitAiRuntime;
     s32 buf[12];
     u8 b5, b4;

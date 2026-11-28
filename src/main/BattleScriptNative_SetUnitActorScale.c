@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptSetUnitActorScaleArgumentFormat[];
 extern void UnitActor_SetScale(void *, s32, s32);
-s32 BattleScriptNative_SetUnitActorScale(void *vm)
+s32 BattleScriptNative_SetUnitActorScale(void *vm, u32 functionId)
 {
     s32 unitKey;
     float scaleX, scaleY;

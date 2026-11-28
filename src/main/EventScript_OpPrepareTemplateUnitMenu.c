@@ -1,8 +1,8 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventScript_SetMenuUnitTemplateIndex(s32 a);
 extern void EventScript_SetPartyMenuRosterCopyComplete(s32 a);
 extern void PartyMenu_SetEntryMode(s32 a);
-s32 EventScript_OpPrepareTemplateUnitMenu(u8 *self, u8 *cmd) {
+s32 EventScript_OpPrepareTemplateUnitMenu(EventScriptContext *self, u8 *cmd) {
     EventScript_SetMenuUnitTemplateIndex(cmd[3]);
     EventScript_SetPartyMenuRosterCopyComplete(0);
     PartyMenu_SetEntryMode(1);

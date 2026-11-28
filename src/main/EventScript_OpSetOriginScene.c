@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 Battle_GetContext(void);
 extern void Battle_SetActorPaletteTintMode(s32);
 extern s32 EventScript_GetDefaultOriginSceneId(void);
@@ -6,8 +6,9 @@ extern void EventScript_SetOriginSceneSelector(u32);
 extern void EventScript_SetOriginSceneId(s32);
 extern void Battle_StartActorResourceRefreshTask(void);
 extern void Battle_IsActorResourceRefreshTaskAbsent(void);
-s32 EventScript_OpSetOriginScene(u32 *o, u8 *p)
+s32 EventScript_OpSetOriginScene(EventScriptContext *opcodeContext, u8 *p)
 {
+    u32 *o = (u32 *)opcodeContext;
     s32 r;
     if (Battle_GetContext() != 0) Battle_SetActorPaletteTintMode(0);
     switch (p[2]) {

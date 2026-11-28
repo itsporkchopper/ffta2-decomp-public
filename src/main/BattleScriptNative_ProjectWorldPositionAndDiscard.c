@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeProjectWorldPositionAndDiscardArgumentFormatStorage[];
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
-s32 BattleScriptNative_ProjectWorldPositionAndDiscard(void *s)
+s32 BattleScriptNative_ProjectWorldPositionAndDiscard(void *s, u32 functionId)
 {
     s32 a, b, c;
     s16 x, y, z;

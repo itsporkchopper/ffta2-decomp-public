@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0xc000 + 0x90c - 0x3dd4]; Vt
 extern G *Battle_GetContext(void);
 extern u32 ClanPub_CopyWorkingEntrySlots(void *, u32);
 extern void Battle_ReplaceWorkingEntrySlotUnits(void);
-s32 ScriptBuiltin_SyncWorkingEntrySlotsFromClanPub(void)
+s32 ScriptBuiltin_SyncWorkingEntrySlotsFromClanPub(void *vmContext, u32 functionId)
 {
     u32 b[6];
     s32 i;

@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char gBattleScriptQueueUnitActorStateAnimationArgumentFormat[];
 extern void UnitActor_QueueStateAnimation(void *, void *, s32);
-s32 BattleScriptNative_QueueUnitActorStateAnimation(void *vm)
+s32 BattleScriptNative_QueueUnitActorStateAnimation(void *vm, u32 functionId)
 {
     s32 unitKey;
     void *actor;

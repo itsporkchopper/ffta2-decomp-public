@@ -1,9 +1,9 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u8 *Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
 extern void Unit_AssignUnusedSelector(s32 a, u32 b);
-s32 EventScript_OpAssignSelectorToUnitAtTile(u8 *self, u8 *cmd) {
+s32 EventScript_OpAssignSelectorToUnitAtTile(EventScriptContext *self, u8 *cmd) {
     u32 a = cmd[3];
     u32 b = cmd[4];
     u8 *p;

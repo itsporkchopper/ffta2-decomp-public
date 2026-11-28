@@ -1,10 +1,11 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 EventAudio_GetCurrentMidiId(void);
 extern void EventAudio_UnloadPlayer(u32);
 extern void EventAudio_SetCurrentMidiId(u32);
 extern void Sound_RequestCommonBanks(u32);
-s32 EventScript_OpUnloadMidi(u32 *o, void *p)
+s32 EventScript_OpUnloadMidi(EventScriptContext *opcodeContext, u8 *p)
 {
+    u32 *o = (u32 *)opcodeContext;
     s32 r = EventAudio_GetCurrentMidiId();
     EventAudio_UnloadPlayer(0);
     EventAudio_SetCurrentMidiId(0xff);

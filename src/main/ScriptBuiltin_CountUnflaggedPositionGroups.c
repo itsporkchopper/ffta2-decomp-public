@@ -3,8 +3,9 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern s32 Dir_ReadPositionAndTestFlag(void *, s32);
-s32 ScriptBuiltin_CountUnflaggedPositionGroups(S *s)
+s32 ScriptBuiltin_CountUnflaggedPositionGroups(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     u32 buf;
     s32 n = 0, i;
     i = 0;

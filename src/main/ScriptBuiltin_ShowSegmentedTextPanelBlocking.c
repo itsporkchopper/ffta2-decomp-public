@@ -6,7 +6,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern G *Battle_GetContext(void);
 extern void EventMessage_StartSegmentedTextPanelTask(u32);
 extern s32 EventMessage_IsSegmentedTextPanelTaskAbsent(void);
-s32 ScriptBuiltin_ShowSegmentedTextPanelBlocking(void *s)
+s32 ScriptBuiltin_ShowSegmentedTextPanelBlocking(void *s, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinShowSegmentedTextPanelBlockingArgumentFormat, &a);

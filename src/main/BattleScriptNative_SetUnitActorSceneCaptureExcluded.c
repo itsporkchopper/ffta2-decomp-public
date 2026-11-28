@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern const char gBattleScriptNativeSetUnitActorSceneCaptureExcludedArgumentFormatStorage[];
 typedef struct { u8 pad[0xda]; u16 hda; } O;
 extern O *UnitActor_FindByUnit(void *, s32);
-s32 BattleScriptNative_SetUnitActorSceneCaptureExcluded(void *s)
+s32 BattleScriptNative_SetUnitActorSceneCaptureExcluded(void *s, u32 functionId)
 {
     s32 a, b;
     O *o;

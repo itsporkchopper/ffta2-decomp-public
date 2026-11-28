@@ -4,8 +4,9 @@ typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; V *f2d0; } S;
 extern const char gBattleScriptNativeGetActionUnitByIndexArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetActionUnitEntryByIndex(void *, s32);
-s32 BattleScriptNative_GetActionUnitByIndex(S *s)
+s32 BattleScriptNative_GetActionUnitByIndex(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     u8 *r;
     V *q = s->f2d0;

@@ -1,6 +1,6 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventPath_BuildStraight(u32, u32, u32, u32, u32);
-s32 EventScript_OpBuildStraightPath(void *o, u8 *p)
+s32 EventScript_OpBuildStraightPath(EventScriptContext *o, u8 *p)
 {
 s32 b3 = p[3];
 s32 b4 = p[4];

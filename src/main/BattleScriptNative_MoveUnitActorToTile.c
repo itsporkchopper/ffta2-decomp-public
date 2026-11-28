@@ -11,8 +11,9 @@ extern s32 VEC_Distance(FxVector3 *, FxVector3 *);
 extern s32 _s32_div_f(s32, s32);
 extern void UnitActor_QueuePositionMove(s32, ActorHorizontalPositionAccess *, s16, s16, s16, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
-s32 BattleScriptNative_MoveUnitActorToTile(ScriptArgumentAccess *vm)
+s32 BattleScriptNative_MoveUnitActorToTile(void *vmContext, u32 functionId)
 {
+    ScriptArgumentAccess *vm = vmContext;
     s32 unit, targetTileX, targetTileY, distanceDivisor;
     FxVector3 startPosition, destinationPosition;
     ActorHorizontalPositionAccess *actor;

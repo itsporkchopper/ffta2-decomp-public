@@ -7,8 +7,9 @@ extern s32 MapCursor_GetMode(void);
 extern void MapCursor_SetMode(s32);
 extern void BattleVisual_StartUnitPresentation(s32);
 extern s32 BattleVisual_IsPresentationTaskIdle(void);
-s32 ScriptBuiltin_RunUnitPresentationAndWait(S *s)
+s32 ScriptBuiltin_RunUnitPresentationAndWait(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 r = MapCursor_GetMode();
     MapCursor_SetMode(0);
     BattleVisual_StartUnitPresentation(0);

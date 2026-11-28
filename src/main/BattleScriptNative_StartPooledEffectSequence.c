@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeStartPooledEfxSequenceArgumentFormat[];
 extern void EfxPool_StartSequenceThunk(s32, s32);
-s32 BattleScriptNative_StartPooledEffectSequence(void *s)
+s32 BattleScriptNative_StartPooledEffectSequence(void *s, u32 functionId)
 {
     s32 a, b;
     s32 k;

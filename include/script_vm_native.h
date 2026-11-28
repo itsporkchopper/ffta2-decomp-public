@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-typedef s32 (*ScriptVmNativeHandler)(void *, u32);
+typedef s32 ScriptVmNativeFunction(void *, u32);
+typedef ScriptVmNativeFunction *ScriptVmNativeHandler;
 
 typedef struct {
     u32 functionId;

@@ -10,8 +10,9 @@ extern u16 gBattleScriptSortCenterX;
 extern u16 gBattleScriptSortCenterY;
 typedef struct BattleUnitListSortVm { u8 pad0[0x208]; s32 result; u8 pad1[0xc4]; u8 *battleContext; } BattleUnitListSortVm;
 typedef struct BattleUnitListSortContext { u8 pad[0x114]; u16 unitCount; u8 pad2[0xe]; u32 *unitKeys; } BattleUnitListSortContext;
-s32 BattleScriptNative_SortOrReplaceUnitList(BattleUnitListSortVm *vm)
+s32 BattleScriptNative_SortOrReplaceUnitList(void *vmContext, u32 functionId)
 {
+    BattleUnitListSortVm *vm = vmContext;
     BattleUnitListSortContext *battleContext;
     u32 collectedUnits[12];
     s32 mode, meanX, meanY;

@@ -7,7 +7,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Mem_Free(void *);
 extern void *Mem_AllocHeap6OrHeap5Tail(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-s32 ScriptBuiltin_InitializeEntrySlotWorkBuffer(void)
+s32 ScriptBuiltin_InitializeEntrySlotWorkBuffer(void *vmContext, u32 functionId)
 {
     if (Battle_GetContext()->f940 != 0) Mem_Free(Battle_GetContext()->f940);
     Battle_GetContext()->f940 = Mem_AllocHeap6OrHeap5Tail(0x38);

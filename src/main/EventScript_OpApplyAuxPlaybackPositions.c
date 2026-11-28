@@ -1,10 +1,10 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u8 a, b, c, d, e, f; } T;
 extern void EfxAux_UpdateSavedNodePositions(void);
 extern void EfxAux_ClearSavedPlaybackRecordByKey(void);
 extern T *EfxAux_FindFreeSavedPlaybackRecord(void);
 extern void EfxAux_CreateTilePositionedPlaybackNode(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f);
-s32 EventScript_OpApplyAuxPlaybackPositions(u8 *self, u8 *p) {
+s32 EventScript_OpApplyAuxPlaybackPositions(EventScriptContext *self, u8 *p) {
     T *t;
     if (p[2] == 0) {
         EfxAux_UpdateSavedNodePositions();

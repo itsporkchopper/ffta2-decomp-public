@@ -4,8 +4,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinRecordUnitTurnStartArgumentFormat[];
 extern void Unit_IncrementTurnStartCount(s32);
-s32 ScriptBuiltin_RecordUnitTurnStart(ScriptVmResultPrefixView *scriptVm)
+s32 ScriptBuiltin_RecordUnitTurnStart(void *vmContext, u32 functionId)
 {
+    ScriptVmResultPrefixView *scriptVm = vmContext;
     s32 unit;
     ScriptVm_ReadArguments(scriptVm, gScriptBuiltinRecordUnitTurnStartArgumentFormat, &unit);
     Unit_IncrementTurnStartCount(unit);

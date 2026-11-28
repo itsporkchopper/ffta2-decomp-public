@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 typedef struct { u32 pad : 9; s32 t : 1; u32 f : 1; } B;
 extern s32 Scene_HasRuntimeTasks(void);
 extern void EventScript_ResetSceneLocalVariablesAndFlags(void);
@@ -16,7 +16,7 @@ extern void Scene_GetSubmode(void);
 extern void Scene_StartRuntimeTasks(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
 extern void EventScript_SetSceneCheckResult(u32);
-s32 EventScript_OpStartSceneRuntime(void *o, u8 *p)
+s32 EventScript_OpStartSceneRuntime(EventScriptContext *o, u8 *p)
 {
     if (Scene_HasRuntimeTasks() != 0) {
         EventScript_ResetSceneLocalVariablesAndFlags();

@@ -11,7 +11,7 @@ extern s32 UiWindow_GetSharedMessageWindowState(s32 a);
 extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, s32 d);
 extern void UnitActor_Release(u8 *p, void *h);
 extern void Unit_RemoveFromBattle(s32 a);
-s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self)
+s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self, u32 functionId)
 {
     s32 a, b;
     H *h;

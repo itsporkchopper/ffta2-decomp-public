@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 #pragma opt_lifetimes off
 extern s32 EventScript_GetVm(void);
 extern u32 Unit_ResolveSelector(u32 a);
@@ -6,7 +6,7 @@ extern void ScriptVm_PushArguments(s32 a, const void *fmt, u32 b, u32 c, s32 d, 
 extern void ScriptVm_CallFunction(s32 a, u32 b, u32 c);
 extern void EventScript_SetResult(void);
 extern const char gEventScriptCallVmFunctionArgumentFormat[];
-s32 EventScript_OpCallVmFunction(u8 *self, u8 *p) {
+s32 EventScript_OpCallVmFunction(EventScriptContext *self, u8 *p) {
     u32 b;
     s32 h;
     u32 a;

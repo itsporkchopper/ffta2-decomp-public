@@ -6,8 +6,9 @@ extern void UnitActor_QueueAnimationByUnit(s32, u16, u8, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 typedef struct { u8 pad[0xc]; void (*f)(s32); } ScriptTaskCallbacksAccess;
 typedef struct { u8 pad[0x2d0]; struct { ScriptTaskCallbacksAccess *v; } *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_PlayUnitActorAnimation(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_PlayUnitActorAnimation(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 unitKey, animationId, directionCode;
     void *context = vm->context;
     ScriptVm_ReadArguments(vm, gBattleScriptPlayUnitActorAnimationArgumentFormat, &unitKey, &animationId, &directionCode);

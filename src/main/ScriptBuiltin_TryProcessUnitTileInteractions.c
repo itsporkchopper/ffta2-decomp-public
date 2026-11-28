@@ -7,8 +7,9 @@ extern G *Battle_GetContext(void);
 extern u32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 BattleMapObject_HasEligibleFootprintInteraction(void *, u32, u32, s32);
 extern void BattleMapObject_ProcessUnitTileInteractions(void *, s32, u32, u32, void *);
-s32 ScriptBuiltin_TryProcessUnitTileInteractions(S *s)
+s32 ScriptBuiltin_TryProcessUnitTileInteractions(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     u32 x, y;
     ScriptVm_ReadArguments(s, gScriptBuiltinTryProcessUnitTileInteractionsArgumentFormat, &a);

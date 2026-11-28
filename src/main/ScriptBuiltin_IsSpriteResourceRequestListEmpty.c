@@ -4,8 +4,9 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 ScriptBuiltin_IsSpriteResourceRequestListEmpty(S *s)
+s32 ScriptBuiltin_IsSpriteResourceRequestListEmpty(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s->f208 = 0;
     if (Battle_GetContext()->f3dd0 == 0) s->f208 = 1;
     return 2;

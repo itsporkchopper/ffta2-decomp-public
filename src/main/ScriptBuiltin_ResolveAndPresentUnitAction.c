@@ -26,7 +26,7 @@ extern u32 Battle_CreateActionList(void);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void Battle_ReleaseCurrentActionList(void);
-s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s)
+s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s, u32 functionId)
 {
     T t;
     s32 v24;

@@ -1,9 +1,11 @@
+#include "script_vm_native.h"
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xc8]; s32 f2d4; u8 f2d8; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinDiscardFourArgumentsAndReturnZeroFormat[];
-s32 ScriptBuiltin_DiscardFourArgumentsAndReturnZero(S *s)
+s32 ScriptBuiltin_DiscardFourArgumentsAndReturnZero(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a, b, c, d;
     ScriptVm_ReadArguments(s, gScriptBuiltinDiscardFourArgumentsAndReturnZeroFormat, &a, &b, &c, &d);
     s->f208 = 0;

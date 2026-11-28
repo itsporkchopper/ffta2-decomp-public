@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeSetUnitActorDepthOffsetArgumentFormat[];
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, s32);
-s32 BattleScriptNative_SetUnitActorDepthOffset(void *s)
+s32 BattleScriptNative_SetUnitActorDepthOffset(void *s, u32 functionId)
 {
     s32 a, b;
     u8 *e;

@@ -3,7 +3,7 @@ extern const char gScriptBuiltinSetCursorHeightWindowEnabledArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_DisableCursorHeightWindow(void);
-s32 ScriptBuiltin_SetCursorHeightWindowEnabled(void *s)
+s32 ScriptBuiltin_SetCursorHeightWindowEnabled(void *s, u32 functionId)
 {
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetCursorHeightWindowEnabledArgumentFormat, &a);

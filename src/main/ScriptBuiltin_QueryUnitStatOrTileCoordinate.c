@@ -3,8 +3,9 @@ extern u8 gScriptBuiltinQueryUnitStatOrTileCoordinateArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p, u32 *q);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-s32 ScriptBuiltin_QueryUnitStatOrTileCoordinate(u8 *o)
+s32 ScriptBuiltin_QueryUnitStatOrTileCoordinate(void *vmContext, u32 functionId)
 {
+    u8 *o = vmContext;
     u32 x, y;
     ScriptVm_ReadArguments(o, gScriptBuiltinQueryUnitStatOrTileCoordinateArgumentFormatStorage, &x, &y);
     switch (y) {

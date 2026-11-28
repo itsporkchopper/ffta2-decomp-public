@@ -32,7 +32,7 @@ static inline BOOL chk(u32 id)
     return (Unit_GetProperty(id, 8) & 1) != 0;
 }
 
-s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s)
+s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s, u32 functionId)
 {
     u32 id;
     u8 pr[2];

@@ -6,8 +6,9 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinCallSpCalcEntryArgumentFormat[];
 extern s32 BattleCalc_RunSpCalcProgram(s32, Vt *);
-s32 ScriptBuiltin_CallSpCalcEntry(S *s)
+s32 ScriptBuiltin_CallSpCalcEntry(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinCallSpCalcEntryArgumentFormat, &a);
     s->f208 = BattleCalc_RunSpCalcProgram(a, Battle_GetContext()->vt);

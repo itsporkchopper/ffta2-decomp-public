@@ -8,8 +8,9 @@ extern void ItemIconInstance_Init(void *, void *, u32);
 extern void ItemIconRenderer_AddInstance(void *, void *);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad[0x11c]; void *itemIconRenderer; } BattleScriptContextAccess;
 typedef struct { u8 pad[0x208]; void *result; u8 pad2[0xc4]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_CreateItemIconInstance(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_CreateItemIconInstance(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 iconKey;
     void *instance;
     BattleScriptContextAccess *context = vm->context;

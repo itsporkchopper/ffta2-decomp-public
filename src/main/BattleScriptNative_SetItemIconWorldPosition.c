@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptNativeSetItemIconWorldPositionArgumentFormat[];
 typedef struct { u8 pad[0x1c]; u16 h1c, h1e, h20; } T;
-s32 BattleScriptNative_SetItemIconWorldPosition(void *s)
+s32 BattleScriptNative_SetItemIconWorldPosition(void *s, u32 functionId)
 {
     s32 a, b, c;
     T *t;

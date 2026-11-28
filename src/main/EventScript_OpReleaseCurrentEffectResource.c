@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern s32 EventScript_IsEffectLoadRequestAccepted();
 extern void Efx_RequestCurrentHandleReleaseAndReset(void);
 extern void EventScript_SetSelectionCount(u32 a);
@@ -6,7 +6,8 @@ extern void EventScript_ClearSelectionValues(void);
 extern s32 Scene_GetCommonResourceRequestFlag(void);
 extern void Scene_EnsureSharedWindowTextures(void);
 extern void Scene_FinishSharedWindowTextureRebinding(void);
-s32 EventScript_OpReleaseCurrentEffectResource(u8 *self) {
+s32 EventScript_OpReleaseCurrentEffectResource(EventScriptContext *opcodeContext, u8 *command) {
+    u8 *self = (u8 *)opcodeContext;
     if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
     Efx_RequestCurrentHandleReleaseAndReset();
     EventScript_IsEffectLoadRequestAccepted(0);

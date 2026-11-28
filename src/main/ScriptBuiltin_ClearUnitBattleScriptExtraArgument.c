@@ -2,8 +2,9 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
-s32 ScriptBuiltin_ClearUnitBattleScriptExtraArgument(S *s)
+s32 ScriptBuiltin_ClearUnitBattleScriptExtraArgument(void *vmContext, u32 functionId)
 {
+    S *s = vmContext;
     *(u16 *)(Battle_GetContext() + 0xc93e) = 0;
     return 2;
 }

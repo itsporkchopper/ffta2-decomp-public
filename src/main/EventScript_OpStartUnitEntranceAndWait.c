@@ -1,6 +1,6 @@
-#include "types.h"
+#include "event_script_opcode.h"
 extern void EventScript_CreateUnitEntranceTask(void);
-s32 EventScript_OpStartUnitEntranceAndWait(u8 *self, u8 *cmd) {
+s32 EventScript_OpStartUnitEntranceAndWait(EventScriptContext *self, u8 *cmd) {
     EventScript_CreateUnitEntranceTask();
     return 0x13;
 }

@@ -9,8 +9,9 @@ extern void *List_Prepend(void *, void *);
 typedef struct { u8 pad[0xc]; s32 unitKey; void *actor; s16 capacity; u8 p[2]; s16 color; } AfterimageEntryAccess;
 typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
 typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
-s32 BattleScriptNative_CreateUnitActorAfterimages(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_CreateUnitActorAfterimages(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 unit, capacity;
     s32 color;
     AfterimageEntryAccess *afterimages;

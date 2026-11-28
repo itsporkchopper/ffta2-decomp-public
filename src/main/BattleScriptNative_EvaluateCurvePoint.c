@@ -7,8 +7,9 @@ typedef struct { u8 pad[0xc]; s8 curveEnd, curveStart, p[2]; CurvePointWordsAcce
 typedef struct { u8 pad[0x2d0]; CurveContextAccess *context; } BattleScriptVmAccess;
 typedef struct { u32 x, y, z, w; } CurveResultWordsAccess;
 extern CurveResultWordsAccess Curve_EvaluatePointF32(CurvePointWordsAccess *, s32, s32);
-s32 BattleScriptNative_EvaluateCurvePoint(BattleScriptVmAccess *vm)
+s32 BattleScriptNative_EvaluateCurvePoint(void *vmContext, u32 functionId)
 {
+    BattleScriptVmAccess *vm = vmContext;
     s32 parameterBits;
     s32 *xOut, *yOut, *zOut;
     CurveResultWordsAccess point;

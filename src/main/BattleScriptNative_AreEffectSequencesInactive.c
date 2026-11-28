@@ -1,8 +1,9 @@
 #include "types.h"
 extern s32 Efx_IsHandleSequenceActive(s32, s32);
 typedef struct T { u8 pad[0x110]; s32 f110; } T;
-s32 BattleScriptNative_AreEffectSequencesInactive(u8 *s)
+s32 BattleScriptNative_AreEffectSequencesInactive(void *vmContext, u32 functionId)
 {
+    u8 *s = vmContext;
     T *t = *(T **)(s + 0x2d0);
     *(s32 *)(s + 0x208) = 0;
     if (Efx_IsHandleSequenceActive(t->f110, 1) != 0) return 2;

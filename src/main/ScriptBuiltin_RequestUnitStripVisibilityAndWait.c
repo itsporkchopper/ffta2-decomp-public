@@ -7,7 +7,7 @@ extern s32 MenuGraphics_BeginUnitStripExit(void);
 extern s32 MenuGraphics_InitializeCollectedUnitStrip(void);
 extern void UnitSelection_WaitUntilIdle(u32 a);
 extern void EventScript_SetSceneMode(s32 a);
-s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self)
+s32 ScriptBuiltin_RequestUnitStripVisibilityAndWait(void *self, u32 functionId)
 {
     s32 a;
     s32 t;

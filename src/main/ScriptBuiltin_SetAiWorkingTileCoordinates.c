@@ -3,7 +3,7 @@ typedef struct { s32 f0; u8 f4, f5; } G;
 extern const char gScriptBuiltinSetAiWorkingTileCoordinatesArgumentFormat[];
 extern G *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 ScriptBuiltin_SetAiWorkingTileCoordinates(void *s)
+s32 ScriptBuiltin_SetAiWorkingTileCoordinates(void *s, u32 functionId)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, gScriptBuiltinSetAiWorkingTileCoordinatesArgumentFormat, &a, &b);
