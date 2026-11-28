@@ -1,90 +1,90 @@
 #include "types.h"
 
 typedef struct {
-    s16 f0;
-    s16 f2;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    s32 f10;
-    u16 f14;
-    u16 f16;
-    u16 f18;
-    u16 f1a;
-    u8 f1c;
-    u8 f1d;
+    s16 drawOffsetX;
+    s16 drawOffsetY;
+    s32 depthOffset;
+    s32 depthBias;
+    s32 drawWidthFx12;
+    s32 drawHeightFx12;
+    u16 vertex0Color;
+    u16 vertex1Color;
+    u16 vertex2Color;
+    u16 vertex3Color;
+    u8 polygonAlpha;
+    u8 polygonId;
     u8 pad1e[2];
-    u32 f20;
-    u32 f24;
-    u32 f28;
-    u32 f2c;
-    u32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3c;
-    s32 f40;
-    s32 f44;
-    s32 f48;
-    s32 f4c;
-    s32 f50;
-} Q;
+    u32 textureFormat;
+    u32 textureWidthSizeCode;
+    u32 textureHeightSizeCode;
+    u32 textureBaseByteOffset;
+    u32 paletteBaseByteOffset;
+    s32 vertex0TextureUFx12;
+    s32 vertex1TextureUFx12;
+    s32 vertex2TextureUFx12;
+    s32 vertex3TextureUFx12;
+    s32 vertex0TextureVFx12;
+    s32 vertex1TextureVFx12;
+    s32 vertex2TextureVFx12;
+    s32 vertex3TextureVFx12;
+} GraphicsVertexColorQuadParametersView;
 
-static inline u32 tex(s32 hv, s32 lv)
+static inline u32 tex(s32 textureVFx12, s32 textureUFx12)
 {
-    s16 h = hv >> 8;
-    s16 l = lv >> 8;
-    return (u16)l | ((u16)h << 16);
+    s16 textureVFx4 = textureVFx12 >> 8;
+    s16 textureUFx4 = textureUFx12 >> 8;
+    return (u16)textureUFx4 | ((u16)textureVFx4 << 16);
 }
 
-static inline u32 vtx(s32 hv, s32 lv)
+static inline u32 vtx(s32 yFx12, s32 xFx12)
 {
-    s16 h = hv >> 12;
-    s16 l = lv >> 12;
-    return (u16)l | ((u16)h << 16);
+    s16 vertexY = yFx12 >> 12;
+    s16 vertexX = xFx12 >> 12;
+    return (u16)vertexX | ((u16)vertexY << 16);
 }
 
 #define W(a) (*(vu32 *)(a))
 
 static inline void tr(s32 x, s32 y, s32 z) { W(0x04000470) = x; W(0x04000470) = y; W(0x04000470) = z; }
-void Graphics_DrawQuadWithVertexColors(Q *q)
+void Graphics_DrawQuadWithVertexColors(GraphicsVertexColorQuadParametersView *quad)
 {
-    if (q->f20 == 0) {
+    if (quad->textureFormat == 0) {
         W(0x040004a8) = 0x20000000;
     } else {
-        W(0x040004a8) = (q->f2c >> 3) | (q->f20 << 26) | (q->f24 << 20) | (q->f28 << 23) | 0x30000 | 0x20000000;
-        W(0x040004ac) = q->f30 >> (4 - (q->f20 == 2));
+        W(0x040004a8) = (quad->textureBaseByteOffset >> 3) | (quad->textureFormat << 26) | (quad->textureWidthSizeCode << 20) | (quad->textureHeightSizeCode << 23) | 0x30000 | 0x20000000;
+        W(0x040004ac) = quad->paletteBaseByteOffset >> (4 - (quad->textureFormat == 2));
     }
-    if (q->f1d == 0) {
-        q->f1d = 0x1c;
+    if (quad->polygonId == 0) {
+        quad->polygonId = 0x1c;
     }
-    W(0x040004a4) = (q->f1c << 16) | ((q->f1d << 24) | 0xc0);
+    W(0x040004a4) = (quad->polygonAlpha << 16) | ((quad->polygonId << 24) | 0xc0);
     W(0x04000440) = 1;
     W(0x04000444) = 0;
-    { s32 z = -q->f4; z += q->f8; tr(q->f0, q->f2, z); }
+    { s32 z = -quad->depthOffset; z += quad->depthBias; tr(quad->drawOffsetX, quad->drawOffsetY, z); }
     W(0x04000500) = 1;
-    W(0x04000480) = q->f14;
-    if (q->f20 != 0) {
-        W(0x04000488) = tex(q->f44, q->f34);
+    W(0x04000480) = quad->vertex0Color;
+    if (quad->textureFormat != 0) {
+        W(0x04000488) = tex(quad->vertex0TextureVFx12, quad->vertex0TextureUFx12);
     }
     W(0x0400048c) = 0;
     W(0x0400048c) = 0;
-    W(0x04000480) = q->f16;
-    if (q->f20 != 0) {
-        W(0x04000488) = tex(q->f48, q->f38);
+    W(0x04000480) = quad->vertex1Color;
+    if (quad->textureFormat != 0) {
+        W(0x04000488) = tex(quad->vertex1TextureVFx12, quad->vertex1TextureUFx12);
     }
-    W(0x0400048c) = vtx(q->f10, 0);
+    W(0x0400048c) = vtx(quad->drawHeightFx12, 0);
     W(0x0400048c) = 0;
-    W(0x04000480) = q->f18;
-    if (q->f20 != 0) {
-        W(0x04000488) = tex(q->f4c, q->f3c);
+    W(0x04000480) = quad->vertex2Color;
+    if (quad->textureFormat != 0) {
+        W(0x04000488) = tex(quad->vertex2TextureVFx12, quad->vertex2TextureUFx12);
     }
-    W(0x0400048c) = vtx(q->f10, q->fc);
+    W(0x0400048c) = vtx(quad->drawHeightFx12, quad->drawWidthFx12);
     W(0x0400048c) = 0;
-    W(0x04000480) = q->f1a;
-    if (q->f20 != 0) {
-        W(0x04000488) = tex(q->f50, q->f40);
+    W(0x04000480) = quad->vertex3Color;
+    if (quad->textureFormat != 0) {
+        W(0x04000488) = tex(quad->vertex3TextureVFx12, quad->vertex3TextureUFx12);
     }
-    W(0x0400048c) = vtx(0, q->fc);
+    W(0x0400048c) = vtx(0, quad->drawWidthFx12);
     W(0x0400048c) = 0;
     W(0x04000504) = 0;
     W(0x04000448) = 1;

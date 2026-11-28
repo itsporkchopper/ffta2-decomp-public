@@ -1,61 +1,61 @@
 #include "types.h"
 
-typedef struct { u16 h0, h2, h4, h6; } D;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
+typedef struct { u16 textureOffsetBlocks16, textureSizeBlocks16, paletteOffsetBlocks16, paletteSizeBlocks16; } BattleIndicatorImageResourceHeaderView;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } BattleIndicatorResourceYieldContextView;
 typedef struct {
     u8 pad[0x6d0];
-    D *f6d0;
-    D *f6d4;
+    BattleIndicatorImageResourceHeaderView *imageResource;
+    BattleIndicatorImageResourceHeaderView *entryImageResource;
     s32 f6d8, f6dc;
-    s32 f6e0, f6e4, f6e8;
-} S;
+    s32 textureHeapAddress, paletteHeapAddress, entryPaletteHeapAddress;
+} BattleIndicatorResourceStatePrefixView;
 
 extern const char gBattleVisualIndicatorResourcePathFormatStorage[];
 extern const s32 gBattleVisualIndicatorResourceNames[];
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *destination, s32 fillByte, s32 byteCount);
 extern s32 Language_GetResourceCode(void);
-extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
-extern s32 File_OpenForRead(char *name, u32 *sz, CB *c);
-extern s32 Mem_AllocHeap5Tail(u32 sz);
-extern void FileEntry_StartRead(s32 a, s32 b, u32 c);
-extern s32 FileEntry_PollAndCloseArray(s32 *a, s32 n);
-extern s32 Heap_AllocById(s32 a, s32 b);
-extern void Graphics_QueueDisplayTextureUpload(D *a, s32 b);
-extern void Graphics_QueueDisplayPaletteUpload(D *a, s32 b);
-extern s32 BattleVisual_AcquireDisplayResource(S *s, s32 b);
+extern void OS_SPrintf(char *destination, const char *pathFormat, s32 languageCodeAddress, s32 resourceNameAddress);
+extern s32 File_OpenForRead(char *path, u32 *byteCountOut, BattleIndicatorResourceYieldContextView *yieldContext);
+extern s32 Mem_AllocHeap5Tail(u32 byteCount);
+extern void FileEntry_StartRead(s32 fileEntryAddress, s32 destinationAddress, u32 byteCount);
+extern s32 FileEntry_PollAndCloseArray(s32 *fileEntries, s32 entryCount);
+extern s32 Heap_AllocById(s32 heapId, s32 byteCount);
+extern void Graphics_QueueDisplayTextureUpload(BattleIndicatorImageResourceHeaderView *imageResource, s32 textureDestinationAddress);
+extern void Graphics_QueueDisplayPaletteUpload(BattleIndicatorImageResourceHeaderView *imageResource, s32 paletteDestinationAddress);
+extern s32 BattleVisual_AcquireDisplayResource(BattleIndicatorResourceStatePrefixView *displayContext, s32 resourceEntryIndex);
 
-s32 BattleVisual_LoadIndicatorDisplayResources(S *s, CB *c)
+s32 BattleVisual_LoadIndicatorDisplayResources(BattleIndicatorResourceStatePrefixView *displayContext, BattleIndicatorResourceYieldContextView *yieldContext)
 {
-    u32 v;
-    s32 h[8];
-    char buf[0x30];
-    s32 i;
-    s32 x;
+    u32 byteCount;
+    s32 fileEntries[8];
+    char resourcePath[0x30];
+    s32 resourceIndex;
+    s32 resourceBufferAddress;
 
-    MI_CpuFill8(s, 0, 0x6ec);
-    i = 0;
+    MI_CpuFill8(displayContext, 0, 0x6ec);
+    resourceIndex = 0;
     goto cond;
 body:
-    OS_SPrintf(buf, gBattleVisualIndicatorResourcePathFormatStorage, Language_GetResourceCode(), gBattleVisualIndicatorResourceNames[i]);
-    h[i] = File_OpenForRead(buf, &v, c);
-    x = Mem_AllocHeap5Tail(v);
-    FileEntry_StartRead(h[i], x, v);
-    ((s32 *)((u8 *)s + 0x6bc))[i] = x;
-    i++;
+    OS_SPrintf(resourcePath, gBattleVisualIndicatorResourcePathFormatStorage, Language_GetResourceCode(), gBattleVisualIndicatorResourceNames[resourceIndex]);
+    fileEntries[resourceIndex] = File_OpenForRead(resourcePath, &byteCount, yieldContext);
+    resourceBufferAddress = Mem_AllocHeap5Tail(byteCount);
+    FileEntry_StartRead(fileEntries[resourceIndex], resourceBufferAddress, byteCount);
+    ((s32 *)((u8 *)displayContext + 0x6bc))[resourceIndex] = resourceBufferAddress;
+    resourceIndex++;
 cond:
-    if (i < 8) goto body;
+    if (resourceIndex < 8) goto body;
     for (;;) {
-        if (FileEntry_PollAndCloseArray(h, 8) != 0) break;
-        c->cb(1);
+        if (FileEntry_PollAndCloseArray(fileEntries, 8) != 0) break;
+        yieldContext->yieldCallback(1);
     }
-    v = s->f6d0->h2 << 4;
-    s->f6e0 = Heap_AllocById(8, v);
-    Graphics_QueueDisplayTextureUpload(s->f6d0, s->f6e0);
-    v = s->f6d0->h6 << 4;
-    s->f6e4 = Heap_AllocById(9, v);
-    Graphics_QueueDisplayPaletteUpload(s->f6d0, s->f6e4);
-    v = s->f6d4->h6 << 4;
-    s->f6e8 = Heap_AllocById(9, v);
-    Graphics_QueueDisplayPaletteUpload(s->f6d4, s->f6e8);
-    return BattleVisual_AcquireDisplayResource(s, 0x54);
+    byteCount = displayContext->imageResource->textureSizeBlocks16 << 4;
+    displayContext->textureHeapAddress = Heap_AllocById(8, byteCount);
+    Graphics_QueueDisplayTextureUpload(displayContext->imageResource, displayContext->textureHeapAddress);
+    byteCount = displayContext->imageResource->paletteSizeBlocks16 << 4;
+    displayContext->paletteHeapAddress = Heap_AllocById(9, byteCount);
+    Graphics_QueueDisplayPaletteUpload(displayContext->imageResource, displayContext->paletteHeapAddress);
+    byteCount = displayContext->entryImageResource->paletteSizeBlocks16 << 4;
+    displayContext->entryPaletteHeapAddress = Heap_AllocById(9, byteCount);
+    Graphics_QueueDisplayPaletteUpload(displayContext->entryImageResource, displayContext->entryPaletteHeapAddress);
+    return BattleVisual_AcquireDisplayResource(displayContext, 0x54);
 }

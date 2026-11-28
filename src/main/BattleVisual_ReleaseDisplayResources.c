@@ -1,40 +1,40 @@
 #include "types.h"
 
-typedef struct N { struct N *next; s32 f4, f8, fc, f10; } N;
-typedef struct { u8 pad[0x2e4]; struct { s32 a[0x100]; s32 f400, f404; } x; } T;
-typedef struct { u8 pad[0x6ac]; s32 f6ac; s32 f6b0, f6b4; N *f6b8; s32 f6bc[8]; s32 f6dc; s32 f6e0; s32 f6e4; s32 f6e8; } S;
+typedef struct BattleDisplayResourceEntryView { struct BattleDisplayResourceEntryView *next; s32 previousEntryAddress, referenceCount, resourceEntryIndex, textureHeapAddress; } BattleDisplayResourceEntryView;
+typedef struct { u8 pad[0x2e4]; struct { s32 a[0x100]; s32 paletteHeapAddress, entryPaletteHeapAddress; } x; } T;
+typedef struct { u8 pad[0x6ac]; s32 activeDisplayHeadAddress; s32 f6b0, f6b4; BattleDisplayResourceEntryView *resourceEntryHead; s32 loadedResourceAddresses[8]; s32 f6dc; s32 textureHeapAddress; s32 f6e4; s32 f6e8; } BattleDisplayResourceReleaseStateView;
 
-extern void BattleVisual_ReleaseActiveDisplayNode(S *s, s32 x);
-extern void Heap_FreeById(s32 a, void *b);
-extern void Mem_Free(s32 a);
+extern void BattleVisual_ReleaseActiveDisplayNode(BattleDisplayResourceReleaseStateView *displayContext, s32 activeDisplayAddress);
+extern void Heap_FreeById(s32 heapId, void *allocationAddressSlot);
+extern void Mem_Free(s32 allocationAddress);
 
-void BattleVisual_ReleaseDisplayResources(S *s)
+void BattleVisual_ReleaseDisplayResources(BattleDisplayResourceReleaseStateView *displayContext)
 {
-    N *n;
-    u32 i;
-    s32 x;
+    BattleDisplayResourceEntryView *resourceEntry;
+    u32 resourceIndex;
+    s32 activeDisplayAddress;
 
     goto c1;
 b1:
-    BattleVisual_ReleaseActiveDisplayNode(s, x);
+    BattleVisual_ReleaseActiveDisplayNode(displayContext, activeDisplayAddress);
 c1:
-    x = s->f6ac;
-    if (x != 0) goto b1;
-    n = s->f6b8;
+    activeDisplayAddress = displayContext->activeDisplayHeadAddress;
+    if (activeDisplayAddress != 0) goto b1;
+    resourceEntry = displayContext->resourceEntryHead;
     goto c2;
 b2:
-    Heap_FreeById(8, &n->f10);
-    n = n->next;
+    Heap_FreeById(8, &resourceEntry->textureHeapAddress);
+    resourceEntry = resourceEntry->next;
 c2:
-    if (n != 0) goto b2;
-    i = 0;
+    if (resourceEntry != 0) goto b2;
+    resourceIndex = 0;
     goto c3;
 b3:
-    Mem_Free(s->f6bc[i]);
-    i++;
+    Mem_Free(displayContext->loadedResourceAddresses[resourceIndex]);
+    resourceIndex++;
 c3:
-    if (i < 8) goto b3;
-    Heap_FreeById(8, &s->f6e0);
-    Heap_FreeById(9, &((T *)s)->x.f400);
-    Heap_FreeById(9, &((T *)s)->x.f404);
+    if (resourceIndex < 8) goto b3;
+    Heap_FreeById(8, &displayContext->textureHeapAddress);
+    Heap_FreeById(9, &((T *)displayContext)->x.paletteHeapAddress);
+    Heap_FreeById(9, &((T *)displayContext)->x.entryPaletteHeapAddress);
 }

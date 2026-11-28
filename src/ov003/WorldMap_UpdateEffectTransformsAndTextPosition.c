@@ -3,35 +3,35 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-typedef struct Slot {
+typedef struct WorldMapEffectTransformUpdateSlotView {
     s16 active;
-    s16 h2;
+    s16 transformMode;
     s32 positionX, positionY, verticalOffset, effectHandle;
     u8 pad14[0x44 - 0x14];
-    s32 scale, depth, f4c, f50, horizontalScaleMultiplier;
-} Slot;
+    s32 scale, depth, spriteAlphaMultiplier, playbackAndDrawingEnabled, horizontalScaleMultiplier;
+} WorldMapEffectTransformUpdateSlotView;
 
-typedef struct G {
+typedef struct WorldMapEffectTransformUpdateStateView {
     u8 pad0[0xec];
     s32 scrollX, scrollY;
     u8 pad1[0x110 - 0xf4];
     float zoom;
     s32 f114;
-    s32 f118, f11c;
+    s32 areaTranslationX, areaTranslationY;
     u8 pad2[0x128 - 0x120];
-    s32 zoomPivotX, zoomPivotY, f130, f134, f138;
+    s32 zoomPivotX, zoomPivotY, areaScalePivotX, areaScalePivotY, areaScaleFx12;
     u8 pad3[0x1c0 - 0x13c];
-    struct { u8 pad[0x10]; s32 f10; } *f1c0;
+    struct { u8 pad[0x10]; s32 effectHandle; } *markerEffectSlot;
     u8 pad4[0x2d8 - 0x1c4];
-    s32 f2d8, f2dc;
-    Slot slots[32];
+    s32 requestedMarkerSequence, cachedMarkerSequence;
+    WorldMapEffectTransformUpdateSlotView effectSlots[32];
     u8 pad5[0x837c - 0x2e0 - 32 * 0x58];
     s16 textObjectId;
     u8 pad837e[2];
     s32 textX, textY;
-} G;
+} WorldMapEffectTransformUpdateStateView;
 
-extern G *gWorldMap;
+extern WorldMapEffectTransformUpdateStateView *gWorldMap;
 extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32, s32);
 extern void EfxCommon_SetHandlePlaybackAndDrawingEnabled(s32, s32);
 extern void MTX_Identity43_(void *);
@@ -43,35 +43,35 @@ extern void TextObject_SetIdArrayPosition(void *, s32, s32, s32);
 void WorldMap_UpdateEffectTransformsAndTextPosition(void)
 {
     s32 slotIndex;
-    G *worldMap;
-    Slot *slot;
+    WorldMapEffectTransformUpdateStateView *worldMap;
+    WorldMapEffectTransformUpdateSlotView *slot;
     s32 x;
     s32 scrollX;
     s32 scrollY;
     s32 y;
-    G *zoomState;
+    WorldMapEffectTransformUpdateStateView *zoomState;
     s32 pivotX;
     s32 pivotY;
     s32 sx;
     s32 sy;
-    s32 n1;
-    s32 n2;
+    s32 negatedAreaTranslationX;
+    s32 negatedAreaTranslationY;
     s32 textObjectId;
 
     worldMap = gWorldMap;
     if (worldMap == 0) return;
-    if (worldMap->f2d8 != worldMap->f2dc) {
-        worldMap->f2dc = worldMap->f2d8;
-        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->f1c0->f10, gWorldMap->f2d8);
+    if (worldMap->requestedMarkerSequence != worldMap->cachedMarkerSequence) {
+        worldMap->cachedMarkerSequence = worldMap->requestedMarkerSequence;
+        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->markerEffectSlot->effectHandle, gWorldMap->requestedMarkerSequence);
     }
     slotIndex = 0;
     goto cond;
 body:
-    slot = (Slot *)((u8 *)gWorldMap + 0x2e0 + slotIndex * 0x58);
+    slot = (WorldMapEffectTransformUpdateSlotView *)((u8 *)gWorldMap + 0x2e0 + slotIndex * 0x58);
     if (slot->active == 0) goto next;
-    EfxCommon_SetHandlePlaybackAndDrawingEnabled(slot->effectHandle, slot->f50);
+    EfxCommon_SetHandlePlaybackAndDrawingEnabled(slot->effectHandle, slot->playbackAndDrawingEnabled);
     MTX_Identity43_((u8 *)slot + 0x14);
-    switch (slot->h2) {
+    switch (slot->transformMode) {
     case 0: {
         zoomState = gWorldMap;
         sx = slot->positionX;
@@ -89,13 +89,13 @@ body:
         break;
     }
     case 1: {
-        G *coordinateState = gWorldMap;
-        n1 = -coordinateState->f118;
-        n2 = -coordinateState->f11c;
-        sx = slot->positionX - n1 - coordinateState->f130;
-        sy = slot->positionY - n2 - coordinateState->f134;
-        x = coordinateState->f130 + (sx * coordinateState->f138) / 4096;
-        y = coordinateState->f134 + (sy * coordinateState->f138) / 4096;
+        WorldMapEffectTransformUpdateStateView *coordinateState = gWorldMap;
+        negatedAreaTranslationX = -coordinateState->areaTranslationX;
+        negatedAreaTranslationY = -coordinateState->areaTranslationY;
+        sx = slot->positionX - negatedAreaTranslationX - coordinateState->areaScalePivotX;
+        sy = slot->positionY - negatedAreaTranslationY - coordinateState->areaScalePivotY;
+        x = coordinateState->areaScalePivotX + (sx * coordinateState->areaScaleFx12) / 4096;
+        y = coordinateState->areaScalePivotY + (sy * coordinateState->areaScaleFx12) / 4096;
         break;
     }
     case 2:

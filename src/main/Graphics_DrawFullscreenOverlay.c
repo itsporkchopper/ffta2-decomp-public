@@ -3,89 +3,89 @@
 
 typedef struct {
     u32 f0;
-    u32 f4;
+    u32 depthOffset;
     u32 f8;
-    u32 fc;
-    u32 f10;
-    u16 c[4];
-    u8 f1c;
+    u32 drawWidthFx12;
+    u32 drawHeightFx12;
+    u16 vertexColors[4];
+    u8 polygonAlpha;
     u8 pad[3];
-    u32 f20;
+    u32 textureFormat;
     u8 rest[0x54 - 0x24];
-} S;
+} GraphicsFullscreenOverlayQuadView;
 
-extern struct { u8 pad[0x44]; s32 f44; u32 f48; } gMenuGraphicsCharacterStagingBufferReserved;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void Graphics_DrawQuadWithVertexColors(S *s);
+extern struct { u8 pad[0x44]; s32 overlayMode; u32 overlayDepthOffset; } gMenuGraphicsCharacterStagingBufferReserved;
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern void Graphics_DrawQuadWithVertexColors(GraphicsFullscreenOverlayQuadView *quad);
 
 #pragma opt_strength_reduction off
 void Graphics_DrawFullscreenOverlay(void)
 {
-    S s;
-    s32 i;
-    u32 c;
-    u16 t;
-    u32 z;
-    u32 d;
-    u32 v4;
+    GraphicsFullscreenOverlayQuadView quad;
+    s32 vertexIndex;
+    u32 whiteColorRgb15;
+    u16 copiedWhiteColor;
+    u32 blackColorRgb15;
+    u32 redColorRgb15;
+    u32 depthOffset;
 
-    if (gMenuGraphicsCharacterStagingBufferReserved.f44 == 0) {
+    if (gMenuGraphicsCharacterStagingBufferReserved.overlayMode == 0) {
         return;
     }
-    MI_CpuFill8(&s, 0, 0x54);
-    c = 0x7fff;
-    s.c[3] = c;
-    t = ((volatile S *)&s)->c[3];
-    v4 = *(volatile u32 *)&gMenuGraphicsCharacterStagingBufferReserved.f48;
-    i = 0;
-    s.c[2] = t;
-    s.c[1] = t;
-    s.c[0] = t;
-    s.f20 = 0;
-    s.f4 = v4;
-    s.fc = 0x100000;
-    s.f10 = 0xc0000;
-    switch (gMenuGraphicsCharacterStagingBufferReserved.f44) {
+    MI_CpuFill8(&quad, 0, 0x54);
+    whiteColorRgb15 = 0x7fff;
+    quad.vertexColors[3] = whiteColorRgb15;
+    copiedWhiteColor = ((volatile GraphicsFullscreenOverlayQuadView *)&quad)->vertexColors[3];
+    depthOffset = *(volatile u32 *)&gMenuGraphicsCharacterStagingBufferReserved.overlayDepthOffset;
+    vertexIndex = 0;
+    quad.vertexColors[2] = copiedWhiteColor;
+    quad.vertexColors[1] = copiedWhiteColor;
+    quad.vertexColors[0] = copiedWhiteColor;
+    quad.textureFormat = 0;
+    quad.depthOffset = depthOffset;
+    quad.drawWidthFx12 = 0x100000;
+    quad.drawHeightFx12 = 0xc0000;
+    switch (gMenuGraphicsCharacterStagingBufferReserved.overlayMode) {
     default:
-        d = 0x1f;
+        redColorRgb15 = 0x1f;
         goto c4;
     b4:
-        s.c[i] = d;
-        i++;
+        quad.vertexColors[vertexIndex] = redColorRgb15;
+        vertexIndex++;
     c4:
-        if (i < 4) goto b4;
-        s.f1c = 10;
+        if (vertexIndex < 4) goto b4;
+        quad.polygonAlpha = 10;
         break;
     case 1:
         goto c1;
     b1:
-        s.c[i] = c;
-        i++;
+        quad.vertexColors[vertexIndex] = whiteColorRgb15;
+        vertexIndex++;
     c1:
-        if (i < 4) goto b1;
-        s.f1c = 0x1f;
+        if (vertexIndex < 4) goto b1;
+        quad.polygonAlpha = 0x1f;
         break;
     case 2:
-        z = i;
+        blackColorRgb15 = vertexIndex;
         goto c2;
     b2:
-        s.c[i] = z;
-        i++;
+        quad.vertexColors[vertexIndex] = blackColorRgb15;
+        vertexIndex++;
     c2:
-        if (i < 4) goto b2;
-        s.f1c = 0x1f;
+        if (vertexIndex < 4) goto b2;
+        quad.polygonAlpha = 0x1f;
         break;
     case 3:
-        z = i;
+        blackColorRgb15 = vertexIndex;
         goto c3;
     b3:
-        s.c[i] = z;
-        i++;
+        quad.vertexColors[vertexIndex] = blackColorRgb15;
+        vertexIndex++;
     c3:
-        if (i < 4) goto b3;
-        s.f1c = 0x10;
+        if (vertexIndex < 4) goto b3;
+        quad.polygonAlpha = 0x10;
         break;
     }
-    s.f20 = 0;
-    Graphics_DrawQuadWithVertexColors(&s);
+    quad.textureFormat = 0;
+    Graphics_DrawQuadWithVertexColors(&quad);
 }

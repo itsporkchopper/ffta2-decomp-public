@@ -1,61 +1,61 @@
 #include "types.h"
 
-typedef struct { float f0, f4, f8, fc; } T;
+typedef struct { float constantCoefficient, linearCoefficient, quadraticCoefficient, cubicCoefficient; } WorldMapCubicSplineCoefficients;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void WorldMap_ComputeCubicSpline(s16 *in, s32 n, float *z, T *a)
+void WorldMap_ComputeCubicSpline(s16 *pointCoordinates, s32 pointCount, float *solveWorkspace, WorldMapCubicSplineCoefficients *coefficients)
 {
-    s32 i;
-    s32 m = n - 1;
-    float x;
-    i = 0;
+    s32 pointIndex;
+    s32 lastPointIndex = pointCount - 1;
+    float eliminationDivisor;
+    pointIndex = 0;
     goto t1;
 b1:
-    a[i].f0 = in[i];
-    i++;
+    coefficients[pointIndex].constantCoefficient = pointCoordinates[pointIndex];
+    pointIndex++;
 t1:
-    if (i <= m) goto b1;
-    a[0].f8 = a[m].f8 = 0;
-    i = 1;
+    if (pointIndex <= lastPointIndex) goto b1;
+    coefficients[0].quadraticCoefficient = coefficients[lastPointIndex].quadraticCoefficient = 0;
+    pointIndex = 1;
     goto t2;
 b2:
-    a[i].f8 = 3.0f * (a[i + 1].f0 + (a[i - 1].f0 - 2.0f * a[i].f0));
-    i++;
+    coefficients[pointIndex].quadraticCoefficient = 3.0f * (coefficients[pointIndex + 1].constantCoefficient + (coefficients[pointIndex - 1].constantCoefficient - 2.0f * coefficients[pointIndex].constantCoefficient));
+    pointIndex++;
 t2:
-    if (i < m) goto b2;
-    z[0] = 0;
-    i = 1;
+    if (pointIndex < lastPointIndex) goto b2;
+    solveWorkspace[0] = 0;
+    pointIndex = 1;
     goto t3;
 b3:
     {
-        s32 prev = i - 1;
-        x = 4.0f - z[prev];
-        a[i].f8 = (a[i].f8 - a[prev].f8) / x;
-        z[i] = 1.0f / x;
-        i++;
+        s32 previousPointIndex = pointIndex - 1;
+        eliminationDivisor = 4.0f - solveWorkspace[previousPointIndex];
+        coefficients[pointIndex].quadraticCoefficient = (coefficients[pointIndex].quadraticCoefficient - coefficients[previousPointIndex].quadraticCoefficient) / eliminationDivisor;
+        solveWorkspace[pointIndex] = 1.0f / eliminationDivisor;
+        pointIndex++;
     }
 t3:
-    if (i < m) goto b3;
-    i = m - 1;
+    if (pointIndex < lastPointIndex) goto b3;
+    pointIndex = lastPointIndex - 1;
     goto t4;
 b4:
-    a[i].f8 = a[i].f8 - a[i + 1].f8 * z[i];
-    i--;
+    coefficients[pointIndex].quadraticCoefficient = coefficients[pointIndex].quadraticCoefficient - coefficients[pointIndex + 1].quadraticCoefficient * solveWorkspace[pointIndex];
+    pointIndex--;
 t4:
-    if (i > 0) goto b4;
-    a[m].f4 = a[m].fc = 0;
-    i = 0;
+    if (pointIndex > 0) goto b4;
+    coefficients[lastPointIndex].linearCoefficient = coefficients[lastPointIndex].cubicCoefficient = 0;
+    pointIndex = 0;
     goto t5;
 b5:
     {
-        s32 next = i + 1;
-        a[i].fc = (a[next].f8 - a[i].f8) / 3.0f;
-        a[i].f4 = ((a[next].f0 - a[i].f0) - a[i].f8) - a[i].fc;
-        i++;
+        s32 nextPointIndex = pointIndex + 1;
+        coefficients[pointIndex].cubicCoefficient = (coefficients[nextPointIndex].quadraticCoefficient - coefficients[pointIndex].quadraticCoefficient) / 3.0f;
+        coefficients[pointIndex].linearCoefficient = ((coefficients[nextPointIndex].constantCoefficient - coefficients[pointIndex].constantCoefficient) - coefficients[pointIndex].quadraticCoefficient) - coefficients[pointIndex].cubicCoefficient;
+        pointIndex++;
     }
 t5:
-    if (i < m) goto b5;
+    if (pointIndex < lastPointIndex) goto b5;
 }

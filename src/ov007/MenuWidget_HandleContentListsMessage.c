@@ -65,7 +65,7 @@ typedef struct L {
     u8 rest[0x18];
 } L;
 
-extern u8 data_ov007_0214260c[];
+extern u8 gMenuWidgetContentListsVisibilityElementIdLookupBase[];
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 gMenuWidgetResourceSource[];
 extern u16 gMenuWidgetContentListsTransitions[];
@@ -124,8 +124,8 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         MenuWidgetContentInitPrefix *initArgs;
         MenuWidgetLayoutRectAccess *layoutRect;
         u8 descriptorCount;
-        elementIds[0] = *(u16 *)(data_ov007_0214260c + 0xca);
-        elementIds[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
+        elementIds[0] = *(u16 *)(gMenuWidgetContentListsVisibilityElementIdLookupBase + 0xca);
+        elementIds[1] = *(u16 *)(gMenuWidgetContentListsVisibilityElementIdLookupBase + 0xcc);
         routeValues[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x3ce];
         routeValues[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x3cf];
         descriptorCount = 0;

@@ -2,21 +2,21 @@
 
 typedef struct {
     u8 pad0[0xdc];
-    void *fdc;
-    void *fe0;
+    void *areaMapData;
+    void *nodeGraRecords;
     u8 pade4[0x160 - 0xe4];
-    void *f160;
+    void *areaLabelWindow;
     u8 pad164[0x1c4 - 0x164];
-    struct { u8 pad[0x10]; u32 f10; } *tab[16];
+    struct { u8 pad[0x10]; u32 effectHandle; } *areaVisualSlots[16];
     u8 pad204[0x8360 - 0x204];
-    void *f8360;
+    void *nodeRuntimeEntries;
     void *f8364;
-    void *f8368;
+    void *areaTexture;
     void *f836c;
-    void *f8370;
-} G;
+    void *nodeGraPixelBuffer;
+} WorldMapAreaUnloadStateView;
 
-extern G *gWorldMap;
+extern WorldMapAreaUnloadStateView *gWorldMap;
 extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
 extern void UiTexture_Release(void *);
@@ -26,45 +26,45 @@ extern void WorldMap_ReleaseNodeStateEffects(void);
 
 void WorldMap_UnloadArea(void)
 {
-    s32 i;
+    s32 areaVisualIndex;
     s32 z;
 
-    if (gWorldMap->f160 != 0) {
-        UiObj_RequestDestroy(gWorldMap->f160);
-        gWorldMap->f160 = 0;
+    if (gWorldMap->areaLabelWindow != 0) {
+        UiObj_RequestDestroy(gWorldMap->areaLabelWindow);
+        gWorldMap->areaLabelWindow = 0;
     }
-    if (gWorldMap->fe0 != 0) {
-        Mem_Free(gWorldMap->fe0);
-        gWorldMap->fe0 = 0;
+    if (gWorldMap->nodeGraRecords != 0) {
+        Mem_Free(gWorldMap->nodeGraRecords);
+        gWorldMap->nodeGraRecords = 0;
     }
-    if (gWorldMap->f8370 != 0) {
-        Mem_Free(gWorldMap->f8370);
-        gWorldMap->f8370 = 0;
+    if (gWorldMap->nodeGraPixelBuffer != 0) {
+        Mem_Free(gWorldMap->nodeGraPixelBuffer);
+        gWorldMap->nodeGraPixelBuffer = 0;
     }
     WorldMap_DestroyNodeLabel(0);
-    if (gWorldMap->f8368 != 0) {
-        UiTexture_Release(gWorldMap->f8368);
-        gWorldMap->f8368 = 0;
+    if (gWorldMap->areaTexture != 0) {
+        UiTexture_Release(gWorldMap->areaTexture);
+        gWorldMap->areaTexture = 0;
     }
-    if (gWorldMap->fdc != 0) {
-        Mem_Free(gWorldMap->fdc);
-        gWorldMap->fdc = 0;
+    if (gWorldMap->areaMapData != 0) {
+        Mem_Free(gWorldMap->areaMapData);
+        gWorldMap->areaMapData = 0;
     }
-    i = 0;
-    z = i;
+    areaVisualIndex = 0;
+    z = areaVisualIndex;
     goto cond;
 body:
-    if (gWorldMap->tab[i] != 0) {
-        Efx_RequestHandleRelease(gWorldMap->tab[i]->f10);
-        *(u16 *)gWorldMap->tab[i] = z;
-        gWorldMap->tab[i] = (void *)z;
+    if (gWorldMap->areaVisualSlots[areaVisualIndex] != 0) {
+        Efx_RequestHandleRelease(gWorldMap->areaVisualSlots[areaVisualIndex]->effectHandle);
+        *(u16 *)gWorldMap->areaVisualSlots[areaVisualIndex] = z;
+        gWorldMap->areaVisualSlots[areaVisualIndex] = (void *)z;
     }
-    i++;
+    areaVisualIndex++;
 cond:
-    if (i < 0x10) goto body;
+    if (areaVisualIndex < 0x10) goto body;
     WorldMap_ReleaseNodeStateEffects();
-    if (gWorldMap->f8360 != 0) {
-        Mem_Free(gWorldMap->f8360);
-        gWorldMap->f8360 = 0;
+    if (gWorldMap->nodeRuntimeEntries != 0) {
+        Mem_Free(gWorldMap->nodeRuntimeEntries);
+        gWorldMap->nodeRuntimeEntries = 0;
     }
 }

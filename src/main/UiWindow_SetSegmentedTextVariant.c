@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 pad[2]; u32 f8; } UiSegmentedVariantElementPrefixView;
 typedef struct { u8 pad[0x80]; u8 requestKind; u8 pad2[0x33]; s32 firstVariantGroupSelected; } UiSegmentedVariantRequestPrefixView;
-extern struct { u8 pad[0x42]; u16 h[6]; } data_0211b594;
+extern struct { u8 pad[0x42]; u16 h[6]; } gUiWindowSegmentedTextVariantElementIdLookupBase;
 extern UiSegmentedVariantElementPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
 extern void UiElement_SetVisibleWithChildren(UiSegmentedVariantElementPrefixView *element, u32 visible);
 extern void UiText_SetPaletteIndex(UiSegmentedVariantElementPrefixView *textElement, u8 paletteIndex);
@@ -17,12 +17,12 @@ void UiWindow_SetSegmentedTextVariant(UiSegmentedVariantRequestPrefixView *reque
     u32 secondSegmentAddress, thirdSegmentAddress;
     firstVariantGroupRoot = UiElement_FindById((u8 *)requestWindow + 0x24, 0);
     secondVariantGroupRoot = UiElement_FindById((u8 *)requestWindow + 0x24, 0x12);
-    variantElementIds[0] = data_0211b594.h[0];
-    variantElementIds[1] = data_0211b594.h[1];
-    variantElementIds[2] = data_0211b594.h[2];
-    variantElementIds[3] = data_0211b594.h[3];
-    variantElementIds[4] = data_0211b594.h[4];
-    variantElementIds[5] = data_0211b594.h[5];
+    variantElementIds[0] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[0];
+    variantElementIds[1] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[1];
+    variantElementIds[2] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[2];
+    variantElementIds[3] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[3];
+    variantElementIds[4] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[4];
+    variantElementIds[5] = gUiWindowSegmentedTextVariantElementIdLookupBase.h[5];
     selectedVariantElementId = 0;
     if (requestWindow->requestKind != 0x85) return;
     switch (textVariantIndex) {
