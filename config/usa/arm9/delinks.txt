@@ -14066,7 +14066,7 @@ src/main/UiElements_SetTextBufferSlotBlockCount.c:
     complete
     .text       start:0x020b18dc end:0x020b18e4
 
-src/main/func_020b18e4.c:
+src/main/UiElements_SetTextBufferHeap8Requested.c:
     complete
     .text       start:0x020b18e4 end:0x020b1908
 
@@ -14486,7 +14486,7 @@ src/main/MenuGraphics_RunUnitPreviewPresentationTask.c:
     complete
     .text       start:0x020aecb4 end:0x020af1cc
 
-src/main/func_020b28f0.c:
+src/main/UiObj_GetPostRenderEffectDepth.c:
     complete
     .text       start:0x020b28f0 end:0x020b2910
 
