@@ -10,7 +10,7 @@ extern u32 MenuWidget_HasNonzeroEntryResultCode(u32 entryId);
 extern u32 MenuWidget_IsEntryFlagSet(u32 entryId);
 extern u32 MenuWidget_HasAlternateEntryGridMessage(u32 entryId);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
-extern u8 data_ov007_02142878[];
+extern u8 gMenuWidgetEntryDisplayVariantGridNibbleCodeBase[];
 
 void MenuWidget_PopulateEntryGridCell(u8 *entryGridState, u32 entryId)
 {
@@ -58,7 +58,7 @@ void MenuWidget_PopulateEntryGridCell(u8 *entryGridState, u32 entryId)
     if (displayVariant == 0) {
         return;
     }
-    gridCell->displayCode = data_ov007_02142878[displayVariant];
+    gridCell->displayCode = gMenuWidgetEntryDisplayVariantGridNibbleCodeBase[displayVariant];
     gridCell->hasAlternateGridMessage = (u8)MenuWidget_HasAlternateEntryGridMessage(gridCell->entryId);
     neighborBitValues[0] = entryGridPlacement->b0;
     neighborBitValues[1] = entryGridPlacement->b1;

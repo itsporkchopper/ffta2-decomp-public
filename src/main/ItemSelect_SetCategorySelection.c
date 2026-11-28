@@ -6,8 +6,8 @@ typedef struct {
     u32 f0;
     u32 f4;
     u32 pad : 22;
-    u32 f : 1;
-} E;
+    u32 visible : 1;
+} ItemSelectCategoryTabVisibilityPrefixView;
 
 typedef struct {
     u8 pad[0x24];
@@ -15,14 +15,14 @@ typedef struct {
     u8 selectedIndex;
     u8 categoryCount;
     u8 categoryIds[8];
-} O;
+} ItemSelectCategoryPanelSelectionPrefixView;
 
-extern E *UiElement_FindById(void *p, u32 id);
-extern void UiText_SetMessage(void *p, u32 v, u32 z);
+extern ItemSelectCategoryTabVisibilityPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiText_SetMessage(void *textElement, u32 messageId, u32 z);
 extern const u8 gItemSelectFirstSelectedTabElementId[];
 extern const u8 gItemSelectCategoryTabElementIdTail[];
 
-void ItemSelect_SetCategorySelection(O *categoryPanel, u32 selectedIndex)
+void ItemSelect_SetCategorySelection(ItemSelectCategoryPanelSelectionPrefixView *categoryPanel, u32 selectedIndex)
 {
     s32 hiddenTabCount;
     s32 tabIndex;
@@ -37,11 +37,11 @@ void ItemSelect_SetCategorySelection(O *categoryPanel, u32 selectedIndex)
 body:
     {
         s32 tableOffset = (tabIndex + hiddenTabCount) * 6;
-        E *tabImage;
+        ItemSelectCategoryTabVisibilityPrefixView *tabImage;
         tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(gItemSelectFirstSelectedTabElementId + tableOffset));
-        tabImage->f = tabIndex == selectedIndex;
+        tabImage->visible = tabIndex == selectedIndex;
         tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(gItemSelectCategoryTabElementIdTail + tableOffset));
-        tabImage->f = tabIndex == selectedIndex ? 0 : (tabIndex = tabIndex, 1);
+        tabImage->visible = tabIndex == selectedIndex ? 0 : (tabIndex = tabIndex, 1);
     }
     tabIndex++;
 cond:

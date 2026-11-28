@@ -1,20 +1,20 @@
 #include "types.h"
 
-typedef struct { u8 categoryId; u8 p[15]; } E;
+typedef struct { u8 categoryId; u8 p[15]; } ItemSelectResultCategoryRecordView;
 
 typedef struct {
     u8 pad0[0x85];
     u8 pendingAction;
     u8 pad1[0x376 - 0x86];
     u16 categoryIndex;
-    E categories[1];
-} O;
+    ItemSelectResultCategoryRecordView categories[1];
+} ItemSelectResultSelectorPrefixView;
 
-typedef struct { u8 action; u8 pad; u16 categoryId; u16 itemId; } R;
+typedef struct { u8 action; u8 pad; u16 categoryId; u16 itemId; } ItemSelectConsumedResultView;
 
-extern u16 ItemSelect_GetSelectedItem(void *p);
+extern u16 ItemSelect_GetSelectedItem(void *listPanel);
 
-s32 ItemSelect_ConsumeResult(O *selector, R *result)
+s32 ItemSelect_ConsumeResult(ItemSelectResultSelectorPrefixView *selector, ItemSelectConsumedResultView *result)
 {
     u8 action = selector->pendingAction;
     if (action == 0) return 0;

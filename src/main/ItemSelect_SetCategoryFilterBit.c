@@ -1,7 +1,7 @@
 #include "types.h"
 
-void ItemSelect_SetCategoryFilterBit(u8 *o, s32 n)
+void ItemSelect_SetCategoryFilterBit(u8 *selectionState, s32 categoryId)
 {
-    if (o == 0) return;
-    *(u16 *)(o + 0x86) |= 1 << n;
+    if (selectionState == 0) return;
+    *(u16 *)(selectionState + 0x86) |= 1 << categoryId;
 }

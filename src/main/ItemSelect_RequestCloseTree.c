@@ -1,39 +1,39 @@
 #include "types.h"
 
-typedef struct O O;
-struct O {
+typedef struct ItemSelectCloseTreeAccess ItemSelectCloseTreeAccess;
+struct ItemSelectCloseTreeAccess {
     u8 pad0[0x7c];
-    u8 f7c;
+    u8 itemSelectObjectKind;
     u8 pad1[3];
-    s32 f0 : 1;
-    s32 f1 : 1;
-    s32 f2 : 1;
-    s32 f3 : 1;
+    s32 ready : 1;
+    s32 closeRequested : 1;
+    s32 closeRequestLatched : 1;
+    s32 closed : 1;
     u8 pad2[1];
-    u8 f85;
+    u8 pendingAction;
     u8 pad3[0x3f8 - 0x86];
-    O *p3f8;
-    O *p3fc;
-    O *p400;
+    ItemSelectCloseTreeAccess *categoryPanel;
+    ItemSelectCloseTreeAccess *listPanel;
+    ItemSelectCloseTreeAccess *helpPanel;
 };
 
-void ItemSelect_RequestCloseTree(O *o)
+void ItemSelect_RequestCloseTree(ItemSelectCloseTreeAccess *window)
 {
-    if (o == 0) return;
-    if (o->f2) return;
-    if (o->f3) return;
-    switch (o->f7c) {
+    if (window == 0) return;
+    if (window->closeRequestLatched) return;
+    if (window->closed) return;
+    switch (window->itemSelectObjectKind) {
     case 0x13:
-        o->f85 = 0;
-        if (o->p3f8 != 0) ItemSelect_RequestCloseTree(o->p3f8);
-        if (o->p3fc != 0) ItemSelect_RequestCloseTree(o->p3fc);
-        if (o->p400 != 0) ItemSelect_RequestCloseTree(o->p400);
+        window->pendingAction = 0;
+        if (window->categoryPanel != 0) ItemSelect_RequestCloseTree(window->categoryPanel);
+        if (window->listPanel != 0) ItemSelect_RequestCloseTree(window->listPanel);
+        if (window->helpPanel != 0) ItemSelect_RequestCloseTree(window->helpPanel);
         break;
     case 0x14:
     case 0x15:
         break;
     }
-    o->f0 = 0;
-    o->f1 = 1;
-    o->f2 = 1;
+    window->ready = 0;
+    window->closeRequested = 1;
+    window->closeRequestLatched = 1;
 }

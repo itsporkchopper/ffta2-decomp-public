@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void UiObj_Destroy(void *p);
+extern void UiObj_Destroy(void *object);
 
-void ItemSelect_DestroyWindow(void *p)
+void ItemSelect_DestroyWindow(void *window)
 {
-    if (p == 0) return;
-    UiObj_Destroy(p);
+    if (window == 0) return;
+    UiObj_Destroy(window);
 }

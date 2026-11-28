@@ -21,7 +21,7 @@ extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
 extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern MenuWidgetPanelVisibilityGroup (gMenuWidgetPanelVisibilityPresets)[][3];
-extern u8 (data_ov007_02142770)[];
+extern u8 (gMenuWidgetPanelDisplayVariantTextureRectIndexBase)[];
 extern u8 (data_ov007_02142778)[];
 extern u8 (gMenuWidgetResourceSource)[];
 
@@ -103,7 +103,7 @@ c2:
     }
     variantImage->visible = r5;
     if (r5 != 0) {
-        UiImage_SetTextureRectIndex(variantImage, data_ov007_02142770[displayVariant]);
+        UiImage_SetTextureRectIndex(variantImage, gMenuWidgetPanelDisplayVariantTextureRectIndexBase[displayVariant]);
         UiImage_SetPaletteIndex(variantImage, data_ov007_02142778[displayVariant]);
     }
     imageElement = G(gMenuWidgetPanelImageElementIds[0]);

@@ -2,14 +2,14 @@
 
 typedef struct {
     u8 pad[0x80];
-    s32 f0 : 1;
-    s32 f1 : 1;
-    s32 f2 : 1;
-    s32 f3 : 1;
-} O;
+    s32 ready : 1;
+    s32 closeRequested : 1;
+    s32 closeRequestLatched : 1;
+    s32 closed : 1;
+} ItemSelectSignedLifecyclePrefixView;
 
-s32 ItemSelect_IsClosed(O *o)
+s32 ItemSelect_IsClosed(ItemSelectSignedLifecyclePrefixView *window)
 {
-    if (o != 0) return o->f3;
+    if (window != 0) return window->closed;
     return 1;
 }

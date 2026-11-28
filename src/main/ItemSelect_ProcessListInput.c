@@ -10,15 +10,15 @@ typedef struct {
     s32 inputDisabled : 1;
     u8 pad2[0x1e8 - 0x84];
     void *listWidget;
-} O;
+} ItemSelectListInputDispatchPrefixView;
 
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
-extern void UiList_HandleInput(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void UiList_HandleInput(void *listWidget, s32 pressedButtons, s32 repeatedButtons, s32 heldButtons, s32 touchFlags);
 
-void ItemSelect_ProcessListInput(O *listPanel)
+void ItemSelect_ProcessListInput(ItemSelectListInputDispatchPrefixView *listPanel)
 {
     void *listWidget;
     s32 pressedButtons, repeatedButtons, heldButtons;

@@ -5,14 +5,14 @@ typedef struct {
     u8 pad[0x24];
     u8 layoutData[0x60];
     u16 itemId;
-} O;
+} ItemSelectHelpPanelItemPrefixView;
 
-extern void *UiElement_FindById(void *p, u32 id);
-extern void *Msg_GetString(u32 a, u32 b, s32 *out);
-extern void *Text_GetNextSegment(void *p);
-extern void UiText_SetString(void *p, void *q, s32 v);
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void *Msg_GetString(u32 messageId, u32 textOut, s32 *out);
+extern void *Text_GetNextSegment(void *text);
+extern void UiText_SetString(void *textElement, void *text, s32 v);
 
-void ItemSelect_SetItemHelp(O *helpPanel, u32 itemId)
+void ItemSelect_SetItemHelp(ItemSelectHelpPanelItemPrefixView *helpPanel, u32 itemId)
 {
     s32 out;
     u32 messageId = 0x9858;
