@@ -1,0 +1,43 @@
+field	PartyMenu_CreateChildWindows|field:Cfg.w0|w0	partyMenuContextAddress	keep	The original stores the incoming context word at configuration offset 0x0 and the initializer copies it to child offset 0x84.
+field	PartyMenu_CreateChildWindows|field:Cfg.h4|h4	layoutId	keep	The initializer loads this field with LDRH and forwards it as the layout selector to UiElements_BuildFromLayout.
+field	PartyMenu_CreateChildWindows|field:Cfg.h6|h6	listElementId	keep	The initializer uses this unsigned halfword to find the list element and bypasses list setup for 0xffff.
+field	PartyMenu_CreateChildWindows|field:Cfg.h8|h8	transitionPresetIndex	keep	The initializer uses LDRSH at configuration offset 0x8 to select gPartyMenuWindowTransitionPresets without changing this unsigned declaration.
+field	PartyMenu_CreateChildWindows|field:Cfg.wc|wc	layoutResourceAddress	keep	The original copies the owner layout resource into this word and the initializer forwards it to UiElements_BuildFromLayout.
+field	PartyMenu_CreateChildWindows|field:Cfg.w10|w10	prepareCallback	keep	The initializer copies this pointer to 0x1d8 and list refresh or banked-panel message 3 calls it with the child object.
+field	PartyMenu_CreateChildWindows|field:Cfg.w14|w14	cleanupCallback	keep	The initializer copies this pointer to 0x1dc and both cleanup and destruction paths call it before freeing child storage.
+field	PartyMenu_CreateChildWindows|field:Cfg.w18|w18	selectionOrHelpCallback	keep	The initializer copies this pointer to 0x1e0 and original dispatch invokes it for indexed selection and help events.
+field	PartyMenu_CreateChildWindows|field:Cfg.w1c|w1c	confirmationCallback	keep	The initializer copies this pointer to 0x1e4 and the list handlers call it for confirmation event 0x8001.
+field	PartyMenu_CreateChildWindows|field:Cfg.w20|w20	unitCycleRefreshCallback	keep	The initializer copies this pointer to 0x1e8 and the list handler invokes it after successful unit-cycle input before selection refresh.
+field	PartyMenu_CreateChildWindows|field:Cfg.w24|w24	auxiliaryActionCallback	keep	The initializer copies this pointer to 0x1ec and the list handler invokes it for auxiliary event 0x8005.
+field	PartyMenu_CreateChildWindows|field:Cfg.w28|w28	windowResultCallback	keep	The initializer copies this pointer to 0x1f0 and completed message-window paths call it with the result byte.
+field	PartyMenu_CreateChildWindows|field:Cfg.w2c|w2c	rowDrawCallback	keep	The initializer forwards this nonzero pointer to UiList_SetItemDrawCallback for the located list child.
+type	PartyMenu_CreateChildWindows|type|Cfg	PartyMenuChildWindowConfig	keep	The original clears exactly 0x30 bytes before filling the context, layout selectors and callback pointers in this record.
+field	PartyMenu_CreateChildWindows|field:Hdr.c|c	configuration	keep	The original places the configuration pointer in creation-message word 1 and configured initialization reads that exact word.
+type	PartyMenu_CreateChildWindows|type|Hdr	PartyMenuChildCreationMessage	keep	The original passes this twelve-byte message to UiObj_Create with its middle configuration pointer and two zeroed raw words.
+type	PartyMenu_CreateChildWindows|type|Obj	PartyMenuChildLinkAccessView	keep	This 0x1d8-byte access view ends after the three link words used on 0x220-byte banked children and preserves the other child pointer representations.
+field	PartyMenu_CreateChildWindows|field:Obj.w1cc|w1cc	bankedItemHelpPanel	keep	The original stores the help-panel constructor result at banked-list offset 0x1cc and linked show and hide traverse that word.
+field	PartyMenu_CreateChildWindows|field:Obj.w1d0|w1d0	bankTabsPanel	keep	The original stores the bank-tabs constructor result at banked-list offset 0x1d0 and linked show and hide traverse that word.
+field	PartyMenu_CreateChildWindows|field:Obj.w1d4|w1d4	bankedItemListWindow	keep	The original stores the banked-list pointer at panel offset 0x1d4 and both panel initializers dereference it for list state.
+field	PartyMenu_CreateChildWindows|field:Self.w78|w78	listLayoutResourceAddress	keep	The original copies owner offset 0x78 into equipment, ability, unit-type and preview child layout-resource configurations.
+field	PartyMenu_CreateChildWindows|field:Self.w7c|w7c	bankedLayoutResourceAddress	keep	The original copies owner offset 0x7c into the banked-list, bank-tabs and item-help layout-resource configurations.
+field	PartyMenu_CreateChildWindows|field:Self.w88|w88	equipmentSlotListWindow	keep	The original stores this child at 0x88 with equipment-slot preparation, row, selection and confirmation callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.w8c|w8c	abilityCategoryWindow	keep	The original stores this child at 0x8c with ability-category preparation, row, selection and clear-request callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.w90|w90	unitFlagWindow	keep	The original stores this child at 0x90 with unit-flag initialization, row, help and unit-cycle refresh callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.w94|w94	unitRecordActionWindow	keep	The original stores the 0x98-byte child using PartyMenu_HandleUnitRecordActionMessage at owner offset 0x94.
+field	PartyMenu_CreateChildWindows|field:Self.w98|w98	unitSortAndReorderWindow	keep	The original stores the 0x5a4-byte child using PartyMenu_HandleUnitSortAndReorderMessage at owner offset 0x98.
+field	PartyMenu_CreateChildWindows|field:Self.w9c|w9c	unitTypeWindow	keep	The original stores this child at 0x9c with unit-type initialization, row, selection and unit-cycle refresh callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.wa0|wa0	itemLearningPreviewWindow	keep	The original stores this preview-list child at 0xa0 with item-learning preparation, help and row callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.wa4|wa4	bankedItemListWindow	keep	The original stores this child at 0xa4 with the banked-list handler and banked-item preparation, selection and row callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.wa8|wa8	bankTabsPanel	keep	The original stores the panel configured with PartyMenu_InitializeBankTabsPanel at owner offset 0xa8.
+field	PartyMenu_CreateChildWindows|field:Self.wac|wac	bankedItemHelpPanel	keep	The original stores the panel configured with PartyMenu_InitializeBankedItemHelpPanel at owner offset 0xac.
+field	PartyMenu_CreateChildWindows|field:Self.wb4|wb4	abilityListWindow	keep	The original stores this preview-list child at 0xb4 with the normal ability-row callback and a zero window-result callback.
+field	PartyMenu_CreateChildWindows|field:Self.wb8|wb8	abilityGroupListWindow	keep	The original stores this child at 0xb8 with ability-group row construction, help and selection callbacks.
+field	PartyMenu_CreateChildWindows|field:Self.wbc|wbc	alternateAbilityListWindow	keep	The original stores this preview-list child at 0xbc with the alternate ability-row callback and ability-slot confirmation result callback.
+field	PartyMenu_CreateChildWindows|field:Self.wc0|wc0	equipmentWindow	keep	The original creates this 0xa0-byte child with PartyMenu_HandleEquipmentMessage only under entry mode 5.
+field	PartyMenu_CreateChildWindows|field:Self.wc4|wc4	unitEntryOverlayWindow	keep	The original creates this 0x8c-byte child with PartyMenu_HandleUnitEntryOverlayMessage while preserving the mode exclusions.
+type	PartyMenu_CreateChildWindows|type|Self	PartyMenuChildWindowOwnerPrefixView	keep	This 0xc8-byte owner prefix contains the observed layout-resource and child-pointer words while preserving unused words and the unseen tail.
+local	PartyMenu_CreateChildWindows|local:PartyMenu_CreateChildWindows:line122|cfg	windowConfiguration	keep	The original repeatedly clears and populates this same 0x30-byte local configuration before configured-child creation.
+local	PartyMenu_CreateChildWindows|local:PartyMenu_CreateChildWindows:line123|hdr	creationMessage	keep	The original passes this local creation message to every constructor with its middle word pointing to the shared configuration.
+local	PartyMenu_CreateChildWindows|local:PartyMenu_CreateChildWindows:line124|a	bankedItemListWindow	keep	The original retains the banked-list constructor result here while storing its two panel links and both panel back-references.
+local	PartyMenu_CreateChildWindows|local:PartyMenu_CreateChildWindows:line125|b	bankedItemHelpPanel	keep	The original retains the item-help panel constructor result here before storing its link and banked-list back-reference.
+local	PartyMenu_CreateChildWindows|local:PartyMenu_CreateChildWindows:line126|c	bankTabsPanel	keep	The original retains the bank-tabs constructor result here before storing its owner pointer, list link and list back-reference.

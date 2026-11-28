@@ -1,0 +1,62 @@
+field	UiWindow_HandleUnitGrowthResultMessage|field:Fu.b0|b0	maximumBonusSelected	keep	The original copies the maximum-bonus selection bit here and tests it to initialize and update the three pulsing result images.
+field	UiWindow_HandleUnitGrowthResultMessage|field:Fu.b1|b1	hideBonusDisplay	keep	The original display helper tests this copied bit to hide the bonus group while still adding the bonus to the applied growth amount.
+field	UiWindow_HandleUnitGrowthResultMessage|field:Fu.b2|b2	growthStageIncreased	keep	The original clears this bit during creation and sets it when the post-application growth-stage byte exceeds the previously displayed value.
+type	UiWindow_HandleUnitGrowthResultMessage|type|Fu	UiUnitGrowthResultRuntimeFlags	keep	This unchanged four-byte runtime carrier retains the three unsigned result bits and all raw remaining bits.
+field	UiWindow_HandleUnitGrowthResultMessage|field:Fs.b0|b0	maximumBonusSelected	keep	The original producer retains this bit only for selected units tied at the maximum selected bonus and the handler copies its signed one-bit extraction unchanged.
+field	UiWindow_HandleUnitGrowthResultMessage|field:Fs.b1|b1	hideBonusDisplay	keep	The original producer forwards its bonus-display suppression bit here and the handler preserves the signed one-bit extraction when copying it.
+type	UiWindow_HandleUnitGrowthResultMessage|type|Fs	UiUnitGrowthResultCreationFlags	keep	This unchanged four-byte creation carrier retains its two signed one-bit fields and raw remaining bits.
+field	UiWindow_HandleUnitGrowthResultMessage|field:P.h4|h4	layoutOriginX	keep	The original LDRSH at layout offset 4 supplies the rectangle X argument.
+field	UiWindow_HandleUnitGrowthResultMessage|field:P.h6|h6	layoutOriginY	keep	The original LDRSH at layout offset 6 supplies the rectangle Y argument.
+field	UiWindow_HandleUnitGrowthResultMessage|field:P.h8|h8	layoutWidth	keep	The original LDRH at layout offset 8 supplies the rectangle width argument.
+field	UiWindow_HandleUnitGrowthResultMessage|field:P.ha|ha	layoutHeight	keep	The original LDRH at layout offset 0xa supplies the stack rectangle height argument.
+type	UiWindow_HandleUnitGrowthResultMessage|type|P	UiUnitGrowthResultLayoutHeaderPrefixView	keep	This unchanged twelve-byte projection retains the raw layout prefix, signed origins and unsigned dimensions used for rectangle setup.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.f0|f0	unitAddress	keep	The original producer stores the collected unit address in the first word and the display helper forwards it to unit-property and growth receivers.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.b4|b4	unitResultCount	keep	The original producer copies the collected entry-unit count into this byte for each constructed result child.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.b5|b5	unitResultIndex	keep	The original producer narrows its child index into this byte and the handler retains it for pulse staggering and render-counter comparisons.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.b6|b6	resultCode	keep	The original producer copies the parent's result-code byte here and the handler preserves it without assigning a category.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.b7|b7	growthGain	keep	The original producer stores the calculated gain byte here and the display helper shows it and adds it to the bonus for growth application.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.h8|h8	growthBonus	keep	The original producer stores the calculated and saved bonus in this halfword and the display helper includes that value in the applied growth amount.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.fc|fc	resultFlags	keep	The original handler copies the two signed creation bits from this carrier while leaving its unclassified bits intact.
+field	UiWindow_HandleUnitGrowthResultMessage|field:D.f10|f10	layoutDataAddress	keep	The original producer supplies this layout address and the handler passes it to layout ID 4 lookup.
+type	UiWindow_HandleUnitGrowthResultMessage|type|D	UiUnitGrowthResultCreationArgs	keep	This unchanged twenty-byte creation record contains the original unit address, count, index, result code, growth values, flag carrier and layout address.
+field	UiWindow_HandleUnitGrowthResultMessage|field:M.type|type	messageId	keep	The original loads the first message word to select the dispatch branch while its declaration remains signed.
+field	UiWindow_HandleUnitGrowthResultMessage|field:M.p|p	creationArgs	keep	The original loads message word 1 as the result creation-record pointer in message 1.
+type	UiWindow_HandleUnitGrowthResultMessage|type|M	UiUnitGrowthResultMessagePrefixView	keep	This unchanged twelve-byte message view exposes the dispatch word and creation pointer while retaining its unused last word.
+field	UiWindow_HandleUnitGrowthResultMessage|field:E.f8|f8	flagsAndWeights	keep	The original ORs 0x40000000 into this packed element word whose low bytes are the layout system's opacity and intensity weights.
+type	UiWindow_HandleUnitGrowthResultMessage|type|E	UiUnitGrowthResultElementPrefixView	keep	This unchanged twelve-byte element prefix retains the two raw words preceding the packed control and weight word.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.b7c|b7c	lifecyclePhase	keep	The original writes lifecycle values 3 at creation, 4 on message 5 and 6 on message 6.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.f80|f80	unitAddress	keep	The original stores the creation unit word here and the display helper uses it for unit properties and Unit_AddGrowthProgress.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.b84|b84	unitResultCount	keep	The original retains the creation count byte and compares count minus 1 against the result index before saving or restoring render counters.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.b85|b85	unitResultIndex	keep	The original retains the creation index byte and uses it for render-counter ordering and the result pulse-record offsets.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.b86|b86	resultCode	keep	The original copies the creation result-code byte here without adding any result-category interpretation.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.b87|b87	growthGain	keep	The original retains the gain byte here and the display helper displays it before adding it to the bonus for growth application.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.h88|h88	growthBonus	keep	The original retains the bonus halfword here and applies it with the gain even when the bonus display group is hidden.
+field	UiWindow_HandleUnitGrowthResultMessage|field:O.f98|f98	resultFlags	keep	The original stores the selection and display bits in this unsigned carrier and the display helper adds the growth-stage-increase bit.
+type	UiWindow_HandleUnitGrowthResultMessage|type|O	UiUnitGrowthResultWindowView	keep	This unchanged 0x9c-byte view matches the child constructor allocation and retains the raw pulse-record envelope and unnamed result storage.
+field	UiWindow_HandleUnitGrowthResultMessage|field:Tab.h|h	transitionHalfwords	keep	The original copies all eight halfwords from the transition preset into the local pair before configuration.
+type	UiWindow_HandleUnitGrowthResultMessage|type|Tab	UiUnitGrowthResultTransitionPairStorage	keep	This unchanged sixteen-byte storage holds the two transition descriptors consumed at offsets 0 and 8.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original passes window offset 0x24 as the element-storage base to layout construction.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElements_BuildFromLayout|b	layoutDataAddress	keep	The original passes the creation layout address as the second layout-construction argument.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original supplies layout selector 4 as the third argument.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original supplies the growth-result window as the parent of the constructed elements.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElement_FindById|p	elementStorage	keep	The original passes the growth-result window's element storage to the lookup receiver.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiElement_FindById|id	elementId	keep	The original supplies ID 0x3e to select the result element.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiWindow_ApplyAndDisplayUnitGrowthResults|o	window	keep	The original passes the initialized child window to its growth application and display helper.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_UpdatePulsingImageOpacity|o	object	keep	The original passes the selected child object to the pulse updater which reads three records beginning at 0x8a.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SetRect|o	object	keep	The original passes the growth-result object as the rectangle destination.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SetRect|a	xPosition	keep	The original sign-extends the layout X halfword into this word argument before the receiver stores its low halfword.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SetRect|b	yPosition	keep	The original sign-extends the layout Y halfword into this word argument before the receiver stores its low halfword.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SetRect|c	width	keep	The original zero-extends the layout width into this argument and the receiver stores its low halfword.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SetRect|d	height	keep	The original zero-extends the layout height into the stack argument and the receiver reads its low halfword.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_ConfigureTransitions|o	object	keep	The original passes the growth-result window to the receiver that configures its two transition slots.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_ConfigureTransitions|t	descriptors	keep	The original passes the complete local sixteen-byte preset copy as the two transition descriptors.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_ShowTree|o	object	keep	The original passes the configured growth-result window to the tree-show receiver.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_SaveRenderCounters|o	object	keep	The original passes the object for render-counter saving when its unsigned index byte differs from count minus 1.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiObj_RestoreRenderCounters|o	object	keep	The original passes the same object for render-counter restoration under the same unchanged index-versus-count-minus-one comparison.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiWindow_HandleUnitGrowthResultMessage|o	window	keep	The original first argument owns the result state, layout and lifecycle fields updated by the handler.
+param	UiWindow_HandleUnitGrowthResultMessage|param:UiWindow_HandleUnitGrowthResultMessage|m	message	keep	The original second argument supplies the dispatch word and creation-record pointer.
+local	UiWindow_HandleUnitGrowthResultMessage|local:UiWindow_HandleUnitGrowthResultMessage:line35|tab	transitionPair	keep	The original copies the entire sixteen-byte result transition preset into this local before configuring both slots.
+local	UiWindow_HandleUnitGrowthResultMessage|local:UiWindow_HandleUnitGrowthResultMessage:line36|p	layoutHeader	keep	The original retains the layout builder result here to read signed origins and unsigned dimensions.
+local	UiWindow_HandleUnitGrowthResultMessage|local:UiWindow_HandleUnitGrowthResultMessage:line37|d	creationArgs	keep	The original loads this creation-record pointer from message word 1 and copies its result inputs into child state.
+local	UiWindow_HandleUnitGrowthResultMessage|local:UiWindow_HandleUnitGrowthResultMessage:line38|e	resultElement	keep	The original retains element 0x3e here before ORing its packed control word with 0x40000000.
+local	UiWindow_HandleUnitGrowthResultMessage|local:UiWindow_HandleUnitGrowthResultMessage:line39|id	layoutDataAddress	keep	The original retains creation offset 0x10 here as the address passed to layout ID 4 lookup.

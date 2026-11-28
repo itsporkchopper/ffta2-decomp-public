@@ -1,0 +1,32 @@
+field	WorldMap_RunNodeMenu|field:W.f0|f0	configuredListLayoutMode	keep	The original stores zero at configuration 0x0 and the list constructor consumes that word as its list layout mode.
+field	WorldMap_RunNodeMenu|field:W.f4|f4	configuredWidthMode	keep	The original stores one at configuration 0x4 and the constructor retains it as the list width-calculation mode.
+field	WorldMap_RunNodeMenu|field:W.f8|f8	configuredTransitionMode	keep	The original stores three at configuration 0x8 and the constructor retains it as the visibility-transition mode.
+field	WorldMap_RunNodeMenu|field:W.fc|fc	placementCornerMode	keep	The original zeroes configuration 0xc and the placement receiver uses that word to select the X and Y corner anchors.
+field	WorldMap_RunNodeMenu|field:W.f10|f10	configuredFrameStyle	keep	The original stores one at configuration 0x10 and the constructor passes it to the frame-texture selector.
+field	WorldMap_RunNodeMenu|field:W.h14|h14	placementOffsetX	keep	The original writes four to this halfword and the placement receiver reads configuration 0x14 with LDRSH while its unsigned declaration stays unchanged.
+field	WorldMap_RunNodeMenu|field:W.h16|h16	placementOffsetY	keep	The original zeroes this halfword and the placement receiver reads configuration 0x16 with LDRSH while its unsigned declaration stays unchanged.
+field	WorldMap_RunNodeMenu|field:W.cnt|cnt	configuredVisibleRowCount	keep	The original increments this byte for included menu choices and the constructor reads configuration 0x1a as the visible-row count.
+field	WorldMap_RunNodeMenu|field:W.b1b|b1b	configuredInitialChoice	keep	The original zeroes this byte and the constructor consumes configuration 0x1b as its initial choice with the existing count-dependent narrowing.
+field	WorldMap_RunNodeMenu|field:W.f20|f20	primaryTitleSelector	keep	The original clears configuration 0x20 and the title receiver uses that word as its primary title selector.
+field	WorldMap_RunNodeMenu|field:W.f24|f24	secondaryTitleSelector	keep	The original clears configuration 0x24 and the title receiver uses that word as its secondary title selector.
+type	WorldMap_RunNodeMenu|type|W	NodeMenuListCreationConfigView	keep	The original clears the full 0x4c-byte local and passes its list modes, placement, selection and unchanged raw controls to Obj_CreateListWindow.
+field	WorldMap_RunNodeMenu|field:R8.b6|b6	heightPixels	keep	The original rectangle getter writes the height halfword at offset 6 and the caller reads only its low byte for vertical centering.
+type	WorldMap_RunNodeMenu|type|R8	NodeMenuWindowRectPrefixView	keep	This eight-byte private rectangle projection preserves the original low-byte height read and leaves all other bytes uninterpreted.
+field	WorldMap_RunNodeMenu|field:Fl.f2|f2	auctionChoiceEnabled	keep	The original bit-2 gate adds the assignment-eligible choice whose selection refreshes the auction lineup and requests scene entry.
+field	WorldMap_RunNodeMenu|field:Fl.f5|f5	scriptActionChoiceEnabled	keep	The original bit-5 gate adds the choice whose selection enqueues a script and processes the queued scene actions.
+type	WorldMap_RunNodeMenu|type|Fl	NodeMenuDefinitionFlagsPrefixView	keep	The original caller supplies a 0x18-byte node-definition record and this unchanged prefix exposes its packed menu flags at 0x15.
+type	WorldMap_RunNodeMenu|type|Z	NodeMenuAuctionStatePrefixView	keep	The original Auction_GetSavedState result supplies this prefix for the conditional auction reset and raw saved-byte updates.
+field	WorldMap_RunNodeMenu|field:Self.fn|fn	yieldCallback	keep	The original loads this task callback from 0xc and invokes it with one while waiting for menu opening and input.
+type	WorldMap_RunNodeMenu|type|Self	NodeMenuTaskContextPrefixView	keep	This unchanged task prefix exposes the original callback at 0xc and is forwarded to close, fade and scene-transition routines.
+param	WorldMap_RunNodeMenu|param:WorldMap_RunNodeMenu|self	taskContext	keep	The original first argument supplies yield callbacks and is forwarded to menu cleanup, fades and pending-action processing.
+param	WorldMap_RunNodeMenu|param:WorldMap_RunNodeMenu|p	nodeDefinition	keep	The original area-map caller supplies the selected node-definition record and this function reads its packed flags at 0x15.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line86|w	listConfiguration	keep	The original clears this stack configuration and fills its list modes, placement, count and initial selection before constructing the menu.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line87|h	menuWindowId	keep	The original created list ID is retained here for rectangle, open, selection, current-object and close-destroy calls.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line88|rr	menuRectangle	keep	The original rectangle query writes eight bytes here before the centering calculation reads the height low byte.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line89|tick	savedEventState	keep	The original saves EventScript_GetSavedEventState here for comparison with the assignment-group threshold.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line93|d	scriptActionChoiceIndex	keep	The original retains the signed index of the script-action choice and its selected branch enqueues the script and processes pending actions.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line94|e	auctionChoiceIndex	keep	The original retains the signed index of the auction choice and its selected branch conditionally resets and refreshes auctions before scene entry.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line95|buf	choiceListData	keep	The original clears 0x510 bytes here and fills the text-pointer rows and count passed to the list constructor.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line97|z	auctionState	keep	The original obtains this pointer from Auction_GetSavedState and uses it for conditional reset flags before auction entry.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line98|t	assignmentEventThreshold	keep	The original reads assignment-group offset 2 as an unsigned halfword and admits the choice when its nonzero threshold is reached.
+local	WorldMap_RunNodeMenu|local:WorldMap_RunNodeMenu:line100|r7	assignmentGroupData	keep	The original obtains this record from Auction_GetAssignmentGroupData and reads its area bytes and halfword event threshold.

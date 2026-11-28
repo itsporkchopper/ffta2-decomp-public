@@ -1,0 +1,1 @@
+func	func_ov011_02139c00	PartyMenu_IsBankSelectionAtStart	keep	The original OV011 predicate tests the signed selected-bank byte for zero and its qualified handler stops repeated backward navigation at that boundary until a fresh input edge permits wrapping.
