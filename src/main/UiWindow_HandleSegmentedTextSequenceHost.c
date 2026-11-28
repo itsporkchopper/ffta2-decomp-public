@@ -1,123 +1,123 @@
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #include "types.h"
-typedef struct { u32 b0 : 1; u32 rest : 31; } Fu;
-typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
-typedef struct { u16 h0; u16 h2; u8 b4; u8 b5; u8 pad6[2]; Fs f8; } Q;
-typedef struct { u8 b0; u8 pad[3]; u32 f4; Q *f8; } D;
-typedef struct { s32 type; D *p; u32 id; } M;
+typedef struct { u32 useVariantOneDescriptors : 1; u32 rest : 31; } UiSegmentedSequenceDescriptorVariantBitsView;
+typedef struct { s32 useVariantOneDescriptors : 1; s32 rest : 31; } UiSegmentedSequenceInitVariantBitsView;
+typedef struct { u16 menuEntryIndex; u16 menuEntryDefinitionIndex; u8 primaryFormatKind; u8 secondaryFormatKind; u8 pad6[2]; UiSegmentedSequenceInitVariantBitsView descriptorVariantFlags; } UiSegmentedSequenceEntryParametersView;
+typedef struct { u8 textSequenceKind; u8 pad[3]; u32 unitAddress; UiSegmentedSequenceEntryParametersView *entryParameters; } UiSegmentedSequenceHostInitializationView;
+typedef struct { s32 messageId; UiSegmentedSequenceHostInitializationView *initialization; u32 id; } UiSegmentedSequenceHostMessageView;
 typedef struct {
     u8 pad0[0x7c];
-    u8 b7c;
+    u8 lifecyclePhase;
     u8 pad7d[3];
-    u32 f80;
-    u16 h84;
-    u16 h86;
-    u8 b88;
-    u8 b89;
+    u32 unitAddress;
+    u16 menuEntryIndex;
+    u16 menuEntryDefinitionIndex;
+    u8 primaryFormatKind;
+    u8 secondaryFormatKind;
     u8 pad8a[2];
-    Fu f8c;
+    UiSegmentedSequenceDescriptorVariantBitsView descriptorVariantFlags;
     u8 pad90[2];
-    u8 b92;
+    u8 textSequenceKind;
     u8 pad93[9];
-    u32 f9c;
+    u32 sequenceControlFlags;
     u8 pada0[0x80];
-    u32 f120;
-    u32 f124;
-} O;
+    u32 textRequestAddress;
+    u32 resourceLoadObjectAddress;
+} UiSegmentedSequenceHostStateView;
 extern u8 gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor[];
 extern u8 gUiWindowSegmentedTextLayoutLoadDescriptor[];
 extern u8 gUiWindowSegmentedTextLayoutKeyStorage[];
-extern u32 ResourceLoad_Start(void *s, s32 a, void *o);
-extern void UiWindow_OpenSegmentedSequenceMessage(O *o);
-extern void UiWindow_CreateSegmentedPageRequest(O *o, u32 b);
-extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ShowTree(void *o);
+extern u32 ResourceLoad_Start(void *loadDescriptors, s32 descriptorCount, void *completionReceiver);
+extern void UiWindow_OpenSegmentedSequenceMessage(UiSegmentedSequenceHostStateView *sequenceHost);
+extern void UiWindow_CreateSegmentedPageRequest(UiSegmentedSequenceHostStateView *pageHost, u32 layoutResourceAddress);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 resourceLoadObjectAddress, void *resourceKey);
+extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
+extern void UiObj_ShowTree(void *object);
 extern s32 Stub_ReturnZero(void *o, s32 a);
-extern s32 UiWindow_IsRequestReadyToAdvance(u32 a);
-extern s32 UiWindow_PollSegmentedTextAdvance(O *o);
-extern s32 UiWindow_AdvanceSegmentedTextPage(O *o);
-extern void UiSequence_RequestAdvance(u32 a);
-extern s32 UiWindow_IsRequestComplete(u32 a);
-extern void UiWindow_DestroyRequest(u32 a);
-extern void ResourceLoad_RequestDestroy(u32 a);
-s32 UiWindow_HandleSegmentedTextSequenceHost(O *o, M *m)
+extern s32 UiWindow_IsRequestReadyToAdvance(u32 requestAddress);
+extern s32 UiWindow_PollSegmentedTextAdvance(UiSegmentedSequenceHostStateView *pageHost);
+extern s32 UiWindow_AdvanceSegmentedTextPage(UiSegmentedSequenceHostStateView *pageHost);
+extern void UiSequence_RequestAdvance(u32 requestAddress);
+extern s32 UiWindow_IsRequestComplete(u32 requestAddress);
+extern void UiWindow_DestroyRequest(u32 requestAddress);
+extern void ResourceLoad_RequestDestroy(u32 resourceLoadObjectAddress);
+s32 UiWindow_HandleSegmentedTextSequenceHost(UiSegmentedSequenceHostStateView *sequenceHost, UiSegmentedSequenceHostMessageView *message)
 {
-    D *d;
+    UiSegmentedSequenceHostInitializationView *initialization;
     u32 z;
     u32 fl;
-    switch (m->type) {
+    switch (message->messageId) {
     case 1:
         z = 0;
         fl = z & ~4;
-        d = m->p;
-        o->b92 = d->b0;
-        o->f80 = d->f4;
-        o->h84 = d->f8->h0;
-        o->h86 = d->f8->h2;
-        o->b88 = d->f8->b4;
-        o->b89 = d->f8->b5;
-        o->f8c.b0 = d->f8->f8.b0;
-        o->f120 = z;
-        o->f9c = fl;
-        if (o->b92 != 0) { if (o->b92 != 2) { if (o->b92 != 3) goto skip1; } }
-        if (o->b89 != 4) { if (o->b89 != 5) { if (o->b89 != 6) goto skip1; } }
-        o->f9c = (o->f9c & ~1) | 1;
+        initialization = message->initialization;
+        sequenceHost->textSequenceKind = initialization->textSequenceKind;
+        sequenceHost->unitAddress = initialization->unitAddress;
+        sequenceHost->menuEntryIndex = initialization->entryParameters->menuEntryIndex;
+        sequenceHost->menuEntryDefinitionIndex = initialization->entryParameters->menuEntryDefinitionIndex;
+        sequenceHost->primaryFormatKind = initialization->entryParameters->primaryFormatKind;
+        sequenceHost->secondaryFormatKind = initialization->entryParameters->secondaryFormatKind;
+        sequenceHost->descriptorVariantFlags.useVariantOneDescriptors = initialization->entryParameters->descriptorVariantFlags.useVariantOneDescriptors;
+        sequenceHost->textRequestAddress = z;
+        sequenceHost->sequenceControlFlags = fl;
+        if (sequenceHost->textSequenceKind != 0) { if (sequenceHost->textSequenceKind != 2) { if (sequenceHost->textSequenceKind != 3) goto skip1; } }
+        if (sequenceHost->secondaryFormatKind != 4) { if (sequenceHost->secondaryFormatKind != 5) { if (sequenceHost->secondaryFormatKind != 6) goto skip1; } }
+        sequenceHost->sequenceControlFlags = (sequenceHost->sequenceControlFlags & ~1) | 1;
     skip1:
-        if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) o->f9c |= 4; } }
-        o->b7c = 1;
-        if (((s32)(o->f9c << 31) >> 31) != 0) {
-            o->f124 = ResourceLoad_Start(gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, o);
-        } else if (((s32)(o->f9c << 29) >> 31) != 0) {
-            o->f124 = ResourceLoad_Start(gUiWindowSegmentedTextLayoutLoadDescriptor, 1, o);
+        if (sequenceHost->textSequenceKind != 4) { if (sequenceHost->textSequenceKind != 5) { if (sequenceHost->textSequenceKind != 6) sequenceHost->sequenceControlFlags |= 4; } }
+        sequenceHost->lifecyclePhase = 1;
+        if (((s32)(sequenceHost->sequenceControlFlags << 31) >> 31) != 0) {
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, sequenceHost);
+        } else if (((s32)(sequenceHost->sequenceControlFlags << 29) >> 31) != 0) {
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(gUiWindowSegmentedTextLayoutLoadDescriptor, 1, sequenceHost);
         } else {
-            o->f124 = ResourceLoad_Start(0, 0, o);
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(0, 0, sequenceHost);
         }
         break;
     case 7:
-        if (o->b92 != 4) { if (o->b92 != 5) { if (o->b92 != 6) goto old; } }
-        UiWindow_OpenSegmentedSequenceMessage(o);
+        if (sequenceHost->textSequenceKind != 4) { if (sequenceHost->textSequenceKind != 5) { if (sequenceHost->textSequenceKind != 6) goto old; } }
+        UiWindow_OpenSegmentedSequenceMessage(sequenceHost);
         goto done7;
     old:
-        UiWindow_CreateSegmentedPageRequest(o, ResourceLoad_GetFilePayloadByKey(o->f124, gUiWindowSegmentedTextLayoutKeyStorage));
+        UiWindow_CreateSegmentedPageRequest(sequenceHost, ResourceLoad_GetFilePayloadByKey(sequenceHost->resourceLoadObjectAddress, gUiWindowSegmentedTextLayoutKeyStorage));
     done7:
-        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        UiObj_ShowTree(o);
+        UiObj_SetRect(sequenceHost, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(sequenceHost);
         break;
     case 3:
-        o->b7c = 3;
+        sequenceHost->lifecyclePhase = 3;
         break;
     case 8:
-        switch (o->b7c) {
+        switch (sequenceHost->lifecyclePhase) {
         case 3:
-            if (UiWindow_IsRequestReadyToAdvance(o->f120) != 0) o->b7c = 4;
+            if (UiWindow_IsRequestReadyToAdvance(sequenceHost->textRequestAddress) != 0) sequenceHost->lifecyclePhase = 4;
             break;
         case 4:
-            if (UiWindow_PollSegmentedTextAdvance(o) != 0) {
-                if (UiWindow_AdvanceSegmentedTextPage(o) == 0) {
-                    UiSequence_RequestAdvance(o->f120);
-                    o->b7c = 5;
+            if (UiWindow_PollSegmentedTextAdvance(sequenceHost) != 0) {
+                if (UiWindow_AdvanceSegmentedTextPage(sequenceHost) == 0) {
+                    UiSequence_RequestAdvance(sequenceHost->textRequestAddress);
+                    sequenceHost->lifecyclePhase = 5;
                 }
             }
             break;
         case 5:
-            if (UiWindow_IsRequestComplete(o->f120) != 0) {
-                UiWindow_DestroyRequest(o->f120);
-                o->f120 = 0;
-                o->b7c = 6;
+            if (UiWindow_IsRequestComplete(sequenceHost->textRequestAddress) != 0) {
+                UiWindow_DestroyRequest(sequenceHost->textRequestAddress);
+                sequenceHost->textRequestAddress = 0;
+                sequenceHost->lifecyclePhase = 6;
             }
             break;
         }
         break;
     case 2:
-        if (o->f124 != 0) {
-            ResourceLoad_RequestDestroy(o->f124);
-            o->f124 = 0;
+        if (sequenceHost->resourceLoadObjectAddress != 0) {
+            ResourceLoad_RequestDestroy(sequenceHost->resourceLoadObjectAddress);
+            sequenceHost->resourceLoadObjectAddress = 0;
         }
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(sequenceHost, 0);
     }
     return 0;
 }
