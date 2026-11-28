@@ -519,6 +519,7 @@ def process(rows: list[Row], root: Path, compile_: bool):
         except Problem as e:
             results.append((None, None, [f"{row}: {e}"], 0))
     out_dir = Path(os.environ.get("REBIND_TMP") or match.ROOT / "build" / "rebind")
+    grouped = match.grouped_c_sources() if compile_ else {}
     for path, frows in by_file.items():
         base = path.read_text()
         errors, proposed, edits = [], None, {}
@@ -540,10 +541,11 @@ def process(rows: list[Row], root: Path, compile_: bool):
                 if why:
                     errors.append(f"{path.name}: {why}")
                 elif compile_:
-                    func = current_name(frows[0].func)
-                    ok, last = compile_matches(func, tmp)
-                    if not ok:
-                        errors.append(f"{path.name}: match.py check does not print MATCH ({last})")
+                    funcs = grouped.get(path.relative_to(root).as_posix(), [current_name(frows[0].func)])
+                    for func in funcs:
+                        ok, last = compile_matches(func, tmp)
+                        if not ok:
+                            errors.append(f"{path.name}: match.py check {func} does not print MATCH ({last})")
         except Problem as e:
             errors.append(str(e))
         results.append((path, proposed, errors, len(edits)))
@@ -557,7 +559,10 @@ def cmd_decls(func: str, root: Path) -> int:
     model = FileModel(path, path.read_text(), root)
     print(f"# {path.relative_to(root)}: function_symbol, scope, old, type")
     file_statics = set()
+    siblings = set(match.grouped_c_sources().get(path.relative_to(root).as_posix(), [])) - {current_name(func)}
     for d in sorted(model.decls, key=lambda d: d["offset"]):
+        if d["function"] in siblings:
+            continue
         scope = model.scope_of(d)
         if scope == "global" or (scope == "static" and d["name"] in file_statics):
             continue

@@ -11,6 +11,8 @@
                                   aligning both listings (0 = MATCH); use it
                                   to rank variants in order/permutation searches
     match.py add FUNC...          register each FUNC's source as a complete delinks file
+    match.py add-unit SRC FUNC... [--data-range SECTION START_SYMBOL END_SYMBOL]
+                                  verify and register a translation unit replacing contiguous sources
     match.py args FUNC [SRC]      per call: registers the ROM sets up, what the
                                   callee reads, and the draft's argument counts
     match.py diff FUNC [SRC]      kind of difference left: size, pool, registers,
@@ -168,7 +170,7 @@ def read_elf(path: Path):
     shstr = secs[shstrndx]
     name = lambda off, tab: data[tab[4] + off:data.index(b"\0", tab[4] + off)].decode()
     sections = [dict(name=name(s[0], shstr), type=s[1], flags=s[2], off=s[4], size=s[5], link=s[6], info=s[7],
-                     entsize=s[9]) for s in secs]
+                     align=s[8], entsize=s[9]) for s in secs]
     symtab = next(s for s in sections if s["type"] == 2)
     strtab = sections[symtab["link"]]
     syms = []
@@ -599,6 +601,23 @@ def registered_files():
                 name = None
 
 
+def grouped_c_sources() -> dict[str, list[str]]:
+    """Registered C translation units whose text spans several functions."""
+    syms = load_symbols()
+    groups = {}
+    for module, path, start, end in registered_files():
+        if not path.endswith(".c"):
+            continue
+        primary = syms.get(Path(path).name.split(".")[0])
+        if primary and primary.addr == start and primary.addr + primary.size == end:
+            continue
+        members = [sym.name for sym in syms.values()
+                   if sym.kind == "function" and sym.module == module and start <= sym.addr < end]
+        if len(members) > 1:
+            groups[path] = members
+    return groups
+
+
 def matched_functions() -> set[str]:
     """Functions with a registered source: the file's own name, plus every
     function inside the .text range of a file that holds more than one
@@ -608,8 +627,9 @@ def matched_functions() -> set[str]:
     syms = load_symbols()
     for mod, name, start, end in registered_files():
         func = Path(name).name.split(".")[0]
-        done.add(func)
         s = syms.get(func)
+        if s is not None:
+            done.add(func)
         if s is None or s.addr != start or s.addr + s.size != end:
             wide.append((mod, start, end))
     if wide:
@@ -806,6 +826,9 @@ def main(argv):
     elif op == "add":
         for name in argv[1:]:
             add(name, compiler_for(name))
+    elif op == "add-unit":
+        import matchunit
+        return matchunit.main(argv[1:])
     elif op == "remove":
         remove(argv[1])
     elif op == "diff":

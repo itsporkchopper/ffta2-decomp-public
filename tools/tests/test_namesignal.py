@@ -216,6 +216,17 @@ class FactsTest(unittest.TestCase):
         self.assertEqual((f["reads"], f["writes"]), (["gState", "gCount"], ["gCount"]))
         self.assertEqual(f["params"], [["s", "S *"], ["v", "u32"]])
 
+    def test_facts_keep_each_function_in_a_shared_source(self):
+        path = self.root / "src/main/Grouped.c"
+        path.write_text("static int Helper(void) { return 0; }\n"
+                        "int First(void) { return Helper(); }\n"
+                        "int Second(void) { return 2; }\n")
+        facts = namefacts.load(self.root)
+        self.assertIn("First", facts)
+        self.assertEqual(facts["Second"]["shape"], "const")
+        self.assertNotIn("Grouped", facts)
+        self.assertNotIn("Helper", facts)
+
     def test_cache_reparses_only_changed_sources(self):
         namefacts.load(self.root)
         with mock.patch.object(namefacts, "extract", side_effect=AssertionError("parsed again")):

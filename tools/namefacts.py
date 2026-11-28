@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What each C source says about its function, read from the clang AST,
+"""What each C source says about its functions, read from the clang AST,
 for the naming tools.
 
     namefacts.py build [-j N]     parse every C source that changed since
@@ -52,7 +52,7 @@ from match import ROOT  # noqa: E402
 
 CLANG = "/usr/bin/clang"
 CACHE = ROOT / "build" / "research" / "names" / "facts.json"
-VERSION = 4
+VERSION = 5
 CASTS = ("ImplicitCastExpr", "ParenExpr", "CStyleCastExpr", "ConstantExpr")
 
 
@@ -258,19 +258,17 @@ class Extractor:
         return "other", ""
 
 
-def extract(path: Path, root: Path = ROOT):
-    """The fact dict of the function a source defines, or None."""
+def extract(path: Path, root: Path = ROOT) -> list[dict]:
+    """Facts for the externally visible functions defined by a source."""
     tree = clang_tree(path, root)
     if tree is None:
-        return None
-    name = path.name.split(".")[0]
-    fn = None
-    for n in tree.get("inner", []):
-        if n.get("kind") == "FunctionDecl" and any(c.get("kind") == "CompoundStmt" for c in n.get("inner", [])):
-            if n.get("name") == name or fn is None:
-                fn = n
-    if fn is None:
-        return None
+        return []
+    return [function_facts(node) for node in tree.get("inner", [])
+            if node.get("kind") == "FunctionDecl" and node.get("storageClass") != "static"
+            and any(child.get("kind") == "CompoundStmt" for child in node.get("inner", []))]
+
+
+def function_facts(fn):
     x = Extractor(fn)
     shape, detail = x.shape()
     params = [[p.get("name", ""), p.get("type", {}).get("qualType", "")]
@@ -317,11 +315,7 @@ def load(root: Path = ROOT, jobs: int = 0, quiet: bool = True) -> dict:
         cache.update(files)
         tmp.write_text(json.dumps({"version": VERSION, "files": cache}))
         os.replace(tmp, cache_path)
-    out = {}
-    for key, fact in files.items():
-        if fact:
-            out[key.split(":")[0].split(".")[0]] = fact
-    return out
+    return {fact["name"]: fact for group in files.values() for fact in group}
 
 
 def main(argv: list[str]) -> int:

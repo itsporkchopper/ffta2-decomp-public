@@ -4,7 +4,7 @@ func_ADDR / data_ADDR.
 
     names.py status [--bindings [N]]  named and anonymous symbols by kind and
                                       module; --bindings also lists the N named
-                                      functions with the most weak local names
+                                      C sources with the most weak local names
     names.py next [-n N] [--kind func|data] [--module M] [--min-named K]
                                       anonymous symbols, best-evidenced first
     names.py next --by body|unlock|confidence [--fresh] [same options]
@@ -81,7 +81,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT  # noqa: E402
+from match import ROOT, load_symbols, source_path  # noqa: E402
 from namegraph import Graph, Sym, is_anon  # noqa: E402
 
 TOOLS = Path(__file__).resolve().parent
@@ -118,6 +118,11 @@ def source_of(sym: Sym):
         p = d / (sym.name + suffix)
         if p.exists():
             return p
+    match_symbol = load_symbols().get(sym.name) if sym.is_func else None
+    if match_symbol is not None:
+        path = source_path(match_symbol)
+        if path.exists():
+            return path
     return None
 
 
@@ -343,19 +348,21 @@ def cmd_status(ev: Evidence, args: list[str]) -> int:
         i = args.index("--bindings")
         n = int(args[i + 1]) if i + 1 < len(args) and args[i + 1].isdigit() else 20
         symbols = set(g.by_name)
-        found, files, total = [], 0, 0
+        sources = {}
         for s in g.syms:
             if not s.is_func:
                 continue
             p = source_of(s)
-            if p is None or p.suffix == ".s":
+            if p is None or p.suffix != ".c":
                 continue
-            weak = weak_bindings(p, symbols)
-            files += 1
+            sources[p] = sources.get(p, False) or not s.anon
+        found, total = [], 0
+        for path, named_source in sources.items():
+            weak = weak_bindings(path, symbols)
             total += len(weak)
-            if weak and not s.anon:
-                found.append((len(weak), s.name, weak))
-        print(f"weak local names (lexical): {total} in {files} C files")
+            if weak and named_source:
+                found.append((len(weak), path.name.split(".")[0], weak))
+        print(f"weak local names (lexical): {total} in {len(sources)} C files")
         for count, name, weak in sorted(found, reverse=True)[:n]:
             print(f"  {count:>3} {name}: {' '.join(weak[:14])}{' ...' if count > 14 else ''}")
     return 0
