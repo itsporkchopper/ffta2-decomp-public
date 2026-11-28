@@ -8,101 +8,101 @@ typedef struct {
 typedef struct {
     u8 pad[8];
     u32 f8_pad : 22;
-    u32 b22 : 1;
+    u32 enabled : 1;
     u32 f8_pad2 : 4;
-    u32 b27 : 1;
-} E;
+    u32 halfIntensity : 1;
+} ItemSelectRowElementFlagsView;
 
 typedef struct {
     u8 pad[0x9e];
-    s16 h9e;
+    s16 columnCount;
     u8 pad2[2];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} A;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
+} ItemSelectRowListPrefixView;
 
 typedef struct {
     u8 pad[0x90];
-    u16 *f90;
-    u8 *f94;
+    u16 *itemIds;
+    u8 *itemFlags;
     u8 pad2[0x1e4 - 0x98];
-    u8 *f1e4;
-    A *f1e8;
-} O;
+    u8 *itemIconPixelBuffer;
+    ItemSelectRowListPrefixView *listWidget;
+} ItemSelectRowPanelPrefixView;
 
-typedef struct { u8 pad[5]; u8 b5; } R;
+typedef struct { u8 pad[5]; u8 b5; } ItemSelectExtendedItemPrefixView;
 
-typedef struct { u32 a, b, c; } Row;
-typedef struct { Row r[4]; } Tab;
+typedef struct { u32 firstIndicatorEnabled, secondIndicatorEnabled, thirdIndicatorEnabled; } ItemSelectIndicatorVisibilityRow;
+typedef struct { ItemSelectIndicatorVisibilityRow rows[4]; } ItemSelectIndicatorVisibilityTable;
 
-extern const Tab gItemSelectRowIndicatorVisibilityFlags;
+extern const ItemSelectIndicatorVisibilityTable gItemSelectRowIndicatorVisibilityFlags;
 
-extern R *SystemData_GetExtendedItemRecord(u32 a);
-extern E *UiElement_FindById(void *p, u32 id);
-extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
-extern void UiImage_QueueTextureUpload(void *p, s32 a, void *b, s32 c);
-extern void UiImage_SetPaletteIndex(void *p, s32 v);
-extern void UiText_SetMessage(void *p, u32 v, u32 z);
-extern s32 Inventory_GetOwnedCount(u32 id);
-extern void UiNumber_SetValue(void *p, s32 a, s32 b);
-extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
+extern ItemSelectExtendedItemPrefixView *SystemData_GetExtendedItemRecord(u32 itemId);
+extern ItemSelectRowElementFlagsView *UiElement_FindById(void *elementStorage, u32 id);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *destination, u32 itemId);
+extern void UiImage_QueueTextureUpload(void *imageElement, s32 uploadIndex, void *source, s32 byteCount);
+extern void UiImage_SetPaletteIndex(void *imageElement, s32 paletteIndex);
+extern void UiText_SetMessage(void *textElement, u32 messageId, u32 z);
+extern s32 Inventory_GetOwnedCount(u32 itemId);
+extern void UiNumber_SetValue(void *numberElement, s32 formatFlags, s32 value);
+extern void UiElement_SetVisibleWithChildren(void *element, s32 visible);
 
-u32 ItemSelect_DrawItemListRow(O *o, void *sub, s32 unused, u32 idx)
+u32 ItemSelect_DrawItemListRow(ItemSelectRowPanelPrefixView *listPanel, void *rowElements, s32 unused, u32 itemIndex)
 {
-    Tab t = gItemSelectRowIndicatorVisibilityFlags;
-    u32 id = o->f90[idx];
-    s32 z = 0;
-    u32 fl = o->f94[idx];
-    s32 a = 0;
-    R *p;
-    s32 k;
-    s32 i1;
-    s32 i2;
-    void *addr;
-    E *e;
+    ItemSelectIndicatorVisibilityTable indicatorVisibility = gItemSelectRowIndicatorVisibilityFlags;
+    u32 itemId = listPanel->itemIds[itemIndex];
+    s32 isSelectedRow = 0;
+    u32 itemFlags = listPanel->itemFlags[itemIndex];
+    s32 dimItemName = 0;
+    ItemSelectExtendedItemPrefixView *itemRecord;
+    s32 indicatorVariantIndex;
+    s32 firstVisibleIndex;
+    s32 selectedIndex;
+    void *iconPixels;
+    ItemSelectRowElementFlagsView *rowElement;
     u32 r;
 
-    p = SystemData_GetExtendedItemRecord(id);
-    if (p == 0) return z;
-    if (fl & 1) a = 1;
-    UiElement_FindById(sub, 0x2c)->b22 = (fl & 2) != 0;
-    if (o->f1e8 == 0) {
-        i1 = 0;
+    itemRecord = SystemData_GetExtendedItemRecord(itemId);
+    if (itemRecord == 0) return isSelectedRow;
+    if (itemFlags & 1) dimItemName = 1;
+    UiElement_FindById(rowElements, 0x2c)->enabled = (itemFlags & 2) != 0;
+    if (listPanel->listWidget == 0) {
+        firstVisibleIndex = 0;
     } else {
-        i1 = o->f1e8->h9e * o->f1e8->ha6 + (o->f1e8->ha8 + o->f1e8->ha2);
+        firstVisibleIndex = listPanel->listWidget->columnCount * listPanel->listWidget->scrollRow + (listPanel->listWidget->scrollColumn + listPanel->listWidget->cursorColumn);
     }
-    addr = o->f1e4 + ((idx - i1) << 7);
-    r = ItemIcon_CopyTextureAndGetPaletteIndex(addr, id) & 0xff;
-    e = UiElement_FindById(sub, 0x10);
-    UiImage_QueueTextureUpload(e, 0, addr, 0x80);
-    UiImage_SetPaletteIndex(e, r);
-    e = UiElement_FindById(sub, 4);
-    UiText_SetMessage(e, (u16)(id + 0x2af8), 0);
-    e->b27 = a;
-    r = Inventory_GetOwnedCount(id);
-    UiNumber_SetValue(UiElement_FindById(sub, 5), 0, r);
-    k = (s32)p->b5 >= 2 ? (s32)p->b5 - 2 : 0;
-    e = UiElement_FindById(sub, 9);
-    e->b22 = t.r[k].a;
-    e = UiElement_FindById(sub, 10);
-    e->b22 = t.r[k].b;
-    e = UiElement_FindById(sub, 11);
-    e->b22 = t.r[k].c;
-    if (o->f1e8 == 0) {
-        i2 = 0;
+    iconPixels = listPanel->itemIconPixelBuffer + ((itemIndex - firstVisibleIndex) << 7);
+    r = ItemIcon_CopyTextureAndGetPaletteIndex(iconPixels, itemId) & 0xff;
+    rowElement = UiElement_FindById(rowElements, 0x10);
+    UiImage_QueueTextureUpload(rowElement, 0, iconPixels, 0x80);
+    UiImage_SetPaletteIndex(rowElement, r);
+    rowElement = UiElement_FindById(rowElements, 4);
+    UiText_SetMessage(rowElement, (u16)(itemId + 0x2af8), 0);
+    rowElement->halfIntensity = dimItemName;
+    r = Inventory_GetOwnedCount(itemId);
+    UiNumber_SetValue(UiElement_FindById(rowElements, 5), 0, r);
+    indicatorVariantIndex = (s32)itemRecord->b5 >= 2 ? (s32)itemRecord->b5 - 2 : 0;
+    rowElement = UiElement_FindById(rowElements, 9);
+    rowElement->enabled = indicatorVisibility.rows[indicatorVariantIndex].firstIndicatorEnabled;
+    rowElement = UiElement_FindById(rowElements, 10);
+    rowElement->enabled = indicatorVisibility.rows[indicatorVariantIndex].secondIndicatorEnabled;
+    rowElement = UiElement_FindById(rowElements, 11);
+    rowElement->enabled = indicatorVisibility.rows[indicatorVariantIndex].thirdIndicatorEnabled;
+    if (listPanel->listWidget == 0) {
+        selectedIndex = 0;
     } else {
-        i2 = o->f1e8->h9e * (o->f1e8->ha6 + o->f1e8->ha4) + (o->f1e8->ha8 + o->f1e8->ha2);
+        selectedIndex = listPanel->listWidget->columnCount * (listPanel->listWidget->scrollRow + listPanel->listWidget->cursorRow) + (listPanel->listWidget->scrollColumn + listPanel->listWidget->cursorColumn);
     }
-    if (idx == i2) z = 1;
-    e = UiElement_FindById(sub, 0xd);
-    { u32 f; switch (z) { default: f = 0; break; case 0: f = 1; } e->b22 = f; }
-    UiElement_FindById(sub, 0xe)->b22 = z;
-    UiElement_FindById(sub, 1)->b22 = z;
-    UiElement_FindById(sub, 2)->b22 = z;
-    UiElement_FindById(sub, 3)->b22 = z;
-    UiElement_SetVisibleWithChildren(UiElement_FindById(sub, 0x11), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(sub, 0x17), 0);
+    if (itemIndex == selectedIndex) isSelectedRow = 1;
+    rowElement = UiElement_FindById(rowElements, 0xd);
+    { u32 unselectedIndicatorEnabled; switch (isSelectedRow) { default: unselectedIndicatorEnabled = 0; break; case 0: unselectedIndicatorEnabled = 1; } rowElement->enabled = unselectedIndicatorEnabled; }
+    UiElement_FindById(rowElements, 0xe)->enabled = isSelectedRow;
+    UiElement_FindById(rowElements, 1)->enabled = isSelectedRow;
+    UiElement_FindById(rowElements, 2)->enabled = isSelectedRow;
+    UiElement_FindById(rowElements, 3)->enabled = isSelectedRow;
+    UiElement_SetVisibleWithChildren(UiElement_FindById(rowElements, 0x11), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(rowElements, 0x17), 0);
     return 1;
 }

@@ -1,4 +1,4 @@
 #include "types.h"
-void EfxCommand_NoopCleanup(void *p) {
-    if (p == 0) return;
+void EfxCommand_NoopCleanup(void *command) {
+    if (command == 0) return;
 }
