@@ -6063,7 +6063,7 @@ SaveMenu_RunScene kind:function(arm,size=0x48) addr:0x0210cf24
 SaveMenu_SetEncodingSeed kind:function(arm,size=0x10) addr:0x0210cf6c
 SaveMenu_NextEncodingByte kind:function(arm,size=0x20) addr:0x0210cf7c
 SaveMenu_ProbeBackupCapacity kind:function(arm,size=0x84) addr:0x0210cf9c
-func_0210d020 kind:function(arm,size=0x1c) addr:0x0210d020
+SaveMenu_ClearBackupInitializationStoragePrefix kind:function(arm,size=0x1c) addr:0x0210d020
 SaveMenu_ReadBackupBlocking kind:function(arm,size=0x130) addr:0x0210d03c
 SaveMenu_WriteBackupBlocking kind:function(arm,size=0xc4) addr:0x0210d16c
 SaveMenu_HasInvalidDirectoryMarkers kind:function(arm,size=0x5c) addr:0x0210d230
@@ -7721,7 +7721,7 @@ gSceneSubmode kind:bss addr:0x0212615c
 gRequestedSceneId kind:bss addr:0x0212615e
 gCurrentSceneId kind:bss addr:0x02126160
 gPreviousSceneState kind:bss addr:0x02126162
-data_02126168 kind:bss addr:0x02126168
+gSceneDefaultRecordInitializationFlag kind:bss addr:0x02126168
 gSceneDefaultRecordStorage kind:bss addr:0x0212616c
 gSceneCurrentRecordPointerStorage kind:bss addr:0x0212618c
 gFileEntryReadThreadStateAndPathHashSize kind:bss addr:0x02126194
@@ -7819,7 +7819,7 @@ gEfxMapLayerBlueTransitionPairsFx12 kind:bss addr:0x0212872c
 data_02128744 kind:bss addr:0x02128744
 gEfxEnvironmentLayerAlphaTransitionPairFx12 kind:bss addr:0x0212875c
 data_02128764 kind:bss addr:0x02128764
-data_02128768 kind:bss addr:0x02128768
+gEfxSceneRuntimeLoadsUpdatedFlag kind:bss addr:0x02128768
 data_0212876c kind:bss addr:0x0212876c
 gEfxInstanceContextStateSnapshotStorage kind:bss addr:0x02128770
 gEfxInstanceRotationOffsetSnapshot kind:bss addr:0x02128780

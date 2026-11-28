@@ -20798,7 +20798,7 @@ src/main/SaveMenu_NextEncodingByte.c:
     complete
     .text       start:0x0210cf7c end:0x0210cf9c
 
-src/main/func_0210d020.c:
+src/main/SaveMenu_ClearBackupInitializationStoragePrefix.c:
     complete
     .text       start:0x0210d020 end:0x0210d03c
 
