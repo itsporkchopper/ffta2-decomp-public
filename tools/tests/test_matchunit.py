@@ -70,6 +70,33 @@ class AliasTests(unittest.TestCase):
 
 
 class RegistrationTests(unittest.TestCase):
+    def test_grouped_source_cannot_share_an_object_with_registered_assembly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "build").mkdir()
+            src = root / "src/main/Reset.c"
+            src.parent.mkdir(parents=True)
+            src.touch()
+            path = root / "delinks.txt"
+            original = (
+                "    .text       start:0x00001000 end:0x00002000 kind:code align:4\n"
+                "    .rodata     start:0x00002000 end:0x00003000 kind:rodata align:4\n\n"
+                "src/main/Reset.s:\n    complete\n    .text       start:0x00001000 end:0x00001004\n"
+            )
+            path.write_text(original)
+            config = {name: match.Sym(name, "main", addr, 0, "data", "")
+                      for name, addr in (("gTable", 0x2000), ("gEnd", 0x2004))}
+            elf = (bytes(4), [dict(name=".rodata", flags=2, align=4, size=4)], [], {})
+            with patch.object(match, "ROOT", root), patch.object(match, "load_symbols", return_value=config), \
+                    patch.object(match, "module_dirs", return_value=[("main", root)]), \
+                    patch.object(match, "compiler_overrides", return_value={}), \
+                    patch.object(match, "compile_src", return_value=(True, "")), \
+                    patch.object(match, "read_elf", return_value=elf), patch.object(matchunit, "verify_data"), \
+                    patch.object(matchunit, "verify_link_order"):
+                with self.assertRaisesRegex(ValueError, "object path.*src/main/Reset.s"):
+                    matchunit.register(src, [], [(".rodata", "gTable", "gEnd")])
+            self.assertEqual(path.read_text(), original)
+
     def test_data_only_unit_registers_and_rejects_a_second_range_for_the_same_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()

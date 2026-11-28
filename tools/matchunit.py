@@ -188,6 +188,7 @@ def register(src, names, data_ranges):
     path = dict(match.module_dirs())[module] / "delinks.txt"
     suffix = ".thumb.c" if thumb else ".c"
     prior = {f"src/{module}/{sym.name}{suffix}:": (sym.addr, sym.addr + sym.size) for sym in funcs}
+    object_path = rel.with_suffix(".o")
     record = f"{rel}:\n    complete\n"
     record += "".join(f"    {kind:<12}start:0x{start:08x} end:0x{end:08x}\n"
                       for kind, (start, end) in ranges.items())
@@ -216,6 +217,10 @@ def register(src, names, data_ranges):
                     raise ValueError(f"{rel} is already registered with a different range")
                 extending = True
                 continue
+            existing = Path(heading.removesuffix(":"))
+            if existing.suffix in (".c", ".s") and \
+                    existing.with_suffix(".o").as_posix().casefold() == object_path.as_posix().casefold():
+                raise ValueError(f"object path {object_path} collides with {existing}")
             for name, (start, end) in old.items():
                 if name in ranges and start < ranges[name][1] and ranges[name][0] < end:
                     raise ValueError(f"{name} overlaps {heading}")
