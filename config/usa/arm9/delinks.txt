@@ -4880,7 +4880,7 @@ src/main/EfxCommand_Init.c:
     complete
     .text       start:0x0203a21c end:0x0203a24c
 
-src/main/func_0203a24c.c:
+src/main/EfxCommand_NoopCleanup.c:
     complete
     .text       start:0x0203a24c end:0x0203a254
 
@@ -8044,7 +8044,7 @@ src/main/UnitActor_AreAllQueuesEmpty.c:
     complete
     .text       start:0x020643e8 end:0x02064420
 
-src/main/func_02065d80.c:
+src/main/Unit_GetFootprintAndRenderVariant.c:
     complete
     .text       start:0x02065d80 end:0x02065d94
 
