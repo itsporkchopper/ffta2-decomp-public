@@ -1,0 +1,1 @@
+func	func_02111664	ItemInfo_RequestUnitTransitionForCurrentView	keep	Original view-kind producers store 1 or 2, and this wrapper selects the guarded unit-transition mode 0x10 or 8 respectively, preserves the selected-unit update and request status, and returns zero for other views.

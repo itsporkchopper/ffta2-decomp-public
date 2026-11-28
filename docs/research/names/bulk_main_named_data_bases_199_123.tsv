@@ -1,0 +1,1 @@
+data	data_0213053d	gMenuGraphicsFirstStripSlotAlternateSpriteVariantFlagBase	keep	Original named strip producers update bit zero at 0x02130510 plus 0x2d and the renderer selects alternate sprite/affine variants from it, establishing this address base while retaining the exact three-byte owner, other bits, unknown following bytes and original strides and clears.

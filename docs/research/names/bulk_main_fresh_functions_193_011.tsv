@@ -1,0 +1,1 @@
+func	func_020afd00	UiElement_SetAssociatedImagesUseUiPolygonIds	keep	The original setter toggles byte 0x21 bit 0x10 only for following kind-2 images, and UiImage_UpdatePolygonId reads it to select UiImage_NextPolygonId instead of Graphics_AdvancePolygonId before storing byte 0x1b.

@@ -1,0 +1,60 @@
+field	WorldMap_HandleLayoutBMessage|field:T.a|a	originX	keep	The original LDRSH at layout 0x4 supplies rectangle X before the receiver retains its low halfword.
+field	WorldMap_HandleLayoutBMessage|field:T.b|b	originY	keep	The original LDRSH at layout 0x6 supplies rectangle Y before the receiver retains its low halfword.
+field	WorldMap_HandleLayoutBMessage|field:T.c|c	width	keep	The original LDRH at layout 0x8 supplies the rectangle width in r3.
+field	WorldMap_HandleLayoutBMessage|field:T.d|d	height	keep	The original LDRH at layout 0xa supplies the fifth rectangle argument on the stack.
+type	WorldMap_HandleLayoutBMessage|type|T	WorldMapLayoutBGeometryPrefixView	keep	The exact 12-byte layout prefix exposes signed XY and unsigned dimensions while preserving its leading word.
+field	WorldMap_HandleLayoutBMessage|field:O.f6b|f6b	treeSelector	keep	The original byte at object 0x6b is set to one and matched by the input, ordering and root-render selectors.
+field	WorldMap_HandleLayoutBMessage|field:O.f70|f70	renderDepthBase	keep	The original object word at 0x70 supplies the render depth cursor base before the render-counter adjustment.
+type	WorldMap_HandleLayoutBMessage|type|O	WorldMapLayoutBObjectPrefixView	keep	The exact 0x74-byte private prefix exposes the accessed selector byte and depth-base word within the 0x7c-byte object.
+field	WorldMap_HandleLayoutBMessage|field:G.f|f	worldGraLayoutResourceAddress	keep	The original WorldMap_Init stores the shared worldGra layout load result at 0x18c for this layout lookup.
+type	WorldMap_HandleLayoutBMessage|type|G	WorldMapLayoutBResourcePrefixView	keep	The exact 0x190-byte world-map prefix exposes only the shared layout-resource word at 0x18c.
+param	WorldMap_HandleLayoutBMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original receiver is object plus 0x24, where the builder installs the runtime element array.
+param	WorldMap_HandleLayoutBMessage|param:UiElements_BuildFromLayout|b	resourceAddress	keep	The original word is consumed as the shared layout-resource address by the layout-ID lookup.
+param	WorldMap_HandleLayoutBMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original third argument selects literal layout 0xb from the resource lookup table.
+param	WorldMap_HandleLayoutBMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original fourth argument is retained and forwarded as the parent for child-list object construction.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetRect|a	object	keep	The original receiver is the object whose rectangle fields are initialized from the selected layout.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetRect|b	x	keep	The original signed X value reaches r1 before the receiver stores its low halfword at 0x1c.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetRect|c	y	keep	The original signed Y value reaches r2 before the receiver stores its low halfword at 0x1e.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetRect|d	width	keep	The original unsigned layout width reaches r3 before the receiver stores it at 0x20.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetRect|e	height	keep	The original unsigned layout height supplies the stack argument read for the store at 0x22.
+param	WorldMap_HandleLayoutBMessage|param:UiElement_FindById|a	elementStorage	keep	The original lookup receiver is the object element storage at 0x24.
+param	WorldMap_HandleLayoutBMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares this zero ID with descriptor halfwords in the runtime element array.
+param	WorldMap_HandleLayoutBMessage|param:UiElement_UpdateImagePolygonIds|a	elementAddress	keep	The original address receiver identifies the element whose associated kind-2 images receive polygon-ID updates.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetDrawPriority|a	object	keep	The original receiver stores the priority halfword and marks the appropriate object ordering state dirty.
+param	WorldMap_HandleLayoutBMessage|param:UiObj_SetDrawPriority|b	drawPriority	keep	The original word supplies priority 0x63 to a receiver that stores its low halfword.
+param	WorldMap_HandleLayoutBMessage|param:WorldMap_HandleLayoutBMessage|a	object	keep	The original r0 supplies the callback object used for layout initialization and element-zero refresh.
+param	WorldMap_HandleLayoutBMessage|param:WorldMap_HandleLayoutBMessage|b	message	keep	The original r1 points to the message whose first word selects initialization or refresh.
+local	WorldMap_HandleLayoutBMessage|local:WorldMap_HandleLayoutBMessage:line16|t	layoutGeometry	keep	This local receives the selected layout header whose signed XY and unsigned dimensions are read without repairing the null path.
+local	WorldMap_HandleLayoutBMessage|local:WorldMap_HandleLayoutBMessage:line17|f	layoutResourceAddress	keep	This local retains the shared layout-resource address loaded from world-map state 0x18c.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:T.a|a	originX	keep	The original LDRSH at layout 0x4 supplies rectangle X before the receiver retains its low halfword.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:T.b|b	originY	keep	The original LDRSH at layout 0x6 supplies rectangle Y before the receiver retains its low halfword.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:T.c|c	width	keep	The original LDRH at layout 0x8 supplies the rectangle width in r3.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:T.d|d	height	keep	The original LDRH at layout 0xa supplies the fifth rectangle argument on the stack.
+type	WorldMap_HandleAreaViewLayoutCMessage|type|T	WorldMapAreaViewLayoutCGeometryPrefixView	keep	The exact 12-byte layout prefix exposes signed XY and unsigned dimensions while preserving its leading word.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:O.f6b|f6b	treeSelector	keep	The original byte at object 0x6b is set to one and matched by the input, ordering and root-render selectors.
+field	WorldMap_HandleAreaViewLayoutCMessage|field:O.f70|f70	renderDepthBase	keep	The original object word at 0x70 supplies the render depth cursor base before the render-counter adjustment.
+type	WorldMap_HandleAreaViewLayoutCMessage|type|O	WorldMapAreaViewLayoutCObjectPrefixView	keep	The exact 0x74-byte private prefix exposes the accessed selector byte and depth-base word within the 0x7c-byte object.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original receiver is object plus 0x24, where the builder installs the runtime element array.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElements_BuildFromLayout|b	resourceAddress	keep	The original word is consumed as the shared layout-resource address by the layout-ID lookup.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original third argument selects literal layout 0xc from the resource lookup table.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original fourth argument is retained and forwarded as the parent for child-list object construction.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetRect|a	object	keep	The original receiver is the object whose rectangle fields are initialized from the selected layout.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetRect|b	x	keep	The original signed X value reaches r1 before the receiver stores its low halfword at 0x1c.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetRect|c	y	keep	The original signed Y value reaches r2 before the receiver stores its low halfword at 0x1e.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetRect|d	width	keep	The original unsigned layout width reaches r3 before the receiver stores it at 0x20.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetRect|e	height	keep	The original unsigned layout height supplies the stack argument read for the store at 0x22.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_FindById|a	elementStorage	keep	The original lookup receiver is the object element storage at 0x24.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares this zero ID with descriptor halfwords in the runtime element array.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_UpdateImagePolygonIds|a	elementAddress	keep	The original address receiver identifies the element whose associated kind-2 images receive polygon-ID updates.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_SetVisibleWithChildren|a	elementAddress	keep	The original address receiver is element zero whose own and associated-element visibility bits are changed.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_SetVisibleWithChildren|b	visible	keep	The original argument is one only when cached choice is zero and the area-view active word is nonzero.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_SetOpacityWeightWithChildren|a	elementAddress	keep	The original address receiver identifies element zero and the associated span receiving opacity writes.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiElement_SetOpacityWeightWithChildren|b	opacityWeight	keep	The original passes the low byte of effect-slot word 0x4c to the receiver that masks it to five bits.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetDrawPriority|a	object	keep	The original receiver stores the priority halfword and marks the appropriate object ordering state dirty.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:UiObj_SetDrawPriority|b	drawPriority	keep	The original word supplies priority 0x62 to a receiver that stores its low halfword.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:WorldMap_HandleAreaViewLayoutCMessage|a	object	keep	The original r0 supplies the callback object used for layout initialization and element-zero refresh.
+param	WorldMap_HandleAreaViewLayoutCMessage|param:WorldMap_HandleAreaViewLayoutCMessage|b	message	keep	The original r1 points to the message whose first word selects initialization or refresh.
+local	WorldMap_HandleAreaViewLayoutCMessage|local:WorldMap_HandleAreaViewLayoutCMessage:line18|t	layoutGeometry	keep	This local receives the selected layout header whose signed XY and unsigned dimensions are read without repairing the null path.
+local	WorldMap_HandleAreaViewLayoutCMessage|local:WorldMap_HandleAreaViewLayoutCMessage:line19|f	layoutResourceAddress	keep	This local retains the shared layout-resource address loaded from world-map state 0x18c.
+local	WorldMap_HandleAreaViewLayoutCMessage|local:WorldMap_HandleAreaViewLayoutCMessage:line20|h	elementAddress	keep	This unsigned word local retains the element-zero address for visibility and optional opacity updates.
+local	WorldMap_HandleAreaViewLayoutCMessage|local:WorldMap_HandleAreaViewLayoutCMessage:line21|flag	visible	keep	This local becomes one only for cached choice zero with the area-view active word set and also gates polygon refresh.

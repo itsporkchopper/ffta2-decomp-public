@@ -1,0 +1,102 @@
+field	WorldMap_HandleAreaViewLayoutDMessage|field:T.a|a	originX	keep	The original layout-header halfword at 0x4 is loaded signed and forwarded as rectangle X.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:T.b|b	originY	keep	The original layout-header halfword at 0x6 is loaded signed and forwarded as rectangle Y.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:T.c|c	width	keep	The original layout-header halfword at 0x8 is loaded unsigned and forwarded as width.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:T.d|d	height	keep	The original layout-header halfword at 0xa is loaded unsigned and supplied as the fifth rectangle operand.
+type	WorldMap_HandleAreaViewLayoutDMessage|type|T	WorldMapLayoutDHeaderPrefixView	keep	This twelve-byte private layout prefix exposes signed origins and unsigned dimensions while retaining the leading word raw.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:O.f6b|f6b	treeSelector	keep	The original byte at object 0x6b is set to one and compared with tree selectors by the main input, ordering and root-render paths.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:O.f70|f70	renderDepthBase	keep	The original word at object 0x70 is set to 0x20000 and initializes the render depth cursor before inherited-counter subtraction.
+type	WorldMap_HandleAreaViewLayoutDMessage|type|O	WorldMapLayoutDObjectPrefixView	keep	This 0x74-byte private object prefix exposes the tree-selector byte and depth word while retaining all raw gaps.
+field	WorldMap_HandleAreaViewLayoutDMessage|field:X.f4c|f4c	opacityWeight	keep	The original area-entry and exit paths write the complete slot word at 0x4c with values 0 through 31 and this handler forwards its low byte to the five-bit opacity receiver.
+type	WorldMap_HandleAreaViewLayoutDMessage|type|X	WorldMapLayoutDEffectOpacityPrefixView	keep	This 0x50-byte private slot prefix exposes the original opacity word at 0x4c and leaves its transform interval raw.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original receiver is object plus 0x24, where the selected layout runtime elements are constructed.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElements_BuildFromLayout|b	resource	keep	The original resource operand is loaded from world-map context 0x18c.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original physical r2 selects literal layout 0xd before initialization falls through to refresh.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original physical r3 supplies the current object as parent for child-list construction.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetRect|a	object	keep	The original receiver is the layout object whose rectangle and half-size fields are stored.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetRect|b	x	keep	The original signed origin X halfword reaches physical r1 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetRect|c	y	keep	The original signed origin Y halfword reaches physical r2 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetRect|d	width	keep	The original unsigned width halfword reaches physical r3 through the unchanged unsigned word carrier.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetRect|e	height	keep	The original unsigned height halfword supplies the fifth stack argument.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_FindById|a	elementStorage	keep	The original receiver is runtime element storage at object plus 0x24.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares descriptor ID zero and retains its unchecked result use.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_UpdateImagePolygonIds|a	element	keep	The original receiver is the ID-zero element whose following kind-2 images receive polygon updates when visibility passes.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_SetVisibleWithChildren|a	element	keep	The original receiver is element zero and its associated-record span.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_SetVisibleWithChildren|b	visible	keep	The original Boolean combines cached choice 1 with the nonzero area-view latch before low-bit visibility storage.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_SetOpacityWeightWithChildren|a	element	keep	The original receiver is element zero and its associated span when the effect-slot pointer is nonnull, independently of visibility.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiElement_SetOpacityWeightWithChildren|b	opacityWeight	keep	The original slot opacity word is narrowed to a byte before the receiver masks it to five bits.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetDrawPriority|a	object	keep	The original receiver is the UI object initialized by this handler.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:UiObj_SetDrawPriority|b	drawPriority	keep	The original word carrier supplies priority 0x62 to the signed-halfword priority setter.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:WorldMap_HandleAreaViewLayoutDMessage|a	object	keep	The original physical r0 supplies the UI object initialized on message 1 and refreshed on message 8.
+param	WorldMap_HandleAreaViewLayoutDMessage|param:WorldMap_HandleAreaViewLayoutDMessage|b	message	keep	The original physical r1 supplies the first-word message selector while other payload words remain uninterpreted.
+local	WorldMap_HandleAreaViewLayoutDMessage|local:WorldMap_HandleAreaViewLayoutDMessage:line18|t	layoutHeader	keep	The original local receives the selected layout header before its signed-origin and unsigned-size loads, preserving existing null assumptions.
+local	WorldMap_HandleAreaViewLayoutDMessage|local:WorldMap_HandleAreaViewLayoutDMessage:line19|f	layoutResource	keep	The original local holds the layout resource word loaded from world-map context 0x18c.
+local	WorldMap_HandleAreaViewLayoutDMessage|local:WorldMap_HandleAreaViewLayoutDMessage:line20|h	element	keep	The original local holds element-ID-zero lookup output used for visibility and optional opacity updates without a new null guard.
+local	WorldMap_HandleAreaViewLayoutDMessage|local:WorldMap_HandleAreaViewLayoutDMessage:line21|flag	elementVisible	keep	The original Boolean is true only for cached choice 1 with the area-view latch nonzero and also gates image-polygon refresh.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:T.a|a	originX	keep	The original layout-header halfword at 0x4 is loaded signed and forwarded as rectangle X.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:T.b|b	originY	keep	The original layout-header halfword at 0x6 is loaded signed and forwarded as rectangle Y.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:T.c|c	width	keep	The original layout-header halfword at 0x8 is loaded unsigned and forwarded as width.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:T.d|d	height	keep	The original layout-header halfword at 0xa is loaded unsigned and supplied as the fifth rectangle operand.
+type	WorldMap_HandleAreaViewLayoutEMessage|type|T	WorldMapLayoutEHeaderPrefixView	keep	This twelve-byte private layout prefix exposes signed origins and unsigned dimensions while retaining the leading word raw.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:O.f6b|f6b	treeSelector	keep	The original byte at object 0x6b is set to one and compared with tree selectors by the main input, ordering and root-render paths.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:O.f70|f70	renderDepthBase	keep	The original word at object 0x70 is set to 0x20000 and initializes the render depth cursor before inherited-counter subtraction.
+type	WorldMap_HandleAreaViewLayoutEMessage|type|O	WorldMapLayoutEObjectPrefixView	keep	This 0x74-byte private object prefix exposes the tree-selector byte and depth word while retaining all raw gaps.
+field	WorldMap_HandleAreaViewLayoutEMessage|field:X.f4c|f4c	opacityWeight	keep	The original area-entry and exit paths write the complete slot word at 0x4c with values 0 through 31 and this handler forwards its low byte to the five-bit opacity receiver.
+type	WorldMap_HandleAreaViewLayoutEMessage|type|X	WorldMapLayoutEEffectOpacityPrefixView	keep	This 0x50-byte private slot prefix exposes the original opacity word at 0x4c and leaves its transform interval raw.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original receiver is object plus 0x24, where the selected layout runtime elements are constructed.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElements_BuildFromLayout|b	resource	keep	The original resource operand is loaded from world-map context 0x18c.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original physical r2 selects literal layout 0xe before initialization falls through to refresh.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original physical r3 supplies the current object as parent for child-list construction.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetRect|a	object	keep	The original receiver is the layout object whose rectangle and half-size fields are stored.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetRect|b	x	keep	The original signed origin X halfword reaches physical r1 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetRect|c	y	keep	The original signed origin Y halfword reaches physical r2 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetRect|d	width	keep	The original unsigned width halfword reaches physical r3 through the unchanged unsigned word carrier.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetRect|e	height	keep	The original unsigned height halfword supplies the fifth stack argument.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_FindById|a	elementStorage	keep	The original receiver is runtime element storage at object plus 0x24.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares descriptor ID zero and retains its unchecked result use.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_UpdateImagePolygonIds|a	element	keep	The original receiver is the ID-zero element whose following kind-2 images receive polygon updates when visibility passes.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_SetVisibleWithChildren|a	element	keep	The original receiver is element zero and its associated-record span.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_SetVisibleWithChildren|b	visible	keep	The original Boolean combines cached choice 2 with the nonzero area-view latch before low-bit visibility storage.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_SetOpacityWeightWithChildren|a	element	keep	The original receiver is element zero and its associated span when the effect-slot pointer is nonnull, independently of visibility.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiElement_SetOpacityWeightWithChildren|b	opacityWeight	keep	The original slot opacity word is narrowed to a byte before the receiver masks it to five bits.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetDrawPriority|a	object	keep	The original receiver is the UI object initialized by this handler.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:UiObj_SetDrawPriority|b	drawPriority	keep	The original word carrier supplies priority 0x62 to the signed-halfword priority setter.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:WorldMap_HandleAreaViewLayoutEMessage|a	object	keep	The original physical r0 supplies the UI object initialized on message 1 and refreshed on message 8.
+param	WorldMap_HandleAreaViewLayoutEMessage|param:WorldMap_HandleAreaViewLayoutEMessage|b	message	keep	The original physical r1 supplies the first-word message selector while other payload words remain uninterpreted.
+local	WorldMap_HandleAreaViewLayoutEMessage|local:WorldMap_HandleAreaViewLayoutEMessage:line18|t	layoutHeader	keep	The original local receives the selected layout header before its signed-origin and unsigned-size loads, preserving existing null assumptions.
+local	WorldMap_HandleAreaViewLayoutEMessage|local:WorldMap_HandleAreaViewLayoutEMessage:line19|f	layoutResource	keep	The original local holds the layout resource word loaded from world-map context 0x18c.
+local	WorldMap_HandleAreaViewLayoutEMessage|local:WorldMap_HandleAreaViewLayoutEMessage:line20|h	element	keep	The original local holds element-ID-zero lookup output used for visibility and optional opacity updates without a new null guard.
+local	WorldMap_HandleAreaViewLayoutEMessage|local:WorldMap_HandleAreaViewLayoutEMessage:line21|flag	elementVisible	keep	The original Boolean is true only for cached choice 2 with the area-view latch nonzero and also gates image-polygon refresh.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:T.a|a	originX	keep	The original layout-header halfword at 0x4 is loaded signed and forwarded as rectangle X.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:T.b|b	originY	keep	The original layout-header halfword at 0x6 is loaded signed and forwarded as rectangle Y.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:T.c|c	width	keep	The original layout-header halfword at 0x8 is loaded unsigned and forwarded as width.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:T.d|d	height	keep	The original layout-header halfword at 0xa is loaded unsigned and supplied as the fifth rectangle operand.
+type	WorldMap_HandleAreaViewLayoutFMessage|type|T	WorldMapLayoutFHeaderPrefixView	keep	This twelve-byte private layout prefix exposes signed origins and unsigned dimensions while retaining the leading word raw.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:O.f6b|f6b	treeSelector	keep	The original byte at object 0x6b is set to one and compared with tree selectors by the main input, ordering and root-render paths.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:O.f70|f70	renderDepthBase	keep	The original word at object 0x70 is set to 0x20000 and initializes the render depth cursor before inherited-counter subtraction.
+type	WorldMap_HandleAreaViewLayoutFMessage|type|O	WorldMapLayoutFObjectPrefixView	keep	This 0x74-byte private object prefix exposes the tree-selector byte and depth word while retaining all raw gaps.
+field	WorldMap_HandleAreaViewLayoutFMessage|field:X.f4c|f4c	opacityWeight	keep	The original area-entry and exit paths write the complete slot word at 0x4c with values 0 through 31 and this handler forwards its low byte to the five-bit opacity receiver.
+type	WorldMap_HandleAreaViewLayoutFMessage|type|X	WorldMapLayoutFEffectOpacityPrefixView	keep	This 0x50-byte private slot prefix exposes the original opacity word at 0x4c and leaves its transform interval raw.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original receiver is object plus 0x24, where the selected layout runtime elements are constructed.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElements_BuildFromLayout|b	resource	keep	The original resource operand is loaded from world-map context 0x18c.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original physical r2 selects literal layout 0xf before initialization falls through to refresh.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original physical r3 supplies the current object as parent for child-list construction.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetRect|a	object	keep	The original receiver is the layout object whose rectangle and half-size fields are stored.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetRect|b	x	keep	The original signed origin X halfword reaches physical r1 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetRect|c	y	keep	The original signed origin Y halfword reaches physical r2 through the unchanged signed word carrier.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetRect|d	width	keep	The original unsigned width halfword reaches physical r3 through the unchanged unsigned word carrier.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetRect|e	height	keep	The original unsigned height halfword supplies the fifth stack argument.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_FindById|a	elementStorage	keep	The original receiver is runtime element storage at object plus 0x24.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares descriptor ID zero and retains its unchecked result use.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_UpdateImagePolygonIds|a	element	keep	The original receiver is the ID-zero element whose following kind-2 images receive polygon updates when visibility passes.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_SetVisibleWithChildren|a	element	keep	The original receiver is element zero and its associated-record span.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_SetVisibleWithChildren|b	visible	keep	The original Boolean combines cached choice 3 with the nonzero area-view latch before low-bit visibility storage.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_SetOpacityWeightWithChildren|a	element	keep	The original receiver is element zero and its associated span when the effect-slot pointer is nonnull, independently of visibility.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiElement_SetOpacityWeightWithChildren|b	opacityWeight	keep	The original slot opacity word is narrowed to a byte before the receiver masks it to five bits.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetDrawPriority|a	object	keep	The original receiver is the UI object initialized by this handler.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:UiObj_SetDrawPriority|b	drawPriority	keep	The original word carrier supplies priority 0x62 to the signed-halfword priority setter.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:WorldMap_HandleAreaViewLayoutFMessage|a	object	keep	The original physical r0 supplies the UI object initialized on message 1 and refreshed on message 8.
+param	WorldMap_HandleAreaViewLayoutFMessage|param:WorldMap_HandleAreaViewLayoutFMessage|b	message	keep	The original physical r1 supplies the first-word message selector while other payload words remain uninterpreted.
+local	WorldMap_HandleAreaViewLayoutFMessage|local:WorldMap_HandleAreaViewLayoutFMessage:line18|t	layoutHeader	keep	The original local receives the selected layout header before its signed-origin and unsigned-size loads, preserving existing null assumptions.
+local	WorldMap_HandleAreaViewLayoutFMessage|local:WorldMap_HandleAreaViewLayoutFMessage:line19|f	layoutResource	keep	The original local holds the layout resource word loaded from world-map context 0x18c.
+local	WorldMap_HandleAreaViewLayoutFMessage|local:WorldMap_HandleAreaViewLayoutFMessage:line20|h	element	keep	The original local holds element-ID-zero lookup output used for visibility and optional opacity updates without a new null guard.
+local	WorldMap_HandleAreaViewLayoutFMessage|local:WorldMap_HandleAreaViewLayoutFMessage:line21|flag	elementVisible	keep	The original Boolean is true only for cached choice 3 with the area-view latch nonzero and also gates image-polygon refresh.

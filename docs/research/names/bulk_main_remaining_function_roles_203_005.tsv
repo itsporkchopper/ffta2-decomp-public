@@ -1,0 +1,1 @@
+func	func_020621f8	Unit_TestStateFlagOne	keep	The original tail call passes flag index 1 to Unit_TestFlagSafe, whose property-0x27 record test returns mask 0x02 as a Boolean or zero for null/unavailable records, and Unit_IsStateFlagOneClear returns its complement.
