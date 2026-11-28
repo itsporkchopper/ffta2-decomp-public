@@ -7414,8 +7414,8 @@ gUiWindowTimedBattleStartDisplayNodesPathFormatStorage kind:data(any) addr:0x021
 gUiWindowTimedBattleStartDisplayEntriesPathFormatStorage kind:data(any) addr:0x0211e048
 gUiWindowBattleClearPayloadKeyStorage kind:data(any) addr:0x0211e070
 gUiWindowBattleClearLoadKeyStorage kind:data(any) addr:0x0211e080
-data_0211e090 kind:data(any) addr:0x0211e090
-data_0211e0b0 kind:data(any) addr:0x0211e0b0
+gUiWindowGameOverNodeResourcePathFormat kind:data(any) addr:0x0211e090
+gUiWindowGameOverEntryResourcePathFormat kind:data(any) addr:0x0211e0b0
 gUiTextPanelSpecialMessageStringStorage kind:data(any) addr:0x0211e0d0
 gUiWindowUnitSummaryLayoutLoadKeyStorage kind:data(any) addr:0x0211e0d4
 gUiWindowUnitSummaryLayoutKeyStorage kind:data(any) addr:0x0211e0e0
@@ -7687,6 +7687,8 @@ gNnsArchiveStreamThreadMutex kind:bss addr:0x02125428
 gNnsArchiveStreamThreadCommandList kind:bss addr:0x02125440
 gNnsArchiveStreamPlayers kind:bss addr:0x0212544c
 data_02125a1c kind:bss addr:0x02125a1c
+gLanguageResourceIndex kind:bss addr:0x02125a1e
+data_02125a1f kind:bss addr:0x02125a1f
 data_02125a24 kind:bss addr:0x02125a24
 gTaskListHead kind:bss addr:0x02125a28
 gCurrentTask kind:bss addr:0x02125a2c
@@ -7873,6 +7875,9 @@ gGraphicsProjectionMatrixInitialized kind:bss addr:0x02128f4c
 gGraphicsProjectionMatrix kind:bss addr:0x02128f50
 data_02128f90 kind:bss addr:0x02128f90
 data_02128f94 kind:bss addr:0x02128f94
+gSpriteResourceCgArchiveIndexBuffer kind:bss addr:0x02128f98
+gSpriteResourceSstArchiveIndexBuffer kind:bss addr:0x02128f9c
+data_02128fa0 kind:bss addr:0x02128fa0
 gColorZeroAddressAllocationFallbackRequestStorage kind:bss addr:0x02128fa4
 gOamEffectStagingPointerStorage kind:bss addr:0x02128fac
 gSndSequencePlayerCursor kind:bss addr:0x02128fb4
@@ -8143,6 +8148,9 @@ gBattleMenuChoiceConfiguration kind:bss addr:0x0213111c
 gBattleMenuFirstRememberedChoiceValue kind:bss addr:0x02131130
 gBattleMenuFirstRememberedChoiceDisplayRow kind:bss addr:0x02131132
 data_02131133 kind:bss addr:0x02131133
+gBattleMenuSecondRememberedChoiceValue kind:bss addr:0x02131134
+gBattleMenuSecondRememberedChoiceDisplayRow kind:bss addr:0x02131136
+data_02131137 kind:bss addr:0x02131137
 gBattleCurrentUnitAiRuntime kind:bss addr:0x02131168
 gBattleInitializingUnitAiRuntime kind:bss addr:0x0213116c
 gBattleUnitAiScriptWorkerQueueHandleStorage kind:bss addr:0x02131170
