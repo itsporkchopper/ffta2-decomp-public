@@ -1,0 +1,1 @@
+data	data_021189e8	SNDi_DecibelTable	keep	With the exact 0x02118ae8 cut, all 128 signed halfwords match retained primary SNDi_DecibelTable and both original sound-player consumers use base-indexed LDRSH lookups, preserving unchecked indices and the separate 0x600-byte raw suffix.

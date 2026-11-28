@@ -1,0 +1,50 @@
+field	SpriteResource_UpdateLoads|field:SpriteAnimationCommandTableView.e|e	commands	keep	The original starts the command scan at payload plus 0x4 and advances by 0x10 under the signed halfword count.
+param	SpriteResource_UpdateLoads|param:fl|v	resourceKey	keep	The original supplies the request resource key and the helper tests its high bit before graphics-key composition.
+param	SpriteResource_UpdateLoads|param:FileEntry_OpenPacked|a	archiveIndex	keep	The original passes cache 0x3de8 for SST lookup and cache 0x3de4 for CG lookup through this full-width argument.
+param	SpriteResource_UpdateLoads|param:FileEntry_OpenPacked|b	archivePath	keep	The original passes the named SST or CG archive path as the packed-file lookup path.
+param	SpriteResource_UpdateLoads|param:FileEntry_OpenPacked|c	entryIndex	keep	The original passes the SST resource key or the CG resource key with its high bit cleared as the entry index.
+param	SpriteResource_UpdateLoads|param:FileEntry_GetSize|h	fileEntry	keep	The original passes the opened request file entry to the size getter without changing its scalar carrier.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartRead|a	fileEntry	keep	The original passes the SST file entry retained at request 0x14 to the queued read receiver.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartRead|b	destination	keep	The original passes the read-buffer callback allocation stored at request 0x10 as the full-read destination.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartRead|c	byteCount	keep	The original forwards the complete FileEntry_GetSize result as the SST read length.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartReadRange|a	fileEntry	keep	The original passes the CG file entry retained at graphics request 0x14 as the range-read receiver.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartReadRange|b	destination	keep	The original passes the graphics request read buffer at 0x10 as the range-read destination.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartReadRange|c	fileOffsetBytes	keep	The original forwards the graphics-table word at 0x4 to the range-read file-offset argument.
+param	SpriteResource_UpdateLoads|param:FileEntry_StartReadRange|d	byteCount	keep	The original forwards the graphics-table halfword at 0x2 to the range-read byte-count argument.
+param	SpriteResource_UpdateLoads|param:FileEntry_IsDone|h	fileEntry	keep	The original passes retained SST and CG file entries to the completion predicate.
+param	SpriteResource_UpdateLoads|param:FileEntry_Close|h	fileEntry	keep	The original closes completed SST and CG file entries before clearing their retained handle fields.
+param	SpriteResource_UpdateLoads|param:Mem_Free|p	allocation	keep	The original passes completed archive buffers, graphics read buffers and request allocations to the release receiver.
+param	SpriteResource_UpdateLoads|param:List_Append|l	listHead	keep	The original passes the current resource or request list head as the append receiver.
+param	SpriteResource_UpdateLoads|param:List_Append|n	node	keep	The original appends resource entries or a pending request chain through this link-bearing node argument.
+param	SpriteResource_UpdateLoads|param:List_Prepend|l	listHead	keep	The original passes the current palette, frame-table or animation list head to the prepend receiver.
+param	SpriteResource_UpdateLoads|param:List_Prepend|n	node	keep	The original prepends the newly decoded resource node through this link-bearing argument.
+param	SpriteResource_UpdateLoads|param:List_Remove|l	listHead	keep	The original passes the pending-load or graphics-request list head to the removal receiver.
+param	SpriteResource_UpdateLoads|param:List_Remove|n	node	keep	The original removes the supplied request node before freeing or transferring its state.
+param	SpriteResource_UpdateLoads|param:List_FindByKey|l	listHead	keep	The original passes animation, graphics, palette, frame-table or pending-request heads to the key scanner.
+param	SpriteResource_UpdateLoads|param:List_FindByKey|k	entryKey	keep	The original passes resource IDs or composed resource and command keys compared with node word 0xc.
+param	SpriteResource_UpdateLoads|param:MI_CpuFill8|p	destination	keep	The original passes the newly allocated graphics request as the destination cleared before linking.
+param	SpriteResource_UpdateLoads|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero as the fill value for each temporary graphics request.
+param	SpriteResource_UpdateLoads|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x18 as the temporary graphics-request clear size.
+param	SpriteResource_UpdateLoads|param:MI_UncompressLZ8|d	source	keep	The original loads the completed graphics read buffer into r0 and the decompressor reads its header and compressed bytes.
+param	SpriteResource_UpdateLoads|param:MI_UncompressLZ8|s	destination	keep	The original loads the new graphics payload into r1 and the decompressor writes output bytes through that register.
+param	SpriteResource_UpdateLoads|param:SpriteResource_FreeGraphicsRequests|p	graphicsRequests	keep	The original cleanup receiver walks these graphics requests, closes their retained file entries and frees the nodes.
+param	SpriteResource_UpdateLoads|param:SpriteResource_HasAnimationLayer|c	cache	keep	The original availability receiver loads its animation table from cache 0x3dd4.
+param	SpriteResource_UpdateLoads|param:SpriteResource_HasAnimationLayer|a	resourceId	keep	The original availability receiver multiplies this resource identifier by the animation-table stride.
+param	SpriteResource_UpdateLoads|param:SpriteResource_HasAnimationLayer|b	animationId	keep	The original availability receiver adds this animation identifier to the selected resource row.
+param	SpriteResource_UpdateLoads|param:SpriteResource_HasAnimationLayer|j	directionBank	keep	The original inner bank index contributes four times its value to the availability bit index.
+param	SpriteResource_UpdateLoads|param:SpriteResource_HasAnimationLayer|i	layerIndex	keep	The original outer layer index is added to four times the direction bank for the availability bit test.
+param	SpriteResource_UpdateLoads|param:SpriteResource_RetainAnimation|r	animationEntry	keep	The original retain receiver increments this animation node and its palette and frame-table reference counts.
+param	SpriteResource_UpdateLoads|param:SpriteResource_RetainAnimation|c	cache	keep	The original retain receiver reads cache graphics-list head 0x3dc4 when retaining command graphics.
+param	SpriteResource_UpdateLoads|param:SpriteResource_RetainAnimation|a	resourceId	keep	The original retain receiver shifts this resource identifier by 16 before combining it with command graphics IDs.
+param	SpriteResource_UpdateLoads|param:SpriteResource_FindFreeGraphicsEntry|c	cache	keep	The original passes the cache base to the free graphics-entry scan of its 0x18-byte pool at 0xfa0.
+param	SpriteResource_UpdateLoads|param:SpriteResource_FindFreeFrameTableEntry|c	cache	keep	The original passes the cache base to the free frame-table scan of its 0x18-byte pool at 0x3520.
+param	SpriteResource_UpdateLoads|param:SpriteResource_FindFreeAnimationEntry|c	cache	keep	The original passes the cache base to the free animation-entry scan whose 0x28-byte pool starts at offset zero.
+param	SpriteResource_UpdateLoads|param:SpriteResource_FindFreePaletteEntry|c	cache	keep	The original passes the cache base to the free palette-entry scan of its 0x18-byte pool at 0x3970.
+param	SpriteResource_UpdateLoads|param:SpriteResource_AllocBuffer|c	cache	keep	The original allocation receiver calls cache allocator 0x3dd8 and falls back to 0x3ddc only when the first result is zero.
+param	SpriteResource_UpdateLoads|param:SpriteResource_AllocBuffer|n	byteCount	keep	The original forwards graphics sizes or decoded entry lengths to the resource-buffer allocation callbacks through this unchanged carrier.
+param	SpriteResource_UpdateLoads|param:SpriteResource_DecodeArchiveEntry|c	cache	keep	The original decode receiver passes this cache to its primary and auxiliary buffer allocator.
+param	SpriteResource_UpdateLoads|param:SpriteResource_DecodeArchiveEntry|a	archiveData	keep	The original decode receiver passes this loaded SST buffer to PackedResource_FindNode and PackedResource_GetEntry.
+param	SpriteResource_UpdateLoads|param:SpriteResource_DecodeArchiveEntry|b	entryId	keep	The original decoder forwards the narrowed animation selector or selectors 0xf0 and 0xff to packed-entry lookup.
+param	SpriteResource_UpdateLoads|param:SpriteResource_DecodeArchiveEntry|out	decodedDataOut	keep	The original decoder stores the allocated payload pointer through this output before passing it as the LZ destination.
+param	SpriteResource_UpdateLoads|param:SpriteResource_DecodeArchiveEntry|outb	packedEntryOut	keep	The original decoder optionally stores the packed entry header address through this output while preserving its void-pointer declaration.
+local	SpriteResource_UpdateLoads|local:SpriteResource_UpdateLoads:line69|k	commandIndex	keep	The original increments this signed index once per 0x10-byte animation command under the signed command-count bound.

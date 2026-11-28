@@ -1,0 +1,57 @@
+field	ClanPub_SetState|field:ClanPubStateAccess.f7e|f7e	eventKind	keep	The original byte at 0x7e records the content-selection event and selects the state-six request branch.
+field	ClanPub_SetState|field:ClanPubStateAccess.f7f|f7f	delayCounter	keep	The original stores eight at 0x7f and ProcessState decrements that byte before advancing delayed notices.
+field	ClanPub_SetState|field:ClanPubStateAccess.b7|b7	refreshWorkingEntryPending	keep	Bit seven at 0xa8 suppresses the immediate working-entry copy and CopyWorkingEntrySlots later refreshes and clears it after snapshot restoration.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.w0|w0	sizeMode	keep	The copied request word at zero reaches the framed constructor's width and height sizing switch.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.w4|w4	verticalAnchorMode	keep	The copied request word at four controls the constructor's explicit-Y anchoring branch.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.w8|w8	transitionMode	keep	The copied request word at eight becomes the framed window's transition mode.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.wc|wc	frameStyle	keep	The copied request word at 0xc becomes the framed window's frame style.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.h10|h10	xPlacementOperand	keep	The signed request halfword at 0x10 supplies X placement while 0x7fff retains automatic centering.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.h12|h12	yPlacementOperand	keep	The signed request halfword at 0x12 supplies Y placement while 0x7fff retains automatic centering.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.w18|w18	titleSelector	keep	The request word at 0x18 reaches the framed title selector and rectangle selection without asserting that the atlas lookup uses its argument.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.w1c|w1c	revealDelayMode	keep	The message-window constructor forwards request word 0x1c as the text setup's reveal-delay mode.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.h2c|h2c	advanceButtonMask	keep	The request handler copies the halfword at 0x2c and tests it against advance input.
+field	ClanPub_SetState|field:ClanPubMessageRequestStorage.f0|f0	choiceCallbacksEnabled	keep	The request handler copies bit zero at 0x30 to enable host selection and confirmation callbacks.
+field	ClanPub_SetState|field:ClanPubCompositeMenuCreateFlags.b0|b0	hitRegionEnabled	keep	The composite constructor transfers this signed low input bit to the handler's hit-region initialization bit.
+field	ClanPub_SetState|field:ClanPubCompositeMenuCreateFlags.b1|b1	contentPanelOnly	keep	The original state-two bit-one store becomes the composite handler's content-panel-only flag.
+param	ClanPub_SetState|param:MI_CpuFill8|p	destination	keep	The fill calls receive the addresses of the stack composite flags or message request.
+param	ClanPub_SetState|param:MI_CpuFill8|v	fillValue	keep	The fill calls supply zero as the initialization byte value.
+param	ClanPub_SetState|param:MI_CpuFill8|n	byteCount	keep	The original fill lengths are four, 0x34 and 0x24 bytes.
+param	ClanPub_SetState|param:MI_CpuCopy8|src	source	keep	The original state-ten copy reads from the selected entry returned by ClanPub_GetSelectedEntry.
+param	ClanPub_SetState|param:MI_CpuCopy8|dst	destination	keep	The original copy writes to window plus 0xac across the unchanged declared views.
+param	ClanPub_SetState|param:MI_CpuCopy8|n	byteCount	keep	The original copy length is 0x20 bytes and extends across the declared fac and fb4 arrays.
+param	ClanPub_SetState|param:MenuWidget_GetEntryDisplayVariant|a	entryId	keep	The zero-extended entry ID halfword is passed to the saved-entry display-variant lookup.
+param	ClanPub_SetState|param:MenuWidget_CreateCompositeMenu|a	menuKind	keep	The mode-map byte crosses the wide caller declaration into the composite constructor's menu-kind byte.
+param	ClanPub_SetState|param:MenuWidget_CreateCompositeMenu|b	contentId	keep	The entry ID halfword crosses the caller declaration into the composite initialization content ID.
+param	ClanPub_SetState|param:MenuWidget_CreateCompositeMenu|c	inputFlags	keep	The composite constructor reads the two low signed bits from this four-byte input flag object.
+param	ClanPub_SetState|param:ClanPub_GetAdjustedRosterCount|a	clanPubWindow	keep	The receiver uses this ClanPub window's entry count and indexed slot-count storage.
+param	ClanPub_SetState|param:ClanPub_GetAdjustedRosterCount|i	entryIndex	keep	The signed index adds the selected entry's slot count only when nonnegative and below the window's count.
+param	ClanPub_SetState|param:MenuWidget_Destroy|a	widget	keep	The state-four call supplies the existing content-lists widget to the destroy helper.
+param	ClanPub_SetState|param:ClanPub_SetEntrySlots|a	clanPubWindow	keep	The receiver uses this ClanPub window to choose working or indexed entry storage.
+param	ClanPub_SetState|param:ClanPub_SetEntrySlots|idx	entryIndex	keep	The receiver selects working storage for minus one and otherwise computes the original 0x7c-stride entry address.
+param	ClanPub_SetState|param:ClanPub_SetEntrySlots|src	slotValues	keep	The receiver copies words from this source into the entry's six slot positions.
+param	ClanPub_SetState|param:ClanPub_SetEntrySlots|cnt	requestedSlotCount	keep	The signed requested count bounds slot copying together with the independent six-slot limit.
+param	ClanPub_SetState|param:ClanPub_SetEntrySlots|flag	updateEvaluation	keep	The fifth argument gates entry-evaluation update after slot copying for a nonnegative entry index.
+param	ClanPub_SetState|param:ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions|a	clanPubWindow	keep	The receiver scans this window's entry IDs and slot records under its saved-state exclusions.
+param	ClanPub_SetState|param:ClanPub_UpdateSelectedEntryUnitStripFlags|a	clanPubWindow	keep	The receiver reads this window's selected index and entry slots when updating unit-strip flags.
+param	ClanPub_SetState|param:ClanPub_CreatePresetContentLists|a	entryId	keep	The original thunk preserves r0 into the preset constructor's halfword content-ID store.
+param	ClanPub_SetState|param:ClanPub_CreatePresetContentLists|b	selectedEntryIndex	keep	The original thunk preserves r1 into the preset constructor's selected-index byte including 0xff.
+param	ClanPub_SetState|param:Sound_PlayMenuEffect|a	soundEffectId	keep	The sound helper forwards the supplied value as its menu effect ID.
+param	ClanPub_SetState|param:MenuWidget_GetEntryInitialDayCountdown|a	entryId	keep	The entry ID halfword feeds the initial-day-countdown accessor before token 37 is stored.
+param	ClanPub_SetState|param:ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions|a	clanPubWindow	keep	The receiver scans this window's entry IDs and lead slots under its original state exclusions.
+param	ClanPub_SetState|param:MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen|a	entryId	keep	The selected entry ID halfword feeds the saved-entry-state predicate.
+param	ClanPub_SetState|param:UiWindow_CreateMessageRequest|q	requestParameters	keep	The stack request address is passed through UiWindow_CreateMessageRequest to the initialization handler.
+param	ClanPub_SetState|param:MenuWidget_CloseTree|a	widget	keep	The calls pass entry-header, content-lists or composite widget pointers to the tree-close helper.
+param	ClanPub_SetState|param:ClanPub_UpdateUnitStripScrollingEnabled|a	clanPubWindow	keep	The receiver checks this ClanPub window's roster-empty latch before updating strip scrolling.
+param	ClanPub_SetState|param:ClanPub_UpdateUnitStripScrollingEnabled|b	enabled	keep	The receiver compares this supplied value with strip display state and forwards it to the scrolling setter.
+param	ClanPub_SetState|param:ClanPub_PrepareSelectedEntryResourceLoads|a	clanPubWindow	keep	The original receiver retains incoming r0 as the ClanPub window for selected-entry lookup and resource-load flag updates.
+param	ClanPub_SetState|param:ClanPub_GetSelectedEntry|a	clanPubWindow	keep	The receiver uses this window's selected index and count to return its 0x7c-stride entry address.
+param	ClanPub_SetState|param:ClanPub_CreateEntryHeader|a	messageOffset	keep	The original header constructor stores selected-entry byte two as the initialization message-offset byte.
+param	ClanPub_SetState|param:ClanPub_CreateEntryHeader|b	entryIndex	keep	The header constructor stores the supplied selected entry index in its initialization byte.
+param	ClanPub_SetState|param:ClanPub_CreateEntryHeader|c	entryCount	keep	The header constructor stores the supplied entry count in its initialization byte.
+param	ClanPub_SetState|param:ClanPub_CreateEntryHeader|d	layoutResource	keep	The header constructor stores incoming r3 as the layout-resource initialization word.
+param	ClanPub_SetState|param:MenuWidget_SetInteractionEnabled|a	widget	keep	The receiver updates the interaction-disabled bit on this content-lists widget.
+param	ClanPub_SetState|param:MenuWidget_SetInteractionEnabled|b	enabled	keep	The receiver maps zero to disabled and any nonzero argument to enabled.
+param	ClanPub_SetState|param:Graphics_RequestScreenFade|a	fadeMode	keep	The fade receiver decodes the low mode nibble and optional screen override bits from this argument.
+param	ClanPub_SetState|param:Graphics_RequestScreenFade|b	screenSelection	keep	The fade receiver retains this screen selection unless mode bits override it.
+param	ClanPub_SetState|param:Graphics_RequestScreenFade|c	duration	keep	The fade receiver narrows this duration to a halfword before forwarding it while the unused fourth declaration argument remains unchanged.
+local	ClanPub_SetState|local:ClanPub_SetState:line95|resource	layoutResource	keep	The ClanPub resource getter's return is preserved and passed in r3 to the header's layout-resource word.

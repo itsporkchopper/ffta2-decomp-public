@@ -1,0 +1,87 @@
+field	BattleVisual_PresentUnitActionStep|field:UnitVisualLinkAccess.b1b|b1b	animationFacing	keep	The original extracts the link's low facing nibble at 0x1b and forwards it to QueueUnitActionAnimation before the render-source override.
+field	BattleVisual_PresentUnitActionStep|field:UnitStepActionAccess.b34|b34	animationDirection	keep	The action byte at 0x34 reaches both render-copy transitions and their direction-to-delta receiver.
+param	BattleVisual_PresentUnitActionStep|param:Battle_GetUnitBySlotIndex|v	unitSlotIndex	keep	Both calls pass battle-slot indices to the one-based slot getter that returns property 0x4a.
+param	BattleVisual_PresentUnitActionStep|param:MI_CpuFill8|p	destination	keep	The original clears the stack output pair by passing its address as the fill destination.
+param	BattleVisual_PresentUnitActionStep|param:MI_CpuFill8|v	fillValue	keep	The fill call supplies zero for the output pair's initial byte value.
+param	BattleVisual_PresentUnitActionStep|param:MI_CpuFill8|n	byteCount	keep	The fill call supplies exactly eight bytes for the two output words.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_FindUnitLink|f	actionContext	keep	The lookup traverses primary and alternate unit links belonging to this action-context pointer.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_FindUnitLink|id	unit	keep	The link lookup compares this unit value against link offset 0x10.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_FindUnitLink|n	startIndex	keep	The lookup begins matching at this signed list index and retries from zero if necessary.
+param	BattleVisual_PresentUnitActionStep|param:Battle_GetFallbackActionUnitList|f	actionContext	keep	The getter loads the fallback-list pointer from this action context at 0x40.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_GetEffectiveAbilityId|f	actionContext	keep	The receiver selects this action context's ability word or flagged override halfword.
+param	BattleVisual_PresentUnitActionStep|param:SystemData_GetAbilityVisualEntry|v	abilityId	keep	The effective ability ID feeds the visual-entry lookup without changing its range handling.
+param	BattleVisual_PresentUnitActionStep|param:Unit_GetProperty|a	unit	keep	Current and reference units are passed here for property lookups.
+param	BattleVisual_PresentUnitActionStep|param:Unit_GetProperty|b	propertyId	keep	Selector 2 supplies slot codes while selector 8 supplies the unchanged raw flag test.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_CreateTrackedUnitEffect|o	visualState	keep	The receiver prunes and appends nodes through the visual state's tracked-effect list.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_CreateTrackedUnitEffect|id	unit	keep	The receiver converts this unit's property 2 to the common-effect target byte.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ShouldPresentMotionPhaseFirst|it	steps	keep	The predicate reads flags in the supplied current step using the original 0x38 stride.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ShouldPresentMotionPhaseFirst|n	stepCount	keep	The predicate receives one as the count limiting its step scan.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitValueIndicators|a	unit	keep	The value-indicator receiver uses this unit as the primary recipient.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitValueIndicators|b	step	keep	The value-indicator receiver reads this step's count and typed value entries.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitValueIndicators|c	referenceUnit	keep	The action-context unit is forwarded as the optional second indicator recipient.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|a	battleContext	keep	The first argument reaches the state-effect backend as the battle context containing the actor manager.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|b	unit	keep	The state-effect backend applies the supplied step to this current unit.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|c	referenceUnit	keep	The backend retains the action-context unit for reference animation and indicator paths.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|d	step	keep	The wrapper reads flags and state arrays from this step before forwarding their addresses.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|f	stateChangeFlagsOut	keep	The output pointer reaches the cleared two-word shrinking-switch and desaturation request result.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_ApplyUnitVisualStateRecord|h	animationId	keep	The original animation value crosses this u32 prototype carrier into the receiver's u16 animation argument.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueFadeByUnit|a	unit	keep	The fade wrapper looks up the actor belonging to this current unit.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueFadeByUnit|b	stepCount	keep	The caller supplies 0x10 for the fade context's step count.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueFadeByUnit|c	fadeOut	keep	The supplied value one selects the queued fade-out task.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueIndicatorAboveUnit|a	unit	keep	The indicator receiver obtains this unit's render position.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueIndicatorAboveUnit|b	indicatorKind	keep	The receiver uses kind three to adjust and enqueue the corresponding positional indicator.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_StartItemEffectSequence|o	visualState	keep	The item-effect starter reads prepared resources, action context and item ID from this visual state.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_StartItemEffectSequence|a	referenceUnitSlot	keep	The reference unit's low-byte property-2 slot code becomes the mapped sequence's reference target while its original unset path remains.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_StartItemEffectSequence|b	unitSlot	keep	The current unit slot crosses this wide prototype into the starter's byte-sized initial data.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_StartItemEffectSequence|it	step	keep	The item-effect starter tests this step's flags to select the scene-offset scale.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_FindItemEffectResourceEntry|a	itemId	keep	The state item halfword is compared with the counted resource entries' item IDs.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_FindItemEffectResourceEntry|b	itemEffectTable	keep	The prepared-resource address plus 0xc supplies the counted item-effect table.
+param	BattleVisual_PresentUnitActionStep|param:Sound_PlayBattleEffect|v	soundId	keep	The resource entry's halfword at 0xa is passed as the battle-effect sound ID.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit|id	unit	keep	The wrapper looks up this unit's actor before synchronizing texture-upload suppression with palette mode.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueuePaletteOverrideUpdateByUnit|id	unit	keep	The wrapper looks up this unit's actor before queueing the palette override update.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueSoundEffectByUnit|id	unit	keep	The sound wrapper resolves the actor belonging to this processed unit.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueSoundEffectByUnit|a	soundEffectId	keep	The supplied sound value 0x4f is stored in the queued sound command's halfword.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueSoundEffectByUnit|b	delaySteps	keep	The supplied delay 0x18 is stored in the queued sound command's halfword.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementByUnit|id	unit	keep	The displacement wrapper resolves the actor belonging to this current unit.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementByUnit|a	targetTileX	keep	The original sign-extends link byte 0x174 for destination tile X before the backend's byte store.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementByUnit|b	targetTileY	keep	The original sign-extends link byte 0x175 for destination tile Y before the backend's byte store.
+param	BattleVisual_PresentUnitActionStep|param:Mem_AllocHeap5Tail|n	byteCount	keep	The allocator receives 0xc bytes for the displacement visual argument block.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementCallbackByUnit|id	unit	keep	The callback displacement wrapper resolves the actor belonging to this current unit.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementCallbackByUnit|a	targetTileX	keep	The callback branch sign-extends link byte 0x174 before storing the destination X byte.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementCallbackByUnit|b	targetTileY	keep	The callback branch sign-extends link byte 0x175 before storing the destination Y byte.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementCallbackByUnit|fn	callback	keep	The original passes ApplyDisplacementStepVisuals as the deferred displacement callback.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueDisplacementCallbackByUnit|arg	callbackContext	keep	The allocated three-word argument block is stored as the displacement callback context.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitActionAnimation|a	referenceUnit	keep	The animation helper uses this reference unit to derive relative tile direction.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitActionAnimation|b	unit	keep	The animation helper queues animation on this current unit's actor.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitActionAnimation|c	renderSourceUnit	keep	A nonzero render-source unit selects the current unit's direction in the animation helper.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitActionAnimation|d	facing	keep	The original forwards the low facing nibble before the animation helper's conditional override.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueUnitActionAnimation|e	animationId	keep	The animation ID crosses this wide prototype into the helper's halfword argument and 0xff sentinel test.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationWaitByUnit|id	unit	keep	The wrapper resolves this unit's actor for queued animation waits.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueActorRenderCopyTransition|o	visualState	keep	The transition receiver finds render-copy state and actor-manager data through this visual owner.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueActorRenderCopyTransition|a	referenceUnit	keep	The transition receiver uses this reference unit in its target-mode-four direction calculation.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueActorRenderCopyTransition|b	referenceActorUnit	keep	The link render-source unit identifies the transition's reference actor.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueActorRenderCopyTransition|c	copiedActorUnit	keep	The current or next unit identifies the copied actor and its render-copy node.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_QueueActorRenderCopyTransition|e	direction	keep	The original direction byte crosses this wide carrier into the transition receiver's byte argument and Dir_GetDelta.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationByUnit|id	unit	keep	The wrapper resolves this unit's actor before queueing its post-step animation.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationByUnit|a	animationId	keep	The post-step animation halfword supplies the queued animation ID.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationByUnit|b	facing	keep	The original passes facing sentinel 0xff unchanged to the animation queue.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationByUnit|c	animationFlags	keep	The original passes two as the animation-command flags.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationByUnit|d	forceCacheCleanup	keep	The supplied one forces animation-cache cleanup independently of the group-actor comparison.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_HasScaleChangeSteps|e	unitLink	keep	The receiver scans the next unit link's steps using its four-bit count.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationPreloadByUnit|id	unit	keep	The preload wrapper resolves the actor belonging to this next unit.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_QueueAnimationPreloadByUnit|b	animationId	keep	The next link's first animation halfword is passed after the 0xff sentinel check.
+param	BattleVisual_PresentUnitActionStep|param:BattleVisual_HasCommonTargetEffectRequests|e	unitLink	keep	The receiver scans this next unit link's steps for common-target effect requests.
+param	BattleVisual_PresentUnitActionStep|param:EfxCommon_CreateSingleTargetInstance|v	unitSlotIndex	keep	The next link unit's low-byte property-2 slot code supplies the common effect's target slot.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_GetEffectAttachmentPosition|a	unit	keep	The position receiver obtains the action-context unit's effective render position.
+param	BattleVisual_PresentUnitActionStep|param:UnitActor_GetEffectAttachmentPosition|b	positionOut	keep	The receiver writes signed position halfwords and conditionally adjusts Y while leaving the workspace's fourth halfword unused.
+param	BattleVisual_PresentUnitActionStep|param:Battle_StartFourPointCameraMove|a	destinationViewX	keep	Attachment X minus 0x80 reaches the four-point camera curve's destination-view X argument.
+param	BattleVisual_PresentUnitActionStep|param:Battle_StartFourPointCameraMove|b	destinationViewY	keep	Attachment Y minus 0x78 reaches the four-point camera curve's destination-view Y argument.
+param	BattleVisual_PresentUnitActionStep|param:Battle_StartFourPointCameraMove|c	stepCount	keep	The camera receiver forwards the supplied 0x10 movement step count to curve initialization.
+param	BattleVisual_PresentUnitActionStep|param:tst400|h	unit	keep	The inline helper queries this unit's property 8 before testing the unchanged 0x400 mask.
+field	BattleVisual_PresentUnitActionStep|field|p0	shrinkingAnimationSwitchRequested	keep	The backend sets this output word only after requesting the shrinking animation switch and the caller gates its sound on it.
+field	BattleVisual_PresentUnitActionStep|field|p1	paletteDesaturationUpdateRequested	keep	The backend sets this output word after either desaturation setter and the caller gates palette update on it.
+local	BattleVisual_PresentUnitActionStep|local:BattleVisual_PresentUnitActionStep:line62|k	phaseIndex	keep	This index advances through phaseOrder while retaining the tracked-effect branch's partially initialized second entry.
+local	BattleVisual_PresentUnitActionStep|local:BattleVisual_PresentUnitActionStep:line108|rv	motionPhaseFirst	keep	The phase-order predicate returns zero or one to select whether motion precedes state application.
+local	BattleVisual_PresentUnitActionStep|local:BattleVisual_PresentUnitActionStep:line140|v	itemEffectEntry	keep	The item-resource lookup returns this pointer whose alternate sound halfword is read at 0xa.
+local	BattleVisual_PresentUnitActionStep|local:BattleVisual_PresentUnitActionStep:line159|q	displacementVisualArguments	keep	The original stores visual state, displacement step and link pointers in this 12-byte block whose callback reads the first two and frees it.
+local	BattleVisual_PresentUnitActionStep|local:BattleVisual_PresentUnitActionStep:line209|f	actionContext	keep	This local aliases the visual state's action context for the next-unit transition's reference unit and direction.

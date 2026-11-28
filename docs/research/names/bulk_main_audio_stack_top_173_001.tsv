@@ -1,0 +1,1 @@
+data	data_02127cf8	gAudioStreamThreadStackTop	keep	The exact four-byte symbol anchors the original exclusive-high OS_CreateThread argument for stack range 0x021278f8 through 0x02127cf8, with guards at 0x021278f8 and 0x02127cf4 and its own bytes and adjacent 0x02127cfc owner preserved.
