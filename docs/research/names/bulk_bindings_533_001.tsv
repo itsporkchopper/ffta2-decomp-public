@@ -1,0 +1,23 @@
+type	NNSi_SndArcStrmMain|type|S	NnsArchiveStreamPlayerAccessView	keep	The original advances players by 0x174 bytes and uses this bounded access view without reclassifying the embedded stream prefix or wider fader and ADPCM storage.
+field	NNSi_SndArcStrmMain|field:S.f0|f0	activeFlag	keep	The original tests signed bit zero at 0x110 before processing a player and ForceStop uses the same active gate before cancellation.
+field	NNSi_SndArcStrmMain|field:S.f1|f1	playFlag	keep	The original sets signed bit one after issuing NNS_SndStrmStart and tests it before volume updates and stream stopping.
+field	NNSi_SndArcStrmMain|field:S.f2|f2	startFlag	keep	The original consumes signed bit two only when preparation is nonzero and clears it after issuing NNS_SndStrmStart.
+field	NNSi_SndArcStrmMain|field:S.f3|f3	fadeOutFlag	keep	The original tests signed bit three before stopping a player whose fader has finished, matching the retained SDK fade-out flag.
+field	NNSi_SndArcStrmMain|field:S.w114|w114	finishCounter	keep	The original stops when the signed word at 0x114 is zero, matching the SDK counter initialized to the stream block count and decremented after finishing.
+field	NNSi_SndArcStrmMain|field:S.w118|w118	prepareFlag	keep	The original requires the word at 0x118 before starting, matching the SDK preparation flag cleared during setup and set after loading.
+field	NNSi_SndArcStrmMain|field:S.w154|w154	initialVolume	keep	The original indexes the adjustment table with 0x154, matching the SDK initial volume copied from stream archive metadata.
+field	NNSi_SndArcStrmMain|field:S.w158|w158	externalVolume	keep	The original indexes the adjustment table with 0x158, matching the SDK external volume initialized to 127 and updated by its volume setter.
+field	NNSi_SndArcStrmMain|field:S.w15c|w15c	cachedVolume	keep	The original compares against 0x15c and stores the combined adjustment there after calling NNS_SndStrmSetVolume.
+param	NNSi_SndArcStrmMain|param:NnsArcStream_ForceStop|o	player	keep	The original ForceStop receiver uses the archive player for conditional stream stop, cancellation and shutdown under the original mutexes.
+param	NNSi_SndArcStrmMain|param:NNS_SndStrmStart|o	stream	keep	The original passes the player base as its embedded stream and the receiver starts its timer and installs sleep callbacks.
+param	NNSi_SndArcStrmMain|param:NNS_SndStrmSetVolume|o	stream	keep	The original receiver stores stream volume at 0x3c and iterates its channel list to update hardware channel volume.
+param	NNSi_SndArcStrmMain|param:NNS_SndStrmSetVolume|v	volume	keep	The original stores this signed argument before adding each channel adjustment and calculating hardware volume.
+param	NNSi_SndArcStrmMain|param:NNSi_SndFaderUpdate|p	fader	keep	The original passes player 0xe8 to the updater that advances only the counter in the 16-byte fader prefix.
+param	NNSi_SndArcStrmMain|param:NNSi_SndFaderGet|p	fader	keep	The original passes player 0xe8 to the getter that interpolates the four signed fader words without interpreting the following ADPCM bytes.
+param	NNSi_SndArcStrmMain|param:NNSi_SndFaderIsFinished|p	fader	keep	The original passes player 0xe8 to the predicate that compares the fader counter and duration at 0x8 and 0xc.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line39|t	volumeAdjustmentTable	keep	The original uses this signed-halfword table for initial, external and fader volume adjustments through unchanged unchecked indices.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line40|i	playerIndex	keep	The original increments this signed index from zero through three while advancing players by 0x174 bytes.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line41|v	combinedVolumeAdjustment	keep	The original sums three signed table contributions into this scalar before comparing and applying stream volume.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line42|idx	fadeVolumeIndex	keep	The original arithmetic right shift of the fader result by eight produces this unchecked volume-table index.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line43|w	fadeVolumeAdjustment	keep	The original loads the signed table halfword selected by the fader index into this scalar before combining volume contributions.
+local	NNSi_SndArcStrmMain|local:NNSi_SndArcStrmMain:line44|o	player	keep	The original advances this pointer through four archive players and passes it to start, force-stop and volume receivers.

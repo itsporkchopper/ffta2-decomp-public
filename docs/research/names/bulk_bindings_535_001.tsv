@@ -1,0 +1,49 @@
+field	ItemMenu_HandleItemListEvent|field:UiElementHeaderAccess.f8|f8	flagsAndWeights	keep	The original element word at 8 carries the enable and control bits while layout construction initializes its opacity and intensity weights.
+field	ItemMenu_HandleItemListEvent|field:UiListIndexAccess.fa0|fa0	itemCount	keep	The original grid initializer stores total item count at 0xa0 and list input reads that signed halfword as the confirmation bound.
+field	ItemMenu_HandleItemListEvent|field:UiListIndexAccess.fa2|fa2	cursorColumn	keep	The original signed halfword at 0xa2 contributes the cursor column to the flattened visible and selected indices.
+field	ItemMenu_HandleItemListEvent|field:UiListIndexAccess.fa4|fa4	cursorRow	keep	The original signed halfword at 0xa4 contributes the cursor row only to the flattened selected index.
+field	ItemMenu_HandleItemListEvent|field:UiListIndexAccess.fa6|fa6	scrollRow	keep	The original signed halfword at 0xa6 supplies scroll row in both saved index formulas.
+field	ItemMenu_HandleItemListEvent|field:UiListIndexAccess.fa8|fa8	scrollColumn	keep	The original signed halfword at 0xa8 contributes scroll column to both flattened list indices.
+field	ItemMenu_HandleItemListEvent|field:ItemMenuListPanelAccess.f90|f90	hitRects	keep	The original passes panel plus 0x90 to hit-rectangle initialization and registration, and the initializer clears exactly the declared 0x144 bytes.
+field	ItemMenu_HandleItemListEvent|field:ItemMenuListPanelAccess.f1fc|f1fc	equipmentRowIndicatorElement	keep	The original caches element 0x2d here and the row callback changes its enable bit from the named equipment-indicator predicate outside sale mode.
+param	ItemMenu_HandleItemListEvent|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original passes panel plus 0x24 as the layout builder's storage destination.
+param	ItemMenu_HandleItemListEvent|param:UiElements_BuildFromLayout|b	layoutResource	keep	The original passes the menu layout resource as the resource input forwarded to UiResource_FindLayoutById.
+param	ItemMenu_HandleItemListEvent|param:UiElements_BuildFromLayout|c	layoutId	keep	The original supplies layout identifier three to the builder's layout lookup.
+param	ItemMenu_HandleItemListEvent|param:UiElements_BuildFromLayout|d	parentObject	keep	The original supplies the panel as the parent-object input forwarded when initializing child-list elements.
+param	ItemMenu_HandleItemListEvent|param:UiObj_SetRect|o	object	keep	The original passes the panel as the object whose rectangle and pivots the receiver updates.
+param	ItemMenu_HandleItemListEvent|param:UiObj_SetRect|a	xPosition	keep	The original sign-extends layout X into this argument and the receiver stores its low halfword as object X.
+param	ItemMenu_HandleItemListEvent|param:UiObj_SetRect|b	yPosition	keep	The original sign-extends layout Y into this argument and the receiver stores its low halfword as object Y.
+param	ItemMenu_HandleItemListEvent|param:UiObj_SetRect|c	width	keep	The original passes layout width and the receiver stores its halfword width and corresponding half-width pivot.
+param	ItemMenu_HandleItemListEvent|param:UiObj_SetRect|d	height	keep	The original passes layout height on the stack and the receiver stores its halfword height and corresponding half-height pivot.
+param	ItemMenu_HandleItemListEvent|param:UiElement_FindById|a	elementStorage	keep	The original passes panel or child plus 0x24 as the runtime element-storage receiver for lookup.
+param	ItemMenu_HandleItemListEvent|param:UiList_SetItemDrawCallback|w	listWidget	keep	The original passes the cached list widget to the callback setter that writes offset 0xc8.
+param	ItemMenu_HandleItemListEvent|param:UiList_SetItemDrawCallback|fn	itemDrawCallback	keep	The original passes ItemMenu_DrawItemRow as the list widget's item-drawing callback.
+param	ItemMenu_HandleItemListEvent|param:UiList_InitHitRects|w	listWidget	keep	The original passes the cached list widget whose hit-rectangle pointer the receiver stores at 0x8c.
+param	ItemMenu_HandleItemListEvent|param:UiList_InitHitRects|a	hitRects	keep	The original passes panel plus 0x90 as the hit-rectangle storage cleared and populated by the receiver.
+param	ItemMenu_HandleItemListEvent|param:UiList_InitHitRects|b	elementId	keep	The original supplies 0xffff and the receiver forwards it unchanged as the grid hit-rectangle element identifier.
+param	ItemMenu_HandleItemListEvent|param:UiList_InitHitRects|c	skipInitialPopulation	keep	The original receiver stores this argument's low bit at list control bit 12 and skips initial population when the complete argument is nonzero.
+param	ItemMenu_HandleItemListEvent|param:UiList_GetVisibleRowCount|w	listWidget	keep	The original supplies the list widget to the receiver that reads its child's visible-row byte.
+param	ItemMenu_HandleItemListEvent|param:Mem_AllocByCategory|n	byteCount	keep	The original supplies visible-row count times four or 0x80 as the allocation size while preserving the unsigned prototype carrier.
+param	ItemMenu_HandleItemListEvent|param:Mem_AllocByCategory|z	allocationCategory	keep	The original supplies category zero to the allocator's category-to-heap dispatch.
+param	ItemMenu_HandleItemListEvent|param:MI_CpuFill8|p	destination	keep	The original passes each allocated icon buffer as the byte-fill destination.
+param	ItemMenu_HandleItemListEvent|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the fill byte for each icon-buffer initialization.
+param	ItemMenu_HandleItemListEvent|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x80 as the byte extent of each icon-buffer clear.
+param	ItemMenu_HandleItemListEvent|param:ItemIcon_CreateTextureStrip|a	textureNameKey	keep	The original passes gItemIconTextureNameStorage as the texture name key used by lookup and cache reservation.
+param	ItemMenu_HandleItemListEvent|param:ItemIcon_CreateTextureStrip|b	rowCount	keep	The original passes the visible-row byte and the texture constructor stores that count and multiplies it by sixteen for strip height.
+param	ItemMenu_HandleItemListEvent|param:UiImage_SetTexture|a	imageElement	keep	The original passes the cached icon element to the image texture setter.
+param	ItemMenu_HandleItemListEvent|param:UiImage_SetTexture|b	textureResource	keep	The original supplies the newly created icon-strip texture to the setter that writes the element texture word.
+param	ItemMenu_HandleItemListEvent|param:UiObj_ConfigureTransitions|o	object	keep	The original passes the panel as the object whose two transition slots are configured.
+param	ItemMenu_HandleItemListEvent|param:UiObj_ConfigureTransitions|p	transitionDescriptors	keep	The original copies sixteen preset bytes and the receiver consumes them as two eight-byte transition descriptors.
+param	ItemMenu_HandleItemListEvent|param:UiObj_ShowTree|o	object	keep	The original supplies the constructed panel to the tree-show helper after transition configuration.
+param	ItemMenu_HandleItemListEvent|param:Sound_PlayMenuEffect|a	menuEffectId	keep	The original supplies menu sound identifier 0xc after construction and eight after selection changes.
+param	ItemMenu_HandleItemListEvent|param:HitRects_Register|a	hitRects	keep	The original registers panel plus 0x90 on event five.
+param	ItemMenu_HandleItemListEvent|param:HitRects_Unregister|a	hitRects	keep	The original unregisters the same panel hit-rectangle storage on event four.
+param	ItemMenu_HandleItemListEvent|param:UiList_HandleInput|w	listWidget	keep	The original passes the cached list widget as the receiver for menu input processing.
+param	ItemMenu_HandleItemListEvent|param:UiList_HandleInput|a	pressedKeys	keep	The original places Pad_GetPressed's result in physical r1 for the list's confirmation and cancellation input.
+param	ItemMenu_HandleItemListEvent|param:UiList_HandleInput|b	repeatKeys	keep	The original places Pad_GetRepeat's result in physical r2 as the navigation input.
+param	ItemMenu_HandleItemListEvent|param:UiList_HandleInput|c	heldKeys	keep	The original places Pad_GetHeld's result in physical r3 and preserves its raw key bits.
+param	ItemMenu_HandleItemListEvent|param:UiList_HandleInput|d	touchFlags	keep	The original passes Touch_GetFlags on the stack and retains the wider caller declaration despite the receiver's halfword input.
+param	ItemMenu_HandleItemListEvent|param:ItemInfo_SetItem|a	itemId	keep	The original dereferences the selected item halfword for this argument and ItemInfo_SetItem stores that item ID.
+param	ItemMenu_HandleItemListEvent|param:Mem_FreeAny|p	allocation	keep	The original frees each icon-buffer allocation before freeing their pointer-array allocation.
+param	ItemMenu_HandleItemListEvent|param:UiTexture_Release|p	textureResource	keep	The original supplies the icon-strip texture retained at panel 0x1d8 to resource release.
+local	ItemMenu_HandleItemListEvent|local:ItemMenu_HandleItemListEvent:line84|i	visibleRowIndex	keep	The original index is used only for per-visible-row icon-buffer allocation, clearing and destruction.

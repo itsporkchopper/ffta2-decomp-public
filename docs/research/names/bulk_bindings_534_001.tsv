@@ -1,0 +1,25 @@
+type	MenuGraphics_RunKeyedVisualTask|type|R	KeyedVisualCurveRecord	keep	The original phase reader uses 0x10-byte curve records and initializes their allocated keyframe pointer and byte count while retaining the other words.
+type	MenuGraphics_RunKeyedVisualTask|type|S	KeyedVisualStateView	keep	The original creator allocates 0xbc bytes for the visual state and the task reads its phase curves, transform results and control byte.
+field	MenuGraphics_RunKeyedVisualTask|field:S.f10|f10	visualVariantIndex	keep	The original word at 0x10 selects archive-entry triplets for values zero through five and selects the texture rectangle with the original packed-mode adjustment.
+field	MenuGraphics_RunKeyedVisualTask|field:S.b8_0|b8_0	packedPositionMode	keep	The original creator sets this bit when storing two packed coordinates instead of a unit key and the task preserves those distinct position and texture branches.
+field	MenuGraphics_RunKeyedVisualTask|field:S.b8_1|b8_1	phaseCurvesLoaded	keep	The original sets this bit after loading the three phase files and the completion query refuses completion while it remains clear.
+type	MenuGraphics_RunKeyedVisualTask|type|A	KeyedVisualTaskContextPrefixView	keep	The unchanged sixteen-byte task prefix reaches the visual-state pointer at 8 and callback at 0xc while preserving its first two words.
+field	MenuGraphics_RunKeyedVisualTask|field:A.fc|fc	yieldCallback	keep	The original loads the callback at 0xc and calls it with physical r0 equal to one during file, transfer and rendering waits.
+type	MenuGraphics_RunKeyedVisualTask|type|Q	KeyedVisualTextureRectAccessView	keep	The unchanged declared rectangle access view reads only the returned eight-byte XY and size prefix while keeping its trailing declarations unused.
+field	MenuGraphics_RunKeyedVisualTask|field:Q.h0|h0	textureRectX	keep	The original halfword at rectangle offset zero is shifted left by twelve for the starting U coordinate.
+field	MenuGraphics_RunKeyedVisualTask|field:Q.h2|h2	textureRectY	keep	The original halfword at rectangle offset two is shifted left by twelve for the starting V coordinate.
+field	MenuGraphics_RunKeyedVisualTask|field:Q.h4|h4	textureRectWidth	keep	The original rectangle width supplies the U endpoint and the narrowed symmetric horizontal vertex offsets.
+field	MenuGraphics_RunKeyedVisualTask|field:Q.h6|h6	textureRectHeight	keep	The original rectangle height supplies the V endpoint and the narrowed symmetric vertical vertex offsets.
+type	MenuGraphics_RunKeyedVisualTask|type|P	KeyedVisualPaletteTexturePrefixView	keep	The unchanged 0x14-byte texture prefix reaches the palette-size halfword while leaving the texture's other bytes raw.
+field	MenuGraphics_RunKeyedVisualTask|field:P.h12|h12	paletteByteCount	keep	The original halfword at texture 0x12 supplies the palette allocation and transfer byte count, with half that count used for color entries.
+type	MenuGraphics_RunKeyedVisualTask|type|T	KeyedVisualDrawTexturePrefixView	keep	The unchanged 0x3c-byte texture prefix reaches the original format, size codes and texture-address word used by the hardware setup.
+field	MenuGraphics_RunKeyedVisualTask|field:T.b6|b6	textureFormat	keep	The original byte at texture 6 is shifted into format bits 26 onward and format two changes the palette-address shift.
+field	MenuGraphics_RunKeyedVisualTask|field:T.b10|b10	textureWidthSizeCode	keep	The original texture byte at 0x10 is shifted into texture width-size bits starting at bit 20.
+field	MenuGraphics_RunKeyedVisualTask|field:T.b11|b11	textureHeightSizeCode	keep	The original texture byte at 0x11 is shifted into texture height-size bits starting at bit 23.
+field	MenuGraphics_RunKeyedVisualTask|field:T.w38|w38	textureAddress	keep	The original texture word at 0x38 is shifted right by three into the texture-image address field.
+type	MenuGraphics_RunKeyedVisualTask|type|C3	KeyedVisualPaletteColorBytes	keep	The original three bytes hold extracted BGR555 color channels, receive converted channel outputs and are repacked into the palette halfword.
+param	MenuGraphics_RunKeyedVisualTask|param:TC|s	textureUFx12	keep	The original helper shifts the first Fx12 texture input right by eight before narrowing it into the low texture-coordinate halfword.
+param	MenuGraphics_RunKeyedVisualTask|param:TC|t	textureVFx12	keep	The original helper shifts the second Fx12 texture input right by eight before narrowing it into the high texture-coordinate halfword.
+field	MenuGraphics_RunKeyedVisualTask|field|c	paletteColor	keep	The original workspace field stores palette channels through extraction and conversion before repacking the destination BGR555 entry.
+field	MenuGraphics_RunKeyedVisualTask|field|y3c	mapViewY	keep	The original initializes this signed halfword to zero, supplies it as Map_GetViewPosition's second output and subtracts it from draw Y.
+field	MenuGraphics_RunKeyedVisualTask|field|x3e	mapViewX	keep	The original initializes this signed halfword to zero, supplies it as Map_GetViewPosition's first output and subtracts it from draw X.

@@ -1,0 +1,2 @@
+param	BattleMenu_BuildRootChoiceEntries|param:Unit_CanResetMappedTypeAtCurrentTile|a	unit	keep	The original loads the host unit at 0x7c into physical r0 and the predicate forwards that unit to tile-position and derived-property checks.
+field	BattleMenu_BuildRootChoiceEntries|field:BattleRootChoiceListConfigPrefixView.f20|f20	primaryTitleSelector	keep	The original stores two into configuration word 0x20 and the list-window title helper loads that same word as the primary title selector.

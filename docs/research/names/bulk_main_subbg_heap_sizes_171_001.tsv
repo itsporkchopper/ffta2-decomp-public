@@ -1,0 +1,2 @@
+data	data_0211a934	gSubBgCharacterHeapSizesForModesTwoAndThree	keep	The exact 16-byte owner supplies all four SUB BG character-heap byte sizes through GraphicsHeap_Init's original mode 2 and 3 branch and the G2S BG0 through BG3 address receivers.
+data	data_0211a944	gSubBgCharacterHeapSizesForModesFourThroughEightAndTen	keep	The exact 16-byte owner supplies all four SUB BG character-heap byte sizes through GraphicsHeap_Init's original modes 4 through 8 and 10 branch while mode 9 and default retain their separate paths.

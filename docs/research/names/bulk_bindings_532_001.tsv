@@ -1,0 +1,34 @@
+type	WorldMap_Exit|type|G	WorldMapExitResourcePrefixView	keep	This 0x8394-byte cleanup prefix reaches the resource and task pointers and the final area-panel request byte while preserving its raw gaps.
+field	WorldMap_Exit|field:G.fc0|fc0	selectPaletteData	keep	The original initializer stores the selected-palette read buffer at 0xc0 and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fc4|fc4	normalPaletteData	keep	The original initializer stores the normal-palette read buffer at 0xc4 and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fc8|fc8	locaPaletteData	keep	The original initializer stores the loca-palette read buffer at 0xc8 and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fcc|fcc	worldBackPaletteData	keep	The original initializer stores the world-background palette read buffer at 0xcc and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fd0|fd0	worldBack2PaletteData	keep	The original initializer stores the second world-background palette read buffer at 0xd0 and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fd4|fd4	worldMiniData	keep	The original initializer stores the world-mini read buffer at 0xd4 and exit frees that same allocation.
+field	WorldMap_Exit|field:G.fd8|fd8	worldPointData	keep	The original initializer stores the world-point read buffer at 0xd8 and coordinate consumers read its table after the header before exit frees it.
+field	WorldMap_Exit|field:G.fe4|fe4	shipLineData	keep	The original ship-line branch retains its route read buffer at 0xe4 and exit conditionally frees that pointer.
+field	WorldMap_Exit|field:G.fe8|fe8	airLineTexture	keep	The original initializer stores its created air-line texture at 0xe8 and exit conditionally releases and clears it.
+field	WorldMap_Exit|field:G.f144|f144	mapViewWindow	keep	The original creation site stores the WorldMap_HandleMapViewMessage object at 0x144 and exit requests its destruction.
+field	WorldMap_Exit|field:G.f148|f148	areaTextureWindow	keep	The original creation site stores the WorldMap_HandleAreaTextureMessage object at 0x148 and exit requests its destruction.
+field	WorldMap_Exit|field:G.f164|f164	nodeInfoPanel	keep	The original creation site stores the node-info handler object at 0x164 and exit requests its destruction.
+field	WorldMap_Exit|field:G.f168|f168	areaInfoPanel	keep	The original creation site stores the area-info handler object at 0x168 and exit requests its destruction.
+field	WorldMap_Exit|field:G.f16c|f16c	areaViewOverlayWindow	keep	The original creation site stores the area-view overlay handler object at 0x16c and exit requests its destruction.
+field	WorldMap_Exit|field:G.f170|f170	airLineWindow	keep	The original ship-line branch stores the air-line handler object at 0x170 and exit conditionally requests its destruction.
+field	WorldMap_Exit|field:G.f174|f174	menuButton	keep	The original creation site stores the menu-button handler object at 0x174 and exit requests its destruction.
+field	WorldMap_Exit|field:G.f18c|f18c	worldGraLayoutResource	keep	The original initializer stores the world-graphics layout load result at 0x18c and exit frees that loaded resource.
+field	WorldMap_Exit|field:G.f190|f190	sceneUiUpdateTask	keep	The original initializer stores the Scene_UpdateUiTask handle at 0x190 and exit kills that handle.
+field	WorldMap_Exit|field:G.f194|f194	sceneUiDrawTask	keep	The original initializer stores the Scene_DrawUiTask handle at 0x194 and exit kills that handle.
+field	WorldMap_Exit|field:G.f198|f198	deferredTransferFreeTask	keep	The original initializer stores the deferred transfer-source cleanup task at 0x198 and exit kills that handle.
+field	WorldMap_Exit|field:G.f19c|f19c	sceneProjectionSetupTask	keep	The original initializer stores the Scene3D_SetupProjection task at 0x19c and exit kills that handle.
+field	WorldMap_Exit|field:G.f1a0|f1a0	effectUpdateTask	keep	The original initializer stores the Efx_UpdateFrameTask handle at 0x1a0 and exit kills that handle.
+field	WorldMap_Exit|field:G.f1a4|f1a4	rootTreeUpdateTask	keep	The original initializer stores the UiObj_UpdateRootTreesTask handle at 0x1a4 and exit kills that handle.
+field	WorldMap_Exit|field:G.f1a8|f1a8	rootTreeRenderTask	keep	The original initializer stores the orthographic root-tree render task at 0x1a8 and exit kills that handle.
+field	WorldMap_Exit|field:G.f1ac|f1ac	graphicsSubmitTask	keep	The original initializer stores the Graphics_SubmitFrameCommandsTask handle at 0x1ac and exit kills that handle.
+field	WorldMap_Exit|field:G.f836c|f836c	nodeGraTexture	keep	The node-graphics loader stores its created texture at 0x836c and exit conditionally releases and clears it.
+field	WorldMap_Exit|field:G.f8370|f8370	nodeGraPixelBuffer	keep	The area loader allocates 0x600 bytes at 0x8370 and the node-graphics loader fills and uploads that pixel buffer before exit frees it.
+field	WorldMap_Exit|field:G.b8393|b8393	areaPanelVisibilityRequest	keep	The cursor-area updater sets byte 0x8393 alongside area-panel display and both hide and exit paths clear it.
+type	WorldMap_Exit|type|Self	WorldMapExitTaskPrefixView	keep	This sixteen-byte task prefix exposes only the original callback at 0xc while retaining its three preceding words.
+field	WorldMap_Exit|field:Self.wait|wait	yieldCallback	keep	The original callback receives 1 while registry destruction remains pending and 2 after listed effects are released.
+param	WorldMap_Exit|param:WorldMap_Exit|self	exitTask	keep	The original task pointer supplies the suspension callback and is later forwarded unchanged to music fade and unload.
+local	WorldMap_Exit|local:WorldMap_Exit:line73|r5	registryWaitStepCount	keep	The original keeps 1 in this scalar as the scheduler-step wait argument on each nonempty-registry loop.
+local	WorldMap_Exit|local:WorldMap_Exit:line73|r6	registryTargetAddress	keep	The original keeps zero in this scalar and the registry query interprets zero as its whole-registry absence test.
