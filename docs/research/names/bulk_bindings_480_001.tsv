@@ -1,0 +1,73 @@
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Pool.f0|f0	commandBufferStartAddress	keep	The original emitter subtracts this command-buffer allocation base from the advanced write address for its capacity check.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Pool.f4|f4	commandBufferByteCapacity	keep	The original unsigned comparison checks reserved byte usage against this command-buffer capacity word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Pool.f8|f8	commandWriteAddress	keep	The original emitter takes this packet address and advances it by 0xa0 before checking capacity.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|Pool	GraphicsMatrix43QuadCommandBufferPrefixView	keep	The unchanged twelve-byte prefix retains the original command-buffer base, byte capacity and write address.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Blk.w|w	commandTemplateWords	keep	The original five four-word copies and final two-word copy transfer these twenty-two template words into the packet.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|Blk	GraphicsMatrix43QuadTemplateCopyView	keep	The unchanged 0x58-byte declaration is the original template-copy view and does not enlarge the exported header allocation.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f0|f0	polygonMode	keep	The original material word is shifted by four into the polygon-mode field.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.b4|b4	polygonAlpha	keep	The original material alpha byte rejects values at most one and is packed at bit sixteen without an added clamp.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f8|f8	fogEnabled	keep	The original nonzero material test or forced override contributes only polygon fog mask 0x8000.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.fc|fc	textureFormat	keep	The original material format word is packed at texture-image bit twenty-six.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f10|f10	textureCoordinateGenerationMode	keep	The original material word is packed at bit thirty for texture-coordinate generation.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f14|f14	textureWidthCode	keep	The original width word is packed at bit twenty and the named callers supply Texture_GetWidthCode results.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f18|f18	textureHeightCode	keep	The original height word is packed at bit twenty-three and the named callers supply Texture_GetHeightCode results.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f1c|f1c	textureRepeatMode	keep	The original material word is packed at bit sixteen for texture repeat.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f20|f20	textureFlipMode	keep	The original material word is packed at bit eighteen for texture flip.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f24|f24	transparentPaletteZero	keep	The original material word is packed at bit twenty-nine for palette-zero transparency.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f28|f28	textureBaseByteOffset	keep	The original texture byte address is shifted right by three before image-parameter packing.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f2c|f2c	paletteAddressFormat	keep	The original comparison with format two selects a palette-address shift of three instead of four.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Src.f30|f30	paletteBaseByteOffset	keep	The original palette byte address is shifted by the format-dependent amount for the palette command.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|Src	GraphicsMatrix43QuadMaterialView	keep	The unchanged 0x34-byte material view retains the original polygon, fog, texture and palette operand fields and alignment bytes.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f0|f0	materialCommandOpcodes	keep	The original initializer supplies command word 0x2b2a29 for polygon attributes, texture image and palette base.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f4|f4	polygonAttributes	keep	The original emitter combines polygon mode, 0xc0, fog, alpha and resolved polygon ID here.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f8|f8	textureImageParameters	keep	The original emitter combines texture address, format, generation, dimensions, repeat, flip and transparency here.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.fc|fc	paletteBaseOperand	keep	The original emitter stores the format-adjusted palette byte address as this command operand.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f10|f10	matrixAndBeginCommandOpcodes	keep	The original initializer supplies 0x401811 for matrix push, matrix multiply and primitive begin.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f44|f44	clipMatrixRow3X	keep	The original sixteen-word clip-matrix capture at packet 0x14 writes row three X into this signed word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f48|f48	clipMatrixRow3Y	keep	The original sixteen-word clip-matrix capture at packet 0x14 writes row three Y into this signed word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f4c|f4c	clipMatrixRow3Z	keep	The original sixteen-word clip-matrix capture at packet 0x14 writes row three Z into this signed word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f54|f54	primitiveMode	keep	The original emitter stores one as the begin-command operand for its four-vertex quad.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f58|f58	firstVertexCommandOpcodes	keep	The original emitter stores 0x22232220 before color, texture coordinate, vertex and following texture coordinate.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f5c|f5c	vertexColorBgr555	keep	The original emitter zero-extends only color halfword zero into this single color command operand.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f70|f70	middleVertexCommandOpcodes	keep	The original emitter stores 0x22232223 for the middle vertex and texture-coordinate commands.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f8c|f8c	lastVertexCommandOpcode	keep	The original emitter stores command 0x23 before the final XYZ vertex operands.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f98|f98	endAndPopCommandOpcodes	keep	The original trailer copy stores initialized command word 0x1241 here.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f9c|f9c	matrixPopCount	keep	The original trailer copy stores initialized matrix-pop count one here.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f60|f60	vertex0PackedTextureCoordinates	keep	The original vertex 0 UV triple supplies S and T words shifted by eight and narrowed into the packed coordinate halfwords.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f64|f64	vertex0PackedXY	keep	The original vertex 0 X and Y halfwords are packed into this vertex operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f68|f68	vertex0ZWord	keep	The original vertex 0 Z halfword is zero-extended into this separate operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f6c|f6c	vertex1PackedTextureCoordinates	keep	The original vertex 1 UV triple supplies S and T words shifted by eight and narrowed into the packed coordinate halfwords.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f74|f74	vertex1PackedXY	keep	The original vertex 1 X and Y halfwords are packed into this vertex operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f78|f78	vertex1ZWord	keep	The original vertex 1 Z halfword is zero-extended into this separate operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f7c|f7c	vertex2PackedTextureCoordinates	keep	The original vertex 2 UV triple supplies S and T words shifted by eight and narrowed into the packed coordinate halfwords.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f80|f80	vertex2PackedXY	keep	The original vertex 2 X and Y halfwords are packed into this vertex operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f84|f84	vertex2ZWord	keep	The original vertex 2 Z halfword is zero-extended into this separate operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f88|f88	vertex3PackedTextureCoordinates	keep	The original vertex 3 UV triple supplies S and T words shifted by eight and narrowed into the packed coordinate halfwords.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f90|f90	vertex3PackedXY	keep	The original vertex 3 X and Y halfwords are packed into this vertex operand word.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Cmd.f94|f94	vertex3ZWord	keep	The original vertex 3 Z halfword is zero-extended into this separate operand word.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|Cmd	GraphicsMatrix43TexturedQuadCommand	keep	The unchanged 0xa0-byte declaration matches the original emitted quad packet with captured clip matrix, material, four textured vertices and trailer.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Tmp.a|a	positionTestX	keep	The original position-test receiver writes its X result word here in register order.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Tmp.b|b	positionTestY	keep	The original position-test receiver writes its Y result word here in register order.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:Tmp.c|c	positionTestZ	keep	The original position-test receiver writes its Z result word here in register order.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|Tmp	GraphicsMatrix43QuadPositionTestResult	keep	The unchanged three-word view receives position-test XYZ and supplies Z directly as the command depth key.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:P8.a|a	endAndPopCommandOpcodes	keep	The original eight-byte trailer copy carries initialized end-and-pop command word 0x1241.
+field	Graphics_QueueTexturedQuadWithMatrix43|field:P8.b|b	matrixPopCount	keep	The original eight-byte trailer copy carries initialized matrix-pop count one.
+type	Graphics_QueueTexturedQuadWithMatrix43|type|P8	GraphicsMatrix43QuadTrailerWords	keep	The unchanged two-word view copies the original trailer command word and matrix-pop operand.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:pk|hi	textureTFx12	keep	This helper argument supplies texture T whose shifted signed-halfword bits occupy the upper packed operand half.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:pk|lo	textureSFx12	keep	This helper argument supplies texture S whose shifted signed-halfword bits occupy the lower packed operand half.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:pk:line75|h	packedTextureT	keep	This signed halfword retains shifted texture T for the packed upper half.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:pk:line76|l	packedTextureS	keep	This signed halfword retains shifted texture S for the packed lower half.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|p	material	keep	The original material pointer supplies the polygon, fog, texture-image and palette operands.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|a1	transformMatrix43	keep	The original nonzero address is passed to G3_MultMtx43 and zero retains the current transform without a local push or pop.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|a2	vertexPositions	keep	The original pointer supplies twelve halfwords for four XYZ vertices and the first-vertex position test.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|a3	vertexColors	keep	The named callers supply color-halfword arrays and the original receiver reads only element zero for the uniformly colored quad.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|a4	textureCoordinatesFx12	keep	The original pointer supplies S and T words at twelve-byte strides for signed eight-bit-shift packing.
+param	Graphics_QueueTexturedQuadWithMatrix43|param:Graphics_QueueTexturedQuadWithMatrix43|a5	polygonId	keep	The original argument supplies the polygon ID with 0x20 requesting allocation.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line92|r4	drawCommand	keep	This pointer retains the original reserved 0xa0-byte packet through construction, sorted append and clip-matrix capture.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line93|fl	fogAttributeMask	keep	This original temporary is zero or 0x8000 and contributes only the polygon fog bit.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line94|al	resolvedPolygonId	keep	This word retains the supplied or allocated polygon ID before attribute packing.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line95|q	positionTestW	keep	The original position-test receiver writes its separate fourth result word through this local address.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line96|t	positionTestResult	keep	The original receiver writes position-test XYZ here and Z supplies the appended depth key.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line115|w0	firstVertexXHalfword	keep	This original unsigned halfword temporary retains first-vertex X bits for the position-test register writes.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line115|w1	firstVertexYHalfword	keep	This original unsigned halfword temporary retains first-vertex Y bits for the position-test register writes.
+local	Graphics_QueueTexturedQuadWithMatrix43|local:Graphics_QueueTexturedQuadWithMatrix43:line115|w2	firstVertexZHalfword	keep	This original unsigned halfword temporary retains first-vertex Z bits for the position-test register writes.

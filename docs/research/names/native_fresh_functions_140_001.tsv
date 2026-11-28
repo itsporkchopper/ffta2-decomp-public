@@ -1,0 +1,1 @@
+func	func_020c0b90	Battle_PassesAiSelfTargetFootprintGate	keep	The original scorer gates a disallowed self-target through origin membership without actor search state or an allowed tile outside the footprint with search state while preserving the u16 property narrowing and Boolean result.
