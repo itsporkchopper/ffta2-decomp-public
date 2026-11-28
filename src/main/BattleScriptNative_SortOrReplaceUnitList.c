@@ -8,34 +8,34 @@ extern s32 BattleScript_CollectUnitsExcludingFlagOne(u32 *, s32);
 extern s32 BattleScript_CompareUnitsAroundCenter();
 extern u16 gBattleScriptSortCenterX;
 extern u16 gBattleScriptSortCenterY;
-typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; u8 *f2d0; } S;
-typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; u32 *f124; } T;
-s32 BattleScriptNative_SortOrReplaceUnitList(S *s)
+typedef struct BattleUnitListSortVm { u8 pad0[0x208]; s32 result; u8 pad1[0xc4]; u8 *battleContext; } BattleUnitListSortVm;
+typedef struct BattleUnitListSortContext { u8 pad[0x114]; u16 unitCount; u8 pad2[0xe]; u32 *unitKeys; } BattleUnitListSortContext;
+s32 BattleScriptNative_SortOrReplaceUnitList(BattleUnitListSortVm *vm)
 {
-    T *t;
-    u32 buf[12];
-    s32 mode, x, y;
-    t = (T *)s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeSortOrReplaceUnitListArgumentFormat, &mode);
-    MI_CpuFill8(buf, 0, 0x30);
+    BattleUnitListSortContext *battleContext;
+    u32 collectedUnits[12];
+    s32 mode, meanX, meanY;
+    battleContext = (BattleUnitListSortContext *)vm->battleContext;
+    ScriptVm_ReadArguments(vm, gBattleScriptNativeSortOrReplaceUnitListArgumentFormat, &mode);
+    MI_CpuFill8(collectedUnits, 0, 0x30);
     switch (mode) {
     case 0:
-        BattleScript_GetUnitListMeanProjectedPosition(t->f124, t->h114, &x, &y);
-        gBattleScriptSortCenterX = x;
-        gBattleScriptSortCenterY = y;
-        MATH_QSort(t->f124, t->h114, 4, BattleScript_CompareUnitsAroundCenter, 0);
-        s->f208 = t->h114;
+        BattleScript_GetUnitListMeanProjectedPosition(battleContext->unitKeys, battleContext->unitCount, &meanX, &meanY);
+        gBattleScriptSortCenterX = meanX;
+        gBattleScriptSortCenterY = meanY;
+        MATH_QSort(battleContext->unitKeys, battleContext->unitCount, 4, BattleScript_CompareUnitsAroundCenter, 0);
+        vm->result = battleContext->unitCount;
         break;
     case 1: {
-        s32 n = BattleScript_CollectUnitsExcludingFlagOne(buf, 12);
-        s32 i = 0;
+        s32 collectedCount = BattleScript_CollectUnitsExcludingFlagOne(collectedUnits, 12);
+        s32 unitIndex = 0;
         goto c;
     b:
-        t->f124[i] = buf[i];
-        i++;
+        battleContext->unitKeys[unitIndex] = collectedUnits[unitIndex];
+        unitIndex++;
     c:
-        if (i < n) goto b;
-        s->f208 = n;
+        if (unitIndex < collectedCount) goto b;
+        vm->result = collectedCount;
         break;
     }
     }
