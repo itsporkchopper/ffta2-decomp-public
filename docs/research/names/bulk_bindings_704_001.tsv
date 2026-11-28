@@ -1,0 +1,38 @@
+field	ItemInfo_StopUnitView|field|f10	abilityProgressPointers	keep	The original builder stores per-row progress pointers through state 0x10 and this stop path frees that array from heap 4.
+field	ItemInfo_StopUnitView|field|f18	abilityProgressLimits	keep	The original builder uses state 0x18 entries as progress-limit outputs and this stop path frees the same array from heap 4.
+field	ItemInfo_StopUnitView|field|f24	abilityRows	keep	The original state 0x24 is the allocated Unit_BuildAbilityRows destination freed by this stop path.
+param	ItemInfo_StopUnitView|param:Bg_ConfigureSubLayout|a	mode	keep	The original argument selects the sub-background register layout configured by the receiver.
+param	ItemInfo_StopUnitView|param:ResourceHeap_Free|a	heapId	keep	The original first argument selects the resource heap record and this caller supplies heap ID 4.
+param	ItemInfo_StopUnitView|param:ResourceHeap_Free|b	address	keep	The original second word is forwarded as the address passed to Heap_FreeAddress.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:G.f20|f20	taskActive	keep	The original task sets state 0x20 on entry and clears it on exit, matching ItemInfo_IsTaskActive.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:G.f28|f28	permissionViewRequested	keep	The original starter sets state 0x28 before creating the permission task and this worker clears it on shutdown.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:G.f2c|f2c	shutdownRequested	keep	The original task clears state 0x2c before looping until the stop routine sets it.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:G.f38|f38	fullRefreshRequested	keep	The original refresh setter writes state 0x38 and this worker clears it before rebuilding the permission tilemaps.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:G.f3c|f3c	ready	keep	The original worker sets state 0x3c after load and transfer completion, matching ItemInfo_IsReady.
+type	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|type|G	ItemInfoPermissionViewStatePrefixView	keep	The exact 0x40-byte state prefix exposes the task, shutdown, refresh and readiness words while retaining its gaps.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:E.f1c|f1c	screenOffset	keep	The original tilemap word at 0x1c is initialized to minus one and set to the queued screen offset by the transfer receiver.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:E.f20|f20	allocationHeapId	keep	The original tilemap allocator selects word 0x20 as the heap ID for Mem_AllocSigned when the override bit is set.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:E.b0|b0	heapIdOverrideEnabled	keep	The original allocator tests bit zero at 0x24 before loading its heap override from 0x20.
+field	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|field:E.b2|b2	useResourceHeap	keep	The original tilemap allocation and release paths test bit two at 0x24 to use resource heap 4.
+type	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|type|E	ItemInfoPermissionTilemapLoadRecordView	keep	The exact 0x28-byte tilemap record matches the two original clears and the distinct offset and allocation-control fields.
+param	ItemInfo_RunUnitTypeEquipmentPermissionViewTask|param:ItemInfo_RunUnitTypeEquipmentPermissionViewTask|o	task	keep	The original receiver supplies the callback at 0xc used while polling loads, transfers and shutdown.
+field	ItemInfo_StartUnitTypeEquipmentPermissionViewTask|field|f28	permissionViewRequested	keep	The original starter sets state 0x28 immediately before task creation and the worker clears that request on exit.
+field	ItemInfo_StopUnitTypeEquipmentPermissionView|field|f2c	shutdownRequested	keep	The original stop sequence sets state 0x2c after releasing graphics so the permission worker exits.
+field	ItemInfo_StopUnitTypeEquipmentPermissionView|field|f3c	ready	keep	The original stop sequence clears the readiness word at 0x3c returned by ItemInfo_IsReady.
+field	MenuTransition_Start|field:G.f8|f8	transitionActive	keep	The original start guard tests control 0x8 and sets it before either task route, while the runner clears it after the final fade.
+type	MenuTransition_Start|type|G	MenuTransitionControlPrefixView	keep	The exact 16-byte control prefix exposes the transition-active word while preserving neighboring raw words.
+field	MenuTransition_Start|field:O.f8|f8	transitionMode	keep	The original stores the transition selector at task 0x8 for the runner dispatch.
+type	MenuTransition_Start|type|O	MenuTransitionModeTaskPrefixView	keep	The exact 12-byte task prefix exposes the stored mode without classifying the omitted callback word.
+param	MenuTransition_Start|param:Task_Create|a	heapId	keep	The original Task_Create forwards r0 as the allocation heap ID.
+param	MenuTransition_Start|param:Task_Create|fn	entryPoint	keep	The original Task_Create installs r1 as the created task entry address.
+param	MenuTransition_Start|param:Task_Create|sz	stackSize	keep	The original Task_Create uses r2 for coroutine stack allocation, stored stack length and initial stack position.
+param	MenuTransition_Start|param:Task_Create|n	taskId	keep	The original Task_Create stores r3 as the task ID halfword used in ordered insertion.
+param	MenuTransition_Start|param:MenuTransition_RunTask|o	task	keep	The original runner receives the task containing its mode and cooperative callback.
+param	MenuTransition_Start|param:MenuTransition_Start|a	transitionMode	keep	The original first argument is stored unchanged at task 0x8 before the runner dispatch.
+param	MenuTransition_Start|param:MenuTransition_Start|b	task	keep	The original nonnull task runs directly, while a null task selects creation of a new transition task.
+local	MenuTransition_Start|local:MenuTransition_Start:line14|o	createdTask	keep	The original local receives Task_Create and is used to store the requested mode in the new task.
+field	MenuTransition_RunTask|field:Cb.cb|cb	yieldCallback	keep	The original runner invokes the callback at 0xc with one through its direct and macro-expanded wait paths.
+type	MenuTransition_RunTask|type|Cb	MenuTransitionTaskPrefixView	keep	The exact 16-byte task prefix contains the mode at 0x8 and callback at 0xc while retaining its leading words.
+field	MenuTransition_RunTask|field|f8	transitionActive	keep	The original runner clears control 0x8 only after the final fade-completion loop.
+field	MenuTransition_RunTask|field|fc	completionHold	keep	The original setter writes control 0xc and the runner waits for it to become zero before the final fade.
+param	MenuTransition_RunTask|param:MenuTransition_RunTask|p	task	keep	The original receiver supplies the mode and callback used by all original transition branches and waits.

@@ -1,0 +1,1 @@
+func	func_0206da64	UnitActor_HasNoPendingMovementByUnit	keep	The original returns 1 for a missing actor or clear movement-pending mask 0x02 at actor 0xda, which movement begin sets and stepping, camera completion or detach clear before event task 29 synchronizes placement.

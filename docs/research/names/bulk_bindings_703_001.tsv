@@ -1,0 +1,29 @@
+field	ItemInfo_RequestUnitTransition|field|f28	unitTypeEquipmentPermissionViewActive	keep	The original permission-view starter sets state 0x28 and its worker clears it on shutdown, matching this request guard.
+param	ItemInfo_RequestUnitTransition|param:MenuTransition_Start|a	transitionMode	keep	The original first argument selects transition mode 8 or 0x10 in MenuTransition_RunTask.
+param	ItemInfo_RequestUnitTransition|param:MenuTransition_Start|b	taskContextAddress	keep	The original zero second word requests task creation while the alternate receiver branch uses a nonzero word as its task-context address.
+param	ItemInfo_RequestUnitTransition|param:ItemInfo_SetUnit|a	unit	keep	The original receiver stores this word at selectedUnit 0x14 after requesting refresh when it differs.
+param	ItemInfo_RequestUnitTransition|param:ItemInfo_RequestUnitTransition|a	unit	keep	The original preserves the unit argument across the start request and sets it even when the returned request status is zero.
+param	ItemInfo_RequestUnitTransition|param:ItemInfo_RequestUnitTransition|b	selectItemView	keep	The original nonzero input selects mode 8 that starts the item view, while zero selects mode 0x10 that starts the unit view.
+local	ItemInfo_RequestUnitTransition|local:ItemInfo_RequestUnitTransition:line9|r	transitionStartResult	keep	The original saves the start result across ItemInfo_SetUnit and returns it unchanged.
+type	ItemInfo_RunItemViewTask|type|S	ItemInfoViewTaskYieldContext	keep	The exact 16-byte private prefix exposes the callback at 0xc used for cooperative yields.
+param	ItemInfo_RunItemViewTask|param:ItemInfo_LoadViewGraphics|a	viewSelector	keep	The original first word selects item resources with one and unit resources with zero in the graphics loader.
+param	ItemInfo_RunItemViewTask|param:ItemInfo_LoadViewGraphics|s	yieldContext	keep	The original second argument supplies the context whose callback is invoked while resource loads are polled.
+type	ItemInfo_RunUnitViewTask|type|S	ItemInfoViewTaskYieldContext	keep	The exact 16-byte private prefix exposes the callback at 0xc used by the unit-view loop.
+param	ItemInfo_RunUnitViewTask|param:MI_CpuFill8|p	destination	keep	The original clear receiver is gItemInfoStatComparison.
+param	ItemInfo_RunUnitViewTask|param:MI_CpuFill8|v	fillByte	keep	The original clear passes zero as its byte fill value.
+param	ItemInfo_RunUnitViewTask|param:MI_CpuFill8|n	byteCount	keep	The original clear passes 0x14 as its byte count.
+param	ItemInfo_RunUnitViewTask|param:ItemInfo_LoadViewGraphics|a	viewSelector	keep	The original first word selects the unit graphics path with zero and the item path with one.
+param	ItemInfo_RunUnitViewTask|param:ItemInfo_LoadViewGraphics|s	yieldContext	keep	The original second argument supplies the graphics loader polling-yield callback context.
+param	ItemInfo_RunUnitViewTask|param:ItemInfo_RequestDetailView|a	detailView	keep	The original remembered detail-view word is forwarded only when the selected-unit word is nonzero.
+param	ItemInfo_RunUnitViewTask|param:ItemInfo_RebuildDetailContent|a	detailMode	keep	The original detail-panel word at zero selects the detail-content builder dispatch.
+param	ItemInfo_RunUnitViewTask|param:ItemInfo_DrawSprites|a	refreshOamRange	keep	The original nonzero argument gates both clearing the detail OAM range and subsequently queueing sub OAM.
+param	ItemInfo_StartItemViewTask|param:ItemInfo_RunItemViewTask|s	yieldContext	keep	The original scheduler entry receives the context used by the item-view task callback at 0xc.
+param	ItemInfo_StartItemViewTask|param:Task_Create|a	heapId	keep	The original r0 is preserved as the allocation heap argument to Mem_AllocFromHeap.
+param	ItemInfo_StartItemViewTask|param:Task_Create|f	taskEntryPoint	keep	The original r1 is stored at task 0x1c as the stack-backed task entry address.
+param	ItemInfo_StartItemViewTask|param:Task_Create|b	stackByteCount	keep	The original r2 is stored at task 0x50 and contributes to its stack allocation and initial stack address.
+param	ItemInfo_StartItemViewTask|param:Task_Create|c	taskId	keep	The original r3 is stored as the task ID halfword and participates in ordered task insertion.
+param	ItemInfo_StartUnitViewTask|param:ItemInfo_RunUnitViewTask|s	yieldContext	keep	The original scheduler entry receives the context used by the unit-view task callback at 0xc.
+param	ItemInfo_StartUnitViewTask|param:Task_Create|a	heapId	keep	The original r0 supplies the heap argument to Mem_AllocFromHeap.
+param	ItemInfo_StartUnitViewTask|param:Task_Create|f	taskEntryPoint	keep	The original r1 is stored at task 0x1c as the unit-view entry address.
+param	ItemInfo_StartUnitViewTask|param:Task_Create|b	stackByteCount	keep	The original r2 supplies the stack-byte count stored at task 0x50 and used for its initial stack address.
+param	ItemInfo_StartUnitViewTask|param:Task_Create|c	taskId	keep	The original r3 supplies the task ID stored as a halfword and compared during task-list insertion.
