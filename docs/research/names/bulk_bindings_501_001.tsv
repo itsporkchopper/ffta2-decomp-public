@@ -1,0 +1,89 @@
+type	Battle_ProcessQueuedUnitTileInteractions|type|Node	QueuedInteractionUnitPrefixView	keep	The declaration exposes the unit word in a queued interaction record while retaining its unseen link and record fields.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Node.id|id	unit	keep	The original queue producer stores the unit at record offset 0x10 and this processor uses it for footprint and interaction operations.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Cx.f14|f14	pendingTileInteractionList	keep	The original queue producer appends unit records to this list and this processor removes each record after its footprint scan.
+type	Battle_ProcessQueuedUnitTileInteractions|type|Cx	QueuedInteractionWorkContextPrefixView	keep	The declared prefix reaches the pending tile-interaction list at work-context offset 0x14 without describing the larger context.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Pt.b12|b12	interactionProcessed	keep	The original tests this byte to prevent repeated map-entry processing and sets it before creating the interaction result.
+type	Battle_ProcessQueuedUnitTileInteractions|type|Pt	QueuedInteractionMapEntryPrefixView	keep	The declaration exposes only the processed-entry byte needed by the original map-object scan and retains all earlier bytes.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Ob.b35|b35	actionPresentationMode	keep	The original assigns mode 0xc to this action-result byte before appending its unit result.
+type	Battle_ProcessQueuedUnitTileInteractions|type|Ob	QueuedInteractionActionResultPrefixView	keep	The declared prefix reaches the action presentation-mode byte while the allocator retains its larger 0x48-byte record.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Un.f10|f10	unit	keep	The original stores the queued unit in this unit-result word at offset 0x10.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Un.h18|h18	auxPlaybackSelector	keep	Original stores packed tile-data bits 8 through 11 here and the mode-0xc visual path forwards its low byte through the auxiliary-playback normalizer before magic-resource lookup.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Un.n|n	presentationCount	keep	The original increments this four-bit count after building one presentation and preserves its original wrapping behavior.
+field	Battle_ProcessQueuedUnitTileInteractions|field:Un.f1b|f1b	facingDirection	keep	The original narrows battle-slot property 0x30 into this four-bit unit-result direction field.
+type	Battle_ProcessQueuedUnitTileInteractions|type|Un	QueuedInteractionUnitResultPrefixView	keep	The declaration covers only the unit-result prefix through its count and direction carriers while the allocator retains the complete 0x17c-byte result.
+field	Battle_ProcessQueuedUnitTileInteractions|field:L.s6c|s6c	outcomeFlags	keep	Original stores the physical class-0 calculation return as the first outcome word of the 0x2c-byte effect result.
+field	Battle_ProcessQueuedUnitTileInteractions|field:L.s74|s74	effectValue	keep	Original stores the physical class-4 query return at effect-result 0x8 and forwards that value to the class-0 operation.
+field	Battle_ProcessQueuedUnitTileInteractions|field:L.b7c|b7c	unitFlagRemovalBits	keep	Original copies twelve bytes from context 0xc4b4 where native 0x64f records requested removals of previously set unit flags while retaining its direct-write suppression path.
+field	Battle_ProcessQueuedUnitTileInteractions|field:L.b88|b88	unitFlagAdditionBits	keep	Original copies twelve bytes from context 0xc4c0 where native 0x64f records requested additions of previously clear unit flags while retaining its direct-write suppression path.
+type	Battle_ProcessQueuedUnitTileInteractions|type|L	QueuedTileInteractionEffectResultView	keep	The original clears this complete 0x2c-byte result and supplies its outcome, value and two flag-change bitsets to the presentation builder.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetFootprintTiles|buf	tileCoordinatesOut	keep	The receiver writes interleaved footprint X and Y bytes through this output pointer.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetFootprintTiles|id	unit	keep	The receiver queries this unit footprint and battle-slot position.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetFootprintTiles|a	anchorTileX	keep	The receiver uses this X anchor or resolves the current unit X when it is 0xff.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetFootprintTiles|b	anchorTileY	keep	The receiver uses this Y anchor or resolves the current unit Y when it is 0xff.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindFirstEntryAtTile|p	mapObjectContext	keep	The receiver starts the original tile lookup from this context list head.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindFirstEntryAtTile|x	tileX	keep	The receiver matches this byte X coordinate against packed map-entry tile data.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindFirstEntryAtTile|y	tileY	keep	The receiver matches this byte Y coordinate against packed map-entry tile data.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindNextEntryAtTile|p	mapObjectEntry	keep	The receiver starts its next-entry search after this map-object entry.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindNextEntryAtTile|x	tileX	keep	The receiver matches this byte X coordinate against packed map-entry tile data.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_FindNextEntryAtTile|y	tileY	keep	The receiver matches this byte Y coordinate against packed map-entry tile data.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleMapObject_GetTileData|p	mapObjectEntry	keep	The receiver returns the packed tile-data pointer stored in this map-object entry.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendActionResultNode|a	resultListOwner	keep	The receiver appends its newly allocated action result to this owner action list.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitResultNode|q	actionResultNode	keep	The receiver appends the new unit result to one of this action result lists.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitResultNode|a	appendToSelfEffectList	keep	The receiver selects the action self-effect list at offset 0x40 when this argument is nonzero.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitResultNode|b	appendToReactionList	keep	The receiver selects the action reaction list at offset 0x44 when this argument is nonzero and the preceding selector is zero.
+param	Battle_ProcessQueuedUnitTileInteractions|param:func_020621f8|id	unit	keep	The original receiver forwards this queued unit to Unit_TestFlagSafe without changing the operand.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_TestFlagSafe|id	unit	keep	The original supplies the queued unit to this receiver.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_TestFlagSafe|k	flagIndex	keep	The receiver tests the selected safe unit-flag index.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetBattleSlotProperty|id	unit	keep	The original supplies the queued unit to this receiver.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetBattleSlotProperty|k	propertyId	keep	The original selects the unit direction with battle-slot property 0x30.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuFill8|p	destination	keep	The original passes the effect result or flag-change scratch area as the fill destination.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the byte fill value.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuFill8|n	byteCount	keep	The original supplies exact 0x2c-byte result or 0xc-byte bitset fill lengths.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuCopy8|d	source	keep	Original r0 points to the battle-context bitset source in both twelve-byte copies.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuCopy8|s	destination	keep	Original r1 points to the corresponding local effect-result bitset destination in both twelve-byte copies.
+param	Battle_ProcessQueuedUnitTileInteractions|param:MI_CpuCopy8|n	byteCount	keep	The original copies exactly 0xc bytes for each unit-flag change bitset.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_IsFlagFiveSet|id	unit	keep	The original passes the queued unit to this predicate without changing its representation.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_CanTriggerEquipmentRecovery|id	unit	keep	The original passes the queued unit to this predicate without changing its representation.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleCalc_CallFunction|q	calculationContext	keep	The receiver selects a calculation program and VM through the supplied battle calculation context.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleCalc_CallFunction|n	programClassIndex	keep	The original supplies class 4 for the tile value query and class 0 for the apply operation.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleCalc_CallFunction|x	functionIndex	keep	The original selects calculation function 0x4001 through this argument.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleCalc_CallFunction|tab	argumentFormat	keep	The receiver forwards this descriptor to the VM argument-pushing operation.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetAbilityResultAnimationId|id	unit	keep	The receiver selects an animation for this queued unit while preserving its original flag gates.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetAbilityResultAnimationId|k	abilityId	keep	The original supplies ability ID 0x31f to the visual-entry lookup.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetAbilityEmptyResultAnimationId|id	unit	keep	The receiver selects an animation for this queued unit while preserving its original flag gates.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Unit_GetAbilityEmptyResultAnimationId|k	abilityId	keep	The original supplies ability ID 0x31f to the visual-entry lookup.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|g	battleContext	keep	The receiver accesses calculation and entry-script contexts through this battle owner.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|out	presentationOut	keep	The receiver writes the unit presentation at the supplied output pointer.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|arr	effectResults	keep	The original passes the single tile-interaction effect result through this argument.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|count	effectResultCount	keep	The original supplies one effect result to the receiver signed-count traversal.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a5	resultAnimationId	keep	The receiver starts animation selection with this result-animation ID.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a6	emptyResultAnimationId	keep	The receiver uses this animation ID when no included result has outcome bits beyond the phase marker.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a7	selfEffectPass	keep	The receiver filters effect records according to whether their self-effect bit matches this argument.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a8	secondaryPresentationPhase	keep	The receiver uses this argument to select the phase-marker search rather than stopping at the first marker.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a9	sourceUnit	keep	The receiver forwards this unit operand to optional recovery and fallback-hook paths.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|id	presentationUnit	keep	The original supplies the queued unit as the unit receiving this presentation.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a11	weaponItemId	keep	The receiver interprets this argument as the weapon item for the recovery predicate.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a12	abilityId	keep	The receiver uses this argument for ability data and optional script paths.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a13	commandId	keep	The receiver uses this command ID in its exact zero gate for resource recovery.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a14	stateChangeAndFollowupContext	keep	Original forwards the same work-context pointer used for queued interactions and state changes to the presentation receiver follow-up lookup.
+param	Battle_ProcessQueuedUnitTileInteractions|param:BattleResult_BuildUnitPresentation|a15	fallbackHookEnabled	keep	The receiver tests this gate before its optional empty-result fallback hook and the original caller supplies zero.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitStateChangeRecord|a	unit	keep	The receiver stores this queued unit in its state-change record.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitStateChangeRecord|c	fadeOutRequested	keep	Named action-result callers forward the fade-out predicate here and the receiver gives this request priority as state kind 2.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitStateChangeRecord|d	sameUnitSelfEffectRequested	keep	The receiver stores this request in bit 0 and the state processor moves such records to the same-unit self-effect list.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitStateChangeRecord|g	dropQueryOverrideRequested	keep	The receiver stores this request in bit 3 and the state processor uses it to permit the drop-query path.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_AppendUnitStateChangeRecord|h	stateChangeAndFollowupContext	keep	The receiver reserves and appends a state-change record through this shared work context.
+param	Battle_ProcessQueuedUnitTileInteractions|param:List_Remove|n	node	keep	The receiver unlinks this node and returns the updated list head without freeing the record.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_ProcessQueuedUnitTileInteractions|A	resultListOwner	keep	The original appends each processed map-object interaction as an action result under this owner.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_ProcessQueuedUnitTileInteractions|B	battleContext	keep	The original reaches the map-object manager and calculation and flag-change scratch contexts through this pointer.
+param	Battle_ProcessQueuedUnitTileInteractions|param:Battle_ProcessQueuedUnitTileInteractions|C	stateChangeAndFollowupContext	keep	The original consumes this context pending tile-interaction list and uses the same owner for state-change records.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line53|n	queuedInteraction	keep	The original takes this unit record from the pending interaction list and removes it after scanning its footprint.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line54|p	mapObjectEntry	keep	The original walks map-object entries at each footprint tile through this pointer.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line56|r8	unitResultNode	keep	The original retains the newly appended unit result for its unit, direction and presentation writes.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line58|l	interactionEffectResult	keep	The original clears this 0x2c-byte local and fills its outcome, queried value and unit-flag change bitsets.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line59|buf	footprintTiles	keep	Original footprint query writes interleaved byte coordinate pairs into this unchanged twenty-byte stack buffer.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line60|v4c	resultAnimationId	keep	The original stores the result-animation getter return here before forwarding it to the presentation builder.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line62|x	footprintTileX	keep	The original reads this byte from the first coordinate of the indexed footprint pair.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line63|y	footprintTileY	keep	The original reads this byte from the second coordinate of the indexed footprint pair.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line64|cnt	footprintTileCount	keep	The original stores the footprint getter count here and uses it as the scan bound.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line65|i	footprintTileIndex	keep	The original advances this index through the interleaved footprint coordinate pairs.
+local	Battle_ProcessQueuedUnitTileInteractions|local:Battle_ProcessQueuedUnitTileInteractions:line67|v34	equipmentRecoveryEligible	keep	Original retains the equipment-recovery predicate and clears this value when flag five was already set before the tile operation.

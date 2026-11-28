@@ -1,0 +1,71 @@
+field	WorldMap_LoadAreaMap|field:AreaNodeRuntimeAccess.x|x	baseMapX	keep	The original sign-extends point-table X into 0xc and WorldMap_ResetNodeEntryPositions restores node X from this word.
+field	WorldMap_LoadAreaMap|field:AreaNodeRuntimeAccess.y|y	baseMapY	keep	The original sign-extends point-table Y into 0x10 and WorldMap_ResetNodeEntryPositions restores node Y from this word.
+field	WorldMap_LoadAreaMap|field:AreaNodeRuntimeAccess.f1d|f1d	stateEffectCountdown	keep	The original initializes byte 0x1d and WorldMap_UpdateNodeStateEffect tests and decrements its signed countdown between phases.
+field	WorldMap_LoadAreaMap|field:AreaNodeRuntimeAccess.f1e|f1e	stateEffectPhase	keep	WorldMap_UpdateNodeStateEffect dispatches and advances its sequence phases through signed byte 0x1e.
+field	WorldMap_LoadAreaMap|field:AreaNodeRuntimeAccess.f1f|f1f	stateEffectCountdownEnabled	keep	WorldMap_UpdateNodeStateEffect decrements the countdown only when signed byte 0x1f is nonzero.
+field	WorldMap_LoadAreaMap|field:AreaTextureFileAccess.w0|w0	widthPixels	keep	The original signed halfword at file offset 0 becomes descriptor width and the blitter texture width.
+field	WorldMap_LoadAreaMap|field:AreaTextureFileAccess.w2|w2	heightPixels	keep	The original signed halfword at file offset 2 becomes the texture descriptor height.
+field	WorldMap_LoadAreaMap|field:AreaTextureFileAccess.b4|b4	textureFormat	keep	The original signed byte at file offset 4 becomes the texture descriptor format.
+field	WorldMap_LoadAreaMap|field:AreaTextureFileAccess.w6|w6	paletteByteCount	keep	The original sign-extends halfword 6 into the palette upload byte-count argument.
+field	WorldMap_LoadAreaMap|field:AreaTextureFileAccess.d|d	pixelDataPrefix	keep	The original forms pixel data at file offset 0x10 while this declaration retains its one-byte projection.
+field	WorldMap_LoadAreaMap|field:TextureCreateDescriptorAccess.b|b	widthPixels	keep	The original descriptor halfword 2 receives file width and supplies the blitter width.
+field	WorldMap_LoadAreaMap|field:TextureCreateDescriptorAccess.c|c	heightPixels	keep	The original descriptor halfword 4 receives file height before texture creation.
+field	WorldMap_LoadAreaMap|field:TextureCreateDescriptorAccess.d|d	textureFormat	keep	The original descriptor byte 6 receives the signed file format byte.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.f4|f4	baseEffectChoice	keep	The original loads the initial effect choice from definition byte 4 before applying either conditional override.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.f6|f6	firstOverrideEventThreshold	keep	The original applies the first override when nonzero halfword 6 does not exceed the saved event state.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.f8|f8	firstOverrideVariableIndex	keep	The original passes nonzero halfword 8 to SaveData_GetByteVariable for the first override comparison.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.fa|fa	firstOverrideVariableValue	keep	The original compares definition byte 0xa with the first saved-byte result.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.fb|fb	firstConditionalEffectChoice	keep	The original selects nonzero definition byte 0xb after either first override condition succeeds.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.fc|fc	secondOverrideEventThreshold	keep	The original applies the second override when nonzero halfword 0xc does not exceed the saved event state.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.fe|fe	secondOverrideVariableIndex	keep	The original passes nonzero halfword 0xe to SaveData_GetByteVariable for the second override comparison.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.f10|f10	secondOverrideVariableValue	keep	The original compares definition byte 0x10 with the second saved-byte result.
+field	WorldMap_LoadAreaMap|field:AreaNodeConditionAccess.f11|f11	secondConditionalEffectChoice	keep	The original applies nonzero definition byte 0x11 after the first override tests.
+param	WorldMap_LoadAreaMap|param:sprintf|buf	destination	keep	The original passes the stack path buffer as the formatter destination.
+param	WorldMap_LoadAreaMap|param:sprintf|fmt	formatString	keep	The original passes the named resource path format as the formatter second argument.
+param	WorldMap_LoadAreaMap|param:FileEntry_Open|name	path	keep	The original opens its formatted area paths and named node-image path through this argument.
+param	WorldMap_LoadAreaMap|param:FileEntry_GetSize|h	fileEntry	keep	The original passes each opened file entry to the byte-size query.
+param	WorldMap_LoadAreaMap|param:Mem_AllocFromHeap|a	heapId	keep	The original passes heap selector 6 in r0 for these allocations.
+param	WorldMap_LoadAreaMap|param:Mem_AllocFromHeap|b	sizeBytes	keep	The original passes the sign-derived byte-size magnitude in r1 to the allocator.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartRead|h	fileEntry	keep	The original passes the retained texture and area-map file entries as the read handles.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartRead|dst	destination	keep	The original passes each allocated file buffer as the read destination.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartRead|n	byteCount	keep	The original passes the queried file byte size as the complete-read length.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartReadRange|h	fileEntry	keep	The original passes the node-image file entry as the range-read handle.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartReadRange|dst	destination	keep	The original passes the allocated node-image buffer as the range-read destination.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartReadRange|off	fileOffsetBytes	keep	The original multiplies the first node ID by 0x810 for the range-read byte offset.
+param	WorldMap_LoadAreaMap|param:FileEntry_StartReadRange|n	byteCount	keep	The original multiplies the inclusive node count by 0x810 for the range-read byte count.
+param	WorldMap_LoadAreaMap|param:FileEntry_Close|h	fileEntry	keep	The original closes all three retained file entries after the shared completion wait.
+param	WorldMap_LoadAreaMap|param:Mem_Free|p	allocation	keep	The original passes its temporary texture allocation and depth-sort allocation to Mem_Free.
+param	WorldMap_LoadAreaMap|param:SaveData_GetByteVariable|a	variableIndex	keep	The original passes saved-byte indices through the retained u16 parameter declaration.
+param	WorldMap_LoadAreaMap|param:SaveData_GetFlag|a	flagIndex	keep	SaveData_GetFlag uses its argument to select the saved flag while this prototype retains u16 narrowing.
+param	WorldMap_LoadAreaMap|param:SaveData_SetFlag|a	flagIndex	keep	The original narrows node ID plus 0x58d to the saved-flag index.
+param	WorldMap_LoadAreaMap|param:SaveData_SetFlag|b	flagValue	keep	The original passes one as the saved-flag value when restoring the prior effect choice.
+param	WorldMap_LoadAreaMap|param:SaveData_SetByteVariable|a	variableIndex	keep	The original narrows node ID plus 0xe4 to the saved-byte-variable index.
+param	WorldMap_LoadAreaMap|param:SaveData_SetByteVariable|b	value	keep	The original passes the chosen effect low byte as the saved variable value.
+param	WorldMap_LoadAreaMap|param:EfxCommon_CreateInstanceHandleThunk|a	sequenceResourceIndex	keep	The original supplies a byte-narrowed effect choice to the constructor resource-index argument.
+param	WorldMap_LoadAreaMap|param:EfxCommon_CreateInstanceHandleThunk|b	drawTransformMatrixAddress	keep	The original supplies slot offset 0x14 and the constructor stores that address as its draw matrix operand.
+param	WorldMap_LoadAreaMap|param:EfxCommon_CreateInstanceHandleThunk|c	spriteAlphaMultiplierAddress	keep	The original supplies slot offset 0x4c to the constructor sprite-alpha pointer while preserving the mixed source word.
+param	WorldMap_LoadAreaMap|param:EfxCommon_StartCachedInstanceSequenceFromByteId|a	instanceHandle	keep	The original passes the newly returned effect-instance handle to the sequence-start receiver.
+param	WorldMap_LoadAreaMap|param:EfxCommon_StartCachedInstanceSequenceFromByteId|b	sequenceId	keep	The original supplies sequence 1 and the receiver narrows its second argument to one byte.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|obj	yieldContext	keep	The original forwards the task context whose offset 0xc callback the blitter invokes while waiting.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|dst	pixelBuffer	keep	The original passes the area texture pixel-data start as the blitter destination.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|w	textureWidthPixels	keep	The original passes the descriptor width and the blitter halves it to obtain the packed row stride.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|start	firstNodeId	keep	The original passes the first node ID as the blitter inclusive-loop starting value.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|end	lastNodeId	keep	The original passes the final node ID as the blitter inclusive-loop bound.
+param	WorldMap_LoadAreaMap|param:WorldMap_BlitNodeImages|buf	pathBuffer	keep	The original passes its stack buffer for the blitter optional node-path formatting.
+param	WorldMap_LoadAreaMap|param:UiTexture_CreateFromPixelBuffer|a	textureDescriptor	keep	The original passes the eight-byte dimensions and format descriptor copied by texture creation.
+param	WorldMap_LoadAreaMap|param:UiTexture_CreateFromPixelBuffer|b	pixelData	keep	The original passes the area pixel buffer through to the texture upload preparation receiver.
+param	WorldMap_LoadAreaMap|param:UiTexture_CreateFromPixelBuffer|c	resourceName	keep	The texture creation receiver uses this argument to find or reserve its named cache entry.
+param	WorldMap_LoadAreaMap|param:UiTexture_AddPaletteFromMemory|a	textureResource	keep	The original passes the newly created area texture as the palette attachment owner.
+param	WorldMap_LoadAreaMap|param:UiTexture_AddPaletteFromMemory|b	paletteData	keep	The original adds the file palette offset to the pixel-data start for this palette source.
+param	WorldMap_LoadAreaMap|param:UiTexture_AddPaletteFromMemory|c	byteCount	keep	The original sign-extends file halfword 6 into this palette upload length.
+param	WorldMap_LoadAreaMap|param:alloc|sz	signedSizeBytes	keep	The inline allocation helper derives magnitude and placement from this signed byte size.
+param	WorldMap_LoadAreaMap|param:alloc2|sz	signedSizeBytes	keep	The inline allocation helper derives magnitude and placement from this signed byte size.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line146|buf	pathBuffer	keep	The original uses this 0x30-byte stack buffer for area paths and optional node-image paths.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line150|img	areaTextureData	keep	The original retains this texture-file allocation for header and pixel access until uploads complete.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line152|start	firstNodeId	keep	The original loads range byte 1 for the first node-image record and definition index.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line152|end	lastNodeId	keep	The original loads range byte 2 for the inclusive final node-image and definition index.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line152|j	localNodeIndex	keep	The original advances this local index once per node for coordinate and runtime-record stores.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line154|tm	savedEventState	keep	The original retains EventScript_GetSavedEventState output for both definition threshold comparisons.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line156|pts	nodePointTable	keep	The original forms the signed coordinate-pair table at area-file offset 8.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line266|x	savedChoice	keep	The original reads the saved node choice here before preserving choice 9 or writing the new choice.
+local	WorldMap_LoadAreaMap|local:WorldMap_LoadAreaMap:line276|x	priorEffectChoice	keep	The original reads the prior nonzero choice here before setting the change flag and replacing choice 9.

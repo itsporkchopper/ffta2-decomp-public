@@ -1,0 +1,1 @@
+data	data_ov004_0213dd80	gAuctionBidderSlotTransferCounts	keep	With the exact 0x0213dd86 cut retained in the original eight-byte allocation, all three OV004-qualified consumers read signed slot transfer counts for immediate increments, animated transfers or preview quantities while preserving unchecked indexes and the final two anonymous bytes.
