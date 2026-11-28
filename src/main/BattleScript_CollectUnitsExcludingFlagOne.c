@@ -25,7 +25,15 @@ c1:
     MATH_QSort(unitKeys, unitCount, 4, BattleScript_CompareUnitPresence, 0);
     goto c2;
 b2:
-    if (unitKeys[unitIndex] == 0) { unitCount = unitIndex + 1; goto out; }
+    if (unitKeys[unitIndex] == 0) {
+#ifdef BUGFIX
+        unitCount = unitIndex;
+#else
+        //! @bug The returned count includes the first empty slot.
+        unitCount = unitIndex + 1;
+#endif
+        goto out;
+    }
     unitIndex++;
 c2:
     if (unitIndex < unitCount) goto b2;
