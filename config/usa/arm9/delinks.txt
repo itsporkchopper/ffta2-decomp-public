@@ -23434,7 +23434,7 @@ src/main/EfxCommand_EnsureNodeTransformTree.c:
     complete
     .text       start:0x0203a4cc end:0x0203a58c
 
-src/main/func_020c0b90.c:
+src/main/Battle_PassesAiSelfTargetFootprintGate.c:
     complete
     .text       start:0x020c0b90 end:0x020c0c70
 
