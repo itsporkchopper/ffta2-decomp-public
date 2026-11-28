@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 
 extern struct { Node *p0; u32 p4; } gEfxAuxSharedPlaybackHeadAndResource;
-extern u8 data_02127cf8[];
+extern u8 gAudioStreamThreadStackTop[];
 extern void DList_Remove(Node *, u8 *);
 extern void Mem_FreeAny(Node *);
 extern void EfxAux_FreeSharedPlaybackBuffersAndNodes(void);
@@ -29,7 +29,7 @@ c:
     if (n != 0) goto b;
 e:
     if (n == 0) return 0;
-    DList_Remove(m, data_02127cf8 + 4);
+    DList_Remove(m, gAudioStreamThreadStackTop + 4);
     if (gEfxAuxSharedPlaybackHeadAndResource.p0 == 0) EfxAux_FreeSharedPlaybackBuffersAndNodes();
     Mem_FreeAny(m);
     return 1;

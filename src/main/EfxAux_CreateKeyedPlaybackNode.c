@@ -7,7 +7,7 @@ typedef struct Node {
 } Node;
 
 extern struct { Node *p0; u32 p4; } gEfxAuxSharedPlaybackHeadAndResource;
-extern u8 data_02127cf8[];
+extern u8 gAudioStreamThreadStackTop[];
 extern void EfxAux_AllocPlaybackBuffers(u32);
 extern Node *Mem_AllocByCategory(u32, u32);
 extern void DList_Append(Node *, void *);
@@ -30,6 +30,6 @@ Node *EfxAux_CreateKeyedPlaybackNode(u8 key)
     }
     m = Mem_AllocByCategory(0x18, 2);
     m->f8 = key;
-    DList_Append(m, data_02127cf8 + 4);
+    DList_Append(m, gAudioStreamThreadStackTop + 4);
     return m;
 }

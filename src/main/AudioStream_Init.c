@@ -5,7 +5,7 @@ extern u8 gAudioStreamActive;
 extern u8 gAudioStreamFile[];
 extern u8 data_021277e4;
 extern u8 gAudioStreamThread[];
-extern u8 data_02127cf8[];
+extern u8 gAudioStreamThreadStackTop[];
 extern u32 gAudioStreamVolume;
 extern u32 gAudioStreamAppliedVolume;
 extern u32 gAudioStreamFadeStepsRemaining;
@@ -24,7 +24,7 @@ void AudioStream_Init(void)
     FS_InitFile(gAudioStreamFile);
     AudioStream_AllocBuffers();
     data_021277e4 = 0;
-    OS_CreateThread(gAudioStreamThread, AudioStream_ThreadMain, 0, data_02127cf8, 0x400, 0xf);
+    OS_CreateThread(gAudioStreamThread, AudioStream_ThreadMain, 0, gAudioStreamThreadStackTop, 0x400, 0xf);
     OS_WakeupThreadDirect(gAudioStreamThread);
     gAudioStreamVolume = 0x1360f0;
     gAudioStreamAppliedVolume = 0x1360f0;

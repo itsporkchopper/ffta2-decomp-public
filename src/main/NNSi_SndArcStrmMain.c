@@ -25,7 +25,7 @@ typedef struct NnsArchiveStreamPlayerAccessView {
 
 
 extern NnsArchiveStreamPlayerAccessView gNnsArchiveStreamPlayers[];
-extern const s16 data_021189e8[];
+extern const s16 SNDi_DecibelTable[];
 extern void NnsArcStream_ForceStop(NnsArchiveStreamPlayerAccessView *player);
 extern void NNS_SndStrmStart(NnsArchiveStreamPlayerAccessView *stream);
 extern void NNS_SndStrmSetVolume(NnsArchiveStreamPlayerAccessView *stream, s32 volume);
@@ -43,7 +43,7 @@ void NNSi_SndArcStrmMain(void)
     s32 fadeVolumeAdjustment;
     NnsArchiveStreamPlayerAccessView *player;
     player = gNnsArchiveStreamPlayers;
-    volumeAdjustmentTable = data_021189e8;
+    volumeAdjustmentTable = SNDi_DecibelTable;
     for (playerIndex = 0; playerIndex < 4; playerIndex++, player++) {
         if (!player->activeFlag) {
             continue;

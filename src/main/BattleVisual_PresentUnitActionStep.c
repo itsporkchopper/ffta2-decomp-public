@@ -2,12 +2,12 @@
 
 typedef struct { u8 pad[4]; u16 h4; u8 pad6[4]; u16 animationId; u8 pad2[0x2c]; } UnitVisualStepAccess;
 typedef struct {
-    u8 pad[0x10]; u32 unit; u32 renderSourceUnit; u16 postStepAnimationId; u8 stepCount : 4; u8 b1a_4 : 1; u8 b1a_r : 3; u8 b1b : 4; u8 b1b_4 : 2; u8 b1b_6 : 1; u8 b1b_7 : 1;
+    u8 pad[0x10]; u32 unit; u32 renderSourceUnit; u16 postStepAnimationId; u8 stepCount : 4; u8 b1a_4 : 1; u8 b1a_r : 3; u8 animationFacing : 4; u8 b1b_4 : 2; u8 b1b_6 : 1; u8 b1b_7 : 1;
     u8 pad2[0x44];
     UnitVisualStepAccess steps[1];
 } UnitVisualLinkAccess;
 typedef struct {
-    u8 pad[0x2c]; u16 h2c; u8 pad2[6]; u8 b34; u8 pad3[3]; u32 unit;
+    u8 pad[0x2c]; u16 h2c; u8 pad2[6]; u8 animationDirection; u8 pad3[3]; u32 unit;
 } UnitStepActionAccess;
 typedef struct {
     u8 pad[8]; u8 *preparedResources; UnitStepActionAccess *actionContext; u32 f10; u32 battleContext; u32 f18; u8 pad2[4]; u16 itemId; s8 stepIndex; s8 processedUnitStepCount; s16 unitStepAttemptCount; u8 pad3[2]; u32 f28;
@@ -15,51 +15,51 @@ typedef struct {
 typedef struct { u8 pad[0x16]; u8 pad16a : 4; u8 f16_4 : 1; } ItemEffectGateAccess;
 typedef struct { u8 pad[8]; u16 soundId; u16 alternateSoundId; } ItemEffectSoundsAccess;
 
-extern u32 Battle_GetUnitBySlotIndex(u32 v);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern UnitVisualLinkAccess *BattleVisual_FindUnitLink(UnitStepActionAccess *f, u32 id, s32 n);
-extern UnitVisualLinkAccess *Battle_GetFallbackActionUnitList(UnitStepActionAccess *f);
-extern u32 BattleVisual_GetEffectiveAbilityId(UnitStepActionAccess *f);
-extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(u32 v);
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern void BattleVisual_CreateTrackedUnitEffect(UnitActionStepStateAccess *o, u32 id);
-extern s32 BattleVisual_ShouldPresentMotionPhaseFirst(void *it, s32 n);
-extern void BattleVisual_QueueUnitValueIndicators(u32 a, void *b, u32 c);
-extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
+extern u32 Battle_GetUnitBySlotIndex(u32 unitSlotIndex);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern UnitVisualLinkAccess *BattleVisual_FindUnitLink(UnitStepActionAccess *actionContext, u32 unit, s32 startIndex);
+extern UnitVisualLinkAccess *Battle_GetFallbackActionUnitList(UnitStepActionAccess *actionContext);
+extern u32 BattleVisual_GetEffectiveAbilityId(UnitStepActionAccess *actionContext);
+extern ItemEffectGateAccess *SystemData_GetAbilityVisualEntry(u32 abilityId);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern void BattleVisual_CreateTrackedUnitEffect(UnitActionStepStateAccess *visualState, u32 unit);
+extern s32 BattleVisual_ShouldPresentMotionPhaseFirst(void *steps, s32 stepCount);
+extern void BattleVisual_QueueUnitValueIndicators(u32 unit, void *step, u32 referenceUnit);
+extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 battleContext, u32 unit, u32 referenceUnit, void *step, u32 e, void *stateChangeFlagsOut, u32 g, u32 animationId);
 extern s32 Ability_HasSelfEffectOperation0EWithZeroArgument(u32 v);
-extern void UnitActor_QueueFadeByUnit(u32 a, u32 b, u32 c);
-extern void BattleVisual_QueueIndicatorAboveUnit(u32 a, u32 b);
-extern void BattleVisual_StartItemEffectSequence(UnitActionStepStateAccess *o, u32 a, u32 b, void *it);
-extern ItemEffectSoundsAccess *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
-extern void Sound_PlayBattleEffect(u32 v);
-extern void UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit(u32 id);
-extern void UnitActor_QueuePaletteOverrideUpdateByUnit(u32 id);
-extern void UnitActor_QueueSoundEffectByUnit(u32 id, u32 a, u32 b);
-extern void UnitActor_QueueDisplacementByUnit(u32 id, s32 a, s32 b, s32 c);
-extern u32 *Mem_AllocHeap5Tail(u32 n);
-extern void UnitActor_QueueDisplacementCallbackByUnit(u32 id, s32 a, s32 b, void *fn, void *arg);
+extern void UnitActor_QueueFadeByUnit(u32 unit, u32 stepCount, u32 fadeOut);
+extern void BattleVisual_QueueIndicatorAboveUnit(u32 unit, u32 indicatorKind);
+extern void BattleVisual_StartItemEffectSequence(UnitActionStepStateAccess *visualState, u32 referenceUnitSlot, u32 unitSlot, void *step);
+extern ItemEffectSoundsAccess *BattleVisual_FindItemEffectResourceEntry(u32 itemId, u8 *itemEffectTable);
+extern void Sound_PlayBattleEffect(u32 soundId);
+extern void UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit(u32 unit);
+extern void UnitActor_QueuePaletteOverrideUpdateByUnit(u32 unit);
+extern void UnitActor_QueueSoundEffectByUnit(u32 unit, u32 soundEffectId, u32 delaySteps);
+extern void UnitActor_QueueDisplacementByUnit(u32 unit, s32 targetTileX, s32 targetTileY, s32 c);
+extern u32 *Mem_AllocHeap5Tail(u32 byteCount);
+extern void UnitActor_QueueDisplacementCallbackByUnit(u32 unit, s32 targetTileX, s32 targetTileY, void *callback, void *callbackContext);
 extern void BattleVisual_ApplyDisplacementStepVisuals();
-extern void BattleVisual_QueueUnitActionAnimation(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
-extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
-extern s32 BattleVisual_HasScaleChangeSteps(UnitVisualLinkAccess *e);
-extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
-extern s32 BattleVisual_HasCommonTargetEffectRequests(UnitVisualLinkAccess *e);
-extern void EfxCommon_CreateSingleTargetInstance(u32 v);
-extern void UnitActor_GetEffectAttachmentPosition(u32 a, s16 *b);
-extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
+extern void BattleVisual_QueueUnitActionAnimation(u32 referenceUnit, u32 unit, u32 renderSourceUnit, u32 facing, u32 animationId, u32 f, u32 g);
+extern void UnitActor_QueueAnimationWaitByUnit(u32 unit);
+extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAccess *visualState, u32 referenceUnit, u32 referenceActorUnit, u32 copiedActorUnit, u32 d, u32 direction);
+extern void UnitActor_QueueAnimationByUnit(u32 unit, u32 animationId, u32 facing, u32 animationFlags, u32 forceCacheCleanup);
+extern s32 BattleVisual_HasScaleChangeSteps(UnitVisualLinkAccess *unitLink);
+extern void UnitActor_QueueAnimationPreloadByUnit(u32 unit, s32 animationId);
+extern s32 BattleVisual_HasCommonTargetEffectRequests(UnitVisualLinkAccess *unitLink);
+extern void EfxCommon_CreateSingleTargetInstance(u32 unitSlotIndex);
+extern void UnitActor_GetEffectAttachmentPosition(u32 unit, s16 *positionOut);
+extern void Battle_StartFourPointCameraMove(s32 destinationViewX, s32 destinationViewY, u32 stepCount);
 
 static inline s32 lt255(u32 v) { return v < 0xff; }
-static inline s32 tst400(u32 h) { return (Unit_GetProperty(h, 8) & 0x400) != 0; }
+static inline s32 tst400(u32 unit) { return (Unit_GetProperty(unit, 8) & 0x400) != 0; }
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u32 unitSlotIndex, u32 nextUnitSlot, u32 startIndex) {
     s32 phaseOrder[2];
-    struct { u32 p0; u32 p1; } stateChangeFlags;
+    struct { u32 shrinkingAnimationSwitchRequested; u32 paletteDesaturationUpdateRequested; } stateChangeFlags;
     s16 xy[4];
-    s32 k;
+    s32 phaseIndex;
     s32 lastPhaseIndex;
     ItemEffectGateAccess *visualDefinition;
     u32 referenceUnitSlot;
@@ -101,16 +101,16 @@ s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u
         BattleVisual_CreateTrackedUnitEffect(visualState, unit);
         lastPhaseIndex = 1;
         phaseOrder[0] = 1;
-        k = 0;
+        phaseIndex = 0;
         goto kcond;
     }
     {
-        s32 rv = BattleVisual_ShouldPresentMotionPhaseFirst(stepCursor, 1);
-        k = 0;
+        s32 motionPhaseFirst = BattleVisual_ShouldPresentMotionPhaseFirst(stepCursor, 1);
+        phaseIndex = 0;
         lastPhaseIndex = 1;
-        if (rv != 0 && rv == 1) {
+        if (motionPhaseFirst != 0 && motionPhaseFirst == 1) {
             phaseOrder[0] = 1;
-            phaseOrder[1] = k;
+            phaseOrder[1] = phaseIndex;
         } else {
             phaseOrder[0] = 0;
             phaseOrder[1] = 1;
@@ -118,7 +118,7 @@ s32 BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u
     }
     goto kcond;
 kbody:
-    switch (phaseOrder[k]) {
+    switch (phaseOrder[phaseIndex]) {
     case 0:
         entryIndex = 0;
         goto c0;
@@ -137,8 +137,8 @@ kbody:
             if (usedFallbackLink == 0) BattleVisual_StartItemEffectSequence(visualState, referenceUnitSlot, unitSlot, stepCursor);
             ret = 0x12;
         } else if (stepCursor->h4 & 0x80) {
-            ItemEffectSoundsAccess *v = BattleVisual_FindItemEffectResourceEntry(visualState->itemId, visualState->preparedResources + 0xc);
-            if (v != 0 && visualDefinition->f16_4) Sound_PlayBattleEffect(v->alternateSoundId);
+            ItemEffectSoundsAccess *itemEffectEntry = BattleVisual_FindItemEffectResourceEntry(visualState->itemId, visualState->preparedResources + 0xc);
+            if (itemEffectEntry != 0 && visualDefinition->f16_4) Sound_PlayBattleEffect(itemEffectEntry->alternateSoundId);
             ret = 0x20;
         } else if (stepCursor->h4 & 4) {
             ret = 0x50;
@@ -148,30 +148,30 @@ kbody:
     c0:
         if (entryIndex < 1) goto b0;
         UnitActor_SyncTextureUploadSuppressionToPaletteModeByUnit(unit);
-        if (stateChangeFlags.p1 != 0) UnitActor_QueuePaletteOverrideUpdateByUnit(unit);
-        if (stateChangeFlags.p0 != 0) UnitActor_QueueSoundEffectByUnit(unit, 0x4f, 0x18);
+        if (stateChangeFlags.paletteDesaturationUpdateRequested != 0) UnitActor_QueuePaletteOverrideUpdateByUnit(unit);
+        if (stateChangeFlags.shrinkingAnimationSwitchRequested != 0) UnitActor_QueueSoundEffectByUnit(unit, 0x4f, 0x18);
         break;
     case 1:
         if (step->h4 & 0x400) {
             if (*(s16 *)((u8 *)unitLink + 0x100 + 0x4e) <= 0) {
                 UnitActor_QueueDisplacementByUnit(unit, *(s8 *)((u8 *)unitLink + 0x100 + 0x74), *(s8 *)((u8 *)unitLink + 0x100 + 0x75), *(s16 *)((u8 *)unitLink + 0x100 + 0x4e));
             } else {
-                u32 *q = Mem_AllocHeap5Tail(0xc);
-                q[0] = (u32)visualState;
-                q[1] = (u32)((u8 *)unitLink + 0x140);
-                q[2] = (u32)unitLink;
-                UnitActor_QueueDisplacementCallbackByUnit(unit, *(s8 *)((u8 *)unitLink + 0x100 + 0x74), *(s8 *)((u8 *)unitLink + 0x100 + 0x75), BattleVisual_ApplyDisplacementStepVisuals, q);
+                u32 *displacementVisualArguments = Mem_AllocHeap5Tail(0xc);
+                displacementVisualArguments[0] = (u32)visualState;
+                displacementVisualArguments[1] = (u32)((u8 *)unitLink + 0x140);
+                displacementVisualArguments[2] = (u32)unitLink;
+                UnitActor_QueueDisplacementCallbackByUnit(unit, *(s8 *)((u8 *)unitLink + 0x100 + 0x74), *(s8 *)((u8 *)unitLink + 0x100 + 0x75), BattleVisual_ApplyDisplacementStepVisuals, displacementVisualArguments);
                 postStepAnimationPending = 0;
             }
         } else {
-            BattleVisual_QueueUnitActionAnimation(visualState->actionContext->unit, unit, unitLink->renderSourceUnit, unitLink->b1b, animationId, usedFallbackLink, 0);
+            BattleVisual_QueueUnitActionAnimation(visualState->actionContext->unit, unit, unitLink->renderSourceUnit, unitLink->animationFacing, animationId, usedFallbackLink, 0);
             switch (animationId < 0xff) { default: if (usedFallbackLink != 0) visualState->f28 |= 0x10; case 0: break; }
         }
         break;
     }
-    k++;
+    phaseIndex++;
 kcond:
-    if (k <= lastPhaseIndex) goto kbody;
+    if (phaseIndex <= lastPhaseIndex) goto kbody;
     {
         u32 stepsExhausted;
         stepsExhausted = 0;
@@ -179,7 +179,7 @@ kcond:
         if (unitLink->renderSourceUnit != 0) {
             if (stepsExhausted || unitLink->b1b_6) {
                 UnitActor_QueueAnimationWaitByUnit(unit);
-                BattleVisual_QueueActorRenderCopyTransition(visualState, visualState->actionContext->unit, unitLink->renderSourceUnit, unit, 0, visualState->actionContext->b34);
+                BattleVisual_QueueActorRenderCopyTransition(visualState, visualState->actionContext->unit, unitLink->renderSourceUnit, unit, 0, visualState->actionContext->animationDirection);
             }
         }
     }
@@ -206,8 +206,8 @@ tail:
         }
         if ((visualState->f28 << 24) >> 31) {
             if (nextLink->renderSourceUnit != 0) {
-                UnitStepActionAccess *f = visualState->actionContext;
-                BattleVisual_QueueActorRenderCopyTransition(visualState, f->unit, nextLink->renderSourceUnit, nextUnit, 1, f->b34);
+                UnitStepActionAccess *actionContext = visualState->actionContext;
+                BattleVisual_QueueActorRenderCopyTransition(visualState, actionContext->unit, nextLink->renderSourceUnit, nextUnit, 1, actionContext->animationDirection);
             }
             if (BattleVisual_HasCommonTargetEffectRequests(nextLink) != 0) EfxCommon_CreateSingleTargetInstance(Unit_GetProperty(nextLink->unit, 2) & 0xff);
             if (visualState->stepIndex == 0) {

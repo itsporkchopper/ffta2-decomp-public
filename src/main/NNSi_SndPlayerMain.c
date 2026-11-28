@@ -19,7 +19,7 @@ typedef struct {
 } Ch;
 
 extern u8 gNnsSequencePriorityList[];
-extern const s16 data_021189e8[];
+extern const s16 SNDi_DecibelTable[];
 extern u32 SND_GetPlayerStatus(void);
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
 extern u32 SND_IsFinishedCommandTag(u32 a);
@@ -56,11 +56,11 @@ void NNSi_SndPlayerMain(void)
         } else {
             s32 b, d, a, e;
             NNSi_SndFaderUpdate(c->f1c);
-            b = data_021189e8[c->f41];
-            d = data_021189e8[c->f40];
-            a = data_021189e8[c->f4[0x20]];
+            b = SNDi_DecibelTable[c->f41];
+            d = SNDi_DecibelTable[c->f40];
+            a = SNDi_DecibelTable[c->f4[0x20]];
             e = NNSi_SndFaderGet(c->f1c);
-            v = data_021189e8[e >> 8] + (a + (d + b));
+            v = SNDi_DecibelTable[e >> 8] + (a + (d + b));
             if (v < lim) {
                 v = lim;
             } else if (v > 0x7fff) {
