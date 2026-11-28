@@ -1,0 +1,70 @@
+field	UiTexture_DrawTexturedQuad|field:S.f0|f0	paletteSlotIndex	keep	The original signed word selects the eight-byte palette record through UiTexture_GetPaletteAddress.
+field	UiTexture_DrawTexturedQuad|field:S.f4|f4	depthValue	keep	The original translation uses this depth word with a context cursor when present and negates it on the context-free path.
+field	UiTexture_DrawTexturedQuad|field:S.f8|f8	positionX	keep	The original signed halfword supplies the X translation operand.
+field	UiTexture_DrawTexturedQuad|field:S.fa|fa	positionY	keep	The original signed halfword supplies the Y translation operand.
+field	UiTexture_DrawTexturedQuad|field:S.fc|fc	width	keep	The original signed halfword supplies X for both right-hand vertices.
+field	UiTexture_DrawTexturedQuad|field:S.fe|fe	height	keep	The original signed halfword supplies Y for both lower vertices.
+field	UiTexture_DrawTexturedQuad|field:S.f10|f10	textureStartS	keep	The original unsigned halfword supplies starting texture S before its twelve-bit shift.
+field	UiTexture_DrawTexturedQuad|field:S.f12|f12	textureStartT	keep	The original unsigned halfword supplies starting texture T before its twelve-bit shift.
+field	UiTexture_DrawTexturedQuad|field:S.f14|f14	textureWidth	keep	The original unsigned halfword is added to starting S to form the texture endpoint.
+field	UiTexture_DrawTexturedQuad|field:S.f16|f16	textureHeight	keep	The original unsigned halfword is added to starting T to form the texture endpoint.
+field	UiTexture_DrawTexturedQuad|field:S.f18|f18	colorBgr555	keep	The original halfword supplies three five-bit channels for intensity modulation.
+field	UiTexture_DrawTexturedQuad|field:S.f1a|f1a	polygonId	keep	The original byte is packed at polygon-ID bit twenty-four.
+field	UiTexture_DrawTexturedQuad|field:S.f1b|f1b	polygonAlpha	keep	The original source byte supplies polygon alpha directly and separately participates in the optional cached-alpha update.
+field	UiTexture_DrawTexturedQuad|field:S.f1c|f1c	colorIntensity	keep	The original byte supplies color intensity unless an optional context replaces it with cached intensity.
+field	UiTexture_DrawTexturedQuad|field:S.f1d|f1d	paletteBankIndex	keep	The original byte multiplies the palette-bank byte stride before addition to the selected palette address.
+type	UiTexture_DrawTexturedQuad|type|S	UiTextureQuadDrawParameters	keep	The unchanged 0x20-byte record retains the original palette selector, signed geometry, unsigned UV bounds, color and polygon operands.
+field	UiTexture_DrawTexturedQuad|field:O.f6|f6	textureFormat	keep	The original format byte enters texture-image parameters and chooses the palette-address shift.
+field	UiTexture_DrawTexturedQuad|field:O.fc|fc	flags	keep	The original halfword gates drawing with mask 0x4 and reverses S coordinates with mask 0x8000 while retaining other bits.
+field	UiTexture_DrawTexturedQuad|field:O.f10|f10	textureWidthCode	keep	The original byte is shifted into texture-image width bits at bit twenty.
+field	UiTexture_DrawTexturedQuad|field:O.f11|f11	textureHeightCode	keep	The original byte is shifted into texture-image height bits at bit twenty-three.
+field	UiTexture_DrawTexturedQuad|field:O.f12|f12	paletteBankStrideBytes	keep	The original upload initializer stores the palette-bank byte-size result here and drawing multiplies it by the requested bank.
+field	UiTexture_DrawTexturedQuad|field:O.f38|f38	textureAddress	keep	The original texture address is shifted right by three for the image-parameter base field.
+type	UiTexture_DrawTexturedQuad|type|O	UiTextureQuadTexturePrefixView	keep	The unchanged 0x3c-byte prefix exposes the original renderer texture fields while retaining all intervening raw byte ranges.
+field	UiTexture_DrawTexturedQuad|field:P.f34|f34	drawDepthCursor	keep	The original contextual Z translation uses this signed cursor and then decrements it by 100 with unchanged wrapping arithmetic.
+field	UiTexture_DrawTexturedQuad|field:P.f38|f38	quadDrawCount	keep	The original context word is incremented once for each submitted contextual quad.
+field	UiTexture_DrawTexturedQuad|field:P.f3c|f3c	alphaScaleQ7	keep	The original byte multiplies source alpha before a seven-bit right shift into the narrowed alpha cache.
+field	UiTexture_DrawTexturedQuad|field:P.f3d|f3d	colorIntensityScaleQ7	keep	The original byte multiplies source intensity before a seven-bit right shift into the narrowed intensity cache.
+field	UiTexture_DrawTexturedQuad|field:P.f3e|f3e	scaledAlpha	keep	The original optional refresh stores scaled alpha here while polygon attributes continue to read source alpha.
+field	UiTexture_DrawTexturedQuad|field:P.f3f|f3f	scaledColorIntensity	keep	The original optional refresh stores scaled intensity here and contextual drawing always reads this cache for color modulation.
+type	UiTexture_DrawTexturedQuad|type|P	UiTextureQuadDrawContextPrefixView	keep	The unchanged 0x40-byte context prefix retains raw leading storage and the original depth, count, scale and cached-modulation fields.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|fmt	textureFormat	keep	This inline operand enters the texture-format field at bit twenty-six.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|gen	coordinateGenerationMode	keep	This inline operand enters the coordinate-generation field at bit thirty.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|s	textureWidthCode	keep	This inline operand enters the texture-width field at bit twenty.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|t	textureHeightCode	keep	This inline operand enters the texture-height field at bit twenty-three.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|rep	repeatMode	keep	This inline operand enters the texture-repeat field at bit sixteen.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|pl0	transparentPaletteZero	keep	This inline operand enters palette-zero transparency bit twenty-nine.
+param	UiTexture_DrawTexturedQuad|param:G3_TexImageParam|addr	textureAddress	keep	This inline byte address is shifted right by three for texture-image parameter packing.
+param	UiTexture_DrawTexturedQuad|param:G3_PolygonAttr|light	lightMask	keep	This inline operand supplies the low polygon light-selection mask.
+param	UiTexture_DrawTexturedQuad|param:G3_PolygonAttr|mode	polygonMode	keep	This inline operand is shifted by four for polygon mode.
+param	UiTexture_DrawTexturedQuad|param:G3_PolygonAttr|cull	cullMode	keep	This inline operand is shifted by six for polygon face selection.
+param	UiTexture_DrawTexturedQuad|param:G3_PolygonAttr|id	polygonId	keep	This inline operand is shifted by twenty-four for polygon ID.
+param	UiTexture_DrawTexturedQuad|param:G3_PolygonAttr|misc	miscAttributeBits	keep	This inline operand is ORed into polygon attributes without assigning meanings to its individual bits.
+param	UiTexture_DrawTexturedQuad|param:G3_TexCoord|s	textureSFx12	keep	The original inline S operand is shifted by eight and narrowed into the low texture-coordinate halfword.
+param	UiTexture_DrawTexturedQuad|param:G3_TexCoord|t	textureTFx12	keep	The original inline T operand is shifted by eight and narrowed into the high texture-coordinate halfword.
+local	UiTexture_DrawTexturedQuad|local:G3_TexCoord:line13|a	packedTextureS	keep	This signed local retains shifted and halfword-narrowed S bits before packed submission.
+param	UiTexture_DrawTexturedQuad|param:UiTexture_DrawTexturedQuad|o	texture	keep	The original texture pointer supplies the ready flag, image parameters and palette-record lookup.
+param	UiTexture_DrawTexturedQuad|param:UiTexture_DrawTexturedQuad|s	drawParameters	keep	The original draw-record pointer supplies geometry, UV bounds, palette selection, color and polygon operands.
+param	UiTexture_DrawTexturedQuad|param:UiTexture_DrawTexturedQuad|p	drawContext	keep	The original optional context supplies cached modulation and the independently updated depth cursor and draw count.
+param	UiTexture_DrawTexturedQuad|param:UiTexture_DrawTexturedQuad|flag	refreshScaledModulation	keep	The original nonzero control refreshes both narrowed modulation caches before contextual drawing uses cached intensity.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line20|cg	greenComponent	keep	This signed local carries the green component through intensity multiplication and division by 31.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line21|v	paletteAddress	keep	This unsigned local retains the selected palette address and its bank-stride addition before hardware scaling.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line22|f6	textureFormat	keep	This local retains the original format byte for the palette-address shift.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line23|h12	paletteBankStrideBytes	keep	This local retains the palette-bank byte stride used in bank selection.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line24|ys	topTextureTFx12	keep	This local holds starting T shifted by twelve for the upper vertices.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line25|cc	modulatedColorBgr555	keep	This local packs the byte-narrowed intensity-scaled channels and retains the final halfword color.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line26|fc	quadWidth	keep	This signed halfword supplies X for the two right-hand vertices.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line27|cb	blueComponent	keep	This signed local carries the blue component through intensity multiplication and division by 31.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line28|xb	bottomRightTextureSFx12	keep	This local supplies lower-right texture S after the original optional horizontal reversal.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line29|b	colorIntensity	keep	This byte retains source or cached intensity for all three color-channel products.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line30|y0	textureStartT	keep	This signed word retains the zero-extended starting T halfword before fixed-point conversion.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line31|x1	textureEndS	keep	This signed word holds the sum of unsigned starting S and texture width.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line32|cr	redComponent	keep	This signed local carries the red component through intensity multiplication and division by 31.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line33|xc	topRightTextureSFx12	keep	This local supplies upper-right texture S with the original reversal half-texel adjustment.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line34|x0	textureStartS	keep	This signed word retains the zero-extended starting S halfword before fixed-point conversion.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line35|col	sourceColorBgr555	keep	This local retains the source RGB555 color before extracting its three five-bit components.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line36|yt	bottomTextureTFx12	keep	This local holds starting T plus texture height shifted by twelve for the lower vertices.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line37|fe	quadHeight	keep	This signed halfword supplies Y for the two lower vertices.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line38|xa	leftTextureSFx12	keep	This local supplies both left texture S operands after optional horizontal reversal.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line39|y1	textureEndT	keep	This original enum-typed local retains unsigned starting T plus texture height without changing representation.
+local	UiTexture_DrawTexturedQuad|local:UiTexture_DrawTexturedQuad:line40|a	sourceAlpha	keep	This local retains source alpha for the optional cache update while the polygon command independently reloads the source byte.
