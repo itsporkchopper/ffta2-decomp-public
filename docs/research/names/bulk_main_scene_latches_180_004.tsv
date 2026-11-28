@@ -1,0 +1,1 @@
+data	data_02126168	gSceneDefaultRecordInitializationFlag	keep	The original full-word store through 0x0201f360 sets this exact four-byte owner to one immediately before default-record installation and initialization in both paths while preserving the neighboring allocations.

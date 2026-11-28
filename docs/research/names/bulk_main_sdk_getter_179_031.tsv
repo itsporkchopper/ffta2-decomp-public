@@ -1,0 +1,1 @@
+func	func_0210d020	SaveMenu_ClearBackupInitializationStoragePrefix	keep	The original tail branch calls MI_CpuFill8 with destination 0x021325f0, zero and 0x40 before backup probing, clearing only the prefix of the exact 0x44-byte owner without classifying its bytes or final word.

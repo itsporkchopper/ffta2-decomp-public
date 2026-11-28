@@ -1,0 +1,45 @@
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b24|b24		drop	The declared 0x58-byte array includes the original transition slots at 0x48 and 0x50 and render state beyond the 0x20-byte element-storage header.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b7c|b7c	lifecyclePhase	keep	Original byte 0x7c receives lifecycle values three, four and six from initialization and visibility messages.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b80|b80	savedElementXByte	keep	Original LDRSH of element 0xd X is followed by STRB to 0x80, preserving the unused low-byte snapshot.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b81|b81	baseElementYByte	keep	Original LDRSH of element 0xd Y is narrowed into byte 0x81 and the animator later zero-extends that saved base before subtracting sine displacement.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b82|b82	verticalMotionPhase	keep	Original byte 0x82 selects the rising, falling and zero-displacement phases and retains the separate value-four early return.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b83|b83	phaseStepCount	keep	Original byte 0x83 increments with byte narrowing and resets when it reaches the current phase duration.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b84|b84	textureFrameIndex	keep	Original byte 0x84 cycles through four values and is offset by 0x43 for the animated image rectangle.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:O.b85|b85	textureFrameStepCount	keep	Original byte 0x85 counts animation updates and triggers the texture-frame advance at 0x10.
+type	UiWindow_HandleItemRewardIndicatorMessage|type|O	UiItemRewardIndicatorPrefixView	keep	The declared byte-aligned prefix ends at 0x86 and the original indicator creator allocates 0x88 bytes.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:M.id|id	messageId	keep	The original first message word selects initialization, visibility, animation and referenced-image attribute dispatch.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:M.p|p	initializationWords	keep	The original initialization pointer supplies only its first word as the layout resource without describing the remaining payload.
+type	UiWindow_HandleItemRewardIndicatorMessage|type|M	UiItemRewardIndicatorMessageView	keep	The declared eight-byte view exposes the original message selector and initialization-word pointer.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:R.h4|h4	originX	keep	Original layout halfword 0x4 is sign-extended as rectangle X.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:R.h6|h6	originY	keep	Original layout halfword 0x6 is sign-extended as rectangle Y.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:R.h8|h8	width	keep	Original layout halfword 0x8 is zero-extended as rectangle width.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:R.ha|ha	height	keep	Original layout halfword 0xa is zero-extended and placed on the stack as rectangle height.
+type	UiWindow_HandleItemRewardIndicatorMessage|type|R	UiItemRewardIndicatorLayoutHeaderPrefixView	keep	The declared twelve-byte layout prefix matches the signed origin and unsigned dimension loads while preserving the raw leading word.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:W.hc|hc	xPosition	keep	Original element halfword 0xc supplies the saved X byte and the renderer uses the same signed element-position bits.
+field	UiWindow_HandleItemRewardIndicatorMessage|field:W.he|he	yPosition	keep	Original element halfword 0xe supplies the saved Y byte and receives the animator updated signed Y position.
+type	UiWindow_HandleItemRewardIndicatorMessage|type|W	UiItemRewardIndicatorElementPositionPrefixView	keep	The declared sixteen-byte element prefix exposes only its two signed position halfwords beyond the retained mixed prefix.
+type	UiWindow_HandleItemRewardIndicatorMessage|type|T	UiItemRewardIndicatorTransitionDataView	keep	The original copies four halfword pairs into this sixteen-byte view and the transition receiver consumes descriptors at offsets zero and eight.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	Original r0 supplies object 0x24 as the element-storage address passed to the layout builder.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElements_BuildFromLayout|b	layoutResourceAddress	keep	Original r1 forwards initialization word zero as the layout resource searched by the builder.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	Original r2 supplies layout ID five to the builder.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	Original r3 supplies the indicator object as the parent forwarded during child-list initialization.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElement_FindById|a	elementStorage	keep	The original lookups consistently address the element-storage header beginning at object 0x24.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElement_FindById|b	elementId	keep	The original passes descriptor IDs 0xd and zero to the element lookup receiver.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_SetRect|o	object	keep	The original indicator pointer supplies the rectangle destination object.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_SetRect|a	xPosition	keep	The original forwards the signed layout X to the rectangle receiver in r1.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_SetRect|b	yPosition	keep	The original forwards the signed layout Y to the rectangle receiver in r2.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_SetRect|c	width	keep	The original forwards unsigned layout width in r3 and preserves the rectangle receiver halfword stores and half-width behavior.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_SetRect|d	height	keep	The original forwards unsigned layout height on the stack and the receiver reads its low halfword.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_ConfigureTransitions|o	object	keep	The original configures both transition slots in the indicator object.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_ConfigureTransitions|t	transitionDescriptors	keep	The receiver configures one transition from this address and another from eight bytes later within the complete copied preset.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiObj_ShowTree|o	object	keep	The original passes the initialized indicator as the tree root to show.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElement_ApplyReferencedImageListAttributesThunk|a	referenceElement	keep	The original passes element zero through the thunk to the referenced image-list resolver.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElement_ApplyReferencedImageListAttributesThunk|b	attributeMode	keep	The original passes mode zero through the thunk and the list receiver selects automatic polygon-ID allocation for that mode.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiElement_ApplyReferencedImageListAttributesThunk|c	attributeValue	keep	The original forwards this mode-dependent value unchanged while the selected mode-zero branch obtains polygon IDs independently.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiWindow_AnimateItemRewardIndicator|o	indicator	keep	The original update message forwards the indicator to the receiver that updates its vertical position and frame-cycle bytes.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiWindow_HandleItemRewardIndicatorMessage|o	indicator	keep	The original constructor registers this handler for its 0x88-byte indicator allocation retained by the reward-list controller.
+param	UiWindow_HandleItemRewardIndicatorMessage|param:UiWindow_HandleItemRewardIndicatorMessage|m	message	keep	The original reads this message selector and its initialization pointer only in the initialization branch.
+local	UiWindow_HandleItemRewardIndicatorMessage|local:UiWindow_HandleItemRewardIndicatorMessage:line19|r	layoutHeader	keep	The original retains the builder result for signed origin and unsigned size loads while preserving the unchecked null result.
+local	UiWindow_HandleItemRewardIndicatorMessage|local:UiWindow_HandleItemRewardIndicatorMessage:line20|w	animatedElement	keep	The original retains element 0xd while sign-loading its positions and narrowing both saved values to bytes.
+local	UiWindow_HandleItemRewardIndicatorMessage|local:UiWindow_HandleItemRewardIndicatorMessage:line21|t	transitionDescriptors	keep	The original copies the complete sixteen-byte transition preset into this local before configuring both slots.
+local	UiWindow_HandleItemRewardIndicatorMessage|local:UiWindow_HandleItemRewardIndicatorMessage:line22|k	layoutResourceAddress	keep	The original retains the first initialization word here before forwarding it as the layout resource.

@@ -1,0 +1,1 @@
+data	data_02128768	gEfxSceneRuntimeLoadsUpdatedFlag	keep	The original full-word store through 0x02026e08 sets this exact four-byte owner to one after both load-update calls return while the palette clear ends at 0x02128764 and no resource-completion policy is implied.
