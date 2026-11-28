@@ -13,7 +13,7 @@ typedef struct {
 } E;
 
 extern int Auction_GetBidderListCount(void);
-extern int func_020b28c4(u32);
+extern int UiObj_GetNominalPostElementZBase(u32);
 extern int UnitData_GetProperty(int, int, int);
 extern void Auction_ResetBidderSpriteStates(void);
 extern int Auction_CreateSpriteContext(u16, u16);
@@ -38,7 +38,7 @@ void Auction_InitializeBidderDisplaySprites(A *arg)
 
     e = (E *)(gAuction.p + 0xa10);
     Auction_ResetBidderSpriteStates();
-    base = func_020b28c4(*(u32 *)(gAuction.p + 0x34));
+    base = UiObj_GetNominalPostElementZBase(*(u32 *)(gAuction.p + 0x34));
     i = 0;
     goto c1;
 b1:

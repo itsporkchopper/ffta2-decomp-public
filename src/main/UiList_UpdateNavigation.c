@@ -13,36 +13,36 @@ typedef struct UiListNavigationView {
     s16 cursorRow;
     s16 scrollRow;
     s16 scrollColumn;
-    s16 faa;
+    s16 hasScrollableRows;
     u8 padac[8];
-    u16 hb4;
-    u16 hb6;
+    u16 confirmKeyMask;
+    u16 cancelKeyMask;
     u8 padb8[6];
-    u8 fbe;
-    u8 fbf;
+    u8 confirmTextPanelId;
+    u8 cancelTextPanelId;
     u8 padc0[4];
     s32 c0 : 2;
     s32 c2 : 2;
     s32 c4 : 3;
-    s32 b7 : 1;
-    u32 b8 : 1;
+    s32 scrollbarEnabled : 1;
+    u32 selectionChangedLatch : 1;
     s32 b9 : 1;
     s32 b10 : 1;
     s32 b11 : 1;
 } UiListNavigationView;
-typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 b8 : 1; } UiListSignedNavigationFlagAccess;
+typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 selectionChangedLatch : 1; } UiListSignedNavigationFlagAccess;
 
-extern u32 UiList_GetVisibleRowCount(UiListNavigationView *o);
-extern u32 UiList_GetVisibleColumnCount(UiListNavigationView *o);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
-extern s32 HitRects_FindFilteredIndexAt(u8 *p, s32 x, s32 y, s32 k);
-extern s32 HitRects_HasOtherHitAt(u8 *p, s32 x, s32 y);
+extern u32 UiList_GetVisibleRowCount(UiListNavigationView *listWidget);
+extern u32 UiList_GetVisibleColumnCount(UiListNavigationView *listWidget);
+extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
+extern s32 HitRects_FindAt(u8 *hitRects, s32 touchX, s32 touchY, s32 filterMask);
+extern s32 HitRects_FindFilteredIndexAt(u8 *hitRects, s32 touchX, s32 touchY, s32 filterMask);
+extern s32 HitRects_HasOtherHitAt(u8 *excludedHitRects, s32 touchX, s32 touchY);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 UiList_GetTopRowStartIndex(UiListNavigationView *o);
-extern s32 UiList_SetCursorAndScrollFromIndices(UiListNavigationView *o, s32 a, s32 b);
-extern s32 UiList_UpdateScrollOffset(UiListNavigationView *o, s32 a, s32 b);
-extern s32 func_020b3c50(UiListNavigationView *o, s32 r);
+extern s32 UiList_GetTopRowStartIndex(UiListNavigationView *listWidget);
+extern s32 UiList_SetCursorAndScrollFromIndices(UiListNavigationView *listWidget, s32 firstVisibleIndex, s32 selectedIndex);
+extern s32 UiList_UpdateScrollOffset(UiListNavigationView *listWidget, s32 a, s32 b);
+extern s32 UiList_BacktrackRowsPastItemEnd(UiListNavigationView *listWidget, s32 changed);
 extern s32 _s32_div_f(s32 a, s32 b);
 
 static inline s32 posf(UiListNavigationView *list)
@@ -73,7 +73,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     s32 previousCursorColumn;
     s32 previousScrollRow;
     s32 previousScrollColumn;
-    s32 s10;
+    s32 hitRectIndex;
     s32 n;
     s32 lim;
     s32 t;
@@ -97,14 +97,14 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) == 0) goto L41c0;
     if ((touchInputBits & 5) == 0) goto L3f0c;
     r6 = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 1);
-    s10 = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 6);
+    hitRectIndex = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 6);
     if (r6 != -1) {
         list->b11 = 0;
     }
     if ((touchInputBits & 4) != 0) {
-        list->b8 = 0;
+        list->selectionChangedLatch = 0;
         list->c2 = 0;
-        if (r6 != -1 || s10 != -1 || HitRects_HasOtherHitAt(list->hitRects, touchPosition[1], touchPosition[0]) != 0) {
+        if (r6 != -1 || hitRectIndex != -1 || HitRects_HasOtherHitAt(list->hitRects, touchPosition[1], touchPosition[0]) != 0) {
             list->b11 = 0;
         } else {
             list->b11 = 1;
@@ -122,7 +122,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
         changed = 0;
     }
     if (changed != 0) {
-        list->b8 = 1;
+        list->selectionChangedLatch = 1;
         return changed;
     }
     goto L3fc4;
@@ -130,35 +130,35 @@ L3f0c:
     if ((touchInputBits & 2) == 0) goto L3fc4;
     t = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 1);
     if (t != -1) {
-        if (((UiListSignedNavigationFlagAccess *)list)->b8 == 0) {
-            *keyMask = list->hb4;
+        if (((UiListSignedNavigationFlagAccess *)list)->selectionChangedLatch == 0) {
+            *keyMask = list->confirmKeyMask;
         }
     } else {
         if (list->b11 != 0 && list->b10 != 0) {
-            *keyMask = list->hb6;
-        } else if (list->fbf != 0) {
-            if (UiTextPanel_GetTouchStateById(list->fbf) == 3) {
-                *keyMask = list->hb6;
+            *keyMask = list->cancelKeyMask;
+        } else if (list->cancelTextPanelId != 0) {
+            if (UiTextPanel_GetTouchStateById(list->cancelTextPanelId) == 3) {
+                *keyMask = list->cancelKeyMask;
             }
-        } else if (list->fbe != 0) {
-            if (UiTextPanel_GetTouchStateById(list->fbe) == 3) {
-                *keyMask = list->hb4;
+        } else if (list->confirmTextPanelId != 0) {
+            if (UiTextPanel_GetTouchStateById(list->confirmTextPanelId) == 3) {
+                *keyMask = list->confirmKeyMask;
             }
         }
     }
     list->c2 = 0;
-    list->b8 = 0;
+    list->selectionChangedLatch = 0;
     return 0;
 L3fc4:
-    if (list->b7 == 0 || list->faa == 0) goto L41c0;
+    if (list->scrollbarEnabled == 0 || list->hasScrollableRows == 0) goto L41c0;
     if ((touchInputBits & 0xc) == 0) goto L41c0;
     if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) == 0) goto L41c0;
     r6 = HitRects_FindFilteredIndexAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
-    s10 = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
+    hitRectIndex = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
     if (r6 != -1) {
         list->b11 = 0;
     }
-    if (list->faa != 0 && r6 == 0) {
+    if (list->hasScrollableRows != 0 && r6 == 0) {
         s32 scrollbarInnerHeight;
         s32 thumbHeight;
         s32 totalRows;
@@ -185,7 +185,7 @@ L3fc4:
             thumbOffset = scrollbarInnerHeight - thumbHeight;
         }
         thumbCenterOffset = thumbOffset + thumbHeight / 2;
-        hitRectByteOffset = s10 * 0x14;
+        hitRectByteOffset = hitRectIndex * 0x14;
         hitRectY0Base = list->hitRects + 4;
         hitRectTop = *(s32 *)(hitRectY0Base + hitRectByteOffset);
         s = touchPosition[0] - hitRectTop;
@@ -219,7 +219,7 @@ L3fc4:
 L41c0:
     if (list->itemCount <= 1) return changed;
     if (list->rowCount <= 1) goto L4520;
-    if ((flag & 0x400) != 0 && list->faa != 0) {
+    if ((flag & 0x400) != 0 && list->hasScrollableRows != 0) {
         if ((navigationKeys & 0x40) != 0) {
             if (list->scrollRow > 0) {
                 list->scrollRow = list->scrollRow - visibleRows;
@@ -235,7 +235,7 @@ L41c0:
                 list->cursorRow = visibleRows - 1;
                 changed = 1;
             }
-            changed = func_020b3c50(list, changed);
+            changed = UiList_BacktrackRowsPastItemEnd(list, changed);
         } else if ((navigationKeys & 0x80) != 0) {
             t = 1;
             if (visibleColumns > 1) {
@@ -261,13 +261,13 @@ L41c0:
                     changed = 1;
                 }
             }
-            changed = func_020b3c50(list, changed);
+            changed = UiList_BacktrackRowsPastItemEnd(list, changed);
         }
         if (list->cursorRow == previousCursorRow && list->scrollRow == previousScrollRow) {
             changed = 0;
         }
         if (changed != 0) {
-            list->b8 = 1;
+            list->selectionChangedLatch = 1;
             return changed;
         }
     } else {
@@ -283,7 +283,7 @@ L41c0:
                 list->cursorRow = visibleRows - 1;
                 changed = 1;
             }
-            changed = func_020b3c50(list, changed);
+            changed = UiList_BacktrackRowsPastItemEnd(list, changed);
         } else if ((navigationKeys & 0x80) != 0) {
             t = 1;
             if (visibleColumns > 1) {
@@ -304,7 +304,7 @@ L41c0:
                 list->scrollRow = 0;
                 changed = 1;
             }
-            changed = func_020b3c50(list, changed);
+            changed = UiList_BacktrackRowsPastItemEnd(list, changed);
         }
     }
     if (list->cursorRow == previousCursorRow && list->scrollRow == previousScrollRow) {
@@ -312,7 +312,7 @@ L41c0:
     }
 L4520:
     if (changed != 0) {
-        list->b8 = 1;
+        list->selectionChangedLatch = 1;
         return changed;
     }
 L4540:
@@ -368,7 +368,7 @@ L46f4:
     }
 L4710:
     if (changed != 0) {
-        list->b8 = 1;
+        list->selectionChangedLatch = 1;
     }
     return changed;
 }

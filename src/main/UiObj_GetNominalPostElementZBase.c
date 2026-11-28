@@ -7,7 +7,7 @@ typedef struct {
     s32 f70;
 } O;
 
-s32 func_020b28c4(O *o)
+s32 UiObj_GetNominalPostElementZBase(O *o)
 {
     if (o == 0) {
         return 0;

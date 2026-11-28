@@ -10,7 +10,7 @@ typedef struct O {
     s16 fa8;
 } O;
 
-s32 func_020b3c50(O *o, s32 r)
+s32 UiList_BacktrackRowsPastItemEnd(O *o, s32 r)
 {
     s32 n;
     s32 lim;
