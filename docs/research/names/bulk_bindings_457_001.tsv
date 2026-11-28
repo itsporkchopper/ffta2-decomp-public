@@ -1,0 +1,8 @@
+param	UiWindow_CreateEntryResultsMessageChild|param:UiObj_Create|a	existingObjectAddress	keep	The original creator reuses this nonzero object address or allocates storage when this unchanged word carrier is zero.
+param	UiWindow_CreateEntryResultsMessageChild|param:UiObj_Create|b	objectSizeBytes	keep	The original creator uses this byte size for pool eligibility and initialization with this constructor supplying 0x80.
+param	UiWindow_CreateEntryResultsMessageChild|param:UiObj_Create|c	messageHandler	keep	The original creator installs this handler address through UiObj_InitRecord with this caller selecting the entry-results child handler.
+param	UiWindow_CreateEntryResultsMessageChild|param:UiObj_Create|d	initializationMessage	keep	The original creator forwards this pointer to the initializer that copies message words at offsets 0x4 and 0x8.
+param	UiWindow_CreateEntryResultsMessageChild|param:UiWindow_CreateEntryResultsMessageChild|a	layoutResourceAddress	keep	The original payload word reaches the child handler and supplies the resource address for layout ID 3.
+field	UiWindow_CreateEntryResultsMessageChild|field|a	layoutResourceAddress	keep	The original first stack word retains the resource address read through the child initialization payload pointer.
+field	UiWindow_CreateEntryResultsMessageChild|field|f8	initializationParameters	keep	The original stack pointer at 0x8 is copied through the biased message view into the handler initialization payload word.
+local	UiWindow_CreateEntryResultsMessageChild|local:UiWindow_CreateEntryResultsMessageChild:line6|s	initializationStorage	keep	This sixteen-byte stack object holds the layout address and biased message pointer while preserving both originally unassigned words.

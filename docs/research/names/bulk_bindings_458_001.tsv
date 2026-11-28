@@ -1,0 +1,9 @@
+param	UiWindow_CreateSegmentedTextRequest|param:UiObj_Create|a	existingObjectAddress	keep	The original object creator reuses a nonzero address and this wrapper supplies zero through the unchanged signed-word declaration.
+param	UiWindow_CreateSegmentedTextRequest|param:UiObj_Create|b	objectByteCount	keep	The original creator uses this byte count for allocation and initialization while the wrapper requests 0xe0 bytes.
+param	UiWindow_CreateSegmentedTextRequest|param:UiObj_Create|c	messageHandler	keep	The original creator installs this handler address and the wrapper supplies UiWindow_HandleSegmentedTextRequest.
+param	UiWindow_CreateSegmentedTextRequest|param:UiObj_Create|d	initializationMessage	keep	The original initialization receiver copies this envelope words at 0x4 and 0x8 into its initialization message.
+param	UiWindow_CreateSegmentedTextRequest|param:UiWindow_CreateSegmentedTextRequest|a	requestParametersAddress	keep	The original first argument becomes the request-handler payload pointer used to copy the prefix and read the text, variant, face and owner fields.
+param	UiWindow_CreateSegmentedTextRequest|param:UiWindow_CreateSegmentedTextRequest|b	layoutResourceAddress	keep	The original second argument becomes the second message payload word used by the handler as the layout-zero resource address.
+field	UiWindow_CreateSegmentedTextRequest|field|a	requestParametersAddress	keep	The original stack word at 0x4 retains the first argument that object initialization forwards as the request payload pointer.
+field	UiWindow_CreateSegmentedTextRequest|field|b	layoutResourceAddress	keep	The original stack word at 0x8 retains the second argument that the request handler reads as its layout resource address.
+local	UiWindow_CreateSegmentedTextRequest|local:UiWindow_CreateSegmentedTextRequest:line6|s	initializationMessage	keep	This unchanged twelve-byte envelope supplies two original payload words while retaining its unassigned first word.

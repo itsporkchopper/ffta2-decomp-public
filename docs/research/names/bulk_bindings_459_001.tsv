@@ -1,0 +1,12 @@
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiObj_Create|a	existingObjectAddress	keep	The original creator reuses this nonzero object address or allocates storage when this unchanged word carrier is zero.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiObj_Create|b	objectSizeBytes	keep	The original creator allocates and initializes this byte count with this constructor requesting 0x128.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiObj_Create|c	messageHandler	keep	The original creator installs this handler address with this constructor selecting UiWindow_HandleSegmentedTextSequenceHost.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiObj_Create|d	initializationMessage	keep	The original initializer reads the two payload words through this biased message pointer.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiWindow_CreateSegmentedTextSequenceHost|a	textSequenceKind	keep	The original byte argument reaches host offset 0x92 for descriptor-row and message-request routing.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiWindow_CreateSegmentedTextSequenceHost|b	entryParametersAddress	keep	The original second argument reaches the initialization parameter pointer supplying entry indices, format bytes and the variant bit.
+param	UiWindow_CreateSegmentedTextSequenceHost|param:UiWindow_CreateSegmentedTextSequenceHost|c	unitAddress	keep	The original third argument reaches host offset 0x80 for unit-property formatting and direct-unit face loading.
+field	UiWindow_CreateSegmentedTextSequenceHost|field|a	textSequenceKind	keep	The original byte at stack offset 0x0 is copied from the initialization payload into host offset 0x92.
+field	UiWindow_CreateSegmentedTextSequenceHost|field|c	unitAddress	keep	The original word at stack offset 0x4 supplies the host unit address at offset 0x80.
+field	UiWindow_CreateSegmentedTextSequenceHost|field|b	entryParametersAddress	keep	The original word at stack offset 0x8 supplies the entry-parameter block read by the host initializer.
+field	UiWindow_CreateSegmentedTextSequenceHost|field|p	initializationParameters	keep	The original pointer at stack offset 0x10 references the payload base and becomes the handler initialization pointer through the biased message view.
+local	UiWindow_CreateSegmentedTextSequenceHost|local:UiWindow_CreateSegmentedTextSequenceHost:line6|s	initializationStorage	keep	This 0x18-byte stack record retains the sequence payload, biased message carrier and originally unassigned words and alignment bytes.

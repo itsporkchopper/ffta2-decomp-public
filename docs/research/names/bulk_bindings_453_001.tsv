@@ -1,0 +1,25 @@
+type	UiWindow_AdvanceSegmentedTextPage|type|Fl	UiSegmentedPageAdvanceControlBitsView	keep	This four-byte signed view retains the two original sequence-control bitfields without assigning their individual policies.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.h84|h84	menuEntryIndex	keep	The original LDRH at 0x84 supplies the entry ID for MenuWidget_ApplyEntryStateFourteenTransition.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.b90|b90	pageCount	keep	The original byte at 0x90 bounds the incremented page index and identifies the final page.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.b91|b91	pageIndex	keep	The original byte at 0x91 wraps on increment before the count check and formatter call.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.b92|b92	textSequenceKind	keep	The original host initializer copies the sequence-kind byte here for descriptor-row or separate message-request routing.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.b93|b93	textVariantSelector	keep	The formatter writes this byte and the original advance call forwards it as the text-variant selector.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.h94|h94	advancePollCount	keep	The original poller saturates this halfword counter and compares it with the minimum and automatic thresholds.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.h96|h96	automaticAdvancePollThreshold	keep	The original poller advances when this nonzero halfword threshold is reached and the page advancer resets it.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.h98|h98	minimumAdvancePollCount	keep	The original poller delays input below this halfword threshold and the advancer writes 0x14 or 0x3c.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.h9a|h9a	advanceButtonMask	keep	The original poller tests pressed-button bits against this mask and substitutes it after accepted touch input.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.f9c|f9c	sequenceControlFlags	keep	This signed-bit view controls the final-page sound path and preserves the poller separate advance-delay control.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.pada0|pada0	formattedTextBuffer	keep	The formatter assembles encoded segments within this 0x80-byte buffer and the advancer forwards its address at 0xa0.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.f120|f120	textRequestAddress	keep	The original constructors store the text request here and the advancer forwards its unchanged address to the variant setter.
+field	UiWindow_AdvanceSegmentedTextPage|field:O.f124|f124	resourceLoadObjectAddress	keep	The original host stores the load-object address here for retrieval of the sound-player payload.
+type	UiWindow_AdvanceSegmentedTextPage|type|O	UiSegmentedPageAdvanceHostPrefixView	keep	This 0x128-byte host view preserves the page fields, formatted buffer and request and load-object carriers with its raw gaps.
+param	UiWindow_AdvanceSegmentedTextPage|param:UiWindow_FormatSegmentedTextPage|o	pageHost	keep	The original formatter reads this host descriptor and page selectors and writes its encoded text and variant byte.
+param	UiWindow_AdvanceSegmentedTextPage|param:UiWindow_SetSegmentedTextVariant|a	requestWindowAddress	keep	The original variant receiver reads request kind and element storage through this word-carried request-window address.
+param	UiWindow_AdvanceSegmentedTextPage|param:UiWindow_SetSegmentedTextVariant|b	segmentedText	keep	The original variant receiver traverses encoded segments from this pointer and assigns them to text elements.
+param	UiWindow_AdvanceSegmentedTextPage|param:UiWindow_SetSegmentedTextVariant|c	textVariantIndex	keep	The original variant receiver selects cases 0 through 5 from this index while retaining its unchecked default behavior.
+param	UiWindow_AdvanceSegmentedTextPage|param:ResourceLoad_GetPayloadByIndex|a	resourceLoadObjectAddress	keep	The original payload getter reads the load-object entry count and resource records through this address.
+param	UiWindow_AdvanceSegmentedTextPage|param:ResourceLoad_GetPayloadByIndex|b	payloadIndex	keep	The original payload getter bounds this index against the entry-count byte and selects a sixteen-byte record with its state and type exclusions.
+param	UiWindow_AdvanceSegmentedTextPage|param:SndPlayer_Start|a	soundPlayer	keep	The original sound receiver uses this player context for sequence selection and stored-volume application.
+param	UiWindow_AdvanceSegmentedTextPage|param:SndPlayer_Start|b	sequenceId	keep	The original sound receiver forwards this identifier to the sequence or sequence-archive start operation.
+param	UiWindow_AdvanceSegmentedTextPage|param:MenuWidget_ApplyEntryStateFourteenTransition|a	entryId	keep	The original transition helper preserves this entry ID across the saved-record lookup and forwards it with state 0xe.
+param	UiWindow_AdvanceSegmentedTextPage|param:UiWindow_AdvanceSegmentedTextPage|o	pageHost	keep	The original argument owns the page state and receives reset polling thresholds after formatting and request text updates.

@@ -24,9 +24,9 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 134 landings covered 5290 verified aliases.
-Batch 135 adds 126 scoped bindings.
-The tree has 9971/10278 global names and 25852 scoped bindings.
+The first 135 landings covered 5290 verified aliases.
+Batch 136 adds 109 scoped bindings.
+The tree has 9971/10278 global names and 25961 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
 The 14 functions in pack 149 need new original evidence.

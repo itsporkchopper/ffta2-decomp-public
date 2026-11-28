@@ -1,0 +1,13 @@
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.st|st	flowState	keep	The original byte at 0x7c stores and dispatches the flow states consumed by the entry-result transition and processing handlers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.cnt|cnt	stateDelayCount	keep	The original byte at 0x7d is cleared here and assigned or decremented by the flow handlers to delay transitions.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.fa4|fa4	flowControlFlags	keep	The original word at 0xa4 is cleared here and retains the control bits used by the entry-result presentation handlers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.fa8|fa8	segmentedTextSequenceHost	keep	The original word at 0xa8 is cleared here and holds segmented-text host references created and polled by the flow handlers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.fac|fac	entryResultsListWindow	keep	The original word at 0xac is cleared here and holds entry-results list references created and polled by the flow handlers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.fb0|fb0	unitGrowthResultsWindow	keep	The original word at 0xb0 is cleared here and holds unit-growth results window references created and polled by the flow handlers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:W.fb4|fb4	resourceLoadRequest	keep	The original word at 0xb4 receives the seventeen-descriptor load request and is passed to the resource-release and destroy paths.
+type	UiWindow_HandleEntryResultSequenceMessage|type|W	EntryResultSequenceWindowView	keep	This unchanged 0xb8-byte view matches the sequence allocation while retaining its raw gaps and signed word carriers.
+field	UiWindow_HandleEntryResultSequenceMessage|field:M.code|code	messageId	keep	The original first message word selects the initialization, completion, update and destruction branches.
+type	UiWindow_HandleEntryResultSequenceMessage|type|M	EntryResultSequenceMessagePrefixView	keep	This unchanged four-byte message prefix exposes only the dispatch word read by the original handler.
+field	UiWindow_HandleEntryResultSequenceMessage|field|f4	sequenceObject	keep	The original handler publishes and clears this mode-base-plus-four pointer that the wait wrapper repeatedly polls.
+param	UiWindow_HandleEntryResultSequenceMessage|param:UiWindow_HandleEntryResultSequenceMessage|m	message	keep	The original dispatcher reads the message identifier through this second argument.
+local	UiWindow_HandleEntryResultSequenceMessage|local:UiWindow_HandleEntryResultSequenceMessage:line60|r	nextFlowState	keep	The original nonzero state-processor return is forwarded unchanged as the requested next state.

@@ -1,0 +1,10 @@
+param	UiWindow_CreateEntryResultsList|param:UiObj_Create|a	existingObjectAddress	keep	The constructor reuses nonzero storage through this argument and the original caller passes zero for a new object.
+param	UiWindow_CreateEntryResultsList|param:UiObj_Create|b	objectByteCount	keep	The constructor uses this byte count for allocation and initialization and the original caller supplies 0xe8.
+param	UiWindow_CreateEntryResultsList|param:UiObj_Create|c	messageHandlerAddress	keep	The constructor forwards this handler address for installation and the original caller supplies UiWindow_HandleEntryResultsListMessage.
+param	UiWindow_CreateEntryResultsList|param:UiObj_Create|d	initializationMessage	keep	The initializer copies this envelope second and third words into its message template before calling the installed handler.
+param	UiWindow_CreateEntryResultsList|param:UiWindow_CreateEntryResultsList|a	entryId	keep	The original stores this halfword in the payload and the handler copies it into the result window entry-ID field at 0x84.
+param	UiWindow_CreateEntryResultsList|param:UiWindow_CreateEntryResultsList|c	layoutResourceAddress	keep	The original forwards this resource address and the handler uses it for layout construction and results-message child creation.
+field	UiWindow_CreateEntryResultsList|field|h0	entryId	keep	The original stores the first argument in this halfword and the initialization handler reads it as the entry identifier.
+field	UiWindow_CreateEntryResultsList|field|f8	layoutResourceAddress	keep	The original stores the layout-resource argument here and the handler copies it into window 0xe0 before layout lookup.
+field	UiWindow_CreateEntryResultsList|field|f10	initializationParameters	keep	The original stores the packet base in this pointer field for forwarding as the handler initialization payload.
+local	UiWindow_CreateEntryResultsList|local:UiWindow_CreateEntryResultsList:line6|s	creationPacket	keep	This stack packet retains the entry raw control and resource payload followed by its original overlapping message carrier.
