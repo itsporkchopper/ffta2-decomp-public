@@ -1,0 +1,39 @@
+field	MenuWidget_BuildEntryGrid|field:MenuWidgetEntryGridCell.lo|lo	displayCode	keep	The original stores the display-variant lookup low nibble here and uses code 0xb when initializing or excluding a grid cell.
+param	MenuWidget_BuildEntryGrid|param:MI_CpuFill8|p	destination	keep	The original passes each four-byte grid cell address in r0 as the byte-fill destination.
+param	MenuWidget_BuildEntryGrid|param:MI_CpuFill8|v	fillValue	keep	The original passes zero in r1 when clearing each grid cell.
+param	MenuWidget_BuildEntryGrid|param:MI_CpuFill8|n	byteCount	keep	The original passes four in r2 as the exact grid-cell clear size.
+param	MenuWidget_BuildEntryGrid|param:MenuWidget_PopulateEntryGridCell|p	grid	keep	The original forwards this grid base to populate four-byte cells beginning at 0x88 using the entry placement coordinates.
+param	MenuWidget_BuildEntryGrid|param:MenuWidget_PopulateEntryGridCell|id	entryId	keep	The original forwards the narrowed entry ID in r1 to select its definition and store its cell halfword.
+param	MenuWidget_BuildEntryGrid|param:MenuWidget_GetEntryGridOrder|id	entryId	keep	The original passes the cell entry-ID halfword in r0 for the main-qualified entry-definition order lookup.
+param	MenuWidget_SetCellOverlayOrigin|param:MenuWidget_ApplyCellOverlayPosition|p	cellOverlay	keep	The original forwards the overlay whose signed position and origin halfwords are added by the receiver.
+param	MenuWidget_SetCellOverlayOrigin|param:MenuWidget_SetCellOverlayOrigin|p	cellOverlay	keep	The original null-guards this overlay before writing its origin halfwords and applying its position.
+param	MenuWidget_SetCellOverlayOrigin|param:MenuWidget_SetCellOverlayOrigin|a	originX	keep	The original stores the signed r1 origin at 0x88 before adding it to horizontal position 0x84.
+param	MenuWidget_SetCellOverlayOrigin|param:MenuWidget_SetCellOverlayOrigin|b	originY	keep	The original stores the signed r2 origin at 0x8a before adding it to vertical position 0x86.
+param	MenuWidget_StartCellOverlayMove|param:MI_CpuFill8|p	destination	keep	The original passes one of the two embedded stepper records in r0 as the clear destination.
+param	MenuWidget_StartCellOverlayMove|param:MI_CpuFill8|v	fillValue	keep	The original passes zero in r1 when clearing the embedded stepper records.
+param	MenuWidget_StartCellOverlayMove|param:MI_CpuFill8|n	byteCount	keep	The original passes 0x16 in r2 as each exact line-stepper clear size.
+param	MenuWidget_StartCellOverlayMove|param:LineStepper_Init|p	lineStepper	keep	The original passes the overlay stepper at 0x8c or 0xa2 in r0 to initialize its interpolation state.
+param	MenuWidget_StartCellOverlayMove|param:LineStepper_Init|a	startX	keep	The original passes the current signed overlay component in r1 and the main stepper stores it as start X.
+param	MenuWidget_StartCellOverlayMove|param:LineStepper_Init|b	startY	keep	The original passes zero in r2 and the main stepper stores it as start Y.
+param	MenuWidget_StartCellOverlayMove|param:LineStepper_Init|c	endX	keep	The original passes the target signed overlay component in r3 and the main stepper stores it as end X.
+param	MenuWidget_StartCellOverlayMove|param:LineStepper_Init|d	endY	keep	The original passes the adjusted duration as a signed-halfword fifth argument and the main stepper stores it as end Y.
+param	MenuWidget_StartCellOverlayMove|param:MenuWidget_ApplyCellOverlayPosition|p	cellOverlay	keep	The original immediate path forwards this overlay to combine its position and origin halfwords.
+param	MenuWidget_StartCellOverlayMove|param:MenuWidget_StartCellOverlayMove|p	cellOverlay	keep	The original uses this null-guarded overlay for signed positions and the two stepper records advanced by its message handler.
+param	MenuWidget_StartCellOverlayMove|param:MenuWidget_StartCellOverlayMove|a	targetX	keep	The original uses this signed target X as the immediate position or horizontal stepper endpoint.
+param	MenuWidget_StartCellOverlayMove|param:MenuWidget_StartCellOverlayMove|b	targetY	keep	The original uses this signed target Y as the immediate position or vertical stepper endpoint.
+param	MenuWidget_StartCellOverlayMove|param:MenuWidget_StartCellOverlayMove|n	duration	keep	The original makes unsigned durations zero or one immediate and otherwise subtracts one before signed-halfword stepper narrowing.
+param	MenuWidget_UpdateCellOverlayOscillation|param:_s32_div_f|a	numerator	keep	The original passes phase progress or remaining progress shifted by fourteen in r0 to the signed divider.
+param	MenuWidget_UpdateCellOverlayOscillation|param:_s32_div_f|b	denominator	keep	The original passes the selected byte-table phase period in r1 as the signed divider denominator.
+param	MenuWidget_UpdateCellOverlayOscillation|param:UiElement_FindById|p	elementStorage	keep	The original passes overlay plus 0x24 as the element collection searched by the main lookup receiver.
+param	MenuWidget_UpdateCellOverlayOscillation|param:UiElement_FindById|n	elementId	keep	The original passes element ID zero in r1 to the descriptor-ID lookup receiver.
+param	MenuWidget_UpdateCellOverlayOscillation|param:MenuWidget_UpdateCellOverlayOscillation|p	cellOverlay	keep	The original reads phase bytes and baseline Y from this overlay before updating its first element.
+local	MenuWidget_UpdateCellOverlayOscillation|local:MenuWidget_UpdateCellOverlayOscillation:line10|m	phasePeriod	keep	The original uses this table byte as both the phase-angle divisor and the counter threshold for advancing its three-phase cycle.
+local	MenuWidget_UpdateCellOverlayOscillation|local:MenuWidget_UpdateCellOverlayOscillation:line11|ang	angle	keep	The original narrows the phase quotient to u16 or selects zero before shifting it for the sine-pair lookup.
+local	MenuWidget_UpdateCellOverlayOscillation|local:MenuWidget_UpdateCellOverlayOscillation:line12|s	sineFx12	keep	The original sign-extends the selected sine halfword and scales it by four divided by 0x1000 for vertical oscillation.
+local	MenuWidget_UpdateCellOverlayOscillation|local:MenuWidget_UpdateCellOverlayOscillation:line13|r	oscillatingElement	keep	The original element-zero lookup result receives baseline Y plus the computed oscillation at its signed halfword offset 0xe.
+param	MenuWidget_CreateCellOverlay|param:UiObj_Create|a	objectStorage	keep	The original passes zero in r0 to request allocation through the existing-storage argument of UiObj_Create.
+param	MenuWidget_CreateCellOverlay|param:UiObj_Create|b	byteCount	keep	The original passes 0xb8 in r1 as the object allocation and initialization byte count.
+param	MenuWidget_CreateCellOverlay|param:UiObj_Create|c	messageHandler	keep	The original qualified OV007 literal at 0x0213ee50 installs MenuWidget_HandleCellOverlayMessage as the message handler.
+param	MenuWidget_CreateCellOverlay|param:UiObj_Create|d	initMessage	keep	The original passes stack creation-message storage in r3 and UiObj_InitRecord copies its payload words before handler dispatch.
+param	MenuWidget_CreateCellOverlay|param:MenuWidget_HandleCellOverlayMessage|a	cellOverlay	keep	The original handler initializes layout nine on this overlay and advances its movement and lifecycle state.
+param	MenuWidget_CreateCellOverlay|param:MenuWidget_HandleCellOverlayMessage|b	message	keep	The original handler dispatches on word zero and dereferences word one for the layout-resource initialization operand.

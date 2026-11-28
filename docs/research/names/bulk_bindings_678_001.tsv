@@ -1,0 +1,47 @@
+param	MenuWidget_CreateTextPanelHost|param:UiObj_Create|a	existingObject	keep	Original r0 is zero and UiObj_Create treats this operand as optional existing object storage.
+param	MenuWidget_CreateTextPanelHost|param:UiObj_Create|b	objectSize	keep	Original r1 supplies 0x88 for the text-panel host allocation and initialization.
+param	MenuWidget_CreateTextPanelHost|param:UiObj_Create|c	messageHandler	keep	Original qualified OV007 literal installs MenuWidget_HandleTextPanelHostMessage as the object's handler.
+param	MenuWidget_CreateTextPanelHost|param:UiObj_Create|d	initialMessage	keep	Original r3 points to the creation-message portion whose argument pointer UiObj_InitRecord copies.
+param	MenuWidget_CreateTextPanelHost|param:MenuWidget_HandleTextPanelHostMessage|a	host	keep	Original registered handler receives the created host in r0 for its kind, state and text-panel operations.
+param	MenuWidget_CreateTextPanelHost|param:MenuWidget_HandleTextPanelHostMessage|b	message	keep	Original handler dispatches on message word zero and obtains its initializer pointer from word one.
+local	MenuWidget_CreateTextPanelHost|local:MenuWidget_CreateTextPanelHost:line8|storage	textPanelCreationStorage	keep	Original 24-byte stack aggregate holds the request halfword, visibility word, retained third input and creation message without initializing its other words.
+field	MenuWidget_CreateListSelectionHost|field:A.a|a	presetIndex	keep	Original initializer byte zero becomes the host presetIndex used by the list-view and preset-record helpers.
+field	MenuWidget_CreateListSelectionHost|field:A.b|b	selectionWorkspace	keep	Original initializer word at offset 4 becomes the workspace pointer cleared for 0x428 bytes and used by the selection-record handlers.
+type	MenuWidget_CreateListSelectionHost|type|A	MenuWidgetListSelectionInitArgs	keep	The exact eight-byte private initializer preserves the padding between its preset byte and workspace pointer.
+field	MenuWidget_CreateListSelectionHost|field:B.p|p	initArgs	keep	Original creation-message word one points to the byte-and-word list-selection initializer.
+field	MenuWidget_CreateListSelectionHost|field:B.c|c	initialSelectionState	keep	Original creation-message word two supplies the optional source for the handler's 0x1e-byte selection-state copy.
+type	MenuWidget_CreateListSelectionHost|type|B	MenuWidgetListSelectionCreateMessage	keep	The exact twelve-byte creation-message view preserves its unwritten first word and carries initializer and optional prior-state pointers.
+param	MenuWidget_CreateListSelectionHost|param:UiObj_Create|a	existingObject	keep	Original r0 is zero to request object allocation from UiObj_Create.
+param	MenuWidget_CreateListSelectionHost|param:UiObj_Create|b	objectSize	keep	Original r1 supplies 0xbc as the list-selection host's allocation and initialization size.
+param	MenuWidget_CreateListSelectionHost|param:UiObj_Create|c	messageHandler	keep	Original qualified OV007 literal installs MenuWidget_HandleListSelectionMessage as the object handler.
+param	MenuWidget_CreateListSelectionHost|param:UiObj_Create|d	initialMessage	keep	Original r3 passes the three-word message whose payloads UiObj_InitRecord forwards to the handler.
+param	MenuWidget_CreateListSelectionHost|param:MenuWidget_CreateListSelectionHost|a	presetIndex	keep	Original STRB stores this preset operand in initializer byte zero for the handler's preset selection.
+param	MenuWidget_CreateListSelectionHost|param:MenuWidget_CreateListSelectionHost|b	selectionWorkspace	keep	Original STR stores this word-sized workspace pointer at initializer+4.
+param	MenuWidget_CreateListSelectionHost|param:MenuWidget_CreateListSelectionHost|c	initialSelectionState	keep	Original STR stores this optional prior-selection pointer in creation-message word two.
+local	MenuWidget_CreateListSelectionHost|local:MenuWidget_CreateListSelectionHost:line8|s	initArgs	keep	Original local initializer contains the preset byte and workspace pointer read by HandleListSelectionMessage.
+local	MenuWidget_CreateListSelectionHost|local:MenuWidget_CreateListSelectionHost:line9|t	createMessage	keep	Original local message carries the initializer and optional selection-state pointers into UiObj_Create.
+param	MenuWidget_CreateMessageRequestHost|param:MI_CpuFill8|p	destination	keep	Original fill r0 points to the request initializer before its halfword store.
+param	MenuWidget_CreateMessageRequestHost|param:MI_CpuFill8|v	fillValue	keep	Original fill r1 supplies zero for the request-initializer clear.
+param	MenuWidget_CreateMessageRequestHost|param:MI_CpuFill8|n	byteCount	keep	Original fill r2 supplies exactly two bytes before the request halfword is written.
+param	MenuWidget_CreateMessageRequestHost|param:UiObj_Create|a	existingObject	keep	Original r0 is zero to request allocation of the message-request host.
+param	MenuWidget_CreateMessageRequestHost|param:UiObj_Create|b	objectSize	keep	Original r1 supplies 0x8c as the message-request host's allocation and initialization size.
+param	MenuWidget_CreateMessageRequestHost|param:UiObj_Create|c	messageHandler	keep	Original qualified OV007 literal installs MenuWidget_HandleMessageRequestHostMessage.
+param	MenuWidget_CreateMessageRequestHost|param:UiObj_Create|d	initialMessage	keep	Original r3 supplies creation-message storage whose argument pointer leads to the request halfword.
+param	MenuWidget_UpdateIndexedTextPanel|param:MI_CpuFill8|a	destination	keep	Original fill r0 points to gMenuWidgetIndexedPanelTextPrefix before text assembly.
+param	MenuWidget_UpdateIndexedTextPanel|param:MI_CpuFill8|b	fillValue	keep	Original fill r1 supplies zero for the indexed-panel prefix clear.
+param	MenuWidget_UpdateIndexedTextPanel|param:MI_CpuFill8|c	byteCount	keep	Original fill r2 supplies 0x3e bytes while subsequent text copy and append retain their unbounded behavior.
+param	MenuWidget_UpdateIndexedTextPanel|param:Msg_GetString|a	messageId	keep	Original Msg_GetString r0 supplies the prefix message ID or the selected optional suffix ID.
+param	MenuWidget_UpdateIndexedTextPanel|param:Msg_GetString|b	textOut	keep	Original Msg_GetString r1 is its optional text-pointer output, passed as zero here while the returned pointer is used.
+param	MenuWidget_UpdateIndexedTextPanel|param:Text_Copy|a	destination	keep	Original Text_Copy r0 receives the indexed-panel text prefix as the copy destination.
+param	MenuWidget_UpdateIndexedTextPanel|param:Text_Copy|b	source	keep	Original Text_Copy r1 receives the encoded text pointer returned for the prefix message.
+param	MenuWidget_UpdateIndexedTextPanel|param:Text_ConcatFirstSegments|a	destination	keep	Original concatenation r0 points to the assembled text destination.
+param	MenuWidget_UpdateIndexedTextPanel|param:Text_ConcatFirstSegments|b	prefixText	keep	Original concatenation r1 reuses the assembled text as its prefix source.
+param	MenuWidget_UpdateIndexedTextPanel|param:Text_ConcatFirstSegments|c	suffixText	keep	Original concatenation r2 receives the returned optional suffix-text pointer.
+param	MenuWidget_UpdateIndexedTextPanel|param:UiTextPanel_SetStringById|a	panelId	keep	Original UiTextPanel_SetStringById r0 selects panel 0x63.
+param	MenuWidget_UpdateIndexedTextPanel|param:UiTextPanel_SetStringById|b	encodedText	keep	Original UiTextPanel_SetStringById r1 carries the assembled encoded text to the panel's text element.
+param	MenuWidget_UpdateIndexedTextPanel|param:MenuWidget_UpdateIndexedTextPanel|p	indexedTextPanel	keep	Original receiver must have kind byte 3 before its view byte and associated text panel are updated.
+param	MenuWidget_UpdateIndexedTextPanel|param:MenuWidget_UpdateIndexedTextPanel|idx	viewId	keep	Original unsigned index must be below seven before storing the view byte and indexing the suffix-message table.
+local	MenuWidget_UpdateIndexedTextPanel|local:MenuWidget_UpdateIndexedTextPanel:line13|r	messageText	keep	Original r0 return from Msg_GetString supplies this shared prefix-or-suffix encoded-text pointer.
+local	MenuWidget_UpdateIndexedTextPanel|local:MenuWidget_UpdateIndexedTextPanel:line14|v	suffixMessageId	keep	Original LDRH obtains the indexed suffix message ID and the 0xffff comparison skips concatenation.
+param	MenuWidget_UpdateNumberRowImage|param:MenuWidget_UpdateNumberRowImage|a	numberRow	keep	Original receiver must have kind byte 7 before storing its image offset and updating element 5.
+param	MenuWidget_UpdateNumberRowImage|param:MenuWidget_UpdateNumberRowImage|b	imageOffset	keep	Original input supplies the stored low byte and the low-byte texture-rectangle sum with 0x20.

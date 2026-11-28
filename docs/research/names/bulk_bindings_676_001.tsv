@@ -1,0 +1,59 @@
+type	MenuWidget_PopulateItemIconTextList|type|Dst	MenuWidgetItemIconTextRow	keep	Original population and drawing use a six-byte row with two halfwords and two bytes while retaining the final raw byte.
+field	MenuWidget_PopulateItemIconTextList|field:Dst.a|a	messageId	keep	The producer stores item ID plus 0x2af8 at row+0 and the renderer forwards that halfword to UiText_SetMessage.
+field	MenuWidget_PopulateItemIconTextList|field:Dst.b|b	itemId	keep	The producer copies the decoded item ID to row+2 and the renderer forwards it to ItemIcon_CopyTextureAndGetPaletteIndex.
+field	MenuWidget_PopulateItemIconTextList|field:Dst.c|c	iconMode	keep	Original row+4 selects icon hiding at zero and showing at one while other values retain the original uninitialized path.
+type	MenuWidget_PopulateItemIconTextList|type|Ent	MenuWidgetItemListElementVisibilityPrefixView	keep	This 12-byte prefix exposes only control bit 22 used by the original element visibility writes.
+field	MenuWidget_PopulateItemIconTextList|field:Ent.f|f	visible	keep	The original insertion replaces bit 22 and UiElements_Draw skips elements when that bit is clear.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_IsEntryFlagSet|a	entryId	keep	Original r0 passes the supplied entry ID to MenuWidget_IsEntryFlagSet before configuring its presentation elements.
+param	MenuWidget_PopulateItemIconTextList|param:SystemData_GetMenuEntryDefinition|a	entryId	keep	Original r0 passes the entry ID to SystemData_GetMenuEntryDefinition whose byte 2 supplies the displayed number.
+param	MenuWidget_PopulateItemIconTextList|param:UiElement_FindById|p	elementStorage	keep	Original lookups address the element storage at window+0x24.
+param	MenuWidget_PopulateItemIconTextList|param:UiElement_FindById|n	elementId	keep	The receiver compares the second operand against each element descriptor ID.
+param	MenuWidget_PopulateItemIconTextList|param:UiText_SetMessage|e	textElement	keep	The original first operand is the looked-up text element receiving the entry message.
+param	MenuWidget_PopulateItemIconTextList|param:UiText_SetMessage|a	messageId	keep	The original second operand is the narrowed entry ID plus 0x1770 forwarded to Msg_GetString.
+param	MenuWidget_PopulateItemIconTextList|param:UiElement_SetVisibleWithChildren|e	element	keep	Original r0 selects element 0x11 before updating its visibility and following associated records.
+param	MenuWidget_PopulateItemIconTextList|param:UiElement_SetVisibleWithChildren|a	visible	keep	The receiver copies this operand low bit into control bit 22 throughout the associated span.
+param	MenuWidget_PopulateItemIconTextList|param:UiNumber_SetValue|e	numberElement	keep	The original first operand selects the element whose descriptor controls digit-image formatting.
+param	MenuWidget_PopulateItemIconTextList|param:UiNumber_SetValue|a	formatFlags	keep	The receiver forwards this operand as formatter flags after its existing zero-padding-bit override.
+param	MenuWidget_PopulateItemIconTextList|param:UiNumber_SetValue|b	value	keep	The original third operand carries definition byte 2 through the receiver to the digit formatter value.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_GetEntryDisplayVariant|a	entryId	keep	Original r0 passes the entry ID to the display-variant query that controls the image setup.
+param	MenuWidget_PopulateItemIconTextList|param:UiImage_SetTextureRectIndex|e	imageElement	keep	The original first operand selects image element 0x10 for its texture rectangle update.
+param	MenuWidget_PopulateItemIconTextList|param:UiImage_SetTextureRectIndex|a	textureRectIndex	keep	The receiver stores the original variant-indexed byte at image+0x1a.
+param	MenuWidget_PopulateItemIconTextList|param:UiImage_SetPaletteIndex|e	imageElement	keep	The original first operand selects the same image element 0x10 for its palette update.
+param	MenuWidget_PopulateItemIconTextList|param:UiImage_SetPaletteIndex|a	paletteIndex	keep	The receiver stores the original variant-indexed byte at image+0x1c.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_GetEntryResultValues|a	entryId	keep	Original r0 loads the saved entry-ID halfword at window+0x84 before the definition lookup.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_GetEntryResultValues|b	resultValuesOut	keep	Original r1 points to the local scratch that the guarded result decoder clears and fills.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_GetEntryResultValues|c	includeFourthResult	keep	The original third operand gates decoding of the fourth packed result when its count is nonzero.
+param	MenuWidget_PopulateItemIconTextList|param:UiList_ConfigureGrid|a	listWidget	keep	Original r0 loads the list object at window+0xac before its grid dimensions are configured.
+param	MenuWidget_PopulateItemIconTextList|param:UiList_ConfigureGrid|b	columnCount	keep	The receiver stores this operand at list+0x9e and uses its signed halfword value to calculate rows.
+param	MenuWidget_PopulateItemIconTextList|param:UiList_ConfigureGrid|c	itemCount	keep	Original r2 supplies the produced byte row count and the receiver stores it at list+0xa0.
+param	MenuWidget_PopulateItemIconTextList|param:UiList_ConfigureGrid|d	skipViewRefresh	keep	The receiver tests the full r3 value before refreshing visible rows and hit rectangles while this caller passes zero.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_PopulateItemIconTextList|p	window	keep	The original receiver owns the stored entry ID, output rows, element storage and list pointer.
+param	MenuWidget_PopulateItemIconTextList|param:MenuWidget_PopulateItemIconTextList|id	entryId	keep	Original r1 selects the entry definition and is stored at 0x84 with the existing 0xffff presentation gate.
+local	MenuWidget_PopulateItemIconTextList|local:MenuWidget_PopulateItemIconTextList:line26|buf	entryResultValues	keep	The original 32-byte scratch receives the decoded count at byte 5 and four-byte result entries beginning at byte 6.
+local	MenuWidget_PopulateItemIconTextList|local:MenuWidget_PopulateItemIconTextList:line30|e	element	keep	The original local successively holds looked-up elements before message and visibility operations.
+local	MenuWidget_PopulateItemIconTextList|local:MenuWidget_PopulateItemIconTextList:line32|dd	rows	keep	The original pointer addresses the six-byte output rows starting at window+0x88.
+local	MenuWidget_PopulateItemIconTextList|local:MenuWidget_PopulateItemIconTextList:line33|i	resultIndex	keep	The original signed index advances over four-byte result entries until it reaches the decoded byte count.
+local	MenuWidget_PopulateItemIconTextList|local:MenuWidget_PopulateItemIconTextList:line74|q	row	keep	The original pointer selects an output row with the byte row count multiplied by six.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemFlags|p	categoryTable	keep	The original first operand is the category table embedded at offset 0x374 of a kind-0x13 window.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemFlags|id	itemId	keep	The receiver compares this operand with halfword item IDs while scanning category records.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemFlags|mask	flagMask	keep	Original r2 is mask 2 and the receiver ORs or clears it in the matched item flag byte.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemFlags|set	setFlags	keep	The original full fourth operand selects OR on nonzero and mask clearing on zero.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemRowMarkerVisible|o	itemSelectWindow	keep	The original receiver must be nonnull and have kind byte 0x13 before exposing its embedded category table.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemRowMarkerVisible|id	itemId	keep	The original item ID is forwarded unchanged to the category-table lookup.
+param	ItemSelect_SetItemRowMarkerVisible|param:ItemSelect_SetItemRowMarkerVisible|set	visible	keep	Original zero-or-nonzero input controls mask 2 which the row renderer maps to marker element 0x2c visibility.
+local	ItemSelect_SetItemRowMarkerVisible|local:ItemSelect_SetItemRowMarkerVisible:line7|p	categoryTable	keep	The original local stays null unless the kind-0x13 receiver supplies its table at 0x374.
+field	UiElement_SetVisibleWithChildren|field:Fl.b22|b22	visible	keep	The original bit insertion replaces only control bit 22 for the receiver and following associated elements.
+type	UiElement_SetVisibleWithChildren|type|Ch	UiElementVisibilityControlPrefixView	keep	This exact 12-byte following-element prefix contains the control word updated at offset 8.
+field	UiElement_SetVisibleWithChildren|field:D.f4|f4	elementIndex	keep	Original descriptor byte 4 supplies the storage-array index before the following-element traversal.
+type	UiElement_SetVisibleWithChildren|type|D	UiElementVisibilityDescriptorIndexPrefixView	keep	The exact five-byte descriptor prefix exposes the byte-4 index without assigning its leading bytes new roles.
+field	UiElement_SetVisibleWithChildren|field:X.arr|arr	elements	keep	Original storage+4 supplies the pointer array indexed during associated-element visibility propagation.
+type	UiElement_SetVisibleWithChildren|type|X	UiElementVisibilityStoragePrefixView	keep	The exact eight-byte storage prefix exposes its element-pointer array at offset 4.
+field	UiElement_SetVisibleWithChildren|field:O.d|d	descriptor	keep	The original first element word points to the descriptor containing the storage index.
+field	UiElement_SetVisibleWithChildren|field:O.x|x	elementStorage	keep	The original second element word points to the storage containing the element-pointer array.
+field	UiElement_SetVisibleWithChildren|field:O.f1e|f1e	associatedRecordSpan	keep	Original LDRH at 0x1e bounds traversal and BuildFromLayout stores the computed associated-record span there.
+type	UiElement_SetVisibleWithChildren|type|O	UiElementVisibilitySpanPrefixView	keep	This exact 0x20-byte prefix retains the descriptor, owner, packed control and span while leaving other fields raw.
+param	UiElement_SetVisibleWithChildren|param:UiElement_SetVisibleWithChildren|o	element	keep	The original receiver visibility is updated before traversing its following associated records.
+param	UiElement_SetVisibleWithChildren|param:UiElement_SetVisibleWithChildren|v	visible	keep	The original low bit becomes control bit 22 for the receiver and every element in its stored span.
+local	UiElement_SetVisibleWithChildren|local:UiElement_SetVisibleWithChildren:line9|x	elementStorage	keep	The original local loads the element owner whose array supplies following elements.
+local	UiElement_SetVisibleWithChildren|local:UiElement_SetVisibleWithChildren:line10|i	associatedElementIndex	keep	The original signed index starts after the receiver and advances through its stored associated-record span.
+local	UiElement_SetVisibleWithChildren|local:UiElement_SetVisibleWithChildren:line11|base	firstAssociatedElementIndex	keep	The original descriptor index plus one identifies the first associated storage-array entry.
