@@ -6,7 +6,7 @@ extern u32 Msg_GetString(u32 messageId, s32 stringAddressOut, s32 c);
 extern void Unit_GetTilePosition(u32 unit, u8 *tileXOut, u8 *tileYOut);
 extern s32 SaveData_GetTileFlagsAtPosition(u32 tileX, u32 tileY);
 extern s32 SaveData_GetTileFlagGridPrefixByte(s32 prefixIndex);
-extern s32 Unit_CanResetMappedTypeAtCurrentTile(u32 a);
+extern s32 Unit_CanResetMappedTypeAtCurrentTile(u32 unit);
 extern s32 Unit_IsType34WithAllowedAdjacentTypeRange5CTo61Target(u32 unit);
 extern s32 Unit_TestFlagSafe(u32 unit, s32 flagIndex);
 extern s32 SaveData_GetFlag(s32 saveFlagId);
@@ -32,7 +32,7 @@ typedef struct {
     u8 pad4[0x1a - 4];
     u8 configuredVisibleRowCount;
     u8 pad1b[0x20 - 0x1b];
-    u32 f20;
+    u32 primaryTitleSelector;
 } BattleRootChoiceListConfigPrefixView;
 static inline s32 either(u32 unit, s32 firstFlagIndex, s32 secondFlagIndex)
 {
@@ -97,7 +97,7 @@ s32 BattleMenu_BuildRootChoiceEntries(BattleRootChoiceHostAccessView *choiceHost
     if (SaveData_GetFlag(0x33) != 0) BitArray_Set((u8 *)choiceHost + 0x3c4 + 0x400, optionalTileChoiceCount + 2, 1);
     if (SaveData_GetFlag(0x32) != 0 && (choiceHost->choiceControlFlags & 2) != 0) BitArray_Set((u8 *)choiceHost + 0x3c4 + 0x400, optionalTileChoiceCount + 2, 1);
     listConfiguration->configuredListLayoutMode = (optionalTileChoiceCount + 3) == 4;
-    listConfiguration->f20 = 2;
+    listConfiguration->primaryTitleSelector = 2;
     listConfiguration->configuredVisibleRowCount = optionalTileChoiceCount + 3;
     if (gBattleMenuFirstRememberedChoiceValue[choiceHost->choiceTypeIndex].rememberedChoiceValue == 0) {
         gBattleMenuFirstRememberedChoiceValue[choiceHost->choiceTypeIndex].rememberedChoiceValue = 2;

@@ -26,11 +26,11 @@ extern const char gMslDecimalTwoToNegative2DigitsStorage[];
 extern const char gMslDecimalTwoToNegative1DigitsStorage[];
 extern const char gMslDecimalTwoTo0DigitsStorage[];
 extern const char gMslDecimalTwoTo1DigitsStorage[];
-extern const char data_0211bde8[];
-extern const char data_0211bdec[];
-extern const char data_0211bdf0[];
-extern const char data_0211bdf4[];
-extern const char data_0211bdf8[];
+extern const char gMslDecimalTwoTo2Digits[];
+extern const char gMslDecimalTwoTo3Digits[];
+extern const char gMslDecimalTwoTo4Digits[];
+extern const char gMslDecimalTwoTo5Digits[];
+extern const char gMslDecimalTwoTo6Digits[];
 extern const char gMslDecimalTwoTo7Digits[];
 extern const char gMslDecimalTwoTo8Digits[];
 
@@ -83,19 +83,19 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         __str2dec(result, gMslDecimalTwoTo1DigitsStorage, 0);
         return;
     case 2:
-        __str2dec(result, data_0211bde8, 0);
+        __str2dec(result, gMslDecimalTwoTo2Digits, 0);
         return;
     case 3:
-        __str2dec(result, data_0211bdec, 0);
+        __str2dec(result, gMslDecimalTwoTo3Digits, 0);
         return;
     case 4:
-        __str2dec(result, data_0211bdf0, 1);
+        __str2dec(result, gMslDecimalTwoTo4Digits, 1);
         return;
     case 5:
-        __str2dec(result, data_0211bdf4, 1);
+        __str2dec(result, gMslDecimalTwoTo5Digits, 1);
         return;
     case 6:
-        __str2dec(result, data_0211bdf8, 1);
+        __str2dec(result, gMslDecimalTwoTo6Digits, 1);
         return;
     case 7:
         __str2dec(result, gMslDecimalTwoTo7Digits, 2);

@@ -1,9 +1,9 @@
 #include "types.h"
 #pragma opt_lifetimes off
 typedef struct { u32 pad : 22; u32 enabled : 1; u32 mid : 8; u32 b31 : 1; } UiElementHeaderBitsAccess;
-typedef struct { u8 pad[8]; UiElementHeaderBitsAccess f8; } UiElementHeaderAccess;
+typedef struct { u8 pad[8]; UiElementHeaderBitsAccess flagsAndWeights; } UiElementHeaderAccess;
 typedef struct { u8 pad[0x7c]; void *child; u8 pad80[0x44]; u32 fc4; } UiListChildAccess;
-typedef struct { u8 pad[0x9e]; s16 columnCount; s16 fa0; s16 fa2; s16 fa4; s16 fa6; s16 fa8; } UiListIndexAccess;
+typedef struct { u8 pad[0x9e]; s16 columnCount; s16 itemCount; s16 cursorColumn; s16 cursorRow; s16 scrollRow; s16 scrollColumn; } UiListIndexAccess;
 typedef struct ItemMenuRefreshAccess { u8 pad[0x84]; u8 refreshRequested : 1; } ItemMenuRefreshAccess;
 typedef struct { u8 pad[8]; u32 f8; } Bu;
 typedef struct { u8 pad[0x14]; void *listWidget; } UiListElementAccess;
@@ -21,7 +21,7 @@ typedef struct {
     u8 visibleRowCount;
     u8 confirmPending;
     u8 pad8f;
-    u8 f90[0x144];
+    u8 hitRects[0x144];
     void **iconTextures;
     void *rowTextureResource;
     void *selectionMarker;
@@ -32,7 +32,7 @@ typedef struct {
     UiElementHeaderAccess *itemNameElement;
     UiElementHeaderAccess *f1f4;
     UiElementHeaderAccess *f1f8;
-    UiElementHeaderAccess *f1fc;
+    UiElementHeaderAccess *equipmentRowIndicatorElement;
     UiElementHeaderAccess *f200;
     void *f204;
     void *f208;
@@ -53,35 +53,35 @@ typedef struct {
 extern struct { u32 f0; u32 layoutResource; ItemMenuListStateAccess *listState; } gItemMenuControlStateStorage;
 extern const UiTransitionHalfwordPair gItemMenuItemListTransitionStorage[4];
 extern u8 gItemIconTextureNameStorage[];
-extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern UiListElementAccess *UiElement_FindById(void *a, s32 id);
-extern void UiList_SetItemDrawCallback(void *w, void *fn);
-extern void UiList_InitHitRects(void *w, void *a, s32 b, s32 c);
-extern u32 UiList_GetVisibleRowCount(void *w);
-extern void *Mem_AllocByCategory(u32 n, s32 z);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void *ItemIcon_CreateTextureStrip(void *a, s32 b, s32 c);
-extern void UiImage_SetTexture(void *a, void *b);
-extern void UiObj_ConfigureTransitions(void *o, UiTransitionHalfwordPair *p);
-extern void UiObj_ShowTree(void *o);
-extern void Sound_PlayMenuEffect(s32 a);
-extern void HitRects_Register(void *a);
-extern void HitRects_Unregister(void *a);
+extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, s32 layoutId, void *parentObject);
+extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
+extern UiListElementAccess *UiElement_FindById(void *elementStorage, s32 id);
+extern void UiList_SetItemDrawCallback(void *listWidget, void *itemDrawCallback);
+extern void UiList_InitHitRects(void *listWidget, void *hitRects, s32 elementId, s32 skipInitialPopulation);
+extern u32 UiList_GetVisibleRowCount(void *listWidget);
+extern void *Mem_AllocByCategory(u32 byteCount, s32 allocationCategory);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void *ItemIcon_CreateTextureStrip(void *textureNameKey, s32 rowCount, s32 c);
+extern void UiImage_SetTexture(void *imageElement, void *textureResource);
+extern void UiObj_ConfigureTransitions(void *object, UiTransitionHalfwordPair *transitionDescriptors);
+extern void UiObj_ShowTree(void *object);
+extern void Sound_PlayMenuEffect(s32 menuEffectId);
+extern void HitRects_Register(void *hitRects);
+extern void HitRects_Unregister(void *hitRects);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
-extern void UiList_HandleInput(void *w, s32 a, s32 b, s32 c, s32 d);
-extern void ItemInfo_SetItem(u32 a);
-extern void Mem_FreeAny(void *p);
-extern void UiTexture_Release(void *p);
+extern void UiList_HandleInput(void *listWidget, s32 pressedKeys, s32 repeatKeys, s32 heldKeys, s32 touchFlags);
+extern void ItemInfo_SetItem(u32 itemId);
+extern void Mem_FreeAny(void *allocation);
+extern void UiTexture_Release(void *textureResource);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern void ItemMenu_DrawItemRow(void);
 
 s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
 {
-    s32 i;
+    s32 visibleRowIndex;
     switch (message[0]) {
     case 1: {
         UiLayoutBoundsAccess *layout;
@@ -114,22 +114,22 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
             panel->itemNameElement = (UiElementHeaderAccess *)UiElement_FindById((u8 *)child + 0x24, 0x13);
             panel->f1f4 = (UiElementHeaderAccess *)UiElement_FindById((u8 *)child + 0x24, 0x12);
             panel->f1f8 = (UiElementHeaderAccess *)UiElement_FindById((u8 *)child + 0x24, 0x11);
-            panel->f1fc = (UiElementHeaderAccess *)UiElement_FindById((u8 *)child + 0x24, 0x2d);
+            panel->equipmentRowIndicatorElement = (UiElementHeaderAccess *)UiElement_FindById((u8 *)child + 0x24, 0x2d);
             panel->iconElement = UiElement_FindById((u8 *)child + 0x24, 0x15);
         }
-        panel->f1f4->f8.enabled = 0;
-        panel->f1f8->f8.enabled = 0;
-        panel->f200->f8.b31 = 1;
+        panel->f1f4->flagsAndWeights.enabled = 0;
+        panel->f1f8->flagsAndWeights.enabled = 0;
+        panel->f200->flagsAndWeights.b31 = 1;
         panel->visibleRowCount = UiList_GetVisibleRowCount(panel->listWidget);
         panel->iconTextures = Mem_AllocByCategory(panel->visibleRowCount << 2, 0);
-        i = 0;
+        visibleRowIndex = 0;
         goto lc1;
         lb1:
-        panel->iconTextures[i] = Mem_AllocByCategory(0x80, 0);
-        MI_CpuFill8(panel->iconTextures[i], 0, 0x80);
-        i++;
+        panel->iconTextures[visibleRowIndex] = Mem_AllocByCategory(0x80, 0);
+        MI_CpuFill8(panel->iconTextures[visibleRowIndex], 0, 0x80);
+        visibleRowIndex++;
         lc1:
-        if (i < panel->visibleRowCount) goto lb1;
+        if (visibleRowIndex < panel->visibleRowCount) goto lb1;
         panel->rowTextureResource = ItemIcon_CreateTextureStrip(gItemIconTextureNameStorage, panel->visibleRowCount, 3);
         UiImage_SetTexture(panel->iconElement, panel->rowTextureResource);
         transitions = *(UiTransitionConfigCopy *)gItemMenuItemListTransitionStorage;
@@ -162,7 +162,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         if (listWidget == 0) {
             firstVisibleIndex = 0;
         } else {
-            firstVisibleIndex = listWidget->fa8 + listWidget->fa2 + listWidget->columnCount * listWidget->fa6;
+            firstVisibleIndex = listWidget->scrollColumn + listWidget->cursorColumn + listWidget->columnCount * listWidget->scrollRow;
         }
         gItemMenuControlStateStorage.listState->savedScroll[gItemMenuControlStateStorage.listState->categoryIndex] = firstVisibleIndex;
         break;
@@ -175,7 +175,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
             if (listWidget == 0) {
                 selectedIndex = 0;
             } else {
-                selectedIndex = listWidget->fa8 + listWidget->fa2 + listWidget->columnCount * (listWidget->fa6 + listWidget->fa4);
+                selectedIndex = listWidget->scrollColumn + listWidget->cursorColumn + listWidget->columnCount * (listWidget->scrollRow + listWidget->cursorRow);
             }
             gItemMenuControlStateStorage.listState->selectedIndex = selectedIndex;
             gItemMenuControlStateStorage.listState->selectedItem = &gItemMenuControlStateStorage.listState->h8[gItemMenuControlStateStorage.listState->selectedIndex];
@@ -201,13 +201,13 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         panel->b84 &= ~4;
         break;
     case 2: {
-        i = 0;
+        visibleRowIndex = 0;
         goto lc2;
         lb2:
-        Mem_FreeAny(panel->iconTextures[i]);
-        i++;
+        Mem_FreeAny(panel->iconTextures[visibleRowIndex]);
+        visibleRowIndex++;
         lc2:
-        if (i < panel->visibleRowCount) goto lb2;
+        if (visibleRowIndex < panel->visibleRowCount) goto lb2;
         Mem_FreeAny(panel->iconTextures);
         panel->iconTextures = 0;
         UiTexture_Release(panel->rowTextureResource);

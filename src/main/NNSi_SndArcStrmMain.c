@@ -1,79 +1,79 @@
 #include "types.h"
 
-typedef struct S {
+typedef struct NnsArchiveStreamPlayerAccessView {
     u8 pad0[0xe8];
     u8 sub[0x28];
-    s32 f0 : 1;
-    s32 f1 : 1;
-    s32 f2 : 1;
-    s32 f3 : 1;
-    s32 w114;
-    s32 w118;
+    s32 activeFlag : 1;
+    s32 playFlag : 1;
+    s32 startFlag : 1;
+    s32 fadeOutFlag : 1;
+    s32 finishCounter;
+    s32 prepareFlag;
     u32 w11c;
     s32 w120;
     u8 pad124[0x28];
     s32 *p14c;
     u32 w150;
-    s32 w154;
-    s32 w158;
-    s32 w15c;
+    s32 initialVolume;
+    s32 externalVolume;
+    s32 cachedVolume;
     u8 pad160[8];
-    void (*fn168)(struct S *);
+    void (*fn168)(struct NnsArchiveStreamPlayerAccessView *);
     u32 w16c;
-    void (*fn170)(struct S *);
-} S;
+    void (*fn170)(struct NnsArchiveStreamPlayerAccessView *);
+} NnsArchiveStreamPlayerAccessView;
 
 
-extern S gNnsArchiveStreamPlayers[];
+extern NnsArchiveStreamPlayerAccessView gNnsArchiveStreamPlayers[];
 extern const s16 data_021189e8[];
-extern void NnsArcStream_ForceStop(S *o);
-extern void NNS_SndStrmStart(S *o);
-extern void NNS_SndStrmSetVolume(S *o, s32 v);
-extern void NNSi_SndFaderUpdate(void *p);
-extern s32 NNSi_SndFaderGet(void *p);
-extern s32 NNSi_SndFaderIsFinished(void *p);
+extern void NnsArcStream_ForceStop(NnsArchiveStreamPlayerAccessView *player);
+extern void NNS_SndStrmStart(NnsArchiveStreamPlayerAccessView *stream);
+extern void NNS_SndStrmSetVolume(NnsArchiveStreamPlayerAccessView *stream, s32 volume);
+extern void NNSi_SndFaderUpdate(void *fader);
+extern s32 NNSi_SndFaderGet(void *fader);
+extern s32 NNSi_SndFaderIsFinished(void *fader);
 
 
 void NNSi_SndArcStrmMain(void)
 {
-    const s16 *t;
-    s32 i;
-    s32 v;
-    s32 idx;
-    s32 w;
-    S *o;
-    o = gNnsArchiveStreamPlayers;
-    t = data_021189e8;
-    for (i = 0; i < 4; i++, o++) {
-        if (!o->f0) {
+    const s16 *volumeAdjustmentTable;
+    s32 playerIndex;
+    s32 combinedVolumeAdjustment;
+    s32 fadeVolumeIndex;
+    s32 fadeVolumeAdjustment;
+    NnsArchiveStreamPlayerAccessView *player;
+    player = gNnsArchiveStreamPlayers;
+    volumeAdjustmentTable = data_021189e8;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++, player++) {
+        if (!player->activeFlag) {
             continue;
         }
-        if (o->w114 == 0) {
-            NnsArcStream_ForceStop(o);
+        if (player->finishCounter == 0) {
+            NnsArcStream_ForceStop(player);
             continue;
         }
-        if (o->f2 && o->w118 != 0) {
-            NNS_SndStrmStart(o);
-            o->f1 = 1;
-            o->f2 = 0;
+        if (player->startFlag && player->prepareFlag != 0) {
+            NNS_SndStrmStart(player);
+            player->playFlag = 1;
+            player->startFlag = 0;
         }
-        if (!o->f1) {
+        if (!player->playFlag) {
             continue;
         }
-        NNSi_SndFaderUpdate(o->sub);
-        v = t[o->w154];
-        idx = NNSi_SndFaderGet(o->sub) >> 8;
-        w = t[idx];
-        v = t[o->w158] + (w + v);
-        if (v != o->w15c) {
-            NNS_SndStrmSetVolume(o, v);
-            o->w15c = v;
+        NNSi_SndFaderUpdate(player->sub);
+        combinedVolumeAdjustment = volumeAdjustmentTable[player->initialVolume];
+        fadeVolumeIndex = NNSi_SndFaderGet(player->sub) >> 8;
+        fadeVolumeAdjustment = volumeAdjustmentTable[fadeVolumeIndex];
+        combinedVolumeAdjustment = volumeAdjustmentTable[player->externalVolume] + (fadeVolumeAdjustment + combinedVolumeAdjustment);
+        if (combinedVolumeAdjustment != player->cachedVolume) {
+            NNS_SndStrmSetVolume(player, combinedVolumeAdjustment);
+            player->cachedVolume = combinedVolumeAdjustment;
         }
-        if (!o->f3) {
+        if (!player->fadeOutFlag) {
             continue;
         }
-        if (NNSi_SndFaderIsFinished(o->sub) != 0) {
-            NnsArcStream_ForceStop(o);
+        if (NNSi_SndFaderIsFinished(player->sub) != 0) {
+            NnsArcStream_ForceStop(player);
         }
     }
 }

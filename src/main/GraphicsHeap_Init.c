@@ -12,8 +12,8 @@ extern E gSubBgCharacterHeaps[];
 extern u8 gGraphicsSubBgBlankTileBuffer[];
 extern u8 gHeapEntryPools[];
 extern N *gGraphicsHeapRuntimeState[2];
-extern const u32 data_0211a934[4];
-extern const u32 data_0211a944[4];
+extern const u32 gSubBgCharacterHeapSizesForModesTwoAndThree[4];
+extern const u32 gSubBgCharacterHeapSizesForModesFourThroughEightAndTen[4];
 extern const u32 gTitleSubBgCharacterHeapSizes[4];
 extern void GraphicsHeap_InitEntryPools(u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -75,7 +75,7 @@ c0:
         {
             A baseOffsets = {0, 0, 0, 0};
             A heapSizes;
-            heapSizes = *(const A *)data_0211a934;
+            heapSizes = *(const A *)gSubBgCharacterHeapSizesForModesTwoAndThree;
             i = 0;
             goto c1;
 b1:
@@ -132,7 +132,7 @@ c2:
         {
             A baseOffsets = {0, 0, 0, 0};
             A heapSizes;
-            heapSizes = *(const A *)data_0211a944;
+            heapSizes = *(const A *)gSubBgCharacterHeapSizesForModesFourThroughEightAndTen;
             i = 0;
             goto c3;
 b3:
