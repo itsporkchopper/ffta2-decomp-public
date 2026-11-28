@@ -5,8 +5,8 @@ Worktree `../ffta2-decomp-codex-source-quality`, branch
 
 - Removed the 14 tracked C drafts outside the DSD source list.
   `func_02017f20` is already `_dfix` and matches its registered assembly.
-- Grouped 103 functions into 29 inferred units on this branch. C now
-  owns 384 bytes of BSS and 20 bytes of initialized data through these
+- Grouped 111 functions into 31 inferred units on this branch. C now
+  owns 400 bytes of BSS and 20 bytes of initialized data through these
   units. Pad has a shared public header across 102 consumer files. The Battle
   task handles and EventScript scene state use data-only files to
   preserve the original linker placement.
@@ -36,3 +36,4 @@ captures agree through frame 1903. The default SHA-1 is
 
 Continue grouping inferred sources, migrating owned data, naming weak
 bindings and confirmed data spans, and annotating verified original bugs.
+The `codex-source-quality` watcher writes to `build/group-sweep/msg-watcher.log`.
