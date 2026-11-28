@@ -7,7 +7,7 @@
 typedef struct { s32 redFx12, greenFx12, blueFx12; } EfxPaletteRgbFx12;
 typedef struct { u8 pad[0x14]; } Pad14;
 
-extern u32 data_02128768;
+extern u32 gEfxSceneRuntimeLoadsUpdatedFlag;
 extern u32 gEfxSceneRuntimeControl;
 extern struct {
     u8 actorAlphaTransitionPhase;
@@ -85,7 +85,7 @@ void Efx_UpdateSceneRuntime(void)
     Efx_ResetTextureResourceHeapSelection();
     Mem_ResetAllocMode();
     EfxPool_UpdateLoads();
-    data_02128768 = 1;
+    gEfxSceneRuntimeLoadsUpdatedFlag = 1;
     if (EfxCommon_GetScenePlaybackGate() != 0) {
         Efx_SetTextureResourceHeapId(0);
         Mem_SetAllocMode(6);

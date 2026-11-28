@@ -1,10 +1,10 @@
 #include "types.h"
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-typedef struct { u32 a, b, c; void (*w)(s32); } S;
-typedef struct { u32 next; u32 p4; u32 p8; u32 c; u8 pad[0x4a]; u8 b5a; } N;
-extern struct { u16 h0; u16 p2; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } gDualScreen3D;
-extern struct { u32 f0; u32 f4; u8 *f8; s32 fc; } gDualScreen3DSequenceRequestState;
+typedef struct { u32 a, b, c; void (*yieldCallback)(s32); } DualScreenEffectTaskYieldPrefixView;
+typedef struct { u32 next; u32 p4; u32 p8; u32 unit; u8 pad[0x4a]; u8 alpha; } DualScreenEffectActorPrefixView;
+extern struct { u16 effectResourceId; u16 p2; u32 effectRenderingEnabled; u32 effectHandle; u32 audioPlayer; u32 hBlankLayerSplitMode; u32 swapCount; u32 dualScreenEnabled; } gDualScreen3D;
+extern struct { u32 callbackTickCount; u32 callbackStepCount; u8 *sequenceBattleSlots; s32 sequenceBattleSlotCount; } gDualScreen3DSequenceRequestState;
 extern u32 gDualScreen3DEffectStatus;
 extern void G3X_SetClearColor(s32, s32, s32, s32, s32);
 extern u8 *Battle_GetContext(void);
@@ -22,7 +22,7 @@ extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void Scene_PauseRuntimeTaskSubset(s32);
 extern void MenuGraphics_ReleaseSubDisplayResourcesForDualScreen3D(void);
 extern void GX_SetBankForLCDC(s32);
-extern void DualScreen3D_LoadEfxAudioArchive(S *);
+extern void DualScreen3D_LoadEfxAudioArchive(DualScreenEffectTaskYieldPrefixView *);
 extern u32 GraphicsHeap_ResolveVramAddress(s32, s32);
 extern void MI_CpuCopy8(u32, u32, s32);
 extern void GX_SetBankForTex(s32);
@@ -39,7 +39,7 @@ extern s32 DualScreen3D_PollEffectFinished(void);
 extern void Graphics_FadeToWhite(s32, s32);
 extern s32 GraphicsHeap_GetUsedSizeById(s32);
 extern void SndPlayer_FadeOutAndStop(u32, s32);
-extern void DualScreen3D_UnloadArchiveAndRequestCommonBanks(S *);
+extern void DualScreen3D_UnloadArchiveAndRequestCommonBanks(DualScreenEffectTaskYieldPrefixView *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void Bg_ConfigureSubLayout(s32);
 extern void Bg_SetSubScrollEnabled(s32, s32);
@@ -59,74 +59,74 @@ extern s32 DualScreen3D_FinishCommonBankLoads(void);
 extern void Graphics_RequestWhiteModeFadeIn(s32, s32);
 extern s32 DualScreen3D_StepTimedSequenceCallback(void);
 
-#define WAIT(n) (self->w)(n)
+#define WAIT(n) (self->yieldCallback)(n)
 #define UNTIL(c) goto CAT(e, __LINE__); CAT(b, __LINE__): WAIT(1); CAT(e, __LINE__): if ((c) == 0) goto CAT(b, __LINE__);
 #define WHILE(c) goto CAT(e, __LINE__); CAT(b, __LINE__): WAIT(1); CAT(e, __LINE__): if ((c) != 0) goto CAT(b, __LINE__);
 
-void DualScreen3D_RunEffectTask(S *self)
+void DualScreen3D_RunEffectTask(DualScreenEffectTaskYieldPrefixView *self)
 {
-    u8 buf[0x400];
-    s16 se, sc;
-    N *p;
-    u8 *st;
-    u32 n;
-    u32 r6;
-    u32 flag2;
-    u32 r7;
-    s32 v;
-    u32 ok;
-    s32 r9;
-    gDualScreen3D.f4 = 0;
+    u8 subOamGridBuffer[0x400];
+    s16 savedMapViewX, savedMapViewY;
+    DualScreenEffectActorPrefixView *actorCursor;
+    u8 *battleContext;
+    u32 environmentLayerAlpha;
+    u32 actorUnit;
+    u32 environmentAlphaUpdateNotRequested;
+    u32 actorAlpha;
+    s32 savedStreamVolumePercent;
+    u32 actorAlphaUpdateNotRequested;
+    s32 sequenceSlotIndex;
+    gDualScreen3D.effectRenderingEnabled = 0;
     for (;;) {
-        if (gDualScreen3D.f14 >= 1) {
+        if (gDualScreen3D.swapCount >= 1) {
             G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
             break;
         }
         WAIT(1);
     }
     WAIT(0x1e);
-    st = Battle_GetContext();
+    battleContext = Battle_GetContext();
     for (;;) {
-        ok = 1;
-        flag2 = 1;
-        p = *(N **)(st + 0xc358);
+        actorAlphaUpdateNotRequested = 1;
+        environmentAlphaUpdateNotRequested = 1;
+        actorCursor = *(DualScreenEffectActorPrefixView **)(battleContext + 0xc358);
         goto lc;
     lb:
-        r6 = p->c;
-        r7 = p->b5a;
-        if (r6 != 0 && r7 > 1) {
-            r9 = 0;
+        actorUnit = actorCursor->unit;
+        actorAlpha = actorCursor->alpha;
+        if (actorUnit != 0 && actorAlpha > 1) {
+            sequenceSlotIndex = 0;
             goto ic;
         ib:
-            if (r6 == Unit_GetByBattleSlot(gDualScreen3DSequenceRequestState.f8[r9])) goto id;
-            r9++;
+            if (actorUnit == Unit_GetByBattleSlot(gDualScreen3DSequenceRequestState.sequenceBattleSlots[sequenceSlotIndex])) goto id;
+            sequenceSlotIndex++;
         ic:
-            if (r9 < gDualScreen3DSequenceRequestState.fc) goto ib;
+            if (sequenceSlotIndex < gDualScreen3DSequenceRequestState.sequenceBattleSlotCount) goto ib;
         id:
-            if (r9 == gDualScreen3DSequenceRequestState.fc) {
-                UnitActor_SetAlpha(p, (u8)(r7 - 1));
-                ok = 0;
+            if (sequenceSlotIndex == gDualScreen3DSequenceRequestState.sequenceBattleSlotCount) {
+                UnitActor_SetAlpha(actorCursor, (u8)(actorAlpha - 1));
+                actorAlphaUpdateNotRequested = 0;
             }
         }
-        p = (N *)p->next;
+        actorCursor = (DualScreenEffectActorPrefixView *)actorCursor->next;
     lc:
-        if (p != 0) goto lb;
-        n = Map_GetEnvironmentLayerAlpha(1);
-        if (n > 1) {
-            Map_SetEnvironmentLayerAlpha(1, (u8)(n - 1));
-            flag2 = 0;
+        if (actorCursor != 0) goto lb;
+        environmentLayerAlpha = Map_GetEnvironmentLayerAlpha(1);
+        if (environmentLayerAlpha > 1) {
+            Map_SetEnvironmentLayerAlpha(1, (u8)(environmentLayerAlpha - 1));
+            environmentAlphaUpdateNotRequested = 0;
         }
-        if (ok != 0 && flag2 != 0) break;
+        if (actorAlphaUpdateNotRequested != 0 && environmentAlphaUpdateNotRequested != 0) break;
         WAIT(1);
     }
-    Map_GetViewPosition(&se, &sc);
+    Map_GetViewPosition(&savedMapViewX, &savedMapViewY);
     Map_FitViewToMapBounds(0x3c);
     WAIT(0x32);
     Graphics_FadeToBlack(3, 0x3c);
     WHILE(Map_IsFittedViewMoving());
     UNTIL(Graphics_IsScreenFadeComplete(3));
-    v = AudioStream_GetVolumePercent();
-    AudioStream_FadeVolumePercent(0x78, v / 4);
+    savedStreamVolumePercent = AudioStream_GetVolumePercent();
+    AudioStream_FadeVolumePercent(0x78, savedStreamVolumePercent / 4);
     Scene_PauseRuntimeTaskSubset(0);
     MenuGraphics_ReleaseSubDisplayResourcesForDualScreen3D();
     WAIT(1);
@@ -143,13 +143,13 @@ void DualScreen3D_RunEffectTask(S *self)
     GX_SetBankForTex(3);
     GraphicsHeap_ConfigureDualScreenEffectLayout();
     G3X_SetClearColor(0, 0x1f, 0x7fff, 0x3f, 0);
-    DualScreen3D_InitSubOamGrid(buf);
+    DualScreen3D_InitSubOamGrid(subOamGridBuffer);
     WAIT(1);
-    gDualScreen3D.f4 = 1;
+    gDualScreen3D.effectRenderingEnabled = 1;
     GraphicsTransfer_SetImmediateMode(1);
     DualScreen3D_RequestEffectResourceLoad();
     for (;;) {
-        if (DualScreen3D_IsEffectResourceReady() != 0 && gDualScreen3D.fc != 0 && SndPlayer_FinishArchiveLoad() != 0) {
+        if (DualScreen3D_IsEffectResourceReady() != 0 && gDualScreen3D.audioPlayer != 0 && SndPlayer_FinishArchiveLoad() != 0) {
             GraphicsTransfer_SetImmediateMode(0);
             DualScreen3D_CreateEffectInstance();
             break;
@@ -161,24 +161,24 @@ void DualScreen3D_RunEffectTask(S *self)
     for (;;) {
         if (DualScreen3D_PollEffectFinished() != 0) {
             Graphics_FadeToWhite(3, 0);
-            AudioStream_FadeVolumePercent(0x78, v);
+            AudioStream_FadeVolumePercent(0x78, savedStreamVolumePercent);
             break;
         }
         WAIT(1);
     }
     for (;;) {
         if (GraphicsHeap_GetUsedSizeById(1) == 0) {
-            SndPlayer_FadeOutAndStop(gDualScreen3D.fc, 4);
+            SndPlayer_FadeOutAndStop(gDualScreen3D.audioPlayer, 4);
             WAIT(6);
             DualScreen3D_UnloadArchiveAndRequestCommonBanks(self);
             break;
         }
         WAIT(1);
     }
-    gDualScreen3D.f14 = 0;
-    gDualScreen3D.f18 = 0;
-    gDualScreen3D.f4 = 0;
-    gDualScreen3D.h0 = 0;
+    gDualScreen3D.swapCount = 0;
+    gDualScreen3D.dualScreenEnabled = 0;
+    gDualScreen3D.effectRenderingEnabled = 0;
+    gDualScreen3D.effectResourceId = 0;
     WAIT(1);
     {
         vu16 *r = (vu16 *)0x4000304;
@@ -189,7 +189,7 @@ void DualScreen3D_RunEffectTask(S *self)
     Bg_SetSubScrollEnabled(2, 1);
     Bg_SetSubScrollEnabled(3, 1);
     Map_ClearViewFitAndResetScale();
-    Map_SetViewPosition(se, sc);
+    Map_SetViewPosition(savedMapViewX, savedMapViewY);
     GX_SetBankForLCDC(0xe);
     MI_CpuCopy8(0x6858000, GraphicsHeap_ResolveVramAddress(0xb, 0x54000), 0x4000);
     MI_CpuCopy8(0x685c000, GraphicsHeap_ResolveVramAddress(2, 0x2a000), 0x4000);
@@ -207,14 +207,14 @@ void DualScreen3D_RunEffectTask(S *self)
     UNTIL(Map_IsTexturePaletteReloadPending());
     UNTIL(Map_IsLoaded());
     UNTIL(DualScreen3D_FinishCommonBankLoads());
-    st = Battle_GetContext();
-    p = *(N **)(st + 0xc358);
+    battleContext = Battle_GetContext();
+    actorCursor = *(DualScreenEffectActorPrefixView **)(battleContext + 0xc358);
     goto lc2;
 lb2:
-    if (p->c != 0) UnitActor_SetAlpha(p, 0x1f);
-    p = (N *)p->next;
+    if (actorCursor->unit != 0) UnitActor_SetAlpha(actorCursor, 0x1f);
+    actorCursor = (DualScreenEffectActorPrefixView *)actorCursor->next;
 lc2:
-    if (p != 0) goto lb2;
+    if (actorCursor != 0) goto lb2;
     Map_SetEnvironmentLayerAlpha(1, 0x1f);
     GraphicsTransfer_SetImmediateMode(0);
     Graphics_RequestWhiteModeFadeIn(3, 0x3c);

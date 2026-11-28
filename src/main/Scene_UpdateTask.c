@@ -13,7 +13,7 @@ typedef struct {
     u32 state;
 } SceneUpdateTaskStatePrefixView;
 
-extern u32 data_02126168;
+extern u32 gSceneDefaultRecordInitializationFlag;
 extern u8 gSceneDefaultRecordStorage[];
 extern SceneTransitionRecordPrefixView *gSceneCurrentRecordPointerStorage;
 extern u16 gCurrentSceneId;
@@ -32,7 +32,7 @@ void Scene_UpdateTask(SceneUpdateTaskStatePrefixView *self)
     switch (self->state) {
     case 0:
         zeroValue = 0;
-        data_02126168 = zeroValue + 1;
+        gSceneDefaultRecordInitializationFlag = zeroValue + 1;
         gSceneCurrentRecordPointerStorage = (SceneTransitionRecordPrefixView *)gSceneDefaultRecordStorage;
         MI_CpuFill8(gSceneDefaultRecordStorage, zeroValue, 8);
         gSceneCurrentRecordPointerStorage->sceneId = 1;
@@ -41,7 +41,7 @@ void Scene_UpdateTask(SceneUpdateTaskStatePrefixView *self)
     case 1:
         if (gSceneCurrentRecordPointerStorage->sceneId == 1) {
             zeroValue = 0;
-        data_02126168 = zeroValue + 1;
+        gSceneDefaultRecordInitializationFlag = zeroValue + 1;
             gSceneCurrentRecordPointerStorage = (SceneTransitionRecordPrefixView *)gSceneDefaultRecordStorage;
             MI_CpuFill8(gSceneDefaultRecordStorage, zeroValue, 8);
             gSceneCurrentRecordPointerStorage->sceneId = 1;

@@ -8,7 +8,7 @@ typedef struct {
 
 extern s32 Language_InitializeResourceIndexFromOwnerInfo(void);
 extern void SaveMenu_SetRememberedSlotIndex(s32 v);
-extern void func_0210d020(void);
+extern void SaveMenu_ClearBackupInitializationStoragePrefix(void);
 extern s32 SaveMenu_ProbeBackupCapacity(void *h);
 extern s32 SaveMenu_ReadDirectoryBlocks(s32 a, void *b, void *c);
 extern s32 SaveMenu_HasInvalidDirectoryMarkers(void *b);
@@ -25,7 +25,7 @@ s32 SaveMenu_InitializeBackupStorage(void)
     s32 r6 = 0;
     Language_InitializeResourceIndexFromOwnerInfo();
     SaveMenu_SetRememberedSlotIndex(-1);
-    func_0210d020();
+    SaveMenu_ClearBackupInitializationStoragePrefix();
     r5 = SaveMenu_ProbeBackupCapacity(&s.h);
     if (r5 < 0) return 1;
     r4 = SaveMenu_ReadDirectoryBlocks(r6, s.buf, &s.h);

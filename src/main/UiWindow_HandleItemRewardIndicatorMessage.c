@@ -1,60 +1,60 @@
 #include "types.h"
-typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; u8 pad7d[3]; u8 b80; u8 b81; u8 b82; u8 b83; u8 b84; u8 b85; } O;
-typedef struct { u32 id; u32 *p; } M;
-typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
-typedef struct { s16 pad[6]; s16 hc; s16 he; } W;
+typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 lifecyclePhase; u8 pad7d[3]; u8 savedElementXByte; u8 baseElementYByte; u8 verticalMotionPhase; u8 phaseStepCount; u8 textureFrameIndex; u8 textureFrameStepCount; } UiItemRewardIndicatorPrefixView;
+typedef struct { u32 messageId; u32 *initializationWords; } UiItemRewardIndicatorMessageView;
+typedef struct { u8 pad[4]; s16 originX; s16 originY; u16 width; u16 height; } UiItemRewardIndicatorLayoutHeaderPrefixView;
+typedef struct { s16 pad[6]; s16 xPosition; s16 yPosition; } UiItemRewardIndicatorElementPositionPrefixView;
 typedef struct { u16 a, b; } Pt;
-typedef struct { Pt p[4]; } T;
-extern T gUiWindowItemRewardIndicatorTransitions;
-extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern W *UiElement_FindById(void *a, s32 b);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ConfigureTransitions(void *o, void *t);
-extern void UiObj_ShowTree(void *o);
-extern void UiElement_ApplyReferencedImageListAttributesThunk(void *a, s32 b, s32 c);
-extern void UiWindow_AnimateItemRewardIndicator(void *o);
+typedef struct { Pt p[4]; } UiItemRewardIndicatorTransitionDataView;
+extern UiItemRewardIndicatorTransitionDataView gUiWindowItemRewardIndicatorTransitions;
+extern UiItemRewardIndicatorLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResourceAddress, s32 layoutId, void *parentObject);
+extern UiItemRewardIndicatorElementPositionPrefixView *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
+extern void UiObj_ConfigureTransitions(void *object, void *transitionDescriptors);
+extern void UiObj_ShowTree(void *object);
+extern void UiElement_ApplyReferencedImageListAttributesThunk(void *referenceElement, s32 attributeMode, s32 attributeValue);
+extern void UiWindow_AnimateItemRewardIndicator(void *indicator);
 extern void Stub_ReturnZero(void *o, s32 a);
-s32 UiWindow_HandleItemRewardIndicatorMessage(O *o, M *m)
+s32 UiWindow_HandleItemRewardIndicatorMessage(UiItemRewardIndicatorPrefixView *indicator, UiItemRewardIndicatorMessageView *message)
 {
-    R *r;
-    W *w;
-    T t;
-    u32 k;
-    switch (m->id) {
+    UiItemRewardIndicatorLayoutHeaderPrefixView *layoutHeader;
+    UiItemRewardIndicatorElementPositionPrefixView *animatedElement;
+    UiItemRewardIndicatorTransitionDataView transitionDescriptors;
+    u32 layoutResourceAddress;
+    switch (message->messageId) {
     case 1:
-        k = m->p[0];
-        if (o == 0) {
-            r = 0;
+        layoutResourceAddress = message->initializationWords[0];
+        if (indicator == 0) {
+            layoutHeader = 0;
         } else {
-            r = UiElements_BuildFromLayout(o->b24, k, 5, o);
+            layoutHeader = UiElements_BuildFromLayout(indicator->b24, layoutResourceAddress, 5, indicator);
         }
-        o->b7c = 3;
-        w = UiElement_FindById(o->b24, 0xd);
-        o->b80 = w->hc;
-        o->b81 = w->he;
-        o->b82 = 0;
-        o->b83 = 0;
-        o->b84 = 0;
-        o->b85 = 0;
-        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
-        t = gUiWindowItemRewardIndicatorTransitions;
-        UiObj_ConfigureTransitions(o, &t);
-        UiObj_ShowTree(o);
+        indicator->lifecyclePhase = 3;
+        animatedElement = UiElement_FindById(indicator->b24, 0xd);
+        indicator->savedElementXByte = animatedElement->xPosition;
+        indicator->baseElementYByte = animatedElement->yPosition;
+        indicator->verticalMotionPhase = 0;
+        indicator->phaseStepCount = 0;
+        indicator->textureFrameIndex = 0;
+        indicator->textureFrameStepCount = 0;
+        UiObj_SetRect(indicator, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        transitionDescriptors = gUiWindowItemRewardIndicatorTransitions;
+        UiObj_ConfigureTransitions(indicator, &transitionDescriptors);
+        UiObj_ShowTree(indicator);
         break;
     case 5:
-        o->b7c = 4;
+        indicator->lifecyclePhase = 4;
         break;
     case 8:
-        UiWindow_AnimateItemRewardIndicator(o);
+        UiWindow_AnimateItemRewardIndicator(indicator);
         break;
     case 10:
-        UiElement_ApplyReferencedImageListAttributesThunk(UiElement_FindById(o->b24, 0), 0, 0);
+        UiElement_ApplyReferencedImageListAttributesThunk(UiElement_FindById(indicator->b24, 0), 0, 0);
         break;
     case 6:
-        o->b7c = 6;
+        indicator->lifecyclePhase = 6;
         break;
     default:
-        Stub_ReturnZero(o, 0);
+        Stub_ReturnZero(indicator, 0);
         return;
     }
     return 0;
