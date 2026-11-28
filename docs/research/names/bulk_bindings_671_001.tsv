@@ -1,0 +1,50 @@
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarGeometryAccess.f20|f20	width	keep	Original LDRH at 0x20 supplies width minus seven when the signed side mode is zero, matching UiList_RenderHandler.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarGeometryAccess.faa|faa	hasScrollableRows	keep	Original LDRSH at 0xaa gates scrollbar regions, and ConfigureGrid writes it from visible rows versus total rows.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarGeometryAccess.b0|b0	scrollbarSideMode	keep	Original signed two-bit extraction at 0xc4 controls the same zero-mode width adjustment used by the renderer.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarGeometryAccess.b7|b7	scrollbarEnabled	keep	Original signed bit-7 extraction at 0xc4 enables scrollbar hit regions under the same gate used by rendering and navigation.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarHitRect.x0|x0	left	keep	Original stack word 0 is the computed scrollbar X passed to HitRects_Add as the left bound.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarHitRect.y0|y0	top	keep	Original stack word 4 holds the track or button top coordinate copied by HitRects_Add.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarHitRect.x1|x1	right	keep	Original stack word 8 is the scrollbar X plus twelve used as the right bound.
+field	UiList_AddScrollbarHitRects|field:UiListScrollbarHitRect.y1|y1	bottom	keep	Original stack word 0xc holds the track or button bottom coordinate copied by HitRects_Add.
+param	UiList_AddScrollbarHitRects|param:UiList_GetVisibleRowCount|w	listWidget	keep	Original r0 selects the list whose row-render child at 0x7c supplies visible rows from byte 0x34.
+param	UiList_AddScrollbarHitRects|param:HitRects_Add|dst	hitRects	keep	Original first HitRects_Add operand is the collection receiving all three scrollbar rectangles.
+param	UiList_AddScrollbarHitRects|param:HitRects_Add|r	bounds	keep	Original second HitRects_Add operand points to four signed bounds copied into its next rectangle record.
+param	UiList_AddScrollbarHitRects|param:HitRects_Add|n	hitFlags	keep	Original third HitRects_Add operand stores value 2 in each record's filter word, which the hit readers mask.
+param	UiList_RebuildHitRects|param:HitRects_IsRegistered|p	hitRects	keep	Original registration query compares this collection pointer against gHitRectRegistry before rebuilding.
+param	UiList_RebuildHitRects|param:HitRects_Unregister|p	hitRects	keep	Original unregister call removes this collection from the registry before its rectangles are reinitialized.
+param	UiList_RebuildHitRects|param:UiList_InitHitRects|w	listWidget	keep	Original UiList_InitHitRects receiver stores the collection at list+0x8c and controls grid and scrollbar population.
+param	UiList_RebuildHitRects|param:UiList_InitHitRects|p	hitRects	keep	Original UiList_InitHitRects passes this collection to HitRects_Init before installing it at list+0x8c.
+param	UiList_RebuildHitRects|param:UiList_InitHitRects|a	elementId	keep	Original third initializer operand reaches AddGridHitRects as the element ID with its existing 0xffff sentinel.
+param	UiList_RebuildHitRects|param:UiList_InitHitRects|b	skipHitRectPopulation	keep	Original fourth initializer operand stores its low bit at control bit 12 and skips rectangle population whenever the full operand is nonzero.
+param	UiList_RebuildHitRects|param:HitRects_Register|p	hitRects	keep	Original register call restores this collection's earlier registration after its entries are rebuilt.
+param	UiList_RebuildHitRects|param:HitRects_SetEnabled|p	hitRects	keep	Original enable call passes this rebuilt collection together with its existing byte at 0x142.
+param	UiList_RebuildHitRects|param:HitRects_SetEnabled|b	enabled	keep	Original second enable operand is masked to bit zero and stored at collection+0x142 by HitRects_SetEnabled.
+param	UiList_RebuildHitRects|param:UiList_RebuildHitRects|b	skipHitRectPopulation	keep	Original r3 is preserved and forwarded to UiList_InitHitRects as the nonzero population-suppression operand.
+param	UiList_SendIndexedControlEvent|param:UiObj_SendControlEvent|p	receiver	keep	Original parent pointer from list+0x80 becomes r0 for UiObj_SendControlEvent and UiObj_CallHandler.
+param	UiList_SendIndexedControlEvent|param:UiObj_SendControlEvent|a	eventCode	keep	Original second send operand is stored unchanged in message word 1 beneath control message ID 13.
+param	UiList_SendIndexedControlEvent|param:UiObj_SendControlEvent|b	eventValue	keep	Original third send operand is the signed flattened selection index stored in control-message word 2.
+local	UiList_SendIndexedControlEvent|local:UiList_SendIndexedControlEvent:line13|column	scrollColumn	keep	Original LDRSH at list+0xa8 supplies the column scroll origin added to the cursor column.
+local	UiList_SendIndexedControlEvent|local:UiList_SendIndexedControlEvent:line14|columnOffset	cursorColumn	keep	Original LDRSH at list+0xa2 supplies the cursor column added to the column scroll origin.
+local	UiList_SendIndexedControlEvent|local:UiList_SendIndexedControlEvent:line15|row	scrollRow	keep	Original LDRSH at list+0xa6 supplies the row scroll origin multiplied by column count after adding cursor row.
+local	UiList_SendIndexedControlEvent|local:UiList_SendIndexedControlEvent:line16|rowOffset	cursorRow	keep	Original LDRSH at list+0xa4 supplies the cursor row added to the row scroll origin.
+field	UiList_SetCursorAndScrollFromIndices|field:O.f9c|f9c	rowCount	keep	Original signed halfword at 0x9c caps visible rows and bounds the vertical cursor and scroll placement.
+field	UiList_SetCursorAndScrollFromIndices|field:O.f9e|f9e	columnCount	keep	Original signed halfword at 0x9e divides indices and bounds the horizontal cursor and scroll placement.
+field	UiList_SetCursorAndScrollFromIndices|field:O.fa0|fa0	itemCount	keep	Original signed halfword at 0xa0 controls the empty-list branch and the upper clamps for both requested indices.
+field	UiList_SetCursorAndScrollFromIndices|field:O.fa2|fa2	cursorColumn	keep	Original halfword at 0xa2 receives the relative selected column used with scrollColumn by indexed-event consumers.
+field	UiList_SetCursorAndScrollFromIndices|field:O.fa4|fa4	cursorRow	keep	Original halfword at 0xa4 receives the relative selected row used with scrollRow by indexed-event consumers.
+field	UiList_SetCursorAndScrollFromIndices|field:O.fa6|fa6	scrollRow	keep	Original halfword at 0xa6 receives the row origin used by indexed-event and scrollbar position calculations.
+field	UiList_SetCursorAndScrollFromIndices|field:O.fa8|fa8	scrollColumn	keep	Original halfword at 0xa8 receives the column origin while retaining the final branch's selected-row quotient subtraction.
+type	UiList_SetCursorAndScrollFromIndices|type|O	UiListCursorAndScrollPrefixView	keep	The exact 0xaa-byte private prefix leaves its leading bytes opaque and exposes seven signed grid, item, cursor and scroll halfwords.
+param	UiList_SetCursorAndScrollFromIndices|param:UiList_GetVisibleRowCount|o	listWidget	keep	Original visible-row receiver reads byte 0x34 of this list's row-render child before signed narrowing in the caller.
+param	UiList_SetCursorAndScrollFromIndices|param:UiList_GetVisibleColumnCount|o	listWidget	keep	Original visible-column receiver reads byte 0x35 of this list's row-render child before signed narrowing in the caller.
+param	UiList_SetCursorAndScrollFromIndices|param:UiList_SetCursorAndScrollFromIndices|o	listWidget	keep	Original receiver supplies the grid and item counts and receives the four cursor and scroll halfword stores.
+param	UiList_SetCursorAndScrollFromIndices|param:UiList_SetCursorAndScrollFromIndices|a	firstVisibleIndex	keep	Original second operand is clamped before its quotient and remainder initialize the visible row and column origins.
+param	UiList_SetCursorAndScrollFromIndices|param:UiList_SetCursorAndScrollFromIndices|b	selectedIndex	keep	Original third operand is raised to the requested visible index when lower and then clamped for selected-cell placement.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line19|v5	visibleRowCount	keep	Original r5 holds the sign-narrowed visible-row result capped by the signed row-count halfword.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line20|v6	visibleColumnCount	keep	Original r6 holds the sign-narrowed visible-column result capped by the signed column-count halfword.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line21|n	itemCount	keep	Original LDRSH loads the item-count halfword into this local for the zero branch and signed clamps.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line22|x	clampedFirstVisibleIndex	keep	Original r7 receives zero for a negative first index and otherwise the lesser of that index and signed itemCount minus one.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line23|y	clampedSelectedIndex	keep	Original r8 receives the ordered selected index clamped by the same signed item-count calculation.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line24|w	columnCount	keep	Original r7 caches the signed column-count halfword as the divisor for the selected index.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line25|remY	selectedColumn	keep	Original selected-index remainder is narrowed to a signed halfword before horizontal cursor placement.
+local	UiList_SetCursorAndScrollFromIndices|local:UiList_SetCursorAndScrollFromIndices:line26|quoY	selectedRow	keep	Original selected-index quotient is narrowed to a signed halfword and also feeds the final horizontal scroll-origin subtraction.

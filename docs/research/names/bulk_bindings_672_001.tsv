@@ -1,0 +1,58 @@
+field	NameEntry_SetKeyboardGridLayout|field:O.f85|f85	gridLayout	keep	The original byte at 0x85 selects the keyboard layout used for both the variant-limit and message-base rows.
+field	NameEntry_SetKeyboardGridLayout|field:O.b0|b0	inputBlocked	keep	The original signed bit zero at 0x98 is written by NameEntry_SetInputBlocked and suppresses focused keyboard-cell indicators.
+field	NameEntry_SetKeyboardGridLayout|field:O.b1|b1	cellMessageRefreshPending	keep	The original changed-layout path sets bit one at 0x98 and the registered cell callback clears it after the final cell message setup.
+type	NameEntry_SetKeyboardGridLayout|type|O	NameEntryKeyboardLayoutAccess	keep	The current 0x9c-byte access view preserves its raw prefix and signed flag representation around the layout and refresh fields.
+param	NameEntry_SetKeyboardGridLayout|param:NameEntry_SetKeyboardGridLayout|o	keyboard	keep	The original receiver supplies the keyboard layout byte and receives its changed-layout refresh flag.
+param	NameEntry_SetKeyboardGridLayout|param:NameEntry_SetKeyboardGridLayout|v	gridLayout	keep	The original unsigned input is rejected at three or above and otherwise replaces the changed layout byte.
+field	NameEntry_SetKeyboardGridVariant|field:O.f85|f85	gridLayout	keep	The original byte at 0x85 selects the sixteen-byte layout row supplying the variant limit.
+field	NameEntry_SetKeyboardGridVariant|field:O.f86|f86	gridVariant	keep	The original byte at 0x86 receives the changed variant after the current layout limit test.
+field	NameEntry_SetKeyboardGridVariant|field:O.b0|b0	inputBlocked	keep	The original signed bit zero at 0x98 matches the keyboard input-blocking control and cell-indicator consumer.
+field	NameEntry_SetKeyboardGridVariant|field:O.b1|b1	cellMessageRefreshPending	keep	The original variant change sets bit one at 0x98 for message refresh by the registered keyboard-cell callback.
+type	NameEntry_SetKeyboardGridVariant|type|O	NameEntryKeyboardVariantAccess	keep	The current 0x9c-byte access view preserves its raw intervals and signed control bits around the layout and variant bytes.
+param	NameEntry_SetKeyboardGridVariant|param:NameEntry_SetKeyboardGridVariant|o	keyboard	keep	The original receiver provides the current keyboard layout and variant and receives the variant-refresh request.
+param	NameEntry_SetKeyboardGridVariant|param:NameEntry_SetKeyboardGridVariant|v	gridVariant	keep	The original unsigned input is accepted only below the selected layout limit before its low byte is stored.
+local	NameEntry_SetKeyboardGridVariant|local:NameEntry_SetKeyboardGridVariant:line8|lim	variantLimit	keep	The original local receives the unsigned limit byte from layout times sixteen or zero for an invalid layout.
+local	NameEntry_SetKeyboardGridVariant|local:NameEntry_SetKeyboardGridVariant:line9|t	gridLayout	keep	The original local receives the unsigned layout byte before the three-layout domain test.
+field	NameEntry_UpdateActionVisuals|field:Ent.h|h	visualElementIds	keep	The original four-halfword record supplies two visual-ID pairs selected by the alternate mask and focus condition.
+type	NameEntry_UpdateActionVisuals|type|Ent	NameEntryActionVisualElementIds	keep	The current eight-byte record contains the four original visual IDs selected through normal and alternate focus paths.
+field	NameEntry_UpdateActionVisuals|field:Row.n|n	visualVariantCount	keep	The original row count selects the requested visual variant or count minus one through the unchanged 0x14-byte stride.
+type	NameEntry_UpdateActionVisuals|type|O	NameEntryActionVisualAccess	keep	The current 0x94-byte action view retains its mixed element and lifecycle bytes while exposing the original variant, focus, mask and input-control fields.
+field	NameEntry_UpdateActionVisuals|field:O.b85|b85	visualVariant	keep	The original byte at 0x85 is written by NameEntry_SetActionVisualVariant and selects the action visual quartet.
+field	NameEntry_UpdateActionVisuals|field:O.w88|w88	focusedActionIndex	keep	The original signed word at 0x88 is written by NameEntry_SetActionFocus and compared with each action index.
+field	NameEntry_UpdateActionVisuals|field:O.w8c|w8c	alternateVisualMask	keep	The original word at 0x8c contains the per-action alternate bits written by NameEntry_SetActionAlternateVisual.
+field	NameEntry_UpdateActionVisuals|field:O.f0|f0	inputBlocked	keep	The original signed bit zero at 0x90 suppresses focus selection and is written by NameEntry_SetActionInputBlocked.
+param	NameEntry_UpdateActionVisuals|param:NameEntry_UpdateActionVisuals|o	actions	keep	The original receiver supplies action visual controls and element storage at offset 0x24.
+local	NameEntry_UpdateActionVisuals|local:NameEntry_UpdateActionVisuals:line30|i	actionIndex	keep	The original signed loop index visits the two action rows and selects their corresponding alternate-mask bits.
+local	NameEntry_UpdateActionVisuals|local:NameEntry_UpdateActionVisuals:line36|p	visualElementIds	keep	The original pointer selects the visual quartet for the chosen variant and advances by two halfwords for alternate visuals.
+local	NameEntry_UpdateActionVisuals|local:NameEntry_UpdateActionVisuals:line37|c	visibleElement	keep	The original local receives the selected visual element before bit 22 of its flag word is set.
+field	NameEntry_PrepareKeyboardCell|field:Q.b|b	visible	keep	The original field replaces bit 22 in the found element flag word for complementary normal and focused keyboard indicators.
+type	NameEntry_PrepareKeyboardCell|type|Q	NameEntryKeyboardCellElementAccess	keep	The current twelve-byte element prefix exposes only the original visibility bit and retains the other packed fields.
+field	NameEntry_PrepareKeyboardCell|field:O.f85|f85	gridLayout	keep	The original layout byte at 0x85 selects the sixteen-byte keyboard message-base row.
+field	NameEntry_PrepareKeyboardCell|field:O.f86|f86	gridVariant	keep	The original variant byte at 0x86 selects the halfword message base within its layout row.
+field	NameEntry_PrepareKeyboardCell|field:O.f8a|f8a	keyboardCellCount	keep	The original halfword at 0x8a receives the list item count and clears refresh when the callback index equals that count minus one.
+field	NameEntry_PrepareKeyboardCell|field:O.f94|f94	focusedCellIndex	keep	The original word at 0x94 receives the focus setter row-times-column-count-plus-column index and controls the cell indicators.
+field	NameEntry_PrepareKeyboardCell|field:O.b0|b0	inputBlocked	keep	The original signed bit zero at 0x98 suppresses the focused keyboard-cell indicator while blocked.
+field	NameEntry_PrepareKeyboardCell|field:O.b1|b1	cellMessageRefreshPending	keep	The original signed bit one at 0x98 chooses full message setup and is cleared at the final keyboard cell.
+type	NameEntry_PrepareKeyboardCell|type|O	NameEntryKeyboardCellPrepareAccess	keep	The current 0x9c-byte keyboard prefix preserves its gaps and original message-selection, count, focus and signed-control widths.
+param	NameEntry_PrepareKeyboardCell|param:NameEntry_PrepareKeyboardCell|obj	cellElements	keep	The original registered callback receives row element storage in r1 and uses it for the indicator and text-element lookups.
+param	NameEntry_PrepareKeyboardCell|param:NameEntry_PrepareKeyboardCell|val	cellIndex	keep	The original registered callback receives its signed cell index in r3 for focus comparison and message-base addition.
+local	NameEntry_PrepareKeyboardCell|local:NameEntry_PrepareKeyboardCell:line13|f	indicatorVisible	keep	The original signed Boolean local supplies the complementary normal and focused indicator visibility stores.
+local	NameEntry_PrepareKeyboardCell|local:NameEntry_PrepareKeyboardCell:line14|q	cellElement	keep	The original pointer local is reused for the two cell indicators and the message text element found by ID.
+local	NameEntry_PrepareKeyboardCell|local:NameEntry_PrepareKeyboardCell:line15|sum	messageId	keep	The original message-base sum is narrowed to sixteen bits before full message setup or direct string lookup.
+type	NameEntry_PrepareTextSlotRow|type|W	NameEntryTextSlotElementAccess	keep	The current 0x24-byte element prefix retains the original visibility word and text storage while leaving adjacent raw words unchanged.
+field	NameEntry_PrepareTextSlotRow|field:W.f22|f22	visible	keep	The original field replaces element bit 22 for each text-slot cursor indicator.
+field	NameEntry_PrepareTextSlotRow|field:W.w20|w20	encodedText	keep	The original word at element offset 0x20 receives the selected slot text pointer, matching UiText_SetString storage.
+type	NameEntry_PrepareTextSlotRow|type|O	NameEntryTextSlotPrepareAccess	keep	The current 0x94-byte text-slot access view preserves the declared one-halfword text array and original counts, cursor, focus and control fields.
+field	NameEntry_PrepareTextSlotRow|field:O.b85|b85	textSlotCount	keep	The original byte at 0x85 bounds slot-text lookup and is the count used by NameEntry_GetTextSlotCount and text commit.
+field	NameEntry_PrepareTextSlotRow|field:O.b86|b86	listSlotCount	keep	The original byte at 0x86 configures the list count and identifies the final slot that clears text refresh.
+field	NameEntry_PrepareTextSlotRow|field:O.b87|b87	textCursorIndex	keep	The original byte at 0x87 is returned by NameEntry_GetTextCursorIndex and advances through NameEntry_WriteCharacter.
+field	NameEntry_PrepareTextSlotRow|field:O.w88|w88	focusedSlotIndex	keep	The original signed word at 0x88 is written by NameEntry_SetTextSlotFocus and compared with the text cursor for the focused indicator.
+field	NameEntry_PrepareTextSlotRow|field:O.f0|f0	inputBlocked	keep	The original signed bit zero at 0x8c suppresses cursor indicators and is written by the shared input-blocking path.
+field	NameEntry_PrepareTextSlotRow|field:O.f1|f1	slotTextRefreshPending	keep	The original bit one at 0x8c is set after text writes, selects UiText_SetString and clears on the final list slot.
+field	NameEntry_PrepareTextSlotRow|field:O.h90|h90	textSlots	keep	The original callback indexes text in two-byte strides from 0x90 through the declared one-element array while retaining unchecked signed indices.
+param	NameEntry_PrepareTextSlotRow|param:NameEntry_PrepareTextSlotRow|o	textSlots	keep	The original callback receiver supplies the text-slot window counts, cursor, focus, refresh controls and text base.
+param	NameEntry_PrepareTextSlotRow|param:NameEntry_PrepareTextSlotRow|sub	rowElements	keep	The original registered callback receives row element storage in r1 for its indicator and text-element lookups.
+param	NameEntry_PrepareTextSlotRow|param:NameEntry_PrepareTextSlotRow|i	slotIndex	keep	The original registered callback receives a signed slot index in r3 for cursor comparisons and unchecked two-byte text addressing.
+local	NameEntry_PrepareTextSlotRow|local:NameEntry_PrepareTextSlotRow:line30|t	cursorIndicatorVisible	keep	The original Boolean local combines input blocking with cursor equality and is cleared for the second indicator when focus differs.
+local	NameEntry_PrepareTextSlotRow|local:NameEntry_PrepareTextSlotRow:line31|p	slotText	keep	The original local holds the indexed text address or null according to the signed slot-count comparison.
+local	NameEntry_PrepareTextSlotRow|local:NameEntry_PrepareTextSlotRow:line32|c	textElement	keep	The original local receives element zero before full text setup or direct text-pointer and adjacent-word stores.
