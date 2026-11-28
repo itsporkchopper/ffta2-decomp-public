@@ -2,15 +2,15 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-typedef struct { u8 pad[0x10]; void *f10; u32 pad3; u16 f18; } N;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } BattleUnitListEffectTaskYieldPrefixView;
+typedef struct { u8 pad[0x10]; void *unit; u32 pad3; u16 auxPlaybackSelectorStorage; } BattleUnitListEffectEntryPrefixView;
 typedef struct {
-    u8 f00; u8 pad[3]; u8 *f04; s32 f08; void *f0c; void *f10; N *f14; void *f18; N *f1c; u8 f20; u8 f21; u8 pad2[2]; u8 f24[12];
-} O;
-typedef struct { u8 b0; u8 b1; u8 b2; u8 pr[0x15]; O o; } W;
+    u8 primaryBattleSlot; u8 pad[3]; u8 *initialData; s32 initialDataSizeBytes; void *effectHandle; void *attachmentSignalCallbackAddress; BattleUnitListEffectEntryPrefixView *attachmentSignalArgument; void *primarySignalCallbackAddress; BattleUnitListEffectEntryPrefixView *primarySignalArgument; u8 cameraFocusTileX; u8 cameraFocusTileY; u8 pad2[2]; u8 f24[12];
+} BattleUnitListEffectInstanceRequestView;
+typedef struct { u8 tileY; u8 tileX; u8 primaryBattleSlot; u8 footprintTileCoordinates[0x15]; BattleUnitListEffectInstanceRequestView instanceRequest; } BattleUnitListEffectWorkspace;
 extern void Obj_RunDismissibleMessagePrompt(s32, s32);
-extern N *Battle_GetPrimaryActionUnitList(void *);
-extern N *Battle_GetNextActionUnitEntry(void *, N *);
+extern BattleUnitListEffectEntryPrefixView *Battle_GetPrimaryActionUnitList(void *);
+extern BattleUnitListEffectEntryPrefixView *Battle_GetNextActionUnitEntry(void *, BattleUnitListEffectEntryPrefixView *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void Unit_GetTilePosition(void *, void *, void *);
 extern void BattleMapObject_NormalizeAuxPlaybackSelectorThunk(s32);
@@ -31,77 +31,77 @@ extern s32 BattleMapObject_FindFirstEntryAtTile(void *, s32, s32);
 extern void BattleMapObject_UnlinkEntry(void *, s32);
 extern void BattleMapObject_TryClearTileData(void);
 extern void BattleVisual_ApplyUnitVisualStateSequence(void);
-void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(u8 *s, void *list, T *t)
+void BattleVisual_PlayUnitListEffectsAndClearFootprintObjects(u8 *battleContext, void *actionResultNode, BattleUnitListEffectTaskYieldPrefixView *taskContext)
 {
-    W w;
-    s32 v;
+    BattleUnitListEffectWorkspace effectWorkspace;
+    s32 allActorQueuesEmptyOrContextAbsent;
     s32 z;
-    u8 *p1;
-    u8 *p0;
-    N *n;
-    s32 cnt;
-    s32 k;
-    s32 h;
-    s32 r;
+    u8 *footprintTileYBytes;
+    u8 *footprintTileXBytes;
+    BattleUnitListEffectEntryPrefixView *unitEntry;
+    s32 footprintTileCount;
+    s32 footprintTileIndex;
+    s32 effectHandle;
+    s32 mapObjectEntryAddress;
     z = 0;
     Obj_RunDismissibleMessagePrompt(0x90e3, -1);
-    n = Battle_GetPrimaryActionUnitList(list);
+    unitEntry = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto c0;
 b0:
-    w.b2 = Unit_GetProperty(n->f10, 2);
-    Unit_GetTilePosition(n->f10, &w.b1, &w.b0);
-    BattleMapObject_NormalizeAuxPlaybackSelectorThunk((u8)n->f18);
-    h = Efx_RequestMagicResource(EfxAux_GetIndexedMagicResourceId(), 1);
-    Efx_WaitForHandleReadyOrAbsent(h, t);
-    MI_CpuFill8(&w.o, 0, 0x30);
-    w.o.f08 = 1;
-    w.o.f00 = w.b2;
-    w.o.f04 = &w.b2;
-    w.o.f0c = (void *)h;
-    w.o.f14 = n;
-    w.o.f20 = w.b1;
-    w.o.f1c = n;
-    w.o.f10 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
-    w.o.f21 = w.b0;
-    w.o.f18 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
-    EfxPool_ApplyDirectionFlags(w.o.f24, Unit_GetDirection(n->f10));
-    EfxPool_CreateInstance(&w.o);
+    effectWorkspace.primaryBattleSlot = Unit_GetProperty(unitEntry->unit, 2);
+    Unit_GetTilePosition(unitEntry->unit, &effectWorkspace.tileX, &effectWorkspace.tileY);
+    BattleMapObject_NormalizeAuxPlaybackSelectorThunk((u8)unitEntry->auxPlaybackSelectorStorage);
+    effectHandle = Efx_RequestMagicResource(EfxAux_GetIndexedMagicResourceId(), 1);
+    Efx_WaitForHandleReadyOrAbsent(effectHandle, taskContext);
+    MI_CpuFill8(&effectWorkspace.instanceRequest, 0, 0x30);
+    effectWorkspace.instanceRequest.initialDataSizeBytes = 1;
+    effectWorkspace.instanceRequest.primaryBattleSlot = effectWorkspace.primaryBattleSlot;
+    effectWorkspace.instanceRequest.initialData = &effectWorkspace.primaryBattleSlot;
+    effectWorkspace.instanceRequest.effectHandle = (void *)effectHandle;
+    effectWorkspace.instanceRequest.attachmentSignalArgument = unitEntry;
+    effectWorkspace.instanceRequest.cameraFocusTileX = effectWorkspace.tileX;
+    effectWorkspace.instanceRequest.primarySignalArgument = unitEntry;
+    effectWorkspace.instanceRequest.attachmentSignalCallbackAddress = (void *)BattleVisual_ApplyUnitVisualStateSequence;
+    effectWorkspace.instanceRequest.cameraFocusTileY = effectWorkspace.tileY;
+    effectWorkspace.instanceRequest.primarySignalCallbackAddress = (void *)BattleVisual_ApplyUnitVisualStateSequence;
+    EfxPool_ApplyDirectionFlags(effectWorkspace.instanceRequest.f24, Unit_GetDirection(unitEntry->unit));
+    EfxPool_CreateInstance(&effectWorkspace.instanceRequest);
 l1:
-    t->f0c(1);
-    if (Efx_IsHandleFinishedOrAbsent(h) == 0) goto l1;
+    taskContext->yieldCallback(1);
+    if (Efx_IsHandleFinishedOrAbsent(effectHandle) == 0) goto l1;
     if (Battle_GetContext() == 0) {
-        v = 1;
+        allActorQueuesEmptyOrContextAbsent = 1;
     } else {
-        v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
+        allActorQueuesEmptyOrContextAbsent = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
     }
-    if (v == 0) goto l1;
+    if (allActorQueuesEmptyOrContextAbsent == 0) goto l1;
 l2:
-    t->f0c(1);
-    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, n->f10) == 0) goto l2;
+    taskContext->yieldCallback(1);
+    if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, unitEntry->unit) == 0) goto l2;
     if (BattleVisual_IsActiveDisplayListEmptyOrAbsent() == 0) goto l2;
-    n = Battle_GetNextActionUnitEntry(list, n);
+    unitEntry = Battle_GetNextActionUnitEntry(actionResultNode, unitEntry);
 c0:
-    if (n != 0) goto b0;
-    n = Battle_GetPrimaryActionUnitList(list);
+    if (unitEntry != 0) goto b0;
+    unitEntry = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto c1;
 b1:
-    cnt = Unit_GetFootprintTiles(w.pr, n->f10, 0xff, 0xff);
-    p0 = w.pr; p1 = w.pr + 1;
-    k = z;
+    footprintTileCount = Unit_GetFootprintTiles(effectWorkspace.footprintTileCoordinates, unitEntry->unit, 0xff, 0xff);
+    footprintTileXBytes = effectWorkspace.footprintTileCoordinates; footprintTileYBytes = effectWorkspace.footprintTileCoordinates + 1;
+    footprintTileIndex = z;
     goto c2;
 b2:
-    r = BattleMapObject_FindFirstEntryAtTile(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
+    mapObjectEntryAddress = BattleMapObject_FindFirstEntryAtTile(battleContext + 0x328 + 0xc400, footprintTileXBytes[footprintTileIndex * 2], footprintTileYBytes[footprintTileIndex * 2]);
     goto c3;
 b3:
-    BattleMapObject_UnlinkEntry(s + 0x328 + 0xc400, r);
+    BattleMapObject_UnlinkEntry(battleContext + 0x328 + 0xc400, mapObjectEntryAddress);
     BattleMapObject_TryClearTileData();
-    r = BattleMapObject_FindFirstEntryAtTile(s + 0x328 + 0xc400, p0[k * 2], p1[k * 2]);
+    mapObjectEntryAddress = BattleMapObject_FindFirstEntryAtTile(battleContext + 0x328 + 0xc400, footprintTileXBytes[footprintTileIndex * 2], footprintTileYBytes[footprintTileIndex * 2]);
 c3:
-    if (r != 0) goto b3;
-    k++;
+    if (mapObjectEntryAddress != 0) goto b3;
+    footprintTileIndex++;
 c2:
-    if (k < cnt) goto b2;
-    n = Battle_GetNextActionUnitEntry(list, n);
+    if (footprintTileIndex < footprintTileCount) goto b2;
+    unitEntry = Battle_GetNextActionUnitEntry(actionResultNode, unitEntry);
 c1:
-    if (n != 0) goto b1;
+    if (unitEntry != 0) goto b1;
 }
