@@ -1,0 +1,20 @@
+field	EventScript_CreateChoiceWindowTask|field:T.f10|f10	messageIndex	keep	The original combines command bytes 2 and 3 into this halfword and the updater supplies it to EventMessage_ReadRecord.
+field	EventScript_CreateChoiceWindowTask|field:T.f12|f12	placementMode	keep	The original stores the decoded or direction-derived placement byte here and the updater forwards it as side-sliding window placement mode.
+field	EventScript_CreateChoiceWindowTask|field:T.f13|f13	faceTextureEnabled	keep	The original clears this byte when the selected face resource is absent and the updater converts it to the constructor's face-texture Boolean.
+field	EventScript_CreateChoiceWindowTask|field:T.f14|f14	textAdvanceInputSuppressed	keep	The original decodes this byte from command bit 5 and the updater maps it through creation bit 0 to text-advance suppression at object bit 1.
+type	EventScript_CreateChoiceWindowTask|type|T	EventChoiceWindowStatePrefixView	keep	The declared 0x16-byte prefix reaches the original message and control bytes within the task's cleared 0x18-byte context.
+field	EventScript_CreateChoiceWindowTask|field:S.f8|f8	context	keep	The original task allocator stores its allocated context at task offset 8 and this creator retrieves that pointer.
+type	EventScript_CreateChoiceWindowTask|type|S	EventChoiceWindowTaskPrefixView	keep	The declared twelve-byte task prefix reaches the original context pointer while leaving its first two words unclassified.
+type	EventScript_CreateChoiceWindowTask|type|P	EventChoiceUnitFlagPrefixView	keep	The declared twelve-byte unit prefix reaches the original flag halfword at offset 0xa without naming its mixed bits.
+type	EventScript_CreateChoiceWindowTask|type|A	EventChoiceParentContextPrefixView	keep	The declared eight-byte parent prefix covers the original offset-4 pointer used to load the signed task ID while preserving the existing pointer type.
+param	EventScript_CreateChoiceWindowTask|param:zero6|t	unit	keep	The inline predicate supplies this unit to Unit_GetProperty with selector 6.
+param	EventScript_CreateChoiceWindowTask|param:bit8|t	unit	keep	The inline predicate supplies this unit to Unit_GetProperty with selector 8.
+param	EventScript_CreateChoiceWindowTask|param:bit8|m	propertyMask	keep	The inline predicate intersects the property-8 value with this supplied mask before returning a Boolean.
+param	EventScript_CreateChoiceWindowTask|param:EventScript_CreateChoiceWindowTask|a	parentContext	keep	The original forwards this context as the task parent and loads the signed task ID through its offset-4 reference.
+param	EventScript_CreateChoiceWindowTask|param:EventScript_CreateChoiceWindowTask|b	command	keep	The original reads message, unit or template, placement and face operands directly from this command pointer.
+param	EventScript_CreateChoiceWindowTask|param:EventScript_CreateChoiceWindowTask|c	useTemplateUnitData	keep	The original template opcode passes one and the unit opcode passes zero to select the template-data or resolved-unit path.
+local	EventScript_CreateChoiceWindowTask|local:EventScript_CreateChoiceWindowTask:line30|s	task	keep	The original retains and returns the Task pointer produced by EventScript_CreateTask.
+local	EventScript_CreateChoiceWindowTask|local:EventScript_CreateChoiceWindowTask:line31|t	choiceWindowContext	keep	The original retains the allocated task context while initializing its message and window-control fields.
+local	EventScript_CreateChoiceWindowTask|local:EventScript_CreateChoiceWindowTask:line36|r	faceResourceId	keep	The original template-data branch resolves this face resource value and conditionally supplies it to EventScript_EnsureChoiceFaceTexture.
+local	EventScript_CreateChoiceWindowTask|local:EventScript_CreateChoiceWindowTask:line47|p	resolvedUnit	keep	The original selector branch retains this unit for flag, direction and face-resource queries.
+local	EventScript_CreateChoiceWindowTask|local:EventScript_CreateChoiceWindowTask:line48|fl	faceResourceVariantIndex	keep	The original preserves this Boolean variant through the command override before selecting face property 0x4f or 0x50.

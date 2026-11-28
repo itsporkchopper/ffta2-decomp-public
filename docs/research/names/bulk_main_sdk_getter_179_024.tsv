@@ -1,0 +1,1 @@
+func	func_020bc948	UnitRoster_ClearSelectionPreferenceMarks	keep	The original clears mask 2 only across 24 roster records with nonzero property 6 and mask 0x200 absent while the result selector and OV007 preview independently prefer units carrying that mark.

@@ -1,0 +1,1 @@
+data	data_02121678	gCrtAutoloadSectionTableEndAnchor	keep	Original BuildInfo word 0x02000ba4 supplies the exclusive descriptor-table end tested by Crt_LoadAutoloadSections at the ARM9 payload end while preserving the linked 0x318-byte BSS span and its unclassified contents.

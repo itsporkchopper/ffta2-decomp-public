@@ -1,0 +1,52 @@
+field	Battle_SelectUnitCommand|field:M.cb|cb	yieldCallback	keep	The original loads the callback at wait-context offset 0xc and invokes it with one while the AI worker remains pending.
+type	Battle_SelectUnitCommand|type|M	UnitCommandWaitContextPrefixView	keep	This 0x10-byte prefix preserves the original wait callback at 0xc and the twelve opaque preceding bytes.
+field	Battle_SelectUnitCommand|field:L.f0|f0	selectionCode	keep	The original first result word carries either a manual choice code or the widened AI ability ID while retaining those mixed interpretations.
+field	Battle_SelectUnitCommand|field:L.fc|fc	selectionArgument	keep	The original copies the queued argument into result offset 0xc which the unit-command loop consumes as its selection argument.
+type	Battle_SelectUnitCommand|type|L	UnitCommandSelectionResultView	keep	The original clears and copies exactly sixteen result bytes while preserving the mixed first word and unclassified middle payload words.
+field	Battle_SelectUnitCommand|field:H.f30|f30	worldX	keep	The original position setter writes X at 0x30 and selection loads it signed before dividing by 32 and narrowing to cursor tile X.
+field	Battle_SelectUnitCommand|field:H.f34|f34	worldZ	keep	The original position setter writes Z at 0x34 and selection loads it signed before dividing by 32 and narrowing to cursor tile Y.
+type	Battle_SelectUnitCommand|type|H	UnitCommandActorPlanarPositionPrefixView	keep	This 0x36-byte actor prefix reaches signed planar X and Z halfwords while retaining the intervening height halfword as raw storage.
+field	Battle_SelectUnitCommand|field:E.f0|f0	battleSlot	keep	The original stores property 1 here and the choice host resolves the unit from this battle-slot value.
+field	Battle_SelectUnitCommand|field:E.f4|f4	choiceControlFlags	keep	The original copies the incoming control word here and the choice host retains the same word as its choice controls.
+field	Battle_SelectUnitCommand|field:E.k|k	choiceTypeIndex	keep	The original runner extracts these low six bits to choose the menu path and the host copies the same choice type.
+field	Battle_SelectUnitCommand|field:E.x|x	resetChoiceState	keep	The original host tests bit 6 before BattleMenu_ResetChoiceState and configuration copying clears that bit afterward.
+type	Battle_SelectUnitCommand|type|E	UnitCommandChoiceContextView	keep	The original host constructor copies this exact 0x14-byte configuration while preserving the opaque payload and unused control bits.
+field	Battle_SelectUnitCommand|field:Q.f10|f10	selectionResult	keep	The original returns this queued result word and publishes a selection record only for its zero and 0x80000000 cases.
+field	Battle_SelectUnitCommand|field:Q.f14|f14	listedAbilityValue	keep	The original AI producer narrows Battle_GetListedAiAbilityValue into this halfword which selection widens into result offset 0x4.
+field	Battle_SelectUnitCommand|field:Q.f16|f16	abilityId	keep	The original AI producer stores the ability ID in this halfword which selection widens into the first result word.
+field	Battle_SelectUnitCommand|field:Q.f1c|f1c	selectionArgument	keep	The original AI producer clears this argument word and may replace its low halfword with a stock item before selection copies the complete word.
+field	Battle_SelectUnitCommand|field:Q.f20|f20	selectionKind	keep	The original AI producer derives this byte from ability data or explicit overrides and selection copies it into the low result-kind byte.
+type	Battle_SelectUnitCommand|type|Q	AiQueuedCommandSelectionPrefixView	keep	This 0x24-byte queued-command prefix reaches the selection-kind byte while preserving earlier links and target-coordinate storage as opaque bytes.
+param	Battle_SelectUnitCommand|param:UnitActor_FindByUnit|p	actorManager	keep	The original passes battle-context offset 0x9db8 as the actor manager used for unit lookup.
+param	Battle_SelectUnitCommand|param:UnitActor_FindByUnit|id	unit	keep	The original passes the acting unit as the actor lookup key.
+param	Battle_SelectUnitCommand|param:MapCursor_SetTilePosition|a	tileX	keep	The original passes signed world X divided by 32 toward zero and narrowed to a byte as cursor tile X.
+param	Battle_SelectUnitCommand|param:MapCursor_SetTilePosition|b	tileY	keep	The original passes signed world Z divided by 32 toward zero and narrowed to a byte as cursor tile Y.
+param	Battle_SelectUnitCommand|param:MapCursor_SetMode|a	cursorMode	keep	The original supplies cursor mode 4 to the map cursor mode receiver.
+param	Battle_SelectUnitCommand|param:Unit_GetProperty|a	unit	keep	The original passes the acting unit to the unit-property receiver.
+param	Battle_SelectUnitCommand|param:Unit_GetProperty|b	propertyId	keep	The original requests property 1 through this selector to obtain the battle slot.
+param	Battle_SelectUnitCommand|param:Battle_RequestFirstCachedOrderUnitPreviewAndWait|a	waitContext	keep	The original receiver uses this context to wait for idle selection before and after requesting the cached-order preview.
+param	Battle_SelectUnitCommand|param:Battle_SetUnitWindowSelectionFromUnit|a	unit	keep	The original selects the acting unit window through this argument and supplies zero to clear selection on two manual result paths.
+param	Battle_SelectUnitCommand|param:Battle_UsesAutomaticUnitCommandInput|a	unit	keep	The original queries this acting unit to choose the automatic-command or manual-menu branch.
+param	Battle_SelectUnitCommand|param:Battle_SetUnitSelectionEnabled|a	enabled	keep	The original receiver converts this argument to the context unit-selection bit and forwards its Boolean value to strip scrolling.
+param	Battle_SelectUnitCommand|param:Battle_InitializeUnitAiRuntime|a	actingUnit	keep	The original AI initializer records this acting unit and derives its source tile and script program from the same unit.
+param	Battle_SelectUnitCommand|param:Battle_InitializeUnitAiRuntime|m	waitContext	keep	The original AI initializer invokes this context callback at 0xc while waiting for tile search and calculation readiness.
+param	Battle_SelectUnitCommand|param:Battle_InitializeUnitAiRuntime|f	controlFlags	keep	The original AI initializer stores this control word before applying the existing unit-dependent masks.
+param	Battle_SelectUnitCommand|param:MI_CpuFill8|p	destination	keep	The original supplies the temporary selection record as the byte-fill destination.
+param	Battle_SelectUnitCommand|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the temporary record fill value.
+param	Battle_SelectUnitCommand|param:MI_CpuFill8|n	byteCount	keep	The original clears exactly 0x10 bytes of temporary selection storage.
+param	Battle_SelectUnitCommand|param:BattleMenu_SetChoiceResult|p	choiceResult	keep	The original receiver copies the supplied four-word selection into gBattleMenuChoiceResult.
+param	Battle_SelectUnitCommand|param:BattleMenu_CreateChoiceHost|p	choiceConfiguration	keep	The original receiver copies this 0x14-byte choice configuration before creating its host.
+param	Battle_SelectUnitCommand|param:Battle_RunUnitCommandSelection|e	choiceConfiguration	keep	The original runner forwards this configuration to host creation and refreshes it from the shared choice configuration.
+param	Battle_SelectUnitCommand|param:Battle_RunUnitCommandSelection|d	selectionOut	keep	The original runner copies the shared result into this output and physically returns its first nonzero word in r0.
+param	Battle_SelectUnitCommand|param:Battle_RunUnitCommandSelection|m	waitContext	keep	The original runner invokes this context callback at 0xc with one between result polls.
+param	Battle_SelectUnitCommand|param:Battle_SelectUnitCommand|a	battleContext	keep	The original derives the actor manager, wait-context pointer and queued AI command pointer from this battle context.
+param	Battle_SelectUnitCommand|param:Battle_SelectUnitCommand|b	actingUnit	keep	The unit-command loop supplies its acting unit here for actor lookup, battle-slot setup and automatic-input selection.
+param	Battle_SelectUnitCommand|param:Battle_SelectUnitCommand|c	commandSelectionFlags	keep	The original copies this caller control word into choice configuration while preserving its independent bit tests.
+param	Battle_SelectUnitCommand|param:Battle_SelectUnitCommand|d	commandSelectionOut	keep	The original publishes the four-word command selection through this pointer on its existing AI and manual paths while retaining other return paths without writes.
+param	Battle_SelectUnitCommand|param:Battle_SelectUnitCommand|e	choiceContext	keep	The original initializes this caller configuration and forwards it through host construction and manual command selection.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line26|h	unitActor	keep	The original resolves this actor from the acting unit before reading its signed planar position.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line27|x	worldZ	keep	The original loads signed actor halfword 0x34 here before division by 32 and cursor tile Y narrowing.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line28|y	worldX	keep	The original loads signed actor halfword 0x30 here before division by 32 and cursor tile X narrowing.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line29|q	queuedCommand	keep	The original loads this queued command from context offset 0xc92c and reads its result and selection payload.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line41|f	aiControlFlags	keep	The original assembles this AI control word from incoming bits 0 and 1 plus unconditional bit 2 before initialization.
+local	Battle_SelectUnitCommand|local:Battle_SelectUnitCommand:line54|l	queuedSelectionResult	keep	The original clears this sixteen-byte temporary and uses it to publish the supported queued-command result cases.

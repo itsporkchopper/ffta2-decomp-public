@@ -1,0 +1,41 @@
+field	ItemMenu_InitializeAbilityPreview|field:W.f4|f4	originX	keep	The original LDRSH at layout offset 0x4 supplies the rectangle setter X argument.
+field	ItemMenu_InitializeAbilityPreview|field:W.f6|f6	originY	keep	The original LDRSH at layout offset 0x6 supplies the rectangle setter Y argument.
+field	ItemMenu_InitializeAbilityPreview|field:W.f8|f8	width	keep	The original LDRH at layout offset 0x8 supplies the rectangle width argument.
+field	ItemMenu_InitializeAbilityPreview|field:W.fa|fa	height	keep	The original LDRH at layout offset 0xa supplies the rectangle height argument.
+field	ItemMenu_InitializeAbilityPreview|field:G.f0|f0	layoutResource	keep	The loader stores the DSL resource at context offset 0x0 and initialization passes it to layout lookup 0x10.
+field	ItemMenu_InitializeAbilityPreview|field:G.f4|f4	jobLabelTexture	keep	The loader stores the job-label cache texture at context offset 0x4 and the copied panel value supplies label-image uploads.
+field	ItemMenu_InitializeAbilityPreview|field:G.f8|f8	itemIconTexture	keep	The loader stores the item-icon texture at context offset 0x8 and rebuilding attaches the copied value to the item icon.
+field	ItemMenu_InitializeAbilityPreview|field:G.fc|fc	taskAddress	keep	The starter retains Task_Create output at context offset 0xc and completion kills that task and clears the word.
+field	ItemMenu_InitializeAbilityPreview|field:G.f10|f10	previewPanelAddress	keep	The task stores the created panel address at context offset 0x10 and clears it after registry disappearance.
+field	ItemMenu_InitializeAbilityPreview|field:G.f14|f14	itemId	keep	The starter writes the requested item halfword at context offset 0x14 and initialization copies it into the panel.
+type	ItemMenu_InitializeAbilityPreview|type|G	ItemAbilityPreviewContextView	keep	The declared 0x18-byte view matches the context allocation and its resource, texture, task, panel and item accesses.
+field	ItemMenu_InitializeAbilityPreview|field:O.f7c|f7c	abilityListAddress	keep	The original reads the child address from element 0xb offset 0x14 and installs the ability-list draw callback on it.
+field	ItemMenu_InitializeAbilityPreview|field:O.f80|f80	previewStorageAddress	keep	The rebuild path stores its 0x6f4-byte allocation at panel offset 0x80 for row rendering and eventual release.
+field	ItemMenu_InitializeAbilityPreview|field:O.f84|f84	itemIconTexture	keep	The copied texture word at panel offset 0x84 is attached to the item-icon image during rebuilding.
+field	ItemMenu_InitializeAbilityPreview|field:O.f88|f88	jobLabelTexture	keep	The copied texture word at panel offset 0x88 supplies the job-label image and its scratch upload.
+field	ItemMenu_InitializeAbilityPreview|field:O.f1d0|f1d0	itemId	keep	The item halfword at panel offset 0x1d0 selects the item name, icon and learning-row construction.
+field	ItemMenu_InitializeAbilityPreview|field:O.f1d2|f1d2	lastLifecycleMessageId	keep	The handler records lifecycle message IDs in this halfword and the busy query specifically checks values 2 and 5.
+field	ItemMenu_InitializeAbilityPreview|field:O.f1d4|f1d4	helpMessageId	keep	The help receiver compares and replaces this halfword message ID after initialization sets it to 0xffff.
+field	ItemMenu_InitializeAbilityPreview|field:O.f1d6|f1d6	helpWaitState	keep	The handler stores help open or close wait results in this byte and clears it when the corresponding readiness condition holds.
+field	ItemMenu_InitializeAbilityPreview|field:O.f1d7|f1d7	inputEnableRequested	keep	The input setter stores its normalized request in this byte and the handler applies it together with the help-wait gate.
+type	ItemMenu_InitializeAbilityPreview|type|O	ItemAbilityPreviewInitializationPrefixView	keep	The declared 0x1d8-byte prefix fits the original 0x1dc-byte panel allocation while retaining the mixed base and raw gaps.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_SetTextBufferSlotBlockCount|p	elementStorage	keep	The original supplies panel offset 0x24 to the element-storage slot-count setter.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_SetTextBufferSlotBlockCount|a	slotBlockCount	keep	The setter narrows this count into element-storage byte 0x13 and this caller supplies zero.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_BuildFromLayout|p	elementStorage	keep	The original supplies panel offset 0x24 as the destination element storage for layout construction.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_BuildFromLayout|w	layoutResource	keep	The original forwards the loaded DSL resource through this pointer argument to the layout lookup.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_BuildFromLayout|a	layoutId	keep	This argument carries the original layout selector 0x10 to the layout lookup.
+param	ItemMenu_InitializeAbilityPreview|param:UiElements_BuildFromLayout|o	parentObject	keep	The original supplies the panel as the parent object for elements created from the layout.
+param	ItemMenu_InitializeAbilityPreview|param:UiElement_FindById|p	elementStorage	keep	The original passes the panel element-storage prefix to the element search.
+param	ItemMenu_InitializeAbilityPreview|param:UiElement_FindById|a	elementId	keep	The original passes element ID 0xb to locate the child ability list.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetHitTestEnabled|a	objectAddress	keep	The original forwards the extracted child-list address to the hit-test setter.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetHitTestEnabled|b	enabled	keep	The setter consumes this Boolean control for the hit-test bit and rectangle state and this caller disables it.
+param	ItemMenu_InitializeAbilityPreview|param:UiList_SetItemDrawCallback|a	listAddress	keep	The original forwards the child ability-list address to the list callback setter.
+param	ItemMenu_InitializeAbilityPreview|param:UiList_SetItemDrawCallback|f	drawCallback	keep	The original supplies ItemMenu_DrawAbilityPreviewRow for the list callback word at 0xc8.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_ConfigureTransitions|o	object	keep	The original passes the panel object to the show and hide transition configuration receiver.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_ConfigureTransitions|p	descriptors	keep	The original supplies the two-descriptor gItemMenuAbilityPreviewTransitions pair through this pointer.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetRect|o	object	keep	The original supplies the preview panel as the rectangle setter object.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetRect|a	xPosition	keep	The original forwards the signed layout X origin as the rectangle X argument.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetRect|b	yPosition	keep	The original forwards the signed layout Y origin as the rectangle Y argument.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetRect|c	width	keep	The original forwards the unsigned layout width as the rectangle width argument.
+param	ItemMenu_InitializeAbilityPreview|param:UiObj_SetRect|d	height	keep	The original forwards the unsigned layout height as the rectangle height argument.
+param	ItemMenu_InitializeAbilityPreview|param:ItemMenu_InitializeAbilityPreview|o	previewPanel	keep	The incoming object receives the ability-preview item, textures, help state, list child and layout rectangle.

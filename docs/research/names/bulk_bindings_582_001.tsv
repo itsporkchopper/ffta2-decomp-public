@@ -1,0 +1,34 @@
+type	UiWindow_HandleAlternatingTextRequestHostMessage|type|Obj	AlternatingTextRequestHostView	keep	The declared 0x88-byte host matches its creation allocation and the original accesses its message, active-index and two request-address fields.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Obj.f7c|f7c	messageId	keep	The original initializes this message halfword to 0xffff and the replacement receiver writes the new message ID here.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Obj.f7e|f7e	activeRequestIndex	keep	The original initializes this byte to 0xff and replacement and advance receivers use it to alternate or disable the current request.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Obj.f80|f80	firstTextRequestAddress	keep	The original stores the first created request address at 0x80 and replacement indexes it as slot zero.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Obj.f84|f84	secondTextRequestAddress	keep	The original stores the second created request address at 0x84 and replacement indexes it as slot one.
+type	UiWindow_HandleAlternatingTextRequestHostMessage|type|Gl	AlternatingTextRequestHostRegistryPrefixView	keep	The declared registry prefix reaches only its host pointer at 0x1c while retaining the preceding bytes raw.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Gl.f1c|f1c	alternatingTextRequestHost	keep	The original registers the host at registry offset 0x1c and both replacement and advance retrieve that same pointer.
+type	UiWindow_HandleAlternatingTextRequestHostMessage|type|Spec	AlternatingTextRequestParametersView	keep	The declared 0x2c-byte parameters retain the framed-window prefix and the message and host fields beyond the original 0x24-byte clear.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f0|f0	sizeMode	keep	The text-request startup forwards this word through auto-sizing to the framed-window size-mode switch.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f4|f4	verticalAnchorMode	keep	The framed-window receiver consumes this word as the vertical anchoring mode for its placement calculation.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f8|f8	transitionMode	keep	The framed-window receiver copies this word into its transition-mode state.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.fc|fc	frameStyle	keep	The framed-window receiver uses this word as its frame-style selector and this host supplies zero.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f10|f10	xPlacementOperand	keep	The original stores signed halfword 0x7fff here for the framed-window centered-X placement path.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f12|f12	yPlacementOperand	keep	The original stores signed halfword 0xc here as the framed-window Y placement operand.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f14|f14	widthOperandPixels	keep	The original stores byte 0xfc here as the width operand forwarded to framed-window sizing.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f15|f15	heightPixels	keep	The original stores byte 0x18 here as the height operand forwarded to framed-window sizing.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f18|f18	titleSelector	keep	The framed-window receiver uses this word for title-texture and title-rectangle lookup when nonzero.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f20|f20	creationControl	keep	The original updates this complete union control word before the request initializer copies the 0x24-byte creation prefix.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f24|f24	initialMessageId	keep	The original preserves this halfword beyond the clear and the request initializer forwards it to UiWindow_QueueTextMessageId.
+field	UiWindow_HandleAlternatingTextRequestHostMessage|field:Spec.f28|f28	requestHost	keep	The original preserves this host pointer beyond the clear and the request initializer stores it at request offset 0x7c.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:MI_CpuFill8|p	destination	keep	The original passes the window-parameter prefix address as the byte-fill destination.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the byte-fill value for the shared parameter prefix.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x24 as the byte count while leaving the initial-message and host operands outside the clear.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiWindow_CreateTextRequest|s	requestParameters	keep	The original supplies the same parameter address to both request-object constructors.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_SetRect|o	object	keep	The original supplies the host object to the rectangle setter.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_SetRect|a	xPosition	keep	The rectangle receiver stores this operand at object X offset 0x1c.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_SetRect|b	yPosition	keep	The rectangle receiver stores this operand at object Y offset 0x1e.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_SetRect|c	width	keep	The rectangle receiver stores this width halfword and derives the horizontal pivot from half its value.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_SetRect|d	height	keep	The rectangle receiver stores this height halfword and derives the vertical pivot from half its value.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_ShowTree|o	object	keep	The original supplies the host to the receiver that begins visibility transitions across its object tree.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiObj_Destroy|h	objectAddress	keep	The original supplies each retained request object address to the object destruction receiver rather than passing an address of the host field.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiWindow_HandleAlternatingTextRequestHostMessage|self	host	keep	The original initializes and registers this host before creating its two requests and clears the registry during destruction.
+param	UiWindow_HandleAlternatingTextRequestHostMessage|param:UiWindow_HandleAlternatingTextRequestHostMessage|msg	message	keep	The original dispatches initialization and destruction from the first signed word at this message pointer.
+local	UiWindow_HandleAlternatingTextRequestHostMessage|local:UiWindow_HandleAlternatingTextRequestHostMessage:line49|s	requestParameters	keep	The original constructs this shared parameter local with a 0x24-byte clear before both request creations.
