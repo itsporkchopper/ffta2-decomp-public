@@ -1,0 +1,1 @@
+func	func_ov007_0214018c	MenuWidget_SetIconGridInputReady	keep	The original OV007 setter copies the low input bit to 0x9c bit 1 after null and signed-bit equality guards, receiving CanProcessGridInput readiness and enabling the HandleGridListInput gate independently of suppression bit 0.

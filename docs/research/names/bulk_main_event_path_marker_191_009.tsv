@@ -1,0 +1,1 @@
+func	func_020915b8	EventPath_MarkBuildActivity	keep	The original null-guarded manager operation marks signed indices 0 through 16 at 0x474 from straight construction before possible distance rejection and from concatenation after destination writes, recording build activity.

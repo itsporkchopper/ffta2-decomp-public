@@ -1,0 +1,30 @@
+field	NameEntry_ProcessInput|field:D.h94|h94	cellWidth	keep	The original signed halfword at list offset 0x94 divides relative touch X and UiList_AddGridHitRects uses it as the column stride.
+field	NameEntry_ProcessInput|field:D.h96|h96	cellHeight	keep	The original signed halfword at list offset 0x96 divides relative touch Y and UiList_AddGridHitRects uses it as the row stride.
+type	NameEntry_ProcessInput|type|D	NameEntryKeyboardListCellGeometryPrefixView	keep	The declared 0x98-byte prefix ends after the two signed cell dimensions and preserves all preceding raw storage.
+field	NameEntry_ProcessInput|field:A.f87|f87	visibleRowCount	keep	The original initializer copies UiList_GetVisibleRowCount to byte 0x87 and input caps the computed row with that byte.
+field	NameEntry_ProcessInput|field:A.f88|f88	visibleColumnCount	keep	The original initializer copies UiList_GetVisibleColumnCount to byte 0x88 and input uses it for column limiting and row flattening.
+field	NameEntry_ProcessInput|field:A.f9c|f9c	keyboardList	keep	The initializer stores the element-zero list pointer at 0x9c and input reads that list's signed cell dimensions.
+field	NameEntry_ProcessInput|field:A.fa4|fa4	listOriginX	keep	The initializer adds the parent's and list child's signed X positions into word 0xa4, used as the inclusive lower X bound.
+field	NameEntry_ProcessInput|field:A.fa8|fa8	listOriginY	keep	The initializer adds the parent's and list child's signed Y positions into word 0xa8, used as the inclusive lower Y bound.
+field	NameEntry_ProcessInput|field:A.fac|fac	listEndX	keep	The initializer adds the list width to its X origin at 0xac and input treats that word as the inclusive upper X bound.
+field	NameEntry_ProcessInput|field:A.fb0|fb0	listEndY	keep	The initializer adds the list height to its Y origin at 0xb0 and input treats that word as the inclusive upper Y bound.
+type	NameEntry_ProcessInput|type|A	NameEntryInputKeyboardWindowPrefixView	keep	The declared 0xb4-byte prefix covers keyboard dimensions, list pointer and signed bounds while retaining the raw control word and gaps.
+field	NameEntry_ProcessInput|field:O.f84|f84	lifecycleState	keep	The original input gate requires byte 0x84 to equal two, which the parent handler stores after child readiness and hit registration.
+field	NameEntry_ProcessInput|field:O.f88|f88	inputFocusGroup	keep	The original byte at 0x88 selects keyboard, layout, action or text-slot input and NameEntry_SetInputFocus writes the same byte.
+field	NameEntry_ProcessInput|field:O.a|a	keyboard	keep	The original pointer at 0x1e4 comes from NameEntry_CreateKeyboardWindow and receives keyboard input and touch control events.
+field	NameEntry_ProcessInput|field:O.p1ec|p1ec	layoutSelector	keep	The original pointer at 0x1ec comes from NameEntry_CreateLayoutSelectorWindow and receives layout-selector pad input.
+field	NameEntry_ProcessInput|field:O.p1f0|p1f0	actions	keep	The original pointer at 0x1f0 comes from NameEntry_CreateActionWindow and receives action pad input.
+field	NameEntry_ProcessInput|field:O.p1f4|p1f4	textSlots	keep	The original pointer at 0x1f4 comes from NameEntry_CreateTextSlotsWindow and receives text-slot selection updates.
+type	NameEntry_ProcessInput|type|O	NameEntryInputWindowPrefixView	keep	The declared 0x1f8-byte parent prefix covers the lifecycle, focus byte and child pointers while preserving the mixed hit-storage array.
+param	NameEntry_ProcessInput|param:NameEntry_ProcessInput|o	window	keep	The original r0 parent supplies the lifecycle gate, embedded hit-set address, focus byte and selected child pointers.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line48|a	keyboard	keep	The original retains the child at parent offset 0x1e4 for touch-grid bounds, cell lookup and control-event delivery.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line50|r8	keyboardRowIndex	keep	The original signed local divides relative touch Y by cell height and is upper-limited before row flattening and focus packing.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line51|x	touchX	keep	The original Touch_GetPos first byte output supplies the X argument to both hit queries and the keyboard bounds tests.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line51|y	touchY	keep	The original Touch_GetPos second byte output supplies the Y argument to both hit queries and the keyboard bounds tests.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line52|r0	otherHitFound	keep	The original HitRects_HasOtherHitAt result suppresses this hit-set action when another enabled registered set contains the touch.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line80|in	touchInsideKeyboard	keep	The original local records the inclusive X and Y bound tests before executing grid division and control events.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line81|qy	touchYForGrid	keep	The original local widens the touch Y byte for signed bound comparisons and relative row division.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line82|x0	keyboardLeft	keep	The original signed local holds the keyboard list's X origin for the lower-bound test and relative column division.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line83|qx	touchXForGrid	keep	The original local widens the touch X byte for signed bound comparisons and relative column division.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line84|nx	maximumKeyboardColumn	keep	The original signed temporary equals visible columns minus one and supplies only the upper column limit.
+local	NameEntry_ProcessInput|local:NameEntry_ProcessInput:line91|d	keyboardList	keep	The original local holds the keyboard list pointer from which the signed cell-height and cell-width divisors are loaded.

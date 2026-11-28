@@ -1,0 +1,41 @@
+field	MenuWidget_ProcessCompositeChoiceResult|field:MenuWidgetCompositeChoiceAccess.f85|f85	resultCode	keep	The original stores the mapped choice result in byte 0x85 and the composite-result getter returns that byte at result offset zero.
+param	MenuWidget_StepGridScroll|param:LineStepper_IsDone|p	stepper	keep	The original passes the embedded axis records at grid offsets 0x6d8 and 0x6ee to the completion receiver.
+param	MenuWidget_StepGridScroll|param:LineStepper_Step|p	stepper	keep	The original passes those same embedded axis records to LineStepper_Step before reading their updated positions.
+param	MenuWidget_StepGridScroll|param:MenuWidget_ApplyGridScrollOffset|p	grid	keep	The original forwards the grid object whose children and stored scroll offsets are updated by the receiver.
+param	MenuWidget_StepGridScroll|param:MenuWidget_ApplyGridScrollOffset|a	offsetX	keep	The original LDRSH from the first axis supplies the X offset forwarded to the list host and cell overlays.
+param	MenuWidget_StepGridScroll|param:MenuWidget_ApplyGridScrollOffset|b	offsetY	keep	The original LDRSH from the second axis supplies the Y offset forwarded to the list host and cell overlays.
+param	MenuWidget_StepGridScroll|param:MenuWidget_CanProcessGridInput|p	grid	keep	The original readiness call receives the grid whose lifecycle, scroll, delay and request state gate input.
+param	MenuWidget_StepGridScroll|param:func_ov007_0214018c|o	iconGrid	keep	The original loads the masked-icon-list child at grid offset 0x720 as the setter's object argument.
+param	MenuWidget_StepGridScroll|param:func_ov007_0214018c|v	inputReady	keep	The original forwards the Boolean grid-input readiness result into the child's input-enable bit while retaining signed-bit storage.
+field	MenuWidget_CreateMaskedIconList|field:Fl.f0|f0	skipShowTransition	keep	The original construction handler tests this signed bit to zero the show-transition descriptor's duration.
+field	MenuWidget_CreateMaskedIconList|field:Fl.f1|f1	skipHideTransition	keep	The original construction handler tests this signed bit to zero the hide-transition descriptor's duration.
+type	MenuWidget_CreateMaskedIconList|type|Fl	MenuWidgetMaskedIconListTransitionFlags	keep	The original four-byte flag word copies the two signed one-bit options used to suppress the separate show and hide transitions.
+field	MenuWidget_CreateMaskedIconList|field:A.a|a	cellRecords	keep	The original handler stores this initialization word at child offset 0x84 and the draw callback indexes its four-byte cell records.
+field	MenuWidget_CreateMaskedIconList|field:A.b|b	initialSelectionIndex	keep	The original handler forwards this initialization word as the selection index with scroll index zero to UiList_SetScrollAndSelection.
+field	MenuWidget_CreateMaskedIconList|field:A.c|c	layoutResource	keep	The original handler forwards this initialization word to UiElements_BuildFromLayout with layout index 2.
+field	MenuWidget_CreateMaskedIconList|field:A.d|d	eventReceiver	keep	The original handler stores this initialization word at 0xa0 and uses it as the receiver of forwarded handler events.
+field	MenuWidget_CreateMaskedIconList|field:A.fl|fl	transitionFlags	keep	The original initialization word at 0x10 carries the copied show and hide transition options into the construction handler.
+type	MenuWidget_CreateMaskedIconList|type|A	MenuWidgetMaskedIconListInitArguments	keep	The original clears all 0x14 bytes of this initialization record before filling its four operand words and transition flags.
+field	MenuWidget_CreateMaskedIconList|field:B.p|p	initArguments	keep	The original stack message stores the initialization pointer at offset 4 and the construction handler reads that word.
+type	MenuWidget_CreateMaskedIconList|type|B	MenuWidgetMaskedIconListCreateMessageView	keep	The original creation-message view spans twelve bytes while only its offset-4 initialization pointer is populated here.
+param	MenuWidget_CreateMaskedIconList|param:MI_CpuFill8|p	destination	keep	The original fill call addresses the stack initialization record as its destination.
+param	MenuWidget_CreateMaskedIconList|param:MI_CpuFill8|v	fillValue	keep	The original fill call supplies zero as its byte-fill value.
+param	MenuWidget_CreateMaskedIconList|param:MI_CpuFill8|n	byteCount	keep	The original fill call supplies 0x14 as the byte count for clearing the initialization record.
+param	MenuWidget_CreateMaskedIconList|param:UiObj_Create|a	objectStorage	keep	The original UiObj_Create call supplies zero in r0 to request pooled or allocated object storage.
+param	MenuWidget_CreateMaskedIconList|param:UiObj_Create|b	objectSize	keep	The original UiObj_Create call supplies 0xa4 in r1 as the object-storage size.
+param	MenuWidget_CreateMaskedIconList|param:UiObj_Create|c	messageHandler	keep	The original handler literal is qualified OV007 MenuWidget_HandleMaskedIconListMessage and is passed in r2.
+param	MenuWidget_CreateMaskedIconList|param:UiObj_Create|d	createMessage	keep	The original r3 addresses the stack creation message whose offset-4 word references initialization arguments.
+param	MenuWidget_CreateMaskedIconList|param:MenuWidget_CreateMaskedIconList|a	cellRecords	keep	The original first input is stored in initialization word zero for the cell-record address consumed by masked-icon drawing.
+param	MenuWidget_CreateMaskedIconList|param:MenuWidget_CreateMaskedIconList|b	initialSelectionIndex	keep	The original second input is stored in initialization word one for the list's initial selection index.
+param	MenuWidget_CreateMaskedIconList|param:MenuWidget_CreateMaskedIconList|c	layoutResource	keep	The original third input is stored in initialization word two for the layout resource consumed during construction.
+param	MenuWidget_CreateMaskedIconList|param:MenuWidget_CreateMaskedIconList|d	eventReceiver	keep	The original fourth input is stored in initialization word three for the child event-forwarding receiver.
+param	MenuWidget_CreateMaskedIconList|param:MenuWidget_CreateMaskedIconList|e	transitionFlags	keep	The original optional pointer supplies two signed one-bit transition options copied into the cleared initialization flag word.
+local	MenuWidget_CreateMaskedIconList|local:MenuWidget_CreateMaskedIconList:line13|t	createMessage	keep	The original local creation message points to the initialization record and is passed physically as UiObj_Create's fourth argument.
+local	MenuWidget_CreateMaskedIconList|local:MenuWidget_CreateMaskedIconList:line14|s	initArguments	keep	The original local initialization record is cleared for 0x14 bytes and passed through the creation message to the handler.
+field	MenuWidget_CreatePresetContentLists|field:MenuWidgetPresetContentInitStorage.f0|f0	contentMode	keep	The original preset byte at offset zero is copied to content-mode byte 0x84 by MenuWidget_CopyContentListsParameters.
+field	MenuWidget_CreatePresetContentLists|field:MenuWidgetPresetContentInitStorage.f1|f1	menuKind	keep	The original preset byte at offset one is copied to menu-kind byte 0x86 and controls the content-list routing.
+field	MenuWidget_CreatePresetContentLists|field:MenuWidgetPresetContentInitStorage.f2|f2	pageView	keep	The original preset byte at offset two is copied to page-view byte 0x87 while retaining its byte width.
+field	MenuWidget_CreatePresetContentLists|field:MenuWidgetPresetContentInitStorage.f4|f4	contentId	keep	The original initialization halfword at offset 4 supplies the content ID used for preview-unit loading and collection.
+field	MenuWidget_CreatePresetContentLists|field:MenuWidgetPresetContentInitStorage.f11|f11	initialPreviewIndex	keep	The original initialization byte at 0x11 is copied to 0x30a and used for initial preview selection with the existing 0xff path.
+param	MenuWidget_CreatePresetContentLists|param:MenuWidget_CreatePresetContentLists|a	contentId	keep	The original incoming halfword is stored at initialization offset 4 for the content-list constructor's content ID.
+param	MenuWidget_CreatePresetContentLists|param:MenuWidget_CreatePresetContentLists|b	initialPreviewIndex	keep	The original incoming byte is stored at initialization offset 0x11 before its copy into the preview-selection field.

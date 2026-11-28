@@ -1,0 +1,1 @@
+func	func_ov007_0213bce0	MenuWidget_SetContentCloseSoundEnabled	keep	The original OV007 null-guarded setter stores the inverse zero test in 0x2ec bit 3, whose close-handler reader suppresses sound 4 outside content mode 1 and whose completed composite-choice caller passes zero.

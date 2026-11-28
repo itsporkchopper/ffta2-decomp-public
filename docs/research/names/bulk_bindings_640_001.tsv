@@ -1,0 +1,3 @@
+type	EventPath_Concatenate|type|E	EventPathPointRecordView	keep	The declared four-byte point view matches original byte-1 termination and byte-2 and byte-3 coordinates while retaining byte 0 raw.
+type	EventPath_Concatenate|type|L	EventPathJoinWorkspaceView	keep	The original uses endpoint bytes at stack offsets 0 and 1 followed by separate 0x40-byte source copies at offsets 2 and 0x42.
+local	EventPath_Concatenate|local:EventPath_Concatenate:line30|i	sourcePointIndex	keep	The original signed index walks backward from firstCount minus one or secondCount minus two while copying source coordinates.

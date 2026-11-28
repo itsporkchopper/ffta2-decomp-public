@@ -1,0 +1,21 @@
+field	UiObj_SetDrawPriority|field:Slot.on|on	transitionKind	keep	The original configurator writes only zero or one to the slot kind byte and the render reader applies XY interpolation when it equals one.
+field	UiObj_SetDrawPriority|field:Slot.flag|flag	opacityScalingEnabled	keep	The original configurator preserves the other byte bits and the render reader uses bit zero to scale opacity by the signed coefficient divided by 4096.
+field	UiObj_SetDrawPriority|field:Slot.f2|f2	durationFrames	keep	The original unsigned halfword at slot offset 0x2 becomes the duration used with gFrameCounter in visibility-transition start and reversal arithmetic.
+field	UiObj_SetDrawPriority|field:Slot.f4|f4	xOffset	keep	The original signed halfword at slot offset 0x4 supplies the X displacement used by UiObj_GetTransitionRenderParameters.
+field	UiObj_SetDrawPriority|field:Slot.f6|f6	yOffset	keep	The original signed halfword at slot offset 0x6 supplies the Y displacement used by UiObj_GetTransitionRenderParameters.
+type	UiObj_SetDrawPriority|type|Slot	UiDrawPriorityTransitionSlotView	keep	The eight-byte declaration matches the original kind byte, opacity bit, unsigned duration and signed XY offsets while retaining the unused flag bits.
+field	UiObj_SetDrawPriority|field:O.count|count	childCount	keep	The original preorder cursor and child sorter load the byte at 0x18 as the child-array count.
+field	UiObj_SetDrawPriority|field:O.idx|idx	traversalChildIndex	keep	The original preorder cursor reads, resets and increments the byte at 0x19 while traversing child pointers.
+field	UiObj_SetDrawPriority|field:O.slots|slots	transitionSlots	keep	The original configurator indexes two eight-byte slots from 0x48 and visibility start selects slot zero for show and slot one for hide.
+field	UiObj_SetDrawPriority|field:O.f58|f58	transitionDurationFrames	keep	The original visibility starter stores the selected unsigned slot duration in the word at 0x58 and uses it in elapsed-frame and reversal calculations.
+field	UiObj_SetDrawPriority|field:O.f5c|f5c	transitionStartFrame	keep	The original visibility starter stores gFrameCounter at 0x5c and adjusts that start counter when reversing a transition.
+field	UiObj_SetDrawPriority|field:O.f60|f60	transitionCoefficientFx12	keep	The original signed halfword at 0x60 is initialized to zero or 4096 and scales transition offsets and opacity through division by 4096.
+field	UiObj_SetDrawPriority|field:O.f62|f62	transitionState	keep	The original visibility starter tests and writes the byte at 0x62 for its starting, reversing and hidden transition states.
+field	UiObj_SetDrawPriority|field:O.f63|f63	activeTransitionIndex	keep	The original visibility paths store zero, one or 0xff at 0x63 and the render reader uses that byte to select or skip a transition slot.
+field	UiObj_SetDrawPriority|field:O.f64|f64	xyScaleFx12	keep	The original float setter stores scale multiplied by 4096 at 0x64 and UiObj_RenderWithContext forwards the same word for X and Y scale.
+field	UiObj_SetDrawPriority|field:O.f68|f68	drawPriority	keep	The original setter stores a halfword at 0x68 and the root-order builder and child sorter read it signed for priority ordering.
+field	UiObj_SetDrawPriority|field:O.b3|b3	registryOrderDirty	keep	The original parentless setter sets bit 3 at 0x78 and the ordering updater clears that bit while requesting the ordered-registry rebuild.
+field	UiObj_SetDrawPriority|field:O.b4|b4	childOrderDirty	keep	The original setter sets the parent bit 4 at 0x78 and the ordering updater consumes that bit by sorting the parent children.
+type	UiObj_SetDrawPriority|type|O	UiDrawPriorityObjectPrefixView	keep	The 0x7c-byte declaration preserves the original tree, two transition slots, timing, scale, priority and packed control offsets while retaining unrelated members and gaps.
+param	UiObj_SetDrawPriority|param:UiObj_SetDrawPriority|o	object	keep	The original nullable r0 object receives the halfword store and supplies the parent pointer that selects the ordering flag destination.
+param	UiObj_SetDrawPriority|param:UiObj_SetDrawPriority|v	drawPriority	keep	The original physical r1 value is stored with strh at object offset 0x68 and retains the declared signed-halfword parameter width.
