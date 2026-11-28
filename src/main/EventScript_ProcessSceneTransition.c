@@ -1,6 +1,5 @@
-#include "types.h"
+#include "event_script_scene_state.h"
 
-extern struct { u8 pad[0xa]; u8 fa; u8 fb; } gEventScriptSceneTransitionAndResourceStateStorage;
 extern s32 EventScript_GetSceneTransitionState(void);
 extern void EventScript_SetSceneTransitionState(s32);
 extern s32 Map_IsInitialized(void);
@@ -67,11 +66,11 @@ s32 EventScript_ProcessSceneTransition(void)
         if (EventScript_GetTransitionResourceEntryId() != 0) {
             if (SystemData_GetTable(10) == 0) {
                 SystemData_LoadTable(10, 10 - 0xb);
-                gEventScriptSceneTransitionAndResourceStateStorage.fb = 1;
+                gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition = 1;
             }
             if (SystemData_GetTable(11) == 0) {
                 SystemData_LoadTable(11, 11 - 0xc);
-                gEventScriptSceneTransitionAndResourceStateStorage.fa = 1;
+                gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition = 1;
             }
             EventScript_SetSceneTransitionState(8);
         } else {
@@ -87,13 +86,13 @@ s32 EventScript_ProcessSceneTransition(void)
             EventScript_ResetAndSelectSceneResources(h, a, b);
             EventScript_GetTransitionQueuedScriptId();
             EventScript_Enqueue();
-            if (gEventScriptSceneTransitionAndResourceStateStorage.fb != 0) {
+            if (gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition != 0) {
                 SystemData_FreeTable(10);
-                gEventScriptSceneTransitionAndResourceStateStorage.fb = 0;
+                gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition = 0;
             }
-            if (gEventScriptSceneTransitionAndResourceStateStorage.fa != 0) {
+            if (gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition != 0) {
                 SystemData_FreeTable(11);
-                gEventScriptSceneTransitionAndResourceStateStorage.fa = 0;
+                gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition = 0;
             }
             EventScript_SetSceneTransitionState(6);
         }

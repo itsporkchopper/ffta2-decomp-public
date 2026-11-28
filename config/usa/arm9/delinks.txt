@@ -5508,14 +5508,6 @@ src/main/Quaternion_StepLookAtMovementFx32.c:
     complete
     .text       start:0x02043fe4 end:0x020440a0
 
-src/main/EfxElement_ReleaseOamHBlankState.c:
-    complete
-    .text       start:0x02041560 end:0x02041584
-
-src/main/EfxElement_SetOamSpriteDrawingSuppressed.c:
-    complete
-    .text       start:0x02041584 end:0x020415a0
-
 src/main/List_Append.c:
     complete
     .text       start:0x020415a0 end:0x020415d8
@@ -9464,25 +9456,13 @@ src/main/Battle_DisableCursorHeightWindow.c:
     complete
     .text       start:0x0206d6d8 end:0x0206d710
 
-src/main/Battle_PauseWorkerTasksTask.c:
-    complete
-    .text       start:0x0206f948 end:0x0206f9f4
-
 src/main/Battle_CloneUnitWithActor.c:
     complete
     .text       start:0x0206d710 end:0x0206d758
 
-src/main/Battle_StartWorkerPauseTask.c:
-    complete
-    .text       start:0x0206f9f4 end:0x0206fa20
-
 src/main/UnitActor_SetPositionCallbackByUnit.c:
     complete
     .text       start:0x0206d758 end:0x0206d78c
-
-src/main/Battle_IsWorkerPauseTaskAbsent.c:
-    complete
-    .text       start:0x0206fa20 end:0x0206fa3c
 
 src/main/ScriptBuiltin_RunUnitActionCommand.c:
     complete
@@ -10055,18 +10035,6 @@ src/main/Battle_FindPositionOverrideOriginalUnit.c:
 src/main/Battle_SetUnitActionOrTransitionFlag.c:
     complete
     .text       start:0x0208328c end:0x020832b8
-
-src/main/Battle_RunActorResourceRefreshTask.c:
-    complete
-    .text       start:0x020832b8 end:0x020832e8
-
-src/main/Battle_StartActorResourceRefreshTask.c:
-    complete
-    .text       start:0x020832e8 end:0x02083314
-
-src/main/Battle_IsActorResourceRefreshTaskAbsent.c:
-    complete
-    .text       start:0x02083314 end:0x02083330
 
 src/main/SaveData_GetMainBlock.c:
     complete
@@ -10664,17 +10632,9 @@ src/main/Array_InsertionSortRecordsWithWorkspace.c:
     complete
     .text       start:0x0208a6ec end:0x0208a780
 
-src/main/EventScript_GetResumeEventFileIndex.c:
-    complete
-    .text       start:0x02089558 end:0x02089568
-
 src/main/GraphicsTransferQueue_ContainsTransfer.c:
     complete
     .text       start:0x020836e8 end:0x020837b8
-
-src/main/EventScript_SetResumeEventFileIndex.c:
-    complete
-    .text       start:0x02089568 end:0x02089578
 
 src/main/MsgGroup_PollAllPendingLoads.c:
     complete
@@ -20758,14 +20718,6 @@ src/main/SaveMenu_GetMode.c:
     complete
     .text       start:0x0210ced4 end:0x0210cee4
 
-src/main/SaveMenu_GetRememberedSlotIndex.c:
-    complete
-    .text       start:0x0210cee4 end:0x0210cef4
-
-src/main/SaveMenu_SetRememberedSlotIndex.c:
-    complete
-    .text       start:0x0210cef4 end:0x0210cf04
-
 src/main/SaveMenu_GetExtraSceneSaveConfirmationFlag.c:
     complete
     .text       start:0x0210cf04 end:0x0210cf14
@@ -21009,14 +20961,6 @@ src/main/ItemInfo_GetSharedGraphicsData.c:
 src/main/ItemInfo_GetSharedTexturePaletteSource.c:
     complete
     .text       start:0x0211196c end:0x0211198c
-
-src/main/ItemInfo_ClearItemName.c:
-    complete
-    .text       start:0x02111a24 end:0x02111a50
-
-src/main/ItemInfo_UpdateItemName.c:
-    complete
-    .text       start:0x02111a50 end:0x02111ad4
 
 src/main/ItemInfo_UploadJobLabel.c:
     complete
@@ -24245,9 +24189,6 @@ src/main/Obj_DrawWindowFrame.c:
     complete
     .text       start:0x0204e4ac end:0x0204ea48
 
-src/main/EfxElement_DrawOamSprites.c:
-    complete
-    .text       start:0x02041130 end:0x02041560
 src/main/EventPath_Concatenate.c:
     complete
     .text       start:0x020951fc end:0x02095374
@@ -24952,3 +24893,38 @@ src/main/BattleScriptSecondaryNativeTable.c:
 src/main/EventScriptOpcodeTable.c:
     complete
     .rodata     start:0x0211a33c end:0x0211a904
+
+src/main/SaveMenuRememberedSlot.c:
+    complete
+    .text       start:0x0210cee4 end:0x0210cf04
+    .data       start:0x0211e870 end:0x0211e874
+
+src/main/ItemInfoItemName.c:
+    complete
+    .text       start:0x02111a24 end:0x02111ad4
+    .data       start:0x0211e88c end:0x0211e894
+
+src/main/EventScriptResumeEventFile.c:
+    complete
+    .text       start:0x02089558 end:0x02089578
+
+src/main/EventScriptSceneState.c:
+    complete
+    .bss        start:0x0212ee1c end:0x0212ee2c
+
+src/main/BattleWorkerPauseTask.c:
+    complete
+    .text       start:0x0206f948 end:0x0206fa3c
+
+src/main/BattleActorResourceRefreshTask.c:
+    complete
+    .text       start:0x020832b8 end:0x02083330
+
+src/main/BattleTaskHandles.c:
+    complete
+    .bss        start:0x02129a88 end:0x02129a90
+
+src/main/EfxElementOamSprites.c:
+    complete
+    .text       start:0x02041130 end:0x020415a0
+    .data       start:0x0211c10c end:0x0211c110

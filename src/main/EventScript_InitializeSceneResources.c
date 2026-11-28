@@ -1,8 +1,7 @@
-#include "types.h"
+#include "event_script_scene_state.h"
 
 typedef struct { u32 pad : 9; s32 f : 1; } B;
 
-extern u8 gEventScriptSceneTransitionAndResourceStateStorage[];
 extern void *SaveData_GetSecondaryBlockThunk(void);
 extern s32 MenuGraphics_GetSceneTaskIndex(void *p);
 extern void MenuGraphics_SetSceneTaskIndex(s32 a);
@@ -21,7 +20,7 @@ void EventScript_InitializeSceneResources(void)
         MenuGraphics_SetSceneTaskIndex(0xb);
     }
     Graphics_ConfigureDisplayLayout(1);
-    MI_CpuFill8(gEventScriptSceneTransitionAndResourceStateStorage, 0, 0xc);
+    MI_CpuFill8(&gEventScriptSceneTransitionAndResourceStateStorage, 0, 0xc);
     GraphicsHeap_Init(2);
     Scene_InitializeUiResources(2);
     Scene_BeginSharedResourceLoads(2);

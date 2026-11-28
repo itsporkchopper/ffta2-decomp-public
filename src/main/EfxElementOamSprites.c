@@ -1,5 +1,7 @@
 #include "types.h"
 
+u32 gEfxOamSpriteDrawingEnabled = 1;
+
 typedef struct {
     s16 pixelOffsetX;
     s16 pixelOffsetY;
@@ -58,7 +60,6 @@ typedef struct {
 
 typedef struct { u32 attributes01; u16 attribute2; } EfxOamAttributeEntryView;
 
-extern u32 gEfxOamSpriteDrawingEnabled;
 extern const s16 gFxSinCosFirstQuadrantView[];
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
@@ -222,4 +223,24 @@ next:
     partIndex++;
 cond:
     if (partIndex < spriteFrame->partCount) goto body;
+}
+
+#pragma opt_strength_reduction reset
+#pragma opt_loop_invariants reset
+
+extern void Graphics_SetHBlankEffectsEnabled(s32 a);
+
+void EfxElement_ReleaseOamHBlankState(void)
+{
+    if (DualScreen3D_IsEnabled() == 0) {
+        return;
+    }
+    Graphics_SetHBlankEffectsEnabled(0);
+    DualScreen3D_SetHBlankLayerSplitMode(0);
+}
+
+
+void EfxElement_SetOamSpriteDrawingSuppressed(s32 a)
+{
+    gEfxOamSpriteDrawingEnabled = (a == 0);
 }

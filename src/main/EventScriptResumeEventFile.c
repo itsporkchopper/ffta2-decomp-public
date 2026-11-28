@@ -1,6 +1,9 @@
-#include "types.h"
+#include "event_script_scene_state.h"
 
-extern u16 gEventScriptResumeEventFileIndex;
+u16 EventScript_GetResumeEventFileIndex(void)
+{
+    return gEventScriptResumeEventFileIndex;
+}
 
 void EventScript_SetResumeEventFileIndex(u16 resumeEventFileIndex)
 {

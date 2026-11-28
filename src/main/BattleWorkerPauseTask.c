@@ -1,9 +1,11 @@
 #include "types.h"
+
+extern u32 gBattleWorkerPauseTask;
+
 extern u8 *Battle_GetContext(void);
 extern BOOL Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *p);
 extern void Task_PauseById(s32 a);
-extern u32 gBattleWorkerPauseTask;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } M;
 void Battle_PauseWorkerTasksTask(M *m)
 {
@@ -22,4 +24,15 @@ void Battle_PauseWorkerTasksTask(M *m)
     Task_PauseById(0xaa);
     Task_PauseById(0xab);
     gBattleWorkerPauseTask = 0;
+}
+
+extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
+void Battle_StartWorkerPauseTask(void)
+{
+    gBattleWorkerPauseTask = Task_Create(5, Battle_PauseWorkerTasksTask, 0x1000, 0xa3);
+}
+
+BOOL Battle_IsWorkerPauseTaskAbsent(void)
+{
+    return gBattleWorkerPauseTask == 0;
 }
