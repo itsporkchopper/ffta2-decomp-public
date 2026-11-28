@@ -2,130 +2,130 @@
 #pragma opt_lifetimes off
 #include "types.h"
 typedef enum { K_MIN=(-2147483647-1), K_MAX=2147483647 } K;
-typedef struct N { s16 id; u8 b2; u8 flag; struct N *kid[8]; struct N *parent; } N;
-typedef struct { s16 a; s16 b; s32 pad; } E;
-typedef struct { N nodes[0x200]; N *root; s32 cnt; E *edges; s32 ecount; } Pl;
+typedef struct WorldMapRouteSearchNode { s16 edgeIndex; u8 firstStepPointId; u8 destinationReached; struct WorldMapRouteSearchNode *children[8]; struct WorldMapRouteSearchNode *parent; } WorldMapRouteSearchNode;
+typedef struct { s16 endpointA; s16 endpointB; s32 pad; } WorldMapSearchEdgeView;
+typedef struct { WorldMapRouteSearchNode nodes[0x200]; WorldMapRouteSearchNode *root; s32 allocatedNodeCount; WorldMapSearchEdgeView *edges; s32 edgeCount; } WorldMapRouteSearchPoolView;
 extern u8 *gWorldMap;
-extern u32 WorldMap_TestWorldRoutePointFlag(s32 x);
-extern u32 WorldMap_TestAreaRouteNodeFlag(s32 x);
-extern u32 WorldMap_IsRouteEdgePassable(s32 a, s32 b, s32 c, s32 d);
-extern s32 WorldMap_BuildRouteTree(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
-extern void WorldMap_SelectShortestRoute(N *n, s32 arg);
+extern u32 WorldMap_TestWorldRoutePointFlag(s32 worldRoutePointIndex);
+extern u32 WorldMap_TestAreaRouteNodeFlag(s32 areaRouteNodeIndex);
+extern u32 WorldMap_IsRouteEdgePassable(s32 fromPointIndex, s32 toPointIndex, s32 routeMode, s32 destinationPointIndex);
+extern s32 WorldMap_BuildRouteTree(s32 currentPointIndex, s32 endPointIndex, WorldMapRouteSearchNode *parentNode, s32 routeMode, s32 areaNodeIndexOffset, s32 passabilityDestinationPointIndex);
+extern void WorldMap_SelectShortestRoute(WorldMapRouteSearchNode *searchNode, s32 arg);
 
-void WorldMap_SearchShortestRoute(s32 a0, s32 a1, s32 mode, s32 off) {
-    Pl *pool;
-    E *e;
-    K k;
-    s32 ok;
-    signed long i;
-    s32 n;
-    N *p;
-    pool = (Pl *)(gWorldMap + 0x2de0);
-    e = pool->edges;
-    n = pool->ecount;
-    pool->root = &pool->nodes[0];
-    pool->nodes[0].parent = 0;
-    pool->nodes[0].flag = 0;
-    pool->nodes[0].b2 = 0xff;
-    pool->nodes[0].id = -1;
-    k = 0;
+void WorldMap_SearchShortestRoute(s32 startPointIndex, s32 destinationPointIndex, s32 routeMode, s32 areaNodeIndexOffset) {
+    WorldMapRouteSearchPoolView *searchPool;
+    WorldMapSearchEdgeView *routeEdges;
+    K childSlotIndex;
+    s32 endpointsEnabled;
+    signed long edgeIndex;
+    s32 edgeCount;
+    WorldMapRouteSearchNode *newSearchNode;
+    searchPool = (WorldMapRouteSearchPoolView *)(gWorldMap + 0x2de0);
+    routeEdges = searchPool->edges;
+    edgeCount = searchPool->edgeCount;
+    searchPool->root = &searchPool->nodes[0];
+    searchPool->nodes[0].parent = 0;
+    searchPool->nodes[0].destinationReached = 0;
+    searchPool->nodes[0].firstStepPointId = 0xff;
+    searchPool->nodes[0].edgeIndex = -1;
+    childSlotIndex = 0;
     goto rc;
 rb:
-    pool->nodes[0].kid[k] = 0;
-    k++;
+    searchPool->nodes[0].children[childSlotIndex] = 0;
+    childSlotIndex++;
 rc:
-    if (k < 8) goto rb;
-    pool->cnt = 1;
-    i = 0;
+    if (childSlotIndex < 8) goto rb;
+    searchPool->allocatedNodeCount = 1;
+    edgeIndex = 0;
     goto mc;
 mb:
-    ok = 0;
-    if (mode == 0) {
-        if (WorldMap_TestWorldRoutePointFlag(e[i].a) != 0) {
-            if (WorldMap_TestWorldRoutePointFlag(e[i].b) != 0) ok = 1;
+    endpointsEnabled = 0;
+    if (routeMode == 0) {
+        if (WorldMap_TestWorldRoutePointFlag(routeEdges[edgeIndex].endpointA) != 0) {
+            if (WorldMap_TestWorldRoutePointFlag(routeEdges[edgeIndex].endpointB) != 0) endpointsEnabled = 1;
         }
     } else {
-        if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)e[i].a)) != 0) {
-            if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)e[i].b)) != 0) ok = 1;
+        if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)areaNodeIndexOffset + (u32)routeEdges[edgeIndex].endpointA)) != 0) {
+            if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)areaNodeIndexOffset + (u32)routeEdges[edgeIndex].endpointB)) != 0) endpointsEnabled = 1;
         }
     }
-    if (ok == 0) goto next;
-    if (WorldMap_IsRouteEdgePassable(e[i].a, e[i].b, mode, -1) == 0) goto next;
-    if (a0 == e[i].a) {
+    if (endpointsEnabled == 0) goto next;
+    if (WorldMap_IsRouteEdgePassable(routeEdges[edgeIndex].endpointA, routeEdges[edgeIndex].endpointB, routeMode, -1) == 0) goto next;
+    if (startPointIndex == routeEdges[edgeIndex].endpointA) {
         {
-            p = &pool->nodes[pool->cnt];
-            k = 0;
+            newSearchNode = &searchPool->nodes[searchPool->allocatedNodeCount];
+            childSlotIndex = 0;
             goto node_a_cond;
         a2:
-            p->kid[k] = 0;
-            k++;
+            newSearchNode->children[childSlotIndex] = 0;
+            childSlotIndex++;
         node_a_cond:
-            if (k < 8) goto a2;
-            p->parent = 0;
-            p->flag = 0;
-            pool->cnt = (s32)((u32)pool->cnt + 1u);
-            p->b2 = e[i].b;
-            p->id = i;
-            k = 0;
+            if (childSlotIndex < 8) goto a2;
+            newSearchNode->parent = 0;
+            newSearchNode->destinationReached = 0;
+            searchPool->allocatedNodeCount = (s32)((u32)searchPool->allocatedNodeCount + 1u);
+            newSearchNode->firstStepPointId = routeEdges[edgeIndex].endpointB;
+            newSearchNode->edgeIndex = edgeIndex;
+            childSlotIndex = 0;
             goto a3;
         a4:
-            if (pool->nodes[0].kid[k] == 0) { pool->nodes[0].kid[k] = p; goto next; }
-            k++;
+            if (searchPool->nodes[0].children[childSlotIndex] == 0) { searchPool->nodes[0].children[childSlotIndex] = newSearchNode; goto next; }
+            childSlotIndex++;
         a3:
-            if (!(k < 8)) goto next; goto a4;
+            if (!(childSlotIndex < 8)) goto next; goto a4;
         }
-    } else if (a0 == e[i].b) {
+    } else if (startPointIndex == routeEdges[edgeIndex].endpointB) {
         {
-            p = &pool->nodes[pool->cnt];
-            k = 0;
+            newSearchNode = &searchPool->nodes[searchPool->allocatedNodeCount];
+            childSlotIndex = 0;
             goto b1;
         b2:
-            p->kid[k] = 0;
-            k++;
+            newSearchNode->children[childSlotIndex] = 0;
+            childSlotIndex++;
         b1:
-            if (k < 8) goto b2;
-            p->parent = 0;
-            p->flag = 0;
-            pool->cnt = (s32)((u32)pool->cnt + 1u);
-            p->b2 = e[i].a;
-            p->id = i;
-            k = 0;
+            if (childSlotIndex < 8) goto b2;
+            newSearchNode->parent = 0;
+            newSearchNode->destinationReached = 0;
+            searchPool->allocatedNodeCount = (s32)((u32)searchPool->allocatedNodeCount + 1u);
+            newSearchNode->firstStepPointId = routeEdges[edgeIndex].endpointA;
+            newSearchNode->edgeIndex = edgeIndex;
+            childSlotIndex = 0;
             goto b3;
         b4:
-            if (pool->nodes[0].kid[k] == 0) { pool->nodes[0].kid[k] = p; goto next; }
-            k++;
+            if (searchPool->nodes[0].children[childSlotIndex] == 0) { searchPool->nodes[0].children[childSlotIndex] = newSearchNode; goto next; }
+            childSlotIndex++;
         b3:
-            if (k < 8) goto b4;
+            if (childSlotIndex < 8) goto b4;
         }
     }
 next:
-    i++;
+    edgeIndex++;
 mc:
-    if (i < n) goto mb;
-    k = 0;
+    if (edgeIndex < edgeCount) goto mb;
+    childSlotIndex = 0;
     goto empty_cond;
 empty_body:
-    k++;
+    childSlotIndex++;
 empty_cond:
-    if (k < 8) goto empty_body;
-    k = 0;
+    if (childSlotIndex < 8) goto empty_body;
+    childSlotIndex = 0;
     goto f1;
 f0:
-    if (pool->nodes[0].kid[k] != 0) {
-        WorldMap_BuildRouteTree(pool->nodes[0].kid[k]->b2, a1, pool->nodes[0].kid[k], mode, off, a1);
+    if (searchPool->nodes[0].children[childSlotIndex] != 0) {
+        WorldMap_BuildRouteTree(searchPool->nodes[0].children[childSlotIndex]->firstStepPointId, destinationPointIndex, searchPool->nodes[0].children[childSlotIndex], routeMode, areaNodeIndexOffset, destinationPointIndex);
     }
-    k++;
+    childSlotIndex++;
 f1:
-    if (k < 8) goto f0;
-    k = 0;
+    if (childSlotIndex < 8) goto f0;
+    childSlotIndex = 0;
     goto g1;
 g0:
-    if (pool->nodes[0].kid[k] != 0) {
+    if (searchPool->nodes[0].children[childSlotIndex] != 0) {
         *(volatile s32 *)(gWorldMap + 0x7df4) = 1;
-        gWorldMap[0x7e18] = pool->nodes[0].kid[k]->id;
-        WorldMap_SelectShortestRoute(pool->nodes[0].kid[k], a1);
+        gWorldMap[0x7e18] = searchPool->nodes[0].children[childSlotIndex]->edgeIndex;
+        WorldMap_SelectShortestRoute(searchPool->nodes[0].children[childSlotIndex], destinationPointIndex);
     }
-    k++;
+    childSlotIndex++;
 g1:
-    if (k < 8) goto g0;
+    if (childSlotIndex < 8) goto g0;
 }
