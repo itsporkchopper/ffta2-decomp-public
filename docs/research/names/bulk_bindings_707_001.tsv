@@ -1,0 +1,41 @@
+param	ItemInfo_RequestItemToUnitViewTransition|param:MenuTransition_Start|a	transitionMode	keep	The original passes mode 0x12 to MenuTransition_Start before forwarding the unit to ItemInfo_SetUnit.
+param	ItemInfo_RequestItemToUnitViewTransition|param:MenuTransition_Start|b	taskContextAddress	keep	The original zero second argument selects task creation, while MenuTransition_Start treats a nonzero word as an existing task address.
+param	ItemInfo_RequestItemToUnitViewTransition|param:ItemInfo_SetUnit|a	unit	keep	Original ItemInfo_SetUnit compares and stores this unit word at state 0x14 and requests refresh when it changes.
+param	ItemInfo_RequestItemToUnitViewTransition|param:ItemInfo_RequestItemToUnitViewTransition|a	unit	keep	The original preserves the incoming unit across MenuTransition_Start and always forwards it to ItemInfo_SetUnit.
+local	ItemInfo_RequestItemToUnitViewTransition|local:ItemInfo_RequestItemToUnitViewTransition:line8|r	transitionStartResult	keep	The original preserves the transition-start result across the unit setter and returns it unchanged.
+field	ItemInfo_RequestUnitToItemViewTransition|field|h4	itemId	keep	The original writes this selected-item halfword at state 0x4 before requesting transition mode 0x11.
+param	ItemInfo_RequestUnitToItemViewTransition|param:MenuTransition_Start|a	transitionMode	keep	The original forwards transition mode 0x11 to the unit-to-item branch of MenuTransition_RunTask.
+param	ItemInfo_RequestUnitToItemViewTransition|param:MenuTransition_Start|b	taskContextAddress	keep	The original supplies zero as MenuTransition_Start's existing-task address to request a newly created task.
+param	ItemInfo_RequestUnitToItemViewTransition|param:ItemInfo_RequestUnitToItemViewTransition|a	itemId	keep	The original u16 parameter supplies the state 0x4 item halfword before the transition request.
+field	ItemInfo_RequestItemTransition|field|f4	itemId	keep	The original writes the input low halfword at state 0x4 while retaining this private signed-halfword view.
+field	ItemInfo_RequestItemTransition|field|f8	viewKind	keep	Original unit and item tasks store 1 and 2 in state 0x8 and this routine uses those values to choose their exit routes.
+field	ItemInfo_RequestItemTransition|field|f28	unitTypeEquipmentPermissionViewActive	keep	The original permission-view starter sets state 0x28 and its task clears it at shutdown, while this routine tests it before writing the item.
+param	ItemInfo_RequestItemTransition|param:ItemInfo_RequestItemTransition|a	itemId	keep	The original first word supplies the selected-item halfword after the unchanged permission-view guard.
+param	ItemInfo_RequestItemTransition|param:ItemInfo_RequestItemTransition|b	selectItemViewExitRoute	keep	The original nonzero second argument selects mode 7's item-view exit route before any view-kind test.
+param	ItemInfo_RequestItemTransition|param:ItemInfo_RequestItemTransition|c	taskContextAddress	keep	The original forwards this third word as MenuTransition_Start's existing-task address without narrowing it.
+field	ItemInfo_BeginItemViewTransition|field|h4	itemId	keep	The original stores the selected-item halfword after requesting transition mode 2 regardless of the ignored transition result.
+param	ItemInfo_BeginItemViewTransition|param:MenuTransition_Start|a	transitionMode	keep	The original passes mode 2 to MenuTransition_Start for the initial item-view route.
+param	ItemInfo_BeginItemViewTransition|param:MenuTransition_Start|b	taskContextAddress	keep	The original zero second argument selects task creation rather than an existing task receiver.
+param	ItemInfo_BeginItemViewTransition|param:ItemInfo_BeginItemViewTransition|a	itemId	keep	The original preserves the u16 item input across the transition request and writes it afterward.
+field	ItemInfo_UpdateDetailTransition|field:G.f0|f0	detailView	keep	The original panel word 0x0 identifies the current detail view and gates ability-page input when it equals 4.
+field	ItemInfo_UpdateDetailTransition|field:G.f4|f4	nextDetailView	keep	The original panel word 0x4 holds the next detail view forwarded after state 4 completes its outward movement.
+field	ItemInfo_UpdateDetailTransition|field:G.f8|f8	transitionState	keep	The original panel word 0x8 selects the five unchanged transition-state branches.
+field	ItemInfo_UpdateDetailTransition|field:G.fc|fc	scrollPosition	keep	The original signed panel halfword 0xc advances by the signed step and supplies sprite X and the sub-background scroll calculation.
+field	ItemInfo_UpdateDetailTransition|field:G.fe|fe	panelY	keep	The original panel halfword 0xe is initialized to 0x60 and read signed as sprite Y by ItemInfo_DrawSprites.
+field	ItemInfo_UpdateDetailTransition|field:G.f10|f10	scrollTarget	keep	The original signed panel halfword 0x10 supplies the snap target and each transition branch's threshold.
+field	ItemInfo_UpdateDetailTransition|field:G.f12|f12	scrollStep	keep	The original signed panel halfword 0x12 advances the position and contributes to the state-4 target-plus-step threshold.
+type	ItemInfo_UpdateDetailTransition|type|G	ItemInfoDetailTransitionStateView	keep	The exact twenty-byte panel view contains three original state words and four signed geometry halfwords.
+field	ItemInfo_UpdateDetailTransition|field:G6.f34|f34	detailRedrawRequested	keep	The original sets state 0x34 to request the redraw consumed and cleared by the item and unit view tasks.
+type	ItemInfo_UpdateDetailTransition|type|G6	ItemInfoDetailRedrawStatePrefixView	keep	The exact 0x38-byte prefix exposes the redraw word at 0x34 while retaining all leading raw bytes.
+param	ItemInfo_UpdateDetailTransition|param:Bg_SetSubScroll|a	bgIndex	keep	Original Bg_SetSubScroll indexes the sub-background scroll arrays with this first physical argument.
+param	ItemInfo_UpdateDetailTransition|param:Bg_SetSubScroll|b	scrollX	keep	Original Bg_SetSubScroll stores this second argument in the X array and the caller supplies 0x7e minus signed panel position.
+param	ItemInfo_UpdateDetailTransition|param:Bg_SetSubScroll|c	scrollY	keep	Original Bg_SetSubScroll stores this third argument in the Y array while this caller retains its unsigned-word prototype.
+param	ItemInfo_UpdateDetailTransition|param:ItemInfo_RequestDetailView|a	detailView	keep	The original forwards the next-detail word to ItemInfo_RequestDetailView after clearing the current detail and transition state.
+local	ItemInfo_UpdateDetailTransition|local:ItemInfo_UpdateDetailTransition:line21|m	scrollTarget	keep	The original signed-halfword local receives panel 0x10 for the retained threshold comparisons and position snap.
+local	ItemInfo_UpdateDetailTransition|local:ItemInfo_UpdateDetailTransition:line22|one	detailRedrawRequestValue	keep	The original unsigned local holds 1 for the state-4 store to the detail-redraw request at 0x34.
+field	ItemInfo_RequestDetailView|field:B.fe|fe	panelY	keep	The original request writes 0x60 to panel 0xe and the sprite renderer reads that halfword as signed Y.
+type	ItemInfo_RequestDetailView|type|B	ItemInfoDetailTransitionStateView	keep	The exact twenty-byte request view matches the transition updater's state words and signed geometry halfwords.
+type	ItemInfo_InitDetailPanel|type|G	ItemInfoDetailPositionPrefixView	keep	The exact sixteen-byte prefix exposes the initialized panel-position halfwords while the original clear remains 0x50 bytes.
+param	ItemInfo_InitDetailPanel|param:MI_CpuFill8|p	destination	keep	The original MI_CpuFill8 first argument addresses gItemInfoDetailPanel for its full clear.
+param	ItemInfo_InitDetailPanel|param:MI_CpuFill8|v	fillByte	keep	The original MI_CpuFill8 second argument supplies zero as the byte fill value.
+param	ItemInfo_InitDetailPanel|param:MI_CpuFill8|n	byteCount	keep	The original MI_CpuFill8 third argument preserves the 0x50-byte clear beyond the sixteen-byte private prefix.
