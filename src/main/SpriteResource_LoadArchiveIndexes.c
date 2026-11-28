@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 gUnitCgRomIndexPath[];
 extern u8 gUnitSstRomIndexPath[];
-extern struct { u32 a, b, c; } data_02128f94;
+extern struct { u32 a, b, c; } gSpriteResourceArchiveIndexLookupBase;
 extern u32 FileEntry_Open(void *p);
 extern s32 FileEntry_GetSize(u32 h);
 extern u32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
@@ -15,13 +15,13 @@ void SpriteResource_LoadArchiveIndexes(void)
     h = FileEntry_Open(gUnitCgRomIndexPath);
     n = FileEntry_GetSize(h);
     p = Mem_AllocFromHeap(0, n >= 0 ? n : -n, 4, 0);
-    data_02128f94.b = p;
+    gSpriteResourceArchiveIndexLookupBase.b = p;
     FileEntry_ReadBlocking(h, p, n);
     FileEntry_Close(h);
     h = FileEntry_Open(gUnitSstRomIndexPath);
     n = FileEntry_GetSize(h);
     p = Mem_AllocFromHeap(0, n >= 0 ? n : -n, 4, 0);
-    data_02128f94.c = p;
+    gSpriteResourceArchiveIndexLookupBase.c = p;
     FileEntry_ReadBlocking(h, p, n);
     FileEntry_Close(h);
 }

@@ -3,108 +3,108 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 typedef struct {
-    u8 n;
+    u8 rowCount;
     u8 pad1[3];
-    u8 *s[0x80];
-    u8 *t[0x80];
+    u8 *primaryTextInputs[0x80];
+    u8 *secondaryTextOrValues[0x80];
     u8 pad2[0x50c - 0x404];
-    u8 b50c0 : 1;
-} Lst;
+    u8 formatSecondaryValues : 1;
+} ListWidthRowInputsPrefixView;
 typedef struct {
     u8 pad0[0x14];
-    u16 w14;
+    u16 windowWidthPixels;
     u8 pad16[0x678 - 0x16];
-    s32 f678;
-    s32 f67c;
+    s32 widthCalculationMode;
+    s32 listLayoutMode;
     u8 pad680[0x68d - 0x680];
-    u8 b68d;
-} Obj;
+    u8 visibleChoiceRowCount;
+} ListWidthWindowPrefixView;
 typedef struct {
     u8 pad0[0x18];
-    u16 h18;
+    u16 configuredWidthPixels;
     u8 pad1a[0x2c - 0x1a];
-    s32 f2c;
-    u8 b30;
-    u8 b31;
+    s32 secondaryTextAlignmentMode;
+    u8 columnGapPixels;
+    u8 rightPaddingPixels;
     u8 pad32[2];
-    u8 *f34;
-    u8 b38;
-} Cfg;
+    u8 *extraTextString;
+    u8 minimumWindowWidthPixels;
+} ListWidthConfigurationPrefixView;
 
-extern u8 Text_GetLineWidth(u8 *s, s32 z);
-extern u8 Text_GetFormattedValueWidth(u8 *s);
+extern u8 Text_GetLineWidth(u8 *encodedText, s32 z);
+extern u8 Text_GetFormattedValueWidth(u8 *valueCarrier);
 
-void Obj_CalculateListWindowWidth(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
+void Obj_CalculateListWindowWidth(ListWidthWindowPrefixView *listWindow, ListWidthConfigurationPrefixView *widthConfiguration, ListWidthRowInputsPrefixView *rowInputs, s32 minimumWidthPixels)
 {
-    Lst *l = l0;
-    Cfg *c = c0;
-    Obj *o = o0;
-    s32 i;
-    u8 w;
-    u32 maxw;
+    ListWidthRowInputsPrefixView *rowData = rowInputs;
+    ListWidthConfigurationPrefixView *configuration = widthConfiguration;
+    ListWidthWindowPrefixView *window = listWindow;
+    s32 rowIndex;
+    u8 rowWidthPixels;
+    u32 maximumContentWidthPixels;
     u32 z;
-    s32 minw = minw0;
-    u8 extra;
-    u32 t;
-    switch (o->f678) {
+    s32 minimumWidthBound = minimumWidthPixels;
+    u8 layoutExtraWidthPixels;
+    u32 candidateWidthPixels;
+    switch (window->widthCalculationMode) {
     case 0:
     case 2: {
-        u16 h = c->h18;
-        o->w14 = h;
-        if (minw > h) o->w14 = minw;
+        u16 configuredWidthPixels = configuration->configuredWidthPixels;
+        window->windowWidthPixels = configuredWidthPixels;
+        if (minimumWidthBound > configuredWidthPixels) window->windowWidthPixels = minimumWidthBound;
         return;
     }
     case 1:
     case 3:
-        maxw = c->h18;
-        extra = 0;
-        if (o->f67c == 2) extra = 6;
-        i = 0;
-        z = i;
+        maximumContentWidthPixels = configuration->configuredWidthPixels;
+        layoutExtraWidthPixels = 0;
+        if (window->listLayoutMode == 2) layoutExtraWidthPixels = 6;
+        rowIndex = 0;
+        z = rowIndex;
         goto c1;
     b1:
-        w = Text_GetLineWidth(l->s[i], z);
-        if (l->t[i] != 0 && c->f2c == 2) {
-            if (l->b50c0 == 1) w += Text_GetFormattedValueWidth(l->t[i]);
-            else w += Text_GetLineWidth(l->t[i], 0);
-            w += c->b30 + c->b31;
+        rowWidthPixels = Text_GetLineWidth(rowData->primaryTextInputs[rowIndex], z);
+        if (rowData->secondaryTextOrValues[rowIndex] != 0 && configuration->secondaryTextAlignmentMode == 2) {
+            if (rowData->formatSecondaryValues == 1) rowWidthPixels += Text_GetFormattedValueWidth(rowData->secondaryTextOrValues[rowIndex]);
+            else rowWidthPixels += Text_GetLineWidth(rowData->secondaryTextOrValues[rowIndex], 0);
+            rowWidthPixels += configuration->columnGapPixels + configuration->rightPaddingPixels;
         }
-        if ((s32)w > (s32)maxw) maxw = w;
-        i++;
+        if ((s32)rowWidthPixels > (s32)maximumContentWidthPixels) maximumContentWidthPixels = rowWidthPixels;
+        rowIndex++;
     c1:
-        if (i < l->n) goto b1;
-        if (c->f2c == 1) {
+        if (rowIndex < rowData->rowCount) goto b1;
+        if (configuration->secondaryTextAlignmentMode == 1) {
             z = 0;
-            i = z;
+            rowIndex = z;
             goto c2;
         b2:
-            if (l->t[i] != 0) {
-                if (l->b50c0 == 1) w = Text_GetFormattedValueWidth(l->t[i]);
-                else w = Text_GetLineWidth(l->t[i], 0);
-                w += c->b30 + c->b31;
-                t = w;
-                if (z < t) z = t;
+            if (rowData->secondaryTextOrValues[rowIndex] != 0) {
+                if (rowData->formatSecondaryValues == 1) rowWidthPixels = Text_GetFormattedValueWidth(rowData->secondaryTextOrValues[rowIndex]);
+                else rowWidthPixels = Text_GetLineWidth(rowData->secondaryTextOrValues[rowIndex], 0);
+                rowWidthPixels += configuration->columnGapPixels + configuration->rightPaddingPixels;
+                candidateWidthPixels = rowWidthPixels;
+                if (z < candidateWidthPixels) z = candidateWidthPixels;
             }
-            i++;
+            rowIndex++;
         c2:
-            if (i < l->n) goto b2;
-            maxw = (u16)(maxw + z);
+            if (rowIndex < rowData->rowCount) goto b2;
+            maximumContentWidthPixels = (u16)(maximumContentWidthPixels + z);
         }
-        if (o->b68d < l->n) {
-            o->w14 = maxw + 0x22 + extra;
-            if (o->f67c == 2) {
-                t = Text_GetLineWidth(c->f34, 0);
-                if ((s32)(t + 0x21) > o->w14) o->w14 = t + 0x21;
+        if (window->visibleChoiceRowCount < rowData->rowCount) {
+            window->windowWidthPixels = maximumContentWidthPixels + 0x22 + layoutExtraWidthPixels;
+            if (window->listLayoutMode == 2) {
+                candidateWidthPixels = Text_GetLineWidth(configuration->extraTextString, 0);
+                if ((s32)(candidateWidthPixels + 0x21) > window->windowWidthPixels) window->windowWidthPixels = candidateWidthPixels + 0x21;
             }
         } else {
-            o->w14 = maxw + 0x18 + extra;
-            if (o->f67c == 2) {
-                t = Text_GetLineWidth(c->f34, 0);
-                if ((s32)(t + 0x17) > o->w14) o->w14 = t + 0x17;
+            window->windowWidthPixels = maximumContentWidthPixels + 0x18 + layoutExtraWidthPixels;
+            if (window->listLayoutMode == 2) {
+                candidateWidthPixels = Text_GetLineWidth(configuration->extraTextString, 0);
+                if ((s32)(candidateWidthPixels + 0x17) > window->windowWidthPixels) window->windowWidthPixels = candidateWidthPixels + 0x17;
             }
         }
-        if (c->b38 > o->w14) o->w14 = c->b38;
-        if (minw > o->w14) o->w14 = minw;
+        if (configuration->minimumWindowWidthPixels > window->windowWidthPixels) window->windowWidthPixels = configuration->minimumWindowWidthPixels;
+        if (minimumWidthBound > window->windowWidthPixels) window->windowWidthPixels = minimumWidthBound;
         break;
     }
 }

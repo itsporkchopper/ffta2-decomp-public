@@ -1,64 +1,64 @@
 #include "types.h"
 
-extern s32 Text_BuildGlyphUpload(s32 a, s32 b, s32 c, s32 d);
+extern s32 Text_BuildGlyphUpload(s32 destination, s32 encodedText, s32 c, s32 immediateUpload);
 
 typedef struct {
     u8 pad0[0x14];
-    s32 f14;
-    s32 f18;
+    s32 glyphTextureAddress;
+    s32 glyphUploadBuffer;
     u8 pad1[0x11c - 0x1c];
-    s32 f11c;
+    s32 textBuffer;
     u8 pad2[0x148 - 0x120];
     u32 f148;
-} O;
+} ListRowGlyphUploadTextObjectPrefixView;
 
 typedef struct {
     u8 pad0[0x198];
     s32 f198;
     u8 pad1[0x274 - 0x19c];
-    O *a[0x80];
-    O *b[0x80];
+    ListRowGlyphUploadTextObjectPrefixView *primaryRowTextObjects[0x80];
+    ListRowGlyphUploadTextObjectPrefixView *secondaryRowTextObjects[0x80];
     u8 pad2[0x68c - 0x674];
-    u8 f68c;
-    u8 f68d;
-    u8 f68e;
-    u8 f68f;
+    u8 choiceCount;
+    u8 visibleChoiceRowCount;
+    u8 selectedChoice;
+    u8 selectionRowWithinView;
     u8 pad3[0x81c - 0x690];
-    s32 *f81c;
-} S;
+    s32 *rowGlyphDestinations;
+} ListGlyphUploadWindowPrefixView;
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void Obj_RefreshListGlyphUploads(S *s)
+void Obj_RefreshListGlyphUploads(ListGlyphUploadWindowPrefixView *listWindow)
 {
-    s32 m, i;
-    s32 lo = s->f68e - s->f68f;
-    s32 hi = lo + s->f68d;
-    i = 0;
-    m = lo - 1;
+    s32 firstBufferedRow, rowIndex;
+    s32 firstVisibleRow = listWindow->selectedChoice - listWindow->selectionRowWithinView;
+    s32 lastBufferedRow = firstVisibleRow + listWindow->visibleChoiceRowCount;
+    rowIndex = 0;
+    firstBufferedRow = firstVisibleRow - 1;
     goto cond;
 body:
     {
-        O *p = s->a[i];
-        O *q = s->b[i];
-        if (i >= m && i <= hi) {
-            s32 j = i - m;
-            s32 u = s->f81c[j];
-            s32 k = s->f68d + 2;
-            s32 w = s->f81c[k + j];
-            if (u != -1 && p != 0) {
-                p->f14 = u;
-                p->f18 = Text_BuildGlyphUpload(u, p->f11c, s->f198, 0);
-                p->f148 |= 0x80;
+        ListRowGlyphUploadTextObjectPrefixView *primaryTextObject = listWindow->primaryRowTextObjects[rowIndex];
+        ListRowGlyphUploadTextObjectPrefixView *secondaryTextObject = listWindow->secondaryRowTextObjects[rowIndex];
+        if (rowIndex >= firstBufferedRow && rowIndex <= lastBufferedRow) {
+            s32 uploadSlotIndex = rowIndex - firstBufferedRow;
+            s32 primaryGlyphTextureAddress = listWindow->rowGlyphDestinations[uploadSlotIndex];
+            s32 uploadColumnStride = listWindow->visibleChoiceRowCount + 2;
+            s32 secondaryGlyphTextureAddress = listWindow->rowGlyphDestinations[uploadColumnStride + uploadSlotIndex];
+            if (primaryGlyphTextureAddress != -1 && primaryTextObject != 0) {
+                primaryTextObject->glyphTextureAddress = primaryGlyphTextureAddress;
+                primaryTextObject->glyphUploadBuffer = Text_BuildGlyphUpload(primaryGlyphTextureAddress, primaryTextObject->textBuffer, listWindow->f198, 0);
+                primaryTextObject->f148 |= 0x80;
             }
-            if (w != -1 && q != 0) {
-                q->f14 = w;
-                q->f18 = Text_BuildGlyphUpload(w, q->f11c, s->f198, 0);
-                q->f148 |= 0x80;
+            if (secondaryGlyphTextureAddress != -1 && secondaryTextObject != 0) {
+                secondaryTextObject->glyphTextureAddress = secondaryGlyphTextureAddress;
+                secondaryTextObject->glyphUploadBuffer = Text_BuildGlyphUpload(secondaryGlyphTextureAddress, secondaryTextObject->textBuffer, listWindow->f198, 0);
+                secondaryTextObject->f148 |= 0x80;
             }
         }
     }
-    i++;
+    rowIndex++;
 cond:
-    if (i < s->f68c) goto body;
+    if (rowIndex < listWindow->choiceCount) goto body;
 }

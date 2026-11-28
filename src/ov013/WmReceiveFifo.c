@@ -53,13 +53,13 @@ typedef struct {
     u16 f90, f92;
 } WmFifoDriverStateView;
 
-extern void DC_InvalidateRange(void *p, u32 n);
-extern void DC_StoreRange(void *p, u32 n);
+extern void DC_InvalidateRange(void *address, u32 byteCount);
+extern void DC_StoreRange(void *address, u32 byteCount);
 extern void OS_Terminate(void);
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void MIi_CpuCopy16(void *a, void *b, s32 n);
-extern void MIi_CpuClear16(void *a, void *b, s32 n);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
+extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
+extern void MIi_CpuCopy16(void *source, void *destination, s32 byteCount);
+extern void MIi_CpuClear16(void *fillValue, void *destination, s32 byteCount);
 extern void WM_Finish(void);
 extern void WmClearFifoRecvFlag(void);
 extern WmFifoDriverStateView gWirelessDriverState;

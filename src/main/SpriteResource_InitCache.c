@@ -3,7 +3,7 @@ typedef struct {
     u8 pad[0x3dd8];
     u32 allocPrimaryBuffer; u32 allocFallbackBuffer; u32 allocReadBuffer; u32 cgArchiveIndex; u32 sstArchiveIndex;
 } C;
-extern struct { u32 a, b, c; } data_02128f94;
+extern struct { u32 a, b, c; } gSpriteResourceArchiveIndexLookupBase;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void SpriteResource_InitCache(C *cache, u32 allocPrimaryBuffer, u32 allocFallbackBuffer, u32 allocReadBuffer)
 {
@@ -11,6 +11,6 @@ void SpriteResource_InitCache(C *cache, u32 allocPrimaryBuffer, u32 allocFallbac
     cache->allocPrimaryBuffer = allocPrimaryBuffer;
     cache->allocFallbackBuffer = allocFallbackBuffer;
     cache->allocReadBuffer = allocReadBuffer;
-    cache->cgArchiveIndex = data_02128f94.b;
-    cache->sstArchiveIndex = data_02128f94.c;
+    cache->cgArchiveIndex = gSpriteResourceArchiveIndexLookupBase.b;
+    cache->sstArchiveIndex = gSpriteResourceArchiveIndexLookupBase.c;
 }

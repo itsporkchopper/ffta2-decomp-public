@@ -1,25 +1,25 @@
 #include "types.h"
 typedef struct {
     u8 pad0[4];
-    s32 f4;
-    u8 f8;
+    s32 detailSubstitutionValue;
+    u8 itemEntryCount;
     u8 pad9;
-    u16 fa;
-    u8 fc;
+    u16 firstItemId;
+    u8 firstItemCount;
     u8 padd;
-    u16 fe;
-    u8 f10;
+    u16 secondItemId;
+    u8 secondItemCount;
     u8 pad11;
-    u8 f12;
-    u8 f13;
-    u8 f14;
-    u8 f15;
-    u8 f16;
-    u8 f17;
-    u8 f18;
-    u8 f19;
-    u8 f1a;
-} P;
+    u8 additionalEntryCount;
+    u8 firstAdditionalMessageIndex;
+    u8 firstAdditionalValue;
+    u8 secondAdditionalMessageIndex;
+    u8 secondAdditionalValue;
+    u8 thirdAdditionalMessageIndex;
+    u8 thirdAdditionalValue;
+    u8 fourthAdditionalMessageIndex;
+    u8 fourthAdditionalValue;
+} EntryDetailSubstitutionInputPrefixView;
 extern s32 gTextEntryDetailSubstitutionValue;
 extern u16 gTextSubstitutionToken4MessageId;
 extern s32 gTextSubstitutionToken5Value;
@@ -34,39 +34,39 @@ extern s32 gTextSubstitutionToken42Value;
 extern u16 gTextSubstitutionToken43MessageId;
 extern s32 gTextSubstitutionToken44Value;
 extern s32 Inventory_GetOwnedMinusEquippedCount(u32);
-void Text_SetEntryDetailSubstitutions(P *p)
+void Text_SetEntryDetailSubstitutions(EntryDetailSubstitutionInputPrefixView *details)
 {
-    s32 a;
-    s32 b;
-    if (p->f4 != -1) gTextEntryDetailSubstitutionValue = p->f4;
-    if (p->f8 >= 1) {
-        gTextSubstitutionToken4MessageId = p->fa + 0x2af8;
-        a = p->fc;
-        b = a - Inventory_GetOwnedMinusEquippedCount(p->fa);
-        if (b <= 0) b = a;
-        gTextSubstitutionToken5Value = b;
+    s32 itemCount;
+    s32 adjustedItemCount;
+    if (details->detailSubstitutionValue != -1) gTextEntryDetailSubstitutionValue = details->detailSubstitutionValue;
+    if (details->itemEntryCount >= 1) {
+        gTextSubstitutionToken4MessageId = details->firstItemId + 0x2af8;
+        itemCount = details->firstItemCount;
+        adjustedItemCount = itemCount - Inventory_GetOwnedMinusEquippedCount(details->firstItemId);
+        if (adjustedItemCount <= 0) adjustedItemCount = itemCount;
+        gTextSubstitutionToken5Value = adjustedItemCount;
     }
-    if (p->f8 >= 2) {
-        gTextSubstitutionToken6MessageId = p->fe + 0x2af8;
-        a = p->f10;
-        b = a - Inventory_GetOwnedMinusEquippedCount(p->fe);
-        if (b <= 0) b = a;
-        gTextSubstitutionToken7Value = b;
+    if (details->itemEntryCount >= 2) {
+        gTextSubstitutionToken6MessageId = details->secondItemId + 0x2af8;
+        itemCount = details->secondItemCount;
+        adjustedItemCount = itemCount - Inventory_GetOwnedMinusEquippedCount(details->secondItemId);
+        if (adjustedItemCount <= 0) adjustedItemCount = itemCount;
+        gTextSubstitutionToken7Value = adjustedItemCount;
     }
-    if (p->f12 >= 1) {
-        gTextSubstitutionToken8MessageId = p->f13 + 0x429b;
-        gTextSubstitutionToken9Value = p->f14;
+    if (details->additionalEntryCount >= 1) {
+        gTextSubstitutionToken8MessageId = details->firstAdditionalMessageIndex + 0x429b;
+        gTextSubstitutionToken9Value = details->firstAdditionalValue;
     }
-    if (p->f12 >= 2) {
-        gTextSubstitutionToken10MessageId = p->f15 + 0x429b;
-        gTextSubstitutionToken11Value = p->f16;
+    if (details->additionalEntryCount >= 2) {
+        gTextSubstitutionToken10MessageId = details->secondAdditionalMessageIndex + 0x429b;
+        gTextSubstitutionToken11Value = details->secondAdditionalValue;
     }
-    if (p->f12 >= 3) {
-        gTextSubstitutionToken41MessageId = p->f17 + 0x429b;
-        gTextSubstitutionToken42Value = p->f18;
+    if (details->additionalEntryCount >= 3) {
+        gTextSubstitutionToken41MessageId = details->thirdAdditionalMessageIndex + 0x429b;
+        gTextSubstitutionToken42Value = details->thirdAdditionalValue;
     }
-    if (p->f12 >= 4) {
-        gTextSubstitutionToken43MessageId = p->f19 + 0x429b;
-        gTextSubstitutionToken44Value = p->f1a;
+    if (details->additionalEntryCount >= 4) {
+        gTextSubstitutionToken43MessageId = details->fourthAdditionalMessageIndex + 0x429b;
+        gTextSubstitutionToken44Value = details->fourthAdditionalValue;
     }
 }

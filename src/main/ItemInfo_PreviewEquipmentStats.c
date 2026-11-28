@@ -4,13 +4,13 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32
 extern u32 gItemInfoStatComparison;
 extern u8 gItemInfoComparisonStats[];
 extern void ItemInfo_RequestRefresh();
-extern void Unit_CalculateEquipmentStats(void *p, u32 a, u32 b);
+extern void Unit_CalculateEquipmentStats(void *statsOut, u32 unit, u32 equipmentOverride);
 
-void ItemInfo_PreviewEquipmentStats(u32 equipment)
+void ItemInfo_PreviewEquipmentStats(u32 equipmentOverride)
 {
     if (gItemInfoStatComparison != 1) {
         ItemInfo_RequestRefresh();
     }
     gItemInfoStatComparison = 1;
-    Unit_CalculateEquipmentStats(gItemInfoComparisonStats, gItemInfoState.selectedUnit, equipment);
+    Unit_CalculateEquipmentStats(gItemInfoComparisonStats, gItemInfoState.selectedUnit, equipmentOverride);
 }

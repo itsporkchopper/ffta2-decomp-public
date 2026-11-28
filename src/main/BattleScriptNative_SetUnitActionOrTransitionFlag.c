@@ -1,12 +1,12 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211de4c[];
+extern const char gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat[];
 extern u8 *Battle_GetContext(void);
 typedef struct G { u8 pad[0xc458]; u8 b0 : 1; } G;
 s32 BattleScriptNative_SetUnitActionOrTransitionFlag(void *s)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, data_0211de4c, &a);
+    ScriptVm_ReadArguments(s, gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat, &a);
     ((G *)Battle_GetContext())->b0 = a;
     return 2;
 }

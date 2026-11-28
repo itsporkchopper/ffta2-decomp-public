@@ -4,23 +4,23 @@ typedef struct O {
     u8 pad0[0x1c];
     u32 flags;
     u8 pad20[8];
-    u32 f28, f2c, f30, f34, f38, f3c, f40, f44, f48, f4c, f50;
+    u32 baseAddress, fatOffset, fatByteCount, fntOffset, fntByteCount, initialFatOffset, initialFntOffset, f44, readCallback, writeCallback, tableReadCallback;
 } O;
 
 extern void FSi_ReadMemCallback(void);
 extern void FSi_WriteMemCallback(void);
 
-BOOL FS_LoadArchive(O *o, u32 a, u32 b, u32 c, u32 d, u32 e, void *f, void *g)
+BOOL FS_LoadArchive(O *archive, u32 baseAddress, u32 fatOffset, u32 fatByteCount, u32 fntOffset, u32 fntByteCount, void *readCallback, void *writeCallback)
 {
-    o->f28 = a;
-    o->f30 = c;
-    o->f2c = o->f3c = b;
-    o->f38 = e;
-    o->f34 = o->f40 = d;
-    o->f48 = f ? (u32)f : (u32)FSi_ReadMemCallback;
-    o->f4c = g ? (u32)g : (u32)FSi_WriteMemCallback;
-    o->f50 = o->f48;
-    o->f44 = 0;
-    o->flags |= 2;
+    archive->baseAddress = baseAddress;
+    archive->fatByteCount = fatByteCount;
+    archive->fatOffset = archive->initialFatOffset = fatOffset;
+    archive->fntByteCount = fntByteCount;
+    archive->fntOffset = archive->initialFntOffset = fntOffset;
+    archive->readCallback = readCallback ? (u32)readCallback : (u32)FSi_ReadMemCallback;
+    archive->writeCallback = writeCallback ? (u32)writeCallback : (u32)FSi_WriteMemCallback;
+    archive->tableReadCallback = archive->readCallback;
+    archive->f44 = 0;
+    archive->flags |= 2;
     return 1;
 }
