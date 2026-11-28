@@ -86,7 +86,13 @@ gShopSubBgIconSlotAddresses kind:bss addr:0x02139b54
 gShopRecipePreviewSelection kind:bss addr:0x02139b60
 gShopPreviewIngredientDisplayCodes kind:bss addr:0x02139b6a
 gShopPreviewIngredientMatchMasks kind:bss addr:0x02139b6d
-data_ov008_02139b70 kind:bss addr:0x02139b70
+gShopPreviewIngredientSelectionMode kind:bss addr:0x02139b70
+gShopPreviewIngredientSlotCount kind:bss addr:0x02139b71
+gShopPreviewSelectedIngredientSlot kind:bss addr:0x02139b72
+gShopPreviewMatchedIndicatorGroup kind:bss addr:0x02139b73
+gShopPreviewIndicatorGroupMask kind:bss addr:0x02139b74
+gShopPreviewResultMarkerAnimationTick kind:bss addr:0x02139b75
+data_ov008_02139b76 kind:bss addr:0x02139b76
 gShopPreviewGroupLabelObjectIds kind:bss addr:0x02139b78
 gShopPreviewIngredientSlot0TextObjectId kind:bss addr:0x02139b84
 gShopPreviewIngredientSlot1TextObjectId kind:bss addr:0x02139b88
@@ -99,7 +105,8 @@ gShopPreviewSubObjIconFallbackBuffer kind:bss addr:0x02139ba4
 gShopPreviewYOffset kind:bss addr:0x02139ba8
 gShopPreviewScrollYStep kind:bss addr:0x02139baa
 gShopPreviewResultIconPaletteIndex kind:bss addr:0x02139bac
-data_ov008_02139bad kind:bss addr:0x02139bad
+gShopPreviewRenderFlags kind:bss addr:0x02139bad
+data_ov008_02139bae kind:bss addr:0x02139bae
 gShopSubDisplaySpriteLoad kind:bss addr:0x02139bb0
 gShopSubDisplayObjPaletteLoad kind:bss addr:0x02139bd8
 gShopSubDisplayBgTilemapLoad kind:bss addr:0x02139bfc

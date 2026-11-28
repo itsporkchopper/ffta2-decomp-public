@@ -6377,7 +6377,7 @@ gUiWindowUnitFaceTextVariantOneTransitionPrefix kind:data(any) addr:0x0211b074
 gUiWindowUnitFaceTextVariantOneTransitionTail kind:data(any) addr:0x0211b078
 gUiWindowPercentAndValueTransitions kind:data(any) addr:0x0211b084
 gUiWindowFixedPointValueTransitionPreset kind:data(any) addr:0x0211b094
-data_0211b0a4 kind:data(any) addr:0x0211b0a4
+gUiTextPanelPositioningWidthSampleMessageIds kind:data(any) addr:0x0211b0a4
 gUiTextPanelNonzeroSelectorTransitionPreset kind:data(any) addr:0x0211b0b0
 gUiTextPanelZeroSelectorTransitionPreset kind:data(any) addr:0x0211b0c0
 gUiWindowUnitSummaryImageElementIdsStorage kind:data(any) addr:0x0211b0d0
@@ -8026,7 +8026,10 @@ gUiTextureSharedPixelPoolSlotsAndCount kind:bss addr:0x0212f320
 gUiResourceLoadRequests kind:bss addr:0x0212f32c
 gUiTextureCache kind:bss addr:0x0212f50c
 gMenuGraphicsSubDisplayTransitionOffsetX kind:bss addr:0x02130174
-data_021301bc kind:bss addr:0x021301bc
+gMenuGraphicsLowerTextTransitionWaitCount kind:bss addr:0x021301bc
+gMenuGraphicsCornerBlendDelayCount kind:bss addr:0x021301c0
+gMenuGraphicsUnitResourceStateBackup kind:bss addr:0x021301c4
+gMenuGraphicsRequestedUnit kind:bss addr:0x021301c8
 data_021301cc kind:bss addr:0x021301cc
 gMenuGraphicsSubOamBaseAffinePa kind:bss addr:0x021301d2
 data_021301d4 kind:bss addr:0x021301d4
