@@ -6656,7 +6656,7 @@ src/main/Obj_SetFramedWindowText.c:
     complete
     .text       start:0x020502c0 end:0x02050438
 
-src/main/func_0205448c.c:
+src/main/Obj_SetMessageAutoCloseSuppressedById.c:
     complete
     .text       start:0x0205448c end:0x020544b4
 
@@ -8064,7 +8064,7 @@ src/main/Unit_IsType85.c:
     complete
     .text       start:0x02065ee0 end:0x02065efc
 
-src/main/func_02065fb4.c:
+src/main/Unit_UsesThreeByThreeFootprint.c:
     complete
     .text       start:0x02065fb4 end:0x02065fcc
 
