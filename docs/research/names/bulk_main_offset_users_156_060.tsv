@@ -1,0 +1,1 @@
+data	data_0211df30	gUiWindowGameOverResourcePathFormats	keep	The released eight-byte owner contains two relocated path formats that the original game-over builder loads through offsets 0x48 and 0x4c for type-seven descriptors localized by ResourceLoad_HandleMessage before file opening.

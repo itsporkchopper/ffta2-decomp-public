@@ -1,0 +1,14 @@
+field	MenuSpritePalette_CopyBuffer|field:Ent.b4|b4	projectionInstance	keep	The original projection initializer clears exactly 0x54 bytes from entry offset 0x4 before the staged-transfer path attaches that instance.
+field	MenuSpritePalette_CopyBuffer|field:Ent.p58|p58	animation	keep	The original animation creation and transfer paths store the SpriteAnim pointer at entry offset 0x58 for palette lookup and override installation.
+type	MenuSpritePalette_CopyBuffer|type|Ent	MenuSpritePaletteCopyEntryView	keep	This 0x70-byte entry view preserves the exact projection instance and animation pointer with its remaining fields raw.
+field	MenuSpritePalette_CopyBuffer|field:G.e8|e8	entries	keep	The original builder allocates this 0x70-stride entry array and the copy path selects the signed-count-plus-one staging record.
+field	MenuSpritePalette_CopyBuffer|field:G.p10|p10	animationManager	keep	The original builder stores MenuSprites_GetAnimationManager here for the palette lookup and override receivers.
+field	MenuSpritePalette_CopyBuffer|field:G.p18|p18	paletteOverrideBuffer	keep	The original copy path allocates this palette override buffer and the tint cleanup detaches and frees it.
+field	MenuSpritePalette_CopyBuffer|field:G.b148|b148	tintCounter	keep	The original copy path stores -2 in this signed byte and staged transfer and tint polling retain its 0x1f countdown and cleanup sentinels.
+type	MenuSpritePalette_CopyBuffer|type|G	MenuSpritePaletteCopyRuntimePrefixView	keep	This 0x14c-byte aggregate prefix preserves the entry, manager, buffer and tint-counter fields with all skipped storage raw.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line30|g	runtime	keep	This local aliases the original named OV011 runtime base for the palette-copy state accesses.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line31|e	stagingEntry	keep	The original signed entry count plus 1 selects this reserved animation record consumed by palette copying and later staged transfer.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line32|v	paletteByteCount	keep	This signed local receives the palette byte count returned by SpriteAnim_GetPaletteData for allocation and the unchanged copy length.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line33|buf	sourcePaletteData	keep	The original palette lookup writes this source address before copying its bytes into the override buffer.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line34|sg	allocateFromFront	keep	The original signed-size test derives this zero-or-one heap allocation direction.
+local	MenuSpritePalette_CopyBuffer|local:MenuSpritePalette_CopyBuffer:line34|m	signedAllocationByteCount	keep	This local preserves the signed palette byte count before the original absolute-size allocation expression.

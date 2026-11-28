@@ -1,0 +1,5 @@
+field	MenuSpritePalette_PollTintTask|field:G.p|p	selectedEntryRecord	keep	The original callback loads the selected entry pointer at context offset 0x6c and passes it to MenuSpritePalette_PollTint.
+field	MenuSpritePalette_PollTintTask|field:G.w61c|w61c	auxiliaryTask	keep	The original party-menu caller stores the created auxiliary task here and this callback clears the slot after killing the completed task.
+type	MenuSpritePalette_PollTintTask|type|G	MenuSpritePaletteTintTaskContextPrefixView	keep	This 0x620-byte context prefix preserves the selected-entry pointer and auxiliary-task word with its intervening raw storage.
+param	MenuSpritePalette_PollTintTask|param:MenuSpritePalette_PollTintTask|a	task	keep	The original callback preserves this incoming task address and passes it to Task_Kill after tint polling completes.
+local	MenuSpritePalette_PollTintTask|local:MenuSpritePalette_PollTintTask:line15|g	context	keep	This local retains the party-menu context for the selected-entry read and auxiliary-task-slot clear.

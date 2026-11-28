@@ -1,0 +1,7 @@
+field	MenuGraphics_StartSubTilemapLoadTask|field:A.f0|f0	paletteAnimationPosition	keep	The original word initialization to 0x1c supplies the palette position advanced by the updater before source-offset selection.
+field	MenuGraphics_StartSubTilemapLoadTask|field:A.f4|f4	paletteAnimationStep	keep	The original signed byte initialization to -1 supplies the position step later reversed at the palette rebound points.
+type	MenuGraphics_StartSubTilemapLoadTask|type|A	MenuGraphicsSubPaletteAnimationStatePrefixView	keep	This eight-byte declared view preserves the position word, signed step byte and implicit trailing bytes without naming the complete backing owner.
+field	MenuGraphics_StartSubTilemapLoadTask|field:B.f32|f32	paletteLowerBoundVisitCount	keep	The original byte is cleared here and increments on zero-position visits while the updater value remains below 3.
+field	MenuGraphics_StartSubTilemapLoadTask|field:B.f33|f33	spriteAnimationTick	keep	The original byte is cleared here and advances after eligible sprite draws with its quotient by 2 selecting sprite records.
+field	MenuGraphics_StartSubTilemapLoadTask|field:B.f34|f34	paletteUpdateCount	keep	The original word is cleared here and increments after palette-queue calls with the prior value tested unsigned against 0x14.
+type	MenuGraphics_StartSubTilemapLoadTask|type|B	MenuGraphicsSubTilemapAnimationCountersPrefixView	keep	This 0x38-byte aggregate prefix preserves the biased scene-control view and its two byte counters and following word counter.

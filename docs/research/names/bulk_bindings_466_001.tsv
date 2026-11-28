@@ -1,0 +1,30 @@
+field	MenuUnitList_BuildEntries|field:Sub.h44|h44	equipmentItemIds	keep	The original equipment setter writes item halfwords at unit offset 0x44 and this builder copies five of them.
+type	MenuUnitList_BuildEntries|type|Sub	MenuUnitEquipmentSourcePrefixView	keep	This unchanged 0x4e-byte unit prefix ends after the five equipment halfwords and retains its earlier raw bytes.
+field	MenuUnitList_BuildEntries|field:Ent.p0|p0	unit	keep	The original first entry word stores the collected unit address used by subsequent unit and sprite consumers.
+field	MenuUnitList_BuildEntries|field:Ent.h5c|h5c	equipmentItemIdsSnapshot	keep	The original builder copies five equipment halfwords here and the equipment restore routine copies them back to the unit.
+field	MenuUnitList_BuildEntries|field:Ent.h68|h68	rAbilityIdSnapshot	keep	The original property-0x28 result is stored here and the restore path writes this halfword to the unit R-ability field at 0x4e.
+field	MenuUnitList_BuildEntries|field:Ent.h6a|h6a	pAbilityIdSnapshot	keep	The original property-0x29 result is stored here and the restore path writes this halfword to the unit P-ability field at 0x50.
+field	MenuUnitList_BuildEntries|field:Ent.b6e|b6e	tileX	keep	The original six-column remainder becomes this byte and the positioning receiver uses it for tile X and terrain-height lookup.
+field	MenuUnitList_BuildEntries|field:Ent.b6f|b6f	tileY	keep	The original spaced grid row becomes this byte and the positioning receiver uses it for tile Y and terrain-height lookup.
+type	MenuUnitList_BuildEntries|type|Ent	MenuUnitListBuildEntryView	keep	This unchanged 0x70-byte entry matches the original allocation and iteration stride while preserving its raw fields.
+field	MenuUnitList_BuildEntries|field:G.e8|e8	entries	keep	The original builder stores its cleared count-plus-two entry allocation through this pointer.
+field	MenuUnitList_BuildEntries|field:G.ec|ec	extraEntry	keep	The original mode-1 branch stores the appended constructed-unit entry here and the extra-entry getter returns it.
+field	MenuUnitList_BuildEntries|field:G.p10|p10	animationManager	keep	The original builder stores the animation-manager result here for the subsequent sprite-animation and palette receivers.
+field	MenuUnitList_BuildEntries|field:G.p18|p18	paletteOverrideBuffer	keep	The original palette-copy receiver stores its allocated override buffer here and entry release frees and clears it.
+field	MenuUnitList_BuildEntries|field:G.b144|b144	selectedEntryIndex	keep	The original signed byte selects the entry passed to ItemInfo and is returned by the selected-index getter.
+field	MenuUnitList_BuildEntries|field:G.b145|b145	entryCount	keep	The original signed byte holds the collected count plus the optional extra entry and bounds entry processing.
+field	MenuUnitList_BuildEntries|field:G.b146|b146	spriteCreationCursor	keep	The original builder clears this byte and the sprite batch processor reads it signed before advancing it with byte narrowing.
+field	MenuUnitList_BuildEntries|field:G.b147|b147	spriteCreationBatchSpan	keep	The original builder stores its capped argument byte here and the sprite batch processor uses its signed span for the bound and cursor update.
+type	MenuUnitList_BuildEntries|type|G	MenuUnitListBuildContextPrefixView	keep	This unchanged 0x148-byte prefix retains entry pointers and signed control bytes while keeping the embedded raw unit storage intact.
+param	MenuUnitList_BuildEntries|param:MenuUnitList_BuildEntries|arg	requestedBatchSpan	keep	The original argument is capped only above the signed entry count before its low byte is stored as the creation span.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line50|g	listContext	keep	This pointer aliases the qualified OV011 runtime header used for the original entry and creation-control stores.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line51|src	collectedUnits	keep	The original collector writes unit-address words into this twenty-four-element array before their sorting copy.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line52|dst	sortedUnits	keep	The original cleared twenty-four-word array receives unit addresses and is sorted as four-byte records.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line53|buf	sortWorkspace	keep	The original 0x64-byte local buffer supplies the sorting workspace for the unit-address array.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line54|size	signedAllocationByteCount	keep	This signed value preserves the allocation byte count for the original absolute-size argument and unchanged clear length.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line55|sg	allocateFromFront	keep	The original sign test selects the allocation direction through this value.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line56|m	entryStorageByteCount	keep	This signed value computes the original count-plus-two storage size using the 0x70-byte stride.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line57|e	entry	keep	This pointer advances by the original 0x70-byte stride while populating unit snapshots and tile coordinates.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line58|i	entryIndex	keep	This signed index copies unit addresses and selects each entry and grid coordinate.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line85|j	equipmentSlotIndex	keep	This nested index visits each of the five equipment-slot halfwords copied into the snapshot.
+local	MenuUnitList_BuildEntries|local:MenuUnitList_BuildEntries:line100|x	extraEntry	keep	This pointer addresses the appended constructed-unit entry and becomes the selected extra entry only in mode 1.

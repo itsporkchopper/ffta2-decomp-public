@@ -1,0 +1,35 @@
+field	UiWindow_BuildGameOverSequence|field:Q.f0|f0	firstResourcePathFormat	keep	The original forwards this first parameter word into the first type-seven resource descriptor for language-code path formatting.
+field	UiWindow_BuildGameOverSequence|field:Q.f4|f4	secondResourcePathFormat	keep	The original forwards this second parameter word into the second type-seven resource descriptor for language-code path formatting.
+field	UiWindow_BuildGameOverSequence|field:Q.f1c|f1c	requestOwner	keep	The original stores the sequence window at parameter 0x1c and the display handler copies it into its request-owner word.
+type	UiWindow_BuildGameOverSequence|type|Q	UiGameOverDisplayRequestParametersView	keep	This unchanged 0x20-byte view retains both resource-path carriers and request owner while leaving its cleared intervening storage raw.
+field	UiWindow_BuildGameOverSequence|field:R.b0|b0	requestSlotIndex	keep	The original command-eleven dispatcher uses this byte to index request slots and the builder stores zero here.
+field	UiWindow_BuildGameOverSequence|field:R.f4|f4	createRequestCallback	keep	The original dispatcher calls this address with creation arguments and stores the returned request in the selected slot.
+field	UiWindow_BuildGameOverSequence|field:R.hc|hc	drawPriorityOffset	keep	The original dispatcher sign-extends this halfword and adds 100 for a nonzero priority override while the current unsigned declaration remains unchanged.
+field	UiWindow_BuildGameOverSequence|field:R.f10|f10	requestParameters	keep	The original dispatcher forwards this pointer as creation data to the resource-request display callback.
+type	UiWindow_BuildGameOverSequence|type|R	UiGameOverCreateRequestCommandView	keep	This unchanged 0x14-byte command view retains its request index callback priority offset and parameter pointer with raw inline controls preserved.
+field	UiWindow_BuildGameOverSequence|field:O.r|r	createRequestCommand	keep	The original builds this command record at window 0x170 and appends its address as the command-eleven operand.
+field	UiWindow_BuildGameOverSequence|field:O.q|q	displayRequestParameters	keep	The original clears this 0x20-byte block at 0x184 and supplies it through the request-creation command.
+field	UiWindow_BuildGameOverSequence|field:O.f1a4|f1a4	soundPlayerAddress	keep	The original stores the event-audio player address in this word for both sound-start and fade commands.
+field	UiWindow_BuildGameOverSequence|field:O.h1a8|h1a8	targetVolumePercent	keep	The original sound-fade dispatcher reads this unsigned halfword as the target percentage passed in r2.
+field	UiWindow_BuildGameOverSequence|field:O.h1aa|h1aa	fadeStepCount	keep	The original sound-fade dispatcher reads this unsigned halfword as the step count passed in r1.
+type	UiWindow_BuildGameOverSequence|type|O	UiGameOverSequencePrefixView	keep	The unchanged 0x1ac-byte view retains the embedded creation command request parameters and fade record with all preceding storage unclassified.
+param	UiWindow_BuildGameOverSequence|param:EventAudio_GetPlayer|v	playerIndex	keep	The original getter indexes the event-script player words with this argument and the builder supplies zero.
+param	UiWindow_BuildGameOverSequence|param:MI_CpuFill8|p	destination	keep	The original passes the display-request parameter block as this byte-fill destination.
+param	UiWindow_BuildGameOverSequence|param:MI_CpuFill8|v	fillValue	keep	The original passes zero as the byte-fill value for the parameter block.
+param	UiWindow_BuildGameOverSequence|param:MI_CpuFill8|n	byteCount	keep	The original passes 0x20 as the parameter-block byte count.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_SetCommandBuffer|o	sequenceObject	keep	The receiver writes the command-buffer address and capacity into this sequence object.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_SetCommandBuffer|p	commandBuffer	keep	The receiver stores this nonnull pointer as the sequence command-buffer base.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_SetCommandBuffer|n	commandCapacity	keep	The receiver stores the nonzero capacity low byte and the original builder supplies 0x18 command slots.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_AppendCommand|o	sequenceObject	keep	The receiver reads and advances the command count in this sequence object.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_AppendCommand|k	commandType	keep	The receiver stores this argument low byte as the type in each original eight-byte command record.
+param	UiWindow_BuildGameOverSequence|param:UiSequence_AppendCommand|v	operand	keep	The receiver stores this mixed operand word at command offset four without changing its interpretation.
+param	UiWindow_BuildGameOverSequence|param:UiObj_SetRect|o	object	keep	The rectangle receiver updates this object rectangle and half-dimension fields.
+param	UiWindow_BuildGameOverSequence|param:UiObj_SetRect|a	xPosition	keep	The original rectangle receiver stores this coordinate halfword at object 0x1c.
+param	UiWindow_BuildGameOverSequence|param:UiObj_SetRect|b	yPosition	keep	The original rectangle receiver stores this coordinate halfword at object 0x1e.
+param	UiWindow_BuildGameOverSequence|param:UiObj_SetRect|c	width	keep	The original rectangle receiver stores the width halfword and derives its horizontal half-size with the existing signed shift.
+param	UiWindow_BuildGameOverSequence|param:UiObj_SetRect|d	height	keep	The original rectangle receiver takes this stack height argument for the height halfword and vertical half-size.
+param	UiWindow_BuildGameOverSequence|param:UiObj_ShowTree|o	object	keep	The receiver starts this object show transition and traverses its descendants through the original visibility path.
+param	UiWindow_BuildGameOverSequence|param:UiWindow_BuildGameOverSequence|o	sequenceWindow	keep	The original builds request parameters fade operands and the command sequence in this window before showing it.
+local	UiWindow_BuildGameOverSequence|local:UiWindow_BuildGameOverSequence:line41|q	displayRequestParameters	keep	This pointer selects the original 0x184 parameter block for clearing and resource-path and owner stores.
+local	UiWindow_BuildGameOverSequence|local:UiWindow_BuildGameOverSequence:line42|r	createRequestCommand	keep	This pointer selects the original 0x170 creation record for its callback controls and parameter-pointer stores.
+local	UiWindow_BuildGameOverSequence|local:UiWindow_BuildGameOverSequence:line43|t	soundPlayerAddress	keep	This word retains the event-audio player address used in the stored fade record and direct start-command operand.
