@@ -2172,7 +2172,7 @@ src/main/Dgt_ComputeHmac.c:
     complete
     .text       start:0x0200d280 end:0x0200d438
 
-src/main/func_02018b5c.c:
+src/main/Stub_ReturnIntMax.c:
     complete
     .text       start:0x02018b5c end:0x02018b64
 
@@ -24135,7 +24135,7 @@ src/main/OSi_ReferSymbol.c:
     complete
     .text       start:0x02000b9c end:0x02000ba0
 
-src/main/func_02003348.c:
+src/main/System_NoopCoreStartupStep.c:
     complete
     .text       start:0x02003348 end:0x0200334c
 
