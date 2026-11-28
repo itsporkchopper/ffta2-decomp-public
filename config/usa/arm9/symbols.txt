@@ -7619,7 +7619,7 @@ gPowerRegisterResults kind:bss addr:0x02120a4c
 gPowerRegisterOutputBufferView kind:bss addr:0x02120a50
 gRtcInitializedFlag kind:bss addr:0x02120a74
 data_02120a76 kind:bss addr:0x02120a76
-data_02120a78 kind:bss addr:0x02120a78
+gRtcRequestLockWaitBase kind:bss addr:0x02120a78
 gCardEnabled kind:bss addr:0x02120aa0
 data_02120aa4 kind:bss addr:0x02120aa4
 gCardIpcArgumentBuffer kind:bss addr:0x02120ac0
@@ -7652,7 +7652,7 @@ gFndHeapRootList kind:bss addr:0x0212199c
 data_021219a8 kind:bss addr:0x021219a8
 data_021219c0 kind:bss addr:0x021219c0
 gNnsSoundPreSleepCallback kind:bss addr:0x021219d0
-data_021219dc kind:bss addr:0x021219dc
+gNnsSoundPostSleepCallbackStorageBase kind:bss addr:0x021219dc
 gNnsSoundResourceLocks kind:bss addr:0x02123dc0
 gNnsSequenceFreeList kind:bss addr:0x02123dcc
 gNnsSequencePriorityList kind:bss addr:0x02123dd8
@@ -7665,7 +7665,7 @@ data_021246a8 kind:bss addr:0x021246a8
 gNnsStreamChannels kind:bss addr:0x021246f4
 gNnsSoundCaptureThreadCreatedFlag kind:bss addr:0x02124774
 data_02124778 kind:bss addr:0x02124778
-data_0212477c kind:bss addr:0x0212477c
+gNnsSoundCaptureStopMessageQueueBase kind:bss addr:0x0212477c
 gNnsSoundCaptureActive kind:bss addr:0x021247bc
 gNnsSoundCaptureType kind:bss addr:0x021247c0
 data_021247c4 kind:bss addr:0x021247c4
@@ -7688,7 +7688,7 @@ gNnsWaveArchiveHeaderScratch kind:bss addr:0x02124d74
 data_02124db0 kind:bss addr:0x02124db0
 gNnsArchiveStreamPrepareThread kind:bss addr:0x02124db4
 data_02124db8 kind:bss addr:0x02124db8
-data_02124dbc kind:bss addr:0x02124dbc
+gNnsArchiveStreamReleasedCommandListBase kind:bss addr:0x02124dbc
 gNnsArchiveStreamThreadMutex kind:bss addr:0x02125428
 gNnsArchiveStreamThreadCommandList kind:bss addr:0x02125440
 gNnsArchiveStreamPlayers kind:bss addr:0x0212544c
