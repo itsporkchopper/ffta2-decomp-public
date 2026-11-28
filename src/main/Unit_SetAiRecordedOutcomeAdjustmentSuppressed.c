@@ -1,11 +1,11 @@
 #include "types.h"
-extern u8 *Unit_GetProperty(u32 a, u32 b);
-void Unit_SetAiRecordedOutcomeAdjustmentSuppressed(u32 a, s32 v)
+extern u8 *Unit_GetProperty(u32 unit, u32 propertyId);
+void Unit_SetAiRecordedOutcomeAdjustmentSuppressed(u32 unit, s32 suppressed)
 {
-    u8 *r = Unit_GetProperty(a, 1);
-    if (r == 0)
+    u8 *battleSlot = Unit_GetProperty(unit, 1);
+    if (battleSlot == 0)
         return;
-    r[0x3f] &= ~0x20;
-    if (v != 0)
-        r[0x3f] |= 0x20;
+    battleSlot[0x3f] &= ~0x20;
+    if (suppressed != 0)
+        battleSlot[0x3f] |= 0x20;
 }

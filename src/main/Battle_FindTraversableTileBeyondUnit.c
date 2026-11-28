@@ -8,57 +8,57 @@ extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Unit_IsTileTraversable(void *, s32, s32);
 
 #pragma opt_loop_invariants off
-s32 Battle_FindTraversableTileBeyondUnit(void *a, void *b, u8 *c, u8 *d)
+s32 Battle_FindTraversableTileBeyondUnit(void *anchorUnit, void *traversingUnit, u8 *tileXOut, u8 *tileYOut)
 {
-    u8 buf[2];
-    s8 sr;
-    u8 r;
-    u8 x;
-    s32 k;
-    s32 col;
-    s32 cnt;
-    s32 j;
-    s32 base;
-    s32 row;
-    u8 y;
-    if (func_02062228(a, b) == 0) {
+    u8 mapTileDimensions[2];
+    s8 candidateTileYSigned;
+    u8 candidateTileYByte;
+    u8 anchorTileX;
+    s32 columnOffset;
+    s32 candidateTileColumn;
+    s32 tileFlagMatchCount;
+    s32 rowOffset;
+    s32 firstScanTileY;
+    s32 candidateTileRow;
+    u8 anchorTileY;
+    if (func_02062228(anchorUnit, traversingUnit) == 0) {
         return 0;
     }
-    Map_GetTileDimensions(&buf[1], &buf[0]);
-    x = Unit_GetBattleSlotProperty(a, 0x2e);
-    y = Unit_GetBattleSlotProperty(a, 0x2f);
-    base = (u8)(y + 2);
-    j = 0;
+    Map_GetTileDimensions(&mapTileDimensions[1], &mapTileDimensions[0]);
+    anchorTileX = Unit_GetBattleSlotProperty(anchorUnit, 0x2e);
+    anchorTileY = Unit_GetBattleSlotProperty(anchorUnit, 0x2f);
+    firstScanTileY = (u8)(anchorTileY + 2);
+    rowOffset = 0;
     goto cj;
 bj:
-    row = base + j;
-    if (row > buf[0]) {
+    candidateTileRow = firstScanTileY + rowOffset;
+    if (candidateTileRow > mapTileDimensions[0]) {
         goto done;
     }
-    r = row;
-    sr = r;
-    cnt = 0;
-    k = -1;
+    candidateTileYByte = candidateTileRow;
+    candidateTileYSigned = candidateTileYByte;
+    tileFlagMatchCount = 0;
+    columnOffset = -1;
     goto ck;
 bk:
-    col = x - k;
-    if (Map_GetMaskedTileFlags((u8)col, r) & 4) {
-        cnt++;
+    candidateTileColumn = anchorTileX - columnOffset;
+    if (Map_GetMaskedTileFlags((u8)candidateTileColumn, candidateTileYByte) & 4) {
+        tileFlagMatchCount++;
     }
-    if (Unit_FindAtTile((u8)col, r) == 0) {
-        if (Unit_IsTileTraversable(b, (s8)(u8)col, sr) != 0) {
-            *c = col;
-            *d = row;
+    if (Unit_FindAtTile((u8)candidateTileColumn, candidateTileYByte) == 0) {
+        if (Unit_IsTileTraversable(traversingUnit, (s8)(u8)candidateTileColumn, candidateTileYSigned) != 0) {
+            *tileXOut = candidateTileColumn;
+            *tileYOut = candidateTileRow;
             return 1;
         }
     }
-    k++;
+    columnOffset++;
 ck:
-    if (k <= 1) goto bk;
-    if (cnt >= 3) goto done;
-    j++;
+    if (columnOffset <= 1) goto bk;
+    if (tileFlagMatchCount >= 3) goto done;
+    rowOffset++;
 cj:
-    if (j < 0x20) goto bj;
+    if (rowOffset < 0x20) goto bj;
 done:
     return 0;
 }

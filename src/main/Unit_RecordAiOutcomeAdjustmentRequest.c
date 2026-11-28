@@ -1,8 +1,8 @@
 #include "types.h"
-extern u8 *Unit_GetProperty(u32 a, u32 b);
-void Unit_RecordAiOutcomeAdjustmentRequest(u32 a)
+extern u8 *Unit_GetProperty(u32 unit, u32 propertyId);
+void Unit_RecordAiOutcomeAdjustmentRequest(u32 unit)
 {
-    u8 *r = Unit_GetProperty(a, 1);
-    if (r != 0)
-        r[0x3f] |= 0x10;
+    u8 *battleSlot = Unit_GetProperty(unit, 1);
+    if (battleSlot != 0)
+        battleSlot[0x3f] |= 0x10;
 }

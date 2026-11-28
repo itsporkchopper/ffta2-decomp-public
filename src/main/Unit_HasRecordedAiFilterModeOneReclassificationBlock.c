@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 Unit_GetRecordedBattleOutcomeByte(u32 a, u32 b);
-BOOL Unit_HasRecordedAiFilterModeOneReclassificationBlock(u32 a)
+extern u8 Unit_GetRecordedBattleOutcomeByte(u32 unit, u32 outcomeByteIndex);
+BOOL Unit_HasRecordedAiFilterModeOneReclassificationBlock(u32 unit)
 {
-    return (Unit_GetRecordedBattleOutcomeByte(a, 3) & 0x2) != 0;
+    return (Unit_GetRecordedBattleOutcomeByte(unit, 3) & 0x2) != 0;
 }

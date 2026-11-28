@@ -12,7 +12,7 @@ typedef struct {
 } BattleActionResultPrefix;
 typedef struct {
     u8 pad0[0x10]; u32 unit; u32 positionOverrideOriginalUnit; u16 stateAnimationId;
-    u8 presentationCount : 4; u8 n_hi : 4; u8 facingDirection : 4; u8 itemArcActive : 1; u8 b5 : 1; u8 reflectionRequested : 1; u8 b7 : 1;
+    u8 presentationCount : 4; u8 n_hi : 4; u8 facingDirection : 4; u8 itemArcActive : 1; u8 relocationDestinationPresent : 1; u8 reflectionRequested : 1; u8 b7 : 1;
     u32 itemArcWorkspaceWords[17];
     union {
         struct { u32 outcomeFlags; u16 presentationFlags; u16 weaponId; u16 valueCountAndFlags; u16 presentationAnimationId; u8 pad[0x2c]; } presentations[5];
@@ -27,9 +27,9 @@ typedef struct {
 typedef struct { u32 outcomeFlags; u32 hitChancePercent; u32 effectValue; u8 pad[0x20]; } ActionResolutionEffectResultView;
 typedef struct { u8 pad[0x20]; u32 pad0 : 1; u32 allowsSelfTarget : 1; u32 pad2 : 5; u32 reflectable : 1; u32 pad8 : 3; u32 temporaryPositionOverridesEnabled : 1; u32 pad12 : 9; u32 additionalWeaponPassEnabled : 1; } ActionResolutionAbilityRecordPrefixView;
 typedef struct { u32 pad; u32 f4; u32 f8; u32 fc; u32 unit; } PreviousActionUnitEntryPrefixView;
-typedef struct { u32 w[17]; } ItemArcWorkspaceWordsView;
+typedef struct { u32 itemArcWorkspaceWords[17]; } ItemArcWorkspaceWordsView;
 typedef struct { u32 controlPointWords[4]; } ItemArcControlPointStorageView;
-typedef struct { u8 pad[0xc]; u32 f0c; } O8;
+typedef struct { u8 pad[0xc]; u32 stateChangeRecordHead; } O8;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern BattleActionResultPrefix *Battle_AppendActionResultNode(u32);
@@ -190,7 +190,7 @@ u32 Battle_ResolveActionResults(u32 resultListOwner, u8 *battleContextInput, Act
     ActionResolutionAbilityRecordPrefixView *abilityRecord; u8 *targetTiles; u8 *currentTargetTile; BattleUnitResultView *nextPresentationView;
     s32 targetTileCount; s32 targetTileIndex; s32 resultUnitSlot; s32 selfEffectsProcessed; s32 eligibilityRetryRequested; s32 dropQueryOverrideRequested; s32 hasValueDoublingRollOutcome; s32 resourceCostMagnitude;
     u32 resolutionStatusFlags; BattleUnitResultView *selfEffectResultNode; s32 preEffectReactionEligible; s32 resourceValueBeforeCost; u32 resultAnimationId; u32 emptyResultAnimationId; u32 pendingReflectionUnit; s32 tileDisplacementRequested; u8 targetUnitTileX; u8 targetUnitTileY;
-    s32 itemArcResolutionActive; s32 s70; s32 equipmentRecoveryUseRecorded; s32 reflectionRequested; s32 fadeOutRequested; u32 positionOverrideOriginalUnit; s32 targetResultClass; s32 outcomeHookRequested;
+    s32 itemArcResolutionActive; s32 sameUnitSelfEffectRequested; s32 equipmentRecoveryUseRecorded; s32 reflectionRequested; s32 fadeOutRequested; u32 positionOverrideOriginalUnit; s32 targetResultClass; s32 outcomeHookRequested;
     s32 placementUnitCount; u8 *placementUnitSlot; u32 secondaryWeaponSourceUnit; u16 selfReactionAbilityId; u32 previousActionResultNode; s32 primaryEligibilityOverride; s32 secondaryEligibilityOverride; s32 s38; s32 s34;
     s32 previousActionEntryIndex;
     u32 calculationResultCount;
@@ -431,7 +431,7 @@ b780e8:
     if (p13 != 0 || actionDescriptor->commandId != 0) itemArcResolutionActive = 0;
     if (itemArcResolutionActive != 0) {
         BattleVisual_TryBuildItemArcBetweenUnits(actionResultNode->actingUnit, r6, actionResultNode->primaryWeaponId, &itemArcWorkspace);
-        r6 = itemArcWorkspace.w[14];
+        r6 = itemArcWorkspace.itemArcWorkspaceWords[14];
     } else {
         MI_CpuFill8(&itemArcWorkspace, 0, 0x44);
     }
@@ -451,7 +451,7 @@ b780e8:
     s34 = Unit_TestFlagSafe(r6, 2);
     fadeOutRequested = 0;
     MI_CpuFill8(effectResults, 0, 0xb0);
-    s70 = 0;
+    sameUnitSelfEffectRequested = 0;
     if (r6 == 0) {
         r7 = 0;
         goto l78690;
@@ -510,7 +510,7 @@ b780e8:
         }
     }
 l78690:
-    if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
+    if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) sameUnitSelfEffectRequested = 1;
     if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) equipmentRecoveryUseRecorded = 1;
     if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
     dropQueryOverrideRequested |= BattleResult_HasDropQueryOverride(effectResults, r7);
@@ -564,7 +564,7 @@ l78744:
                 u32 randomRelocationOriginTileY = Unit_GetBattleSlotProperty(r6, 0x2f);
                 Battle_ChooseRandomTraversableDestination(r6, (u8)randomRelocationOriginTileX, (u8)randomRelocationOriginTileY, &resolutionWorkspace.relocationDestinationTileX, &resolutionWorkspace.relocationDestinationTileY);
             }
-            unitResultNode->b5 = 1;
+            unitResultNode->relocationDestinationPresent = 1;
             unitResultNode->u.tail.resultTileX = resolutionWorkspace.relocationDestinationTileX;
             unitResultNode->u.tail.resultTileY = resolutionWorkspace.relocationDestinationTileY;
             {
@@ -579,7 +579,7 @@ l78744:
         u32 nearbyRelocationOriginTileX = Unit_GetBattleSlotProperty(r6, 0x2e);
         u32 nearbyRelocationOriginTileY = Unit_GetBattleSlotProperty(r6, 0x2f);
         Battle_FindNearbyTraversableUnitDestination(actionResultNode->actingUnit, r6, (u8)nearbyRelocationOriginTileX, (u8)nearbyRelocationOriginTileY, &resolutionWorkspace.nearbyDestinationTileX, &resolutionWorkspace.nearbyDestinationTileY);
-        unitResultNode->b5 = 1;
+        unitResultNode->relocationDestinationPresent = 1;
         unitResultNode->u.tail.resultTileX = resolutionWorkspace.nearbyDestinationTileX;
         unitResultNode->u.tail.resultTileY = resolutionWorkspace.nearbyDestinationTileY;
         {
@@ -640,7 +640,7 @@ l78744:
         preEffectReactionEligible = Battle_CheckReactionAbilityFromUnitFlags(actionResultNode->actingUnit, r6, sourceTileX, sourceTileY, secondaryTargetTileX, secondaryTargetTileY, abilityId, &resolutionWorkspace.preEffectReactionAbilityId);
         r7 = Battle_CalculateAbilityEffectResults(effectResults, &secondaryWeaponCalculationInputs);
         hasValueDoublingRollOutcome |= BattleResult_HasValueDoublingRollOutcome(effectResults, r7);
-        if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
+        if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) sameUnitSelfEffectRequested = 1;
         if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) equipmentRecoveryUseRecorded = 1;
         if (BattleResult_HasFadeOutRequest(effectResults, r7) != 0) fadeOutRequested = 1;
         if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
@@ -656,7 +656,7 @@ l78744:
         if (p13 != 0) actionResultNode->actionPresentationMode = 8; else actionResultNode->actionPresentationMode = 1;
     }
     if (actionDescriptor->b2 == 0 && positionOverrideOriginalUnit == 0 && (previewMode == 0 || actionDescriptor->tileDisplacementRequested) && tileDisplacementRequested != 0 && BattleResult_HasNonemptyUnitPresentations(unitResultNode) != 0) {
-        s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(battleContext, sourceTileX, sourceTileY, (u16)actionDescriptor->abilityId, actionResultNode->actingUnit, r6, unitResultNode, resultWorkContext, previewMode, actionResultNode->facingDirection, p13, p9, positionOverrideWorkspace);
+        sameUnitSelfEffectRequested |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(battleContext, sourceTileX, sourceTileY, (u16)actionDescriptor->abilityId, actionResultNode->actingUnit, r6, unitResultNode, resultWorkContext, previewMode, actionResultNode->facingDirection, p13, p9, positionOverrideWorkspace);
     }
     if (positionOverrideOriginalUnit == 0) {
         targetUnitTileX = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
@@ -665,7 +665,7 @@ l78744:
     if (s38 == 0 && func_020621f8(r6) != 0) s38 = 1; else s38 = 0;
     if (s34 == 0 && Unit_TestFlagSafe(r6, 2) != 0) s34 = 1; else s34 = 0;
     if (s38 != 0 || s34 != 0 || fadeOutRequested != 0) {
-        Battle_AppendUnitStateChangeRecord(r6, s34, fadeOutRequested, s70, equipmentRecoveryUseRecorded, 0, dropQueryOverrideRequested, resultWorkContext);
+        Battle_AppendUnitStateChangeRecord(r6, s34, fadeOutRequested, sameUnitSelfEffectRequested, equipmentRecoveryUseRecorded, 0, dropQueryOverrideRequested, resultWorkContext);
     }
     if (r6 == 0 || s34 != 0 || s38 != 0) {
         unitResultNode->stateAnimationId = 0xff;
@@ -790,17 +790,17 @@ l7926c:
             emptyResultAnimationId = Unit_GetAbilityEmptyResultAnimationId(actionResultNode->actingUnit, (u16)actionResultNode->actionDescriptor.abilityId);
             unitResultNode->u.presentations[0].weaponId = Unit_GetNthWeapon(actionResultNode->actingUnit, 0);
             BattleResult_BuildUnitPresentation(battleContext, unitResultNode->u.presentations, effectResults, r7, resultAnimationId, emptyResultAnimationId, 0, 0, 0, actionResultNode->actingUnit, 0, 0, 0, resultWorkContext, 1);
-            s70 = 0;
-            if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) s70 = 1;
+            sameUnitSelfEffectRequested = 0;
+            if (BattleResult_HasUnitSelfEffectFollowupRequest(effectResults, r7) != 0) sameUnitSelfEffectRequested = 1;
             if (BattleResult_HasEquipmentRecoveryUse(effectResults, r7) != 0) equipmentRecoveryUseRecorded = 1;
             if (BattleResult_HasTileDisplacementRequest(effectResults, r7) != 0) {
                 Dir_GetDelta(actionResultNode->facingDirection, &resolutionWorkspace.reverseDirectionX, &resolutionWorkspace.reverseDirectionY);
                 resolutionWorkspace.reverseDirectionX *= -1;
                 resolutionWorkspace.reverseDirectionY *= -1;
-                s70 |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(battleContext, targetUnitTileX, targetUnitTileY, 0x31f, r6, actionResultNode->actingUnit, unitResultNode, resultWorkContext, previewMode, Dir_FromDelta(resolutionWorkspace.reverseDirectionX, resolutionWorkspace.reverseDirectionY), 0, 1, positionOverrideWorkspace);
+                sameUnitSelfEffectRequested |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(battleContext, targetUnitTileX, targetUnitTileY, 0x31f, r6, actionResultNode->actingUnit, unitResultNode, resultWorkContext, previewMode, Dir_FromDelta(resolutionWorkspace.reverseDirectionX, resolutionWorkspace.reverseDirectionY), 0, 1, positionOverrideWorkspace);
             }
             if (func_020621f8(actionResultNode->actingUnit) != 0 || Unit_TestFlagSafe(actionResultNode->actingUnit, 2) != 0) {
-                Battle_AppendUnitStateChangeRecord(actionResultNode->actingUnit, Unit_TestFlagSafe(actionResultNode->actingUnit, 2), 0, s70, equipmentRecoveryUseRecorded, 0, 0, resultWorkContext);
+                Battle_AppendUnitStateChangeRecord(actionResultNode->actingUnit, Unit_TestFlagSafe(actionResultNode->actingUnit, 2), 0, sameUnitSelfEffectRequested, equipmentRecoveryUseRecorded, 0, 0, resultWorkContext);
             }
             outcomeHookRequested = 1;
             goto n79a14;
@@ -969,7 +969,7 @@ l79d44:
     actionResultNode->actorStateAnimationId = Unit_GetStateAnimationId(actionResultNode->actingUnit);
     if (selfEffectResultNode != 0) {
         O8 *selfEffectListOwner = (O8 *)resultWorkContext;
-        selfEffectListOwner->f0c = List_Append(selfEffectListOwner->f0c, selfEffectResultNode);
+        selfEffectListOwner->stateChangeRecordHead = List_Append(selfEffectListOwner->stateChangeRecordHead, selfEffectResultNode);
     }
     if (Battle_CountActionUnitEntries(actionResultNode) == 0) {
         resolutionStatusFlags |= 2;

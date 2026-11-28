@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { s8 x, y, f2, f3; } E;
+typedef struct { s8 x, y, relationTileFlagValue, relationTally; } AdjacentUnitRelationScoreRecord;
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
@@ -11,96 +11,96 @@ extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern BOOL Unit_IsTileTraversable(u32, s32, s32);
 extern BOOL Battle_AreTilesWithinOneStepAndHeightLimit(u32, u32, u32, u32, u8);
-extern E *Array_FindFourByteRecordByBytePair(E *, s32, u32, u32);
+extern AdjacentUnitRelationScoreRecord *Array_FindFourByteRecordByBytePair(AdjacentUnitRelationScoreRecord *, s32, u32, u32);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-s32 Battle_BuildAdjacentUnitRelationScores(E *a, u32 o)
+s32 Battle_BuildAdjacentUnitRelationScores(AdjacentUnitRelationScoreRecord *relationScoresOut, u32 referenceUnit)
 {
-    E buf[0x30];
-    u32 arr[12];
-    u8 pair[0x12];
-    s8 s2d, s2c;
-    u8 *pr;
-    u8 k;
-    s32 n;
-    u32 uy, ux;
-    s8 dy, dx;
-    E *ent;
-    s32 cnt, i, cntj, j;
-    u32 x;
-    u8 y;
-    u32 v10, e, flag;
-    cnt = UnitList_CollectUnits(5, 0, arr, 0xc);
-    n = 0;
-    MI_CpuFill8(buf, n, 0xc0);
-    if (a == 0) a = buf;
-    v10 = Unit_GetBattleSlotProperty(o, 0x45);
-    i = 0;
+    AdjacentUnitRelationScoreRecord fallbackRelationScores[0x30];
+    u32 candidateUnits[12];
+    u8 unitFootprintTilePairs[0x12];
+    s8 directionDeltaX, directionDeltaY;
+    u8 *footprintTilePair;
+    u8 directionIndex;
+    s32 relationScoreCount;
+    u32 adjacentTileY, adjacentTileX;
+    s8 adjacentTileYSigned, adjacentTileXSigned;
+    AdjacentUnitRelationScoreRecord *relationScoreRecord;
+    s32 candidateUnitCount, candidateUnitIndex, footprintTileCount, footprintTileIndex;
+    u32 unitAnchorTileX;
+    u8 unitAnchorTileY;
+    u32 movementProfileAddress, candidateUnit, unitFlagComparisonDiffers;
+    candidateUnitCount = UnitList_CollectUnits(5, 0, candidateUnits, 0xc);
+    relationScoreCount = 0;
+    MI_CpuFill8(fallbackRelationScores, relationScoreCount, 0xc0);
+    if (relationScoresOut == 0) relationScoresOut = fallbackRelationScores;
+    movementProfileAddress = Unit_GetBattleSlotProperty(referenceUnit, 0x45);
+    candidateUnitIndex = 0;
     goto icond;
 ibody:
-    e = arr[i];
-    if (e == o) goto inext;
-    if (Unit_TestFlagSafe(e, 2) != 0) goto inext;
-    if (!Unit_PassesObserverHiddenStateFilter(o, e)) goto inext;
-    x = (u8)Unit_GetBattleSlotProperty(e, 0x2e);
-    y = (u8)Unit_GetBattleSlotProperty(e, 0x2f);
-    cntj = Unit_GetFootprintTiles(pair, e, x, y);
-    flag = func_02062228(o, e);
-    j = 0;
+    candidateUnit = candidateUnits[candidateUnitIndex];
+    if (candidateUnit == referenceUnit) goto inext;
+    if (Unit_TestFlagSafe(candidateUnit, 2) != 0) goto inext;
+    if (!Unit_PassesObserverHiddenStateFilter(referenceUnit, candidateUnit)) goto inext;
+    unitAnchorTileX = (u8)Unit_GetBattleSlotProperty(candidateUnit, 0x2e);
+    unitAnchorTileY = (u8)Unit_GetBattleSlotProperty(candidateUnit, 0x2f);
+    footprintTileCount = Unit_GetFootprintTiles(unitFootprintTilePairs, candidateUnit, unitAnchorTileX, unitAnchorTileY);
+    unitFlagComparisonDiffers = func_02062228(referenceUnit, candidateUnit);
+    footprintTileIndex = 0;
     goto jcond;
 jbody:
     {
-        pr = pair + j * 2;
-        k = 0;
+        footprintTilePair = unitFootprintTilePairs + footprintTileIndex * 2;
+        directionIndex = 0;
         goto kcond;
 kbody:
         {
-            Dir_GetDelta(k, &s2d, &s2c);
-            dx = pr[0] + s2d;
-            dy = pr[1] + s2c;
-            uy = (u8)dy;
-            ux = (u8)dx;
-            if (Unit_FootprintContainsTile(e, x, y, ux, uy)) goto knext;
-            if (!Unit_IsTileTraversable(o, dx, dy)) goto knext;
-            if (!Battle_AreTilesWithinOneStepAndHeightLimit(v10, ux, uy, pr[0], pr[1])) goto knext;
-            ent = Array_FindFourByteRecordByBytePair(a, n, ux, uy);
-            if (ent == 0) {
-                a[n].x = ux;
-                ent = &a[n];
-                a[n].y = uy;
-                ent->f2 = 0;
-                ent->f3 = 0;
-                n++;
+            Dir_GetDelta(directionIndex, &directionDeltaX, &directionDeltaY);
+            adjacentTileXSigned = footprintTilePair[0] + directionDeltaX;
+            adjacentTileYSigned = footprintTilePair[1] + directionDeltaY;
+            adjacentTileY = (u8)adjacentTileYSigned;
+            adjacentTileX = (u8)adjacentTileXSigned;
+            if (Unit_FootprintContainsTile(candidateUnit, unitAnchorTileX, unitAnchorTileY, adjacentTileX, adjacentTileY)) goto knext;
+            if (!Unit_IsTileTraversable(referenceUnit, adjacentTileXSigned, adjacentTileYSigned)) goto knext;
+            if (!Battle_AreTilesWithinOneStepAndHeightLimit(movementProfileAddress, adjacentTileX, adjacentTileY, footprintTilePair[0], footprintTilePair[1])) goto knext;
+            relationScoreRecord = Array_FindFourByteRecordByBytePair(relationScoresOut, relationScoreCount, adjacentTileX, adjacentTileY);
+            if (relationScoreRecord == 0) {
+                relationScoresOut[relationScoreCount].x = adjacentTileX;
+                relationScoreRecord = &relationScoresOut[relationScoreCount];
+                relationScoresOut[relationScoreCount].y = adjacentTileY;
+                relationScoreRecord->relationTileFlagValue = 0;
+                relationScoreRecord->relationTally = 0;
+                relationScoreCount++;
             }
-            if (flag) {
-                if (ent->f3 < 0) ent->f3 = 0;
-                ent->f3 = ent->f3 + 1;
+            if (unitFlagComparisonDiffers) {
+                if (relationScoreRecord->relationTally < 0) relationScoreRecord->relationTally = 0;
+                relationScoreRecord->relationTally = relationScoreRecord->relationTally + 1;
             } else {
-                if (ent->f3 <= 0) ent->f3 = ent->f3 - 1;
+                if (relationScoreRecord->relationTally <= 0) relationScoreRecord->relationTally = relationScoreRecord->relationTally - 1;
             }
-            switch (ent->f3 + 4) {
-            case 8: ent->f2 = 1; break;
-            case 7: ent->f2 = 2; break;
-            case 6: ent->f2 = 3; break;
-            case 5: ent->f2 = 4; break;
-            case 0: ent->f2 = 5; break;
-            case 1: ent->f2 = 6; break;
-            case 2: ent->f2 = 7; break;
-            case 3: ent->f2 = 8; break;
-            default: ent->f2 = 0; break;
+            switch (relationScoreRecord->relationTally + 4) {
+            case 8: relationScoreRecord->relationTileFlagValue = 1; break;
+            case 7: relationScoreRecord->relationTileFlagValue = 2; break;
+            case 6: relationScoreRecord->relationTileFlagValue = 3; break;
+            case 5: relationScoreRecord->relationTileFlagValue = 4; break;
+            case 0: relationScoreRecord->relationTileFlagValue = 5; break;
+            case 1: relationScoreRecord->relationTileFlagValue = 6; break;
+            case 2: relationScoreRecord->relationTileFlagValue = 7; break;
+            case 3: relationScoreRecord->relationTileFlagValue = 8; break;
+            default: relationScoreRecord->relationTileFlagValue = 0; break;
             }
         }
 knext:
-        k = k + 1;
+        directionIndex = directionIndex + 1;
 kcond:
-        if (k < 4) goto kbody;
+        if (directionIndex < 4) goto kbody;
     }
-    j++;
+    footprintTileIndex++;
 jcond:
-    if (j < cntj) goto jbody;
+    if (footprintTileIndex < footprintTileCount) goto jbody;
 inext:
-    i++;
+    candidateUnitIndex++;
 icond:
-    if (i < cnt) goto ibody;
-    return n;
+    if (candidateUnitIndex < candidateUnitCount) goto ibody;
+    return relationScoreCount;
 }

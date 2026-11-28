@@ -1,35 +1,35 @@
 #include "types.h"
 extern u32 *Battle_GetUnitTable(void);
-extern s32 Unit_PassesObserverHiddenStateFilter(u32 a, u32 b);
-extern s32 Unit_GetProperty(u32 a, s32 b);
-extern s32 func_020621f8(u32 a);
-extern void Battle_AccumulateUnitInfluenceOnAiGrid(u32 *o, u32 p);
-static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
-typedef struct { u8 p[0xc]; void (*cb)(s32); } CB;
-void Battle_AccumulateAiUnitInfluenceGrid(u32 *o, CB *cb)
+extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 candidateUnit);
+extern s32 Unit_GetProperty(u32 unit, s32 propertyId);
+extern s32 func_020621f8(u32 unit);
+extern void Battle_AccumulateUnitInfluenceOnAiGrid(u32 *aiContext, u32 influencingUnit);
+static inline BOOL chk(u32 unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
+typedef struct { u8 p[0xc]; void (*yieldCallback)(s32); } AiInfluenceYieldContextView;
+void Battle_AccumulateAiUnitInfluenceGrid(u32 *aiContext, AiInfluenceYieldContextView *yieldContext)
 {
-    u32 p;
-    s32 i;
-    s32 n;
-    i = n = 0;
+    u32 candidateUnit;
+    s32 unitTableIndex;
+    s32 processedUnitsSinceYield;
+    unitTableIndex = processedUnitsSinceYield = 0;
     goto cond;
 body:
     {
-        p = Battle_GetUnitTable()[i];
-        if (p == 0) goto next;
-        if (Unit_PassesObserverHiddenStateFilter(*o, p) == 0) goto next;
-        if (chk(p)) goto next;
-        if (func_020621f8(p) != 0) goto next;
-        if (p == *o) goto next;
-        Battle_AccumulateUnitInfluenceOnAiGrid(o, p);
-        n++;
-        if (cb != 0 && n >= 3) {
-            n = 0;
-            cb->cb(1);
+        candidateUnit = Battle_GetUnitTable()[unitTableIndex];
+        if (candidateUnit == 0) goto next;
+        if (Unit_PassesObserverHiddenStateFilter(*aiContext, candidateUnit) == 0) goto next;
+        if (chk(candidateUnit)) goto next;
+        if (func_020621f8(candidateUnit) != 0) goto next;
+        if (candidateUnit == *aiContext) goto next;
+        Battle_AccumulateUnitInfluenceOnAiGrid(aiContext, candidateUnit);
+        processedUnitsSinceYield++;
+        if (yieldContext != 0 && processedUnitsSinceYield >= 3) {
+            processedUnitsSinceYield = 0;
+            yieldContext->yieldCallback(1);
         }
     }
 next:
-    i++;
+    unitTableIndex++;
 cond:
-    if (i < 0x12) goto body;
+    if (unitTableIndex < 0x12) goto body;
 }
