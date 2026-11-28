@@ -1,0 +1,53 @@
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Fu.b0|b0	useVariantOneDescriptors	keep	The original low bit at 0x8c selects the variant-one table in both page formatting and page-count loading.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|Fu	UiSegmentedSequenceDescriptorVariantBitsView	keep	This four-byte unsigned view contains the table-select bit and preserves its other 31 bits.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Fs.b0|b0	useVariantOneDescriptors	keep	The initializer sign-extends this one-bit input and copies only its low bit into host offset 0x8c.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|Fs	UiSegmentedSequenceInitVariantBitsView	keep	This four-byte signed view retains the signed one-bit initializer representation and its raw remainder.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Q.h0|h0	menuEntryIndex	keep	The initializer copies this halfword to 0x84 for entry-label formatting and the named entry transition.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Q.h2|h2	menuEntryDefinitionIndex	keep	This halfword reaches 0x86 and supplies SystemData_GetMenuEntryDefinition in the formatter.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Q.b4|b4	primaryFormatKind	keep	This byte reaches 0x88 and supplies the descriptor-selected primary format branch.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Q.b5|b5	secondaryFormatKind	keep	This byte reaches 0x89 for the secondary format branch and the original sound-load condition.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:Q.f8|f8	descriptorVariantFlags	keep	The original initializer reads this signed word view and transfers its low descriptor-variant bit.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|Q	UiSegmentedSequenceEntryParametersView	keep	This twelve-byte parameter view retains the two entry halfwords, two format bytes and signed variant word.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:D.b0|b0	textSequenceKind	keep	The original byte selects the descriptor record index or the separate message paths for kinds 4 through 6.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:D.f4|f4	unitAddress	keep	This word reaches host offset 0x80 for unit-property formatting and direct-unit face loading.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:D.f8|f8	entryParameters	keep	This pointer supplies the entry halfwords, format bytes and variant word copied during initialization.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|D	UiSegmentedSequenceHostInitializationView	keep	This twelve-byte payload view preserves the sequence-kind byte, unit address and entry-parameter pointer.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:M.type|type	messageId	keep	The original first message word dispatches initialization, destruction, activation, resource completion and update.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:M.p|p	initialization	keep	The initialization case reads this second message word as the host-creation payload pointer.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|M	UiSegmentedSequenceHostMessageView	keep	This twelve-byte message view preserves the dispatch word, initialization pointer and unused final word.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.b7c|b7c	lifecyclePhase	keep	The original byte controls readiness, page-advance, request-completion and terminal lifecycle phases.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.f80|f80	unitAddress	keep	This word stores the initializer unit address used by the formatter and face-load descriptor.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.h84|h84	menuEntryIndex	keep	The original halfword feeds entry-label substitution and MenuWidget_ApplyEntryStateFourteenTransition.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.h86|h86	menuEntryDefinitionIndex	keep	The formatter passes this halfword to SystemData_GetMenuEntryDefinition.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.b88|b88	primaryFormatKind	keep	The formatter reads this byte when the descriptor selects its primary format source.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.b89|b89	secondaryFormatKind	keep	This byte supplies the alternate formatter source and the host sound-resource loading gate.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.f8c|f8c	descriptorVariantFlags	keep	The original low bit selects the descriptor table while initialization preserves the remaining word bits.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.b92|b92	textSequenceKind	keep	This byte supplies the unchecked descriptor-row index and the kind-4-through-6 message routing.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.f9c|f9c	sequenceControlFlags	keep	This word carries the original resource-load and sound gates plus the advance and fade control masks.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.f120|f120	textRequestAddress	keep	The constructors store the request address here for readiness, advance, completion and destruction calls.
+field	UiWindow_HandleSegmentedTextSequenceHost|field:O.f124|f124	resourceLoadObjectAddress	keep	The original resource-start return is stored here for payload lookup and resource-object destruction.
+type	UiWindow_HandleSegmentedTextSequenceHost|type|O	UiSegmentedSequenceHostStateView	keep	The constructor allocates 0x128 bytes and this same-size host view preserves all declared gaps and lifecycle carriers.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_Start|s	loadDescriptors	keep	The start thunk forwards this descriptor-array address to the resource-loading backend.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_Start|a	descriptorCount	keep	The backend iterates this signed descriptor count and retains its zero-count immediate-completion path.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_Start|o	completionReceiver	keep	The backend sends immediate or eventual completion messages to this receiver address.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_OpenSegmentedSequenceMessage|o	sequenceHost	keep	The message constructor reads this host kind and entry index and stores its created request.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_CreateSegmentedPageRequest|o	pageHost	keep	The page constructor uses this host variant and formatter state and initializes page-advance controls.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_CreateSegmentedPageRequest|b	layoutResourceAddress	keep	The page constructor forwards this resolved payload address to UiWindow_CreateSegmentedTextRequest.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_GetFilePayloadByKey|a	resourceLoadObjectAddress	keep	The original getter uses this load-object address for its type-0 and type-1 payload searches.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_GetFilePayloadByKey|b	resourceKey	keep	The original getter forwards this unchanged key to both type-and-key lookup attempts.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_SetRect|o	object	keep	The rectangle receiver writes this object rectangle and half-size pivot fields.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_SetRect|a	xPosition	keep	The receiver stores this X argument as a halfword at object offset 0x1c.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_SetRect|b	yPosition	keep	The receiver stores this Y argument as a halfword at object offset 0x1e.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_SetRect|c	width	keep	The receiver stores this width at 0x20 and derives the half-width pivot at 0x6c.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_SetRect|d	height	keep	The receiver loads this stacked halfword height and writes 0x22 and its half-height pivot.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiObj_ShowTree|o	object	keep	The original receiver shows this object and starts visibility transitions for its descendants.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_IsRequestReadyToAdvance|a	requestAddress	keep	The original receiver tests request byte 0xa3 against 2 and returns false for a null address.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_PollSegmentedTextAdvance|o	pageHost	keep	The polling receiver reads this host page and input thresholds and updates its sound-fade controls.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_AdvanceSegmentedTextPage|o	pageHost	keep	The advance receiver increments this host page index and updates its request text and thresholds.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiSequence_RequestAdvance|a	requestAddress	keep	The original receiver sets bit 1 at request offset 0xa8 when this address is nonnull.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_IsRequestComplete|a	requestAddress	keep	The original receiver tests request byte 0xa3 against 0x80 and preserves its null-complete result.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_DestroyRequest|a	requestAddress	keep	The original receiver forwards this nonnull request address to UiObj_Destroy.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:ResourceLoad_RequestDestroy|a	resourceLoadObjectAddress	keep	The original receiver destroys this ready load object or records its deferred-destruction bit.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_HandleSegmentedTextSequenceHost|o	sequenceHost	keep	The first handler argument owns the copied initialization fields and request lifecycle state.
+param	UiWindow_HandleSegmentedTextSequenceHost|param:UiWindow_HandleSegmentedTextSequenceHost|m	message	keep	The second handler argument supplies the dispatch word and initialization payload pointer.
+local	UiWindow_HandleSegmentedTextSequenceHost|local:UiWindow_HandleSegmentedTextSequenceHost:line47|d	initialization	keep	This local receives the message payload and supplies the kind, unit and entry-parameter fields.

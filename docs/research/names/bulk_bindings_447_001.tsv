@@ -1,0 +1,61 @@
+type	UiWindow_ApplyAndDisplayEntryResults|type|O	EntryResultApplicationWindowPrefixView	keep	The unchanged 0xdc-byte window prefix covers result rows and counters while preserving its overlapping row storage and polymorphic list pointer.
+type	UiWindow_ApplyAndDisplayEntryResults|type|E	EntryResultDisplayRowView	keep	Original row stores use a four-byte stride containing a message halfword and separate kind and quantity bytes.
+type	UiWindow_ApplyAndDisplayEntryResults|type|C	EntryResultCounterIndicatorStateView	keep	The original four-byte animator record contains narrowed origin coordinates followed by phase and tick bytes.
+type	UiWindow_ApplyAndDisplayEntryResults|type|A	EntryResultItemRewardView	keep	The decoder produces four-byte item records with an item halfword and quantity byte while retaining the final byte.
+field	UiWindow_ApplyAndDisplayEntryResults|field:O.fd8_0|fd8_0	resultsMessageChildEnabled	keep	The original stores the roster evaluator return bit at 0xd8 bit0 and the window handler tests it before creating its results-message child.
+field	UiWindow_ApplyAndDisplayEntryResults|field:L.h|h	entryIds	keep	The group-summary producer writes member entry identifiers into the unchanged eight-halfword array.
+field	UiWindow_ApplyAndDisplayEntryResults|field:L.b18|b18	entryResultCode	keep	The summary producer writes the saved or aggregated result code at 0x18 and this caller tests it against three.
+type	UiWindow_ApplyAndDisplayEntryResults|type|L	EntryResultApplicationGroupSummaryView	keep	The producer clears 0x1c bytes and populates member identifiers and a result-code byte while the mixed header and flags remain unchanged.
+field	UiWindow_ApplyAndDisplayEntryResults|field:X.f8|f8	packedElementAttributes	fix	The original clears only visibility bit22 in the mixed word whose initializer also writes opacity weight intensity weight and element kind.
+type	UiWindow_ApplyAndDisplayEntryResults|type|X	EntryResultUiElementPrefixView	keep	This unchanged 0x20-byte element prefix retains the packed attributes signed coordinates width and unclassified final word.
+type	UiWindow_ApplyAndDisplayEntryResults|type|T	EntryResultCounterElementIdSetView	keep	The original uses a twelve-byte table stride for six element identifiers while three identifier roles remain unclassified.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuWidget_BuildEntryGroupSummary|a	entryId	keep	The summary thunk forwards this entry identifier to the definition and saved-record lookup.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuWidget_BuildEntryGroupSummary|b	summaryOut	keep	The summary producer clears and populates its 0x1c-byte output through this pointer.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuWidget_GetEntryResultValues|a	entryId	keep	The receiver passes this entry identifier to the menu-entry definition lookup.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuWidget_GetEntryResultValues|b	resultValuesOut	keep	The receiver passes this destination to the decoder that clears and populates 0x1e bytes.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuWidget_GetEntryResultValues|c	includeFourthItemResult	keep	The decoder tests this argument before appending the fourth packed item result.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiWindow_ApplyEntryResultBonus|a	baseValue	keep	The bonus receiver returns this base value plus the selected increment and preserves it when no bonus applies.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiWindow_ApplyEntryResultBonus|b	bonusValueKind	keep	The receiver switches on this selector for the integer-counter equipment-progress and charge-amount bonus paths.
+param	UiWindow_ApplyAndDisplayEntryResults|param:SaveData_AdjustBoundedIntCounter|a	counterDelta	keep	The saved-counter receiver adds this word as a signed delta before applying its original bounds.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Mem_AllocFromHeap|a	heapId	keep	The allocator resolves this heap identifier and the original caller supplies five.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Mem_AllocFromHeap|b	byteCount	keep	The allocator rejects nonpositive signed byte counts and forwards this count to the heap allocation.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Mem_AllocFromHeap|d	fromFront	keep	The allocator selects positive or negative alignment from this argument and the original caller passes zero.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Inventory_AdjustQuantity|a	itemId	keep	The inventory receiver selects the quantity entry by this item identifier.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Inventory_AdjustQuantity|b	quantityDelta	keep	The original sign-extends the quantity byte before the inventory receiver adds and clamps this delta.
+param	UiWindow_ApplyAndDisplayEntryResults|param:ItemIcon_CopyTextureAndGetPaletteIndex|a	textureDestination	keep	The icon receiver copies 0x80 bytes of texture data into this destination when its source is available.
+param	UiWindow_ApplyAndDisplayEntryResults|param:ItemIcon_CopyTextureAndGetPaletteIndex|b	itemId	keep	The icon receiver uses this item identifier to resolve its texture and palette selection.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_FindById|a	elementStorage	keep	The finder scans the element pointer list belonging to this storage object.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_FindById|b	elementId	keep	The finder compares this identifier with each referenced element descriptor identifier.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiText_SetMessage|a	textElement	keep	The receiver assigns message storage and builds or marks glyph uploads for this text element.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiText_SetMessage|b	messageId	keep	The receiver resolves this message identifier and clears text storage for the 0xffff sentinel.
+param	UiWindow_ApplyAndDisplayEntryResults|param:Msg_MeasureMaxLineWidth|a	messageId	keep	The receiver resolves this message identifier before measuring the maximum encoded line width.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiList_ConfigureGrid|a	listController	keep	The grid receiver updates counts geometry and hit-rectangle state in this list controller.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiList_ConfigureGrid|b	columnCount	keep	The receiver stores this column count and uses it in its original row-count calculation.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiList_ConfigureGrid|c	itemCount	keep	The receiver stores this item count with its original halfword representation.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiList_ConfigureGrid|d	suppressPostLayoutUpdates	keep	The receiver skips post-layout updates when this argument is nonzero and the original caller passes zero.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiNumber_SetValue|a	numberElement	keep	The receiver obtains the descriptor and referenced digit images from this number element.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiNumber_SetValue|b	formatFlags	keep	The receiver forwards these formatting flags after promoting the original default flag when required.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiNumber_SetValue|c	value	keep	The receiver forwards this unchanged word to the signed numeric-image formatter.
+param	UiWindow_ApplyAndDisplayEntryResults|param:SaveData_AdjustChargeAmountClamped|a	chargeDelta	keep	The receiver adds this word to the saved charge amount before its original clamping.
+param	UiWindow_ApplyAndDisplayEntryResults|param:AbilityProgress_GetDisplayValue|a	progressValue	keep	The display conversion multiplies this progress value by ten and applies its original display bound.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UnitRoster_EvaluateEquipmentLearningProgress|a	progressIncrement	keep	The roster evaluator forwards this progress increment to every unit equipment-learning evaluator.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UnitRoster_EvaluateEquipmentLearningProgress|b	testOnly	keep	The roster evaluator forwards this test-only mode to each unit evaluator and the original caller passes zero.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_SetVisibleWithChildren|a	element	keep	The receiver writes the visibility bit in this element and its referenced children.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_SetVisibleWithChildren|b	visible	keep	The receiver applies this visibility value while the caller retains its original byte-width declaration.
+param	UiWindow_ApplyAndDisplayEntryResults|param:SaveData_AdjustSelectedByteCounter|a	counterIndex	keep	The receiver selects one of four saved byte counters using this index.
+param	UiWindow_ApplyAndDisplayEntryResults|param:SaveData_AdjustSelectedByteCounter|b	counterDelta	keep	The original sign-extends each counter halfword into this unchanged word carrier for the selected-counter adjustment.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_SetImageListPaletteIndex|a	element	keep	The receiver updates palette attributes in the image list referenced by this element.
+param	UiWindow_ApplyAndDisplayEntryResults|param:UiElement_SetImageListPaletteIndex|b	paletteIndex	keep	The receiver applies this palette index and the original caller selects three for zero change or four otherwise.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MI_CpuFill8|a	destination	keep	The original passes the four-byte stack counter-change buffer as the byte-fill destination.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MI_CpuFill8|b	fillValue	keep	The original passes zero as the byte-fill value.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MI_CpuFill8|c	byteCount	keep	The original passes four as the byte-fill count.
+param	UiWindow_ApplyAndDisplayEntryResults|param:MenuGraphics_SetEntryResultCounterChanges|a	counterChangeBytes	keep	The receiver copies these four narrowed counter-change bytes and sets its pending-update byte.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line50|one	itemRowKind	keep	The original writes this constant-one byte as the kind of each item-result display row.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line51|eb	resultRowsBase	keep	This pointer retains the row-prefix base for the original unchecked item-row construction.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line53|xx	layoutElement	keep	This reused pointer addresses the title and counter-indicator elements for the original layout operations.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line54|off	resultRowByteOffset	keep	The original shifts the row count left by two and uses this byte offset for the message-halfword store.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line55|x	valueElement	keep	This pointer addresses the charge progress or selected-counter element used by the numeric and visibility receivers.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line61|mode	counterValuePaletteIndex	keep	The original chooses palette index three for zero counter change and four for nonzero change.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line62|flag	counterChangeVisible	keep	The original assigns zero or one here and passes it to the paired counter-change visibility operations.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line69|e0	leadingResultRowsBase	keep	This pointer addresses the row prefix used to construct the optional leading integer-counter row.
+local	UiWindow_ApplyAndDisplayEntryResults|local:UiWindow_ApplyAndDisplayEntryResults:line88|hv	itemMessageId	keep	The original adds the item-derived message offsets in this word before narrowing the result into the row halfword.
