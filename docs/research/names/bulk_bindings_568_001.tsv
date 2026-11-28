@@ -1,0 +1,35 @@
+param	Battle_CollectFootprintAdjacentTiles|param:Unit_UsesThreeByThreeFootprint|a	unit	keep	The original forwards the same unit handle in r0 to the footprint-category predicate.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|out	tilePairsOut	keep	The diamond collector conditionally stores accepted tile X and Y as consecutive output bytes.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|a	unit	keep	The diamond collector routes this handle to property 0x45 and the footprint exclusion predicate.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|m	radiusTiles	keep	The diamond collector iterates signed Manhattan radii through this operand while also narrowing its candidate-record copy to a byte.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|thr	heightDifferenceLimit	keep	The diamond collector stores this signed limit for its absolute surface-height difference test.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|x	centerTileX	keep	The diamond collector uses this argument as its X center and preserves signed-halfword narrowing of generated candidates.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFilteredDiamondTiles|y	centerTileY	keep	The diamond collector uses this argument as its Y center and preserves signed-halfword narrowing of generated candidates.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileDimensions|w	widthTilesOut	keep	Map_GetTileDimensions stores map byte 0x10 through its first output pointer.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileDimensions|h	heightTilesOut	keep	Map_GetTileDimensions stores map byte 0x11 through its second output pointer.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileInfo|buf	tileInfoOut	keep	Map_GetTileInfo clears and populates a 12-byte record through this output pointer.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileInfo|x	tileX	keep	Map_GetTileInfo forwards this operand as the tile column to validity, height and flag readers.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileInfo|y	tileY	keep	Map_GetTileInfo forwards this operand as the tile row to validity, height and flag readers.
+param	Battle_CollectFootprintAdjacentTiles|param:Unit_GetBattleSlotProperty|a	unit	keep	The original routes this unit handle through Unit_GetProperty to its battle-slot record.
+param	Battle_CollectFootprintAdjacentTiles|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The original supplies selector 0x45 to obtain the movement-profile pointer from the battle slot.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileHeightForMovementProfile|h	movementProfile	keep	The height receiver tests byte 0x1 of this property-0x45 pointer when interpreting tile height.
+param	Battle_CollectFootprintAdjacentTiles|param:Map_GetTileHeightForMovementProfile|buf	tileInfo	keep	The height receiver reads the tile record height byte, flag word and slope byte from this pointer.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|out	tilePairOut	keep	The receiver stores accepted tile X and Y bytes only when this output pointer is nonzero.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|x	tileX	keep	The receiver checks this signed tile column against zero and map width before narrowing it for tile lookup.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|y	tileY	keep	The receiver checks this signed tile row against zero and map height before narrowing it for tile lookup.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|w	mapWidthTiles	keep	The receiver rejects signed tile columns greater than or equal to this bound.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|h	mapHeightTiles	keep	The receiver rejects signed tile rows greater than or equal to this bound.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|thr	heightDifferenceLimit	keep	The receiver rejects an absolute surface-height difference greater than this signed limit.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_TestAndStoreHeightLimitedTile|ang	referenceHeight	keep	The receiver subtracts this center movement-profile height from the candidate tile surface height before taking the absolute value.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFootprintAdjacentTiles|out	tilePairsOut	keep	The original advances this optional output by two bytes per accepted tile and returns the count when it is null.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFootprintAdjacentTiles|a	unit	keep	The original uses this unit handle for the footprint test and property-0x45 height-profile lookup.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFootprintAdjacentTiles|x	centerTileX	keep	The original uses this X center for the four perimeter sides or forwards it to the radius-one diamond fallback.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFootprintAdjacentTiles|y	centerTileY	keep	The original uses this Y center for the four perimeter sides or forwards it to the radius-one diamond fallback.
+param	Battle_CollectFootprintAdjacentTiles|param:Battle_CollectFootprintAdjacentTiles|thr	heightDifferenceLimit	keep	The original forwards this signed limit unchanged to every perimeter test and the diamond fallback.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line12|cell	centerTileInfo	keep	The original fills this three-word stack buffer with the center tile information before reading its movement-profile height.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line13|sz	mapTileDimensionsHeightWidth	keep	The original places height at byte zero and width at byte one and forwards the bounds in width-height argument order.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line14|i	perimeterOffset	keep	The original iterates this signed offset from minus one through one on each of four perimeter sides.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line15|n	acceptedTileCount	keep	The original increments this count only on accepted tiles and uses twice the count as the optional output offset.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line16|ang	referenceHeight	keep	The original retains the center movement-profile height in this local for every perimeter comparison.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line18|t	candidateTileY	keep	The original reuses this signed local for generated perimeter Y coordinates.
+local	Battle_CollectFootprintAdjacentTiles|local:Battle_CollectFootprintAdjacentTiles:line19|t2	candidateTileX	keep	The original reuses this signed local for generated perimeter X coordinates.

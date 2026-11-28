@@ -1,0 +1,18 @@
+type	Battle_CanTraverseTileSearchStep|type|B	TileSearchTileInfoView	keep	The declared twelve-byte view matches the original tile-info output and preserves its hidden height byte and packed final word.
+field	Battle_CanTraverseTileSearchStep|field:S.b0|b0	traversalMode	keep	The original switches on profile byte zero to choose traversal checks without assigning a terrain-policy category.
+field	Battle_CanTraverseTileSearchStep|field:S.b1|b1	movementMode	keep	The original second profile byte controls flagged-surface exceptions, movement-height adjustment and connection tests.
+type	Battle_CanTraverseTileSearchStep|type|S	TileSearchMovementProfilePrefixView	keep	The declared profile view remains two bytes while the original step and drop helpers read signed limits at offsets 2 and 3 beyond it.
+param	Battle_CanTraverseTileSearchStep|param:is2|s	movementProfile	keep	The inline predicate reads the second profile byte through the same volatile view and compares it with numeric value 2.
+param	Battle_CanTraverseTileSearchStep|param:bit|h	unit	keep	The inline predicate passes this unit word to Unit_GetProperty with selector 8.
+param	Battle_CanTraverseTileSearchStep|param:bit|m	propertyMask	keep	The inline predicate masks the returned property word with this unchanged signed mask operand.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|a	destinationTileInfo	keep	The original first tile record supplies destination validity, flags and movement-profile height.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|b	sourceTileInfo	keep	The original second tile record supplies source height and is the second operand of the surface-connection receiver.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|d	sourceTileY	keep	The original retains this source Y for the signed delta and arithmetic-half-delta intermediate-row calculation.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|x	destinationTileX	keep	The original uses this destination X for byte-narrowed occupancy lookup and subtraction from source X.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|y	destinationTileY	keep	The original uses this destination Y for byte-narrowed occupancy lookup and subtraction from source Y.
+param	Battle_CanTraverseTileSearchStep|param:Battle_CanTraverseTileSearchStep|s	movementProfile	keep	The caller passes request+0x14 and the original forwards that address to height and four-byte profile-limit receivers.
+local	Battle_CanTraverseTileSearchStep|local:Battle_CanTraverseTileSearchStep:line20|sa	destinationHeight	keep	The original retains destination movement-profile height here and compares it unsigned with source height on the long-step path.
+local	Battle_CanTraverseTileSearchStep|local:Battle_CanTraverseTileSearchStep:line20|sb	sourceHeight	keep	The original retains source movement-profile height here for step, drop and intermediate-clearance comparisons.
+local	Battle_CanTraverseTileSearchStep|local:Battle_CanTraverseTileSearchStep:line20|m	surfaceConnectionFlags	keep	The original stores the connection receiver's word here and preserves its distinct 0xc000, 0x8000 and 0x4000 mask tests.
+local	Battle_CanTraverseTileSearchStep|local:Battle_CanTraverseTileSearchStep:line22|h2	midpointOccupyingUnit	keep	The original stores the intermediate tile's unit lookup result here before the footprint and raw property checks.
+local	Battle_CanTraverseTileSearchStep|local:Battle_CanTraverseTileSearchStep:line24|loc	midpointTileInfo	keep	The original fills this twelve-byte local at source plus arithmetic half-deltas and checks its validity, flags and adjusted height.
