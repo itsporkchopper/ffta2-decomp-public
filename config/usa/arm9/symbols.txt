@@ -6257,7 +6257,8 @@ gGxTexturePaletteBankPageBases kind:data(any) addr:0x02118878
 gGxTextureFirstBankPageBaseView kind:data(any) addr:0x02118888
 gGxTextureSecondBankPageBaseView kind:data(any) addr:0x0211888a
 gGxTextureFirstBlockPageCountView kind:data(any) addr:0x0211888c
-data_021189e8 kind:data(any) addr:0x021189e8
+SNDi_DecibelTable kind:data(any) addr:0x021189e8
+data_02118ae8 kind:data(any) addr:0x02118ae8
 gSndVolumeTable kind:data(any) addr:0x021190e8
 gFsDefaultCommandHandlers kind:data(any) addr:0x021193bc
 gFsOverlayDefaultDigestKey kind:data(any) addr:0x021193e0
@@ -7768,7 +7769,7 @@ gAudioStreamAlarmBufferIndex kind:bss addr:0x021277e8
 gAudioStreamRefillBufferIndex kind:bss addr:0x021277ec
 gAudioStreamFile kind:bss addr:0x021277f0
 gAudioStreamThread kind:bss addr:0x02127838
-data_02127cf8 kind:bss addr:0x02127cf8
+gAudioStreamThreadStackTop kind:bss addr:0x02127cf8
 gEfxAuxSharedPlaybackHeadAndResource kind:bss addr:0x02127cfc
 gEfxAuxTilePlaybackHeadAndResource kind:bss addr:0x02127d04
 gEfxCommonFirstHandleKey kind:bss addr:0x02127d0c
