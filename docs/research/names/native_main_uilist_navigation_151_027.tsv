@@ -1,0 +1,1 @@
+func	func_020b3ce8	UiList_GetTopRowStartIndex	keep	The original multiplies signed column count by vertical scroll row and the sole navigation caller adds its hit index to that flattened row base while horizontal scroll remains omitted.
