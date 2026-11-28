@@ -9,7 +9,7 @@ extern u32 UnitActor_GetDirection(UnitActorLoadAnimationActorPrefixView *);
 extern u32 UnitActor_LoadAnimationBindings(void *, UnitActorLoadAnimationActorPrefixView *, u32, u32, u32, u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(UnitActorLoadAnimationActorPrefixView *, u32);
 extern void *UnitActor_GetUnit(UnitActorLoadAnimationActorPrefixView *);
-extern u32 func_02065d80(void *);
+extern u32 Unit_GetFootprintAndRenderVariant(void *);
 extern u32 Unit_UsesThreeByTwoFootprint(void *);
 extern void UnitActor_UpdateSinglePieceDrawMode(UnitActorLoadAnimationActorPrefixView *, u32);
 extern void UnitActor_SetFogEnabled(UnitActorLoadAnimationActorPrefixView *, u32);
@@ -21,7 +21,7 @@ u32 UnitActor_LoadAnimation(void *actorManager, UnitActorLoadAnimationActorPrefi
     loadResult = UnitActor_LoadAnimationBindings(actorManager, actor, animationId, b, 0, c, UnitActor_GetDirection(actor), secondaryLayerPaletteLoadingEnabled, savedPaletteUpdatesEnabled);
     if (loadResult == 0) return loadResult;
     UnitActor_SetPaletteUpdatesEnabled(actor, savedPaletteUpdatesEnabled);
-    if (func_02065d80(UnitActor_GetUnit(actor)) == 2) {
+    if (Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor)) == 2) {
         if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(actor)) == 0) {
             actor->animationEntry->animation->animationFlags |= 0x80000;
         }

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[4]; s16 serial; } C;
-extern void func_0203a24c(C *);
+extern void EfxCommand_NoopCleanup(C *);
 extern void Mem_FreeAny(C *);
 extern void EfxNode_ReleaseExceptSerial(s32);
 void EfxSequence_ReleaseCommandsExceptSerial(C **commands, s32 serial) {
@@ -10,7 +10,7 @@ void EfxSequence_ReleaseCommandsExceptSerial(C **commands, s32 serial) {
     goto cond;
 body:
     if (commands[i] != 0 && serial != commands[i]->serial) {
-        func_0203a24c(commands[i]);
+        EfxCommand_NoopCleanup(commands[i]);
         Mem_FreeAny(commands[i]);
         commands[i] = 0;
     }

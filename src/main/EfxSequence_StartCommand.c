@@ -6,7 +6,7 @@ extern L *gEfxCurrentSequenceContext;
 extern C *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(C *, s32, s32, s32);
 extern s32 EfxCommand_StartPlayback(C *, s32);
-extern void func_0203a24c(C *);
+extern void EfxCommand_NoopCleanup(C *);
 extern void Mem_FreeAny(C *);
 
 s32 EfxSequence_StartCommand(L *sequence, s32 descriptor, u8 tag, u8 c, u8 d) {
@@ -24,7 +24,7 @@ body:
         sequence->commands[i]->f0f = d;
         if (EfxCommand_StartPlayback(sequence->commands[i], i) == 0) {
             if (sequence->commands[i] != 0) {
-                func_0203a24c(sequence->commands[i]);
+                EfxCommand_NoopCleanup(sequence->commands[i]);
                 Mem_FreeAny(sequence->commands[i]);
                 sequence->commands[i] = 0;
             }

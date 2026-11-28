@@ -13,7 +13,7 @@ extern s32 UnitActor_SwitchAnimation(void *actorManager, void *actor, u32 animat
 extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 UnitActor_IsBelowFlaggedTileSurface(void *actor);
 extern void UnitActor_GetTilePosition(void *actor, u8 *tileXOut, u8 *tileYOut);
-extern s32 func_02065d80(void *unit);
+extern s32 Unit_GetFootprintAndRenderVariant(void *unit);
 extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *frameSequenceManager, u32 tileX, u32 tileY, u32 c, u32 d);
 extern void UnitActor_UpdateSinglePieceDrawMode(void *actor, u32 singlePieceRequested);
 extern void UnitActor_QueueCurrentAnimation(void *actorManager, void *actor);
@@ -148,7 +148,7 @@ body:
                 if (!(actor->actorFlags & 4)) {
                     actor->actorFlags |= 4;
                     UnitActor_GetTilePosition(actor, &enteringSurfaceTileX, &enteringSurfaceTileY);
-                    UnitActorManager_QueueFrameSequenceAtTile(actorManager + 0x228 + 0x2400, enteringSurfaceTileX, enteringSurfaceTileY, func_02065d80(UnitActor_GetUnit(actor)) != 0, 1);
+                    UnitActorManager_QueueFrameSequenceAtTile(actorManager + 0x228 + 0x2400, enteringSurfaceTileX, enteringSurfaceTileY, Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor)) != 0, 1);
                     actor->d2 = 0;
                     actor->d4 = 0;
                     actor->d6 = 0;
@@ -157,7 +157,7 @@ body:
             } else if (actor->actorFlags & 4) {
                 actor->actorFlags &= ~4;
                 UnitActor_GetTilePosition(actor, &leavingSurfaceTileX, &leavingSurfaceTileY);
-                UnitActorManager_QueueFrameSequenceAtTile(actorManager + 0x228 + 0x2400, leavingSurfaceTileX, leavingSurfaceTileY, func_02065d80(UnitActor_GetUnit(actor)) != 0, 0);
+                UnitActorManager_QueueFrameSequenceAtTile(actorManager + 0x228 + 0x2400, leavingSurfaceTileX, leavingSurfaceTileY, Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor)) != 0, 0);
                 actor->d2 = 0;
                 actor->d4 = 0;
                 actor->d6 = 0;

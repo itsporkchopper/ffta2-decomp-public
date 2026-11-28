@@ -16,7 +16,7 @@ extern EfxUntaggedCommandSequencePrefixView *gEfxCurrentSequenceContext;
 extern void *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(void *, void *, s32, s32);
 extern s32 EfxCommand_StartPlayback(void *, s32);
-extern void func_0203a24c(void *);
+extern void EfxCommand_NoopCleanup(void *);
 extern void Mem_FreeAny(void *);
 
 void EfxSequence_StartUntaggedCommand(EfxUntaggedCommandSequencePrefixView *sequence, void *commandResource, s32 attachmentContextIndex)
@@ -36,7 +36,7 @@ body:
         ((u8 *)sequence->commandSlots[commandSlotIndex])[0xd] = 0;
         if (EfxCommand_StartPlayback(sequence->commandSlots[commandSlotIndex], commandSlotIndex) == 0) {
             if (sequence->commandSlots[commandSlotIndex] != 0) {
-                func_0203a24c(sequence->commandSlots[commandSlotIndex]);
+                EfxCommand_NoopCleanup(sequence->commandSlots[commandSlotIndex]);
                 Mem_FreeAny(sequence->commandSlots[commandSlotIndex]);
                 sequence->commandSlots[commandSlotIndex] = 0;
             }

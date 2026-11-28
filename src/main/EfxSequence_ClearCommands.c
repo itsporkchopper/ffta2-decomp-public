@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void EfxSequence_NoopCommandCleanup(void *);
-extern void func_0203a24c(void *);
+extern void EfxCommand_NoopCleanup(void *);
 extern void Mem_FreeAny(void *);
 
 void EfxSequence_ClearCommands(void **o)
@@ -16,7 +16,7 @@ void EfxSequence_ClearCommands(void **o)
 body:
     q = o[i];
     if (q != 0) {
-        func_0203a24c(q);
+        EfxCommand_NoopCleanup(q);
         Mem_FreeAny(q);
         o[i] = (void *)z;
     }

@@ -2,7 +2,7 @@
 typedef struct { u16 itemType; u8 pad[6]; u16 spriteResourceId; } UnitActorActionItemVisualPrefixView;
 extern UnitActorActionItemVisualPrefixView *ItemData_GetRecord(s32 itemId);
 extern u32 UnitActor_GetUnit(u32 actor);
-extern s32 func_02065d80(u32 unit);
+extern s32 Unit_GetFootprintAndRenderVariant(u32 unit);
 u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemId, s32 animationVariant, u16 *layerResourceIdOut, u16 *layerAnimationIdOut)
 {
     UnitActorActionItemVisualPrefixView *itemRecord;
@@ -107,7 +107,7 @@ u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemI
         *layerAnimationIdOut = 3;
         return 9;
     case 0xfffa:
-        if (func_02065d80(UnitActor_GetUnit(actor)) == 0) return 0x42;
+        if (Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor)) == 0) return 0x42;
         return 0x23;
     case 0xff:
     case 0xfffe:

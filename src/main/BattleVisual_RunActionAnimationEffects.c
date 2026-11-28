@@ -77,7 +77,7 @@ extern s32 BattleVisual_FirstUnitResultHasMultiplePresentationSteps(ActionInputA
 extern s32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 *a);
 extern s32 UnitActor_IsBelowFlaggedTileSurfaceByUnit(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern s32 func_02065d80(u32 a);
+extern s32 Unit_GetFootprintAndRenderVariant(u32 a);
 extern void UnitActorManager_QueueFrameSequenceAtTile(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern s32 UnitActor_IsAnimationFinished(u32 a);
 extern s32 UnitActor_IsAnimationPaused(u32 a);
@@ -417,14 +417,14 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
         tileFrameCueFourteenHandled = 1;
         if (UnitActor_IsBelowFlaggedTileSurfaceByUnit(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &tilePositionPairs[3], &tilePositionPairs[2]);
-            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, tilePositionPairs[3], tilePositionPairs[2], func_02065d80(actionContext->unit) != 0, 1);
+            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, tilePositionPairs[3], tilePositionPairs[2], Unit_GetFootprintAndRenderVariant(actionContext->unit) != 0, 1);
         }
     }
     if (tileFrameCueThirteenHandled == 0 && Array_ContainsS16(animationEventBuffer, animationEventCount, 0xd) != 0) {
         tileFrameCueThirteenHandled = 1;
         if (UnitActor_IsBelowFlaggedTileSurfaceByUnit(actionContext->unit) != 0) {
             Unit_GetTilePosition(actionContext->unit, &tilePositionPairs[1], &tilePositionPairs[0]);
-            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, tilePositionPairs[1], tilePositionPairs[0], func_02065d80(actionContext->unit) != 0, 0);
+            UnitActorManager_QueueFrameSequenceAtTile((u8 *)battleContext + 0x3e0 + 0xc000, tilePositionPairs[1], tilePositionPairs[0], Unit_GetFootprintAndRenderVariant(actionContext->unit) != 0, 0);
         }
     }
     if (unitStepCueNineHandled == 0 && Array_ContainsS16(animationEventBuffer, animationEventCount, 9) != 0) {

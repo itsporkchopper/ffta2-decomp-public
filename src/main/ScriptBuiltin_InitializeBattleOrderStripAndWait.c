@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32 a); } BattleOrderStripWaitTaskPrefixView;
 extern void Battle_ClearCurrentUnitSetMarker(void);
 extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
 extern u8 *Battle_GetContext(void);
-extern void UnitSelection_WaitUntilIdle(u32 a);
+extern void UnitSelection_WaitUntilIdle(u32 taskContextAddress);
 s32 ScriptBuiltin_InitializeBattleOrderStripAndWait(void)
 {
-    s32 t;
+    s32 yieldDelay;
     Battle_ClearCurrentUnitSetMarker();
-    t = 1;
+    yieldDelay = 1;
 w:
     if (MenuGraphics_InitializeBattleOrderUnitStrip() == 0) {
-        ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+        ((BattleOrderStripWaitTaskPrefixView *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->yieldCallback(yieldDelay);
         goto w;
     }
     UnitSelection_WaitUntilIdle(*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));

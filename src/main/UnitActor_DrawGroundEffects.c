@@ -26,7 +26,7 @@ extern BOOL UnitActor_IsFogEnabled(GroundEffectActorView *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
 extern s32 SpriteFrame_DrawUnrotated(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL SpriteAnim_ResourceDisablesDirectionFlips(u32);
-extern u8 func_02065d80(u32);
+extern u8 Unit_GetFootprintAndRenderVariant(u32);
 typedef struct { u8 pad[4]; u32 tileFlags; u8 firstSlopeCode, secondSlopeCode; u8 pad2[2]; } GroundEffectTileInfoView;
 void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
 {
@@ -104,7 +104,7 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
         drawFlags = 1;
         if (worldHeight < r6) r6 = worldHeight;
         UnitActor_UpdateProjectedPositionAndDepth(actor, x, r6, worldZ, 0, &actor->firstPieceDepth);
-        r5 = func_02065d80(UnitActor_GetUnit(actor));
+        r5 = Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor));
         if (r5 <= 1) {
             frameSet = *(u32 *)(actorManager + 0x26a4);
             usePieceDepth = 0;

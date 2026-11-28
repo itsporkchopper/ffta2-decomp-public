@@ -27,7 +27,7 @@ typedef struct {
 } EfxSequenceRestartStatePrefixView;
 extern EfxSequenceRestartStatePrefixView *gEfxCurrentSequenceContext;
 extern struct { u8 pad[0x1ef]; u8 attachmentCount; u8 pad2[0xc]; s32 firstTimedCommandSerial; } *gEfxCurrentInstance;
-extern void func_0203a24c(void *);
+extern void EfxCommand_NoopCleanup(void *);
 extern void Mem_FreeAny(void *);
 extern void EfxSequence_StartUntaggedCommand(EfxSequenceRestartStatePrefixView *, void *, s32);
 extern s32 Efx_GetInitialOrExternalInputValue(s32);
@@ -48,7 +48,7 @@ void EfxSequence_Restart(EfxSequenceRestartStatePrefixView *sequence)
     goto c1;
 b1:
     if (sequence->commands[i] != 0) {
-        func_0203a24c(sequence->commands[i]);
+        EfxCommand_NoopCleanup(sequence->commands[i]);
         Mem_FreeAny(sequence->commands[i]);
         sequence->commands[i] = (void *)z;
     }

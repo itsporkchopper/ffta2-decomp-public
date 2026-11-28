@@ -1,4 +1,4 @@
 #include "types.h"
-void func_0203a24c(void *p) {
+void EfxCommand_NoopCleanup(void *p) {
     if (p == 0) return;
 }

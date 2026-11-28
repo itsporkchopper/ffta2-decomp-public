@@ -70,7 +70,7 @@ extern struct { u32 f0; u32 activeNodeHeadAddress; } *gEfxCurrentNodeContext;
 extern s32 EfxCommand_AdvancePlayback(void *, s32, s32);
 extern s32 EfxNode_RequestTransformKeyRelease(s32, s32);
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
-extern void func_0203a24c(void *);
+extern void EfxCommand_NoopCleanup(void *);
 extern void Mem_FreeAny(void *);
 extern void EfxSequence_StartUntaggedCommand(EfxSequenceUpdateStateView *, void *, s32);
 extern s32 Efx_GetInitialOrExternalInputValue(s32);
@@ -119,7 +119,7 @@ ck:
                     if (commandEntryIndex < entryCount) goto bk;
                 }
                 if (((void **)gEfxCurrentSequenceContext)[i] != 0) {
-                    func_0203a24c(command);
+                    EfxCommand_NoopCleanup(command);
                     Mem_FreeAny(command);
                     sequence->commands[i] = 0;
                 }
