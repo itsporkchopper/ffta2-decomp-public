@@ -34,7 +34,7 @@ extern s32 DualScreen3D_IsEffectResourceReady(void);
 extern s32 SndPlayer_FinishArchiveLoad(void);
 extern void DualScreen3D_CreateEffectInstance(void);
 extern s32 DualScreen3D_IsEffectActive(void);
-extern void func_020880bc(s32, s32);
+extern void Graphics_RequestBlackModeFadeIn(s32, s32);
 extern s32 DualScreen3D_PollEffectFinished(void);
 extern void Graphics_FadeToWhite(s32, s32);
 extern s32 GraphicsHeap_GetUsedSizeById(s32);
@@ -56,7 +56,7 @@ extern void Map_RequestTexturePaletteReload(void);
 extern s32 Map_IsTexturePaletteReloadPending(void);
 extern s32 Map_IsLoaded(void);
 extern s32 DualScreen3D_FinishCommonBankLoads(void);
-extern void func_020880f0(s32, s32);
+extern void Graphics_RequestWhiteModeFadeIn(s32, s32);
 extern s32 DualScreen3D_StepTimedSequenceCallback(void);
 
 #define WAIT(n) (self->w)(n)
@@ -157,7 +157,7 @@ void DualScreen3D_RunEffectTask(S *self)
         WAIT(1);
     }
     do { WAIT(1); } while (DualScreen3D_IsEffectActive() == 0);
-    func_020880bc(3, 0xa);
+    Graphics_RequestBlackModeFadeIn(3, 0xa);
     for (;;) {
         if (DualScreen3D_PollEffectFinished() != 0) {
             Graphics_FadeToWhite(3, 0);
@@ -217,7 +217,7 @@ lc2:
     if (p != 0) goto lb2;
     Map_SetEnvironmentLayerAlpha(1, 0x1f);
     GraphicsTransfer_SetImmediateMode(0);
-    func_020880f0(3, 0x3c);
+    Graphics_RequestWhiteModeFadeIn(3, 0x3c);
     UNTIL(Graphics_IsScreenFadeComplete(3));
     WHILE(DualScreen3D_StepTimedSequenceCallback());
     gDualScreen3DEffectStatus = 5;

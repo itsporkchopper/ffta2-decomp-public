@@ -22,7 +22,7 @@ extern void MenuGraphics_BeginUnitBg2ImageLoad(u32);
 extern u32 Mem_AllocSigned(s32, s32);
 extern s32 MenuGraphics_FinishMirroredUnitBg2Images(u32, u32);
 extern void Mem_FreeThunk(u32);
-extern void func_020880bc(s32, s32);
+extern void Graphics_RequestBlackModeFadeIn(s32, s32);
 extern s32 Graphics_IsScreenFadeComplete(s32);
 void MenuGraphics_RunSubDisplaySetupTask(T *s)
 {
@@ -85,7 +85,7 @@ c8: if (MenuGraphics_FinishMirroredUnitBg2Images(p, q) == 0) goto b8;
         Mem_FreeThunk(p);
         Mem_FreeThunk(q);
     }
-    func_020880bc(2, 0x1e);
+    Graphics_RequestBlackModeFadeIn(2, 0x1e);
     if (Graphics_IsScreenFadeComplete(2) == 0) s->cb(1);
     gMenuGraphicsSubDisplaySetupStateStorage.a = 1;
 }

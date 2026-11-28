@@ -18,8 +18,8 @@ extern s32 Graphics_IsScreenFadeComplete(s32);
 extern s32 Graphics_GetScreenBlendBrightness(s32);
 extern void Graphics_FadeToBlack(s32, s32);
 extern void Graphics_FadeToWhite(s32, s32);
-extern void func_020880bc(s32, s32);
-extern void func_020880f0(s32, s32);
+extern void Graphics_RequestBlackModeFadeIn(s32, s32);
+extern void Graphics_RequestWhiteModeFadeIn(s32, s32);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_StopSceneTask(void);
 extern void MenuGraphics_StartSceneTask(void);
@@ -190,9 +190,9 @@ b1:
 e1:
     if (gMenuGraphicsControl.fc != 0) goto b1;
     if (gMenuTransitionBlackFadeEnabled != 0) {
-        func_020880bc(2, 0xa);
+        Graphics_RequestBlackModeFadeIn(2, 0xa);
     } else {
-        func_020880f0(2, 0xa);
+        Graphics_RequestWhiteModeFadeIn(2, 0xa);
         gMenuTransitionBlackFadeEnabled = 1;
     }
     goto e2;

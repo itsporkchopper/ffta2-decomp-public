@@ -34,7 +34,7 @@ extern s32 Obj_GetWindowChoiceIndexById(u32 h);
 extern void Obj_SetChoiceDisabledWithTextColorById(u32 h, s32 a, s32 b);
 extern void Obj_SetScreenOverlayAlphaById(u32 h, s32 v);
 extern void Graphics_FadeToBlack(s32, s32);
-extern void func_020880bc(s32, s32);
+extern void Graphics_RequestBlackModeFadeIn(s32, s32);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 extern s32 Obj_GetChoiceIndexById(u32 h);
@@ -99,7 +99,7 @@ w2:
         task->yieldCallback(1);
     } else {
         set_en();
-        func_020880bc(2, 0);
+        Graphics_RequestBlackModeFadeIn(2, 0);
         Obj_SetScreenOverlayAlphaById(windowId, 0);
     }
     Obj_CloseAndDestroy(task, &windowId, 0);
