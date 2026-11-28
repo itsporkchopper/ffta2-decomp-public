@@ -1,0 +1,1 @@
+data	data_0211bf5c	gEfxCurrentResourceKind	keep	With the cut at 0x0211bf5c, the original four-byte word initialized to 9 records kinds 0, 1, and 3 for current-resource load and consumers while the preceding two bytes and unchecked mapped-sequence reads through this word retain their original views.

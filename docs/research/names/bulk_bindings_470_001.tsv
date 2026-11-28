@@ -1,0 +1,2 @@
+field	MenuGraphics_DrawAndAdvanceSubDisplayTransitions|field|b1	statusAndUnitDetailsFlags	keep	The original renderer tests bits 1 and 2 at 0x864 for status and unit-detail drawing while this declaration retains their combined two-bit view.
+field	MenuGraphics_DrawAndAdvanceSubDisplayTransitions|field|b8	unitPreviewPresentationActive	keep	The preview presentation task clears mask 0x100 at 0x864 after its resource-release path and this declaration selects that same bit.

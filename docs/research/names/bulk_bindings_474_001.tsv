@@ -1,0 +1,5 @@
+field	Efx_BeginCurrentResourceLoad|field|w14	currentResourceHandle	keep	The original word at predecessor offset 0x14 receives the pool-load handle and supplies the readiness, sequence and release receivers with the existing zero guard.
+field	Efx_BeginCurrentResourceLoad|field|b18	skipCompletionWait	keep	The original creator copies its request byte to predecessor offset 0x18 and the completion poll returns one immediately only when that byte equals one.
+field	Efx_BeginCurrentResourceLoad|field|b19	currentSequenceSelector	keep	The original sequence starter narrows its selector with strb at predecessor offset 0x19 before forwarding the full selector to the handle-sequence receiver.
+field	Efx_BeginCurrentResourceLoad|field|w80	currentResourceKind	keep	The original predecessor-offset-0x80 word records the current resource kind used by readiness and instance-creation routing with the kind-zero special path preserved.
+param	Efx_BeginCurrentResourceLoad|param:Efx_BeginCurrentResourceLoad|a2	sequenceResourceIndex	keep	The original r2 argument reaches the pool request byte at 0x20 with the existing 0xff-to-one substitution and byte narrowing.

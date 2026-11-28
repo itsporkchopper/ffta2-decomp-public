@@ -1,0 +1,1 @@
+field	MenuGraphics_PollSubTilemapSceneRestart|field|f4c	restartRequired	keep	The original nonzero word at predecessor offset 0x4c selects shutdown and task restart before clearing, while readiness completion sets it for the next restart.
