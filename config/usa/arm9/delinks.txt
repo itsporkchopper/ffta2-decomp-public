@@ -11332,7 +11332,7 @@ src/main/EventPath_GetBuffer.c:
     complete
     .text       start:0x0209157c end:0x020915b8
 
-src/main/func_020915b8.c:
+src/main/EventPath_MarkBuildActivity.c:
     complete
     .text       start:0x020915b8 end:0x020915f0
 
