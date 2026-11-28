@@ -2,14 +2,14 @@
 
 typedef struct {
     u8 pad0[0x20];
-    s32 f20;
+    s32 taskActive;
     u8 pad1[4];
-    s32 f28;
-    s32 f2c;
+    s32 permissionViewRequested;
+    s32 shutdownRequested;
     u8 pad2[8];
-    s32 f38;
-    s32 f3c;
-} G;
+    s32 fullRefreshRequested;
+    s32 ready;
+} ItemInfoPermissionViewStatePrefixView;
 
 typedef struct {
     u8 pad[0x18];
@@ -19,17 +19,17 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x1c];
-    s32 f1c;
-    s32 f20;
-    u32 b0 : 1;
+    s32 screenOffset;
+    s32 allocationHeapId;
+    u32 heapIdOverrideEnabled : 1;
     u32 b1 : 1;
-    u32 b2 : 1;
-} E;
+    u32 useResourceHeap : 1;
+} ItemInfoPermissionTilemapLoadRecordView;
 
-extern G gItemInfoState;
+extern ItemInfoPermissionViewStatePrefixView gItemInfoState;
 extern A gItemInfoUnitTypeEquipmentPermissionPaletteLoad;
 extern A gItemInfoUnitTypeEquipmentPermissionCharacterLoad;
-extern E gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[2];
+extern ItemInfoPermissionTilemapLoadRecordView gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[2];
 extern void Bg_ConfigureSubLayout(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
@@ -46,12 +46,12 @@ extern s32 MenuGraphics_PollCharacterTransfer(void *);
 extern s32 MenuGraphics_PollTilemapTransfer(void *);
 extern void ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps(void);
 
-void ItemInfo_RunUnitTypeEquipmentPermissionViewTask(u8 *o)
+void ItemInfo_RunUnitTypeEquipmentPermissionViewTask(u8 *task)
 {
     s32 s;
-    gItemInfoState.f20 = 1;
-    gItemInfoState.f3c = 0;
-    gItemInfoState.f2c = 0;
+    gItemInfoState.taskActive = 1;
+    gItemInfoState.ready = 0;
+    gItemInfoState.shutdownRequested = 0;
     Bg_ConfigureSubLayout(4);
     MI_CpuFill8(&gItemInfoUnitTypeEquipmentPermissionPaletteLoad, 0, 0x24);
     gItemInfoUnitTypeEquipmentPermissionPaletteLoad.f18 = -1;
@@ -59,15 +59,15 @@ void ItemInfo_RunUnitTypeEquipmentPermissionViewTask(u8 *o)
     MI_CpuFill8(&gItemInfoUnitTypeEquipmentPermissionCharacterLoad, 0, 0x24);
     gItemInfoUnitTypeEquipmentPermissionCharacterLoad.f1c = -1;
     MI_CpuFill8(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0], 0, 0x28);
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].f1c = -1;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].f20 = 5;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].b2 = 1;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].b0 = 1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].screenOffset = -1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].allocationHeapId = 5;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].useResourceHeap = 1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0].heapIdOverrideEnabled = 1;
     MI_CpuFill8(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1], 0, 0x28);
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].f1c = -1;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].f20 = 5;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].b2 = 1;
-    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].b0 = 1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].screenOffset = -1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].allocationHeapId = 5;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].useResourceHeap = 1;
+    gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1].heapIdOverrideEnabled = 1;
     MenuGraphics_BeginResourceLoad(&gItemInfoUnitTypeEquipmentPermissionPaletteLoad, 0x41, 2);
     MenuGraphics_BeginResourceLoad(&gItemInfoUnitTypeEquipmentPermissionCharacterLoad, 0x42, 2);
     MenuGraphics_BeginResourceLoad(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0], 0x43, 2);
@@ -78,12 +78,12 @@ void ItemInfo_RunUnitTypeEquipmentPermissionViewTask(u8 *o)
             && MenuGraphics_FinishCharacterLoad(&gItemInfoUnitTypeEquipmentPermissionCharacterLoad) != 0
             && MenuGraphics_FinishTilemapLoad(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0]) != 0
             && MenuGraphics_FinishTilemapLoad(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1]) != 0) break;
-        (*(void (**)(s32))(o + 0xc))(1);
+        (*(void (**)(s32))(task + 0xc))(1);
     }
     s = 1;
     goto c1;
 b1:
-    (*(void (**)(s32))(o + 0xc))(s);
+    (*(void (**)(s32))(task + 0xc))(s);
 c1:
     if (ItemInfo_PollSharedGraphicsLoad() == 0) goto b1;
     MenuGraphics_QueueSubBgPalette(&gItemInfoUnitTypeEquipmentPermissionPaletteLoad);
@@ -95,19 +95,19 @@ c1:
             && MenuGraphics_PollCharacterTransfer(&gItemInfoUnitTypeEquipmentPermissionCharacterLoad) != 0
             && MenuGraphics_PollTilemapTransfer(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[0]) != 0
             && MenuGraphics_PollTilemapTransfer(&gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad[1]) != 0) break;
-        (*(void (**)(s32))(o + 0xc))(1);
+        (*(void (**)(s32))(task + 0xc))(1);
     }
     ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps();
-    gItemInfoState.f3c = 1;
+    gItemInfoState.ready = 1;
     goto c2;
 b2:
-    if (gItemInfoState.f38 != 0) {
-        gItemInfoState.f38 = 0;
+    if (gItemInfoState.fullRefreshRequested != 0) {
+        gItemInfoState.fullRefreshRequested = 0;
         ItemInfo_UpdateUnitTypeEquipmentPermissionTilemaps();
     }
-    (*(void (**)(s32))(o + 0xc))(1);
+    (*(void (**)(s32))(task + 0xc))(1);
 c2:
-    if (gItemInfoState.f2c == 0) goto b2;
-    gItemInfoState.f20 = 0;
-    gItemInfoState.f28 = 0;
+    if (gItemInfoState.shutdownRequested == 0) goto b2;
+    gItemInfoState.taskActive = 0;
+    gItemInfoState.permissionViewRequested = 0;
 }

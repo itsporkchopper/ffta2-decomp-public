@@ -4,19 +4,19 @@ extern struct { u8 pageIndex, pageCount; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 v
 extern struct { u32 detailView; u32 pad; u32 f8; } gItemInfoDetailPanel;
 extern u8 gItemInfoStatComparison[];
 extern u32 gItemInfoRememberedDetailView;
-typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } S;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } ItemInfoViewTaskYieldContext;
 
 extern void ItemInfo_PrepareView();
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void ItemInfo_LoadViewGraphics(s32 a, S *s);
-extern void ItemInfo_RequestDetailView(u32 a);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern void ItemInfo_LoadViewGraphics(s32 viewSelector, ItemInfoViewTaskYieldContext *yieldContext);
+extern void ItemInfo_RequestDetailView(u32 detailView);
 extern void ItemInfo_UpdateDetailTransition(void);
 extern void ItemInfo_UpdateUnitLabels(void);
-extern void ItemInfo_RebuildDetailContent(u32 a);
+extern void ItemInfo_RebuildDetailContent(u32 detailMode);
 extern void ItemInfo_DrawUnitStats(void);
-extern void ItemInfo_DrawSprites(s32 a);
+extern void ItemInfo_DrawSprites(s32 refreshOamRange);
 
-void ItemInfo_RunUnitViewTask(S *task)
+void ItemInfo_RunUnitViewTask(ItemInfoViewTaskYieldContext *task)
 {
     gItemInfoState.viewKind = 1;
     ItemInfo_PrepareView();

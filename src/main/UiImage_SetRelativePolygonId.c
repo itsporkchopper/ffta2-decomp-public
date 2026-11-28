@@ -10,13 +10,13 @@ typedef struct {
     s32 f14;
     u8 pad18[2];
     u8 b1a;
-    u8 b1b;
+    u8 polygonId;
     u8 b1c;
     u8 b1d;
     u16 h1e;
-} O;
+} UiImageRelativePolygonIdPrefixView;
 
-void UiImage_SetRelativePolygonId(O *o, u8 v)
+void UiImage_SetRelativePolygonId(UiImageRelativePolygonIdPrefixView *image, u8 polygonIdOffset)
 {
-    o->b1b = v + 0x1c;
+    image->polygonId = polygonIdOffset + 0x1c;
 }

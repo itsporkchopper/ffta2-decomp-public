@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void ItemInfo_RunItemViewTask(void *s);
-extern void Task_Create(s32 a, void *f, u32 b, u32 c);
+extern void ItemInfo_RunItemViewTask(void *yieldContext);
+extern void Task_Create(s32 heapId, void *taskEntryPoint, u32 stackByteCount, u32 taskId);
 
 void ItemInfo_StartItemViewTask(void)
 {

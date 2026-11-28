@@ -4,7 +4,7 @@ typedef struct {
     u8 pad0[0x10];
     u8 firstColorIndex;
     u8 secondColorIndex;
-    u8 b12;
+    u8 paletteIndexOverridePlusOne;
     u8 b13;
     u8 textureId;
     u8 rectIndex;
@@ -45,9 +45,9 @@ typedef struct {
     u8 b21;
 } UiImageInitAccess;
 
-extern UiTextureFormatAccess *UiResource_ResolveTexture(u32 a, u32 b);
-extern UiTextureRectSizeAccess *UiTexture_GetRect(UiTextureFormatAccess *p, u32 b);
-extern void UiImage_SetColorIndices(UiImageInitAccess *o, u32 a, u32 b, u32 c);
+extern UiTextureFormatAccess *UiResource_ResolveTexture(u32 resourceAddress, u32 textureId);
+extern UiTextureRectSizeAccess *UiTexture_GetRect(UiTextureFormatAccess *texture, u32 rectIndex);
+extern void UiImage_SetColorIndices(UiImageInitAccess *image, u32 firstColorIndex, u32 secondColorIndex, u32 cornerColorMode);
 
 void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
 {
@@ -60,10 +60,10 @@ void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
     image->opacityWeight = descriptor->opacityWeight;
     {
         u8 paletteIndex;
-        if (descriptor->b12 == 0) {
+        if (descriptor->paletteIndexOverridePlusOne == 0) {
             paletteIndex = descriptor->defaultPaletteIndex;
         } else {
-            paletteIndex = descriptor->b12 - 1;
+            paletteIndex = descriptor->paletteIndexOverridePlusOne - 1;
         }
         image->paletteIndex = paletteIndex;
     }

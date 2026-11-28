@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { u32 unit; s16 x; s16 y; s16 yVelocity; s16 targetX; s16 xStep; u8 pad[2]; u8 statusIconState[0x1c]; u8 affineIndex; u8 unitMaskOneSet : 1; u8 pad2[2]; } MenuGraphicsUnitStripSlotView;
+typedef struct { u32 unit; s16 x; s16 y; s16 yVelocity; s16 targetX; s16 xStep; u8 pad[2]; u8 statusIconState[0x1c]; u8 affineIndex; u8 alternateSpriteVariant : 1; u8 pad2[2]; } MenuGraphicsUnitStripSlotView;
 typedef struct {
     MenuGraphicsUnitStripSlotView stripSlots[9];
     s32 stripState; u32 pad0; s32 primaryScaleFx12; s32 primaryScaleStepFx12; s32 secondaryScaleFx12; s32 secondaryScaleStepFx12; u8 transitionPending; u8 transitionUnitCount;
@@ -282,7 +282,7 @@ b3g:
 c3g:
             if (transitionUnitIndex < transitionContext->transitionUnitCount) goto b3g;
             stripSlot->unit = transitionContext->replacementUnits[scanIndex];
-            stripSlot->unitMaskOneSet = (Unit_GetProperty(stripSlot->unit, 8) & 1) != 0;
+            stripSlot->alternateSpriteVariant = (Unit_GetProperty(stripSlot->unit, 8) & 1) != 0;
             stripSlot->x = gMenuGraphicsUnitStripFirstSlotX[scanIndex + transitionUnitSkipCount];
             stripSlot->targetX = gMenuGraphicsUnitStripFirstSlotX[scanIndex];
             if (scanIndex == 4) {

@@ -3,16 +3,16 @@
 typedef struct {
     u32 pad[2];
     s32 mode;
-    void (*cb)(s32);
-} Cb;
+    void (*yieldCallback)(s32);
+} MenuTransitionTaskPrefixView;
 
 extern s32 gMenuTransitionBlackFadeEnabled;
-extern struct { u32 f0; u32 f4; u32 f8; u32 fc; } gMenuGraphicsControl;
+extern struct { u32 f0; u32 f4; u32 transitionActive; u32 completionHold; } gMenuGraphicsControl;
 
 #define XC2(a, b) a##b
 #define XC(a, b) XC2(a, b)
-#define WAIT_Z(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() == 0) goto XC(b, __LINE__)
-#define WAIT_NZ(f) goto XC(c, __LINE__); XC(b, __LINE__): p->cb(1); XC(c, __LINE__): if (f() != 0) goto XC(b, __LINE__)
+#define WAIT_Z(f) goto XC(c, __LINE__); XC(b, __LINE__): task->yieldCallback(1); XC(c, __LINE__): if (f() == 0) goto XC(b, __LINE__)
+#define WAIT_NZ(f) goto XC(c, __LINE__); XC(b, __LINE__): task->yieldCallback(1); XC(c, __LINE__): if (f() != 0) goto XC(b, __LINE__)
 
 extern s32 Graphics_IsScreenFadeComplete(s32);
 extern s32 Graphics_GetScreenBlendBrightness(s32);
@@ -43,12 +43,12 @@ extern void Shop_OpenSelectedPreview(void);
 extern s32 Shop_IsPreviewReady(void);
 extern void Shop_StopSubDisplayPreview(void);
 
-void MenuTransition_RunTask(Cb *p)
+void MenuTransition_RunTask(MenuTransitionTaskPrefixView *task)
 {
-    s32 mode = p->mode;
+    s32 mode = task->mode;
     goto c0;
 b0:
-    p->cb(1);
+    task->yieldCallback(1);
 c0:
     if (Graphics_IsScreenFadeComplete(2) == 0) goto b0;
     if (Graphics_GetScreenBlendBrightness(2) != 0) goto b0;
@@ -59,7 +59,7 @@ c0:
     }
     goto c3;
 b3:
-    p->cb(1);
+    task->yieldCallback(1);
 c3:
     if (Graphics_IsScreenFadeComplete(2) == 0) goto b3;
     MenuGraphics_ResetSubDisplay();
@@ -98,7 +98,7 @@ c3:
     case 7:
         ItemInfo_StopItemView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitTypeEquipmentPermissionViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -106,7 +106,7 @@ c3:
     case 8:
         ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -114,7 +114,7 @@ c3:
     case 9:
         ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(2);
         MenuGraphics_StartSceneTask();
         WAIT_Z(MenuGraphics_IsSubScreenMenuTaskReady);
@@ -139,14 +139,14 @@ c3:
     case 13:
         ItemInfo_StopItemView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 14:
         ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
@@ -154,7 +154,7 @@ c3:
     case 15:
         ItemInfo_StopUnitView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitTypeEquipmentPermissionViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -162,7 +162,7 @@ c3:
     case 16:
         ItemInfo_StopUnitTypeEquipmentPermissionView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -170,7 +170,7 @@ c3:
     case 17:
         ItemInfo_StopUnitView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -178,7 +178,7 @@ c3:
     case 18:
         ItemInfo_StopItemView();
         WAIT_NZ(ItemInfo_IsTaskActive);
-        p->cb(1);
+        task->yieldCallback(1);
         Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitViewTask();
         WAIT_Z(ItemInfo_IsReady);
@@ -186,9 +186,9 @@ c3:
     }
     goto e1;
 b1:
-    p->cb(1);
+    task->yieldCallback(1);
 e1:
-    if (gMenuGraphicsControl.fc != 0) goto b1;
+    if (gMenuGraphicsControl.completionHold != 0) goto b1;
     if (gMenuTransitionBlackFadeEnabled != 0) {
         Graphics_RequestBlackModeFadeIn(2, 0xa);
     } else {
@@ -197,8 +197,8 @@ e1:
     }
     goto e2;
 b2:
-    p->cb(1);
+    task->yieldCallback(1);
 e2:
     if (Graphics_IsScreenFadeComplete(2) == 0) goto b2;
-    gMenuGraphicsControl.f8 = 0;
+    gMenuGraphicsControl.transitionActive = 0;
 }
