@@ -14394,7 +14394,7 @@ src/main/UiObj_SetXYScaleF32.c:
     complete
     .text       start:0x020b286c end:0x020b28c4
 
-src/main/func_020b28c4.c:
+src/main/UiObj_GetNominalPostElementZBase.c:
     complete
     .text       start:0x020b28c4 end:0x020b28f0
 
@@ -14766,7 +14766,7 @@ src/main/UiList_SetScrollAndSelection.c:
     complete
     .text       start:0x020b3be0 end:0x020b3c50
 
-src/main/func_020b3c50.c:
+src/main/UiList_BacktrackRowsPastItemEnd.c:
     complete
     .text       start:0x020b3c50 end:0x020b3ce8
 
