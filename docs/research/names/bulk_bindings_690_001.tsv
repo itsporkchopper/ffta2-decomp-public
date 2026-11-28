@@ -1,0 +1,45 @@
+type	SpriteAnim_SetLayerPaletteAddress|type|Fn	SpriteAnimPaletteRangeFreeCallback	keep	Original BLX uses the manager palette-free callback with the prior address and ignores its return while retaining the declared void callback view.
+param	SpriteAnim_SetLayerPaletteAddress|param:SpriteAnim_SetLayerPaletteAddress|g	manager	keep	Original r0 supplies the manager callback address at 0x5fc4.
+param	SpriteAnim_SetLayerPaletteAddress|param:SpriteAnim_SetLayerPaletteAddress|o	animation	keep	Original r1 supplies the animation containing the layer palette words indexed by stride 0x44.
+param	SpriteAnim_SetLayerPaletteAddress|param:SpriteAnim_SetLayerPaletteAddress|i	layerIndex	keep	Original signed r2 is multiplied by 0x44 without a layer-bounds check.
+param	SpriteAnim_SetLayerPaletteAddress|param:SpriteAnim_SetLayerPaletteAddress|v	paletteAddress	keep	Original r3 replaces the palette-address word at animation+0x4c plus the layer displacement.
+local	SpriteAnim_SetLayerPaletteAddress|local:SpriteAnim_SetLayerPaletteAddress:line7|off	layerByteOffset	keep	The original signed index times 0x44 supplies the displacement for the palette source and address.
+local	SpriteAnim_SetLayerPaletteAddress|local:SpriteAnim_SetLayerPaletteAddress:line8|p	paletteSourceBase	keep	The original animation+0x50 biased base tests and clears the selected palette source before freeing its prior address.
+param	SpriteAnim_GetPaletteAddress|param:SpriteAnim_GetPaletteAddress|o	animation	keep	Original r0 supplies the animation whose first palette-address word is loaded at 0x4c.
+param	SpriteAnim_GetPaletteData|param:List_FindByKey|a	listHead	keep	Original r0 supplies the palette-entry list head loaded from cache+0x3dcc.
+param	SpriteAnim_GetPaletteData|param:List_FindByKey|b	key	keep	Original r1 supplies the resource-ID halfword matched against list-node key 0xc.
+param	SpriteAnim_GetPaletteData|param:SpriteAnim_GetPaletteSize|a	paletteSizeCode	keep	Original input comes from animation-data byte 3 and selects the palette byte-size cases.
+type	SpriteAnim_GetPaletteData|type|A	SpriteAnimPaletteQueryResourcePrefixView	keep	The exact 0x20-byte resource prefix retains raw intervals around its data pointer and resource-ID halfword.
+type	SpriteAnim_GetPaletteData|type|O	SpriteAnimPaletteQueryAnimationPrefixView	keep	The exact 0x5c-byte animation prefix retains raw intervals around the first resource, command pointer and palette-offset byte.
+type	SpriteAnim_GetPaletteData|type|G	SpriteAnimPaletteQueryManagerPrefixView	keep	The exact 0x5fa4-byte manager prefix exposes its resource-cache pointer and retains preceding bytes raw.
+param	SpriteAnim_GetPaletteData|param:SpriteAnim_GetPaletteData|anim	animation	keep	The original animation supplies resource and command pointers whose null checks return before touching the output.
+param	SpriteAnim_GetPaletteSize|param:SpriteAnim_GetPaletteSize|a	paletteSizeCode	keep	Original values zero, one and two select 0x40, 0x10 and 0x100 bytes with 0x40 as the fallback.
+param	SpriteAnim_QueueTextureUploads|param:SpriteAnimLayer_QueueTextureUpload|p	layer	keep	Original r0 supplies a layer record whose texture source, address and byte count feed the transfer request.
+param	SpriteAnim_QueueTextureUploads|param:SpriteAnim_QueueTextureUploads|o	animation	keep	The original receiver supplies layer storage at 0x30 and the signed count at 0x140.
+local	SpriteAnim_QueueTextureUploads|local:SpriteAnim_QueueTextureUploads:line12|i	layerIndex	keep	The original signed index advances across 0x44-byte layers below the signed count.
+local	SpriteAnim_QueueTextureUploads|local:SpriteAnim_QueueTextureUploads:line13|r	allLayerUploadResultsZero	keep	The original aggregate starts at one and clears when any layer receiver returns nonzero.
+param	SpriteAnim_QueueAllTextureUploads|param:SpriteAnim_QueueTextureUploads|p	animation	keep	The original active-list node is passed to per-animation uploads and its return is ignored.
+type	SpriteAnim_QueueAllTextureUploads|type|N	SpriteAnimTextureUploadListLink	keep	The exact four-byte link view exposes only the next pointer used for animation traversal.
+field	SpriteAnim_QueueAllTextureUploads|field:G.fa4|fa4	activeAnimations	keep	Original manager+0x5fa4 supplies the active-animation head maintained by insertion and release.
+type	SpriteAnim_QueueAllTextureUploads|type|G	SpriteAnimTextureUploadManagerPrefixView	keep	The exact 0x5fa8-byte prefix exposes the active-animation head and retains its leading interval raw.
+param	SpriteAnim_QueueAllTextureUploads|param:SpriteAnim_QueueAllTextureUploads|g	manager	keep	The original receiver supplies the head for manager-wide texture-upload traversal.
+local	SpriteAnim_QueueAllTextureUploads|local:SpriteAnim_QueueAllTextureUploads:line16|n	animation	keep	The original local follows active-animation links while requesting uploads for each animation.
+param	SpriteAnim_RequestAllGraphicsUploads|param:SpriteAnim_QueueAllTextureUploads|p	manager	keep	Original r0 forwards the manager to the texture-upload traversal before palette invalidation.
+param	SpriteAnim_RequestAllGraphicsUploads|param:SpriteAnim_InvalidatePaletteUploads|p	animation	keep	The original active-animation node is forwarded to its palette-invalidation receiver.
+type	SpriteAnim_RequestAllGraphicsUploads|type|N	SpriteAnimGraphicsUploadListLink	keep	The exact four-byte link view retains the next pointer used by active-animation iteration.
+field	SpriteAnim_RequestAllGraphicsUploads|field:G.fa4|fa4	activeAnimations	keep	Original manager+0x5fa4 supplies active animations after texture uploads are requested.
+type	SpriteAnim_RequestAllGraphicsUploads|type|G	SpriteAnimGraphicsUploadManagerPrefixView	keep	The exact 0x5fa8-byte manager prefix exposes its active-list head and retains preceding bytes raw.
+param	SpriteAnim_RequestAllGraphicsUploads|param:SpriteAnim_RequestAllGraphicsUploads|g	manager	keep	The original manager supplies the texture-upload pass and subsequent palette-invalidation traversal.
+local	SpriteAnim_RequestAllGraphicsUploads|local:SpriteAnim_RequestAllGraphicsUploads:line17|n	animation	keep	The original local follows animation links while passing each node to palette invalidation.
+field	SpriteAnim_OnFrameGraphicsLoaded|field:G.fa4|fa4	activeAnimations	keep	Original manager+0x5fa4 supplies animations whose layer request pointers are checked by the callback.
+type	SpriteAnim_OnFrameGraphicsLoaded|type|G	SpriteAnimFrameLoadManagerPrefixView	keep	The exact 0x5fa8-byte prefix exposes only the active-animation head with prior storage raw.
+param	SpriteAnim_OnFrameGraphicsLoaded|param:SpriteAnim_OnFrameGraphicsLoaded|a	completedGraphicsRequest	keep	Original callback r0 is compared with each layer request word at animation+0x3c plus the stride.
+param	SpriteAnim_OnFrameGraphicsLoaded|param:SpriteAnim_OnFrameGraphicsLoaded|g	manager	keep	The original callback receives the manager registered as the graphics request callback argument.
+local	SpriteAnim_OnFrameGraphicsLoaded|local:SpriteAnim_OnFrameGraphicsLoaded:line23|o	layerByteOffset	keep	The original signed layer index times 0x44 supplies each request-pointer displacement.
+local	SpriteAnim_OnFrameGraphicsLoaded|local:SpriteAnim_OnFrameGraphicsLoaded:line24|p	animation	keep	The original local traverses active animations while their signed layer counts bound request checks.
+local	SpriteAnim_OnFrameGraphicsLoaded|local:SpriteAnim_OnFrameGraphicsLoaded:line25|z	zeroValue	keep	The original zero word initializes the layer index and replaces every matching request pointer.
+local	SpriteAnim_OnFrameGraphicsLoaded|local:SpriteAnim_OnFrameGraphicsLoaded:line26|j	layerIndex	keep	The original signed index visits layer request words below the signed halfword at 0x140.
+param	SpriteAnim_SetPaletteUpdatesEnabled|param:SpriteAnim_ArePaletteUpdatesEnabled|o	animation	keep	The original query reads the inverse of suppression mask 0x20000 from this animation.
+param	SpriteAnim_SetPaletteUpdatesEnabled|param:SpriteAnim_SetPaletteUpdatesEnabled|o	animation	keep	The original receiver supplies the animation flag word at 0x144 for the suppression update.
+param	SpriteAnim_SetPaletteUpdatesEnabled|param:SpriteAnim_SetPaletteUpdatesEnabled|f	enabled	keep	Original nonzero input clears mask 0x20000 and zero input sets it.
+local	SpriteAnim_SetPaletteUpdatesEnabled|local:SpriteAnim_SetPaletteUpdatesEnabled:line7|r	previouslyEnabled	keep	The original query result remains in r0 and is returned after the suppression-bit update.

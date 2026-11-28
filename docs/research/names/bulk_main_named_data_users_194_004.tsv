@@ -1,0 +1,1 @@
+data	data_02120a78	gRtcRequestLockWaitBase	keep	The released 0x28-byte export is the literal word-poll address at RTC root+4, cleared by initialization and callback completion and acquired by the async request, while its remaining 36 bytes retain their original anonymous extent.

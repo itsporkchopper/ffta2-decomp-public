@@ -1,0 +1,1 @@
+data	data_021219dc	gNnsSoundPostSleepCallbackStorageBase	keep	The released 0x23e4-byte owner begins at the original NNS_SndInit post-sleep registration address with NnsSound_EndSleep, zero argument and PM-linked callback invocation, establishing that address basis while retaining the entire unclassified suffix.

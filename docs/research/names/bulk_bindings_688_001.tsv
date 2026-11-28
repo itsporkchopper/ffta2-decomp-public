@@ -1,0 +1,46 @@
+type	SpriteAnim_InitManager|type|B	SpriteAnimCacheAllocatorPrefixView	keep	The original cache allocator load at 0x3dd8 fits this 0x3ddc-byte sparse prefix with preceding storage retained raw.
+type	SpriteAnim_InitManager|type|C	SpriteAnimManagerInitPrefixView	keep	This 0x5fc8-byte initializer view names cache, pools and callbacks while retaining the original larger 0x5fcc-byte clear.
+param	SpriteAnim_InitManager|param:MI_CpuFill8|p	destination	keep	The original r0 supplies the memory destination for the zero fill.
+param	SpriteAnim_InitManager|param:MI_CpuFill8|v	fillValue	keep	The original r1 supplies zero as the fill value with its declared signed carrier preserved.
+param	SpriteAnim_InitManager|param:MI_CpuFill8|n	byteCount	keep	The original r2 supplies the byte extent 0x5fcc with its declared signed carrier preserved.
+param	SpriteAnim_InitManager|param:RangePool_Create|a	rangeStart	keep	The original zero r0 becomes the pool range lower endpoint stored at 0x0.
+param	SpriteAnim_InitManager|param:RangePool_Create|b	rangeEnd	keep	The original r1 supplies 0x1000 as the upper endpoint from which RangePool_AllocFromEnd subtracts allocation size.
+param	SpriteAnim_InitManager|param:RangePool_Create|c	entryCount	keep	The original r2 supplies eight entries used in allocation sizing and stored in the pool count word.
+param	SpriteAnim_InitManager|param:RangePool_Create|d	allocatorAddress	keep	The original cache word at 0x3dd8 reaches r3 and is invoked by BLX to allocate pool storage.
+type	SpriteAnim_FindFree|type|E	SpriteAnimationPoolSlotView	keep	The original scan advances by this exact 0x154-byte slot size and tests only mask 0x8000 in its raw flags word.
+local	SpriteAnim_FindFree|local:SpriteAnim_FindFree:line12|i	animationIndex	keep	The original unsigned index visits up to 0x48 animation slots and returns null after exhausting them.
+param	SpriteAnim_AttachInstance|param:List_Append|p	listHead	keep	The original r0 supplies the instance-list head at animation 0x150 while the untouched physical r1 supplies the appended node.
+param	SpriteAnim_DetachInstance|param:List_Remove|p	listHead	keep	The original r0 supplies the instance-list head at animation 0x150 while the untouched physical r1 supplies the removed node.
+param	SpriteAnim_Release|param:List_Remove|p	listHead	keep	The original r0 supplies the active-animation list head loaded from manager 0x5fa4.
+param	SpriteAnim_Release|param:List_Remove|n	node	keep	The original r1 retains the released animation node whose next and previous links List_Remove clears.
+param	SpriteAnim_Release|param:SpriteAnim_ReleaseLayer|g	manager	keep	The original r0 supplies the manager forwarded to each of the four layer-release calls.
+param	SpriteAnim_Release|param:SpriteAnim_ReleaseLayer|n	animation	keep	The original r1 supplies the animation containing direction-bank entries and layer graphics ranges to release.
+param	SpriteAnim_Release|param:SpriteAnim_ReleaseLayer|i	layerIndex	keep	The original r2 supplies signed layer indices zero through three to SpriteAnim_ReleaseLayer.
+param	SpriteAnim_Release|param:MI_CpuFill8|p	destination	keep	The original r0 supplies the released animation address for the final clear.
+param	SpriteAnim_Release|param:MI_CpuFill8|v	fillValue	keep	The original r1 supplies zero to clear the released slot.
+param	SpriteAnim_Release|param:MI_CpuFill8|n	byteCount	keep	The original r2 supplies the full 0x154-byte slot extent for the final clear.
+field	SpriteAnim_Release|field:G.fa4|fa4	activeAnimations	keep	The original manager word at 0x5fa4 holds the active-animation list head replaced by List_Remove.
+type	SpriteAnim_Release|type|G	SpriteAnimReleaseManagerPrefixView	keep	This 0x5fa8-byte private manager prefix exposes the active-list head while retaining all preceding bytes raw.
+field	SpriteAnim_Release|field:N.f8|f8	referenceCount	keep	The original creation increments animation word 0x8 and release decrements it with a signed positive-count early return.
+type	SpriteAnim_Release|type|N	SpriteAnimationReferenceCountPrefixView	keep	This twelve-byte private animation prefix exposes the signed count at 0x8 and retains the leading link words raw.
+param	SpriteAnim_Release|param:SpriteAnim_Release|g	manager	keep	The original manager supplies the active list and all four per-layer release receivers.
+param	SpriteAnim_Release|param:SpriteAnim_Release|n	animation	keep	The original animation is decremented, unlinked, released across four layers and cleared over 0x154 bytes.
+local	SpriteAnim_Release|local:SpriteAnim_Release:line19|i	layerIndex	keep	The original signed loop index selects layer releases zero through three before clearing the animation.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_FreeTextureRange|v	rangeStart	keep	The original r1 forwards the layer texture address into the undeclared second operand consumed as RangePool_Free range start.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_FreePaletteRange|v	rangeStart	keep	The original r1 forwards the layer palette address into the undeclared second operand consumed as RangePool_Free range start.
+field	SpriteAnim_AllocPaletteRange|field:C.f5fb0|f5fb0	palettePool	keep	The original manager word at 0x5fb0 holds the separately initialized palette range pool.
+type	SpriteAnim_AllocPaletteRange|type|C	SpriteAnimPaletteRangePoolPrefixView	keep	This 0x5fb4-byte sparse private manager prefix exposes only its palette-pool carrier and retains preceding storage raw.
+param	SpriteAnim_AllocPaletteRange|param:RangePool_AllocFromEnd|h	pool	keep	The original r0 forwards the palette-pool handle while the physical allocation size remains in undeclared r1.
+param	SpriteAnim_AllocPaletteRange|param:SpriteAnim_AllocPaletteRange|c	manager	keep	The original manager supplies its palette pool and returns minus one when that pool is null.
+field	SpriteAnim_FreePaletteRange|field:C.f5fb0|f5fb0	palettePool	keep	The original manager word at 0x5fb0 holds the palette range pool initialized independently of the texture pool.
+type	SpriteAnim_FreePaletteRange|type|C	SpriteAnimPaletteRangePoolPrefixView	keep	This 0x5fb4-byte sparse private manager prefix exposes the palette-pool carrier without classifying the preceding storage.
+param	SpriteAnim_FreePaletteRange|param:RangePool_Free|h	pool	keep	The original r0 forwards the palette-pool handle while the physical range start remains in undeclared r1.
+param	SpriteAnim_FreePaletteRange|param:SpriteAnim_FreePaletteRange|c	manager	keep	The original manager supplies its palette pool and preserves the null-pool early return.
+field	SpriteAnim_AllocTextureRange|field:C.f5fac|f5fac	texturePool	keep	The original manager word at 0x5fac holds the separately initialized texture range pool.
+type	SpriteAnim_AllocTextureRange|type|C	SpriteAnimTextureRangePoolPrefixView	keep	This 0x5fb0-byte sparse private manager prefix exposes only its texture-pool carrier and retains preceding storage raw.
+param	SpriteAnim_AllocTextureRange|param:RangePool_AllocFromEnd|h	pool	keep	The original r0 forwards the texture-pool handle while the physical allocation size remains in undeclared r1.
+param	SpriteAnim_AllocTextureRange|param:SpriteAnim_AllocTextureRange|c	manager	keep	The original manager supplies its texture pool and returns minus one when that pool is null.
+field	SpriteAnim_FreeTextureRange|field:C.f5fac|f5fac	texturePool	keep	The original manager word at 0x5fac holds the texture range pool initialized independently of the palette pool.
+type	SpriteAnim_FreeTextureRange|type|C	SpriteAnimTextureRangePoolPrefixView	keep	This 0x5fb0-byte sparse private manager prefix exposes the texture-pool carrier without classifying the preceding storage.
+param	SpriteAnim_FreeTextureRange|param:RangePool_Free|h	pool	keep	The original r0 forwards the texture-pool handle while the physical range start remains in undeclared r1.
+param	SpriteAnim_FreeTextureRange|param:SpriteAnim_FreeTextureRange|c	manager	keep	The original manager supplies its texture pool and preserves the null-pool early return.

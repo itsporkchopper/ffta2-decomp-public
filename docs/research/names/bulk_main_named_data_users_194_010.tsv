@@ -1,0 +1,1 @@
+data	data_0212477c	gNnsSoundCaptureStopMessageQueueBase	keep	Original NNSi_SndCaptureStop literal 0x0201bf28 supplies this exact queue base to the nonblocking null-output receive loop before alarm release, preserving the released 0x40-byte interval and unclassified suffix.

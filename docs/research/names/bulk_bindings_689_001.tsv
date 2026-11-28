@@ -1,0 +1,68 @@
+param	SpriteAnim_Update|param:SpriteAnim_ResolveDirectionBank|e	animation	keep	The original resolver receives the animation and reads its two banks of four entry words at 0x10.
+param	SpriteAnim_Update|param:SpriteAnim_ResolveDirectionBank|b	requestedBank	keep	The original resolver masks this bank input with one and selects bank zero if all four requested entries equal minus one.
+param	SpriteAnim_Update|param:SpriteAnim_GetLayerResourceIds|e	animation	keep	The original receiver reads the animation default IDs and its unchecked per-layer override halfwords.
+param	SpriteAnim_Update|param:SpriteAnim_GetLayerResourceIds|i	layerIndex	keep	The original signed layer index is multiplied by 0x44 before selecting resource and animation override halfwords.
+param	SpriteAnim_Update|param:SpriteAnim_GetLayerResourceIds|a	resourceIdOut	keep	The original physical r2 receives the selected resource ID through a halfword store.
+param	SpriteAnim_Update|param:SpriteAnim_GetLayerResourceIds|b	animationIdOut	keep	The original physical r3 receives the selected animation ID through a halfword store.
+param	SpriteAnim_Update|param:List_FindByKey|l	listHead	keep	The original first lookup operand supplies the linked-list head followed through word-zero next links.
+param	SpriteAnim_Update|param:List_FindByKey|k	entryKey	keep	The original second lookup operand is compared with each node key word at 0xc.
+param	SpriteAnim_Update|param:SpriteAnimLayer_Update|g	manager	keep	The original layer updater uses this manager for resource lists and texture and palette allocation callbacks.
+param	SpriteAnim_Update|param:SpriteAnimLayer_Update|p	layer	keep	The original physical r1 points to the 0x44-byte layer state holding command, graphics and palette fields.
+param	SpriteAnim_Update|param:SpriteAnimLayer_Update|c	flags	keep	The original first stack argument supplies the command and resource-update control word consumed by the layer updater.
+param	SpriteAnim_Update|param:SpriteAnimLayer_Update|d	paletteOverride	keep	The original second stack argument supplies the optional palette-source override used unless the layer selects its own palette.
+param	SpriteAnim_Update|param:SpriteAnimLayer_Update|e	skipResourceUpdates	keep	The original third stack argument bypasses graphics and palette resource updates when nonzero.
+field	SpriteAnim_Update|field:C.f3dc0|f3dc0	animationEntries	keep	The original lookup uses the cache list at 0x3dc0 populated by the resource request and load-update paths.
+type	SpriteAnim_Update|type|C	SpriteAnimUpdateResourceCachePrefixView	keep	This 0x3dc4-byte private cache prefix exposes the animation-entry list and preserves all preceding bytes raw.
+field	SpriteAnim_Update|field:G.fa0|fa0	resourceCache	keep	The original manager pointer at 0x5fa0 is installed by initialization and followed for animation-entry lookup.
+type	SpriteAnim_Update|type|G	SpriteAnimUpdateManagerPrefixView	keep	This 0x5fa4-byte private manager prefix exposes the resource-cache pointer without classifying prior storage.
+field	SpriteAnim_Update|field:E.tab|tab	directionLayerEntries	keep	The original lookup selects two banks of four words at 0x10 while retaining minus-one absence and zero pending values.
+field	SpriteAnim_Update|field:E.f140|f140	layerCount	keep	The original signed halfword at 0x140 controls the layer-update loop without an added bound.
+field	SpriteAnim_Update|field:E.f142|f142	cachedDirection	keep	The original first-layer graphics-update result copies byte 0x143 into cached byte 0x142, also compared by TrySetFrame.
+field	SpriteAnim_Update|field:E.f143|f143	direction	keep	The original byte at 0x143 selects the requested direction bank and is copied into the distinct cached byte.
+field	SpriteAnim_Update|field:E.f144|f144	animationFlags	keep	The original word at 0x144 supplies animation control masks and retains their separate branch and mutation behavior.
+field	SpriteAnim_Update|field:E.f14c|f14c	paletteOverrideAddress	keep	The original override pointer at 0x14c is stored by SetPaletteOverrideBuffer and forwarded only to layer zero.
+type	SpriteAnim_Update|type|E	SpriteAnimUpdateAnimationPrefixView	keep	This 0x150-byte private animation prefix retains raw gaps around the bank table, signed layer count, controls and override word.
+param	SpriteAnim_Update|param:SpriteAnim_Update|g	manager	keep	The original physical r0 remains the manager receiver for resource lookup and every layer update.
+param	SpriteAnim_Update|param:SpriteAnim_Update|e	animation	keep	The original physical r1 supplies the animation whose bank entries, layer states and control word are updated.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line41|w	directionBank	keep	The original resolved bank selects entry words and contributes its shifted bits to the resource lookup key.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line43|ok2	allLayersAtEnd	keep	The original accumulator remains set only when every visited layer result reports command-end bit 2 before setting animation mask 0x80.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line44|B	layerIndex	keep	The original counter visits four direction-entry slots and then restarts for the signed-count layer loop.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line46|C	layerUpdateFlags	keep	The original per-layer flag copy removes mask 0x20000 for later layers before supplying the layer-update stack operand.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line47|ok1	allLayerEntriesReady	keep	The original lookup accumulator clears for an unresolved present entry and delays setting animation mask 0x1000.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line48|v	animationEntryAddress	keep	The original selected entry word is resolved by key lookup and installed into compacted layer storage when nonzero.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line49|x	resourceId	keep	The original halfword output becomes the resource component shifted by 16 in the animation-entry key.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line49|y	animationId	keep	The original halfword output becomes the animation component shifted by eight in the animation-entry key.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line51|res	layerUpdateResult	keep	The original layer return is tested for graphics-updated bit 1 and command-end bit 2.
+local	SpriteAnim_Update|local:SpriteAnim_Update:line73|p	layerStorageBase	keep	The original biased animation-plus-compacted-index-times-0x44 base retains entry and invalidation accesses at 0x30, 0x58 and 0x5a.
+type	SpriteAnim_DrawAll|type|N	SpriteAnimDrawListNodeView	keep	This four-byte private node view exposes only the original active-animation next link at 0x0.
+field	SpriteAnim_DrawAll|field:S.list|list	activeAnimations	keep	The original list at manager 0x5fa4 is maintained by active-list insertion and animation release.
+field	SpriteAnim_DrawAll|field:S.f5fa8|f5fa8	managerFlags	keep	The original manager word controls separate bit-1 and bit-3 draw decisions while retaining all other raw bits.
+field	SpriteAnim_DrawAll|field:S.f5fb4|f5fb4	positionUpdateCallback	keep	The original manager word at 0x5fb4 supplies the optional callback to the position-update dispatcher.
+field	SpriteAnim_DrawAll|field:S.f5fc8|f5fc8	depthOffset	keep	The original manager word at 0x5fc8 supplies the layer depth operand used when instance depth scaling is inactive.
+type	SpriteAnim_DrawAll|type|S	SpriteAnimManagerDrawPrefixView	keep	This 0x5fcc-byte private manager prefix exposes only the original list, control, callback and depth operands.
+param	SpriteAnim_DrawAll|param:__alloca|n	byteCount	keep	The original draw-all function reserves 0x120 stack bytes for its animation-pointer sort buffer.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|n	animation	keep	The original physical r0 supplies animation flags, layer state and the instance-list head to the draw receiver.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|a	polygonId	keep	The original physical r1 is carried through later-layer draw calls and returned as the running polygon ID.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|b	positionUpdateArgument	keep	The original physical r2 is forwarded as the position-update argument when inline position updates are enabled.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|c	positionUpdateCallback	keep	The original physical r3 supplies the optional callback passed to the position-update dispatcher.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|d	useInstanceDepthTransform	keep	The original first stack argument enables instance depth-offset addition and the conditional instance depth transform.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|e	depthOffset	keep	The original second stack argument supplies layer depth offset when conditional instance depth scaling is inactive.
+param	SpriteAnim_DrawAll|param:SpriteAnim_Draw|f	updatePositions	keep	The original third stack argument gates inline position dispatch and its instance polygon contribution to depth.
+param	SpriteAnim_DrawAll|param:SpriteAnim_DispatchPositionUpdate|n	animation	keep	The original dispatcher preserves this animation receiver for either the callback or default instance-position updater.
+param	SpriteAnim_DrawAll|param:SpriteAnim_DispatchPositionUpdate|a	positionUpdateCallback	keep	The original dispatcher invokes this callback when nonzero and otherwise calls the default updater.
+param	SpriteAnim_DrawAll|param:SpriteAnim_DispatchPositionUpdate|b	positionUpdateArgument	keep	The original dispatcher moves physical r2 into r1 before invoking either update receiver.
+param	SpriteAnim_DrawAll|param:MATH_QSort|n	elementCount	keep	The original sort call supplies the collected animation-pointer count as its second operand.
+param	SpriteAnim_DrawAll|param:MATH_QSort|size	elementSize	keep	The original sort call supplies four as the size of each animation-pointer element.
+param	SpriteAnim_DrawAll|param:MATH_QSort|cmp	compare	keep	The original comparator operand is the qualified SpriteAnim_CompareProjectedDepth function address.
+param	SpriteAnim_DrawAll|param:SpriteAnim_CompareProjectedDepth|a	firstAnimationSlot	keep	The original comparator dereferences physical r0 as the first animation-pointer slot before examining its instance.
+param	SpriteAnim_DrawAll|param:SpriteAnim_CompareProjectedDepth|b	secondAnimationSlot	keep	The original comparator dereferences physical r1 as the second animation-pointer slot before examining its instance.
+param	SpriteAnim_DrawAll|param:SpriteAnim_DrawAll|s	manager	keep	The original manager supplies the active list, draw controls, position callback and depth operand.
+local	SpriteAnim_DrawAll|local:SpriteAnim_DrawAll:line19|r9	positionUpdateArgument	keep	The original Boolean derived from manager mask 2 is passed unchanged as the draw position-update argument.
+local	SpriteAnim_DrawAll|local:SpriteAnim_DrawAll:line20|r8	updatePositionsWhileDrawing	keep	The original value selects inline updating versus pre-update-and-sort and reaches the final draw operand.
+local	SpriteAnim_DrawAll|local:SpriteAnim_DrawAll:line21|n	animation	keep	The original list cursor supplies each animation to either direct drawing or the position-update collection pass.
+local	SpriteAnim_DrawAll|local:SpriteAnim_DrawAll:line22|r5	nextPolygonId	keep	The original running polygon value begins at five and is replaced with each animation draw return.
+local	SpriteAnim_DrawAll|local:SpriteAnim_DrawAll:line39|arr	sortedAnimations	keep	The original 0x120-byte stack buffer stores animation pointers, sorts them and consumes them in reverse order without a capacity check.
+field	SpriteAnim_TransferRenderState|field:SpriteAnimationRenderTransferView.f150|f150	instancesAddress	keep	The original word at 0x150 moves from source to destination and is cleared in the source while draw and position updates use it as the instance-list head.
+type	SpriteAnim_UpdateInstancePositions|type|N	SpriteAnimPositionListNodeView	keep	This four-byte private view exposes only the original instance next link while retaining remaining storage outside the view.
+param	SpriteAnim_UpdateInstancePositions|param:SpriteInstance_UpdateProjectedPosition|a	animation	keep	The original physical r0 supplies animation flags at 0x144 and resource ID at 0x148 to projected-position updating.
+param	SpriteAnim_UpdateInstancePositions|param:SpriteInstance_UpdateProjectedPosition|b	instance	keep	The original physical r1 supplies instance world coordinates and receives the projected-coordinate writes.
