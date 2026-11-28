@@ -10042,3 +10042,4 @@ func_ov007_0214018c MenuWidget_SetIconGridInputReady
 func_020915b8 EventPath_MarkBuildActivity
 func_020b31e8 UiList_NoopMessageHandler
 func_0210cdcc ItemSelect_SetItemRowMarkerVisible
+func_020b5110 Unit_HasResettableType
