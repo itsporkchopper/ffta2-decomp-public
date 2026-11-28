@@ -1,34 +1,25 @@
 # Naming campaign
 
-Goal active. Integrator worktree is agent/naming. Agents write proposal
-and verification tables under build/research/names/naming-pass1/.
+Symbol naming is complete: 10328/10328 named (2026-11-28, landing 198).
+Integrator worktree is agent/naming. Scratch tables live under
+build/research/names/final/ (gitignored); durable verdicts are under
+docs/research/names/.
 
-Aim for at least 100 accepted names per landing. Start with anonymous
-one-statement functions and callbacks with named peers. Use
-names.py pack --units and keep each inferred unit in one pack.
-Rank the next functions with names.py next --by body --fresh.
-Defer data whose users are anonymous and defer BSS splits until the
-surrounding functions have names. Run names.py stale before reusing packs.
+Final batch (217 symbols, docs/research/names/final_*_2026-11-28.tsv):
+- 36 referenced symbols: four read-only proposers plus one verifier
+  (33 keep, 3 fix). The user approved behaviour names where game
+  meaning is unproven.
+- 181 spans that no relocation targets: classified by
+  final_spans_2026-11-28.tsv. An alias.scan_base pass over every ARM
+  function (walk limit 2) found no fixed-offset access, apart from 5
+  real accesses that were named semantically and 1 false positive.
+  Naming: .rodata zero gaps shorter than the next alignment are
+  <Owner>Padding. Everything else is <Owner>UnreferencedStorage /
+  UnreferencedData, because a bulk copy or clear through an earlier
+  base is not excluded (the verifier found one such case,
+  data_02132c9a, inside the SubResPos copy to gItemInfoViewLayoutPrefix).
 
-Run 4–6 read-only proposers when slots permit. The current session has
-three worker slots. Assign one pack per agent with PROPOSE_PROMPT.txt.
-Wait for the proposer to freeze each table, then run names.py high
-and give those rows to a different verifier with VERIFY_PROMPT.txt. Measured signals point to
-evidence. Confirm each name against source and original behavior.
-
-Only the integrator runs names.py lint and rename.py apply. Screen carryovers against the live registry before counting them.
-Resolve cross-overlay warnings and duplicates before one combined apply.
-Commit the five-column verify tables under docs/research/names/.
-Refresh the shared build/asm_ref from the renamed config before selftest.
-Run one tools/selftest.sh and check its exit before committing tools.
-Commit tools and docs separately from src. Run one tools/land.sh gate
-without pushing. Keep the verdict rows as the durable evidence.
-
-The first 196 landings covered 5426 verified aliases.
-Batch 197 adds 4 global names and 283 scoped bindings.
-The tree has 10111/10328 global names and 36259 scoped bindings.
-Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
-
-Continue tracing original biased accesses and preserve unclassified storage spans.
-Remaining functions in the fresh review need new original evidence.
-Check pack freshness before reuse.
+Next: scoped bindings with rebind.py (names.py status --bindings). Replace
+an Unreferenced name when later work finds the code that reaches the
+span. Procedure for maps: rebind.py check, then apply in this worktree,
+selftest (check its exit status), land.sh gate without pushing.

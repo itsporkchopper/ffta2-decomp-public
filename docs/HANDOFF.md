@@ -18,14 +18,17 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - The assembly routines in `tools/asm_functions.txt`, including all 18
   Thumb BIOS stubs, now have registered `.s` sources. The old
   `agent/asmsrc` branch/worktree was superseded and removed.
-- 3672 symbols now have names without address placeholders (2026-11-25),
-  including 3647 recorded renames through `tools/rename.py` /
-  `tools/renames.txt`: NitroSDK/MSL
-  names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
-  as `Module_VerbNoun` (`Task_Create`, `Mem_Free`, `Pad_GetPressed`),
-  globals as `gCamelCase` (`gPad`, `gAuction`). Everything else is
-  still `func_ADDR` / `data_ADDR`. Docs keep the old names:
-  `python3 tools/rename.py which NAME` resolves either way.
+- Every symbol is named, 10328/10328 (2026-11-28; `names.py status`),
+  through `tools/rename.py` / `tools/renames.txt`: NitroSDK/MSL names as
+  in the SDK (`MI_CpuFill8`), game code as `Module_VerbNoun`
+  (`Task_Create`), globals as `gCamelCase` (`gPad`). The last 217
+  (`docs/research/names/final_names_2026-11-28.tsv`) follow the user's
+  2026-11-28 calls: behaviour names where game meaning is unproven
+  (`Unit_HaveDifferentUnitFlagsBit0`), and structural names for spans no
+  relocation or fixed-offset access reaches: `<Owner>Padding` (.rodata
+  zero gaps), `<Owner>UnreferencedStorage` / `UnreferencedData` (may
+  still be reached by bulk copies through an earlier base). Docs keep
+  old names: `python3 tools/rename.py which NAME` resolves either way.
 - One source holds two functions and defines data:
   `src/main/func_020aa33c.c` (with func_020aa2b8; .data
   0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
@@ -48,18 +51,11 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-Naming campaign active (2026-11-23), using read-only investigation agents.
-Seventy-two groups cover 3167 verified symbol renames plus 8475 primary parameter,
-local, field and helper bindings in heap/list, SDK, script, sprite and sound code. Unsupported proposals
-retain concrete investigation leads. Changes are identifier-only; each
-group requires selftests, semantic/mechanical review and the full ROM gate.
-The separate World Map pass records 68 aliases in
-`docs/research/names/ov003_worldmap_2026-11-25.tsv`.
-The wireless overlay pass records 134 aliases in
-`docs/research/names/ov013_wireless_2026-11-25.tsv`.
-Landing remains SHA-1 gated, without pushing. Current work and queued
-proposals: `docs/sessions/naming.md`; persistent evidence:
-`docs/research/names/verified-2026-11-23.tsv` and its companion evidence file.
+Symbol naming is complete (2026-11-28; 198 landings). Scoped bindings
+(parameters, locals, fields) continue with `rebind.py`; weak ones are
+listed by `names.py status --bindings`. Landing remains SHA-1 gated,
+without pushing. Ledger: `docs/sessions/naming.md`; evidence:
+`docs/research/names/` (verdict tables, `final_*_2026-11-28.tsv`).
 Assembly coverage remains 100%. Other paused sessions remain paused.
 
 ### Naming tools (2026-11-25)
@@ -102,19 +98,9 @@ an adjacent stale C draft. `rename.py` updates assembly labels/references too.
 
 ### Next steps, in order
 
-1. Continue naming. The initial 258 "high" rows are done (247 applied,
-   2 dropped as not established, the rest overlay descriptions). The
-   current campaign initially found 460 still-applicable proposal rows
-   (458 distinct symbols); see the session ledger for verification and
-   landing status. Extend beyond these proposals to remaining functions,
-   globals, parameters, locals and understood structure fields. Procedure:
-   split rows into files of
-   about 60, one read-only agent per file with
-   `build/research/names/verify/PROMPT.txt` (keep / fix / drop per
-   row), then `rename.py apply OUT.tsv` in a worktree, selftest, land.
-   Most 3D drawing, sound and effect code has no proposal yet, and
-   Battle_GetContext / gBattleControl now identify the battle context
-   and its control record, supported by scene setup and resource loading.
+1. Scoped naming: rename weak parameters, locals and fields with
+   `rebind.py` maps; replace `UnreferencedStorage` names where later
+   work finds the code that reaches a span.
 2. Native target and the rest of the plan (Tasks 5-6 of
    `docs/superpowers/plans/2026-10-12-ffta2-decomp.md`): not started;
    ask the user before starting.
