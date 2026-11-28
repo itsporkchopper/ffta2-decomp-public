@@ -22,12 +22,12 @@ typedef struct {
 extern S gSndPlayers[];
 
 typedef struct {
-    u8 b0;
+    u8 tileInfoValid;
     u8 b1;
     u8 b2;
     u8 b3;
-    u32 fl;
-    u8 b8;
+    u32 tileFlags;
+    u8 slopeHeightDelta;
     u8 b9;
     u8 ba;
     u8 bb;
@@ -36,33 +36,33 @@ typedef struct {
 extern s32 Map_GetTileInfo(void *, u32, u32);
 extern s32 Map_GetTileSurfaceConnectionFlags(P *, P *, s8, s8);
 
-static inline s32 is2(P *p)
+static inline s32 is2(P *movementProfile)
 {
-    return ((volatile P *)p)->b1 == 2;
+    return ((volatile P *)movementProfile)->b1 == 2;
 }
 
-s32 Map_AreWorldPositionsSurfaceConnected(s32 a, s32 b, s32 c, s32 d, P *p)
+s32 Map_AreWorldPositionsSurfaceConnected(s32 firstWorldX, s32 firstWorldZ, s32 secondWorldX, s32 secondWorldZ, P *movementProfile)
 {
-    P q1, q0;
-    s16 x0 = a / 32;
-    s16 y0 = b / 32;
-    s16 x1 = c / 32;
-    s16 y1 = d / 32;
-    s16 dx, dy;
-    if (x0 == x1 && y0 == y1) {
+    P secondTileInfo, firstTileInfo;
+    s16 firstTileX = firstWorldX / 32;
+    s16 firstTileY = firstWorldZ / 32;
+    s16 secondTileX = secondWorldX / 32;
+    s16 secondTileY = secondWorldZ / 32;
+    s16 deltaTileX, deltaTileY;
+    if (firstTileX == secondTileX && firstTileY == secondTileY) {
         return 1;
     }
-    dx = x1 - x0;
-    dy = y1 - y0;
-    Map_GetTileInfo(&q0, (u8)x0, (u8)y0);
-    Map_GetTileInfo(&q1, (u8)x1, (u8)y1);
-    if (is2(p) != 0) {
-        if (q0.fl & 2) {
-            q0.b1 -= 1;
+    deltaTileX = secondTileX - firstTileX;
+    deltaTileY = secondTileY - firstTileY;
+    Map_GetTileInfo(&firstTileInfo, (u8)firstTileX, (u8)firstTileY);
+    Map_GetTileInfo(&secondTileInfo, (u8)secondTileX, (u8)secondTileY);
+    if (is2(movementProfile) != 0) {
+        if (firstTileInfo.tileFlags & 2) {
+            firstTileInfo.b1 -= 1;
         }
-        if (q1.fl & 2) {
-            q1.b1 -= 1;
+        if (secondTileInfo.tileFlags & 2) {
+            secondTileInfo.b1 -= 1;
         }
     }
-    return (Map_GetTileSurfaceConnectionFlags(&q1, &q0, dx, dy) & ~0xc000) != 0;
+    return (Map_GetTileSurfaceConnectionFlags(&secondTileInfo, &firstTileInfo, deltaTileX, deltaTileY) & ~0xc000) != 0;
 }

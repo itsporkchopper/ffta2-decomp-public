@@ -1,46 +1,46 @@
 #include "types.h"
 
 typedef struct UiScrollbarDrawInfo {
-    s32 f0;
-    s16 f4;
-    s16 f6;
-    u8 f8;
-    u8 f9;
-    s16 fa;
-    s16 fc;
-    u8 fe;
-    u8 ff;
+    s32 zTranslation;
+    s16 xPosition;
+    s16 yPosition;
+    u8 height;
+    u8 visibleRowCount;
+    s16 rowCount;
+    s16 thumbPosition;
+    u8 trackColorIndex;
+    u8 thumbColorIndex;
 } UiScrollbarDrawInfo;
 
-typedef struct UiListScrollbarView {
+typedef struct UiListScrollbarRenderPrefixView {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
-    u16 h20;
+    s16 xPosition;
+    s16 yPosition;
+    u16 width;
     u8 pad22[0x74];
     s16 cellHeight;
     u8 pad98[4];
     s16 rowCount;
     s16 columnCount;
     u8 pada0[2];
-    s16 fa2;
+    s16 cursorColumn;
     u8 pada4[2];
-    s16 fa6;
-    s16 fa8;
-    s16 faa;
-    u8 fac;
-    u8 fad;
-    s16 fae;
-    s32 fb0;
+    s16 scrollRow;
+    s16 scrollColumn;
+    s16 hasScrollableRows;
+    u8 scrollbarTrackColorIndex;
+    u8 scrollbarThumbColorIndex;
+    s16 scrollbarXOffset;
+    s32 scrollbarDepthBase;
     u8 padb4[0x10];
     s32 lo : 2;
     s32 mid : 5;
-    s32 b7 : 1;
-} UiListScrollbarView;
+    s32 scrollbarEnabled : 1;
+} UiListScrollbarRenderPrefixView;
 
 typedef struct UiListRenderObjectView {
     u8 pad0[4];
-    UiListScrollbarView *list;
+    UiListScrollbarRenderPrefixView *list;
     u8 pad8[0x14];
     s16 x;
     s16 y;
@@ -48,50 +48,50 @@ typedef struct UiListRenderObjectView {
     void *renderContext;
 } UiListRenderObjectView;
 
-extern void UiList_DrawItems(UiListRenderObjectView *s, UiListScrollbarView *t, void *p);
-extern void UiScrollbar_InitDrawInfo(UiScrollbarDrawInfo *w, s32 x);
-extern void UiScrollbar_Draw(UiScrollbarDrawInfo *w);
-extern u32 UiList_GetVisibleRowCount(UiListScrollbarView *t);
-extern s32 _s32_div_f(s32 a, s32 b);
+extern void UiList_DrawItems(UiListRenderObjectView *renderObject, UiListScrollbarRenderPrefixView *listWidget, void *renderContext);
+extern void UiScrollbar_InitDrawInfo(UiScrollbarDrawInfo *drawInfo, s32 source);
+extern void UiScrollbar_Draw(UiScrollbarDrawInfo *drawInfo);
+extern u32 UiList_GetVisibleRowCount(UiListScrollbarRenderPrefixView *listWidget);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
 extern s32 Stub_ReturnZero(UiListRenderObjectView *s, s32 x);
 
-s32 UiList_RenderHandler(UiListRenderObjectView *renderObject, s32 *msg)
+s32 UiList_RenderHandler(UiListRenderObjectView *renderObject, s32 *message)
 {
     UiScrollbarDrawInfo scrollbar;
-    UiListScrollbarView *list;
-    s32 x;
-    s32 messageId = *msg;
+    UiListScrollbarRenderPrefixView *list;
+    s32 scrollbarSideOffset;
+    s32 messageId = *message;
     if (messageId != 1) {
         if (messageId == 0xb) {
     list = renderObject->list;
-    x = 0;
+    scrollbarSideOffset = 0;
     UiList_DrawItems(renderObject, list, renderObject->renderContext);
-    if (list->b7 != 0 && list->faa != 0) {
-        u32 v;
-        s32 n;
-        s32 nx;
-        UiScrollbar_InitDrawInfo(&scrollbar, x);
-        scrollbar.fe = list->fac;
-        scrollbar.ff = list->fad;
-        scrollbar.f0 = -list->fb0;
+    if (list->scrollbarEnabled != 0 && list->hasScrollableRows != 0) {
+        u32 visibleRowCount;
+        s32 scrollbarPositionNumerator;
+        s32 scrollbarX;
+        UiScrollbar_InitDrawInfo(&scrollbar, scrollbarSideOffset);
+        scrollbar.trackColorIndex = list->scrollbarTrackColorIndex;
+        scrollbar.thumbColorIndex = list->scrollbarThumbColorIndex;
+        scrollbar.zTranslation = -list->scrollbarDepthBase;
         if (list->lo == 0) {
-            x += list->h20 - 7;
+            scrollbarSideOffset += list->width - 7;
         }
-        x += list->fae;
-        nx = -renderObject->x;
-        nx += x;
-        scrollbar.f4 = nx;
-        scrollbar.f6 = -renderObject->y;
-        scrollbar.fa = list->rowCount;
-        v = UiList_GetVisibleRowCount(list);
-        scrollbar.f9 = v;
-        scrollbar.f8 = list->cellHeight * (v & 0xff);
+        scrollbarSideOffset += list->scrollbarXOffset;
+        scrollbarX = -renderObject->x;
+        scrollbarX += scrollbarSideOffset;
+        scrollbar.xPosition = scrollbarX;
+        scrollbar.yPosition = -renderObject->y;
+        scrollbar.rowCount = list->rowCount;
+        visibleRowCount = UiList_GetVisibleRowCount(list);
+        scrollbar.visibleRowCount = visibleRowCount;
+        scrollbar.height = list->cellHeight * (visibleRowCount & 0xff);
         if (list == 0) {
-            n = 0;
+            scrollbarPositionNumerator = 0;
         } else {
-            n = list->columnCount * list->fa6 + (list->fa8 + list->fa2);
+            scrollbarPositionNumerator = list->columnCount * list->scrollRow + (list->scrollColumn + list->cursorColumn);
         }
-        scrollbar.fc = _s32_div_f(n, list->columnCount);
+        scrollbar.thumbPosition = _s32_div_f(scrollbarPositionNumerator, list->columnCount);
         UiScrollbar_Draw(&scrollbar);
     }
         } else {

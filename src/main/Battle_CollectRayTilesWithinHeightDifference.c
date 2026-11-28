@@ -3,7 +3,7 @@ extern void Map_GetTileDimensions(u8 *w, u8 *h);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
 extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
-extern s32 func_02065fb4(s32 h);
+extern s32 Unit_UsesThreeByThreeFootprint(s32 h);
 extern BOOL Battle_IsTileInfoAllowedForCollection(void *buf);
 extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 x, s32 y);
 extern s32 abs(s32 v);
@@ -29,7 +29,7 @@ s32 Battle_CollectRayTilesWithinHeightDifference(u8 *out, s32 a, s32 x, s32 y, s
     if (Map_GetTileInfo(cell, (u8)x, (u8)y) == 0) return n;
     lang = ang;
     if (lang < 0) lang = Map_GetTileHeightForMovementProfile(h, cell);
-    q = func_02065fb4(a);
+    q = Unit_UsesThreeByThreeFootprint(a);
     i = 1;
     ldx = dx; ldy = dy; lua = ua; lub = ub; lthr = thr; lrange = range;
     goto cond;

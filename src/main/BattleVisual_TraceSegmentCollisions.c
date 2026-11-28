@@ -12,7 +12,7 @@ extern s32 Unit_PassesObserverHiddenStateFilter(s32 a, s32 b);
 extern u32 Unit_GetBattleSlotProperty(s32 w, s32 id);
 extern s32 Unit_GetFootprintTiles(u8 *buf, s32 w, u32 a, u32 b);
 extern s32 Unit_UsesThreeByTwoFootprint(s32 w);
-extern s32 func_02065fb4(s32 w);
+extern s32 Unit_UsesThreeByThreeFootprint(s32 w);
 extern u32 Unit_GetProperty(s32 w, s32 id);
 extern s32 Map_GetTileSurfaceWorldPosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s16 Map_GetSurfaceHeightAtWorldPosition(s32 a, s32 b);
@@ -87,7 +87,7 @@ loop:
     }
     if (Unit_UsesThreeByTwoFootprint(w) != 0) {
         bound = 0x80000;
-    } else if (func_02065fb4(w) != 0) {
+    } else if (Unit_UsesThreeByThreeFootprint(w) != 0) {
         bound = 0x80000;
         lim = 0x2c000;
     } else if (fl20(w)) {

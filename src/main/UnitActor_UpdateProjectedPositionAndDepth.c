@@ -6,7 +6,7 @@ extern const T gUnitActorDepthCornerOffsetTail[];
 extern void Map_ProjectWorldPositionVector(V *, V *);
 extern s32 Map_GetWorldPositionDepthOffsetThunk(V *);
 extern u32 UnitActor_GetUnit(u8 *);
-extern BOOL func_02065fb4(u32);
+extern BOOL Unit_UsesThreeByThreeFootprint(u32);
 typedef struct { u8 pad[0xc8]; u8 f_c8[4]; s16 fcc; s16 fce[2]; V fd2; } O;
 void UnitActor_UpdateProjectedPositionAndDepth(O *o, s32 x, s32 y, s32 z, s32 e)
 {
@@ -17,7 +17,7 @@ void UnitActor_UpdateProjectedPositionAndDepth(O *o, s32 x, s32 y, s32 z, s32 e)
     o->fd2.y = y;
     o->fd2.z = z;
     Map_ProjectWorldPositionVector((V *)o->f_c8, &o->fd2);
-    if (func_02065fb4(UnitActor_GetUnit((u8 *)o)) == 0 || e != 0) {
+    if (Unit_UsesThreeByThreeFootprint(UnitActor_GetUnit((u8 *)o)) == 0 || e != 0) {
         s32 k;
         o->fcc = o->fcc + Map_GetWorldPositionDepthOffsetThunk(&o->fd2);
         if (e != 0) k = 1; else k = -3;

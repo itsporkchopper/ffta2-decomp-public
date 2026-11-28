@@ -3,7 +3,7 @@ typedef struct { u8 valid; u8 pad[3]; u32 flags; u32 w8; } B;
 typedef struct { u8 b0; u8 b1; } S;
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_FindUnitAtTile(void *, u8, u8);
-extern s32 func_02065fb4();
+extern s32 Unit_UsesThreeByThreeFootprint();
 extern s32 Unit_GetProperty();
 extern s32 Unit_IsStateFlagOneClear();
 extern s32 Map_GetTileHeightForMovementProfile();
@@ -35,7 +35,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
         }
         h = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
         if (h != 0) {
-            if (func_02065fb4() != 0) return 0;
+            if (Unit_UsesThreeByThreeFootprint() != 0) return 0;
             if (bit(h, 0x20)) return 0;
             q1 = bit(h, 1) ? 1 : 0;
             q2 = (fl & 2) ? 1 : 0;
@@ -69,7 +69,7 @@ BOOL Battle_CanTraverseTileSearchStep(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S 
         if ((u32)h > (u32)sb) return 0;
         h2 = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, c, k);
         if (h2 != 0) {
-            if (func_02065fb4() != 0) return 0;
+            if (Unit_UsesThreeByThreeFootprint() != 0) return 0;
             q1 = bit(h2, 1) ? 1 : 0;
             q2 = (fl & 2) ? 1 : 0;
             if (q2 != q1) goto c08;
@@ -83,7 +83,7 @@ one:
         if (a->flags & 8) return 0;
         h = UnitActor_FindUnitAtTile(Battle_GetContext() + 0x1b8 + 0x9c00, x, y);
         if (h != 0) {
-            if (func_02065fb4() != 0) return 0;
+            if (Unit_UsesThreeByThreeFootprint() != 0) return 0;
         }
         return 1;
     case 3:

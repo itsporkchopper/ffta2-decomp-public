@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
 extern s32 Unit_UsesThreeByTwoFootprint(void *unit);
-extern s32 func_02065fb4(void *unit);
+extern s32 Unit_UsesThreeByThreeFootprint(void *unit);
 extern s32 Unit_IsType89(void *unit);
 extern const s8 gUnitSixTileFootprintOffsets[];
 extern const s8 gUnitNineTileFootprintOffsets[];
@@ -37,7 +37,7 @@ s32 Unit_GetFootprintTiles(u8 *tileCoordinatesOut, void *unit, u32 anchorTileX, 
         }
         return 6;
     }
-    if (func_02065fb4(unit) != 0) {
+    if (Unit_UsesThreeByThreeFootprint(unit) != 0) {
         if (tileCoordinatesOut != 0) {
             tileCoordinatesOut[0] = anchorTileX;
             tileCoordinatesOut[1] = anchorTileY;

@@ -28,7 +28,7 @@ extern void Obj_RequestCloseAndDestroyByIdPointer(void *);
 extern void AuctionSub_WaitKeyOrTouch(C *);
 extern void AuctionSub_ClearBidderResultFlags(void);
 extern void AuctionSub_WaitMessageState(C *, s32);
-extern void func_0205448c(void *, s32);
+extern void Obj_SetMessageAutoCloseSuppressedById(void *, s32);
 extern s32 Obj_GetWindowChoiceIndexById(void *);
 extern void AuctionSub_ApplyDisplayedValueDeduction(C *, u32, s32);
 extern void *AuctionSub_CreateThreeChoiceWindow(s32);
@@ -83,7 +83,7 @@ w1:
         AuctionSub_WaitKeyOrTouch(c);
         AuctionSub_WaitMessageState(c, 6);
     } else if (d == 0) {
-        func_0205448c(gAuctionSub->h, 1);
+        Obj_SetMessageAutoCloseSuppressedById(gAuctionSub->h, 1);
         AuctionSub_SetWindowText(0xac01, 1);
         for (;;) {
             s = Obj_GetStateById(gAuctionSub->h);
@@ -99,7 +99,7 @@ w1:
             }
             c->cb(1);
         }
-        func_0205448c(gAuctionSub->h, 0);
+        Obj_SetMessageAutoCloseSuppressedById(gAuctionSub->h, 0);
         if (r4 == 0) {
             if (gAuctionSub->v158 < gAuctionChargeAmountArgument) {
                 AuctionSub_SetWindowText(0xac03, 1);

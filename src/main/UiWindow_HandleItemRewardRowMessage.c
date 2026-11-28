@@ -1,78 +1,78 @@
 #include "types.h"
-typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; u8 pad7d[3]; u8 b80; u8 b81; u16 h82; u32 f84; u32 f88; u32 f8c; } O;
-typedef struct { u32 id; u8 *p; } M;
-typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
+typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 rowLifecycleState; u8 pad7d[3]; u8 rowIndex; u8 hideCountdown; u16 itemId; u32 itemIconTexture; u32 layoutResource; u32 resourceLoadGroup; } ItemRewardRowStatePrefixView;
+typedef struct { u32 messageId; u8 *initializationParameters; } ItemRewardRowMessagePrefixView;
+typedef struct { u8 pad[4]; s16 originX; s16 originY; u16 width; u16 height; } ItemRewardRowLayoutHeaderPrefixView;
 typedef struct { u16 a, b; } Pt;
-typedef struct { Pt p[4]; } T;
-typedef struct { u8 b0; u8 b1; u16 h2; u32 f4; u32 f8; } I;
-extern T gUiWindowItemRewardRowTransitions;
-extern u32 ItemIcon_GetBankIndex(u32 a);
-extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
-extern void ResourceLoad_RequestDestroy(u32 a);
-extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern void UiWindow_PopulateItemRewardRow(void *o, u32 a);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ConfigureTransitions(void *o, void *t);
-extern void UiObj_ShowTree(void *o);
-extern void UiObj_HideTree(void *o);
+typedef struct { Pt transitionStorage[4]; } ItemRewardRowTransitionStorageView;
+typedef struct { u8 rowIndex; u8 b1; u16 itemId; u32 itemIconTexture; u32 layoutResource; } ItemRewardRowInitializationView;
+extern ItemRewardRowTransitionStorageView gUiWindowItemRewardRowTransitions;
+extern u32 ItemIcon_GetBankIndex(u32 itemId);
+extern u32 ResourceLoad_Start(void *descriptors, s32 descriptorCount, void *completionReceiver);
+extern void ResourceLoad_RequestDestroy(u32 loadGroup);
+extern ItemRewardRowLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, s32 layoutId, void *parentObject);
+extern void UiWindow_PopulateItemRewardRow(void *rowWindow, u32 itemIconTexture);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ConfigureTransitions(void *object, void *transitionDescriptors);
+extern void UiObj_ShowTree(void *object);
+extern void UiObj_HideTree(void *object);
 extern void Stub_ReturnZero(void *o, s32 a);
-s32 UiWindow_HandleItemRewardRowMessage(O *o, M *m)
+s32 UiWindow_HandleItemRewardRowMessage(ItemRewardRowStatePrefixView *rowWindow, ItemRewardRowMessagePrefixView *message)
 {
-    I *in;
+    ItemRewardRowInitializationView *initializationParameters;
     u32 v;
-    u32 k;
-    R *r;
-    T t;
-    struct { u8 b0; u8 b1; u32 f8; } req;
-    switch (m->id) {
+    u32 layoutResource;
+    ItemRewardRowLayoutHeaderPrefixView *layoutHeader;
+    ItemRewardRowTransitionStorageView transitionStorage;
+    struct { u8 resourceKind; u8 allocationHeapId; u32 packedIconLoadArgument; } iconLoadDescriptor;
+    switch (message->messageId) {
     case 1:
-        in = (I *)m->p;
-        o->b80 = in->b0;
-        o->b81 = 0;
-        o->h82 = in->h2;
-        o->f84 = in->f4;
-        o->f88 = in->f8;
-        o->b7c = 1;
-        v = ItemIcon_GetBankIndex(o->h82);
-        req.b0 = 10;
-        req.b1 = 5;
-        req.f8 = v << 16;
-        o->f8c = ResourceLoad_Start(&req, 1, o);
+        initializationParameters = (ItemRewardRowInitializationView *)message->initializationParameters;
+        rowWindow->rowIndex = initializationParameters->rowIndex;
+        rowWindow->hideCountdown = 0;
+        rowWindow->itemId = initializationParameters->itemId;
+        rowWindow->itemIconTexture = initializationParameters->itemIconTexture;
+        rowWindow->layoutResource = initializationParameters->layoutResource;
+        rowWindow->rowLifecycleState = 1;
+        v = ItemIcon_GetBankIndex(rowWindow->itemId);
+        iconLoadDescriptor.resourceKind = 10;
+        iconLoadDescriptor.allocationHeapId = 5;
+        iconLoadDescriptor.packedIconLoadArgument = v << 16;
+        rowWindow->resourceLoadGroup = ResourceLoad_Start(&iconLoadDescriptor, 1, rowWindow);
         break;
     case 7:
-        k = o->f88;
-        if (o == 0) {
-            r = 0;
+        layoutResource = rowWindow->layoutResource;
+        if (rowWindow == 0) {
+            layoutHeader = 0;
         } else {
-            r = UiElements_BuildFromLayout(o->b24, k, 6, o);
+            layoutHeader = UiElements_BuildFromLayout(rowWindow->b24, layoutResource, 6, rowWindow);
         }
-        UiWindow_PopulateItemRewardRow(o, o->f84);
-        if (o->f8c != 0) {
-            ResourceLoad_RequestDestroy(o->f8c);
-            o->f8c = 0;
+        UiWindow_PopulateItemRewardRow(rowWindow, rowWindow->itemIconTexture);
+        if (rowWindow->resourceLoadGroup != 0) {
+            ResourceLoad_RequestDestroy(rowWindow->resourceLoadGroup);
+            rowWindow->resourceLoadGroup = 0;
         }
-        o->b7c = 3;
-        UiObj_SetRect(o, r->h4, (s16)(r->h6 + r->ha * o->b80), r->h8, r->ha);
-        t = gUiWindowItemRewardRowTransitions;
-        UiObj_ConfigureTransitions(o, &t);
-        UiObj_ShowTree(o);
+        rowWindow->rowLifecycleState = 3;
+        UiObj_SetRect(rowWindow, layoutHeader->originX, (s16)(layoutHeader->originY + layoutHeader->height * rowWindow->rowIndex), layoutHeader->width, layoutHeader->height);
+        transitionStorage = gUiWindowItemRewardRowTransitions;
+        UiObj_ConfigureTransitions(rowWindow, &transitionStorage);
+        UiObj_ShowTree(rowWindow);
         break;
     case 5:
-        o->b7c = 4;
+        rowWindow->rowLifecycleState = 4;
         break;
     case 8:
-        v = o->b81;
+        v = rowWindow->hideCountdown;
         if (v != 0) {
             v--;
-            o->b81 = v;
-            if ((v & 0xff) == 0) UiObj_HideTree(o);
+            rowWindow->hideCountdown = v;
+            if ((v & 0xff) == 0) UiObj_HideTree(rowWindow);
         }
         break;
     case 6:
-        o->b7c = 6;
+        rowWindow->rowLifecycleState = 6;
         break;
     default:
-        Stub_ReturnZero(o, 0);
+        Stub_ReturnZero(rowWindow, 0);
         return;
     }
     return 0;
