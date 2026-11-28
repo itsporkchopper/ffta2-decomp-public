@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct Ent {
-    u16 *f0;
-} Ent;
+typedef struct UiElementIdLookupPrefixView {
+    u16 *descriptor;
+} UiElementIdLookupPrefixView;
 
-typedef struct Tab {
+typedef struct UiElementIdLookupStorageView {
     u32 f0;
-    Ent **list;
-    u32 count;
-} Tab;
+    UiElementIdLookupPrefixView **elements;
+    u32 elementCount;
+} UiElementIdLookupStorageView;
 
-Ent *UiElement_FindById(Tab *t, u32 id)
+UiElementIdLookupPrefixView *UiElement_FindById(UiElementIdLookupStorageView *elementStorage, u32 elementId)
 {
-    u32 i = 0;
+    u32 elementIndex = 0;
     goto cond;
 body:
     {
-        Ent *e = t->list[i];
-        if (*e->f0 == id) {
-            return e;
+        UiElementIdLookupPrefixView *element = elementStorage->elements[elementIndex];
+        if (*element->descriptor == elementId) {
+            return element;
         }
     }
-    i++;
+    elementIndex++;
 cond:
-    if (i < ((volatile Tab *)t)->count) goto body;
+    if (elementIndex < ((volatile UiElementIdLookupStorageView *)elementStorage)->elementCount) goto body;
     return 0;
 }

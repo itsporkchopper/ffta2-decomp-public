@@ -1,14 +1,14 @@
 #include "types.h"
 
-typedef struct { u8 p0[0x14]; s16 worldX; u8 p1[2]; s16 worldZ; u8 p2[0x0a]; s16 projectedDepth; } L;
-typedef struct { u8 p[0x150]; L *instances; } O;
+typedef struct { u8 p0[0x14]; s16 worldX; u8 p1[2]; s16 worldZ; u8 p2[0x0a]; s16 projectedDepth; } SpriteAnimDepthCompareInstancePrefixView;
+typedef struct { u8 p[0x150]; SpriteAnimDepthCompareInstancePrefixView *instances; } SpriteAnimDepthCompareAnimationPrefixView;
 
-s32 SpriteAnim_CompareProjectedDepth(O **firstAnimSlot, O **secondAnimSlot)
+s32 SpriteAnim_CompareProjectedDepth(SpriteAnimDepthCompareAnimationPrefixView **firstAnimSlot, SpriteAnimDepthCompareAnimationPrefixView **secondAnimSlot)
 {
-    O *firstAnimation = *firstAnimSlot;
-    O *secondAnimation = *secondAnimSlot;
+    SpriteAnimDepthCompareAnimationPrefixView *firstAnimation = *firstAnimSlot;
+    SpriteAnimDepthCompareAnimationPrefixView *secondAnimation = *secondAnimSlot;
     s32 worldSumDelta;
-    L *secondInstance, *firstInstance;
+    SpriteAnimDepthCompareInstancePrefixView *secondInstance, *firstInstance;
     secondInstance = secondAnimation->instances;
     firstInstance = firstAnimation->instances;
     if (firstInstance == secondInstance) return 0;

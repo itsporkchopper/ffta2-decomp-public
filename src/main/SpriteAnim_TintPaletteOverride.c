@@ -1,17 +1,17 @@
 #include "types.h"
 
-extern u32 SpriteAnim_GetPaletteData(void *a, u8 *b, u32 *out);
-extern void Palette_AddTint(void *a, u32 out, u32 c, u32 d, u32 n);
-extern void SpriteAnim_InvalidatePaletteUploads(u8 *b);
+extern u32 SpriteAnim_GetPaletteData(void *manager, u8 *animation, u32 *paletteDataOut);
+extern void Palette_AddTint(void *destination, u32 sourceAddress, u32 tintColor, u32 tintStrength, u32 colorCount);
+extern void SpriteAnim_InvalidatePaletteUploads(u8 *animation);
 
-void SpriteAnim_TintPaletteOverride(void *a, u8 *b, u32 c, u32 d)
+void SpriteAnim_TintPaletteOverride(void *manager, u8 *animation, u32 tintColor, u32 tintStrength)
 {
-    u32 out;
-    void *q;
-    u32 n = SpriteAnim_GetPaletteData(a, b, &out) >> 1;
-    if (n == 0 || (q = *(void **)(b + 0x14c)) == 0) {
+    u32 paletteDataAddress;
+    void *paletteOverrideBuffer;
+    u32 colorCount = SpriteAnim_GetPaletteData(manager, animation, &paletteDataAddress) >> 1;
+    if (colorCount == 0 || (paletteOverrideBuffer = *(void **)(animation + 0x14c)) == 0) {
         return;
     }
-    Palette_AddTint(q, out, c, d, n);
-    SpriteAnim_InvalidatePaletteUploads(b);
+    Palette_AddTint(paletteOverrideBuffer, paletteDataAddress, tintColor, tintStrength, colorCount);
+    SpriteAnim_InvalidatePaletteUploads(animation);
 }

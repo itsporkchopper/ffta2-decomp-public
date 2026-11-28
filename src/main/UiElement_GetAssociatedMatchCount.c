@@ -1,5 +1,5 @@
 #include "types.h"
-u8 UiElement_GetAssociatedMatchCount(u8 *p)
+u8 UiElement_GetAssociatedMatchCount(u8 *element)
 {
-    return p[0x1d];
+    return element[0x1d];
 }

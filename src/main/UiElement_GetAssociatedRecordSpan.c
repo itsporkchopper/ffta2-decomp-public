@@ -11,31 +11,31 @@ s32 UiElement_GetAssociatedRecordSpan(UiAssociatedElementAccess *element)
     UiAssociatedSpanAccess *spanElement = (UiAssociatedSpanAccess *)element;
     UiAssociatedDescriptorAccess *descriptor;
     UiElementArrayAccess *storage;
-    s32 cnt;
+    s32 requiredMatchCount;
     s32 matchedRecords;
-    s32 base;
-    u32 id;
-    s32 i;
+    s32 firstFollowingIndex;
+    u32 elementId;
+    s32 scanIndex;
     descriptor = spanElement->descriptor;
-    cnt = spanElement->associatedMatchCount;
-    id = descriptor->elementId;
+    requiredMatchCount = spanElement->associatedMatchCount;
+    elementId = descriptor->elementId;
     storage = spanElement->owner;
-    base = descriptor->elementIndex + 1;
-    i = base;
+    firstFollowingIndex = descriptor->elementIndex + 1;
+    scanIndex = firstFollowingIndex;
     matchedRecords = 0;
     goto c;
 b:
     {
-        UiAssociatedElementAccess *followingElement = storage->elements[i];
-        if (id == followingElement->descriptor->parentId) {
+        UiAssociatedElementAccess *followingElement = storage->elements[scanIndex];
+        if (elementId == followingElement->descriptor->parentId) {
             matchedRecords++;
             if (followingElement->fl.kind == 1) {
-                i += UiElement_GetAssociatedRecordSpan(followingElement);
+                scanIndex += UiElement_GetAssociatedRecordSpan(followingElement);
             }
         }
     }
-    i++;
+    scanIndex++;
 c:
-    if (matchedRecords < cnt) goto b;
-    return i - base;
+    if (matchedRecords < requiredMatchCount) goto b;
+    return scanIndex - firstFollowingIndex;
 }

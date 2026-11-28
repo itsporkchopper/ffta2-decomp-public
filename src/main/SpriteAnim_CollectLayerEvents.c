@@ -2,55 +2,55 @@
 
 typedef struct {
     u8 pad[0x10];
-    s16 *f10;
-} T;
+    s16 *commandData;
+} SpriteAnimEventCommandResourcePrefixView;
 
 typedef struct {
-    T *f0;
+    SpriteAnimEventCommandResourcePrefixView *animationEntry;
     u8 pad4[4];
-    u8 *f8;
+    u8 *currentCommand;
     u8 pad[0x32 - 0xc];
-    s16 f32;
-    s16 f34;
+    s16 commandElapsed;
+    s16 commandDuration;
     u8 pad2[0x44 - 0x36];
-} E;
+} SpriteAnimEventLayerStateView;
 
 typedef struct {
     u8 pad[0x144];
-    u32 f144;
-} O;
+    u32 animationFlags;
+} SpriteAnimEventAnimationPrefixView;
 
-s32 SpriteAnim_CollectLayerEvents(s16 *out, O *o, s32 idx)
+s32 SpriteAnim_CollectLayerEvents(s16 *eventValuesOut, SpriteAnimEventAnimationPrefixView *animation, s32 layerIndex)
 {
-    E *e = &((E *)((u8 *)o + 0x30))[idx];
-    s32 n;
-    u8 *cur;
-    u8 *end;
-    u8 *first;
-    s16 *tab;
-    if (e->f8 == 0) return 0;
-    if (e->f0 == 0) return 0;
-    if (e->f32 < e->f34 - 1) return 0;
-    tab = e->f0->f10;
-    cur = e->f8 + 0x10;
-    end = (u8 *)(tab + 2) + ((s32)tab[0] - 1) * 16;
-    if (cur > end) return 0;
-    first = 0;
-    n = 0;
+    SpriteAnimEventLayerStateView *layer = &((SpriteAnimEventLayerStateView *)((u8 *)animation + 0x30))[layerIndex];
+    s32 eventCount;
+    u8 *eventCommand;
+    u8 *lastCommand;
+    u8 *firstEventCommand;
+    s16 *commandData;
+    if (layer->currentCommand == 0) return 0;
+    if (layer->animationEntry == 0) return 0;
+    if (layer->commandElapsed < layer->commandDuration - 1) return 0;
+    commandData = layer->animationEntry->commandData;
+    eventCommand = layer->currentCommand + 0x10;
+    lastCommand = (u8 *)(commandData + 2) + ((s32)commandData[0] - 1) * 16;
+    if (eventCommand > lastCommand) return 0;
+    firstEventCommand = 0;
+    eventCount = 0;
     for (;;) {
-        if (first == cur) break;
-        if (*cur != 8) break;
-        if (first == 0) first = cur;
-        if (out != 0) {
-            out[n] = *(s16 *)(cur + 8);
+        if (firstEventCommand == eventCommand) break;
+        if (*eventCommand != 8) break;
+        if (firstEventCommand == 0) firstEventCommand = eventCommand;
+        if (eventValuesOut != 0) {
+            eventValuesOut[eventCount] = *(s16 *)(eventCommand + 8);
         }
-        cur += 16;
-        n++;
-        if (cur > end) {
-            if ((o->f144 & 0x400) == 0) break;
-            cur = (u8 *)e->f0->f10 + 4;
+        eventCommand += 16;
+        eventCount++;
+        if (eventCommand > lastCommand) {
+            if ((animation->animationFlags & 0x400) == 0) break;
+            eventCommand = (u8 *)layer->animationEntry->commandData + 4;
         }
-        if (*(u16 *)(cur + 2) != 0) break;
+        if (*(u16 *)(eventCommand + 2) != 0) break;
     }
-    return n;
+    return eventCount;
 }

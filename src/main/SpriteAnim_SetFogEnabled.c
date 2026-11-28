@@ -1,11 +1,11 @@
 #include "types.h"
 
-void SpriteAnim_SetFogEnabled(u8 *o, s32 f)
+void SpriteAnim_SetFogEnabled(u8 *animation, s32 enabled)
 {
-    u32 *p = (u32 *)(o + 0x144);
-    if (f != 0) {
-        *p |= 0x40000;
+    u32 *animationFlags = (u32 *)(animation + 0x144);
+    if (enabled != 0) {
+        *animationFlags |= 0x40000;
     } else {
-        *p &= ~0x40000;
+        *animationFlags &= ~0x40000;
     }
 }

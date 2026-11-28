@@ -2,11 +2,11 @@
 
 typedef struct { u8 b[0x44]; } E;
 
-void SpriteAnim_SetLayerPaused(u8 *g, s32 i, s32 f)
+void SpriteAnim_SetLayerPaused(u8 *animation, s32 layerIndex, s32 paused)
 {
-    if (f != 0) {
-        *(u16 *)(&((E *)(g + 0x66))[i]) |= 1;
+    if (paused != 0) {
+        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) |= 1;
     } else {
-        *(u16 *)(&((E *)(g + 0x66))[i]) &= ~1;
+        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) &= ~1;
     }
 }

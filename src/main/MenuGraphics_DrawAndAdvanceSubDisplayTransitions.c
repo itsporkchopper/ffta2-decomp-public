@@ -6,7 +6,7 @@ typedef struct { s32 state; u8 pad4[0x18]; s32 bg2ImageByteOffset; s32 overlayYF
 typedef struct { u32 pad[0x1b8 / 4]; s32 f1b8; u32 pad2; s32 f1c0; } X0;
 typedef struct { s32 componentsFx12[4]; } MenuGraphicsAffineMatrix22Fx12;
 extern MenuGraphicsSubDisplayTransitionStateView gMenuGraphicsSubDisplayTransitionOffsetX;
-extern u8 data_021301cc[];
+extern u8 gMenuGraphicsSubOamAffineParameterBase[];
 extern MenuGraphicsSubObjSpriteGroupsPrefix gMenuGraphicsSharedSubObjResource8LoadPrefix;
 extern MenuGraphicsSubObjSpriteGroupsPrefix gMenuGraphicsSharedSubObjResource5LoadPrefix;
 extern MenuGraphicsSubDisplayTextTransitionView gMenuGraphicsLowerSubDisplayTextObjectId;
@@ -75,10 +75,10 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
     case 12:
     case 13:
         MTX_Scale22_(drawWorkspace.defaultIdentityMatrix.componentsFx12, 0x1000, 0x1000);
-        *(volatile s16 *)(data_021301cc + 6) = drawWorkspace.defaultIdentityMatrix.componentsFx12[0] >> 4;
-        *(volatile s16 *)(data_021301cc + 0xe) = drawWorkspace.defaultIdentityMatrix.componentsFx12[1] >> 4;
-        *(volatile s16 *)(data_021301cc + 0x16) = drawWorkspace.defaultIdentityMatrix.componentsFx12[2] >> 4;
-        *(volatile s16 *)(data_021301cc + 0x1e) = *(volatile s32 *)&drawWorkspace.defaultIdentityMatrix.componentsFx12[3] >> 4;
+        *(volatile s16 *)(gMenuGraphicsSubOamAffineParameterBase + 6) = drawWorkspace.defaultIdentityMatrix.componentsFx12[0] >> 4;
+        *(volatile s16 *)(gMenuGraphicsSubOamAffineParameterBase + 0xe) = drawWorkspace.defaultIdentityMatrix.componentsFx12[1] >> 4;
+        *(volatile s16 *)(gMenuGraphicsSubOamAffineParameterBase + 0x16) = drawWorkspace.defaultIdentityMatrix.componentsFx12[2] >> 4;
+        *(volatile s16 *)(gMenuGraphicsSubOamAffineParameterBase + 0x1e) = *(volatile s32 *)&drawWorkspace.defaultIdentityMatrix.componentsFx12[3] >> 4;
         break;
     case 1:
         MenuGraphics_DrawSubSpriteGroup(gMenuGraphicsSharedSubObjResource8LoadPrefix.spriteGroups + 0x18, (s16)(gMenuGraphicsSubDisplayTransitionOffsetX.transitionOffsetX + 0x80), (s16)(gMenuGraphicsSubDisplayTransitionOffsetX.transitionOffsetY + 0x60), -1, 3, -1);
@@ -264,14 +264,14 @@ void MenuGraphics_DrawAndAdvanceSubDisplayTransitions(void)
         break;
     }
     subOamBuffer = SubOam_GetBuffer();
-    H(subOamBuffer, 6) = -H(data_021301cc, 6);
-    H(subOamBuffer, 0xe) = H(data_021301cc, 0xe);
-    H(subOamBuffer, 0x16) = H(data_021301cc, 0x16);
-    H(subOamBuffer, 0x1e) = H(data_021301cc, 0x1e);
-    H(subOamBuffer, 0x86) = H(data_021301cc, 6);
-    H(subOamBuffer, 0x8e) = H(data_021301cc, 0xe);
-    H(subOamBuffer, 0x96) = H(data_021301cc, 0x16);
-    H(subOamBuffer, 0x9e) = H(data_021301cc, 0x1e);
+    H(subOamBuffer, 6) = -H(gMenuGraphicsSubOamAffineParameterBase, 6);
+    H(subOamBuffer, 0xe) = H(gMenuGraphicsSubOamAffineParameterBase, 0xe);
+    H(subOamBuffer, 0x16) = H(gMenuGraphicsSubOamAffineParameterBase, 0x16);
+    H(subOamBuffer, 0x1e) = H(gMenuGraphicsSubOamAffineParameterBase, 0x1e);
+    H(subOamBuffer, 0x86) = H(gMenuGraphicsSubOamAffineParameterBase, 6);
+    H(subOamBuffer, 0x8e) = H(gMenuGraphicsSubOamAffineParameterBase, 0xe);
+    H(subOamBuffer, 0x96) = H(gMenuGraphicsSubOamAffineParameterBase, 0x16);
+    H(subOamBuffer, 0x9e) = H(gMenuGraphicsSubOamAffineParameterBase, 0x1e);
     inverseScaleFx12 = FX_Div(0x1000, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.primarySpriteScaleFx12);
     MTX_Scale22_(drawWorkspace.reciprocalScaleMatrix.componentsFx12, inverseScaleFx12, inverseScaleFx12);
     matrixComponentFx12 = drawWorkspace.reciprocalScaleMatrix.componentsFx12[0]; affinePa = matrixComponentFx12 >> 4;

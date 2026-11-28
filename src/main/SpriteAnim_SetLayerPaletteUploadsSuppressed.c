@@ -2,11 +2,11 @@
 
 typedef struct { u8 b[0x44]; } E;
 
-void SpriteAnim_SetLayerPaletteUploadsSuppressed(u8 *g, s32 i, s32 f)
+void SpriteAnim_SetLayerPaletteUploadsSuppressed(u8 *animation, s32 layerIndex, s32 suppressed)
 {
-    if (f != 0) {
-        *(u16 *)(&((E *)(g + 0x66))[i]) |= 0x20;
+    if (suppressed != 0) {
+        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) |= 0x20;
     } else {
-        *(u16 *)(&((E *)(g + 0x66))[i]) &= ~0x20;
+        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) &= ~0x20;
     }
 }

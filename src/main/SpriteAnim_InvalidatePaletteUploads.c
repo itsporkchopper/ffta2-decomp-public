@@ -5,14 +5,14 @@ typedef struct {
 } E;
 
 #pragma opt_strength_reduction off
-void SpriteAnim_InvalidatePaletteUploads(u8 *o)
+void SpriteAnim_InvalidatePaletteUploads(u8 *animation)
 {
-    u32 i = 0;
+    u32 layerIndex = 0;
     goto c;
 b:
-    ((E *)o)[i].b[0x5a] = 0xff;
-    i++;
+    ((E *)animation)[layerIndex].b[0x5a] = 0xff;
+    layerIndex++;
 c:
-    if (i < 4) goto b;
-    *(u32 *)(o + 0x144) &= ~0x2000;
+    if (layerIndex < 4) goto b;
+    *(u32 *)(animation + 0x144) &= ~0x2000;
 }

@@ -1,32 +1,32 @@
 #include "types.h"
 
-extern void SpriteAnim_Update(void *g, void *n);
-extern void *List_Remove(void *p, void *n);
-extern void *List_Append(void *p, void *n);
+extern void SpriteAnim_Update(void *manager, void *animation);
+extern void *List_Remove(void *listHead, void *node);
+extern void *List_Append(void *listHead, void *node);
 
-typedef struct N {
-    struct N *next;
-} N;
+typedef struct SpriteAnimUpdateListLink {
+    struct SpriteAnimUpdateListLink *next;
+} SpriteAnimUpdateListLink;
 
 typedef struct {
     u8 pad[0x5fa4];
-    N *fa4;
+    SpriteAnimUpdateListLink *activeAnimations;
     u32 fa8;
-} G;
+} SpriteAnimUpdateListManagerPrefixView;
 
-void SpriteAnim_UpdateAll(G *g)
+void SpriteAnim_UpdateAll(SpriteAnimUpdateListManagerPrefixView *manager)
 {
-    N *n;
-    if (g->fa8 & 1) return;
-    n = g->fa4;
+    SpriteAnimUpdateListLink *animation;
+    if (manager->fa8 & 1) return;
+    animation = manager->activeAnimations;
     goto c;
 b:
-    SpriteAnim_Update(g, n);
-    n = n->next;
+    SpriteAnim_Update(manager, animation);
+    animation = animation->next;
 c:
-    if (n != 0) goto b;
-    n = g->fa4;
-    if (n == 0) return;
-    g->fa4 = List_Remove(n, n);
-    g->fa4 = List_Append(g->fa4, n);
+    if (animation != 0) goto b;
+    animation = manager->activeAnimations;
+    if (animation == 0) return;
+    manager->activeAnimations = List_Remove(animation, animation);
+    manager->activeAnimations = List_Append(manager->activeAnimations, animation);
 }
