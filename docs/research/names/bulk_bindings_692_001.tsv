@@ -1,0 +1,59 @@
+param	SpriteAnim_CollectFirstLayerEvents|param:SpriteAnim_CollectLayerEvents|a	eventValuesOut	keep	The original tail thunk forwards the optional r0 halfword-output address unchanged.
+param	SpriteAnim_CollectFirstLayerEvents|param:SpriteAnim_CollectLayerEvents|b	animation	keep	The original tail thunk preserves the r1 animation receiver.
+param	SpriteAnim_CollectFirstLayerEvents|param:SpriteAnim_CollectLayerEvents|c	layerIndex	keep	The original tail thunk supplies zero in r2 to select the first layer.
+param	SpriteAnim_CollectFirstLayerEvents|param:SpriteAnim_CollectFirstLayerEvents|a	eventValuesOut	keep	The original forwards this optional output buffer to the signed-halfword event collector.
+param	SpriteAnim_CollectFirstLayerEvents|param:SpriteAnim_CollectFirstLayerEvents|b	animation	keep	The original forwards this animation pointer with a fixed zero layer index.
+field	SpriteAnim_CollectLayerEvents|field:T.f10|f10	commandData	keep	The resource word at 0x10 points to a signed-count header followed by 16-byte commands.
+type	SpriteAnim_CollectLayerEvents|type|T	SpriteAnimEventCommandResourcePrefixView	keep	The private 0x14-byte resource prefix exposes its command-data pointer while retaining raw leading bytes.
+field	SpriteAnim_CollectLayerEvents|field:E.f0|f0	animationEntry	keep	The selected layer word at 0x0 references the animation entry whose 0x10 member supplies commands.
+field	SpriteAnim_CollectLayerEvents|field:E.f8|f8	currentCommand	keep	The layer word at 0x8 holds the command preceding the event scan.
+field	SpriteAnim_CollectLayerEvents|field:E.f32|f32	commandElapsed	keep	The original LDRSH at layer 0x32 supplies elapsed time compared with duration minus one.
+field	SpriteAnim_CollectLayerEvents|field:E.f34|f34	commandDuration	keep	The original LDRSH at layer 0x34 supplies the duration threshold for scanning events.
+type	SpriteAnim_CollectLayerEvents|type|E	SpriteAnimEventLayerStateView	keep	The exact 0x44-byte layer view contains the accessed command pointers and signed timer halfwords.
+field	SpriteAnim_CollectLayerEvents|field:O.f144|f144	animationFlags	keep	The original word at animation 0x144 provides the 0x400 command-wrap mask.
+type	SpriteAnim_CollectLayerEvents|type|O	SpriteAnimEventAnimationPrefixView	keep	The 0x148-byte prefix exposes the animation control word without classifying its raw leading storage.
+param	SpriteAnim_CollectLayerEvents|param:SpriteAnim_CollectLayerEvents|out	eventValuesOut	keep	The original optionally STRHs each kind-8 command payload at 0x8 into this unchecked output array.
+param	SpriteAnim_CollectLayerEvents|param:SpriteAnim_CollectLayerEvents|o	animation	keep	The original r1 receiver supplies layers at 0x30 and the wrap-control word at 0x144.
+param	SpriteAnim_CollectLayerEvents|param:SpriteAnim_CollectLayerEvents|idx	layerIndex	keep	The original signed index selects the layer through multiplication by 0x44.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line25|e	layer	keep	This local addresses the selected 0x44-byte layer used by the pointer and timing guards.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line26|n	eventCount	keep	The original returns this incremented event count even when the output address is null.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line27|cur	eventCommand	keep	This local scans following kind-8 commands in 16-byte steps with the original wrap behavior.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line28|end	lastCommand	keep	This local is the final command address calculated from the signed resource count.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line29|first	firstEventCommand	keep	This local remembers the first scanned event command to stop a complete wrap.
+local	SpriteAnim_CollectLayerEvents|local:SpriteAnim_CollectLayerEvents:line30|tab	commandData	keep	This local points to the signed command-count header and first command at 0x4.
+param	SpriteAnim_SetLayerPaused|param:SpriteAnim_SetLayerPaused|g	animation	keep	The original receiver supplies the flags halfword at 0x66 plus the indexed layer stride.
+param	SpriteAnim_SetLayerPaused|param:SpriteAnim_SetLayerPaused|i	layerIndex	keep	The original multiplies this signed layer index by 0x44 before the halfword update.
+param	SpriteAnim_SetLayerPaused|param:SpriteAnim_SetLayerPaused|f	paused	keep	The original nonzero input sets layer mask 1, which gates elapsed-command advancement.
+param	SpriteAnim_SetLayerPaletteUploadsSuppressed|param:SpriteAnim_SetLayerPaletteUploadsSuppressed|g	animation	keep	The original receiver supplies the indexed layer flags at 0x66.
+param	SpriteAnim_SetLayerPaletteUploadsSuppressed|param:SpriteAnim_SetLayerPaletteUploadsSuppressed|i	layerIndex	keep	The original signed index selects the flags halfword through the unchanged 0x44-byte stride.
+param	SpriteAnim_SetLayerPaletteUploadsSuppressed|param:SpriteAnim_SetLayerPaletteUploadsSuppressed|f	suppressed	keep	The original nonzero input sets mask 0x20, which disables the layer palette-upload decision.
+param	SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled|param:SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled|o	animation	keep	The original receiver supplies the animation word at 0x144 controlling later-layer palette loading.
+param	SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled|param:SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled|f	enabled	keep	The original clears mask 0x10000 and restores it for nonzero input before later-layer palette selection.
+field	SpriteAnim_SetUnsortedDrawEnabled|field:S.f|f	managerFlags	keep	The word at manager 0x5fa8 holds the flag controlling direct drawing versus pre-update and sorting.
+type	SpriteAnim_SetUnsortedDrawEnabled|type|S	SpriteAnimUnsortedDrawManagerPrefixView	keep	The private 0x5fac-byte manager prefix exposes the actual draw-control word and preserves raw earlier bytes.
+param	SpriteAnim_SetUnsortedDrawEnabled|param:SpriteAnim_SetUnsortedDrawEnabled|s	manager	keep	The original receiver supplies the manager draw flags consumed by SpriteAnim_DrawAll.
+param	SpriteAnim_SetUnsortedDrawEnabled|param:SpriteAnim_SetUnsortedDrawEnabled|v	enabled	keep	The original nonzero input clears mask 8 for the direct draw path while zero sets it.
+param	SpriteAnim_SetFogEnabled|param:SpriteAnim_SetFogEnabled|o	animation	keep	The original receiver supplies the animation control word at 0x144.
+param	SpriteAnim_SetFogEnabled|param:SpriteAnim_SetFogEnabled|f	enabled	keep	The original nonzero input sets mask 0x40000 used as the renderer fog-enable value.
+local	SpriteAnim_SetFogEnabled|local:SpriteAnim_SetFogEnabled:line5|p	animationFlags	keep	This local points to the animation flags word at 0x144 updated with the fog mask.
+type	SpriteAnim_SetPaused|type|S	SpriteAnimPauseAnimationPrefixView	keep	The exact 0x148-byte prefix exposes the animation pause-control word with raw earlier storage intact.
+param	SpriteAnim_SetPaused|param:SpriteAnim_SetPaused|s	animation	keep	The original receiver supplies mask 0x200, which suppresses layer command-time advancement.
+param	SpriteAnim_SetPaused|param:SpriteAnim_SetPaused|v	paused	keep	The original nonzero input sets animation pause mask 0x200 after its unconditional clear.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_GetPaletteData|a	manager	keep	The original r0 is the manager used to find the source palette in the resource cache.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_GetPaletteData|b	animation	keep	The original r1 supplies the animation resource, current command and palette offset for the query.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_GetPaletteData|out	paletteDataOut	keep	The query stores the source palette address through this output word after its pointer guards.
+param	SpriteAnim_TintPaletteOverride|param:Palette_AddTint|a	destination	keep	The original r0 receives halfword colors written into the override buffer.
+param	SpriteAnim_TintPaletteOverride|param:Palette_AddTint|out	sourceAddress	keep	The original r1 word is consumed as the address of source halfword palette colors.
+param	SpriteAnim_TintPaletteOverride|param:Palette_AddTint|c	tintColor	keep	The original r2 is decoded into additive BGR555 tint channels before blending.
+param	SpriteAnim_TintPaletteOverride|param:Palette_AddTint|d	tintStrength	keep	The original r3 is shifted left by 12 and passed to the channel blend while its declared word type remains unchanged.
+param	SpriteAnim_TintPaletteOverride|param:Palette_AddTint|n	colorCount	keep	The original fifth argument bounds the unsigned halfword-color loop.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_InvalidatePaletteUploads|b	animation	keep	The original receiver has its loaded-palette indices invalidated after tinting the override buffer.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_TintPaletteOverride|a	manager	keep	The original forwards this manager pointer to SpriteAnim_GetPaletteData.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_TintPaletteOverride|b	animation	keep	The original receiver supplies query state and the override-buffer pointer at 0x14c.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_TintPaletteOverride|c	tintColor	keep	The original third argument is forwarded as the tint color decoded by Palette_AddTint.
+param	SpriteAnim_TintPaletteOverride|param:SpriteAnim_TintPaletteOverride|d	tintStrength	keep	The original fourth word is forwarded unchanged to the tint-strength operand.
+local	SpriteAnim_TintPaletteOverride|local:SpriteAnim_TintPaletteOverride:line9|out	paletteDataAddress	keep	This local receives the palette address read only after the shifted byte-count guard succeeds.
+local	SpriteAnim_TintPaletteOverride|local:SpriteAnim_TintPaletteOverride:line10|q	paletteOverrideBuffer	keep	This local receives the optional override-buffer pointer at 0x14c used as the tint destination.
+local	SpriteAnim_TintPaletteOverride|local:SpriteAnim_TintPaletteOverride:line11|n	colorCount	keep	This local is the palette byte count shifted right by one before the halfword tint loop.
+param	SpriteAnim_InvalidatePaletteUploads|param:SpriteAnim_InvalidatePaletteUploads|o	animation	keep	The original receiver gets four palette-index bytes set to 0xff and mask 0x2000 cleared.
+local	SpriteAnim_InvalidatePaletteUploads|local:SpriteAnim_InvalidatePaletteUploads:line10|i	layerIndex	keep	The original unsigned loop index visits four 0x44-byte strides for the biased 0x5a byte stores.

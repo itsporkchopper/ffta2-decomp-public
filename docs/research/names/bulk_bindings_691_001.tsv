@@ -1,0 +1,28 @@
+param	SpriteAnim_FreeManager|param:SpriteAnim_Release|p	manager	keep	The original release call receives the manager in r0 while repeatedly draining its active-animation head.
+param	SpriteAnim_FreeManager|param:SpriteAnim_Release|n	animation	keep	The original release call receives the current active-animation head in r1 and retains reference-counted destruction behavior.
+param	SpriteAnim_FreeManager|param:Mem_Free|p	allocation	keep	The original Mem_Free operand is each nonnull range-pool allocation before both manager pool fields are cleared.
+field	SpriteAnim_FreeManager|field:G.fa0|fa0	resourceCacheAddress	keep	The original word at manager 0x5fa0 is saved and returned through the unchanged unsigned address carrier.
+field	SpriteAnim_FreeManager|field:G.fa4|fa4	activeAnimations	keep	The original manager word at 0x5fa4 supplies the active-animation head reloaded until release empties it.
+field	SpriteAnim_FreeManager|field:G.fac|fac	texturePool	keep	The original manager word at 0x5fac holds the texture pool allocation freed and then cleared.
+field	SpriteAnim_FreeManager|field:G.fb0|fb0	palettePool	keep	The original manager word at 0x5fb0 holds the separate palette pool allocation freed and then cleared.
+type	SpriteAnim_FreeManager|type|G	SpriteAnimManagerTeardownPrefixView	keep	This 0x5fb4-byte private prefix exposes cache address, active list and pools while leaving the mixed manager flags raw.
+param	SpriteAnim_FreeManager|param:SpriteAnim_FreeManager|g	manager	keep	The original receiver supplies active animations and pool allocations while preserving mask-4 heap-release suppression.
+local	SpriteAnim_FreeManager|local:SpriteAnim_FreeManager:line19|r	resourceCacheAddress	keep	The original saved manager word at 0x5fa0 survives teardown and supplies the returned resource-cache address.
+local	SpriteAnim_FreeManager|local:SpriteAnim_FreeManager:line20|n	animation	keep	The original local reloads the active-animation head before each release and the final null test.
+param	SpriteAnim_AddToActiveList|param:List_Prepend|p	listHead	keep	The original r0 supplies the active-list head while the physical node operand remains unchanged in undeclared r1.
+field	SpriteAnim_AddToActiveList|field:G.fa4|fa4	activeAnimations	keep	The original manager word at 0x5fa4 receives the head returned after prepending an animation.
+type	SpriteAnim_AddToActiveList|type|G	SpriteAnimActiveListManagerPrefixView	keep	This 0x5fa8-byte sparse private prefix exposes only the active-animation head and retains its preceding interval raw.
+param	SpriteAnim_AddToActiveList|param:SpriteAnim_AddToActiveList|g	manager	keep	The original receiver supplies and replaces the active-animation list head at 0x5fa4.
+type	SpriteAnim_CompareProjectedDepth|type|L	SpriteAnimDepthCompareInstancePrefixView	keep	This 0x26-byte private instance prefix preserves signed world X, world Z and depth halfwords used by the original depth-mutating tie break.
+type	SpriteAnim_CompareProjectedDepth|type|O	SpriteAnimDepthCompareAnimationPrefixView	keep	This 0x154-byte private animation prefix exposes the instance-list pointer at 0x150 without classifying preceding storage.
+param	SpriteAnim_UpdateAll|param:SpriteAnim_Update|g	manager	keep	The original update receiver receives the manager in physical r0 for every active animation.
+param	SpriteAnim_UpdateAll|param:SpriteAnim_Update|n	animation	keep	The original update receiver receives the current active animation in physical r1.
+param	SpriteAnim_UpdateAll|param:List_Remove|p	listHead	keep	The original removal receives the active head in r0 before rotating that same node to the tail.
+param	SpriteAnim_UpdateAll|param:List_Remove|n	node	keep	The original removal receives the previous head node in r1 and clears its list links.
+param	SpriteAnim_UpdateAll|param:List_Append|p	listHead	keep	The original append receives the head returned by removal as physical r0.
+param	SpriteAnim_UpdateAll|param:List_Append|n	node	keep	The original append receives the previous head node as physical r1 after all animation updates.
+type	SpriteAnim_UpdateAll|type|N	SpriteAnimUpdateListLink	keep	This four-byte private link view exposes only the original next pointer used for active-animation iteration.
+field	SpriteAnim_UpdateAll|field:G.fa4|fa4	activeAnimations	keep	The original manager word at 0x5fa4 supplies traversal and receives the rotated head after removal and append.
+type	SpriteAnim_UpdateAll|type|G	SpriteAnimUpdateListManagerPrefixView	keep	This 0x5fac-byte private prefix exposes the active head while retaining its preceding interval and suppression flags raw.
+param	SpriteAnim_UpdateAll|param:SpriteAnim_UpdateAll|g	manager	keep	The original manager supplies the mask-1 early-return guard and the active list updated and then rotated.
+local	SpriteAnim_UpdateAll|local:SpriteAnim_UpdateAll:line19|n	animation	keep	The original cursor traverses active animations and then retains the previous head for removal and tail append.

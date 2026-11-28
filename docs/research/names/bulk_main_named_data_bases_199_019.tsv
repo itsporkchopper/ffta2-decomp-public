@@ -1,0 +1,1 @@
+data	data_021301cc	gMenuGraphicsSubOamAffineParameterBase	keep	Original sole main literal 0x020ab664 anchors signed affine halfwords at +0x6/+0xe/+0x16/+0x1e copied to sub-OAM affine slots 0 and 4, preserving the exact six-byte ELF owner and its unclassified bytes before the separately named coefficients.

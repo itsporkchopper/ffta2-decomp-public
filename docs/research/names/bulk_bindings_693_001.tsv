@@ -1,0 +1,43 @@
+field	UiElement_InitChildList|field:UiChildListDescriptorAccess.b6|b6	descriptorFlags	keep	The original descriptor byte 0x6 supplies scrollbar-enable bit 5 while layout construction separately maps its other control bits.
+field	UiElement_InitChildList|field:UiChildListDescriptorAccess.b13|b13	scrollbarTrackColorIndex	keep	The original descriptor byte 0x13 is copied to list 0xac and read as the scrollbar track color index.
+field	UiElement_InitChildList|field:UiChildListDescriptorAccess.b14|b14	scrollbarThumbColorIndex	keep	The original descriptor byte 0x14 is copied to list 0xad and read as the scrollbar thumb color index.
+field	UiElement_InitChildList|field:UiListRenderObjectAccess.f40|f40	elementStorageFlags	keep	The original render-object word at 0x40 is the element-storage control word at subview 0x1c whose bits 1 and 0 are set and cleared.
+field	UiElement_InitChildList|field:UiChildListAccess.h92|h92	viewportHeightLimit	keep	The original viewport height is stored at 0x92 and compared with content height by grid configuration.
+field	UiElement_InitChildList|field:UiChildListAccess.h98|h98	minimumRowCount	keep	The original descriptor row count is stored at 0x98 and read signed as the lower limit by SetVisibleRowCount.
+field	UiElement_InitChildList|field:UiChildListAccess.haa|haa	hasScrollableRows	keep	The original halfword at 0xaa is cleared at initialization and later records total rows exceeding visible rows for the scrollbar gate.
+field	UiElement_InitChildList|field:UiChildListAccess.bac|bac	scrollbarTrackColorIndex	keep	The original list byte 0xac supplies the track-color index in scrollbar draw information.
+field	UiElement_InitChildList|field:UiChildListAccess.bad|bad	scrollbarThumbColorIndex	keep	The original list byte 0xad supplies the thumb-color index in scrollbar draw information.
+field	UiElement_InitChildList|field:UiChildListAccess.hae|hae	scrollbarXOffset	keep	The original list halfword at 0xae is sign-extended and added to scrollbar X placement.
+field	UiElement_InitChildList|field:UiChildListAccess.fc4_lo|fc4_lo	scrollbarSideMode	keep	The original low two control bits are extracted as a signed mode whose zero case adds width minus seven to scrollbar X.
+field	UiElement_InitChildList|field:UiChildListAccess.fc4_b|fc4_b	scrollbarEnabled	keep	The original descriptor bit 5 becomes list control bit 7 tested to enable scrollbar rendering.
+param	UiElement_InitChildList|param:UiResource_FindLayoutById|a	resource	keep	The original lookup receiver supplies the layout table and base address for the selected halfword offset.
+param	UiElement_InitChildList|param:UiResource_FindLayoutById|b	layoutId	keep	The original lookup compares this full-word input with each table entry layout-ID halfword.
+param	UiElement_InitChildList|param:UiList_Create|s	createInfo	keep	The original 0x1c-byte input supplies list creation fields while the word interval at 0x14 remains unconsumed by UiList_Create.
+param	UiElement_InitChildList|param:UiObj_SetRect|x	object	keep	The original rectangle receiver receives halfword fields at 0x1c through 0x22 after its null guard.
+param	UiElement_InitChildList|param:UiObj_SetRect|a	x	keep	The original physical r1 supplies rectangle X after this caller narrows its signed origin difference.
+param	UiElement_InitChildList|param:UiObj_SetRect|b	y	keep	The original physical r2 supplies rectangle Y after this caller narrows its signed origin difference.
+param	UiElement_InitChildList|param:UiObj_SetRect|c	width	keep	The original physical r3 supplies width storage and its full carrier feeds the half-width calculation.
+param	UiElement_InitChildList|param:UiObj_SetRect|d	height	keep	The original fifth operand is loaded as a stack halfword for height storage and half-height calculation.
+param	UiElement_InitChildList|param:UiElements_SetTextBufferSlotBlockCount|q	elementStorage	keep	The original receiver points to renderObject plus 0x24 and receives its slot-block byte at subview 0x13.
+param	UiElement_InitChildList|param:UiElements_SetTextBufferSlotBlockCount|a	slotBlockCount	keep	The original signed parent byte at 0x37 is forwarded and the receiver stores its low byte at element-storage 0x13.
+param	UiElement_InitChildList|param:UiElements_BuildFromLayout|q	elementStorage	keep	The original receiver stores the selected layout and allocated runtime-element array during layout construction.
+param	UiElement_InitChildList|param:UiElements_BuildFromLayout|a	resource	keep	The original resource word is forwarded to layout lookup and resource-dependent element initialization.
+param	UiElement_InitChildList|param:UiElements_BuildFromLayout|b	layoutId	keep	The original layout ID is forwarded to lookup before constructing that layout runtime elements.
+param	UiElement_InitChildList|param:UiElements_BuildFromLayout|c	parentObject	keep	The original physical r3 is retained for child-list initialization while this call supplies zero.
+param	UiElement_InitChildList|param:UiObj_AttachChild|a	parentNode	keep	The original parent receiver records a child when capacity permits and is stored in the child parent link.
+param	UiElement_InitChildList|param:UiObj_AttachChild|x	childNode	keep	The original child receiver supplies attached-state checks and receives its parent and attachment flags.
+field	UiElement_FindById|field:Ent.f0|f0	descriptor	keep	The original element word at 0x0 supplies the descriptor whose first halfword is compared with the requested ID.
+type	UiElement_FindById|type|Ent	UiElementIdLookupPrefixView	keep	This four-byte private element prefix exposes only the descriptor pointer used by the original lookup.
+field	UiElement_FindById|field:Tab.list|list	elements	keep	The original storage pointer at 0x4 supplies runtime element addresses indexed by the lookup loop.
+field	UiElement_FindById|field:Tab.count|count	elementCount	keep	The original unsigned storage count at 0x8 is reloaded for each loop-bound comparison.
+type	UiElement_FindById|type|Tab	UiElementIdLookupStorageView	keep	This twelve-byte private storage view preserves its leading raw word and exposes the original pointer array and count.
+param	UiElement_FindById|param:UiElement_FindById|t	elementStorage	keep	The original lookup receiver supplies the runtime-element array and unsigned count.
+param	UiElement_FindById|param:UiElement_FindById|id	elementId	keep	The original full-word input is compared with descriptor element-ID halfwords before returning a match or zero.
+local	UiElement_FindById|local:UiElement_FindById:line15|i	elementIndex	keep	The original unsigned index advances through the runtime-element array below the freshly loaded count.
+local	UiElement_FindById|local:UiElement_FindById:line19|e	element	keep	The original local holds a runtime element pointer returned when its descriptor ID matches.
+local	UiElement_GetAssociatedRecordSpan|local:UiElement_GetAssociatedRecordSpan:line14|cnt	requiredMatchCount	keep	The original byte at element 0x1d determines how many following descriptors must match before ending the span scan.
+local	UiElement_GetAssociatedRecordSpan|local:UiElement_GetAssociatedRecordSpan:line16|base	firstFollowingIndex	keep	The original descriptor index plus one determines the first following index subtracted from the final scan position.
+local	UiElement_GetAssociatedRecordSpan|local:UiElement_GetAssociatedRecordSpan:line17|id	elementId	keep	The original descriptor element-ID halfword is compared with each following descriptor parent-ID halfword.
+local	UiElement_GetAssociatedRecordSpan|local:UiElement_GetAssociatedRecordSpan:line18|i	scanIndex	keep	The original signed scan index advances through following elements and recursive kind-1 spans without an array-count bound.
+param	UiElement_GetAssociatedMatchCount|param:UiElement_GetAssociatedMatchCount|p	element	keep	The original receiver supplies byte 0x1d initialized from the callback descriptor associated-match count.
+field	UiElement_InvokeDrawCallback|field:UiCallbackElementAccess.f1c|f1c	callbackFlags	keep	The original stored callback byte at 0x1c controls width and height additions followed by signed-halfword narrowing.
