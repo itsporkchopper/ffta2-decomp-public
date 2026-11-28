@@ -7825,7 +7825,7 @@ gEfxSceneRuntimeLoadsUpdatedFlag kind:bss addr:0x02128768
 gEfxContextInstanceByte3Copy kind:bss addr:0x0212876c
 gEfxInstanceContextStateSnapshotStorage kind:bss addr:0x02128770
 gEfxInstanceRotationOffsetSnapshot kind:bss addr:0x02128780
-gEfxInstanceRotationOffsetSnapshotUnreferencedStorage kind:bss addr:0x0212878c
+gEfxInstanceRotationOffsetSnapshotFourthWord kind:bss addr:0x0212878c
 gEfxContextInstanceStateCopy kind:bss addr:0x02128790
 gEfxInstanceColorModulationSnapshot kind:bss addr:0x021287a0
 gEfxCommandSignalContextMaskEnableStorage kind:bss addr:0x021287a4
