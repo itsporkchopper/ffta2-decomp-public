@@ -7733,7 +7733,7 @@ gFileEntryPackedPathIndexBuffer kind:bss addr:0x02126e30
 gFileEntryReadThreadStack kind:bss addr:0x02126e34
 gFileEntryReadThread kind:bss addr:0x02127634
 gFileEntryReadThreadEnabled kind:bss addr:0x021276f4
-data_021276f8 kind:bss addr:0x021276f8
+gFileEntryBackupActivityMarkerAnchor kind:bss addr:0x021276f8
 gFileEntryReadThreadLockIdStorage kind:bss addr:0x021276fc
 gFileEntryQueue kind:bss addr:0x02127704
 gAudioStreamInitialized kind:bss addr:0x02127764
