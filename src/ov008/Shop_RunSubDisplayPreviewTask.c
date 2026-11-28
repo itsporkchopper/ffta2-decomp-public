@@ -2,25 +2,25 @@
 
 typedef struct {
     u32 pad[3];
-    void (*cb)(u32);
-} P;
+    void (*yieldCallback)(u32);
+} ShopSubDisplayPreviewTaskPrefixView;
 
 typedef struct {
     u32 f0;
     u32 f4;
-    u32 f8;
-    u32 fc;
-} G;
+    u32 previewStopRequested;
+    u32 previewReady;
+} ShopPreviewTaskControlPrefixView;
 
 typedef struct {
     u8 pad[0x44];
-    u32 f44;
+    u32 subObjIconFallbackBufferAddress;
     u8 pad2[0x4d - 0x48];
-    u8 flag0 : 1;
-} S;
+    u8 redrawRequested : 1;
+} ShopPreviewTaskStatePrefixView;
 
-extern G gShop;
-extern S gShopRecipePreviewSelection;
+extern ShopPreviewTaskControlPrefixView gShop;
+extern ShopPreviewTaskStatePrefixView gShopRecipePreviewSelection;
 extern u32 gShopSubDisplayBgPaletteLoad[];
 extern u32 gShopSubDisplayBgCharacterLoad[];
 extern u32 gShopSubDisplayBgTilemapLoad[];
@@ -29,30 +29,30 @@ extern u32 gShopSubDisplaySpriteLoad[];
 extern u8 gShopPreviewGroupLabelRightX[];
 
 extern void MenuGraphics_ResetSubDisplay(void);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
-extern u32 MenuGraphics_FinishResourceLoad(void *p);
-extern u32 MenuGraphics_FinishCharacterLoad(void *p);
-extern u32 MenuGraphics_FinishTilemapLoad(void *p);
-extern u32 MenuGraphics_FinishSpriteLoad(void *p);
-extern u32 Mem_AllocByCategory(u32 a, u32 b);
-extern void MI_CpuCopy8(u32 dst, u32 src, u32 n);
-extern void MenuGraphics_UploadSubBgPalette(void *p);
-extern void MenuGraphics_UploadSubBgCharacters(void *p, u32 a);
-extern void MenuGraphics_UploadSubBgTilemap(void *p, u32 a);
-extern void MenuGraphics_UploadSubObjPalette(void *p);
-extern void MenuGraphics_UploadSubObjTextures(void *p);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void MenuGraphics_BeginResourceLoad(void *loadState, u32 resourceIndex, u32 allocationCategory);
+extern u32 MenuGraphics_FinishResourceLoad(void *resourceLoadState);
+extern u32 MenuGraphics_FinishCharacterLoad(void *characterLoadState);
+extern u32 MenuGraphics_FinishTilemapLoad(void *tilemapLoadState);
+extern u32 MenuGraphics_FinishSpriteLoad(void *spriteLoadState);
+extern u32 Mem_AllocByCategory(u32 signedByteCount, u32 allocationCategory);
+extern void MI_CpuCopy8(u32 sourceAddress, u32 destinationAddress, u32 byteCount);
+extern void MenuGraphics_UploadSubBgPalette(void *paletteLoadState);
+extern void MenuGraphics_UploadSubBgCharacters(void *characterLoadState, u32 bgIndex);
+extern void MenuGraphics_UploadSubBgTilemap(void *tilemapLoadState, u32 bgIndex);
+extern void MenuGraphics_UploadSubObjPalette(void *paletteLoadState);
+extern void MenuGraphics_UploadSubObjTextures(void *spriteLoadState);
 extern void Shop_AllocateSubBgIconSlots(void);
-extern void MenuGraphics_LoadSubResourcePositions(P *p, u32 a, void *b);
+extern void MenuGraphics_LoadSubResourcePositions(ShopSubDisplayPreviewTaskPrefixView *task, u32 sectionIndex, void *destination);
 extern void Shop_UpdateSubDisplayPreviewScroll(void);
 extern void Shop_DrawSubDisplayPreviewSprites(void);
 extern void Shop_UpdatePreviewIngredientGroupLabels(void);
 
-void Shop_RunSubDisplayPreviewTask(P *p)
+void Shop_RunSubDisplayPreviewTask(ShopSubDisplayPreviewTaskPrefixView *task)
 {
-    u32 t;
-    gShop.f8 = 0;
-    gShop.fc = 0;
+    u32 fallbackIconBufferAddress;
+    gShop.previewStopRequested = 0;
+    gShop.previewReady = 0;
     MenuGraphics_ResetSubDisplay();
     MI_CpuFill8(gShopSubDisplayBgPaletteLoad, 0, 0x24);
     gShopSubDisplayBgPaletteLoad[6] = -1;
@@ -81,28 +81,28 @@ void Shop_RunSubDisplayPreviewTask(P *p)
             && MenuGraphics_FinishSpriteLoad(gShopSubDisplaySpriteLoad) != 0) {
             break;
         }
-        p->cb(1);
+        task->yieldCallback(1);
     }
-    t = Mem_AllocByCategory(0x80, 0);
-    gShopRecipePreviewSelection.f44 = t;
-    MI_CpuCopy8(gShopSubDisplaySpriteLoad[6] + 0x380, t, 0x80);
+    fallbackIconBufferAddress = Mem_AllocByCategory(0x80, 0);
+    gShopRecipePreviewSelection.subObjIconFallbackBufferAddress = fallbackIconBufferAddress;
+    MI_CpuCopy8(gShopSubDisplaySpriteLoad[6] + 0x380, fallbackIconBufferAddress, 0x80);
     MenuGraphics_UploadSubBgPalette(gShopSubDisplayBgPaletteLoad);
     MenuGraphics_UploadSubBgCharacters(gShopSubDisplayBgCharacterLoad, 0);
     MenuGraphics_UploadSubBgTilemap(gShopSubDisplayBgTilemapLoad, 0);
     MenuGraphics_UploadSubObjPalette(gShopSubDisplayObjPaletteLoad);
     MenuGraphics_UploadSubObjTextures(gShopSubDisplaySpriteLoad);
     Shop_AllocateSubBgIconSlots();
-    MenuGraphics_LoadSubResourcePositions(p, 2, gShopPreviewGroupLabelRightX);
-    gShop.fc = 1;
+    MenuGraphics_LoadSubResourcePositions(task, 2, gShopPreviewGroupLabelRightX);
+    gShop.previewReady = 1;
     goto cond;
 body:
     Shop_UpdateSubDisplayPreviewScroll();
-    if (gShopRecipePreviewSelection.flag0 == 1) {
-        gShopRecipePreviewSelection.flag0 = 0;
+    if (gShopRecipePreviewSelection.redrawRequested == 1) {
+        gShopRecipePreviewSelection.redrawRequested = 0;
         Shop_DrawSubDisplayPreviewSprites();
         Shop_UpdatePreviewIngredientGroupLabels();
     }
-    p->cb(1);
+    task->yieldCallback(1);
 cond:
-    if (gShop.f8 == 0) goto body;
+    if (gShop.previewStopRequested == 0) goto body;
 }

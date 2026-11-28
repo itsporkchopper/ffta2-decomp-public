@@ -1,130 +1,130 @@
 #include "types.h"
 
-typedef struct Ent {
+typedef struct UiTextPanelGroupOffsetPrefixView {
     u8 pad0[0x7c];
-    s16 f7c;
-    s16 f7e;
-    s16 f80;
-    s16 f82;
-    s16 f84;
-    s16 f86;
-} Ent;
+    s16 groupZeroOffsetX;
+    s16 groupZeroOffsetY;
+    s16 groupOneOffsetX;
+    s16 groupOneOffsetY;
+    s16 groupTwoOffsetX;
+    s16 groupTwoOffsetY;
+} UiTextPanelGroupOffsetPrefixView;
 
-typedef struct Gl {
+typedef struct UiTextPanelGroupPointerPrefixView {
     u8 pad[0x14];
-    u8 *f14;
-} Gl;
+    u8 *panelGroup;
+} UiTextPanelGroupPointerPrefixView;
 
-typedef struct Rec {
+typedef struct UiTextPanelPositioningLayoutHeaderView {
     u8 pad0[4];
-    s16 f4;
-    s16 f6;
-    u16 f8;
-    u16 fa;
-} Rec;
+    s16 originX;
+    s16 originY;
+    u16 width;
+    u16 height;
+} UiTextPanelPositioningLayoutHeaderView;
 
-typedef struct A6 {
-    u16 h[6];
-} A6;
+typedef struct UiTextPanelWidthSampleMessageIdsView {
+    u16 messageIds[6];
+} UiTextPanelWidthSampleMessageIdsView;
 
-typedef struct Dim {
+typedef struct UiTextPanelPositioningDescriptorPrefixView {
     s16 pad0[4];
-    s16 f8;
-} Dim;
+    s16 xPosition;
+} UiTextPanelPositioningDescriptorPrefixView;
 
-typedef struct P {
-    Dim *f0;
+typedef struct UiTextPanelPositionedTextElementPrefixView {
+    UiTextPanelPositioningDescriptorPrefixView *descriptor;
     u8 pad4[8];
-    s16 fc;
+    s16 xPosition;
     u8 padE[2];
-    u16 f10;
+    u16 width;
     u8 pad12[0xe];
-    void *f20;
-} P;
+    void *encodedTextAddress;
+} UiTextPanelPositionedTextElementPrefixView;
 
-typedef struct Obj {
+typedef struct UiTextPanelPositioningWindowPrefixView {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
+    s16 xPosition;
+    s16 yPosition;
     u8 pad20[0x5c];
     u8 f7c;
     u8 pad7d[4];
-    u8 f81;
-    u16 f82;
-    u16 f84;
-    s8 f86;
+    u8 verticalSlotIndex;
+    u16 messageId;
+    u16 layoutId;
+    s8 horizontalGroupIndex;
     u8 pad87;
     s32 pad88 : 19;
     s32 f88_19 : 1;
-} Obj;
+} UiTextPanelPositioningWindowPrefixView;
 
-extern Gl gUiWindows;
+extern UiTextPanelGroupPointerPrefixView gUiWindows;
 extern void *gUiWindowSharedHelpLayoutResource;
 extern const u16 gUiWindowUnitFaceTextVariantOneTransitionTail[];
 
-extern Rec *UiResource_FindLayoutById(void *g, u32 n);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Msg_GetString(s32 a, s32 b, s32 c);
-extern void Text_Copy(void *p, s32 a);
-extern void Text_ConcatFirstSegments(void *p, void *q, s32 a);
-extern s32 Text_GetLineWidth(void *p, s32 a);
+extern UiTextPanelPositioningLayoutHeaderView *UiResource_FindLayoutById(void *layoutResourceAddress, u32 layoutId);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern s32 Msg_GetString(s32 messageId, s32 textAddressOut, s32 c);
+extern void Text_Copy(void *destination, s32 encodedTextAddress);
+extern void Text_ConcatFirstSegments(void *destination, void *firstSegmentText, s32 secondSegmentTextAddress);
+extern s32 Text_GetLineWidth(void *encodedText, s32 a);
 
-void UiTextPanel_PositionForMessage(Obj *o, u8 a1, P *p)
+void UiTextPanel_PositionForMessage(UiTextPanelPositioningWindowPrefixView *window, u8 verticalSlotIndex, UiTextPanelPositionedTextElementPrefixView *textElement)
 {
-    Rec *rec;
-    s32 j;
-    s32 d;
-    s32 m;
-    u8 buf[0x3e];
-    A6 arr;
-    s32 w;
-    s32 t;
+    UiTextPanelPositioningLayoutHeaderView *layoutHeader;
+    s32 sampleIndex;
+    s32 horizontalInset;
+    s32 positioningTextWidth;
+    u8 sampleTextBuffer[0x3e];
+    UiTextPanelWidthSampleMessageIdsView widthSampleMessageIds;
+    s32 sampleTextWidth;
+    s32 layoutOriginCoordinate;
 
-    rec = UiResource_FindLayoutById(gUiWindowSharedHelpLayoutResource, o->f84);
-    if (o == 0) return;
-    if (o->f88_19 == 0) {
-        t = rec->f4;
-        o->f1c = t;
-        o->f1c = t + *(s16 *)(gUiWindows.f14 + o->f86 * 4 + 0x7c);
-        o->f1e = rec->f6 - rec->fa * a1;
-        o->f1e = o->f1e + *(s16 *)(gUiWindows.f14 + o->f86 * 4 + 0x7e);
+    layoutHeader = UiResource_FindLayoutById(gUiWindowSharedHelpLayoutResource, window->layoutId);
+    if (window == 0) return;
+    if (window->f88_19 == 0) {
+        layoutOriginCoordinate = layoutHeader->originX;
+        window->xPosition = layoutOriginCoordinate;
+        window->xPosition = layoutOriginCoordinate + *(s16 *)(gUiWindows.panelGroup + window->horizontalGroupIndex * 4 + 0x7c);
+        window->yPosition = layoutHeader->originY - layoutHeader->height * verticalSlotIndex;
+        window->yPosition = window->yPosition + *(s16 *)(gUiWindows.panelGroup + window->horizontalGroupIndex * 4 + 0x7e);
     } else {
-        t = rec->f4;
-        o->f1c = t;
-        o->f1c = t + ((Ent *)gUiWindows.f14)->f84;
-        t = rec->f6;
-        o->f1e = t;
-        o->f1e = t + ((Ent *)gUiWindows.f14)->f86;
+        layoutOriginCoordinate = layoutHeader->originX;
+        window->xPosition = layoutOriginCoordinate;
+        window->xPosition = layoutOriginCoordinate + ((UiTextPanelGroupOffsetPrefixView *)gUiWindows.panelGroup)->groupTwoOffsetX;
+        layoutOriginCoordinate = layoutHeader->originY;
+        window->yPosition = layoutOriginCoordinate;
+        window->yPosition = layoutOriginCoordinate + ((UiTextPanelGroupOffsetPrefixView *)gUiWindows.panelGroup)->groupTwoOffsetY;
     }
-    if (o->f88_19 == 0 && p->f20 != 0) {
-        m = 0;
-        if (o->f82 == 0x4274) {
-            arr = *(A6 *)(gUiWindowUnitFaceTextVariantOneTransitionTail + 0x16);
-            j = 0;
+    if (window->f88_19 == 0 && textElement->encodedTextAddress != 0) {
+        positioningTextWidth = 0;
+        if (window->messageId == 0x4274) {
+            widthSampleMessageIds = *(UiTextPanelWidthSampleMessageIdsView *)(gUiWindowUnitFaceTextVariantOneTransitionTail + 0x16);
+            sampleIndex = 0;
             goto cond;
         body:
             {
-                MI_CpuFill8(buf, 0, 0x3e);
-                Text_Copy(buf, Msg_GetString(0x4274, 0, 0));
-                Text_ConcatFirstSegments(buf, buf, Msg_GetString(arr.h[j], 0, 0));
-                w = Text_GetLineWidth(buf, 0);
-                if (m < w) m = w;
-                j++;
+                MI_CpuFill8(sampleTextBuffer, 0, 0x3e);
+                Text_Copy(sampleTextBuffer, Msg_GetString(0x4274, 0, 0));
+                Text_ConcatFirstSegments(sampleTextBuffer, sampleTextBuffer, Msg_GetString(widthSampleMessageIds.messageIds[sampleIndex], 0, 0));
+                sampleTextWidth = Text_GetLineWidth(sampleTextBuffer, 0);
+                if (positioningTextWidth < sampleTextWidth) positioningTextWidth = sampleTextWidth;
+                sampleIndex++;
             }
         cond:
-            if (j < 6) goto body;
+            if (sampleIndex < 6) goto body;
         } else {
-            m = Text_GetLineWidth(p->f20, m);
+            positioningTextWidth = Text_GetLineWidth(textElement->encodedTextAddress, positioningTextWidth);
         }
-        if (m < 0x54) m = 0x54;
-        d = p->f10 - 0xc - m;
-        if (d < 0) d = 0;
-        if (o->f86 == 0) {
-            o->f1c = o->f1c + d;
+        if (positioningTextWidth < 0x54) positioningTextWidth = 0x54;
+        horizontalInset = textElement->width - 0xc - positioningTextWidth;
+        if (horizontalInset < 0) horizontalInset = 0;
+        if (window->horizontalGroupIndex == 0) {
+            window->xPosition = window->xPosition + horizontalInset;
         } else {
-            o->f1c = o->f1c - d;
-            { s32 q = rec->f4; q = p->f0->f8 - q; p->fc = d + (q < 0 ? -q : q); }
+            window->xPosition = window->xPosition - horizontalInset;
+            { s32 descriptorRelativeX = layoutHeader->originX; descriptorRelativeX = textElement->descriptor->xPosition - descriptorRelativeX; textElement->xPosition = horizontalInset + (descriptorRelativeX < 0 ? -descriptorRelativeX : descriptorRelativeX); }
         }
     }
-    o->f81 = a1;
+    window->verticalSlotIndex = verticalSlotIndex;
 }
