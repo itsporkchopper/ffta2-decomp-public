@@ -16,7 +16,7 @@ extern void BattleVisual_QueueUnitValueIndicator(s32, s32, s32, s32);
 extern void UnitActor_QueueStateAnimationWithFlagsClearedByUnit(void *, s32, s32);
 extern s32 BattleVisual_IsActiveDisplayListEmptyOrAbsent(void);
 extern void BattleVisual_ReleaseDisplayRuntime(void);
-extern s32 func_020621f8(s32);
+extern s32 Unit_TestStateFlagOne(s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 Unit_CanTriggerEquipmentRecovery(s32);
 extern void BattleVisual_BeginPresentationContext(void *, s32, Vt *);
@@ -76,7 +76,7 @@ s32 BattleVisual_RunUnitStateChangeSequence(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0) break;
         vt->f(1);
     }
-    if (func_020621f8(p2) != 0 || Unit_TestFlagSafe(p2, 2) != 0) {
+    if (Unit_TestStateFlagOne(p2) != 0 || Unit_TestFlagSafe(p2, 2) != 0) {
         r6 = 0;
         if (Unit_TestFlagSafe(p2, 2) != 0) r7 = 1; else r7 = r6;
         if (p9 != 0 || Unit_CanTriggerEquipmentRecovery(p2) != 0) r7 |= 0x80;

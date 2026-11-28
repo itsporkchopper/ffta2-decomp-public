@@ -18,7 +18,7 @@ extern Q *Battle_GetNextActionUnitEntry(N *n, Q *q);
 extern s32 BattleResult_PassesAbilityLearningStepGate(Q *q);
 extern u16 Ability_GetLearnedAbilityId(u32 a);
 extern u32 Unit_GetProperty(void *a, u32 b);
-extern s32 func_020621f8(void *a);
+extern s32 Unit_TestStateFlagOne(void *a);
 extern s32 Unit_TestFlag(void *a, u32 b);
 extern s32 Unit_HasLearnedAbility(void *a, u32 b);
 extern void Unit_LearnAbilityByTypeSearch(void *a, u32 b);
@@ -43,7 +43,7 @@ nbody:
 qbody:
             if (BattleResult_PassesAbilityLearningStepGate(q) != 0
                 && (u16)Unit_GetProperty(q->f10, 0x29) == 0x360
-                && func_020621f8(q->f10) == 0
+                && Unit_TestStateFlagOne(q->f10) == 0
                 && Unit_TestFlag(q->f10, 9) == 0
                 && Unit_HasLearnedAbility(q->f10, r9) == 0) {
                 Unit_LearnAbilityByTypeSearch(q->f10, r9);

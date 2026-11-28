@@ -4,7 +4,7 @@ typedef struct { u32 pad[2]; Fl fl; u8 pad2[0x15]; u8 f21; } Ch;
 typedef struct { u8 pad[4]; u8 f4; } D;
 typedef struct { u32 pad; Ch **arr; } X;
 typedef struct { D *d; X *x; Fl fl; u8 pad[0x12]; u16 f1e; } O;
-void func_020afd00(O *o, u32 v)
+void UiElement_SetAssociatedImagesUseUiPolygonIds(O *o, u32 v)
 {
     X *x = o->x;
     s32 i;

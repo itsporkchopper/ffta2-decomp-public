@@ -7,7 +7,7 @@ extern u32 *Battle_GetUnitTable(void);
 extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUnit);
 extern s32 Unit_GetProperty(u32 unit, s32 propertyId);
 extern s32 UnitActor_IsVisibleByUnit(u32 unit);
-extern s32 func_020621f8(u32 unit);
+extern s32 Unit_TestStateFlagOne(u32 unit);
 extern s32 func_02062228(u32 firstUnit, u32 secondUnit);
 extern u32 Rand_NextU32(u32 a);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
@@ -42,7 +42,7 @@ b1:
         if (f40 == 0) goto nx;
         if (UnitActor_IsVisibleByUnit(scannedUnit) == 0) goto nx;
     }
-    if (func_020621f8(scannedUnit) != 0) {
+    if (Unit_TestStateFlagOne(scannedUnit) != 0) {
         if (f4 == 0) goto nx;
     }
     if (func_02062228(scannedUnit, listContext->referenceUnit) != 0) {

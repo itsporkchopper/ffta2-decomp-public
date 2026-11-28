@@ -79,7 +79,7 @@ extern s32 Unit_CanReflectAbilities(u32);
 extern s32 Unit_IgnoresAbilityReflection(u32);
 extern u32 Unit_GetAbilityResultAnimationId(u32, u32);
 extern u32 Unit_GetAbilityEmptyResultAnimationId(u32, u32);
-extern s32 func_020621f8(u32);
+extern s32 Unit_TestStateFlagOne(u32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 Battle_CheckReactionAbilityFromUnitFlags(u32, u32, u32, u32, s8, s8, u16, u16 *);
 extern s32 BattleResult_HasValueDoublingRollOutcome(ActionResolutionEffectResultView *, s32);
@@ -447,7 +447,7 @@ b780e8:
     if (actionDescriptor->commandId == 4 && actionDescriptor->b2 == 0) {
         if (Unit_GetNthWeapon(actionResultNode->actingUnit, 1) != 0) G8(0xc937) = 1;
     }
-    s38 = func_020621f8(r6);
+    s38 = Unit_TestStateFlagOne(r6);
     s34 = Unit_TestFlagSafe(r6, 2);
     fadeOutRequested = 0;
     MI_CpuFill8(effectResults, 0, 0xb0);
@@ -615,7 +615,7 @@ l78744:
             targetUnitTileY = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
         }
         if (actionDescriptor->b8 != 0 || positionOverrideOriginalUnit != 0) secondaryEligibilityOverride = 1; else secondaryEligibilityOverride = 0;
-        if (eligibilityRetryRequested != 0 || func_020621f8(r6) != 0 || Unit_TestFlagSafe(r6, 2) != 0) r7 = 1; else r7 = 0;
+        if (eligibilityRetryRequested != 0 || Unit_TestStateFlagOne(r6) != 0 || Unit_TestFlagSafe(r6, 2) != 0) r7 = 1; else r7 = 0;
         secondaryWeaponSourceUnit = actionResultNode->actingUnit;
         MI_CpuFill8(&secondaryWeaponCalculationInputs, 0, 0x1c);
         secondaryWeaponCalculationInputs.battleContext = (u32)battleContext;
@@ -662,7 +662,7 @@ l78744:
         targetUnitTileX = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
         targetUnitTileY = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
     }
-    if (s38 == 0 && func_020621f8(r6) != 0) s38 = 1; else s38 = 0;
+    if (s38 == 0 && Unit_TestStateFlagOne(r6) != 0) s38 = 1; else s38 = 0;
     if (s34 == 0 && Unit_TestFlagSafe(r6, 2) != 0) s34 = 1; else s34 = 0;
     if (s38 != 0 || s34 != 0 || fadeOutRequested != 0) {
         Battle_AppendUnitStateChangeRecord(r6, s34, fadeOutRequested, sameUnitSelfEffectRequested, equipmentRecoveryUseRecorded, 0, dropQueryOverrideRequested, resultWorkContext);
@@ -799,7 +799,7 @@ l7926c:
                 resolutionWorkspace.reverseDirectionY *= -1;
                 sameUnitSelfEffectRequested |= Battle_TryDisplaceUnitAndApplyHeightChangeEffects(battleContext, targetUnitTileX, targetUnitTileY, 0x31f, r6, actionResultNode->actingUnit, unitResultNode, resultWorkContext, previewMode, Dir_FromDelta(resolutionWorkspace.reverseDirectionX, resolutionWorkspace.reverseDirectionY), 0, 1, positionOverrideWorkspace);
             }
-            if (func_020621f8(actionResultNode->actingUnit) != 0 || Unit_TestFlagSafe(actionResultNode->actingUnit, 2) != 0) {
+            if (Unit_TestStateFlagOne(actionResultNode->actingUnit) != 0 || Unit_TestFlagSafe(actionResultNode->actingUnit, 2) != 0) {
                 Battle_AppendUnitStateChangeRecord(actionResultNode->actingUnit, Unit_TestFlagSafe(actionResultNode->actingUnit, 2), 0, sameUnitSelfEffectRequested, equipmentRecoveryUseRecorded, 0, 0, resultWorkContext);
             }
             outcomeHookRequested = 1;

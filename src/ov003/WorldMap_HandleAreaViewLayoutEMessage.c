@@ -1,52 +1,52 @@
 #include "types.h"
 
-typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } T;
-typedef struct { u8 pad[0x6b]; u8 f6b; u8 pad2[4]; u32 f70; } O;
-typedef struct { u8 pad[0x4c]; u32 f4c; } X;
+typedef struct { u8 pad[4]; s16 originX; s16 originY; u16 width; u16 height; } WorldMapLayoutEHeaderPrefixView;
+typedef struct { u8 pad[0x6b]; u8 treeSelector; u8 pad2[4]; u32 renderDepthBase; } WorldMapLayoutEObjectPrefixView;
+typedef struct { u8 pad[0x4c]; u32 opacityWeight; } WorldMapLayoutEEffectOpacityPrefixView;
 extern u8 *gWorldMap;
-extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
-extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
-extern u32 UiElement_FindById(void *a, u32 b);
-extern void UiElement_UpdateImagePolygonIds(u32 a);
-extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
-extern void UiElement_SetOpacityWeightWithChildren(u32 a, u32 b);
-extern void UiObj_SetDrawPriority(void *a, u32 b);
+extern WorldMapLayoutEHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, u32 resource, u32 layoutId, void *parentObject);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern u32 UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiElement_UpdateImagePolygonIds(u32 element);
+extern void UiElement_SetVisibleWithChildren(u32 element, u32 visible);
+extern void UiElement_SetOpacityWeightWithChildren(u32 element, u32 opacityWeight);
+extern void UiObj_SetDrawPriority(void *object, u32 drawPriority);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 WorldMap_HandleAreaViewLayoutEMessage(O *a, u32 *b)
+u32 WorldMap_HandleAreaViewLayoutEMessage(WorldMapLayoutEObjectPrefixView *object, u32 *message)
 {
-    T *t;
-    u32 f;
-    u32 h;
-    u32 flag;
-    switch (*b) {
+    WorldMapLayoutEHeaderPrefixView *layoutHeader;
+    u32 layoutResource;
+    u32 element;
+    u32 elementVisible;
+    switch (*message) {
     case 1:
-        f = *(u32 *)(gWorldMap + 0x18c);
-        if (a == 0) {
-            t = 0;
+        layoutResource = *(u32 *)(gWorldMap + 0x18c);
+        if (object == 0) {
+            layoutHeader = 0;
         } else {
-            t = UiElements_BuildFromLayout((u8 *)a + 0x24, f, 0xe, a);
+            layoutHeader = UiElements_BuildFromLayout((u8 *)object + 0x24, layoutResource, 0xe, object);
         }
-        UiObj_SetRect(a, t->a, t->b, t->c, t->d);
-        if (a != 0) a->f70 = 0x20000;
-        UiObj_SetDrawPriority(a, 0x62);
-        if (a != 0) a->f6b = 1;
+        UiObj_SetRect(object, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        if (object != 0) object->renderDepthBase = 0x20000;
+        UiObj_SetDrawPriority(object, 0x62);
+        if (object != 0) object->treeSelector = 1;
     case 8:
-        h = UiElement_FindById((u8 *)a + 0x24, 0);
-        flag = 0;
+        element = UiElement_FindById((u8 *)object + 0x24, 0);
+        elementVisible = 0;
         if (*(u32 *)(gWorldMap + 0x8398) == 2) {
-            if (*(u32 *)(gWorldMap + 0x839c) != 0) flag = 1;
+            if (*(u32 *)(gWorldMap + 0x839c) != 0) elementVisible = 1;
         }
-        UiElement_SetVisibleWithChildren(h, flag & 0xff);
-        if (*(X **)(gWorldMap + 0x887c) != 0) {
-            UiElement_SetOpacityWeightWithChildren(h, (*(X **)(gWorldMap + 0x887c))->f4c & 0xff);
+        UiElement_SetVisibleWithChildren(element, elementVisible & 0xff);
+        if (*(WorldMapLayoutEEffectOpacityPrefixView **)(gWorldMap + 0x887c) != 0) {
+            UiElement_SetOpacityWeightWithChildren(element, (*(WorldMapLayoutEEffectOpacityPrefixView **)(gWorldMap + 0x887c))->opacityWeight & 0xff);
         }
-        if (flag != 0) {
-            UiElement_UpdateImagePolygonIds(UiElement_FindById((u8 *)a + 0x24, 0));
+        if (elementVisible != 0) {
+            UiElement_UpdateImagePolygonIds(UiElement_FindById((u8 *)object + 0x24, 0));
         }
         break;
     default:
-        return Stub_ReturnZero(a, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s16 x, y; } WorldMapPointAccess;
-typedef struct { u8 pad[0x44]; s32 scale; s32 depth; s32 f4c; } WorldMapEffectTransformAccess;
+typedef struct { u8 pad[0x44]; s32 scale; s32 depth; s32 spriteAlphaMultiplier; } WorldMapEffectTransformAccess;
 typedef struct { s16 x, y; s32 pad; } AreaElementRectAccess;
 
 typedef struct {
@@ -52,8 +52,8 @@ typedef struct {
     u8 pad[0x378];
     s32 areaViewOpacity;
     u8 pad_37c[0x398 - 0x37c];
-    s32 f398;
-    s32 f39c;
+    s32 areaEfxChoice;
+    s32 areaViewActive;
     AreaElementRectAccess areaElementRectsPrefix[1];
     u8 pad_3a8[0x87c - 0x3a8];
     void *effectSlot;
@@ -84,7 +84,7 @@ extern void WorldMap_UnloadArea(void);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void WorldMap_ExitAreaView(YieldCallbackAccess *self, s32 idx)
+void WorldMap_ExitAreaView(YieldCallbackAccess *task, s32 idx)
 {
     s32 previousAreaId = gWorldMap->cursorAreaId;
     WorldMapPointAccess *selectedPoint;
@@ -122,9 +122,9 @@ body:
     gWorldMap->areaScale = ((idx << 12) / 512) + 0x800;
     gWorldMap->areaScalePivotX = gWorldMap->areaTranslationX + (gWorldMap->areaPivotDeltaX << 12);
     gWorldMap->areaScalePivotY = gWorldMap->areaTranslationY + (gWorldMap->areaPivotDeltaY << 12);
-    gWorldMap->markerEffectSlot->f4c = (i * 31) / 256;
+    gWorldMap->markerEffectSlot->spriteAlphaMultiplier = (i * 31) / 256;
     gWorldMap->markerEffectSlot->scale = ((idx << 12) / 256) + 0x1000;
-    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->f4c = H8(gWorldMap)->areaViewOpacity;
+    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->spriteAlphaMultiplier = H8(gWorldMap)->areaViewOpacity;
     j = 0;
     goto jc;
 jb:
@@ -132,12 +132,12 @@ jb:
         WorldMapEffectTransformAccess *transitionVisualSlot = gWorldMap->areaVisualSlots[j];
         if (transitionVisualSlot != 0) {
             transitionVisualSlot->scale = gWorldMap->areaScale;
-            transitionVisualSlot->f4c = H8(gWorldMap)->areaViewOpacity;
+            transitionVisualSlot->spriteAlphaMultiplier = H8(gWorldMap)->areaViewOpacity;
         }
         transitionVisualSlot = gWorldMap->nodeStateEffectSlots[j];
         if (transitionVisualSlot != 0) {
             transitionVisualSlot->scale = gWorldMap->areaScale;
-            transitionVisualSlot->f4c = H8(gWorldMap)->areaViewOpacity;
+            transitionVisualSlot->spriteAlphaMultiplier = H8(gWorldMap)->areaViewOpacity;
         }
     }
     j++;
@@ -149,7 +149,7 @@ kb:
     {
         WorldMapEffectTransformAccess *listedVisualSlot = gWorldMap->listedVisualSlots[j];
         j++;
-        listedVisualSlot->f4c = gWorldMap->markerEffectSlot->f4c;
+        listedVisualSlot->spriteAlphaMultiplier = gWorldMap->markerEffectSlot->spriteAlphaMultiplier;
         listedVisualSlot->scale = gWorldMap->markerEffectSlot->scale;
     }
 kc:
@@ -166,19 +166,19 @@ kc:
         gWorldMap->areaTranslationX = (((previousAreaRect->x * 2 - selectedPoint->x) << 12) - gWorldMap->scrollX);
         gWorldMap->areaTranslationY = (((previousAreaRect->y * 2 - selectedPoint->y) << 12) - gWorldMap->scrollY);
     }
-    self->yieldCallback(1);
+    task->yieldCallback(1);
     i += 8;
 cond:
     if (i <= 0x100) goto body;
-    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->f4c = 0;
-    H8(gWorldMap)->f398 = -1;
-    H8(gWorldMap)->f39c = 0;
+    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->spriteAlphaMultiplier = 0;
+    H8(gWorldMap)->areaEfxChoice = -1;
+    H8(gWorldMap)->areaViewActive = 0;
     WorldMap_ReleaseEffectSlot(H8(gWorldMap)->effectSlot);
     H8(gWorldMap)->effectSlot = 0;
     j = 1;
 wl:
     if (WorldMap_StepScrollOffset(sx, targetScrollY) != 1) {
-        self->yieldCallback(j);
+        task->yieldCallback(j);
         goto wl;
     }
     gWorldMap->viewAreaId = gWorldMap->cursorAreaId;

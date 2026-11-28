@@ -32,7 +32,7 @@ typedef struct {
     u8 b1b_hi : 4;
 } SelfEffectUnitResultPrefix;
 
-extern s32 func_020621f8(u32 e);
+extern s32 Unit_TestStateFlagOne(u32 e);
 extern s32 Unit_TestFlagSafe(u32 e, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Battle_CalculateAbilityEffectResults(void *effectResultBuffer, void *calculationInputs);
@@ -62,7 +62,7 @@ SelfEffectStateChangeRecordPrefix *Battle_ResolveSelfAbilityEffects(void *effect
     SelfEffectUnitResultPrefix * unitResultNode;
     s32 effectResultCount;
     s32 s2;
-    r8 = func_020621f8(actionResultNode->actingUnit);
+    r8 = Unit_TestStateFlagOne(actionResultNode->actingUnit);
     s2 = Unit_TestFlagSafe(actionResultNode->actingUnit, 2);
     rv1 = actionDescriptor->bt;
     ent = actionResultNode->actingUnit;
@@ -84,7 +84,7 @@ SelfEffectStateChangeRecordPrefix *Battle_ResolveSelfAbilityEffects(void *effect
     calculationInputs.targetUnit = ent;
     calculationInputs.reactionCheckAbilityId = abilityId;
     effectResultCount = Battle_CalculateAbilityEffectResults(effectResults, &calculationInputs);
-    if (r8 == 0 && func_020621f8(actionResultNode->actingUnit) != 0) ent = 1; else ent = 0;
+    if (r8 == 0 && Unit_TestStateFlagOne(actionResultNode->actingUnit) != 0) ent = 1; else ent = 0;
     if (s2 == 0 && Unit_TestFlagSafe(actionResultNode->actingUnit, 2) != 0) s2 = 1; else s2 = 0;
     if (BattleResult_HasSelfEffectRecords(effectResults, effectResultCount) != 0) {
         unitResultNode = Battle_AppendUnitResultNode(actionResultNode, 1, 0);

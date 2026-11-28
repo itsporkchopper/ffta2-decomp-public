@@ -3,7 +3,7 @@
 extern void Map_GetTileInfo(void *b);
 extern void *UnitActorManager_FindActorCoveringTile(void *a, s32 b, s32 c);
 extern void *UnitActor_GetUnit(void *a);
-extern s32 func_020621f8(void *a);
+extern s32 Unit_TestStateFlagOne(void *a);
 extern s32 Map_GetTileInfoSurfaceHeight(void *b);
 
 s32 UnitActor_CalculateMovementClearanceHeight(void *a, s32 b, s32 c, void *d)
@@ -15,7 +15,7 @@ s32 UnitActor_CalculateMovementClearanceHeight(void *a, s32 b, s32 c, void *d)
     x = 0;
     r = UnitActorManager_FindActorCoveringTile(a, b, c);
     if (r != 0 && r != d) {
-        if (func_020621f8(UnitActor_GetUnit(d)) == 0) x = 0x40;
+        if (Unit_TestStateFlagOne(UnitActor_GetUnit(d)) == 0) x = 0x40;
     }
     return x + Map_GetTileInfoSurfaceHeight(buf) + 0x40;
 }

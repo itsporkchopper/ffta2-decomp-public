@@ -24,7 +24,7 @@ extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void BattleMapObject_TryClearTileData(void *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
-extern s32 func_020621f8(u32);
+extern s32 Unit_TestStateFlagOne(u32);
 extern s32 Unit_CanTriggerEquipmentRecovery(u32);
 extern void BattleCalc_Release(void *);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
@@ -169,7 +169,7 @@ b3:
     BattleMapObject_ReindexGroupEntries(2);
     BattleMapObject_ReindexGroupEntries(1);
     if (Unit_TestFlagSafe(interactionRecords[scanIndex].unit, 2) != 0) goto set;
-    if (func_020621f8(interactionRecords[scanIndex].unit) == 0) goto n3;
+    if (Unit_TestStateFlagOne(interactionRecords[scanIndex].unit) == 0) goto n3;
 set:
     fl = 1;
 n3:
@@ -199,7 +199,7 @@ l9a4:
     scanIndex = 0;
     goto c4;
 b4:
-    if (func_020621f8(interactionRecords[scanIndex].unit) == 0) goto n4;
+    if (Unit_TestStateFlagOne(interactionRecords[scanIndex].unit) == 0) goto n4;
     if (interactionRecords[scanIndex].b14 != 0) goto do4;
     if (Unit_CanTriggerEquipmentRecovery(interactionRecords[scanIndex].unit) == 0) goto n4;
 do4:

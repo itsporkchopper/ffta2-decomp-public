@@ -35,7 +35,7 @@ extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_ReloadCachedUnitResources(void);
 extern void UnitActor_QueueStateAnimationByUnit(s32, s32, s32);
 extern s32 Unit_GetNthWeapon(s32, s32);
-extern s32 func_020621f8(s32);
+extern s32 Unit_TestStateFlagOne(s32);
 extern s32 Unit_GetFirstBattleRelationPartner(s32);
 extern s32 Unit_TestFlag(s32, s32);
 extern s32 Battle_GetAbilityTargetResultClass(s32, s32, s32, s32);
@@ -136,7 +136,7 @@ B:
         s16 cameraViewOffset[4];
         if (unit == 0) goto Lend;
         if (Unit_GetNthWeapon(unit, 0) == 0) goto Lend;
-        if (func_020621f8(unit) != 0) goto Lend;
+        if (Unit_TestStateFlagOne(unit) != 0) goto Lend;
         if (Unit_GetFirstBattleRelationPartner(unit) == 0) goto Lend;
         r5 = Unit_GetFirstBattleRelationPartner(unit);
         r4 = Unit_TestFlag(unit, 0x33);

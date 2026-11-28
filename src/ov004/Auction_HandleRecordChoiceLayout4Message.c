@@ -1,47 +1,47 @@
 #include "types.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
+typedef struct { u32 a; u32 b; u8 *runtime; } AuctionRecordChoiceGlobalPrefixView;
+extern AuctionRecordChoiceGlobalPrefixView gAuction;
+typedef struct { u32 w[2]; u32 a : 22; u32 visible : 1; } AuctionRecordChoiceVisibilityElementPrefixView;
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, int, u8 *);
 extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
-extern F *UiElement_FindById(u8 *, int);
+extern AuctionRecordChoiceVisibilityElementPrefixView *UiElement_FindById(u8 *, int);
 extern void Auction_UpdateSelectedRecordText(u8 *);
 
-int Auction_HandleRecordChoiceLayout4Message(u8 *obj, int *arg)
+int Auction_HandleRecordChoiceLayout4Message(u8 *window, int *message)
 {
-    switch (*arg) {
+    switch (*message) {
     case 1: {
-        u8 *r;
-        u32 v = *(u32 *)(gAuction.p + 0x28);
-        if (obj == 0) {
-            r = 0;
+        u8 *layoutHeader;
+        u32 layoutResource = *(u32 *)(gAuction.runtime + 0x28);
+        if (window == 0) {
+            layoutHeader = 0;
         } else {
-            r = UiElements_BuildFromLayout(obj + 0x24, v, 4, obj);
+            layoutHeader = UiElements_BuildFromLayout(window + 0x24, layoutResource, 4, window);
         }
-        UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
-        UiObj_SetDrawPriority(obj, 0x64);
-        gAuction.p[0x8d9c] = 0;
-        Auction_UpdateSelectedRecordText(obj);
-        UiElement_FindById(obj + 0x24, 3)->f = 0;
-        UiElement_FindById(obj + 0x24, 2)->f = 1;
-        UiObj_ShowTree(obj);
+        UiObj_SetRect(window, *(s16 *)(layoutHeader + 4), *(s16 *)(layoutHeader + 6), *(u16 *)(layoutHeader + 8), *(u16 *)(layoutHeader + 10));
+        UiObj_SetDrawPriority(window, 0x64);
+        gAuction.runtime[0x8d9c] = 0;
+        Auction_UpdateSelectedRecordText(window);
+        UiElement_FindById(window + 0x24, 3)->visible = 0;
+        UiElement_FindById(window + 0x24, 2)->visible = 1;
+        UiObj_ShowTree(window);
         break;
     }
     case 8:
         {
-            u8 *b = gAuction.p;
-            if (*(s8 *)(b + 0x8d00 + 0x9c) != 0) {
-                *(u8 *)(b + 0x8000 + 0xd9c) = 0;
-                Auction_UpdateSelectedRecordText(obj);
+            u8 *auctionRuntime = gAuction.runtime;
+            if (*(s8 *)(auctionRuntime + 0x8d00 + 0x9c) != 0) {
+                *(u8 *)(auctionRuntime + 0x8000 + 0xd9c) = 0;
+                Auction_UpdateSelectedRecordText(window);
             }
         }
         break;
     default:
-        return Stub_ReturnZero(obj, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

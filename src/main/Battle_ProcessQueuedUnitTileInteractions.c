@@ -32,7 +32,7 @@ extern QueuedInteractionMapEntryPrefixView *BattleMapObject_FindNextEntryAtTile(
 extern u32 *BattleMapObject_GetTileData(QueuedInteractionMapEntryPrefixView *mapObjectEntry);
 extern QueuedInteractionActionResultPrefixView *Battle_AppendActionResultNode(u32 resultListOwner);
 extern QueuedInteractionUnitResultPrefixView *Battle_AppendUnitResultNode(QueuedInteractionActionResultPrefixView *actionResultNode, u32 appendToSelfEffectList, u32 appendToReactionList);
-extern s32 func_020621f8(u32 unit);
+extern s32 Unit_TestStateFlagOne(u32 unit);
 extern s32 Unit_TestFlagSafe(u32 unit, u32 flagIndex);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
 extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
@@ -83,7 +83,7 @@ body2:
         mapObjectEntry->interactionProcessed = 1;
         r7 = (u32)Battle_AppendActionResultNode(resultListOwner);
         ((QueuedInteractionActionResultPrefixView *)r7)->actionPresentationMode = 0xc;
-        r9 = func_020621f8(queuedInteraction->unit);
+        r9 = Unit_TestStateFlagOne(queuedInteraction->unit);
         v48 = Unit_TestFlagSafe(queuedInteraction->unit, 2);
         MI_CpuFill8(&interactionEffectResult, 0, 0x2c);
         MI_CpuFill8(battleContext + 0x4c0 + 0xc000, 0, 0xc);
@@ -102,7 +102,7 @@ body2:
         resultAnimationId = Unit_GetAbilityResultAnimationId(queuedInteraction->unit, 0x31f);
         BattleResult_BuildUnitPresentation(battleContext, (u8 *)unitResultNode + 0x60, &interactionEffectResult, 1, resultAnimationId, Unit_GetAbilityEmptyResultAnimationId(queuedInteraction->unit, 0x31f), 0, 0, 0, queuedInteraction->unit, 0, 0, 0, stateChangeAndFollowupContext, 0);
         unitResultNode->presentationCount++;
-        if (r9 == 0 && func_020621f8(queuedInteraction->unit) != 0) {
+        if (r9 == 0 && Unit_TestStateFlagOne(queuedInteraction->unit) != 0) {
             r9 = 1;
         } else {
             r9 = 0;

@@ -75,7 +75,7 @@ extern void PartyMenu_CycleDisplayedAbilityGroup(PartyMenuPreviewWindowAccess *)
 extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuPreviewWindowAccess *);
 extern s32 ItemInfo_RequestUnitTransition(void *, s32);
-extern s32 func_02111664(void *);
+extern s32 ItemInfo_RequestUnitTransitionForCurrentView(void *);
 extern s32 ItemInfo_RequestItemTransition(u16, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
@@ -173,7 +173,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
                         self->f13 = 1;
                     }
                 } else {
-                    if (func_02111664(PartyMenu_GetSelectedEntry(self)) != 0) {
+                    if (ItemInfo_RequestUnitTransitionForCurrentView(PartyMenu_GetSelectedEntry(self)) != 0) {
                         self->f12 = 0;
                         self->f13 = 1;
                     }

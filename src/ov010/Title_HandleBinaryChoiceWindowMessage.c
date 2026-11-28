@@ -43,7 +43,7 @@ extern void UiObj_ShowTree(void *a);
 extern TitleElementRectAccess *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetOpacityWeightWithChildren(void *a, u32 b);
 extern void UiElement_UpdateImagePolygonIds(void *a);
-extern void func_020afd00(void *a, u32 b);
+extern void UiElement_SetAssociatedImagesUseUiPolygonIds(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
 extern void HitRects_Init(void *a);
 extern void HitRects_Add(void *a, void *b, u32 c);
@@ -71,7 +71,7 @@ u32 Title_HandleBinaryChoiceWindowMessage(TitleChoiceWindowAccess *window, u32 *
         goto cond;
     body: {
             TitleElementRectAccess *element = UiElement_FindById(window->sub, ids[i]);
-            func_020afd00(element, 1);
+            UiElement_SetAssociatedImagesUseUiPolygonIds(element, 1);
             rect[0] = window->x + element->x;
             rect[1] = window->y + element->y;
             rect[2] = element->width + (window->x + element->x);

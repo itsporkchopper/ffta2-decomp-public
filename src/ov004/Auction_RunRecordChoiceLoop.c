@@ -46,7 +46,7 @@ extern void Auction_HandleRecordChoiceLayout4Message(void);
 #pragma opt_lifetimes off
 int Auction_RunRecordChoiceLoop(AuctionRecordChoiceTaskPrefixView *task)
 {
-    int h0, areaAssignmentWidget, h2;
+    int layout0Widget, areaAssignmentWidget, layout4Widget;
     int r10, itemIconBankIndex, recordItemId;
     u8 *auctionRuntime;
     u8 *auctionSavedState;
@@ -57,9 +57,9 @@ int Auction_RunRecordChoiceLoop(AuctionRecordChoiceTaskPrefixView *task)
     v = *(s8 *)(auctionRuntime + *(s8 *)(auctionRuntime + 0x972) + 0xd8c);
     gAuctionSelectedAreaId = v;
     *(s32 *)(auctionRuntime + 0x60) = 0;
-    h0 = UiObj_Create(0, 0x7c, Auction_HandleRecordChoiceLayout0Message, 0);
+    layout0Widget = UiObj_Create(0, 0x7c, Auction_HandleRecordChoiceLayout0Message, 0);
     areaAssignmentWidget = UiObj_Create(0, 0x7c, Auction_HandleAreaAssignmentDisplayMessage, 0);
-    h2 = UiObj_Create(0, 0x7c, Auction_HandleRecordChoiceLayout4Message, 0);
+    layout4Widget = UiObj_Create(0, 0x7c, Auction_HandleRecordChoiceLayout4Message, 0);
     Pad_ClearPressed();
     Touch_ClearFlags();
     Auction_InitializeBidderSlots();
@@ -105,16 +105,16 @@ int Auction_RunRecordChoiceLoop(AuctionRecordChoiceTaskPrefixView *task)
             if (Auction_ShowChoiceMessage(task, 0xac20, 0x20) == 0) break;
         }
         Auction_RunScreenFade(task, 1);
-        UiObj_SetVisible(h0, 0);
+        UiObj_SetVisible(layout0Widget, 0);
         UiObj_SetVisible(areaAssignmentWidget, 0);
-        UiObj_SetVisible(h2, 0);
+        UiObj_SetVisible(layout4Widget, 0);
         *(s32 *)(gAuction.runtime + 0x9f0) = 1;
         Auction_ResetBidderSlotSelections();
         Auction_RunBidderSequenceWithSpriteContexts(task, 0xac21, 0);
         *(s32 *)(gAuction.runtime + 0x9f0) = 0;
-        UiObj_SetVisible(h0, 1);
+        UiObj_SetVisible(layout0Widget, 1);
         UiObj_SetVisible(areaAssignmentWidget, 1);
-        UiObj_SetVisible(h2, 1);
+        UiObj_SetVisible(layout4Widget, 1);
         Auction_ResetAllBidderCountTransferStates();
         *(s32 *)(gAuction.runtime + 0x60) = 0;
         auctionRuntime = gAuction.runtime;
@@ -136,11 +136,11 @@ int Auction_RunRecordChoiceLoop(AuctionRecordChoiceTaskPrefixView *task)
 done:
     Auction_RunScreenFade(task, 1);
     *(vu16 *)0x04000304 |= 0x8000;
-    UiObj_RequestDestroy(h0);
+    UiObj_RequestDestroy(layout0Widget);
     UiObj_RequestDestroy(areaAssignmentWidget);
-    UiObj_RequestDestroy(h2);
+    UiObj_RequestDestroy(layout4Widget);
     for (;;) {
-        if (UiObj_TestRegistryAbsence(h0) != 0) break;
+        if (UiObj_TestRegistryAbsence(layout0Widget) != 0) break;
         task->yieldCallback(1);
     }
     for (;;) {
@@ -148,7 +148,7 @@ done:
         task->yieldCallback(1);
     }
     for (;;) {
-        if (UiObj_TestRegistryAbsence(h2) != 0) break;
+        if (UiObj_TestRegistryAbsence(layout4Widget) != 0) break;
         task->yieldCallback(1);
     }
     Auction_DestroyListedUiObjects();

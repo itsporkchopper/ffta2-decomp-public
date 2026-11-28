@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x25a0]; N *head; } S;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *UnitActor_GetUnit(N *);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020621f8(void *);
+extern s32 Unit_TestStateFlagOne(void *);
 extern void Unit_ClearBattlePlacementState(void *);
 extern void UnitActor_Release(S *, N *);
 extern void Unit_SetFlag(void *, s32, s32);
@@ -51,14 +51,14 @@ loop:
     next = n->next;
     o = UnitActor_GetUnit(n);
     if (m(o, 0x20)) goto adv;
-    if (func_020621f8(o) != 0 || (n->f4 & 1)) {
+    if (Unit_TestStateFlagOne(o) != 0 || (n->f4 & 1)) {
         Unit_ClearBattlePlacementState(o);
         if (m(o, 0x400) && flag == 0) goto c7c;
         if (n->f4 & 1) {
             if (!m(o, 1)) a[i] = 1;
         }
         UnitActor_Release(s, n);
-        c[i] = func_020621f8(o);
+        c[i] = Unit_TestStateFlagOne(o);
         b[i] = 1;
         p[i] = o;
         i++;

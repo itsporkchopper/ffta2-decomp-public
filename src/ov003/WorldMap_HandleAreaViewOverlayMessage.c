@@ -14,7 +14,7 @@ typedef struct G {
 extern G *gWorldMap;
 extern R *UiElements_BuildFromLayout(void *, u32, s32, Obj *);
 extern void *UiElement_FindById(void *, s32);
-extern void func_020afd00(void *, s32);
+extern void UiElement_SetAssociatedImagesUseUiPolygonIds(void *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void UiElement_SetOpacityWeightWithChildren(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
@@ -38,7 +38,7 @@ u32 WorldMap_HandleAreaViewOverlayMessage(Obj *o, u32 *ev)
         }
         if (o != 0) o->f70 = 0x40000;
         if (o != 0) o->f6b = 1;
-        func_020afd00(UiElement_FindById(o->f24, 0), 1);
+        UiElement_SetAssociatedImagesUseUiPolygonIds(UiElement_FindById(o->f24, 0), 1);
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         break;
     case 8:

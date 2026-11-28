@@ -13,7 +13,7 @@ extern u32 Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, MapObjectHideYieldContextView *);
 extern void EfxPool_CreateInstanceFromHandle(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
-extern s32 func_020621f8(u32);
+extern s32 Unit_TestStateFlagOne(u32);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
 extern s32 Unit_CanTriggerEquipmentRecovery(u32);
@@ -56,7 +56,7 @@ body:
     unitFlagTwoSet = 0;
     if (Unit_TestFlagSafe(F0, 2) != 0) unitFlagTwoSet = 1;
     if (Unit_TestFlagSafe(F0, 2) == 0) {
-        if (func_020621f8(F0) == 0) goto next;
+        if (Unit_TestStateFlagOne(F0) == 0) goto next;
     }
     Unit_GetTilePosition(F0, &tileX, &tileY);
     if (flag == 0) {

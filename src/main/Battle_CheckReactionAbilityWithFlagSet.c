@@ -28,7 +28,7 @@ extern u32 BitArray_Test(u32, u32);
 extern u32 SaveData_GetByteVariable(u32);
 extern u32 Unit_AreFlagsAllowedForAbility(u32, u32);
 extern Obj *AbilityData_GetRecord(u32);
-extern u32 func_020621f8(u32);
+extern u32 Unit_TestStateFlagOne(u32);
 extern u32 Unit_CalculateAbilityCost(u32, u32);
 extern u32 Unit_UsesAlternateAbilityCostResource(u32);
 extern u32 ItemData_IsTypeFifteenOrSixteen(u32);
@@ -94,7 +94,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         }
         break;
     case 0x339:
-        if (func_020621f8(a) != 0) return 0;
+        if (Unit_TestStateFlagOne(a) != 0) return 0;
         if (o->b13 == 0) return 0;
         break;
     case 0x344:
@@ -122,7 +122,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         if (g != 0x31f) return 0;
     case 0x33d:
     case 0x349:
-        if (func_020621f8(a) != 0) return 0;
+        if (Unit_TestStateFlagOne(a) != 0) return 0;
         if (o->b29 == 0) return 0;
         if (o->b18 != 0) return 0;
         if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(v14) != 0) v14 = 0;
@@ -132,7 +132,7 @@ u32 Battle_CheckReactionAbilityWithFlagSet(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f
         }
         break;
     case 0x33e:
-        if (func_020621f8(a) != 0) return 0;
+        if (Unit_TestStateFlagOne(a) != 0) return 0;
         if (g != 0x31f) return 0;
         if (Battle_UsesItemArcTargetResolution(Unit_GetNthWeapon(a, 0), g) == 0) return 0;
         break;

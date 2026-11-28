@@ -143,7 +143,7 @@ extern s32 PartyMenu_SelectPreviousNonemptyBank(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_SelectBank(PartyMenuBankedWindowAccess *, s32);
 extern void PartyMenu_RefreshCurrentBankView(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
-extern s32 func_02111664(void *);
+extern s32 ItemInfo_RequestUnitTransitionForCurrentView(void *);
 extern s32 ItemInfo_RequestItemTransition(u32, u32, u32);
 extern void PartyMenu_FreeWindowStorage(PartyMenuBankedWindowAccess *);
 extern s32 Stub_ReturnZero(PartyMenuBankedWindowAccess *, u32);
@@ -413,7 +413,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
         case 6: {
             UiTextPanel_SetPaletteFlashEnabledById(0x49, z);
             if (window->f12) {
-                if (func_02111664(PartyMenu_GetSelectedEntry(window)) != 0) {
+                if (ItemInfo_RequestUnitTransitionForCurrentView(PartyMenu_GetSelectedEntry(window)) != 0) {
                     window->f12 = 0;
                     window->transitionRefreshPending = 1;
                 }
