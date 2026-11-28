@@ -1,0 +1,1 @@
+func	func_020b31e8	UiList_NoopMessageHandler	keep	The original UiList_Create installs this callback on its 0xcc-byte controller and its complete body returns zero directly for message 1 or through the side-effect-free zero stub otherwise.

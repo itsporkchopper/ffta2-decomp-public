@@ -1,0 +1,2 @@
+macro	MenuGraphics_DrawUnitStripAndPreviews|macro|XP	STRIP_MARKER_X	keep	The original marker draws use the signed-halfword X result of eight times the marker index plus 0x7c minus eight times the selected position minus one.
+macro	MenuGraphics_DrawUnitStripAndPreviews|macro|FC	SHARED_SUB_OBJ_SPRITE_GROUPS	keep	The original loads the shared sub-object resource sprite-group pointer at offset 0xc and adds eight-byte group offsets before drawing.

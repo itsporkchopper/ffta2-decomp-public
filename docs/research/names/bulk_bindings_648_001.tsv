@@ -1,0 +1,26 @@
+field	UiList_Create|field:UiListCreateInfo.f8|f8	cellLayoutAddress	keep	The original child-list initializer places UiResource_FindLayoutById's result in creation word 0x8 for the stored cell-layout address.
+field	UiList_Create|field:UiListControllerView.child|child	rowRenderObject	keep	The original creates the offset-0x7c child with UiList_RenderHandler and UiList_DrawItems renders through its element storage.
+field	UiList_Create|field:UiListControllerView.f88|f88	cellLayoutAddress	keep	The original stores creation word 0x8 at list offset 0x88 and the minimum-row setter reads layout height from that address.
+field	UiList_Create|field:UiListControllerView.fa2|fa2	cursorColumn	keep	The original halfword at 0xa2 participates as the column cursor in navigation and the flattened selected-item formula.
+field	UiList_Create|field:UiListControllerView.fa4|fa4	cursorRow	keep	The original halfword at 0xa4 participates as the row cursor in navigation and the flattened selected-item formula.
+field	UiList_Create|field:UiListControllerView.fa6|fa6	scrollRow	keep	The original halfword at 0xa6 carries the vertical scroll row in navigation and rendering position calculations.
+field	UiList_Create|field:UiListControllerView.fa8|fa8	scrollColumn	keep	The original halfword at 0xa8 carries the horizontal scroll column in navigation and selected-item calculations.
+field	UiList_Create|field:UiListControllerView.fb4|fb4	confirmKeyMask	keep	The original stores one at 0xb4 and the input handler tests that halfword before sending indexed event 0x8001.
+field	UiList_Create|field:UiListControllerView.fb6|fb6	cancelKeyMask	keep	The original stores two at 0xb6 and the input handler tests that halfword before sending indexed event 0x8002.
+field	UiList_Create|field:UiListControllerView.fb8|fb8	cancelSoundId	keep	The original cancellation route selects signed byte 0xb8 for playback while this view retains unsigned-byte storage.
+field	UiList_Create|field:UiListControllerView.fb9|fb9	confirmSoundId	keep	The original zero confirmation-handler result selects signed byte 0xb9 for playback while this view retains unsigned-byte storage.
+field	UiList_Create|field:UiListControllerView.fba|fba	nonzeroConfirmResultSoundId	keep	The original nonzero confirmation-handler result selects signed byte 0xba for playback while this view retains unsigned-byte storage.
+field	UiList_Create|field:UiListControllerView.fbb|fbb	navigationSoundId	keep	The original changed-navigation route selects signed byte 0xbb for playback.
+field	UiList_Create|field:UiListControllerView.fbc|fbc	hitElementId	keep	The original initializes 0xbc to 0xffff and the grid-hit builder stores explicit element IDs there for rebuilding.
+field	UiList_Create|field:UiListControllerView.fc4_6|fc4_6	actionSoundsSuppressed	keep	The original sound receiver tests control bit six and returns before sound selection when it is set.
+field	UiList_Create|field:UiListControllerView.fc4_7|fc4_7	scrollbarEnabled	keep	The original descriptor initializes control bit seven and both the renderer and grid-hit builder test it for scrollbar behavior.
+param	UiList_Create|param:UiObj_Create|p	objectStorage	keep	The original allocator uses nullable r0 storage before pool or heap allocation and UiObj_InitRecord.
+param	UiList_Create|param:UiObj_Create|fn	messageHandler	keep	The original allocator passes physical r2 through UiObj_InitRecord as the installed message callback.
+param	UiList_Create|param:UiObj_Create|z	initMessageAddress	keep	The original allocator forwards physical r3 as the optional initialization-message address while this declaration remains s32.
+param	UiList_Create|param:UiObj_AttachChild|o	parentObject	keep	The original first attach argument supplies the parent's child array and count.
+param	UiList_Create|param:UiObj_AttachChild|c	childObject	keep	The original second attach argument receives the parent link and attached flag.
+param	UiList_Create|param:UiList_ConfigureGrid|o	listWidget	keep	The original first grid argument receives the narrowed counts and supplies cell dimensions and row-render child geometry.
+param	UiList_Create|param:UiList_ConfigureGrid|a	columnCount	keep	The original physical r1 grid argument is narrowed into column-count halfword 0x9e for row division and width calculation.
+param	UiList_Create|param:UiList_ConfigureGrid|b	itemCount	keep	The original physical r2 grid argument is narrowed into item-count halfword 0xa0 for row-count derivation.
+param	UiList_Create|param:UiList_ConfigureGrid|c	skipViewRefresh	keep	The original nonzero fourth grid argument returns after geometry calculation before visible-row, hit and upload refresh.
+local	UiList_Create|local:UiList_Create:line58|child	rowRenderObject	keep	The original local retains the newly created UiList_RenderHandler child passed to UiObj_AttachChild.

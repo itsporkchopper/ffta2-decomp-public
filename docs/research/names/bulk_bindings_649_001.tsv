@@ -1,0 +1,34 @@
+type	NameEntry_HandleLayoutSelectorMessage|type|O	NameEntryLayoutSelectorWindowView	keep	The original constructor allocates 0x94 bytes for this layout-selector object and the view ends at its parent-address word.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.f0|f0	ready	keep	The original message-five path sets lifecycle bit zero and the parent readiness loop tests that matching child bit.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.f1|f1	closeRequested	keep	The original update tests lifecycle bit one, calls UiObj_HideTree and clears the requested-close bit.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.f2|f2	closeStarted	keep	The original parent close loop tests lifecycle bit two and sets it with the child close-request bit.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.f3|f3	closeComplete	keep	The original message-six path sets lifecycle bit three and the parent destruction poll waits for that bit.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.f4|f4	destroyAfterClose	keep	The original message-six path destroys the object when lifecycle bit four is set.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.b84|b84	nameEntryMode	keep	The original constructor stores the parent's mode byte in the argument block and the handler copies it into byte 0x84.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.b85|b85	selectedLayoutIndex	keep	The original selection setter stores indices below three in byte 0x85 and the visuals and pad-input receivers read it.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.w88|w88	focusedLayoutIndex	keep	The original signed focus word at 0x88 drives focused visuals and pad routing while the setter retains its existing negative-index behavior.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.g0|g0	inputBlocked	keep	The original initializer and NameEntry_SetInputBlocked write bit zero at 0x8c and the pad handler returns while it is set.
+field	NameEntry_HandleLayoutSelectorMessage|field:O.w90|w90	parentWindowAddress	keep	The original offset-0x90 word supplies parent message dispatch and the base whose offset 0x98 receives layout hit rectangles.
+type	NameEntry_HandleLayoutSelectorMessage|type|A	NameEntryLayoutSelectorInitArgs	keep	The original constructor populates this 0x10-byte argument block with two bytes, a signed focus word and resource and parent addresses.
+field	NameEntry_HandleLayoutSelectorMessage|field:A.b0|b0	nameEntryMode	keep	The original constructor narrows its first argument into this mode byte before the handler copies it to the object.
+field	NameEntry_HandleLayoutSelectorMessage|field:A.b1|b1	selectedLayoutIndex	keep	The original handler passes argument byte one to the selection setter, which retains its unsigned index-below-three guard.
+field	NameEntry_HandleLayoutSelectorMessage|field:A.w4|w4	initialFocusIndex	keep	The original handler passes this signed initialization word to the focus setter, preserving its negative unfocused value.
+field	NameEntry_HandleLayoutSelectorMessage|field:A.w8|w8	layoutResourceAddress	keep	The original argument word at offset eight supplies the resource address to UiElements_BuildFromLayout with layout 0xd.
+field	NameEntry_HandleLayoutSelectorMessage|field:A.wc|wc	parentWindowAddress	keep	The original fifth constructor argument is stored in this word and forwarded to the object's parent dispatch and hit-registration field.
+type	NameEntry_HandleLayoutSelectorMessage|type|M	NameEntryLayoutSelectorMessagePrefixView	keep	The declared eight-byte message prefix covers the dispatch word and initialization pointer without enlarging the view.
+field	NameEntry_HandleLayoutSelectorMessage|field:M.id|id	messageId	keep	The original first message word selects initialization, lifecycle and update branches.
+field	NameEntry_HandleLayoutSelectorMessage|field:M.arg|arg	initArgs	keep	The original handler dereferences the second message word as the creation-argument pointer only in the initialization branch.
+type	NameEntry_HandleLayoutSelectorMessage|type|P	NameEntryLayoutSelectorLayoutRectPrefixView	keep	The declared twelve-byte layout prefix contains the returned rectangle's signed positions and unsigned dimensions after four raw bytes.
+field	NameEntry_HandleLayoutSelectorMessage|field:P.h4|h4	x	keep	The original LDRSH from layout offset four supplies the X argument of UiObj_SetRect.
+field	NameEntry_HandleLayoutSelectorMessage|field:P.h6|h6	y	keep	The original LDRSH from layout offset six supplies the Y argument of UiObj_SetRect.
+field	NameEntry_HandleLayoutSelectorMessage|field:P.h8|h8	width	keep	The original LDRH from layout offset eight supplies the width argument of UiObj_SetRect.
+field	NameEntry_HandleLayoutSelectorMessage|field:P.ha|ha	height	keep	The original LDRH from layout offset ten supplies the stack height argument of UiObj_SetRect.
+type	NameEntry_HandleLayoutSelectorMessage|type|T	NameEntryLayoutSelectorTransitionPresetStorage	keep	The original copies the complete sixteen-byte preset into the local passed to the two-slot transition configuration receiver.
+field	NameEntry_HandleLayoutSelectorMessage|field:T.h|h	descriptorHalfwords	keep	The original copies all eight halfwords while preserving the preset's packed transition representation.
+param	NameEntry_HandleLayoutSelectorMessage|param:func_sel|o	window	keep	The original nullable inline receiver supplies element storage at offset 0x24 and the layout-builder owner argument.
+param	NameEntry_HandleLayoutSelectorMessage|param:func_sel|x	layoutResourceAddress	keep	The original inline second argument supplies the layout-builder resource address with fixed layout ID 0xd.
+param	NameEntry_HandleLayoutSelectorMessage|param:NameEntry_HandleLayoutSelectorMessage|o	window	keep	The original r0 object owns the layout-selector initialization, lifecycle, focus and parent-dispatch fields.
+param	NameEntry_HandleLayoutSelectorMessage|param:NameEntry_HandleLayoutSelectorMessage|m	message	keep	The original r1 message supplies the branch selector and creation-argument pointer.
+local	NameEntry_HandleLayoutSelectorMessage|local:NameEntry_HandleLayoutSelectorMessage:line67|a	initArgs	keep	The original local retains the initialization block while mode, selection, focus and address fields are read.
+local	NameEntry_HandleLayoutSelectorMessage|local:NameEntry_HandleLayoutSelectorMessage:line68|p	layoutRect	keep	The original local receives the returned layout header used for signed XY and unsigned rectangle dimensions.
+local	NameEntry_HandleLayoutSelectorMessage|local:NameEntry_HandleLayoutSelectorMessage:line69|t	transitionPreset	keep	The original local holds the full sixteen-byte preset copied before UiObj_ConfigureTransitions.

@@ -1,0 +1,1 @@
+func	func_0210cdcc	ItemSelect_SetItemRowMarkerVisible	keep	The original guarded mask-2 setter feeds the item-row marker at element 0x2c whose bit 22 gates drawing, with shop replacement clearing the old item and setting the new one independently of cursor state.
