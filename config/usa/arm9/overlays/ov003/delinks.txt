@@ -88,23 +88,23 @@ src/ov003/WorldMap_HandleAreaInfoPanelMessage.c:
     complete
     .text       start:0x02135888 end:0x02135948
 
-src/ov003/func_ov003_02135c48.c:
+src/ov003/WorldMap_HandleAreaViewLayoutCMessage.c:
     complete
     .text       start:0x02135c48 end:0x02135d80
 
-src/ov003/func_ov003_02135b84.c:
+src/ov003/WorldMap_HandleLayoutBMessage.c:
     complete
     .text       start:0x02135b84 end:0x02135c48
 
-src/ov003/func_ov003_02135d80.c:
+src/ov003/WorldMap_HandleAreaViewLayoutDMessage.c:
     complete
     .text       start:0x02135d80 end:0x02135eb8
 
-src/ov003/func_ov003_02135eb8.c:
+src/ov003/WorldMap_HandleAreaViewLayoutEMessage.c:
     complete
     .text       start:0x02135eb8 end:0x02135ff0
 
-src/ov003/func_ov003_02135ff0.c:
+src/ov003/WorldMap_HandleAreaViewLayoutFMessage.c:
     complete
     .text       start:0x02135ff0 end:0x02136128
 

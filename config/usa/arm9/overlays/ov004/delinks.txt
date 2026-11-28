@@ -236,7 +236,7 @@ src/ov004/Auction_ReleaseSpriteContext.c:
     complete
     .text       start:0x021337f0 end:0x021338a4
 
-src/ov004/func_ov004_021381f0.c:
+src/ov004/Auction_HandleRecordChoiceLayout0Message.c:
     complete
     .text       start:0x021381f0 end:0x02138288
 
@@ -284,7 +284,7 @@ src/ov004/Auction_UploadMainGraphicsAndCreateText.c:
     complete
     .text       start:0x02133c7c end:0x02133d98
 
-src/ov004/func_ov004_0213864c.c:
+src/ov004/Auction_HandleRecordChoiceLayout4Message.c:
     complete
     .text       start:0x0213864c end:0x02138768
 
