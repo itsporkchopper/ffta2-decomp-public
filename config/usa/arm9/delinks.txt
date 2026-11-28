@@ -7412,7 +7412,7 @@ src/main/Unit_IsEligibleForCurrentOrderSelection.c:
     complete
     .text       start:0x020620c4 end:0x02062140
 
-src/main/func_020621f8.c:
+src/main/Unit_TestStateFlagOne.c:
     complete
     .text       start:0x020621f8 end:0x02062208
 
@@ -14406,7 +14406,7 @@ src/main/UiNumber_SetValue.c:
     complete
     .text       start:0x020afc78 end:0x020afcdc
 
-src/main/func_020afd00.c:
+src/main/UiElement_SetAssociatedImagesUseUiPolygonIds.c:
     complete
     .text       start:0x020afd00 end:0x020afd68
 
@@ -20962,7 +20962,7 @@ src/main/ItemInfo_SetAbilityCategory.c:
     complete
     .text       start:0x02111634 end:0x02111664
 
-src/main/func_02111664.c:
+src/main/ItemInfo_RequestUnitTransitionForCurrentView.c:
     complete
     .text       start:0x02111664 end:0x021116a0
 

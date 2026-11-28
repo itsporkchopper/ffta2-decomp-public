@@ -2372,7 +2372,7 @@ Unit_ClearBattleRelations kind:function(arm,size=0x174) addr:0x02061ec0
 MenuGraphics_ClearEligibleUnitStripExitMarks kind:function(arm,size=0x90) addr:0x02062034
 Unit_IsEligibleForCurrentOrderSelection kind:function(arm,size=0x7c) addr:0x020620c4
 Unit_IsEligibleForCommandLoopSelection kind:function(arm,size=0xb8) addr:0x02062140
-func_020621f8 kind:function(arm,size=0x10) addr:0x020621f8
+Unit_TestStateFlagOne kind:function(arm,size=0x10) addr:0x020621f8
 Unit_UsesMovementModeTwo kind:function(arm,size=0x20) addr:0x02062208
 func_02062228 kind:function(arm,size=0x48) addr:0x02062228
 Unit_ResolveSpriteResourceWithFlagOverride kind:function(arm,size=0x88) addr:0x02062270
@@ -4175,7 +4175,7 @@ UiElement_SetOpacityWeightWithChildren kind:function(arm,size=0x5c) addr:0x020af
 UiElement_SetDimmedWithChildren kind:function(arm,size=0x5c) addr:0x020afc1c
 UiNumber_SetValue kind:function(arm,size=0x64) addr:0x020afc78
 UiElement_SetAssociatedImageWidthPercent kind:function(arm,size=0x24) addr:0x020afcdc
-func_020afd00 kind:function(arm,size=0x68) addr:0x020afd00
+UiElement_SetAssociatedImagesUseUiPolygonIds kind:function(arm,size=0x68) addr:0x020afd00
 UiElement_UpdateImagePolygonIds kind:function(arm,size=0x54) addr:0x020afd68
 UiElement_ClearImagePolygonIds kind:function(arm,size=0x54) addr:0x020afdbc
 UiElement_GetAssociatedMatchCount kind:function(arm,size=0x8) addr:0x020afe10
@@ -6127,7 +6127,7 @@ ItemInfo_PreviousAbilityPage kind:function(arm,size=0x60) addr:0x02111568
 ItemInfo_SetComparisonItem kind:function(arm,size=0x5c) addr:0x021115c8
 ItemInfo_GetItem kind:function(arm,size=0x10) addr:0x02111624
 ItemInfo_SetAbilityCategory kind:function(arm,size=0x30) addr:0x02111634
-func_02111664 kind:function(arm,size=0x3c) addr:0x02111664
+ItemInfo_RequestUnitTransitionForCurrentView kind:function(arm,size=0x3c) addr:0x02111664
 ItemInfo_RequestUnitTransition kind:function(arm,size=0x54) addr:0x021116a0
 ItemInfo_RequestUnitToItemViewTransition kind:function(arm,size=0x20) addr:0x021116f4
 ItemInfo_RequestItemToUnitViewTransition kind:function(arm,size=0x28) addr:0x02111714
@@ -8077,7 +8077,7 @@ data_0213051e kind:bss addr:0x0213051e
 gMenuGraphicsFirstStripSlotStatusIconStatePrefix kind:bss addr:0x02130520
 data_02130539 kind:bss addr:0x02130539
 gMenuGraphicsFirstStripSlotAffineIndex kind:bss addr:0x0213053c
-data_0213053d kind:bss addr:0x0213053d
+gMenuGraphicsFirstStripSlotAlternateSpriteVariantFlagBase kind:bss addr:0x0213053d
 gMenuGraphicsUnitStripSlotsAfterFirstStorage kind:bss addr:0x02130540
 gMenuGraphicsUnitStripStateCode kind:bss addr:0x021306c0
 gMenuGraphicsUnitStripScrollRequestMode kind:bss addr:0x021306c4
