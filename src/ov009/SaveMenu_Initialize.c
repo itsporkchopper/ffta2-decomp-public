@@ -54,7 +54,7 @@ extern void *EventAudio_LoadMidi(s32 a);
 extern s32 SndPlayer_FinishArchiveLoad(void *a);
 extern void UiTextPanel_AcquireGroup(void);
 extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
-extern void func_0201f698(s32 a);
+extern void FileEntry_SetBackupActivityMarker(s32 a);
 extern s32 SaveMenu_ProbeBackupCapacity(void *p);
 extern u32 CARD_GetBackupTotalSize(void);
 extern void SaveMenu_HandleWindowMessage(void);
@@ -126,7 +126,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
         taskContext->cb(one);
     }
     FileEntry_SetReadChunkSize(0x800);
-    func_0201f698(1);
+    FileEntry_SetBackupActivityMarker(1);
     backupProbeResult = SaveMenu_ProbeBackupCapacity(gSaveMenuBackupLockId);
     if (backupProbeResult < 0) {
         return 0;

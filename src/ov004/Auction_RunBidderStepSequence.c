@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct { u32 pad[3]; void (*cb)(int); } A;
+typedef struct { u32 mainGraphicsRequestsAddress; u32 auxGraphicsRequestsAddress; u8 *auctionRuntime; } AuctionBidderStepGlobalPrefixView;
+extern AuctionBidderStepGlobalPrefixView gAuction;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } AuctionBidderStepTaskPrefixView;
 
 extern int Auction_GetBidderListCount(void);
 extern void Auction_ApplyPendingBidderCountTransfers(void);
@@ -18,41 +18,41 @@ extern void Auction_PlaySound(int);
 extern void Auction_ResetBidderSlotSelections(void);
 
 #pragma opt_strength_reduction off
-void Auction_RunBidderStepSequence(A *arg, int b)
+void Auction_RunBidderStepSequence(AuctionBidderStepTaskPrefixView *task, int b)
 {
-    int h;
-    int i;
+    int stepYieldDelay;
+    int bidderIndex;
 
-    *(u32 *)(gAuction.p + 0x60) = 0;
+    *(u32 *)(gAuction.auctionRuntime + 0x60) = 0;
     Auction_ApplyPendingBidderCountTransfers();
-    *(u8 *)(gAuction.p + 0x96c) = 0;
-    *(s8 *)(gAuction.p + 0x96d) = (s8)b;
-    *(s8 *)(gAuction.p + 0x96e) = (s8)b;
-    *(u8 *)(gAuction.p + 0x96f) = 1;
-    b = *(s32 *)(gAuction.p + 0xcc) - *(s8 *)(gAuction.p + 0x96d);
+    *(u8 *)(gAuction.auctionRuntime + 0x96c) = 0;
+    *(s8 *)(gAuction.auctionRuntime + 0x96d) = (s8)b;
+    *(s8 *)(gAuction.auctionRuntime + 0x96e) = (s8)b;
+    *(u8 *)(gAuction.auctionRuntime + 0x96f) = 1;
+    b = *(s32 *)(gAuction.auctionRuntime + 0xcc) - *(s8 *)(gAuction.auctionRuntime + 0x96d);
     if (b == 0) b = 1;
-    h = _s32_div_f(0xf0, b);
-    arg->cb(4);
+    stepYieldDelay = _s32_div_f(0xf0, b);
+    task->yieldCallback(4);
     do {
         Auction_SnapshotBidderSlotValues();
-        arg->cb(h);
-        i = 1;
+        task->yieldCallback(stepYieldDelay);
+        bidderIndex = 1;
         goto cond;
 body:
-        Auction_ApplyBidderSlotCountTransfer(i, (s8) * (u32 *)(gAuction.p + i * 4 + 0x68));
-        i++;
+        Auction_ApplyBidderSlotCountTransfer(bidderIndex, (s8) * (u32 *)(gAuction.auctionRuntime + bidderIndex * 4 + 0x68));
+        bidderIndex++;
 cond:
-        if (i < Auction_GetBidderListCount()) goto body;
-        Auction_UpdateRankMatchedBidderRequests(*(s8 *)(gAuction.p + 0x96d), 0);
+        if (bidderIndex < Auction_GetBidderListCount()) goto body;
+        Auction_UpdateRankMatchedBidderRequests(*(s8 *)(gAuction.auctionRuntime + 0x96d), 0);
         Auction_WriteBidderSlotTilemap();
         func_ov004_02133fb8(1);
         Auction_QueueMainTilemaps();
-        arg->cb(4);
+        task->yieldCallback(4);
         if (Auction_HaveBidderSlotValuesChanged()) Auction_PlaySound(0x8008);
         Auction_ResetBidderSlotSelections();
-        *(s8 *)(gAuction.p + 0x96d) = *(s8 *)(gAuction.p + 0x96d) + 1;
-        *(s8 *)(gAuction.p + 0x96e) = *(s8 *)(gAuction.p + 0x96e) + 1;
-    } while (*(s8 *)(gAuction.p + 0x96d) < *(s32 *)(gAuction.p + 0xcc));
-    *(u8 *)(gAuction.p + 0x96f) = 0;
-    arg->cb(2);
+        *(s8 *)(gAuction.auctionRuntime + 0x96d) = *(s8 *)(gAuction.auctionRuntime + 0x96d) + 1;
+        *(s8 *)(gAuction.auctionRuntime + 0x96e) = *(s8 *)(gAuction.auctionRuntime + 0x96e) + 1;
+    } while (*(s8 *)(gAuction.auctionRuntime + 0x96d) < *(s32 *)(gAuction.auctionRuntime + 0xcc));
+    *(u8 *)(gAuction.auctionRuntime + 0x96f) = 0;
+    task->yieldCallback(2);
 }

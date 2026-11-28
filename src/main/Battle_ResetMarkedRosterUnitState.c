@@ -1,32 +1,32 @@
 #include "types.h"
 typedef struct {
-    u8 pad0[4]; u8 f4; u8 pad5[5]; u16 fa; u8 pad_c[0x28 - 0xc];
-    u8 f28[0xc]; u16 f34; u16 f36; u16 f38;
-} O;
-extern O *UnitRoster_GetArray(void);
-extern u32 Unit_GetProperty(O *o, u32 m);
+    u8 pad0[4]; u8 battleSlotIndexPlusOne; u8 pad5[5]; u16 unitFlags; u8 pad_c[0x28 - 0xc];
+    u8 unitStateFlagStorage[0xc]; u16 currentPrimaryResource; u16 maximumPrimaryResource; u16 currentSecondaryResource;
+} MarkedRosterUnitResetPrefixView;
+extern MarkedRosterUnitResetPrefixView *UnitRoster_GetArray(void);
+extern u32 Unit_GetProperty(MarkedRosterUnitResetPrefixView *unit, u32 propertyId);
 extern void MI_CpuFill8(void *, u32, u32);
-static inline BOOL z(O *o) {
-    return Unit_GetProperty(o, 6) == 0;
+static inline BOOL z(MarkedRosterUnitResetPrefixView *unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(O *o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(MarkedRosterUnitResetPrefixView *unit, u32 propertyMask) {
+    return (Unit_GetProperty(unit, 8) & propertyMask) != 0;
 }
 void Battle_ResetMarkedRosterUnitState(void) {
-    O *o = UnitRoster_GetArray();
-    s32 i = 0;
+    MarkedRosterUnitResetPrefixView *rosterUnit = UnitRoster_GetArray();
+    s32 rosterIndex = 0;
     goto cond;
 body:
-    if (z(o)) goto next;
-    if (!has(o, 0x800)) goto next;
-    o->fa &= ~0x800;
-    o->f4 = 0;
-    o->f34 = o->f36;
-    o->f38 = 0;
-    MI_CpuFill8(o->f28, 0, 0xc);
+    if (z(rosterUnit)) goto next;
+    if (!has(rosterUnit, 0x800)) goto next;
+    rosterUnit->unitFlags &= ~0x800;
+    rosterUnit->battleSlotIndexPlusOne = 0;
+    rosterUnit->currentPrimaryResource = rosterUnit->maximumPrimaryResource;
+    rosterUnit->currentSecondaryResource = 0;
+    MI_CpuFill8(rosterUnit->unitStateFlagStorage, 0, 0xc);
 next:
-    i++;
-    o = (O *)((u8 *)o + 0x11c);
+    rosterIndex++;
+    rosterUnit = (MarkedRosterUnitResetPrefixView *)((u8 *)rosterUnit + 0x11c);
 cond:
-    if (i < 0x18) goto body;
+    if (rosterIndex < 0x18) goto body;
 }

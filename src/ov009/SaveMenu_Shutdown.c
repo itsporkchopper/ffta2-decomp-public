@@ -24,7 +24,7 @@ extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern void SndPlayer_UnloadArchive(void *a);
 extern void OS_ReleaseLockID(u32 a);
-extern void func_0201f698(s32 a);
+extern void FileEntry_SetBackupActivityMarker(s32 a);
 extern void UiObj_RequestDestroy(void *a);
 extern s32 UiObj_TestRegistryAbsence(void *a);
 extern void UiTextPanel_ReleaseGroup(void);
@@ -56,7 +56,7 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     SndPlayer_UnloadArchive(gSaveMenu->audioHandle);
     OS_ReleaseLockID(gSaveMenuBackupLockId);
     gSaveMenuBackupLockId = 0;
-    func_0201f698(0);
+    FileEntry_SetBackupActivityMarker(0);
     UiObj_RequestDestroy(gSaveMenu->windowObject);
     one = 1;
     registryTarget = gSaveMenu->windowObject;

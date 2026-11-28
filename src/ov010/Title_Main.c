@@ -57,7 +57,7 @@ extern void Pad_ClearPressed(void);
 extern s32 Title_GetLanguageChoiceIndex(void);
 extern void SndPlayer_Stop(void *);
 extern void Title_ApplyLanguageChoice(u32);
-extern void func_0201f698(u32);
+extern void FileEntry_SetBackupActivityMarker(u32);
 extern void SaveData_PausePlayTime(void);
 extern void SaveData_ResumePlayTime(void);
 extern s32 SaveMenu_ProbeBackupCapacity(u16 *);
@@ -435,7 +435,7 @@ fin:
         if (done != 0) {
             if (sel == 4) {
                 Title_ApplyLanguageChoice(gTitle->languageChoiceIndex);
-                func_0201f698(1);
+                FileEntry_SetBackupActivityMarker(1);
                 SaveData_PausePlayTime();
                 r = SaveMenu_ProbeBackupCapacity(&w.buf36);
                 if (r >= 0) {
@@ -466,7 +466,7 @@ fin:
                     SaveMenu_ShowTerminalMessage(scene, 0x90ab);
                 }
                 SaveData_ResumePlayTime();
-                func_0201f698(0);
+                FileEntry_SetBackupActivityMarker(0);
             } else if (sel == 0) {
                 Title_SetInitialEventChoiceIndex(gTitle->binaryChoiceIndex);
                 if (gTitle->binaryChoiceIndex == 1) {

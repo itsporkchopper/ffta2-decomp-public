@@ -6,7 +6,7 @@ typedef struct EfxInstanceContextSourceView { u8 pad0[3]; u8 b3; u8 pad[0x1b0]; 
 extern EfxInstanceContextPrefixView data_0212876c;
 extern EfxInstanceContextStateWords gEfxInstanceContextStateSnapshotStorage;
 extern u8 gEfxInstanceRotationOffsetSnapshot[];
-extern u8 data_02128790[];
+extern u8 gEfxContextInstanceStateCopy[];
 extern u8 gEfxInstanceColorModulationSnapshot[];
 extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
 
@@ -22,6 +22,6 @@ void Efx_CopyInstanceStateToContext(EfxInstanceContextSourceView *instance)
     } else {
         MI_CpuCopy8((u8 *)instance + 0x1a4, gEfxInstanceRotationOffsetSnapshot, 0x10);
     }
-    MI_CpuCopy8((u8 *)instance + 0x194, data_02128790, 0x10);
+    MI_CpuCopy8((u8 *)instance + 0x194, gEfxContextInstanceStateCopy, 0x10);
     MI_CpuCopy8((u8 *)instance + 0x1c4, gEfxInstanceColorModulationSnapshot, 4);
 }

@@ -22,7 +22,7 @@ typedef struct {
     u8 pad5[0x96d - 0x958];
     s8 progressThresholdIndex;
     s8 processedThresholdCount;
-    u8 flag;
+    u8 bidderProgressActive;
     u8 pad6[0x972 - 0x970];
     s8 currentAreaIndex;
     s8 areaCount;
@@ -40,7 +40,7 @@ typedef struct {
     s8 pendingAreaIds[5];
     s8 assignmentAreaIds[5];
 } AuctionMainRuntimeAccess;
-typedef struct { u8 *p; u32 b; AuctionMainRuntimeAccess *runtime; } AuctionMainGlobalAccess;
+typedef struct { u8 *mainGraphicsRequests; u32 auxGraphicsRequestsAddress; AuctionMainRuntimeAccess *runtime; } AuctionMainGlobalAccess;
 typedef struct { s16 taskOrderId; s16 y; s32 p4; s32 p8; void (*yieldCallback)(s32); } AuctionMainTaskAccess;
 typedef struct { u8 pad[0x1c]; } T1;
 
@@ -223,7 +223,7 @@ w3:
         task->yieldCallback(0x3c);
     }
     Auction_ResetBidderSchedulingState();
-    DD->flag = 1;
+    DD->bidderProgressActive = 1;
     (*progressCounters)++;
     if (*progressCounters > 999) *progressCounters = 999;
     bidderCountdownTask = Task_Create(6, Auction_ProcessBidderStateAndCountdownTask, 0x1000, task->taskOrderId);
@@ -392,7 +392,7 @@ c10:
     if (i < 0x20) goto b10;
     Auction_WaitForBidderTaskListEmpty(task);
     Task_Kill(bidderCountdownTask);
-    DD->flag = 0;
+    DD->bidderProgressActive = 0;
     DD->currentAreaIndex = DD->currentAreaIndex + 1;
     if (DD->pendingAreaIds[DD->currentAreaIndex] != 0) goto top;
 end:
