@@ -1,0 +1,1 @@
+data	data_ov007_0214260c	gMenuWidgetContentListsVisibilityElementIdLookupBase	keep	The sole OV007 literal at 0x0213bb38 bases the 0xca and 0xcc halfword element-ID reads used for visibility lookup, preserving the exact unread two-byte owner, six-byte preset at 0x021426d6 and original biased accesses.

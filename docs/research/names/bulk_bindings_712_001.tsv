@@ -1,0 +1,116 @@
+type	WorldMap_HandleAreaTextureMessage|type|Sub	WorldMapAreaTextureDrawContextPrefixView	keep	The exact 0x3e-byte private view reaches the color-intensity scaling byte at 0x3d and retains the preceding raw bytes.
+field	WorldMap_HandleAreaTextureMessage|field:Sub.f3d|f3d	colorIntensityScaleQ7	keep	The original draw receiver multiplies its intensity byte by context byte 0x3d and shifts the product right by seven.
+type	WorldMap_HandleAreaTextureMessage|type|Obj	WorldMapAreaTextureObjectPrefixView	keep	The exact 0x74-byte private object view exposes the original position, render context, selector, pivot and depth fields.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f1c|f1c	positionX	keep	The original draw branch divides the signed word at world-map offset 0x118 by 4096 and stores its low halfword at object offset 0x1c.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f1e|f1e	positionY	keep	The original draw branch divides the signed word at world-map offset 0x11c by 4096 and stores its low halfword at object offset 0x1e.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.p44|p44	renderContext	keep	The original draw calls receive object word 0x44 as their context, whose intensity byte is saved and restored.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f6b|f6b	treeSelector	keep	The original initialization stores one at object byte 0x6b, the tree selector used by the UI rendering path.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f6c|f6c	pivotX	keep	The original update stores the narrowed X delta at 0x6c, which UiObj_RenderWithContext adds and subtracts around XY scaling.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f6e|f6e	pivotY	keep	The original update stores the narrowed Y delta at 0x6e, which UiObj_RenderWithContext uses for the Y scaling pivot.
+field	WorldMap_HandleAreaTextureMessage|field:Obj.f70|f70	renderDepthBase	keep	The original initialization stores 0x20000 at object offset 0x70, the base from which UiObj_RenderWithContext subtracts its counter adjustment.
+type	WorldMap_HandleAreaTextureMessage|type|G	WorldMapAreaTextureStatePrefixView	keep	The sparse private state view preserves the original transform words, texture pointer, signed suppression byte and opacity word through 0x837c.
+field	WorldMap_HandleAreaTextureMessage|field:G.f114|f114	areaTextureScale	keep	The original callback forwards word 0x114 to UiObj_SetXYScaleF32, whose receiver interprets it as a float and stores Fx12 scale.
+field	WorldMap_HandleAreaTextureMessage|field:G.f118|f118	areaTranslationX	keep	The original area transition updates signed word 0x118 and the texture callback converts it into object X.
+field	WorldMap_HandleAreaTextureMessage|field:G.f11c|f11c	areaTranslationY	keep	The original area transition updates signed word 0x11c and the texture callback converts it into object Y.
+field	WorldMap_HandleAreaTextureMessage|field:G.f120|f120	areaPivotDeltaX	keep	The original area-entry producer stores twice the point-to-rectangle X difference at 0x120 before the callback narrows it into the X pivot.
+field	WorldMap_HandleAreaTextureMessage|field:G.f124|f124	areaPivotDeltaY	keep	The original area-entry producer stores twice the point-to-rectangle Y difference at 0x124 before the callback narrows it into the Y pivot.
+field	WorldMap_HandleAreaTextureMessage|field:G.f8368|f8368	areaTexture	keep	The original area loader stores its created texture at 0x8368 and both callback draws receive that pointer.
+field	WorldMap_HandleAreaTextureMessage|field:G.f8376|f8376	areaTextureDrawSuppressed	keep	The original visibility setter stores the inverse nonzero test at byte 0x8376, whose signed nonzero read suppresses both texture draws.
+field	WorldMap_HandleAreaTextureMessage|field:G.f8378|f8378	areaViewOpacity	keep	The original transitions update word 0x8378 and the draw branch tests the whole word before forwarding its low byte as polygon alpha.
+param	WorldMap_HandleAreaTextureMessage|param:UiObj_SetDrawPriority|o	object	keep	The original first receiver argument is the UI object whose priority halfword and ordering flags are updated.
+param	WorldMap_HandleAreaTextureMessage|param:UiObj_SetDrawPriority|a	drawPriority	keep	The original second receiver argument supplies the priority stored as a halfword at object offset 0x68.
+param	WorldMap_HandleAreaTextureMessage|param:UiObj_SetXYScaleF32|o	object	keep	The original first receiver argument is the object whose scale word at 0x64 is updated.
+param	WorldMap_HandleAreaTextureMessage|param:UiObj_SetXYScaleF32|a	scaleBits	keep	The original second carrier forwards the float representation from state word 0x114 to the float-to-Fx12 scale receiver.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|a	texture	keep	The original first receiver argument supplies the texture dimensions and texture state used to construct the quad.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|b	xPosition	keep	The original second receiver argument is stored as a halfword at draw-parameter offset 0x8 for X translation.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|c	yPosition	keep	The original third receiver argument is stored as a halfword at draw-parameter offset 0xa for Y translation.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|d	depthValue	keep	The original fourth receiver argument is stored at draw-parameter offset 0x4 and contributes to quad depth translation.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|e	paletteSlotIndex	keep	The original fifth receiver argument is stored at draw-parameter offset 0x0 and forwarded to the palette-address lookup.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|f	polygonId	keep	The original sixth receiver argument is narrowed into byte 0x1a and shifted into the polygon-ID bits.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|g	polygonAlpha	keep	The original seventh receiver argument is narrowed into byte 0x1b and forwarded to polygon alpha.
+param	WorldMap_HandleAreaTextureMessage|param:UiTexture_DrawFullTexture|h	drawContext	keep	The original eighth receiver argument becomes the context used for draw-depth progression and color-intensity modulation.
+param	WorldMap_HandleAreaTextureMessage|param:WorldMap_HandleAreaTextureMessage|o	object	keep	The registered original callback retains its r0 object for initialization, transform update and texture drawing.
+param	WorldMap_HandleAreaTextureMessage|param:WorldMap_HandleAreaTextureMessage|ev	message	keep	The original callback loads the dispatch word from the message pointer received in r1.
+local	WorldMap_HandleAreaTextureMessage|local:WorldMap_HandleAreaTextureMessage:line22|code	messageCode	keep	The original local loads message word zero before selecting cases 1, 8 and 11.
+local	WorldMap_HandleAreaTextureMessage|local:WorldMap_HandleAreaTextureMessage:line31|y	pivotY	keep	The original local preserves the signed-halfword narrowing of state word 0x124 before storing the Y pivot.
+local	WorldMap_HandleAreaTextureMessage|local:WorldMap_HandleAreaTextureMessage:line32|x	pivotX	keep	The original local preserves the signed-halfword narrowing of state word 0x120 before storing the X pivot.
+local	WorldMap_HandleAreaTextureMessage|local:WorldMap_HandleAreaTextureMessage:line38|saved	savedIntensityScaleQ7	keep	The original local saves context byte 0x3d and restores that byte after the second draw.
+local	WorldMap_HandleAreaTextureMessage|local:WorldMap_HandleAreaTextureMessage:line39|s	renderContext	keep	The original local retains object word 0x44 across the two texture draws and intensity restoration.
+type	WorldMap_UpdateEffectTransformsAndTextPosition|type|Slot	WorldMapEffectTransformUpdateSlotView	keep	The original updater traverses thirty-two 0x58-byte slots and rebuilds each active slot matrix beginning at 0x14.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:Slot.h2|h2	transformMode	keep	The original signed halfword at slot offset 0x2 selects zoom-relative, area-scaled or direct coordinate handling.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:Slot.f4c|f4c	spriteAlphaMultiplier	keep	The original instance constructor receives the address of slot word 0x4c as its external sprite-alpha multiplier pointer.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:Slot.f50|f50	playbackAndDrawingEnabled	keep	The original updater forwards slot word 0x50 to the receiver that jointly controls playback and drawing suppression.
+type	WorldMap_UpdateEffectTransformsAndTextPosition|type|G	WorldMapEffectTransformUpdateStateView	keep	The private state view retains the original transform words, effect-slot pool and text-position fields with their declared gaps and widths.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f118|f118	areaTranslationX	keep	The original mode-one branch negates signed state word 0x118 before subtracting it from slot X.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f11c|f11c	areaTranslationY	keep	The original mode-one branch negates signed state word 0x11c before subtracting it from slot Y.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f130|f130	areaScalePivotX	keep	The original mode-one branch subtracts word 0x130 before X scaling and adds it back afterward.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f134|f134	areaScalePivotY	keep	The original mode-one branch subtracts word 0x134 before Y scaling and adds it back afterward.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f138|f138	areaScaleFx12	keep	The original mode-one branch multiplies both relative coordinates by word 0x138 and performs signed division by 4096.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f10|f10	effectHandle	keep	The original sequence-start call receives the referenced marker-slot word at offset 0x10 as its handle.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f1c0|f1c0	markerEffectSlot	keep	The original marker-facing producer and sequence updater use the effect-slot pointer at world-map offset 0x1c0.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f2d8|f2d8	requestedMarkerSequence	keep	The original updater compares word 0x2d8 with its cache and forwards the requested value to the sequence-start receiver.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.f2dc|f2dc	cachedMarkerSequence	keep	The original updater writes the requested sequence into word 0x2dc before issuing the sequence-start call.
+field	WorldMap_UpdateEffectTransformsAndTextPosition|field:G.slots|slots	effectSlots	keep	The original loop addresses thirty-two effect slots from world-map offset 0x2e0 using a 0x58-byte stride.
+local	WorldMap_UpdateEffectTransformsAndTextPosition|local:WorldMap_UpdateEffectTransformsAndTextPosition:line57|n1	negatedAreaTranslationX	keep	The original temporary holds the negated area X translation before the mode-one relative-coordinate calculation.
+local	WorldMap_UpdateEffectTransformsAndTextPosition|local:WorldMap_UpdateEffectTransformsAndTextPosition:line58|n2	negatedAreaTranslationY	keep	The original temporary holds the negated area Y translation before the mode-one relative-coordinate calculation.
+field	WorldMap_UnloadArea|field:G.fdc|fdc	areaMapData	keep	The original area-file allocation and read use state word 0xdc, which this unload routine frees and clears.
+field	WorldMap_UnloadArea|field:G.fe0|fe0	nodeGraRecords	keep	The original loader reads the selected 0x810-byte-stride node image records into the buffer at 0xe0, which unload frees and clears.
+field	WorldMap_UnloadArea|field:G.f160|f160	areaLabelWindow	keep	The original area-entry routine creates the label window at 0x160, and unload requests its destruction before clearing the pointer.
+field	WorldMap_UnloadArea|field:G.f10|f10	effectHandle	keep	The original unload forwards each referenced slot word at 0x10 to Efx_RequestHandleRelease.
+field	WorldMap_UnloadArea|field:G.tab|tab	areaVisualSlots	keep	The original unload iterates sixteen pointers beginning at 0x1c4 and clears each referenced active halfword after requesting handle release.
+field	WorldMap_UnloadArea|field:G.f8360|f8360	nodeRuntimeEntries	keep	The original loader allocates nodeCount times 0x30 bytes at 0x8360, and unload frees and clears that array pointer.
+field	WorldMap_UnloadArea|field:G.f8368|f8368	areaTexture	keep	The original loader stores the area texture at 0x8368, which unload passes to UiTexture_Release and clears.
+field	WorldMap_UnloadArea|field:G.f8370|f8370	nodeGraPixelBuffer	keep	The original node texture loader clears and fills the 0x600-byte buffer at 0x8370, which unload frees and clears.
+type	WorldMap_UnloadArea|type|G	WorldMapAreaUnloadStateView	keep	The sparse private unload view exposes the original allocation and texture pointers plus sixteen effect-slot pointers without changing its raw gaps.
+local	WorldMap_UnloadArea|local:WorldMap_UnloadArea:line29|i	areaVisualIndex	keep	The original signed index traverses the sixteen area visual-slot pointers during release and deactivation.
+type	WorldMap_CreateEffectList|type|Slot	WorldMapListedEffectSlotPrefixView	keep	The exact 0x4c-byte private prefix preserves the original slot fields and matrix region inside the allocator's 0x58-byte stride.
+field	WorldMap_CreateEffectList|field:Slot.h0|h0	active	keep	The original allocator sets the leading halfword to one when acquiring a slot, and the transform updater skips slots whose halfword is zero.
+field	WorldMap_CreateEffectList|field:Slot.h2|h2	transformMode	keep	The original creator stores zero at slot offset 0x2, selecting the updater's zoom-relative transform branch.
+field	WorldMap_CreateEffectList|field:Slot.f4|f4	positionX	keep	The original creator sign-extends the point X halfword and shifts it left twelve into slot word 0x4.
+field	WorldMap_CreateEffectList|field:Slot.f8|f8	positionY	keep	The original creator sign-extends the point Y halfword and shifts it left twelve into slot word 0x8.
+field	WorldMap_CreateEffectList|field:Slot.f10|f10	effectHandle	keep	The original creator stores the returned instance handle at slot offset 0x10 and immediately forwards it to the sequence-start receiver.
+field	WorldMap_CreateEffectList|field:Slot.f44|f44	scale	keep	The original creator stores 0x1000 at slot offset 0x44, which the updater forwards as its base XY matrix scale.
+field	WorldMap_CreateEffectList|field:Slot.f48|f48	depth	keep	The original creator stores slot word 0x48, which the updater negates into its matrix translation Z operand.
+type	WorldMap_CreateEffectList|type|G	WorldMapListedEffectStatePrefixView	keep	The private state prefix retains the world-point resource, thirty-two listed-slot pointers and their append count through 0x2d8.
+field	WorldMap_CreateEffectList|field:G.fd8|fd8	worldPointData	keep	The original creator skips the eight-byte header of the point resource stored at world-map offset 0xd8.
+field	WorldMap_CreateEffectList|field:G.f254|f254	listedEffectSlots	keep	The original creator appends acquired effect-slot pointers at world-map offset 0x254 using the current listed count.
+field	WorldMap_CreateEffectList|field:G.f2d4|f2d4	listedEffectCount	keep	The original creator clears word 0x2d4 and increments it after each appended slot pointer.
+type	WorldMap_CreateEffectList|type|P	WorldMapEffectListPoint	keep	The original point reads use signed X and Y halfwords separated by two bytes with a four-byte record stride.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line29|id	saveFlagId	keep	The original loop tests save flags from 0x63a through 0x653 after narrowing each ID to sixteen bits.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line30|i	areaPointIndex	keep	The original local indexes the signed area-to-point mapping alongside the save-flag loop.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line31|v	pointIndex	keep	The original signed mapping result must exceed minus one before it is used to address a point record.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line32|tab	pointTable	keep	The original local points eight bytes past the world-point resource header to the signed XY records.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line33|s	effectSlot	keep	The original local retains the allocated slot while appending its pointer and initializing its transform and instance handle.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line34|off	pointByteOffset	keep	The original local shifts the mapped point index left two to form the four-byte record offset.
+local	WorldMap_CreateEffectList|local:WorldMap_CreateEffectList:line35|q	point	keep	The original local addresses the mapped point record whose signed Y halfword initializes slot Y.
+type	WorldMap_HandleAreaViewOverlayMessage|type|Obj	WorldMapAreaViewOverlayObjectPrefixView	keep	The exact 0x74-byte private object prefix retains its mixed element storage while exposing the original tree-selector byte and depth word.
+field	WorldMap_HandleAreaViewOverlayMessage|field:Obj.f6b|f6b	treeSelector	keep	The original initialization stores one into object byte 0x6b for UI root-tree selection.
+field	WorldMap_HandleAreaViewOverlayMessage|field:Obj.f70|f70	renderDepthBase	keep	The original initialization stores 0x40000 at object offset 0x70 for the UI render-depth base.
+type	WorldMap_HandleAreaViewOverlayMessage|type|R	WorldMapAreaViewOverlayGeometryPrefixView	keep	The exact twelve-byte layout prefix preserves its leading raw word, signed XY halfwords and unsigned dimension halfwords.
+field	WorldMap_HandleAreaViewOverlayMessage|field:R.h4|h4	originX	keep	The original signed halfword load at layout offset 0x4 supplies the rectangle X operand.
+field	WorldMap_HandleAreaViewOverlayMessage|field:R.h6|h6	originY	keep	The original signed halfword load at layout offset 0x6 supplies the rectangle Y operand.
+field	WorldMap_HandleAreaViewOverlayMessage|field:R.h8|h8	width	keep	The original unsigned halfword load at layout offset 0x8 supplies the rectangle width operand.
+field	WorldMap_HandleAreaViewOverlayMessage|field:R.ha|ha	height	keep	The original unsigned halfword load at layout offset 0xa supplies the stacked rectangle height operand.
+type	WorldMap_HandleAreaViewOverlayMessage|type|G	WorldMapAreaViewOverlayStatePrefixView	keep	The sparse private state prefix exposes only the original shared layout-resource address and opacity word while retaining its raw intervening bytes.
+field	WorldMap_HandleAreaViewOverlayMessage|field:G.f18c|f18c	worldGraLayoutResourceAddress	keep	The original initializer stores the shared layout-resource result at 0x18c, which this callback supplies when selecting layout two.
+field	WorldMap_HandleAreaViewOverlayMessage|field:G.f8378|f8378	areaViewOpacity	keep	The original refresh tests all of opacity word 0x8378 for visibility while forwarding only its low byte to recursive opacity updates.
+param	WorldMap_HandleAreaViewOverlayMessage|param:WorldMap_HandleAreaViewOverlayMessage|o	object	keep	The original callback receives the object whose element storage, rectangle and root state it initializes and refreshes.
+param	WorldMap_HandleAreaViewOverlayMessage|param:WorldMap_HandleAreaViewOverlayMessage|ev	message	keep	The original callback loads message word zero to select initialization, refresh or fallback handling.
+local	WorldMap_HandleAreaViewOverlayMessage|local:WorldMap_HandleAreaViewOverlayMessage:line26|r	layoutGeometry	keep	The original local retains the selected layout header for its signed XY and unsigned width and height loads.
+local	WorldMap_HandleAreaViewOverlayMessage|local:WorldMap_HandleAreaViewOverlayMessage:line27|h	rootElement	keep	The original local receives element ID zero and forwards it to recursive opacity, visibility and polygon-ID update receivers.
+local	WorldMap_HandleAreaViewOverlayMessage|local:WorldMap_HandleAreaViewOverlayMessage:line29|fl	visible	keep	The original local normalizes the full opacity word's nonzero test for the recursive visibility call.
+local	WorldMap_HandleAreaViewOverlayMessage|local:WorldMap_HandleAreaViewOverlayMessage:line30|m	opacityWeight	keep	The original local retains the low opacity byte passed to UiElement_SetOpacityWeightWithChildren.
+field	WorldMap_ComputeCubicSpline|field:T.f0|f0	constantCoefficient	keep	The original builder converts each signed input coordinate into record word 0x0, which the evaluator adds as the constant term.
+field	WorldMap_ComputeCubicSpline|field:T.f4|f4	linearCoefficient	keep	The original evaluator multiplies record word 0x4 by the local spline parameter as its linear term.
+field	WorldMap_ComputeCubicSpline|field:T.f8|f8	quadraticCoefficient	keep	The original solver writes record word 0x8, which the evaluator multiplies by the parameter squared.
+field	WorldMap_ComputeCubicSpline|field:T.fc|fc	cubicCoefficient	keep	The original builder stores adjacent quadratic-term differences divided by three at 0xc, which the evaluator uses as its cubic term.
+type	WorldMap_ComputeCubicSpline|type|T	WorldMapCubicSplineCoefficients	keep	The original builder and evaluator share sixteen-byte records containing four float polynomial coefficients.
+param	WorldMap_ComputeCubicSpline|param:WorldMap_ComputeCubicSpline|in	pointCoordinates	keep	The original first argument supplies consecutive signed halfword coordinates converted into float constant coefficients.
+param	WorldMap_ComputeCubicSpline|param:WorldMap_ComputeCubicSpline|n	pointCount	keep	The original signed count determines the terminal point index and solve-loop bounds without an added validity check.
+param	WorldMap_ComputeCubicSpline|param:WorldMap_ComputeCubicSpline|z	solveWorkspace	keep	The original float workspace stores reciprocal elimination factors later reused during backward substitution.
+param	WorldMap_ComputeCubicSpline|param:WorldMap_ComputeCubicSpline|a	coefficients	keep	The original fourth argument receives the sixteen-byte coefficient records subsequently read by WorldMap_EvalCubicSpline.
+local	WorldMap_ComputeCubicSpline|local:WorldMap_ComputeCubicSpline:line11|i	pointIndex	keep	The original signed local indexes coordinate conversion, forward elimination, backward substitution and coefficient completion.
+local	WorldMap_ComputeCubicSpline|local:WorldMap_ComputeCubicSpline:line12|m	lastPointIndex	keep	The original local is the signed point count minus one and identifies the terminal coefficient record.
+local	WorldMap_ComputeCubicSpline|local:WorldMap_ComputeCubicSpline:line13|x	eliminationDivisor	keep	The original temporary holds four minus the previous workspace factor and divides the current elimination value.
+local	WorldMap_ComputeCubicSpline|local:WorldMap_ComputeCubicSpline:line34|prev	previousPointIndex	keep	The original local is the current point index minus one during forward elimination.
+local	WorldMap_ComputeCubicSpline|local:WorldMap_ComputeCubicSpline:line54|next	nextPointIndex	keep	The original local is the current point index plus one when deriving cubic and linear coefficients.

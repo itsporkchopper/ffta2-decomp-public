@@ -1,0 +1,120 @@
+type	BattleVisual_ReleaseDisplayResources|type|N	BattleDisplayResourceEntryView	keep	The twenty-byte entry contains the two list links, acquisition reference count, resource index and texture allocation word.
+field	BattleVisual_ReleaseDisplayResources|field:N.f4|f4	previousEntryAddress	keep	Original List_Prepend writes the previous link at 0x4 and List_Remove reads and clears that same word.
+field	BattleVisual_ReleaseDisplayResources|field:N.f8|f8	referenceCount	keep	Acquisition increments word 0x8 and active-display release decrements it before removing the resource entry.
+field	BattleVisual_ReleaseDisplayResources|field:N.fc|fc	resourceEntryIndex	keep	Acquisition stores its resource selector at 0xc and forwards that selector to resource lookup and transfer.
+field	BattleVisual_ReleaseDisplayResources|field:N.f10|f10	textureHeapAddress	keep	Acquisition stores its heap-8 texture allocation at 0x10 and release passes that word address to Heap_FreeById.
+field	BattleVisual_ReleaseDisplayResources|field:T.f400|f400	paletteHeapAddress	keep	The retained 0x2e4 bias plus field 0x400 reaches the common palette allocation at context 0x6e4.
+field	BattleVisual_ReleaseDisplayResources|field:T.f404|f404	entryPaletteHeapAddress	keep	The retained biased field reaches the separate entry-image palette allocation at context 0x6e8.
+field	BattleVisual_ReleaseDisplayResources|field:S.f6ac|f6ac	activeDisplayHeadAddress	keep	Release repeatedly reloads the active-display head at 0x6ac after removing its first node.
+field	BattleVisual_ReleaseDisplayResources|field:S.f6b8|f6b8	resourceEntryHead	keep	The list at 0x6b8 holds the reference-counted entries acquired for resource texture uploads.
+field	BattleVisual_ReleaseDisplayResources|field:S.f6bc|f6bc	loadedResourceAddresses	keep	The eight words at 0x6bc receive file-read buffers and are individually freed by this loop.
+field	BattleVisual_ReleaseDisplayResources|field:S.f6e0|f6e0	textureHeapAddress	keep	The common image texture allocation is stored at context 0x6e0 and released through its word address.
+type	BattleVisual_ReleaseDisplayResources|type|S	BattleDisplayResourceReleaseStateView	keep	This exact 0x6ec-byte view exposes the original release locations while retaining its raw prefix and unused words.
+param	BattleVisual_ReleaseDisplayResources|param:BattleVisual_ReleaseActiveDisplayNode|s	displayContext	keep	The first argument supplies the context whose active-display and resource-entry lists the receiver updates.
+param	BattleVisual_ReleaseDisplayResources|param:BattleVisual_ReleaseActiveDisplayNode|x	activeDisplayAddress	keep	The second argument is the active node whose instance, resource reference and list membership are released.
+param	BattleVisual_ReleaseDisplayResources|param:Heap_FreeById|a	heapId	keep	The first argument selects heap 8 for textures or heap 9 for palettes in these original calls.
+param	BattleVisual_ReleaseDisplayResources|param:Heap_FreeById|b	allocationAddressSlot	keep	Heap_FreeById reads the pointed allocation word and stores minus one there only after a successful free.
+param	BattleVisual_ReleaseDisplayResources|param:Mem_Free|a	allocationAddress	keep	The original integer argument carries each loaded resource buffer address to Mem_Free.
+param	BattleVisual_ReleaseDisplayResources|param:BattleVisual_ReleaseDisplayResources|s	displayContext	keep	The receiver supplies the active list, shared resource list, eight file buffers and heap-allocation words released here.
+local	BattleVisual_ReleaseDisplayResources|local:BattleVisual_ReleaseDisplayResources:line13|n	resourceEntry	keep	The local follows resource-entry next links and supplies each texture allocation word at 0x10.
+local	BattleVisual_ReleaseDisplayResources|local:BattleVisual_ReleaseDisplayResources:line14|i	resourceIndex	keep	The unsigned local indexes the eight loaded-resource buffer words for release.
+local	BattleVisual_ReleaseDisplayResources|local:BattleVisual_ReleaseDisplayResources:line15|x	activeDisplayAddress	keep	The signed word repeatedly receives the active-display head until it is zero.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|g	battleContext	keep	The original first pointer supplies the actor manager at the retained context offset 0x9db8.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|a1	unit	keep	The unit argument is forwarded to the original actor state, palette, animation, fade and indicator receivers.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|a2	referenceUnit	keep	The second unit supplies the relative-direction reference and the retained reference-unit indicator branch.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|a8	animationId	keep	The original stack halfword is forwarded as the action-animation identifier.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|a10	createSingleTargetEffect	keep	The nonzero argument gates a single-target instance request using the low byte of unit property 2.
+param	BattleVisual_ApplyUnitStateChangeEffects|param:BattleVisual_ApplyUnitStateChangeEffects|o	stateChangeFlagsOut	keep	The output receives an eight-byte clear and two word flags subsequently tested by the state-change callers.
+local	BattleVisual_ApplyUnitStateChangeEffects|local:BattleVisual_ApplyUnitStateChangeEffects:line21|r	fadeRequestIssued	keep	The return word becomes one on the branch issuing animation and fade requests while retaining ignored receiver results.
+local	BattleVisual_ApplyUnitStateChangeEffects|local:BattleVisual_ApplyUnitStateChangeEffects:line48|c	facing	keep	The local receives slot property 0x30 and supplies its low byte as the animation-facing argument.
+type	BattleVisual_RunUnitPresentationSequence|type|Obj	BattleUnitPresentationInstancePrefixView	keep	The existing 0x1c-byte instance prefix is passed to the display initializer and draw task with its final raw word preserved.
+field	BattleVisual_RunUnitPresentationSequence|field:W.f0|f0	displayInstance	keep	Shared word zero receives the initialized display instance and is read by the companion draw task.
+field	BattleVisual_RunUnitPresentationSequence|field:W.f4|f4	completionSoundStartRequested	keep	Shared word 0x4 is set after the preview wait and releases the delayed sound task to start sound 4.
+field	BattleVisual_RunUnitPresentationSequence|field:W.f8|f8	soundTaskComplete	keep	The sound task stores one at shared word 0x8 after its final timing wait and the parent polls that word.
+type	BattleVisual_RunUnitPresentationSequence|type|W	BattleUnitPresentationSharedStateWords	keep	The exact seven-word shared view retains the original raw options and words interpreted as float time by companion tasks.
+field	BattleVisual_RunUnitPresentationSequence|field:T.f0c|f0c	yieldCallback	keep	The original callback at task 0xc is invoked with one during the cooperative waits.
+type	BattleVisual_RunUnitPresentationSequence|type|T	BattleUnitPresentationYieldContextView	keep	The sixteen-byte task prefix retains the original callback and raw preceding words.
+field	BattleVisual_RunUnitPresentationSequence|field:Tk.f8|f8	presentationContext	keep	Both created tasks receive the shared presentation-state address at task offset 0x8.
+type	BattleVisual_RunUnitPresentationSequence|type|Tk	BattleUnitPresentationChildTaskPrefixView	keep	This twelve-byte task prefix exposes only the shared context pointer after its unchanged leading bytes.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line47|w	sharedPresentationState	keep	The cleared 0x1c-byte stack object is shared with both sound and drawing tasks.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line48|buf	resourcePath	keep	The local buffer receives the formatted node and image resource paths before file reads.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line49|sz1	nodeResourceByteCount	keep	The first resource read writes its node-file byte count through this output word.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line49|sz2	imageResourceByteCount	keep	The second resource read writes its image-file byte count through this output word.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line50|v1	textureHeapAddress	keep	The word holds the heap-1 texture allocation passed to display initialization and later freed through its address.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line50|v2	paletteHeapAddress	keep	The word holds the heap-9 palette allocation passed to display initialization and later freed through its address.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line51|t2	drawTask	keep	The local stores the task created for BattleVisual_DrawUnitPresentationTask and is later passed to Task_Kill.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line52|r8	useUnitPreviewPresentation	keep	The saved-bit Boolean gates the preview presentation and its later strip reset while preserving the original task-start behavior.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line53|r11	effectHandle	keep	The local carries the effect handle through ready-wait, instance creation, closing sequence and finished-wait calls.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line55|r5	displayInstance	keep	The local receives the allocated display instance, shares it with drawing and is conditionally freed.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line56|r6	nodeResource	keep	The first loaded resource supplies display-node data to storage calculators and instance initialization.
+local	BattleVisual_RunUnitPresentationSequence|local:BattleVisual_RunUnitPresentationSequence:line57|r7	imageResource	keep	The second loaded resource supplies the texture and palette header used by allocations and initialization.
+field	BattleVisual_LoadIndicatorDisplayResources|field:D.h0|h0	textureOffsetBlocks16	keep	The texture upload receiver adds header halfword zero shifted left four to the resource base.
+field	BattleVisual_LoadIndicatorDisplayResources|field:D.h2|h2	textureSizeBlocks16	keep	The halfword at 0x2 shifted left four supplies texture allocation and transfer byte counts.
+field	BattleVisual_LoadIndicatorDisplayResources|field:D.h4|h4	paletteOffsetBlocks16	keep	The palette upload receiver adds header halfword 0x4 shifted left four to the resource base.
+field	BattleVisual_LoadIndicatorDisplayResources|field:D.h6|h6	paletteSizeBlocks16	keep	The halfword at 0x6 shifted left four supplies palette allocation and transfer byte counts.
+type	BattleVisual_LoadIndicatorDisplayResources|type|D	BattleIndicatorImageResourceHeaderView	keep	The eight-byte header retains the four original unsigned halfwords used as sixteen-byte-block offsets and sizes.
+field	BattleVisual_LoadIndicatorDisplayResources|field:CB.cb|cb	yieldCallback	keep	The callback at context 0xc is invoked with one between file-array polling attempts.
+type	BattleVisual_LoadIndicatorDisplayResources|type|CB	BattleIndicatorResourceYieldContextView	keep	This sixteen-byte yield view retains its twelve raw leading bytes and original callback declaration.
+field	BattleVisual_LoadIndicatorDisplayResources|field:S.f6d0|f6d0	imageResource	keep	Context 0x6d0 supplies the common image header for texture and palette allocation and upload.
+field	BattleVisual_LoadIndicatorDisplayResources|field:S.f6d4|f6d4	entryImageResource	keep	Context 0x6d4 supplies the entry image used for its palette and indexed resource-entry texture transfers.
+field	BattleVisual_LoadIndicatorDisplayResources|field:S.f6e0|f6e0	textureHeapAddress	keep	Context 0x6e0 receives the heap-8 texture address forwarded in physical r1 to the upload receiver.
+field	BattleVisual_LoadIndicatorDisplayResources|field:S.f6e4|f6e4	paletteHeapAddress	keep	Context 0x6e4 receives the heap-9 palette address for the common image.
+field	BattleVisual_LoadIndicatorDisplayResources|field:S.f6e8|f6e8	entryPaletteHeapAddress	keep	Context 0x6e8 receives the distinct heap-9 palette address for the entry image.
+type	BattleVisual_LoadIndicatorDisplayResources|type|S	BattleIndicatorResourceStatePrefixView	keep	The exact 0x6ec-byte view retains the complete clear, raw prefix and unclassified words around the resource fields.
+param	BattleVisual_LoadIndicatorDisplayResources|param:MI_CpuFill8|p	destination	keep	Physical r0 points to the complete display-resource context being cleared.
+param	BattleVisual_LoadIndicatorDisplayResources|param:MI_CpuFill8|v	fillByte	keep	Physical r1 supplies zero as the byte fill value.
+param	BattleVisual_LoadIndicatorDisplayResources|param:MI_CpuFill8|n	byteCount	keep	Physical r2 supplies the unchanged 0x6ec-byte context-clear length.
+param	BattleVisual_LoadIndicatorDisplayResources|param:OS_SPrintf|buf	destination	keep	Physical r0 points to the local path buffer filled before each file open.
+param	BattleVisual_LoadIndicatorDisplayResources|param:OS_SPrintf|fmt	pathFormat	keep	Physical r1 supplies gBattleVisualIndicatorResourcePathFormatStorage to the formatter.
+param	BattleVisual_LoadIndicatorDisplayResources|param:OS_SPrintf|a	languageCodeAddress	keep	Physical r2 receives the resource-language code address and supplies the first path-format operand.
+param	BattleVisual_LoadIndicatorDisplayResources|param:OS_SPrintf|b	resourceNameAddress	keep	Physical r3 supplies the indexed resource-name address as the second path-format operand.
+param	BattleVisual_LoadIndicatorDisplayResources|param:File_OpenForRead|name	path	keep	The original first argument passes the formatted path to File_OpenForRead.
+param	BattleVisual_LoadIndicatorDisplayResources|param:File_OpenForRead|sz	byteCountOut	keep	File_OpenForRead stores FileEntry_GetSize through the second argument before the caller allocates and reads that byte count.
+param	BattleVisual_LoadIndicatorDisplayResources|param:File_OpenForRead|c	yieldContext	keep	The original third argument is forwarded to FileEntry_WaitForFreeSlot for cooperative waiting.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Mem_AllocHeap5Tail|sz	byteCount	keep	The allocation argument is the original file-size word used for the resource buffer.
+param	BattleVisual_LoadIndicatorDisplayResources|param:FileEntry_StartRead|a	fileEntryAddress	keep	The first read argument is the file-entry address returned by File_OpenForRead.
+param	BattleVisual_LoadIndicatorDisplayResources|param:FileEntry_StartRead|b	destinationAddress	keep	The second read argument is the allocated destination buffer address with its signed-word carrier preserved.
+param	BattleVisual_LoadIndicatorDisplayResources|param:FileEntry_StartRead|c	byteCount	keep	The third read argument is the unchanged resource-file byte count.
+param	BattleVisual_LoadIndicatorDisplayResources|param:FileEntry_PollAndCloseArray|a	fileEntries	keep	The first polling argument points to the eight file-entry words cleared as their entries close.
+param	BattleVisual_LoadIndicatorDisplayResources|param:FileEntry_PollAndCloseArray|n	entryCount	keep	The second polling argument supplies eight as the array iteration bound.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Heap_AllocById|a	heapId	keep	The original first argument selects texture heap 8 or palette heap 9.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Heap_AllocById|b	byteCount	keep	The original second argument carries the header-derived byte count after its four-bit shift.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Graphics_QueueDisplayTextureUpload|a	imageResource	keep	The first argument supplies the image header whose texture halfwords locate the transfer source and size.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Graphics_QueueDisplayTextureUpload|b	textureDestinationAddress	keep	The original physical r1 passes unchanged into TransferQueue_Push as the texture destination address.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Graphics_QueueDisplayPaletteUpload|a	imageResource	keep	The first argument supplies the image header whose palette halfwords locate the transfer source and size.
+param	BattleVisual_LoadIndicatorDisplayResources|param:Graphics_QueueDisplayPaletteUpload|b	paletteDestinationAddress	keep	The original physical r1 passes unchanged into TransferQueue_Push as the palette destination address.
+param	BattleVisual_LoadIndicatorDisplayResources|param:BattleVisual_AcquireDisplayResource|s	displayContext	keep	The receiver uses this context for the resource-entry list and loaded entry-image base.
+param	BattleVisual_LoadIndicatorDisplayResources|param:BattleVisual_AcquireDisplayResource|b	resourceEntryIndex	keep	The selector is stored in the acquired entry and forwarded to resource-entry lookup and transfer.
+param	BattleVisual_LoadIndicatorDisplayResources|param:BattleVisual_LoadIndicatorDisplayResources|s	displayContext	keep	The receiver is cleared and populated with file buffers and heap addresses before resource acquisition.
+param	BattleVisual_LoadIndicatorDisplayResources|param:BattleVisual_LoadIndicatorDisplayResources|c	yieldContext	keep	The second pointer supplies the yield callback used during the original load wait.
+local	BattleVisual_LoadIndicatorDisplayResources|local:BattleVisual_LoadIndicatorDisplayResources:line29|v	byteCount	keep	The unsigned word carries file sizes and later header-derived allocation byte counts.
+local	BattleVisual_LoadIndicatorDisplayResources|local:BattleVisual_LoadIndicatorDisplayResources:line30|h	fileEntries	keep	The eight-word local stores opened file-entry addresses until the poll-and-close receiver clears them.
+local	BattleVisual_LoadIndicatorDisplayResources|local:BattleVisual_LoadIndicatorDisplayResources:line31|buf	resourcePath	keep	The original 0x30-byte buffer receives each formatted resource path.
+local	BattleVisual_LoadIndicatorDisplayResources|local:BattleVisual_LoadIndicatorDisplayResources:line32|i	resourceIndex	keep	The signed index visits the eight resource-name and loaded-buffer positions.
+local	BattleVisual_LoadIndicatorDisplayResources|local:BattleVisual_LoadIndicatorDisplayResources:line33|x	resourceBufferAddress	keep	The signed word holds each allocated file-buffer address and stores it in the corresponding context slot.
+field	BattleVisual_RunActionListPresentations|field:T.f0c|f0c	yieldCallback	keep	The task callback at 0xc is consumed by the unit-list presentation receiver for cooperative waits.
+type	BattleVisual_RunActionListPresentations|type|T	BattleActionListYieldContextView	keep	The sixteen-byte private yield view retains the original callback and twelve raw leading bytes.
+field	BattleVisual_RunActionListPresentations|field:S.f90c|f90c	yieldContext	keep	The original 0xc000 bias plus field 0x90c loads the task context passed to the unit-list presentation receiver.
+field	BattleVisual_RunActionListPresentations|field:N.f10|f10	tileX	keep	Original byte 0x10 supplies the X argument to map-object lookup and replacement.
+field	BattleVisual_RunActionListPresentations|field:N.f11|f11	tileY	keep	Original byte 0x11 supplies the Y argument to map-object lookup and replacement.
+param	BattleVisual_RunActionListPresentations|param:bit|h	unit	keep	The helper passes this unit word to Unit_GetProperty selector 8 and tests raw mask 1.
+param	BattleVisual_RunActionListPresentations|param:BattleVisual_RunActionListPresentations|self	battleContext	keep	The receiver supplies the actor and map-object managers through the unchanged original context biases.
+param	BattleVisual_RunActionListPresentations|param:BattleVisual_RunActionListPresentations|list	actionList	keep	The pointer supplies the action-result head and next-node traversal receivers.
+local	BattleVisual_RunActionListPresentations|local:BattleVisual_RunActionListPresentations:line24|r	tileData	keep	The local holds the returned tile-data pointer during the original bit and high-byte updates.
+local	BattleVisual_RunActionListPresentations|local:BattleVisual_RunActionListPresentations:line25|n	actionResultNode	keep	The local traverses the action-result nodes returned by the list head and next-node helpers.
+field	BattleVisual_CreateNumericDisplayInstance|field:S.f0|f0	imageResourceAddress	keep	The instance initializer stores its image-resource address at word zero for graphics entry lookup.
+field	BattleVisual_CreateNumericDisplayInstance|field:S.f4|f4	nodeResourceAddress	keep	The instance initializer stores the node-resource address at 0x4 for graphics tree construction.
+field	BattleVisual_CreateNumericDisplayInstance|field:S.f10|f10	textureBaseByteOffset	keep	The original word receives the common texture address and the renderer adds per-entry texture byte offsets.
+field	BattleVisual_CreateNumericDisplayInstance|field:S.f14|f14	paletteBaseByteOffset	keep	The original word receives the common palette address and the renderer adds per-entry palette byte offsets.
+field	BattleVisual_CreateNumericDisplayInstance|field:E.f10|f10	displayInstance	keep	The entry pointer at 0x10 supplies the instance to node lookup, number formatting and base-address stores.
+field	BattleVisual_CreateNumericDisplayInstance|field:E.f28|f28	animationVariantId	keep	The original byte at 0x28 receives the numeric-queue animation variant and is later read by the display renderer.
+field	BattleVisual_CreateNumericDisplayInstance|field:T.h28|h28	additionalTranslationX	keep	The original signed halfword at parent-node 0x28 adds to translation X and receives the digit-centering adjustment.
+field	BattleVisual_CreateNumericDisplayInstance|field:T.f38|f38	parentNode	keep	Graphics_BuildDisplayInstanceTree stores the parent pointer at node 0x38, which this routine follows before translation adjustment.
+type	BattleVisual_CreateNumericDisplayInstance|type|T	BattleNumericDisplayNodeParentPrefixView	keep	The exact 0x3c-byte node prefix retains its raw bytes, parent pointer and partial parent-translation view.
+param	BattleVisual_CreateNumericDisplayInstance|param:BattleVisual_CreateNumericDisplayInstance|g	displayContext	keep	The context supplies display creation and the original texture and palette allocation words at 0x6e0 and 0x6e4.
+param	BattleVisual_CreateNumericDisplayInstance|param:BattleVisual_CreateNumericDisplayInstance|b	numericValue	keep	The unsigned value is forwarded unchanged to the numeric formatter before its returned digit count drives centering.
+param	BattleVisual_CreateNumericDisplayInstance|param:BattleVisual_CreateNumericDisplayInstance|d	animationVariantId	keep	The byte argument receives the queue variant and is stored at entry 0x28 with original narrowing preserved.
+local	BattleVisual_CreateNumericDisplayInstance|local:BattleVisual_CreateNumericDisplayInstance:line12|e	displayEntry	keep	The local receives the created display entry and preserves the original early null return.
+local	BattleVisual_CreateNumericDisplayInstance|local:BattleVisual_CreateNumericDisplayInstance:line13|t	numberNode	keep	The local receives node ID 4 used for number formatting and parent translation adjustment.
+local	BattleVisual_CreateNumericDisplayInstance|local:BattleVisual_CreateNumericDisplayInstance:line15|k	numberNodeId	keep	The local remains the fixed node identifier 4 for lookup and numeric formatting.
+local	BattleVisual_CreateNumericDisplayInstance|local:BattleVisual_CreateNumericDisplayInstance:line15|z	nodeResourceIndex	keep	The original zero-or-one selector chooses the node-resource index passed to CreateDisplayInstance.

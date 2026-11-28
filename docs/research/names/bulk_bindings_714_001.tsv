@@ -1,0 +1,106 @@
+field	Graphics_DrawQuadWithVertexColors|field:Q.f0|f0	drawOffsetX	keep	The original signed halfword at 0x0 is emitted as the translation X word.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f2|f2	drawOffsetY	keep	The original signed halfword at 0x2 is emitted as the translation Y word.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f4|f4	depthOffset	keep	The original translation Z calculation negates word 0x4 before adding word 0x8.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f8|f8	depthBias	keep	The original translation Z calculation adds word 0x8 to the negated depth offset.
+field	Graphics_DrawQuadWithVertexColors|field:Q.fc|fc	drawWidthFx12	keep	The original right vertices use the width at 0xc shifted right by twelve and narrowed to a halfword.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f10|f10	drawHeightFx12	keep	The original lower vertices use the height at 0x10 shifted right by twelve and narrowed to a halfword.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f14|f14	vertex0Color	keep	The original emits the halfword at 0x14 to the color register immediately before vertex 0.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f16|f16	vertex1Color	keep	The original emits the halfword at 0x16 to the color register immediately before vertex 1.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f18|f18	vertex2Color	keep	The original emits the halfword at 0x18 to the color register immediately before vertex 2.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f1a|f1a	vertex3Color	keep	The original emits the halfword at 0x1a to the color register immediately before vertex 3.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f1c|f1c	polygonAlpha	keep	The original byte at 0x1c is shifted left sixteen into polygon attributes without an added mask.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f1d|f1d	polygonId	keep	The original byte at 0x1d defaults to 0x1c when zero before its polygon-ID shift.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f20|f20	textureFormat	keep	The original word at 0x20 selects untextured drawing or supplies texture format bits beginning at bit twenty-six.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f24|f24	textureWidthSizeCode	keep	The original word at 0x24 is shifted left twenty into the texture width-size field.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f28|f28	textureHeightSizeCode	keep	The original word at 0x28 is shifted left twenty-three into the texture height-size field.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f2c|f2c	textureBaseByteOffset	keep	The original word at 0x2c is shifted right three into the texture image address field.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f30|f30	paletteBaseByteOffset	keep	The original word at 0x30 is shifted right three for format two and right four otherwise.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f34|f34	vertex0TextureUFx12	keep	The original word at 0x34 supplies vertex 0 texture U before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f38|f38	vertex1TextureUFx12	keep	The original word at 0x38 supplies vertex 1 texture U before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f3c|f3c	vertex2TextureUFx12	keep	The original word at 0x3c supplies vertex 2 texture U before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f40|f40	vertex3TextureUFx12	keep	The original word at 0x40 supplies vertex 3 texture U before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f44|f44	vertex0TextureVFx12	keep	The original word at 0x44 supplies vertex 0 texture V before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f48|f48	vertex1TextureVFx12	keep	The original word at 0x48 supplies vertex 1 texture V before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f4c|f4c	vertex2TextureVFx12	keep	The original word at 0x4c supplies vertex 2 texture V before the retained shift and halfword packing.
+field	Graphics_DrawQuadWithVertexColors|field:Q.f50|f50	vertex3TextureVFx12	keep	The original word at 0x50 supplies vertex 3 texture V before the retained shift and halfword packing.
+type	Graphics_DrawQuadWithVertexColors|type|Q	GraphicsVertexColorQuadParametersView	keep	The original renderer reads this exact 0x54-byte geometry, color, polygon and texture parameter view.
+param	Graphics_DrawQuadWithVertexColors|param:tex|hv	textureVFx12	keep	The original inline helper converts this input into the packed texture command high half by shifting right eight.
+param	Graphics_DrawQuadWithVertexColors|param:tex|lv	textureUFx12	keep	The original inline helper converts this input into the packed texture command low half by shifting right eight.
+local	Graphics_DrawQuadWithVertexColors|local:tex:line34|h	textureVFx4	keep	The original local is the signed-halfword result of converting texture V by an eight-bit right shift.
+local	Graphics_DrawQuadWithVertexColors|local:tex:line35|l	textureUFx4	keep	The original local is the signed-halfword result of converting texture U by an eight-bit right shift.
+param	Graphics_DrawQuadWithVertexColors|param:vtx|hv	yFx12	keep	The original vertex helper shifts this input right twelve before packing it into the high half.
+param	Graphics_DrawQuadWithVertexColors|param:vtx|lv	xFx12	keep	The original vertex helper shifts this input right twelve before packing it into the low half.
+local	Graphics_DrawQuadWithVertexColors|local:vtx:line41|h	vertexY	keep	The original local retains the signed-halfword Y value emitted in the vertex command high half.
+local	Graphics_DrawQuadWithVertexColors|local:vtx:line42|l	vertexX	keep	The original local retains the signed-halfword X value emitted in the vertex command low half.
+param	Graphics_DrawQuadWithVertexColors|param:Graphics_DrawQuadWithVertexColors|q	quad	keep	The original receiver provides the quad fields read for all translation, color, texture and vertex commands.
+field	Graphics_DrawFullscreenOverlay|field:S.f4|f4	depthOffset	keep	The original local quad word at 0x4 receives the configured overlay depth consumed by the renderer Z calculation.
+field	Graphics_DrawFullscreenOverlay|field:S.fc|fc	drawWidthFx12	keep	The original local quad width at 0xc is 0x100000 before the renderer shifts it right twelve.
+field	Graphics_DrawFullscreenOverlay|field:S.f10|f10	drawHeightFx12	keep	The original local quad height at 0x10 is 0xc0000 before the renderer shifts it right twelve.
+field	Graphics_DrawFullscreenOverlay|field:S.c|c	vertexColors	keep	The original loop and initial copies fill exactly the four color halfwords at 0x14 through 0x1a.
+field	Graphics_DrawFullscreenOverlay|field:S.f1c|f1c	polygonAlpha	keep	The original overlay branches write ten, thirty-one or sixteen into the quad alpha byte at 0x1c.
+field	Graphics_DrawFullscreenOverlay|field:S.f20|f20	textureFormat	keep	The original clears local quad word 0x20 to select the untextured renderer path.
+type	Graphics_DrawFullscreenOverlay|type|S	GraphicsFullscreenOverlayQuadView	keep	The original clears and forwards the complete 0x54-byte local quad while retaining its unused texture tail.
+field	Graphics_DrawFullscreenOverlay|field|f44	overlayMode	keep	The original configuration helper stores the word at aggregate 0x44 and this function dispatches its overlay cases from it.
+field	Graphics_DrawFullscreenOverlay|field|f48	overlayDepthOffset	keep	The original configuration helper writes aggregate 0x48 and drawing copies that full word into quad depth.
+param	Graphics_DrawFullscreenOverlay|param:MI_CpuFill8|p	destination	keep	The original fill receiver is the local fullscreen quad storage.
+param	Graphics_DrawFullscreenOverlay|param:MI_CpuFill8|v	fillByte	keep	The original second fill argument is zero.
+param	Graphics_DrawFullscreenOverlay|param:MI_CpuFill8|n	byteCount	keep	The original third fill argument is the complete quad size 0x54.
+param	Graphics_DrawFullscreenOverlay|param:Graphics_DrawQuadWithVertexColors|s	quad	keep	The original local or forwarded parameter is the cleared quad whose dimensions, colors and alpha are initialized before drawing.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line24|s	quad	keep	The original local or forwarded parameter is the cleared quad whose dimensions, colors and alpha are initialized before drawing.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line25|i	vertexIndex	keep	The original signed local indexes the four color halfwords in each overlay branch.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line26|c	whiteColorRgb15	keep	The original local holds 0x7fff for all four white overlay colors.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line27|t	copiedWhiteColor	keep	The original halfword reload of color 0x7fff supplies the initial copies to the other three vertices.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line28|z	blackColorRgb15	keep	The original local holds zero for the four vertex colors in overlay modes two and three.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line29|d	redColorRgb15	keep	The original local holds 0x1f for the default overlay vertex colors.
+local	Graphics_DrawFullscreenOverlay|local:Graphics_DrawFullscreenOverlay:line30|v4	depthOffset	keep	The original local quad word at 0x4 receives the configured overlay depth consumed by the renderer Z calculation.
+field	Graphics_ReleasePaletteTransformBuffers|field:E.f4|f4	baseColorsAddress	keep	The original setup allocates the RGB15 source-color buffer at record 0x4 and release frees that same address.
+field	Graphics_ReleasePaletteTransformBuffers|field:E.f8|f8	redStepsFx12Address	keep	The original setup and update use record 0x8 for red component steps scaled by 4096 and release frees that buffer.
+field	Graphics_ReleasePaletteTransformBuffers|field:E.fc|fc	greenStepsFx12Address	keep	The original setup and update use record 0xc for green component steps scaled by 4096 and release frees that buffer.
+field	Graphics_ReleasePaletteTransformBuffers|field:E.f10|f10	blueStepsFx12Address	keep	The original setup and update use record 0x10 for blue component steps scaled by 4096 and release frees that buffer.
+field	Graphics_ReleasePaletteTransformBuffers|field:E.f14|f14	outputColorsAddress	keep	The original palette setup allocates transformed RGB15 output at record 0x14 and release frees that address.
+type	Graphics_ReleasePaletteTransformBuffers|type|E	ScenePaletteTransformBufferRecordView	keep	The original actor and map arrays both use 0x20-byte records with five owned buffers and retained metadata words.
+type	Graphics_ReleasePaletteTransformBuffers|type|L	UnitActorPaletteListLinkView	keep	The original four-byte actor prefix supplies the next link used while restoring palette updates.
+field	Graphics_ReleasePaletteTransformBuffers|field|f2b6	actorPaletteCount	keep	The original setup counts actor-list entries into aggregate byte 0x2b6 and this release loop uses it as its bound.
+field	Graphics_ReleasePaletteTransformBuffers|field|f2bc	untrackedPaletteAllocationKey	keep	The original allocation recorder stores an unmatched key at aggregate 0x2bc and cleanup resets that word to minus one.
+param	Graphics_ReleasePaletteTransformBuffers|param:Mem_FreeAny|a	address	keep	The original free calls forward each nonzero owned palette-buffer address.
+param	Graphics_ReleasePaletteTransformBuffers|param:UnitActor_SetPaletteUpdatesEnabled|l	actor	keep	The original receiver follows the battle-context actor list for palette-update restoration.
+param	Graphics_ReleasePaletteTransformBuffers|param:UnitActor_SetPaletteUpdatesEnabled|a	enabled	keep	The original second argument is one and enters the palette-update helper enable branch.
+param	Graphics_ReleasePaletteTransformBuffers|param:MI_CpuFill8|p	destination	keep	The original fill destination is gGraphicsPaletteTransformElapsedSteps.
+param	Graphics_ReleasePaletteTransformBuffers|param:MI_CpuFill8|v	fillByte	keep	The original fill value is zero after all owned palette buffers are released.
+param	Graphics_ReleasePaletteTransformBuffers|param:MI_CpuFill8|n	byteCount	keep	The original aggregate fill retains its complete 0x2a8-byte span.
+local	Graphics_ReleasePaletteTransformBuffers|local:Graphics_ReleasePaletteTransformBuffers:line34|i	paletteEntryIndex	keep	The original signed index traverses the actor-count records and the two map or weather records.
+local	Graphics_ReleasePaletteTransformBuffers|local:Graphics_ReleasePaletteTransformBuffers:line35|e	actorPaletteTransform	keep	The original local addresses the current 0x20-byte actor record for its five buffer releases.
+local	Graphics_ReleasePaletteTransformBuffers|local:Graphics_ReleasePaletteTransformBuffers:line36|l	actorCursor	keep	The original local follows actor next links after re-enabling palette updates.
+local	Graphics_ReleasePaletteTransformBuffers|local:Graphics_ReleasePaletteTransformBuffers:line37|e2	mapPaletteTransform	keep	The original local addresses the map record or conditional weather record whose owned buffers are freed.
+local	Graphics_ReleasePaletteTransformBuffers|local:Graphics_ReleasePaletteTransformBuffers:line38|w	backdropBufferAddresses	keep	The original local addresses the four backdrop buffer words freed before the aggregate clear.
+field	BattleVisual_CreateDisplayInstance|field:E.fc|fc	displayKind	keep	The original stores the requested kind at slot 0xc and the numeric-display predicate tests that exact word for zero or one.
+field	BattleVisual_CreateDisplayInstance|field:E.f10|f10	displayInstance	keep	The original stores the allocated instance pointer at slot 0x10 before installing resources and building its nodes.
+field	BattleVisual_CreateDisplayInstance|field:E.f14|f14	animationTimeBits	keep	The original initializes slot 0x14 to zero and the active updater reads and increments it as float time.
+field	BattleVisual_CreateDisplayInstance|field:E.f18|f18	animationEndTimeBits	keep	The original copies animation resource word 0x4 into slot 0x18 and the updater uses it as the float time limit.
+field	BattleVisual_CreateDisplayInstance|field:E.f1c|f1c	animationTimeStep	keep	The original stores float bits 0x3c888889 at slot 0x1c and the updater adds that value to animation time.
+field	BattleVisual_CreateDisplayInstance|field:E.f2c|f2c	paletteBufferAddress	keep	The original slot or local retains the heap-nine palette-buffer address or minus-one sentinel used by display release.
+type	BattleVisual_CreateDisplayInstance|type|E	BattleDisplayInstanceSlotPrefixView	keep	This exact 0x30-byte slot prefix retains the instance, kind, float time and palette-allocation fields with their existing raw surrounds.
+param	BattleVisual_CreateDisplayInstance|param:BattleVisual_CreateDisplayInstance|g	displayContext	keep	The original receiver supplies the free display slot, indexed resources and active-list insertion context.
+param	BattleVisual_CreateDisplayInstance|param:BattleVisual_CreateDisplayInstance|v	displayKind	keep	The original stores the requested kind at slot 0xc and the numeric-display predicate tests that exact word for zero or one.
+param	BattleVisual_CreateDisplayInstance|param:BattleVisual_CreateDisplayInstance|i	animationResourceIndex	keep	The original fourth argument indexes the resource stored at instance 0x4 and supplies its animation limit word.
+param	BattleVisual_CreateDisplayInstance|param:BattleVisual_CreateDisplayInstance|j	displayResourceIndex	keep	The original stack argument indexes the resource stored at instance 0x0 for display-tree construction.
+local	BattleVisual_CreateDisplayInstance|local:BattleVisual_CreateDisplayInstance:line13|e	displaySlot	keep	The original local holds the free slot through instance construction and active-list insertion.
+local	BattleVisual_CreateDisplayInstance|local:BattleVisual_CreateDisplayInstance:line14|a	animationResourceAddress	keep	The original local is the indexed resource installed at instance 0x4 and read for the animation time limit.
+local	BattleVisual_CreateDisplayInstance|local:BattleVisual_CreateDisplayInstance:line14|b	displayResourceAddress	keep	The original local is the indexed resource installed at instance 0x0 before display-node construction.
+local	BattleVisual_CreateDisplayInstance|local:BattleVisual_CreateDisplayInstance:line15|x	paletteBufferAddress	keep	The original slot or local retains the heap-nine palette-buffer address or minus-one sentinel used by display release.
+local	BattleVisual_CreateDisplayInstance|local:BattleVisual_CreateDisplayInstance:line16|n	instanceStorageByteCount	keep	The original size-calculation result is saved across allocation and used as the instance-storage clear byte count.
+field	BattleVisual_DrawActiveDisplays|field:N.f10|f10	displayInstanceAddress	keep	The original node word at 0x10 is forwarded as the Graphics_DrawDisplayInstance receiver.
+field	BattleVisual_DrawActiveDisplays|field:N.f14|f14	animationTimeBits	keep	The original node word at 0x14 is forwarded unchanged into animated display traversal as its float time carrier.
+field	BattleVisual_DrawActiveDisplays|field:N.f20|f20	positionX	keep	The original sign-extends node halfword 0x20 into the transform translation X word.
+field	BattleVisual_DrawActiveDisplays|field:N.f22|f22	positionY	keep	The original sign-extends node halfword 0x22 into the transform translation Y word.
+field	BattleVisual_DrawActiveDisplays|field:N.f28|f28	animationVariantId	keep	The original node byte 0x28 is forwarded through display traversal as the animation-variant selector.
+type	BattleVisual_DrawActiveDisplays|type|N	BattleActiveDisplayNodePrefixView	keep	This original 0x2c-byte node prefix contains the next link, instance, time, XY and variant fields with retained raw gaps.
+field	BattleVisual_DrawActiveDisplays|field:B.x|x	translationX	keep	The original stores signed node X at matrix offset 0x24 after initializing and scaling the 4x3 transform.
+field	BattleVisual_DrawActiveDisplays|field:B.y|y	translationY	keep	The original stores signed node Y at matrix offset 0x28 after initializing and scaling the 4x3 transform.
+type	BattleVisual_DrawActiveDisplays|type|B	BattleDisplayTransformMatrix43View	keep	The original initializes and scales the complete 0x30-byte matrix before overwriting its two translation words.
+field	BattleVisual_DrawActiveDisplays|field:G.f6ac|f6ac	activeDisplayHead	keep	The original traversal begins at context word 0x6ac and follows the display nodes through their next links.
+type	BattleVisual_DrawActiveDisplays|type|G	BattleActiveDisplayContextPrefixView	keep	This exact 0x6b0-byte context prefix exposes the active-list head at 0x6ac while retaining the preceding bytes raw.
+param	BattleVisual_DrawActiveDisplays|param:BattleVisual_DrawActiveDisplays|g	displayContext	keep	The original input supplies the active display-list head used by the rendering loop.
+local	BattleVisual_DrawActiveDisplays|local:BattleVisual_DrawActiveDisplays:line12|b	transformMatrix	keep	The original complete 4x3 local matrix is initialized, scaled and forwarded to each display draw.
+local	BattleVisual_DrawActiveDisplays|local:BattleVisual_DrawActiveDisplays:line13|k	baseDrawDepthBias	keep	The original local holds 0x7b800 and the numeric-display path adds 0x4000 before forwarding depth bias.
+local	BattleVisual_DrawActiveDisplays|local:BattleVisual_DrawActiveDisplays:line14|n	displayNode	keep	The original local follows each active node and supplies its instance, time, signed coordinates and variant.
