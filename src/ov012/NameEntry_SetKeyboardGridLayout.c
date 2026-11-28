@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x85]; u8 f85; u8 pad2[0x12]; s32 b0 : 1; s32 b1 : 1; } O;
+typedef struct { u8 pad[0x85]; u8 gridLayout; u8 pad2[0x12]; s32 inputBlocked : 1; s32 cellMessageRefreshPending : 1; } NameEntryKeyboardLayoutAccess;
 
-void NameEntry_SetKeyboardGridLayout(O *o, u32 v) {
-    if (v >= 3) return;
-    if (v == o->f85) return;
-    o->f85 = v;
-    o->b1 = 1;
+void NameEntry_SetKeyboardGridLayout(NameEntryKeyboardLayoutAccess *keyboard, u32 gridLayout) {
+    if (gridLayout >= 3) return;
+    if (gridLayout == keyboard->gridLayout) return;
+    keyboard->gridLayout = gridLayout;
+    keyboard->cellMessageRefreshPending = 1;
 }

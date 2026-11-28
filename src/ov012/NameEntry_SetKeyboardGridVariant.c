@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x85]; u8 f85; u8 f86; u8 pad2[0x11]; s32 b0 : 1; s32 b1 : 1; } O;
+typedef struct { u8 pad[0x85]; u8 gridLayout; u8 gridVariant; u8 pad2[0x11]; s32 inputBlocked : 1; s32 cellMessageRefreshPending : 1; } NameEntryKeyboardVariantAccess;
 
 extern u8 gNameEntryFirstKeyboardLayoutVariantLimit[];
 
-void NameEntry_SetKeyboardGridVariant(O *o, u32 v) {
-    u32 lim;
-    u32 t = o->f85;
-    if (t >= 3) lim = 0;
-    else lim = gNameEntryFirstKeyboardLayoutVariantLimit[t * 16];
-    if (v >= (u8)lim) return;
-    if (v == o->f86) return;
-    o->f86 = v;
-    o->b1 = 1;
+void NameEntry_SetKeyboardGridVariant(NameEntryKeyboardVariantAccess *keyboard, u32 gridVariant) {
+    u32 variantLimit;
+    u32 gridLayout = keyboard->gridLayout;
+    if (gridLayout >= 3) variantLimit = 0;
+    else variantLimit = gNameEntryFirstKeyboardLayoutVariantLimit[gridLayout * 16];
+    if (gridVariant >= (u8)variantLimit) return;
+    if (gridVariant == keyboard->gridVariant) return;
+    keyboard->gridVariant = gridVariant;
+    keyboard->cellMessageRefreshPending = 1;
 }

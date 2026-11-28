@@ -1,91 +1,91 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct UiListCursorAndScrollPrefixView {
     u8 pad0[0x9c];
-    s16 f9c;
-    s16 f9e;
-    s16 fa0;
-    s16 fa2;
-    s16 fa4;
-    s16 fa6;
-    s16 fa8;
-} O;
+    s16 rowCount;
+    s16 columnCount;
+    s16 itemCount;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
+} UiListCursorAndScrollPrefixView;
 
-extern u32 UiList_GetVisibleRowCount(O *o);
-extern u32 UiList_GetVisibleColumnCount(O *o);
+extern u32 UiList_GetVisibleRowCount(UiListCursorAndScrollPrefixView *listWidget);
+extern u32 UiList_GetVisibleColumnCount(UiListCursorAndScrollPrefixView *listWidget);
 
-s32 UiList_SetCursorAndScrollFromIndices(O *o, s32 a, s32 b)
+s32 UiList_SetCursorAndScrollFromIndices(UiListCursorAndScrollPrefixView *listWidget, s32 firstVisibleIndex, s32 selectedIndex)
 {
-    s32 v5 = (s16)UiList_GetVisibleRowCount(o);
-    s32 v6 = (s16)UiList_GetVisibleColumnCount(o);
-    s32 n = o->fa0;
-    s32 x;
-    s32 y;
-    s32 w;
-    s16 remY;
-    s16 quoY;
+    s32 visibleRowCount = (s16)UiList_GetVisibleRowCount(listWidget);
+    s32 visibleColumnCount = (s16)UiList_GetVisibleColumnCount(listWidget);
+    s32 itemCount = listWidget->itemCount;
+    s32 clampedFirstVisibleIndex;
+    s32 clampedSelectedIndex;
+    s32 columnCount;
+    s16 selectedColumn;
+    s16 selectedRow;
     s32 xq;
     s32 s;
-    if (n == 0) {
-        o->fa6 = 0;
-        o->fa4 = 0;
-        o->fa8 = 0;
-        o->fa2 = 0;
+    if (itemCount == 0) {
+        listWidget->scrollRow = 0;
+        listWidget->cursorRow = 0;
+        listWidget->scrollColumn = 0;
+        listWidget->cursorColumn = 0;
         return 1;
     }
-    if (b < a) {
-        b = a;
+    if (selectedIndex < firstVisibleIndex) {
+        selectedIndex = firstVisibleIndex;
     }
-    if (a < 0) {
-        x = 0;
+    if (firstVisibleIndex < 0) {
+        clampedFirstVisibleIndex = 0;
     } else {
-        x = n - 1;
-        if (a <= x) {
-            x = a;
+        clampedFirstVisibleIndex = itemCount - 1;
+        if (firstVisibleIndex <= clampedFirstVisibleIndex) {
+            clampedFirstVisibleIndex = firstVisibleIndex;
         }
     }
-    if (b < 0) {
-        y = 0;
+    if (selectedIndex < 0) {
+        clampedSelectedIndex = 0;
     } else {
-        y = n - 1;
-        if (b <= y) {
-            y = b;
+        clampedSelectedIndex = itemCount - 1;
+        if (selectedIndex <= clampedSelectedIndex) {
+            clampedSelectedIndex = selectedIndex;
         }
     }
-    if (v5 > o->f9c) {
-        v5 = o->f9c;
+    if (visibleRowCount > listWidget->rowCount) {
+        visibleRowCount = listWidget->rowCount;
     }
-    if (v6 > o->f9e) {
-        v6 = o->f9e;
+    if (visibleColumnCount > listWidget->columnCount) {
+        visibleColumnCount = listWidget->columnCount;
     }
-    o->fa8 = x % o->f9e;
-    o->fa6 = x / o->f9e;
-    w = o->f9e;
-    remY = y % w;
-    quoY = y / w;
-    xq = o->fa6;
-    s = xq + v5;
-    if (s > o->f9c) {
-        o->fa6 = o->f9c - v5;
-        o->fa4 = v5 - 1;
-    } else if (quoY <= s - 1) {
-        o->fa4 = quoY - xq;
+    listWidget->scrollColumn = clampedFirstVisibleIndex % listWidget->columnCount;
+    listWidget->scrollRow = clampedFirstVisibleIndex / listWidget->columnCount;
+    columnCount = listWidget->columnCount;
+    selectedColumn = clampedSelectedIndex % columnCount;
+    selectedRow = clampedSelectedIndex / columnCount;
+    xq = listWidget->scrollRow;
+    s = xq + visibleRowCount;
+    if (s > listWidget->rowCount) {
+        listWidget->scrollRow = listWidget->rowCount - visibleRowCount;
+        listWidget->cursorRow = visibleRowCount - 1;
+    } else if (selectedRow <= s - 1) {
+        listWidget->cursorRow = selectedRow - xq;
     } else {
-        o->fa4 = v5 - 1;
-        o->fa6 = quoY - o->fa4;
+        listWidget->cursorRow = visibleRowCount - 1;
+        listWidget->scrollRow = selectedRow - listWidget->cursorRow;
     }
-    xq = o->fa8;
-    s = xq + v6;
-    if (s > o->f9e) {
-        o->fa8 = o->f9e - v6;
-        o->fa2 = v6 - 1;
+    xq = listWidget->scrollColumn;
+    s = xq + visibleColumnCount;
+    if (s > listWidget->columnCount) {
+        listWidget->scrollColumn = listWidget->columnCount - visibleColumnCount;
+        listWidget->cursorColumn = visibleColumnCount - 1;
         return 1;
     }
-    if (remY > s - 1) {
-        o->fa2 = v6 - 1;
-        o->fa8 = quoY - o->fa2;
+    if (selectedColumn > s - 1) {
+        listWidget->cursorColumn = visibleColumnCount - 1;
+        listWidget->scrollColumn = selectedRow - listWidget->cursorColumn;
         return 1;
     }
-    o->fa2 = remY - xq;
+    listWidget->cursorColumn = selectedColumn - xq;
     return 1;
 }

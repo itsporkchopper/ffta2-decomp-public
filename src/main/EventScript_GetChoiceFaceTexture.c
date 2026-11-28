@@ -1,6 +1,6 @@
 #include "types.h"
-extern struct { u32 pad[4]; void *p; } gEventMessageSegmentedTextPanelExitRequested;
+extern struct { u32 pad[4]; void *choiceFaceTexture; } gEventMessageSegmentedTextPanelExitRequested;
 void *EventScript_GetChoiceFaceTexture(void)
 {
-    return gEventMessageSegmentedTextPanelExitRequested.p;
+    return gEventMessageSegmentedTextPanelExitRequested.choiceFaceTexture;
 }
