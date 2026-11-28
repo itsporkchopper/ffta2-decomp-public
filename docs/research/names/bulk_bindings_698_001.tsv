@@ -1,0 +1,58 @@
+field	UiObj_RenderWithContext|field:UiRenderContextAccess.f34|f34	drawDepthCursor	keep	Original RenderWithContext decrements context+0x34 around rendering, and UiTexture_DrawTexturedQuad uses that word when deriving draw Z.
+field	UiObj_RenderWithContext|field:UiObjectRenderAccess.f70|f70	renderDepthBase	keep	Original RenderWithContext loads object+0x70 before subtracting one hundred times the inherited render counter to initialize depth.
+field	UiObj_RenderWithContext|field:UiObjectRenderAccess.f74|f74	postRenderDepthSnapshot	keep	Original RenderWithContext stores context+0x34 into object+0x74 after the post-render handler and final counter/depth step.
+field	UiObj_RenderWithContext|field:UiRenderScratchAccess.f40|f40	drawDepthCursor	keep	The linked scratch-context base is twelve bytes after the aggregate base, so aggregate+0x40 and context+0x34 identify the same original depth word.
+param	UiObj_RenderWithContext|param:G3_MultMtx43|m	matrix	keep	Original G3_MultMtx43 submits twelve words from this matrix operand through GX_SendFifo48B.
+param	UiObj_RenderWithContext|param:G3X_GetClipMtx|buf	matrixOut	keep	Original G3X_GetClipMtx copies 64 bytes to this output when hardware is ready, and the caller retries its sixteen-word stack buffer.
+param	UiObj_RenderWithContext|param:MTX_Copy44To43_|src	sourceMatrix	keep	Original MTX_Copy44To43_ reads four rows from physical r0 while skipping each fourth source word.
+param	UiObj_RenderWithContext|param:MTX_Copy44To43_|dst	destinationMatrix	keep	Original MTX_Copy44To43_ writes twelve matrix words through physical r1 into the shared render context.
+param	UiObj_RenderWithContext|param:UiObj_GetTransitionRenderParameters|o	object	keep	Original transition-parameter retrieval reads this object's active slot, signed coefficient and opacity byte.
+param	UiObj_RenderWithContext|param:UiObj_GetTransitionRenderParameters|out	renderParametersOut	keep	Original transition-parameter retrieval writes signed XY halfwords and a byte opacity factor to this output.
+param	UiObj_RenderWithContext|param:UiObj_CallHandler|o	object	keep	Original RenderWithContext calls the same object's handler before and after drawing its elements.
+param	UiObj_RenderWithContext|param:UiObj_CallHandler|v	message	keep	Original RenderWithContext passes copied before-render and after-render message records through physical r1.
+param	UiObj_RenderWithContext|param:UiElements_Draw|a	elementStorage	keep	Original RenderWithContext passes object+0x24 as the storage receiver whose element array and count UiElements_Draw reads.
+param	UiObj_RenderWithContext|param:UiElements_Draw|b	renderContext	keep	Original UiElements_Draw uses physical r1 for translation, modulation and depth/counter state during element drawing.
+param	UiObj_RenderWithContext|param:UiElements_Draw|x	xOffset	keep	Original UiElements_Draw adds physical r2 to render-context X translation, while this caller supplies zero.
+param	UiObj_RenderWithContext|param:UiElements_Draw|y	yOffset	keep	Original UiElements_Draw adds physical r3 to render-context Y translation, while this caller supplies zero.
+param	UiObj_RenderWithContext|param:UiElements_Draw|z	xyScale	keep	Original UiElements_Draw compares the unchanged fifth word with 0x1000 to select clipping behavior, and the caller supplies object XY scale.
+local	UiObj_RenderWithContext|local:UiObj_RenderWithContext:line77|out	transitionParameters	keep	The original stack output holds the transition XY offsets and opacity byte used while initializing the render context.
+field	UiObj_RenderMatchingRootTrees|field:UiObjectRenderTreeAccess.selector|selector	treeSelector	keep	Original RenderMatchingRootTrees compares object byte 0x6b with the requested selector before rendering each visible root.
+param	UiObj_RenderMatchingRootTrees|param:MTX_Identity43_|b	matrix	keep	Original MTX_Identity43_ writes a twelve-word FX12 identity matrix through this receiver.
+param	UiObj_RenderMatchingRootTrees|param:MI_Copy48B|src	source	keep	Original MI_Copy48B reads twelve words from physical r0, preserving the rendered context's matrix prefix.
+param	UiObj_RenderMatchingRootTrees|param:MI_Copy48B|dst	destination	keep	Original MI_Copy48B writes twelve words through physical r1 before the caller copies modulation and counter fields separately.
+param	UiObj_RenderMatchingRootTrees|param:UiObj_RenderWithContext|t	object	keep	Original RenderMatchingRootTrees passes either the selected root or the visited descendant as this render receiver.
+param	UiObj_RenderMatchingRootTrees|param:UiObj_RenderWithContext|b	parentContext	keep	Original RenderWithContext reads the inherited matrix, modulation and render counter from this second operand.
+param	UiObj_RenderMatchingRootTrees|param:UiObj_StepPreorderCursor|t	cursor	keep	Original StepPreorderCursor follows this cursor's links and updates its child index independently of its visited-node output.
+param	UiObj_RenderMatchingRootTrees|param:UiObj_StepPreorderCursor|out	visitedObjectOut	keep	Original StepPreorderCursor writes the visited child pointer through this output while returning the continuing traversal cursor.
+local	UiObj_RenderMatchingRootTrees|local:UiObj_RenderMatchingRootTrees:line43|i	registryIndex	keep	Original RenderMatchingRootTrees increments this signed index through 28 ordered-registry slots.
+local	UiObj_RenderMatchingRootTrees|local:UiObj_RenderMatchingRootTrees:line45|k	ancestorContextIndex	keep	Original ancestor-owner search increments this signed index and retains the original not-found fallback and context-count arithmetic.
+field	UiObj_DrawPairedRectList|field:D.h|h	textureFlags	keep	Original DrawPairedRectList clears texture halfword+0xc mask 0x8000, which the receiver tests for horizontal destination and texel flipping.
+type	UiObj_DrawPairedRectList|type|D	UiPairedRectTextureFlagsPrefixView	keep	This private texture view ends at 0xe after the flags halfword and preserves its first twelve bytes.
+field	UiObj_DrawPairedRectList|field:O.fdc|fdc	pairedRectTexture	keep	Original DrawPairedRectList loads object+0xdc as the texture passed to the paired-rectangle renderer.
+type	UiObj_DrawPairedRectList|type|O	UiPairedRectCallbackObjectPrefixView	keep	This private object prefix ends at 0xe0 after its texture pointer and leaves all preceding object storage unclassified.
+param	UiObj_DrawPairedRectList|param:UiTexture_DrawPairedRectList|d	texture	keep	Original UiTexture_DrawPairedRectList obtains its source/destination rectangle pairs and texture flags through physical r0.
+param	UiObj_DrawPairedRectList|param:UiTexture_DrawPairedRectList|a	x	keep	Original paired-rectangle drawing adds physical r1 to each destination X coordinate when horizontal flipping is disabled.
+param	UiObj_DrawPairedRectList|param:UiTexture_DrawPairedRectList|b	y	keep	Original paired-rectangle drawing subtracts each destination Y coordinate from physical r2.
+param	UiObj_DrawPairedRectList|param:UiTexture_DrawPairedRectList|c	depthValue	keep	Original UiTexture_DrawPairedRectList stores physical r3 at draw-parameters+4, which DrawTexturedQuad consumes as its depth operand.
+param	UiObj_DrawPairedRectList|param:UiTexture_DrawPairedRectList|e	renderContextAddress	keep	Original paired-rectangle drawing loads the sixth argument and forwards it as DrawTexturedQuad's context while leaving the fifth operand unused.
+param	UiObj_DrawPairedRectList|param:UiObj_DrawPairedRectList|o	object	keep	Original DrawPairedRectList reads this callback-data object's texture pointer at 0xdc after its null guard.
+param	UiObj_DrawPairedRectList|param:UiObj_DrawPairedRectList|a	x	keep	Original DrawPairedRectList preserves physical r1 as the paired-rectangle X placement operand.
+param	UiObj_DrawPairedRectList|param:UiObj_DrawPairedRectList|b	y	keep	Original DrawPairedRectList preserves physical r2 as the paired-rectangle Y placement operand.
+param	UiObj_DrawPairedRectList|param:UiObj_DrawPairedRectList|c	depthValue	keep	Original callback dispatch supplies zero in r3, which this wrapper forwards unchanged as the paired-rectangle depth operand.
+param	UiObj_DrawPairedRectList|param:UiObj_DrawPairedRectList|e	renderContextAddress	keep	Original DrawPairedRectList copies its sixth callback word into the renderer's sixth word as the context address.
+local	UiObj_DrawPairedRectList|local:UiObj_DrawPairedRectList:line7|p	texture	keep	The original guarded local receives the texture pointer before clearing its horizontal-flip flag.
+field	UiObj_InstallPairedRectListDrawCallback|field:O.fdc|fdc	pairedRectTextureAddress	keep	Original InstallPairedRectListDrawCallback stores EventScript_GetChoiceFaceTexture's pointer at object+0xdc for the draw callback.
+type	UiObj_InstallPairedRectListDrawCallback|type|O	UiPairedRectCallbackInstallPrefixView	keep	This private installation view is exactly 0xe0 bytes through its texture-address word and retains the preceding bytes.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_FindById|p	elementStorage	keep	Original callback installation looks up element 0x22 in the object's storage subview at object+0x24.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_FindById|id	elementId	keep	Original callback installation supplies 0x22 as the descriptor ID compared by UiElement_FindById.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_SetDrawCallback|a	element	keep	Original SetDrawCallback receives the runtime element returned by the ID lookup as its receiver.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_SetDrawCallback|fn	drawCallback	keep	Original installation passes the qualified UiObj_DrawPairedRectList literal as the callback stored at element+0x18.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_SetDrawCallback|o	callbackData	keep	Original installation passes the owning object as callback data stored at element+0x14 and later supplied in callback r0.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiElement_SetDrawCallback|n	callbackFlags	keep	Original installation supplies flag value two, causing InvokeDrawCallback to add element height to Y with signed-halfword narrowing.
+param	UiObj_InstallPairedRectListDrawCallback|param:UiObj_InstallPairedRectListDrawCallback|o	object	keep	Original installation stores the texture into this object and also supplies the same object as callback data.
+local	UiObj_InstallPairedRectListDrawCallback|local:UiObj_InstallPairedRectListDrawCallback:line9|r	callbackElement	keep	The original local holds the runtime element found by descriptor ID 0x22 before callback installation.
+field	UiObj_GetNominalPostElementZBase|field:O.f2c|f2c	elementCount	keep	Original BuildFromLayout stores the element count at storage+8, which is object+0x2c in this nominal-Z reader.
+field	UiObj_GetNominalPostElementZBase|field:O.f70|f70	renderDepthBase	keep	Original nominal-Z calculation reads object+0x70 as the same depth base used to initialize context rendering.
+type	UiObj_GetNominalPostElementZBase|type|O	UiObjectNominalZPrefixView	keep	This private view is exactly 0x74 bytes through the depth-base word and does not claim the later actual-render snapshot.
+param	UiObj_GetNominalPostElementZBase|param:UiObj_GetNominalPostElementZBase|o	object	keep	Original null-guarded nominal-Z calculation returns the negation of depth base minus one hundred times element count plus one.
+param	UiObj_GetPostRenderEffectDepth|param:UiObj_GetPostRenderEffectDepth|o	object	keep	Original null-guarded effect-depth getter reads object+0x74 and adds literal 0xfffffa24 with the existing unsigned result semantics.

@@ -1,0 +1,69 @@
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionSlotAccess.on|on	transitionKind	keep	The original slot kind is one for a configured nonzero-duration transition and zero for null or zero-duration descriptors while other slot bytes remain unchanged.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionSlotAccess.flag|flag	opacityScalingEnabled	keep	The original descriptor low bit becomes the slot one-bit flag tested before multiplying render opacity by the transition coefficient.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionSlotAccess.duration|duration	durationFrames	keep	The original slot duration halfword is measured against frame-counter differences by visibility begin and polling.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionSlotAccess.f4|f4	xOffset	keep	The original descriptor signed X halfword is stored at slot 0x4 and used for coefficient-scaled render displacement.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionSlotAccess.f6|f6	yOffset	keep	The original descriptor signed Y halfword is stored at slot 0x6 and used for coefficient-scaled render displacement.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.slots|slots	transitionSlots	keep	The original two eight-byte transition records start at object 0x48 and 0x50.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.f58|f58	transitionDurationFrames	keep	The original word at 0x58 holds the selected duration compared with elapsed frames and rescaled during reversal.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.f5c|f5c	transitionStartFrame	keep	The original word at 0x5c holds the frame-counter origin adjusted when reversing a transition.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.f60|f60	transitionCoefficientFx12	keep	The original signed halfword at 0x60 receives sine samples and rendering divides its displacement and opacity products by 4096.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.f62|f62	transitionState	keep	The original byte at 0x62 holds the state written by visibility begin and completion polling.
+field	UiObj_ConfigureTransitionSlot|field:UiObjectTransitionAccess.f63|f63	activeTransitionIndex	keep	The original byte at 0x63 selects show or hide slot and becomes 0xff after completion.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionDescriptorAccess.duration|duration	durationFrames	keep	The original nonzero descriptor duration halfword is copied into the frame-timed slot duration.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionDescriptorAccess.b|b	xOffset	keep	The original descriptor signed X halfword is stored at slot 0x4 and used for coefficient-scaled render displacement.
+field	UiObj_ConfigureTransitionSlot|field:UiTransitionDescriptorAccess.c|c	yOffset	keep	The original descriptor signed Y halfword is stored at slot 0x6 and used for coefficient-scaled render displacement.
+param	UiObj_ConfigureTransitionSlot|param:UiObj_ConfigureTransitionSlot|i	slotIndex	keep	The original unsigned index must be below two before multiplication by eight selects the transition slot.
+param	UiObj_CompleteHideTransition|param:UiObj_PollVisibilityTransition|o	object	keep	The original receiver is polled before reading its state byte when polling reports completion, preserving the existing null behavior.
+param	UiObj_CompleteHideTransition|param:UiObj_Destroy|o	object	keep	The original completed hidden object is forwarded to destruction only when request mask 0x20 is set.
+param	UiObj_CompleteHideTransition|param:UiObj_SetVisibilityFlag|o	object	keep	The original completed hidden object reaches the visibility setter when destruction was not requested.
+param	UiObj_CompleteHideTransition|param:UiObj_SetVisibilityFlag|x	visibilityValue	keep	The original zero visibility operand reaches the low-bit setter through the unchanged signed prototype.
+field	UiObj_HideTree|field:Slot.on|on	transitionKind	keep	The original slot kind is one for a configured nonzero-duration transition and zero for null or zero-duration descriptors while other slot bytes remain unchanged.
+field	UiObj_HideTree|field:Slot.flag|flag	opacityScalingEnabled	keep	The original descriptor low bit becomes the slot one-bit flag tested before multiplying render opacity by the transition coefficient.
+field	UiObj_HideTree|field:Slot.f2|f2	durationFrames	keep	The original slot duration halfword is measured against frame-counter differences by visibility begin and polling.
+field	UiObj_HideTree|field:Slot.f4|f4	xOffset	keep	The original descriptor signed X halfword is stored at slot 0x4 and used for coefficient-scaled render displacement.
+field	UiObj_HideTree|field:Slot.f6|f6	yOffset	keep	The original descriptor signed Y halfword is stored at slot 0x6 and used for coefficient-scaled render displacement.
+type	UiObj_HideTree|type|Slot	UiHideTreeTransitionSlot	keep	This exact eight-byte private slot preserves kind and flag bytes, duration halfword and signed XY offsets.
+field	UiObj_HideTree|field:O.count|count	childCount	keep	The original byte at 0x18 gates descendant traversal and bounds the child-pointer array.
+field	UiObj_HideTree|field:O.idx|idx	traversalChildIndex	keep	The original byte at 0x19 is advanced and reset by preorder traversal of the same tree layout.
+field	UiObj_HideTree|field:O.slots|slots	transitionSlots	keep	The original two eight-byte transition records start at object 0x48 and 0x50.
+field	UiObj_HideTree|field:O.f58|f58	transitionDurationFrames	keep	The original word at 0x58 holds the selected duration compared with elapsed frames and rescaled during reversal.
+field	UiObj_HideTree|field:O.f5c|f5c	transitionStartFrame	keep	The original word at 0x5c holds the frame-counter origin adjusted when reversing a transition.
+field	UiObj_HideTree|field:O.f60|f60	transitionCoefficientFx12	keep	The original signed halfword at 0x60 receives sine samples and rendering divides its displacement and opacity products by 4096.
+field	UiObj_HideTree|field:O.f62|f62	transitionState	keep	The original byte at 0x62 holds the state written by visibility begin and completion polling.
+field	UiObj_HideTree|field:O.f63|f63	activeTransitionIndex	keep	The original byte at 0x63 selects show or hide slot and becomes 0xff after completion.
+type	UiObj_HideTree|type|O	UiHideTreeObjectView	keep	This exact 0x7c-byte private tree view preserves links, two transition slots and raw control fields without expanding storage.
+field	UiObj_HideTree|field:V3.a|a	messageId	keep	The original copied hide-template word zero supplies the selector passed to the object handler.
+type	UiObj_HideTree|type|V3	UiHideTreeMessage	keep	The original hide path copies and forwards this complete twelve-byte template message with its two payload words retained raw.
+param	UiObj_HideTree|param:UiObj_BeginVisibilityTransition|o	object	keep	The original root receiver begins its hide transition before the null and child-count traversal guards.
+param	UiObj_HideTree|param:UiObj_BeginVisibilityTransition|v	show	keep	The original signed operand selects show when nonzero and hide when zero without Boolean or ABI changes.
+param	UiObj_HideTree|param:UiObj_StepPreorderCursor|o	treeCursor	keep	The original receiver is the mutable cursor whose child index and parent links drive preorder traversal.
+param	UiObj_HideTree|param:UiObj_StepPreorderCursor|out	visitedObjectOut	keep	The original physical r1 receives the visited-child pointer separately from the returned traversal cursor.
+param	UiObj_HideTree|param:UiObj_CallHandler|o	object	keep	The original handler receiver is the returned traversal cursor whenever the distinct visited-child output is nonnull.
+param	UiObj_HideTree|param:UiObj_CallHandler|v	message	keep	The original unchanged twelve-byte hide message is forwarded to the returned cursor handler.
+param	UiObj_HideTree|param:UiObj_HideTree|o	treeCursor	keep	The original input receiver is replaced by each returned preorder cursor during traversal.
+local	UiObj_HideTree|local:UiObj_HideTree:line52|v	hideMessage	keep	The original local contains the unchanged twelve-byte hide-tree template dispatched during traversal.
+local	UiObj_HideTree|local:UiObj_HideTree:line53|out	visitedObject	keep	The original separate visited-child output is used only as a nonnull gate before dispatching to the returned cursor.
+field	UiObj_ShowTree|field:Slot.on|on	transitionKind	keep	The original slot kind is one for a configured nonzero-duration transition and zero for null or zero-duration descriptors while other slot bytes remain unchanged.
+field	UiObj_ShowTree|field:Slot.flag|flag	opacityScalingEnabled	keep	The original descriptor low bit becomes the slot one-bit flag tested before multiplying render opacity by the transition coefficient.
+field	UiObj_ShowTree|field:Slot.f2|f2	durationFrames	keep	The original slot duration halfword is measured against frame-counter differences by visibility begin and polling.
+field	UiObj_ShowTree|field:Slot.f4|f4	xOffset	keep	The original descriptor signed X halfword is stored at slot 0x4 and used for coefficient-scaled render displacement.
+field	UiObj_ShowTree|field:Slot.f6|f6	yOffset	keep	The original descriptor signed Y halfword is stored at slot 0x6 and used for coefficient-scaled render displacement.
+type	UiObj_ShowTree|type|Slot	UiShowTreeTransitionSlot	keep	This exact eight-byte private slot preserves kind and flag bytes, duration halfword and signed XY offsets.
+field	UiObj_ShowTree|field:O.count|count	childCount	keep	The original byte at 0x18 gates descendant traversal and bounds the child-pointer array.
+field	UiObj_ShowTree|field:O.idx|idx	traversalChildIndex	keep	The original byte at 0x19 is advanced and reset by preorder traversal of the same tree layout.
+field	UiObj_ShowTree|field:O.slots|slots	transitionSlots	keep	The original two eight-byte transition records start at object 0x48 and 0x50.
+field	UiObj_ShowTree|field:O.f58|f58	transitionDurationFrames	keep	The original word at 0x58 holds the selected duration compared with elapsed frames and rescaled during reversal.
+field	UiObj_ShowTree|field:O.f5c|f5c	transitionStartFrame	keep	The original word at 0x5c holds the frame-counter origin adjusted when reversing a transition.
+field	UiObj_ShowTree|field:O.f60|f60	transitionCoefficientFx12	keep	The original signed halfword at 0x60 receives sine samples and rendering divides its displacement and opacity products by 4096.
+field	UiObj_ShowTree|field:O.f62|f62	transitionState	keep	The original byte at 0x62 holds the state written by visibility begin and completion polling.
+field	UiObj_ShowTree|field:O.f63|f63	activeTransitionIndex	keep	The original byte at 0x63 selects show or hide slot and becomes 0xff after completion.
+field	UiObj_ShowTree|field:O.b5|b5	destroyRequested	keep	The original show path clears mask 0x20 on the root and visited children while destroy requests set it and hide completion tests it.
+type	UiObj_ShowTree|type|O	UiShowTreeObjectView	keep	This exact 0x7c-byte private tree view preserves links, two transition slots and raw control fields without expanding storage.
+param	UiObj_ShowTree|param:UiObj_SetVisible|o	object	keep	The original root or visited child is forwarded as the receiver whose visibility is set.
+param	UiObj_ShowTree|param:UiObj_SetVisible|v	visibilityValue	keep	The original value one reaches the visibility setter while its signed prototype width is preserved.
+param	UiObj_ShowTree|param:UiObj_BeginVisibilityTransition|o	object	keep	The original receiver is the root for the initial transition and the visited child for later show calls.
+param	UiObj_ShowTree|param:UiObj_BeginVisibilityTransition|v	show	keep	The original signed operand selects show when nonzero and hide when zero without Boolean or ABI changes.
+param	UiObj_ShowTree|param:UiObj_StepPreorderCursor|o	treeCursor	keep	The original receiver is the mutable cursor whose child index and parent links drive preorder traversal.
+param	UiObj_ShowTree|param:UiObj_StepPreorderCursor|out	visitedObjectOut	keep	The original physical r1 receives the visited-child pointer separately from the returned traversal cursor.
+param	UiObj_ShowTree|param:UiObj_ShowTree|o	treeCursor	keep	The original input receiver is replaced by each returned preorder cursor during traversal.
+local	UiObj_ShowTree|local:UiObj_ShowTree:line51|out	visitedObject	keep	The original visited-child output supplies the object whose destroy request is cleared before visibility and show-transition calls.
