@@ -1,18 +1,18 @@
 #include "types.h"
 typedef struct { u16 a, b; } Pt;
-typedef struct { u8 p[0x14]; Pt p14, p18; } Q;
+typedef struct { u8 p[0x14]; Pt entryDataAndBattleScriptSelection, eventFileIndicesByMode; } Q;
 extern Q *SaveData_GetEventState(void);
 extern void MI_CpuFill8(void *, s32, s32);
-void EventScript_SetSavedResourceSelection(Pt *a)
+void EventScript_SetSavedResourceSelection(Pt *resourceSelectionPairs)
 {
-    Q *q = SaveData_GetEventState();
-    if (a != 0) {
-        q->p14 = a[0];
-        q->p18 = a[1];
-        if (q->p14.a == 0) {
-            q->p14.a = 0xffff;
+    Q *savedEventState = SaveData_GetEventState();
+    if (resourceSelectionPairs != 0) {
+        savedEventState->entryDataAndBattleScriptSelection = resourceSelectionPairs[0];
+        savedEventState->eventFileIndicesByMode = resourceSelectionPairs[1];
+        if (savedEventState->entryDataAndBattleScriptSelection.a == 0) {
+            savedEventState->entryDataAndBattleScriptSelection.a = 0xffff;
         }
     } else {
-        MI_CpuFill8(&q->p14, 0, 8);
+        MI_CpuFill8(&savedEventState->entryDataAndBattleScriptSelection, 0, 8);
     }
 }

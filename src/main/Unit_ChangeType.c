@@ -2,99 +2,99 @@
 #pragma opt_lifetimes off
 
 typedef struct {
-    u8 templateId, unitType, b2, b3;
-    u16 h4, h6, nameMessageId, ha, hc, flags;
+    u8 templateId, unitType, secondaryAbilityGroupId, growthAdvanceCount;
+    u16 equippedRAbilityId, equippedPAbilityId, nameMessageId, labelMessageIdOverride, helpContentKeyOverride, flags;
     u8 pad[12];
 } UnitReinitConfigView;
 
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern void MI_CpuCopy8(s32 src, void *dst, s32 n);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void Unit_ClearEquipmentSlots(s32 a);
-extern void Unit_InitRecord(s32 a, UnitReinitConfigView *s);
-extern void Unit_LearnPrimaryAbilities(s32 a, s32 b);
-extern s32 Unit_HasFixedLoadoutAbilityGroup(s32 a);
-extern s32 Unit_HasLearnedAbility(s32 a, s32 b);
-extern s32 Unit_CheckEquipment(s32 a, void *buf, u32 mask, s8 idx);
-extern void Unit_SetEquipmentSlot(s32 a, u8 i, u32 v, s32 one);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern void MI_CpuCopy8(s32 source, void *destination, s32 byteCount);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void Unit_ClearEquipmentSlots(s32 unit);
+extern void Unit_InitRecord(s32 unit, UnitReinitConfigView *config);
+extern void Unit_LearnPrimaryAbilities(s32 unit, s32 b);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(s32 unit);
+extern s32 Unit_HasLearnedAbility(s32 unit, s32 abilityId);
+extern s32 Unit_CheckEquipment(s32 unit, void *equipmentItems, u32 mask, s8 checkSlotIndex);
+extern void Unit_SetEquipmentSlot(s32 unit, u8 slotIndex, u32 itemId, s32 updateEquippedCount);
 
 void Unit_ChangeType(s32 unit, u8 newUnitType)
 {
     UnitReinitConfigView config;
     u16 originalEquipment[5];
     u16 validEquipment[5];
-    u16 x28, x29;
-    u8 c;
+    u16 originalRAbilityId, originalPAbilityId;
+    u8 originalSecondaryAbilityGroupId;
     u16 originalNameMessageAndFlag;
-    s32 i;
+    s32 equipmentSlotIndex;
 
     if (unit == 0) {
         return;
     }
     MI_CpuFill8(&config, 0, 0x1c);
-    x28 = Unit_GetProperty(unit, 0x28);
-    x29 = Unit_GetProperty(unit, 0x29);
-    c = Unit_GetProperty(unit, 0xb);
+    originalRAbilityId = Unit_GetProperty(unit, 0x28);
+    originalPAbilityId = Unit_GetProperty(unit, 0x29);
+    originalSecondaryAbilityGroupId = Unit_GetProperty(unit, 0xb);
     MI_CpuCopy8(Unit_GetProperty(unit, 0x25), originalEquipment, 10);
     Unit_ClearEquipmentSlots(unit);
     config.templateId = Unit_GetProperty(unit, 4);
-    config.b2 = 0;
-    config.b3 = 0;
-    config.h4 = 0;
-    config.h6 = 0;
+    config.secondaryAbilityGroupId = 0;
+    config.growthAdvanceCount = 0;
+    config.equippedRAbilityId = 0;
+    config.equippedPAbilityId = 0;
     config.unitType = newUnitType;
     originalNameMessageAndFlag = *(u16 *)(unit + 0xc);
     config.nameMessageId = Unit_GetProperty(unit, 9);
-    config.ha = 0;
-    config.hc = 0;
+    config.labelMessageIdOverride = 0;
+    config.helpContentKeyOverride = 0;
     config.flags = Unit_GetProperty(unit, 8) | 0x8000;
     Unit_InitRecord(unit, &config);
     Unit_LearnPrimaryAbilities(unit, 0);
     if ((originalNameMessageAndFlag & 0x8000) == 0) {
         *(u16 *)(unit + 0xc) &= ~0x8000;
     }
-    if (c != (u8)Unit_GetProperty(unit, 0xa)) {
+    if (originalSecondaryAbilityGroupId != (u8)Unit_GetProperty(unit, 0xa)) {
         if (Unit_HasFixedLoadoutAbilityGroup(unit) != 0) {
-            if (c != 0x56) {
-                *(u8 *)(unit + 0xf) = c;
+            if (originalSecondaryAbilityGroupId != 0x56) {
+                *(u8 *)(unit + 0xf) = originalSecondaryAbilityGroupId;
             }
         } else {
-            *(u8 *)(unit + 0xf) = c;
+            *(u8 *)(unit + 0xf) = originalSecondaryAbilityGroupId;
         }
     }
-    if (x28 != 0) {
-        if (Unit_HasLearnedAbility(unit, x28) != 0) {
-            *(u16 *)(unit + 0x4e) = x28;
+    if (originalRAbilityId != 0) {
+        if (Unit_HasLearnedAbility(unit, originalRAbilityId) != 0) {
+            *(u16 *)(unit + 0x4e) = originalRAbilityId;
         }
     }
-    if (x29 != 0) {
-        if (Unit_HasLearnedAbility(unit, x29) != 0) {
-            *(u16 *)(unit + 0x50) = x29;
+    if (originalPAbilityId != 0) {
+        if (Unit_HasLearnedAbility(unit, originalPAbilityId) != 0) {
+            *(u16 *)(unit + 0x50) = originalPAbilityId;
         }
     }
     if (Unit_CheckEquipment(unit, originalEquipment, 0, -1) != 0) {
         MI_CpuFill8(validEquipment, 0, 10);
-        i = 0;
+        equipmentSlotIndex = 0;
         goto c1;
 b1:
-        if (originalEquipment[i] >= 1 && originalEquipment[i] <= 0x19b) {
-            validEquipment[i] = originalEquipment[i];
-            if (Unit_CheckEquipment(unit, validEquipment, 0, i) != 0) {
-                validEquipment[i] = 0;
+        if (originalEquipment[equipmentSlotIndex] >= 1 && originalEquipment[equipmentSlotIndex] <= 0x19b) {
+            validEquipment[equipmentSlotIndex] = originalEquipment[equipmentSlotIndex];
+            if (Unit_CheckEquipment(unit, validEquipment, 0, equipmentSlotIndex) != 0) {
+                validEquipment[equipmentSlotIndex] = 0;
             }
         }
-        i++;
+        equipmentSlotIndex++;
 c1:
-        if (i < 5) goto b1;
+        if (equipmentSlotIndex < 5) goto b1;
         MI_CpuCopy8((s32)validEquipment, originalEquipment, 10);
     }
-    i = 0;
+    equipmentSlotIndex = 0;
     goto c2;
 b2:
-    if (originalEquipment[i] >= 1 && originalEquipment[i] <= 0x19b) {
-        Unit_SetEquipmentSlot(unit, i, originalEquipment[i], 1);
+    if (originalEquipment[equipmentSlotIndex] >= 1 && originalEquipment[equipmentSlotIndex] <= 0x19b) {
+        Unit_SetEquipmentSlot(unit, equipmentSlotIndex, originalEquipment[equipmentSlotIndex], 1);
     }
-    i++;
+    equipmentSlotIndex++;
 c2:
-    if (i < 5) goto b2;
+    if (equipmentSlotIndex < 5) goto b2;
 }

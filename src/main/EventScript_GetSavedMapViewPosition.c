@@ -1,7 +1,7 @@
 #include "types.h"
 extern s16 *SaveData_GetMetadata(void);
-void EventScript_GetSavedMapViewPosition(s16 *a, s16 *b)
+void EventScript_GetSavedMapViewPosition(s16 *viewXOut, s16 *viewYOut)
 {
-    if (a != 0) *a = SaveData_GetMetadata()[0];
-    if (b != 0) *b = SaveData_GetMetadata()[1];
+    if (viewXOut != 0) *viewXOut = SaveData_GetMetadata()[0];
+    if (viewYOut != 0) *viewYOut = SaveData_GetMetadata()[1];
 }

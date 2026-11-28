@@ -2,7 +2,7 @@
 
 extern u16 gEventScriptResumeEventFileIndex;
 
-void EventScript_SetResumeEventFileIndex(u16 v)
+void EventScript_SetResumeEventFileIndex(u16 resumeEventFileIndex)
 {
-    gEventScriptResumeEventFileIndex = v;
+    gEventScriptResumeEventFileIndex = resumeEventFileIndex;
 }
