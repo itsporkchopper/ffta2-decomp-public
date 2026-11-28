@@ -3,200 +3,200 @@
 
 typedef struct {
     u8 pad[0x2c];
-    s32 f2c;
-} T1;
+    s32 translationZ;
+} DisplayTextureMatrix43View;
 
 typedef struct {
-    s32 f0;
-    u8 b4;
+    s32 polygonMode;
+    u8 polygonAlpha;
     u8 pad5[3];
-    s32 f8;
-    s32 fc;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1c;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2c;
-    u32 f30;
-} T2;
+    s32 fogEnabled;
+    s32 textureFormat;
+    s32 textureCoordinateGenerationMode;
+    s32 textureWidthCode;
+    s32 textureHeightCode;
+    s32 textureRepeatMode;
+    s32 textureFlipMode;
+    s32 transparentPaletteZero;
+    s32 textureBaseByteOffset;
+    s32 paletteAddressFormat;
+    u32 paletteBaseByteOffset;
+} DisplayTextureRectMaterial;
 
 typedef struct {
-    s32 x;
-    s32 y;
+    s32 textureSFx12;
+    s32 textureTFx12;
     s32 z;
-} V;
+} DisplayTextureUvWordsView;
 
 typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} En;
+    s16 xPosition;
+    s16 yPosition;
+    s16 width;
+    s16 height;
+} DisplayTextureRectangle;
 
 typedef struct {
     u8 pad0;
-    u8 b1;
-    u16 h2;
-    u16 h4;
-    s16 h6;
-    En e[1];
-} Hd;
+    u8 textureFormatSelector;
+    u16 paletteOffsetBlocks16;
+    u16 textureOffsetBlocks16;
+    s16 rectangleCount;
+    DisplayTextureRectangle rectangles[1];
+} DisplayTextureRectangleEntryView;
 
 typedef struct {
-    u32 *f0;
+    u32 *rootAnimationKeyframe;
     u32 pad4;
     u32 pad8;
-    s32 fc;
-    u32 f10;
+    s32 paletteBufferAddress;
+    u32 paletteUploadDestination;
     u32 pad14;
-    u32 (*f18)(void *, void *);
-} B;
+    u32 (*textureBaseResolver)(void *, void *);
+} DisplayTextureNodePrefixView;
 
 typedef struct {
-    u32 bits;
-} Bits;
+    u32 keyframeControlBits;
+} DisplayTextureKeyframeControlWordView;
 
 typedef struct {
-    Hd *f0;
-    Bits *f4;
-    B *f8;
+    DisplayTextureRectangleEntryView *displayResourceEntry;
+    DisplayTextureKeyframeControlWordView *selectedDrawKeyframe;
+    DisplayTextureNodePrefixView *sourceDisplayNode;
     u8 padc[4];
-    s32 f10;
-    s32 f14;
-    u16 h18;
-} M;
+    s32 nodeDrawDepthBias;
+    s32 drawAlpha;
+    u16 drawVertexColorRgb5;
+} DisplayTextureRectDrawContextPrefixView;
 
 typedef struct {
     u8 pad[0x10];
-    u32 f10;
-    u32 f14;
-} X;
+    u32 textureBaseByteOffset;
+    u32 paletteBaseByteOffset;
+} DisplayTextureInstancePrefixView;
 
 extern u32 Graphics_AdvancePolygonId(void);
 extern s32 Texture_GetWidthCode(s32);
-extern s32 Texture_GetHeightCode(s32 a);
-extern void Graphics_QueueTexturedQuadWithMatrix43(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
+extern s32 Texture_GetHeightCode(s32 height);
+extern void Graphics_QueueTexturedQuadWithMatrix43(DisplayTextureRectMaterial *material, DisplayTextureMatrix43View *transformMatrix43, s16 *vertexPositions, s16 *vertexColors, DisplayTextureUvWordsView *textureCoordinatesFx12, u32 polygonId);
 
 #pragma opt_strength_reduction off
-void Graphics_DrawDisplayNodeTextureRects(T1 *a, X *ctx, M *c)
+void Graphics_DrawDisplayNodeTextureRects(DisplayTextureMatrix43View *nodeTransform, DisplayTextureInstancePrefixView *displayInstance, DisplayTextureRectDrawContextPrefixView *drawContext)
 {
-    s32 i;
-    s16 small[4];
-    T2 t2;
-    T1 t1;
-    V v[4];
-    s16 q[12];
-    u32 ret0;
-    B *w;
-    u32 p11;
-    s32 acc;
-    s32 z;
-    En *e;
-    s16 xw;
-    s16 yh;
-    s32 ww;
-    s32 hh;
+    s32 rectangleIndex;
+    s16 vertexColors[4];
+    DisplayTextureRectMaterial material;
+    DisplayTextureMatrix43View drawTransform;
+    DisplayTextureUvWordsView textureCoordinatesFx12[4];
+    s16 vertexPositions[12];
+    u32 polygonId;
+    DisplayTextureNodePrefixView *sourceNode;
+    u32 textureBaseByteOffset;
+    s32 textureByteOffset;
+    s32 zeroCoordinate;
+    DisplayTextureRectangle *rectangle;
+    s16 rectangleRight;
+    s16 rectangleBottom;
+    s32 textureWidthFx12;
+    s32 textureHeightFx12;
 
-    t1 = *a;
-    t1.f2c = t1.f2c + c->f10;
-    w = c->f8;
-    if (c->f14 <= 1) return;
-    if (((*w->f0) << 5) >> 31) return;
-    if (c->f0 == 0) return;
-    switch (c->f0->b1) {
+    drawTransform = *nodeTransform;
+    drawTransform.translationZ = drawTransform.translationZ + drawContext->nodeDrawDepthBias;
+    sourceNode = drawContext->sourceDisplayNode;
+    if (drawContext->drawAlpha <= 1) return;
+    if (((*sourceNode->rootAnimationKeyframe) << 5) >> 31) return;
+    if (drawContext->displayResourceEntry == 0) return;
+    switch (drawContext->displayResourceEntry->textureFormatSelector) {
     case 0:
-        t2.fc = 2;
-        t2.f24 = 1;
+        material.textureFormat = 2;
+        material.transparentPaletteZero = 1;
         break;
     case 1:
-        t2.fc = 3;
-        t2.f24 = 1;
+        material.textureFormat = 3;
+        material.transparentPaletteZero = 1;
         break;
     case 2:
-        t2.fc = 4;
-        t2.f24 = 1;
+        material.textureFormat = 4;
+        material.transparentPaletteZero = 1;
         break;
     case 3:
-        t2.fc = 1;
-        t2.f24 = 0;
+        material.textureFormat = 1;
+        material.transparentPaletteZero = 0;
         break;
     case 4:
-        t2.fc = 6;
-        t2.f24 = 0;
+        material.textureFormat = 6;
+        material.transparentPaletteZero = 0;
         break;
     }
-    t2.f0 = 0;
-    t2.f8 = 0;
-    t2.b4 = c->f14;
-    small[0] = c->h18;
-    small[1] = c->h18;
-    small[2] = c->h18;
-    small[3] = c->h18;
-    t2.f10 = 1;
-    t2.f1c = 0;
-    t2.f20 = 0;
-    t2.f2c = t2.fc;
-    if (w->fc != 0 && ((c->f4->bits << 23) >> 28) != 0) {
-        t2.f30 = w->f10;
+    material.polygonMode = 0;
+    material.fogEnabled = 0;
+    material.polygonAlpha = drawContext->drawAlpha;
+    vertexColors[0] = drawContext->drawVertexColorRgb5;
+    vertexColors[1] = drawContext->drawVertexColorRgb5;
+    vertexColors[2] = drawContext->drawVertexColorRgb5;
+    vertexColors[3] = drawContext->drawVertexColorRgb5;
+    material.textureCoordinateGenerationMode = 1;
+    material.textureRepeatMode = 0;
+    material.textureFlipMode = 0;
+    material.paletteAddressFormat = material.textureFormat;
+    if (sourceNode->paletteBufferAddress != 0 && ((drawContext->selectedDrawKeyframe->keyframeControlBits << 23) >> 28) != 0) {
+        material.paletteBaseByteOffset = sourceNode->paletteUploadDestination;
     } else {
-        t2.f30 = (c->f0->h2 << 4) + ctx->f14;
+        material.paletteBaseByteOffset = (drawContext->displayResourceEntry->paletteOffsetBlocks16 << 4) + displayInstance->paletteBaseByteOffset;
     }
-    if (w->f18 != 0) {
-        p11 = w->f18(ctx, c);
+    if (sourceNode->textureBaseResolver != 0) {
+        textureBaseByteOffset = sourceNode->textureBaseResolver(displayInstance, drawContext);
     } else {
-        p11 = (c->f0->h4 << 4) + ctx->f10;
+        textureBaseByteOffset = (drawContext->displayResourceEntry->textureOffsetBlocks16 << 4) + displayInstance->textureBaseByteOffset;
     }
-    acc = 0;
-    ret0 = Graphics_AdvancePolygonId();
-    i = z = acc;
+    textureByteOffset = 0;
+    polygonId = Graphics_AdvancePolygonId();
+    rectangleIndex = zeroCoordinate = textureByteOffset;
     goto cond;
 body:
     {
-        e = &c->f0->e[i];
-        t2.f28 = (s32)(p11 + acc);
-        switch (c->f0->b1) {
+        rectangle = &drawContext->displayResourceEntry->rectangles[rectangleIndex];
+        material.textureBaseByteOffset = (s32)(textureBaseByteOffset + textureByteOffset);
+        switch (drawContext->displayResourceEntry->textureFormatSelector) {
         case 0:
-            acc += (e->w * e->h) >> 2;
+            textureByteOffset += (rectangle->width * rectangle->height) >> 2;
             break;
         case 1:
-            acc += (e->w * e->h) >> 1;
+            textureByteOffset += (rectangle->width * rectangle->height) >> 1;
             break;
         default:
-            acc += (u32)e->w * e->h;
+            textureByteOffset += (u32)rectangle->width * rectangle->height;
             break;
         }
-        t2.f14 = Texture_GetWidthCode(e->w);
-        t2.f18 = Texture_GetHeightCode(e->h);
-        ww = e->w << 12;
-        hh = e->h << 12;
-        v[0].x = z;
-        v[1].x = z;
-        v[2].x = ww;
-        v[3].x = ww;
-        v[0].y = z;
-        v[1].y = hh;
-        v[2].y = hh;
-        v[3].y = z;
-        xw = e->x + e->w;
-        yh = e->y + e->h;
-        q[0] = e->x;
-        q[1] = e->y;
-        q[2] = z;
-        ((s16 *)(u32)q)[3] = e->x;
-        ((s16 *)(u32)q)[4] = yh;
-        ((s16 *)(u32)q)[7] = yh;
-        ((s16 *)(u32)q)[5] = z;
-        ((s16 *)(u32)q)[6] = xw;
-        ((s16 *)(u32)q)[9] = xw;
-        ((s16 *)(u32)q)[8] = z;
-        ((s16 *)(u32)q)[10] = e->y;
-        ((s16 *)(u32)q)[11] = z;
-        Graphics_QueueTexturedQuadWithMatrix43(&t2, &t1, ((s16 *)(u32)q), small, v, ret0);
-        i++;
+        material.textureWidthCode = Texture_GetWidthCode(rectangle->width);
+        material.textureHeightCode = Texture_GetHeightCode(rectangle->height);
+        textureWidthFx12 = rectangle->width << 12;
+        textureHeightFx12 = rectangle->height << 12;
+        textureCoordinatesFx12[0].textureSFx12 = zeroCoordinate;
+        textureCoordinatesFx12[1].textureSFx12 = zeroCoordinate;
+        textureCoordinatesFx12[2].textureSFx12 = textureWidthFx12;
+        textureCoordinatesFx12[3].textureSFx12 = textureWidthFx12;
+        textureCoordinatesFx12[0].textureTFx12 = zeroCoordinate;
+        textureCoordinatesFx12[1].textureTFx12 = textureHeightFx12;
+        textureCoordinatesFx12[2].textureTFx12 = textureHeightFx12;
+        textureCoordinatesFx12[3].textureTFx12 = zeroCoordinate;
+        rectangleRight = rectangle->xPosition + rectangle->width;
+        rectangleBottom = rectangle->yPosition + rectangle->height;
+        vertexPositions[0] = rectangle->xPosition;
+        vertexPositions[1] = rectangle->yPosition;
+        vertexPositions[2] = zeroCoordinate;
+        ((s16 *)(u32)vertexPositions)[3] = rectangle->xPosition;
+        ((s16 *)(u32)vertexPositions)[4] = rectangleBottom;
+        ((s16 *)(u32)vertexPositions)[7] = rectangleBottom;
+        ((s16 *)(u32)vertexPositions)[5] = zeroCoordinate;
+        ((s16 *)(u32)vertexPositions)[6] = rectangleRight;
+        ((s16 *)(u32)vertexPositions)[9] = rectangleRight;
+        ((s16 *)(u32)vertexPositions)[8] = zeroCoordinate;
+        ((s16 *)(u32)vertexPositions)[10] = rectangle->yPosition;
+        ((s16 *)(u32)vertexPositions)[11] = zeroCoordinate;
+        Graphics_QueueTexturedQuadWithMatrix43(&material, &drawTransform, ((s16 *)(u32)vertexPositions), vertexColors, textureCoordinatesFx12, polygonId);
+        rectangleIndex++;
     }
 cond:
-    if (i < c->f0->h6) goto body;
+    if (rectangleIndex < drawContext->displayResourceEntry->rectangleCount) goto body;
 }

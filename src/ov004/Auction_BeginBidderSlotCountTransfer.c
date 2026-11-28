@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern const s8 data_ov004_0213dd80[];
+extern const s8 gAuctionBidderSlotTransferCounts[];
 
 typedef struct {
     u8 *ptr[4];
@@ -28,7 +28,7 @@ void Auction_BeginBidderSlotCountTransfer(int idx, int k)
     if (((u32 *)e)[k] == 0) return;
     if (e->flag[k] != 0) return;
     e->sel = k;
-    m = data_ov004_0213dd80[e->sel];
+    m = gAuctionBidderSlotTransferCounts[e->sel];
     if (e->cap + m >= 0x22) m = 0x22 - e->cap;
     if (m == 0) return;
     q = ((u8 **)e)[e->sel];

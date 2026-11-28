@@ -20,14 +20,14 @@ typedef struct {
     s16 s0;
     s16 s2;
     u8 pad4[8];
-    s32 x;
-    s32 y;
+    s32 baseMapX;
+    s32 baseMapY;
     s32 effectChoice;
     s32 nodeIndex;
     s8 f1c;
-    s8 f1d;
-    s8 f1e;
-    s8 f1f;
+    s8 stateEffectCountdown;
+    s8 stateEffectPhase;
+    s8 stateEffectCountdownEnabled;
     WorldMapEffectSlotAccess *effectSlot;
     s32 f24;
     s32 f28;
@@ -35,20 +35,20 @@ typedef struct {
 } AreaNodeRuntimeAccess;
 
 typedef struct {
-    s16 w0;
-    s16 w2;
-    s8 b4;
+    s16 widthPixels;
+    s16 heightPixels;
+    s8 textureFormat;
     u8 pad5;
-    s16 w6;
+    s16 paletteByteCount;
     s32 paletteByteOffset;
     u8 padc[4];
-    u8 d[1];
+    u8 pixelDataPrefix[1];
 } AreaTextureFileAccess;
 typedef struct {
     u16 a;
-    u16 b;
-    u16 c;
-    s8 d;
+    u16 widthPixels;
+    u16 heightPixels;
+    s8 textureFormat;
     u8 e;
 } TextureCreateDescriptorAccess;
 typedef struct {
@@ -60,16 +60,16 @@ typedef struct {
 } Dummy;
 typedef struct {
     u8 pad0[4];
-    u8 f4;
+    u8 baseEffectChoice;
     u8 pad5;
-    u16 f6;
-    u16 f8;
-    u8 fa;
-    u8 fb;
-    u16 fc;
-    u16 fe;
-    u8 f10;
-    u8 f11;
+    u16 firstOverrideEventThreshold;
+    u16 firstOverrideVariableIndex;
+    u8 firstOverrideVariableValue;
+    u8 firstConditionalEffectChoice;
+    u16 secondOverrideEventThreshold;
+    u16 secondOverrideVariableIndex;
+    u8 secondOverrideVariableValue;
+    u8 secondConditionalEffectChoice;
     u8 pad12[6];
 } AreaNodeConditionAccess;
 
@@ -96,64 +96,64 @@ extern const char gWorldMapNodeGraPath[];
 extern const char gWorldMapAreaTextureKey[];
 extern const s32 gWorldMapNodeDepthStorage[];
 
-extern void sprintf(void *buf, const char *fmt, ...);
+extern void sprintf(void *destination, const char *formatString, ...);
 extern void WorldMap_UpdateAreaEfxChoiceCache(void);
-extern s32 FileEntry_Open(const char *name);
-extern s32 FileEntry_GetSize(s32 h);
-extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void FileEntry_StartRead(s32 h, void *dst, s32 n);
-extern void FileEntry_StartReadRange(s32 h, void *dst, s32 off, s32 n);
-extern void FileEntry_Close(s32 h);
-extern void Mem_Free(void *p);
+extern s32 FileEntry_Open(const char *path);
+extern s32 FileEntry_GetSize(s32 fileEntry);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 sizeBytes, s32 c, s32 d);
+extern void FileEntry_StartRead(s32 fileEntry, void *destination, s32 byteCount);
+extern void FileEntry_StartReadRange(s32 fileEntry, void *destination, s32 fileOffsetBytes, s32 byteCount);
+extern void FileEntry_Close(s32 fileEntry);
+extern void Mem_Free(void *allocation);
 extern s32 FileEntry_AreAllDone(void);
-extern s32 SaveData_GetByteVariable(u16 a);
-extern s32 SaveData_GetFlag(u16 a);
-extern void SaveData_SetFlag(u16 a, s32 b);
-extern void SaveData_SetByteVariable(u16 a, s32 b);
-extern s32 EfxCommon_CreateInstanceHandleThunk(u8 a, void *b, void *c);
-extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
+extern s32 SaveData_GetByteVariable(u16 variableIndex);
+extern s32 SaveData_GetFlag(u16 flagIndex);
+extern void SaveData_SetFlag(u16 flagIndex, s32 flagValue);
+extern void SaveData_SetByteVariable(u16 variableIndex, s32 value);
+extern s32 EfxCommon_CreateInstanceHandleThunk(u8 sequenceResourceIndex, void *drawTransformMatrixAddress, void *spriteAlphaMultiplierAddress);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 instanceHandle, s32 sequenceId);
 extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
-extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
-extern void *UiTexture_CreateFromPixelBuffer(void *a, void *b, const char *c, s32 d);
-extern void UiTexture_AddPaletteFromMemory(void *a, void *b, s32 c);
+extern void WorldMap_BlitNodeImages(void *yieldContext, void *pixelBuffer, u32 textureWidthPixels, s32 firstNodeId, s32 lastNodeId, void *pathBuffer);
+extern void *UiTexture_CreateFromPixelBuffer(void *textureDescriptor, void *pixelData, const char *resourceName, s32 d);
+extern void UiTexture_AddPaletteFromMemory(void *textureResource, void *paletteData, s32 byteCount);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 EventScript_GetSavedEventState(void);
 extern s32 func_020b28f0(s32 a);
 
 #define GP(t, off) (*(t *)(gWorldMap + (off)))
 
-static inline void *alloc(s32 sz)
+static inline void *alloc(s32 signedSizeBytes)
 {
     s32 ge;
-    s32 a = sz;
-    ge = sz < 0 ? 0 : (a = sz, 1);
+    s32 a = signedSizeBytes;
+    ge = signedSizeBytes < 0 ? 0 : (a = signedSizeBytes, 1);
     if (a < 0) {
         a = -a;
     }
     return Mem_AllocFromHeap(6, a, 3, ge);
 }
 
-static inline void *alloc2(s32 sz)
+static inline void *alloc2(s32 signedSizeBytes)
 {
     s32 ge;
-    s32 a = sz;
-    ge = sz < 0 ? 0 : (a = sz, 1);
+    s32 a = signedSizeBytes;
+    ge = signedSizeBytes < 0 ? 0 : (a = signedSizeBytes, 1);
     return Mem_AllocFromHeap(6, a >= 0 ? a : -a, 3, ge);
 }
 
 void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
 {
-    u8 buf[0x30];
+    u8 pathBuffer[0x30];
     TextureCreateDescriptorAccess textureDescriptor;
     s32 i, k;
     s32 areaTextureFile, h2, nodeImageFile;
-    AreaTextureFileAccess *img;
+    AreaTextureFileAccess *areaTextureData;
     u8 *pixels;
-    s32 start, end, idx, j;
+    s32 firstNodeId, lastNodeId, idx, localNodeIndex;
     s32 effectChoice;
-    s32 tm;
+    s32 savedEventState;
     s32 *areaFileWords;
-    WorldMapPointAccess *pts;
+    WorldMapPointAccess *nodePointTable;
     s32 readBytes;
     u8 *areaNodeRange;
     s32 r9;
@@ -163,27 +163,27 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     AreaNodeConditionAccess *nodeDefinition;
     s32 nodeCount;
 
-    sprintf(buf, gWorldMapTexturePathFmt, GP(s16, 0x100));
+    sprintf(pathBuffer, gWorldMapTexturePathFmt, GP(s16, 0x100));
     WorldMap_UpdateAreaEfxChoiceCache();
-    areaTextureFile = FileEntry_Open((char *)buf);
+    areaTextureFile = FileEntry_Open((char *)pathBuffer);
     readBytes = FileEntry_GetSize(areaTextureFile);
-    img = alloc(readBytes);
-    FileEntry_StartRead(areaTextureFile, img, readBytes);
+    areaTextureData = alloc(readBytes);
+    FileEntry_StartRead(areaTextureFile, areaTextureData, readBytes);
 
-    sprintf(buf, gWorldMapAreaPathFmt, GP(s16, 0x100), gWorldMapAreaFileNames[GP(s16, 0x100)]);
-    h2 = FileEntry_Open((char *)buf);
+    sprintf(pathBuffer, gWorldMapAreaPathFmt, GP(s16, 0x100), gWorldMapAreaFileNames[GP(s16, 0x100)]);
+    h2 = FileEntry_Open((char *)pathBuffer);
     readBytes = FileEntry_GetSize(h2);
     GP(void *, 0xdc) = alloc(readBytes);
     FileEntry_StartRead(h2, GP(void *, 0xdc), readBytes);
 
     areaNodeRange = GP(u8 *, 0x13c) + SaveData_GetByteVariable(0x16) * 8;
-    start = areaNodeRange[1];
-    end = areaNodeRange[2];
+    firstNodeId = areaNodeRange[1];
+    lastNodeId = areaNodeRange[2];
     nodeImageFile = FileEntry_Open(gWorldMapNodeGraPath);
-    readBytes = (end - start + 1) * 0x810;
+    readBytes = (lastNodeId - firstNodeId + 1) * 0x810;
     GP(void *, 0x8370) = Mem_AllocFromHeap(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc2(readBytes);
-    FileEntry_StartReadRange(nodeImageFile, GP(void *, 0xe0), start * 0x810, readBytes);
+    FileEntry_StartReadRange(nodeImageFile, GP(void *, 0xe0), firstNodeId * 0x810, readBytes);
     file_wait:
     if (FileEntry_AreAllDone() == 0) {
         yieldContext->yieldCallback(1);
@@ -194,15 +194,15 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     FileEntry_Close(nodeImageFile);
 
     textureDescriptor.a = 0;
-    textureDescriptor.b = img->w0;
-    textureDescriptor.c = img->w2;
-    pixels = img->d;
-    textureDescriptor.d = img->b4;
+    textureDescriptor.widthPixels = areaTextureData->widthPixels;
+    textureDescriptor.heightPixels = areaTextureData->heightPixels;
+    pixels = areaTextureData->pixelDataPrefix;
+    textureDescriptor.textureFormat = areaTextureData->textureFormat;
     textureDescriptor.e = 1;
-    WorldMap_BlitNodeImages(yieldContext, pixels, textureDescriptor.b, start, end, buf);
-    h2 = img->paletteByteOffset;
+    WorldMap_BlitNodeImages(yieldContext, pixels, textureDescriptor.widthPixels, firstNodeId, lastNodeId, pathBuffer);
+    h2 = areaTextureData->paletteByteOffset;
     areaTextureResource = UiTexture_CreateFromPixelBuffer(&textureDescriptor, pixels, gWorldMapAreaTextureKey, 1);
-    UiTexture_AddPaletteFromMemory(areaTextureResource, pixels + h2, img->w6);
+    UiTexture_AddPaletteFromMemory(areaTextureResource, pixels + h2, areaTextureData->paletteByteCount);
     texture_wait:
     if (UiResource_AreLoadsComplete() == 0) {
         yieldContext->yieldCallback(1);
@@ -211,7 +211,7 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     GP(u32, 0x114) = 0x3f000000;
     GP(s32, 0x8378) = 0;
     GP(void *, 0x8368) = areaTextureResource;
-    Mem_Free(img);
+    Mem_Free(areaTextureData);
     k = 0;
     effectSlot = WorldMap_AllocateEffectSlot();
     GP(WorldMapEffectSlotAccess *, 0x1c4) = effectSlot;
@@ -225,37 +225,37 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
     EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
     areaFileWords = GP(s32 *, 0xdc);
     nodeCount = areaFileWords[0];
-    pts = (WorldMapPointAccess *)(areaFileWords + 2);
+    nodePointTable = (WorldMapPointAccess *)(areaFileWords + 2);
     k++;
     GP(void *, 0x8360) = alloc(nodeCount * 0x30);
     GP(s32, 0x8364) = nodeCount;
-    tm = EventScript_GetSavedEventState();
-    j = 0;
-    idx = start;
+    savedEventState = EventScript_GetSavedEventState();
+    localNodeIndex = 0;
+    idx = firstNodeId;
     do {
         nodeDefinition = (AreaNodeConditionAccess *)(GP(u8 *, 0x140) + idx * 0x18);
-        effectChoice = nodeDefinition->f4;
-        if (nodeDefinition->fb != 0) {
-            if (nodeDefinition->f6 != 0) {
-                if (nodeDefinition->f6 <= tm) {
-                    effectChoice = nodeDefinition->fb;
+        effectChoice = nodeDefinition->baseEffectChoice;
+        if (nodeDefinition->firstConditionalEffectChoice != 0) {
+            if (nodeDefinition->firstOverrideEventThreshold != 0) {
+                if (nodeDefinition->firstOverrideEventThreshold <= savedEventState) {
+                    effectChoice = nodeDefinition->firstConditionalEffectChoice;
                 }
             }
-            if (nodeDefinition->f8 != 0) {
-                if (nodeDefinition->fa == SaveData_GetByteVariable(nodeDefinition->f8)) {
-                    effectChoice = nodeDefinition->fb;
+            if (nodeDefinition->firstOverrideVariableIndex != 0) {
+                if (nodeDefinition->firstOverrideVariableValue == SaveData_GetByteVariable(nodeDefinition->firstOverrideVariableIndex)) {
+                    effectChoice = nodeDefinition->firstConditionalEffectChoice;
                 }
             }
         }
-        if (nodeDefinition->f11 != 0) {
-            if (nodeDefinition->fc != 0) {
-                if (nodeDefinition->fc <= tm) {
-                    effectChoice = nodeDefinition->f11;
+        if (nodeDefinition->secondConditionalEffectChoice != 0) {
+            if (nodeDefinition->secondOverrideEventThreshold != 0) {
+                if (nodeDefinition->secondOverrideEventThreshold <= savedEventState) {
+                    effectChoice = nodeDefinition->secondConditionalEffectChoice;
                 }
             }
-            if (nodeDefinition->fe != 0) {
-                if (nodeDefinition->f10 == SaveData_GetByteVariable(nodeDefinition->fe)) {
-                    effectChoice = nodeDefinition->f11;
+            if (nodeDefinition->secondOverrideVariableIndex != 0) {
+                if (nodeDefinition->secondOverrideVariableValue == SaveData_GetByteVariable(nodeDefinition->secondOverrideVariableIndex)) {
+                    effectChoice = nodeDefinition->secondConditionalEffectChoice;
                 }
             }
         }
@@ -263,9 +263,9 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
             if (effectChoice == 9) goto node_nine;
             if (effectChoice != 0xa && effectChoice != 0xb) goto node_create;
             {
-                s32 x = SaveData_GetByteVariable(idx + 0xe4);
-                if (x == 9) {
-                    effectChoice = x;
+                s32 savedChoice = SaveData_GetByteVariable(idx + 0xe4);
+                if (savedChoice == 9) {
+                    effectChoice = savedChoice;
                     goto node_create;
                 }
                 SaveData_SetByteVariable(idx + 0xe4, (u8)effectChoice);
@@ -273,10 +273,10 @@ void WorldMap_LoadAreaMap(YieldCallbackAccess *yieldContext)
             }
 node_nine:
             {
-                s32 x = SaveData_GetByteVariable(idx + 0xe4);
-                if (x != 0 && x != effectChoice) {
+                s32 priorEffectChoice = SaveData_GetByteVariable(idx + 0xe4);
+                if (priorEffectChoice != 0 && priorEffectChoice != effectChoice) {
                     SaveData_SetFlag(idx + 0x58d, 1);
-                    effectChoice = x;
+                    effectChoice = priorEffectChoice;
                 }
             }
 node_create:
@@ -284,41 +284,41 @@ node_create:
             ((WorldMapEffectSlotAccess **)(gWorldMap + 0x1c4))[k] = effectSlot;
             effectSlot->scale = 0x1000;
             effectSlot->transformMode = 1;
-            effectSlot->positionX = (pts + idx - start)->x << 12;
-            effectSlot->positionY = (pts + idx - start)->y << 12;
+            effectSlot->positionX = (nodePointTable + idx - firstNodeId)->x << 12;
+            effectSlot->positionY = (nodePointTable + idx - firstNodeId)->y << 12;
             effectSlot->verticalOffset = 0;
             effectSlot->depth = 0x163c0;
             effectSlot->f4c = 0;
             effectSlot->effectHandle = EfxCommon_CreateInstanceHandleThunk(effectChoice, &effectSlot->transformMatrix[0], &effectSlot->f4c);
             EfxCommon_StartCachedInstanceSequenceFromByteId(effectSlot->effectHandle, 1);
             k++;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].s0 = 1;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].s2 = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].x = pts[j].x;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].y = pts[j].y;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1c = 1;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1d = 0x1e;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1e = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].effectSlot = effectSlot;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].s0 = 1;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].s2 = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].baseMapX = nodePointTable[localNodeIndex].x;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].baseMapY = nodePointTable[localNodeIndex].y;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].f1c = 1;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].stateEffectCountdown = 0x1e;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].stateEffectPhase = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].effectSlot = effectSlot;
         
         } else {
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].s0 = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].s2 = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].x = pts[j].x;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].y = pts[j].y;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1c = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1d = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1e = 0;
-            GP(AreaNodeRuntimeAccess *, 0x8360)[j].effectSlot = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].s0 = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].s2 = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].baseMapX = nodePointTable[localNodeIndex].x;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].baseMapY = nodePointTable[localNodeIndex].y;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].f1c = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].stateEffectCountdown = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].stateEffectPhase = 0;
+            GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].effectSlot = 0;
         }
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].f24 = 0x163c0;
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].f2c = 0x163c0;
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].f28 = 0x163c0;
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].effectChoice = effectChoice;
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].nodeIndex = idx;
-        GP(AreaNodeRuntimeAccess *, 0x8360)[j].f1f = 1;
-        j++;
-        if (idx == end) break;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].f24 = 0x163c0;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].f2c = 0x163c0;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].f28 = 0x163c0;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].effectChoice = effectChoice;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].nodeIndex = idx;
+        GP(AreaNodeRuntimeAccess *, 0x8360)[localNodeIndex].stateEffectCountdownEnabled = 1;
+        localNodeIndex++;
+        if (idx == lastNodeId) break;
         idx++;
     } while (1);
     effectSlot = WorldMap_AllocateEffectSlot();
@@ -345,7 +345,7 @@ node_create:
     goto fill_test;
 fill_body: {
         depthSortEntries[k].node = &GP(AreaNodeRuntimeAccess *, 0x8360)[k];
-        depthSortEntries[k].ySortKey = GP(AreaNodeRuntimeAccess *, 0x8360)[k].y;
+        depthSortEntries[k].ySortKey = GP(AreaNodeRuntimeAccess *, 0x8360)[k].baseMapY;
     }
     k++;
 fill_test:

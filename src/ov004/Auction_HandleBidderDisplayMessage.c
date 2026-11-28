@@ -4,7 +4,7 @@ typedef struct { u32 a; u8 *p; u8 *runtime; } AuctionBidderDisplayGlobalAccess;
 typedef struct { s8 active; u8 pad[3]; s32 xFixed, velocityFixed, delay; } AuctionBidderMotionNodeAccess;
 typedef struct { u32 slotValueAddresses[4]; s8 active; u8 pad11; s8 settledCount; u8 pad13[5]; AuctionBidderMotionNodeAccess motionNodes[16]; } AuctionBidderDisplayEntryAccess;
 extern AuctionBidderDisplayGlobalAccess (gAuction);
-extern s8 (data_ov004_0213dd80[]);
+extern s8 (gAuctionBidderSlotTransferCounts[]);
 extern s8 (gAuctionSelectedAreaId[]);
 extern u8 *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, s32 layoutId, void *parentObject);
 extern u8 *UiElement_FindById(void *elementStorage, s32 elementId);
@@ -98,7 +98,7 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
                     if (hasActiveNodes == 0) {
                         s32 nextExtraXFixed = xFixed;
                         s8 extraCountFromTable;
-                        extraCountFromTable = data_ov004_0213dd80[W32(0x68)];
+                        extraCountFromTable = gAuctionBidderSlotTransferCounts[W32(0x68)];
                         if (extraCountFromTable != 0) {
                             displayElementIndex = 0;
                             goto bc;

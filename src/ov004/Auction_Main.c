@@ -5,7 +5,7 @@
 
 typedef struct { u16 a, b; } AuctionProgressCounterPair;
 typedef struct { u8 low : 4; u8 bit4 : 1; } FlagA1;
-typedef struct { s32 a; s32 pad[4]; s32 b; } E;
+typedef struct { s32 indicatorTask; s32 pad[4]; s32 stopRequested; } AuctionBidderIndicatorTaskRecordView;
 typedef struct {
     u8 pad0[0x34];
     s32 bidderDisplayWindowId;
@@ -13,32 +13,32 @@ typedef struct {
     u8 pad1[0x60 - 0x3c];
     s32 progressCounter;
     u8 pad2[0x68 - 0x64];
-    s32 sel;
+    s32 selectedBidderSlot;
     u8 pad3[0xcc - 0x6c];
-    s32 lim;
-    s32 tab[1];
+    s32 progressThresholdCount;
+    s32 progressThresholds[1];
     u8 pad4[0x954 - 0xd4];
     u8 *progressRecordTable;
     u8 pad5[0x96d - 0x958];
-    s8 cur;
-    s8 n;
+    s8 progressThresholdIndex;
+    s8 processedThresholdCount;
     u8 flag;
     u8 pad6[0x972 - 0x970];
-    s8 k;
-    s8 k2;
+    s8 currentAreaIndex;
+    s8 areaCount;
     u8 pad7[0x9ac - 0x974];
-    s32 stack[16];
-    s32 sp;
+    s32 listedTextObjectIds[16];
+    s32 listedTextObjectCount;
     s32 f9f0;
     AuctionProgressCounterPair progressCounterPairs[5];
     u8 pad8[0xa58 - 0xa08];
-    E ents[32];
+    AuctionBidderIndicatorTaskRecordView bidderIndicatorTaskRecords[32];
     u8 pad9[0xd58 - 0xd58];
     u8 pad10[0xd84 - 0xd58];
     s32 rankEffectHandle;
     u8 pad11[0xd8c - 0xd88];
-    s8 sa[5];
-    s8 sb[5];
+    s8 pendingAreaIds[5];
+    s8 assignmentAreaIds[5];
 } AuctionMainRuntimeAccess;
 typedef struct { u8 *p; u32 b; AuctionMainRuntimeAccess *runtime; } AuctionMainGlobalAccess;
 typedef struct { s16 taskOrderId; s16 y; s32 p4; s32 p8; void (*yieldCallback)(s32); } AuctionMainTaskAccess;
@@ -139,7 +139,7 @@ void Auction_Main(AuctionMainTaskAccess *task)
 
     auctionRecord = Auction_GetSavedState();
     Auction_InitializeRuntimeResources(task);
-    gAuctionSelectedAreaId = DD->sa[DD->k];
+    gAuctionSelectedAreaId = DD->pendingAreaIds[DD->currentAreaIndex];
     Auction_CreateSpriteSystem();
     i = 1;
     goto wa;
@@ -162,15 +162,15 @@ wa:
         } while (--remainingCounterPairs);
     }
     i = 0;
-    DD->k = 0;
+    DD->currentAreaIndex = 0;
     goto cs;
 bs:
-    if (DD->sb[i] == 0) goto fs;
+    if (DD->assignmentAreaIds[i] == 0) goto fs;
     i++;
 cs:
     if (i < 5) goto bs;
 fs:
-    ((volatile AuctionMainGlobalAccess *)&gAuction)->runtime->k2 = i;
+    ((volatile AuctionMainGlobalAccess *)&gAuction)->runtime->areaCount = i;
     bidderAnimationTask = Task_Create(6, Auction_ProcessBidderAnimationRequestsTask, 0x1000, task->taskOrderId);
     Auction_UploadMainGraphicsAndCreateText(task);
     Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
@@ -188,7 +188,7 @@ top:
     Task_Resume(bidderAnimationTask);
     {
         s32 textObjectId = Auction_CreateTextObject(0x3e97, 0x17, 0x16);
-        DD->stack[DD->sp++] = textObjectId;
+        DD->listedTextObjectIds[DD->listedTextObjectCount++] = textObjectId;
     }
     func_ov004_02133fb8(0);
     Auction_WriteSelectionStateGlyph();
@@ -258,14 +258,14 @@ loop:
         }
     }
     Auction_HandleBidderSlotInput(pressedKeys, heldKeys);
-    if (DD->cur < DD->lim) {
-        s32 scheduledCounterValue = DD->tab[DD->cur];
+    if (DD->progressThresholdIndex < DD->progressThresholdCount) {
+        s32 scheduledCounterValue = DD->progressThresholds[DD->progressThresholdIndex];
         if (scheduledCounterValue >= 0 && DD->progressCounter == scheduledCounterValue) {
             Auction_ProcessBidderSlotSelections(progressCounters);
-            Auction_UpdateRankMatchedBidderRequests(DD->cur, progressCounters);
+            Auction_UpdateRankMatchedBidderRequests(DD->progressThresholdIndex, progressCounters);
             Auction_WriteBidderSlotTilemap();
             Auction_QueueMainTilemaps();
-            DD->n = DD->n + 1;
+            DD->processedThresholdCount = DD->processedThresholdCount + 1;
             DD->rankEffectHandle = EfxCommon_CreateInstanceHandleFromByteId(1, 0, 0);
             EfxCommon_TryStartSequence(DD->rankEffectHandle, 1);
             Auction_PlaySound(0x8018);
@@ -287,8 +287,8 @@ w5:
                 orderLimitReached = 1;
                 goto after;
             }
-            if (DD->cur + 1 == DD->lim) goto after;
-            DD->cur = DD->cur + 1;
+            if (DD->progressThresholdIndex + 1 == DD->progressThresholdCount) goto after;
+            DD->progressThresholdIndex = DD->progressThresholdIndex + 1;
             Auction_InitializeBidderCountdowns();
         }
     }
@@ -298,7 +298,7 @@ w5:
         s32 counterLimit = *(u16 *)(progressTableBase + gAuctionSelectedAreaId * 0x1c + 8);
         if (DD->progressCounter >= counterLimit) DD->progressCounter = counterLimit;
     }
-    if (DD->cur + 1 != DD->lim) {
+    if (DD->progressThresholdIndex + 1 != DD->progressThresholdCount) {
         if (Auction_HandleRoundExitChoiceInput(task, pressedKeys) != 0) {
             Auction_UnregisterInputHitRects();
             goto after;
@@ -330,7 +330,7 @@ c6:
         i = 0;
         goto c7;
 b7:
-        if (DD->ents[i].a != 0) DD->ents[i].b = 1;
+        if (DD->bidderIndicatorTaskRecords[i].indicatorTask != 0) DD->bidderIndicatorTaskRecords[i].stopRequested = 1;
         i++;
 c7:
         if (i < 0x20) goto b7;
@@ -379,22 +379,22 @@ w9:
     }
     task->yieldCallback(1);
     if (DD->f9f0 != 0) {
-        Auction_RunBidderSequenceWithSpriteContexts(task, 0xabe7, DD->cur);
+        Auction_RunBidderSequenceWithSpriteContexts(task, 0xabe7, DD->progressThresholdIndex);
         DD->f9f0 = 0;
         Auction_ResetAllBidderCountTransferStates();
     }
     i = 0;
     goto c10;
 b10:
-    if (DD->ents[i].a != 0) DD->ents[i].b = 1;
+    if (DD->bidderIndicatorTaskRecords[i].indicatorTask != 0) DD->bidderIndicatorTaskRecords[i].stopRequested = 1;
     i++;
 c10:
     if (i < 0x20) goto b10;
     Auction_WaitForBidderTaskListEmpty(task);
     Task_Kill(bidderCountdownTask);
     DD->flag = 0;
-    DD->k = DD->k + 1;
-    if (DD->sa[DD->k] != 0) goto top;
+    DD->currentAreaIndex = DD->currentAreaIndex + 1;
+    if (DD->pendingAreaIds[DD->currentAreaIndex] != 0) goto top;
 end:
     REG &= ~0x8000;
     Auction_UnregisterInputHitRects();
