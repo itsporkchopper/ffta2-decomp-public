@@ -1,0 +1,32 @@
+field	UiWindow_DrawEntryResultsListRow|field:E.h0|h0	messageId	keep	The original producer stores this halfword message ID and the renderer zero-extends it for UiText_SetMessage.
+field	UiWindow_DrawEntryResultsListRow|field:E.b2|b2	rowKind	keep	The original producer stores kind 0 for the leading counter row and kind 1 for item rows selected by this renderer.
+field	UiWindow_DrawEntryResultsListRow|field:E.b3|b3	quantityByte	keep	The original renderer loads this item-quantity byte unsigned for UiNumber_SetValue.
+type	UiWindow_DrawEntryResultsListRow|type|E	UiEntryResultListRowView	keep	This four-byte row view preserves the original message halfword and row-kind and quantity bytes.
+field	UiWindow_DrawEntryResultsListRow|field:O.e|e	resultRowsPrefix	keep	The original callback indexes four-byte rows from 0x88 through this declared one-row prefix without adding a bound.
+type	UiWindow_DrawEntryResultsListRow|type|O	UiEntryResultListRowWindowPrefixView	keep	This 0x8c-byte window prefix exposes the first row while retaining the original cast-based accesses to later icon and control fields.
+field	UiWindow_DrawEntryResultsListRow|field:X.f8|f8	packedElementAttributes	keep	The original read-modify-write changes bit 22 of this packed word while preserving its other element attributes.
+type	UiWindow_DrawEntryResultsListRow|type|X	UiEntryResultRowElementPrefixView	keep	This twelve-byte element prefix reaches the packed attribute word and retains both preceding raw words.
+param	UiWindow_DrawEntryResultsListRow|param:UiElement_FindById|a	elementStorage	keep	The original lookup traverses the element pointers and count through this storage address.
+param	UiWindow_DrawEntryResultsListRow|param:UiElement_FindById|b	elementId	keep	The original lookup compares this identifier against each element descriptor halfword ID.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_QueueTextureUpload|a	imageElement	keep	The original upload receiver reads the texture record and upload owner through this image element.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_QueueTextureUpload|b	uploadIndex	keep	The upload receiver multiplies this index by the byte count unless its owner supplies the stored replacement index.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_QueueTextureUpload|c	sourcePixels	keep	The upload receiver forwards this source pointer to GraphicsTransfer_QueueBuffer and preserves its null-source early return.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_QueueTextureUpload|d	byteCount	keep	The original upload receiver uses this byte count for destination indexing and transfer length.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_SetPaletteIndex|a	imageElement	keep	The original palette receiver writes through this image element pointer at offset 0x1c.
+param	UiWindow_DrawEntryResultsListRow|param:UiImage_SetPaletteIndex|b	paletteIndex	keep	The original STRB stores this carrier low byte as the image palette index.
+param	UiWindow_DrawEntryResultsListRow|param:UiText_SetMessage|a	textElement	keep	The original text receiver resolves message pointers and manages glyph-upload state in this element.
+param	UiWindow_DrawEntryResultsListRow|param:UiText_SetMessage|b	messageId	keep	The original text receiver passes this identifier to Msg_GetString and retains its 0xffff clear path.
+param	UiWindow_DrawEntryResultsListRow|param:UiElement_SetVisibleWithChildren|a	element	keep	The original visibility receiver writes this element and its descriptor-selected following child span.
+param	UiWindow_DrawEntryResultsListRow|param:UiElement_SetVisibleWithChildren|b	visible	keep	The original receiver assigns this supplied low bit to element and child visibility bit 22.
+param	UiWindow_DrawEntryResultsListRow|param:UiNumber_SetValue|a	numberElement	keep	The original number receiver uses this element descriptor and associated digit images.
+param	UiWindow_DrawEntryResultsListRow|param:UiNumber_SetValue|b	formatFlags	keep	The number receiver forwards these format flags with its original conditional low-bit augmentation.
+param	UiWindow_DrawEntryResultsListRow|param:UiNumber_SetValue|c	value	keep	The original number receiver forwards this word to UiNumber_UpdateDigitImages as the numeric value.
+param	UiWindow_DrawEntryResultsListRow|param:UiWindow_DrawEntryResultsListRow|o	window	keep	The original callback context supplies this window row records, icon palette bytes and icon-buffer address.
+param	UiWindow_DrawEntryResultsListRow|param:UiWindow_DrawEntryResultsListRow|p	rowElementStorage	keep	The original list dispatcher supplies the row render object element storage at offset 0x24 as this callback argument.
+param	UiWindow_DrawEntryResultsListRow|param:UiWindow_DrawEntryResultsListRow|idx	rowIndex	keep	The original fourth argument selects the row and is decremented only for icon indexing when a leading non-item row exists.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line14|e	resultRow	keep	This pointer addresses the original four-byte row before the independent icon-index adjustment.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line15|on	itemIconAndQuantityVisible	fix	This value controls icon element 3 and quantity element 5 while text element 4 is always updated and unsupported kinds retain the original unassigned path.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line16|src	itemIconPixels	keep	The original item branch adds the adjusted icon index times 0x80 to the icon-buffer address.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line17|w	itemIconPaletteIndex	keep	The original item branch loads this palette byte from window offset 0xba plus the adjusted icon index.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line18|x	itemIconElement	keep	This pointer receives element 3 for the packed visibility update, texture upload and palette selection.
+local	UiWindow_DrawEntryResultsListRow|local:UiWindow_DrawEntryResultsListRow:line19|y	quantityElement	keep	This pointer receives element 5 for item-quantity visibility and numeric display.

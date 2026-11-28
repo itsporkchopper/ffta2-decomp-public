@@ -1,0 +1,41 @@
+param	UiWindow_HandleEntryResultsListMessage|param:MI_CpuFill8|a	destination	keep	The original fill receiver writes through this destination while the caller supplies window offset 0xc4.
+param	UiWindow_HandleEntryResultsListMessage|param:MI_CpuFill8|b	fillValue	keep	The original fill receiver replicates this byte value while the caller supplies zero.
+param	UiWindow_HandleEntryResultsListMessage|param:MI_CpuFill8|c	byteCount	keep	The original fill receiver consumes this byte count while the caller limits the indicator clear to 0x10 bytes.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_Start|a	loadDescriptors	keep	The original loader wrapper forwards this pointer to the descriptor array scanned by ResourceLoad_StartWithPayload.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_Start|b	descriptorCount	keep	The original loader forwards this signed descriptor-loop bound while the caller supplies two.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_Start|c	completionReceiver	keep	The original loader preserves this object as the completion-message receiver through its immediate and asynchronous paths.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_RequestDestroy|a	loadRequestAddress	keep	The original destroy receiver checks this load-request object completion byte before destroying it or setting its pending-destroy bit.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_GetSoundPlayerByKey|a	loadRequestAddress	keep	The original getter searches this load request for a payload with type 8.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_GetSoundPlayerByKey|b	soundPlayerKey	keep	The original getter preserves this key as the third argument to the type-8 payload lookup.
+param	UiWindow_HandleEntryResultsListMessage|param:ResourceLoad_GetItemIconTexture|a	loadRequestAddress	keep	The original getter passes this load request to the type-0xb key-zero payload lookup.
+param	UiWindow_HandleEntryResultsListMessage|param:SndPlayer_Start|a	soundPlayerAddress	keep	The original start receiver uses this sound-player context for sequence selection and stored-volume application.
+param	UiWindow_HandleEntryResultsListMessage|param:SndPlayer_Start|b	sequenceId	keep	The original start receiver forwards this identifier to its sequence or sequence-archive start path.
+param	UiWindow_HandleEntryResultsListMessage|param:SndPlayer_FadeVolume|a	soundPlayerAddress	keep	The original fade receiver writes interpolation state through this sound-player context.
+param	UiWindow_HandleEntryResultsListMessage|param:SndPlayer_FadeVolume|b	fadeStepCount	keep	The original fade receiver stores this count for the remaining-step and interpolation-divisor state consumed by the sound update.
+param	UiWindow_HandleEntryResultsListMessage|param:SndPlayer_FadeVolume|c	targetVolumePercent	keep	The original fade receiver multiplies this signed percentage by 127 over 100 and clamps the result before its Fx12 conversion.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original layout builder fills the element table and runtime storage through this window-plus-0x24 pointer.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElements_BuildFromLayout|b	layoutResourceAddress	keep	The original layout builder resolves this resource address and retains it for element initialization.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original layout builder forwards this identifier to the resource lookup with this caller selecting layout 1.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original layout builder preserves this argument for child-list initialization.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElement_FindById|a	elementStorage	keep	The original lookup scans the element table and count through this storage pointer while preserving the caller window and child address biases.
+param	UiWindow_HandleEntryResultsListMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares this selector with descriptor halfword identifiers.
+param	UiWindow_HandleEntryResultsListMessage|param:UiList_SetItemDrawCallback|a	listController	keep	The original callback setter writes at 0xc8 of this nonnull list controller.
+param	UiWindow_HandleEntryResultsListMessage|param:UiList_SetItemDrawCallback|b	itemDrawCallback	keep	The original callback setter stores this pointer and the caller supplies UiWindow_DrawEntryResultsListRow.
+param	UiWindow_HandleEntryResultsListMessage|param:UiImage_SetTexture|a	imageElement	keep	The original image receiver writes its texture reference through this element pointer.
+param	UiWindow_HandleEntryResultsListMessage|param:UiImage_SetTexture|b	textureAddress	keep	The original image receiver stores this word unchanged at element offset 0x14.
+param	UiWindow_HandleEntryResultsListMessage|param:MenuWidget_MarkRepresentativeEntryGroupFlagged|a	entryId	keep	The original group helper uses this entry ID for summary construction and representative-entry comparison before setting member flags.
+param	UiWindow_HandleEntryResultsListMessage|param:MenuWidget_ApplyEntryStateFourteenTransition|a	entryId	keep	The original transition helper preserves this entry ID across its record lookup and forwards it to state 0xe.
+param	UiWindow_HandleEntryResultsListMessage|param:UiWindow_ApplyAndDisplayEntryResults|o	resultsWindow	keep	The original results receiver reads and updates display rows, icon storage and counter states in this window.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_SetRect|o	object	keep	The original rectangle receiver writes rectangle and half-dimension pivot fields through this object pointer.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_SetRect|a	xPosition	keep	The original caller sign-extends layout X into this argument before the receiver stores its low halfword at 0x1c.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_SetRect|b	yPosition	keep	The original caller sign-extends layout Y into this argument before the receiver stores its low halfword at 0x1e.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_SetRect|c	width	keep	The original caller zero-extends layout width into this argument before the rectangle and horizontal-pivot stores.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_SetRect|d	height	keep	The original caller stacks the unsigned layout height halfword and the receiver loads its low halfword for height and vertical pivot.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_ShowTree|o	object	keep	The original show receiver starts this object visibility transition and visits its descendants.
+param	UiWindow_HandleEntryResultsListMessage|param:UiWindow_CreateEntryResultsMessageChild|a	layoutResourceAddress	keep	The original child constructor stores this resource address in initialization storage consumed by the child layout-3 builder.
+param	UiWindow_HandleEntryResultsListMessage|param:UiWindow_AnimateEntryResultCounterIndicators|o	resultsWindow	keep	The original animation receiver reads four counter changes and the indicator records at 0xc4 through this window.
+param	UiWindow_HandleEntryResultsListMessage|param:UiObj_HideTree|o	object	keep	The original hide receiver starts this object hide transition and retains its descendant message traversal.
+param	UiWindow_HandleEntryResultsListMessage|param:Touch_GetPos|a	xOut	keep	The original touch receiver narrows calibrated X from gTouch offset 0xc into this output while this caller passes its second local byte.
+param	UiWindow_HandleEntryResultsListMessage|param:Touch_GetPos|b	yOut	keep	The original touch receiver narrows calibrated Y from gTouch offset 0xe into this output while this caller passes its first local byte.
+param	UiWindow_HandleEntryResultsListMessage|param:UiWindow_RequestEntryResultsChildDestroy|a	messageChildAddress	keep	The original child-destroy helper checks this object phase for 4 before storing phase 5 and requesting destruction.
+param	UiWindow_HandleEntryResultsListMessage|param:Mem_Free|a	allocationAddress	keep	The original free receiver finds the allocation containing heap and frees this address with the original null guard.

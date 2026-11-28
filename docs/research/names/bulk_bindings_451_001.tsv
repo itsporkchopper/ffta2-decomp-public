@@ -1,0 +1,28 @@
+field	UiWindow_HandleEntryResultsMessageChild|field:O.b7c|b7c	lifecyclePhase	keep	The original handler stores lifecycle phase bytes 3, 4 and 6 at 0x7c for initialization and messages 5 and 6.
+type	UiWindow_HandleEntryResultsMessageChild|type|O	UiEntryResultsMessageChildPrefixView	keep	This unchanged 0x7d-byte prefix ends at the lifecycle byte inside the constructor original 0x80-byte allocation.
+field	UiWindow_HandleEntryResultsMessageChild|field:M.id|id	messageId	keep	The original word at message offset 0 selects the initialization and lifecycle branches.
+field	UiWindow_HandleEntryResultsMessageChild|field:M.p|p	initializationParameters	keep	The original initialization branch dereferences this message pointer at 0x4 to load the constructor layout resource word.
+type	UiWindow_HandleEntryResultsMessageChild|type|M	UiEntryResultsMessageChildMessagePrefixView	keep	This unchanged eight-byte prefix exposes only the original dispatch word and initialization pointer.
+field	UiWindow_HandleEntryResultsMessageChild|field:R.h4|h4	xPosition	keep	The original signed halfword load at layout offset 0x4 supplies physical r1 to the rectangle setter.
+field	UiWindow_HandleEntryResultsMessageChild|field:R.h6|h6	yPosition	keep	The original signed halfword load at layout offset 0x6 supplies physical r2 to the rectangle setter.
+field	UiWindow_HandleEntryResultsMessageChild|field:R.h8|h8	width	keep	The original unsigned halfword load at layout offset 0x8 supplies physical r3 as rectangle width.
+field	UiWindow_HandleEntryResultsMessageChild|field:R.ha|ha	height	keep	The original unsigned halfword load at layout offset 0xa supplies the stacked rectangle height.
+type	UiWindow_HandleEntryResultsMessageChild|type|R	UiEntryResultsMessageChildLayoutRectView	keep	This unchanged twelve-byte layout view preserves the four raw prefix bytes and signed coordinates and unsigned dimensions.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original layout builder stores its layout, element table and count through this child-plus-0x24 storage pointer.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElements_BuildFromLayout|b	layoutResourceAddress	keep	The original layout builder forwards this address to UiResource_FindLayoutById and retains it for element initialization.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElements_BuildFromLayout|c	layoutId	keep	The original layout builder forwards this selector to the resource lookup with this caller choosing layout 3.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElements_BuildFromLayout|d	parentObject	keep	The original layout builder preserves this fourth argument and passes it to child-list element initialization.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElement_FindById|a	elementStorage	keep	The original lookup traverses the element pointer array and count through this storage pointer.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiElement_FindById|b	elementId	keep	The original lookup compares this selector with descriptor halfword IDs while this caller requests element 7.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiText_SetMessage|a	textElement	keep	The original text receiver stores resolved string carriers and manages glyph-upload state through this element.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiText_SetMessage|b	messageId	keep	The original text receiver resolves this identifier with Msg_GetString and retains its 0xffff clear sentinel.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_SetRect|o	object	keep	The original rectangle receiver writes this object rectangle and its half-dimension pivot fields.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_SetRect|a	xPosition	keep	The original rectangle receiver stores the low halfword of this coordinate at object offset 0x1c.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_SetRect|b	yPosition	keep	The original rectangle receiver stores the low halfword of this coordinate at object offset 0x1e.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_SetRect|c	width	keep	The original rectangle receiver writes this width at 0x20 and derives its pivot using the unchanged arithmetic shift.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_SetRect|d	height	keep	The original rectangle receiver loads the low stacked halfword for height at 0x22 and its half-height pivot.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiObj_ShowTree|o	object	keep	The original receiver starts this object visibility transition and traverses its descendants to do the same.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiWindow_HandleEntryResultsMessageChild|o	messageChild	keep	The original first handler argument supplies the child element-storage address and lifecycle-byte stores.
+param	UiWindow_HandleEntryResultsMessageChild|param:UiWindow_HandleEntryResultsMessageChild|m	message	keep	The original second handler argument supplies the dispatch word and initialization pointer.
+local	UiWindow_HandleEntryResultsMessageChild|local:UiWindow_HandleEntryResultsMessageChild:line13|r	layoutRect	keep	This local retains the selected layout header used for signed coordinate and unsigned dimension loads.
+local	UiWindow_HandleEntryResultsMessageChild|local:UiWindow_HandleEntryResultsMessageChild:line14|k	layoutResourceAddress	keep	This word retains the constructor layout resource address and passes it unchanged to the layout builder.
