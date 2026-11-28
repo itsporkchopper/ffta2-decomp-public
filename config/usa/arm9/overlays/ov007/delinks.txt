@@ -28,7 +28,7 @@ src/ov007/ClanPub_AreCappedThresholdsMet.c:
     complete
     .text       start:0x02133120 end:0x021331d4
 
-src/ov007/func_ov007_021331d4.c:
+src/ov007/ClanPub_CalculateBaseSlotEvaluationValue.c:
     complete
     .text       start:0x021331d4 end:0x021332e4
 
@@ -220,7 +220,7 @@ src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c:
     complete
     .text       start:0x02136e9c end:0x02136f9c
 
-src/ov007/func_ov007_02133624.c:
+src/ov007/ClanPub_DoesLeadSlotMeetScaledEntryThreshold.c:
     complete
     .text       start:0x02133624 end:0x021336ac
 

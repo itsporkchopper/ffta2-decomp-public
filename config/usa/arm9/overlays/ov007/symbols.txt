@@ -4,7 +4,7 @@ ClanPub_DrawSharedSubDisplayTask kind:function(arm,size=0xc) addr:0x02133000
 ClanPub_GetEntryEvaluationScale kind:function(arm,size=0x8c) addr:0x0213300c
 ClanPub_BuildEntryEvaluationThresholds kind:function(arm,size=0x88) addr:0x02133098
 ClanPub_AreCappedThresholdsMet kind:function(arm,size=0xb4) addr:0x02133120
-func_ov007_021331d4 kind:function(arm,size=0x110) addr:0x021331d4
+ClanPub_CalculateBaseSlotEvaluationValue kind:function(arm,size=0x110) addr:0x021331d4
 ClanPub_GetUnitEvaluationComparisonValue kind:function(arm,size=0x84) addr:0x021332e4
 ClanPub_UnitMatchesEvaluationGroup kind:function(arm,size=0x8c) addr:0x02133368
 ClanPub_ClassifyUnitEvaluationGroupMatch kind:function(arm,size=0x8c) addr:0x021333f4
@@ -14,7 +14,7 @@ ClanPub_CalculateLeadSlotEvaluationValue kind:function(arm,size=0x4c) addr:0x021
 ClanPub_CalculateLeadSlotEvaluationRatio kind:function(arm,size=0x6c) addr:0x0213357c
 ClanPub_GetLeadSlotEvaluationComparisonByte kind:function(arm,size=0x10) addr:0x021335e8
 ClanPub_AreSlotThresholdsMet kind:function(arm,size=0x2c) addr:0x021335f8
-func_ov007_02133624 kind:function(arm,size=0x88) addr:0x02133624
+ClanPub_DoesLeadSlotMeetScaledEntryThreshold kind:function(arm,size=0x88) addr:0x02133624
 ClanPub_GetMemberSlotEvaluationComparisonByte kind:function(arm,size=0x10) addr:0x021336ac
 ClanPub_CalculateMemberSlotEvaluationValue kind:function(arm,size=0x4c) addr:0x021336bc
 ClanPub_BuildEntrySlotEvaluations kind:function(arm,size=0x2bc) addr:0x02133708
@@ -351,7 +351,7 @@ data_ov007_0214276f kind:data(any) addr:0x0214276f
 gMenuWidgetPanelDisplayVariantTextureRectIndexBase kind:data(any) addr:0x02142770
 gMenuWidgetPanelDisplayVariantTextureRectIndices kind:data(any) addr:0x02142771
 data_ov007_02142776 kind:data(any) addr:0x02142776
-data_ov007_02142778 kind:data(any) addr:0x02142778
+gMenuWidgetPanelDisplayVariantPaletteIndexBase kind:data(any) addr:0x02142778
 gMenuWidgetPanelDisplayVariantPaletteIndices kind:data(any) addr:0x02142779
 data_ov007_0214277e kind:data(any) addr:0x0214277e
 gMenuWidgetPanelValueElementIds kind:data(any) addr:0x02142780
