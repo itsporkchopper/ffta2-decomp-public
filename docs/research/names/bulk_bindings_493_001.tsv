@@ -1,0 +1,2 @@
+field	MenuUnitSprite_CreateProjectedAnimation|field:MenuUnitSpriteEntryAccess.pad4|pad4	spriteInstanceStorage	keep	The original entry 0x4 region receives the complete 0x54-byte sprite-instance initialization and is then attached to the newly created animation.
+field	MenuUnitSprite_CreateProjectedAnimation|field:MenuUnitAnimationContextAccess.w140|w140	entryNoticeTrigger	keep	The original word at runtime 0x140 latches the animation-0x19 condition and the sole qualified getter consumer selects the entry-notice window without clearing it.

@@ -1,0 +1,11 @@
+field	Auction_RunRecordChoiceLoop|field:G.p|p	runtime	keep	Original OV004 loads gAuction plus 0x8 as the runtime pointer for signed area selection, bidder state and choice-loop controls.
+type	Auction_RunRecordChoiceLoop|type|G	AuctionRecordChoiceGlobalPrefixView	keep	This 12-byte prefix retains two raw words before the runtime pointer loaded at 0x8 in the original OV004 body.
+field	Auction_RunRecordChoiceLoop|field:O.fn|fn	yieldCallback	keep	Original OV004 invokes the task callback word at 0xc with 1 or 4 while waiting for runtime and widget progress.
+type	Auction_RunRecordChoiceLoop|type|O	AuctionRecordChoiceTaskPrefixView	keep	This 16-byte task prefix preserves three raw words before the original yield callback at 0xc.
+param	Auction_RunRecordChoiceLoop|param:Auction_RunRecordChoiceLoop|o	task	keep	Original incoming r0 is retained for the yield callback and passed to the screen-fade, choice-message and bidder-sequence helpers.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line49|h1	areaAssignmentWidget	keep	Original UiObj_Create binds Auction_HandleAreaAssignmentDisplayMessage to this widget and retains it for visibility and destruction requests.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line50|r4	itemIconBankIndex	keep	Original Auction_LoadItemIconAndGetBankIndex returns this bank index and the loop passes it unchanged to Auction_ReleaseItemIcon.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line50|hh	recordItemId	keep	Original OV004 loads this unsigned item halfword from saved state 0x2c plus twice the signed selected area for text and icon setup.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line51|q	auctionRuntime	keep	This pointer aliases the original auction runtime while reading and updating its signed selection index and area list.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line52|r5	auctionSavedState	keep	Original Auction_GetSavedState supplies this retained pointer for the selected area item halfword lookup.
+local	Auction_RunRecordChoiceLoop|local:Auction_RunRecordChoiceLoop:line101|t2	assignmentGroupIndex	keep	This exact inner local preserves Auction_GetAssignmentGroupIndex output for Auction_GetAssignmentGroupFlagMaskOne before r10 is reused as a message ID.

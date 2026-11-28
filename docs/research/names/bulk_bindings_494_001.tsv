@@ -1,0 +1,30 @@
+field	PartyMenu_ProcessTask|field:PartyMenuContextFlags.b1|b1	viewRequestPending	keep	The original view-request state sets this signed bit and the view-completion state waits for it to clear before continuing.
+field	PartyMenu_ProcessTask|field:PartyMenuContextFlags.b2|b2	unitMessageRefreshPending	keep	The original cursor and entry changes set this signed bit and successful unit-message refresh paths clear it.
+field	PartyMenu_ProcessTask|field:PartyMenuContextFlags.b4|b4	cancelInputEnabled	keep	The original cancel branch tests this signed bit before accepting cancel input and otherwise retains the task state.
+field	PartyMenu_ProcessTask|field:PartyMenuContextFlags.b7|b7	skipMapViewMoveWait	keep	The original map-move wait accepts an unfinished move when this signed bit is set and clears it before resuming.
+field	PartyMenu_ProcessTask|field:PartyMenuEntryAccess.o|o	unit	keep	The original entry word at 0x0 is forwarded as the unit to both unit-property and unit-message receivers.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.tab|tab	entryRecords	keep	The unchanged 25-pointer entry view supplies the selected entry and the matching entry-selection helper forwards its unit.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.fc8|fc8	listHitTestResumeWindowAddress	keep	The original word at 0xc8 is passed as a window address to the list hit-test resume helper and then cleared.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.h600|h600	returnViewCode	keep	The original halfword at 0x600 stores the view to revisit and is copied back into requestedViewCode on the return path.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.b604|b604	mapViewLayoutMode	keep	The original byte at 0x604 selects the camera-layout mode passed to PartyMenu_MoveMapViewForLayout.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.b609|b609	selectedEntryIndex	keep	The original signed byte at 0x609 indexes the selected entry and the entry-selection helper stores its matched index there.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.b60d|b60d	requestedUnitType	keep	The original unit-type selection stores the chosen row value as a byte at 0x60d and the commit helper forwards it to Unit_ChangeType.
+field	PartyMenu_ProcessTask|field:PartyMenuTaskContextAccess.b612|b612	messageWindowFlags	keep	The original byte at 0x612 is forwarded unchanged to message creation and polling flags with their low-bit tests preserved.
+param	PartyMenu_ProcessTask|param:in_box|px	pointX	keep	The inline helper compares this point X with its inclusive horizontal rectangle bounds.
+param	PartyMenu_ProcessTask|param:in_box|py	pointY	keep	The inline helper compares this point Y with its inclusive vertical rectangle bounds.
+param	PartyMenu_ProcessTask|param:in_box|l	rectangleLeft	keep	The inline helper uses this signed left bound and adds the supplied width to form the right endpoint.
+param	PartyMenu_ProcessTask|param:in_box|t	rectangleTop	keep	The inline helper uses this signed top bound and adds the supplied height to form the bottom endpoint.
+param	PartyMenu_ProcessTask|param:in_box|w	rectangleWidth	keep	The inline helper adds this signed width to the left coordinate without changing its arithmetic.
+param	PartyMenu_ProcessTask|param:in_box|h	rectangleHeight	keep	The inline helper adds this signed height to the top coordinate without changing its arithmetic.
+local	PartyMenu_ProcessTask|local:in_box:line165|r	rectangleRight	keep	The inline helper computes this inclusive right endpoint as left plus width.
+local	PartyMenu_ProcessTask|local:in_box:line166|b	rectangleBottom	keep	The inline helper computes this inclusive bottom endpoint as top plus height.
+param	PartyMenu_ProcessTask|param:flag_set|v	value	keep	The inline helper tests whether this value intersects the supplied mask.
+param	PartyMenu_ProcessTask|param:flag_set|m	mask	keep	The inline helper intersects this mask with the value before producing its zero or nonzero result.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|px	touchPointX	keep	The original touch path compares the horizontal touch byte with the projected cursor rectangle bounds.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|py	touchPointY	keep	The original touch path compares the vertical touch byte with the projected cursor rectangle bounds.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|l	cursorRectLeft	keep	The original touch path subtracts sixteen from the signed projected cursor X to form the left bound.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|t	cursorRectTop	keep	The original touch path subtracts eight from the signed projected cursor Y to form the top bound.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|r	cursorRectRight	keep	The original touch path adds 32 to the left coordinate and accepts equality at this right endpoint.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line469|bb	cursorRectBottom	keep	The original touch path adds sixteen to the top coordinate and accepts equality at this bottom endpoint.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line657|u	defaultNumberAnimationComplete	keep	The original state 0x31 retains the default-number animation-complete result while polling the other animation.
+local	PartyMenu_ProcessTask|local:PartyMenu_ProcessTask:line658|w	equipmentCostAnimationComplete	keep	The original state 0x31 tests the physical equipment-cost poll result before advancing the signed delay counter.

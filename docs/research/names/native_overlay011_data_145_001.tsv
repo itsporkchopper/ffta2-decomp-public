@@ -1,0 +1,1 @@
+data	data_ov011_02143de8	gMenuUnitListEntryNoticeTrigger	keep	Released OV011 storage at 0x02143de8 is exactly four bytes, cleared by the 0x14c runtime initialization and latched by projected-entry creation for the getter-gated notice path under unchanged raw unit guards.

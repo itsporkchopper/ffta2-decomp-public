@@ -1,0 +1,1 @@
+param	UnitActor_LoadAnimation|param:UnitActor_LoadAnimation|d	secondaryLayerPaletteLoadingEnabled	keep	Original sixth word argument is forwarded through animation bindings into ordinary and projection setters for flag 0x10000, which enables later-layer palette upload and selection.

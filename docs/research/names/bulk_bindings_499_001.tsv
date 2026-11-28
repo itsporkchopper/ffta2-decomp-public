@@ -1,0 +1,83 @@
+field	ItemSelect_HandleCategoryPanelMessage|field:L.p|p	transitionHalfwordPairs	keep	The original loop copies four pairs of halfwords into this sixteen-byte carrier before the receiver consumes two eight-byte descriptors.
+type	ItemSelect_HandleCategoryPanelMessage|type|L	CategoryPanelTransitionPairStorage	keep	The unchanged sixteen-byte carrier preserves four halfword pairs representing the two original transition descriptors.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.h1c|h1c	xPosition	keep	The original signed halfword at object 0x1c is added to the tab element signed X for the hit-rectangle left edge.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.h1e|h1e	yPosition	keep	The original signed halfword at object 0x1e is added to the tab element signed Y for the hit-rectangle top edge.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.b7c|b7c	itemSelectObjectKind	keep	The original initialization writes category-panel kind 0x14 and the close-tree receiver dispatches on this byte.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f80_0|f80_0	ready	keep	The original message-five path sets this ready bit after registering the hit rectangles and the readiness query reads it.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f80_1|f80_1	closeRequested	keep	The close-tree setter assigns this signed request bit and original message eight hides the tree before clearing it.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f80_2|f80_2	closeRequestLatched	keep	The original close-tree receiver tests this latch to avoid duplicate requests and sets it alongside the close-request bit.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f80_3|f80_3	closed	keep	The original message-six path sets this closed bit and the closed-state query reads it.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f80_4|f80_4	destroyOnClose	keep	The original message-six path tests this signed one-bit field before destroying the category-panel object.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.f84|f84	hitRectManagerStorage	keep	The original manager at 0x84 receives the complete 0x144-byte initialization and tab hit rectangles before registration.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.b1c9|b1c9	selectedCategoryIndex	keep	The category-selection receiver validates the selected index and stores its low byte at object 0x1c9.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.b1ca|b1ca	categoryCount	keep	The original category-count halfword is narrowed into this byte and later byte-loaded as the unchecked tab-loop bound.
+field	ItemSelect_HandleCategoryPanelMessage|field:O.b1cb|b1cb	categoryIds	keep	The original unchecked loop stores category ID bytes in this unchanged eight-byte array used by category selection.
+type	ItemSelect_HandleCategoryPanelMessage|type|O	ItemCategoryPanelView	keep	The unchanged category-panel view matches the constructor size 0x1d4 and retains its hit-manager storage and unchecked category array.
+field	ItemSelect_HandleCategoryPanelMessage|field:Msg.f0|f0	messageId	keep	The original handler dispatches initialization and lifecycle cases on this first message word.
+field	ItemSelect_HandleCategoryPanelMessage|field:Msg.f4|f4	argument0	keep	The original initialization loads this message word as the creation-argument pointer.
+type	ItemSelect_HandleCategoryPanelMessage|type|Msg	CategoryPanelMessagePrefixView	keep	The unchanged eight-byte message prefix exposes the dispatch word and first argument carrier.
+field	ItemSelect_HandleCategoryPanelMessage|field:Row.b4|b4	categoryId	keep	The original category ID is byte-loaded at table base plus 0x4 plus index times sixteen with its header bias preserved.
+type	ItemSelect_HandleCategoryPanelMessage|type|Row	ItemCategoryIdStrideView	keep	The unchanged sixteen-byte access view retains the original table-base bias and category ID at 0x4.
+field	ItemSelect_HandleCategoryPanelMessage|field:H.h0|h0	categoryCount	keep	The original table count is halfword-loaded before byte storage in the category-panel count field.
+field	ItemSelect_HandleCategoryPanelMessage|field:H.h2|h2	selectedCategoryIndex	keep	The original initial category index is halfword-loaded and masked to a byte before category selection.
+type	ItemSelect_HandleCategoryPanelMessage|type|H	CategoryTablePrefixView	keep	The unchanged sixteen-byte table prefix exposes only the two header halfwords while its remaining bytes stay raw.
+field	ItemSelect_HandleCategoryPanelMessage|field:A.f4|f4	categoryTable	keep	The original creation record supplies this table pointer for count, selection and biased category-row accesses.
+field	ItemSelect_HandleCategoryPanelMessage|field:A.f8|f8	layoutResource	keep	The original creation record forwards this resource word to layout lookup with layout ID 0xc.
+type	ItemSelect_HandleCategoryPanelMessage|type|A	CategoryPanelCreationArgs	keep	The original constructor supplies the unchanged twelve-byte creation record containing its raw byte, category table and layout resource.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.h4|h4	layoutOriginX	keep	The original layout-header halfword at 0x4 is sign-extended into the object X argument.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.h6|h6	layoutOriginY	keep	The original layout-header halfword at 0x6 is sign-extended into the object Y argument.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.h8|h8	layoutWidth	keep	The original layout-header halfword at 0x8 is zero-extended into the object width argument.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.ha|ha	layoutHeight	keep	The original layout-header halfword at 0xa is zero-extended into the object height argument.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.hc|hc	elementX	keep	The original runtime-element halfword at 0xc is sign-extended and added to the object X for hit testing.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.he|he	elementY	keep	The original runtime-element halfword at 0xe is sign-extended and added to the object Y for hit testing.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.h10|h10	elementWidth	keep	The original runtime-element halfword at 0x10 is zero-extended and added to the hit-rectangle left edge.
+field	ItemSelect_HandleCategoryPanelMessage|field:Z.h12|h12	elementHeight	keep	The original runtime-element halfword at 0x12 is zero-extended and added to the hit-rectangle top edge.
+field	ItemSelect_HandleCategoryPanelMessage|field:E.f8|f8	flagsAndWeights	keep	The runtime element word contains the two render weights and control bits while this handler clears only visibility mask 0x400000.
+type	ItemSelect_HandleCategoryPanelMessage|type|E	CategoryTabElementPrefixView	keep	The unchanged twelve-byte runtime-element prefix reaches the mixed render-control word used by the single-category hide path.
+type	ItemSelect_HandleCategoryPanelMessage|type|Rc	CategoryPanelHitRect	keep	The complete sixteen-byte rectangle contains the four signed coordinate words passed to HitRects_Add.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The receiver stores the built element array and layout metadata through this embedded storage pointer.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElements_BuildFromLayout|b	layoutResource	keep	The receiver uses this resource with the layout ID to find the layout header.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original supplies layout ID 0xc as this receiver argument.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The receiver forwards this owning object when initializing child-list elements.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElement_FindById|p	elementStorage	keep	The receiver searches the element array and count reached through this storage pointer.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_SetRect|o	object	keep	The receiver writes the rectangle and derived half-width and half-height into this object.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_SetRect|a	xPosition	keep	The receiver stores this signed caller halfword at object offset 0x1c.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_SetRect|b	yPosition	keep	The receiver stores this signed caller halfword at object offset 0x1e.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_SetRect|c	width	keep	The receiver stores this width and derives the object half-width from it.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_SetRect|d	height	keep	The receiver stores this halfword height and derives the object half-height from it.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElement_SetVisibleWithChildren|e	element	keep	The receiver changes visibility on this runtime element and its associated children.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiElement_SetVisibleWithChildren|v	visible	keep	The receiver assigns this value to the element and child visibility bits.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Init|p	hitRectManager	keep	The receiver clears exactly 0x144 bytes of manager storage and enables its input byte.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiImage_SetTextureRectIndex|e	imageElement	keep	The receiver writes the texture-rectangle index into this runtime image element.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiImage_SetTextureRectIndex|v	textureRectIndex	keep	The original passes a byte-narrowed atlas index and the receiver stores its low byte.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Add|p	hitRectManager	keep	The receiver appends a rectangle to this manager using its signed count and original 16-entry capacity check.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Add|r	rectangle	keep	The receiver copies the four coordinate words from this rectangle before clipping them to the display bounds.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Add|n	flags	keep	The receiver stores this argument as the appended rectangle flags and the original caller supplies mask 4.
+param	ItemSelect_HandleCategoryPanelMessage|param:ItemSelect_SetCategorySelection|o	categoryPanel	keep	The receiver updates this panel selected index and selected-tab visibility.
+param	ItemSelect_HandleCategoryPanelMessage|param:ItemSelect_SetCategorySelection|v	selectedIndex	keep	The receiver validates this category index against the stored byte count before narrowing and storing it.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_ConfigureTransitions|o	object	keep	The receiver configures both transition slots in this object.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_ConfigureTransitions|p	descriptors	keep	The receiver reads two eight-byte transition descriptors through this pointer.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_ShowTree|o	object	keep	The original forwards the category-panel object to this lifecycle receiver.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Register|p	hitRectManager	keep	The receiver registers or removes this manager pointer in the shared hit-rectangle registry.
+param	ItemSelect_HandleCategoryPanelMessage|param:HitRects_Unregister|p	hitRectManager	keep	The receiver registers or removes this manager pointer in the shared hit-rectangle registry.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_Destroy|o	object	keep	The original forwards the category-panel object to this lifecycle receiver.
+param	ItemSelect_HandleCategoryPanelMessage|param:UiObj_HideTree|o	object	keep	The original forwards the category-panel object to this lifecycle receiver.
+param	ItemSelect_HandleCategoryPanelMessage|param:ItemSelect_HandleCategoryPanelMessage|o	categoryPanel	keep	The original object argument supplies category tabs, hit-manager storage and lifecycle bits throughout the handler.
+param	ItemSelect_HandleCategoryPanelMessage|param:ItemSelect_HandleCategoryPanelMessage|m	message	keep	The original message argument supplies the dispatch word and initialization argument carrier.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line98|a	creationArgs	keep	The original initialization casts message word 0x4 to the category-table and layout creation record.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line99|z	layoutHeader	keep	The original layout-builder return supplies signed origin and unsigned dimensions through the header view.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line100|rc	tabHitRect	keep	The original stack rectangle combines signed panel and tab positions with unsigned tab dimensions.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line101|l	transitionPair	keep	The original stack carrier receives all sixteen transition-preset bytes before configuration of both slots.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line102|fp	layoutResource	keep	The original creation-record word at 0x8 supplies the resource forwarded to the layout builder.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line103|n16	sourceCategoryCount	keep	The original source count is halfword-loaded into this word before low-byte category-count storage.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line104|i	tabIndex	keep	The original index first hides leading tabs and then scans all stored category entries.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line105|n	hiddenTabCount	keep	The original hidden-tab count is eight minus the low byte of the source category count.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line106|off	tabTableByteOffset	keep	The original index plus hidden-tab count is multiplied by six to address both tab ID tables.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line107|v	categoryId	keep	The original strided category byte supplies both the stored category ID and its texture-pair calculation.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line108|cb	categoryIdsOut	keep	The original pointer addresses the unchanged eight-byte category-ID output array before unchecked stores.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line109|tid	selectedTabElementId	keep	The original halfword table load supplies the selected-tab element ID for element lookup.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line110|id	textureRectIndex	keep	The original category-derived texture index is masked to a byte and its successor is independently byte-masked.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line111|e	selectedTabElement	keep	The original selected-tab element pointer supplies texture setup and signed position with unsigned hit-rectangle dimensions.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line138|rows	categoryTable	keep	The original initialization reloads the creation-record table pointer before the biased sixteen-byte-stride category read.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line145|k	categoryTextureRectBaseIndex	keep	The original category texture-pair arithmetic uses the constant base index 0x34.
+local	ItemSelect_HandleCategoryPanelMessage|local:ItemSelect_HandleCategoryPanelMessage:line149|zz	tabBounds	keep	The unchanged runtime-element projection reads signed positions and unsigned dimensions independently of the layout-header uses.
