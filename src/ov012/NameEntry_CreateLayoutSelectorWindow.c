@@ -3,23 +3,23 @@
 extern void NameEntry_HandleLayoutSelectorMessage(void);
 extern void UiObj_Create(u32, u32, void *, void *);
 
-void NameEntry_CreateLayoutSelectorWindow(u8 a, u8 b, u32 c, u32 d, u32 e)
+void NameEntry_CreateLayoutSelectorWindow(u8 nameEntryMode, u8 selectedLayoutIndex, u32 initialFocusIndex, u32 layoutResourceAddress, u32 parentWindowAddress)
 {
     struct {
-        u8 a;
-        u8 b;
-        u32 c;
-        u32 d;
-        u32 e;
+        u8 nameEntryMode;
+        u8 selectedLayoutIndex;
+        u32 initialFocusIndex;
+        u32 layoutResourceAddress;
+        u32 parentWindowAddress;
         u32 pad;
-        void *p;
+        void *initArguments;
         u32 pad2;
-    } s;
-    s.a = a;
-    s.b = b;
-    s.c = c;
-    s.d = d;
-    s.e = e;
-    s.p = &s;
-    UiObj_Create(0, 0x94, NameEntry_HandleLayoutSelectorMessage, &s.pad);
+    } layoutSelectorCreationStorage;
+    layoutSelectorCreationStorage.nameEntryMode = nameEntryMode;
+    layoutSelectorCreationStorage.selectedLayoutIndex = selectedLayoutIndex;
+    layoutSelectorCreationStorage.initialFocusIndex = initialFocusIndex;
+    layoutSelectorCreationStorage.layoutResourceAddress = layoutResourceAddress;
+    layoutSelectorCreationStorage.parentWindowAddress = parentWindowAddress;
+    layoutSelectorCreationStorage.initArguments = &layoutSelectorCreationStorage;
+    UiObj_Create(0, 0x94, NameEntry_HandleLayoutSelectorMessage, &layoutSelectorCreationStorage.pad);
 }

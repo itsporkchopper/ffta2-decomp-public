@@ -41,7 +41,7 @@ typedef struct UiListDrawView {
     u16 width;
     u16 height;
     u8 pad24[0x60];
-    void *drawContext;
+    void *itemDrawCallbackContext;
     u8 pad88[0x0c];
     s16 cellWidth;
     s16 cellHeight;
@@ -108,7 +108,7 @@ colbody:
     columnOffsetX = listWidget->cellWidth * col;
     if (UiRect_TestOverlap(&viewportRect, &cellRect) == 0) goto step;
     UiElements_RestoreEnabledFlags(elementStorage);
-    if (drawCallback(listWidget->drawContext, elementStorage, &cellContext, itemIndex) == 0) {
+    if (drawCallback(listWidget->itemDrawCallbackContext, elementStorage, &cellContext, itemIndex) == 0) {
         (*processedCellCount)++;
         goto next;
     }

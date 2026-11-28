@@ -8,9 +8,9 @@ typedef struct NameEntryKeyboardListView {
     u16 width;
     u16 height;
     u8 pad1[0x7c - 0x24];
-    u8 *p7c;
+    u8 *rowRenderObject;
     u8 pad2[0xa0 - 0x80];
-    s16 ha0;
+    s16 itemCount;
     u8 pad3[0xc4 - 0xa2];
     u32 c4;
 } NameEntryKeyboardListView;
@@ -21,27 +21,27 @@ typedef struct NameEntryKeyboardWindowView {
     s16 y;
     u8 pad1[0x24 - 0x20];
     u8 sub[0x80 - 0x24];
-    s32 f0 : 1;
-    s32 f1 : 1;
-    s32 f2 : 1;
-    s32 f3 : 1;
-    s32 f4 : 1;
+    s32 ready : 1;
+    s32 closeRequested : 1;
+    s32 closeStarted : 1;
+    s32 closeComplete : 1;
+    s32 destroyAfterClose : 1;
     s32 fpad : 27;
-    u8 b84;
-    u8 b85;
-    u8 b86;
+    u8 nameEntryMode;
+    u8 gridLayout;
+    u8 gridVariant;
     u8 visibleRowCount;
     u8 visibleColumnCount;
     u8 pad2;
-    s16 h8a;
-    s32 w8c;
-    s32 w90;
+    s16 keyboardCellCount;
+    s32 focusedRow;
+    s32 focusedColumn;
     u8 pad3[4];
-    s32 g0 : 1;
-    s32 g1 : 1;
-    s32 g2 : 1;
+    s32 inputBlocked : 1;
+    s32 cellMessageRefreshPending : 1;
+    s32 suppressNextNavigationSound : 1;
     s32 gpad : 29;
-    NameEntryKeyboardListView *child;
+    NameEntryKeyboardListView *keyboardList;
     u32 messageRecipient;
     s32 listOriginX;
     s32 listOriginY;
@@ -50,7 +50,7 @@ typedef struct NameEntryKeyboardWindowView {
 } NameEntryKeyboardWindowView;
 
 typedef struct NameEntryKeyboardInitArgs {
-    u8 b0;
+    u8 nameEntryMode;
     u8 gridLayout;
     u8 gridVariant;
     u8 pad;
@@ -118,42 +118,42 @@ s32 NameEntry_HandleKeyboardWindowMessage(NameEntryKeyboardWindowView *window, N
     case 1:
         initArgs = message->arg;
         *(u32 *)((u8 *)window + 0x98) = 0;
-        window->b84 = initArgs->b0;
-        window->b85 = 4;
-        window->b86 = 0;
-        window->w8c = -1;
-        window->w90 = -1;
+        window->nameEntryMode = initArgs->nameEntryMode;
+        window->gridLayout = 4;
+        window->gridVariant = 0;
+        window->focusedRow = -1;
+        window->focusedColumn = -1;
         window->messageRecipient = initArgs->messageRecipient;
         if (window != 0) UiElements_SetTextBufferSlotBlockCount(window->sub, 2);
         layoutRect = func_sel(window, initArgs->layoutResourceId);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
-        window->child = (NameEntryKeyboardListView *)((u32 *)UiElement_FindById(window->sub, 0))[5];
-        UiList_SetItemDrawCallback(window->child, NameEntry_PrepareKeyboardCell);
-        UiList_SetScrollAndSelection(window->child, 0, 0, 0);
-        if (window->child != 0) window->child->c4 |= 0x40;
-        window->listOriginX = window->x + window->child->x;
-        window->listOriginY = window->y + window->child->y;
-        window->listEndX = window->listOriginX + window->child->width;
-        window->listEndY = window->listOriginY + window->child->height;
-        window->visibleRowCount = UiList_GetVisibleRowCount(window->child);
-        window->visibleColumnCount = UiList_GetVisibleColumnCount(window->child);
-        window->h8a = window->child ? window->child->ha0 : 0;
+        window->keyboardList = (NameEntryKeyboardListView *)((u32 *)UiElement_FindById(window->sub, 0))[5];
+        UiList_SetItemDrawCallback(window->keyboardList, NameEntry_PrepareKeyboardCell);
+        UiList_SetScrollAndSelection(window->keyboardList, 0, 0, 0);
+        if (window->keyboardList != 0) window->keyboardList->c4 |= 0x40;
+        window->listOriginX = window->x + window->keyboardList->x;
+        window->listOriginY = window->y + window->keyboardList->y;
+        window->listEndX = window->listOriginX + window->keyboardList->width;
+        window->listEndY = window->listOriginY + window->keyboardList->height;
+        window->visibleRowCount = UiList_GetVisibleRowCount(window->keyboardList);
+        window->visibleColumnCount = UiList_GetVisibleColumnCount(window->keyboardList);
+        window->keyboardCellCount = window->keyboardList ? window->keyboardList->itemCount : 0;
         NameEntry_SetKeyboardGridLayout(window, initArgs->gridLayout);
         NameEntry_SetKeyboardGridVariant(window, initArgs->gridVariant);
         NameEntry_SetKeyboardFocus(window, initArgs->focusRow, initArgs->focusColumn);
-        if (window != 0) window->g0 = 1;
+        if (window != 0) window->inputBlocked = 1;
         transitions = gNameEntryKeyboardTransitions;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_ShowTree(window);
-        if (window->child->p7c != 0) *(u32 *)(window->child->p7c + 0x70) = 0x4a38;
+        if (window->keyboardList->rowRenderObject != 0) *(u32 *)(window->keyboardList->rowRenderObject + 0x70) = 0x4a38;
         break;
     case 5:
-        window->f0 = 1;
+        window->ready = 1;
         break;
     case 8:
-        if (window->f1) {
+        if (window->closeRequested) {
             UiObj_HideTree(window);
-            window->f1 = 0;
+            window->closeRequested = 0;
         }
         break;
     case 13:
@@ -164,8 +164,8 @@ s32 NameEntry_HandleKeyboardWindowMessage(NameEntryKeyboardWindowView *window, N
             focusRow = cellIndex / columnCount;
             focusColumn = cellIndex % columnCount;
             NameEntry_SetKeyboardFocus(window, focusRow, focusColumn);
-            if (!window->g2) Sound_PlayMenuEffect(8);
-            window->g2 = 0;
+            if (!window->suppressNextNavigationSound) Sound_PlayMenuEffect(8);
+            window->suppressNextNavigationSound = 0;
             outgoingMessage[0] = 0x13;
             outgoingMessage[1] = 0;
             outgoingMessage[2] = focusRow | (focusColumn << 16);
@@ -185,8 +185,8 @@ s32 NameEntry_HandleKeyboardWindowMessage(NameEntryKeyboardWindowView *window, N
         }
         break;
     case 6:
-        window->f3 = 1;
-        if (window->f4) UiObj_Destroy(window);
+        window->closeComplete = 1;
+        if (window->destroyAfterClose) UiObj_Destroy(window);
         break;
     default:
         return Stub_ReturnZero(window, 0);

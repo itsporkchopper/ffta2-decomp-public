@@ -21,14 +21,14 @@ typedef struct UiListNavigationView {
     u8 confirmTextPanelId;
     u8 cancelTextPanelId;
     u8 padc0[4];
-    s32 c0 : 2;
+    s32 scrollbarSideMode : 2;
     s32 c2 : 2;
     s32 c4 : 3;
     s32 scrollbarEnabled : 1;
     u32 selectionChangedLatch : 1;
     s32 b9 : 1;
-    s32 b10 : 1;
-    s32 b11 : 1;
+    s32 outsideTouchCancelEnabled : 1;
+    s32 outsideTouchPending : 1;
 } UiListNavigationView;
 typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 selectionChangedLatch : 1; } UiListSignedNavigationFlagAccess;
 
@@ -43,7 +43,7 @@ extern s32 UiList_GetTopRowStartIndex(UiListNavigationView *listWidget);
 extern s32 UiList_SetCursorAndScrollFromIndices(UiListNavigationView *listWidget, s32 firstVisibleIndex, s32 selectedIndex);
 extern s32 UiList_UpdateScrollOffset(UiListNavigationView *listWidget, s32 a, s32 b);
 extern s32 UiList_BacktrackRowsPastItemEnd(UiListNavigationView *listWidget, s32 changed);
-extern s32 _s32_div_f(s32 a, s32 b);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
 
 static inline s32 posf(UiListNavigationView *list)
 {
@@ -64,7 +64,7 @@ static inline s32 posB(UiListNavigationView *list)
 #pragma opt_propagation off
 s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 navigationKeys, s32 flag, u16 touchInputBits)
 {
-    u8 touchPosition[2];
+    u8 touchYX[2];
     s32 visibleColumns;
     s32 changed;
     s32 r6;
@@ -94,20 +94,20 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     previousScrollColumn = list->scrollColumn;
     if (flag != 0) goto L41c0;
     if (list->hitRects == 0) goto L41c0;
-    if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) == 0) goto L41c0;
+    if (Touch_GetPos(&touchYX[1], &touchYX[0]) == 0) goto L41c0;
     if ((touchInputBits & 5) == 0) goto L3f0c;
-    r6 = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 1);
-    hitRectIndex = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 6);
+    r6 = HitRects_FindAt(list->hitRects, touchYX[1], touchYX[0], 1);
+    hitRectIndex = HitRects_FindAt(list->hitRects, touchYX[1], touchYX[0], 6);
     if (r6 != -1) {
-        list->b11 = 0;
+        list->outsideTouchPending = 0;
     }
     if ((touchInputBits & 4) != 0) {
         list->selectionChangedLatch = 0;
         list->c2 = 0;
-        if (r6 != -1 || hitRectIndex != -1 || HitRects_HasOtherHitAt(list->hitRects, touchPosition[1], touchPosition[0]) != 0) {
-            list->b11 = 0;
+        if (r6 != -1 || hitRectIndex != -1 || HitRects_HasOtherHitAt(list->hitRects, touchYX[1], touchYX[0]) != 0) {
+            list->outsideTouchPending = 0;
         } else {
-            list->b11 = 1;
+            list->outsideTouchPending = 1;
         }
     }
     if (r6 == -1) goto L3fc4;
@@ -128,13 +128,13 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     goto L3fc4;
 L3f0c:
     if ((touchInputBits & 2) == 0) goto L3fc4;
-    t = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 1);
+    t = HitRects_FindAt(list->hitRects, touchYX[1], touchYX[0], 1);
     if (t != -1) {
         if (((UiListSignedNavigationFlagAccess *)list)->selectionChangedLatch == 0) {
             *keyMask = list->confirmKeyMask;
         }
     } else {
-        if (list->b11 != 0 && list->b10 != 0) {
+        if (list->outsideTouchPending != 0 && list->outsideTouchCancelEnabled != 0) {
             *keyMask = list->cancelKeyMask;
         } else if (list->cancelTextPanelId != 0) {
             if (UiTextPanel_GetTouchStateById(list->cancelTextPanelId) == 3) {
@@ -152,11 +152,11 @@ L3f0c:
 L3fc4:
     if (list->scrollbarEnabled == 0 || list->hasScrollableRows == 0) goto L41c0;
     if ((touchInputBits & 0xc) == 0) goto L41c0;
-    if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) == 0) goto L41c0;
-    r6 = HitRects_FindFilteredIndexAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
-    hitRectIndex = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
+    if (Touch_GetPos(&touchYX[1], &touchYX[0]) == 0) goto L41c0;
+    r6 = HitRects_FindFilteredIndexAt(list->hitRects, touchYX[1], touchYX[0], 2);
+    hitRectIndex = HitRects_FindAt(list->hitRects, touchYX[1], touchYX[0], 2);
     if (r6 != -1) {
-        list->b11 = 0;
+        list->outsideTouchPending = 0;
     }
     if (list->hasScrollableRows != 0 && r6 == 0) {
         s32 scrollbarInnerHeight;
@@ -188,7 +188,7 @@ L3fc4:
         hitRectByteOffset = hitRectIndex * 0x14;
         hitRectY0Base = list->hitRects + 4;
         hitRectTop = *(s32 *)(hitRectY0Base + hitRectByteOffset);
-        s = touchPosition[0] - hitRectTop;
+        s = touchYX[0] - hitRectTop;
         thumbBottomOffset = thumbCenterOffset + thumbHeight / 2;
         if (s > thumbBottomOffset) {
             if ((list->c2 & 2) == 0) {

@@ -1,55 +1,55 @@
 #include "types.h"
 
-typedef struct { u8 a; u8 b; u8 c; } E3;
-typedef struct { E3 e[2]; } L6;
-typedef struct { u8 t[3]; } L3;
-typedef struct { u8 b[16]; } B16;
+typedef struct { u8 minimumKeyboardRow; u8 maximumKeyboardRow; u8 preferredKeyboardRow; } NameEntryActionFocusKeyboardRowMapRecord;
+typedef struct { NameEntryActionFocusKeyboardRowMapRecord actionRowMappings[2]; } NameEntryActionFocusKeyboardRowMapStorage;
+typedef struct { u8 keyboardColumns[3]; } NameEntryLayoutFocusKeyboardColumnMapStorage;
+typedef struct { u8 keyboardColumns[16]; } NameEntryTextSlotKeyboardColumnMapStorage;
 
 typedef struct {
     u8 pad[0x86];
-    u8 f86;
+    u8 keyboardLayout;
     u8 pad2[0x90 - 0x87];
-    u8 f90;
+    u8 rememberedFocusGroup;
     u8 pad3[3];
     u16 f94;
     u16 f96;
     u8 pad4[0x1e4 - 0x98];
-    void *a;
+    void *keyboard;
     u32 pad5[3];
-    void *d;
-} O;
+    void *textSlots;
+} NameEntryFocusNavigationWindowPrefixView;
 
 extern u8 gNameEntryFirstActionVisualVariantCount[];
-extern B16 gNameEntryTextSlotFocusKeyboardColumns;
+extern NameEntryTextSlotKeyboardColumnMapStorage gNameEntryTextSlotFocusKeyboardColumns;
 extern void NameEntry_GetKeyboardGridDimensions(void *, s32 *, s32 *);
 extern s32 NameEntry_GetTextCursorIndex(void *);
-extern void NameEntry_SetInputFocus(O *, u32, s32);
+extern void NameEntry_SetInputFocus(NameEntryFocusNavigationWindowPrefixView *, u32, s32);
 extern void Sound_PlayMenuEffect(u32);
 
 #pragma opt_strength_reduction off
-u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGroup, u32 direction, s32 sourceFocus)
+u32 NameEntry_NavigateInputFocus(NameEntryFocusNavigationWindowPrefixView *window, u32 destinationGroup, u32 sourceGroup, u32 direction, s32 sourceFocus)
 {
-    B16 tab;
+    NameEntryTextSlotKeyboardColumnMapStorage textSlotKeyboardColumnMap;
     s32 rowCount, columnCount;
-    L6 l;
-    L3 m;
+    NameEntryActionFocusKeyboardRowMapStorage actionKeyboardRowMap;
+    NameEntryLayoutFocusKeyboardColumnMapStorage layoutKeyboardColumnMap;
     s32 destinationFocus, keyboardRow, keyboardColumn;
     u8 *pa, *pb;
 
-    l = *(L6 *)(gNameEntryFirstActionVisualVariantCount + 0xd0);
-    m = *(L3 *)(gNameEntryFirstActionVisualVariantCount + 0xd6);
-    tab = gNameEntryTextSlotFocusKeyboardColumns;
+    actionKeyboardRowMap = *(NameEntryActionFocusKeyboardRowMapStorage *)(gNameEntryFirstActionVisualVariantCount + 0xd0);
+    layoutKeyboardColumnMap = *(NameEntryLayoutFocusKeyboardColumnMapStorage *)(gNameEntryFirstActionVisualVariantCount + 0xd6);
+    textSlotKeyboardColumnMap = gNameEntryTextSlotFocusKeyboardColumns;
     if (destinationGroup == sourceGroup) return 0;
-    NameEntry_GetKeyboardGridDimensions(window->a, &rowCount, &columnCount);
+    NameEntry_GetKeyboardGridDimensions(window->keyboard, &rowCount, &columnCount);
     switch (destinationGroup) {
     case 0:
         if (sourceGroup == 2) {
             if (sourceFocus < 0 || sourceFocus >= 2) return 0;
-            if (window->f90 == 0) {
+            if (window->rememberedFocusGroup == 0) {
                 keyboardRow = window->f94;
-                window->f90 = 5;
+                window->rememberedFocusGroup = 5;
             } else {
-                keyboardRow = l.e[sourceFocus].c;
+                keyboardRow = actionKeyboardRowMap.actionRowMappings[sourceFocus].preferredKeyboardRow;
                 if (keyboardRow >= rowCount) keyboardRow = rowCount - 1;
             }
             switch (direction) {
@@ -64,11 +64,11 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
             }
         } else if (sourceGroup == 1) {
             if (sourceFocus < 0 || sourceFocus >= 3) return 0;
-            if (window->f90 == 0) {
+            if (window->rememberedFocusGroup == 0) {
                 keyboardColumn = window->f96;
-                window->f90 = 5;
+                window->rememberedFocusGroup = 5;
             } else {
-                keyboardColumn = m.t[sourceFocus];
+                keyboardColumn = layoutKeyboardColumnMap.keyboardColumns[sourceFocus];
                 if (keyboardColumn >= columnCount) keyboardColumn = columnCount - 1;
             }
             switch (direction) {
@@ -82,11 +82,11 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
                 return 0;
             }
         } else if (sourceGroup == 3) {
-            if (window->f90 == 0) {
+            if (window->rememberedFocusGroup == 0) {
                 keyboardColumn = window->f96;
-                window->f90 = 5;
+                window->rememberedFocusGroup = 5;
             } else {
-                keyboardColumn = tab.b[sourceFocus];
+                keyboardColumn = textSlotKeyboardColumnMap.keyboardColumns[sourceFocus];
                 if (keyboardColumn >= columnCount) keyboardColumn = columnCount - 1;
             }
             switch (direction) {
@@ -103,16 +103,16 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
         destinationFocus = keyboardRow | (keyboardColumn << 16);
         break;
     case 1:
-        destinationFocus = window->f86;
+        destinationFocus = window->keyboardLayout;
         switch (sourceGroup) {
         case 0:
             window->f94 = sourceFocus;
             window->f96 = sourceFocus >> 16;
-            window->f90 = sourceGroup;
+            window->rememberedFocusGroup = sourceGroup;
             break;
         case 2:
             *(s32 *)&window->f94 = sourceFocus;
-            window->f90 = sourceGroup;
+            window->rememberedFocusGroup = sourceGroup;
             break;
         }
         break;
@@ -125,7 +125,7 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
             sourceFocus = 0;
             goto cond;
         body:
-            if (keyboardRow >= l.e[sourceFocus].a && keyboardRow <= ((E3 *)&l.e[0].b)[sourceFocus].a) {
+            if (keyboardRow >= actionKeyboardRowMap.actionRowMappings[sourceFocus].minimumKeyboardRow && keyboardRow <= ((NameEntryActionFocusKeyboardRowMapRecord *)&actionKeyboardRowMap.actionRowMappings[0].maximumKeyboardRow)[sourceFocus].minimumKeyboardRow) {
                 destinationFocus = sourceFocus;
                 goto done;
             }
@@ -134,7 +134,7 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
             if (sourceFocus < 2) goto body;
         done:
             if (destinationFocus == -1) return 0;
-            window->f90 = 0;
+            window->rememberedFocusGroup = 0;
             window->f94 = keyboardRow & 0xff;
             window->f96 = keyboardColumn & 0xff;
             break;
@@ -151,21 +151,21 @@ u32 NameEntry_NavigateInputFocus(O *window, u32 destinationGroup, u32 sourceGrou
             case 3:
                 return 0;
             }
-            window->f90 = 5;
+            window->rememberedFocusGroup = 5;
             break;
         }
         break;
     case 3:
-        destinationFocus = NameEntry_GetTextCursorIndex(window->d);
+        destinationFocus = NameEntry_GetTextCursorIndex(window->textSlots);
         switch (sourceGroup) {
         case 0:
             window->f94 = sourceFocus;
             window->f96 = sourceFocus >> 16;
-            window->f90 = sourceGroup;
+            window->rememberedFocusGroup = sourceGroup;
             break;
         case 2:
             *(s32 *)&window->f94 = sourceFocus;
-            window->f90 = sourceGroup;
+            window->rememberedFocusGroup = sourceGroup;
             break;
         }
         break;

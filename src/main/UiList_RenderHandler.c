@@ -33,7 +33,7 @@ typedef struct UiListScrollbarRenderPrefixView {
     s16 scrollbarXOffset;
     s32 scrollbarDepthBase;
     u8 padb4[0x10];
-    s32 lo : 2;
+    s32 scrollbarSideMode : 2;
     s32 mid : 5;
     s32 scrollbarEnabled : 1;
 } UiListScrollbarRenderPrefixView;
@@ -42,8 +42,8 @@ typedef struct UiListRenderObjectView {
     u8 pad0[4];
     UiListScrollbarRenderPrefixView *list;
     u8 pad8[0x14];
-    s16 x;
-    s16 y;
+    s16 xOffset;
+    s16 yOffset;
     u8 pad20[0x24];
     void *renderContext;
 } UiListRenderObjectView;
@@ -74,14 +74,14 @@ s32 UiList_RenderHandler(UiListRenderObjectView *renderObject, s32 *message)
         scrollbar.trackColorIndex = list->scrollbarTrackColorIndex;
         scrollbar.thumbColorIndex = list->scrollbarThumbColorIndex;
         scrollbar.zTranslation = -list->scrollbarDepthBase;
-        if (list->lo == 0) {
+        if (list->scrollbarSideMode == 0) {
             scrollbarSideOffset += list->width - 7;
         }
         scrollbarSideOffset += list->scrollbarXOffset;
-        scrollbarX = -renderObject->x;
+        scrollbarX = -renderObject->xOffset;
         scrollbarX += scrollbarSideOffset;
         scrollbar.xPosition = scrollbarX;
-        scrollbar.yPosition = -renderObject->y;
+        scrollbar.yPosition = -renderObject->yOffset;
         scrollbar.rowCount = list->rowCount;
         visibleRowCount = UiList_GetVisibleRowCount(list);
         scrollbar.visibleRowCount = visibleRowCount;
