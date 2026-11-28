@@ -11,8 +11,8 @@
                                   aligning both listings (0 = MATCH); use it
                                   to rank variants in order/permutation searches
     match.py add FUNC...          register each FUNC's source as a complete delinks file
-    match.py add-unit SRC FUNC... [--data-range SECTION START_SYMBOL END_SYMBOL]
-                                  verify and register a translation unit replacing contiguous sources
+    match.py add-unit SRC [FUNC...] [--data-range SECTION START_SYMBOL END_SYMBOL]
+                                  verify and register contiguous functions and/or data
     match.py args FUNC [SRC]      per call: registers the ROM sets up, what the
                                   callee reads, and the draft's argument counts
     match.py diff FUNC [SRC]      kind of difference left: size, pool, registers,

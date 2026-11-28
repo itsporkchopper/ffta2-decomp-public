@@ -1,30 +1,93 @@
 #!/usr/bin/env python3
-"""Define absolute symbols in the generated LCF.
+"""Add source-declared absolute symbols and relative aliases to the LCF.
 
-    lcf_abs.py LCF SYMS
+    lcf_abs.py LCF ABS_SYMS [ALIASES]
 
-SYMS lists one `abs_XXXXXXXX` name per line (written by configure.py from the
-registered sources). Each becomes `abs_XXXXXXXX = 0xXXXXXXXX;` at the top of
-SECTIONS. Sources use them to reproduce literal-pool words that hold a bare
-constant with no relocation: `extern char abs_0000000b[]; f((s32)abs_0000000b);`
-compiles to `ldr r0, =abs_0000000b`, which links to the word 0xb.
+ABS_SYMS lists the abs_XXXXXXXX names collected by configure.py. Sources
+can declare an interior data label with this comment:
+
+    // linker-alias: gInterior gTable 4 .rodata
+
+configure.py adds the compiled object name to the generated ALIASES file.
+The relative assignment follows that input section, after MWLD has placed
+the base symbol.
 """
 from __future__ import annotations
+
+import re
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
+from typing import NamedTuple
+
+ALIAS_MARKER = "/* source linker alias */"
+
+
+class LinkerAlias(NamedTuple):
+    base: str
+    offset: int
+    object_name: str
+    section: str
+
+
+def source_aliases(src: Path, text: str) -> dict[str, LinkerAlias]:
+    aliases = {}
+    for directive in re.findall(r"^\s*// linker-alias:([^\n]*)", text, re.M):
+        fields = directive.split()
+        if len(fields) != 4:
+            raise ValueError(f"{src}: expected linker-alias NAME BASE OFFSET SECTION")
+        name, base, offset, section = fields
+        if name in aliases or not all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) for n in (name, base)):
+            raise ValueError(f"{src}: invalid or duplicate linker alias {name}")
+        offset = int(offset, 0)
+        if offset <= 0 or section not in {".rodata", ".data", ".bss"}:
+            raise ValueError(f"{src}: linker alias {name} needs a positive offset in a data section")
+        aliases[name] = LinkerAlias(base, offset, src.with_suffix(".o").name, section)
+    return aliases
+
+
+def read_aliases(path: Path) -> dict[str, LinkerAlias]:
+    aliases = {}
+    for line in path.read_text().splitlines():
+        name, base, offset, object_name, section = line.split()
+        if name in aliases:
+            raise ValueError(f"duplicate linker alias {name}")
+        aliases[name] = LinkerAlias(base, int(offset, 0), object_name, section)
+    return aliases
+
+
+def add_symbols(text: str, names: list[str], aliases: dict[str, LinkerAlias]) -> str:
+    by_selector = defaultdict(list)
+    for name, (base, offset, object_name, section) in aliases.items():
+        by_selector[f"{object_name}({section})"].append(f"{name} = {base} + {offset:#x}; {ALIAS_MARKER}")
+    counts = Counter()
+    out = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("abs_") or stripped.endswith(ALIAS_MARKER):
+            continue
+        out.append(line)
+        if stripped == "SECTIONS {":
+            out.extend(f"    {n} = 0x{n[4:]};" for n in names)
+        if stripped in by_selector:
+            counts[stripped] += 1
+            indent = line[:len(line) - len(line.lstrip())]
+            out.extend(indent + assignment for assignment in by_selector[stripped])
+    for selector in by_selector:
+        if counts[selector] != 1:
+            raise ValueError(f"expected exactly one linker input section {selector}")
+    return "\n".join(out) + "\n"
 
 
 def main() -> int:
     lcf, syms = Path(sys.argv[1]), Path(sys.argv[2])
-    names = [s for s in syms.read_text().split() if s]
-    text = lcf.read_text()
-    lines = [l for l in text.splitlines() if not l.strip().startswith("abs_")]
-    out = []
-    for l in lines:
-        out.append(l)
-        if l.strip() == "SECTIONS {":
-            out.extend(f"    {n} = 0x{n[4:]};" for n in names)
-    lcf.write_text("\n".join(out) + "\n")
+    try:
+        aliases = read_aliases(Path(sys.argv[3])) if len(sys.argv) > 3 else {}
+        text = add_symbols(lcf.read_text(), syms.read_text().split(), aliases)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    lcf.write_text(text)
     return 0
 
 

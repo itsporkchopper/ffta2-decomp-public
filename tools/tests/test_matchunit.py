@@ -1,6 +1,7 @@
 """Grouped registration checks for section order and relocated data."""
 import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -8,6 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import match
 import matchunit
+from lcf_abs import LinkerAlias
 
 
 class PlacementTests(unittest.TestCase):
@@ -49,3 +51,45 @@ class DataTests(unittest.TestCase):
     def test_wrong_relocated_function_pointer_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "bytes differ"):
             self.verify_table(4)
+
+
+class AliasTests(unittest.TestCase):
+    def test_exported_array_covers_an_alias_at_the_configured_offset(self):
+        config = {
+            "gTable": match.Sym("gTable", "main", 0x2000, 0, "data", ""),
+            "gInterior": match.Sym("gInterior", "main", 0x2004, 0, "data", ""),
+        }
+        elf = (bytes(8), [dict(name=".rodata", type=1, size=8, off=0)],
+               [dict(name="gTable", bind=1, shndx=0, value=0, size=8)], {})
+        args = (elf, {0: 0x2000}, {".rodata": (0x2000, 0x2008)}, "main", config)
+        with patch.object(match, "module_image", return_value=(0x2000, bytes(8))), \
+                patch.object(match, "load_relocs", return_value={}):
+            matchunit.verify_data(*args, {"gInterior": LinkerAlias("gTable", 4, "Table.o", ".rodata")})
+            with self.assertRaisesRegex(ValueError, "configured interior"):
+                matchunit.verify_data(*args, {"gInterior": LinkerAlias("gTable", 2, "Table.o", ".rodata")})
+
+
+class RegistrationTests(unittest.TestCase):
+    def test_data_only_unit_registers_and_rejects_a_second_range_for_the_same_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "build").mkdir()
+            src = root / "src/main/Table.c"
+            src.parent.mkdir(parents=True)
+            src.touch()
+            path = root / "delinks.txt"
+            path.write_text("    .rodata     start:0x00002000 end:0x00003000 kind:rodata align:4\n")
+            config = {name: match.Sym(name, "main", addr, 0, "data", "")
+                      for name, addr in (("gTable", 0x2000), ("gNext", 0x2004), ("gEnd", 0x2008))}
+            elf = (bytes(4), [dict(name=".rodata", type=1, flags=2, align=4, size=4, off=0)], [], {})
+            with patch.object(match, "ROOT", root), patch.object(match, "load_symbols", return_value=config), \
+                    patch.object(match, "module_dirs", return_value=[("main", root)]), \
+                    patch.object(match, "compiler_overrides", return_value={}), \
+                    patch.object(match, "compile_src", return_value=(True, "")), \
+                    patch.object(match, "read_elf", return_value=elf), patch.object(matchunit, "verify_data"):
+                matchunit.register(src, [], [(".rodata", "gTable", "gNext")])
+                registered = path.read_text()
+                self.assertIn("src/main/Table.c:\n    complete\n    .rodata     start:0x00002000 end:0x00002004", registered)
+                with self.assertRaisesRegex(ValueError, "already registered"):
+                    matchunit.register(src, [], [(".rodata", "gNext", "gEnd")])
+                self.assertEqual(path.read_text(), registered)

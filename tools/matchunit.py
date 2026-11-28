@@ -1,4 +1,4 @@
-"""Verify and register a translation unit replacing contiguous C sources."""
+"""Verify and register a C translation unit against the original image."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 import match
+from lcf_abs import source_aliases
 
 DATA_SECTIONS = {".bss", ".data", ".rodata"}
 # The generated section selectors leave these compiler sections unmapped.
@@ -44,14 +45,25 @@ def elf_placement(sections, ranges):
     return placement
 
 
-def verify_data(elf, placement, ranges, module, config_symbols):
+def verify_data(elf, placement, ranges, module, config_symbols, aliases=None):
     data, sections, symbols, relocs = elf
     exported = {s["name"]: s for s in symbols if s["bind"] == 1 and s["shndx"] in placement}
+    aliases = aliases or {}
+    for name, alias in aliases.items():
+        wanted = config_symbols.get(name)
+        actual = exported.get(alias.base)
+        if (name in exported or wanted is None or wanted.module != module or wanted.kind not in ("data", "bss")
+                or actual is None or sections[actual["shndx"]]["name"] != alias.section
+                or not 0 < alias.offset < actual["size"]
+                or placement[actual["shndx"]] + actual["value"] + alias.offset != wanted.addr):
+            raise ValueError(f"linker alias {name} does not match the configured interior data symbol")
     for name, (start, end) in ranges.items():
         if name == ".text":
             continue
         for sym in config_symbols.values():
             if sym.module != module or sym.kind not in ("bss", "data") or not start <= sym.addr < end:
+                continue
+            if sym.name in aliases:
                 continue
             actual = exported.get(sym.name)
             if actual is None or sections[actual["shndx"]]["name"] != name \
@@ -94,28 +106,27 @@ def verify_data(elf, placement, ranges, module, config_symbols):
 
 def register(src, names, data_ranges):
     cfg = match.load_symbols()
-    if len(set(names)) != len(names) or len(names) < 2:
-        raise ValueError("provide at least two distinct functions")
-    funcs = [cfg[name] for name in names]
-    funcs.sort(key=lambda sym: sym.addr)
-    first = funcs[0]
-    module, mode = first.module, first.mode
-    overrides = match.compiler_overrides()
-    version = overrides.get(first.name, match.MWCC_DEFAULT)
+    if len(set(names)) != len(names) or (len(names) < 2 and not data_ranges):
+        raise ValueError("provide distinct functions and at least two functions or a data range")
+    funcs = sorted((cfg[name] for name in names), key=lambda sym: sym.addr)
+    module = funcs[0].module if funcs else cfg[data_ranges[0][1]].module
     rel = src.resolve().relative_to(match.ROOT)
     thumb = src.name.endswith(".thumb.c")
-    if rel.parts[:2] != ("src", module) or src.suffix != ".c" or thumb != (mode == "thumb"):
-        raise ValueError("source path must be in the owning module and have the matching mode suffix")
-    end = first.addr
-    for sym in funcs:
-        if sym.kind != "function" or sym.module != module or sym.mode != mode or sym.addr != end:
-            raise ValueError("functions must be contiguous and share a module and instruction mode")
-        if overrides.get(sym.name, match.MWCC_DEFAULT) != version:
-            raise ValueError("functions must use the same compiler")
-        end += sym.size
-    if overrides.get(src.name.split(".")[0], match.MWCC_DEFAULT) != version:
-        raise ValueError(f"{src.name} must select compiler {version} in the normal build")
-    ranges = {".text": (first.addr, end)}
+    mode = "thumb" if thumb else "arm"
+    if rel.parts[:2] != ("src", module) or src.suffix != ".c":
+        raise ValueError("source must be a C file in the owning module")
+    overrides = match.compiler_overrides()
+    version = overrides.get(src.name.split(".")[0], match.MWCC_DEFAULT)
+    ranges = {}
+    if funcs:
+        start = end = funcs[0].addr
+        for sym in funcs:
+            if sym.kind != "function" or sym.module != module or sym.mode != mode or sym.addr != end:
+                raise ValueError("functions must be contiguous and share the source module and instruction mode")
+            if overrides.get(sym.name, match.MWCC_DEFAULT) != version:
+                raise ValueError(f"{src.name} must select the compiler used by {sym.name}")
+            end += sym.size
+        ranges[".text"] = start, end
     for section, start_name, end_name in data_ranges:
         start, end = cfg[start_name], cfg[end_name]
         if section not in DATA_SECTIONS or section in ranges or start.module != module \
@@ -137,7 +148,7 @@ def register(src, names, data_ranges):
                 raise ValueError(f"{sym.name} is at the wrong offset in the grouped object")
             if not match.check(sym.name, src, version, quiet=True, obj=obj):
                 raise ValueError(f"{sym.name} does not match")
-        verify_data(elf, placement, ranges, module, cfg)
+        verify_data(elf, placement, ranges, module, cfg, source_aliases(src, src.read_text()))
 
     path = dict(match.module_dirs())[module] / "delinks.txt"
     suffix = ".thumb.c" if thumb else ".c"
@@ -164,6 +175,8 @@ def register(src, names, data_ranges):
             if set(old) == {".text"} and prior.get(heading) == old[".text"]:
                 replaced.add(heading)
                 continue
+            if heading == f"{rel}:":
+                raise ValueError(f"{rel} is already registered with a different range")
             for name, (start, end) in old.items():
                 if name in ranges and start < ranges[name][1] and ranges[name][0] < end:
                     raise ValueError(f"{name} overlaps {heading}")
@@ -177,7 +190,7 @@ def register(src, names, data_ranges):
 def main(argv):
     parser = argparse.ArgumentParser(prog="match.py add-unit", description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("functions", nargs="+")
+    parser.add_argument("functions", nargs="*")
     parser.add_argument("--data-range", nargs=3, action="append", default=[],
                         metavar=("SECTION", "START_SYMBOL", "END_SYMBOL"))
     args = parser.parse_args(argv)

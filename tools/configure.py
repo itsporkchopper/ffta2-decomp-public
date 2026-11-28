@@ -20,6 +20,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lcf_abs import source_aliases
+
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
 
@@ -147,20 +149,30 @@ class Ninja:
 
 
 ABS_SYMS = "build/abs_syms.txt"
+LCF_ALIASES = "build/lcf_aliases.txt"
 
 
-def write_abs_syms(srcs) -> None:
-    """Collect abs_XXXXXXXX names used by built sources (see tools/lcf_abs.py).
-    The file is rewritten only when the set changes, so the LCF step reruns
-    only then."""
+def write_lcf_symbols(srcs) -> None:
+    """Collect source symbol directives and refresh changed LCF inputs."""
     names = set()
+    aliases = {}
     for src in srcs:
-        names.update(re.findall(r"\babs_[0-9a-f]{8}\b", Path(src).read_text(errors="replace")))
-    text = "".join(f"{n}\n" for n in sorted(names))
-    p = Path(ABS_SYMS)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    if not p.exists() or p.read_text() != text:
-        p.write_text(text)
+        text = src.read_text(errors="replace")
+        names.update(re.findall(r"\babs_[0-9a-f]{8}\b", text))
+        for name, alias in source_aliases(src, text).items():
+            if name in aliases:
+                raise ValueError(f"{src}: duplicate linker alias {name}")
+            aliases[name] = alias
+    outputs = {
+        ABS_SYMS: "".join(f"{n}\n" for n in sorted(names)),
+        LCF_ALIASES: "".join(f"{name} {alias.base} {alias.offset:#x} {alias.object_name} {alias.section}\n"
+                             for name, alias in sorted(aliases.items())),
+    }
+    for name, text in outputs.items():
+        path = Path(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_text() != text:
+            path.write_text(text)
 
 
 def main() -> int:
@@ -194,7 +206,7 @@ def main() -> int:
            description="mwasm $in")
     n.rule("delink", f"{DSD} delink --config-path {CONFIG}", description="delink")
     n.rule("lcf", f"{DSD} lcf --config-path {CONFIG} && {PYTHON} tools/lcf_abs.py "
-                  f"{delinks['arm9_lcf_file']} {ABS_SYMS}", description="lcf")
+                  f"{delinks['arm9_lcf_file']} {ABS_SYMS} {LCF_ALIASES}", description="lcf")
     n.rule("mwld", f"{WIBO} {LD} {' '.join(LD_FLAGS)} @{delinks['arm9_objects_file']} "
                    f"{delinks['arm9_lcf_file']} -o $out", description="link")
     n.rule("rom_config", f"{DSD} rom config --elf $in --config {CONFIG}", description="rom config")
@@ -205,10 +217,10 @@ def main() -> int:
     n.rule("configure", f"{PYTHON} tools/configure.py" + (" --bugfix" if args.bugfix else ""),
            generator="1", description="configure")
 
-    n.build(["build.ninja"], "configure", implicit=["tools/configure.py", OVERRIDES, *cfgs, *map(str, sources())])
+    n.build(["build.ninja"], "configure", implicit=["tools/configure.py", "tools/lcf_abs.py", OVERRIDES, *cfgs, *map(str, sources())])
     n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml", DSD])
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
-            inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, "tools/lcf_abs.py"])
+            inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, LCF_ALIASES, "tools/lcf_abs.py"])
 
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
@@ -216,7 +228,7 @@ def main() -> int:
     # Headers and the emulator/compiler binaries are inputs too, so an
     # incremental build (land.sh reuses one tree) recompiles when they change.
     headers = [str(h) for d in include_dirs() for h in sorted(Path(d).rglob("*.h"))]
-    write_abs_syms([src for src in built_sources if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
+    write_lcf_symbols(src for src in built_sources if f"{BUILD}/{src.with_suffix('.o')}" in wanted)
     overrides = compiler_overrides()
     for src in built_sources:
         obj = f"{BUILD}/{src.with_suffix('.o')}"
