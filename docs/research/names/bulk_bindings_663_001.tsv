@@ -1,0 +1,18 @@
+field	EventScript_GetWorldMapShipLineTravelMode|field:S.f39|f39	worldMapShipLineTravelMode	keep	The original loads the byte at 0x39 whose nonzero value selects ship-line resources and the WorldMap ship-line travel task.
+field	EventScript_SetWorldMapShipLineTravelMode|field:S.f39|f39	worldMapShipLineTravelMode	keep	The original stores the byte at 0x39 supplied by the ship-line opcode and queried by WorldMap resource and travel paths.
+param	EventScript_SetWorldMapShipLineTravelMode|param:EventScript_SetWorldMapShipLineTravelMode|v	travelMode	keep	The original stores the u8 r0 input at 0x39 after the ship-line opcode loads operand byte 0x2.
+field	EventScript_GetOriginSceneSelector|field:S.f3a|f3a	originSceneSelector	keep	The original loads the byte at 0x3a written from the origin-scene opcode selector separately from its mapped scene ID.
+field	EventScript_SetOriginSceneSelector|field:S.f3a|f3a	originSceneSelector	keep	The original stores the byte at 0x3a directly from the origin-scene opcode selector while retaining the separate mapped scene ID.
+param	EventScript_SetOriginSceneSelector|param:EventScript_SetOriginSceneSelector|v	sceneSelector	keep	The original stores the u8 r0 selector at 0x3a after the origin-scene opcode passes its raw operand byte.
+field	EventScript_GetDefaultOriginSceneId|field:S.f2c|f2c	defaultOriginSceneId	keep	The original loads the halfword at 0x2c used as the origin scene ID for opcode selector 0xff.
+field	EventScript_SetDefaultOriginSceneId|field:S.f2c|f2c	defaultOriginSceneId	keep	The original stores the halfword at 0x2c supplied by scene setup and used for origin-scene selector 0xff.
+param	EventScript_SetDefaultOriginSceneId|param:EventScript_SetDefaultOriginSceneId|v	sceneId	keep	The original stores the u16 r0 scene ID at 0x2c for the origin-scene default path.
+field	EventScript_GetTransitionQueuedScriptId|field:S.f38|f38	transitionQueuedScriptId	keep	The original loads the byte at 0x38 and transition processing forwards its physical r0 directly to EventScript_Enqueue.
+field	EventScript_SetTransitionQueuedScriptId|field:S.f38|f38	transitionQueuedScriptId	keep	The original stores the byte at 0x38 from transition opcode operand 0x4 for subsequent script enqueueing.
+param	EventScript_SetTransitionQueuedScriptId|param:EventScript_SetTransitionQueuedScriptId|v	scriptId	keep	The original stores the u8 r0 script ID at 0x38 after the transition opcode loads operand byte 0x4.
+field	EventScript_GetTransitionResourceEntryId|field:S.f30|f30	transitionResourceEntryId	keep	The original loads the halfword at 0x30 used by transition processing for entry-resource and menu-entry-definition lookups.
+field	EventScript_SetTransitionResourceEntryId|field:S.f30|f30	transitionResourceEntryId	keep	The original stores the halfword at 0x30 assembled from transition operand bytes 0x2 and 0x3 for entry lookups.
+param	EventScript_SetTransitionResourceEntryId|param:EventScript_SetTransitionResourceEntryId|v	entryId	keep	The original stores the u16 r0 entry ID at 0x30 after the transition opcode combines its two entry operand bytes.
+field	EventScript_GetResumeQueuedScriptId|field:S.f34|f34	resumeQueuedScriptId	keep	The original loads the halfword at 0x34 saved from the queued script and restoration sign-extends it before EventScript_Enqueue.
+field	EventScript_SetResumeQueuedScriptId|field:S.f34|f34	resumeQueuedScriptId	keep	The original stores the halfword at 0x34 from EventScript_PeekQueuedScript for restoration with signed enqueue narrowing.
+param	EventScript_SetResumeQueuedScriptId|param:EventScript_SetResumeQueuedScriptId|v	scriptId	keep	The original stores the u16 r0 script ID at 0x34 after the scene-mode producer narrows the queued script to its low halfword.

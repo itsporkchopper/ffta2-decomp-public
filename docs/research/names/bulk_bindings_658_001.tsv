@@ -1,0 +1,7 @@
+field	EventScript_ClearTaskIndexRecord|field:A.a|a	taskRecordMarker	keep	The original tests record byte zero against 0xff and restores that marker after clearing the next byte.
+type	EventScript_ClearTaskIndexRecord|type|A	EventScriptTaskIndexRecordView	keep	The original separate byte-zero, byte-one and halfword-two literal bases use a four-byte record stride while the sibling roles remain raw.
+param	EventScript_ClearTaskIndexRecord|param:EventScript_ClearTaskIndexRecord|i	taskRecordIndex	keep	The original task destructor forwards context byte 0xf as this four-byte record index without introducing an index bound.
+field	EventScript_InitializeTaskIndexRecords|field:A.a|a	taskRecordMarker	keep	The original initializer writes 0xff to the same leading marker tested and restored by the clear helper.
+type	EventScript_InitializeTaskIndexRecords|type|A	EventScriptTaskIndexRecordView	keep	The original initialization loop writes twenty four-byte records through distinct byte, byte and halfword bases.
+local	EventScript_InitializeTaskIndexRecords|local:EventScript_InitializeTaskIndexRecords:line8|i	taskRecordIndex	keep	The original signed loop index runs from zero through nineteen and is shifted by two for record initialization.
+local	EventScript_InitializeTaskIndexRecords|local:EventScript_InitializeTaskIndexRecords:line9|ff	clearedRecordMarker	keep	The original byte constant 0xff initializes the leading record marker that makes the clear helper return early.

@@ -1,0 +1,1 @@
+func	func_020b5110	Unit_HasResettableType	keep	The original predicate accepts unit types 0x9d through 0xa2 as the exact gate for resetting type to 0x34 and base properties, while the qualified party-menu reset branch and separate tile guards preserve that bounded role.

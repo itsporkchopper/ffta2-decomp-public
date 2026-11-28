@@ -1,0 +1,2 @@
+param	Efx_CopyInstanceStateToContext|param:MI_CpuCopy8|src	source	keep	The original r0 copy operands are instance+0x1a4, instance+0x194 and instance+0x1c4 for the respective sixteen-, sixteen- and four-byte copies.
+param	Efx_CopyInstanceStateToContext|param:MI_CpuCopy8|dst	destination	keep	The original r1 copy operands are the named rotation, context-instance-state and color-modulation destinations while all biased context writes remain separate.
