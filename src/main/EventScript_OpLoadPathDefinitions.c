@@ -1,9 +1,9 @@
 #include "event_script_opcode.h"
 extern void EventPath_LoadDefinitions(u32);
-s32 EventScript_OpLoadPathDefinitions(u32 *o, u8 *p)
+s32 EventScript_OpLoadPathDefinitions(u32 *contextWords, u8 *command)
 {
-    u32 t = gEventScriptOpcodeTable[p[0] | (p[1] << 8)].byteLength;
-    u32 w = p[2] | (p[3] << 8) | (p[4] << 16) | (p[5] << 24);
-    EventPath_LoadDefinitions((w + t) + (o[5] + o[4]));
+    u32 commandByteLength = gEventScriptOpcodeTable[command[0] | (command[1] << 8)].byteLength;
+    u32 relativePathOffset = command[2] | (command[3] << 8) | (command[4] << 16) | (command[5] << 24);
+    EventPath_LoadDefinitions((relativePathOffset + commandByteLength) + (contextWords[5] + contextWords[4]));
     return 0x10;
 }
