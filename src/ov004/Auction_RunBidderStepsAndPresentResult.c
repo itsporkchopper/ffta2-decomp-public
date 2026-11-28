@@ -22,7 +22,7 @@ extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
 extern int Auction_GetBidderListCount(void);
 extern int Task_Create(int, void *, int, int);
-extern void func_ov004_02133fb8(int);
+extern void Auction_WriteFixedOrCopiedSixByTwoTileBlock(int);
 extern void Auction_QueueMainTilemaps(void);
 extern void Graphics_RequestScreenFadeFromFlags(int, int, int);
 extern int Graphics_IsLastRequestedScreenFadeComplete(void);
@@ -38,7 +38,7 @@ extern void Task_Kill(int);
 
 
 #pragma opt_strength_reduction off
-void func_ov004_02138cfc(O *o, u32 id, int val)
+void Auction_RunBidderStepsAndPresentResult(O *o, u32 id, int val)
 {
     int h, t;
     u8 buf[16];
@@ -61,7 +61,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     c.fl &= ~2;
     h = Obj_CreateMessageWindow(&c, buf);
     t = Task_Create(6, Auction_DrawColoredQuadTask, 0x800, o->s);
-    func_ov004_02133fb8(1);
+    Auction_WriteFixedOrCopiedSixByTwoTileBlock(1);
     Auction_QueueMainTilemaps();
     o->fn(4);
     Graphics_RequestScreenFadeFromFlags(0, 0x10, 0);

@@ -80,7 +80,7 @@ extern void *UiElement_GetFollowingElement(void *, s32);
 extern s32 UiElement_GetAssociatedMatchCount(void *);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern void UiElement_SetIntensityWeight(void *, u32);
-extern s32 func_ov003_0213380c(s32);
+extern s32 WorldMap_GetNodeSaveFlag4E0(s32);
 extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern s32 WorldMap_IsAreaEntryEnabled(s32);
@@ -183,7 +183,7 @@ b4:
     i = areaRange->firstNodeIndex;
     goto c5;
 b5:
-    if (func_ov003_0213380c(i) == 0) goto n5;
+    if (WorldMap_GetNodeSaveFlag4E0(i) == 0) goto n5;
     linkedAreaId = gWorldMap->nodeDefinitions[i].linkedAreaId;
     if (linkedAreaId == 0) goto n5;
     linkedAreaRange = gWorldMap->areaNodeRanges + linkedAreaId;
@@ -191,7 +191,7 @@ b5:
     goto c6;
 b6:
     j = gWorldMap->nodeDefinitions[r8].linkedAreaId;
-    if (j != 0 && areaId == j && func_ov003_0213380c(r8) == 0) {
+    if (j != 0 && areaId == j && WorldMap_GetNodeSaveFlag4E0(r8) == 0) {
         *(s8 *)((u8 *)gWorldMap + linkedAreaId + 0x8448) = 1;
     }
     r8++;

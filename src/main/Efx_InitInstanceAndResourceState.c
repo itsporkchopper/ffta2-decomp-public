@@ -22,7 +22,7 @@ typedef struct {
 
 extern EfxInstanceResourceInitializationView gEfxResourceGroupsByType;
 extern u32 gEfxInstancesByType[];
-extern u32 data_02128a00[];
+extern u32 gEfxInitStateZeroedWordPair[];
 extern void MI_CpuFill8(void *, u32, u32);
 
 void Efx_InitInstanceAndResourceState(void)
@@ -47,7 +47,7 @@ c1:
     clearWordIndex = 0;
     goto c2;
 b2:
-    data_02128a00[clearWordIndex] = 0;
+    gEfxInitStateZeroedWordPair[clearWordIndex] = 0;
     clearWordIndex++;
 c2:
     if (clearWordIndex < 2) goto b2;

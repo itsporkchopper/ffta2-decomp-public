@@ -69,7 +69,7 @@ extern void *Auction_GetSavedState(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void WorldMap_LoadAreaMap(WorldMapAreaMapTaskPrefixView *);
 extern s32 SaveData_GetByteVariable(s32);
-extern void func_ov003_021337f4(s32, s32);
+extern void WorldMap_SetNodeSaveFlag4E0(s32, s32);
 extern void WorldMap_UpdateNodeStateEffects(s32);
 extern void WorldMap_ResetNodeEntryPositions(s32);
 extern void WorldMap_DestroyAreaLabel(void);
@@ -146,7 +146,7 @@ void WorldMap_RunAreaMap(WorldMapAreaMapTaskPrefixView *taskContext, s32 animate
     gWorldMap->b8392 = 0;
     WorldMap_LoadAreaMap(yieldContext);
     idx = SaveData_GetByteVariable(0x15);
-    func_ov003_021337f4(idx, 1);
+    WorldMap_SetNodeSaveFlag4E0(idx, 1);
     i = 1;
     for (;;) {
         areaNodeRange = &gWorldMap->areaNodeRanges[i];
@@ -165,7 +165,7 @@ b1:
     {
         s32 nodeByteOffset = i * 0x30;
         if (idx != *(s32 *)(nodeIdFieldBase + nodeByteOffset) && *(s32 *)((u8 *)nodeRuntimeEntryAddress + nodeByteOffset + 0x14) == 9) {
-            func_ov003_021337f4(*(s32 *)(nodeIdFieldBase + nodeByteOffset), 1);
+            WorldMap_SetNodeSaveFlag4E0(*(s32 *)(nodeIdFieldBase + nodeByteOffset), 1);
         }
     }
     i++;

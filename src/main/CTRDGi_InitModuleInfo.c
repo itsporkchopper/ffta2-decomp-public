@@ -2,7 +2,7 @@
 extern struct { u32 f0; } gCtrdgModuleInfoInitStarted;
 extern u16 gCtrdgPrivateWork[];
 extern u8 gCtrdgHeaderBuffer[];
-extern u8 data_021213c4[];
+extern u8 gCtrdgHeaderNintendoLogo[];
 extern vu16 abs_04000300;
 extern u32 OS_SetIrqMask(u32);
 extern void CTRDGi_LockByProcessor(u32, void *);
@@ -65,7 +65,7 @@ c2:
         *(u8 *)0x27fff9b = CTRDG_IsExisting() != 0 ? 1 : 0;
         *(u8 *)0x27fff9a = 1;
     }
-    MIi_CpuCopy32(0xffff0020, data_021213c4, 0x9c);
+    MIi_CpuCopy32(0xffff0020, gCtrdgHeaderNintendoLogo, 0x9c);
     DC_FlushAll();
     CTRDGi_SendtoPxi((((u32)gCtrdgHeaderBuffer - 0x2000000) >> 5 << 6) | 1);
     goto cond;

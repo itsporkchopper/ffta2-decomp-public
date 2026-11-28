@@ -13,7 +13,7 @@ typedef struct {
     u32 f20;
 } S;
 
-extern S data_021219c0;
+extern S gNnsSoundInitState;
 extern u8 gNnsSoundPreSleepCallback[];
 extern u8 gNnsSoundPostSleepCallbackStorageBase[];
 extern void SND_Init(void);
@@ -27,20 +27,20 @@ extern void NnsSound_EndSleep(void);
 
 void NNS_SndInit(void)
 {
-    if (data_021219c0.fc != 0) {
+    if (gNnsSoundInitState.fc != 0) {
         return;
     }
-    data_021219c0.fc = 1;
+    gNnsSoundInitState.fc = 1;
     SND_Init();
-    data_021219c0.f10 = (u32)NnsSound_BeginSleep;
-    data_021219c0.f14 = 0;
-    data_021219c0.f1c = (u32)NnsSound_EndSleep;
-    data_021219c0.f20 = 0;
+    gNnsSoundInitState.f10 = (u32)NnsSound_BeginSleep;
+    gNnsSoundInitState.f14 = 0;
+    gNnsSoundInitState.f1c = (u32)NnsSound_EndSleep;
+    gNnsSoundInitState.f20 = 0;
     PM_PrependPreSleepCallback(gNnsSoundPreSleepCallback);
     PM_AppendPostSleepCallback(gNnsSoundPostSleepCallbackStorageBase);
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
-    data_021219c0.f0 = -1;
-    data_021219c0.f4 = 1;
+    gNnsSoundInitState.f0 = -1;
+    gNnsSoundInitState.f4 = 1;
 }

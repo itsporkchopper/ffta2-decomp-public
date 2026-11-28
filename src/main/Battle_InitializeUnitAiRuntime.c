@@ -26,7 +26,7 @@ extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 Battle_HasFilteredUnitWithTable20Record204Flag(UnitAiRuntimeInitializationView *);
 extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_GetProperty(s32, s32);
-extern s32 func_02062228(s32, s32);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(s32, s32);
 extern s32 Battle_ResolveUnitAiProgramIndex(s32);
 extern s32 FileEntry_LoadFormattedBlocking(AiInitializationWaitContextPrefixView *, const char *, s32, void *);
 extern s32 ScriptVm_GetContextSizeForProgram(s32, s32);
@@ -107,7 +107,7 @@ c1:
         i = 0;
         goto c3a;
     l3a:
-        if (func_02062228(resourceSampleUnits[i], actingUnit) == 0) {
+        if (Unit_HaveDifferentUnitFlagsBit0(resourceSampleUnits[i], actingUnit) == 0) {
             primaryResourceMeanAccumulator += Unit_GetProperty(resourceSampleUnits[i], 0x1d);
             cnt++;
         }
@@ -118,7 +118,7 @@ c1:
         i = 0;
         goto c3b;
     l3b:
-        if (func_02062228(resourceSampleUnits[i], actingUnit) != 0) {
+        if (Unit_HaveDifferentUnitFlagsBit0(resourceSampleUnits[i], actingUnit) != 0) {
             primaryResourceMeanAccumulator += Unit_GetProperty(resourceSampleUnits[i], 0x1d);
             cnt++;
         }

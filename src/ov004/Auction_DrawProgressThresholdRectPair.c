@@ -5,7 +5,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern void UiTexture_DrawIndexedRect(u32, int, int, s16, s16, int, int, int);
 
-void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g)
+void Auction_DrawProgressThresholdRectPair(int a, int b, u8 *c, int d, int e, int f, int g)
 {
     int t, off; s16 y; int gg; u8 *q;
     if (a == 0 || b == 0) return;

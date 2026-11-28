@@ -60,7 +60,7 @@ extern u8 *Auction_GetAssignmentGroupData(s32);
 extern s32 WorldMap_IsAreaEntryEnabled(u32);
 extern s32 Obj_CreateListWindow(NodeMenuListCreationConfigView *, u8 *);
 extern void Obj_DisableChoiceById(s32, u32);
-extern s32 func_0201d61c(void);
+extern s32 Language_GetLeadingByteOne(void);
 extern void Obj_GetRectById(s32, NodeMenuWindowRectPrefixView *);
 extern void Obj_TranslateById(s32, s32, s32);
 extern void Obj_RequestOpenById(s32);
@@ -70,7 +70,7 @@ extern void Obj_ClearCurrentById(s32);
 extern u32 Obj_GetChoiceIndexById(s32);
 extern void Obj_CloseAndDestroy(NodeMenuTaskContextPrefixView *, s32 *, s32);
 extern void WorldMap_RunScreenFade(NodeMenuTaskContextPrefixView *, u32);
-extern void func_0201f578(u32, u32);
+extern void Scene_SetTableEntryThirdWord(u32, u32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void WorldMap_ExitAndRequestScene(NodeMenuTaskContextPrefixView *, s32);
 extern void WorldMap_ResetAuctions(void);
@@ -177,7 +177,7 @@ void WorldMap_RunNodeMenu(NodeMenuTaskContextPrefixView *taskContext, u32 unused
     choiceListData[0] = listConfiguration.configuredVisibleRowCount;
     menuWindowId = Obj_CreateListWindow(&listConfiguration, choiceListData);
     if (EventScript_GetSavedEventState() < 0x5a && k >= 0) Obj_DisableChoiceById(menuWindowId, k & 0xff);
-    if (func_0201d61c() != 0 && k >= 0) Obj_DisableChoiceById(menuWindowId, k & 0xff);
+    if (Language_GetLeadingByteOne() != 0 && k >= 0) Obj_DisableChoiceById(menuWindowId, k & 0xff);
     Obj_GetRectById(menuWindowId, &menuRectangle);
     Obj_TranslateById(menuWindowId, 0, (s16)(u16)(0x58 - (menuRectangle.heightPixels / 2)));
     Obj_RequestOpenById(menuWindowId);
@@ -203,17 +203,17 @@ void WorldMap_RunNodeMenu(NodeMenuTaskContextPrefixView *taskContext, u32 unused
     if (r5 != 0) {
         if (a == i) {
             WorldMap_RunScreenFade(taskContext, 0x21);
-            func_0201f578(4, 1);
+            Scene_SetTableEntryThirdWord(4, 1);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(4));
         }
         if (b == i) {
             WorldMap_RunScreenFade(taskContext, 0x21);
-            func_0201f578(4, 2);
+            Scene_SetTableEntryThirdWord(4, 2);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(3));
         }
         if (c == i) {
             WorldMap_RunScreenFade(taskContext, 1);
-            func_0201f578(4, 4);
+            Scene_SetTableEntryThirdWord(4, 4);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(5));
         }
         if (auctionChoiceIndex == i) {
@@ -224,7 +224,7 @@ void WorldMap_RunNodeMenu(NodeMenuTaskContextPrefixView *taskContext, u32 unused
                 auctionState->ba1 |= 8;
             }
             WorldMap_RefreshAuctionLineup(SaveData_GetByteVariable(0x16));
-            func_0201f578(4, 3);
+            Scene_SetTableEntryThirdWord(4, 3);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(2));
         }
         if (scriptActionChoiceIndex == i) {

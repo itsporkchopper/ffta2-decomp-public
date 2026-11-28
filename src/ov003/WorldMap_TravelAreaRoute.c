@@ -23,7 +23,7 @@ extern float WorldMap_EvalCubicSpline(float splineParameter, s32 pointCount, voi
 extern s32 WorldMap_GetDirectionSequence(float targetX, float targetY, float originX, float originY);
 extern void WorldMap_ResetNodeEntryPositions(s32 selectedNodeIndex);
 extern void WorldMap_PlaySound(u32 encodedSoundId);
-extern void func_ov003_021337f4(u32 globalNodeIndex, u32 b);
+extern void WorldMap_SetNodeSaveFlag4E0(u32 globalNodeIndex, u32 b);
 extern u32 WorldMap_ProcessNodeEventActions(u32 *taskContext, s32 nodeIndex, s32 allowActionSound);
 extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
 extern float _fsqrt(float value);
@@ -132,7 +132,7 @@ jcond:
         WorldMap_ResetNodeEntryPositions(gWorldMap->cursorNodeIndex);
         nodeEffectKind = gWorldMap->b244[currentNodeIndex];
         if (nodeEffectKind == 0) nodeEffectKind = gWorldMap->nodeEntries[currentNodeIndex].kind;
-        if (nodeEffectKind != 0xa && nodeEffectKind != 0xb) func_ov003_021337f4(globalNodeIndex, 1);
+        if (nodeEffectKind != 0xa && nodeEffectKind != 0xb) WorldMap_SetNodeSaveFlag4E0(globalNodeIndex, 1);
         if ((WorldMap_ProcessNodeEventActions(taskContext, currentNodeIndex, 0) & 1) != 0) {
             return WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
         }

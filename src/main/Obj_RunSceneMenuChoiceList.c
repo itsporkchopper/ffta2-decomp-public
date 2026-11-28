@@ -24,8 +24,8 @@ extern u32 Obj_CreateListWindow(UiSceneMenuListParameters *b, UiSceneMenuChoiceD
 extern void Obj_SetCurrentById(u32 h);
 extern void Obj_RequestOpenById(u32 h);
 extern void Obj_DisableChoiceById(u32 h, u32 f);
-extern s32 func_0201d61c(void);
-extern s32 func_0201d62c(void);
+extern s32 Language_GetLeadingByteOne(void);
+extern s32 Language_GetLeadingByteZero(void);
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
 extern s32 Inventory_CountOwnedCategorySevenEntries(void);
 extern void UiWindow_GetOrCreateNumericWindow(u32 z, UiSceneMenuNumericWindowParameters *q);
@@ -89,9 +89,9 @@ out:
     Obj_SetCurrentById(listWindowId);
     Obj_RequestOpenById(listWindowId);
     if (SaveData_GetSecondaryBlockThunk()->f == 0) Obj_DisableChoiceById(listWindowId, 0);
-    if (func_0201d61c() != 0) Obj_DisableChoiceById(listWindowId, 1);
-    if (func_0201d62c() != 0) Obj_DisableChoiceById(listWindowId, 1);
-    if (func_0201d61c() != 0) Obj_DisableChoiceById(listWindowId, 2);
+    if (Language_GetLeadingByteOne() != 0) Obj_DisableChoiceById(listWindowId, 1);
+    if (Language_GetLeadingByteZero() != 0) Obj_DisableChoiceById(listWindowId, 1);
+    if (Language_GetLeadingByteOne() != 0) Obj_DisableChoiceById(listWindowId, 2);
     if (Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedCategorySevenEntries() == 0) Obj_DisableChoiceById(listWindowId, 4);
     MI_CpuFill8(&numericWindowParameters, 0, 0x10);
     numericWindowParameters.w[2] = 0;

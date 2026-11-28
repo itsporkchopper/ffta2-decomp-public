@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad0[0x10]; u8 f10[0x1df]; u8 initialInputByteCount; u8 pad[2]; u16 b : 9; u16 useExternalInputValues : 1; } EfxInputSelectionInstanceAccessView;
 extern EfxInputSelectionInstanceAccessView *gEfxCurrentInstance;
-extern struct { u8 pad[0x1e8]; s32 externalInputCount; } data_0212876c;
+extern struct { u8 pad[0x1e8]; s32 externalInputCount; } gEfxContextInstanceByte3Copy;
 extern s32 gEfxFirstExternalInputValue[];
 s32 Efx_GetInitialOrExternalInputValue(s32 inputIndex)
 {
@@ -10,6 +10,6 @@ s32 Efx_GetInitialOrExternalInputValue(s32 inputIndex)
         return gEfxCurrentInstance->f10[inputIndex];
     }
     if (inputIndex == -1) inputIndex = 0;
-    if (inputIndex >= data_0212876c.externalInputCount) return -1;
+    if (inputIndex >= gEfxContextInstanceByte3Copy.externalInputCount) return -1;
     return gEfxFirstExternalInputValue[inputIndex];
 }

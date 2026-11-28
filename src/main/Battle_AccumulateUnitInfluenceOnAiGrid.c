@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_loop_invariants off
-extern u32 func_02062228(u32 firstUnit, u32 secondUnit);
+extern u32 Unit_HaveDifferentUnitFlagsBit0(u32 firstUnit, u32 secondUnit);
 extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUnit);
 extern s32 Unit_TestFlag(u32 unit, s32 flagIndex);
 extern u32 Rand_NextU32(u32 a);
@@ -23,7 +23,7 @@ void Battle_AccumulateUnitInfluenceOnAiGrid(u32 *aiContext, u32 influenceSourceU
     u8 *gridCell;
     gridContext = aiContext;
     contributingUnit = influenceSourceUnit;
-    usePrimaryInfluenceChannel = func_02062228(*gridContext, contributingUnit);
+    usePrimaryInfluenceChannel = Unit_HaveDifferentUnitFlagsBit0(*gridContext, contributingUnit);
     if (usePrimaryInfluenceChannel != 0) {
         if (Unit_PassesObserverHiddenStateFilter(*gridContext, contributingUnit) == 0) return;
     }

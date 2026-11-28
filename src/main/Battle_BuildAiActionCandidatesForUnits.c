@@ -25,7 +25,7 @@ extern s32 Unit_IsAiRecordedOutcomeAdjustmentSuppressed(u32 unit);
 extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
-extern u32 func_02062228(u32 referenceUnit, u32 comparedUnit);
+extern u32 Unit_HaveDifferentUnitFlagsBit0(u32 referenceUnit, u32 comparedUnit);
 extern u32 Rand_NextU32(u32 a);
 extern u32 Unit_GetSecondBattleRelationPartner(u32 unit);
 extern AiCandidateBuildRecordView *Battle_FindAiAbilityUnitRecordInList(AiCandidateBuildListPrefixView *candidateList, u32 abilityId, u32 targetUnit);
@@ -108,7 +108,7 @@ bk:
     if (fl(Battle_GetUnitTable()[scanIndex], 8, 0x20)) goto nk;
     targetUnit = Battle_GetUnitTable()[scanIndex];
     targetIncluded = 0;
-    unitComparisonResult = func_02062228(*(volatile u32 *)&comparisonReferenceUnit, targetUnit);
+    unitComparisonResult = Unit_HaveDifferentUnitFlagsBit0(*(volatile u32 *)&comparisonReferenceUnit, targetUnit);
     if (invertComparisonResult != 0) unitComparisonResult ^= 1;
     if (randomizeComparisonResult != 0) {
         if (Rand_NextU32(0) % 100 > 0x32) unitComparisonResult = 1; else unitComparisonResult = 0;

@@ -3,7 +3,7 @@ typedef struct N { struct N *next; u32 f[5]; } N;
 extern N gSndCommandPool[];
 typedef struct { N *f0; u32 f4; N *f8; N *fc; N *f10; u32 f14; u32 f18; u32 f1c; u32 f20; } G;
 extern G gSndCommandState;
-extern struct { u8 pad[0xac8]; u32 v; } data_0211fd80;
+extern struct { u8 pad[0xac8]; u32 v; } gSndCommandPoolEntry140;
 extern u8 gSndLastCommand[];
 extern u8 gSndSharedWorkBuffer[];
 extern u8 *gSndSharedWork;
@@ -25,7 +25,7 @@ body:
     i++;
 cond:
     if (i < 0xff) goto body;
-    data_0211fd80.v = 0;
+    gSndCommandPoolEntry140.v = 0;
     gSndCommandState.f10 = (N *)gSndLastCommand;
     gSndCommandState.f8 = 0;
     gSndCommandState.fc = 0;

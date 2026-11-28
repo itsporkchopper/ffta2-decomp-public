@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s8 data_02125a1c[];
+extern s8 gLanguageResourceIndexLeadingBytes[];
 
 void Language_SetResourceIndex(s8 resourceLanguageIndex)
 {
-    data_02125a1c[2] = resourceLanguageIndex;
+    gLanguageResourceIndexLeadingBytes[2] = resourceLanguageIndex;
 }

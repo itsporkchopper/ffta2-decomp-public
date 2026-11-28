@@ -2,7 +2,7 @@
 extern s32 Unit_TestFlag(u32, s32);
 extern s32 Rand_NextU16(void);
 extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
-extern BOOL func_02062228(u32, u32);
+extern BOOL Unit_HaveDifferentUnitFlagsBit0(u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 abs(s32);
 extern u8 Dir_FromDelta(s32, s32);
@@ -29,9 +29,9 @@ u8 Battle_GetDirectionTowardNearestFilteredUnitOrRandom(u32 a, s32 b, s32 c, s32
 body:
     if (a != arr[i]) {
         if (f1e) {
-            if (func_02062228(a, arr[i])) goto next;
+            if (Unit_HaveDifferentUnitFlagsBit0(a, arr[i])) goto next;
         } else {
-            if (!func_02062228(a, arr[i])) goto next;
+            if (!Unit_HaveDifferentUnitFlagsBit0(a, arr[i])) goto next;
         }
         {
             dx = Unit_GetBattleSlotProperty(arr[i], 0x2e);

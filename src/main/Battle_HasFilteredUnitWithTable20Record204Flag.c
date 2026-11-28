@@ -4,7 +4,7 @@ typedef struct { void *p; } A;
 
 extern s32 Unit_TestFlag(void *, s32);
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
-extern s32 func_02062228(void *, s32);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(void *, s32);
 extern void *Unit_GetProperty(s32, s32);
 extern s32 BitArray_Test(void *, s32);
 extern s32 SystemData_TestTable20Record204EvenBit(s32);
@@ -22,9 +22,9 @@ s32 Battle_HasFilteredUnitWithTable20Record204Flag(A *a)
     goto icond;
 ibody:
     if (f != 0) {
-        if (func_02062228(a->p, buf[i]) == 0) goto next;
+        if (Unit_HaveDifferentUnitFlagsBit0(a->p, buf[i]) == 0) goto next;
     } else {
-        if (func_02062228(a->p, buf[i]) != 0) goto next;
+        if (Unit_HaveDifferentUnitFlagsBit0(a->p, buf[i]) != 0) goto next;
     }
     e = Unit_GetProperty(buf[i], 0x27);
     j = 0;

@@ -39,7 +39,7 @@ extern s8 gWorldMapMainMenuResumeState;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
 extern void *Obj_CreateListWindow(void *, void *);
-extern s32 func_0201d61c(void);
+extern s32 Language_GetLeadingByteOne(void);
 extern u32 EventScript_GetSavedEventState(void);
 extern void *Obj_FindItemIndexById(void *, u32);
 extern void Obj_DisableChoiceById(void *, void *);
@@ -54,7 +54,7 @@ extern void Obj_ClearCurrentById(void *);
 extern s32 Obj_GetChoiceIndexById(void *);
 extern s32 Obj_GetSelectedItemById(void *);
 extern void Obj_CloseAndDestroy(void *, void *, s32);
-extern void func_0201f578(s32, s32);
+extern void Scene_SetTableEntryThirdWord(s32, s32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void WorldMap_ExitAndRequestScene(void *, s32);
 
@@ -94,7 +94,7 @@ s32 WorldMap_RunMainMenu(WorldMapMenuTaskPrefixView *taskContext)
     listConfiguration.configuredVisibleRowCount = 3;
     choiceListData->choiceCount = listConfiguration.configuredVisibleRowCount;
     menuWindowId = Obj_CreateListWindow(&listConfiguration, choiceListData);
-    if (func_0201d61c() != 0) {
+    if (Language_GetLeadingByteOne() != 0) {
         Obj_DisableChoiceById(menuWindowId, Obj_FindItemIndexById(menuWindowId, 1));
     }
     if (EventScript_GetSavedEventState() < 0x46) {
@@ -137,13 +137,13 @@ s32 WorldMap_RunMainMenu(WorldMapMenuTaskPrefixView *taskContext)
         case 0:
             WorldMap_RunScreenFade(taskContext, 1);
             gWorldMapMainMenuResumeState = 2;
-            func_0201f578(4, 6);
+            Scene_SetTableEntryThirdWord(4, 6);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(0xa));
             break;
         case 1:
             WorldMap_RunScreenFade(taskContext, 0x21);
             gWorldMapMainMenuResumeState = 2;
-            func_0201f578(4, 5);
+            Scene_SetTableEntryThirdWord(4, 5);
             WorldMap_ExitAndRequestScene(taskContext, EventScript_QueueSceneEntry(6));
             break;
         case 2:

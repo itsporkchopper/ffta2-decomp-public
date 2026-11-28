@@ -11,7 +11,7 @@ extern void Auction_SnapshotBidderSlotValues(void);
 extern void Auction_ApplyBidderSlotCountTransfer(int, int);
 extern void Auction_UpdateRankMatchedBidderRequests(int, void *);
 extern void Auction_WriteBidderSlotTilemap(void);
-extern void func_ov004_02133fb8(int);
+extern void Auction_WriteFixedOrCopiedSixByTwoTileBlock(int);
 extern void Auction_QueueMainTilemaps(void);
 extern int Auction_HaveBidderSlotValuesChanged(void);
 extern void Auction_PlaySound(int);
@@ -45,7 +45,7 @@ cond:
         if (bidderIndex < Auction_GetBidderListCount()) goto body;
         Auction_UpdateRankMatchedBidderRequests(*(s8 *)(gAuction.auctionRuntime + 0x96d), 0);
         Auction_WriteBidderSlotTilemap();
-        func_ov004_02133fb8(1);
+        Auction_WriteFixedOrCopiedSixByTwoTileBlock(1);
         Auction_QueueMainTilemaps();
         task->yieldCallback(4);
         if (Auction_HaveBidderSlotValuesChanged()) Auction_PlaySound(0x8008);

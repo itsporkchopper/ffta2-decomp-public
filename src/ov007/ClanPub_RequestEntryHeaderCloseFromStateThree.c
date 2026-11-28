@@ -3,7 +3,7 @@
 extern u8 *gClanPubWindow;
 extern void ClanPub_SetState(u8 *p, u32 v);
 
-void func_ov007_02135680(void)
+void ClanPub_RequestEntryHeaderCloseFromStateThree(void)
 {
     u8 *p = gClanPubWindow;
     if (p == 0) {

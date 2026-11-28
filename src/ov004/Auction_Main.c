@@ -66,7 +66,7 @@ extern void Auction_HandleBlinkIndicatorMessage(void);
 extern void Auction_InitializeBidderDisplaySprites(AuctionMainTaskAccess *);
 extern void Task_Resume(void *);
 extern s32 Auction_CreateTextObject(s32, s32, s32);
-extern void func_ov004_02133fb8(s32);
+extern void Auction_WriteFixedOrCopiedSixByTwoTileBlock(s32);
 extern void Auction_RunScreenFade(AuctionMainTaskAccess *, s32);
 extern void Auction_ShowRoundOpeningMessage(AuctionMainTaskAccess *);
 extern void Auction_RunBlinkSpriteMessageSequence(AuctionMainTaskAccess *);
@@ -190,7 +190,7 @@ top:
         s32 textObjectId = Auction_CreateTextObject(0x3e97, 0x17, 0x16);
         DD->listedTextObjectIds[DD->listedTextObjectCount++] = textObjectId;
     }
-    func_ov004_02133fb8(0);
+    Auction_WriteFixedOrCopiedSixByTwoTileBlock(0);
     Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
     task->yieldCallback(4);

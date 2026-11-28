@@ -5,7 +5,7 @@ typedef struct {
 } T;
 extern T gSceneTable[];
 
-void func_0201f578(u32 n, u32 v)
+void Scene_SetTableEntryThirdWord(u32 n, u32 v)
 {
     T *t = &gSceneTable[n];
     t->c = v;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02062228(void *, void *);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(void *, void *);
 extern void Map_GetTileDimensions(u8 *, u8 *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u32 Map_GetMaskedTileFlags(s32, s32);
@@ -21,7 +21,7 @@ s32 Battle_FindTraversableTileBeyondUnit(void *anchorUnit, void *traversingUnit,
     s32 firstScanTileY;
     s32 candidateTileRow;
     u8 anchorTileY;
-    if (func_02062228(anchorUnit, traversingUnit) == 0) {
+    if (Unit_HaveDifferentUnitFlagsBit0(anchorUnit, traversingUnit) == 0) {
         return 0;
     }
     Map_GetTileDimensions(&mapTileDimensions[1], &mapTileDimensions[0]);

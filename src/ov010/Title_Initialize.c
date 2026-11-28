@@ -17,8 +17,8 @@ extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Graphics_RequestScreenFadeFromFlags(s32 a, s32 b, s32 c);
 extern void Title_ProbeSaveAvailability(void *self, s32 *a, s32 *b);
-extern s32 func_0201d61c(void);
-extern s32 func_0201d62c(void);
+extern s32 Language_GetLeadingByteOne(void);
+extern s32 Language_GetLeadingByteZero(void);
 extern s32 Title_GetLanguageChoiceIndex(void);
 extern void Graphics_ConfigureDisplayLayout(s32 a);
 extern void Bg_ConfigureSubLayout(s32 a);
@@ -76,11 +76,11 @@ void Title_Initialize(u8 *self)
     W32(0xf8) = linkedProbeResult;
     W32(0xfc) = directoryProbeResult;
     W32(0x100) = directoryProbeResult;
-    if (func_0201d61c() != 0) {
+    if (Language_GetLeadingByteOne() != 0) {
         W32(0x100) = 0;
         W32(0xf8) = 0;
     }
-    if (func_0201d62c() != 0) {
+    if (Language_GetLeadingByteZero() != 0) {
         W32(0x100) = 0;
     }
     W32(0xec) = 0;

@@ -8,7 +8,7 @@ extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUn
 extern s32 Unit_GetProperty(u32 unit, s32 propertyId);
 extern s32 UnitActor_IsVisibleByUnit(u32 unit);
 extern s32 Unit_TestStateFlagOne(u32 unit);
-extern s32 func_02062228(u32 firstUnit, u32 secondUnit);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(u32 firstUnit, u32 secondUnit);
 extern u32 Rand_NextU32(u32 a);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 extern void Array_SortRecordsWithWorkspace(void *workspace, void *recordBase, s32 recordSize, s32 recordCount, u32 comparatorAddress);
@@ -45,7 +45,7 @@ b1:
     if (Unit_TestStateFlagOne(scannedUnit) != 0) {
         if (f4 == 0) goto nx;
     }
-    if (func_02062228(scannedUnit, listContext->referenceUnit) != 0) {
+    if (Unit_HaveDifferentUnitFlagsBit0(scannedUnit, listContext->referenceUnit) != 0) {
         if (f2 == 0) goto nx;
     } else {
         if (f1 == 0) goto nx;

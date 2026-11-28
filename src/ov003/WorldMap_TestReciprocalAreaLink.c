@@ -4,7 +4,7 @@ typedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } WorldMapAreaNodeRange
 typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } WorldMapNodeLinkAccess;
 typedef struct { u8 pad[0x13c]; WorldMapAreaNodeRangeAccess *areaNodeRanges; WorldMapNodeLinkAccess *nodeLinks; } WorldMapAreaLinkAccess;
 extern WorldMapAreaLinkAccess *gWorldMap;
-extern u32 func_ov003_0213380c(u32 x);
+extern u32 WorldMap_GetNodeSaveFlag4E0(u32 x);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 BOOL WorldMap_TestReciprocalAreaLink(s32 firstAreaIndex, s32 secondAreaIndex) {
@@ -19,7 +19,7 @@ BOOL WorldMap_TestReciprocalAreaLink(s32 firstAreaIndex, s32 secondAreaIndex) {
     goto cond;
 body:
     {
-        if (func_ov003_0213380c(i) != 0) {
+        if (WorldMap_GetNodeSaveFlag4E0(i) != 0) {
             WorldMapNodeLinkAccess *nodeLinks = gWorldMap->nodeLinks;
             u32 outgoingAreaId = nodeLinks[i].link;
             if (outgoingAreaId != 0 && outgoingAreaId == secondAreaId) {

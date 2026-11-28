@@ -3,7 +3,7 @@ extern s32 abs(s32 a);
 extern s32 UnitList_CollectUnits(s32 listMode, s32 b, s32 *unitsOut, s32 capacity);
 extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
 extern s32 Unit_TestFlagSafe(s32 unit, s32 flagIndex);
-extern s32 func_02062228(s32 firstUnit, s32 secondUnit);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(s32 firstUnit, s32 secondUnit);
 extern s32 Unit_GetFootprintTiles(u8 *tilePairsOut, s32 unit, s32 originTileX, s32 originTileY);
 extern s32 Battle_AreTilesWithinOneStepAndHeightLimit(s32 movementSurfaceContext, s32 sourceTileX, s32 sourceTileY, s32 targetTileX, s32 targetTileY);
 extern s32 Dir_CompareDeltaDirections(s8 *firstDeltaPair, s8 *secondDeltaPair);
@@ -39,9 +39,9 @@ s32 Battle_CollectUnitFootprintTargetTiles(u8 *tilePairsOut, s32 sourceUnit, s32
         candidateUnit = candidateUnits[candidateUnitIndex];
         if (Unit_TestFlagSafe(candidateUnit, 2) != 0) goto n1;
         if (flag != 0) {
-            if (func_02062228(sourceUnit, candidateUnit) != 0) goto n1;
+            if (Unit_HaveDifferentUnitFlagsBit0(sourceUnit, candidateUnit) != 0) goto n1;
         } else {
-            if (func_02062228(sourceUnit, candidateUnit) == 0) goto n1;
+            if (Unit_HaveDifferentUnitFlagsBit0(sourceUnit, candidateUnit) == 0) goto n1;
         }
         candidateTileX = Unit_GetBattleSlotProperty(candidateUnit, 0x2e) & 0xff;
         candidateTileY = Unit_GetBattleSlotProperty(candidateUnit, 0x2f) & 0xff;

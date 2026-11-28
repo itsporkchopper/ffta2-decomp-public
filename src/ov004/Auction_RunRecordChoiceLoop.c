@@ -14,7 +14,7 @@ extern void Pad_ClearPressed(void);
 extern void Touch_ClearFlags(void);
 extern void Auction_InitializeBidderSlots(void);
 extern void Auction_WriteBidderSlotTilemap(void);
-extern void func_ov004_02133fb8(int);
+extern void Auction_WriteFixedOrCopiedSixByTwoTileBlock(int);
 extern void Auction_ReplaceRecordOrItemTextObject(int);
 extern void Auction_WriteOrdinalAndCountGlyphs(int, int);
 extern void Auction_WriteSelectionStateGlyph(void);
@@ -69,7 +69,7 @@ int Auction_RunRecordChoiceLoop(AuctionRecordChoiceTaskPrefixView *task)
         task->yieldCallback(1);
     }
     Auction_WriteBidderSlotTilemap();
-    func_ov004_02133fb8(1);
+    Auction_WriteFixedOrCopiedSixByTwoTileBlock(1);
     Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
     Auction_WriteOrdinalAndCountGlyphs(*(s8 *)(gAuction.runtime + 0x972), *(s8 *)(gAuction.runtime + 0x973));
     Auction_WriteSelectionStateGlyph();

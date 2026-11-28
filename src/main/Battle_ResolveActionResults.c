@@ -91,7 +91,7 @@ extern s32 BattleResult_HasTileDisplacementRequest(ActionResolutionEffectResultV
 extern s32 BattleResult_HasUnitPlacementRequest(ActionResolutionEffectResultView *, s32);
 extern void Unit_RecordAbilityFiveOutcome(u32, u32);
 extern BattleUnitResultView *Battle_AppendUnitResultNode(BattleActionResultPrefix *, u32, u32);
-extern s32 func_02062228(u32, u32);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(u32, u32);
 extern ActionResolutionAbilityRecordPrefixView *AbilityData_GetRecord(u32);
 extern void Unit_RecordAbilityReflection(u32);
 extern void Unit_RecordAiOutcomeAdjustmentRequest(u32);
@@ -533,7 +533,7 @@ l78744:
     unitResultNode->targetTileY = currentTargetTile[1];
     if (r6 != 0) unitResultNode->facingDirection = (u8)Unit_GetBattleSlotProperty(r6, 0x30);
     if (reflectionRequested != 0) {
-        if (r6 != 0 && actionResultNode->actingUnit != 0 && func_02062228(actionResultNode->actingUnit, r6) != 0) {
+        if (r6 != 0 && actionResultNode->actingUnit != 0 && Unit_HaveDifferentUnitFlagsBit0(actionResultNode->actingUnit, r6) != 0) {
             Unit_RecordAbilityReflection(r6);
             Unit_RecordAiOutcomeAdjustmentRequest(actionResultNode->actingUnit);
         }

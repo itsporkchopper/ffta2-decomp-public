@@ -59,7 +59,7 @@ extern u32 gEfxElementSceneOffsetAndCaptureControl[];
 extern EfxSceneActorAlphaTransitionView gEfxSceneActorAlphaTransitionPhaseStorage;
 extern u32 gEfxSceneActorAlphaExclusionsAndValueStorage[];
 extern EfxSceneColorAttachmentInstanceView *gEfxCurrentInstance;
-extern EfxSceneColorAttachmentContextView data_0212876c;
+extern EfxSceneColorAttachmentContextView gEfxContextInstanceByte3Copy;
 extern u32 gEfxFirstExternalInputValue[];
 extern s32 EfxElement_InitializeCommonState(void *element);
 extern void MI_CpuFill8(void *destination, s32 fillByte, u32 byteCount);
@@ -109,7 +109,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(EfxSceneColorSnapshotElementVi
         if (currentInstance->h1f2.useSharedAttachmentSlots == 0) {
             t = Util_ZeroToOne(currentInstance->primaryAttachmentSlotCode);
         } else {
-            t = Util_ZeroToOne(data_0212876c.primaryAttachmentSlotCode);
+            t = Util_ZeroToOne(gEfxContextInstanceByte3Copy.primaryAttachmentSlotCode);
         }
         gEfxSceneActorAlphaTransitionPhaseStorage.firstExcludedUnit = Unit_GetByBattleSlot(t);
         currentInstance = gEfxCurrentInstance;
@@ -132,7 +132,7 @@ BOOL EfxElement_InitializeSceneColorAndTransforms(EfxSceneColorSnapshotElementVi
             gEfxSceneActorAlphaExclusionsAndValueStorage[nextExclusionIndex] = t;
             exclusionWriteIndex = nextExclusionIndex;
         c2:
-            if (exclusionWriteIndex < data_0212876c.sharedAttachmentSlotCount) goto b2;
+            if (exclusionWriteIndex < gEfxContextInstanceByte3Copy.sharedAttachmentSlotCount) goto b2;
         }
     }
     actorCursor = *(EfxSceneColorActorLinkView **)(Battle_GetContext() + 0xc358);

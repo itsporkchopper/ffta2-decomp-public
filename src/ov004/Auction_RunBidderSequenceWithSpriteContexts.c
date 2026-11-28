@@ -5,7 +5,7 @@ extern void Auction_AddConfiguredCountToMatchingBidders(void);
 extern void Auction_LoadRecordProgressThresholds(int);
 extern void Auction_ResetBidderSchedulingState(void);
 extern void Auction_CreateBidderSpriteContexts(int);
-extern void func_ov004_02138cfc(int, int, int);
+extern void Auction_RunBidderStepsAndPresentResult(int, int, int);
 extern void Auction_WaitAndReleaseBidderSpriteContexts(int);
 extern s8 gAuctionSelectedAreaId;
 
@@ -19,7 +19,7 @@ void Auction_RunBidderSequenceWithSpriteContexts(int a, int b, int c)
     }
     Auction_ResetBidderSchedulingState();
     Auction_CreateBidderSpriteContexts(a);
-    func_ov004_02138cfc(a, b, c);
+    Auction_RunBidderStepsAndPresentResult(a, b, c);
     Auction_WaitAndReleaseBidderSpriteContexts(a);
     *(volatile u16 *)0x4000304 &= ~0x8000;
 }

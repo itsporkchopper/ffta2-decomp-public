@@ -47,7 +47,7 @@ extern s32 ItemData_IsTypeSeventeen(u32 a);
 extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
 extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
 extern s32 ItemData_IsTypeTwentyFour(u32 a);
-extern s32 func_02048a3c(u32 a);
+extern s32 ItemData_IsNoneOrTypeFourteen(u32 a);
 extern void EfxPool_StartMappedSequenceWithInitialData(u32 effectHandle, u32 sequenceMapIndex, u32 unitSlotIndex, u8 *initialData, u32 initialDataBytes, u32 spriteTextureXFlip);
 extern void UnitActor_QueueAnimationByUnit(u32 unit, u32 animationId, u32 facing, u32 animationFlags, u32 forceCacheCleanup);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *actorManager, u32 unit);
@@ -138,7 +138,7 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 
                 if (ItemData_IsTypeFifteenOrSixteen(visualOwner->unitStepState->itemId) != 0) return 2;
                 if (ItemData_IsTypeNineteenOrTwenty(visualOwner->unitStepState->itemId) != 0) return 2;
                 if (ItemData_IsTypeTwentyFour(visualOwner->unitStepState->itemId) != 0) return 2;
-                if (func_02048a3c(visualOwner->unitStepState->itemId) != 0) return 2;
+                if (ItemData_IsNoneOrTypeFourteen(visualOwner->unitStepState->itemId) != 0) return 2;
             }
             {
                 u8 sequenceUnitSlot = Unit_GetProperty(sequenceUnit, 2);

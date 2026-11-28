@@ -3,7 +3,7 @@
 extern struct {
     u8 b0;
     u8 b1;
-} data_0212f044;
+} gEfxSceneRuntimeInitClearedBytePair;
 extern struct {
     u8 pad[0x34];
     u8 b34;
@@ -31,8 +31,8 @@ void Efx_InitializeSceneRuntime(void)
     EfxCommon_InitForScene();
     EfxMap_Init();
     Rand_SeedLcg(0x11b9);
-    data_0212f044.b0 = 0;
-    data_0212f044.b1 = 0;
+    gEfxSceneRuntimeInitClearedBytePair.b0 = 0;
+    gEfxSceneRuntimeInitClearedBytePair.b1 = 0;
     EfxAudio_InitArchiveCache();
     gEfxSceneActorAlphaTransitionPhaseStorage.b34 = 0x1f;
     Efx_SetNewSpriteTextureXFlipEnabled(0);

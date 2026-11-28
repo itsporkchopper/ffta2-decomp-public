@@ -25,7 +25,7 @@ extern void WorldMap_RunScreenFade(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
 extern void SaveData_AdvanceCalendarDays(s32 a);
 extern void WorldMap_UpdateAuctionState(Self *);
-extern void func_0201f578(s32, s32);
+extern void Scene_SetTableEntryThirdWord(s32, s32);
 extern s32 EventScript_QueueSceneEntry(s32);
 extern void WorldMap_ExitAndRequestScene(Self *, s32);
 
@@ -116,6 +116,6 @@ cond:
     SaveData_AdvanceCalendarDays(1);
     WorldMap_UpdateAuctionState(self);
     WorldMap_RunScreenFade(self, 1);
-    func_0201f578(4, 4);
+    Scene_SetTableEntryThirdWord(4, 4);
     WorldMap_ExitAndRequestScene(self, EventScript_QueueSceneEntry(5));
 }

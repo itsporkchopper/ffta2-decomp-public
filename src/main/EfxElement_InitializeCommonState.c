@@ -29,7 +29,7 @@ extern s32 Curve_EvaluateLinearIntegerChannel(void *channel, s32 evaluationInput
 extern void Color_ModulateRgbaArray(void *rgbaSource, void *rgbaMultiplier, void *rgbaOut, s32 colorCount);
 extern void EfxNode_ProcessActivationSlots(s32 activationMode, void *element);
 extern struct { u8 pad[0xc]; s8 contextIndex; } *gEfxCurrentCommandContext;
-extern struct { u8 pad[0x34]; u32 instanceColorModulationRgba; } data_0212876c;
+extern struct { u8 pad[0x34]; u32 instanceColorModulationRgba; } gEfxContextInstanceByte3Copy;
 extern u8 gEfxInstanceColorModulationSnapshot[];
 extern u32 *gEfxCurrentNodeContext;
 extern struct { u8 pad[0x10]; u32 compoundKey; } *gEfxCurrentNode;
@@ -137,7 +137,7 @@ s32 EfxElement_InitializeCommonState(EfxElementCommonStateView *element, EfxElem
     element->rotationStep = node->rotationStep;
     element->baseScale = node->baseScale;
     if (element->elementResource->inheritNodeColorModulation) element->colorModulationRgba = node->colorModulationRgba; else element->colorModulationRgba = 0x10101010;
-    if (data_0212876c.instanceColorModulationRgba != 0x10101010) {
+    if (gEfxContextInstanceByte3Copy.instanceColorModulationRgba != 0x10101010) {
         Color_ModulateRgbaArray(&element->colorModulationRgba, gEfxInstanceColorModulationSnapshot, &element->colorModulationRgba, 1);
     }
     element->rotation = element->baseRotation;

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s8 data_02125a1c[];
+extern s8 gLanguageResourceIndexLeadingBytes[];
 
 s32 Language_GetResourceIndex(void)
 {
-    return data_02125a1c[2];
+    return gLanguageResourceIndexLeadingBytes[2];
 }

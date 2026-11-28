@@ -71,7 +71,7 @@ extern u32 gEfxCurrentResourceNodeListPointerStorage, gEfxCurrentSequenceResourc
 extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, gEfxCurrentNodeContext;
 extern struct { u32 overridePending; u8 callbackArgumentByte; } gEfxCommandNextMultiTargetSignalOverrideStorage;
 extern u8 gEfxSceneActorAlphaTransitionPhaseStorage[];
-extern G76 data_0212876c;
+extern G76 gEfxContextInstanceByte3Copy;
 extern EfxScenePaletteTransitionControlView gEfxScenePaletteTransitionControlStorage;
 typedef u32 Row8[8];
 extern Row8 gEfxFirstActorRedTransitionStep[], gEfxFirstActorRedTransitionValue[], gEfxFirstActorGreenTransitionStep[], gEfxFirstActorGreenTransitionValue[];
@@ -217,7 +217,7 @@ body:
             gEfxCurrentInstance->signalProgressCount++;
             EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(signaledBattleSlot));
         } else {
-            if (data_0212876c.bit4) savedInstance->commandSignalContextMask |= 1 << attachmentIndex;
+            if (gEfxContextInstanceByte3Copy.bit4) savedInstance->commandSignalContextMask |= 1 << attachmentIndex;
             gEfxCurrentInstance->signalProgressCount++;
         }
         break;
@@ -241,7 +241,7 @@ body:
             gEfxCurrentInstance->signalProgressCount++;
             EventScript_SetEffectSignaledUnit(Battle_GetUnitBySlotIndex(signaledBattleSlot));
         } else {
-            if (data_0212876c.bit4) savedInstance->commandSignalContextMask |= 1 << attachmentIndex;
+            if (gEfxContextInstanceByte3Copy.bit4) savedInstance->commandSignalContextMask |= 1 << attachmentIndex;
             gEfxCurrentInstance->signalProgressCount++;
         }
         break;

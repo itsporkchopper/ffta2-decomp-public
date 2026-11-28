@@ -6,7 +6,7 @@ extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern BOOL Unit_PassesObserverHiddenStateFilter(u32, u32);
 extern s32 Unit_GetFootprintTiles(u8 *, u32, u32, u32);
-extern BOOL func_02062228(u32, u32);
+extern BOOL Unit_HaveDifferentUnitFlagsBit0(u32, u32);
 extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL Unit_FootprintContainsTile(u32, u32, u8, u8, u8);
 extern BOOL Unit_IsTileTraversable(u32, s32, s32);
@@ -45,7 +45,7 @@ ibody:
     unitAnchorTileX = (u8)Unit_GetBattleSlotProperty(candidateUnit, 0x2e);
     unitAnchorTileY = (u8)Unit_GetBattleSlotProperty(candidateUnit, 0x2f);
     footprintTileCount = Unit_GetFootprintTiles(unitFootprintTilePairs, candidateUnit, unitAnchorTileX, unitAnchorTileY);
-    unitFlagComparisonDiffers = func_02062228(referenceUnit, candidateUnit);
+    unitFlagComparisonDiffers = Unit_HaveDifferentUnitFlagsBit0(referenceUnit, candidateUnit);
     footprintTileIndex = 0;
     goto jcond;
 jbody:

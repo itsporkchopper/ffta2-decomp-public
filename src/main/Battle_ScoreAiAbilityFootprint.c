@@ -8,7 +8,7 @@ extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 footprintReferenceUnit, u3
 extern AiFootprintCandidateFlagsPrefixView *Battle_FindAiAbilityUnitRecord(u32 *aiContext, u32 abilityId, u32 targetUnit);
 extern s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *aiContext, u32 abilityId, u32 targetUnit, AiFootprintCandidateFlagsPrefixView *abilityUnitRecord);
 extern s32 Battle_PassesAiSelfTargetFootprintGate(u32 *aiContext, u32 unitActor, u8 *affectedTilePairs, u32 affectedTileCount);
-extern s32 func_02062228(u32 firstUnit, u32 secondUnit);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(u32 firstUnit, u32 secondUnit);
 extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUnit);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
 extern s32 Dir_FromDelta(s32 deltaX, s32 deltaY);
@@ -54,7 +54,7 @@ body:
         unitScoreBonus = 0;
         if (targetRecordDisallowed != 0) {
             if ((abilityUnitRecord->candidateFlags & 1) == 0 && (abilityUnitRecord->candidateFlags & 0x100) == 0) return 0;
-            if (func_02062228(affectedUnit, *aiContext) != 0) {
+            if (Unit_HaveDifferentUnitFlagsBit0(affectedUnit, *aiContext) != 0) {
                 if (Unit_PassesObserverHiddenStateFilter(*aiContext, affectedUnit) == 0) goto next;
             }
             {
@@ -73,7 +73,7 @@ body:
             }
         } else {
             if (abilityUnitRecord->candidateFlags & 1) return 0;
-            if (func_02062228(affectedUnit, *aiContext) != 0) {
+            if (Unit_HaveDifferentUnitFlagsBit0(affectedUnit, *aiContext) != 0) {
                 if (Unit_PassesObserverHiddenStateFilter(*aiContext, affectedUnit) != 0) return 0;
             }
             unitScoreBonus = 1;

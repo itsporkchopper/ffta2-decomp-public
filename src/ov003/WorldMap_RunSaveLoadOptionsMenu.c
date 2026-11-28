@@ -39,8 +39,8 @@ extern s8 gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
 extern void *Obj_CreateListWindow(void *, void *);
-extern s32 func_0201d61c(void);
-extern s32 func_0201d62c(void);
+extern s32 Language_GetLeadingByteOne(void);
+extern s32 Language_GetLeadingByteZero(void);
 extern void *Obj_FindItemIndexById(void *, u32);
 extern void Obj_DisableChoiceById(void *, void *);
 extern void Obj_RequestOpenById(void *);
@@ -91,10 +91,10 @@ s32 WorldMap_RunSaveLoadOptionsMenu(WorldMapMenuTaskPrefixView *taskContext)
     listConfiguration.configuredInitialChoice = gWorldMapSaveLoadOptionsMenuChoiceIndexStorage;
     choiceListData->choiceCount = listConfiguration.configuredVisibleRowCount;
     menuWindowId = Obj_CreateListWindow(&listConfiguration, choiceListData);
-    if (func_0201d61c() != 0) {
+    if (Language_GetLeadingByteOne() != 0) {
         Obj_DisableChoiceById(menuWindowId, Obj_FindItemIndexById(menuWindowId, 0x2345));
     }
-    if (func_0201d62c() != 0) {
+    if (Language_GetLeadingByteZero() != 0) {
         Obj_DisableChoiceById(menuWindowId, Obj_FindItemIndexById(menuWindowId, 0x2345));
     }
     Obj_RequestOpenById(menuWindowId);

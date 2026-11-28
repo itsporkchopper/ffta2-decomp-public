@@ -11,7 +11,7 @@ extern void *Battle_GetContext(void);
 extern u32 UnitActorManager_FindActorCoveringTile(void *actorManager, u32 tileX, u32 tileY);
 extern u32 Unit_GetProperty(void *unit, u32 propertyId);
 extern s32 Unit_TestStateFlagOne(void *unit);
-extern s32 func_02062228(void *firstUnit, void *secondUnit);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(void *firstUnit, void *secondUnit);
 extern s32 Map_AreWorldPositionsSurfaceConnected(s16 sourceWorldX, s16 sourceWorldZ, s16 destinationWorldX, s16 destinationWorldZ, void *movementProfile);
 extern void UnitActor_ConvertPathToAirborneCommands(void *s, void *movementCommands);
 
@@ -83,7 +83,7 @@ body:
         if (convertToAirborneCommands == 0) {
             if (UnitActorManager_FindActorCoveringTile((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, currentTileX, currentTileY) != 0) {
                 void *coveringUnit = UnitActor_GetUnit();
-                if (bit20(coveringUnit) || (Unit_TestStateFlagOne(coveringUnit) == 0 && func_02062228(UnitActor_GetUnit(actor), coveringUnit) != 0)) {
+                if (bit20(coveringUnit) || (Unit_TestStateFlagOne(coveringUnit) == 0 && Unit_HaveDifferentUnitFlagsBit0(UnitActor_GetUnit(actor), coveringUnit) != 0)) {
                     movementCommand[1] = 2;
                     convertToAirborneCommands = 1;
                 }

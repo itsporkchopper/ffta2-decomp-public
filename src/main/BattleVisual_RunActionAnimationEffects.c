@@ -61,7 +61,7 @@ extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
 extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
 extern s32 ItemData_IsTypeSeventeen(u32 a);
-extern s32 func_02048a3c(u32 a);
+extern s32 ItemData_IsNoneOrTypeFourteen(u32 a);
 extern s32 Battle_UsesTypeTwentyFourItemArrowCurve(u32 a, u32 b);
 extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 actor, u32 paused);
@@ -340,7 +340,7 @@ void BattleVisual_RunActionAnimationEffects(ActionPresentationContextAccess *bat
             if (unitStepState.presentationFlags.itemAnimationModeEnabled && ItemData_IsTypeSeventeen(unitStepState.itemId) != 0) {
                 if (soundGateRecord->itemSoundGateValue != 0xfffb) Sound_PlayBattleEffect(0x4c);
             } else if (itemEffectEntry != 0) {
-                if (func_02048a3c(unitStepState.itemId) == 0 && !visualDefinition->cueItemEffectSequenceSuppressed) {
+                if (ItemData_IsNoneOrTypeFourteen(unitStepState.itemId) == 0 && !visualDefinition->cueItemEffectSequenceSuppressed) {
                     itemEffectTextureXFlip = 0;
                     if (actionContext->presentationMode == 1 || visualDefinition->weaponAnimationOperation == 0xfffd) {
                         if (*(u16 *)ItemData_GetRecord(unitStepState.itemId) != 6 && itemCueTwoHandled == 0) itemEffectTextureXFlip = 1;

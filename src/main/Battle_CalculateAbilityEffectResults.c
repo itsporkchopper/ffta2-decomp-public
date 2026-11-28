@@ -21,14 +21,14 @@ extern void Unit_RecordZeroHitChance(u32 unit);
 extern void Unit_RecordAiOutcomeAdjustmentRequest(u32 unit);
 extern s32 UnitActor_TestPercentChance(u32 unit, s32 probability);
 extern void Unit_RecordReactionAbilityActivation(u32 unit);
-extern void func_0205d62c(void *selfCopyBuffer, u32 unit);
+extern void Unit_SelfCopyTwelveByteBuffer(void *selfCopyBuffer, u32 unit);
 extern void BitArray_Set(void *bitArray, s32 bitIndex, s32 bitValue);
 extern u32 Unit_IsFlagFiveSet(u32 unit);
 extern s32 Unit_CanTriggerEquipmentRecovery(u32 unit);
 extern void Unit_RecordEquipmentRecoveryUse(u32 unit);
 extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *entryScriptContext, u32 sourceUnit, u32 targetUnit, u32 abilityId, u32 effectValue, u32 outcomeFlags, u32 reactionAbilityId, u32 operationFunctionIndex);
-extern s32 func_02062228(u32 sourceUnit, u32 targetUnit);
+extern s32 Unit_HaveDifferentUnitFlagsBit0(u32 sourceUnit, u32 targetUnit);
 extern u32 BattleResult_GetOutcomeFlags(void *effectResults, s32 effectResultCount);
 extern void Unit_RecordAiFilterModeOneReclassificationBlock(u32 unit);
 extern s32 BattleScript_CallUnitOutcomeHook(void *entryScriptContext, u32 unit);
@@ -367,7 +367,7 @@ lok:
     v30 = Unit_TestFlag(effectTargetUnit, 1);
     MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
     MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
-    func_0205d62c(&buf, effectTargetUnit);
+    Unit_SelfCopyTwelveByteBuffer(&buf, effectTargetUnit);
     if (secondaryResourceSplitEnabled != 0 && operationFunctionIndex == 1) {
         s32 secondaryResourceRemainder;
         operationFunctionIndex = 3;
@@ -438,7 +438,7 @@ l197c:
     }
     BattleCalc_CallFunction(b->g + 0x6c + 0xc400, 0, 0x4005, gBattleEffectUnitPairHookArgumentFormat, b->sourceUnit, effectTargetUnit);
     if (previewMode == 0 && ((V40 *)abilityRecordAddress)->u.s.b24 != 0 && effectTargetUnit != 0) {
-        if (func_02062228(b->sourceUnit, effectTargetUnit) != 0) {
+        if (Unit_HaveDifferentUnitFlagsBit0(b->sourceUnit, effectTargetUnit) != 0) {
             if ((BattleResult_GetOutcomeFlags(effectResultBuffer + resultByteOffset, 1) & 7) == 2) {
                 Unit_RecordAiFilterModeOneReclassificationBlock(effectTargetUnit);
                 if (b->sourceUnit != 0) Unit_RecordAiOutcomeAdjustmentRequest(b->sourceUnit);

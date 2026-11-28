@@ -16,10 +16,10 @@ extern s32 Stub_ReturnZero(void *self, s32 a);
 extern void Auction_PlaySound(s32 encodedSoundId);
 extern void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 y, u32 depthOffset, s32 value, s32 useAlternateDigitSet);
 extern void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 depthOffset, s32 atlasCellIndex);
-extern void func_ov004_021359d8(u8 *self, s32 x, s32 y, s32 depthOffset);
-extern void func_ov004_02135a2c(u8 *self, s32 x, s32 y, s32 depthOffset);
+extern void Auction_DrawNextPointIndicationTexture(u8 *self, s32 x, s32 y, s32 depthOffset);
+extern void Auction_DrawNextPointIndication2Texture(u8 *self, s32 x, s32 y, s32 depthOffset);
 extern void Auction_DrawProgressGauge(u8 *self);
-extern void func_ov004_02138430(int horizontalPositionPercent, int rectangleId, u8 *window, int baselineY, int horizontalSpanPixels, int f, int depthOffset);
+extern void Auction_DrawProgressThresholdRectPair(int horizontalPositionPercent, int rectangleId, u8 *window, int baselineY, int horizontalSpanPixels, int f, int depthOffset);
 extern void UiTexture_DrawFullTexture(u32 texture, s32 x, s32 y, s32 depthOffset, s32 paletteIndex, s32 polygonId, s32 alpha, u32 renderContext);
 
 #define Q (gAuction.runtime)
@@ -158,9 +158,9 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
                     slotInfoX = extraSlotEndX;
                     if (slotInfoX >= 0xc0) {
                         slotInfoX -= 0x36;
-                        func_ov004_02135a2c(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
+                        Auction_DrawNextPointIndication2Texture(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
                     } else {
-                        func_ov004_021359d8(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
+                        Auction_DrawNextPointIndicationTexture(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
                     }
                     Auction_DrawSlotAtlasCell(window, (s16)(slotInfoX + 0x10), (s16)(extraSlotRowY + 0x1d), 0xfa0, W32(0x68));
                     Auction_DrawDecimalDigits(window, (s16)(slotInfoX + 0x2c), (s16)(extraSlotRowY + 0x2c), 0x1388,
@@ -218,14 +218,14 @@ s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
         Auction_DrawProgressGauge(window);
         {
             u8 *progressRecord = *(u8 **)(Q + 0x954) + gAuctionSelectedAreaId[0] * 0x1c;
-            func_ov004_02138430(progressRecord[0xa], progressRecord[0x12], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0xb], progressRecord[0x13], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0xc], progressRecord[0x14], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0xd], progressRecord[0x15], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0xe], progressRecord[0x16], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0xf], progressRecord[0x17], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0x10], progressRecord[0x18], window, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(progressRecord[0x11], progressRecord[0x19], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xa], progressRecord[0x12], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xb], progressRecord[0x13], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xc], progressRecord[0x14], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xd], progressRecord[0x15], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xe], progressRecord[0x16], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0xf], progressRecord[0x17], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0x10], progressRecord[0x18], window, 0xb2, 0xd1, 0xd, 0x1388);
+            Auction_DrawProgressThresholdRectPair(progressRecord[0x11], progressRecord[0x19], window, 0xb2, 0xd1, 0xd, 0x1388);
         }
         break;
     }

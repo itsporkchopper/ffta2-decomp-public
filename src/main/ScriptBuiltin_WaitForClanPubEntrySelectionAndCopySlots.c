@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern const char gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void func_ov007_02135680(void);
+extern void ClanPub_RequestEntryHeaderCloseFromStateThree(void);
 extern s32 ClanPub_CanReadEntrySelectionResult(void);
 extern s32 ClanPub_HasEntrySelectionResult(void);
 extern s32 ClanPub_GetSelectedEntryIndex(void);
@@ -14,7 +14,7 @@ s32 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots(S *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage, &a);
-    if (a != 0) func_ov007_02135680();
+    if (a != 0) ClanPub_RequestEntryHeaderCloseFromStateThree();
     for (;;) {
         Battle_GetContext()->vt->f(1);
         if (ClanPub_CanReadEntrySelectionResult() != 0) break;

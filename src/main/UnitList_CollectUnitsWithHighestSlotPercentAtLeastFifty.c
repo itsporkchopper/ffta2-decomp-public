@@ -12,7 +12,7 @@ static inline BOOL has(u32 o, u32 m) {
 }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 func_020bb714(u32 *out, s32 max) {
+s32 UnitList_CollectUnitsWithHighestSlotPercentAtLeastFifty(u32 *out, s32 max) {
     u32 arr[12];
     s32 f;
     u8 *p;

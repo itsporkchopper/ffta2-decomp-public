@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x5a2]; u16 a; } M;
 extern u8 *gAuction;
 #pragma opt_strength_reduction off
-void func_ov004_02133fb8(s32 flag) {
+void Auction_WriteFixedOrCopiedSixByTwoTileBlock(s32 flag) {
     u8 *g = gAuction;
     u16 *m;
     m = *(u16 **)(g + 0x60);
