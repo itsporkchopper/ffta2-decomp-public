@@ -1,0 +1,47 @@
+field	PartyMenu_BuildBankedItemRows|field:Item.p|p	inventoryEntry	keep	The original row word 0 receives the owned-entry pointer and selection dereferences its first halfword for the item ID.
+field	PartyMenu_BuildBankedItemRows|field:Item.w4|w4	itemNameTextAddress	keep	The original stores the Msg_GetString return for the narrowed item-name message at row offset 4.
+field	PartyMenu_BuildBankedItemRows|field:Item.w8|w8	equipmentCheckFlags	keep	The original stores the complete equipment-candidate result at row offset 8 and selection forwards it to validation-message selection.
+field	PartyMenu_BuildBankedItemRows|field:Item.f0|f0	candidateAllowed	keep	The original copies the low bit of the candidate-check output into row bit 0 and selection tests it before equipment acceptance.
+type	PartyMenu_BuildBankedItemRows|type|Item	PartyMenuBankedItemBuildRow	keep	This sixteen-byte row view retains the inventory pointer, name-text word, full equipment mask and original eligibility bit.
+field	PartyMenu_BuildBankedItemRows|field:Ent.item|item	rows	keep	The original indexes these sixteen-byte rows by the signed bank count before the existing 0x90 limit test.
+field	PartyMenu_BuildBankedItemRows|field:Ent.idx|idx	rowOrder	keep	The original initializes byte display-order entries and selection uses each byte to resolve the stored row.
+field	PartyMenu_BuildBankedItemRows|field:Ent.cnt|cnt	rowCount	keep	The signed halfword at bank 0x990 is cleared and incremented for appended rows and compared with 0x90.
+field	PartyMenu_BuildBankedItemRows|field:Ent.h994|h994	firstVisibleIndex	keep	The original stores the signed scroll-row and column flattened position in halfword 0x994 after restoring preferred-item selection.
+field	PartyMenu_BuildBankedItemRows|field:Ent.h996|h996	selectedIndex	keep	The original stores the flattened position including cursor row in halfword 0x996 after restoring preferred-item selection.
+type	PartyMenu_BuildBankedItemRows|type|Ent	PartyMenuBankedItemBuildBank	keep	This 0x998-byte bank view retains 0x90 sixteen-byte rows, byte order entries and the original trailing signed halfwords.
+field	PartyMenu_BuildBankedItemRows|field:Tab.cur|cur	activeBankIndex	keep	The original signed bank byte preserves -1 until a preferred-item match or the first nonempty fallback selects a bank.
+field	PartyMenu_BuildBankedItemRows|field:Tab.n|n	bankCount	keep	The original signed byte bounds bank clearing, category matching and fallback traversal with the existing unchecked array geometry.
+field	PartyMenu_BuildBankedItemRows|field:Tab.b2|b2	equipmentSlotIndex	keep	The original byte receives the narrowed window slot word and selects both the equipment check and equipped-item halfword.
+field	PartyMenu_BuildBankedItemRows|field:Tab.b3|b3	bankContentMode	keep	This original mode byte selects equipment validation and category-seven omission at zero while retaining the other bank-construction routes.
+field	PartyMenu_BuildBankedItemRows|field:Tab.h4|h4	rememberedSelectedItemId	keep	The sorting caller stores the selected inventory item halfword here and the restoration branch uses it as the preferred-item match key.
+field	PartyMenu_BuildBankedItemRows|field:Tab.e|e	banks	keep	The original bank base is state plus 8 and every bank traversal advances by 0x998 bytes.
+field	PartyMenu_BuildBankedItemRows|field:Tab.f17|f17	restoreRememberedItemSelection	keep	The sorting caller sets word 0x5108 bit 17 around rebuilding and this signed projection gates the remembered-item override outside equipment mode.
+type	PartyMenu_BuildBankedItemRows|type|Tab	PartyMenuBankedItemBuildStateAccessView	keep	This 0x510c-byte access view preserves the bank array and raw gap while exposing the original signed bit at word 0x5108.
+field	PartyMenu_BuildBankedItemRows|field:Map.h9e|h9e	columnCount	keep	The original signed halfword at 0x9e multiplies the visible row and selected row in both saved-index formulas.
+field	PartyMenu_BuildBankedItemRows|field:Map.ha2|ha2	cursorColumn	keep	The original signed halfword at 0xa2 contributes cursor column to both saved flattened indices.
+field	PartyMenu_BuildBankedItemRows|field:Map.ha4|ha4	cursorRow	keep	The original signed halfword at 0xa4 contributes cursor row only to the saved selected index.
+field	PartyMenu_BuildBankedItemRows|field:Map.ha6|ha6	scrollRow	keep	The original signed halfword at 0xa6 supplies scroll row in both saved-index formulas.
+field	PartyMenu_BuildBankedItemRows|field:Map.ha8|ha8	scrollColumn	keep	The original signed halfword at 0xa8 contributes horizontal scroll to both saved-index formulas.
+type	PartyMenu_BuildBankedItemRows|type|Map	PartyMenuBankedItemBuildListSelectionPrefixView	keep	This 0xaa-byte list prefix preserves signed coordinate halfwords through 0xa8 and the original unread bytes.
+field	PartyMenu_BuildBankedItemRows|field:Self.map|map	listWidget	keep	The original pointer at window 0x7c receives scroll-and-selection updates and supplies the signed list coordinates.
+field	PartyMenu_BuildBankedItemRows|field:Self.w204|w204	equipmentSlotIndex	keep	The original window word at 0x204 is narrowed to the bank-state equipment-slot byte before checking candidates.
+field	PartyMenu_BuildBankedItemRows|field:Self.w208|w208	initialItemIdOverride	keep	The original signed word at 0x208 replaces the preferred item only when positive and is narrowed to a halfword.
+field	PartyMenu_BuildBankedItemRows|field:Self.w214|w214	initialSelectedRowIndex	keep	The preferred-item match stores its displayed row ordinal in the original word at window 0x214.
+field	PartyMenu_BuildBankedItemRows|field:Self.tab|tab	bankedItemState	keep	The original window pointer at 0x218 supplies the bank arrays and selection-restoration state.
+type	PartyMenu_BuildBankedItemRows|type|Self	PartyMenuBankedItemBuildWindowPrefixView	keep	This 0x21c-byte window prefix preserves the raw gaps and reaches the list, slot, preferred-item and bank-state fields.
+field	PartyMenu_BuildBankedItemRows|field:Flags.b2|b2	hideDisallowedEquipmentCandidates	keep	The original menu-option bit suppresses a row when equipment-mode candidate checking leaves the allowed output zero.
+type	PartyMenu_BuildBankedItemRows|type|Flags	PartyMenuBankedCandidateFilterOptionBits	keep	This four-byte packed option view exposes the original candidate-filtering bit without classifying its remaining bits.
+param	PartyMenu_BuildBankedItemRows|param:PartyMenu_BuildBankedItemRows|self	window	keep	The incoming window supplies the list widget, equipment slot and bank-state pointer consumed by the original builder.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line72|o	selectedUnit	keep	The selected-entry receiver supplies this nullable unit pointer to equipment checking and property 0x25 lookup.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line73|t	bankedItemState	keep	This local retains the window bank-state pointer through row construction and preferred-item matching.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line74|e	bank	keep	This local traverses complete 0x998-byte banks during construction and preferred-item matching.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line75|p	inventoryEntry	keep	The ordinal inventory receiver returns this entry pointer whose first halfword determines category and name-message lookup.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line76|it	itemRow	keep	This pointer identifies the sixteen-byte append row and later resolves a stored row through the byte display order.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line79|z	equipmentCheckFlags	keep	This word carries the complete equipment-check mask into each row and retains its original zero initialization outside equipment mode.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line80|total	ownedEntryCount	keep	The original narrows the sum of both owned-entry counts to an unsigned halfword before ordinal traversal.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line81|flag	candidateAllowed	keep	The original initializes this carrier to 1 and passes its address to candidate checking before storing its low bit.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line82|v	preferredItemId	keep	This halfword combines the equipped item, positive window override and original remembered-item override before matching.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line83|m1	unselectedBankIndex	keep	This signed local carries the -1 bank sentinel tested before nonempty fallback selection or final zero assignment.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line141|q	equippedItemIds	keep	The property 0x25 receiver supplies the equipment halfword array indexed by the narrowed slot byte.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line169|w	flattenedListIndex	keep	This signed scalar carries the original first-visible and selected flattened indices and becomes zero for an absent widget.
+local	PartyMenu_BuildBankedItemRows|local:PartyMenu_BuildBankedItemRows:line170|m	listWidget	keep	This local supplies the list widget for signed coordinate reads after preferred-item selection is restored.

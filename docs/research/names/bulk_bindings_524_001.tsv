@@ -1,0 +1,31 @@
+field	UiList_UpdateNavigation|field:UiListNavigationView.faa|faa	hasScrollableRows	keep	The original grid configuration sets this signed halfword when row count exceeds visible rows and navigation tests it before scrollbar or page movement.
+field	UiList_UpdateNavigation|field:UiListNavigationView.hb4|hb4	confirmKeyMask	keep	The original touch-release route writes this halfword into the key mask and HandleInput tests it before emitting confirmation event 0x8001.
+field	UiList_UpdateNavigation|field:UiListNavigationView.hb6|hb6	cancelKeyMask	keep	The original outside or panel touch route writes this halfword into the key mask and HandleInput tests it for cancellation event 0x8002.
+field	UiList_UpdateNavigation|field:UiListNavigationView.fbe|fbe	confirmTextPanelId	keep	The original reads this panel-ID byte for a confirmation touch only when the higher-priority cancel-panel ID is absent.
+field	UiList_UpdateNavigation|field:UiListNavigationView.fbf|fbf	cancelTextPanelId	keep	The original reads this panel-ID byte first and synthesizes the cancel mask when its touch state equals 3.
+field	UiList_UpdateNavigation|field:UiListNavigationView.b7|b7	scrollbarEnabled	keep	The original signed bit gates scrollbar touch handling and the same bit gates scrollbar hit-rectangle construction and drawing.
+field	UiList_UpdateNavigation|field:UiListNavigationView.b8|b8	selectionChangedLatch	keep	The original sets this bit after cursor or scroll changes and clears it at touch boundaries before deciding whether release can confirm.
+field	UiList_UpdateNavigation|field:UiListSignedNavigationFlagAccess.b8|b8	selectionChangedLatch	keep	This signed view tests the same control-word bit 8 for zero before a touched row release synthesizes confirmation.
+param	UiList_UpdateNavigation|param:UiList_GetVisibleRowCount|o	listWidget	keep	The original supplies this list pointer and the receiver reads its child visible-row byte at 0x34.
+param	UiList_UpdateNavigation|param:UiList_GetVisibleColumnCount|o	listWidget	keep	The original supplies this list pointer and the receiver reads its child visible-column byte at 0x35.
+param	UiList_UpdateNavigation|param:Touch_GetPos|a	xOut	keep	The original passes touchPosition plus 1 in r0 and Touch_GetPos stores the low byte of touch X there.
+param	UiList_UpdateNavigation|param:Touch_GetPos|b	yOut	keep	The original passes touchPosition plus 0 in r1 and Touch_GetPos stores the low byte of touch Y there.
+param	UiList_UpdateNavigation|param:HitRects_FindAt|p	hitRects	keep	The original receiver checks this set enable byte and scans its signed count using 0x14-byte rectangle records.
+param	UiList_UpdateNavigation|param:HitRects_FindAt|x	touchX	keep	The original forwards the touch-X byte through this signed carrier into rectangle X-bound comparisons.
+param	UiList_UpdateNavigation|param:HitRects_FindAt|y	touchY	keep	The original forwards the touch-Y byte through this signed carrier into rectangle Y-bound comparisons.
+param	UiList_UpdateNavigation|param:HitRects_FindAt|k	filterMask	keep	The original receiver intersects this mask with each rectangle flag word before checking its bounds.
+param	UiList_UpdateNavigation|param:HitRects_FindFilteredIndexAt|p	hitRects	keep	The original receiver checks this set enable byte and scans its signed count while returning an ordinal among matching rectangles.
+param	UiList_UpdateNavigation|param:HitRects_FindFilteredIndexAt|x	touchX	keep	The original forwards the touch-X byte through this signed carrier into filtered rectangle X-bound comparisons.
+param	UiList_UpdateNavigation|param:HitRects_FindFilteredIndexAt|y	touchY	keep	The original forwards the touch-Y byte through this signed carrier into filtered rectangle Y-bound comparisons.
+param	UiList_UpdateNavigation|param:HitRects_FindFilteredIndexAt|k	filterMask	keep	The original receiver uses this mask to select rectangles before advancing its filtered ordinal.
+param	UiList_UpdateNavigation|param:HitRects_HasOtherHitAt|p	excludedHitRects	keep	The original receiver excludes this supplied set while checking the other enabled registry entries.
+param	UiList_UpdateNavigation|param:HitRects_HasOtherHitAt|x	touchX	keep	The original receiver retains this X coordinate for hit tests against other registered sets.
+param	UiList_UpdateNavigation|param:HitRects_HasOtherHitAt|y	touchY	keep	The original receiver retains this Y coordinate for hit tests against other registered sets.
+param	UiList_UpdateNavigation|param:UiList_GetTopRowStartIndex|o	listWidget	keep	The original receiver reads this list column count and scroll row to compute the top-row start index.
+param	UiList_UpdateNavigation|param:UiList_SetCursorAndScrollFromIndices|o	listWidget	keep	The original receiver updates this list cursor and scroll halfwords from the supplied indices.
+param	UiList_UpdateNavigation|param:UiList_SetCursorAndScrollFromIndices|a	firstVisibleIndex	keep	The original receiver derives initial scroll row and column from this index before preserving its adjustment branches.
+param	UiList_UpdateNavigation|param:UiList_SetCursorAndScrollFromIndices|b	selectedIndex	keep	The original receiver bounds this signed selection index and derives cursor placement through its quotient and remainder paths.
+param	UiList_UpdateNavigation|param:UiList_UpdateScrollOffset|o	listWidget	keep	The original receiver reads this list cell and scroll halfwords and narrows their negative products into the child XY offsets.
+param	UiList_UpdateNavigation|param:func_020b3c50|o	listWidget	keep	The original helper reads this list flattened selection and decrements positive cursor rows before scroll rows while past the item end.
+param	UiList_UpdateNavigation|param:func_020b3c50|r	changed	keep	The original helper preserves this incoming change carrier when no mutation occurs and replaces it with 1 after a row decrement.
+local	UiList_UpdateNavigation|local:UiList_UpdateNavigation:line76|s10	hitRectIndex	keep	The original stores actual FindAt rectangle ordinals here and later multiplies the scrollbar result by 0x14 for its top-coordinate lookup.

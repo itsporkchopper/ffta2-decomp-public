@@ -1,0 +1,1 @@
+func	func_020b28c4	UiObj_GetNominalPostElementZBase	keep	The original returns zero for null or (elementCount + 1) * 100 minus the object depth base and Auction adds per-bidder offsets before signed-halfword projection while actual rendering remains conditional.
