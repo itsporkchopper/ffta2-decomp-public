@@ -1,0 +1,66 @@
+type	TextObject_CreateFromParameters|type|EF	TextObjectGlyphPackedFields	keep	This two-byte packed view preserves the original ten-bit reveal countdown, five-bit palette offset and occupied bit.
+type	TextObject_CreateFromParameters|type|Ent	TextObjectGlyphSlot	keep	This four-byte slot matches the original placement stride and retains the byte X offset and packed reveal and palette fields.
+type	TextObject_CreateFromParameters|type|E8	TextObjectInlineGraphicSlot	keep	The original allocator and renderer use these eight-byte records for inline-graphic ID, byte coordinates and occupied bit.
+type	TextObject_CreateFromParameters|type|N	TextObjectCreationRecord	keep	The constructor allocates and clears this exact 0x158-byte record while preserving all raw linked-context and trailing storage.
+field	TextObject_CreateFromParameters|field:N.f8|f8	objectId	keep	The original copies the signed ID sequence halfword here and FindById compares the same signed halfword.
+field	TextObject_CreateFromParameters|field:N.f14|f14	glyphTextureAddress	keep	The original initializes this word to -1 and glyph-upload creation supplies the address used for texture binding and conditional heap release.
+field	TextObject_CreateFromParameters|field:N.f20_0|f20_0	visible	keep	This bit is copied from the parameters and gates both glyph rendering and list reveal updates.
+field	TextObject_CreateFromParameters|field:N.e|e	glyphSlots	keep	The original emits four-byte placement and reveal slots into this array with its existing unchecked glyph count.
+field	TextObject_CreateFromParameters|field:N.f11c|f11c	textBuffer	keep	The original replaces the initial text or numeric carrier here with the final buffer used for width, upload and owned-buffer release.
+field	TextObject_CreateFromParameters|field:N.f126|f126	polygonAlpha	keep	This byte is copied from the parameters and shifted into the original polygon-attribute alpha bits during glyph drawing.
+field	TextObject_CreateFromParameters|field:N.f127|f127	lineWidthPixels	keep	The original stores the byte line-width result here and subtracts half or all of it for horizontal alignment.
+field	TextObject_CreateFromParameters|field:N.e8|e8	inlineGraphics	keep	The original allocator scans these four inline-graphic records and drawing reads their occupied bits, IDs and byte offsets.
+field	TextObject_CreateFromParameters|field:N.f148_0|f148_0	horizontalAlignment	keep	The original treats these low three bits as signed alignment and subtracts half or all line width for values 1 and 2.
+field	TextObject_CreateFromParameters|field:N.f148_3|f148_3	revealSoundEnabled	keep	The original initializes this bit and the reveal updater tests it before playing the glyph reveal sound.
+field	TextObject_CreateFromParameters|field:N.f148_5|f148_5	formatNumericValue	keep	The original tests this bit to choose numeric formatting of the source carrier instead of encoded-text expansion.
+field	TextObject_CreateFromParameters|field:N.f148_6|f148_6	useHeap8ForGlyphs	keep	The original glyph-upload wrapper selects heap 8 from this bit and destruction uses the same selection when glyph storage requires freeing.
+field	TextObject_CreateFromParameters|field:A.f0|f0	positionX	keep	The original sign-extends this input halfword into object X before applying byte-width alignment adjustments.
+field	TextObject_CreateFromParameters|field:A.f2|f2	positionY	keep	The original sign-extends this input halfword into object Y consumed by glyph and inline-graphic drawing.
+field	TextObject_CreateFromParameters|field:A.f4|f4	positionZ	keep	The original copies this full-width input into the object Z coordinate passed to rendering.
+field	TextObject_CreateFromParameters|field:A.f8|f8	revealDelay	keep	The original copies this signed word into the object delay decremented before glyph reveal countdowns advance.
+field	TextObject_CreateFromParameters|field:A.fc|fc	sourceTextOrValueCarrier	keep	The original interprets this pointer-shaped carrier as encoded text or a numeric value according to the numeric-format flag.
+field	TextObject_CreateFromParameters|field:A.f10|f10	sourceBytePaletteOffsets	keep	The original indexes these words by source byte position and narrows the selected value through a halfword into five palette bits.
+field	TextObject_CreateFromParameters|field:A.b108|b108	sourceByteRevealDelayIncrements	keep	The original indexes these bytes by source position and adds the selected increment to its halfword reveal accumulator.
+field	TextObject_CreateFromParameters|field:A.b150|b150	polygonAlpha	keep	The original copies this byte to object alpha consumed by glyph polygon attributes and inline graphics.
+field	TextObject_CreateFromParameters|field:A.h152|h152	vertexColor	keep	The original copies this halfword to the object color later written to the graphics color register.
+field	TextObject_CreateFromParameters|field:A.f154|f154	horizontalAlignment	keep	The original narrows this unsigned word to signed three-bit alignment before applying the measured-width adjustment.
+field	TextObject_CreateFromParameters|field:A.f158|f158	objectHeapId	keep	The original passes this heap identifier to object allocation only when the explicit heap-override bit is set.
+field	TextObject_CreateFromParameters|field:A.b15c_0|b15c_0	visible	keep	The original copies this bit into object visibility tested by drawing and reveal-list processing.
+field	TextObject_CreateFromParameters|field:A.b15c_1|b15c_1	initialTextBufferOwned	keep	The original copies this bit into initial text-buffer ownership and tests ownership before freeing text replaced by expansion.
+field	TextObject_CreateFromParameters|field:A.b15c_2|b15c_2	formatNumericValue	keep	The original copies this bit into the flag selecting decimal-value formatting instead of encoded-text expansion.
+field	TextObject_CreateFromParameters|field:A.b15c_3|b15c_3	useObjectHeapOverride	keep	This bit chooses the explicit object heap while the original fallback allocates the record from heap 3.
+field	TextObject_CreateFromParameters|field:A.b15c_4|b15c_4	useHeap8ForGlyphs	keep	The original copies this bit into the heap-8 glyph allocation and release selector.
+type	TextObject_CreateFromParameters|type|A	TextObjectCreationParametersView	keep	This 0x160-byte parameter view preserves the text-or-value carrier, original per-source arrays and raw context and staging words.
+field	TextObject_CreateFromParameters|field:P.mode|mode	appendMode	keep	The formatter reads this byte to select direct output at zero or temporary-buffer appending at one.
+field	TextObject_CreateFromParameters|field:P.f8|f8	operand	keep	The constructor supplies the numeric carrier address here and the formatter retains its generic operand pointer interpretation.
+field	TextObject_CreateFromParameters|field:P.fc|fc	fieldWidth	keep	The complete formatter reads this signed word as decimal width in its fixed-width cases while this caller retains its zero clear.
+type	TextObject_CreateFromParameters|type|P	TextObjectFormattingArguments	keep	This 0x18-byte argument record is cleared and passed to the original formatter with its trailing words preserved.
+field	TextObject_CreateFromParameters|field:L.head|head	primaryHead	keep	The constructor appends through this first head and the primary drawing and destruction paths walk that list.
+field	TextObject_CreateFromParameters|field:L.head2|head2	secondaryHead	keep	The secondary cleanup traverses this second head independently of the primary list.
+field	TextObject_CreateFromParameters|field:L.c8|c8	primaryCount	keep	The original increments this byte after primary insertion and destruction decrements the same byte.
+field	TextObject_CreateFromParameters|field:L.c9|c9	secondaryCount	keep	The original secondary cleanup decrements this byte for each removed secondary-list record.
+field	TextObject_CreateFromParameters|field:L.sa|sa	nextObjectId	keep	The original assigns this signed halfword to the new ID and increments it with unchanged halfword wrapping.
+type	TextObject_CreateFromParameters|type|L	TextObjectCreationListState	keep	This twelve-byte state preserves two list heads, two byte counts and the signed ID-sequence halfword.
+param	TextObject_CreateFromParameters|param:Mem_AllocSigned|heap	heapId	keep	The allocator forwards this heap identifier to Mem_AllocFromHeap and the constructor supplies heap 3 or its explicit parameter.
+param	TextObject_CreateFromParameters|param:Mem_AllocSigned|size	signedSizeBytes	keep	The allocator uses the sign of this byte count for direction and allocates its absolute magnitude.
+param	TextObject_CreateFromParameters|param:MI_CpuFill8|p	destination	keep	The original supplies each object, object-prefix or formatter-record address through this byte-fill destination.
+param	TextObject_CreateFromParameters|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero through this fill-value carrier for all constructor clears.
+param	TextObject_CreateFromParameters|param:MI_CpuFill8|n	byteCount	keep	The original supplies the precise object, prefix or formatter-record byte extent through this clear-size argument.
+param	TextObject_CreateFromParameters|param:Text_GetLineLength|s	encodedText	keep	The original supplies source, substituted or formatted encoded text to the first-line byte-length receiver.
+param	TextObject_CreateFromParameters|param:Text_IsControlCode|c	encodedByte	keep	The receiver tests the high bits of this current encoded source byte for control-code classification.
+param	TextObject_CreateFromParameters|param:Text_GetControlArgument|p	controlToken	keep	The receiver reads the argument byte immediately following the encoded control token supplied through this pointer.
+param	TextObject_CreateFromParameters|param:Text_GetControlCode|c	encodedByte	keep	The receiver decodes the low control selector from this encoded source byte after control-code validation.
+param	TextObject_CreateFromParameters|param:Text_ResolveSubstitution|v	substitutionId	keep	The original passes the control argument here to select the substitution dispatch route.
+param	TextObject_CreateFromParameters|param:EventMessage_GetTokenAdvance|p	encodedToken	keep	The original passes the preceding emitted token whose receiver computes glyph, substitution or inline-graphic advance.
+param	TextObject_CreateFromParameters|param:TextObject_AllocInlineGraphicSlot|n	textObject	keep	The receiver scans the four inline-graphic slots in this text object and marks the first free slot occupied.
+param	TextObject_CreateFromParameters|param:Text_GetInlineGraphicWidth|w	inlineGraphicId	keep	The original passes the stored inline-graphic ID to the texture-rectangle width lookup.
+param	TextObject_CreateFromParameters|param:Text_AreFirstLinesEqual|a	firstText	keep	The original supplies the expanded first line through this comparison input.
+param	TextObject_CreateFromParameters|param:Text_AreFirstLinesEqual|b	secondText	keep	The original supplies the initial object text through this second first-line comparison input.
+param	TextObject_CreateFromParameters|param:Mem_FreeThunk|p	allocation	keep	The original passes an owned text allocation here before replacing it with the expanded buffer.
+param	TextObject_CreateFromParameters|param:Text_GetSizeWithTerminator|s	encodedText	keep	The original supplies expanded encoded text to the receiver that counts its terminator in the required size.
+param	TextObject_CreateFromParameters|param:Text_Copy|d	destination	keep	The original supplies the newly allocated object text buffer as this copy destination.
+param	TextObject_CreateFromParameters|param:Text_Copy|s	sourceText	keep	The original supplies expanded or formatted encoded text as this copy source.
+param	TextObject_CreateFromParameters|param:Text_FormatEncodedValue|p	formatArguments	keep	The original passes the cleared type-2 formatting record with its numeric operand address through this argument.
+param	TextObject_CreateFromParameters|param:Text_GetLineWidth|h	encodedText	keep	The original supplies the final encoded object text to the byte-width receiver while preserving its extra zero argument.
+param	TextObject_CreateFromParameters|param:DList_Append|n	node	keep	The original supplies the complete new text object as the doubly linked node.
+param	TextObject_CreateFromParameters|param:DList_Append|l	listHeadAddress	keep	The receiver treats this address as the primary list-head pointer while the local declaration retains its broader state-pointer type.

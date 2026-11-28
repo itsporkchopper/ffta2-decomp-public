@@ -1,0 +1,3 @@
+field	WorldMap_HandleMapViewMessage|field:MapViewWindowAccess.b6b|b6b	processingGroup	keep	The original stores one in byte 0x6b and UI update and input-dispatch loops compare that exact byte with their requested group before calling handlers.
+field	WorldMap_HandleMapViewMessage|field:MapViewWindowAccess.f70|f70	drawDepthBase	keep	The original stores 0x40000 in this word at 0x70 and UiObj_RenderWithContext subtracts the parent render count times 100 from that depth base.
+param	WorldMap_HandleMapViewMessage|param:WorldMap_HandleMapViewMessage|self	mapViewWindow	keep	The original first argument owns the area-map layout, position and zoom pivot initialized and updated by this handler.

@@ -1,0 +1,1 @@
+func	func_020b28f0	UiObj_GetPostRenderEffectDepth	keep	The original returns zero for null or the completed-render depth snapshot at 0x74 minus 1500 and its qualified WorldMap consumer stores that value for negated matrix Z translation.

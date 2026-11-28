@@ -1,0 +1,1 @@
+func	func_020b18e4	UiElements_SetTextBufferHeap8Requested	keep	The original normalizes its input into owner word 0x1c bit 3 which requests heap 8 in UiText_RebuildBuffer while preserving the sticky per-element heap selector when cleared.

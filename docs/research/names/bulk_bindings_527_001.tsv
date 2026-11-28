@@ -1,0 +1,23 @@
+type	UiObj_UpdateTreesAndReleasePending|type|T	UiObjectTreeUpdatePrefixView	keep	The unchanged 0x7c-byte prefix reaches original parent, child-count, update and deferred-release fields while keeping the other bytes and bits raw.
+field	UiObj_UpdateTreesAndReleasePending|field:T.f4|f4	parentAddress	keep	The original word at 4 is the parent link and a nonzero value causes the ordered-root scan to return immediately.
+field	UiObj_UpdateTreesAndReleasePending|field:T.f18|f18	childCount	keep	The original byte at 0x18 gates descendant traversal and the preorder receiver uses it as the child-count bound.
+field	UiObj_UpdateTreesAndReleasePending|field:T.h0|h0	drawElements	keep	The original render path uses word 0x40 bit 0 for element drawing and this updater requires it before image-offset updates.
+field	UiObj_UpdateTreesAndReleasePending|field:T.h2|h2	imageOffsetUpdatesEnabled	keep	The original updater requires word 0x40 bit 2 together with the element-drawing bit before calling UiElements_UpdateImageOffsets.
+field	UiObj_UpdateTreesAndReleasePending|field:T.f6b|f6b	processingSelector	keep	The original compares byte 0x6b with the full-width incoming selector and the other tree processing passes use that same byte.
+field	UiObj_UpdateTreesAndReleasePending|field:T.g6|g6	releasePending	keep	The original destroy path sets word 0x78 bit 6 for deferred release and this pass consumes it by releasing the root tree.
+field	UiObj_UpdateTreesAndReleasePending|field:V3.a|a	messageId	keep	The original three-word update template starts with identifier 8 and is passed unchanged to eligible handlers.
+type	UiObj_UpdateTreesAndReleasePending|type|V3	UiObjectTreeUpdateMessage	keep	The unchanged twelve-byte message view copies the three original update-template words without assigning roles to the argument words.
+field	UiObj_UpdateTreesAndReleasePending|field:Tab.t|t	orderedObjects	keep	The original registry builder sorts parentless objects first and stores them before parented objects in the pointer array at 0x70.
+type	UiObj_UpdateTreesAndReleasePending|type|Tab	UiObjectTreeUpdateRegistryPrefixView	keep	The unchanged 0xe0-byte registry prefix reaches all 28 ordered pointer slots while excluding the following count word.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_CallHandler|t	object	keep	The original handler wrapper loads the callback from this object and forwards the same object as physical r0.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_CallHandler|v	message	keep	The original handler wrapper forwards this message pointer as physical r1 without modifying it.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_StepPreorderCursor|t	treeCursor	keep	The original preorder receiver advances this cursor through its indexed children and parent links.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_StepPreorderCursor|out	visitedObjectOut	keep	The original preorder receiver writes a visited child through this output separately from its returned cursor.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_ReleaseTreeRecords|t	treeRoot	keep	The original release receiver frees postorder descendants and the supplied root before detaching the root from its saved parent.
+param	UiObj_UpdateTreesAndReleasePending|param:UiElements_UpdateImageOffsets|p	elementStorage	keep	The original passes object plus 0x24 and the receiver obtains its element array and signed count from that storage.
+param	UiObj_UpdateTreesAndReleasePending|param:UiObj_UpdateTreesAndReleasePending|a	processingSelector	keep	The original retains the full-width input and compares it directly with each object's zero-extended processing byte.
+local	UiObj_UpdateTreesAndReleasePending|local:UiObj_UpdateTreesAndReleasePending:line36|n	visitedObject	keep	The original preorder call fills this pointer and the updater tests it independently from the returned cursor before dispatch.
+local	UiObj_UpdateTreesAndReleasePending|local:UiObj_UpdateTreesAndReleasePending:line37|v	updateMessage	keep	The original copies all twelve bytes of the update template into this local message and forwards its address to handlers.
+local	UiObj_UpdateTreesAndReleasePending|local:UiObj_UpdateTreesAndReleasePending:line38|tb	registry	keep	The original local points to gUiObjectRegistry while the scan reads its ordered pointer array.
+local	UiObj_UpdateTreesAndReleasePending|local:UiObj_UpdateTreesAndReleasePending:line39|i	registryIndex	keep	The original signed index advances across the 28 ordered registry slots.
+local	UiObj_UpdateTreesAndReleasePending|local:UiObj_UpdateTreesAndReleasePending:line40|o	treeCursor	keep	The original pointer starts at an ordered root and then retains the preorder receiver's returned traversal cursor.
