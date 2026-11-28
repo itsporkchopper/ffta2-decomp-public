@@ -13,10 +13,11 @@ Final batch (217 symbols, docs/research/names/final_*_2026-11-28.tsv):
   final_spans_2026-11-28.tsv. An alias.scan_base pass over every ARM
   function (walk limit 2) found no fixed-offset access, apart from 5
   real accesses that were named semantically and 1 false positive.
-  Naming: .rodata zero gaps shorter than the next alignment are
-  <Owner>Padding. Everything else is <Owner>UnreferencedStorage /
-  UnreferencedData, because a bulk copy or clear through an earlier
-  base is not excluded (the verifier found one such case,
+  Naming: <Owner>UnreferencedStorage / UnreferencedData, because
+  register-indexed reads, walked pointers and bulk copies through an
+  earlier base are not excluded (25 .rodata gaps first named Padding
+  sit beside indexed tables and were renamed; only data_0211aa05 kept
+  Padding: no nearby base is indexed, walked or passed to a call) (the verifier found one such case,
   data_02132c9a, inside the SubResPos copy to gItemInfoViewLayoutPrefix).
 
 Next: scoped bindings with rebind.py (names.py status --bindings). Replace

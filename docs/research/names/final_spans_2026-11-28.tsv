@@ -1,187 +1,187 @@
-sym	module	section	addr	size	bytes	kind	owner	owner_off	next	interior_relocs	proposed
-data_027e0059	dtcm	.data	0x27e0059	0x3	000000	zero	gGraphicsPolygonIdCounter	0x1	gGraphicsVertexColoredTexturedQuadSubmissionGate	-	gGraphicsPolygonIdCounterPadding
-data_027e12c6	dtcm	.bss	0x27e12c6	0x2	-	bss	gGraphicsNormalizedSecondColumn	0x6	gGraphicsNormalizedFirstColumn	-	gGraphicsNormalizedSecondColumnPadding
-data_027e12ce	dtcm	.bss	0x27e12ce	0x2	-	bss	gGraphicsNormalizedFirstColumn	0x6	gRandLcgState	-	gGraphicsNormalizedFirstColumnPadding
-data_027e136c	dtcm	.bss	0x27e136c	0x14	-	bss	gEfxResourceRelocationBaseScratch	0x4	(section end 0x27e1380)	-	gEfxResourceRelocationBaseScratchUnusedStorage
-data_0211a296	main	.rodata	0x211a296	0x6	000008000000	nonzero	gMsgGroupInitialBaseMessageIds	0x5e	gMapTextureFormatMap	-	gMsgGroupInitialBaseMessageIdsTail
-data_0211a33a	main	.rodata	0x211a33a	0x2	0000	zero	gEventMessageSegmentedTextPanelTransitionPreset	0x10	gEventScriptOpcodeTable	-	gEventMessageSegmentedTextPanelTransitionPresetPadding
-data_0211aa05	main	.rodata	0x211aa05	0x3	000000	zero	gUnitFallbackAbilityProgressByte	0x1	gBattleMenuChoiceBuilders	-	gUnitFallbackAbilityProgressBytePadding
-data_0211b12a	main	.rodata	0x211b12a	0x2	0000	zero	gUiWindowUnitSummaryRowEventTemplatePropertyIds	0x6	gUiWindowNumericLayoutLoadDescriptor	-	gUiWindowUnitSummaryRowEventTemplatePropertyIdsPadding
-data_0211b5f2	main	.rodata	0x211b5f2	0x2	0000	zero	gUiWindowSegmentedTextTransitionPreset	0x10	gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor	-	gUiWindowSegmentedTextTransitionPresetPadding
-data_0211b736	main	.rodata	0x211b736	0x2	0000	zero	gMenuWidgetGridContentFlowInitialStatePrefix	0xa	gMenuWidgetGridContentFlowLoadDescriptors	-	gMenuWidgetGridContentFlowInitialStatePrefixPadding
-data_0211b7f7	main	.rodata	0x211b7f7	0x1	00	zero	gMenuWidgetGridContentFlowSelectorByChoiceType	0x7	gItemMenuCategoryPanelTransitionStorage	-	gMenuWidgetGridContentFlowSelectorByChoiceTypePadding
-data_0211bdea	main	.data	0x211bdea	0x2	0000	zero	gMslDecimalTwoTo2Digits	0x2	gMslDecimalTwoTo3Digits	-	gMslDecimalTwoTo2DigitsPadding
-data_0211bdee	main	.data	0x211bdee	0x2	0000	zero	gMslDecimalTwoTo3Digits	0x2	gMslDecimalTwoTo4Digits	-	gMslDecimalTwoTo3DigitsPadding
-data_0211bdf3	main	.data	0x211bdf3	0x1	00	zero	gMslDecimalTwoTo4Digits	0x3	gMslDecimalTwoTo5Digits	-	gMslDecimalTwoTo4DigitsPadding
-data_0211bdf7	main	.data	0x211bdf7	0x1	00	zero	gMslDecimalTwoTo5Digits	0x3	gMslDecimalTwoTo6Digits	-	gMslDecimalTwoTo5DigitsPadding
-data_0211bdfb	main	.data	0x211bdfb	0x1	00	zero	gMslDecimalTwoTo6Digits	0x3	gMslDecimalTwoTo7Digits	-	gMslDecimalTwoTo6DigitsPadding
-data_0211bec1	main	.data	0x211bec1	0x3	000000	zero	gEfxAuxTilePlaybackIndexBySelectorPrefix	0x5	gEfxPoolCommonArchivePollingExclusionMarker	-	gEfxAuxTilePlaybackIndexBySelectorPrefixPadding
-data_0211bf5a	main	.data	0x211bf5a	0x2	0000	zero	gEfxPoolSharedEfxAlphaFactor	0x1	gEfxCurrentResourceKind	-	gEfxPoolSharedEfxAlphaFactorPadding
-data_0211c3f4	main	.data	0x211c3f4	0x4	1f100513	nonzero	gObjFirstWindowFramePresetAlpha	0x1	gObjDefaultListFrameTextureNameStorage	-	gObjFirstWindowFramePresetAlphaTail
-data_0211c63b	main	.data	0x211c63b	0x1	00	zero	gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat	0x3	gScriptBuiltinGetReplacementStockRecordIdArgumentFormat	-	gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormatPadding
-data_0211c643	main	.data	0x211c643	0x1	00	zero	gScriptBuiltinSetPrimaryTextArgumentOpcode162ArgumentFormat	0x3	gScriptBuiltinSetTextPanelNormalBrightnessArgumentFormat	-	gScriptBuiltinSetPrimaryTextArgumentOpcode162ArgumentFormatPadding
-data_0211c68f	main	.data	0x211c68f	0x1	00	zero	gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat	0x3	gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat	-	gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormatPadding
-data_0211d308	main	.data	0x211d308	0x4	03000000	nonzero	gMenuGraphicsUnitAnimationPhaseTransferSelectors	0x4	gAtlPakPath	-	gMenuGraphicsUnitAnimationPhaseTransferSelectorsTail
-data_0211e0ee	main	.data	0x211e0ee	0x2	0000	zero	gHelpWindowRequestUpdateComplete	0x1	gHelpWindowResourceAllocationPointer	-	gHelpWindowRequestUpdateCompletePadding
-data_0211e48a	main	.data	0x211e48a	0x2	0000	zero	gMenuWidgetEntryStateOrderCache	0x8	gMenuWidgetHostListOverlaySlotId	-	gMenuWidgetEntryStateOrderCachePadding
-data_0211e7ee	main	.data	0x211e7ee	0x2	0000	zero	gMenuGraphicsSubTilemapSectionsAfterFirst	0x72	gMenuWidgetCompositeListOverlaySlotId	-	gMenuGraphicsSubTilemapSectionsAfterFirstPadding
-data_0211e835	main	.data	0x211e835	0x3	000000	zero	gItemMenuObservedSelectionIndex	0x1	gItemMenuListLayoutLoadKeyStorage	-	gItemMenuObservedSelectionIndexPadding
-data_0211e889	main	.data	0x211e889	0x3	000000	zero	gItemInfoHighlightedEquipmentSlot	0x1	gItemInfoItemNameObjectId	-	gItemInfoHighlightedEquipmentSlotPadding
-data_02120a76	main	.bss	0x2120a76	0x2	-	bss	gRtcInitializedFlag	0x2	gRtcRequestLockWaitBase	-	gRtcInitializedFlagPadding
-data_02120aa4	main	.bss	0x2120aa4	0x1c	-	bss	gCardEnabled	0x4	gCardIpcArgumentBuffer	-	gCardEnabledUnusedStorage
-data_02121144	main	.bss	0x2121144	0x1c	-	bss	gCardRomBaseOffset	0x4	gCardRomState	-	gCardRomBaseOffsetUnusedStorage
-data_02121390	main	.bss	0x2121390	0x10	-	bss	gCtrdgPrivateWork	0x4	gCtrdgModuleInfoInitStarted	-	gCtrdgPrivateWorkUnusedStorage
-data_021213a4	main	.bss	0x21213a4	0x4	-	bss	gCtrdgModuleInfoInitStarted	0x4	gCtrdgInitStarted	-	gCtrdgModuleInfoInitStartedUnusedStorage
-data_021213b0	main	.bss	0x21213b0	0x8	-	bss	gCtrdgPulledOutCallbackProcessed	0x4	gCtrdgUserPulledOutCallback	-	gCtrdgPulledOutCallbackProcessedUnusedStorage
-data_021213bc	main	.bss	0x21213bc	0x4	-	bss	gCtrdgUserPulledOutCallback	0x4	gCtrdgHeaderBuffer	-	gCtrdgUserPulledOutCallbackUnusedStorage
-data_021219a8	main	.bss	0x21219a8	0x18	-	bss	gFndHeapRootList	0xc	data_021219c0	-	gFndHeapRootListUnusedStorage
-data_021246a4	main	.bss	0x21246a4	0x4	-	bss	gNnsPlayerAllocatableChannelMaskView	0x464	data_021246a8	-	gNnsPlayerAllocatableChannelMaskViewUnusedStorage
-data_02124778	main	.bss	0x2124778	0x4	-	bss	gNnsSoundCaptureThreadCreatedFlag	0x4	gNnsSoundCaptureStopMessageQueueBase	-	gNnsSoundCaptureThreadCreatedFlagUnusedStorage
-data_021247c4	main	.bss	0x21247c4	0x4	-	bss	gNnsSoundCaptureType	0x4	gNnsSoundCaptureLeftBuffer	-	gNnsSoundCaptureTypeUnusedStorage
-data_021247d4	main	.bss	0x21247d4	0x4	-	bss	gNnsSoundCaptureBufferLengthBytes	0x4	gNnsSoundCaptureCurrentBufferIndex	-	gNnsSoundCaptureBufferLengthBytesUnusedStorage
-data_021247ec	main	.bss	0x21247ec	0xc	-	bss	gNnsSoundCaptureAlarmNumber	0x4	gNnsSoundCaptureFader	-	gNnsSoundCaptureAlarmNumberUnusedStorage
-data_02124810	main	.bss	0x2124810	0x560	-	bss	gNnsSoundCaptureCachedVolume	0x4	gNnsCurrentSoundArchive	-	gNnsSoundCaptureCachedVolumeUnusedStorage
-data_02124db8	main	.bss	0x2124db8	0x4	-	bss	gNnsArchiveStreamPrepareThread	0x4	gNnsArchiveStreamReleasedCommandListBase	-	gNnsArchiveStreamPrepareThreadUnusedStorage
-data_02125a1f	main	.bss	0x2125a1f	0x5	-	bss	gLanguageResourceIndex	0x1	data_02125a24	-	gLanguageResourceIndexUnusedStorage
-data_02125fd8	main	.bss	0x2125fd8	0x4	-	bss	gSystemVBlankDeferredWorkRequested	0x4	gSystemBackupInitializationResultStorage	-	gSystemVBlankDeferredWorkRequestedUnusedStorage
-data_02127d10	main	.bss	0x2127d10	0x4	-	bss	gEfxCommonFirstHandleKey	0x4	gEfxCommonFirstInstanceAndFollowingEntriesStorage	-	gEfxCommonFirstHandleKeyUnusedStorage
-data_02127f10	main	.bss	0x2127f10	0x4	-	bss	gEfxCommonHandleGenerationCounter	0x4	gEfxMapController	-	gEfxCommonHandleGenerationCounterUnusedStorage
-data_0212800d	main	.bss	0x212800d	0x7	-	bss	gEfxMapResourceLoadActive	0x1	gEfxPoolSharedMagicResourceHandle	-	gEfxMapResourceLoadActiveUnusedStorage
-data_021282f9	main	.bss	0x21282f9	0x7	-	bss	gEfxPoolEntryAndLoadStatePrefix	0x291	gEfxSceneRuntimeControl	-	gEfxPoolEntryAndLoadStatePrefixUnusedStorage
-data_02128595	main	.bss	0x2128595	0x3	-	bss	gEfxFirstActorPaletteTransitionState	0x1	gEfxLaterActorPaletteTransitionRecordsStorage	-	gEfxFirstActorPaletteTransitionStatePadding
-data_02128704	main	.bss	0x2128704	0x8	-	bss	gEfxMapLayerRedTransitionPairsFx12	0x18	gEfxMapLayerGreenTransitionPairsFx12	-	gEfxMapLayerRedTransitionPairsFx12UnusedStorage
-data_02128724	main	.bss	0x2128724	0x8	-	bss	gEfxMapLayerGreenTransitionPairsFx12	0x18	gEfxMapLayerBlueTransitionPairsFx12	-	gEfxMapLayerGreenTransitionPairsFx12UnusedStorage
-data_02128744	main	.bss	0x2128744	0x18	-	bss	gEfxMapLayerBlueTransitionPairsFx12	0x18	gEfxEnvironmentLayerAlphaTransitionPairFx12	-	gEfxMapLayerBlueTransitionPairsFx12UnusedStorage
-data_02128764	main	.bss	0x2128764	0x4	-	bss	gEfxEnvironmentLayerAlphaTransitionPairFx12	0x8	gEfxSceneRuntimeLoadsUpdatedFlag	-	gEfxEnvironmentLayerAlphaTransitionPairFx12UnusedStorage
-data_0212878c	main	.bss	0x212878c	0x4	-	bss	gEfxInstanceRotationOffsetSnapshot	0xc	gEfxContextInstanceStateCopy	-	gEfxInstanceRotationOffsetSnapshotUnusedStorage
-data_021287a4	main	.bss	0x21287a4	0xac	-	bss	gEfxInstanceColorModulationSnapshot	0x4	gEfxExternalAttachmentBattleSlotInput	-	gEfxInstanceColorModulationSnapshotUnusedStorage
-data_02128858	main	.bss	0x2128858	0xfc	-	bss	gEfxFirstExternalInputValue	0x4	gEfxExternalInputValueCount	-	gEfxFirstExternalInputValueUnusedStorage
-data_02128958	main	.bss	0x2128958	0x14	-	bss	gEfxExternalInputValueCount	0x4	gEfxResourceCommandInputTransformMatrix	-	gEfxExternalInputValueCountUnusedStorage
-data_021289ac	main	.bss	0x21289ac	0x20	-	bss	gEfxResourceCommandInputTransformMatrix	0x40	gEfxSequenceAndPresentationControlStorage	-	gEfxResourceCommandInputTransformMatrixUnusedStorage
-data_02128a0e	main	.bss	0x2128a0e	0x2e	-	bss	gEfxDrawTypeMasks	0x4	gEfxAudioArchiveCache	-	gEfxDrawTypeMasksUnusedStorage
-data_02128b5c	main	.bss	0x2128b5c	0x4	-	bss	gEfxAudioArchiveCache	0x120	gEfxCurrentTransformList	-	gEfxAudioArchiveCacheUnusedStorage
-data_02128b68	main	.bss	0x2128b68	0x4	-	bss	gEfxCurrentTransformResourceTableSlot	0x4	gEfxSharedAttachmentOffsetX	-	gEfxCurrentTransformResourceTableSlotUnusedStorage
-data_02128b78	main	.bss	0x2128b78	0x4	-	bss	gEfxCurrentElementResourceTableSlot	0x4	gEfxCurrentNode	-	gEfxCurrentElementResourceTableSlotUnusedStorage
-data_02128b88	main	.bss	0x2128b88	0x4	-	bss	gEfxCurrentNodeResourceTableSlot	0x4	gEfxDrawControlCode	-	gEfxCurrentNodeResourceTableSlotUnusedStorage
-data_02128b90	main	.bss	0x2128b90	0x4	-	bss	gEfxDrawControlCode	0x4	gEfxDrawControlValue	-	gEfxDrawControlCodeUnusedStorage
-data_02128b9c	main	.bss	0x2128b9c	0xc0	-	bss	gEfxDrawControlValue	0x8	gGraphicsCachedInputTransformMatrix	-	gEfxDrawControlValueUnusedStorage
-data_02128cdc	main	.bss	0x2128cdc	0x70	-	bss	gEfxMeshFacingReferenceMatrix	0x40	gEfxMeshFacingReferencePosition	-	gEfxMeshFacingReferenceMatrixUnusedStorage
-data_02128d58	main	.bss	0x2128d58	0x144	-	bss	gEfxMeshFacingReferencePosition	0xc	gGraphicsCachedCombinedTransformMatrix	-	gEfxMeshFacingReferencePositionUnusedStorage
-data_02128ee0	main	.bss	0x2128ee0	0x3c	-	bss	gEfxInterpolatedMeshPositionBufferPointer	0x4	gEfxCurrentResourceNodeListPointerStorage	-	gEfxInterpolatedMeshPositionBufferPointerUnusedStorage
-data_02128f38	main	.bss	0x2128f38	0x4	-	bss	gEfxCurrentSequenceResourceTable	0x4	gEfxCurrentSequenceContext	-	gEfxCurrentSequenceResourceTableUnusedStorage
-data_02128f40	main	.bss	0x2128f40	0x4	-	bss	gEfxCurrentSequenceContext	0x4	gEfxCurrentCommandContext	-	gEfxCurrentSequenceContextUnusedStorage
-data_02128f48	main	.bss	0x2128f48	0x4	-	bss	gEfxCurrentCommandContext	0x4	gGraphicsProjectionMatrixInitialized	-	gEfxCurrentCommandContextUnusedStorage
-data_02128f90	main	.bss	0x2128f90	0x4	-	bss	gGraphicsProjectionMatrix	0x40	gSpriteResourceArchiveIndexLookupBase	-	gGraphicsProjectionMatrixUnusedStorage
-data_02128fa0	main	.bss	0x2128fa0	0x4	-	bss	gSpriteResourceSstArchiveIndexBuffer	0x4	gColorZeroAddressAllocationFallbackRequestStorage	-	gSpriteResourceSstArchiveIndexBufferUnusedStorage
-data_021298b9	main	.bss	0x21298b9	0x3	-	bss	gBattleFirstUnitWindowSelectedSlotIndex	0x1	gBattleFirstUnitWindowSelectionFlags	-	gBattleFirstUnitWindowSelectedSlotIndexPadding
-data_021298c9	main	.bss	0x21298c9	0x3	-	bss	gBattleSecondUnitWindowSelectedSlotIndex	0x1	gBattleSecondUnitWindowSelectionFlags	-	gBattleSecondUnitWindowSelectedSlotIndexPadding
-data_021298d0	main	.bss	0x21298d0	0x2	-	bss	gBattleSecondUnitWindowSelectionFlags	0x4	gMapCursorSnapshotTileY	-	gBattleSecondUnitWindowSelectionFlagsUnusedStorage
-data_0212995c	main	.bss	0x212995c	0x4	-	bss	gEfxLaterLoadRequestRecords	0x70	gGraphicsHBlankEffectState	-	gEfxLaterLoadRequestRecordsUnusedStorage
-data_021299e1	main	.bss	0x21299e1	0x1	-	bss	gObjTimedTextPauseEntryIndex	0x1	gObjMessageMarkerBouncePhase	-	gObjTimedTextPauseEntryIndexPadding
-data_021299e4	main	.bss	0x21299e4	0x4	-	bss	gObjMessageMarkerBouncePhase	0x2	gObjManager	-	gObjMessageMarkerBouncePhaseUnusedStorage
-data_02129a24	main	.bss	0x2129a24	0x4	-	bss	gObjBoundsCenteredRectangles	0x18	gObjTileTextEncodedLineStorage	-	gObjBoundsCenteredRectanglesUnusedStorage
-data_02129a90	main	.bss	0x2129a90	0x10	-	bss	gBattleWorkerPauseTask	0x4	gSecondarySaveBlock	-	gBattleWorkerPauseTaskUnusedStorage
-data_0212e4b1	main	.bss	0x212e4b1	0x1	-	bss	gTextFontPaletteBlockCount	0x1	gTextEncodedGlyphLimit	-	gTextFontPaletteBlockCountPadding
-data_0212e4dc	main	.bss	0x212e4dc	0xc	-	bss	gMsgLocalizedArchiveIndex	0x4	gMsgGroups	-	gMsgLocalizedArchiveIndexUnusedStorage
-data_0212ed58	main	.bss	0x212ed58	0x40	-	bss	gGraphicsActorFifteenPaletteTransformRecordTail	0x1c	gGraphicsMapPaletteTransformState	-	gGraphicsActorFifteenPaletteTransformRecordTailUnusedStorage
-data_0212eded	main	.bss	0x212eded	0x3	-	bss	gGraphicsBackdropPaletteColorCount	0x1	gGraphicsPaletteTransformStepCount	-	gGraphicsBackdropPaletteColorCountPadding
-data_0212edf5	main	.bss	0x212edf5	0x3	-	bss	gGraphicsPaletteTransformStrengthPercent	0x1	gGraphicsUntrackedPaletteAllocationKey	-	gGraphicsPaletteTransformStrengthPercentPadding
-data_0212ee01	main	.bss	0x212ee01	0x3	-	bss	gGraphicsMainBlendBrightness	0x1	gGraphicsSubBrightnessUpdatePending	-	gGraphicsMainBlendBrightnessPadding
-data_0212ee09	main	.bss	0x212ee09	0x3	-	bss	gGraphicsSubBlendBrightness	0x1	gGraphicsScreenFadeControlFlags	-	gGraphicsSubBlendBrightnessPadding
-data_0212ee10	main	.bss	0x212ee10	0x8	-	bss	gGraphicsScreenFadeControlFlags	0x4	gGraphicsPreviousScreenFadeLevelsStorage	-	gGraphicsScreenFadeControlFlagsUnusedStorage
-data_0212ef61	main	.bss	0x212ef61	0x1	-	bss	gEventScriptScenePresentationState	0x1	gEventScriptFirstTaskRecordMarker	-	gEventScriptScenePresentationStatePadding
-data_0212f010	main	.bss	0x212f010	0x4	-	bss	gEventScriptInputFadeOutResourceCleanupSuppressed	0x4	gMapCursorCoreState	-	gEventScriptInputFadeOutResourceCleanupSuppressedUnusedStorage
-data_0212f258	main	.bss	0x212f258	0x4	-	bss	gGraphicsHeapDescriptors11Through14	0x50	gGraphicsSubBgBlankTileBuffer	-	gGraphicsHeapDescriptors11Through14UnusedStorage
-data_0212f27e	main	.bss	0x212f27e	0x2	-	bss	gUiMenuColorCount	0x2	gUiWindowSharedHelpLayoutResource	-	gUiMenuColorCountPadding
-data_021301d4	main	.bss	0x21301d4	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePa	0x2	gMenuGraphicsSubOamBaseAffinePb	-	gMenuGraphicsSubOamBaseAffinePaUnusedStorage
-data_021301dc	main	.bss	0x21301dc	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePb	0x2	gMenuGraphicsSubOamBaseAffinePc	-	gMenuGraphicsSubOamBaseAffinePbUnusedStorage
-data_021301e4	main	.bss	0x21301e4	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePc	0x2	gMenuGraphicsSubOamBaseAffinePd	-	gMenuGraphicsSubOamBaseAffinePcUnusedStorage
-data_0213051e	main	.bss	0x213051e	0x2	-	bss	gMenuGraphicsFirstStripSlotXStep	0x2	gMenuGraphicsFirstStripSlotStatusIconStatePrefix	-	gMenuGraphicsFirstStripSlotXStepPadding
-data_02130539	main	.bss	0x2130539	0x3	-	bss	gMenuGraphicsFirstStripSlotStatusIconStatePrefix	0x19	gMenuGraphicsFirstStripSlotAffineIndex	-	gMenuGraphicsFirstStripSlotStatusIconStatePrefixPadding
-data_021306da	main	.bss	0x21306da	0x2	-	bss	gMenuGraphicsUnitListTransitionHeader	0x2	gMenuGraphicsUnitListTransitionPayload	-	gMenuGraphicsUnitListTransitionHeaderPadding
-data_0213073d	main	.bss	0x213073d	0x3	-	bss	gMenuGraphicsFirstQueuedUnitStripShiftActive	0x1	gMenuGraphicsFirstQueuedUnitStripShiftMode	-	gMenuGraphicsFirstQueuedUnitStripShiftActivePadding
-data_0213076a	main	.bss	0x213076a	0x2	-	bss	gMenuGraphicsFirstQueuedUnitStripShiftStepIndex	0x1	gMenuGraphicsQueuedUnitStripShiftRequests1To19	-	gMenuGraphicsFirstQueuedUnitStripShiftStepIndexPadding
-data_02130afc	main	.bss	0x2130afc	0x14	-	bss	gMenuGraphicsQueuedUnitStripShiftRequests1To19	0x390	gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage	-	gMenuGraphicsQueuedUnitStripShiftRequests1To19UnusedStorage
-data_02130bc5	main	.bss	0x2130bc5	0x3	-	bss	gMenuGraphicsUnitPropertyIconStates	0x9	gMenuGraphicsPropertyIconCachedUnit	-	gMenuGraphicsUnitPropertyIconStatesPadding
-data_02130c7c	main	.bss	0x2130c7c	0x4	-	bss	gMenuGraphicsCollectedUnitStripEntryFlagBytes	0x18	gMenuGraphicsFirstUnitPreviewState	-	gMenuGraphicsCollectedUnitStripEntryFlagBytesUnusedStorage
-data_02130f06	main	.bss	0x2130f06	0x6	-	bss	gMenuGraphicsUnitStripPropertyIconLayout	0x12	gMenuGraphicsUnitStripFormattedValueTextBuffer	-	gMenuGraphicsUnitStripPropertyIconLayoutUnusedStorage
-data_021310ac	main	.bss	0x21310ac	0x4	-	bss	gUiObjectRegistry	0xe4	gBattleUnitTable	-	gUiObjectRegistryUnusedStorage
-data_021310f8	main	.bss	0x21310f8	0x4	-	bss	gBattleUnitTable	0x48	gBattleMenuChoiceHost	-	gBattleUnitTableUnusedStorage
-data_02131133	main	.bss	0x2131133	0x1	-	bss	gBattleMenuFirstRememberedChoiceDisplayRow	0x1	gBattleMenuSecondRememberedChoiceValue	-	gBattleMenuFirstRememberedChoiceDisplayRowPadding
-data_02131137	main	.bss	0x2131137	0x31	-	bss	gBattleMenuSecondRememberedChoiceDisplayRow	0x1	gBattleCurrentUnitAiRuntime	-	gBattleMenuSecondRememberedChoiceDisplayRowUnusedStorage
-data_02131640	main	.bss	0x2131640	0x4	-	bss	gBattleScriptSortCenterX	0x2	gUiWindows	-	gBattleScriptSortCenterXUnusedStorage
-data_021316ed	main	.bss	0x21316ed	0x3	-	bss	gUnitActorFirstStatusIconEntryActive	0x1	gUnitActorFirstStatusIconUnit	-	gUnitActorFirstStatusIconEntryActivePadding
-data_0213189f	main	.bss	0x213189f	0x5	-	bss	gUnitActorStatusIconSelectionRebuildFlags	0x1	gAuctionOutcomeSequencePending	-	gUnitActorStatusIconSelectionRebuildFlagsUnusedStorage
-data_021318a7	main	.bss	0x21318a7	0x1	-	bss	gAuctionSelectedAreaId	0x1	gAuctionBidderListCount	-	gAuctionSelectedAreaIdPadding
-data_021318b4	main	.bss	0x21318b4	0x2c	-	bss	gAuctionFirstBidderSlotValue3Snapshot	0x1	gAuctionBidderResultFlags	-	gAuctionFirstBidderSlotValue3SnapshotUnusedStorage
-data_021318e5	main	.bss	0x21318e5	0x7	-	bss	gAuctionFirstBidderId	0x1	gMenuGraphicsSubScreenMenuControl	-	gAuctionFirstBidderIdUnusedStorage
-data_021319b9	main	.bss	0x21319b9	0x3	-	bss	gMenuGraphicsEntryResultCounterChangesPending	0x1	gMenuGraphicsSubScreenMenuSpriteResource	-	gMenuGraphicsEntryResultCounterChangesPendingPadding
-data_02131b08	main	.bss	0x2131b08	0x4	-	bss	gMenuGraphicsSubScreenPositionAndSpacingPrefix	0x68	gMenuGraphicsSubScreenMessageTextStorage	-	gMenuGraphicsSubScreenPositionAndSpacingPrefixUnusedStorage
-data_02131b5c	main	.bss	0x2131b5c	0x4	-	bss	gEventAudioTemporarySoundEffectPlayerTask	0x4	gMenuWidgetDeferredCountdownEntryCount	-	gEventAudioTemporarySoundEffectPlayerTaskUnusedStorage
-data_02131b61	main	.bss	0x2131b61	0x3	-	bss	gMenuWidgetDeferredCountdownEntryCount	0x1	gMenuWidgetTextContentListGate	-	gMenuWidgetDeferredCountdownEntryCountPadding
-data_02131bb4	main	.bss	0x2131bb4	0x4	-	bss	gTextSubstitutionToken4MessageId	0x2	gDualScreen3D	-	gTextSubstitutionToken4MessageIdUnusedStorage
-data_02131cbe	main	.bss	0x2131cbe	0x2	-	bss	gTextSubstitutionToken18MessageId	0x2	gAuctionProgressEventMessageId	-	gTextSubstitutionToken18MessageIdPadding
-data_02131cdc	main	.bss	0x2131cdc	0x4	-	bss	gAuctionChargeAmountArgument	0x4	gUiWindowEntryUnitGrowthResultsFlowMode	-	gAuctionChargeAmountArgumentUnusedStorage
-data_02131ce1	main	.bss	0x2131ce1	0x3	-	bss	gUiWindowEntryUnitGrowthResultsFlowMode	0x1	gUiWindowEntryResultSequenceObject	-	gUiWindowEntryUnitGrowthResultsFlowModePadding
-data_02131cec	main	.bss	0x2131cec	0x4	-	bss	gUiWindowEntryUnitGrowthResultsFlowObject	0x4	gMenuGraphicsControl	-	gUiWindowEntryUnitGrowthResultsFlowObjectUnusedStorage
-data_02132204	main	.bss	0x2132204	0x4	-	bss	gMenuGraphicsSceneTaskDescriptors	0xa0	gMenuGraphicsSubTilemapSceneControl	-	gMenuGraphicsSceneTaskDescriptorsUnusedStorage
-data_021323fc	main	.bss	0x21323fc	0x4	-	bss	gMenuGraphicsSubTilemapSceneBgPaletteResource	0x24	gMenuWidgetGridContentFlowObject	-	gMenuGraphicsSubTilemapSceneBgPaletteResourceUnusedStorage
-data_0213240c	main	.bss	0x213240c	0x4	-	bss	gMenuWidgetCompositeListState	0x4	gItemMenuControlStateStorage	-	gMenuWidgetCompositeListStateUnusedStorage
-data_021325e9	main	.bss	0x21325e9	0x3	-	bss	gSaveMenuExtraSceneSaveConfirmationFlag	0x1	gSaveMenuWorkBuffer	-	gSaveMenuExtraSceneSaveConfirmationFlagPadding
-data_02132c9a	main	.bss	0x2132c9a	0x2	-	bss	gItemInfoDetailAbilityIconAndProgressLayout	0x10	gItemInfoAbilityPageTextPositions	-	gItemInfoDetailAbilityIconAndProgressLayoutPadding
-data_02132caa	main	.bss	0x2132caa	0x2	-	bss	gItemInfoAbilityPageTextPositions	0xe	gItemInfoGroupIconAndItemTextPositions	-	gItemInfoAbilityPageTextPositionsPadding
-data_02132ccc	main	.bss	0x2132ccc	0x4	-	bss	gItemInfoItemAbilityIconYPositions	0x6	gItemInfoIconClearTransferBuffer	-	gItemInfoItemAbilityIconYPositionsUnusedStorage
-data_02132e52	main	.bss	0x2132e52	0x6	-	bss	gTitleInitialEventChoiceIndex	0x1	gNameEntryOwnsOverlay	-	gTitleInitialEventChoiceIndexUnusedStorage
-data_02132e80	main	.bss	0x2132e80	0x4	-	bss	gSleepPostSleepCallbackRecord	0xc	gSaveDataPlayTimeClockStorage	-	gSleepPostSleepCallbackRecordUnusedStorage
-data_02132fa0	main	.bss	0x2132fa0	0x4	-	bss	gResourceHeap4Id	0x4	gStaffRollReturnToTitleStorage	-	gResourceHeap4IdUnusedStorage
-data_ov004_0213dd86	ov004	.rodata	0x213dd86	0x2	0000	zero	gAuctionBidderSlotTransferCounts	0x6	gAuctionChoiceDescriptionMessageIds	-	gAuctionBidderSlotTransferCountsPadding
-data_ov004_0213e0c4	ov004	.bss	0x213e0c4	0x4	-	bss	gAuctionSpriteSystem	0x4	gAuction	-	gAuctionSpriteSystemUnusedStorage
-data_ov005_02138d26	ov005	.rodata	0x2138d26	0x6	00000d000000	nonzero	gAuctionSubCounterListTransitionPreset	0x10	(section end 0x2138d2c)	-	gAuctionSubCounterListTransitionPresetTail
-data_ov006_021360d5	ov006	.rodata	0x21360d5	0xb	000000020000000d000000	nonzero	gWorldMapMiniAreaElementColorSelectors	0x5	(section end 0x21360e0)	-	gWorldMapMiniAreaElementColorSelectorsTail
-data_ov006_02136102	ov006	.data	0x2136102	0x2	0000	zero	gWorldMapMiniReturnSceneSubmode	0x2	gWorldMapMiniMiniWorldBackTextureName	-	gWorldMapMiniReturnSceneSubmodePadding
-data_ov006_02136204	ov006	.bss	0x2136204	0x1c	-	bss	gWorldMapMiniRuntimeState	0x4	(section end 0x2136220)	-	gWorldMapMiniRuntimeStateUnusedStorage
-data_ov007_02142228	ov007	.rodata	0x2142228	0x10	6666a63f6666663f9a99193f00000000	nonzero	gClanPubEvaluationGroupCompatibilityRecords	0x40	gClanPubSlotEvaluationThresholds	-	gClanPubEvaluationGroupCompatibilityRecordsTail
-data_ov007_02142282	ov007	.rodata	0x2142282	0x2	0000	zero	gClanPubCompositeModesByDisplayVariant	0x6	gClanPubResourceLoadDescriptors	-	gClanPubCompositeModesByDisplayVariantPadding
-data_ov007_021423dd	ov007	.rodata	0x21423dd	0x3	000000	zero	gMenuWidgetCompositePageRecordSuffixStorage	0x31	gMenuWidgetListRowVisibilityPresets	-	gMenuWidgetCompositePageRecordSuffixStoragePadding
-data_ov007_0214264e	ov007	.rodata	0x214264e	0x14	00000000000000000000000000000000	zero	gMenuWidgetEntryGroup0DisplayRowsStorage	0x14	gMenuWidgetEntryGroup1DisplayPreset	-	gMenuWidgetEntryGroup0DisplayRowsStorageUnusedStorage
-data_ov007_021426ae	ov007	.rodata	0x21426ae	0x14	00000000000000000000000000000000	zero	gMenuWidgetEntryGroup2DisplayHeaderAndRowsStorage	0x1c	gMenuWidgetContentViewElementIds	-	gMenuWidgetEntryGroup2DisplayHeaderAndRowsStorageUnusedStorage
-data_ov007_0214276f	ov007	.rodata	0x214276f	0x1	00	zero	gMenuWidgetEntryValueZeroPlaceholderElementIds	0x3	gMenuWidgetPanelDisplayVariantTextureRectIndexBase	-	gMenuWidgetEntryValueZeroPlaceholderElementIdsPadding
-data_ov007_02142776	ov007	.rodata	0x2142776	0x2	0000	zero	gMenuWidgetPanelDisplayVariantTextureRectIndices	0x5	gMenuWidgetPanelDisplayVariantPaletteIndexBase	-	gMenuWidgetPanelDisplayVariantTextureRectIndicesPadding
-data_ov007_0214277e	ov007	.rodata	0x214277e	0x2	0000	zero	gMenuWidgetPanelDisplayVariantPaletteIndices	0x5	gMenuWidgetPanelValueElementIds	-	gMenuWidgetPanelDisplayVariantPaletteIndicesPadding
-data_ov007_02142783	ov007	.rodata	0x2142783	0x1	00	zero	gMenuWidgetPanelValueElementIds	0x3	gMenuWidgetContentPanelVisibilityRouteValues	-	gMenuWidgetPanelValueElementIdsPadding
-data_ov007_02142786	ov007	.rodata	0x2142786	0x2	0000	zero	gMenuWidgetContentPanelVisibilityRouteValues	0x2	gMenuWidgetCompositeChoiceKindTwoResultCodes	-	gMenuWidgetContentPanelVisibilityRouteValuesPadding
-data_ov007_021427a1	ov007	.rodata	0x21427a1	0x3	000000	zero	gMenuWidgetPackedChoiceKeyByTypePrefix	0x5	gMenuWidgetChoiceAvailabilityTypeOrder	-	gMenuWidgetPackedChoiceKeyByTypePrefixPadding
-data_ov007_021427a9	ov007	.rodata	0x21427a9	0x3	000000	zero	gMenuWidgetChoiceAvailabilityTypeOrder	0x5	gMenuWidgetCellOverlayPhasePeriods	-	gMenuWidgetChoiceAvailabilityTypeOrderPadding
-data_ov007_021427af	ov007	.rodata	0x21427af	0x1	00	zero	gMenuWidgetCellOverlayPhasePeriods	0x3	gMenuWidgetLayout6HiddenElementIds	-	gMenuWidgetCellOverlayPhasePeriodsPadding
-data_ov007_0214286e	ov007	.rodata	0x214286e	0x2	0000	zero	gMenuWidgetItemIconTextListDisplayVariantTextureRectIndices	0x5	gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase	-	gMenuWidgetItemIconTextListDisplayVariantTextureRectIndicesPadding
-data_ov007_02142876	ov007	.rodata	0x2142876	0x2	0000	zero	gMenuWidgetItemIconTextListDisplayVariantPaletteIndices	0x5	gMenuWidgetEntryDisplayVariantGridNibbleCodeBase	-	gMenuWidgetItemIconTextListDisplayVariantPaletteIndicesPadding
-data_ov007_0214287e	ov007	.rodata	0x214287e	0x2	0000	zero	gMenuWidgetEntryDisplayVariantGridNibbleCodes	0x5	(section end 0x2142880)	-	gMenuWidgetEntryDisplayVariantGridNibbleCodesPadding
-data_ov007_021428e7	ov007	.data	0x21428e7	0x2	0000	zero	gMenuWidgetListPresetFirstRecordType	0x1	gMenuWidgetListPresetTextVariantCountBase	-	gMenuWidgetListPresetFirstRecordTypeUnusedStorage
-data_ov007_0214296c	ov007	.bss	0x214296c	0x4	-	bss	gMenuWidgetIndexedMessageHost	0x4	gMenuWidgetResourceSource	-	gMenuWidgetIndexedMessageHostUnusedStorage
-data_ov007_02142972	ov007	.bss	0x2142972	0x2	-	bss	gMenuWidgetVariantSelector	0x1	gMenuWidgetEntryRequiredAmountAdjustmentEnabled	-	gMenuWidgetVariantSelectorPadding
-data_ov007_02142980	ov007	.bss	0x2142980	0x4	-	bss	gMenuWidgetCompositeMenuPointer	0x4	gMenuWidgetIndexedPanelTextPrefix	-	gMenuWidgetCompositeMenuPointerUnusedStorage
-data_ov007_021429c2	ov007	.bss	0x21429c2	0x1e	-	bss	gMenuWidgetIndexedPanelTextPrefix	0x3e	(section end 0x21429e0)	-	gMenuWidgetIndexedPanelTextPrefixUnusedStorage
-data_ov008_02139b76	ov008	.bss	0x2139b76	0x2	-	bss	gShopPreviewResultMarkerAnimationTick	0x1	gShopPreviewGroupLabelObjectIds	-	gShopPreviewResultMarkerAnimationTickPadding
-data_ov008_02139ba2	ov008	.bss	0x2139ba2	0x2	-	bss	gShopPreviewResultMessageIdCache	0x2	gShopPreviewSubObjIconFallbackBuffer	-	gShopPreviewResultMessageIdCachePadding
-data_ov008_02139bae	ov008	.bss	0x2139bae	0x2	-	bss	gShopPreviewRenderFlags	0x1	gShopSubDisplaySpriteLoad	-	gShopPreviewRenderFlagsPadding
-data_ov008_02139c8c	ov008	.bss	0x2139c8c	0x4	-	bss	gShopPreviewTextAndIndicatorLayoutParams	0x10	gShopSubBgIconFallbackBuffer	-	gShopPreviewTextAndIndicatorLayoutParamsUnusedStorage
-data_ov008_02139d14	ov008	.bss	0x2139d14	0xc	-	bss	gItemMenuAbilityPreviewContext	0x4	(section end 0x2139d20)	-	gItemMenuAbilityPreviewContextUnusedStorage
-data_ov009_02134e61	ov009	.bss	0x2134e61	0x1	-	bss	gSaveMenuReturnSceneId	0x1	gSaveMenuBackupLockId	-	gSaveMenuReturnSceneIdPadding
-data_ov010_0213573c	ov010	.rodata	0x213573c	0x4	0c000000	nonzero	gTitleMenuChoiceElementIds	0x14	(section end 0x2135740)	-	gTitleMenuChoiceElementIdsTail
-data_ov011_02143df1	ov011	.bss	0x2143df1	0x7	-	bss	gMenuSpritePaletteTintCounter	0x1	gMenuSpritesContext	-	gMenuSpritePaletteTintCounterUnusedStorage
-data_ov011_02143e00	ov011	.bss	0x2143e00	0x20	-	bss	gMenuSpritesHeapId	0x4	(section end 0x2143e20)	-	gMenuSpritesHeapIdUnusedStorage
-data_ov012_0213746d	ov012	.rodata	0x213746d	0x1	00	zero	gNameEntryFirstActionVisualVariantCount	0x1	gNameEntryFirstActionHiddenElementId	-	gNameEntryFirstActionVisualVariantCountPadding
-data_ov012_02137478	ov012	.rodata	0x2137478	0x8	0000000000000000	zero	gNameEntryFirstActionVisualElementIds	0x8	gNameEntrySecondActionVisualVariantCount	-	gNameEntryFirstActionVisualElementIdsUnusedStorage
-data_ov012_02137481	ov012	.rodata	0x2137481	0x1	00	zero	gNameEntrySecondActionVisualVariantCount	0x1	gNameEntrySecondActionHiddenElementId	-	gNameEntrySecondActionVisualVariantCountPadding
-data_ov012_0213748c	ov012	.rodata	0x213748c	0x8	0000000000000000	zero	gNameEntrySecondActionVisualElementIds	0x8	gNameEntryFirstKeyboardLayoutVariantLimit	-	gNameEntrySecondActionVisualElementIdsUnusedStorage
-data_ov012_02137495	ov012	.rodata	0x2137495	0x1	00	zero	gNameEntryFirstKeyboardLayoutVariantLimit	0x1	gNameEntryFirstKeyboardLayoutMessageBases	-	gNameEntryFirstKeyboardLayoutVariantLimitPadding
-data_ov012_021374a5	ov012	.rodata	0x21374a5	0x1	00	zero	gNameEntrySecondKeyboardLayoutVariantLimit	0x1	gNameEntrySecondKeyboardLayoutMessageBases	-	gNameEntrySecondKeyboardLayoutVariantLimitPadding
-data_ov012_021374b5	ov012	.rodata	0x21374b5	0x1	00	zero	gNameEntryThirdKeyboardLayoutVariantLimit	0x1	gNameEntryThirdKeyboardLayoutMessageBase	-	gNameEntryThirdKeyboardLayoutVariantLimitPadding
-data_ov012_021374b8	ov012	.rodata	0x21374b8	0x2	0000	zero	gNameEntryThirdKeyboardLayoutMessageBase	0x2	gNameEntryThirdLayoutSelectorHiddenElementId	-	gNameEntryThirdKeyboardLayoutMessageBaseUnusedStorage
-data_ov012_02137555	ov012	.rodata	0x2137555	0x3	000000	zero	gNameEntryTextSlotFocusKeyboardColumns	0x10	gNameEntryResourceLoadDescriptors	-	gNameEntryTextSlotFocusKeyboardColumnsPadding
-data_ov012_021375c4	ov012	.bss	0x21375c4	0x4	-	bss	gCharaMakeState	0x4	gNameEntryWindow	-	gCharaMakeStateUnusedStorage
-data_ov013_0213c256	ov013	.bss	0x213c256	0xef6	-	bss	gWirelessFoundParentBssidByte5	0x1	gWirelessFoundParentCount	-	gWirelessFoundParentBssidByte5UnusedStorage
-data_ov013_0213d174	ov013	.bss	0x213d174	0x4	-	bss	gWirelessHandshakeSendUpdatePending	0x4	gWirelessHandshakeSendSessionCounterStamp	-	gWirelessHandshakeSendUpdatePendingUnusedStorage
-data_ov013_0213d17a	ov013	.bss	0x213d17a	0x2	-	bss	gWirelessHandshakeSendSessionCounterStamp	0x2	gWirelessHandshakeSendStage	-	gWirelessHandshakeSendSessionCounterStampPadding
-data_ov013_0213d17d	ov013	.bss	0x213d17d	0x7	-	bss	gWirelessHandshakeSendStage	0x1	gWirelessHandshakeParentData	-	gWirelessHandshakeSendStageUnusedStorage
-data_ov015_0213361c	ov015	.rodata	0x213361c	0x4	b04f0000	nonzero	gStaffRollLaterPageTimingThresholdsAndStopSentinel	0xd4	(section end 0x2133620)	-	gStaffRollLaterPageTimingThresholdsAndStopSentinelTail
+sym	module	section	addr	size	bytes	kind	owner	owner_off	next	interior_relocs
+data_027e0059	dtcm	.data	0x27e0059	0x3	000000	zero	gGraphicsPolygonIdCounter	0x1	gGraphicsVertexColoredTexturedQuadSubmissionGate	-
+data_027e12c6	dtcm	.bss	0x27e12c6	0x2	-	bss	gGraphicsNormalizedSecondColumn	0x6	gGraphicsNormalizedFirstColumn	-
+data_027e12ce	dtcm	.bss	0x27e12ce	0x2	-	bss	gGraphicsNormalizedFirstColumn	0x6	gRandLcgState	-
+data_027e136c	dtcm	.bss	0x27e136c	0x14	-	bss	gEfxResourceRelocationBaseScratch	0x4	(section end 0x27e1380)	-
+data_0211a296	main	.rodata	0x211a296	0x6	000008000000	nonzero	gMsgGroupInitialBaseMessageIds	0x5e	gMapTextureFormatMap	-
+data_0211a33a	main	.rodata	0x211a33a	0x2	0000	zero	gEventMessageSegmentedTextPanelTransitionPreset	0x10	gEventScriptOpcodeTable	-
+data_0211aa05	main	.rodata	0x211aa05	0x3	000000	zero	gUnitFallbackAbilityProgressByte	0x1	gBattleMenuChoiceBuilders	-
+data_0211b12a	main	.rodata	0x211b12a	0x2	0000	zero	gUiWindowUnitSummaryRowEventTemplatePropertyIds	0x6	gUiWindowNumericLayoutLoadDescriptor	-
+data_0211b5f2	main	.rodata	0x211b5f2	0x2	0000	zero	gUiWindowSegmentedTextTransitionPreset	0x10	gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor	-
+data_0211b736	main	.rodata	0x211b736	0x2	0000	zero	gMenuWidgetGridContentFlowInitialStatePrefix	0xa	gMenuWidgetGridContentFlowLoadDescriptors	-
+data_0211b7f7	main	.rodata	0x211b7f7	0x1	00	zero	gMenuWidgetGridContentFlowSelectorByChoiceType	0x7	gItemMenuCategoryPanelTransitionStorage	-
+data_0211bdea	main	.data	0x211bdea	0x2	0000	zero	gMslDecimalTwoTo2Digits	0x2	gMslDecimalTwoTo3Digits	-
+data_0211bdee	main	.data	0x211bdee	0x2	0000	zero	gMslDecimalTwoTo3Digits	0x2	gMslDecimalTwoTo4Digits	-
+data_0211bdf3	main	.data	0x211bdf3	0x1	00	zero	gMslDecimalTwoTo4Digits	0x3	gMslDecimalTwoTo5Digits	-
+data_0211bdf7	main	.data	0x211bdf7	0x1	00	zero	gMslDecimalTwoTo5Digits	0x3	gMslDecimalTwoTo6Digits	-
+data_0211bdfb	main	.data	0x211bdfb	0x1	00	zero	gMslDecimalTwoTo6Digits	0x3	gMslDecimalTwoTo7Digits	-
+data_0211bec1	main	.data	0x211bec1	0x3	000000	zero	gEfxAuxTilePlaybackIndexBySelectorPrefix	0x5	gEfxPoolCommonArchivePollingExclusionMarker	-
+data_0211bf5a	main	.data	0x211bf5a	0x2	0000	zero	gEfxPoolSharedEfxAlphaFactor	0x1	gEfxCurrentResourceKind	-
+data_0211c3f4	main	.data	0x211c3f4	0x4	1f100513	nonzero	gObjFirstWindowFramePresetAlpha	0x1	gObjDefaultListFrameTextureNameStorage	-
+data_0211c63b	main	.data	0x211c63b	0x1	00	zero	gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat	0x3	gScriptBuiltinGetReplacementStockRecordIdArgumentFormat	-
+data_0211c643	main	.data	0x211c643	0x1	00	zero	gScriptBuiltinSetPrimaryTextArgumentOpcode162ArgumentFormat	0x3	gScriptBuiltinSetTextPanelNormalBrightnessArgumentFormat	-
+data_0211c68f	main	.data	0x211c68f	0x1	00	zero	gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat	0x3	gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat	-
+data_0211d308	main	.data	0x211d308	0x4	03000000	nonzero	gMenuGraphicsUnitAnimationPhaseTransferSelectors	0x4	gAtlPakPath	-
+data_0211e0ee	main	.data	0x211e0ee	0x2	0000	zero	gHelpWindowRequestUpdateComplete	0x1	gHelpWindowResourceAllocationPointer	-
+data_0211e48a	main	.data	0x211e48a	0x2	0000	zero	gMenuWidgetEntryStateOrderCache	0x8	gMenuWidgetHostListOverlaySlotId	-
+data_0211e7ee	main	.data	0x211e7ee	0x2	0000	zero	gMenuGraphicsSubTilemapSectionsAfterFirst	0x72	gMenuWidgetCompositeListOverlaySlotId	-
+data_0211e835	main	.data	0x211e835	0x3	000000	zero	gItemMenuObservedSelectionIndex	0x1	gItemMenuListLayoutLoadKeyStorage	-
+data_0211e889	main	.data	0x211e889	0x3	000000	zero	gItemInfoHighlightedEquipmentSlot	0x1	gItemInfoItemNameObjectId	-
+data_02120a76	main	.bss	0x2120a76	0x2	-	bss	gRtcInitializedFlag	0x2	gRtcRequestLockWaitBase	-
+data_02120aa4	main	.bss	0x2120aa4	0x1c	-	bss	gCardEnabled	0x4	gCardIpcArgumentBuffer	-
+data_02121144	main	.bss	0x2121144	0x1c	-	bss	gCardRomBaseOffset	0x4	gCardRomState	-
+data_02121390	main	.bss	0x2121390	0x10	-	bss	gCtrdgPrivateWork	0x4	gCtrdgModuleInfoInitStarted	-
+data_021213a4	main	.bss	0x21213a4	0x4	-	bss	gCtrdgModuleInfoInitStarted	0x4	gCtrdgInitStarted	-
+data_021213b0	main	.bss	0x21213b0	0x8	-	bss	gCtrdgPulledOutCallbackProcessed	0x4	gCtrdgUserPulledOutCallback	-
+data_021213bc	main	.bss	0x21213bc	0x4	-	bss	gCtrdgUserPulledOutCallback	0x4	gCtrdgHeaderBuffer	-
+data_021219a8	main	.bss	0x21219a8	0x18	-	bss	gFndHeapRootList	0xc	data_021219c0	-
+data_021246a4	main	.bss	0x21246a4	0x4	-	bss	gNnsPlayerAllocatableChannelMaskView	0x464	data_021246a8	-
+data_02124778	main	.bss	0x2124778	0x4	-	bss	gNnsSoundCaptureThreadCreatedFlag	0x4	gNnsSoundCaptureStopMessageQueueBase	-
+data_021247c4	main	.bss	0x21247c4	0x4	-	bss	gNnsSoundCaptureType	0x4	gNnsSoundCaptureLeftBuffer	-
+data_021247d4	main	.bss	0x21247d4	0x4	-	bss	gNnsSoundCaptureBufferLengthBytes	0x4	gNnsSoundCaptureCurrentBufferIndex	-
+data_021247ec	main	.bss	0x21247ec	0xc	-	bss	gNnsSoundCaptureAlarmNumber	0x4	gNnsSoundCaptureFader	-
+data_02124810	main	.bss	0x2124810	0x560	-	bss	gNnsSoundCaptureCachedVolume	0x4	gNnsCurrentSoundArchive	-
+data_02124db8	main	.bss	0x2124db8	0x4	-	bss	gNnsArchiveStreamPrepareThread	0x4	gNnsArchiveStreamReleasedCommandListBase	-
+data_02125a1f	main	.bss	0x2125a1f	0x5	-	bss	gLanguageResourceIndex	0x1	data_02125a24	-
+data_02125fd8	main	.bss	0x2125fd8	0x4	-	bss	gSystemVBlankDeferredWorkRequested	0x4	gSystemBackupInitializationResultStorage	-
+data_02127d10	main	.bss	0x2127d10	0x4	-	bss	gEfxCommonFirstHandleKey	0x4	gEfxCommonFirstInstanceAndFollowingEntriesStorage	-
+data_02127f10	main	.bss	0x2127f10	0x4	-	bss	gEfxCommonHandleGenerationCounter	0x4	gEfxMapController	-
+data_0212800d	main	.bss	0x212800d	0x7	-	bss	gEfxMapResourceLoadActive	0x1	gEfxPoolSharedMagicResourceHandle	-
+data_021282f9	main	.bss	0x21282f9	0x7	-	bss	gEfxPoolEntryAndLoadStatePrefix	0x291	gEfxSceneRuntimeControl	-
+data_02128595	main	.bss	0x2128595	0x3	-	bss	gEfxFirstActorPaletteTransitionState	0x1	gEfxLaterActorPaletteTransitionRecordsStorage	-
+data_02128704	main	.bss	0x2128704	0x8	-	bss	gEfxMapLayerRedTransitionPairsFx12	0x18	gEfxMapLayerGreenTransitionPairsFx12	-
+data_02128724	main	.bss	0x2128724	0x8	-	bss	gEfxMapLayerGreenTransitionPairsFx12	0x18	gEfxMapLayerBlueTransitionPairsFx12	-
+data_02128744	main	.bss	0x2128744	0x18	-	bss	gEfxMapLayerBlueTransitionPairsFx12	0x18	gEfxEnvironmentLayerAlphaTransitionPairFx12	-
+data_02128764	main	.bss	0x2128764	0x4	-	bss	gEfxEnvironmentLayerAlphaTransitionPairFx12	0x8	gEfxSceneRuntimeLoadsUpdatedFlag	-
+data_0212878c	main	.bss	0x212878c	0x4	-	bss	gEfxInstanceRotationOffsetSnapshot	0xc	gEfxContextInstanceStateCopy	-
+data_021287a4	main	.bss	0x21287a4	0xac	-	bss	gEfxInstanceColorModulationSnapshot	0x4	gEfxExternalAttachmentBattleSlotInput	-
+data_02128858	main	.bss	0x2128858	0xfc	-	bss	gEfxFirstExternalInputValue	0x4	gEfxExternalInputValueCount	-
+data_02128958	main	.bss	0x2128958	0x14	-	bss	gEfxExternalInputValueCount	0x4	gEfxResourceCommandInputTransformMatrix	-
+data_021289ac	main	.bss	0x21289ac	0x20	-	bss	gEfxResourceCommandInputTransformMatrix	0x40	gEfxSequenceAndPresentationControlStorage	-
+data_02128a0e	main	.bss	0x2128a0e	0x2e	-	bss	gEfxDrawTypeMasks	0x4	gEfxAudioArchiveCache	-
+data_02128b5c	main	.bss	0x2128b5c	0x4	-	bss	gEfxAudioArchiveCache	0x120	gEfxCurrentTransformList	-
+data_02128b68	main	.bss	0x2128b68	0x4	-	bss	gEfxCurrentTransformResourceTableSlot	0x4	gEfxSharedAttachmentOffsetX	-
+data_02128b78	main	.bss	0x2128b78	0x4	-	bss	gEfxCurrentElementResourceTableSlot	0x4	gEfxCurrentNode	-
+data_02128b88	main	.bss	0x2128b88	0x4	-	bss	gEfxCurrentNodeResourceTableSlot	0x4	gEfxDrawControlCode	-
+data_02128b90	main	.bss	0x2128b90	0x4	-	bss	gEfxDrawControlCode	0x4	gEfxDrawControlValue	-
+data_02128b9c	main	.bss	0x2128b9c	0xc0	-	bss	gEfxDrawControlValue	0x8	gGraphicsCachedInputTransformMatrix	-
+data_02128cdc	main	.bss	0x2128cdc	0x70	-	bss	gEfxMeshFacingReferenceMatrix	0x40	gEfxMeshFacingReferencePosition	-
+data_02128d58	main	.bss	0x2128d58	0x144	-	bss	gEfxMeshFacingReferencePosition	0xc	gGraphicsCachedCombinedTransformMatrix	-
+data_02128ee0	main	.bss	0x2128ee0	0x3c	-	bss	gEfxInterpolatedMeshPositionBufferPointer	0x4	gEfxCurrentResourceNodeListPointerStorage	-
+data_02128f38	main	.bss	0x2128f38	0x4	-	bss	gEfxCurrentSequenceResourceTable	0x4	gEfxCurrentSequenceContext	-
+data_02128f40	main	.bss	0x2128f40	0x4	-	bss	gEfxCurrentSequenceContext	0x4	gEfxCurrentCommandContext	-
+data_02128f48	main	.bss	0x2128f48	0x4	-	bss	gEfxCurrentCommandContext	0x4	gGraphicsProjectionMatrixInitialized	-
+data_02128f90	main	.bss	0x2128f90	0x4	-	bss	gGraphicsProjectionMatrix	0x40	gSpriteResourceArchiveIndexLookupBase	-
+data_02128fa0	main	.bss	0x2128fa0	0x4	-	bss	gSpriteResourceSstArchiveIndexBuffer	0x4	gColorZeroAddressAllocationFallbackRequestStorage	-
+data_021298b9	main	.bss	0x21298b9	0x3	-	bss	gBattleFirstUnitWindowSelectedSlotIndex	0x1	gBattleFirstUnitWindowSelectionFlags	-
+data_021298c9	main	.bss	0x21298c9	0x3	-	bss	gBattleSecondUnitWindowSelectedSlotIndex	0x1	gBattleSecondUnitWindowSelectionFlags	-
+data_021298d0	main	.bss	0x21298d0	0x2	-	bss	gBattleSecondUnitWindowSelectionFlags	0x4	gMapCursorSnapshotTileY	-
+data_0212995c	main	.bss	0x212995c	0x4	-	bss	gEfxLaterLoadRequestRecords	0x70	gGraphicsHBlankEffectState	-
+data_021299e1	main	.bss	0x21299e1	0x1	-	bss	gObjTimedTextPauseEntryIndex	0x1	gObjMessageMarkerBouncePhase	-
+data_021299e4	main	.bss	0x21299e4	0x4	-	bss	gObjMessageMarkerBouncePhase	0x2	gObjManager	-
+data_02129a24	main	.bss	0x2129a24	0x4	-	bss	gObjBoundsCenteredRectangles	0x18	gObjTileTextEncodedLineStorage	-
+data_02129a90	main	.bss	0x2129a90	0x10	-	bss	gBattleWorkerPauseTask	0x4	gSecondarySaveBlock	-
+data_0212e4b1	main	.bss	0x212e4b1	0x1	-	bss	gTextFontPaletteBlockCount	0x1	gTextEncodedGlyphLimit	-
+data_0212e4dc	main	.bss	0x212e4dc	0xc	-	bss	gMsgLocalizedArchiveIndex	0x4	gMsgGroups	-
+data_0212ed58	main	.bss	0x212ed58	0x40	-	bss	gGraphicsActorFifteenPaletteTransformRecordTail	0x1c	gGraphicsMapPaletteTransformState	-
+data_0212eded	main	.bss	0x212eded	0x3	-	bss	gGraphicsBackdropPaletteColorCount	0x1	gGraphicsPaletteTransformStepCount	-
+data_0212edf5	main	.bss	0x212edf5	0x3	-	bss	gGraphicsPaletteTransformStrengthPercent	0x1	gGraphicsUntrackedPaletteAllocationKey	-
+data_0212ee01	main	.bss	0x212ee01	0x3	-	bss	gGraphicsMainBlendBrightness	0x1	gGraphicsSubBrightnessUpdatePending	-
+data_0212ee09	main	.bss	0x212ee09	0x3	-	bss	gGraphicsSubBlendBrightness	0x1	gGraphicsScreenFadeControlFlags	-
+data_0212ee10	main	.bss	0x212ee10	0x8	-	bss	gGraphicsScreenFadeControlFlags	0x4	gGraphicsPreviousScreenFadeLevelsStorage	-
+data_0212ef61	main	.bss	0x212ef61	0x1	-	bss	gEventScriptScenePresentationState	0x1	gEventScriptFirstTaskRecordMarker	-
+data_0212f010	main	.bss	0x212f010	0x4	-	bss	gEventScriptInputFadeOutResourceCleanupSuppressed	0x4	gMapCursorCoreState	-
+data_0212f258	main	.bss	0x212f258	0x4	-	bss	gGraphicsHeapDescriptors11Through14	0x50	gGraphicsSubBgBlankTileBuffer	-
+data_0212f27e	main	.bss	0x212f27e	0x2	-	bss	gUiMenuColorCount	0x2	gUiWindowSharedHelpLayoutResource	-
+data_021301d4	main	.bss	0x21301d4	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePa	0x2	gMenuGraphicsSubOamBaseAffinePb	-
+data_021301dc	main	.bss	0x21301dc	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePb	0x2	gMenuGraphicsSubOamBaseAffinePc	-
+data_021301e4	main	.bss	0x21301e4	0x6	-	bss	gMenuGraphicsSubOamBaseAffinePc	0x2	gMenuGraphicsSubOamBaseAffinePd	-
+data_0213051e	main	.bss	0x213051e	0x2	-	bss	gMenuGraphicsFirstStripSlotXStep	0x2	gMenuGraphicsFirstStripSlotStatusIconStatePrefix	-
+data_02130539	main	.bss	0x2130539	0x3	-	bss	gMenuGraphicsFirstStripSlotStatusIconStatePrefix	0x19	gMenuGraphicsFirstStripSlotAffineIndex	-
+data_021306da	main	.bss	0x21306da	0x2	-	bss	gMenuGraphicsUnitListTransitionHeader	0x2	gMenuGraphicsUnitListTransitionPayload	-
+data_0213073d	main	.bss	0x213073d	0x3	-	bss	gMenuGraphicsFirstQueuedUnitStripShiftActive	0x1	gMenuGraphicsFirstQueuedUnitStripShiftMode	-
+data_0213076a	main	.bss	0x213076a	0x2	-	bss	gMenuGraphicsFirstQueuedUnitStripShiftStepIndex	0x1	gMenuGraphicsQueuedUnitStripShiftRequests1To19	-
+data_02130afc	main	.bss	0x2130afc	0x14	-	bss	gMenuGraphicsQueuedUnitStripShiftRequests1To19	0x390	gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage	-
+data_02130bc5	main	.bss	0x2130bc5	0x3	-	bss	gMenuGraphicsUnitPropertyIconStates	0x9	gMenuGraphicsPropertyIconCachedUnit	-
+data_02130c7c	main	.bss	0x2130c7c	0x4	-	bss	gMenuGraphicsCollectedUnitStripEntryFlagBytes	0x18	gMenuGraphicsFirstUnitPreviewState	-
+data_02130f06	main	.bss	0x2130f06	0x6	-	bss	gMenuGraphicsUnitStripPropertyIconLayout	0x12	gMenuGraphicsUnitStripFormattedValueTextBuffer	-
+data_021310ac	main	.bss	0x21310ac	0x4	-	bss	gUiObjectRegistry	0xe4	gBattleUnitTable	-
+data_021310f8	main	.bss	0x21310f8	0x4	-	bss	gBattleUnitTable	0x48	gBattleMenuChoiceHost	-
+data_02131133	main	.bss	0x2131133	0x1	-	bss	gBattleMenuFirstRememberedChoiceDisplayRow	0x1	gBattleMenuSecondRememberedChoiceValue	-
+data_02131137	main	.bss	0x2131137	0x31	-	bss	gBattleMenuSecondRememberedChoiceDisplayRow	0x1	gBattleCurrentUnitAiRuntime	-
+data_02131640	main	.bss	0x2131640	0x4	-	bss	gBattleScriptSortCenterX	0x2	gUiWindows	-
+data_021316ed	main	.bss	0x21316ed	0x3	-	bss	gUnitActorFirstStatusIconEntryActive	0x1	gUnitActorFirstStatusIconUnit	-
+data_0213189f	main	.bss	0x213189f	0x5	-	bss	gUnitActorStatusIconSelectionRebuildFlags	0x1	gAuctionOutcomeSequencePending	-
+data_021318a7	main	.bss	0x21318a7	0x1	-	bss	gAuctionSelectedAreaId	0x1	gAuctionBidderListCount	-
+data_021318b4	main	.bss	0x21318b4	0x2c	-	bss	gAuctionFirstBidderSlotValue3Snapshot	0x1	gAuctionBidderResultFlags	-
+data_021318e5	main	.bss	0x21318e5	0x7	-	bss	gAuctionFirstBidderId	0x1	gMenuGraphicsSubScreenMenuControl	-
+data_021319b9	main	.bss	0x21319b9	0x3	-	bss	gMenuGraphicsEntryResultCounterChangesPending	0x1	gMenuGraphicsSubScreenMenuSpriteResource	-
+data_02131b08	main	.bss	0x2131b08	0x4	-	bss	gMenuGraphicsSubScreenPositionAndSpacingPrefix	0x68	gMenuGraphicsSubScreenMessageTextStorage	-
+data_02131b5c	main	.bss	0x2131b5c	0x4	-	bss	gEventAudioTemporarySoundEffectPlayerTask	0x4	gMenuWidgetDeferredCountdownEntryCount	-
+data_02131b61	main	.bss	0x2131b61	0x3	-	bss	gMenuWidgetDeferredCountdownEntryCount	0x1	gMenuWidgetTextContentListGate	-
+data_02131bb4	main	.bss	0x2131bb4	0x4	-	bss	gTextSubstitutionToken4MessageId	0x2	gDualScreen3D	-
+data_02131cbe	main	.bss	0x2131cbe	0x2	-	bss	gTextSubstitutionToken18MessageId	0x2	gAuctionProgressEventMessageId	-
+data_02131cdc	main	.bss	0x2131cdc	0x4	-	bss	gAuctionChargeAmountArgument	0x4	gUiWindowEntryUnitGrowthResultsFlowMode	-
+data_02131ce1	main	.bss	0x2131ce1	0x3	-	bss	gUiWindowEntryUnitGrowthResultsFlowMode	0x1	gUiWindowEntryResultSequenceObject	-
+data_02131cec	main	.bss	0x2131cec	0x4	-	bss	gUiWindowEntryUnitGrowthResultsFlowObject	0x4	gMenuGraphicsControl	-
+data_02132204	main	.bss	0x2132204	0x4	-	bss	gMenuGraphicsSceneTaskDescriptors	0xa0	gMenuGraphicsSubTilemapSceneControl	-
+data_021323fc	main	.bss	0x21323fc	0x4	-	bss	gMenuGraphicsSubTilemapSceneBgPaletteResource	0x24	gMenuWidgetGridContentFlowObject	-
+data_0213240c	main	.bss	0x213240c	0x4	-	bss	gMenuWidgetCompositeListState	0x4	gItemMenuControlStateStorage	-
+data_021325e9	main	.bss	0x21325e9	0x3	-	bss	gSaveMenuExtraSceneSaveConfirmationFlag	0x1	gSaveMenuWorkBuffer	-
+data_02132c9a	main	.bss	0x2132c9a	0x2	-	bss	gItemInfoDetailAbilityIconAndProgressLayout	0x10	gItemInfoAbilityPageTextPositions	-
+data_02132caa	main	.bss	0x2132caa	0x2	-	bss	gItemInfoAbilityPageTextPositions	0xe	gItemInfoGroupIconAndItemTextPositions	-
+data_02132ccc	main	.bss	0x2132ccc	0x4	-	bss	gItemInfoItemAbilityIconYPositions	0x6	gItemInfoIconClearTransferBuffer	-
+data_02132e52	main	.bss	0x2132e52	0x6	-	bss	gTitleInitialEventChoiceIndex	0x1	gNameEntryOwnsOverlay	-
+data_02132e80	main	.bss	0x2132e80	0x4	-	bss	gSleepPostSleepCallbackRecord	0xc	gSaveDataPlayTimeClockStorage	-
+data_02132fa0	main	.bss	0x2132fa0	0x4	-	bss	gResourceHeap4Id	0x4	gStaffRollReturnToTitleStorage	-
+data_ov004_0213dd86	ov004	.rodata	0x213dd86	0x2	0000	zero	gAuctionBidderSlotTransferCounts	0x6	gAuctionChoiceDescriptionMessageIds	-
+data_ov004_0213e0c4	ov004	.bss	0x213e0c4	0x4	-	bss	gAuctionSpriteSystem	0x4	gAuction	-
+data_ov005_02138d26	ov005	.rodata	0x2138d26	0x6	00000d000000	nonzero	gAuctionSubCounterListTransitionPreset	0x10	(section end 0x2138d2c)	-
+data_ov006_021360d5	ov006	.rodata	0x21360d5	0xb	000000020000000d000000	nonzero	gWorldMapMiniAreaElementColorSelectors	0x5	(section end 0x21360e0)	-
+data_ov006_02136102	ov006	.data	0x2136102	0x2	0000	zero	gWorldMapMiniReturnSceneSubmode	0x2	gWorldMapMiniMiniWorldBackTextureName	-
+data_ov006_02136204	ov006	.bss	0x2136204	0x1c	-	bss	gWorldMapMiniRuntimeState	0x4	(section end 0x2136220)	-
+data_ov007_02142228	ov007	.rodata	0x2142228	0x10	6666a63f6666663f9a99193f00000000	nonzero	gClanPubEvaluationGroupCompatibilityRecords	0x40	gClanPubSlotEvaluationThresholds	-
+data_ov007_02142282	ov007	.rodata	0x2142282	0x2	0000	zero	gClanPubCompositeModesByDisplayVariant	0x6	gClanPubResourceLoadDescriptors	-
+data_ov007_021423dd	ov007	.rodata	0x21423dd	0x3	000000	zero	gMenuWidgetCompositePageRecordSuffixStorage	0x31	gMenuWidgetListRowVisibilityPresets	-
+data_ov007_0214264e	ov007	.rodata	0x214264e	0x14	00000000000000000000000000000000	zero	gMenuWidgetEntryGroup0DisplayRowsStorage	0x14	gMenuWidgetEntryGroup1DisplayPreset	-
+data_ov007_021426ae	ov007	.rodata	0x21426ae	0x14	00000000000000000000000000000000	zero	gMenuWidgetEntryGroup2DisplayHeaderAndRowsStorage	0x1c	gMenuWidgetContentViewElementIds	-
+data_ov007_0214276f	ov007	.rodata	0x214276f	0x1	00	zero	gMenuWidgetEntryValueZeroPlaceholderElementIds	0x3	gMenuWidgetPanelDisplayVariantTextureRectIndexBase	-
+data_ov007_02142776	ov007	.rodata	0x2142776	0x2	0000	zero	gMenuWidgetPanelDisplayVariantTextureRectIndices	0x5	gMenuWidgetPanelDisplayVariantPaletteIndexBase	-
+data_ov007_0214277e	ov007	.rodata	0x214277e	0x2	0000	zero	gMenuWidgetPanelDisplayVariantPaletteIndices	0x5	gMenuWidgetPanelValueElementIds	-
+data_ov007_02142783	ov007	.rodata	0x2142783	0x1	00	zero	gMenuWidgetPanelValueElementIds	0x3	gMenuWidgetContentPanelVisibilityRouteValues	-
+data_ov007_02142786	ov007	.rodata	0x2142786	0x2	0000	zero	gMenuWidgetContentPanelVisibilityRouteValues	0x2	gMenuWidgetCompositeChoiceKindTwoResultCodes	-
+data_ov007_021427a1	ov007	.rodata	0x21427a1	0x3	000000	zero	gMenuWidgetPackedChoiceKeyByTypePrefix	0x5	gMenuWidgetChoiceAvailabilityTypeOrder	-
+data_ov007_021427a9	ov007	.rodata	0x21427a9	0x3	000000	zero	gMenuWidgetChoiceAvailabilityTypeOrder	0x5	gMenuWidgetCellOverlayPhasePeriods	-
+data_ov007_021427af	ov007	.rodata	0x21427af	0x1	00	zero	gMenuWidgetCellOverlayPhasePeriods	0x3	gMenuWidgetLayout6HiddenElementIds	-
+data_ov007_0214286e	ov007	.rodata	0x214286e	0x2	0000	zero	gMenuWidgetItemIconTextListDisplayVariantTextureRectIndices	0x5	gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase	-
+data_ov007_02142876	ov007	.rodata	0x2142876	0x2	0000	zero	gMenuWidgetItemIconTextListDisplayVariantPaletteIndices	0x5	gMenuWidgetEntryDisplayVariantGridNibbleCodeBase	-
+data_ov007_0214287e	ov007	.rodata	0x214287e	0x2	0000	zero	gMenuWidgetEntryDisplayVariantGridNibbleCodes	0x5	(section end 0x2142880)	-
+data_ov007_021428e7	ov007	.data	0x21428e7	0x2	0000	zero	gMenuWidgetListPresetFirstRecordType	0x1	gMenuWidgetListPresetTextVariantCountBase	-
+data_ov007_0214296c	ov007	.bss	0x214296c	0x4	-	bss	gMenuWidgetIndexedMessageHost	0x4	gMenuWidgetResourceSource	-
+data_ov007_02142972	ov007	.bss	0x2142972	0x2	-	bss	gMenuWidgetVariantSelector	0x1	gMenuWidgetEntryRequiredAmountAdjustmentEnabled	-
+data_ov007_02142980	ov007	.bss	0x2142980	0x4	-	bss	gMenuWidgetCompositeMenuPointer	0x4	gMenuWidgetIndexedPanelTextPrefix	-
+data_ov007_021429c2	ov007	.bss	0x21429c2	0x1e	-	bss	gMenuWidgetIndexedPanelTextPrefix	0x3e	(section end 0x21429e0)	-
+data_ov008_02139b76	ov008	.bss	0x2139b76	0x2	-	bss	gShopPreviewResultMarkerAnimationTick	0x1	gShopPreviewGroupLabelObjectIds	-
+data_ov008_02139ba2	ov008	.bss	0x2139ba2	0x2	-	bss	gShopPreviewResultMessageIdCache	0x2	gShopPreviewSubObjIconFallbackBuffer	-
+data_ov008_02139bae	ov008	.bss	0x2139bae	0x2	-	bss	gShopPreviewRenderFlags	0x1	gShopSubDisplaySpriteLoad	-
+data_ov008_02139c8c	ov008	.bss	0x2139c8c	0x4	-	bss	gShopPreviewTextAndIndicatorLayoutParams	0x10	gShopSubBgIconFallbackBuffer	-
+data_ov008_02139d14	ov008	.bss	0x2139d14	0xc	-	bss	gItemMenuAbilityPreviewContext	0x4	(section end 0x2139d20)	-
+data_ov009_02134e61	ov009	.bss	0x2134e61	0x1	-	bss	gSaveMenuReturnSceneId	0x1	gSaveMenuBackupLockId	-
+data_ov010_0213573c	ov010	.rodata	0x213573c	0x4	0c000000	nonzero	gTitleMenuChoiceElementIds	0x14	(section end 0x2135740)	-
+data_ov011_02143df1	ov011	.bss	0x2143df1	0x7	-	bss	gMenuSpritePaletteTintCounter	0x1	gMenuSpritesContext	-
+data_ov011_02143e00	ov011	.bss	0x2143e00	0x20	-	bss	gMenuSpritesHeapId	0x4	(section end 0x2143e20)	-
+data_ov012_0213746d	ov012	.rodata	0x213746d	0x1	00	zero	gNameEntryFirstActionVisualVariantCount	0x1	gNameEntryFirstActionHiddenElementId	-
+data_ov012_02137478	ov012	.rodata	0x2137478	0x8	0000000000000000	zero	gNameEntryFirstActionVisualElementIds	0x8	gNameEntrySecondActionVisualVariantCount	-
+data_ov012_02137481	ov012	.rodata	0x2137481	0x1	00	zero	gNameEntrySecondActionVisualVariantCount	0x1	gNameEntrySecondActionHiddenElementId	-
+data_ov012_0213748c	ov012	.rodata	0x213748c	0x8	0000000000000000	zero	gNameEntrySecondActionVisualElementIds	0x8	gNameEntryFirstKeyboardLayoutVariantLimit	-
+data_ov012_02137495	ov012	.rodata	0x2137495	0x1	00	zero	gNameEntryFirstKeyboardLayoutVariantLimit	0x1	gNameEntryFirstKeyboardLayoutMessageBases	-
+data_ov012_021374a5	ov012	.rodata	0x21374a5	0x1	00	zero	gNameEntrySecondKeyboardLayoutVariantLimit	0x1	gNameEntrySecondKeyboardLayoutMessageBases	-
+data_ov012_021374b5	ov012	.rodata	0x21374b5	0x1	00	zero	gNameEntryThirdKeyboardLayoutVariantLimit	0x1	gNameEntryThirdKeyboardLayoutMessageBase	-
+data_ov012_021374b8	ov012	.rodata	0x21374b8	0x2	0000	zero	gNameEntryThirdKeyboardLayoutMessageBase	0x2	gNameEntryThirdLayoutSelectorHiddenElementId	-
+data_ov012_02137555	ov012	.rodata	0x2137555	0x3	000000	zero	gNameEntryTextSlotFocusKeyboardColumns	0x10	gNameEntryResourceLoadDescriptors	-
+data_ov012_021375c4	ov012	.bss	0x21375c4	0x4	-	bss	gCharaMakeState	0x4	gNameEntryWindow	-
+data_ov013_0213c256	ov013	.bss	0x213c256	0xef6	-	bss	gWirelessFoundParentBssidByte5	0x1	gWirelessFoundParentCount	-
+data_ov013_0213d174	ov013	.bss	0x213d174	0x4	-	bss	gWirelessHandshakeSendUpdatePending	0x4	gWirelessHandshakeSendSessionCounterStamp	-
+data_ov013_0213d17a	ov013	.bss	0x213d17a	0x2	-	bss	gWirelessHandshakeSendSessionCounterStamp	0x2	gWirelessHandshakeSendStage	-
+data_ov013_0213d17d	ov013	.bss	0x213d17d	0x7	-	bss	gWirelessHandshakeSendStage	0x1	gWirelessHandshakeParentData	-
+data_ov015_0213361c	ov015	.rodata	0x213361c	0x4	b04f0000	nonzero	gStaffRollLaterPageTimingThresholdsAndStopSentinel	0xd4	(section end 0x2133620)	-

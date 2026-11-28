@@ -25,9 +25,10 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   (`docs/research/names/final_names_2026-11-28.tsv`) follow the user's
   2026-11-28 calls: behaviour names where game meaning is unproven
   (`Unit_HaveDifferentUnitFlagsBit0`), and structural names for spans no
-  relocation or fixed-offset access reaches: `<Owner>Padding` (.rodata
-  zero gaps), `<Owner>UnreferencedStorage` / `UnreferencedData` (may
-  still be reached by bulk copies through an earlier base). Docs keep
+  relocation or fixed-offset access reaches:
+  `<Owner>UnreferencedStorage` / `UnreferencedData` (indexed reads, loops
+  and bulk copies through an earlier base are not excluded) and one
+  `gUnitFallbackAbilityProgressBytePadding`. Docs keep
   old names: `python3 tools/rename.py which NAME` resolves either way.
 - One source holds two functions and defines data:
   `src/main/func_020aa33c.c` (with func_020aa2b8; .data
