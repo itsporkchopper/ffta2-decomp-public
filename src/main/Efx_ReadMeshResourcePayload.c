@@ -5,7 +5,7 @@ typedef struct {
     u8 p00[0xc]; s16 resourceKeyId; u8 pe[2];
     u16 triangleCount, quadCount, vertexCount, directionCount, colorEntryCount, textureCoordinatePairCount, textureResourceCount, h1e;
     u32 vertexDataAddress, directionDataAddress, colorRgbaAddress, textureCoordinatePairsAddress; u8 p1[0x170-0x30];
-    u32 vertexIndicesAddress, f174, f178, f17c, textureResourceIdsAddress, textureResourceAddresses, f188;
+    u32 vertexIndicesAddress, f174, f178, f17c, textureResourceIdsAddress, textureResourceAddresses, primitiveDataBytesAddress;
     s32 a : 1; s32 b : 1; s32 c : 1; s32 borrowsPayloadData : 1;
 } EfxMeshPayloadAccessView;
 extern void Efx_ClearMeshResourcePayload(EfxMeshPayloadAccessView *);
@@ -104,10 +104,10 @@ u8 *Efx_ReadMeshResourcePayload(EfxMeshPayloadAccessView *meshResource, u8 *payl
     }
     n = meshResource->triangleCount + meshResource->quadCount;
     if (meshResource->borrowsPayloadData) {
-        meshResource->f188 = (u32)payloadCursor;
+        meshResource->primitiveDataBytesAddress = (u32)payloadCursor;
     } else {
-        meshResource->f188 = (u32)Mem_AllocByCategory(n, 0);
-        MI_CpuCopy8(payloadCursor, (void *)meshResource->f188, n);
+        meshResource->primitiveDataBytesAddress = (u32)Mem_AllocByCategory(n, 0);
+        MI_CpuCopy8(payloadCursor, (void *)meshResource->primitiveDataBytesAddress, n);
     }
     payloadCursor += n;
     n = meshResource->textureResourceCount;

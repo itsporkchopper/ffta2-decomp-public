@@ -11,7 +11,7 @@ extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 gItemInfoItemProgressYsAndAbilityIconX[];
 extern s16 gItemInfoItemAbilityIconYPositions[];
 extern s16 gItemInfoItemLearningTextYsAndProgressX[];
-typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 p6; u8 b7; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
+typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 p6; u8 progressDisplaySuppressed; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
 
 extern u8 *ItemData_GetRecord(u32 itemId);
 extern void SubOam_ClearRange(s32 firstOamIndex, s32 lastOamIndex);
@@ -23,7 +23,7 @@ extern void MenuGraphics_DrawSubSpriteRange(void *spriteList, s32 firstSpriteInd
 extern void ItemInfo_UploadJobLabel(u32 labelSlotIndex, u32 jobLabelId);
 extern s32 AbilityProgress_GetDisplayValue(u32 progressValue);
 extern void MenuGraphics_DrawSubSprites(s32 startOamIndex, void *spriteList, s32 xTranslation, s32 yTranslation, s32 priority, s32 e, s32 paletteOverride, s32 g);
-extern void MenuText_UpdateCachedMessage(void *textObjectId, u32 messageId, s32 xPosition, s32 yPosition, s32 c, void *cachedMessageId, s32 d);
+extern void MenuText_UpdateCachedMessage(void *textObjectId, u32 messageId, s32 xPosition, s32 yPosition, s32 bgIndex, void *cachedMessageId, s32 fontPaletteEntryIndex);
 extern void MenuText_ClearCachedMessage(void *textObjectId, void *cachedMessageId);
 extern void MenuGraphics_QueueSubOam(void);
 
@@ -94,7 +94,7 @@ body1:
     {
         learningRow = &learningRows[learningRowIndex];
         abilityIconIndex = ItemInfo_GetAbilityIconIndex(learningRow->abilityId);
-        if (learningRow->b7 == 0) {
+        if (learningRow->progressDisplaySuppressed == 0) {
             MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (learningRowIndex + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
             ItemInfo_UploadJobLabel((u8)learningRowIndex, learningRow->jobLabelId);
             ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(learningRow->learningLimit), 3, C(0xa8), gItemInfoItemProgressYsAndAbilityIconX[learningRowIndex], C(0xc), 0, 0, -1, 2, 0);

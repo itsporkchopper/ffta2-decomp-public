@@ -5,7 +5,7 @@ extern struct { s16 firstLabelX, firstLabelY, secondLabelX, secondLabelY; } gIte
 extern u8 gItemInfoFirstUnitLabelObjectId[];
 extern u8 gItemInfoSecondUnitLabelObjectId[];
 extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
-extern void MenuText_UpdateCachedMessage(void *textObjectId, s32 messageId, s32 xPosition, s32 yPosition, s32 c, s32 cachedMessageIdAddress, s32 e);
+extern void MenuText_UpdateCachedMessage(void *textObjectId, s32 messageId, s32 xPosition, s32 yPosition, s32 bgIndex, s32 cachedMessageIdAddress, s32 fontPaletteEntryIndex);
 
 void ItemInfo_UpdateUnitLabels(void)
 {

@@ -11,7 +11,7 @@ typedef struct {
 } EfxTexturedMeshMaterialView;
 typedef struct {
     u8 p0[0x10]; u16 triangleCount, quadCount, vertexCount, directionCount, colorEntryCount, textureCoordinatePairCount, h1c, h1e;
-    EfxTexturedMeshVertexView *vertices; u8 p1[0x170 - 0x24]; u16 *vertexIndices; u8 p2[0x188 - 0x174]; u8 *f188;
+    EfxTexturedMeshVertexView *vertices; u8 p1[0x170 - 0x24]; u16 *vertexIndices; u8 p2[0x188 - 0x174]; u8 *primitiveDataBytes;
     s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } EfxTexturedMeshResourceView;
 typedef struct {
@@ -205,7 +205,7 @@ body:
         cb2: if (loopIndex < ((volatile EfxTexturedMeshResourceView *)meshResource)->quadCount) goto bb2;
         }
     } else if (t == 1) {
-        sum = (s32)meshResource->f188;
+        sum = (s32)meshResource->primitiveDataBytes;
         if (gEfxDrawControlCode.drawControlCode != 0) {
             loopIndex = 0;
             vertexReferenceIndex = 0;

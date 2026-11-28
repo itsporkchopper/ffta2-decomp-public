@@ -7,7 +7,7 @@ typedef struct { u8 pageIndex; u8 pageCount; u16 abilityRowCount; u16 itemId; u8
 typedef struct { s32 detailMode; u8 pad4[4]; s32 transitionState; s16 x; s16 y; } ItemInfoDetailPanelAccess;
 typedef struct { u8 pad[0xc]; u8 *spriteLists; } SpriteListPointerAccess;
 typedef struct { u8 packedProgress; } AbilityProgressByteAccess;
-typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 pad6; u8 b7; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
+typedef struct { u8 progressPointerBytes[4]; u16 abilityId; u8 pad6; u8 progressDisplaySuppressed; u8 hasProgressPointer; u8 jobLabelId; u8 learningLimit; u8 packedProgress; } ItemAbilityLearningRowAccess;
 
 extern ItemInfoAbilityDisplayAccess gItemInfoState[];
 extern ItemInfoDetailPanelAccess gItemInfoDetailPanel[];
@@ -124,7 +124,7 @@ void ItemInfo_DrawSprites(u32 refreshOamRange)
         {
             p = learningRows + abilityRowIndex * 12;
             abilityIconIndex = ItemInfo_GetAbilityIconIndex(((ItemAbilityLearningRowAccess *)p)->abilityId);
-            if (((ItemAbilityLearningRowAccess *)p)->b7 == 0) {
+            if (((ItemAbilityLearningRowAccess *)p)->progressDisplaySuppressed == 0) {
                 if (((ItemAbilityLearningRowAccess *)p)->packedProgress & 0x80) {
                     MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.spriteLists + (abilityRowIndex + 0x26) * 8, 0, 1, gItemInfoDetailPanel[0].x, gItemInfoDetailPanel[0].y, 1, 0, -1);
                 } else {

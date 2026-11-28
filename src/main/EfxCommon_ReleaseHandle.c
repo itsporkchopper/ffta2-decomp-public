@@ -6,23 +6,23 @@ typedef struct {
     s32 pad;
     s32 instance;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 extern struct {
-    E entries[32];
-    s32 n;
+    EfxCommonHandleEntryView entries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
 extern void Efx_ReleaseInstance(s32);
 
 void EfxCommon_ReleaseHandle(s32 handle)
 {
-    s32 i;
-    E *entry;
+    s32 entryIndex;
+    EfxCommonHandleEntryView *entry;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    entry = &gEfxCommonFirstHandleKey.entries[i];
+    entry = &gEfxCommonFirstHandleKey.entries[entryIndex];
     if (entry->handle == 0) {
         return;
     }
@@ -30,13 +30,13 @@ body:
         Efx_ReleaseInstance(entry->instance);
         goto cond2;
     body2:
-        gEfxCommonFirstHandleKey.entries[i++] = gEfxCommonFirstHandleKey.entries[i];
+        gEfxCommonFirstHandleKey.entries[entryIndex++] = gEfxCommonFirstHandleKey.entries[entryIndex];
     cond2:
-        if (i < 31) goto body2;
+        if (entryIndex < 31) goto body2;
         gEfxCommonFirstHandleKey.entries[31].handle = 0;
         return;
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
 }

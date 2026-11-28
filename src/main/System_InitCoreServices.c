@@ -7,7 +7,7 @@ extern void Mem_InitializeDefaultHeaps(void);
 extern void OS_InitTick(void);
 extern void OS_InitAlarm(void);
 extern void OS_InitVAlarm(void);
-extern void func_02003348(void);
+extern void System_NoopCoreStartupStep(void);
 extern void GX_Init(void);
 extern void GX_DispOff(void);
 extern void OS_EnableIrqMask(u32 a);
@@ -32,7 +32,7 @@ void System_InitCoreServices(void)
     OS_InitTick();
     OS_InitAlarm();
     OS_InitVAlarm();
-    func_02003348();
+    System_NoopCoreStartupStep();
     GXi_DmaId = 3;
     GX_Init();
     GX_DispOff();

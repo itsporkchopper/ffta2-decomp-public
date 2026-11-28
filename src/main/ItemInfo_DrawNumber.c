@@ -4,8 +4,8 @@
 typedef struct { u8 pad[0xc]; u32 spriteLists; } SpriteListPointerAccess;
 extern SpriteListPointerAccess gItemInfoSpriteLoad;
 
-extern void MenuGraphics_DrawSubSprites(s32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
-extern u64 _u32_div_f(u32 a, u32 b);
+extern void MenuGraphics_DrawSubSprites(s32 startOamIndex, u32 spriteListAddress, s32 xTranslation, u32 yTranslation, u32 priority, u32 f, u32 paletteOverride, u32 h);
+extern u64 _u32_div_f(u32 numerator, u32 denominator);
 
 void ItemInfo_DrawNumber(u32 signedMode, s16 value, u32 maxDigits, s32 rightX, u32 y, s32 digitSpacing, u32 showLeadingZeros, u32 glyphBankSelector, u32 paletteOverride, u32 priority, u32 useOverflowGlyphs)
 {

@@ -2,42 +2,42 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 typedef struct {
     u8 pad[0x1ed];
-    u8 b1ed;
-} X;
+    u8 playbackState;
+} EfxCommonPlaybackStatePrefixView;
 
 extern struct {
-    E e[32];
-    s32 n;
+    EfxCommonHandleEntryView handleEntries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
-extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
+extern EfxCommonPlaybackStatePrefixView *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
-void EfxCommon_SetPlaybackState(s32 key, u8 val)
+void EfxCommon_SetPlaybackState(s32 handle, u8 playbackState)
 {
-    s32 i;
-    X *x;
-    s32 v;
+    s32 entryIndex;
+    EfxCommonPlaybackStatePrefixView *instance;
+    s32 currentPlaybackState;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    if (key == gEfxCommonFirstHandleKey.e[i].a) {
-        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
-        v = x->b1ed;
-        if (v != 0 && v != 1) {
+    if (handle == gEfxCommonFirstHandleKey.handleEntries[entryIndex].handle) {
+        instance = gEfxCommonFirstInstanceAndFollowingEntriesStorage[entryIndex][0];
+        currentPlaybackState = instance->playbackState;
+        if (currentPlaybackState != 0 && currentPlaybackState != 1) {
             return;
         }
-        x->b1ed = val;
+        instance->playbackState = playbackState;
         return;
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
 }

@@ -2,40 +2,40 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 extern struct {
-    E e[32];
-    s32 n;
+    EfxCommonHandleEntryView handleEntries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
 extern s32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
-void EfxCommon_UnregisterInstance(s32 key)
+void EfxCommon_UnregisterInstance(s32 instanceAddress)
 {
-    s32 i;
-    s32 *q;
+    s32 entryIndex;
+    s32 *instanceAddressSlot;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    if (gEfxCommonFirstHandleKey.e[i].a == 0) {
+    if (gEfxCommonFirstHandleKey.handleEntries[entryIndex].handle == 0) {
         return;
     }
-    q = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i];
-    if (*q == key) {
+    instanceAddressSlot = gEfxCommonFirstInstanceAndFollowingEntriesStorage[entryIndex];
+    if (*instanceAddressSlot == instanceAddress) {
         goto cond2;
     body2:
-        gEfxCommonFirstHandleKey.e[i++] = gEfxCommonFirstHandleKey.e[i];
+        gEfxCommonFirstHandleKey.handleEntries[entryIndex++] = gEfxCommonFirstHandleKey.handleEntries[entryIndex];
     cond2:
-        if (i < 31) goto body2;
-        gEfxCommonFirstHandleKey.e[31].a = 0;
+        if (entryIndex < 31) goto body2;
+        gEfxCommonFirstHandleKey.handleEntries[31].handle = 0;
         return;
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
 }

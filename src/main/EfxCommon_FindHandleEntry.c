@@ -2,35 +2,35 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 extern struct {
-    E e[32];
-    s32 n;
+    EfxCommonHandleEntryView handleEntries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
 
-E *EfxCommon_FindHandleEntry(s32 key)
+EfxCommonHandleEntryView *EfxCommon_FindHandleEntry(s32 handle)
 {
-    s32 i;
-    s32 v;
+    s32 entryIndex;
+    s32 entryHandle;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    v = gEfxCommonFirstHandleKey.e[i].a;
-    if (key == v) {
-        return &gEfxCommonFirstHandleKey.e[i];
+    entryHandle = gEfxCommonFirstHandleKey.handleEntries[entryIndex].handle;
+    if (handle == entryHandle) {
+        return &gEfxCommonFirstHandleKey.handleEntries[entryIndex];
     }
-    if (v == 0) {
+    if (entryHandle == 0) {
         goto end;
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
 end:
     return 0;
 }

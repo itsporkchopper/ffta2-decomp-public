@@ -1,22 +1,22 @@
 #include "types.h"
 
 typedef struct {
-    u8 b0;
+    u8 primaryBattleSlot;
     u8 pad1[3];
-    u32 w4;
-    u32 w8;
-    u32 h;
+    u32 initialData;
+    u32 initialDataSize;
+    u32 handle;
     u32 pad10[8];
-} Req;
+} EfxPoolHandleInstanceRequestView;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 EfxPool_CreateInstance(Req *);
+extern u32 EfxPool_CreateInstance(EfxPoolHandleInstanceRequestView *);
 
-u32 EfxPool_CreateInstanceFromHandle(u32 a)
+u32 EfxPool_CreateInstanceFromHandle(u32 handle)
 {
-    Req r;
+    EfxPoolHandleInstanceRequestView request;
 
-    MI_CpuFill8(&r, 0, 0x30);
-    r.h = a;
-    return EfxPool_CreateInstance(&r);
+    MI_CpuFill8(&request, 0, 0x30);
+    request.handle = handle;
+    return EfxPool_CreateInstance(&request);
 }

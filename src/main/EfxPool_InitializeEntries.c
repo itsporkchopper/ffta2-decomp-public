@@ -1,60 +1,60 @@
 #include "types.h"
 
-typedef struct N {
-    u32 idx : 6;
-    u32 mid : 22;
-    u32 f : 4;
-    u32 w4;
+typedef struct EfxPoolInitializationEntryView {
+    u32 slotIndex : 6;
+    u32 handleGeneration : 22;
+    u32 handleType : 4;
+    u32 resourceGroupAddress;
     u32 pad[4];
-    struct N *next;
-    struct N *prev;
+    struct EfxPoolInitializationEntryView *next;
+    struct EfxPoolInitializationEntryView *prev;
     u32 pad2[2];
-} N;
+} EfxPoolInitializationEntryView;
 
 typedef struct {
-    N t[16];
-    N *first;
-    N *last;
-    N *free;
-    u32 cnt;
-    u8 b290;
+    EfxPoolInitializationEntryView entries[16];
+    EfxPoolInitializationEntryView *activeHead;
+    EfxPoolInitializationEntryView *activeTail;
+    EfxPoolInitializationEntryView *freeHead;
+    u32 handleGenerationCounter;
+    u8 resourceLoadActive;
     u8 b291;
-} G;
+} EfxPoolInitializationStateView;
 
-extern G gEfxPoolEntryAndLoadStatePrefix;
+extern EfxPoolInitializationStateView gEfxPoolEntryAndLoadStatePrefix;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Efx_ReleaseInstancesByType(u32);
 
 #pragma opt_strength_reduction off
 void EfxPool_InitializeEntries(void)
 {
-    s32 i = 0;
-    N *e;
+    s32 entryIndex = 0;
+    EfxPoolInitializationEntryView *entry;
 
     goto cond;
 body:
-    e = &gEfxPoolEntryAndLoadStatePrefix.t[i];
-    MI_CpuFill8(e, 0, 0x28);
-    e->f = 1;
-    e->idx = i;
-    if (i == 0) {
-        e->prev = 0;
+    entry = &gEfxPoolEntryAndLoadStatePrefix.entries[entryIndex];
+    MI_CpuFill8(entry, 0, 0x28);
+    entry->handleType = 1;
+    entry->slotIndex = entryIndex;
+    if (entryIndex == 0) {
+        entry->prev = 0;
     } else {
-        e->prev = &gEfxPoolEntryAndLoadStatePrefix.t[i - 1];
+        entry->prev = &gEfxPoolEntryAndLoadStatePrefix.entries[entryIndex - 1];
     }
-    if (i == 15) {
-        e->next = 0;
+    if (entryIndex == 15) {
+        entry->next = 0;
     } else {
-        e->next = &gEfxPoolEntryAndLoadStatePrefix.t[i + 1];
+        entry->next = &gEfxPoolEntryAndLoadStatePrefix.entries[entryIndex + 1];
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 16) goto body;
-    gEfxPoolEntryAndLoadStatePrefix.cnt = 0;
-    gEfxPoolEntryAndLoadStatePrefix.b290 = 0;
-    gEfxPoolEntryAndLoadStatePrefix.first = 0;
-    gEfxPoolEntryAndLoadStatePrefix.last = 0;
-    gEfxPoolEntryAndLoadStatePrefix.free = &gEfxPoolEntryAndLoadStatePrefix.t[0];
+    if (entryIndex < 16) goto body;
+    gEfxPoolEntryAndLoadStatePrefix.handleGenerationCounter = 0;
+    gEfxPoolEntryAndLoadStatePrefix.resourceLoadActive = 0;
+    gEfxPoolEntryAndLoadStatePrefix.activeHead = 0;
+    gEfxPoolEntryAndLoadStatePrefix.activeTail = 0;
+    gEfxPoolEntryAndLoadStatePrefix.freeHead = &gEfxPoolEntryAndLoadStatePrefix.entries[0];
     Efx_ReleaseInstancesByType(1);
     gEfxPoolEntryAndLoadStatePrefix.b291 = 0;
 }

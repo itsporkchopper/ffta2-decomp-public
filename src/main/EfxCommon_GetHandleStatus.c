@@ -1,43 +1,43 @@
 #include "types.h"
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 typedef struct {
     u8 pad[0x1ed];
-    u8 b1ed;
+    u8 playbackState;
     u8 pad2[4];
     u16 lo : 8;
     u16 flag : 1;
-} X;
+} EfxCommonHandleStatusInstanceView;
 
 extern struct {
-    E e[32];
-    s32 n;
+    EfxCommonHandleEntryView handleEntries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
-extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
+extern EfxCommonHandleStatusInstanceView *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
-u32 EfxCommon_GetHandleStatus(s32 key)
+u32 EfxCommon_GetHandleStatus(s32 handle)
 {
-    s32 i;
-    X *x;
+    s32 entryIndex;
+    EfxCommonHandleStatusInstanceView *instance;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    if (key == gEfxCommonFirstHandleKey.e[i].a) {
-        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
-        if (x == 0) {
+    if (handle == gEfxCommonFirstHandleKey.handleEntries[entryIndex].handle) {
+        instance = gEfxCommonFirstInstanceAndFollowingEntriesStorage[entryIndex][0];
+        if (instance == 0) {
             return 0;
         }
-        if (x->flag == 0) {
+        if (instance->flag == 0) {
             return 1;
         }
-        switch (x->b1ed) {
+        switch (instance->playbackState) {
         case 0:
             return 2;
         case 1:
@@ -56,8 +56,8 @@ body:
             return 1;
         }
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
     return 0;
 }

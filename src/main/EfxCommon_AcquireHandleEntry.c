@@ -2,43 +2,43 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 extern struct {
-    E e[32];
-    s32 n;
+    EfxCommonHandleEntryView handleEntries[32];
+    s32 handleCounter;
 } gEfxCommonFirstHandleKey;
-extern E gEfxCommonLastHandleEntryStorage;
+extern EfxCommonHandleEntryView gEfxCommonLastHandleEntryStorage;
 extern void Efx_ReleaseInstance(s32);
 
-E *EfxCommon_AcquireHandleEntry(u32 unused)
+EfxCommonHandleEntryView *EfxCommon_AcquireHandleEntry(u32 unused)
 {
-    s32 i;
-    s32 j;
+    s32 entryIndex;
+    s32 compactionIndex;
 
-    i = 0;
+    entryIndex = 0;
     goto cond;
 body:
-    if (gEfxCommonFirstHandleKey.e[i].a == 0) {
+    if (gEfxCommonFirstHandleKey.handleEntries[entryIndex].handle == 0) {
         goto done;
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < 32) goto body;
+    if (entryIndex < 32) goto body;
 done:
-    if (i != 32) {
-        return &gEfxCommonFirstHandleKey.e[i];
+    if (entryIndex != 32) {
+        return &gEfxCommonFirstHandleKey.handleEntries[entryIndex];
     }
-    Efx_ReleaseInstance(gEfxCommonFirstHandleKey.e[0].b);
-    j = 0;
+    Efx_ReleaseInstance(gEfxCommonFirstHandleKey.handleEntries[0].instanceAddress);
+    compactionIndex = 0;
     goto cond2;
 body2:
-    gEfxCommonFirstHandleKey.e[j++] = gEfxCommonFirstHandleKey.e[j];
+    gEfxCommonFirstHandleKey.handleEntries[compactionIndex++] = gEfxCommonFirstHandleKey.handleEntries[compactionIndex];
 cond2:
-    if (j < 31) goto body2;
+    if (compactionIndex < 31) goto body2;
     return &gEfxCommonLastHandleEntryStorage;
 }
