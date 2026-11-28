@@ -1,4 +1,4 @@
-#include "types.h"
+#include "event_script_opcode.h"
 
 typedef s32 (*Fn)();
 typedef void (*Vf)();
@@ -21,7 +21,6 @@ extern const char gEventScriptSceneLoadHelpLayoutNameStorage[];
 extern const char gEventScriptCommonLoadStatusLayoutNameStorage[];
 extern const char gEventScriptCommonLoadHelpLayoutNameStorage[];
 
-extern s32 EventScript_RunUntilYield(T *);
 extern void EventScript_DestroyTask(s32);
 extern s32 EventScript_GetOverlayLoadHandshakeState(void);
 extern s32 EventScript_IsThreadRunning(u32);
@@ -83,7 +82,7 @@ void EventScript_UpdateTask(A *a)
         t->f1c = 0;
         t->fd = 0;
     case 0:
-        r = EventScript_RunUntilYield(t);
+        r = EventScript_RunUntilYield((EventScriptContext *)t);
         if (r == 0x2d || r == 0x2f) {
             if (t->f4 == -1) return;
             EventScript_DestroyTask(t->f4);

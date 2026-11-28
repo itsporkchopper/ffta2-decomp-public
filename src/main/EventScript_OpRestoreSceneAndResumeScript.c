@@ -5,8 +5,7 @@ typedef struct S {
     u8 *f14;
     s32 flag : 1;
 } S;
-extern s32 EventScript_MeasureCommandBlock(u8 *firstCommand, EventScriptOpcodeHandler terminatingHandler);
-extern s32 EventScript_OpEnd(EventScriptContext *, u8 *);
+extern EventScriptOpcodeFunction EventScript_OpEnd;
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void EventScript_GetSavedCursorTilePosition(u8 *a, u8 *b);

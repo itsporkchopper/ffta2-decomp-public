@@ -21,4 +21,7 @@ typedef struct {
 extern const EventScriptOpcode gEventScriptOpcodeTable[];
 extern const EventScriptOpcodeHandlerSlot gEventScriptOpcodeHandlers[];
 
+s32 EventScript_RunUntilYield(EventScriptContext *context);
+s32 EventScript_MeasureCommandBlock(u8 *firstCommand, EventScriptOpcodeHandler terminatingHandler);
+
 #endif
