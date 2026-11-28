@@ -13,7 +13,7 @@ typedef struct {
 } O;
 
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020b5110(void *);
+extern s32 Unit_HasResettableType(void *);
 extern void Unit_ClearPrimaryAbilityLearning(void *, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern void BattleSlot_UpdateDerivedProperties(void);
@@ -26,7 +26,7 @@ static inline BOOL zero6(void *t)
 O *Unit_ResetTypeAndBaseProperties(O *o)
 {
     if (zero6(o)) return 0;
-    if (func_020b5110(o) == 0) return 0;
+    if (Unit_HasResettableType(o) == 0) return 0;
     Unit_ClearPrimaryAbilityLearning(o, 1);
     o->f6 = 0x34;
     o->f10 = Unit_GetDataProperty(o, 0x4d);

@@ -18,7 +18,7 @@ extern AbilityListRowView *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Unit_BuildAbilityRows(s32 a, void *p, s32 o, AbilityListQueryView *w);
-extern s32 func_020b5110(s32 o);
+extern s32 Unit_HasResettableType(s32 o);
 extern u8 *Unit_GetAbilityProgressPointer(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
 
 static inline BOOL z6(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
@@ -55,7 +55,7 @@ s32 Unit_SummarizeAbilityGroupLearning(s32 unit, s32 abilityGroupId, AbilityLear
     progressSum = 0;
     hits = 0;
     flag = 0;
-    if (func_020b5110(unit) != 0) {
+    if (Unit_HasResettableType(unit) != 0) {
         if (abilityGroupId == 0x2c) {
             flag = 1;
         }

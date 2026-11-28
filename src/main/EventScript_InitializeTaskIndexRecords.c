@@ -1,18 +1,18 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-typedef struct { u8 a; u8 b; u16 c; } A;
-extern A gEventScriptFirstTaskRecordMarker[];
+typedef struct { u8 taskRecordMarker; u8 b; u16 c; } EventScriptTaskIndexRecordView;
+extern EventScriptTaskIndexRecordView gEventScriptFirstTaskRecordMarker[];
 void EventScript_InitializeTaskIndexRecords(void)
 {
-    s32 i = 0;
-    u8 ff = 0xff;
+    s32 taskRecordIndex = 0;
+    u8 clearedRecordMarker = 0xff;
     goto cond;
 body:
-    gEventScriptFirstTaskRecordMarker[i].a = ff;
-    gEventScriptFirstTaskRecordMarker[i].b = 0;
-    gEventScriptFirstTaskRecordMarker[i].c = 0;
-    i++;
+    gEventScriptFirstTaskRecordMarker[taskRecordIndex].taskRecordMarker = clearedRecordMarker;
+    gEventScriptFirstTaskRecordMarker[taskRecordIndex].b = 0;
+    gEventScriptFirstTaskRecordMarker[taskRecordIndex].c = 0;
+    taskRecordIndex++;
 cond:
-    if (i < 20) goto body;
+    if (taskRecordIndex < 20) goto body;
 }

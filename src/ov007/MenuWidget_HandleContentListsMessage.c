@@ -4,7 +4,7 @@ typedef struct MenuWidgetLayoutRectAccess { u8 pad[4]; s16 x; s16 y; u16 width; 
 
 typedef struct MenuWidgetListChildAccess {
     u8 pad0[0x7c];
-    u8 *childWindow;
+    u8 *rowRenderObject;
     u32 f80_0 : 1;
     u32 f80_rest : 31;
     u8 pad84[0xa8 - 0x84];
@@ -19,7 +19,7 @@ typedef struct MenuWidgetContentListsAccess {
     s32 closing : 1;
     s32 closed : 1;
     s32 destroyWhenClosed : 1;
-    s32 f80_5 : 1;
+    s32 focusInputBlocked : 1;
     u32 f80_rest : 26;
     u8 contentMode;
     u8 resultCode;
@@ -36,7 +36,7 @@ typedef struct MenuWidgetContentListsAccess {
     s32 contentViewEnabled : 1;
     s32 textRowVisibilityRequest : 1;
     s32 suppressCloseSound : 1;
-    s32 f2ec_4 : 1;
+    s32 attachedRowHideOnSelectionPending : 1;
     s32 f2ec_5 : 1;
     u32 f2ec_rest : 26;
     u8 pad2f0[0x309 - 0x2f0];
@@ -266,11 +266,11 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
     case 10:
         if (gMenuWidgetResourceSource[0] != 2 && window->previewListState != 0) {
             MenuWidgetListChildAccess *previewList = (MenuWidgetListChildAccess *)window->previewListState;
-            UiElement_UpdateImagePolygonIds(UiElement_FindById((previewList ? previewList->childWindow : 0) + 0x24, 0));
+            UiElement_UpdateImagePolygonIds(UiElement_FindById((previewList ? previewList->rowRenderObject : 0) + 0x24, 0));
         }
         break;
     case 12:
-        if (!window->f80_5 && window->ready && window->resultCode == 0 && window->pageView == 3) {
+        if (!window->focusInputBlocked && window->ready && window->resultCode == 0 && window->pageView == 3) {
             MenuWidget_HandleListFocusInput(window);
         }
         break;
@@ -278,8 +278,8 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         if (window->contentMode == 1) {
             switch (message->argument) {
             case 0x8000:
-                if (window->f2ec_4 && window->textRowVisibilityRequest && window->attachedTextRow != 0) {
-                    window->f2ec_4 = 0;
+                if (window->attachedRowHideOnSelectionPending && window->textRowVisibilityRequest && window->attachedTextRow != 0) {
+                    window->attachedRowHideOnSelectionPending = 0;
                     MenuWidget_SetAttachedTextRowVisibility(window, 0);
                 }
                 window->resultCode = 6;
@@ -288,7 +288,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
                 if (window->textRowVisibilityRequest) {
                     s16 *previewListHalfwords;
                     s32 selectedPreviewIndex;
-                    window->f2ec_4 = 1;
+                    window->attachedRowHideOnSelectionPending = 1;
                     previewListHalfwords = (s16 *)window->previewListState;
                     if (previewListHalfwords == 0) {
                         selectedPreviewIndex = 0;

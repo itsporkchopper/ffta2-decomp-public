@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct UiListSelectionRowRenderPrefixView {
     u8 pad0[0x7c];
-    u8 *f7c;
-} O;
+    u8 *rowRenderObject;
+} UiListSelectionRowRenderPrefixView;
 
-extern void UiElements_ClearTextUploadMarks(void *p);
-extern s32 UiList_SetCursorAndScrollFromIndices(O *o, s32 a, s32 b);
-extern s32 UiList_UpdateScrollOffset(O *o, s32 a, s32 b);
-extern void UiList_SendIndexedControlEvent(O *o, s32 a);
+extern void UiElements_ClearTextUploadMarks(void *elementStorage);
+extern s32 UiList_SetCursorAndScrollFromIndices(UiListSelectionRowRenderPrefixView *listWidget, s32 firstVisibleIndex, s32 selectedIndex);
+extern s32 UiList_UpdateScrollOffset(UiListSelectionRowRenderPrefixView *listWidget, s32 a, s32 b);
+extern void UiList_SendIndexedControlEvent(UiListSelectionRowRenderPrefixView *listWidget, s32 eventCode);
 
-void UiList_SetScrollAndSelection(O *o, s32 a, s32 b, s32 flag)
+void UiList_SetScrollAndSelection(UiListSelectionRowRenderPrefixView *listWidget, s32 firstVisibleIndex, s32 selectedIndex, s32 sendSelectionEvent)
 {
-    if (o == 0) {
+    if (listWidget == 0) {
         return;
     }
-    if (o != 0 && o->f7c != 0) {
-        UiElements_ClearTextUploadMarks(o->f7c + 0x24);
+    if (listWidget != 0 && listWidget->rowRenderObject != 0) {
+        UiElements_ClearTextUploadMarks(listWidget->rowRenderObject + 0x24);
     }
-    if (UiList_SetCursorAndScrollFromIndices(o, a, b) != 0) {
-        UiList_UpdateScrollOffset(o, 0, 0);
+    if (UiList_SetCursorAndScrollFromIndices(listWidget, firstVisibleIndex, selectedIndex) != 0) {
+        UiList_UpdateScrollOffset(listWidget, 0, 0);
     }
-    if (flag != 0) {
-        UiList_SendIndexedControlEvent(o, 0x8000);
+    if (sendSelectionEvent != 0) {
+        UiList_SendIndexedControlEvent(listWidget, 0x8000);
     }
 }

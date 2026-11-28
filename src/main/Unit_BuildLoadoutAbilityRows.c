@@ -25,7 +25,7 @@ extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern s32 Unit_GetDataProperty(void *w, s32 k);
-extern s32 func_020b5110(void *w);
+extern s32 Unit_HasResettableType(void *w);
 extern s32 Unit_HasFixedLoadoutAbilityGroup(void *w);
 extern s32 Unit_BuildAbilityRows(s32 n, AbilityListRowView *out, void *w, AbilityListQueryView *f);
 
@@ -100,7 +100,7 @@ u16 Unit_BuildLoadoutAbilityRows(s32 rowCapacity, AbilityListRowView *out, void 
     }
     t = Unit_GetProperty(unit, 0xb);
     if (t != 0) {
-        if (query->b24 == 0 || func_020b5110(unit) == 0) {
+        if (query->b24 == 0 || Unit_HasResettableType(unit) == 0) {
             query->abilityGroupId = t;
             cnt = cnt + (s16)Unit_BuildAbilityRows((s16)(rowCapacity - cnt), out + cnt, unit, query);
         }

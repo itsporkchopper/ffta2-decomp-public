@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020b5110(s32);
+extern s32 Unit_HasResettableType(s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 Map_IsTileCellValid(u8, u8);
 extern u32 Map_GetMaskedTileFlags(u8, u8);
@@ -12,7 +12,7 @@ s32 Unit_CanResetMappedTypeAtCurrentTile(s32 unit)
 {
     UnitTypeResetTilePosition tilePosition;
     u32 maskedTileFlags, m;
-    if (func_020b5110(unit) != 0) {
+    if (Unit_HasResettableType(unit) != 0) {
         Unit_GetTilePosition(unit, &tilePosition.tileX, &tilePosition.tileY);
         if (Map_IsTileCellValid(tilePosition.tileX, tilePosition.tileY) == 0) return 0;
         maskedTileFlags = Map_GetMaskedTileFlags(tilePosition.tileX, tilePosition.tileY);

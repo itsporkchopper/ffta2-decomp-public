@@ -7,14 +7,14 @@ typedef struct {
     u8 b60d;
 } Self;
 
-extern s32 func_020b5110(void *);
+extern s32 Unit_HasResettableType(void *);
 extern void Unit_ResetTypeAndBaseProperties(void *);
 extern void Unit_ChangeType(void *, s32);
 extern void MenuUnitSprite_ReleaseEntryAnimation(void *);
 extern void MenuUnitSprite_TransferStagedAnimation(void *);
 
 s32 PartyMenu_CommitUnitTypeChangeAndRefreshSprite(Self *self) {
-    if (func_020b5110(*self->p) != 0) {
+    if (Unit_HasResettableType(*self->p) != 0) {
         Unit_ResetTypeAndBaseProperties(*self->p);
     } else {
         Unit_ChangeType(*self->p, self->b60d);

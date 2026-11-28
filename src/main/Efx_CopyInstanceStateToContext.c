@@ -8,7 +8,7 @@ extern EfxInstanceContextStateWords gEfxInstanceContextStateSnapshotStorage;
 extern u8 gEfxInstanceRotationOffsetSnapshot[];
 extern u8 gEfxContextInstanceStateCopy[];
 extern u8 gEfxInstanceColorModulationSnapshot[];
-extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
+extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
 
 void Efx_CopyInstanceStateToContext(EfxInstanceContextSourceView *instance)
 {

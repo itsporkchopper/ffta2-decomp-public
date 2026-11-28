@@ -69,7 +69,7 @@ extern s32 PartyMenu_MeetsCurrentUnitTypeLearningRequirements(PartyMenuUnitTypeA
 extern s32 SaveData_GetFlag(void);
 extern s32 Unit_CheckEquipmentForTemplateAndType(s32, s32, s32, s32, void *, s32, s32);
 extern s32 Unit_CalculateDerivedProperty(PartyMenuUnitTypeAccess *, s32, s32);
-extern s32 func_020b5110(PartyMenuUnitTypeAccess *);
+extern s32 Unit_HasResettableType(PartyMenuUnitTypeAccess *);
 extern void PartyMenu_SortUnitTypeRows(PartyMenuUnitTypeWindowAccess *, s32);
 extern void UiList_ConfigureGrid(PartyMenuUnitTypeListAccess *, s16, s32, s32);
 extern void UiList_SetScrollAndSelection(PartyMenuUnitTypeListAccess *, s32, s32, s32);
@@ -181,7 +181,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *self) {
     cond:
         if (i < 0x42) goto body;
     } else {
-        if (func_020b5110(unit) != 0) {
+        if (Unit_HasResettableType(unit) != 0) {
             Unit_CalculateEquipmentStats((u8 *)buf, unit, cnt);
             originalUnitTypeId = (u8)Unit_GetProperty(unit, 6);
             row->unitTypeId = originalUnitTypeId;

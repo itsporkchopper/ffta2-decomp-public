@@ -12,7 +12,7 @@ extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern s32 Unit_CountAbilityRows(u32 a, void *w);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
-extern s32 func_020b5110(u32 a);
+extern s32 Unit_HasResettableType(u32 a);
 extern s32 Unit_HasFixedLoadoutAbilityGroup(u32 a);
 extern s32 Unit_GetEquippedItemAbilityGroupMask(u32 a);
 extern s32 Unit_PassesEquippedItemAbilityGroupAvailabilityGate(u32 a);
@@ -89,7 +89,7 @@ s32 BattleMenu_BuildAbilityGroupChoices(S *self, A *a, u8 *b)
         *(u16 *)(b + n * 2 + 0x408) = 7;
         w.b0 = v;
         if (Unit_CountAbilityRows(self->f7c, &w) == 0) BattleMenu_DisableEntry(self, n);
-        if (func_020b5110(self->f7c) != 0) BattleMenu_DisableEntry(self, n);
+        if (Unit_HasResettableType(self->f7c) != 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
     if (Unit_HasFixedLoadoutAbilityGroup(self->f7c) != 0) {

@@ -7,7 +7,7 @@ static inline BOOL isz(void *r)
     return Unit_GetProperty(r, 6) == 0;
 }
 
-BOOL func_020b5110(void *r)
+BOOL Unit_HasResettableType(void *r)
 {
     if (isz(r)) {
         return 0;
