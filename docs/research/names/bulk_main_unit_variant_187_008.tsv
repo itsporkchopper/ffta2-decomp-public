@@ -1,0 +1,1 @@
+func	func_02065d80	Unit_GetFootprintAndRenderVariant	keep	The original returns selector 0x7e as a byte from UnitType 0x32 and its callers use that shared value for the nine-tile footprint test, ground-frame and piece-depth choices, surface sequences and alternate action animation.

@@ -1,0 +1,1 @@
+param	Battle_SetCurrentUnit|param:Battle_SetCurrentUnit|v	unitAddress	keep	The original restore opcode forwards the unit pointer returned in r0 by SaveData_GetUnitFromSavedBattleSlotIndex directly into this unsigned operand before its context 0xc918 store and separate 0x60 marker update.

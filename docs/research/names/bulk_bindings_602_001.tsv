@@ -1,0 +1,4 @@
+field	ScriptBuiltin_InitializeBattleOrderStripAndWait|field:V.f0c|f0c	yieldCallback	keep	The original loads the task pointer from context 0xc90c and calls its offset 0xc callback with one after each unsuccessful strip-initialization check.
+type	ScriptBuiltin_InitializeBattleOrderStripAndWait|type|V	BattleOrderStripWaitTaskPrefixView	keep	This 0x10-byte prefix reaches the original task-yield callback while leaving the leading twelve bytes raw.
+param	ScriptBuiltin_InitializeBattleOrderStripAndWait|param:UnitSelection_WaitUntilIdle|a	taskContextAddress	keep	The original forwards the task pointer at context 0xc90c through this unsigned carrier and WaitUntilIdle yields through its callback before each idle test.
+local	ScriptBuiltin_InitializeBattleOrderStripAndWait|local:ScriptBuiltin_InitializeBattleOrderStripAndWait:line9|t	yieldDelay	keep	The original keeps one in this signed local and passes it as the retry yield delay while preserving the final status two.

@@ -1,0 +1,1 @@
+func	func_0203a24c	EfxCommand_NoopCleanup	keep	The original CMP/BX hook receives a command at all eight cleanup call sites before separate free and slot-zero operations, while ClearCommands invokes a distinct sequence-wide no-op hook.
