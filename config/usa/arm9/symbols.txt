@@ -6300,7 +6300,7 @@ gDirFirstPositionGroupPrimaryY kind:data(any) addr:0x02119bd7
 gDirFirstPositionGroupFirstAlternateX kind:data(any) addr:0x02119bd8
 gDirConfiguredPositionGroupRecordTailStorage kind:data(any) addr:0x02119bd9
 gTextAsciiSymbolEncodingMap kind:data(any) addr:0x02119c44
-data_02119c58 kind:data(any) addr:0x02119c58
+gGraphicsShadowAlphaAllocationResources kind:data(any) addr:0x02119c58
 gUnitActorProjectionSpriteResourceIds kind:data(any) addr:0x02119c70
 gUnitNineTileFootprintOffsets kind:data(any) addr:0x02119c7a
 gUnitSixTileFootprintOffsets kind:data(any) addr:0x02119c8a
@@ -6646,8 +6646,8 @@ gObjListWindowTwoPieceOverlayLoadTextureNameStorage kind:data(any) addr:0x0211c4
 gBattleRuntimeCurrentUnitQueryArgumentFormat kind:data(any) addr:0x0211c434
 gBattleRuntimeFallbackUnitQueryArgumentFormat kind:data(any) addr:0x0211c438
 gBattleRuntimeUnitSelectionChangeArgumentFormat kind:data(any) addr:0x0211c43c
-data_0211c440 kind:data(any) addr:0x0211c440
-data_0211c458 kind:data(any) addr:0x0211c458
+gGraphicsShadowAlphaTexturePath kind:data(any) addr:0x0211c440
+gGraphicsShadowAlphaPalettePath kind:data(any) addr:0x0211c458
 gNaXLShadowPath kind:data(any) addr:0x0211c470
 gNaShadowPath kind:data(any) addr:0x0211c484
 gNaSplashPath kind:data(any) addr:0x0211c498
@@ -7685,7 +7685,7 @@ gNnsSoundCaptureCachedVolume kind:bss addr:0x0212480c
 data_02124810 kind:bss addr:0x02124810
 gNnsCurrentSoundArchive kind:bss addr:0x02124d70
 gNnsWaveArchiveHeaderScratch kind:bss addr:0x02124d74
-data_02124db0 kind:bss addr:0x02124db0
+gNnsArchiveStreamPrepareThreadLookupBase kind:bss addr:0x02124db0
 gNnsArchiveStreamPrepareThread kind:bss addr:0x02124db4
 data_02124db8 kind:bss addr:0x02124db8
 gNnsArchiveStreamReleasedCommandListBase kind:bss addr:0x02124dbc
