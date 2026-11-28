@@ -8,7 +8,7 @@ static inline BOOL z(O *o) {
 static inline BOOL has(O *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
-void func_020bc948(void) {
+void UnitRoster_ClearSelectionPreferenceMarks(void) {
     O *o = UnitRoster_GetArray();
     s32 i = 0;
     goto cond;

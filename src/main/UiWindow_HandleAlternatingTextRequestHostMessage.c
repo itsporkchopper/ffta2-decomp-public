@@ -5,86 +5,86 @@ typedef union Fl {
     u32 raw;
 } Fl;
 
-typedef struct Obj {
+typedef struct AlternatingTextRequestHostView {
     u8 pad0[0x7c];
-    u16 f7c;
-    u8 f7e;
+    u16 messageId;
+    u8 activeRequestIndex;
     u8 pad7f;
-    s32 f80;
-    s32 f84;
-} Obj;
+    s32 firstTextRequestAddress;
+    s32 secondTextRequestAddress;
+} AlternatingTextRequestHostView;
 
-typedef struct Gl {
+typedef struct AlternatingTextRequestHostRegistryPrefixView {
     u8 pad[0x1c];
-    Obj *f1c;
-} Gl;
+    AlternatingTextRequestHostView *alternatingTextRequestHost;
+} AlternatingTextRequestHostRegistryPrefixView;
 
-typedef struct Spec {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    s16 f10;
-    s16 f12;
-    u8 f14;
-    u8 f15;
-    s32 f18;
+typedef struct AlternatingTextRequestParametersView {
+    s32 sizeMode;
+    s32 verticalAnchorMode;
+    s32 transitionMode;
+    s32 frameStyle;
+    s16 xPlacementOperand;
+    s16 yPlacementOperand;
+    u8 widthOperandPixels;
+    u8 heightPixels;
+    s32 titleSelector;
     s32 f1c;
-    Fl f20;
-    u16 f24;
-    Obj *f28;
-} Spec;
+    Fl creationControl;
+    u16 initialMessageId;
+    AlternatingTextRequestHostView *requestHost;
+} AlternatingTextRequestParametersView;
 
-extern Gl gUiWindows;
+extern AlternatingTextRequestHostRegistryPrefixView gUiWindows;
 
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 UiWindow_CreateTextRequest(Spec *s);
-extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void UiObj_ShowTree(Obj *o);
-extern void UiObj_Destroy(s32 h);
-extern s32 Stub_ReturnZero(Obj *o, s32 a);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern s32 UiWindow_CreateTextRequest(AlternatingTextRequestParametersView *requestParameters);
+extern void UiObj_SetRect(AlternatingTextRequestHostView *object, s32 xPosition, s32 yPosition, s32 width, s32 height);
+extern void UiObj_ShowTree(AlternatingTextRequestHostView *object);
+extern void UiObj_Destroy(s32 objectAddress);
+extern s32 Stub_ReturnZero(AlternatingTextRequestHostView *o, s32 a);
 
-s32 UiWindow_HandleAlternatingTextRequestHostMessage(Obj *self, s32 *msg)
+s32 UiWindow_HandleAlternatingTextRequestHostMessage(AlternatingTextRequestHostView *host, s32 *message)
 {
-    Spec s;
+    AlternatingTextRequestParametersView requestParameters;
 
-    switch (*msg) {
+    switch (*message) {
     case 1:
-        gUiWindows.f1c = self;
-        self->f7c = 0xffff;
-        s.f24 = self->f7c;
-        s.f28 = self;
-        MI_CpuFill8(&s, 0, 0x24);
-        s.f1c = 1;
-        s.fc = 0;
-        s.f18 = 0;
-        s.f1c = 1;
-        s.f10 = 0x7fff;
-        s.f4 = 0;
-        s.f8 = 0;
-        s.f0 = 0;
-        s.f14 = 0xfc;
-        s.f15 = 0x18;
-        s.f20.x.c = 1;
-        s.f20.x.a = 0;
-        s.f20.raw |= 3;
-        s.f12 = 0xc;
-        self->f80 = UiWindow_CreateTextRequest(&s);
-        self->f84 = UiWindow_CreateTextRequest(&s);
-        self->f7e = 0xff;
-        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
-        UiObj_ShowTree(self);
+        gUiWindows.alternatingTextRequestHost = host;
+        host->messageId = 0xffff;
+        requestParameters.initialMessageId = host->messageId;
+        requestParameters.requestHost = host;
+        MI_CpuFill8(&requestParameters, 0, 0x24);
+        requestParameters.f1c = 1;
+        requestParameters.frameStyle = 0;
+        requestParameters.titleSelector = 0;
+        requestParameters.f1c = 1;
+        requestParameters.xPlacementOperand = 0x7fff;
+        requestParameters.verticalAnchorMode = 0;
+        requestParameters.transitionMode = 0;
+        requestParameters.sizeMode = 0;
+        requestParameters.widthOperandPixels = 0xfc;
+        requestParameters.heightPixels = 0x18;
+        requestParameters.creationControl.x.c = 1;
+        requestParameters.creationControl.x.a = 0;
+        requestParameters.creationControl.raw |= 3;
+        requestParameters.yPlacementOperand = 0xc;
+        host->firstTextRequestAddress = UiWindow_CreateTextRequest(&requestParameters);
+        host->secondTextRequestAddress = UiWindow_CreateTextRequest(&requestParameters);
+        host->activeRequestIndex = 0xff;
+        UiObj_SetRect(host, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(host);
         break;
     case 2:
-        UiObj_Destroy(self->f80);
-        self->f80 = 0;
-        UiObj_Destroy(self->f84);
-        self->f84 = 0;
-        self->f7e = 0xff;
-        gUiWindows.f1c = 0;
+        UiObj_Destroy(host->firstTextRequestAddress);
+        host->firstTextRequestAddress = 0;
+        UiObj_Destroy(host->secondTextRequestAddress);
+        host->secondTextRequestAddress = 0;
+        host->activeRequestIndex = 0xff;
+        gUiWindows.alternatingTextRequestHost = 0;
         break;
     default:
-        return Stub_ReturnZero(self, 0);
+        return Stub_ReturnZero(host, 0);
     }
     return 0;
 }
