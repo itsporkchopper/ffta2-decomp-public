@@ -14,11 +14,11 @@ extern u32 Unit_UsesThreeByTwoFootprint(void *);
 extern void UnitActor_UpdateSinglePieceDrawMode(ActorAnimationAccess *, u32);
 extern void UnitActor_SetFogEnabled(ActorAnimationAccess *, u32);
 
-u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 animationId, u32 b, u32 c, u32 d)
+u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 animationId, u32 b, u32 c, u32 secondaryLayerPaletteLoadingEnabled)
 {
     u32 paletteUpdatesEnabled, loadResult;
     paletteUpdatesEnabled = UnitActor_ArePaletteUpdatesEnabled(actor);
-    loadResult = UnitActor_LoadAnimationBindings(manager, actor, animationId, b, 0, c, UnitActor_GetDirection(actor), d, paletteUpdatesEnabled);
+    loadResult = UnitActor_LoadAnimationBindings(manager, actor, animationId, b, 0, c, UnitActor_GetDirection(actor), secondaryLayerPaletteLoadingEnabled, paletteUpdatesEnabled);
     if (loadResult == 0) return loadResult;
     UnitActor_SetPaletteUpdatesEnabled(actor, paletteUpdatesEnabled);
     if (func_02065d80(UnitActor_GetUnit(actor)) == 2) {

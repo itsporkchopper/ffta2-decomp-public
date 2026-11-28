@@ -1,27 +1,27 @@
 #include "types.h"
 typedef struct { u16 selectedRowType; u16 selectedRowIndex; } MenuWidgetListSelectionSnapshotPrefix;
-typedef struct { u16 a, b, c, d; } MenuWidgetListSelectionSnapshotRow;
-typedef struct { u8 b0; u8 b1; u16 h2; u16 h4; u8 pad[6]; } R;
+typedef struct { u16 presetCode, scrollBaseIndex, selectedValue, selectionOffset; } MenuWidgetListSelectionSnapshotRow;
+typedef struct { u8 presetCode; u8 selectionOffset; u16 valueCount; u16 scrollBaseIndex; u8 pad[6]; } TimedFlowListSelectionRecordView;
 typedef struct {
     u8 choiceType, resolvedChoiceType, contentSelector, contentResultCode;
     u16 selectedValue;
     u8 p6[7];
     u8 listRecordIndex;
     u8 p0e[0x410 - 0xe];
-    R r[1];
+    TimedFlowListSelectionRecordView listRecords[1];
     u8 p41c[0x454 - 0x41c];
     void *listSelectionSnapshot;
     u32 pad458;
     u32 compositePageSelection;
-} Q;
+} TimedEntryFlowSharedStateView;
 typedef struct { u8 resultCode; u8 resultDetailCode; u16 selectedValue; } MenuWidgetFlowResultView;
-typedef struct { s32 numberAdjustmentRequested : 1; s32 inventoryAdjustmentRequested : 1; s32 b2 : 1; s32 b3 : 1; s32 compositeRefreshPending : 1; s32 screenFadeWaitPending : 1; } MenuWidgetTimedFlowControlView;
+typedef struct { s32 numberAdjustmentRequested : 1; s32 inventoryAdjustmentRequested : 1; s32 b2 : 1; s32 listSelectionSteppingEnabled : 1; s32 compositeRefreshPending : 1; s32 screenFadeWaitPending : 1; } MenuWidgetTimedFlowControlView;
 typedef struct {
     u8 p0[0x7c];
-    u8 flowState, waitCountdown, b7e, messageActionCode;
-    u8 p80;
+    u8 flowState, waitCountdown, requirementMessageMode, messageActionCode;
+    u8 entryDeficitCode;
     u8 b81, messageResumeMode, p83;
-    MenuWidgetTimedFlowControlView f84;
+    MenuWidgetTimedFlowControlView flowControlFlags;
     u8 f88[0xac - 0x88];
     s32 numberAdjustmentAmount;
     u8 inventoryAdjustmentCount;
@@ -30,8 +30,8 @@ typedef struct {
     u8 pend[0xc8 - 0xd0 + 0x20];
 } Sx;
 typedef struct { u32 b0 : 1; u32 rest : 31; } Fb;
-typedef struct { u32 f0, f4, f8, fc; u16 h10, h12; u32 f14, f18, f1c; Fb f20; u16 h24, p26; u32 f28; u16 h2c, p2e; u32 f30; } W;
-extern struct { u32 p; Q *q; } gMenuWidgetTimedEntryFlowState;
+typedef struct { u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle; u16 xPlacementOperand, yPlacementOperand; u32 f14, titleSelector, revealDelayMode; Fb creationControlBits; u16 messageId, p26; u32 callbackHostAddress; u16 advanceButtonMask, p2e; u32 requestControlBits; } TimedFlowMessageRequestParametersView;
+extern struct { u32 p; TimedEntryFlowSharedStateView *q; } gMenuWidgetTimedEntryFlowState;
 extern u32 MenuWidget_ReadTimedMessageHostResult(u32, void *);
 extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
@@ -66,11 +66,11 @@ extern void UiWindow_OpenRequest(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern u32 Graphics_IsLastRequestedScreenFadeComplete(void);
 
-typedef struct { u16 h0, h2, h4, h6; MenuWidgetFlowResultView t8, tc, t10; W w; } L;
+typedef struct { u16 h0, timedMessageResult, compositePageSelectionBytes, h6; MenuWidgetFlowResultView compositeContentResult, listContentResult, packedChoiceResult; TimedFlowMessageRequestParametersView messageRequestParameters; } TimedEntryFlowWorkspace;
 
 s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
 {
-    L flowWorkspace;
+    TimedEntryFlowWorkspace flowWorkspace;
     switch (flowWindow->flowState) {
     case 0:
     case 1:
@@ -107,12 +107,12 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
     case 5:
         return 6;
     case 6: {
-        if (MenuWidget_TryReadPackedChoiceHostResult(*(u32 *)((u8 *)flowWindow + 0xcc), &flowWorkspace.t10) == 0) break;
-        gMenuWidgetTimedEntryFlowState.q->choiceType = flowWorkspace.t10.resultDetailCode;
+        if (MenuWidget_TryReadPackedChoiceHostResult(*(u32 *)((u8 *)flowWindow + 0xcc), &flowWorkspace.packedChoiceResult) == 0) break;
+        gMenuWidgetTimedEntryFlowState.q->choiceType = flowWorkspace.packedChoiceResult.resultDetailCode;
         gMenuWidgetTimedEntryFlowState.q->resolvedChoiceType = MenuWidget_FindPackedChoiceType((u8 *)flowWindow + 0x88, gMenuWidgetTimedEntryFlowState.q->choiceType);
-        switch (flowWorkspace.t10.resultCode) {
+        switch (flowWorkspace.packedChoiceResult.resultCode) {
         case 1:
-            gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.t10.selectedValue;
+            gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.packedChoiceResult.selectedValue;
             if (gMenuWidgetTimedEntryFlowState.q->selectedValue != 0xffff) {
                 switch (gMenuWidgetTimedEntryFlowState.q->resolvedChoiceType) {
                 case 0:
@@ -152,10 +152,10 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
             flowWindow->messageResumeMode = 2;
             return 0x13;
         }
-        if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)flowWindow + 0xd0), &flowWorkspace.tc) == 0) break;
-        gMenuWidgetTimedEntryFlowState.q->contentResultCode = flowWorkspace.tc.resultCode;
-        gMenuWidgetTimedEntryFlowState.q->contentSelector = flowWorkspace.tc.resultDetailCode;
-        gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.tc.selectedValue;
+        if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)flowWindow + 0xd0), &flowWorkspace.listContentResult) == 0) break;
+        gMenuWidgetTimedEntryFlowState.q->contentResultCode = flowWorkspace.listContentResult.resultCode;
+        gMenuWidgetTimedEntryFlowState.q->contentSelector = flowWorkspace.listContentResult.resultDetailCode;
+        gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.listContentResult.selectedValue;
         MenuWidget_CopyListSelectionSnapshot(*(u32 *)((u8 *)flowWindow + 0xd0), (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x436);
         if (gMenuWidgetTimedEntryFlowState.q->contentResultCode == 1) {
             gMenuWidgetTimedEntryFlowState.q->listSelectionSnapshot = (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x436;
@@ -178,18 +178,18 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
     case 11:
         return 0xc;
     case 12:
-        if (flowWindow->f84.compositeRefreshPending != 0) {
+        if (flowWindow->flowControlFlags.compositeRefreshPending != 0) {
             if (MenuWidget_IsCompositeContentRefreshIdle(*(u32 *)((u8 *)flowWindow + 0xd4)) == 0) break;
             MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)flowWindow + 0xd4), 1);
-            flowWindow->f84.compositeRefreshPending = 0;
+            flowWindow->flowControlFlags.compositeRefreshPending = 0;
             break;
         } else {
             u32 closeNumericWindowRequested;
-            if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)flowWindow + 0xd4), &flowWorkspace.t8) != 0) {
-                gMenuWidgetTimedEntryFlowState.q->contentResultCode = flowWorkspace.t8.resultCode;
+            if (MenuWidget_TryReadContentSelectionResult(*(u32 *)((u8 *)flowWindow + 0xd4), &flowWorkspace.compositeContentResult) != 0) {
+                gMenuWidgetTimedEntryFlowState.q->contentResultCode = flowWorkspace.compositeContentResult.resultCode;
                 closeNumericWindowRequested = 0;
-                gMenuWidgetTimedEntryFlowState.q->contentSelector = flowWorkspace.t8.resultDetailCode;
-                gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.t8.selectedValue;
+                gMenuWidgetTimedEntryFlowState.q->contentSelector = flowWorkspace.compositeContentResult.resultDetailCode;
+                gMenuWidgetTimedEntryFlowState.q->selectedValue = flowWorkspace.compositeContentResult.selectedValue;
                 MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)flowWindow + 0xd4), (u8 *)gMenuWidgetTimedEntryFlowState.q + 0x458);
                 if (gMenuWidgetTimedEntryFlowState.q->contentResultCode == 5) {
                     gMenuWidgetTimedEntryFlowState.q->compositePageSelection = (u32)gMenuWidgetTimedEntryFlowState.q + 0x458;
@@ -207,19 +207,19 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
                 if (MenuWidget_CanChangeCompositeEntry(*(u32 *)((u8 *)flowWindow + 0xd4)) == 0) break;
                 nextSelectionValue = MenuWidget_StepHostListSelection(flowWindow);
                 if (nextSelectionValue == -1) break;
-                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)flowWindow + 0xd4), &flowWorkspace.h4);
+                MenuWidget_TryCopyCompositePageSelection(*(u32 *)((u8 *)flowWindow + 0xd4), &flowWorkspace.compositePageSelectionBytes);
                 MenuWidget_SetCompositeInputEnabled(*(u32 *)((u8 *)flowWindow + 0xd4), 0);
                 nextSelectionValue = (u16)nextSelectionValue;
-                MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)flowWindow + 0xd4), gMenuWidgetTimedEntryFlowState.q->contentSelector, nextSelectionValue, &flowWorkspace.h4);
-                flowWindow->f84.compositeRefreshPending = 1;
+                MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)flowWindow + 0xd4), gMenuWidgetTimedEntryFlowState.q->contentSelector, nextSelectionValue, &flowWorkspace.compositePageSelectionBytes);
+                flowWindow->flowControlFlags.compositeRefreshPending = 1;
                 {
                     MenuWidgetListSelectionSnapshotPrefix *listSnapshot = (MenuWidgetListSelectionSnapshotPrefix *)gMenuWidgetTimedEntryFlowState.q->listSelectionSnapshot;
                     if (listSnapshot != 0) {
-                        R *currentListRecord = &gMenuWidgetTimedEntryFlowState.q->r[gMenuWidgetTimedEntryFlowState.q->listRecordIndex];
+                        TimedFlowListSelectionRecordView *currentListRecord = &gMenuWidgetTimedEntryFlowState.q->listRecords[gMenuWidgetTimedEntryFlowState.q->listRecordIndex];
                         MenuWidgetListSelectionSnapshotRow *snapshotRow = (MenuWidgetListSelectionSnapshotRow *)((u8 *)listSnapshot + 6 + listSnapshot->selectedRowIndex * 8);
-                        snapshotRow->b = currentListRecord->h4;
-                        snapshotRow->c = nextSelectionValue;
-                        snapshotRow->d = currentListRecord->b1;
+                        snapshotRow->scrollBaseIndex = currentListRecord->scrollBaseIndex;
+                        snapshotRow->selectedValue = nextSelectionValue;
+                        snapshotRow->selectionOffset = currentListRecord->selectionOffset;
                     }
                 }
                 Sound_PlayMenuEffect(8);
@@ -245,22 +245,22 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
         break;
     case 14:
         flowWindow->messageActionCode = 0xc;
-        flowWindow->f84.numberAdjustmentRequested = 0;
-        flowWindow->f84.inventoryAdjustmentRequested = 0;
+        flowWindow->flowControlFlags.numberAdjustmentRequested = 0;
+        flowWindow->flowControlFlags.inventoryAdjustmentRequested = 0;
         return 0xf;
     case 15: {
         u32 messageActionCode;
-        if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)flowWindow + 0xc8), &flowWorkspace.h2) == 0) break;
-        messageActionCode = ((MenuWidgetFlowResultView *)&flowWorkspace.h2)->resultDetailCode;
+        if (MenuWidget_ReadTimedMessageHostResult(*(u32 *)((u8 *)flowWindow + 0xc8), &flowWorkspace.timedMessageResult) == 0) break;
+        messageActionCode = ((MenuWidgetFlowResultView *)&flowWorkspace.timedMessageResult)->resultDetailCode;
         switch (messageActionCode) {
         case 4:
-            if (flowWindow->f84.numberAdjustmentRequested == 0) {
+            if (flowWindow->flowControlFlags.numberAdjustmentRequested == 0) {
                 UiWindow_AdjustDefaultAnimatedNumber(-flowWindow->numberAdjustmentAmount);
-                flowWindow->f84.numberAdjustmentRequested = 1;
+                flowWindow->flowControlFlags.numberAdjustmentRequested = 1;
             }
             break;
         case 5:
-            if (flowWindow->f84.inventoryAdjustmentRequested == 0) {
+            if (flowWindow->flowControlFlags.inventoryAdjustmentRequested == 0) {
                 s32 removalItemIndex;
                 removalItemIndex = 0;
                 goto c5;
@@ -269,11 +269,11 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
                 removalItemIndex++;
             c5:
                 if (removalItemIndex < flowWindow->inventoryAdjustmentCount) goto b5;
-                flowWindow->f84.inventoryAdjustmentRequested = 1;
+                flowWindow->flowControlFlags.inventoryAdjustmentRequested = 1;
             }
             break;
         case 10:
-            if (flowWindow->f84.inventoryAdjustmentRequested == 0) {
+            if (flowWindow->flowControlFlags.inventoryAdjustmentRequested == 0) {
                 s32 additionItemIndex;
                 additionItemIndex = 0;
                 goto c10;
@@ -282,11 +282,11 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
                 additionItemIndex++;
             c10:
                 if (additionItemIndex < flowWindow->inventoryAdjustmentCount) goto b10;
-                flowWindow->f84.inventoryAdjustmentRequested = 1;
+                flowWindow->flowControlFlags.inventoryAdjustmentRequested = 1;
             }
             break;
         }
-        messageActionCode = ((MenuWidgetFlowResultView *)&flowWorkspace.h2)->resultDetailCode;
+        messageActionCode = ((MenuWidgetFlowResultView *)&flowWorkspace.timedMessageResult)->resultDetailCode;
         flowWindow->messageActionCode = messageActionCode;
         if (messageActionCode == 4) {
             flowWindow->waitCountdown = 0x1e;
@@ -317,10 +317,10 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
             *(u32 *)((u8 *)flowWindow + 0xdc) = 0;
         }
         if (gMenuWidgetTimedEntryFlowState.q->choiceType == 3) {
-            if (flowWindow->b7e != 1) return 4;
+            if (flowWindow->requirementMessageMode != 1) return 4;
         }
         if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(gMenuWidgetTimedEntryFlowState.q->choiceType) == 0) {
-            if (flowWindow->f84.b2 != 0) return 0x17;
+            if (flowWindow->flowControlFlags.b2 != 0) return 0x17;
             gMenuWidgetTimedEntryFlowState.q->listSelectionSnapshot = 0;
             return 4;
         }
@@ -329,35 +329,35 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
         *(u32 *)((u8 *)flowWindow + 0xc8) = MenuWidget_DestroyTimedMessageHostIfClosed(*(u32 *)((u8 *)flowWindow + 0xc8));
         if (*(u32 *)((u8 *)flowWindow + 0xc8) != 0) break;
         if (flowWindow->messageActionCode == 5) {
-            MI_CpuFill8(&flowWorkspace.w, 0, 0x34);
-            flowWorkspace.w.f28 = (u32)flowWindow;
-            flowWorkspace.w.h24 = 0xafee;
-            if (flowWindow->inventoryAdjustmentCount >= 2) flowWorkspace.w.h24 = 0xafef;
-            flowWorkspace.w.h2c = 3;
-            MI_CpuFill8(&flowWorkspace.w, 0, 0x24);
+            MI_CpuFill8(&flowWorkspace.messageRequestParameters, 0, 0x34);
+            flowWorkspace.messageRequestParameters.callbackHostAddress = (u32)flowWindow;
+            flowWorkspace.messageRequestParameters.messageId = 0xafee;
+            if (flowWindow->inventoryAdjustmentCount >= 2) flowWorkspace.messageRequestParameters.messageId = 0xafef;
+            flowWorkspace.messageRequestParameters.advanceButtonMask = 3;
+            MI_CpuFill8(&flowWorkspace.messageRequestParameters, 0, 0x24);
             {
             u32 messageWindowFlags;
-            flowWorkspace.w.f0 = 1;
-            messageWindowFlags = *(u32 *)&flowWorkspace.w.f20; messageWindowFlags |= 8; messageWindowFlags &= ~1; messageWindowFlags |= 1;
-            flowWorkspace.w.fc = 0;
-            flowWorkspace.w.f18 = 0;
-            flowWorkspace.w.f1c = 1;
-            flowWorkspace.w.h10 = 0x7fff;
-            flowWorkspace.w.h12 = 0x7fff;
-            flowWorkspace.w.f4 = 0;
-            flowWorkspace.w.f8 = 1;
-            flowWorkspace.w.f0 = 1;
-            *(u32 *)&flowWorkspace.w.f20 = messageWindowFlags;
+            flowWorkspace.messageRequestParameters.sizeMode = 1;
+            messageWindowFlags = *(u32 *)&flowWorkspace.messageRequestParameters.creationControlBits; messageWindowFlags |= 8; messageWindowFlags &= ~1; messageWindowFlags |= 1;
+            flowWorkspace.messageRequestParameters.frameStyle = 0;
+            flowWorkspace.messageRequestParameters.titleSelector = 0;
+            flowWorkspace.messageRequestParameters.revealDelayMode = 1;
+            flowWorkspace.messageRequestParameters.xPlacementOperand = 0x7fff;
+            flowWorkspace.messageRequestParameters.yPlacementOperand = 0x7fff;
+            flowWorkspace.messageRequestParameters.verticalAnchorMode = 0;
+            flowWorkspace.messageRequestParameters.transitionMode = 1;
+            flowWorkspace.messageRequestParameters.sizeMode = 1;
+            *(u32 *)&flowWorkspace.messageRequestParameters.creationControlBits = messageWindowFlags;
             }
-            *(u32 *)((u8 *)flowWindow + 0xdc) = UiWindow_CreateMessageRequest(&flowWorkspace.w);
+            *(u32 *)((u8 *)flowWindow + 0xdc) = UiWindow_CreateMessageRequest(&flowWorkspace.messageRequestParameters);
             UiWindow_OpenRequest();
             return 0x11;
         }
         if (gMenuWidgetTimedEntryFlowState.q->choiceType == 3) {
-            if (flowWindow->b7e != 1) return 4;
+            if (flowWindow->requirementMessageMode != 1) return 4;
         }
         if (MenuWidget_IsPackedChoiceAvailableWithoutEntryReference(gMenuWidgetTimedEntryFlowState.q->choiceType) == 0) {
-            if (flowWindow->f84.b2 != 0) return 0x17;
+            if (flowWindow->flowControlFlags.b2 != 0) return 0x17;
             gMenuWidgetTimedEntryFlowState.q->listSelectionSnapshot = 0;
             return 4;
         }
@@ -375,9 +375,9 @@ s32 MenuWidget_ProcessTimedEntryFlowState(Sx *flowWindow)
         return 0x19;
     case 23:
     case 24:
-        if (flowWindow->f84.screenFadeWaitPending != 0) {
+        if (flowWindow->flowControlFlags.screenFadeWaitPending != 0) {
             if (Graphics_IsLastRequestedScreenFadeComplete() == 0) break;
-            flowWindow->f84.screenFadeWaitPending = 0;
+            flowWindow->flowControlFlags.screenFadeWaitPending = 0;
         }
         if (UiWindow_GetDefaultNumericWindowState() == 6) return 0x19;
         break;

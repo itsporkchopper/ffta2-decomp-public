@@ -7,7 +7,7 @@ typedef struct {
 
 typedef struct {
     void *unit;
-    u8 pad4[0x58 - 4];
+    u8 spriteInstanceStorage[0x58 - 4];
     MenuUnitAnimationFlagsAccess *animation;
     u8 pad5c[0x6c - 0x5c];
     u16 animationId;
@@ -17,7 +17,7 @@ typedef struct {
     u8 pad0[0x10];
     void *animationManager;
     u8 pad14[0x140 - 0x14];
-    u32 w140;
+    u32 entryNoticeTrigger;
 } MenuUnitAnimationContextAccess;
 
 extern MenuUnitAnimationContextAccess gMenuUnitListRuntimeHeader;
@@ -44,7 +44,7 @@ void MenuUnitSprite_CreateProjectedAnimation(MenuUnitSpriteEntryAccess *self) {
     if (PartyMenu_GetEntryMode() == 0) {
         if (!fl(self->unit, 0x200) && fl(self->unit, 0x2000)) {
             self->animationId = 0x19;
-            runtimeAccess->w140 = 1;
+            runtimeAccess->entryNoticeTrigger = 1;
         }
     } else if (PartyMenu_GetEntryMode() == 4) {
         if (fl(self->unit, 0x8)) self->animationId = 1;
