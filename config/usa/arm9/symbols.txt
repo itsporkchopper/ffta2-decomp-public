@@ -4440,7 +4440,7 @@ Battle_RenumberUnits kind:function(arm,size=0xb0) addr:0x020bc570
 AbilityGroup_FindEntryIndex kind:function(arm,size=0x60) addr:0x020bc620
 Unit_GetEventTemplateProperty kind:function(arm,size=0x144) addr:0x020bc680
 Battle_CountUnitsByDataGroup kind:function(arm,size=0x184) addr:0x020bc7c4
-func_020bc948 kind:function(arm,size=0x88) addr:0x020bc948
+UnitRoster_ClearSelectionPreferenceMarks kind:function(arm,size=0x88) addr:0x020bc948
 Battle_ResetMarkedRosterUnitState kind:function(arm,size=0xac) addr:0x020bc9d0
 SaveData_GetSecondaryBlockThunk kind:function(arm,size=0xc) addr:0x020bca7c
 Battle_GetUnitTable kind:function(arm,size=0xc) addr:0x020bca88
@@ -7644,7 +7644,7 @@ gCtrdgTaskThreadWork kind:bss addr:0x02121480
 gCtrdgTaskWorkPointer kind:bss addr:0x02121568
 data_0212156c kind:bss addr:0x0212156c
 gCrtAutoloadSectionTable kind:bss addr:0x02121660
-data_02121678 kind:bss addr:0x02121678
+gCrtAutoloadSectionTableEndAnchor kind:bss addr:0x02121678
 gMslErrno kind:bss addr:0x02121990
 gMslDestructorChain kind:bss addr:0x02121994
 gFndRootListInitialized kind:bss addr:0x02121998

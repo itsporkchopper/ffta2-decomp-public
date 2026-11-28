@@ -15598,7 +15598,7 @@ src/main/Unit_SetSavedBattleSlotDirection.c:
     complete
     .text       start:0x020bd194 end:0x020bd1bc
 
-src/main/func_020bc948.c:
+src/main/UnitRoster_ClearSelectionPreferenceMarks.c:
     complete
     .text       start:0x020bc948 end:0x020bc9d0
 
