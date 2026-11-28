@@ -14,11 +14,11 @@ extern s32 Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
 extern s32 Unit_GetFootprintTiles(u8 *tilePairsOut, u32 unit, u32 originTileX, u32 originTileY);
 extern u16 Unit_GetNthWeapon(u32 unit, s32 weaponIndex);
 extern ScoredAiTargetAbilityPrefixView *AbilityData_GetRecord(u32 abilityId);
-extern s32 Battle_CheckAbilityPlacementTile(u32 u, u32 b, u32 x, u32 y);
+extern s32 Battle_CheckAbilityPlacementTile(u32 unit, u32 abilityId, u32 tileX, u32 tileY);
 extern ScoredAiTargetGridCellView *Battle_GetAiGridCellRecord(ScoredAiTargetContextPrefixView *aiContext, u32 tileX, u32 tileY);
-extern s32 Battle_BuildAbilityTileList(u8 *p, u32 u, u16 r, u32 b, s32 f, s32 a, s32 c, s8 d, s32 e);
-extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u32 q, u32 x, u32 y, s32 z);
-extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 b);
+extern s32 Battle_BuildAbilityTileList(u8 *tilePairsOut, u32 unit, u16 weaponId, u32 abilityId, s32 flags, s32 sourceTileX, s32 sourceTileY, s8 targetTileX, s32 targetTileY);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u32 actorAddress, u32 tileX, u32 tileY, s32 z);
+extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 abilityId);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 footprintReferenceUnit, u32 tileX, u32 tileY, u32 referenceTileX, u32 referenceTileY);
 extern s32 Unit_FootprintIntersectsTileList(u8 *tilePairs, s32 tileCount, u32 unit);
 extern s32 Battle_ScoreAiAbilityFootprint(ScoredAiTargetContextPrefixView *aiContext, u8 *affectedTilePairs, s32 affectedTileCount, u32 abilityId, u32 candidateTileX, u32 candidateTileY, s32 footprintReferenceUnit);
@@ -88,13 +88,13 @@ ci:
         if (placementTileY < aiContext->gridHeightTiles) goto by;
         goto end;
     } else {
-        u8 *base;
+        u8 *tileWorkspaceBase;
         u16 *targetTileCountPointer;
         u8 *originTilePairs;
         u8 *abilityTilePairs;
-        base = (u8 *)aiContext + 8;
-        originTilePairs = base + 0x10000;
-        abilityTilePairs = base + 0x10800;
+        tileWorkspaceBase = (u8 *)aiContext + 8;
+        originTilePairs = tileWorkspaceBase + 0x10000;
+        abilityTilePairs = tileWorkspaceBase + 0x10800;
         footprintTileIndex = 0;
         goto cii;
     bii:
@@ -132,10 +132,10 @@ ci:
                 s32 secondaryAbilityTileCount;
                 s32 footprintScore;
                 u32 targetTileIndex;
-                secondaryAbilityTileCount = Battle_BuildAbilityTileList(base + 0x10c00, aiContext->actingUnit, weaponId, abilityId, 1, originTilePairs[originTileIndex * 2], (originTilePairs + originTileIndex * 2)[1], (s8)abilityTilePairs[abilityTileIndex * 2], (s8)(abilityTilePairs + abilityTileIndex * 2)[1]);
+                secondaryAbilityTileCount = Battle_BuildAbilityTileList(tileWorkspaceBase + 0x10c00, aiContext->actingUnit, weaponId, abilityId, 1, originTilePairs[originTileIndex * 2], (originTilePairs + originTileIndex * 2)[1], (s8)abilityTilePairs[abilityTileIndex * 2], (s8)(abilityTilePairs + abilityTileIndex * 2)[1]);
                 if (secondaryAbilityTileCount == 0) goto nm;
-                if (Unit_FootprintIntersectsTileList(base + 0x10c00, secondaryAbilityTileCount, evaluatedUnit) == 0) goto nm;
-                footprintScore = Battle_ScoreAiAbilityFootprint(aiContext, base + 0x10c00, secondaryAbilityTileCount, abilityId, originTilePairs[originTileIndex * 2], (originTilePairs + originTileIndex * 2)[1], 0);
+                if (Unit_FootprintIntersectsTileList(tileWorkspaceBase + 0x10c00, secondaryAbilityTileCount, evaluatedUnit) == 0) goto nm;
+                footprintScore = Battle_ScoreAiAbilityFootprint(aiContext, tileWorkspaceBase + 0x10c00, secondaryAbilityTileCount, abilityId, originTilePairs[originTileIndex * 2], (originTilePairs + originTileIndex * 2)[1], 0);
                 if (footprintScore == 0) goto nm;
                 Battle_GetAiGridCellRecord(aiContext, abilityTilePairs[abilityTileIndex * 2], (abilityTilePairs + abilityTileIndex * 2)[1])->targetTileScore = footprintScore;
                 targetTileIndex = (u16)(aiContext->gridWidthTiles * (abilityTilePairs + abilityTileIndex * 2)[1] + abilityTilePairs[abilityTileIndex * 2]);

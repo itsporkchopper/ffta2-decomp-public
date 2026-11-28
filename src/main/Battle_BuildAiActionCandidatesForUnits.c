@@ -12,50 +12,50 @@ typedef struct { AiCandidateBuildAbilityNodePrefixView *head; } AiCandidateBuild
 typedef struct { u32 actingUnit; u8 sourceTileX; u8 sourceTileY; u8 p6[4]; u16 fa; } AiCandidateBuildContextPrefixView;
 typedef struct {
     u32 battleContext; u32 sourceUnit; u32 targetUnit; u16 abilityId; u16 reactionCheckAbilityId; u8 sourceTileX; u8 sourceTileY; u8 targetTileX; u8 targetTileY; u32 effectValueScaleFx12;
-    u32 previewMode : 1; u32 b : 1; u32 c : 1; u32 d : 1; u32 e : 1; u32 pad : 4; u32 f : 1;
+    u32 previewMode : 1; u32 b : 1; u32 selfEffectPass : 1; u32 d : 1; u32 e : 1; u32 pad : 4; u32 preserveComputedHitGate : 1;
 } AiCandidateBuildEffectInputView;
 
 extern AiCandidateBuildListPrefixView *Battle_GetCurrentAiActionList(AiCandidateBuildContextPrefixView *aiContext);
 extern AiCandidateBuildAbilityHeadView *Battle_GetCurrentAiAbilityList(AiCandidateBuildContextPrefixView *aiContext);
 extern s32 Unit_GetMaximumListedAbilityCost(u32 unit, AiCandidateBuildAbilityHeadView *abilityList);
 extern AiCandidateBuildRecordView *List_Remove(AiCandidateBuildRecordView *head, AiCandidateBuildRecordView *node);
-extern s32 Unit_TestFlag(u32 o, u32 n);
-extern s32 func_020670c8(u32 o);
-extern s32 func_020670e4(u32 o);
+extern s32 Unit_TestFlag(u32 unit, u32 flagIndex);
+extern s32 Unit_HasRecordedAiOutcomeAdjustmentRequest(u32 unit);
+extern s32 Unit_IsAiRecordedOutcomeAdjustmentSuppressed(u32 unit);
 extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
-extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
-extern u32 func_02062228(u32 e, u32 o);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern u32 func_02062228(u32 referenceUnit, u32 comparedUnit);
 extern u32 Rand_NextU32(u32 a);
-extern u32 Unit_GetSecondBattleRelationPartner(u32 o);
+extern u32 Unit_GetSecondBattleRelationPartner(u32 unit);
 extern AiCandidateBuildRecordView *Battle_FindAiAbilityUnitRecordInList(AiCandidateBuildListPrefixView *candidateList, u32 abilityId, u32 targetUnit);
 extern s32 List_ContainsNode(AiCandidateBuildRecordView *head, AiCandidateBuildRecordView *node);
 extern AiCandidateBuildRecordView *List_Prepend(AiCandidateBuildRecordView *head, AiCandidateBuildRecordView *node);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
 extern u32 Battle_GetContext(void);
 extern u32 Battle_CalculateAbilityEffectResults(void *effectResultsOut, AiCandidateBuildEffectInputView *effectInput);
-extern u32 BattleResult_CalculateOutcomeFlags(void *effectResults, u32 resultCount, u32 f);
+extern u32 BattleResult_CalculateOutcomeFlags(void *effectResults, u32 resultCount, u32 allowZeroHitChanceTotal);
 extern s32 BattleResult_HasDispelOperationOutcome(void *effectResults, u32 resultCount);
-extern s32 Unit_HasRecordedZeroHitChance(u32 o);
+extern s32 Unit_HasRecordedZeroHitChance(u32 unit);
 extern u16 BattleResult_CalculateAverageHitChance(void *effectResults, u32 resultCount);
-extern void Battle_ExcludeAiReflectedAbilityTarget(AiCandidateBuildContextPrefixView *aiContext, AiCandidateBuildRecordView *candidate, u32 r);
-extern void Battle_ApplyAiReactionAbilityFlags(AiCandidateBuildContextPrefixView *aiContext, AiCandidateBuildRecordView *candidate, u32 r, void *effectResults, u32 resultCount);
+extern void Battle_ExcludeAiReflectedAbilityTarget(AiCandidateBuildContextPrefixView *aiContext, AiCandidateBuildRecordView *candidate, u32 unitComparisonResult);
+extern void Battle_ApplyAiReactionAbilityFlags(AiCandidateBuildContextPrefixView *aiContext, AiCandidateBuildRecordView *candidate, u32 unitComparisonResult, void *effectResults, u32 resultCount);
 extern s32 Ability_IsKindTen(u32 id);
 extern void Battle_AccumulateAiEvaluationMasks(AiCandidateBuildRecordView *candidate, void *effectResults, u32 resultCount);
 extern void BattleResult_SumTargetValueChanges(void *effectResults, u32 resultCount, s16 *primaryValueChangeOut, s16 *secondaryValueChangeOut);
-extern void Battle_ReclassifyAiFilterModeOneCandidateOutcome(AiCandidateBuildContextPrefixView *a, AiCandidateBuildRecordView *candidate, u32 r, u32 f);
-extern s32 abs(s32 v);
+extern void Battle_ReclassifyAiFilterModeOneCandidateOutcome(AiCandidateBuildContextPrefixView *a, AiCandidateBuildRecordView *candidate, u32 unitComparisonResult, u32 f);
+extern s32 abs(s32 value);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
 extern s32 Ability_UsesNegatedTargetValueForAiSelfEvaluation(u32 id);
 extern void BattleResult_SumSelfValueChanges(void *effectResults, u32 resultCount, s16 *primaryValueChangeOut, s16 *secondaryValueChangeOut);
 extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 id);
 extern s32 Battle_TestAiAbilityTargetPositions(AiCandidateBuildContextPrefixView *aiContext, u32 targetUnit, u32 targetTileX, u32 targetTileY, u32 abilityId);
-extern u32 Battle_GetAiAbilityEvaluationFlags(AiCandidateBuildContextPrefixView *a);
+extern u32 Battle_GetAiAbilityEvaluationFlags(AiCandidateBuildContextPrefixView *aiContext);
 extern s32 Ability_AllowsAiReferenceAbilityComparison(u32 id);
 extern s16 List_Count(AiCandidateBuildRecordView *head);
-extern s32 BattleResult_AreOutcomeFlagsAllowedForAiTarget(u32 v);
-extern void func_02067100(u32 o, u32 v);
+extern s32 BattleResult_AreOutcomeFlagsAllowedForAiTarget(u32 outcomeFlags);
+extern void Unit_SetAiRecordedOutcomeAdjustmentSuppressed(u32 unit, u32 bitValue);
 
 static inline BOOL fl(u32 unit, u32 propertyId, u32 flagMask) { return (Unit_GetProperty(unit, propertyId) & flagMask) != 0; }
 s16 Battle_BuildAiActionCandidatesForUnits(AiCandidateBuildContextPrefixView *aiContext, u32 targetFilterMask, u32 invertComparisonResult, u32 randomizeComparisonResult, u32 comparisonReferenceUnit)
@@ -98,8 +98,8 @@ c0:
     if (actionList->head != 0) goto b0;
     if (Unit_TestFlag(aiContext->actingUnit, 0x1d) == 0 && Unit_TestFlag(aiContext->actingUnit, 0xa) == 0) fx = 1; else fx = 0;
     if (fx != 0) {
-        fx = func_020670c8(aiContext->actingUnit);
-        if (func_020670e4(aiContext->actingUnit) != 0) fx = 0;
+        fx = Unit_HasRecordedAiOutcomeAdjustmentRequest(aiContext->actingUnit);
+        if (Unit_IsAiRecordedOutcomeAdjustmentSuppressed(aiContext->actingUnit) != 0) fx = 0;
     }
     scanIndex = 0;
     goto ck;
@@ -152,10 +152,10 @@ bnd:
     effectInput.effectValueScaleFx12 = 0x1000;
     effectInput.previewMode = 1;
     effectInput.b = 0;
-    effectInput.c = 0;
+    effectInput.selfEffectPass = 0;
     effectInput.d = 0;
     effectInput.e = 0;
-    effectInput.f = 1;
+    effectInput.preserveComputedHitGate = 1;
     effectResultCount = Battle_CalculateAbilityEffectResults(effectResults, &effectInput);
     actionCandidate->targetUnit = targetUnit;
     actionCandidate->abilityId = abilityNode->abilityId;
@@ -303,8 +303,8 @@ ck:
         if (flagUpdateCandidate != 0) goto bx;
     }
     actionList->linkedCandidateCount = List_Count(actionList->head);
-    if ((*(u32 *)((u8 *)aiContext + 0x11008) & 1) && !(aiContext->fa & 0x10) && func_020670c8(aiContext->actingUnit) != 0) {
-        func_02067100(aiContext->actingUnit, 1);
+    if ((*(u32 *)((u8 *)aiContext + 0x11008) & 1) && !(aiContext->fa & 0x10) && Unit_HasRecordedAiOutcomeAdjustmentRequest(aiContext->actingUnit) != 0) {
+        Unit_SetAiRecordedOutcomeAdjustmentSuppressed(aiContext->actingUnit, 1);
         if (actionList->candidateRecordCount != 0) {
             scanIndex = 0;
             goto cy;
@@ -313,7 +313,7 @@ ck:
                 actionCandidate = &actionList->candidateRecords[scanIndex];
                 if (!(actionCandidate->candidateFlags & 8) && (actionCandidate->candidateFlags & 1)) {
                     if (BattleResult_AreOutcomeFlagsAllowedForAiTarget(actionCandidate->baselineOutcomeFlags) == 0 && actionCandidate->baselineOutcomeFlags == actionCandidate->evaluatedOutcomeFlags) {
-                        func_02067100(aiContext->actingUnit, 0);
+                        Unit_SetAiRecordedOutcomeAdjustmentSuppressed(aiContext->actingUnit, 0);
                         goto out;
                     }
                 }

@@ -94,7 +94,7 @@ extern BattleUnitResultView *Battle_AppendUnitResultNode(BattleActionResultPrefi
 extern s32 func_02062228(u32, u32);
 extern ActionResolutionAbilityRecordPrefixView *AbilityData_GetRecord(u32);
 extern void Unit_RecordAbilityReflection(u32);
-extern void func_020670a8(u32);
+extern void Unit_RecordAiOutcomeAdjustmentRequest(u32);
 extern void Unit_ClearRecordedAbilityReflection(u32);
 extern void BattleResult_BuildUnitPresentation(u8 *, void *, ActionResolutionEffectResultView *, s32, u32, u32, u32, u32, u32, u32, u32, u32, u32, void *, u32);
 extern s32 BattleResult_HasSecondaryPresentationPhase(ActionResolutionEffectResultView *, s32);
@@ -535,7 +535,7 @@ l78744:
     if (reflectionRequested != 0) {
         if (r6 != 0 && actionResultNode->actingUnit != 0 && func_02062228(actionResultNode->actingUnit, r6) != 0) {
             Unit_RecordAbilityReflection(r6);
-            func_020670a8(actionResultNode->actingUnit);
+            Unit_RecordAiOutcomeAdjustmentRequest(actionResultNode->actingUnit);
         }
         unitResultNode->presentationCount = unitResultNode->presentationCount + 1;
         goto l7926c;

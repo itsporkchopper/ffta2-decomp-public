@@ -18,7 +18,7 @@ extern void Unit_SetFlag(u32 unit, u32 flagIndex, u32 bitValue);
 extern s32 Ability_HasBeyondUnitRelocationOperation(u32 abilityId);
 extern u32 BattleCalc_CallFunction(void *calculationContext, s32 programClassIndex, s32 functionIndex, const void *argumentFormat, ...);
 extern void Unit_RecordZeroHitChance(u32 unit);
-extern void func_020670a8(u32 a);
+extern void Unit_RecordAiOutcomeAdjustmentRequest(u32 a);
 extern s32 UnitActor_TestPercentChance(u32 unit, s32 probability);
 extern void Unit_RecordReactionAbilityActivation(u32 unit);
 extern void func_0205d62c(void *a, u32 b);
@@ -30,7 +30,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 byteCount);
 extern s32 BattleScript_CallEntryFunctionWithArguments(void *entryScriptContext, u32 sourceUnit, u32 targetUnit, u32 abilityId, u32 effectValue, u32 outcomeFlags, u32 reactionAbilityId, u32 operationFunctionIndex);
 extern s32 func_02062228(u32 a, u32 b);
 extern u32 BattleResult_GetOutcomeFlags(void *effectResults, s32 effectResultCount);
-extern void func_02066fd4(u32 a);
+extern void Unit_RecordAiFilterModeOneReclassificationBlock(u32 a);
 extern s32 BattleScript_CallUnitOutcomeHook(void *entryScriptContext, u32 unit);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
@@ -259,7 +259,7 @@ lbody:
         }
         if (previewMode == 0 && *hitChanceSlot == 0) {
             Unit_RecordZeroHitChance(effectTargetUnit);
-            func_020670a8(b->sourceUnit);
+            Unit_RecordAiOutcomeAdjustmentRequest(b->sourceUnit);
         }
     }
     if (*hitChanceSlot != 0) {
@@ -297,7 +297,7 @@ l1358:
                 *hitChanceSlot = 0;
                 if (previewMode == 0) {
                     Unit_RecordReactionAbilityActivation(effectTargetUnit);
-                    func_020670a8(b->sourceUnit);
+                    Unit_RecordAiOutcomeAdjustmentRequest(b->sourceUnit);
                 }
                 goto l14ac;
             case 834: case 839:
@@ -321,7 +321,7 @@ l1358:
                         ((AbilityEffectResultRecordView *)(effectResultBuffer + effectResultCount * 0x2c))->effectIndexAndFlags |= 0x800;
                         if (previewMode == 0) {
                             Unit_RecordReactionAbilityActivation(effectTargetUnit);
-                            func_020670a8(b->sourceUnit);
+                            Unit_RecordAiOutcomeAdjustmentRequest(b->sourceUnit);
                         }
                         if (previewMode != 0) effectResult->outcomeFlags = previewOutcomeFlags;
                         v74 = 1;
@@ -440,8 +440,8 @@ l197c:
     if (previewMode == 0 && ((V40 *)abilityRecordAddress)->u.s.b24 != 0 && effectTargetUnit != 0) {
         if (func_02062228(b->sourceUnit, effectTargetUnit) != 0) {
             if ((BattleResult_GetOutcomeFlags(effectResultBuffer + resultByteOffset, 1) & 7) == 2) {
-                func_02066fd4(effectTargetUnit);
-                if (b->sourceUnit != 0) func_020670a8(b->sourceUnit);
+                Unit_RecordAiFilterModeOneReclassificationBlock(effectTargetUnit);
+                if (b->sourceUnit != 0) Unit_RecordAiOutcomeAdjustmentRequest(b->sourceUnit);
             }
         }
     }

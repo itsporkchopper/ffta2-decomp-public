@@ -1,10 +1,10 @@
 #include "types.h"
-extern u8 *Unit_GetProperty(u32 a, u32 b);
-void Unit_RecordAbilityFiveOutcome(u32 a, u32 b)
+extern u8 *Unit_GetProperty(u32 unit, u32 propertyId);
+void Unit_RecordAbilityFiveOutcome(u32 unit, u32 abilityId)
 {
-    u8 *r = Unit_GetProperty(a, 1);
-    if (b != 5)
+    u8 *battleSlot = Unit_GetProperty(unit, 1);
+    if (abilityId != 5)
         return;
-    if (r != 0)
-        r[0x3f] |= 1;
+    if (battleSlot != 0)
+        battleSlot[0x3f] |= 1;
 }

@@ -77,7 +77,7 @@ extern void Unit_ClearFlagsBlockedByReactionAbility(s32, u32);
 extern void Unit_GetNearestFootprintTiles(s32, s32, void *, void *, void *, void *);
 extern u32 Unit_GetNthWeapon(s32, s32);
 extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32);
-extern void func_020670a8(s32);
+extern void Unit_RecordAiOutcomeAdjustmentRequest(s32);
 extern void Unit_RecordReactionAbilityActivation(s32);
 extern s32 Battle_ResolveActionWithWeaponOverride(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
@@ -140,7 +140,7 @@ body:
         followupWorkspace.actionDescriptor.targetTileY = followupWorkspace.nearestOriginalActorTile[1];
         if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(Unit_GetNthWeapon(followupNode->reactingUnit, 0)) != 0) followupWorkspace.actionDescriptor.flags.raw |= 0x1000;
         if (e == 0) {
-            if (followupNode->originalActingUnit != 0) func_020670a8(followupNode->originalActingUnit);
+            if (followupNode->originalActingUnit != 0) Unit_RecordAiOutcomeAdjustmentRequest(followupNode->originalActingUnit);
             Unit_RecordReactionAbilityActivation(followupNode->reactingUnit);
         }
         Battle_ResolveActionWithWeaponOverride(resultListOwner, battleContext, &followupWorkspace.actionDescriptor, followupNode->reactingUnit, reactingUnitTileX, reactingUnitTileY, followupNode->reactionAbilityId, e, (s32)followupQueue, 1, 0, followupNode->reactionAbilityId != 0x33c, effectValueScaleFx12, 0);
@@ -154,7 +154,7 @@ body:
         followupWorkspace.actionDescriptor.targetTileY = originalActorTileY;
         followupWorkspace.actionDescriptor.flags.bits.f0 = 1;
         if (e == 0) {
-            if (followupNode->originalActingUnit != 0) func_020670a8(followupNode->originalActingUnit);
+            if (followupNode->originalActingUnit != 0) Unit_RecordAiOutcomeAdjustmentRequest(followupNode->originalActingUnit);
             Unit_RecordReactionAbilityActivation(followupNode->reactingUnit);
         }
         if (previousFollowupNode == 0 || (previousFollowupNode != 0 && followupNode->reactingUnit != previousFollowupNode->reactingUnit)) startsReactingUnitGroup = 1; else startsReactingUnitGroup = 0;

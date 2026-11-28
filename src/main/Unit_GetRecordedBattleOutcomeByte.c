@@ -1,9 +1,9 @@
 #include "types.h"
-extern u8 *Unit_GetProperty(u32 a, u32 b);
-u32 Unit_GetRecordedBattleOutcomeByte(u32 a, u32 b)
+extern u8 *Unit_GetProperty(u32 unit, u32 propertyId);
+u32 Unit_GetRecordedBattleOutcomeByte(u32 unit, u32 outcomeByteIndex)
 {
-    u8 *r = Unit_GetProperty(a, 1);
-    if (r == 0)
+    u8 *battleSlot = Unit_GetProperty(unit, 1);
+    if (battleSlot == 0)
         return 0;
-    return (r + b)[0x3c];
+    return (battleSlot + outcomeByteIndex)[0x3c];
 }
