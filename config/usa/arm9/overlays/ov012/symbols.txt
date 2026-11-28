@@ -76,7 +76,7 @@ NameEntry_Start kind:function(arm,size=0x44) addr:0x021373fc
 NameEntry_IsDone kind:function(arm,size=0x1c) addr:0x02137440
 gCharaMakeFirstChoiceResultFirstMessageId kind:data(any) addr:0x0213745c
 gCharaMakeFirstChoiceResultSecondMessageId kind:data(any) addr:0x0213745e
-data_ov012_02137460 kind:data(any) addr:0x02137460
+gCharaMakeLaterChoiceResultMessageStorage kind:data(any) addr:0x02137460
 gNameEntryFirstActionVisualVariantCount kind:data(any) addr:0x0213746c
 data_ov012_0213746d kind:data(any) addr:0x0213746d
 gNameEntryFirstActionHiddenElementId kind:data(any) addr:0x0213746e

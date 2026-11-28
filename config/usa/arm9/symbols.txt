@@ -6276,7 +6276,7 @@ gEfxAuxIndexedMagicResourceIds kind:data(any) addr:0x021197f0
 gEfxAudioArchivePathTemplateStorage kind:data(any) addr:0x02119800
 gEfxAudioArchivePathTemplate kind:data(any) addr:0x02119900
 gEfxTextureDimensionExponentThresholds kind:data(any) addr:0x02119940
-data_0211996c kind:data(any) addr:0x0211996c
+gPowerOfTwoThresholdTableCopies kind:data(any) addr:0x0211996c
 gScriptBuiltinTable kind:data(any) addr:0x021199c4
 gSpriteInstanceFirstDepthCornerXOffset kind:data(any) addr:0x02119aa4
 gSpriteInstanceDepthCornerOffsetTail kind:data(any) addr:0x02119aa6
@@ -7388,7 +7388,7 @@ gBattleScriptNativeFadeSoundPlayerVolumeArgumentFormat kind:data(any) addr:0x021
 gBattleScriptNativeUnloadSoundArchiveArgumentFormat kind:data(any) addr:0x0211de3c
 gBattleScriptNativeSetEfxOamSpriteDrawingSuppressedArgumentFormatStorage kind:data(any) addr:0x0211de40
 gBattleScriptNativeGetActionUnitResultTileCoordinatesArgumentFormatStorage kind:data(any) addr:0x0211de44
-data_0211de4c kind:data(any) addr:0x0211de4c
+gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat kind:data(any) addr:0x0211de4c
 gBattleScriptNativeGetUnitMovementSurfaceHeightArgumentFormat kind:data(any) addr:0x0211de50
 gBattleScriptNativeIsCurrentEffectSequenceActiveArgumentFormat kind:data(any) addr:0x0211de58
 gBattleScriptNativeRefreshUnitResourceAndStatusIconsArgumentFormatStorage kind:data(any) addr:0x0211de5c
@@ -7880,7 +7880,7 @@ data_02128f48 kind:bss addr:0x02128f48
 gGraphicsProjectionMatrixInitialized kind:bss addr:0x02128f4c
 gGraphicsProjectionMatrix kind:bss addr:0x02128f50
 data_02128f90 kind:bss addr:0x02128f90
-data_02128f94 kind:bss addr:0x02128f94
+gSpriteResourceArchiveIndexLookupBase kind:bss addr:0x02128f94
 gSpriteResourceCgArchiveIndexBuffer kind:bss addr:0x02128f98
 gSpriteResourceSstArchiveIndexBuffer kind:bss addr:0x02128f9c
 data_02128fa0 kind:bss addr:0x02128fa0
