@@ -1,0 +1,5 @@
+param	Unit_RecordAbilityFiveOutcome|param:Unit_GetProperty|a	unit	keep	The original forwards incoming r0 to Unit_GetProperty with selector 1 before testing the ability ID.
+param	Unit_RecordAbilityFiveOutcome|param:Unit_GetProperty|b	propertyId	keep	The original places selector 1 in r1 to resolve the unit battle-slot record.
+param	Unit_RecordAbilityFiveOutcome|param:Unit_RecordAbilityFiveOutcome|a	unit	keep	The original result resolver passes its affected unit in r0 and this function resolves that unit's battle slot.
+param	Unit_RecordAbilityFiveOutcome|param:Unit_RecordAbilityFiveOutcome|b	abilityId	keep	The original result resolver passes the resolved ability ID in r1 and the recorder requires its full word to equal 5.
+local	Unit_RecordAbilityFiveOutcome|local:Unit_RecordAbilityFiveOutcome:line5|r	battleSlot	keep	The original property-1 result is null-checked before its byte at 0x3f is read, ORed with 1 and written back.

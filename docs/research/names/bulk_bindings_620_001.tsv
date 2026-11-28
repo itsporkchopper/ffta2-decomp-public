@@ -1,0 +1,4 @@
+param	Unit_RecordReactionAbilityActivation|param:Unit_GetProperty|a	unit	keep	The original forwards incoming r0 to Unit_GetProperty to resolve the supplied unit's slot.
+param	Unit_RecordReactionAbilityActivation|param:Unit_GetProperty|b	propertyId	keep	The original passes property selector 1 in r1 before accessing the recorded-outcome byte.
+param	Unit_RecordReactionAbilityActivation|param:Unit_RecordReactionAbilityActivation|a	unit	keep	The original nonpreview reaction paths pass the affected unit in r0 to record activation in its battle slot.
+local	Unit_RecordReactionAbilityActivation|local:Unit_RecordReactionAbilityActivation:line5|r	battleSlot	keep	The original retains the property-1 pointer and conditionally ORs mask 8 into byte 0x3f only when that pointer is nonnull.

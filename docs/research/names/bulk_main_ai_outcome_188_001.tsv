@@ -1,0 +1,2 @@
+func	func_02066fd4	Unit_RecordAiFilterModeOneReclassificationBlock	keep	The original null-guarded byte OR sets target slot 0x3f mask 2 after the nonpreview template-bit, unit-comparison and class-2 outcome guards and its query blocks guarded AI mode-one reclassification.
+func	func_02066ff4	Unit_HasRecordedAiFilterModeOneReclassificationBlock	keep	The original Boolean query tests recorded byte 3 mask 2 and causes the mode-one helper to return under its adjustment guard before class 2 becomes 1 and both signed estimates become absolute.

@@ -1,0 +1,4 @@
+func	func_020670a8	Unit_RecordAiOutcomeAdjustmentRequest	keep	The original null-guarded byte OR records slot 0x3f mask 0x10 from actual zero-hit, reaction, reflection and qualified outcome paths and its sole query consumer gates recorded-history AI adjustments.
+func	func_020670c8	Unit_HasRecordedAiOutcomeAdjustmentRequest	keep	The original Boolean query tests recorded byte 3 mask 0x10 and the AI builder uses it under existing actor flags and suppression guards to select recorded-history adjustments.
+func	func_020670e4	Unit_IsAiRecordedOutcomeAdjustmentSuppressed	keep	The original Boolean query tests recorded byte 3 mask 0x20 and its AI caller clears the adjustment gate when the query is true.
+func	func_02067100	Unit_SetAiRecordedOutcomeAdjustmentSuppressed	keep	The original null-guarded byte update clears mask 0x20 then sets it for nonzero input and the guarded candidate scan controls this state consumed by the AI adjustment gate.

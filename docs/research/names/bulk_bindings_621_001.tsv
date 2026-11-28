@@ -1,0 +1,5 @@
+param	Unit_GetRecordedBattleOutcomeByte|param:Unit_GetProperty|a	unit	keep	The original forwards incoming r0 to Unit_GetProperty to resolve the queried unit's slot.
+param	Unit_GetRecordedBattleOutcomeByte|param:Unit_GetProperty|b	propertyId	keep	The original supplies selector 1 in r1 before the recorded-outcome byte load.
+param	Unit_GetRecordedBattleOutcomeByte|param:Unit_GetRecordedBattleOutcomeByte|a	unit	keep	The original resolves the incoming unit's slot and returns zero when the property-1 pointer is null.
+param	Unit_GetRecordedBattleOutcomeByte|param:Unit_GetRecordedBattleOutcomeByte|b	outcomeByteIndex	keep	The original preserves incoming r1 as an unchecked unsigned displacement added to slot plus 0x3c before LDRB.
+local	Unit_GetRecordedBattleOutcomeByte|local:Unit_GetRecordedBattleOutcomeByte:line5|r	battleSlot	keep	The original property-1 pointer is retained for the null check and unchecked indexed byte load.
