@@ -19,7 +19,7 @@ typedef struct {
 
 extern G gItemMenuControlStateStorage;
 
-void ItemMenu_SetEquipmentCostTotal(u32 a)
+void ItemMenu_SetEquipmentCostTotal(u32 equipmentCostTotal)
 {
-    gItemMenuControlStateStorage.f28 = a;
+    gItemMenuControlStateStorage.f28 = equipmentCostTotal;
 }

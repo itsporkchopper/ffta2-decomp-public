@@ -7,7 +7,7 @@ typedef struct {
     u32 rest : 20;
 } S;
 
-void UiElements_SetListRowTextYOffset(S *s, u8 v)
+void UiElements_SetListRowTextYOffset(S *s, u8 listRowTextYOffset)
 {
-    s->v = v;
+    s->v = listRowTextYOffset;
 }

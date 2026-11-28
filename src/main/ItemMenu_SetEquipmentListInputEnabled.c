@@ -18,7 +18,7 @@ typedef struct {
 
 extern G gItemMenuControlStateStorage;
 
-void ItemMenu_SetEquipmentListInputEnabled(u32 a)
+void ItemMenu_SetEquipmentListInputEnabled(u32 equipmentListInputEnabled)
 {
-    gItemMenuControlStateStorage.f14 = a;
+    gItemMenuControlStateStorage.f14 = equipmentListInputEnabled;
 }

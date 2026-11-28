@@ -59,9 +59,9 @@ cond:
 
 #pragma opt_strength_reduction reset
 
-void Bg_SetSubScrollEnabled(s32 i, u8 v)
+void Bg_SetSubScrollEnabled(s32 i, u8 subScrollEnabled)
 {
-    gSubBgScrollEnabled.enabled[i] = v;
+    gSubBgScrollEnabled.enabled[i] = subScrollEnabled;
 }
 
 

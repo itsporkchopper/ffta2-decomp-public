@@ -16,7 +16,7 @@ typedef struct {
     u16 h1e;
 } O;
 
-void UiImage_SetTextureRectIndex(O *o, u8 v)
+void UiImage_SetTextureRectIndex(O *o, u8 textureRectIndex)
 {
-    o->b1a = v;
+    o->b1a = textureRectIndex;
 }

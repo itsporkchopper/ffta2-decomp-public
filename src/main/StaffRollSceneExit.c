@@ -26,7 +26,7 @@ void StaffRoll_RunScene(u8 *o)
     }
 }
 
-void StaffRoll_SetReturnToTitle(u32 a)
+void StaffRoll_SetReturnToTitle(u32 returnToTitle)
 {
-    gStaffRollReturnToTitleStorage = a;
+    gStaffRollReturnToTitleStorage = returnToTitle;
 }

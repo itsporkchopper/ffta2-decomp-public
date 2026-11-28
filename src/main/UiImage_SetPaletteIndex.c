@@ -16,7 +16,7 @@ typedef struct {
     u16 h1e;
 } O;
 
-void UiImage_SetPaletteIndex(O *o, u8 v)
+void UiImage_SetPaletteIndex(O *o, u8 paletteIndex)
 {
-    o->b1c = v;
+    o->b1c = paletteIndex;
 }

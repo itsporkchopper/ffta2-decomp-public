@@ -5,7 +5,7 @@ typedef struct {
     u16 h24;
 } O;
 
-void UiText_SetColor(O *o, u16 v)
+void UiText_SetColor(O *o, u16 color)
 {
-    o->h24 = v;
+    o->h24 = color;
 }

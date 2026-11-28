@@ -2,7 +2,7 @@
 
 extern s32 gSceneRuntimeTaskAndSharedTextureControlStorage[];
 
-void Scene_SetMenuTaskHandle(s32 v)
+void Scene_SetMenuTaskHandle(s32 menuTaskHandle)
 {
-    gSceneRuntimeTaskAndSharedTextureControlStorage[0x11] = v;
+    gSceneRuntimeTaskAndSharedTextureControlStorage[0x11] = menuTaskHandle;
 }

@@ -16,7 +16,7 @@ typedef struct {
     u16 h1e;
 } O;
 
-void UiImage_SetPaletteBank(O *o, u8 v)
+void UiImage_SetPaletteBank(O *o, u8 paletteBank)
 {
-    o->b1d = v;
+    o->b1d = paletteBank;
 }

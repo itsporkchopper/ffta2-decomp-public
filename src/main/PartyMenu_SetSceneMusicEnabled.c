@@ -2,7 +2,7 @@
 
 extern u8 gPartyMenuSceneMusicEnabledStorage;
 
-void PartyMenu_SetSceneMusicEnabled(u8 v)
+void PartyMenu_SetSceneMusicEnabled(u8 sceneMusicEnabled)
 {
-    gPartyMenuSceneMusicEnabledStorage = v;
+    gPartyMenuSceneMusicEnabledStorage = sceneMusicEnabled;
 }

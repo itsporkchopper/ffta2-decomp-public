@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 gGraphicsForcedPolygonFogOverride;
-void Graphics_SetForcedPolygonFogEnabled(u32 v)
+void Graphics_SetForcedPolygonFogEnabled(u32 forcedPolygonFogEnabled)
 {
-    gGraphicsForcedPolygonFogOverride = v;
+    gGraphicsForcedPolygonFogOverride = forcedPolygonFogEnabled;
 }

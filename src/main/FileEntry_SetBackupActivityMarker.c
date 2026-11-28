@@ -2,7 +2,7 @@
 
 extern u8 gFileEntryBackupActivityMarkerAnchor;
 
-void FileEntry_SetBackupActivityMarker(u8 v)
+void FileEntry_SetBackupActivityMarker(u8 backupActivityMarker)
 {
-    gFileEntryBackupActivityMarkerAnchor = v;
+    gFileEntryBackupActivityMarkerAnchor = backupActivityMarker;
 }

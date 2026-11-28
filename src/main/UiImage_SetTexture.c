@@ -16,7 +16,7 @@ typedef struct {
     u16 h1e;
 } O;
 
-void UiImage_SetTexture(O *o, s32 v)
+void UiImage_SetTexture(O *o, s32 texture)
 {
-    o->f14 = v;
+    o->f14 = texture;
 }

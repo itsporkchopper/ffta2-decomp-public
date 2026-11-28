@@ -13,7 +13,7 @@ typedef struct {
 
 extern G gWirelessDriverState;
 
-void WMi_SetCallbackTable(s32 a, u32 b)
+void WMi_SetCallbackTable(s32 a, u32 callbackTable)
 {
-    gWirelessDriverState.p->f18[a] = b;
+    gWirelessDriverState.p->f18[a] = callbackTable;
 }

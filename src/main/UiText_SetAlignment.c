@@ -6,7 +6,7 @@ typedef struct {
     u32 g : 2;
 } O;
 
-void UiText_SetAlignment(O *o, u32 v)
+void UiText_SetAlignment(O *o, u32 alignment)
 {
-    o->g = v;
+    o->g = alignment;
 }

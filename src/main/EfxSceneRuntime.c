@@ -430,9 +430,9 @@ u32 Efx_GetNewSpriteTextureXFlipEnabled(void)
 }
 
 
-void Efx_SetSceneRuntimeState(u32 v)
+void Efx_SetSceneRuntimeState(u32 sceneRuntimeState)
 {
-    gEfxSceneRuntimeControl.state = v;
+    gEfxSceneRuntimeControl.state = sceneRuntimeState;
 }
 
 

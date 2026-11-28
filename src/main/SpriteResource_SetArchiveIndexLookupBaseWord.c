@@ -2,7 +2,7 @@
 
 extern u32 gSpriteResourceArchiveIndexLookupBase;
 
-void SpriteResource_SetArchiveIndexLookupBaseWord(u32 v)
+void SpriteResource_SetArchiveIndexLookupBaseWord(u32 archiveIndexLookupBaseWord)
 {
-    gSpriteResourceArchiveIndexLookupBase = v;
+    gSpriteResourceArchiveIndexLookupBase = archiveIndexLookupBaseWord;
 }

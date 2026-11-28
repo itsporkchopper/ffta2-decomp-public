@@ -2,7 +2,7 @@
 
 extern u16 gSceneSubmode;
 
-void Scene_SetSubmode(u16 v)
+void Scene_SetSubmode(u16 submode)
 {
-    gSceneSubmode = v;
+    gSceneSubmode = submode;
 }

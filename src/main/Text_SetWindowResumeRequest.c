@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 gTextInlineGraphicsAndWindowResumeStorage;
-void Text_SetWindowResumeRequest(u32 v)
+void Text_SetWindowResumeRequest(u32 windowResumeRequest)
 {
-    gTextInlineGraphicsAndWindowResumeStorage = v;
+    gTextInlineGraphicsAndWindowResumeStorage = windowResumeRequest;
 }

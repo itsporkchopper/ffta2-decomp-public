@@ -2,7 +2,7 @@
 
 extern s32 gUiWindowSharedTextChoiceAndSequenceStorage[];
 
-void UiWindow_SetSharedTextAllocation(s32 v)
+void UiWindow_SetSharedTextAllocation(s32 sharedTextAllocation)
 {
-    gUiWindowSharedTextChoiceAndSequenceStorage[0] = v;
+    gUiWindowSharedTextChoiceAndSequenceStorage[0] = sharedTextAllocation;
 }

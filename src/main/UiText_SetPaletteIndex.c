@@ -5,7 +5,7 @@ typedef struct {
     u8 b26;
 } O;
 
-void UiText_SetPaletteIndex(O *o, u8 v)
+void UiText_SetPaletteIndex(O *o, u8 paletteIndex)
 {
-    o->b26 = v;
+    o->b26 = paletteIndex;
 }

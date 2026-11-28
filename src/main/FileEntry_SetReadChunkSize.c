@@ -2,7 +2,7 @@
 
 extern s32 gFileEntryReadChunkSize;
 
-void FileEntry_SetReadChunkSize(s32 v)
+void FileEntry_SetReadChunkSize(s32 readChunkSize)
 {
-    gFileEntryReadChunkSize = v;
+    gFileEntryReadChunkSize = readChunkSize;
 }
