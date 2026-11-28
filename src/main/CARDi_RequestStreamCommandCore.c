@@ -1,7 +1,7 @@
 #pragma opt_loop_invariants off
 #include "types.h"
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } P;
-typedef struct { P *f0; u8 pad4[0x18]; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; void (*f38)(u32); u32 f3c; u32 f40; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; u8 pad118[8]; u8 f120[1]; } G;
+typedef struct { u32 resultCode; u32 backupType; u32 f8; u32 sourceAddress; u32 destinationAddress; u32 byteCount; } CardStreamIpcArgumentPrefixView;
+typedef struct { CardStreamIpcArgumentPrefixView *ipcArguments; u8 pad4[0x18]; u32 sourceAddress; u32 destinationAddress; u32 remainingByteCount; u32 f28; u32 commandId; u32 requestAttemptLimit; u32 transferMode; void (*completionCallback)(u32); u32 callbackArgument; u32 f40; u32 workerThreadStorage[0x30]; u32 f104; u32 f108; u32 requestWaitQueueHead; u32 requestWaitQueueTail; u32 f114; u8 pad118[8]; u8 transferBufferBase[1]; } CardStreamCommandStatePrefixView;
 extern void OSi_ReferSymbol(u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
@@ -12,80 +12,80 @@ extern void DC_InvalidateRange(u8 *, u32);
 extern void MI_CpuCopy8(u32, u32, u32);
 extern void DC_FlushRange(u8 *, u32);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 CARDi_Request(G *, u32, u32);
-void CARDi_RequestStreamCommandCore(G *g) {
+extern s32 CARDi_Request(CardStreamCommandStatePrefixView *, u32, u32);
+void CARDi_RequestStreamCommandCore(CardStreamCommandStatePrefixView *cardState) {
     // DECL_BEGIN
-    u32 mode;
-    u32 s;
-    u32 limit;
-    u32 carg;
-    u32 arg;
-    s32 n;
-    u8 *buf;
-    void (*cb)(u32);
-    u32 cmd;
+    u32 transferMode;
+    u32 interruptState;
+    u32 maximumChunkByteCount;
+    u32 callbackArgument;
+    u32 requestAttemptLimit;
+    s32 chunkByteCount;
+    u8 *stagingBuffer;
+    void (*completionCallback)(u32);
+    u32 commandId;
     // DECL_END
-    cmd = g->f2c;
-    mode = g->f34;
-    arg = g->f30;
-    limit = 0x100;
+    commandId = cardState->commandId;
+    transferMode = cardState->transferMode;
+    requestAttemptLimit = cardState->requestAttemptLimit;
+    maximumChunkByteCount = 0x100;
     OSi_ReferSymbol(0x02000bc4);
-    if (cmd == 0xb) {
-        limit = CARD_GetBackupSectorSize();
+    if (commandId == 0xb) {
+        maximumChunkByteCount = CARD_GetBackupSectorSize();
     }
-    buf = g->f120;
+    stagingBuffer = cardState->transferBufferBase;
     for (;;) {
-        n = g->f24;
-        if (limit < n) n = limit;
-        g->f0->f14 = n;
-        if (g->f114 & 0x40) {
-            ((volatile G *)g)->f114 &= ~0x40;
-            g->f0->f0 = 7;
+        chunkByteCount = cardState->remainingByteCount;
+        if (maximumChunkByteCount < chunkByteCount) chunkByteCount = maximumChunkByteCount;
+        cardState->ipcArguments->byteCount = chunkByteCount;
+        if (cardState->f114 & 0x40) {
+            ((volatile CardStreamCommandStatePrefixView *)cardState)->f114 &= ~0x40;
+            cardState->ipcArguments->resultCode = 7;
             break;
         }
-        switch (mode) {
+        switch (transferMode) {
         case 0:
-            DC_InvalidateRange(buf, n);
-            g->f0->fc = g->f1c;
-            g->f0->f10 = (u32)buf;
+            DC_InvalidateRange(stagingBuffer, chunkByteCount);
+            cardState->ipcArguments->sourceAddress = cardState->sourceAddress;
+            cardState->ipcArguments->destinationAddress = (u32)stagingBuffer;
             break;
         case 1:
         case 2:
-            MI_CpuCopy8(g->f1c, (u32)buf, n);
-            DC_FlushRange(buf, n);
+            MI_CpuCopy8(cardState->sourceAddress, (u32)stagingBuffer, chunkByteCount);
+            DC_FlushRange(stagingBuffer, chunkByteCount);
             DC_WaitWriteBufferEmpty();
-            g->f0->fc = (u32)buf;
-            g->f0->f10 = g->f20;
+            cardState->ipcArguments->sourceAddress = (u32)stagingBuffer;
+            cardState->ipcArguments->destinationAddress = cardState->destinationAddress;
             break;
         case 3:
-            g->f0->fc = g->f1c;
-            g->f0->f10 = g->f20;
+            cardState->ipcArguments->sourceAddress = cardState->sourceAddress;
+            cardState->ipcArguments->destinationAddress = cardState->destinationAddress;
             break;
         }
-        if (CARDi_Request(g, cmd, arg) == 0) break;
-        if (mode == 2) {
-            if (CARDi_Request(g, 9, 1) != 0) {
+        if (CARDi_Request(cardState, commandId, requestAttemptLimit) == 0) break;
+        if (transferMode == 2) {
+            if (CARDi_Request(cardState, 9, 1) != 0) {
             } else {
                 break;
             }
-        } else if (mode == 0) {
-            MI_CpuCopy8((u32)buf, g->f20, n);
+        } else if (transferMode == 0) {
+            MI_CpuCopy8((u32)stagingBuffer, cardState->destinationAddress, chunkByteCount);
         }
-        g->f1c += n;
-        g->f20 += n;
-        g->f24 -= n;
-        if (g->f24 == 0) break;
+        cardState->sourceAddress += chunkByteCount;
+        cardState->destinationAddress += chunkByteCount;
+        cardState->remainingByteCount -= chunkByteCount;
+        if (cardState->remainingByteCount == 0) break;
     }
-    cb = g->f38;
-    carg = g->f3c;
-    s = OS_DisableInterrupts();
-    g->f114 &= ~0x4c;
-    OS_WakeupThread(&g->f10c);
-    if (g->f114 & 0x10) {
-        OS_WakeupThreadDirect(g->o44);
+    completionCallback = cardState->completionCallback;
+    callbackArgument = cardState->callbackArgument;
+    interruptState = OS_DisableInterrupts();
+    cardState->f114 &= ~0x4c;
+    OS_WakeupThread(&cardState->requestWaitQueueHead);
+    if (cardState->f114 & 0x10) {
+        OS_WakeupThreadDirect(cardState->workerThreadStorage);
     }
-    OS_RestoreInterrupts(s);
-    if (cb != 0) {
-        cb(carg);
+    OS_RestoreInterrupts(interruptState);
+    if (completionCallback != 0) {
+        completionCallback(callbackArgument);
     }
 }

@@ -32,7 +32,7 @@ extern void VEC_Add(void *firstVector, void *secondVector, void *sumOut);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 extern void *UnitActor_GetUnit(u8 *actor);
 extern s32 Unit_GetMovementTileHeight(void *unit, s32 tileX, s32 tileY);
-extern void func_0208328c(s32 x);
+extern void Battle_SetUnitActionOrTransitionFlag(s32 x);
 extern s32 Unit_UsesDelayedMovementTransitionEffect(void *unit);
 extern s32 Efx_RequestDelayedUnitTransitionResource(void);
 extern s32 Efx_RequestUnitTransitionResource(void);
@@ -410,7 +410,7 @@ top:
     case 0x30:
         if (U8(0x87) == 0) {
             MI_CpuFill8(actor + 0x8c, repeatDispatchImmediately, 8);
-            func_0208328c(1);
+            Battle_SetUnitActionOrTransitionFlag(1);
             if (Unit_UsesDelayedMovementTransitionEffect(UnitActor_GetUnit(actor)) != 0) S32(0x8c) = Efx_RequestDelayedUnitTransitionResource();
             else S32(0x8c) = Efx_RequestUnitTransitionResource();
             U8(0x87) = U8(0x87) + 1;
@@ -457,7 +457,7 @@ top:
             EfxPool_StartSequenceThunk(S32(0x8c), 2);
         } else {
             if (Efx_IsHandleSequenceActive(S32(0x8c), 2) != 0) break;
-            func_0208328c(0);
+            Battle_SetUnitActionOrTransitionFlag(0);
             U8(0x87) = 0xff;
         }
         break;

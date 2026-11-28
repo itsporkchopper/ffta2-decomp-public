@@ -54,7 +54,7 @@ extern s32 ScriptVm_CallFunction(void *, u32, u32);
 extern u32 Battle_CreateActionList(void);
 extern void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void);
 extern void ScriptVm_ClearGlobals(s32, s32);
-extern void func_0208328c(s32);
+extern void Battle_SetUnitActionOrTransitionFlag(s32);
 extern void UnitActorManager_AdjustUnitOrderReadinessCost(u8 *actorManager, s32 readinessCostDelta);
 extern u32 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
 extern s32 Battle_HasWeaponAttackAreaExpansion(s32 unit, s32 abilityId, s32 weaponItemId);
@@ -431,7 +431,7 @@ wend:
         *(u32 *)((u8 *)r4 + 0xc91c) = Battle_CreateActionList();
         MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers();
         ScriptVm_ClearGlobals(F(s32, 0xc4a4), 0x10);
-        func_0208328c(1);
+        Battle_SetUnitActionOrTransitionFlag(1);
         UnitActorManager_AdjustUnitOrderReadinessCost(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {
             if (Battle_HasWeaponAttackAreaExpansion(actingUnit, (u16)actionCommands[0].selection.abilityId, Unit_GetNthWeapon(actingUnit, 0)) != 0 ||
@@ -496,7 +496,7 @@ fc:
         if (r11 < actionCommandCount) goto fb;
 fe:
         WAIT(1);
-        func_0208328c(0);
+        Battle_SetUnitActionOrTransitionFlag(0);
     }
     BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
     if (targetSelectionResult == 0) goto top;

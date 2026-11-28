@@ -11,11 +11,11 @@ typedef struct {
     u32 f23 : 1;
     u32 f24 : 2;
     u32 f26 : 1;
-    u32 f27 : 1;
+    u32 intensityHalved : 1;
     u32 f28 : 1;
     u32 f29 : 1;
-    u32 f30 : 1;
-    u32 f31 : 1;
+    u32 boundsCollectionEnabled : 1;
+    u32 drawDepthCaptureEnabled : 1;
     s16 x;
     s16 y;
     u16 width;
@@ -29,7 +29,7 @@ typedef struct {
     UiElementDrawAccess **elements;
     u32 elementCount;
     u8 padc[0xc];
-    s32 f18;
+    s32 capturedDrawDepth;
 } UiElementStorageAccess;
 
 typedef struct {
@@ -37,7 +37,7 @@ typedef struct {
     s32 translationX;
     s32 translationY;
     u8 pad2c[8];
-    s32 f34;
+    s32 drawDepth;
     s32 renderCounter;
     u8 opacityFactor;
     u8 intensityFactor;
@@ -46,7 +46,7 @@ typedef struct {
 } UiElementRenderContextAccess;
 
 typedef struct {
-    s16 x, y, w, h;
+    s16 x, y, right, bottom;
 } UiElementBounds;
 
 typedef struct {
@@ -64,61 +64,61 @@ typedef struct {
     UiQuadPositionAccess vertices;
 } UiElementDrawScratch;
 
-extern void ObjBounds_Append(UiElementBounds *r);
-extern void UiElement_InvokeDrawCallback(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
-extern void UiText_DrawElement(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
-extern void UiImage_DrawQuad(UiElementDrawAccess *e, UiElementRenderContextAccess *b, UiQuadPositionAccess *w);
+extern void ObjBounds_Append(UiElementBounds *bounds);
+extern void UiElement_InvokeDrawCallback(UiElementDrawAccess *element, UiElementRenderContextAccess *renderContext);
+extern void UiText_DrawElement(UiElementDrawAccess *element, UiElementRenderContextAccess *renderContext);
+extern void UiImage_DrawQuad(UiElementDrawAccess *element, UiElementRenderContextAccess *renderContext, UiQuadPositionAccess *vertices);
 
 void UiElements_Draw(UiElementStorageAccess *storage, UiElementRenderContextAccess *renderContext, s32 dx, s32 dy, s32 xyScale)
 {
     UiElementDrawScratch scratch;
     UiElementDrawAccess *element;
-    u32 i;
+    u32 elementIndex;
     s32 scaleForClipping;
-    s32 x;
-    s32 y;
+    s32 translatedOriginX;
+    s32 translatedOriginY;
 
     if (renderContext->opacityFactor <= 4) {
         return;
     }
-    i = 0;
+    elementIndex = 0;
     scratch.vertices.x0 = 0;
     scratch.vertices.y0 = 0;
     scratch.vertices.x1 = 0;
     scratch.vertices.y3 = 0;
-    x = renderContext->translationX + dx;
-    y = renderContext->translationY + dy;
+    translatedOriginX = renderContext->translationX + dx;
+    translatedOriginY = renderContext->translationY + dy;
     scaleForClipping = *(volatile s32 *)&xyScale;
     goto cond;
 body:
-    element = storage->elements[i];
+    element = storage->elements[elementIndex];
     if (element->enabled == 0) goto next;
-    scratch.bounds.x = x + element->x;
-    scratch.bounds.y = y + element->y;
-    scratch.bounds.w = scratch.bounds.x + element->width;
-    scratch.bounds.h = scratch.bounds.y + element->height;
+    scratch.bounds.x = translatedOriginX + element->x;
+    scratch.bounds.y = translatedOriginY + element->y;
+    scratch.bounds.right = scratch.bounds.x + element->width;
+    scratch.bounds.bottom = scratch.bounds.y + element->height;
     if (scaleForClipping == 0x1000) {
-        if (scratch.bounds.x < 0x100 && scratch.bounds.y < 0xc0 && scratch.bounds.w > 0 && scratch.bounds.h > 0) goto draw;
+        if (scratch.bounds.x < 0x100 && scratch.bounds.y < 0xc0 && scratch.bounds.right > 0 && scratch.bounds.bottom > 0) goto draw;
         renderContext->renderCounter++;
-        renderContext->f34 -= 100;
+        renderContext->drawDepth -= 100;
         goto next;
     }
 draw:
     renderContext->opacity = (s32)(renderContext->opacityFactor * element->opacityWeight) >> 7;
     renderContext->intensity = (s32)(renderContext->intensityFactor * element->intensityWeight) >> 7;
     if (renderContext->opacity == 0) goto next;
-    if (element->f27) {
+    if (element->intensityHalved) {
         renderContext->intensity = renderContext->intensity >> 1;
     }
     switch (element->kind) {
     case 0:
         break;
     case 1:
-        if (element->f30) {
+        if (element->boundsCollectionEnabled) {
             ObjBounds_Append(&scratch.bounds);
         }
-        if (element->f31) {
-            storage->f18 = renderContext->f34;
+        if (element->drawDepthCaptureEnabled) {
+            storage->capturedDrawDepth = renderContext->drawDepth;
         }
         if (element->f18 != 0) {
             UiElement_InvokeDrawCallback(element, renderContext);
@@ -134,9 +134,9 @@ draw:
         break;
     }
     renderContext->renderCounter++;
-    renderContext->f34 -= 100;
+    renderContext->drawDepth -= 100;
 next:
-    i++;
+    elementIndex++;
 cond:
-    if (i < storage->elementCount) goto body;
+    if (elementIndex < storage->elementCount) goto body;
 }

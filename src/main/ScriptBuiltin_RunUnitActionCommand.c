@@ -43,7 +43,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Battle_CreateActionList(void);
-extern void func_0208328c(s32);
+extern void Battle_SetUnitActionOrTransitionFlag(s32);
 extern void Battle_ResolveActionSequence(s32, s32, void *, s32, s32, s32, s32, s32);
 extern void Map_CalculateTilePairViewOffset(s16 *, s32, s32, s32, u8);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
@@ -151,7 +151,7 @@ B:
         actionDescriptor.f14 = 1;
         r5 = Battle_GetContext();
         *(s32 *)(r5 + 0xc91c) = Battle_CreateActionList();
-        func_0208328c(1);
+        Battle_SetUnitActionOrTransitionFlag(1);
         actionDescriptor.f13 = 1;
         Unit_SetFlag(unit, 0x33, 0);
         {
@@ -163,7 +163,7 @@ B:
         }
         Unit_SetFlag(unit, 0x33, r4);
         (*(UnitActionCommandTaskYieldView **)(Battle_GetContext() + 0xc90c))->f0c(1);
-        func_0208328c(0);
+        Battle_SetUnitActionOrTransitionFlag(0);
         BattleCalc_Release(Battle_GetContext() + 0x6c + 0xc400);
         {
             s32 cameraSourceTileX = Unit_GetBattleSlotProperty(unit, 0x2e);

@@ -25,10 +25,10 @@ typedef struct {
     u8 pad0[0x84];
     u8 f84;
     u8 pad85;
-    u8 f86;
-    u8 f87;
+    u8 menuKind;
+    u8 viewIndex;
     u8 pad88[0x1d7 - 0x88];
-    u8 f1d7;
+    u8 initialStringListIndex;
     u32 stringTable;
     u32 f1dc;
     u8 pad1e0[0x2e0 - 0x1e0];
@@ -38,7 +38,7 @@ typedef struct {
     u32 f2ec;
     u8 *iconSourceData;
     u8 pad2f4[0x30a - 0x2f4];
-    u8 f30a;
+    u8 initialPreviewListIndex;
     u8 pad30b[0x3e4 - 0x30b];
     u32 stringListState;
     u8 pad3e8[8];
@@ -53,11 +53,11 @@ void MenuWidget_RefreshContentLists(MenuWidgetContentListsAccess *window)
     int iconIndex;
     u8 *textureDestination;
     MenuWidget_SetupStringList(window, window->stringTable, window->f1dc);
-    if (window->f86 != 0 && window->f86 != 7) {
+    if (window->menuKind != 0 && window->menuKind != 7) {
         MenuWidget_SetupIconTextList(window);
         MenuWidget_SetupUnitPreviewList(window);
     }
-    if (window->f84 == 0 && (window->f86 != 0 && window->f86 != 7)) {
+    if (window->f84 == 0 && (window->menuKind != 0 && window->menuKind != 7)) {
         textureDestination = window->iconTextureBuffer;
         iconIndex = 0;
         goto c1;
@@ -77,10 +77,10 @@ void MenuWidget_RefreshContentLists(MenuWidgetContentListsAccess *window)
     c2:
         if (iconIndex < window->secondaryIconSourceData[8]) goto b2;
     }
-    MenuWidget_SetContentListView(window, window->f87);
-    UiList_SetScrollAndSelection(window->stringListState, window->f1d7, window->f1d7, 0);
-    if (window->f86 != 0 && window->f86 != 7) {
-        u32 previewIndex = window->f30a;
+    MenuWidget_SetContentListView(window, window->viewIndex);
+    UiList_SetScrollAndSelection(window->stringListState, window->initialStringListIndex, window->initialStringListIndex, 0);
+    if (window->menuKind != 0 && window->menuKind != 7) {
+        u32 previewIndex = window->initialPreviewListIndex;
         if (previewIndex == 0xff) {
             previewIndex = 0;
         }

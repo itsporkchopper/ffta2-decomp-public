@@ -1,22 +1,22 @@
 #include "types.h"
-typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; s32 f28; u8 pad2c[0xc]; u32 f38; u32 f3c; u8 pad40[0x114 - 0x40]; u32 f114; } G;
-extern G gCardCommonAndThreadStack;
-extern struct { u32 f0; u8 pad4[0x1c]; u32 f20; } gCardRomBaseOffset;
+typedef struct { u8 pad0[0x1c]; u32 sourceAddress; u32 destinationAddress; u32 remainingByteCount; s32 dmaChannel; u8 pad2c[0xc]; u32 completionCallbackAddress; u32 callbackArgument; u8 pad40[0x114 - 0x40]; u32 f114; } CardRomInitializationStatePrefixView;
+extern CardRomInitializationStatePrefixView gCardCommonAndThreadStack;
+extern struct { u32 romBaseOffset; u8 pad4[0x1c]; u32 romAccessor; } gCardRomBaseOffset;
 extern void CARDi_InitCommon(void);
 extern u32 CARDi_GetRomAccessor(void);
 extern void CARD_InitPulledOutCallback(void);
 void CARD_Init(void) {
-    G *g = &gCardCommonAndThreadStack;
-    if (g->f114 != 0) return;
-    g->f114 = 1;
-    g->f24 = 0;
-    g->f20 = 0;
-    g->f1c = 0;
-    g->f28 = -1;
-    g->f38 = 0;
-    g->f3c = 0;
-    gCardRomBaseOffset.f0 = 0;
+    CardRomInitializationStatePrefixView *cardState = &gCardCommonAndThreadStack;
+    if (cardState->f114 != 0) return;
+    cardState->f114 = 1;
+    cardState->remainingByteCount = 0;
+    cardState->destinationAddress = 0;
+    cardState->sourceAddress = 0;
+    cardState->dmaChannel = -1;
+    cardState->completionCallbackAddress = 0;
+    cardState->callbackArgument = 0;
+    gCardRomBaseOffset.romBaseOffset = 0;
     CARDi_InitCommon();
-    gCardRomBaseOffset.f20 = CARDi_GetRomAccessor();
+    gCardRomBaseOffset.romAccessor = CARDi_GetRomAccessor();
     CARD_InitPulledOutCallback();
 }

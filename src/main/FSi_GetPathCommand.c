@@ -18,7 +18,7 @@ struct F {
     u8 pad3c[0xc];
     D d;
 };
-extern u8 data_0211b99c[];
+extern u8 gFsArchivePathSeparatorStorage[];
 extern void FS_InitFile(F *);
 extern void FSi_SeekDirDirect(F *, u32);
 extern s32 FSi_TranslateCommand(F *, u32);
@@ -116,7 +116,7 @@ s32 FSi_GetPathCommand(F *o) {
         else sz = 3;
     }
     MI_CpuCopy8(p, buf, sz);
-    MI_CpuCopy8(data_0211b99c, buf + (off + sz), 2);
+    MI_CpuCopy8(gFsArchivePathSeparatorStorage, buf + (off + sz), 2);
     FSi_SeekDirDirect(&l, h);
     if (key != 0x10000) {
         u32 n;

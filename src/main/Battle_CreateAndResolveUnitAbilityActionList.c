@@ -16,7 +16,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern UnitAbilityActionBattleContextPrefixView *Battle_GetContext(void);
 extern u8 Unit_GetBattleSlotProperty(s32, s32);
 extern u32 Battle_CreateActionList(void);
-extern void func_0208328c(s32);
+extern void Battle_SetUnitActionOrTransitionFlag(s32);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern u8 *Battle_GetActionResultList(u32);
 void Battle_CreateAndResolveUnitAbilityActionList(s32 actingUnit, s32 abilityId, s32 abilityArgument, u8 actionPresentationKind)
@@ -34,13 +34,13 @@ void Battle_CreateAndResolveUnitAbilityActionList(s32 actingUnit, s32 abilityId,
         UnitAbilityActionBattleContextPrefixView *battleContext = Battle_GetContext();
         battleContext->currentActionList = Battle_CreateActionList();
     }
-    func_0208328c(1);
+    Battle_SetUnitActionOrTransitionFlag(1);
     {
         UnitAbilityActionBattleContextPrefixView *actionListContext = Battle_GetContext();
         UnitAbilityActionBattleContextPrefixView *resolutionContext = Battle_GetContext();
         Battle_ResolveActionSequence(actionListContext->currentActionList, resolutionContext, &actionDescriptor, 1, actingUnit, actionDescriptor.targetTileX, actionDescriptor.targetTileY, 0);
     }
     Battle_GetActionResultList(Battle_GetContext()->currentActionList)[0x35] = actionPresentationKind;
-    func_0208328c(0);
+    Battle_SetUnitActionOrTransitionFlag(0);
     Battle_GetContext()->taskContext->yield(1);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void System_InitCoreServices(void);
-extern void func_02040630(u32);
+extern void SpriteResource_SetArchiveIndexLookupBaseWord(u32);
 extern void Task_ResetListPointers(void);
 extern void CallbackQueue_Initialize(u32);
 extern void Overlay_LoadById(void *, u32);
@@ -25,7 +25,7 @@ extern char abs_00000000[];
 
 void main(void) {
     System_InitCoreServices();
-    func_02040630(0);
+    SpriteResource_SetArchiveIndexLookupBaseWord(0);
     Task_ResetListPointers();
     CallbackQueue_Initialize(0x100);
     Overlay_LoadById((void *)abs_00000000, 1);

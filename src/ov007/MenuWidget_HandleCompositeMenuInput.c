@@ -2,19 +2,19 @@
 
 typedef struct {
     u8 pad0[0x80];
-    s32 f80_0 : 1;
+    s32 childrenReady : 1;
     u32 f80_rest : 31;
-    u8 f84;
-    u8 f85;
+    u8 menuKind;
+    u8 resultCode;
     u8 pad86[2];
-    u8 f88;
-    u8 f89;
+    u8 pageIndex;
+    u8 pageCount;
     u8 pad8a[0xec - 0x8a];
-    u8 *fec;
-    u8 *ff0;
+    u8 *contentLists;
+    u8 *numberRow;
     u8 padf4[4];
-    void *ff8;
-} O;
+    void *choiceWindow;
+} MenuWidgetCompositeInputPrefixView;
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -32,104 +32,104 @@ extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void MenuWidget_HandleListScrollInput(void *);
 
-void MenuWidget_HandleCompositeMenuInput(O *o)
+void MenuWidget_HandleCompositeMenuInput(MenuWidgetCompositeInputPrefixView *compositeMenu)
 {
-    u32 b;
+    u32 repeatInputBits;
     u32 t;
-    u32 res;
-    u32 changed;
-    u32 a;
-    u8 *p;
-    u8 v[4];
-    a = Pad_GetPressed();
-    b = Pad_GetRepeat();
+    u32 inputAction;
+    u32 pageChanged;
+    u32 pressedInputBits;
+    u8 *inputChild;
+    u8 touchCoordinates[4];
+    pressedInputBits = Pad_GetPressed();
+    repeatInputBits = Pad_GetRepeat();
     t = Touch_GetFlags();
-    res = 0x13;
-    changed = 0;
-    if (!o->f80_0) {
+    inputAction = 0x13;
+    pageChanged = 0;
+    if (!compositeMenu->childrenReady) {
         return;
     }
-    if (o->ff8 != 0 || o->f85 != 0) {
+    if (compositeMenu->choiceWindow != 0 || compositeMenu->resultCode != 0) {
         return;
     }
-    p = o->fec;
-    if (p != 0 && (t & 2)) {
-        if (UiTextPanel_GetTouchStateById(p[0x1d5]) == 3) {
-            a = 2;
-        } else if (Touch_GetPos(&v[3], &v[2]) != 0) {
-            if (HitRects_FindAt(p + 0x8c, v[3], v[2], 1) >= 0) {
-                a = 1;
+    inputChild = compositeMenu->contentLists;
+    if (inputChild != 0 && (t & 2)) {
+        if (UiTextPanel_GetTouchStateById(inputChild[0x1d5]) == 3) {
+            pressedInputBits = 2;
+        } else if (Touch_GetPos(&touchCoordinates[3], &touchCoordinates[2]) != 0) {
+            if (HitRects_FindAt(inputChild + 0x8c, touchCoordinates[3], touchCoordinates[2], 1) >= 0) {
+                pressedInputBits = 1;
             }
         }
     }
-    p = o->ff0;
-    if (p != 0 && (t & 0xc)) {
-        if (Touch_GetPos(&v[1], &v[0]) != 0) {
-            if (HitRects_FindAt(p + 0x88, v[1], v[0], 8) >= 0) {
+    inputChild = compositeMenu->numberRow;
+    if (inputChild != 0 && (t & 0xc)) {
+        if (Touch_GetPos(&touchCoordinates[1], &touchCoordinates[0]) != 0) {
+            if (HitRects_FindAt(inputChild + 0x88, touchCoordinates[1], touchCoordinates[0], 8) >= 0) {
                 if (t & 4) {
-                    a = 0x10;
-                    b = a;
+                    pressedInputBits = 0x10;
+                    repeatInputBits = pressedInputBits;
                 } else {
-                    b = 0x10;
+                    repeatInputBits = 0x10;
                 }
                 Touch_SuppressRelease();
             }
         }
     }
-    if (a & 3) {
-        t = a & 1;
+    if (pressedInputBits & 3) {
+        t = pressedInputBits & 1;
         if (t) {
             MenuWidget_SetCompositeListElementsVisible(0);
         }
-        res = MenuWidget_ResolveCompositeInputAction(o, t != 0);
+        inputAction = MenuWidget_ResolveCompositeInputAction(compositeMenu, t != 0);
     }
-    switch (res) {
+    switch (inputAction) {
     case 0x11:
-        o->f85 = 3;
+        compositeMenu->resultCode = 3;
         return;
     case 0x12:
-        o->f85 = 2;
+        compositeMenu->resultCode = 2;
         return;
     default:
-        MenuWidget_CreateCompositeChoiceWindow(o, res);
+        MenuWidget_CreateCompositeChoiceWindow(compositeMenu, inputAction);
         return;
     case 0x13: {
-        u32 n = o->f89;
-        if (n >= 2) {
-            if (b & 0x20) {
-                if (o->f88 != 0) {
-                    o->f88 = o->f88 - 1;
-                    changed = 1;
-                } else if (a & 0x20) {
-                    o->f88 = n - 1;
-                    changed = 1;
+        u32 pageCount = compositeMenu->pageCount;
+        if (pageCount >= 2) {
+            if (repeatInputBits & 0x20) {
+                if (compositeMenu->pageIndex != 0) {
+                    compositeMenu->pageIndex = compositeMenu->pageIndex - 1;
+                    pageChanged = 1;
+                } else if (pressedInputBits & 0x20) {
+                    compositeMenu->pageIndex = pageCount - 1;
+                    pageChanged = 1;
                 }
-            } else if (b & 0x10) {
-                if (o->f88 < (s32)(n - 1)) {
-                    o->f88 = o->f88 + 1;
-                    changed = 1;
-                } else if (a & 0x10) {
-                    o->f88 = 0;
-                    changed = 1;
+            } else if (repeatInputBits & 0x10) {
+                if (compositeMenu->pageIndex < (s32)(pageCount - 1)) {
+                    compositeMenu->pageIndex = compositeMenu->pageIndex + 1;
+                    pageChanged = 1;
+                } else if (pressedInputBits & 0x10) {
+                    compositeMenu->pageIndex = 0;
+                    pageChanged = 1;
                 }
             }
-            if (changed) {
-                if (o->fec != 0) {
-                    MenuWidget_SetContentListView(o->fec, MenuWidget_GetCompositePageView(o->f84, o->f88));
+            if (pageChanged) {
+                if (compositeMenu->contentLists != 0) {
+                    MenuWidget_SetContentListView(compositeMenu->contentLists, MenuWidget_GetCompositePageView(compositeMenu->menuKind, compositeMenu->pageIndex));
                 }
-                if (o->ff0 != 0) {
-                    MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);
+                if (compositeMenu->numberRow != 0) {
+                    MenuWidget_UpdateNumberRowImage(compositeMenu->numberRow, compositeMenu->pageIndex);
                 }
                 Sound_PlayMenuEffect(8);
             }
         }
-        if (changed) {
+        if (pageChanged) {
             return;
         }
-        if (o->fec == 0) {
+        if (compositeMenu->contentLists == 0) {
             return;
         }
-        MenuWidget_HandleListScrollInput(o->fec);
+        MenuWidget_HandleListScrollInput(compositeMenu->contentLists);
         return;
     }
     }

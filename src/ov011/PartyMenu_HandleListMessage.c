@@ -5,26 +5,26 @@ typedef struct {
     u8 pad0[0x9e];
     s16 columnCount;
     u8 pad9[2];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
     u8 padaa[0xc4 - 0xaa];
     u32 pad5 : 5;
-    u32 f5 : 1;
+    u32 inputReady : 1;
 } PartyMenuListChildAccess;
 
 typedef struct {
     u32 *task;
     u8 pad4[0xc8 - 4];
-    void *c8;
+    void *hitTestResumeWindow;
 } PartyMenuListContextAccess;
 
 typedef struct {
-    s32 w0;
+    s32 messageKind;
     s32 eventId;
     s32 rowIndex;
-} Msg;
+} PartyMenuListControlEvent;
 
 typedef struct PartyMenuListWindowAccess PartyMenuListWindowAccess;
 struct PartyMenuListWindowAccess {
@@ -35,9 +35,9 @@ struct PartyMenuListWindowAccess {
     u8 x88[0x1dc - 0x88];
     void (*destroyMessageCallback)(PartyMenuListWindowAccess *);
     u8 pad1e0[4];
-    s32 (*cb1e4)(PartyMenuListWindowAccess *, u32 *);
-    void (*cb1e8)(PartyMenuListWindowAccess *);
-    s32 (*cb1ec)(PartyMenuListWindowAccess *, u32 *);
+    s32 (*confirmCallback)(PartyMenuListWindowAccess *, u32 *);
+    void (*unitCycleCallback)(PartyMenuListWindowAccess *);
+    s32 (*messageRequestCallback)(PartyMenuListWindowAccess *, u32 *);
     s32 (*windowResultCallback)(PartyMenuListWindowAccess *, u8);
     s32 messageWindowId;
     u32 choiceMode;
@@ -49,10 +49,10 @@ struct PartyMenuListWindowAccess {
     u8 windowResult;
     u8 pad212[0x21c - 0x212];
     u32 lo : 8;
-    s32 f8 : 1;
+    s32 unitMessageRefreshPending : 1;
     s32 pad9 : 5;
-    s32 f14 : 1;
-    s32 f15 : 1;
+    s32 messageWindowPending : 1;
+    s32 hideAfterMessagePending : 1;
 };
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuListWindowAccess *, u32 *);
@@ -88,31 +88,31 @@ extern void MapCursor_SetSuspended(s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 Stub_ReturnZero(PartyMenuListWindowAccess *, s32);
 
-s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
-    switch (msg[0]) {
+s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *window, u32 *message) {
+    switch (message[0]) {
     case 1:
-        PartyMenu_InitConfiguredWindow(self, msg);
+        PartyMenu_InitConfiguredWindow(window, message);
         break;
     case 3:
-        PartyMenu_RefreshConfiguredListWindow(self);
+        PartyMenu_RefreshConfiguredListWindow(window);
         if (UiWindow_GetSharedMessageWindowState(0) == 0) {
-            self->f8 = 1;
+            window->unitMessageRefreshPending = 1;
         }
         break;
     case 5:
-        if (self->listChild != 0) {
-            HitRects_Register((u8 *)self + 0x88);
+        if (window->listChild != 0) {
+            HitRects_Register((u8 *)window + 0x88);
         }
         break;
     case 4:
-        if (self->listChild != 0) {
-            HitRects_Unregister((u8 *)self + 0x88);
+        if (window->listChild != 0) {
+            HitRects_Unregister((u8 *)window + 0x88);
         }
-        PartyMenu_UpdateAuxiliaryItemPanels(self);
+        PartyMenu_UpdateAuxiliaryItemPanels(window);
         UiTextPanel_HideById(0x22);
         break;
     case 6:
-        PartyMenu_CleanupConfiguredWindow(self);
+        PartyMenu_CleanupConfiguredWindow(window);
         break;
     case 12: {
         u32 pressedInputBits = Pad_GetPressed();
@@ -126,125 +126,125 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
                 pressedInputBits = 0x800;
             }
         }
-        if (UiList_HandleInput(self->listChild, pressedInputBits, repeatInputBits, heldInputBits, touchFlags) == 0) {
+        if (UiList_HandleInput(window->listChild, pressedInputBits, repeatInputBits, heldInputBits, touchFlags) == 0) {
             if (pressedInputBits & 0x800) {
                 Sound_PlayMenuEffect(8);
-                UiList_SendIndexedControlEvent(self->listChild, 0x8003);
+                UiList_SendIndexedControlEvent(window->listChild, 0x8003);
             } else if (repeatInputBits & 0x300) {
-                self->repeatInputBits = repeatInputBits;
-                UiList_SendIndexedControlEvent(self->listChild, 0x8004);
+                window->repeatInputBits = repeatInputBits;
+                UiList_SendIndexedControlEvent(window->listChild, 0x8004);
             } else if (pressedInputBits & 0x400) {
                 if (UiTextPanel_GetStateById(0x22) == 4) {
-                    UiList_SendIndexedControlEvent(self->listChild, 0x8005);
+                    UiList_SendIndexedControlEvent(window->listChild, 0x8005);
                 }
             }
         }
         break;
     }
     case 8: {
-        u32 v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
-        if (self->listChild != 0) {
-            self->listChild->f5 = v;
+        u32 listInputReady = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (listInputReady = 0, 1);
+        if (window->listChild != 0) {
+            window->listChild->inputReady = listInputReady;
         }
-        if (self->b1fc != 0) {
+        if (window->b1fc != 0) {
             if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
-                self->b1fc = 0;
+                window->b1fc = 0;
             }
-            if (self->f8) {
-                if (PartyMenu_TryShowUnitMessageWindow(PartyMenu_GetSelectedEntry(self)) != 0) {
-                    self->f8 = 0;
+            if (window->unitMessageRefreshPending) {
+                if (PartyMenu_TryShowUnitMessageWindow(PartyMenu_GetSelectedEntry(window)) != 0) {
+                    window->unitMessageRefreshPending = 0;
                 }
             }
-            if (self->b1fc == 0 && !self->f14 && !self->f15) {
-                UiObj_SetHitTestEnabled(self->listChild, 1);
+            if (window->b1fc == 0 && !window->messageWindowPending && !window->hideAfterMessagePending) {
+                UiObj_SetHitTestEnabled(window->listChild, 1);
             }
-        } else if (self->f14) {
-            UiObj_SetHitTestEnabled(self->listChild, 0);
-            if (PartyMenu_PollWindowInput(&self->messageWindowId, &self->windowResult, 0, self->choiceMode) != 0) {
+        } else if (window->messageWindowPending) {
+            UiObj_SetHitTestEnabled(window->listChild, 0);
+            if (PartyMenu_PollWindowInput(&window->messageWindowId, &window->windowResult, 0, window->choiceMode) != 0) {
                 s32 callbackResult = 0;
-                Msg selectionEvent;
-                s32 idx;
-                if (self->windowResultCallback != 0) {
-                    callbackResult = self->windowResultCallback(self, self->windowResult);
+                PartyMenuListControlEvent selectionEvent;
+                s32 selectedRowIndex;
+                if (window->windowResultCallback != 0) {
+                    callbackResult = window->windowResultCallback(window, window->windowResult);
                 }
                 MapCursor_SetSuspended(0);
-                self->f14 = 0;
+                window->messageWindowPending = 0;
                 if (callbackResult == 0) {
-                    UiObj_SetHitTestEnabled(self->listChild, 1);
+                    UiObj_SetHitTestEnabled(window->listChild, 1);
                 }
                 selectionEvent.eventId = 0x8000;
-                if (self->listChild == 0) {
-                    idx = 0;
+                if (window->listChild == 0) {
+                    selectedRowIndex = 0;
                 } else {
-                    idx = self->listChild->columnCount * (self->listChild->ha6 + self->listChild->ha4) + (self->listChild->ha8 + self->listChild->ha2);
+                    selectedRowIndex = window->listChild->columnCount * (window->listChild->scrollRow + window->listChild->cursorRow) + (window->listChild->scrollColumn + window->listChild->cursorColumn);
                 }
-                selectionEvent.rowIndex = idx;
-                PartyMenu_DispatchWindowCallback(self, &selectionEvent);
-                if (self->b1fc == 0 && !self->f15) {
-                    UiObj_SetHitTestEnabled(self->listChild, 1);
+                selectionEvent.rowIndex = selectedRowIndex;
+                PartyMenu_DispatchWindowCallback(window, &selectionEvent);
+                if (window->b1fc == 0 && !window->hideAfterMessagePending) {
+                    UiObj_SetHitTestEnabled(window->listChild, 1);
                 }
             }
-        } else if (self->f15) {
-            UiObj_SetHitTestEnabled(self->listChild, 0);
-            if (PartyMenu_PollWindowInput(&self->messageWindowId, 0, self->lo, 0) != 0) {
+        } else if (window->hideAfterMessagePending) {
+            UiObj_SetHitTestEnabled(window->listChild, 0);
+            if (PartyMenu_PollWindowInput(&window->messageWindowId, 0, window->lo, 0) != 0) {
                 MapCursor_SetSuspended(0);
-                self->f15 = 0;
-                PartyMenu_BeginLinkedWindowHide(self);
+                window->hideAfterMessagePending = 0;
+                PartyMenu_BeginLinkedWindowHide(window);
                 UiWindow_HideSharedMessageWindow(0);
             }
         }
         break;
     }
     case 13:
-        switch (msg[1] - 0x8000) {
+        switch (message[1] - 0x8000) {
         case 0:
         case 3:
-            PartyMenu_DispatchWindowCallback(self, msg);
+            PartyMenu_DispatchWindowCallback(window, message);
             break;
         case 1:
-            if (self->cb1e4 != 0) {
-                s32 callbackResult = self->cb1e4(self, msg);
+            if (window->confirmCallback != 0) {
+                s32 callbackResult = window->confirmCallback(window, message);
                 if (callbackResult >= 0) {
                     return callbackResult;
                 }
-                PartyMenu_BeginListMessage(self);
+                PartyMenu_BeginListMessage(window);
                 return 1;
             }
             return 1;
         case 2:
-            PartyMenu_BeginLinkedWindowHide(self);
+            PartyMenu_BeginLinkedWindowHide(window);
             break;
         case 4:
-            if (PartyMenu_PollUnitCycleInput(self->context, self->repeatInputBits) == 0x11) {
-                self->context->task[2] = 0x15;
-                self->context->c8 = self;
-                if (self->cb1e8 != 0) {
-                    self->cb1e8(self);
+            if (PartyMenu_PollUnitCycleInput(window->context, window->repeatInputBits) == 0x11) {
+                window->context->task[2] = 0x15;
+                window->context->hitTestResumeWindow = window;
+                if (window->unitCycleCallback != 0) {
+                    window->unitCycleCallback(window);
                 }
-                self->selectionEventResult = PartyMenu_DispatchWindowCallback(self, msg);
-                self->b1fc = 0;
-                if (self->selectionEventResult == 0) {
-                    UiObj_SetHitTestEnabled(self->listChild, 0);
+                window->selectionEventResult = PartyMenu_DispatchWindowCallback(window, message);
+                window->b1fc = 0;
+                if (window->selectionEventResult == 0) {
+                    UiObj_SetHitTestEnabled(window->listChild, 0);
                 }
             }
             break;
         case 5:
-            if (self->cb1ec != 0) {
-                if (self->cb1ec(self, msg) != 0) {
-                    PartyMenu_BeginListMessage(self);
+            if (window->messageRequestCallback != 0) {
+                if (window->messageRequestCallback(window, message) != 0) {
+                    PartyMenu_BeginListMessage(window);
                 }
             }
             break;
         }
         break;
     case 2:
-        if (self->destroyMessageCallback != 0) {
-            self->destroyMessageCallback(self);
+        if (window->destroyMessageCallback != 0) {
+            window->destroyMessageCallback(window);
         }
-        PartyMenu_FreeWindowStorage(self);
+        PartyMenu_FreeWindowStorage(window);
         break;
     default:
-        return Stub_ReturnZero(self, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

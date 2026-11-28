@@ -1,20 +1,20 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0, f4, f8, fc;
-    s16 f10, f12;
+    u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle;
+    s16 xPlacementOperand, yPlacementOperand;
     u8 pad14[4];
-    u32 f18, f1c;
+    u32 titleSelector, revealDelayMode;
     u32 g0 : 1;
     u32 g1 : 1;
     u32 g2 : 1;
-    u32 g3 : 1;
+    u32 textAdvanceInputSuppressed : 1;
     u32 pad : 28;
     u16 messageId;
     u16 pad26;
     u32 host;
-    s16 f2c, f2e;
-    u32 h0 : 1;
+    s16 advanceButtonMask, minimumAdvanceFrames;
+    u32 choiceCallbacksEnabled : 1;
     u32 padh : 31;
 } MenuWidgetCompositeChoiceRequestStorage;
 
@@ -32,8 +32,8 @@ typedef struct {
 extern u16 gMenuWidgetChoiceWindowMessageIds[];
 extern u32 gMenuWidgetChoiceWindowCallbackFlags[];
 extern u32 gTextSubstitutionToken37Value;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 UiWindow_CreateMessageRequest(void *p);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u32 UiWindow_CreateMessageRequest(void *requestParameters);
 extern void UiWindow_OpenRequest(void);
 extern void Sound_PlayMenuEffect(u32);
 extern u32 MenuWidget_GetSavedEntryDisplayValue(u32);
@@ -55,22 +55,22 @@ void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *win
         break;
     }
     if (gMenuWidgetChoiceWindowCallbackFlags[window->choiceKind] != 0) {
-        requestStorage.h0 = 1;
+        requestStorage.choiceCallbacksEnabled = 1;
     } else {
-        requestStorage.f2c = 3;
-        requestStorage.f2e = 0;
+        requestStorage.advanceButtonMask = 3;
+        requestStorage.minimumAdvanceFrames = 0;
     }
     MI_CpuFill8(&requestStorage, 0, 0x24);
-    requestStorage.f0 = 1;
-    requestStorage.fc = 0;
-    requestStorage.f18 = 0;
-    requestStorage.f1c = 1;
-    requestStorage.f10 = 0x7fff;
-    requestStorage.f12 = 0x7fff;
-    requestStorage.f4 = 0;
-    requestStorage.f8 = 1;
-    requestStorage.f0 = 1;
-    requestStorage.g3 = 1;
+    requestStorage.sizeMode = 1;
+    requestStorage.frameStyle = 0;
+    requestStorage.titleSelector = 0;
+    requestStorage.revealDelayMode = 1;
+    requestStorage.xPlacementOperand = 0x7fff;
+    requestStorage.yPlacementOperand = 0x7fff;
+    requestStorage.verticalAnchorMode = 0;
+    requestStorage.transitionMode = 1;
+    requestStorage.sizeMode = 1;
+    requestStorage.textAdvanceInputSuppressed = 1;
     requestStorage.g0 = 1;
     window->choiceWindow = UiWindow_CreateMessageRequest(&requestStorage);
     UiWindow_OpenRequest();
