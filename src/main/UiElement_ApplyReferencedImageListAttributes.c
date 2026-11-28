@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct A { u8 pad[4]; u8 f4; } A;
-typedef struct B { u8 pad[4]; u32 f4; } B;
-typedef struct O {
-    A *a;
-    B *b;
+typedef struct UiReferencedImageDescriptorIndexPrefixView { u8 pad[4]; u8 elementIndex; } UiReferencedImageDescriptorIndexPrefixView;
+typedef struct UiReferencedImageElementStoragePrefixView { u8 pad[4]; u32 elementsAddress; } UiReferencedImageElementStoragePrefixView;
+typedef struct UiReferencedImageAttributeSpanPrefixView {
+    UiReferencedImageDescriptorIndexPrefixView *descriptor;
+    UiReferencedImageElementStoragePrefixView *elementStorage;
     u8 pad[0x1e - 8];
-    u16 f1e;
-} O;
+    u16 associatedRecordSpan;
+} UiReferencedImageAttributeSpanPrefixView;
 
-extern u32 UiElement_ApplyImageListAttributes(u32 *p, u32 n, u32 m, u32 v);
+extern u32 UiElement_ApplyImageListAttributes(u32 *elements, u32 elementCount, u32 attributeMode, u32 attributeValue);
 
-u32 UiElement_ApplyReferencedImageListAttributes(O *o, u32 m, u32 v)
+u32 UiElement_ApplyReferencedImageListAttributes(UiReferencedImageAttributeSpanPrefixView *element, u32 attributeMode, u32 attributeValue)
 {
-    if (o == 0) return -1;
-    return UiElement_ApplyImageListAttributes((u32 *)o->b->f4 + (o->a->f4 + 1), o->f1e, m, v);
+    if (element == 0) return -1;
+    return UiElement_ApplyImageListAttributes((u32 *)element->elementStorage->elementsAddress + (element->descriptor->elementIndex + 1), element->associatedRecordSpan, attributeMode, attributeValue);
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern s32 SpriteAnim_TrySetFrame(u8 *a, s32 b, s32 c);
+extern s32 SpriteAnim_TrySetFrame(u8 *animation, s32 commandIndex, s32 direction);
 
-s32 SpriteAnim_SetFrame(u8 *a, s32 b)
+s32 SpriteAnim_SetFrame(u8 *animation, s32 commandIndex)
 {
-    s32 r = SpriteAnim_TrySetFrame(a, b, a[0x143]);
-    if (r != 0) {
-        return r;
+    s32 hasLayers = SpriteAnim_TrySetFrame(animation, commandIndex, animation[0x143]);
+    if (hasLayers != 0) {
+        return hasLayers;
     }
-    return SpriteAnim_TrySetFrame(a, b, 0);
+    return SpriteAnim_TrySetFrame(animation, commandIndex, 0);
 }

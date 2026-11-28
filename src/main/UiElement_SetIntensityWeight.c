@@ -4,7 +4,7 @@ typedef struct {
     void *p0;
     void *p4;
     u32 f8_0 : 8;
-    u32 f8_1 : 8;
+    u32 intensityWeight : 8;
     u32 f8_2 : 16;
     u8 padc[8];
     s32 f14;
@@ -14,9 +14,9 @@ typedef struct {
     u8 b1c;
     u8 b1d;
     u16 h1e;
-} O;
+} UiElementIntensityPrefixView;
 
-void UiElement_SetIntensityWeight(O *o, u32 v)
+void UiElement_SetIntensityWeight(UiElementIntensityPrefixView *element, u32 intensityWeight)
 {
-    o->f8_1 = (u8)(v & 0x1f);
+    element->intensityWeight = (u8)(intensityWeight & 0x1f);
 }

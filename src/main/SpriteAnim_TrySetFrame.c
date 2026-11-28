@@ -1,48 +1,48 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x10]; u8 *f10; } O;
+typedef struct { u8 pad[0x10]; u8 *commandData; } SpriteAnimFrameCommandResourceAccess;
 typedef struct {
-    O *f0; u32 f4; u8 *f8; u8 pad[0x1c]; u16 f28; u8 p2[6]; s8 f30; s8 f31; u16 f32; u16 f34;
+    SpriteAnimFrameCommandResourceAccess *animationEntry; u32 pieceTable; u8 *currentCommand; u8 pad[0x1c]; u16 loadedGraphicsId; u8 p2[6]; s8 nextCommandIndex; s8 currentCommandIndex; u16 commandElapsed; u16 commandDuration;
     u8 p3[0x44 - 0x36];
-} E;
+} SpriteAnimFrameSetLayerStateView;
 typedef struct {
-    u8 p0[0x10]; s32 tab[2][4]; E e[4]; u8 p2[0x142 - 0x30 - 4 * 0x44];
-    u8 f142; u8 f143; u8 p3[0]; u32 f144;
-} S;
+    u8 p0[0x10]; s32 directionLayerEntries[2][4]; SpriteAnimFrameSetLayerStateView layers[4]; u8 p2[0x142 - 0x30 - 4 * 0x44];
+    u8 f142; u8 direction; u8 p3[0]; u32 animationFlags;
+} SpriteAnimFrameSetAccess;
 
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-s32 SpriteAnim_TrySetFrame(S *a, s32 b, u8 c)
+s32 SpriteAnim_TrySetFrame(SpriteAnimFrameSetAccess *animation, s32 commandIndex, u8 direction)
 {
-    u32 i; s32 any; s32 empty; u32 ci = c & 1;
-    i = any = 0;
-    empty = 1;
+    u32 layerIndex; s32 anyLayerChanged; s32 noLayersPresent; u32 directionBank = direction & 1;
+    layerIndex = anyLayerChanged = 0;
+    noLayersPresent = 1;
     goto cond;
 body:
-    if (a->tab[ci][i] != -1) {
-        E *e;
-        empty = 0;
-        e = &a->e[i];
-        if (c == a->f142 && e->f30 == b) {
+    if (animation->directionLayerEntries[directionBank][layerIndex] != -1) {
+        SpriteAnimFrameSetLayerStateView *layerState;
+        noLayersPresent = 0;
+        layerState = &animation->layers[layerIndex];
+        if (direction == animation->f142 && layerState->nextCommandIndex == commandIndex) {
             goto next;
         }
-        a->f142 = c;
-        a->f143 = c;
-        e->f30 = (u8)b;
-        e->f31 = b;
+        animation->f142 = direction;
+        animation->direction = direction;
+        layerState->nextCommandIndex = (u8)commandIndex;
+        layerState->currentCommandIndex = commandIndex;
 
-        e->f28 = 0xffff;
-        e->f8 = e->f0->f10 + 4 + e->f30 * 16;
-        any = 1;
-        e->f34 = 0;
-        e->f32 = 0;
+        layerState->loadedGraphicsId = 0xffff;
+        layerState->currentCommand = layerState->animationEntry->commandData + 4 + layerState->nextCommandIndex * 16;
+        anyLayerChanged = 1;
+        layerState->commandDuration = 0;
+        layerState->commandElapsed = 0;
     }
 next:
-    i++;
+    layerIndex++;
 cond:
-    if (i < 4) goto body;
-    if (any != 0) {
-        a->f144 &= 0xffff9e7f;
+    if (layerIndex < 4) goto body;
+    if (anyLayerChanged != 0) {
+        animation->animationFlags &= 0xffff9e7f;
     }
-    return empty == 0;
+    return noLayersPresent == 0;
 }

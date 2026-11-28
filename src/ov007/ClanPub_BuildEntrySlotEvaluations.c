@@ -7,7 +7,7 @@ extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
 extern u32 ClanPub_CalculateLeadSlotEvaluationRatio(u32 a, u32 id);
 extern u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 a);
 extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
-extern BOOL func_ov007_02133624(u8 *r, u32 id);
+extern BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(u8 *r, u32 id);
 extern u8 ClanPub_GetMemberSlotEvaluationComparisonByte(u32 a);
 extern u8 ClanPub_CalculateMemberSlotEvaluationValue(u32 a, u32 id);
 extern u32 _ffltu(u32 a);
@@ -43,7 +43,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
         *(u32 *)(evaluation + 4) = ClanPub_CalculateLeadSlotEvaluationRatio(*(u32 *)evaluation, entryId);
         evaluation[9] = ClanPub_GetLeadSlotEvaluationComparisonByte(*(u32 *)evaluation);
         a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
-        b = func_ov007_02133624(evaluation, entryId);
+        b = ClanPub_DoesLeadSlotMeetScaledEntryThreshold(evaluation, entryId);
         if (a != 0 && b != 0) {
             evaluation[0xb] = 0;
         } else if (a != 0 || b != 0) {

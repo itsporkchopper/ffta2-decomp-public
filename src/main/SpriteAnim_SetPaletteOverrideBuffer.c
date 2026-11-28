@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 SpriteAnim_GetPaletteData(void *a, u8 *b, u32 *out);
-extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
-extern void SpriteAnim_InvalidatePaletteUploads(u8 *b);
+extern u32 SpriteAnim_GetPaletteData(void *manager, u8 *animation, u32 *paletteDataOut);
+extern void MI_CpuCopy8(u32 source, u32 destination, u32 byteCount);
+extern void SpriteAnim_InvalidatePaletteUploads(u8 *animation);
 
-void SpriteAnim_SetPaletteOverrideBuffer(void *a, u8 *b, u32 c, s32 d)
+void SpriteAnim_SetPaletteOverrideBuffer(void *manager, u8 *animation, u32 paletteOverrideBuffer, s32 copyPaletteData)
 {
-    u32 out;
-    *(u32 *)(b + 0x14c) = c;
-    if (d != 0) {
-        u32 r = SpriteAnim_GetPaletteData(a, b, &out);
-        MI_CpuCopy8(out, c, r);
-    } else if (*(u32 *)(b + 0x50) != 0) {
-        SpriteAnim_GetPaletteData(a, b, &out);
-        *(u32 *)(b + 0x50) = out;
+    u32 paletteData;
+    *(u32 *)(animation + 0x14c) = paletteOverrideBuffer;
+    if (copyPaletteData != 0) {
+        u32 paletteByteCount = SpriteAnim_GetPaletteData(manager, animation, &paletteData);
+        MI_CpuCopy8(paletteData, paletteOverrideBuffer, paletteByteCount);
+    } else if (*(u32 *)(animation + 0x50) != 0) {
+        SpriteAnim_GetPaletteData(manager, animation, &paletteData);
+        *(u32 *)(animation + 0x50) = paletteData;
     }
-    SpriteAnim_InvalidatePaletteUploads(b);
+    SpriteAnim_InvalidatePaletteUploads(animation);
 }

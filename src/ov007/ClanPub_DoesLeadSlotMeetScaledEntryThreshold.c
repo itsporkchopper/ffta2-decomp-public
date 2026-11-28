@@ -6,7 +6,7 @@ extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
 extern u32 ClanPub_GetEvaluationGroupMultiplier(u32 a, u32 id, s32 flag);
 extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b);
 
-BOOL func_ov007_02133624(u32 *a, u32 id)
+BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(u32 *a, u32 id)
 {
     u8 *p;
     u32 x, y;

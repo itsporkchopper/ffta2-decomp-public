@@ -1,10 +1,10 @@
 #include "types.h"
 extern u32 UiImage_SetWidthPercent(u32, u32);
-typedef struct { u8 pad[4]; u8 f4; } A;
-typedef struct { u8 pad[4]; u32 *f4; } B;
-typedef struct { A *a; B *b; } C;
-u32 UiElement_SetAssociatedImageWidthPercent(C *c, u32 x)
+typedef struct { u8 pad[4]; u8 elementIndex; } UiAssociatedImageWidthDescriptorIndexPrefixView;
+typedef struct { u8 pad[4]; u32 *elementAddresses; } UiAssociatedImageWidthStoragePrefixView;
+typedef struct { UiAssociatedImageWidthDescriptorIndexPrefixView *descriptor; UiAssociatedImageWidthStoragePrefixView *elementStorage; } UiAssociatedImageWidthElementPrefixView;
+u32 UiElement_SetAssociatedImageWidthPercent(UiAssociatedImageWidthElementPrefixView *element, u32 widthPercent)
 {
-    u32 *t = c->b->f4 + (c->a->f4 + 1);
-    return UiImage_SetWidthPercent(t[3], x);
+    u32 *followingElementAddresses = element->elementStorage->elementAddresses + (element->descriptor->elementIndex + 1);
+    return UiImage_SetWidthPercent(followingElementAddresses[3], widthPercent);
 }

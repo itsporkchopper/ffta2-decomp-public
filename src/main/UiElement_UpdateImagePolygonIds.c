@@ -8,19 +8,19 @@ extern void UiImage_UpdatePolygonId(UiPolygonElementAccess *);
 void UiElement_UpdateImagePolygonIds(UiPolygonSpanAccess *element)
 {
     UiElementArrayAccess *storage = element->owner;
-    s32 i;
-    s32 base;
-    base = element->descriptor->elementIndex + 1;
-    i = base;
+    s32 associatedElementIndex;
+    s32 firstAssociatedElementIndex;
+    firstAssociatedElementIndex = element->descriptor->elementIndex + 1;
+    associatedElementIndex = firstAssociatedElementIndex;
     goto c;
 b:
     {
-        UiPolygonElementAccess *image = storage->elements[i];
+        UiPolygonElementAccess *image = storage->elements[associatedElementIndex];
         if (image->fl.kind == 2) {
             UiImage_UpdatePolygonId(image);
         }
     }
-    i++;
+    associatedElementIndex++;
 c:
-    if (i < base + element->recordSpan) goto b;
+    if (associatedElementIndex < firstAssociatedElementIndex + element->recordSpan) goto b;
 }

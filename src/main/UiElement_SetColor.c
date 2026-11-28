@@ -13,12 +13,12 @@ typedef struct {
     u8 b1b;
     u8 b1c;
     u8 b1d;
-    u16 h1e;
-} O;
+    u16 color;
+} UiElementColorPrefixView;
 
-extern u32 UiColor_Get(u32 a);
+extern u32 UiColor_Get(u32 colorIndex);
 
-void UiElement_SetColor(O *o, u32 v)
+void UiElement_SetColor(UiElementColorPrefixView *element, u32 colorIndex)
 {
-    o->h1e = UiColor_Get(v);
+    element->color = UiColor_Get(colorIndex);
 }

@@ -22,7 +22,7 @@ extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern MenuWidgetPanelVisibilityGroup (gMenuWidgetPanelVisibilityPresets)[][3];
 extern u8 (gMenuWidgetPanelDisplayVariantTextureRectIndexBase)[];
-extern u8 (data_ov007_02142778)[];
+extern u8 (gMenuWidgetPanelDisplayVariantPaletteIndexBase)[];
 extern u8 (gMenuWidgetResourceSource)[];
 
 #pragma opt_strength_reduction off
@@ -104,7 +104,7 @@ c2:
     variantImage->visible = r5;
     if (r5 != 0) {
         UiImage_SetTextureRectIndex(variantImage, gMenuWidgetPanelDisplayVariantTextureRectIndexBase[displayVariant]);
-        UiImage_SetPaletteIndex(variantImage, data_ov007_02142778[displayVariant]);
+        UiImage_SetPaletteIndex(variantImage, gMenuWidgetPanelDisplayVariantPaletteIndexBase[displayVariant]);
     }
     imageElement = G(gMenuWidgetPanelImageElementIds[0]);
     { s32 firstImageVisible; switch (r5) { default: firstImageVisible = 0; break; case 0: firstImageVisible = 1; } imageElement->visible = firstImageVisible; }

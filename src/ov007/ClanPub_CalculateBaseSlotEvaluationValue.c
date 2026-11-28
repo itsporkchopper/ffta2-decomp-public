@@ -5,7 +5,7 @@ extern s32 Unit_CalculateDerivedProperty(u32 a, u32 b, u32 c);
 
 extern float _ffltu(u32 v);
 
-float func_ov007_021331d4(u32 a)
+float ClanPub_CalculateBaseSlotEvaluationValue(u32 a)
 {
     float r;
     if (a == 0) {

@@ -4,55 +4,55 @@
 
 typedef struct {
     u8 pad[0x10];
-    s32 tab[2][4];
-} TB;
+    s32 directionLayerEntries[2][4];
+} SpriteAnimDirectionLayersPrefixView;
 
 typedef struct {
     u8 pad[0x40];
-    s16 f40;
-} T;
+    s16 layerCount;
+} SpriteAnimLayerCountShiftedAccess;
 
 typedef struct {
     u8 pad[0x143];
-    u8 f43;
-    u32 f44;
-} T2;
+    u8 direction;
+    u32 animationFlags;
+} SpriteAnimDirectionFlagsAccess;
 
 
 
-void SpriteAnim_SetDirection(u8 *e, u32 v)
+void SpriteAnim_SetDirection(u8 *animation, u32 direction)
 {
-    u32 k;
+    u32 invalidPaletteIndex;
     u32 z;
-    u32 off;
-    s32 s;
-    u32 i;
-    k = 0xff;
-    i = 0;
+    u32 layerByteOffset;
+    s32 animationEntry;
+    u32 layerIndex;
+    invalidPaletteIndex = 0xff;
+    layerIndex = 0;
     z = 0;
-    ((T *)(e + 0x100))->f40 = 0;
+    ((SpriteAnimLayerCountShiftedAccess *)(animation + 0x100))->layerCount = 0;
     goto c;
 b:
-    s = ((TB *)e)->tab[v & 1][i];
-    if (s != -1) {
-        if (s != 0) {
-            *(s32 *)(e + ((T *)(e + 0x100))->f40 * 0x44 + 0x30) = s;
+    animationEntry = ((SpriteAnimDirectionLayersPrefixView *)animation)->directionLayerEntries[direction & 1][layerIndex];
+    if (animationEntry != -1) {
+        if (animationEntry != 0) {
+            *(s32 *)(animation + ((SpriteAnimLayerCountShiftedAccess *)(animation + 0x100))->layerCount * 0x44 + 0x30) = animationEntry;
         }
-        off = i * 0x44;
-        (e + off)[0x60] = z;
-        (e + off)[0x61] = z;
-        *(u16 *)((e + off) + 0x62) = z;
-        *(u16 *)(e + 0x66 + off) &= ~8;
-        *(u16 *)((e + off) + 0x64) = z;
-        (e + off)[0x5a] = k;
-        *(u16 *)((e + off) + 0x58) = 0xffff;
-        *(s16 *)(e + 0x140) += 1;
+        layerByteOffset = layerIndex * 0x44;
+        (animation + layerByteOffset)[0x60] = z;
+        (animation + layerByteOffset)[0x61] = z;
+        *(u16 *)((animation + layerByteOffset) + 0x62) = z;
+        *(u16 *)(animation + 0x66 + layerByteOffset) &= ~8;
+        *(u16 *)((animation + layerByteOffset) + 0x64) = z;
+        (animation + layerByteOffset)[0x5a] = invalidPaletteIndex;
+        *(u16 *)((animation + layerByteOffset) + 0x58) = 0xffff;
+        *(s16 *)(animation + 0x140) += 1;
     }
-    i++;
+    layerIndex++;
 c:
-    if (i < 4) goto b;
-    if (((T2 *)e)->f43 == v) return;
-    ((T2 *)e)->f44 &= 0xffffae7f;
-    ((T2 *)e)->f43 = v;
+    if (layerIndex < 4) goto b;
+    if (((SpriteAnimDirectionFlagsAccess *)animation)->direction == direction) return;
+    ((SpriteAnimDirectionFlagsAccess *)animation)->animationFlags &= 0xffffae7f;
+    ((SpriteAnimDirectionFlagsAccess *)animation)->direction = direction;
 }
 
