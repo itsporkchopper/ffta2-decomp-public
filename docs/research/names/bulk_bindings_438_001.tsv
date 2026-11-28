@@ -1,0 +1,42 @@
+field	Battle_CollectAiAbilityTilesForUnitFootprint|field:Pr.x|x	tileX	keep	The original pair's first unsigned byte supplies generated and footprint tile X coordinates.
+field	Battle_CollectAiAbilityTilesForUnitFootprint|field:Pr.y|y	tileY	keep	The original pair's second unsigned byte supplies generated tile Y coordinates.
+type	Battle_CollectAiAbilityTilesForUnitFootprint|type|Pr	AiFootprintCollectedTilePairView	keep	This unchanged two-byte view represents the original unsigned coordinate pairs used by both loops.
+field	Battle_CollectAiAbilityTilesForUnitFootprint|field:S.f0|f0	actingUnit	keep	The original context word selects the acting unit for its weapon lookup and each ability-area call.
+type	Battle_CollectAiAbilityTilesForUnitFootprint|type|S	AiFootprintTileCollectorContextPrefixView	keep	This unchanged 0x1000c-byte prefix retains the one-byte workspace marker and alignment while scratch addressing remains explicit arithmetic from 0x10008.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetNthWeapon|a	unit	keep	The original weapon receiver scans this unit's equipment after its type guard.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetNthWeapon|b	weaponIndex	keep	The original weapon receiver selects this index among qualifying weapons with this caller supplying zero.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetFootprintTiles|buf	tilePairsOut	keep	The original footprint receiver writes X and Y byte pairs through this optional destination.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetFootprintTiles|a	unit	keep	The original footprint receiver selects its geometry from this unit argument.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetFootprintTiles|b	anchorTileX	keep	The original footprint receiver uses this X anchor with its independent 0xff current-position fallback.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Unit_GetFootprintTiles|c	anchorTileY	keep	The original footprint receiver uses this Y anchor with its independent 0xff current-position fallback.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|buf	tilePairsOut	keep	The original area dispatcher forwards this destination to its tile-pair collectors.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|a	actingUnit	keep	The original area dispatcher uses this acting unit for weapon expansion and battle-slot geometry.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|b	weaponId	keep	The original third area argument carries the weapon halfword used for item-dependent range.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|c	abilityId	keep	The original fourth area argument carries the ability halfword selecting the area dispatcher.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|d	flags	keep	The original fifth area argument receives raw control value 0x11 with its mode and masks retained.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|e	sourceTileX	keep	The original sixth area argument receives the unsigned footprint X coordinate.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|f	sourceTileY	keep	The original seventh area argument receives the unsigned footprint Y coordinate.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|g	targetTileX	keep	The original eighth area argument receives footprint X after signed-byte extension.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_BuildAbilityTileList|h	targetTileY	keep	The original ninth area argument receives footprint Y after signed-byte extension.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Dir_AppendUniquePosition|a	tilePairsAddress	keep	The original append receiver treats this unchanged word carrier as its byte-pair destination address.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Dir_AppendUniquePosition|b	tileX	keep	The original append receiver compares and conditionally stores this X value as a byte.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Dir_AppendUniquePosition|c	tileY	keep	The original append receiver compares and conditionally stores this Y value as a byte.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Dir_AppendUniquePosition|d	tileCount	keep	The original append receiver scans this existing pair count and returns the retained or incremented count.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Dir_AppendUniquePosition|e	tileCapacity	keep	The original append receiver tests this capacity before storing another coordinate pair.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|s	aiContext	keep	This context supplies the acting unit and the original generated-tile scratch base.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|a	tilePairsOutAddress	keep	The original collector forwards this unchanged word-sized output address into unique-position appends.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|idx	tileCapacity	keep	This capacity bounds unique output and contributes twice its value to the generated scratch offset after 0x10008.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|b	footprintUnit	keep	The original fourth argument supplies the footprint unit separately from the context's acting unit.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|c	abilityId	keep	The original ability halfword is forwarded into every generated area call.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|d	anchorTileX	keep	The original stack-byte load forwards this X anchor to the footprint receiver.
+param	Battle_CollectAiAbilityTilesForUnitFootprint|param:Battle_CollectAiAbilityTilesForUnitFootprint|e	anchorTileY	keep	The original stack-byte load forwards this Y anchor to the footprint receiver.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line14|buf	footprintTiles	keep	This unchanged twenty-byte stack buffer receives the footprint coordinate pairs.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line15|cnt	footprintTileCount	keep	This signed local receives the footprint count used by the outer loop.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line16|id	weaponId	keep	This halfword local retains the acting unit's first weapon for each area-generation call.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line17|k	footprintTileIndex	keep	This signed index selects each footprint pair for repeated area generation.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line18|acc	uniqueTileCount	keep	This unsigned accumulator starts at zero and retains each unique-position append result.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line19|n	generatedTileCount	keep	This signed local receives each generated area count and bounds its append loop.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line20|m	generatedTileIndex	keep	This signed index visits generated pairs before unique insertion into the output.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line21|base	generatedTileScratch	keep	This pointer addresses context 0x10008 plus twice the output capacity for generated scratch pairs.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line30|y	footprintTileY	keep	This byte loads the footprint Y coordinate for unsigned source and signed target forwarding.
+local	Battle_CollectAiAbilityTilesForUnitFootprint|local:Battle_CollectAiAbilityTilesForUnitFootprint:line31|x	footprintTileX	keep	This byte loads the footprint X coordinate for unsigned source and signed target forwarding.

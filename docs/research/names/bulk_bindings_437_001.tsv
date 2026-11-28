@@ -1,0 +1,44 @@
+type	Battle_QueueAiAbilityAction|type|T	AiQueuedAbilityCommandView	keep	This unchanged 0x24-byte queue-slot view matches the original result word, ability and listed-value halfwords, coordinate bytes and selection payload stores.
+type	Battle_QueueAiAbilityAction|type|E	AiQueuedAbilityCandidatePrefixView	keep	This unchanged 0x28-byte candidate prefix reaches the original mixed flags at 0x20 and ability halfword at 0x24 while preserving its opaque header.
+type	Battle_QueueAiAbilityAction|type|R	AiQueuedAbilityRecordPrefixView	keep	This unchanged 0x24-byte ability prefix retains the raw storage containing the kind byte read at 0xf and its unused trailing control word.
+type	Battle_QueueAiAbilityAction|type|O	AiQueuedAbilityStatePrefixView	keep	This unchanged 0x80-byte AI-context prefix preserves its acting unit, saved source bytes and budget halfword at 0x7c with the intervening storage raw.
+field	Battle_QueueAiAbilityAction|field:LN.w|w	next	keep	The original queue traversal reads the link word at node offset 0 while retaining this declaration's u32 carrier.
+type	Battle_QueueAiAbilityAction|type|LN	AiQueuedCommandPositionPrefixView	keep	This unchanged 0x1c-byte queue-node projection reaches the result word at 0x10 and coordinate bytes at 0x18 and 0x19 used for temporary slot positioning.
+param	Battle_QueueAiAbilityAction|param:Battle_GetListedAiAbilityValue|o	aiContext	keep	The original value lookup scans both ability-list banks at context-relative base 0xf8f8 using their signed counts.
+param	Battle_QueueAiAbilityAction|param:Battle_GetListedAiAbilityValue|id	abilityId	keep	The original value lookup compares this ability selector with each entry halfword at 0x10 before returning the value halfword at 0x12.
+param	Battle_QueueAiAbilityAction|param:Unit_CalculateAbilityCost|u	unit	keep	The original cost receiver reads this unit's equipped ability and raw property flags before applying its cost adjustments.
+param	Battle_QueueAiAbilityAction|param:Unit_CalculateAbilityCost|id	abilityId	keep	The original cost receiver resolves this ability selector and reads its base-cost byte at 0x3.
+param	Battle_QueueAiAbilityAction|param:Battle_FindFreeActionCommand|g	battleContext	keep	The original free-slot search scans four 0x24-byte records starting at battle-context offset 0xc4f4 and tests each original occupancy bit.
+param	Battle_QueueAiAbilityAction|param:Battle_AppendActionCommand|g	battleContext	keep	The original append wrapper loads and updates this battle context's queue head at 0xc92c.
+param	Battle_QueueAiAbilityAction|param:Battle_AppendActionCommand|t	actionCommand	keep	The original append wrapper leaves this physical r1 command pointer intact when calling List_Append.
+param	Battle_QueueAiAbilityAction|param:Ability_HasOperation0FWithTargetModeNineteen|id	abilityId	keep	The receiver tests this ability for operation 0xf and target mode 0x13 before the original replacement-target enumeration.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|p	tilePairsOut	keep	The original tile-builder output pointer receives interleaved X and Y bytes for the area collectors.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|u	actingUnit	keep	The original tile-builder unit argument supplies its weapon-expansion and battle-slot query context.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|r	weaponId	keep	The original third tile-builder argument selects the weapon range record and receives zero or the acting unit's first weapon here.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|id	abilityId	keep	The original fourth tile-builder argument selects the ability record and its targeting area.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|a	flags	keep	The original fifth tile-builder argument carries unchanged raw area controls 0 or 1 at these call sites.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|b	sourceTileX	keep	The original sixth tile-builder argument receives the source X operand for the selected area.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|c	sourceTileY	keep	The original seventh tile-builder argument receives the source Y operand for the selected area.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|d	targetTileX	keep	The original eighth tile-builder argument receives the target X operand after signed-byte conversion.
+param	Battle_QueueAiAbilityAction|param:Battle_BuildAbilityTileList|e	targetTileY	keep	The original ninth tile-builder argument receives the target Y operand after signed-byte conversion.
+param	Battle_QueueAiAbilityAction|param:Dir_ShufflePositions|p	tilePairs	keep	The original shuffler copies two-byte coordinate pairs from this array into keyed records and writes the shuffled pairs back through the same pointer.
+param	Battle_QueueAiAbilityAction|param:Dir_ShufflePositions|v	tileCount	keep	The original shuffler uses this signed count for its temporary record allocation, sorting and coordinate-copy loops.
+param	Battle_QueueAiAbilityAction|param:AbilityData_GetRecord|id	abilityId	keep	The original call reloads the queued ability halfword before resolving the record whose kind byte at 0xf populates selectionKind.
+param	Battle_QueueAiAbilityAction|param:Unit_GetRandomStockItem|u	unit	keep	The original stock-item receiver tests this unit's raw eligibility masks before selecting a halfword item from its generated stock record.
+param	Battle_QueueAiAbilityAction|param:Battle_GetAiAbilityEvaluationFlags|o	aiContext	keep	The original accessor zero-extends the evaluation-flags halfword at offset 0x78 of this AI context.
+param	Battle_QueueAiAbilityAction|param:Ability_AllowsAiReferenceAbilityComparison|id	abilityId	keep	The original predicate preserves this ability argument into its record lookup before testing bit 8 of the word at 0x20.
+param	Battle_QueueAiAbilityAction|param:Unit_GetNthWeapon|u	unit	keep	The original weapon receiver scans qualifying entries in this unit's equipped-item array after its existing unit-type guard.
+param	Battle_QueueAiAbilityAction|param:Unit_GetNthWeapon|v	weaponIndex	keep	The original weapon receiver counts qualifying weapon entries until this index is reached, with the queue routine requesting zero.
+param	Battle_QueueAiAbilityAction|param:Unit_GetProperty|u	unit	keep	The original call uses this acting unit as the first argument when requesting its battle-slot pointer.
+param	Battle_QueueAiAbilityAction|param:Unit_GetProperty|v	propertyId	keep	The original property selector is 1 for the slot pointer whose coordinate bytes are temporarily overwritten and restored.
+param	Battle_QueueAiAbilityAction|param:Unit_GetBattleSlotProperty|u	unit	keep	The original slot-property calls identify the acting unit whose coordinate bytes are saved before queued-position simulation.
+param	Battle_QueueAiAbilityAction|param:Unit_GetBattleSlotProperty|v	propertyId	keep	The original slot-property calls select 0x2e and 0x2f before their results are masked to a byte.
+param	Battle_QueueAiAbilityAction|param:Unit_FindAtTile|a	tileX	keep	The original occupant lookup receives the first byte of each affected coordinate pair as X.
+param	Battle_QueueAiAbilityAction|param:Unit_FindAtTile|b	tileY	keep	The original occupant lookup receives the second byte of each affected coordinate pair as Y.
+param	Battle_QueueAiAbilityAction|param:Battle_FindAiActionCandidateIndexByKey|o	aiContext	keep	The original wrapper forwards this AI context to the indexed candidate search starting at zero.
+param	Battle_QueueAiAbilityAction|param:Battle_FindAiActionCandidateIndexByKey|n	targetUnit	keep	The original wrapper forwards this affected unit as the target-word key while retaining the zero-key behavior and disabled ability-key sentinel.
+param	Battle_QueueAiAbilityAction|param:Battle_GetAiActionCandidateByIndex|o	aiContext	keep	The original receiver obtains this context's current action-list head before traversing its links.
+param	Battle_QueueAiAbilityAction|param:Battle_GetAiActionCandidateByIndex|k	candidateIndex	keep	The original receiver returns the linked candidate at this requested signed index or null after the unchanged traversal.
+param	Battle_QueueAiAbilityAction|param:Battle_FindNextAiActionCandidateForUnit|o	aiContext	keep	The original next-candidate wrapper forwards this AI context to the shared indexed search.
+param	Battle_QueueAiAbilityAction|param:Battle_FindNextAiActionCandidateForUnit|k	candidateIndex	keep	The original next-candidate wrapper increments this current candidate index before the shared search.
+param	Battle_QueueAiAbilityAction|param:Battle_FindNextAiActionCandidateForUnit|n	targetUnit	keep	The original next-candidate wrapper preserves this target-unit key while supplying the unchanged disabled ability-key sentinel.

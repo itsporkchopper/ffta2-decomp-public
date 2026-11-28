@@ -1,0 +1,87 @@
+field	Battle_BuildAiAbilityPositionCandidates|field:Pr.x|x	tileX	keep	The original reads the first byte of each footprint target and source pair as X.
+field	Battle_BuildAiAbilityPositionCandidates|field:Pr.y|y	tileY	keep	The original reads the second byte of each footprint target and source pair as Y.
+type	Battle_BuildAiAbilityPositionCandidates|type|Pr	TileCoordinateBytePair	keep	This unchanged two-byte private view contains the original unsigned X and Y tile coordinates.
+field	Battle_BuildAiAbilityPositionCandidates|field:S.f0|f0	actingUnit	keep	The original reads the acting unit at context offset 0x0 for weapon actor and area calculations.
+field	Battle_BuildAiAbilityPositionCandidates|field:S.w|w	mapWidthTiles	keep	The initializer stores map width at 0x8 and the grid accessor uses that byte as its row stride.
+field	Battle_BuildAiAbilityPositionCandidates|field:S.h|h	mapHeightTiles	keep	The initializer stores map height at 0x9 with its unchanged byte representation.
+field	Battle_BuildAiAbilityPositionCandidates|field:S.n|n	positionCandidateCount	keep	The original clears the word at 0x1084 after its early candidate guards and the allocator increments it.
+type	Battle_BuildAiAbilityPositionCandidates|type|S	AiAbilityPositionContextPrefixView	keep	This unchanged 0x1088-byte prefix retains raw spans and the original out-of-view tile workspaces.
+field	Battle_BuildAiAbilityPositionCandidates|field:O.f20|f20	candidateFlags	keep	The original tests raw rejection masks 0x200 and 0x108 in this candidate word at 0x20.
+type	Battle_BuildAiAbilityPositionCandidates|type|O	AiAbilityPositionCandidateFlagsPrefixView	keep	This unchanged 0x24-byte candidate prefix exposes its flag word while preserving the preceding raw bytes.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetBattleSlotProperty|a	unit	keep	The receiver resolves this unit battle slot before reading the property.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetBattleSlotProperty|b	propertyId	keep	The receiver forwards this selector to the battle-slot property dispatcher.
+param	Battle_BuildAiAbilityPositionCandidates|param:UnitActor_FindByUnit|p	actorManager	keep	The original thunk loads the actor-list head from this manager at 0x25a0.
+param	Battle_BuildAiAbilityPositionCandidates|param:UnitActor_FindByUnit|a	unit	keep	The original thunk preserves incoming r1 as the unit key for List_FindByKey.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetFootprintTiles|buf	tileCoordinatesOut	keep	The receiver writes footprint X and Y byte pairs when this output pointer is nonnull.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetFootprintTiles|a	unit	keep	The receiver uses this unit for footprint shape and fallback anchor selection.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetFootprintTiles|b	anchorTileX	keep	The receiver uses this X anchor with the original 0xff current-position fallback.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetFootprintTiles|c	anchorTileY	keep	The receiver uses this Y anchor with the original 0xff current-position fallback.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetNthWeapon|a	unit	keep	The receiver scans this unit equipped weapon entries after its type guard.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_GetNthWeapon|b	weaponIndex	keep	The receiver selects this ordinal among equipped weapons and this caller supplies zero.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|buf	tilePairsOut	keep	The receiver forwards this output pointer to its tile-pair collectors.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|a	actingUnit	keep	The receiver uses this acting unit for footprint weapon expansion and slot-dependent geometry.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|b	weaponId	keep	The receiver narrows this weapon identifier before using its item range record.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|c	abilityId	keep	The receiver narrows this ability identifier before selecting its area geometry.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|d	flags	keep	The original passes zero 0x11 or 0x10 here while retaining their raw mode and control meanings.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|e	sourceTileX	keep	The original forwards the unsigned source X byte of the current footprint or candidate pair.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|f	sourceTileY	keep	The original forwards the unsigned source Y byte of the current footprint or candidate pair.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|g	targetTileX	keep	The original sign-extends the corresponding X byte into this target-coordinate argument.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAbilityTileList|h	targetTileY	keep	The original sign-extends the corresponding Y byte into this target-coordinate argument.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_CheckAbilityPlacementTile|a	unit	keep	The receiver checks this unit traversability and ability-specific tile requirements.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_CheckAbilityPlacementTile|b	abilityId	keep	The receiver forwards this ability identifier to the tile-requirement predicate.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_CheckAbilityPlacementTile|x	tileX	keep	The receiver tests this X coordinate with its original signed-byte traversability narrowing.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_CheckAbilityPlacementTile|y	tileY	keep	The receiver tests this Y coordinate with its original signed-byte traversability narrowing.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsActorTileAllowedBySearchAndObjects|q	unitActor	keep	The receiver reads this actor unit and optional tile-search request before checking the destination.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsActorTileAllowedBySearchAndObjects|x	tileX	keep	The receiver applies map-object and search restrictions at this X coordinate.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsActorTileAllowedBySearchAndObjects|y	tileY	keep	The receiver applies map-object and search restrictions at this Y coordinate.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsActorTileAllowedBySearchAndObjects|n	searchNodeValueLimit	keep	The search receiver compares its node halfword with this limit while preserving no-search and zero-limit paths.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_FootprintIntersectsTileList|p	tilePairs	keep	The receiver scans these X and Y byte pairs for intersection with the unit footprint.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_FootprintIntersectsTileList|n	tileCount	keep	The receiver bounds its tile-pair scan with this signed count.
+param	Battle_BuildAiAbilityPositionCandidates|param:Unit_FootprintIntersectsTileList|a	unit	keep	The receiver reads this unit anchor and checks its footprint against the supplied area.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_FindAiAbilityUnitRecord|s	aiContext	keep	The lookup obtains the current action-list bank from this AI context.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_FindAiAbilityUnitRecord|a	abilityId	keep	The lookup compares this identifier against the candidate ability halfword.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_FindAiAbilityUnitRecord|b	targetUnit	keep	The lookup compares this unit against the candidate target-unit word.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsAiAbilityTargetRecordAllowed|s	aiContext	keep	The receiver uses this context for candidate lookup and the original fallback calculation.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsAiAbilityTargetRecordAllowed|a	abilityId	keep	The receiver uses this ability identifier for record lookup and filter predicates.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsAiAbilityTargetRecordAllowed|b	targetUnit	keep	The receiver uses this target-unit lookup key while preserving its reversed fallback calculation routing.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_IsAiAbilityTargetRecordAllowed|o	abilityUnitRecord	keep	The receiver reads this supplied candidate outcome word and looks up a record only when the pointer is null.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|s	aiContext	keep	The scorer reads the acting unit actor and per-ability records through this context.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|base	affectedTilePairs	keep	The scorer scans these affected X and Y byte pairs for filtered footprint units.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|n	affectedTileCount	keep	The scorer bounds its affected-tile scan with this signed count.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|b	abilityId	keep	The scorer narrows this ability identifier for its record and filter checks.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|x	candidateTileX	keep	The original scorer byte-loads this candidate X argument including the unchanged 0xff sentinel path.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|y	candidateTileY	keep	The original scorer byte-loads this candidate Y argument including the unchanged 0xff sentinel path.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_ScoreAiAbilityFootprint|z	footprintReferenceUnit	keep	The scorer forwards this unit or zero sentinel for observer filtering and footprint-anchor substitution.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_GetAiGridCellRecord|s	aiContext	keep	The grid accessor reads this context width byte and computes its four-byte cell address.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_GetAiGridCellRecord|x	tileX	keep	The grid accessor includes this X coordinate in its original halfword-narrowed row-major index.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_GetAiGridCellRecord|y	tileY	keep	The grid accessor multiplies this Y coordinate by context width before index narrowing.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_AllocateAiPositionCandidate|s	aiContext	keep	The allocator increments this context count and returns an eight-byte candidate below the original 0x200 limit.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAiAbilityPositionCandidates|s	aiContext	keep	This context supplies the acting unit candidate count and separate tile workspaces.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAiAbilityPositionCandidates|a	abilityId	keep	This ability identifier feeds record lookup area construction placement and scoring.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAiAbilityPositionCandidates|c	targetUnit	keep	This unit supplies the ability-record key and footprint required to intersect the affected area.
+param	Battle_BuildAiAbilityPositionCandidates|param:Battle_BuildAiAbilityPositionCandidates|flag	searchNodeValueLimitOverride	keep	The original uses this argument low byte when nonnegative and property 0x34 low byte otherwise.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line27|base0	workspaceBase	keep	This pointer is biased to context offset 0x8 for the original three workspace calculations.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line28|k	targetFootprintIndex	keep	This signed index visits the target unit footprint pairs in the outer loop.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line29|i	sourceTileIndex	keep	This signed index scans candidate source positions in the innermost loop.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line30|y	targetAnchorTileY	keep	This local receives target property 0x2f before the original footprint-anchor byte mask.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line31|buf	targetFootprintTiles	keep	This unchanged twenty-byte array receives the target footprint as ten coordinate pairs.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line32|n1	targetTileCount	keep	This signed count bounds the first generated candidate target-tile list.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line33|r	preliminaryFootprintScore	keep	This signed score supplies the preliminary zero-rejection gate before source enumeration.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line34|j	targetTileIndex	keep	This signed index selects the candidate target tile used for affected-area and source-list generation.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line35|m	affectedTileCount	keep	This signed count supplies the footprint intersection and both scoring calls.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line36|n2	sourceTileCount	keep	This signed count bounds the candidate source-position list.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line37|bk	targetFootprintTile	keep	This pointer selects the current target-footprint pair for the first area call.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line38|x	targetAnchorTileX	keep	This local receives target property 0x2e before the original footprint-anchor byte mask.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line39|r7	sourceFootprintScore	keep	This signed score preserves zero rejection and clamping before the candidate score-byte store.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line40|base1	sourceTilePairs	keep	This pointer identifies context offset 0x10008 for generated candidate source pairs.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line41|base2	targetTilePairs	keep	This pointer identifies context offset 0x10808 for generated candidate target pairs.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line42|q2	gridCellRecord	keep	This pointer supplies four source-grid bytes copied before the score and random-byte overwrites.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line43|p	candidateTargetTile	keep	This pointer supplies the target coordinates written to candidate bytes 0x2 and 0x3.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line44|id	weaponId	keep	This word receives the acting unit first weapon identifier for all tile-builder calls.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line45|e	positionCandidate	keep	This pointer receives the checked eight-byte allocation before its source target grid score and random-byte writes.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line46|o	abilityUnitRecord	keep	This pointer receives the target ability record for early mask guards and the self-target permission test.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line47|cnt	targetFootprintCount	keep	This signed footprint count bounds the outermost enumeration loop.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line48|lim	searchNodeValueLimit	keep	This byte retains the original low-byte override or property fallback passed to the actor tile predicate.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line49|v	selfTargetRecordAllowed	keep	This local remains zero except for the permission result obtained when target and acting units match.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line50|p2	candidateSourceTile	keep	This pointer supplies the source coordinates checked for placement and search and written to candidate bytes zero and one.
+local	Battle_BuildAiAbilityPositionCandidates|local:Battle_BuildAiAbilityPositionCandidates:line51|q	actingUnitActor	keep	This pointer receives the acting unit actor used by the source-position object and search checks.

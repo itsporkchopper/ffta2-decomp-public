@@ -1,0 +1,50 @@
+field	Battle_BuildAiAbilityOriginTileList|field:Pr.x|x	tileX	keep	The original pair's first byte supplies X for candidate origins and affected-tile membership checks.
+field	Battle_BuildAiAbilityOriginTileList|field:Pr.y|y	tileY	keep	The original pair's second byte supplies Y for candidate origins and affected-tile membership checks.
+type	Battle_BuildAiAbilityOriginTileList|type|Pr	AiOriginCandidateTilePairView	keep	This unchanged two-byte view contains the unsigned coordinates used in the original pair indexing.
+field	Battle_BuildAiAbilityOriginTileList|field:S.f0|f0	actingUnit	keep	The context word supplies the acting unit for actor lookup, weapon selection and area generation.
+field	Battle_BuildAiAbilityOriginTileList|field:S.w|w	mapWidthTiles	keep	The initializer stores map width at 0x8 and the original accepted-origin store multiplies that byte by Y.
+type	Battle_BuildAiAbilityOriginTileList|type|S	AiOriginTileContextPrefixView	keep	This unchanged twelve-byte prefix exposes the acting unit and width while retaining raw bytes and explicit out-of-view accesses.
+field	Battle_BuildAiAbilityOriginTileList|field:W.arr|arr	tileIndices	keep	The original accepted-origin path stores row-major grid indices through this unchanged halfword array.
+field	Battle_BuildAiAbilityOriginTileList|field:W.cnt|cnt	tileCount	keep	The original code clears, increments and tests this halfword at index-list offset 0x800.
+type	Battle_BuildAiAbilityOriginTileList|type|W	AiAbilityOriginTileIndexListView	keep	This unchanged 0x802-byte view contains 1024 halfword slots followed by their halfword count with unchecked appends preserved.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_GetAiTargetTileIndexList|s	aiContext	keep	The original accessor computes this context's current list using its level word at 0x74 and stride 0x802.
+param	Battle_BuildAiAbilityOriginTileList|param:UnitActor_FindByUnit|p	actorManager	keep	The original actor-lookup thunk reads the list head at 0x25a0 of this manager.
+param	Battle_BuildAiAbilityOriginTileList|param:UnitActor_FindByUnit|a	unit	keep	The original actor-lookup thunk preserves this second-register unit key for List_FindByKey.
+param	Battle_BuildAiAbilityOriginTileList|param:Unit_GetNthWeapon|a	unit	keep	The original weapon receiver scans this unit's equipment after its type guard.
+param	Battle_BuildAiAbilityOriginTileList|param:Unit_GetNthWeapon|b	weaponIndex	keep	The original weapon receiver selects this weapon index with the caller requesting zero.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|buf	tilePairsOut	keep	The original area dispatcher writes generated coordinate pairs through this output pointer.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|a	actingUnit	keep	The original area dispatcher uses this acting unit for weapon expansion and slot-dependent geometry.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|b	weaponId	keep	The original third area argument carries the weapon halfword for item-dependent range paths.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|c	abilityId	keep	The original fourth area argument carries the ability halfword selecting its area dispatcher.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|d	flags	keep	The original fifth area argument receives raw value 0x10 for origin generation and 1 for affected-area generation.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|e	sourceTileX	keep	The original sixth area argument receives source X while preserving its declared word carrier.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|f	sourceTileY	keep	The original seventh area argument receives source Y while preserving its declared word carrier.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|g	targetTileX	keep	The original eighth area argument receives the signed-byte interpretation of the requested target X.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAbilityTileList|h	targetTileY	keep	The original ninth area argument receives the signed-byte interpretation of the requested target Y.
+param	Battle_BuildAiAbilityOriginTileList|param:Unit_GetProperty|a	unit	keep	The original property lookup receives the acting unit whose battle slot is requested.
+param	Battle_BuildAiAbilityOriginTileList|param:Unit_GetProperty|b	propertyId	keep	The original property lookup receives selector 1 through this argument.
+param	Battle_BuildAiAbilityOriginTileList|param:BattleSlot_GetProperty|a	battleSlotAddress	keep	The slot-property receiver interprets this unchanged word carrier as the battle-slot address returned by unit property 1.
+param	Battle_BuildAiAbilityOriginTileList|param:BattleSlot_GetProperty|b	propertyId	keep	The slot-property receiver dispatches this selector with the original caller supplying 0x34.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_IsActorTileAllowedBySearchAndObjects|q	unitActor	keep	The original helper obtains the unit and tile-search request from this actor pointer.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_IsActorTileAllowedBySearchAndObjects|x	tileX	keep	The original helper checks this origin X against map objects and the optional search request.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_IsActorTileAllowedBySearchAndObjects|y	tileY	keep	The original helper checks this origin Y against map objects and the optional search request.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_IsActorTileAllowedBySearchAndObjects|n	searchCostLimit	keep	The original helper passes this limit into its node comparison while retaining the no-search OR and zero-limit special paths.
+param	Battle_BuildAiAbilityOriginTileList|param:Array_ContainsBytePair|b	tilePairs	keep	The original membership receiver scans this coordinate-pair buffer for the queried origin.
+param	Battle_BuildAiAbilityOriginTileList|param:Array_ContainsBytePair|m	tileCount	keep	The original membership receiver uses this signed count as its pair-loop bound.
+param	Battle_BuildAiAbilityOriginTileList|param:Array_ContainsBytePair|x	tileX	keep	The original membership receiver compares this X value against each pair's first byte.
+param	Battle_BuildAiAbilityOriginTileList|param:Array_ContainsBytePair|y	tileY	keep	The original membership receiver compares this Y value against each pair's second byte.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAiAbilityOriginTileList|s	aiContext	keep	This context supplies the acting unit, current index list, map width and explicitly addressed scratch buffers.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAiAbilityOriginTileList|a	abilityId	keep	The original ability halfword selects both inverse origin generation and each affected-area generation.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAiAbilityOriginTileList|x	targetTileX	keep	The original requested X byte seeds the first area call and is signed-byte extended for both target arguments.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAiAbilityOriginTileList|y	targetTileY	keep	The original requested Y byte seeds the first area call and is signed-byte extended for both target arguments.
+param	Battle_BuildAiAbilityOriginTileList|param:Battle_BuildAiAbilityOriginTileList|flag	useUnitSearchCostLimit	keep	A nonzero argument selects slot property 0x34 and zero selects 0xff before the original low-halfword narrowing.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line21|base2	affectedTileScratch	keep	This pointer addresses context offset 0x10808 for affected-area generation and the origin-membership exclusion test.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line23|n	originCandidateCount	keep	This signed count receives the first area call's result and bounds the origin-candidate loop.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line24|q	actingUnitActor	keep	This pointer receives the acting unit's actor for the original object and search restrictions.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line25|sy	signedTargetTileY	keep	This signed word retains the requested Y byte after the original sign extension.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line26|id	weaponId	keep	This halfword local receives the acting unit's first weapon for both generation passes.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line27|i	originCandidateIndex	keep	This signed index selects candidate origins for search and affected-area checks.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line28|base	originCandidateTiles	keep	This pointer addresses context offset 0x10008 for the first generated origin-coordinate list.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line29|w	originTileIndexList	keep	This pointer receives the current grid-index list whose count is reset before appending accepted origins.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line30|sx	signedTargetTileX	keep	This signed word retains the requested X byte after the original sign extension.
+local	Battle_BuildAiAbilityOriginTileList|local:Battle_BuildAiAbilityOriginTileList:line51|m	affectedTileCount	keep	This signed count receives the affected-area result used by the original nonempty and membership checks.
