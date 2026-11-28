@@ -1,0 +1,1 @@
+data	data_0211de4c	gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat	keep	The sole original native passes this four-byte integer argument format to ScriptVm_ReadArguments, preserving the separator, byte-two terminator and final unused zero byte.

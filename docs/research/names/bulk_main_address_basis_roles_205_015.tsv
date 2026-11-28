@@ -1,0 +1,1 @@
+data	data_02128f94	gSpriteResourceArchiveIndexLookupBase	keep	The original four-byte head is written by SpriteResource_SetArchiveIndexLookupBaseWord and supplies the unchanged plus 0x4 and plus 0x8 address basis for the separate CG and SST archive-index pointers.

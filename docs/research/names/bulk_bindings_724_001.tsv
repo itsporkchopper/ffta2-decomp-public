@@ -1,0 +1,146 @@
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.x10|x10	windowOriginX	keep	The original signed halfword at 0x10 receives the placed or offscreen window X coordinate.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.x12|x12	windowOriginY	keep	The original signed halfword at 0x12 receives the corner-relative window Y coordinate.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.w14|w14	windowWidthPixels	keep	The original unsigned width at 0x14 is subtracted from 256 or halved for centering.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.b16|b16	windowHeightPixels	keep	The original stores the row-height and title/frame inset sum to byte 0x16 with its existing truncation.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f1b0|f1b0	primaryTitleSelector	keep	The title-graphics producer stores the primary title selector at 0x1b0 and this routine tests its presence.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f20c|f20c	secondaryTitleSelector	keep	The title-graphics producer stores the secondary title selector at 0x20c and this routine selects the double-title height.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f678|f678	widthCalculationMode	keep	The constructor copies the width mode to 0x678 and mode 3 additionally centers the window.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f67c|f67c	listLayoutMode	keep	The constructor copies the list layout mode to 0x67c for row and frame height selection.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f680|f680	visibilityTransitionMode	keep	The original mode at 0x680 selects ordinary placement or offscreen horizontal transition placement.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.f684|f684	frameStyleSelector	keep	The constructor frame style at 0x684 selects the original frame and title inset constants.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.b68d|b68d	visibleChoiceRowCount	keep	The original byte at 0x68d contributes sixteen pixels per visible choice row.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.x694|x694	targetX	keep	The original signed-halfword transition target at 0x694 supplies Obj_SnapListWindowToTargetX after offscreen placement.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:O.x904|x904	scrollbarTopInsetPixels	keep	The original halfword at 0x904 becomes UiScrollbar draw Y relative to the list-window origin.
+type	Obj_ConfigureListWindowHeightAndPlacement|type|O	ListWindowHeightPlacementPrefixView	keep	The exact 0x908-byte private view exposes original geometry and placement state while retaining its raw intervening extents.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:C.f0c|f0c	placementCornerMode	keep	The original mode at 0xc independently selects left or right and top or bottom placement.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:C.s14|s14	xOffsetPixels	keep	The original signed halfword at 0x14 adjusts the placed or target window X coordinate.
+field	Obj_ConfigureListWindowHeightAndPlacement|field:C.s16v|s16v	yOffsetPixels	keep	The original signed halfword at 0x16 adjusts the top- or bottom-anchored Y coordinate.
+type	Obj_ConfigureListWindowHeightAndPlacement|type|C	ListWindowPlacementConfigurationPrefixView	keep	The exact 0x18-byte configuration prefix exposes corner mode and signed X/Y offsets without naming unused members.
+param	Obj_ConfigureListWindowHeightAndPlacement|param:Obj_ConfigureListWindowHeightAndPlacement|o	listWindow	keep	The first original argument receives the list height, window placement and transition target.
+param	Obj_ConfigureListWindowHeightAndPlacement|param:Obj_ConfigureListWindowHeightAndPlacement|c	placementConfiguration	keep	The second original argument supplies corner mode and signed placement offsets.
+local	Obj_ConfigureListWindowHeightAndPlacement|local:Obj_ConfigureListWindowHeightAndPlacement:line37|a	untitledTopInsetPixels	keep	The original selects the two- or four-pixel top inset for a list without titles.
+local	Obj_ConfigureListWindowHeightAndPlacement|local:Obj_ConfigureListWindowHeightAndPlacement:line37|b	bottomInsetPixels	keep	The original selects the six- or four-pixel bottom inset used in the byte height calculation.
+local	Obj_ConfigureListWindowHeightAndPlacement|local:Obj_ConfigureListWindowHeightAndPlacement:line37|d	titledTopInsetPixels	keep	The original selects the thirteen- or fourteen-pixel inset used once or twice for titled list height.
+field	Text_SetEntryDetailSubstitutions|field:P.f4|f4	detailSubstitutionValue	keep	The original copies this word to gTextEntryDetailSubstitutionValue unless it equals -1.
+field	Text_SetEntryDetailSubstitutions|field:P.f8|f8	itemEntryCount	keep	The original byte gates the first and second item-message and inventory-count substitutions.
+field	Text_SetEntryDetailSubstitutions|field:P.fa|fa	firstItemId	keep	The original halfword selects the first item message and supplies Inventory_GetOwnedMinusEquippedCount.
+field	Text_SetEntryDetailSubstitutions|field:P.fc|fc	firstItemCount	keep	The original first-item count byte is reduced by owned-minus-equipped inventory with a nonpositive fallback.
+field	Text_SetEntryDetailSubstitutions|field:P.fe|fe	secondItemId	keep	The original halfword selects the second item message and supplies Inventory_GetOwnedMinusEquippedCount.
+field	Text_SetEntryDetailSubstitutions|field:P.f10|f10	secondItemCount	keep	The original second-item count byte is reduced by owned-minus-equipped inventory with a nonpositive fallback.
+field	Text_SetEntryDetailSubstitutions|field:P.f12|f12	additionalEntryCount	keep	The original byte gates four additional message-index and value pairs.
+field	Text_SetEntryDetailSubstitutions|field:P.f13|f13	firstAdditionalMessageIndex	keep	The original adds 0x429b to this first additional message index before token substitution.
+field	Text_SetEntryDetailSubstitutions|field:P.f14|f14	firstAdditionalValue	keep	The original copies this value byte to the value token paired with the first additional message.
+field	Text_SetEntryDetailSubstitutions|field:P.f15|f15	secondAdditionalMessageIndex	keep	The original adds 0x429b to this second additional message index before token substitution.
+field	Text_SetEntryDetailSubstitutions|field:P.f16|f16	secondAdditionalValue	keep	The original copies this value byte to the value token paired with the second additional message.
+field	Text_SetEntryDetailSubstitutions|field:P.f17|f17	thirdAdditionalMessageIndex	keep	The original adds 0x429b to this third additional message index before token substitution.
+field	Text_SetEntryDetailSubstitutions|field:P.f18|f18	thirdAdditionalValue	keep	The original copies this value byte to the value token paired with the third additional message.
+field	Text_SetEntryDetailSubstitutions|field:P.f19|f19	fourthAdditionalMessageIndex	keep	The original adds 0x429b to this fourth additional message index before token substitution.
+field	Text_SetEntryDetailSubstitutions|field:P.f1a|f1a	fourthAdditionalValue	keep	The original copies this value byte to the value token paired with the fourth additional message.
+type	Text_SetEntryDetailSubstitutions|type|P	EntryDetailSubstitutionInputPrefixView	keep	The exact 0x1c-byte private prefix exposes the detail word and counted item/message-value pairs while retaining gaps.
+param	Text_SetEntryDetailSubstitutions|param:Text_SetEntryDetailSubstitutions|p	details	keep	The original argument supplies all entry-detail values and message indices used in token substitutions.
+local	Text_SetEntryDetailSubstitutions|local:Text_SetEntryDetailSubstitutions:line39|a	itemCount	keep	This local holds either item count before the original inventory subtraction.
+local	Text_SetEntryDetailSubstitutions|local:Text_SetEntryDetailSubstitutions:line40|b	adjustedItemCount	keep	This local holds the subtraction result or original count after the nonpositive fallback.
+param	Obj_RefreshListGlyphUploads|param:Text_BuildGlyphUpload|a	destination	keep	The original forwards the selected row glyph texture address as the glyph-upload destination.
+param	Obj_RefreshListGlyphUploads|param:Text_BuildGlyphUpload|b	encodedText	keep	The original forwards the row text buffer to the encoded-glyph builder.
+param	Obj_RefreshListGlyphUploads|param:Text_BuildGlyphUpload|d	immediateUpload	keep	The original passes zero to the receiver branch that queues the glyph upload instead of uploading immediately.
+field	Obj_RefreshListGlyphUploads|field:O.f14|f14	glyphTextureAddress	keep	The original assigns the selected row destination here before passing it to the glyph builder.
+field	Obj_RefreshListGlyphUploads|field:O.f18|f18	glyphUploadBuffer	keep	The original stores the allocated glyph buffer returned by Text_BuildGlyphUpload here.
+field	Obj_RefreshListGlyphUploads|field:O.f11c|f11c	textBuffer	keep	The text-object producer installs the encoded text buffer at 0x11c and this routine forwards it to glyph construction.
+type	Obj_RefreshListGlyphUploads|type|O	ListRowGlyphUploadTextObjectPrefixView	keep	The exact 0x14c-byte private text-object prefix exposes texture, text and upload-buffer words while retaining the mixed control word.
+field	Obj_RefreshListGlyphUploads|field:S.a|a	primaryRowTextObjects	keep	The constructor and row builder populate this original 128-pointer primary row array at 0x274.
+field	Obj_RefreshListGlyphUploads|field:S.b|b	secondaryRowTextObjects	keep	The constructor and row builder populate this original 128-pointer secondary row array at 0x474.
+field	Obj_RefreshListGlyphUploads|field:S.f68c|f68c	choiceCount	keep	The original byte at 0x68c bounds row traversal.
+field	Obj_RefreshListGlyphUploads|field:S.f68d|f68d	visibleChoiceRowCount	keep	The original visible-row byte defines an inclusive upload range from the first visible row minus one through that row plus the visible count.
+field	Obj_RefreshListGlyphUploads|field:S.f68e|f68e	selectedChoice	keep	The original selected-choice byte minus the row-within-view byte supplies the first visible row.
+field	Obj_RefreshListGlyphUploads|field:S.f68f|f68f	selectionRowWithinView	keep	The original subtracts this byte from selectedChoice to obtain the first visible row.
+field	Obj_RefreshListGlyphUploads|field:S.f81c|f81c	rowGlyphDestinations	fix	The original row builder installs the two-column destination-address array here, and Text_BuildGlyphUpload returns separate CPU buffers stored at text-object offset 0x18.
+type	Obj_RefreshListGlyphUploads|type|S	ListGlyphUploadWindowPrefixView	keep	The exact 0x820-byte private list prefix exposes row arrays, selection geometry and glyph destinations while preserving raw members.
+param	Obj_RefreshListGlyphUploads|param:Obj_RefreshListGlyphUploads|s	listWindow	keep	The original argument supplies the list row objects, view indices and glyph-upload destination array.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line34|m	firstBufferedRow	keep	The original uses first visible row minus one as the inclusive upload-window lower bound.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line34|i	rowIndex	keep	The original signed index traverses rows until the byte choice count.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line35|lo	firstVisibleRow	keep	The original subtracts selection row within the view from the selected choice.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line36|hi	lastBufferedRow	keep	The original uses first visible row plus visible-row count as the inclusive upload-window upper bound.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line42|p	primaryTextObject	keep	The original local receives the primary row pointer before its texture and upload fields are updated.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line43|q	secondaryTextObject	keep	The original local receives the secondary row pointer before its texture and upload fields are updated.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line45|j	uploadSlotIndex	keep	The original subtracts the first buffered row from the current row to index glyph destinations.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line46|u	primaryGlyphTextureAddress	keep	The original first-column destination supplies the primary text object and glyph builder unless it is -1.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line47|k	uploadColumnStride	keep	The original second-column offset equals visible-row count plus two.
+local	Obj_RefreshListGlyphUploads|local:Obj_RefreshListGlyphUploads:line48|w	secondaryGlyphTextureAddress	keep	The original second-column destination supplies the secondary text object and glyph builder unless it is -1.
+type	UiTextPanel_GetBounds|type|Part	UiTextPanelBoundsElementPrefixView	keep	The exact 0x14-byte element prefix exposes signed position and unsigned dimensions used by original bounds arithmetic.
+field	UiTextPanel_GetBounds|field:Part.fc|fc	x	keep	The original signed element halfword at 0xc contributes to the panel-relative left edge.
+field	UiTextPanel_GetBounds|field:Part.fe|fe	y	keep	The original signed element halfword at 0xe contributes to the panel-relative top edge.
+field	UiTextPanel_GetBounds|field:Part.f10|f10	width	keep	The original unsigned element width contributes to the combined right edge.
+field	UiTextPanel_GetBounds|field:Part.f12|f12	height	keep	The original unsigned element height contributes to the bottom edge.
+type	UiTextPanel_GetBounds|type|Obj	UiTextPanelBoundsObjectPrefixView	keep	The exact 0x88-byte object prefix exposes original position while retaining its mixed UI base and raw panel controls.
+field	UiTextPanel_GetBounds|field:Obj.f1c|f1c	xPosition	keep	The original signed object X is added to the selected element X offset.
+field	UiTextPanel_GetBounds|field:Obj.f1e|f1e	yPosition	keep	The original signed object Y is added to the selected element Y offset.
+type	UiTextPanel_GetBounds|type|Out	UiTextPanelBounds32	keep	The original fills four full words with left, top, right and bottom edges.
+field	UiTextPanel_GetBounds|field:Out.r|r	right	keep	The original stores the combined element right edge in output word 0x8.
+field	UiTextPanel_GetBounds|field:Out.b|b	bottom	keep	The original stores the selected element bottom edge in output word 0xc.
+param	UiTextPanel_GetBounds|param:UiElement_FindById|p	elementStorage	keep	The original passes the embedded element-storage address at panel offset 0x24.
+param	UiTextPanel_GetBounds|param:UiElement_FindById|n	elementId	keep	The original passes IDs zero and one to locate the two elements contributing to bounds.
+param	UiTextPanel_GetBounds|param:UiTextPanel_GetBounds|o	panel	keep	The original argument supplies panel position, element lookup and bounds-selection controls.
+param	UiTextPanel_GetBounds|param:UiTextPanel_GetBounds|out	boundsOut	keep	The original nullable output receives four signed words while preserving the branch-specific top adjustment and unnormalized bounds.
+local	UiTextPanel_GetBounds|local:UiTextPanel_GetBounds:line35|a	firstElement	keep	The original local receives element ID zero and contributes its width and selected geometry.
+local	UiTextPanel_GetBounds|local:UiTextPanel_GetBounds:line36|b	secondElement	keep	The original local receives element ID one and contributes its width and selected geometry.
+field	TextObject_DrawGlyphQuads|field:Ent.cnt|cnt	revealCountdown	keep	The original draw tests the low ten packed bits for zero, and TextObject_UpdateRevealTimers decrements that reveal countdown.
+field	TextObject_DrawGlyphQuads|field:Ent.mid|mid	paletteOffset	keep	The original five packed bits select the eight-byte palette offset added to Text_GetGlyphPaletteAddress.
+field	TextObject_DrawGlyphQuads|field:Ent.flag|flag	occupied	keep	The original constructor sets the occupied high bit for glyph records, and the draw loop uses its first clear bit as the unchecked terminator.
+type	TextObject_DrawGlyphQuads|type|Ent	TextObjectGlyphQuadSlotView	keep	The exact four-byte glyph-slot view preserves its leading mixed halfword and exposes countdown, palette and occupancy bits.
+type	TextObject_DrawGlyphQuads|type|N	TextObjectGlyphDrawPrefixView	keep	The exact 0x128-byte private text-object prefix preserves its four-slot declaration and raw remainder around the original draw operands.
+field	TextObject_DrawGlyphQuads|field:N.fa|fa	positionX	keep	The original signed halfword at 0xa supplies the text-object translation X operand.
+field	TextObject_DrawGlyphQuads|field:N.fc|fc	positionY	keep	The original signed halfword at 0xc supplies the text-object translation Y operand.
+field	TextObject_DrawGlyphQuads|field:N.f10|f10	positionZ	keep	The original word at 0x10 supplies the text-object translation Z operand.
+field	TextObject_DrawGlyphQuads|field:N.f14|f14	glyphTextureAddress	keep	The original shifts this texture address by three into the GX texture parameter word.
+field	TextObject_DrawGlyphQuads|field:N.f1c|f1c	revealDelay	keep	The creation receiver stores the text reveal delay at 0x1c and drawing returns while it is nonzero.
+field	TextObject_DrawGlyphQuads|field:N.f20_0|f20_0	visible	keep	The original returns before drawing when this visibility bit is clear.
+field	TextObject_DrawGlyphQuads|field:N.e|e	glyphSlots	keep	The original four-slot declaration projects glyph records beginning at 0x24 while traversal retains its occupied-bit terminator and unchecked continuation.
+field	TextObject_DrawGlyphQuads|field:N.f124|f124	vertexColor	keep	The original unsigned halfword at 0x124 is written to the GX color register.
+field	TextObject_DrawGlyphQuads|field:N.f126|f126	polygonAlpha	keep	The original loads the alpha byte at 0x126 and shifts the complete byte into polygon attributes without an additional mask.
+param	TextObject_DrawGlyphQuads|param:TextObject_DrawGlyphQuads|o	textObject	keep	The original argument supplies visibility, reveal timing, position, glyph slots and GX attributes.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line32|i	glyphIndex	keep	The original index advances through occupied glyph slots without a declared-array bound check.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line34|p444	matrixPushRegister	keep	The original pointer targets GX matrix-push address 0x04000444 and brackets glyph translations with the paired matrix pops.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line35|p470	translationRegister	keep	The original pointer targets GX address 0x04000470 and receives three translation operands.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line36|p488	textureCoordinateRegister	keep	The original pointer targets GX address 0x04000488 and receives packed glyph texture coordinates.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line37|p48c	vertex16Register	keep	The original pointer targets GX address 0x0400048c and receives paired vertex coordinates and Z words.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line38|p448	matrixPopRegister	keep	The original pointer targets GX address 0x04000448 and receives the matrix pop count.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line51|l_fa	textOriginX	keep	This local retains the signed text-object X before the original translation writes.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line52|l_f10	textOriginZ	keep	This local retains the text-object Z before the original translation writes.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line53|l_fc	textOriginY	keep	This local retains the signed text-object Y before the original translation writes.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line66|e	glyphSlot	keep	The original block local points at the current four-byte glyph record.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line69|r	glyphPaletteAddress	keep	The original local receives Text_GetGlyphPaletteAddress before applying the glyph palette offset.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line72|v0	packedTextureTopV	keep	The original local holds the glyph texture top V component in the upper halfword.
+local	TextObject_DrawGlyphQuads|local:TextObject_DrawGlyphQuads:line73|v1	packedTextureBottomV	keep	The original local holds the next glyph-row V component in the upper halfword.
+field	Obj_CalculateListWindowWidth|field:Lst.n|n	rowCount	keep	The original byte at offset zero bounds both row-width scans.
+field	Obj_CalculateListWindowWidth|field:Lst.s|s	primaryTextInputs	keep	The original 128-pointer first-column array supplies primary text width measurement.
+field	Obj_CalculateListWindowWidth|field:Lst.t|t	secondaryTextOrValues	keep	The original second 128-carrier column is measured as encoded text or passed as a numeric formatting carrier according to the low format bit.
+field	Obj_CalculateListWindowWidth|field:Lst.b50c0|b50c0	formatSecondaryValues	keep	The original low bit selects formatted-value width rather than encoded-text width for secondary inputs.
+type	Obj_CalculateListWindowWidth|type|Lst	ListWidthRowInputsPrefixView	keep	The exact 0x510-byte row-input prefix exposes both 128-carrier columns and their format bit while retaining raw intervening fields.
+field	Obj_CalculateListWindowWidth|field:Obj.w14|w14	windowWidthPixels	keep	The original writes the final bounded window width to unsigned halfword 0x14.
+field	Obj_CalculateListWindowWidth|field:Obj.f678|f678	widthCalculationMode	keep	The original mode selects direct configured width or row-content measurement.
+field	Obj_CalculateListWindowWidth|field:Obj.f67c|f67c	listLayoutMode	keep	The original layout mode selects six extra pixels and optional extra-text width measurement.
+field	Obj_CalculateListWindowWidth|field:Obj.b68d|b68d	visibleChoiceRowCount	keep	The original compares visible-row count with total rows to include scrollbar width.
+type	Obj_CalculateListWindowWidth|type|Obj	ListWidthWindowPrefixView	keep	The exact 0x690-byte private list prefix exposes width, width mode, layout mode and visible rows without classifying its gaps.
+field	Obj_CalculateListWindowWidth|field:Cfg.h18|h18	configuredWidthPixels	keep	The original halfword supplies direct width or the initial measured-width bound depending on width mode.
+field	Obj_CalculateListWindowWidth|field:Cfg.f2c|f2c	secondaryTextAlignmentMode	keep	The original column mode selects combined per-row widths or a separately measured secondary column.
+field	Obj_CalculateListWindowWidth|field:Cfg.b30|b30	columnGapPixels	keep	The row-layout consumer identifies this byte as the gap added between text columns.
+field	Obj_CalculateListWindowWidth|field:Cfg.b31|b31	rightPaddingPixels	keep	The row-layout consumer identifies this byte as the secondary-column right padding.
+field	Obj_CalculateListWindowWidth|field:Cfg.f34|f34	extraTextString	keep	The list constructor uses this same pointer for the extra text object measured in layout mode 2.
+field	Obj_CalculateListWindowWidth|field:Cfg.b38|b38	minimumWindowWidthPixels	keep	The original byte raises the final measured window width when it exceeds the current value.
+type	Obj_CalculateListWindowWidth|type|Cfg	ListWidthConfigurationPrefixView	keep	The exact 0x3c-byte configuration prefix exposes width bounds and column-layout operands while preserving its unused fields.
+param	Obj_CalculateListWindowWidth|param:Text_GetLineWidth|s	encodedText	keep	The original width receiver scans encoded text tokens from this pointer and returns a byte width.
+param	Obj_CalculateListWindowWidth|param:Text_GetFormattedValueWidth|s	valueCarrier	keep	The original receiver stores this physical r0 carrier as the numeric value operand before formatting and measuring encoded text.
+param	Obj_CalculateListWindowWidth|param:Obj_CalculateListWindowWidth|o0	listWindow	keep	The original first argument receives the final unsigned window width.
+param	Obj_CalculateListWindowWidth|param:Obj_CalculateListWindowWidth|c0	widthConfiguration	keep	The original second argument supplies configured bounds, column layout and extra text.
+param	Obj_CalculateListWindowWidth|param:Obj_CalculateListWindowWidth|l0	rowInputs	keep	The original third argument supplies row count, primary text and secondary text-or-value carriers.
+param	Obj_CalculateListWindowWidth|param:Obj_CalculateListWindowWidth|minw0	minimumWidthPixels	keep	The original signed fourth argument raises the resulting window width in both width calculation paths.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line39|l	rowData	keep	This local retains the input row columns and their row count for both scans.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line40|c	configuration	keep	This local retains the width bounds and secondary-column layout configuration.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line41|o	window	keep	This local retains the window whose width and layout modes are examined and whose width is updated.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line42|i	rowIndex	keep	The original signed index traverses row width inputs until the byte row count.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line43|w	rowWidthPixels	keep	The original row-width temporary retains eight-bit narrowing after each added secondary width and column spacing.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line44|maxw	maximumContentWidthPixels	keep	The original accumulator starts at configured width and retains the maximum measured content width.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line46|minw	minimumWidthBound	keep	This local retains the signed caller minimum used to raise the final window width.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line47|extra	layoutExtraWidthPixels	keep	The original byte local adds six pixels for list layout mode 2 and zero otherwise.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line48|t	candidateWidthPixels	keep	The original local carries secondary-column or extra-text width candidates for maximum comparisons.
+local	Obj_CalculateListWindowWidth|local:Obj_CalculateListWindowWidth:line52|h	configuredWidthPixels	keep	The original local receives the configured halfword width used directly by modes zero and two.

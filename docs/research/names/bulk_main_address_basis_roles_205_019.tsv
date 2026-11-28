@@ -1,0 +1,1 @@
+data	data_0211996c	gPowerOfTwoThresholdTableCopies	keep	The complete original 0x58-byte owner consists exactly of two byte-identical eleven-word copies of gEfxTextureDimensionExponentThresholds containing unsigned powers of two from one through 1024, without asserting a runtime user.

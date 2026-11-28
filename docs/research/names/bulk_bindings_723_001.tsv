@@ -1,0 +1,124 @@
+param	WmReceiveFifo|param:DC_InvalidateRange|p	address	keep	The original cache operation receives the callback-message or shared-buffer address in r0.
+param	WmReceiveFifo|param:DC_InvalidateRange|n	byteCount	keep	The original cache invalidation length is supplied in r1, including 0x100 and 0x800 byte ranges.
+param	WmReceiveFifo|param:DC_StoreRange|p	address	keep	The original cache operation receives the callback-message or shared-buffer address in r0.
+param	WmReceiveFifo|param:DC_StoreRange|n	byteCount	keep	The original cache store receives the 0x100-byte callback extent in r1.
+param	WmReceiveFifo|param:MI_CpuFill8|p	destination	keep	The original operation receives the synthesized callback storage as its destination.
+param	WmReceiveFifo|param:MI_CpuFill8|v	fillValue	keep	The original clear operation supplies zero as the fill value while preserving the existing declaration type.
+param	WmReceiveFifo|param:MI_CpuFill8|n	byteCount	keep	The original byte clear receives its exact 0x44-byte callback-header extent in r2.
+param	WmReceiveFifo|param:MI_CpuCopy8|n	byteCount	keep	The original byte copy receives six metadata bytes in r2.
+param	WmReceiveFifo|param:MIi_CpuCopy16|a	source	keep	The original halfword copy receives the command callback-tail source in r0.
+param	WmReceiveFifo|param:MIi_CpuCopy16|b	destination	keep	The original operation receives the synthesized callback storage as its destination.
+param	WmReceiveFifo|param:MIi_CpuCopy16|n	byteCount	keep	The original halfword copy receives the callback-tail extent 0x18 in r2.
+param	WmReceiveFifo|param:MIi_CpuClear16|a	fillValue	keep	The original clear operation supplies zero as the fill value while preserving the existing declaration type.
+param	WmReceiveFifo|param:MIi_CpuClear16|b	destination	keep	The original operation receives the synthesized callback storage as its destination.
+param	WmReceiveFifo|param:MIi_CpuClear16|n	byteCount	keep	The original halfword clear receives the callback-tail extent 0x18 in r2.
+field	OS_InitThread|field:G.f8|f8	currentThreadAddress	keep	The original stores the address of gOsCurrentThread at aggregate offset 0x8.
+field	OS_InitThread|field:G.fc|fc	initializationFlag	keep	The original returns on nonzero offset 0xc and sets that word before thread initialization.
+field	OS_InitThread|field:G.f28|f28	currentThread	keep	The original installs gOsLauncherThread in the current-thread word at aggregate 0x28.
+field	OS_InitThread|field:G.f2c|f2c	threadListHead	keep	The original seeds aggregate 0x2c with the launcher thread and the selector follows this list.
+field	OS_InitThread|field:G.f98|f98	idleThreadState	keep	The final store marks idle-thread offset 0x64 runnable through aggregate 0x98.
+field	OS_InitThread|field:G.fa4|fa4	idleThreadPriority	keep	The final store sets idle-thread priority offset 0x70 to 0x20 through aggregate 0xa4.
+field	OS_InitThread|field:G.f158|f158	launcherThreadState	keep	The original initializes launcher-thread offset 0x64 to runnable state one.
+field	OS_InitThread|field:G.f15c|f15c	launcherThreadNext	keep	The original clears launcher-thread link offset 0x68 used by the thread selector.
+field	OS_InitThread|field:G.f160|f160	launcherThreadId	keep	The original clears launcher-thread ID offset 0x6c, matching OS_CreateThread.
+field	OS_InitThread|field:G.f164|f164	launcherThreadPriority	keep	The original initializes launcher-thread priority offset 0x70 to 0x10.
+field	OS_InitThread|field:G.f184|f184	launcherStackLowAddress	keep	The original computes the low stack address and writes the low guard at that address.
+field	OS_InitThread|field:G.f188|f188	launcherStackHighAddress	keep	The original computes the exclusive high stack address and writes the high guard four bytes before it.
+field	OS_InitThread|field:G.f18c|f18c	launcherStackWarningOffset	keep	The original clears launcher-thread stack warning offset 0x98.
+field	OS_InitThread|field:G.f190|f190	launcherJoinQueueHead	keep	The original clears launcher-thread join-queue head offset 0x9c, matching OS_CreateThread.
+field	OS_InitThread|field:G.f194|f194	launcherJoinQueueTail	keep	The original clears launcher-thread join-queue tail offset 0xa0, matching OS_CreateThread.
+local	OS_InitThread|local:OS_InitThread:line47|sz	launcherStackByteCount	keep	The original signed stack-size operand controls the preserved low-stack-address calculation.
+local	OS_InitThread|local:OS_InitThread:line49|stackLo	launcherStackLowAddress	keep	This local holds the computed low stack address stored at aggregate 0x184 and used for the low guard.
+field	Task_Create|field:T.st|st	taskState	keep	The original resets byte 0x2, which Task_RunAll tests for runnable zero and releases at one.
+field	Task_Create|field:T.f8|f8	context	keep	The original clears task word 0x8, where EventScript_CreateTask installs its separately allocated context.
+field	Task_Create|field:T.fc|fc	yieldCallback	keep	The original installs either the direct-task no-op or the native yield entry invoked by Task_Pause.
+field	Task_Create|field:T.f10|f10	directEntryPoint	keep	The original installs this callback for direct tasks and clears it for saved-context tasks.
+field	Task_Create|field:T.f18|f18	creatorTask	keep	The original stores gCurrentTask at task offset 0x18 before insertion.
+field	Task_Create|field:T.f1c|f1c	contextR4	keep	The original initializes saved r4 at task 0x1c with the entry point restored by the native context switch.
+field	Task_Create|field:T.f20|f20	contextR5	keep	The original initializes saved r5 at task 0x20 with the task pointer used by the entry trampoline.
+field	Task_Create|field:T.f3c|f3c	contextStackPointer	keep	The original initializes task 0x3c as saved sp within the context restored from 0x1c.
+field	Task_Create|field:T.f44|f44	preResumeCallback	keep	The original clears word 0x44, which Task_RunAll invokes immediately before saved-context resumption.
+field	Task_Create|field:T.f48|f48	postResumeCallback	keep	The original clears word 0x48, which Task_RunAll invokes immediately after saved-context resumption.
+field	Task_Create|field:T.f4c|f4c	resumeDelayFrames	keep	The frame-driven scheduler decrements this signed word and replaces it with the native context-switch return value.
+field	Task_Create|field:T.f50|f50	stackByteCount	keep	The original retains the signed stack-size operand at 0x50 for saved-sp initialization.
+param	Task_Create|param:Mem_AllocFromHeap|a	heapId	keep	The original first operand is forwarded unchanged to the heap allocator.
+param	Task_Create|param:Mem_AllocFromHeap|b	byteCount	keep	The original allocator receives the aligned nonnegative allocation byte count in r1.
+param	Task_Create|param:Mem_AllocFromHeap|c	unusedParameter	keep	The original allocator ignores r2 while this constructor passes one.
+param	Task_Create|param:Mem_AllocFromHeap|d	fromFront	keep	The original allocator selects positive versus negative heap alignment from its fourth operand.
+param	Task_Create|param:Task_InitializeResumeContext|p	resumeContext	keep	The original forwards task offset 0x1c to the native saved-register initializer.
+param	Task_Create|param:Task_Create|a	heapId	keep	The original first operand is forwarded unchanged to the heap allocator.
+param	Task_Create|param:Task_Create|fn	entryPoint	keep	The original function operand supplies either the direct callback or the entry point restored into r4.
+param	Task_Create|param:Task_Create|stk	stackByteCount	keep	The original retains the signed stack-size operand at 0x50 for saved-sp initialization.
+local	Task_Create|local:Task_Create:line18|t	task	keep	The original task pointer selects the record whose callback, context and runnable state are initialized.
+local	Task_Create|local:Task_Create:line19|h	listHead	keep	This local retains the existing task-list head before ordered insertion.
+local	Task_Create|local:Task_Create:line20|p	insertionCursor	keep	This local traverses the task list until the signed task-ID insertion position.
+local	Task_Create|local:Task_Create:line21|n	nextTask	keep	This local retains the next task used by ordered insertion tests.
+local	Task_Create|local:Task_Create:line22|sz	allocationByteCount	keep	This local holds the aligned allocation size and is made nonnegative before allocation.
+local	Task_Create|local:Task_Create:line23|fl	allocateFromFront	keep	This local supplies the allocator front-or-back flag derived from the signed allocation calculation.
+field	Task_ReplaceFunctionAndRestart|field:T.st|st	taskState	keep	The original resets byte 0x2, which Task_RunAll tests for runnable zero and releases at one.
+field	Task_ReplaceFunctionAndRestart|field:T.f8|f8	context	keep	The original clears task word 0x8, where EventScript_CreateTask installs its separately allocated context.
+field	Task_ReplaceFunctionAndRestart|field:T.f10|f10	directEntryPoint	keep	The original installs this callback for direct tasks and clears it for saved-context tasks.
+field	Task_ReplaceFunctionAndRestart|field:T.f1c|f1c	contextR4	keep	The original initializes saved r4 at task 0x1c with the entry point restored by the native context switch.
+field	Task_ReplaceFunctionAndRestart|field:T.f20|f20	contextR5	keep	The original initializes saved r5 at task 0x20 with the task pointer used by the entry trampoline.
+field	Task_ReplaceFunctionAndRestart|field:T.f3c|f3c	contextStackPointer	keep	The original initializes task 0x3c as saved sp within the context restored from 0x1c.
+field	Task_ReplaceFunctionAndRestart|field:T.f4c|f4c	resumeDelayFrames	keep	The frame-driven scheduler decrements this signed word and replaces it with the native context-switch return value.
+field	Task_ReplaceFunctionAndRestart|field:T.f50|f50	stackByteCount	keep	The original retains the signed stack-size operand at 0x50 for saved-sp initialization.
+param	Task_ReplaceFunctionAndRestart|param:Task_InitializeResumeContext|p	resumeContext	keep	The original forwards task offset 0x1c to the native saved-register initializer.
+param	Task_ReplaceFunctionAndRestart|param:Task_ReplaceFunctionAndRestart|t	task	keep	The original task pointer selects the record whose callback, context and runnable state are initialized.
+param	Task_ReplaceFunctionAndRestart|param:Task_ReplaceFunctionAndRestart|fn	entryPoint	keep	The original function operand supplies either the direct callback or the entry point restored into r4.
+field	FS_LoadArchive|field:O.f28|f28	baseAddress	keep	The original stores the memory base at 0x28, which memory transfer callbacks add to transfer positions.
+field	FS_LoadArchive|field:O.f2c|f2c	fatOffset	keep	The original installs the FAT offset used by the eight-byte entry lookup in FSi_OpenFileFastCommand.
+field	FS_LoadArchive|field:O.f30|f30	fatByteCount	keep	The ROM initializer supplies the FAT byte length used to bound file-entry offsets.
+field	FS_LoadArchive|field:O.f34|f34	fntOffset	keep	The original installs the FNT offset used by FSi_SeekDirCommand.
+field	FS_LoadArchive|field:O.f38|f38	fntByteCount	keep	The original ROM caller supplies the FNT byte length for archive offset 0x38.
+field	FS_LoadArchive|field:O.f3c|f3c	initialFatOffset	keep	The original duplicates the supplied FAT offset into archive words 0x2c and 0x3c.
+field	FS_LoadArchive|field:O.f40|f40	initialFntOffset	keep	The original duplicates the supplied FNT offset into archive words 0x34 and 0x40.
+field	FS_LoadArchive|field:O.f48|f48	readCallback	keep	The original selects the supplied reader or FSi_ReadMemCallback and installs it at archive 0x48.
+field	FS_LoadArchive|field:O.f4c|f4c	writeCallback	keep	The original selects the supplied writer or FSi_WriteMemCallback and installs it at archive 0x4c.
+field	FS_LoadArchive|field:O.f50|f50	tableReadCallback	keep	The original copies the selected reader into archive 0x50, which FSi_ReadTable invokes.
+param	FS_LoadArchive|param:FS_LoadArchive|o	archive	keep	The first original operand supplies the archive record initialized with table geometry and callbacks.
+param	FS_LoadArchive|param:FS_LoadArchive|a	baseAddress	keep	The original stores the memory base at 0x28, which memory transfer callbacks add to transfer positions.
+param	FS_LoadArchive|param:FS_LoadArchive|b	fatOffset	keep	The original installs the FAT offset used by the eight-byte entry lookup in FSi_OpenFileFastCommand.
+param	FS_LoadArchive|param:FS_LoadArchive|c	fatByteCount	keep	The ROM initializer supplies the FAT byte length used to bound file-entry offsets.
+param	FS_LoadArchive|param:FS_LoadArchive|d	fntOffset	keep	The original installs the FNT offset used by FSi_SeekDirCommand.
+param	FS_LoadArchive|param:FS_LoadArchive|e	fntByteCount	keep	The original ROM caller supplies the FNT byte length for archive offset 0x38.
+param	FS_LoadArchive|param:FS_LoadArchive|f	readCallback	keep	The original selects the supplied reader or FSi_ReadMemCallback and installs it at archive 0x48.
+param	FS_LoadArchive|param:FS_LoadArchive|g	writeCallback	keep	The original selects the supplied writer or FSi_WriteMemCallback and installs it at archive 0x4c.
+field	EventScript_CreateMessageWindowTask|field:O.f8|f8	windowId	keep	The original updater stores the created message-window ID at context 0x8 for polling and destruction.
+field	EventScript_CreateMessageWindowTask|field:O.fd|fd	taskState	keep	The original clears context byte 0xd, which the corresponding update routine dispatches as its task state.
+field	EventScript_CreateMessageWindowTask|field:O.f10|f10	messageIndex	keep	The original combines command bytes 2 and 3 into the halfword passed to EventMessage_ReadRecord.
+field	EventScript_CreateMessageWindowTask|field:O.f13|f13	titleSelectorCode	keep	The updater reads context byte 0x13 for optional title lookup and title selector construction.
+field	EventScript_CreateMessageWindowTask|field:O.f14|f14	yPlacementOffset	keep	The updater sign-extends the copied command byte and adds 0x10 to the Y placement operand.
+field	EventScript_CreateMessageWindowTask|field:O.f16|f16	scaleTransitionEnabled	keep	The copied command bit selects transition mode one, whose framed-window updater scales the window.
+field	EventScript_CreateMessageWindowTask|field:O.f18|f18	textAdvanceInputSuppressed	keep	The copied command high bit is forwarded to the message-window text advance suppression control.
+field	EventScript_CreateMessageWindowTask|field:O.f1a|f1a	choiceCancellationDisabled	keep	The copied command bit three is forwarded to the message-window choice cancellation control.
+field	EventScript_CreateMessageWindowTask|field:R.o|o	taskContext	keep	The original task word 0x8 points to the separately allocated event-task context.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateTask|a	contextByteCount	keep	EventScript_CreateTask allocates and clears the original requested context byte count.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateTask|b	entryPoint	keep	EventScript_CreateTask forwards this callback operand to the underlying direct Task_Create.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateTask|c	taskId	keep	The original loads the signed ID from the event resource header and forwards it to Task_Create.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateTask|d	parentContext	keep	The original constructor stores the parent context and updates its child-task linkage.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateMessageWindowTask|a	eventContext	keep	The first original operand supplies the parent event context and resource-header task ID.
+param	EventScript_CreateMessageWindowTask|param:EventScript_CreateMessageWindowTask|b	command	keep	The original byte pointer supplies the decoded command operands.
+local	EventScript_CreateMessageWindowTask|local:EventScript_CreateMessageWindowTask:line9|r	task	keep	This local retains the created task whose word 0x8 holds the allocated context.
+local	EventScript_CreateMessageWindowTask|local:EventScript_CreateMessageWindowTask:line10|o	messageWindowContext	keep	This local selects the allocated context initialized for EventScript_UpdateMessageWindowTask.
+field	EventScript_CreateUnitEntranceTask|field:O.fd|fd	taskState	keep	The original clears context byte 0xd, which the corresponding update routine dispatches as its task state.
+field	EventScript_CreateUnitEntranceTask|field:O.f44|f44	assignedSelector	keep	The original updater forwards the nonzero byte at 0x44 to Unit_AssignUnusedSelector.
+field	EventScript_CreateUnitEntranceTask|field:O.f45|f45	placementTemplateIndex	keep	The original stores the physical resolver return byte, applies its sentinel replacement and narrows the header-count bound.
+field	EventScript_CreateUnitEntranceTask|field:O.f46|f46	tileX	keep	The resolved byte is forwarded as tile X to unit-template placement and tile-height lookup.
+field	EventScript_CreateUnitEntranceTask|field:O.f47|f47	tileY	keep	The resolved byte is forwarded as tile Y to unit-template placement and projection.
+field	EventScript_CreateUnitEntranceTask|field:O.f48|f48	entranceDirection	keep	The resolved byte selects the original X-or-Z displacement branch and supplies unit placement direction.
+field	EventScript_CreateUnitEntranceTask|field:O.f49|f49	entranceOffset	keep	The original updater adds or subtracts this resolved byte from the selected world-position axis.
+field	EventScript_CreateUnitEntranceTask|field:O.f4b|f4b	useTransitionEfx	keep	The copied command bit selects the updater transition-resource and sequence route.
+field	EventScript_CreateUnitEntranceTask|field:O.f4c|f4c	moveViewToEntrance	keep	The copied command bit gates entrance tile projection and the map-view move request.
+field	EventScript_CreateUnitEntranceTask|field:O.f4d|f4d	entranceSoundSelector	keep	The original conditional byte retains its high marker while the updater passes its low seven bits to SndPlayer_Start.
+field	EventScript_CreateUnitEntranceTask|field:R.o|o	taskContext	keep	The original task word 0x8 points to the separately allocated event-task context.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateTask|a	contextByteCount	keep	EventScript_CreateTask allocates and clears the original requested context byte count.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateTask|b	entryPoint	keep	EventScript_CreateTask forwards this callback operand to the underlying direct Task_Create.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateTask|c	taskId	keep	The original loads the signed ID from the event resource header and forwards it to Task_Create.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateTask|d	parentContext	keep	The original constructor stores the parent context and updates its child-task linkage.
+param	EventScript_CreateUnitEntranceTask|param:SaveData_GetByteVariable|a	variableIndex	keep	The original byte-variable getter receives the encoded command operand as its variable index.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_GetEntryDataHeaderValue|a	headerFieldIndex	keep	The original header getter receives selector two before the placement-template byte bound.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateUnitEntranceTask|a	eventContext	keep	The first original operand supplies the parent event context and resource-header task ID.
+param	EventScript_CreateUnitEntranceTask|param:EventScript_CreateUnitEntranceTask|b	command	keep	The original byte pointer supplies the decoded command operands.
+local	EventScript_CreateUnitEntranceTask|local:EventScript_CreateUnitEntranceTask:line11|r	task	keep	This local retains the created task whose word 0x8 holds the allocated context.
+local	EventScript_CreateUnitEntranceTask|local:EventScript_CreateUnitEntranceTask:line12|o	entranceContext	keep	This local selects the allocated context initialized for EventScript_UpdateUnitEntranceTask.

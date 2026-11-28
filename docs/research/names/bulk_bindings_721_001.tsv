@@ -1,0 +1,13 @@
+param	ItemInfo_AreTextTransfersComplete|param:Obj_PollGraphicsTransfer|a	textObjectId	keep	The original forwards each retained text-object ID in r0 to Obj_PollGraphicsTransfer, whose first operation is Obj_FindById.
+param	ItemInfo_PreviewEquipmentStats|param:Unit_CalculateEquipmentStats|p	statsOut	keep	The original passes gItemInfoComparisonStats in r0 and the receiver clears 0x10 bytes then writes eight halfword derived values.
+param	ItemInfo_PreviewEquipmentStats|param:Unit_CalculateEquipmentStats|a	unit	keep	The original passes the selected unit at state offset 0x14 in r1 to the property and derived-stat receiver.
+param	ItemInfo_PreviewEquipmentStats|param:Unit_CalculateEquipmentStats|b	equipmentOverride	keep	The original forwards r2 to each derived-property calculation as the optional equipment array replacing unit equipment.
+param	ItemInfo_PreviewEquipmentStats|param:ItemInfo_PreviewEquipmentStats|equipment	equipmentOverride	keep	The original forwards this carrier as the equipment override pointer and all three party-menu callers supply five halfword item IDs.
+param	ItemInfo_PollSharedGraphicsLoad|param:MenuGraphics_FinishResourceLoad|p	resourceLoad	keep	The original passes gItemInfoSharedObjPaletteLoad to the resource receiver that polls its file handle and installs copied payload storage.
+param	ItemInfo_PollSharedGraphicsLoad|param:MenuGraphics_FinishCharacterLoad|p	characterLoad	keep	The original passes gItemInfoSharedCharacterLoad to the receiver that installs the character buffer at 0x18 before ownership transfer.
+field	ItemInfo_RequestUnitViewTransition|field|f14	selectedUnit	keep	The original stores the incoming unit at state offset 0x14, matching ItemInfo_SetUnit and the unit-view task readers.
+param	ItemInfo_RequestUnitViewTransition|param:MenuTransition_Start|a	transitionMode	keep	The original passes mode zero in r0 and MenuTransition_Start stores that operand in the created or supplied task at 0x8.
+param	ItemInfo_RequestUnitViewTransition|param:MenuTransition_Start|b	task	keep	The original passes null in r1, selecting task creation rather than immediate execution with a supplied transition task.
+param	ItemInfo_RequestUnitViewTransition|param:ItemInfo_RequestUnitViewTransition|a	unit	keep	The original preserves this incoming unit across MenuTransition_Start and stores it at selected-unit offset 0x14 regardless of start result.
+param	ItemInfo_PreviousAbilityPage|param:Sound_PlayMenuEffect|a	effectId	keep	The original passes menu effect ID 8 after changing the previous ability page and requesting text redraw.
+param	ItemInfo_NextAbilityPage|param:Sound_PlayMenuEffect|a	effectId	keep	The original passes menu effect ID 8 after changing the next ability page and requesting text redraw.

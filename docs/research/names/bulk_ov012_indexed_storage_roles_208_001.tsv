@@ -1,0 +1,1 @@
+data	data_ov012_02137460	gCharaMakeLaterChoiceResultMessageStorage	keep	The original OV012 predecessor anchors plus unchecked choice stride four load the later result-message pairs into state 0x1c and 0x1e for Msg_GetString, preserving this twelve-byte span and its final four unclassified bytes.
