@@ -1635,7 +1635,7 @@ SpriteAnim_CompareProjectedDepth kind:function(arm,size=0xb8) addr:0x0204037c
 SpriteAnim_DrawAll kind:function(arm,size=0x14c) addr:0x02040434
 SpriteAnim_SetPaletteOverrideBuffer kind:function(arm,size=0x5c) addr:0x02040580
 SpriteAnim_TintPaletteOverride kind:function(arm,size=0x54) addr:0x020405dc
-func_02040630 kind:function(arm,size=0x10) addr:0x02040630
+SpriteResource_SetArchiveIndexLookupBaseWord kind:function(arm,size=0x10) addr:0x02040630
 SpriteAnim_AttachInstance kind:function(arm,size=0x18) addr:0x02040640
 SpriteAnim_DetachInstance kind:function(arm,size=0x18) addr:0x02040658
 SpriteInstance_SetScale kind:function(arm,size=0xc) addr:0x02040670
@@ -2986,7 +2986,7 @@ Battle_ApplySwappedSavedUnitPositions kind:function(arm,size=0x5c) addr:0x020831
 Battle_RestoreTemporaryUnitPositions kind:function(arm,size=0x5c) addr:0x020831d8
 Battle_FindPositionOverrideReplacementUnit kind:function(arm,size=0x2c) addr:0x02083234
 Battle_FindPositionOverrideOriginalUnit kind:function(arm,size=0x2c) addr:0x02083260
-func_0208328c kind:function(arm,size=0x2c) addr:0x0208328c
+Battle_SetUnitActionOrTransitionFlag kind:function(arm,size=0x2c) addr:0x0208328c
 Battle_RunActorResourceRefreshTask kind:function(arm,size=0x30) addr:0x020832b8
 Battle_StartActorResourceRefreshTask kind:function(arm,size=0x2c) addr:0x020832e8
 Battle_IsActorResourceRefreshTaskAbsent kind:function(arm,size=0x1c) addr:0x02083314
@@ -5006,7 +5006,7 @@ BattleScriptNative_FadeSoundPlayerVolume kind:function(arm,size=0x40) addr:0x020
 BattleScriptNative_UnloadSoundArchive kind:function(arm,size=0x24) addr:0x020d9f34
 BattleScriptNative_SetEfxOamSpriteDrawingSuppressed kind:function(arm,size=0x24) addr:0x020d9f58
 BattleScriptNative_GetActionUnitResultTileCoordinates kind:function(arm,size=0x58) addr:0x020d9f7c
-func_020d9fd4 kind:function(arm,size=0x40) addr:0x020d9fd4
+BattleScriptNative_SetUnitActionOrTransitionFlag kind:function(arm,size=0x40) addr:0x020d9fd4
 BattleScriptNative_GetUnitMovementSurfaceHeight kind:function(arm,size=0x64) addr:0x020da014
 BattleScriptNative_IsCurrentEffectSequenceActive kind:function(arm,size=0x34) addr:0x020da078
 BattleScriptNative_RefreshUnitResourceAndStatusIcons kind:function(arm,size=0x24) addr:0x020da0ac
@@ -6258,7 +6258,7 @@ gGxTextureFirstBankPageBaseView kind:data(any) addr:0x02118888
 gGxTextureSecondBankPageBaseView kind:data(any) addr:0x0211888a
 gGxTextureFirstBlockPageCountView kind:data(any) addr:0x0211888c
 SNDi_DecibelTable kind:data(any) addr:0x021189e8
-data_02118ae8 kind:data(any) addr:0x02118ae8
+gSndPitchTable kind:data(any) addr:0x02118ae8
 gSndVolumeTable kind:data(any) addr:0x021190e8
 gFsDefaultCommandHandlers kind:data(any) addr:0x021193bc
 gFsOverlayDefaultDigestKey kind:data(any) addr:0x021193e0
@@ -6457,7 +6457,7 @@ gGxDisplayState kind:data(any) addr:0x0211b980
 GXi_DmaId kind:data(any) addr:0x0211b984
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x0211b988
 gOsConsoleTypeCache kind:data(any) addr:0x0211b998
-data_0211b99c kind:data(any) addr:0x0211b99c
+gFsArchivePathSeparatorStorage kind:data(any) addr:0x0211b99c
 gFsRomArchiveName kind:data(any) addr:0x0211b9a0
 gFsOverlayDigestKeyState kind:data(any) addr:0x0211b9a4
 gDgtHash2RepeatedByteTestInputStorage kind:data(any) addr:0x0211b9ac

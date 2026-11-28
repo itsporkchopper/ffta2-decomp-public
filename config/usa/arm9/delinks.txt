@@ -5152,7 +5152,7 @@ src/main/SpriteAnim_SetUnsortedDrawEnabled.c:
     complete
     .text       start:0x02040350 end:0x0204037c
 
-src/main/func_02040630.c:
+src/main/SpriteResource_SetArchiveIndexLookupBaseWord.c:
     complete
     .text       start:0x02040630 end:0x02040640
 
@@ -10068,7 +10068,7 @@ src/main/Battle_FindPositionOverrideOriginalUnit.c:
     complete
     .text       start:0x02083260 end:0x0208328c
 
-src/main/func_0208328c.c:
+src/main/Battle_SetUnitActionOrTransitionFlag.c:
     complete
     .text       start:0x0208328c end:0x020832b8
 
@@ -17358,7 +17358,7 @@ src/main/BattleScriptNative_GetActionUnitResultTileCoordinates.c:
     complete
     .text       start:0x020d9f7c end:0x020d9fd4
 
-src/main/func_020d9fd4.c:
+src/main/BattleScriptNative_SetUnitActionOrTransitionFlag.c:
     complete
     .text       start:0x020d9fd4 end:0x020da014
 
