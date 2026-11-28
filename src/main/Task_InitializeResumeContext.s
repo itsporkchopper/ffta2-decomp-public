@@ -4,6 +4,8 @@
     .type Task_InitializeResumeContext, @function
     .global Task_ReturnToSchedulerForRestart
     .global Task_SwitchResumeContext
+    .global Task_ResumeTrampoline
+    .global Task_SaveContextAndYieldToScheduler
     .global Thread_CallOnStackWithArgumentArray
     .arm
 Task_InitializeResumeContext:
@@ -15,7 +17,7 @@ Task_InitializeResumeContext:
     str r11, [r0, #0x1c]
     str r12, [r0, #0x24]
     mov pc, lr
-.L_0201de60:
+Task_ResumeTrampoline:
     ldr lr, [pc, #0x88]
     mov r0, r5
     mov pc, r4
@@ -33,6 +35,7 @@ Task_SwitchResumeContext:
     stmia r0!, {r4-r11, sp, lr}
     ldmia r1!, {r4-r11, sp, lr}
     mov pc, lr
+Task_SaveContextAndYieldToScheduler:
     ldr r12, [pc, #0x50]
     ldr r1, [r12, #0x4]
     stmia r1!, {r4-r11, sp, lr}
@@ -56,5 +59,5 @@ Thread_CallOnStackWithArgumentArray:
     ldr sp, [r12, #-0x8]
     mov pc, lr
 .L_0201deec:
-    .word 0x0201de60 ; .L_0201de60
+    .word Task_ResumeTrampoline
     .size Task_InitializeResumeContext, .-Task_InitializeResumeContext

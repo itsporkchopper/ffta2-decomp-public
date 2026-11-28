@@ -10,6 +10,7 @@ extern T *gTaskListHead;
 extern T *gCurrentTask;
 extern T *Mem_AllocFromHeap(u32 heapId, s32 byteCount, u32 unusedParameter, s32 fromFront);
 extern void Task_NoopCallback(void);
+extern void Task_SaveContextAndYieldToScheduler(void);
 extern void Task_InitializeResumeContext(void *resumeContext);
 
 #pragma opt_propagation off
@@ -37,7 +38,7 @@ T *Task_Create(u32 heapId, u32 entryPoint, s32 stackByteCount, s16 id)
         if (allocationByteCount < 0) allocationByteCount = -allocationByteCount;
         task = Mem_AllocFromHeap(heapId, allocationByteCount, 1, allocateFromFront);
         task->type = 1;
-        task->yieldCallback = 0x201de9c;
+        task->yieldCallback = (u32)Task_SaveContextAndYieldToScheduler;
         task->resumeDelayFrames = 1;
         task->directEntryPoint = 0;
         task->preResumeCallback = 0;
