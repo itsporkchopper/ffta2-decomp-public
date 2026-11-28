@@ -1,0 +1,45 @@
+param	Unit_HasResettableType|param:Unit_GetProperty|r	unit	keep	The original Unit_GetProperty call receives the unit pointer in r0 and reads its type for selector 0x6.
+param	Unit_HasResettableType|param:Unit_GetProperty|id	propertyId	keep	The original selector in r1 is 0x6 for both type queries in the resettable-type predicate.
+param	Unit_HasResettableType|param:isz|r	unit	keep	The inline guard forwards this unit pointer to the original selector-0x6 query before testing zero.
+param	Unit_HasResettableType|param:Unit_HasResettableType|r	unit	keep	The original receiver supplies the unit whose nonzero type is accepted only for values 0x9d through 0xa2.
+field	Unit_ResetTypeAndBaseProperties|field:O.f6|f6	unitType	keep	The original reset writes byte 0x6 with type 0x34 after both zero-type and resettable-type guards.
+field	Unit_ResetTypeAndBaseProperties|field:O.fe|fe	primaryAbilityGroupId	keep	The original byte at 0xe receives data property 0x7a, matching Unit_InitRecord primary ability-group initialization.
+field	Unit_ResetTypeAndBaseProperties|field:O.f10|f10	labelMessageId	keep	The original halfword at 0x10 receives data property 0x4d, matching Unit_InitRecord label-message initialization.
+field	Unit_ResetTypeAndBaseProperties|field:O.f12|f12	helpContentKey	keep	The original halfword at 0x12 receives data property 0x4e, matching Unit_InitRecord help-content initialization.
+type	Unit_ResetTypeAndBaseProperties|type|O	UnitTypeResetRecordPrefixView	keep	The current 0x26-byte record prefix contains the original reset writes through byte 0x25 while retaining mixed stat bytes and padding.
+param	Unit_ResetTypeAndBaseProperties|param:zero6|t	unit	keep	The inline guard receives the unit pointer used by the original type-zero query before reset.
+param	Unit_ResetTypeAndBaseProperties|param:Unit_ResetTypeAndBaseProperties|o	unit	keep	The original receiver is the record reset in place and returned after its conditional battle-slot property update.
+field	Unit_ChangeType|field:UnitReinitConfigView.b2|b2	secondaryAbilityGroupId	keep	The original zeroed configuration byte at 0x2 is copied by Unit_InitRecord into the unit secondary ability-group byte at 0xf.
+field	Unit_ChangeType|field:UnitReinitConfigView.b3|b3	growthAdvanceCount	keep	The original zeroed configuration byte at 0x3 bounds the growth-stage advance loop in Unit_InitRecord.
+field	Unit_ChangeType|field:UnitReinitConfigView.h4|h4	equippedRAbilityId	keep	The original zeroed configuration halfword at 0x4 is copied by Unit_CopyConfigurationLoadout into equipped R ability offset 0x4e.
+field	Unit_ChangeType|field:UnitReinitConfigView.h6|h6	equippedPAbilityId	keep	The original zeroed configuration halfword at 0x6 is copied by Unit_CopyConfigurationLoadout into equipped P ability offset 0x50.
+field	Unit_ChangeType|field:UnitReinitConfigView.ha|ha	labelMessageIdOverride	keep	The original zeroed configuration halfword at 0xa conditionally overrides the label message in Unit_InitRecord when nonzero.
+field	Unit_ChangeType|field:UnitReinitConfigView.hc|hc	helpContentKeyOverride	keep	The original zeroed configuration halfword at 0xc conditionally overrides the help-content key in Unit_InitRecord when nonzero.
+param	Unit_ChangeType|param:Unit_GetProperty|o	unit	keep	The original property-query receiver is the unit record whose configuration, equipment and equipped abilities are preserved.
+param	Unit_ChangeType|param:Unit_GetProperty|n	propertyId	keep	The original second property-query operand selects each record value saved or rebuilt during type change.
+param	Unit_ChangeType|param:MI_CpuCopy8|src	source	keep	The original first copy operand supplies the source of each ten-byte equipment-array transfer.
+param	Unit_ChangeType|param:MI_CpuCopy8|dst	destination	keep	The original second copy operand supplies the destination of each ten-byte equipment-array transfer.
+param	Unit_ChangeType|param:MI_CpuCopy8|n	byteCount	keep	The original third copy operand is ten bytes for the five equipment halfwords.
+param	Unit_ChangeType|param:MI_CpuFill8|p	destination	keep	The original first fill operand supplies the configuration or valid-equipment scratch destination.
+param	Unit_ChangeType|param:MI_CpuFill8|v	fillValue	keep	The original second fill operand is zero for both scratch-array clears.
+param	Unit_ChangeType|param:MI_CpuFill8|n	byteCount	keep	The original third fill operand is 0x1c for configuration or ten bytes for valid-equipment scratch.
+param	Unit_ChangeType|param:Unit_ClearEquipmentSlots|a	unit	keep	The original equipment-clear receiver is the unit whose five slots are cleared before type reinitialization.
+param	Unit_ChangeType|param:Unit_InitRecord|a	unit	keep	The original initialization receiver is the same unit record being reinitialized for the requested type.
+param	Unit_ChangeType|param:Unit_InitRecord|s	config	keep	The original second initialization operand points to the local 0x1c-byte configuration while preserving its existing trailing storage.
+param	Unit_ChangeType|param:Unit_LearnPrimaryAbilities|a	unit	keep	The original primary-ability learning receiver is the reinitialized unit before saved equipped abilities are conditionally restored.
+param	Unit_ChangeType|param:Unit_HasFixedLoadoutAbilityGroup|a	unit	keep	The original fixed-loadout predicate receives the reinitialized unit before conditional restoration of its saved secondary group.
+param	Unit_ChangeType|param:Unit_HasLearnedAbility|a	unit	keep	The original learning predicate receives the reinitialized unit for both saved equipped-ability checks.
+param	Unit_ChangeType|param:Unit_HasLearnedAbility|b	abilityId	keep	The original second learning-predicate operand is the saved R or P ability ID before restoration.
+param	Unit_ChangeType|param:Unit_CheckEquipment|a	unit	keep	The original equipment-validation receiver is the reinitialized unit for full-array and incremental slot checks.
+param	Unit_ChangeType|param:Unit_CheckEquipment|buf	equipmentItems	keep	The original second validation operand points to a five-halfword equipment array in both complete and incremental checks.
+param	Unit_ChangeType|param:Unit_CheckEquipment|idx	checkSlotIndex	keep	The original slot operand is negative one for the full check or the loop index narrowed by signed eight-bit shifts for a slot check.
+param	Unit_ChangeType|param:Unit_SetEquipmentSlot|a	unit	keep	The original equipment-set receiver is the reinitialized unit receiving each retained valid item.
+param	Unit_ChangeType|param:Unit_SetEquipmentSlot|i	slotIndex	keep	The original equipment-set slot operand is the five-slot loop index masked to its low byte.
+param	Unit_ChangeType|param:Unit_SetEquipmentSlot|v	itemId	keep	The original item operand is the retained equipment halfword checked against the inclusive range one through 0x19b.
+param	Unit_ChangeType|param:Unit_SetEquipmentSlot|one	updateEquippedCount	keep	The original fourth equipment-set operand is one and the receiver uses it to update the inventory equipped count.
+local	Unit_ChangeType|local:Unit_ChangeType:line26|x28	originalRAbilityId	keep	The original local preserves property 0x28 as a halfword and restores equipped R ability offset 0x4e only after a learned-ability check.
+local	Unit_ChangeType|local:Unit_ChangeType:line26|x29	originalPAbilityId	keep	The original local preserves property 0x29 as a halfword and restores equipped P ability offset 0x50 only after a learned-ability check.
+local	Unit_ChangeType|local:Unit_ChangeType:line27|c	originalSecondaryAbilityGroupId	keep	The original byte local preserves property 0xb and conditionally restores it into secondary ability-group offset 0xf.
+local	Unit_ChangeType|local:Unit_ChangeType:line29|i	equipmentSlotIndex	keep	The original signed loop index visits five equipment slots for incremental validation and final restoration.
+field	PartyMenu_CommitUnitTypeChangeAndRefreshSprite|field:Self.p|p	selectedUnitSpriteEntry	keep	The original OV011 field at 0x6c points to the sprite entry whose first word supplies the unit and whose address is passed to both animation helpers.
+field	PartyMenu_CommitUnitTypeChangeAndRefreshSprite|field:Self.b60d|b60d	selectedUnitType	keep	The original OV011 byte at 0x60d receives the selected row type and is forwarded only on the ordinary Unit_ChangeType branch.

@@ -1,0 +1,21 @@
+field	EventScript_GetSceneMode|field|f8	sceneMode	keep	The original getter loads the scene-mode byte at storage offset eight and EventScript_UpdateTask branches on that result.
+field	EventScript_SetSceneMode|field|f8	sceneMode	keep	The original setter writes the scene-mode byte at storage offset eight used by scene-mode sequence routing.
+param	EventScript_SetSceneMode|param:EventScript_SetSceneMode|v	sceneMode	keep	The original input is stored with byte width at scene-state offset eight.
+param	EventScript_SetSceneActionMode|param:EventScript_SetSceneActionMode|v	sceneActionMode	keep	The original input is stored as saved event-state byte four and scene-action and queue paths query that byte.
+field	EventScript_GetSceneTransitionState|field|f4	sceneTransitionState	keep	The original getter sign-extends the transition halfword at storage offset four for EventScript_ProcessSceneTransition.
+field	EventScript_SetSceneTransitionState|field|f4	sceneTransitionState	keep	The original setter writes the transition halfword at storage offset four used by map-load and teardown state routing.
+param	EventScript_SetSceneTransitionState|param:EventScript_SetSceneTransitionState|v	sceneTransitionState	keep	The original input retains its signed halfword declaration and is stored at transition-state offset four.
+field	EventScript_GetSceneResourceEntryId|field:G.h20|h20	sceneResourceEntryId	keep	The original halfword at resource offset 0x20 is installed by EventScript_ResetAndSelectSceneResources and read as the selected scene-resource entry.
+type	EventScript_GetSceneResourceEntryId|type|G	EventResourceSelectionPrefixView	keep	The declared 0x24-byte resource prefix retains eight raw words and exposes only the selected-entry halfword at 0x20.
+local	EventScript_GetSceneResourceEntryId|local:EventScript_GetSceneResourceEntryId:line6|r	sceneResourceEntryId	keep	The original local returns zero for loaded halfword values zero and 0xffff while retaining all other values.
+field	EventScript_SetSceneResourceEntryId|field:G.h20|h20	sceneResourceEntryId	keep	The original setter writes the same selected-entry halfword at resource offset 0x20 without added validation.
+type	EventScript_SetSceneResourceEntryId|type|G	EventResourceSelectionPrefixView	keep	The declared 0x24-byte resource prefix retains its raw words and selected-entry halfword without enlarging storage.
+param	EventScript_SetSceneResourceEntryId|param:EventScript_SetSceneResourceEntryId|a	sceneResourceEntryId	keep	The original input is stored directly as the selected scene-resource halfword at offset 0x20.
+field	EventScript_GetPendingSceneResourceEntryId|field:G.f32|f32	pendingSceneResourceEntryId	keep	The original pending halfword at state offset 0x32 is read by EventScript_ProcessSceneAction and reset to 0xffff before resource selection.
+type	EventScript_GetPendingSceneResourceEntryId|type|G	EventScriptPendingResourceStatePrefixView	keep	The declared 0x40-byte state prefix reaches the pending halfword while preserving the other raw fields and intervals.
+field	EventScript_SetPendingSceneResourceEntryId|field:G.f32|f32	pendingSceneResourceEntryId	keep	The original setter writes the same pending-resource halfword at state offset 0x32 consumed by scene-action processing.
+type	EventScript_SetPendingSceneResourceEntryId|type|G	EventScriptPendingResourceStatePrefixView	keep	The declared 0x40-byte state prefix retains unrelated words and byte intervals around the pending halfword.
+param	EventScript_SetPendingSceneResourceEntryId|param:EventScript_SetPendingSceneResourceEntryId|v	pendingSceneResourceEntryId	keep	The original input is stored as an unchecked unsigned halfword while the scene-action consumer retains its 0xffff sentinel.
+field	EventScript_GetPendingSceneRequest|field|f6	pendingSceneRequest	keep	The original getter loads the unsigned request halfword at offset six and EventScript_RunScene separates its low fifteen bits from bit 0x8000.
+field	EventScript_SetPendingSceneRequest|field|f6	pendingSceneRequest	keep	The original setter writes the request halfword at offset six consumed by Scene_RequestChange and the separate 0x8000 test.
+param	EventScript_SetPendingSceneRequest|param:EventScript_SetPendingSceneRequest|v	pendingSceneRequest	keep	The original input is stored with unsigned halfword width at pending-request offset six.
