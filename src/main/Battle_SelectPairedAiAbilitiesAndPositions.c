@@ -3,7 +3,7 @@
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-typedef struct PairedAiActionCandidatePrefixView { struct PairedAiActionCandidatePrefixView *next; u8 p0[0xc]; u32 targetUnit; u32 f14; u32 f18; u32 f1c; u32 f20; u16 abilityId; } PairedAiActionCandidatePrefixView;
+typedef struct PairedAiActionCandidatePrefixView { struct PairedAiActionCandidatePrefixView *next; u8 p0[0xc]; u32 targetUnit; u32 score; u32 evaluatedOutcomeFlags; u32 baselineOutcomeFlags; u32 candidateFlags; u16 abilityId; } PairedAiActionCandidatePrefixView;
 typedef struct { u32 unit; u16 abilityId; u16 pad; } PairedAiAbilityEntry;
 typedef struct { u8 tileX, tileY; } PairedAiTilePair;
 typedef struct { u32 selectionResult; u8 targetTileX, targetTileY, originTileX, originTileY, fallbackDestinationX, fallbackDestinationY, pa, pb; } PairedAiPositionSelectionResultView;
@@ -13,13 +13,13 @@ extern s32 Ability_IsKindTen(u32 abilityId);
 extern u8 *Unit_GetProperty(u32 unit, s32 propertyId);
 extern void Battle_ToggleAiWorkingListBank(u8 *aiContext);
 extern u8 *Battle_GetCurrentAiAbilityList(u8 *aiContext);
-extern void List_RemoveAllAndUpdateHead(u8 *s);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
-extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
-extern s32 Battle_BuildFilteredAiAbilityList(u8 *s, s32 a);
-extern s32 Unit_TestFlag(u32 a, s32 b);
-extern s32 Battle_BuildAiActionCandidatesForUnits(u8 *s, s32 a, s32 b, s32 c, u32 d);
+extern void List_RemoveAllAndUpdateHead(u8 *listHeadAddress);
+extern void MI_CpuFill8(void *destination, s32 fillByte, s32 byteCount);
+extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 unit, u8 *recordsOut, s32 recordCapacity, s32 applyRestrictedAbilityFilter, s32 e, u16 *abilityEvaluationFlagsOut);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern s32 Battle_BuildFilteredAiAbilityList(u8 *aiContext, s32 filterOptions);
+extern s32 Unit_TestFlag(u32 unit, s32 flagIndex);
+extern s32 Battle_BuildAiActionCandidatesForUnits(u8 *aiContext, s32 targetFilterMask, s32 invertComparisonResult, s32 randomizeComparisonResult, u32 comparisonReferenceUnit);
 extern void Battle_ScoreAndSortAiActionCandidates(u8 *aiContext, s32 scoreModeAndFlags);
 extern s32 Battle_SelectAiActionAbilityAndPosition(u8 *aiContext, s32 primarySortMode, s32 secondarySortMode, s32 candidateLimit, u16 *abilityIdOut, u8 *targetTileOut, u8 *originOrFallbackTileOut);
 extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(u8 *aiContext, s32 abilityId, s32 targetUnit, s32 primarySortMode, s32 secondarySortMode, u8 *targetTileOut, u8 *originTileOut, u8 *currentOriginTile, u8 *fallbackDestinationTile);
