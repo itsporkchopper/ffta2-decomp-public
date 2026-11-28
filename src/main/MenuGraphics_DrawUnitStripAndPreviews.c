@@ -58,8 +58,8 @@ extern MenuGraphicsBufferCopyCacheEntryView *MenuGraphics_FindCachedBufferCopyBy
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#define XP(idx) ((s16)((((idx) << 3) + 0x7c) - ((gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1) << 3)))
-#define FC (gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups)
+#define STRIP_MARKER_X(idx) ((s16)((((idx) << 3) + 0x7c) - ((gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1) << 3)))
+#define SHARED_SUB_OBJ_SPRITE_GROUPS (gMenuGraphicsSharedSubObjResource5LoadPrefix.spriteGroups)
 void MenuGraphics_DrawUnitStripAndPreviews(void)
 {
     MenuGraphicsUnitStripRenderStateView *unitStripState;
@@ -108,21 +108,21 @@ body:
             if ((stripEntry->statusIconCount == 1 || r6 != 0) && r4 != -1) {
                 r9 = (s8)(drawEntryIndex + 8);
                 if (stripEntry->statusIconCount == 1) r9 = -1;
-                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, UnitActor_GetStatusIconPaletteIndex(r4));
+                MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, UnitActor_GetStatusIconPaletteIndex(r4));
             }
             r9 = UnitActor_GetSelectedStatusIconOrdinal(stripEntry->statusIconAnimationPrefix);
             r4 = FX_ModS32(r9, 10);
             decimalQuotient = FX_DivS32(r9, 10);
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
             r4 = decimalQuotient;
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x13, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x13, 0x61, -1, 2, 3);
             r9 = stripEntry->statusIconCount;
             r4 = FX_ModS32(r9, 10);
             decimalQuotient = FX_DivS32(r9, 10);
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x26, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x26, 0x61, -1, 2, 3);
             r4 = decimalQuotient;
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
-            MenuGraphics_DrawSubSpriteGroup(FC + 0x230, 0x80, 0x5f, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x230, 0x80, 0x5f, -1, 2, -1);
             if (stripEntry->statusIconCount == 1 || r6 != 0) {
                 if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.cachedStatusFlag == stripEntry->selectedStatusFlag && gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.statusTextObjectId != -1) goto L7398;
                 r4 = (u16)(stripEntry->selectedStatusFlag + 0x2ee0);
@@ -141,7 +141,7 @@ body:
             }
         } else {
             if (r6 != 0 && r4 != -1) {
-                MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0xf) << 3), (s16)(stripEntry->drawX - 8), (s16)(stripEntry->statusIconYOffset + 0x86), (s8)(drawEntryIndex + 8), 1, UnitActor_GetStatusIconPaletteIndex(r4));
+                MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0xf) << 3), (s16)(stripEntry->drawX - 8), (s16)(stripEntry->statusIconYOffset + 0x86), (s8)(drawEntryIndex + 8), 1, UnitActor_GetStatusIconPaletteIndex(r4));
             }
         }
     }
@@ -155,18 +155,18 @@ L7398:
             if (unitFlagTestPassed != 0) r4 = 1;
         }
         if (r4 != 0) {
-            MenuGraphics_DrawSubSpriteGroup(FC + 0x240, 0x80, 0x5f, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x240, 0x80, 0x5f, -1, 2, -1);
         } else {
             r9 = Unit_GetProperty(centerUnit, 0xe);
             r4 = FX_ModS32(r9, 10);
             decimalQuotient = FX_DivS32(r9, 10);
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
             r4 = decimalQuotient;
-            MenuGraphics_DrawSubSpriteGroup(FC + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
             if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripEntries[4].alternateSpriteVariant == 1) {
-                MenuGraphics_DrawSubSpriteGroup(FC + 0x250, 0x80, 0x5f, -1, 2, -1);
+                MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x250, 0x80, 0x5f, -1, 2, -1);
             } else {
-                MenuGraphics_DrawSubSpriteGroup(FC + 0x1d8, 0x80, 0x5f, -1, 2, -1);
+                MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x1d8, 0x80, 0x5f, -1, 2, -1);
             }
         }
         if (r6 == gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage.cachedDetailMessageId) {
@@ -240,7 +240,7 @@ L7754:
         r6 = 1;
         goto c78c4;
     b77a0:
-        indicatorSpriteGroup = FC + ((r6 + 0x26) << 3);
+        indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + ((r6 + 0x26) << 3);
         switch (gMenuGraphicsUnitPropertyIconStates[r6]) {
         case 0:
             MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, (s16)(gMenuGraphicsUnitStripPropertyIconLayout[0] + gMenuGraphicsUnitStripPropertyIconLayout[8] * drawWorkspace.propertyIconCounts[0]), gMenuGraphicsUnitStripPropertyIconLayout[1], -1, 2, -1);
@@ -265,17 +265,17 @@ L7754:
     c78c4:
         if ((s32)r6 < 9) goto b77a0;
         if (drawWorkspace.propertyIconCounts[0] != 0 || drawWorkspace.propertyIconCounts[1] != 0 || drawWorkspace.propertyIconCounts[2] != 0 || drawWorkspace.propertyIconCounts[3] != 0) {
-            MenuGraphics_DrawSubSpriteGroup(FC + 0x1d0, 0x80, 0x60, -1, 2, -1);
+            MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x1d0, 0x80, 0x60, -1, 2, -1);
         }
     }
     if (stripEntry->drawY >= 0xe6) goto next;
     if (drawEntryIndex == 4 && stripEntry->xStep == 0) {
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 5; else stripEntry->affineIndex = 1;
         if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
-            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 5);
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
+            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x258, stripEntry->drawX, stripEntry->drawY, 5);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
         } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFixedPointYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 5);
         }
         MenuGraphics_DrawSubSpritesWithFixedPointYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
         goto next;
@@ -284,10 +284,10 @@ L7754:
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
         Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleStepFx12, 0x1000);
         if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
-            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
+            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
         goto next;
@@ -296,10 +296,10 @@ L7754:
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 6; else stripEntry->affineIndex = 2;
         Math_SubtractAndClampMinimum(gMenuGraphicsUnitStripSecondaryScaleState, gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.secondaryScaleStepFx12, 0x1000);
         if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
-            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
+            if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x258, stripEntry->drawX, stripEntry->drawY, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
-            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
+            if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpritesWithFloatYScale(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 6);
         }
         MenuGraphics_DrawSubSpritesWithFloatYScale(unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, stripEntry->affineIndex);
         goto next;
@@ -308,10 +308,10 @@ L7754:
         if (stripEntry->alternateSpriteVariant == 1) stripEntry->affineIndex = 4; else stripEntry->affineIndex = 0;
     }
     if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 2) {
-        if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x258, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
-        if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
+        if (ClanPub_HasValueInOtherEntries(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x258, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
+        if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
     } else if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode == 1) {
-        if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(FC + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
+        if (MenuGraphics_IsUnitStripEntryFlagSet(stripEntry->unit) != 0) MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x260, stripEntry->drawX, stripEntry->drawY, 4, 1, -1);
     }
     MenuGraphics_DrawSubSpriteGroup((u8 *)unitSpriteGroup, stripEntry->drawX, stripEntry->drawY, (s8)stripEntry->affineIndex, 1, -1);
 next:
@@ -331,8 +331,8 @@ after:
         stripMarkerState->markerY += stripMarkerState->markerYStep;
         if (stripMarkerState->markerY == stripMarkerState->markerTargetY) stripMarkerState->markerYStep = 0;
         if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.stripDisplayMode != 0) {
-            markerSpriteData = FC;
-            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x188, XP((s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1)), stripMarkerState->markerY, -1, 3, -1);
+            markerSpriteData = SHARED_SUB_OBJ_SPRITE_GROUPS;
+            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x188, STRIP_MARKER_X((s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 1)), stripMarkerState->markerY, -1, 3, -1);
             if (stripMarkerState->markerEntryCount > 1) {
                 hasMoreMarkerEntries = 1;
                 drawEntryIndex = 0;
@@ -346,12 +346,12 @@ after:
                 if (markerIndex < 0) {
                     markerIndex = (s16)(markerIndex + stripMarkerState->markerEntryCount);
                     if (stripMarkerState->markerEntryCount <= 8) {
-                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                     } else {
-                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                     }
                 } else {
-                    MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                    MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                 }
                 drawEntryIndex++;
             c7f34:
@@ -369,12 +369,12 @@ after:
                     if (stripMarkerState->markerEntryCount <= markerIndex) {
                         markerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                     } else {
-                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                        MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                     }
                     drawEntryIndex++;
                 c8068:
@@ -383,36 +383,36 @@ after:
             L8070:
                 if (hasMoreMarkerEntries != 0) {
                     u8 *edgeMarkerSpriteData;
-                    edgeMarkerSpriteData = FC;
+                    edgeMarkerSpriteData = SHARED_SUB_OBJ_SPRITE_GROUPS;
                     markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition - 5);
                     if (markerIndex < 0) {
                         wrappedMarkerIndex = (s16)(markerIndex + stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, XP(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, STRIP_MARKER_X(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                     } else {
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(edgeMarkerSpriteData + 0x1a8, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(edgeMarkerSpriteData + 0x1a8, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                     }
-                    edgeMarkerSpriteData = FC;
+                    edgeMarkerSpriteData = SHARED_SUB_OBJ_SPRITE_GROUPS;
                     markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition + 3);
                     if (stripMarkerState->markerEntryCount <= markerIndex) {
                         wrappedMarkerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, XP(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, STRIP_MARKER_X(wrappedMarkerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                     } else {
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(edgeMarkerSpriteData + 0x198, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(edgeMarkerSpriteData + 0x198, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                     }
                     if (stripMarkerState->markerEntryCount > 8) {
@@ -422,9 +422,9 @@ after:
                         markerIndex = (s16)(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition + 4 + drawEntryIndex);
                         if (stripMarkerState->markerEntryCount <= markerIndex) markerIndex = (s16)(markerIndex - stripMarkerState->markerEntryCount);
                         if (stripMarkerState->markerEntryCount <= 8) {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x190, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         } else {
-                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, XP(markerIndex), stripMarkerState->markerY, -1, 3, -1);
+                            MenuGraphics_DrawSubSpriteGroup(markerSpriteData + 0x1a0, STRIP_MARKER_X(markerIndex), stripMarkerState->markerY, -1, 3, -1);
                         }
                         drawEntryIndex++;
                     c835c:
@@ -441,18 +441,18 @@ after:
                 if (stripMarkerState->markerFlagsPrefix[drawEntryIndex].alternateMarkerSprites == 1) markerVariantOffset = 4;
                 cc = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.selectedOrderPosition;
                 if (drawEntryIndex == cc - 5) {
-                    indicatorSpriteGroup = FC + ((markerVariantOffset + 0x35) << 3);
+                    indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + ((markerVariantOffset + 0x35) << 3);
                 } else if (drawEntryIndex == cc - 1) {
-                    if (markerVariantOffset == 0) indicatorSpriteGroup = FC + 0x188; else indicatorSpriteGroup = FC + 0x248;
+                    if (markerVariantOffset == 0) indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + 0x188; else indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + 0x248;
                 } else if (drawEntryIndex >= cc - 4 && drawEntryIndex <= cc + 2) {
-                    indicatorSpriteGroup = FC + ((markerVariantOffset + 0x32) << 3);
+                    indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + ((markerVariantOffset + 0x32) << 3);
                 } else if (drawEntryIndex == cc + 3) {
-                    indicatorSpriteGroup = FC + ((markerVariantOffset + 0x33) << 3);
+                    indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + ((markerVariantOffset + 0x33) << 3);
                 } else {
-                    indicatorSpriteGroup = FC + ((markerVariantOffset + 0x34) << 3);
+                    indicatorSpriteGroup = SHARED_SUB_OBJ_SPRITE_GROUPS + ((markerVariantOffset + 0x34) << 3);
                 }
             }
-            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, XP(drawEntryIndex), stripMarkerState->markerY, -1, 3, -1);
+            MenuGraphics_DrawSubSpriteGroup(indicatorSpriteGroup, STRIP_MARKER_X(drawEntryIndex), stripMarkerState->markerY, -1, 3, -1);
             drawEntryIndex++;
         c845c:
             if (drawEntryIndex < stripMarkerState->markerEntryCount) goto b838c;
@@ -464,7 +464,7 @@ after:
 b8480:
     previewByteOffset = drawEntryIndex * 0x28;
     if (*(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) >= 2 && *(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) <= 4) {
-        MenuGraphics_DrawSubSpriteGroup(FC + 0x68, (s16)(previewByteOffset + 0x1c), (((MenuGraphicsUnitPreviewStateView *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->previewSpriteYFx12 << 4) >> 16, 0, 0, -1);
+        MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x68, (s16)(previewByteOffset + 0x1c), (((MenuGraphicsUnitPreviewStateView *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->previewSpriteYFx12 << 4) >> 16, 0, 0, -1);
         goto L84e4;
     }
     drawEntryIndex++;
@@ -476,7 +476,7 @@ L84e4:
 b8504:
     previewByteOffset = drawEntryIndex * 0x28;
     if (*(s32 *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset) == 6) {
-        MenuGraphics_DrawSubSpriteGroup(FC + 0x238, (s16)(previewByteOffset + 0x1c), (((MenuGraphicsUnitPreviewStateView *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->previewOverlayYFx12 << 4) >> 16, -1, 2, -1);
+        MenuGraphics_DrawSubSpriteGroup(SHARED_SUB_OBJ_SPRITE_GROUPS + 0x238, (s16)(previewByteOffset + 0x1c), (((MenuGraphicsUnitPreviewStateView *)((u8 *)gMenuGraphicsFirstUnitPreviewState + previewByteOffset))->previewOverlayYFx12 << 4) >> 16, -1, 2, -1);
     }
     drawEntryIndex++;
 c854c:

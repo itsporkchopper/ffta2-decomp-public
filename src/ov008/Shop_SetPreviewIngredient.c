@@ -1,32 +1,32 @@
 #include "types.h"
 
 typedef struct {
-    u16 h[3];
-    u16 f6;
-    u16 f8;
+    u16 selectedIngredientIds[3];
+    u16 recipeGroupId;
+    u16 matchedItemId;
     u8 pad_a[3];
-    u8 fd[3];
-    u8 f10, f11;
-    u8 f12;
-    u8 f13;
-    u8 f14;
+    u8 ingredientMatchMasks[3];
+    u8 ingredientSelectionMode, ingredientSlotCount;
+    u8 selectedIngredientSlot;
+    u8 matchedIndicatorGroup;
+    u8 indicatorGroupMask;
     u8 pad_15[0x38];
-    u8 flag0 : 1;
-    u8 flag1 : 1;
-} S;
+    u8 redrawRequested : 1;
+    u8 showMatchIndicators : 1;
+} ShopIngredientPreviewStatePrefixView;
 
 typedef struct {
     u16 id;
     u8 n;
     u8 pad;
-} E;
+} ShopRecipeGroupEntryView;
 
 typedef struct {
     u32 hdr;
-    E e[10];
-} R;
+    ShopRecipeGroupEntryView e[10];
+} ShopRecipeGroupRecordView;
 
-extern S gShopRecipePreviewSelection;
+extern ShopIngredientPreviewStatePrefixView gShopRecipePreviewSelection;
 extern u32 gShopPreviewGroupLabelObjectIds[];
 extern u16 gShopPreviewTextMessageIdCache[];
 extern s16 gShopPreviewGroupLabelRightX[];
@@ -36,19 +36,19 @@ extern u8 gShopPreviewIngredientMatchMasks[];
 extern u8 gShopPreviewResultTextObjectId[];
 extern u8 gShopPreviewResultMessageIdCache[];
 
-extern R *Shop_GetRecipeGroupData(u32 v);
-extern u16 *ItemRecipe_GetData(s32 v);
-extern void Sound_PlayMenuHenseiEffect(u32 v);
-extern void Sound_PlayMenuEffect(u32 v);
-extern void Sound_PlayMenuExtEffect(u32 v);
-extern void func_0210cdcc(u32 a, u32 b, u32 c);
-extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
-extern void Shop_QueueSubBgItemIcon(u32 a, u32 b);
-extern void Shop_SortRecipeIngredientIds(u16 *out, u16 *v);
-extern void Shop_QueueSubObjItemIcon(u32 v);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 ItemMenu_GetItemListingFlag(u32 v);
-extern u32 Inventory_GetOwnedCount(u32 v);
+extern ShopRecipeGroupRecordView *Shop_GetRecipeGroupData(u32 recipeGroupId);
+extern u16 *ItemRecipe_GetData(s32 itemId);
+extern void Sound_PlayMenuHenseiEffect(u32 effectId);
+extern void Sound_PlayMenuEffect(u32 effectId);
+extern void Sound_PlayMenuExtEffect(u32 effectId);
+extern void ItemSelect_SetItemRowMarkerVisible(u32 itemSelector, u32 itemId, u32 setFlag);
+extern void MenuText_UpdateCachedMessage(void *textObjectIdAddress, u32 messageId, s32 xPosition, s32 yPosition, u32 bgIndex, void *cachedMessageIdAddress, u32 fontPaletteEntryIndex);
+extern void Shop_QueueSubBgItemIcon(u32 ingredientSlot, u32 itemId);
+extern void Shop_SortRecipeIngredientIds(u16 *sortedIngredientIdsOut, u16 *recipeIngredientIds);
+extern void Shop_QueueSubObjItemIcon(u32 itemId);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u32 ItemMenu_GetItemListingFlag(u32 itemId);
+extern u32 Inventory_GetOwnedCount(u32 itemId);
 
 #define FILL(k) \
     if (r->e[k].id != 0) { \
@@ -58,42 +58,42 @@ extern u32 Inventory_GetOwnedCount(u32 v);
     }
 
 #pragma opt_strength_reduction off
-void Shop_SetPreviewIngredient(u32 a0, u32 a1)
+void Shop_SetPreviewIngredient(u32 itemSelector, u32 ingredientItemId)
 {
     /*DECL-START*/
-    R *r;
-    u32 idx;
-    u32 id;
-    s32 i;
-    s32 j;
-    u32 v;
+    ShopRecipeGroupRecordView *r;
+    u32 ingredientSlot;
+    u32 previousIngredientId;
+    s32 recipeIndex;
+    s32 ingredientIndex;
+    u32 resultMessageId;
     /*DECL-END*/
     u16 *vals[10];
     u8 cnt[10];
     u16 ids[10];
-    u16 buf[3];
+    u16 sortedIngredientIds[3];
 
-    r = Shop_GetRecipeGroupData(gShopRecipePreviewSelection.f6);
-    idx = gShopRecipePreviewSelection.f12;
-    id = gShopRecipePreviewSelection.h[idx];
-    if (a1 == 0) {
-        if (id != 0) {
+    r = Shop_GetRecipeGroupData(gShopRecipePreviewSelection.recipeGroupId);
+    ingredientSlot = gShopRecipePreviewSelection.selectedIngredientSlot;
+    previousIngredientId = gShopRecipePreviewSelection.selectedIngredientIds[ingredientSlot];
+    if (ingredientItemId == 0) {
+        if (previousIngredientId != 0) {
             Sound_PlayMenuHenseiEffect(1);
-            func_0210cdcc(a0, id, 0);
+            ItemSelect_SetItemRowMarkerVisible(itemSelector, previousIngredientId, 0);
         } else {
             Sound_PlayMenuEffect(10);
         }
     } else {
         Sound_PlayMenuHenseiEffect(0);
-        if (id != 0) {
-            func_0210cdcc(a0, id, 0);
+        if (previousIngredientId != 0) {
+            ItemSelect_SetItemRowMarkerVisible(itemSelector, previousIngredientId, 0);
         }
-        func_0210cdcc(a0, a1, 1);
+        ItemSelect_SetItemRowMarkerVisible(itemSelector, ingredientItemId, 1);
     }
-    gShopRecipePreviewSelection.flag0 = 1;
-    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[idx + 3], (u16)(a1 + 0x2af8), gShopPreviewGroupLabelRightX[7], gShopPreviewTextAndIndicatorLayoutParams[idx], 1, &gShopPreviewTextMessageIdCache[idx + 3], 0);
-    Shop_QueueSubBgItemIcon(idx, a1);
-    gShopRecipePreviewSelection.h[idx] = a1;
+    gShopRecipePreviewSelection.redrawRequested = 1;
+    MenuText_UpdateCachedMessage(&gShopPreviewGroupLabelObjectIds[ingredientSlot + 3], (u16)(ingredientItemId + 0x2af8), gShopPreviewGroupLabelRightX[7], gShopPreviewTextAndIndicatorLayoutParams[ingredientSlot], 1, &gShopPreviewTextMessageIdCache[ingredientSlot + 3], 0);
+    Shop_QueueSubBgItemIcon(ingredientSlot, ingredientItemId);
+    gShopRecipePreviewSelection.selectedIngredientIds[ingredientSlot] = ingredientItemId;
     MI_CpuFill8(vals, 0, 0x28);
     MI_CpuFill8(ids, 0, 0x14);
     MI_CpuFill8(cnt, 0, 0xa);
@@ -107,57 +107,57 @@ void Shop_SetPreviewIngredient(u32 a0, u32 a1)
     FILL(7)
     FILL(8)
     FILL(9)
-    ((volatile u8 *)gShopPreviewIngredientMatchMasks)[idx] = 0;
-    ((volatile S *)&gShopRecipePreviewSelection)->f8 = 0;
-    *(u16 *)(gShop + 0x18ba) = gShopRecipePreviewSelection.f13 = 0;
-    gShopRecipePreviewSelection.flag1 = 0;
-    gShopRecipePreviewSelection.f14 = 0;
-    i = 0;
+    ((volatile u8 *)gShopPreviewIngredientMatchMasks)[ingredientSlot] = 0;
+    ((volatile ShopIngredientPreviewStatePrefixView *)&gShopRecipePreviewSelection)->matchedItemId = 0;
+    *(u16 *)(gShop + 0x18ba) = gShopRecipePreviewSelection.matchedIndicatorGroup = 0;
+    gShopRecipePreviewSelection.showMatchIndicators = 0;
+    gShopRecipePreviewSelection.indicatorGroupMask = 0;
+    recipeIndex = 0;
     goto cond;
 body:
     {
-        if (vals[i] == 0) goto next;
-        if (ItemMenu_GetItemListingFlag(ids[i]) != 0) goto next;
-        Shop_SortRecipeIngredientIds(buf, vals[i]);
-        if (buf[idx] == gShopRecipePreviewSelection.h[idx]) {
-            gShopPreviewIngredientMatchMasks[idx] |= 1 << (cnt[i] - 1);
+        if (vals[recipeIndex] == 0) goto next;
+        if (ItemMenu_GetItemListingFlag(ids[recipeIndex]) != 0) goto next;
+        Shop_SortRecipeIngredientIds(sortedIngredientIds, vals[recipeIndex]);
+        if (sortedIngredientIds[ingredientSlot] == gShopRecipePreviewSelection.selectedIngredientIds[ingredientSlot]) {
+            gShopPreviewIngredientMatchMasks[ingredientSlot] |= 1 << (cnt[recipeIndex] - 1);
         }
-        j = 0;
+        ingredientIndex = 0;
         goto jc;
     jb:
-        if (buf[j] != 0 && buf[j] != gShopRecipePreviewSelection.h[j]) goto jd;
-        j++;
+        if (sortedIngredientIds[ingredientIndex] != 0 && sortedIngredientIds[ingredientIndex] != gShopRecipePreviewSelection.selectedIngredientIds[ingredientIndex]) goto jd;
+        ingredientIndex++;
     jc:
-        if (j < 3) goto jb;
+        if (ingredientIndex < 3) goto jb;
     jd:
-        if (j < 3) {
-            if (gShopRecipePreviewSelection.h[0] == 0 && gShopRecipePreviewSelection.h[1] == 0 && gShopRecipePreviewSelection.h[2] == 0) goto next;
-            if (gShopRecipePreviewSelection.h[0] != 0 && gShopRecipePreviewSelection.h[0] != buf[0]) goto next;
-            if (gShopRecipePreviewSelection.h[1] != 0 && gShopRecipePreviewSelection.h[1] != buf[1]) goto next;
-            if (gShopRecipePreviewSelection.h[2] != 0 && gShopRecipePreviewSelection.h[2] != buf[2]) goto next;
-            gShopRecipePreviewSelection.flag1 = 1;
-            gShopRecipePreviewSelection.f14 |= 1 << (cnt[i] - 1);
+        if (ingredientIndex < 3) {
+            if (gShopRecipePreviewSelection.selectedIngredientIds[0] == 0 && gShopRecipePreviewSelection.selectedIngredientIds[1] == 0 && gShopRecipePreviewSelection.selectedIngredientIds[2] == 0) goto next;
+            if (gShopRecipePreviewSelection.selectedIngredientIds[0] != 0 && gShopRecipePreviewSelection.selectedIngredientIds[0] != sortedIngredientIds[0]) goto next;
+            if (gShopRecipePreviewSelection.selectedIngredientIds[1] != 0 && gShopRecipePreviewSelection.selectedIngredientIds[1] != sortedIngredientIds[1]) goto next;
+            if (gShopRecipePreviewSelection.selectedIngredientIds[2] != 0 && gShopRecipePreviewSelection.selectedIngredientIds[2] != sortedIngredientIds[2]) goto next;
+            gShopRecipePreviewSelection.showMatchIndicators = 1;
+            gShopRecipePreviewSelection.indicatorGroupMask |= 1 << (cnt[recipeIndex] - 1);
         } else {
-            gShopRecipePreviewSelection.flag1 = 1;
-            gShopRecipePreviewSelection.f14 = 1 << (cnt[i] - 1);
-            gShopRecipePreviewSelection.f8 = ids[i];
-            gShopRecipePreviewSelection.f13 = cnt[i];
-            *(u16 *)(gShop + 0x18ba) = ids[i];
+            gShopRecipePreviewSelection.showMatchIndicators = 1;
+            gShopRecipePreviewSelection.indicatorGroupMask = 1 << (cnt[recipeIndex] - 1);
+            gShopRecipePreviewSelection.matchedItemId = ids[recipeIndex];
+            gShopRecipePreviewSelection.matchedIndicatorGroup = cnt[recipeIndex];
+            *(u16 *)(gShop + 0x18ba) = ids[recipeIndex];
             Sound_PlayMenuExtEffect(0x1b);
         }
     }
 next:
-    i++;
+    recipeIndex++;
 cond:
-    if (i < 10) goto body;
-    if (gShopRecipePreviewSelection.f8 == 0) {
-        v = (u16)(gShopRecipePreviewSelection.f6 + 0x5dc0);
-    } else if (Inventory_GetOwnedCount(gShopRecipePreviewSelection.f8) == 0) {
-        v = 0x4662;
+    if (recipeIndex < 10) goto body;
+    if (gShopRecipePreviewSelection.matchedItemId == 0) {
+        resultMessageId = (u16)(gShopRecipePreviewSelection.recipeGroupId + 0x5dc0);
+    } else if (Inventory_GetOwnedCount(gShopRecipePreviewSelection.matchedItemId) == 0) {
+        resultMessageId = 0x4662;
     } else {
-        v = (u16)(gShopRecipePreviewSelection.f8 + 0x2af8);
+        resultMessageId = (u16)(gShopRecipePreviewSelection.matchedItemId + 0x2af8);
     }
-    MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, v, gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, gShopPreviewResultMessageIdCache, 0);
-    Shop_QueueSubObjItemIcon(gShopRecipePreviewSelection.f8);
+    MenuText_UpdateCachedMessage(gShopPreviewResultTextObjectId, resultMessageId, gShopPreviewGroupLabelRightX[0xb], gShopPreviewGroupLabelRightX[0xc], 3, gShopPreviewResultMessageIdCache, 0);
+    Shop_QueueSubObjItemIcon(gShopRecipePreviewSelection.matchedItemId);
 }
 #pragma opt_strength_reduction reset

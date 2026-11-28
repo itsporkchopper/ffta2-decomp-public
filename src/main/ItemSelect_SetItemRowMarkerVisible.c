@@ -2,7 +2,7 @@
 
 extern void ItemSelect_SetItemFlags(void *p, u32 id, u32 mask, u32 set);
 
-void func_0210cdcc(u8 *o, u32 id, u32 set)
+void ItemSelect_SetItemRowMarkerVisible(u8 *o, u32 id, u32 set)
 {
     u8 *p = 0;
     if (o == 0) return;

@@ -22,146 +22,146 @@ typedef struct {
 extern S gSndPlayers[];
 
 typedef struct {
-    u8 b0;
-    u8 b1;
+    u8 tileInfoValid;
+    u8 tileHeight;
     u8 b2;
     u8 b3;
-    u32 fl;
-    u8 b8;
-    u8 b9;
+    u32 tileFlags;
+    u8 slopeHeightDelta;
+    u8 slopeDirectionCode;
     u8 ba;
     u8 bb;
-} P;
+} MapSurfaceConnectionTileInfoView;
 
-u32 Map_GetTileSurfaceConnectionFlags(P *a, P *b, s8 c, s8 d)
+u32 Map_GetTileSurfaceConnectionFlags(MapSurfaceConnectionTileInfoView *firstTileInfo, MapSurfaceConnectionTileInfoView *secondTileInfo, s8 deltaTileX, s8 deltaTileY)
 {
-    u32 fa = a->fl;
-    u32 r = 0;
-    u32 fb;
-    if (fa & 2) {
-        r |= 0x8000;
+    u32 firstTileFlags = firstTileInfo->tileFlags;
+    u32 connectionFlags = 0;
+    u32 secondTileFlags;
+    if (firstTileFlags & 2) {
+        connectionFlags |= 0x8000;
     }
-    fb = b->fl;
-    if (fb & 2) {
-        r |= 0x4000;
+    secondTileFlags = secondTileInfo->tileFlags;
+    if (secondTileFlags & 2) {
+        connectionFlags |= 0x4000;
     }
-    if ((fa & 0x40) != 0 && (fb & 0x40) != 0) {
-        u32 k = a->b9;
-        u32 ob = b->b9;
-        u32 y1;
-        u32 x1;
-        if (k != ob) {
-            return r;
+    if ((firstTileFlags & 0x40) != 0 && (secondTileFlags & 0x40) != 0) {
+        u32 firstSlopeDirection = firstTileInfo->slopeDirectionCode;
+        u32 secondSlopeDirection = secondTileInfo->slopeDirectionCode;
+        u32 secondTileHeight;
+        u32 firstTileHeight;
+        if (firstSlopeDirection != secondSlopeDirection) {
+            return connectionFlags;
         }
-        y1 = b->b1;
-        x1 = a->b1;
-        if (x1 == y1) {
-            if (a->b8 != b->b8) {
-                return r;
+        secondTileHeight = secondTileInfo->tileHeight;
+        firstTileHeight = firstTileInfo->tileHeight;
+        if (firstTileHeight == secondTileHeight) {
+            if (firstTileInfo->slopeHeightDelta != secondTileInfo->slopeHeightDelta) {
+                return connectionFlags;
             }
-            switch (k) {
+            switch (firstSlopeDirection) {
             case 0:
             case 2:
-                if (d != 0) {
-                    return r;
+                if (deltaTileY != 0) {
+                    return connectionFlags;
                 }
                 break;
             case 1:
             case 3:
-                if (c != 0) {
-                    return r;
+                if (deltaTileX != 0) {
+                    return connectionFlags;
                 }
                 break;
             }
-            return r | 3;
+            return connectionFlags | 3;
         }
-        if (x1 > y1) {
-            if (y1 != x1 - a->b8) {
-                return r;
+        if (firstTileHeight > secondTileHeight) {
+            if (secondTileHeight != firstTileHeight - firstTileInfo->slopeHeightDelta) {
+                return connectionFlags;
             }
         } else {
-            if (x1 != y1 - b->b8) {
-                return r;
+            if (firstTileHeight != secondTileHeight - secondTileInfo->slopeHeightDelta) {
+                return connectionFlags;
             }
         }
-        switch (k) {
+        switch (firstSlopeDirection) {
         case 0:
         case 2:
-            if (c != 0) {
-                return r;
+            if (deltaTileX != 0) {
+                return connectionFlags;
             }
             break;
         case 1:
         case 3:
-            if (d != 0) {
-                return r;
+            if (deltaTileY != 0) {
+                return connectionFlags;
             }
             break;
         }
-        return r | 3;
-    } else if ((fa & 0x40) != 0) {
-        u32 y1 = b->b1;
-        u32 x1 = a->b1;
-        if (x1 == y1) {
-            switch (a->b9) {
+        return connectionFlags | 3;
+    } else if ((firstTileFlags & 0x40) != 0) {
+        u32 secondTileHeight = secondTileInfo->tileHeight;
+        u32 firstTileHeight = firstTileInfo->tileHeight;
+        if (firstTileHeight == secondTileHeight) {
+            switch (firstTileInfo->slopeDirectionCode) {
             case 0:
-                if (c != 0 || d < 0) {
-                    return r;
+                if (deltaTileX != 0 || deltaTileY < 0) {
+                    return connectionFlags;
                 }
                 break;
             case 1:
-                if (d != 0 || c > 0) {
-                    return r;
+                if (deltaTileY != 0 || deltaTileX > 0) {
+                    return connectionFlags;
                 }
                 break;
             case 2:
-                if (c != 0 || d > 0) {
-                    return r;
+                if (deltaTileX != 0 || deltaTileY > 0) {
+                    return connectionFlags;
                 }
                 break;
             case 3:
-                if (d != 0 || c < 0) {
-                    return r;
+                if (deltaTileY != 0 || deltaTileX < 0) {
+                    return connectionFlags;
                 }
                 break;
             }
-            return r | 1;
+            return connectionFlags | 1;
         }
-        if (y1 != x1 - a->b8) {
-            return r;
+        if (secondTileHeight != firstTileHeight - firstTileInfo->slopeHeightDelta) {
+            return connectionFlags;
         }
-        switch (a->b9) {
+        switch (firstTileInfo->slopeDirectionCode) {
         case 0:
-            if (c != 0 || d > 0) {
-                return r;
+            if (deltaTileX != 0 || deltaTileY > 0) {
+                return connectionFlags;
             }
             break;
         case 1:
-            if (d != 0 || c < 0) {
-                return r;
+            if (deltaTileY != 0 || deltaTileX < 0) {
+                return connectionFlags;
             }
             break;
         case 2:
-            if (c != 0 || d < 0) {
-                return r;
+            if (deltaTileX != 0 || deltaTileY < 0) {
+                return connectionFlags;
             }
             break;
         case 3:
-            if (d != 0 || c > 0) {
-                return r;
+            if (deltaTileY != 0 || deltaTileX > 0) {
+                return connectionFlags;
             }
             break;
         }
-        return r | 1;
-    } else if ((fb & 0x40) != 0) {
-        if (Map_GetTileSurfaceConnectionFlags(b, a, -c, -d) & ~0xc000) {
-            r |= 2;
+        return connectionFlags | 1;
+    } else if ((secondTileFlags & 0x40) != 0) {
+        if (Map_GetTileSurfaceConnectionFlags(secondTileInfo, firstTileInfo, -deltaTileX, -deltaTileY) & ~0xc000) {
+            connectionFlags |= 2;
         }
-        return r;
+        return connectionFlags;
     } else {
-        if (a->b1 == b->b1) {
-            r |= 4;
+        if (firstTileInfo->tileHeight == secondTileInfo->tileHeight) {
+            connectionFlags |= 4;
         }
-        return r;
+        return connectionFlags;
     }
 }

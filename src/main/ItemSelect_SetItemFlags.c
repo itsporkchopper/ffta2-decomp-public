@@ -8,21 +8,21 @@ typedef struct {
     u32 pad;
     u16 *itemIds;
     u8 *itemFlags;
-} E;
+} ItemSelectionCategoryRecordView;
 
 typedef struct {
     u16 categoryCount;
     u16 pad;
-    E categories[1];
-} P;
+    ItemSelectionCategoryRecordView categories[1];
+} ItemSelectionCategoryTablePrefixView;
 
-void ItemSelect_SetItemFlags(P *categoryTable, u32 itemId, u32 mask, u32 set)
+void ItemSelect_SetItemFlags(ItemSelectionCategoryTablePrefixView *categoryTable, u32 itemId, u32 mask, u32 set)
 {
     s32 itemIndex;
     s32 z;
     u32 listedItemId;
-    E *categories;
-    E *category;
+    ItemSelectionCategoryRecordView *categories;
+    ItemSelectionCategoryRecordView *category;
     s32 categoryIndex;
 
     if (categoryTable == 0) return;
@@ -46,8 +46,8 @@ b2:
     }
     itemIndex++;
 c2:
-    if (itemIndex < ((volatile E *)category)->itemCount) goto b2;
+    if (itemIndex < ((volatile ItemSelectionCategoryRecordView *)category)->itemCount) goto b2;
     categoryIndex++;
 c1:
-    if (categoryIndex < ((volatile P *)categoryTable)->categoryCount) goto b1;
+    if (categoryIndex < ((volatile ItemSelectionCategoryTablePrefixView *)categoryTable)->categoryCount) goto b1;
 }
