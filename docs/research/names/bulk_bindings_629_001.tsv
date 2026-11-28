@@ -1,0 +1,29 @@
+type	SpriteAnim_Draw|type|V	SpriteProjectedPositionS16	keep	The original copies three projected halfwords into this six-byte view and the layer renderer reloads them as signed XYZ values.
+type	SpriteAnim_Draw|type|Q	SpriteAnimInstanceDrawPrefixView	keep	The original instance draw fields end at polygonId offset 0x48 in this 0x4c-byte prefix of the separately cleared 0x54-byte instance.
+field	SpriteAnim_Draw|field:Q.f40|f40	depthOffset	keep	The original LDRSH at instance offset 0x40 contributes to projected Z and the conditional matrix-depth translation operand.
+type	SpriteAnim_Draw|type|E	SpriteAnimLayerRenderView	keep	The original caller indexes layers at 0x44 stride and reads palette address 0x1c and render flags 0x36 within this view.
+type	SpriteAnim_Draw|type|A	SpriteAnimDrawStateView	keep	The original constructor clears 0x154 bytes covering four 0x44-byte layers, signed layer count and instance-head pointer.
+param	SpriteAnim_Draw|param:SpriteAnim_IsDrawable|a	animation	keep	The original drawable predicate tests this animation's instance head at 0x150 and active flag at 0x144.
+param	SpriteAnim_Draw|param:SpriteAnim_DispatchPositionUpdate|a	animation	keep	The original position dispatcher preserves the animation in r0 for either the callback or default position updater.
+param	SpriteAnim_Draw|param:SpriteAnim_DispatchPositionUpdate|b	positionUpdateCallback	keep	The original dispatcher branches through this r1 callback when nonzero and otherwise selects the default updater.
+param	SpriteAnim_Draw|param:SpriteAnim_DispatchPositionUpdate|c	positionUpdateArgument	keep	The original dispatcher moves incoming r2 into r1 for the callback or default updater while preserving the existing physical ABI.
+param	SpriteAnim_Draw|param:SpriteAnim_ResourceDisablesDirectionFlips|v	resourceId	keep	The original caller loads the animation resource halfword at 0x148 into the predicate that gates direction flips.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|x	layer	keep	The original r0 points to the selected 0x44-byte layer whose animation entry, piece table and current command the renderer reads.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|a	paletteAddress	keep	The original r1 receives the chosen layer palette address and the receiver stores it in its palette-address descriptor field.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|b	polygonId	keep	The original r2 reaches the textured-quad queue and the receiver returns its incremented polygon ID with the existing wrap.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|v	projectedPosition	keep	The original r3 addresses signed projected XYZ halfwords used for matrix XY translation and piece vertex Z.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f44	color	keep	The original stack operand supplies the instance color halfword used for four vertex colors or grayscale conversion.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f3e	alpha	keep	The original receiver reads this operand's low byte and combines it with command alpha before clamping to 0 through 31.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f38	pivotX	keep	The original caller sign-extends the instance pivot-X byte and the receiver applies horizontal-flip adjustment before translation.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f39	pivotY	keep	The original caller sign-extends the instance pivot-Y byte and the receiver applies vertical-flip adjustment before translation.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f30	scaleX	keep	The original instance word at 0x30 is written as the X operand of the GX scale command.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f34	scaleY	keep	The original instance word at 0x34 is written as the Y operand of the GX scale command.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|f3c	rotationAngle	keep	The original receiver reads this operand's low halfword for wrapping flip-adjusted rotation and sine-cosine lookup.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|r9	usePieceDepth	keep	The original caller enables this operand only for layer zero and the receiver uses it to select per-piece depth halfwords.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|p	pieceDepths	keep	The original pointer addresses instance offset 0x26 and the receiver performs flip-selected signed-halfword depth reads while this unsigned pointer declaration remains intact.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|lr	depthOffset	keep	The original receiver shifts this signed-word operand left by 7 and writes it as GX translation Z.
+param	SpriteAnim_Draw|param:SpriteAnimLayer_Draw|ip	scaleZ	keep	The original caller chooses 0x80000 or 0x1000 and the receiver writes this word as GX scale Z.
+param	SpriteAnim_Draw|param:SpriteAnim_Draw|c	positionUpdateArgument	keep	The original function preserves incoming r2 and forwards it as the position-update argument only on the enabled update path.
+param	SpriteAnim_Draw|param:SpriteAnim_Draw|e	useInstanceDepthTransform	keep	The original fifth argument gates adding the signed instance depth offset to projected Z and conditionally selects instance matrix depth and scaling.
+local	SpriteAnim_Draw|local:SpriteAnim_Draw:line27|i	layerIndex	keep	The original signed counter selects layers at 0x44 stride and compares against the signed halfword layer count.
+local	SpriteAnim_Draw|local:SpriteAnim_Draw:line30|r8	useDepthScaling	keep	The original local combines the requested instance depth transform with clear instance-byte 0x3f bit 0 to select depth translation and Z scaling.

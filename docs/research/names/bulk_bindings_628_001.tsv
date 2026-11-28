@@ -1,0 +1,20 @@
+field	PartyMenu_PollCommandSelectionWindow|field:Self.p6c|p6c	selectedEntryRecord	keep	The original selection routine stores the chosen entry pointer at 0x6c and this function loads its first word as the unit.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.hcc|hcc	menuObjectId	keep	The original word at 0xcc is supplied to object state, selected-item, current-object and close-by-ID operations.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.h5ee|h5ee	requestedViewCode	keep	The original halfword at 0x5ee receives the selected item and the task copies it into the dispatched view code.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.w5f4|w5f4	viewArgument0	keep	The original shortcut stores -1 at 0x5f4 and view dispatch forwards that word to configured-window argument 0.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.w5f8|w5f8	viewArgument1	keep	The original shortcut stores -1 at 0x5f8 and view dispatch forwards that word to configured-window argument 1.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.w5fc|w5fc	viewArgument2	keep	The original shortcut stores -1 at 0x5fc and view dispatch forwards that word to configured-window argument 2.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.b602|b602	resumeTaskState	keep	The original task loads byte 0x602 into its state after the map-view or message wait completes.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.b604|b604	mapViewLayoutMode	keep	The original cancel path stores 2 at 0x604 and the task forwards that byte to PartyMenu_MoveMapViewForLayout.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.b605|b605	firstStoredMessageGroupId	keep	The original stores loaded group 6 at 0x605 and the unload routine consumes this first group byte before restoring 0xff.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.b612|b612	messageWindowFlags	keep	The original task passes byte 0x612 as flags to both message-window creation and message-input polling.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.b613|b613	actionMessageIndex	keep	The original LDRSB at 0x613 indexes action message IDs and the message-window opener decrements it while selecting messages.
+field	PartyMenu_PollCommandSelectionWindow|field:Self.h614|h614	actionMessageIdsPrefix	keep	The original stores two message-ID halfwords at 0x614 and 0x616 while the declaration retains only this prefix of the larger indexed message storage.
+type	PartyMenu_PollCommandSelectionWindow|type|Self	PartyCommandSelectionContextView	keep	The declaration spans the original 0x624-byte party-menu allocation while preserving opaque gaps and partial flag views.
+param	PartyMenu_PollCommandSelectionWindow|param:chk|r	unit	keep	The inline predicate receives the selected entry unit word and forwards it as the original Unit_GetProperty input.
+param	PartyMenu_PollCommandSelectionWindow|param:chk|n	propertyId	keep	The inline signed selector is forwarded as the original Unit_GetProperty property argument.
+param	PartyMenu_PollCommandSelectionWindow|param:chk|m	propertyMask	keep	The inline unsigned mask tests the returned property and retains the original 0x200 condition without assigning its taxonomy.
+local	PartyMenu_PollCommandSelectionWindow|local:PartyMenu_PollCommandSelectionWindow:line64|r4	unitCycleTaskState	keep	The original retains PartyMenu_PollUnitCycleInput's return value and returns it unchanged from the active-menu branch.
+local	PartyMenu_PollCommandSelectionWindow|local:PartyMenu_PollCommandSelectionWindow:line65|r6	pressedInputBits	keep	The original retains pressed-pad bits and replaces them with 0x400 on the qualifying panel touch before testing the shortcut.
+local	PartyMenu_PollCommandSelectionWindow|local:PartyMenu_PollCommandSelectionWindow:line66|t	closeHelpForSelection	keep	The original Boolean selects view codes 7, 8, 10, 11 and 12 for clearing the help-retention bit before the close check.
+local	PartyMenu_PollCommandSelectionWindow|local:PartyMenu_PollCommandSelectionWindow:line67|v	substitutionMessageId	keep	The original adds 0x1770 to unit property 0x12 and stores the low halfword in gTextSubstitutionToken17MessageId.

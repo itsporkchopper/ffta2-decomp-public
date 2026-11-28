@@ -1,0 +1,1 @@
+param	Unit_GetFootprintAndRenderVariant|param:Unit_GetFootprintAndRenderVariant|a	unit	keep	The original forwards incoming r0 as the unit to Unit_GetDataProperty selector 0x7e and narrows the returned UnitType byte at 0x32 with mask 0xff.

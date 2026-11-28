@@ -1,0 +1,6 @@
+param	UnitData_GetProperty|param:UnitTemplate_GetData|a	templateIndex	keep	The original template receiver clamps incoming r0 as a signed table-0 index and scales it by 0x1c while this pointer-shaped declaration stays unchanged.
+param	UnitData_GetProperty|param:UnitType_GetData|b	unitTypeIndex	keep	The original unit-type receiver clamps incoming r0 as a signed table-1 index and scales it by 0x48 while this pointer-shaped declaration stays unchanged.
+param	UnitData_GetProperty|param:UnitData_GetProperty|a	templateIndex	keep	The original caller supplies unit byte 5 in r0 and this function conditionally forwards that numeric template index through its unchanged pointer-shaped declaration.
+param	UnitData_GetProperty|param:UnitData_GetProperty|b	unitTypeIndex	keep	The original caller supplies unit byte 6 in r1 and this function forwards that numeric unit-type index to the table getter or adds numeric property offsets to it.
+param	UnitData_GetProperty|param:UnitData_GetProperty|id	propertyId	keep	The original signed r2 selector is clamped to 0x4c through 0xb5 before the template overrides and unit-type dispatch.
+local	UnitData_GetProperty|local:UnitData_GetProperty:line19|p	dataRecord	keep	The original local receives the template or unit-type record pointer and supplies the corresponding unsigned-byte, signed-byte, halfword and bit reads.
