@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { s32 detailView; s32 nextDetailView; s32 transitionState; s16 scrollPosition; s16 fe; s16 scrollTarget; s16 scrollStep; } B;
+typedef struct { s32 detailView; s32 nextDetailView; s32 transitionState; s16 scrollPosition; s16 panelY; s16 scrollTarget; s16 scrollStep; } ItemInfoDetailTransitionStateView;
 typedef struct { u8 pad[0x14]; s32 f14; u8 pad2[0x10]; s32 f28; u8 pad3[0xc]; s32 f38; } A;
 extern s32 gItemInfoState[];
 extern s32 gItemInfoRememberedDetailView[];
-extern B gItemInfoDetailPanel;
+extern ItemInfoDetailTransitionStateView gItemInfoDetailPanel;
 extern void ItemInfo_RebuildDetailContent(s32);
 
 void ItemInfo_RequestDetailView(s32 detailView)
@@ -27,7 +27,7 @@ void ItemInfo_RequestDetailView(s32 detailView)
         gItemInfoDetailPanel.nextDetailView = 0;
         gItemInfoDetailPanel.transitionState = 1;
         gItemInfoDetailPanel.scrollPosition = 0x180;
-        gItemInfoDetailPanel.fe = 0x60;
+        gItemInfoDetailPanel.panelY = 0x60;
         gItemInfoDetailPanel.scrollTarget = 0x80;
         gItemInfoDetailPanel.scrollStep = 0x80 - 0xa0;
         ItemInfo_RebuildDetailContent(detailView);

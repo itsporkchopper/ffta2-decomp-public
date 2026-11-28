@@ -1,11 +1,11 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-typedef struct { u8 pad[0xc]; u16 scrollPosition; u16 panelY; } G;
-extern G gItemInfoDetailPanel;
+typedef struct { u8 pad[0xc]; u16 scrollPosition; u16 panelY; } ItemInfoDetailPositionPrefixView;
+extern ItemInfoDetailPositionPrefixView gItemInfoDetailPanel;
 extern s32 gItemInfoDetailTextHandles[];
 
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
 
 void ItemInfo_InitDetailPanel(void)
 {

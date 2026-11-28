@@ -2,14 +2,14 @@
 
 typedef struct {
     u8 pad[0x15];
-    u8 b15;
-} D;
+    u8 textureRectIndex;
+} UiImageRectIndexDescriptorPrefixView;
 
 typedef struct {
-    D *d;
-} O;
+    UiImageRectIndexDescriptorPrefixView *descriptor;
+} UiImageDescriptorPointerPrefixView;
 
-u8 UiImage_GetDescriptorTextureRectIndex(O *o)
+u8 UiImage_GetDescriptorTextureRectIndex(UiImageDescriptorPointerPrefixView *image)
 {
-    return o->d->b15;
+    return image->descriptor->textureRectIndex;
 }

@@ -1,16 +1,16 @@
 #include "types.h"
-extern s32 MenuGraphics_IsUnitResourceKeyReserved(void *k);
-extern void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *k);
-void MenuGraphics_EnsureUnitStripTransfers(void **a)
+extern s32 MenuGraphics_IsUnitResourceKeyReserved(void *unit);
+extern void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *unit);
+void MenuGraphics_EnsureUnitStripTransfers(void **stripUnits)
 {
-    u8 i;
-    i = 0;
+    u8 stripSlotIndex;
+    stripSlotIndex = 0;
     goto cond;
 body:
-    if (a[i] != 0) {
-        if (MenuGraphics_IsUnitResourceKeyReserved(a[i]) == 0) MenuGraphics_ReserveAndQueueUnitResourceTransfers(a[i]);
+    if (stripUnits[stripSlotIndex] != 0) {
+        if (MenuGraphics_IsUnitResourceKeyReserved(stripUnits[stripSlotIndex]) == 0) MenuGraphics_ReserveAndQueueUnitResourceTransfers(stripUnits[stripSlotIndex]);
     }
-    i++;
+    stripSlotIndex++;
 cond:
-    if (i < 9) goto body;
+    if (stripSlotIndex < 9) goto body;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x6d6]; u8 stripDisplayMode; u8 stripEntryCount; } MenuGraphicsStripFlagRefreshStateView;
-typedef struct { u8 unitMaskOneSet : 1; } MenuGraphicsCachedOrderUnitFlagByteView;
+typedef struct { u8 alternateMarkerSprites : 1; } MenuGraphicsCachedOrderUnitFlagByteView;
 extern MenuGraphicsStripFlagRefreshStateView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern MenuGraphicsCachedOrderUnitFlagByteView gMenuGraphicsUnitStripFlagOneStorage[];
 extern void Battle_CopyCachedUnitOrder(u32 *unitsOut, u32 startIndex, u32 unitCount);
@@ -16,9 +16,9 @@ void MenuGraphics_RefreshUnitStripFlagBits(void)
 body:
     Battle_CopyCachedUnitOrder(&cachedOrderUnit, orderIndex, 1);
     if (f1(cachedOrderUnit)) {
-        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].unitMaskOneSet = 1;
+        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].alternateMarkerSprites = 1;
     } else {
-        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].unitMaskOneSet = 0;
+        gMenuGraphicsUnitStripFlagOneStorage[orderIndex].alternateMarkerSprites = 0;
     }
     orderIndex++;
 cond:

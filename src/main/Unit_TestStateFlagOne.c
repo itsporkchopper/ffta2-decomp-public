@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 Unit_TestFlagSafe(s32 a, s32 b);
-s32 Unit_TestStateFlagOne(s32 a)
+extern s32 Unit_TestFlagSafe(s32 unit, s32 flagIndex);
+s32 Unit_TestStateFlagOne(s32 unit)
 {
-    return Unit_TestFlagSafe(a, 1);
+    return Unit_TestFlagSafe(unit, 1);
 }

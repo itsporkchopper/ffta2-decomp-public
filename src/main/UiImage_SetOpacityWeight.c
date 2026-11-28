@@ -3,7 +3,7 @@
 typedef struct {
     void *p0;
     void *p4;
-    u32 f8_0 : 8;
+    u32 opacityWeight : 8;
     u32 f8_1 : 8;
     u32 f8_2 : 16;
     u8 padc[8];
@@ -14,9 +14,9 @@ typedef struct {
     u8 b1c;
     u8 b1d;
     u16 h1e;
-} O;
+} UiImageOpacityPrefixView;
 
-void UiImage_SetOpacityWeight(O *o, u32 v)
+void UiImage_SetOpacityWeight(UiImageOpacityPrefixView *image, u32 opacityWeight)
 {
-    o->f8_0 = v & 0x1f;
+    image->opacityWeight = opacityWeight & 0x1f;
 }
