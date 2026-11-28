@@ -251,7 +251,7 @@ gHelpDslResourceName kind:data(any) addr:0x02143c90
 gPartyMenu kind:bss addr:0x02143ca0
 gMenuUnitListRuntimeHeader kind:bss addr:0x02143ca8
 gMenuConstructedUnit kind:bss addr:0x02143ccc
-data_ov011_02143de8 kind:bss addr:0x02143de8
+gMenuUnitListEntryNoticeTrigger kind:bss addr:0x02143de8
 gMenuUnitListSelectedEntryIndex kind:bss addr:0x02143dec
 gMenuUnitListEntryCount kind:bss addr:0x02143ded
 gMenuUnitListSpriteCreationCursor kind:bss addr:0x02143dee
