@@ -1,0 +1,49 @@
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_GetLayerResourceIds|e	animation	keep	GetLayerResourceIds receives the animation base and resolves its layer override or base resource pair.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_GetLayerResourceIds|i	layerIndex	keep	GetLayerResourceIds multiplies this signed layer operand by 0x44 before reading the resource override.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_GetLayerResourceIds|a	resourceIdOut	keep	The original receiver writes the resolved resource ID through this halfword output in physical r2.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_GetLayerResourceIds|b	animationIdOut	keep	The original receiver writes the resolved animation ID through this halfword output in physical r3.
+param	SpriteAnim_ReleaseLayer|param:List_FindByKey|l	listHead	keep	List_FindByKey traverses the linked nodes starting at the supplied head.
+param	SpriteAnim_ReleaseLayer|param:List_FindByKey|k	entryKey	keep	List_FindByKey compares this word with each node key at 0xc.
+param	SpriteAnim_ReleaseLayer|param:SpriteResource_ReleaseAnimation|c	resourceCache	keep	ReleaseAnimation follows this cache to update its resource lists and entry reference counts.
+param	SpriteAnim_ReleaseLayer|param:SpriteResource_ReleaseAnimation|v	animationEntryAddress	keep	The original forwards the resolved animation-entry address in r1 to ReleaseAnimation with this unsigned declaration unchanged.
+param	SpriteAnim_ReleaseLayer|param:SpriteResource_FreeGraphicsRequests|p	graphicsRequests	keep	FreeGraphicsRequests receives the pending request's graphics-request list at 0x18 and closes or frees its nodes.
+param	SpriteAnim_ReleaseLayer|param:List_Remove|l	listHead	keep	List_Remove receives this list head and returns the head after detaching the supplied node.
+param	SpriteAnim_ReleaseLayer|param:List_Remove|n	node	keep	List_Remove detaches this node through its next and previous links and clears those links.
+param	SpriteAnim_ReleaseLayer|param:FileEntry_Close|p	fileEntry	keep	The original loads this nonzero file-entry pointer from request offset 0x14 before FileEntry_Close.
+param	SpriteAnim_ReleaseLayer|param:Mem_Free|p	allocation	keep	The original passes the detached pending-load allocation to Mem_Free.
+param	SpriteAnim_ReleaseLayer|param:MI_CpuCopy8|a	source	keep	The original MI_CpuCopy8 source starts one halfword after the animation ID being removed.
+param	SpriteAnim_ReleaseLayer|param:MI_CpuCopy8|b	destination	keep	The original MI_CpuCopy8 destination is the removed animation-ID position within the same array.
+param	SpriteAnim_ReleaseLayer|param:MI_CpuCopy8|n	byteCount	keep	The original computes this copy byte count as twice the remaining suffix length without changing its unsigned carrier.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_FreeTextureRange|g	manager	keep	FreeTextureRange reads its pool handle at manager offset 0x5fac and ignores the extra physical r1 operand retained by this declaration.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_FreePaletteRange|g	manager	keep	FreePaletteRange reads its pool handle at manager offset 0x5fb0 and ignores the extra physical r1 operand retained by this declaration.
+type	SpriteAnim_ReleaseLayer|type|Fn	SpriteRangeFreeCallback	keep	The original indirect texture and palette free calls pass one address word in r0 through this void callback type.
+field	SpriteAnim_ReleaseLayer|field:C.f3dc0|f3dc0	animationEntries	keep	The original searches this cache list using the packed resource, animation, bank and layer entry key.
+field	SpriteAnim_ReleaseLayer|field:C.f3dd0|f3dd0	pendingLoads	keep	The original searches this cache list by resource ID and writes its new head after removing a pending load.
+type	SpriteAnim_ReleaseLayer|type|C	SpriteAnimLayerReleaseCachePrefixView	keep	This 0x3dd4-byte cache prefix reaches both original list heads while preserving intervening raw storage.
+field	SpriteAnim_ReleaseLayer|field:G.fa0|fa0	resourceCache	keep	The original follows this manager pointer at 0x5fa0 before accessing animation entries and pending loads.
+type	SpriteAnim_ReleaseLayer|type|G	SpriteAnimLayerReleaseManagerPrefixView	keep	This 0x5fa4-byte manager prefix covers its cache pointer while later callbacks remain explicit accesses beyond the declaration.
+field	SpriteAnim_ReleaseLayer|field:E.f10|f10	animationEntrySlots	keep	The original addresses these eight words as two direction-bank rows of four layer slots with zero and minus-one states retained.
+field	SpriteAnim_ReleaseLayer|field:E.f140|f140	layerCount	keep	The original reads this signed halfword at 0x140 before deciding whether the selected layer's graphics state is processed.
+field	SpriteAnim_ReleaseLayer|field:E.f144|f144	animationFlags	keep	The original tests this packed word at 0x144 for alternate key construction and range-release routing.
+type	SpriteAnim_ReleaseLayer|type|E	SpriteAnimationLayerReleasePrefixView	keep	This 0x148-byte declaration covers a prefix of the original 0x154-byte animation record without extending its named fields.
+field	SpriteAnim_ReleaseLayer|field:R.f14|f14	fileEntry	keep	The original closes the nonzero file-entry pointer at request offset 0x14 before freeing the canceled request.
+field	SpriteAnim_ReleaseLayer|field:R.f18|f18	graphicsRequests	keep	The original passes this list pointer at request offset 0x18 to graphics-request cleanup before unlinking the request.
+field	SpriteAnim_ReleaseLayer|field:R.a|a	animationIds	keep	RequestAnimation stores queued animation halfwords in this declared 32-element array and ReleaseLayer compacts it using the original unchecked count.
+field	SpriteAnim_ReleaseLayer|field:R.f5c|f5c	pendingAnimationCount	keep	The original reads this signed queued-animation count at 0x5c and decrements it after matching the animation's base ID at 0x14a.
+field	SpriteAnim_ReleaseLayer|field:R.f60|f60	animationEntries	keep	UpdateLoads accumulates decoded animation entries at 0x60 and the original release path searches that list with the resource halfword unchanged.
+type	SpriteAnim_ReleaseLayer|type|R	SpriteAnimationLoadRequestReleasePrefixView	keep	This 0x64-byte request prefix reaches the decoded-entry list within the original 0x78-byte allocation and leaves its other storage raw.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_ReleaseLayer|g	manager	keep	The original manager supplies the resource cache and texture or palette release callbacks.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_ReleaseLayer|e	animation	keep	The original animation argument supplies the selected layer's entry slots and resource state.
+param	SpriteAnim_ReleaseLayer|param:SpriteAnim_ReleaseLayer|idx	layerIndex	keep	The original uses this signed layer operand in slot indexing and multiplication by the 0x44-byte layer stride.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line53|i	directionBank	keep	The original iterates this unsigned bank index over the two direction-bank slot rows.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line54|v	animationEntrySlotValue	keep	The original distinguishes minus one, unresolved zero and an animation-entry address in this unsigned slot-value carrier.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line55|x	resourceId	keep	GetLayerResourceIds writes this resource halfword which the original uses for packed entry keys and pending-load searches.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line55|y	animationId	keep	GetLayerResourceIds writes this animation halfword which the original shifts left eight when constructing the entry key.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line56|key	animationEntryKey	keep	The original combines the resolved IDs, direction bank and existing alternate layer-key rule in this animation-entry search word.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line57|r	pendingLoadRequest	keep	The original obtains this pending load by resource ID and either cancels it or edits its queued animation work.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line58|m	pendingAnimationIndex	keep	The original advances this signed index through the pending animation IDs before compacting a match.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line58|n	pendingAnimationCount	keep	The original reloads the signed count at request offset 0x5c for both the loop bound and suffix-copy arithmetic.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line59|p	animationEntry	keep	The original assigns this pointer from the pending decoded-animation list lookup and releases a nonzero result.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line60|p44	textureSourceFieldBase	keep	The original forms this base at animation offset 0x44 to test and clear the strided texture-source word.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line61|off	layerByteOffset	keep	The original multiplies the signed layer index by 0x44 into this unsigned byte-offset carrier without adding a bound.
+local	SpriteAnim_ReleaseLayer|local:SpriteAnim_ReleaseLayer:line64|p50	paletteSourceFieldBase	keep	The original forms this base at animation offset 0x50 to test and clear the strided palette-source word.

@@ -1,0 +1,50 @@
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f0|f0	sizeMode	keep	The original sets this word to one and the framed constructor uses it to select content-dependent window sizing.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f4|f4	verticalAnchorMode	keep	The framed constructor uses this word to select direct Y placement or bottom-relative Y placement.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f8|f8	transitionMode	keep	The original sets this word to one and the framed constructor retains it as the transition-mode selector.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.fc|fc	frameStyle	keep	The framed constructor uses this word to select the frame texture and frame construction branch.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f10|f10	xPlacementOperand	keep	The original signed halfword 0x7fff is interpreted by the constructor as the horizontal-centering sentinel.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f12|f12	yPlacementOperand	keep	The original signed Y operand 0x40 is interpreted by the constructor with the vertical-anchor selector.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f14|f14	widthOperandPixels	keep	The constructor consumes this byte as the width operand in its explicit or content-width sizing calculations.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f15|f15	heightPixels	keep	The constructor consumes this byte as the height in its explicit-height sizing modes.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f18|f18	titleSelector	keep	The constructor retains this word as the title selector before title texture and geometry setup.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.f1c|f1c	revealDelayMode	keep	The message constructor forwards this word to framed text setup and its reveal-delay state.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.b0|b0	openSoundSuppressed	keep	The framed constructor copies this bit into the window control bit that suppresses opening sound.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.b1|b1	closeSoundSuppressed	keep	The framed constructor copies this bit into the window control bit that suppresses closing sound.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.b3|b3	textAdvanceInputSuppressed	keep	The message constructor forwards this bit to text setup and the text stepper uses it to suppress advance input.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.b4|b4	choiceCancellationDisabled	keep	The message constructor forwards this bit to text setup and the choice stepper uses it to disable cancellation.
+field	EventScript_UpdateArgumentMessageWindowTask|field:W.b5|b5	pageAdvanceEnabled	keep	The framed constructor forwards this bit to the control checked before non-choice text can advance pages.
+type	EventScript_UpdateArgumentMessageWindowTask|type|W	EventArgumentMessageWindowParameters	keep	The declared 0x24-byte parameter view matches the original full clear and the framed and message construction input offsets.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.f8|f8	windowId	keep	The original stores the constructor returned window ID in word 0x8 and passes that word address to destruction.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.fd|fd	taskState	keep	The original dispatches on byte 0xd through initialization, icon loading, window creation, polling and finalization.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.f10|f10	argumentMessageMode	keep	The creators store a command mode or 0x400 in this halfword and the updater selects argument and message-reader routes from it.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.f12|f12	primaryArgument	keep	The original forwards this halfword as the primary substitution argument and uses it for icon loading in modes zero, one and 0x400.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.f14|f14	secondaryArgument	keep	The original forwards this byte as the secondary substitution argument in the applicable modes and tests it during template selection.
+field	EventScript_UpdateArgumentMessageWindowTask|field:O.f16|f16	customEventMessageIndex	keep	The custom creator decodes this halfword and the updater uses it as the event message index only in mode 0x400.
+type	EventScript_UpdateArgumentMessageWindowTask|type|O	EventArgumentMessageTaskContextView	keep	The declared 0x18-byte context matches both original task-context allocation sizes and retains its raw leading and padding storage.
+field	EventScript_UpdateArgumentMessageWindowTask|field:S.o|o	context	keep	The original loads the allocated message context from task offset 0x8 and the finalizer frees and clears that same pointer.
+type	EventScript_UpdateArgumentMessageWindowTask|type|S	EventArgumentMessageTaskPrefixView	keep	The declared 0xc-byte task prefix ends at the original context pointer and retains its two leading raw words.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Text_SetPrimaryArgument|a	argument	keep	The setter writes the supplied full word into the primary text-substitution argument slot.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Text_SetSecondaryArgument|a	argument	keep	The setter writes the supplied full word into the secondary text-substitution argument slot.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Text_LoadInlineItemIcon|a	itemId	keep	The icon loader forwards this item operand to the item-icon texture reader while retaining the unsigned prototype.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Text_LoadInlineItemIcon|b	iconSlotIndex	keep	The icon loader uses this index for the texture and palette buffer and allocation arrays.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Text_ReleaseInlineItemIconResources|a	iconSlotIndex	keep	The icon release receiver uses this index to free and clear the corresponding texture and palette resources.
+param	EventScript_UpdateArgumentMessageWindowTask|param:MI_CpuFill8|p	destination	keep	The original passes the local window parameter record as the byte-fill destination.
+param	EventScript_UpdateArgumentMessageWindowTask|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the byte-fill value for the window parameter record.
+param	EventScript_UpdateArgumentMessageWindowTask|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x24 as the complete window parameter record clear length.
+param	EventScript_UpdateArgumentMessageWindowTask|param:EventMessage_ReadRecord|a	messageData	keep	The event message reader uses this supplied base for its record bytes and relative payload address.
+param	EventScript_UpdateArgumentMessageWindowTask|param:EventMessage_ReadRecord|c	messageIndex	keep	The event message reader multiplies this supplied index by ten for its record lookup.
+param	EventScript_UpdateArgumentMessageWindowTask|param:EventMessage_ReadRecord|d	recordOut	keep	The event message reader stores dimensions, text address, count and ownership state through this output argument.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Msg_CopyRecord|a	messageId	keep	The original supplies the selected group message ID to the message-copy receiver.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Msg_CopyRecord|b	recordOut	keep	The original supplies its local four-word message record as the copy output without adding initialization to failure paths.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Obj_CreateMessageWindow|a	windowParameters	keep	The original supplies the cleared local framed-window parameter record as this constructor argument.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Obj_CreateMessageWindow|b	messageRecord	keep	The message constructor consumes this record for text dimensions and framed text setup.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Obj_GetStateById|a	windowId	keep	The original polls the state of the window ID retained in its context.
+param	EventScript_UpdateArgumentMessageWindowTask|param:Obj_DestroyById|p	windowIdAddress	keep	The destruction receiver dereferences this ID address and writes its minus-one sentinel after removal.
+param	EventScript_UpdateArgumentMessageWindowTask|param:EventScript_FinalizeTaskContext|s	task	keep	The finalizer follows this task context pointer to notify the parent, free the context and clear offset 0x8.
+param	EventScript_UpdateArgumentMessageWindowTask|param:EventScript_UpdateArgumentMessageWindowTask|s	task	keep	The original receives this task and reads its message context pointer at offset 0x8.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line29|o	messageContext	keep	The original retains the allocated message context here across the selected state branch.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line44|w	windowParameters	keep	The original clears this 0x24-byte local and forwards it to message-window construction.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line45|b	messageRecordWords	keep	The original uses this four-word local as either message-reader output and then as the constructor text record.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line47|n	messageSelector	keep	The original selects a group message ID in template modes or an event message index in custom mode through this local.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line48|k	argumentMessageMode	keep	The original retains the unsigned context mode halfword here for its argument and template routing.
+local	EventScript_UpdateArgumentMessageWindowTask|local:EventScript_UpdateArgumentMessageWindowTask:line97|id	windowId	keep	The original retains the constructor returned ID here before storing it in the context and requesting opening.

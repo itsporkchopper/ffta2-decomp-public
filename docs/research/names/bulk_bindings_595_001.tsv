@@ -1,0 +1,26 @@
+type	UiWindow_SetPercentAndValue|type|E	PercentValueElementPrefixView	keep	The declared 0x1c-byte prefix reaches descriptor, control, position, width and image fields while preserving the numeric-parent and image projections.
+field	UiWindow_SetPercentAndValue|field:E.p0|p0	descriptor	keep	The original dereferences this descriptor pointer to read the signed source-width halfword at offset 0xc.
+field	UiWindow_SetPercentAndValue|field:E.fl|fl	enabled	keep	The original changes control bit 22 and UiElements_Draw tests that bit before dispatching the element renderer.
+field	UiWindow_SetPercentAndValue|field:E.h0c|h0c	positionX	keep	The original reads digit X and writes the minus-sign X through this signed halfword at 0xc.
+field	UiWindow_SetPercentAndValue|field:E.h10|h10	width	keep	The original writes the scaled bar width at 0x10 and the renderer reads the same halfword bits as the element width.
+type	UiWindow_SetPercentAndValue|type|O	PercentValueWindowPrefixView	keep	The declared 0x84-byte window view matches the original shared-window allocation and retains the broad mixed element-storage bytes.
+field	UiWindow_SetPercentAndValue|field:O.f7d|f7d	percentInput	keep	The original stores the incoming percent byte at 0x7d before its 0xff sentinel test and display clamp.
+field	UiWindow_SetPercentAndValue|field:O.f7e|f7e	valueInputBits	keep	The original stores the low sixteen input bits at 0x7e before processing the full signed value and sentinel cases.
+field	UiWindow_SetPercentAndValue|field:O.h80|h80	minusSignXGap	keep	The initializer stores first value-digit X minus minus-sign X in this signed halfword and the updater subtracts it from the chosen digit X.
+param	UiWindow_SetPercentAndValue|param:UiElement_FindById|p	elementStorage	keep	The original supplies the window element-storage address at 0x24 to the ID lookup.
+param	UiWindow_SetPercentAndValue|param:UiElement_FindById|n	elementId	keep	The original supplies the bar, number, digit and sign element IDs through this lookup operand.
+param	UiWindow_SetPercentAndValue|param:UiNumber_SetValue|e	numberElement	keep	The original supplies the selected numeric parent element to the digit-image value receiver.
+param	UiWindow_SetPercentAndValue|param:UiNumber_SetValue|a	formatFlags	keep	The number receiver forwards this format control to digit formatting where bit zero selects zero padding and zero permits the element default.
+param	UiWindow_SetPercentAndValue|param:UiNumber_SetValue|b	value	keep	The original supplies either the display percent or the signed-narrowed and capped numeric value as this number operand.
+param	UiWindow_SetPercentAndValue|param:UiImage_SetTextureRectIndex|e	imageElement	keep	The original supplies individual digit-image elements to the rectangle-index setter.
+param	UiWindow_SetPercentAndValue|param:UiImage_SetTextureRectIndex|a	textureRectIndex	keep	The image receiver stores the low byte of this rectangle selector at image offset 0x1a.
+param	UiWindow_SetPercentAndValue|param:UiObj_ShowTree|o	window	keep	The original supplies the shared percent-and-value window to the final show-tree call.
+param	UiWindow_SetPercentAndValue|param:UiTexture_GetRect|a	texture	keep	The original passes the percentage-bar image texture to the rectangle lookup receiver.
+param	UiWindow_SetPercentAndValue|param:UiTexture_GetRect|b	rectangleIndex	keep	The original passes the image rectangle index to the receiver that clamps the index within the texture rectangle count.
+param	UiWindow_SetPercentAndValue|param:UiWindow_SetPercentAndValue|v	percentInput	keep	The original treats incoming byte 0xff as the special percent display and clamps other displayed values to 100.
+param	UiWindow_SetPercentAndValue|param:UiWindow_SetPercentAndValue|w	valueInput	keep	The original preserves the signed input sentinel tests, conditional negation, signed-halfword narrowing and later numeric cap.
+local	UiWindow_SetPercentAndValue|local:UiWindow_SetPercentAndValue:line35|hs	digitElements	keep	The original reuses these three pointers for percent sentinel images and then value digit images.
+local	UiWindow_SetPercentAndValue|local:UiWindow_SetPercentAndValue:line36|i	digitIndex	keep	The original iterates three digit images with this index and later selects the digit that anchors the minus sign.
+local	UiWindow_SetPercentAndValue|local:UiWindow_SetPercentAndValue:line37|n	negativeValue	keep	The original records an ordinary negative input in this flag and uses it to enable and position the minus-sign image.
+local	UiWindow_SetPercentAndValue|local:UiWindow_SetPercentAndValue:line39|pct	displayPercent	keep	The original uses zero for the percent sentinel and otherwise a value capped at 100 for number display and bar scaling.
+local	UiWindow_SetPercentAndValue|local:UiWindow_SetPercentAndValue:line40|h	imageElement	keep	The original reuses this local for the percentage-bar image and the minus-sign image.

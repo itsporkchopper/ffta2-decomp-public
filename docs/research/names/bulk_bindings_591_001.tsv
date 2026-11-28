@@ -1,0 +1,9 @@
+field	UnitRoster_ClearSelectionPreferenceMarks|field:O.b1|b1	selectionPreferenceMarked	keep	The original clears only bit 1 of the halfword at offset 0xa and both original result selection and OV007 preview prefer units with that property-8 bit.
+type	UnitRoster_ClearSelectionPreferenceMarks|type|O	RosterSelectionPreferencePrefixView	keep	The declared twelve-byte prefix preserves the adjacent bit and projects only the preference bit within each original 0x11c-byte roster record.
+param	UnitRoster_ClearSelectionPreferenceMarks|param:Unit_GetProperty|o	unit	keep	The original supplies the current roster unit to property queries 6 and 8.
+param	UnitRoster_ClearSelectionPreferenceMarks|param:Unit_GetProperty|m	propertyId	keep	The original supplies property selectors 6 and 8 while preserving this declaration's unsigned word width.
+param	UnitRoster_ClearSelectionPreferenceMarks|param:z|o	unit	keep	The inline predicate tests this roster unit's property-six result for zero.
+param	UnitRoster_ClearSelectionPreferenceMarks|param:has|o	unit	keep	The inline predicate obtains this roster unit's complete property-eight flag value.
+param	UnitRoster_ClearSelectionPreferenceMarks|param:has|m	propertyMask	keep	The inline predicate tests the supplied mask while the original caller retains raw mask 0x200 as its exception.
+local	UnitRoster_ClearSelectionPreferenceMarks|local:UnitRoster_ClearSelectionPreferenceMarks:line12|o	rosterUnit	keep	The original advances this pointer by 0x11c and skips units with zero property 6 or property-8 mask 0x200 set.
+local	UnitRoster_ClearSelectionPreferenceMarks|local:UnitRoster_ClearSelectionPreferenceMarks:line13|i	rosterIndex	keep	The original signed index visits exactly twenty-four roster records.
