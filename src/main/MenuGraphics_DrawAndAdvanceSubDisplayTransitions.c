@@ -16,7 +16,7 @@ typedef struct { u8 pad6[6]; s16 affineParameter; } MenuGraphicsSubOamAffinePara
 extern struct {
     MenuGraphicsUnitStripAffineEntryView stripEntries[9]; u32 pad1b0[2]; s32 primarySpriteScaleFx12; u32 pad1bc; s32 secondarySpriteScaleFx12; u8 pad1c4[0x6c0 - 0x1c4];
     u8 selectedOrderPosition; u8 pad1[0x15]; u8 stripDisplayMode; u8 pad2[0x76e - 0x6d7]; u8 previewCount; u8 pad3[0x864 - 0x76f];
-    u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 stripSpriteGroupsAbsent : 1;
+    u32 b0 : 1; u32 statusAndUnitDetailsFlags : 2; u32 b3 : 1; u32 stripScrollingEnabled : 1; u32 b5 : 2; u32 b7 : 1; u32 unitPreviewPresentationActive : 1; u32 stripSpriteGroupsAbsent : 1;
 } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);

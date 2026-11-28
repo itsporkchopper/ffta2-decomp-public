@@ -17,18 +17,18 @@ extern void GXS_LoadOAM(u32, u32, u32);
 extern s32 MenuGraphics_RequestSharedSubDisplayRelease(void);
 extern void MenuGraphics_ReleaseCachedResourceCopies(void);
 extern void MenuGraphics_ClearUnitStripTextObjects(void);
-typedef struct { u32 pad0; s32 f4; u32 pad[3]; s32 f14; u32 pad2[4]; s32 f28; } GA;
-extern GA gMenuGraphicsSubDisplayTransitionOffsetX;
-typedef struct { u32 pad[18]; s32 f48; } GC;
-extern GC gMenuGraphicsLowerSubDisplayTextObjectId;
+typedef struct { u32 pad0; s32 bg1TilePairSourceAddress; u32 pad[3]; s32 subDisplayState; u32 pad2[4]; s32 f28; } MenuGraphicsShutdownSubDisplayPrefixView;
+extern MenuGraphicsShutdownSubDisplayPrefixView gMenuGraphicsSubDisplayTransitionOffsetX;
+typedef struct { u32 pad[18]; s32 shutdownFadeCheckPending; } MenuGraphicsShutdownTextControlPrefixView;
+extern MenuGraphicsShutdownTextControlPrefixView gMenuGraphicsLowerSubDisplayTextObjectId;
 extern char gMenuGraphicsUpperLabelTextObjectId[];
 extern char gMenuGraphicsMessageLineTextObjectId[];
-typedef struct { u8 pad[0x1b0]; u32 f1b0; } GB;
-extern GB gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+typedef struct { u8 pad[0x1b0]; u32 stripState; } MenuGraphicsShutdownUnitStripPrefixView;
+extern MenuGraphicsShutdownUnitStripPrefixView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 
 s32 MenuGraphics_PollShutdownAfterFade(void)
 {
-    s32 v;
+    s32 bg1TilePairSourceAddress;
     if (Scene_GetCurrentId() == 2) {
         if (Scene_GetSubmode() != 0) {
             if (gMenuGraphicsSubDisplayTransitionOffsetX.f28 == 0) {
@@ -36,21 +36,21 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
             }
         }
     }
-    if (gMenuGraphicsLowerSubDisplayTextObjectId.f48 != 0) {
+    if (gMenuGraphicsLowerSubDisplayTextObjectId.shutdownFadeCheckPending != 0) {
         if (Graphics_GetScreenBlendBrightness(2) <= 0) {
             Graphics_FadeToBlack(2, 0x1e);
         }
-        gMenuGraphicsLowerSubDisplayTextObjectId.f48 = 0;
+        gMenuGraphicsLowerSubDisplayTextObjectId.shutdownFadeCheckPending = 0;
     }
     if (Graphics_IsScreenFadeComplete(2) == 0) return 0;
     MenuGraphics_DestroyUpperSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId);
     MenuGraphics_DestroyLowerSubDisplayTextIfValid(gMenuGraphicsUpperLabelTextObjectId - 8);
     MenuGraphics_DestroySubDisplayMessageTextIfValid(gMenuGraphicsMessageLineTextObjectId);
     MenuGraphics_QueueSubBg1TilePairUpdate();
-    v = gMenuGraphicsSubDisplayTransitionOffsetX.f4;
-    if (v != 0) {
-        ResourceHeap_Free(4, v);
-        gMenuGraphicsSubDisplayTransitionOffsetX.f4 = 0;
+    bg1TilePairSourceAddress = gMenuGraphicsSubDisplayTransitionOffsetX.bg1TilePairSourceAddress;
+    if (bg1TilePairSourceAddress != 0) {
+        ResourceHeap_Free(4, bg1TilePairSourceAddress);
+        gMenuGraphicsSubDisplayTransitionOffsetX.bg1TilePairSourceAddress = 0;
     }
     SubOam_ClearRange(0, -1);
     DC_FlushRange(SubOam_GetBuffer(), 0x400);
@@ -59,19 +59,19 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     MenuGraphics_ReleaseCachedResourceCopies();
     MenuGraphics_ClearUnitStripTextObjects();
     {
-    GA *pa;
-    GB *pb;
-    GC *pc;
+    MenuGraphicsShutdownSubDisplayPrefixView *subDisplayState;
+    MenuGraphicsShutdownUnitStripPrefixView *unitStripState;
+    MenuGraphicsShutdownTextControlPrefixView *shutdownControl;
     s32 z;
     s32 one;
     z = 0;
-    pa = &gMenuGraphicsSubDisplayTransitionOffsetX;
-    pb = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
-    pc = &gMenuGraphicsLowerSubDisplayTextObjectId;
+    subDisplayState = &gMenuGraphicsSubDisplayTransitionOffsetX;
+    unitStripState = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+    shutdownControl = &gMenuGraphicsLowerSubDisplayTextObjectId;
     one = 1;
-    pa->f14 = z;
-    pb->f1b0 = z;
-    pc->f48 = one;
+    subDisplayState->subDisplayState = z;
+    unitStripState->stripState = z;
+    shutdownControl->shutdownFadeCheckPending = one;
     return one;
     }
 }
