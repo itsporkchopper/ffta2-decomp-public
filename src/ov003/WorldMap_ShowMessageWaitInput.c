@@ -2,84 +2,84 @@
 
 typedef struct {
     u8 pad[0xc];
-    void (*fn)(u32 a);
-} Obj;
+    void (*yieldCallback)(u32 a);
+} WorldMapMessageWaitTaskPrefixView;
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-    s16 f10;
-    s16 f12;
+    u32 sizeMode;
+    u32 verticalAnchorMode;
+    u32 transitionMode;
+    u32 frameStyle;
+    s16 xPlacementOperand;
+    s16 yPlacementOperand;
     u32 f14;
-    u32 f18;
-    u32 f1c;
+    u32 titleSelector;
+    u32 revealDelayMode;
     u32 bit0 : 1;
     u32 bit1 : 1;
     u32 bit2 : 1;
-    u32 bit3 : 1;
-} Cfg;
+    u32 textAdvanceInputSuppressed : 1;
+} WorldMapMessageWindowCreationParametersView;
 
-extern void Msg_CopyRecord(u16 a, void *b);
-extern void MI_CpuFill8(void *a, u32 b, u32 c);
-extern u32 Obj_CreateMessageWindow(Cfg *a, void *b);
-extern void Obj_SetWindowFrameColorPreset(u32 a, u32 b);
-extern void Obj_RequestOpenById(u32 a);
-extern s32 Obj_GetStateById(u32 a);
+extern void Msg_CopyRecord(u16 messageId, void *messageRecordOut);
+extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
+extern u32 Obj_CreateMessageWindow(WorldMapMessageWindowCreationParametersView *windowParameters, void *textInput);
+extern void Obj_SetWindowFrameColorPreset(u32 windowId, u32 colorPreset);
+extern void Obj_RequestOpenById(u32 windowId);
+extern s32 Obj_GetStateById(u32 windowId);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void Obj_CloseAndDestroy(Obj *a, u32 *b, u32 c);
+extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
+extern void Obj_CloseAndDestroy(WorldMapMessageWaitTaskPrefixView *taskContext, u32 *windowIdAddress, u32 skipCloseRequest);
 
-void WorldMap_ShowMessageWaitInput(Obj *obj, u32 a, s16 b)
+void WorldMap_ShowMessageWaitInput(WorldMapMessageWaitTaskPrefixView *taskContext, u32 messageId, s16 yPlacementOperand)
 {
-    u8 x;
-    u8 y;
-    u32 h;
-    u32 buf[4];
-    Cfg cfg;
-    u32 r10;
-    u32 r9;
+    u8 touchX;
+    u8 touchY;
+    u32 windowId;
+    u32 messageRecord[4];
+    WorldMapMessageWindowCreationParametersView windowParameters;
+    u32 dismissInputBits;
+    u32 touchFlags;
     u32 k;
 
-    Msg_CopyRecord((u16)a, buf);
-    MI_CpuFill8(&cfg, 0, 0x24);
-    cfg.f0 = 1;
-    cfg.f18 = 0;
-    cfg.bit3 = 1;
-    cfg.f10 = 0x7fff;
-    cfg.f1c = 1;
-    cfg.bit0 = 1;
-    cfg.f12 = b;
-    cfg.f4 = 0;
-    cfg.bit1 = 0;
-    cfg.fc = 2;
-    cfg.f0 = 1;
-    cfg.f8 = 1;
-    h = Obj_CreateMessageWindow(&cfg, buf);
-    Obj_SetWindowFrameColorPreset(h, 0);
-    Obj_RequestOpenById(h);
+    Msg_CopyRecord((u16)messageId, messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.sizeMode = 1;
+    windowParameters.titleSelector = 0;
+    windowParameters.textAdvanceInputSuppressed = 1;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.revealDelayMode = 1;
+    windowParameters.bit0 = 1;
+    windowParameters.yPlacementOperand = yPlacementOperand;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.bit1 = 0;
+    windowParameters.frameStyle = 2;
+    windowParameters.sizeMode = 1;
+    windowParameters.transitionMode = 1;
+    windowId = Obj_CreateMessageWindow(&windowParameters, messageRecord);
+    Obj_SetWindowFrameColorPreset(windowId, 0);
+    Obj_RequestOpenById(windowId);
     k = 1;
     for (;;) {
-        if (Obj_GetStateById(h) == 2) {
+        if (Obj_GetStateById(windowId) == 2) {
             break;
         }
-        obj->fn(k);
+        taskContext->yieldCallback(k);
     }
-    obj->fn(0x1e);
+    taskContext->yieldCallback(0x1e);
     while (1) {
-        r10 = Pad_GetPressed();
-        r9 = Touch_GetFlags();
-        if (Touch_GetPos(&x, &y) != 0) {
-            if (r9 & 2) {
-                r10 = 1;
+        dismissInputBits = Pad_GetPressed();
+        touchFlags = Touch_GetFlags();
+        if (Touch_GetPos(&touchX, &touchY) != 0) {
+            if (touchFlags & 2) {
+                dismissInputBits = 1;
             }
         }
-        if (r10 & 3) {
+        if (dismissInputBits & 3) {
             break;
         }
-        obj->fn(1);
+        taskContext->yieldCallback(1);
     }
-    Obj_CloseAndDestroy(obj, &h, 0);
+    Obj_CloseAndDestroy(taskContext, &windowId, 0);
 }

@@ -24,7 +24,7 @@ typedef struct S {
 } S;
 
 
-extern struct { u32 w0; u8 *p; } data_02124db0;
+extern struct { u32 w0; u8 *p; } gNnsArchiveStreamPrepareThreadLookupBase;
 extern u8 gNnsArchiveStreamThreadMutex[];
 extern void OS_LockMutex(void *a);
 extern void OS_UnlockMutex(void *a);
@@ -35,7 +35,7 @@ void NnsArcStream_ForceStop(S *o)
 {
     u8 *g;
     OS_LockMutex(gNnsArchiveStreamThreadMutex);
-    g = data_02124db0.p;
+    g = gNnsArchiveStreamPrepareThreadLookupBase.p;
     if (g != 0) {
         OS_LockMutex(g + 0x4c8);
     }
@@ -47,7 +47,7 @@ void NnsArcStream_ForceStop(S *o)
     }
     NnsArcStream_ShutdownPlayer(o);
     OS_UnlockMutex(gNnsArchiveStreamThreadMutex);
-    g = data_02124db0.p;
+    g = gNnsArchiveStreamPrepareThreadLookupBase.p;
     if (g != 0) {
         OS_UnlockMutex(g + 0x4c8);
     }
