@@ -4904,14 +4904,6 @@ src/main/EfxSequence_StartUntaggedCommand.c:
     complete
     .text       start:0x02039ce8 end:0x02039dc8
 
-src/main/Graphics_GetProjectionMatrixIfInitialized.c:
-    complete
-    .text       start:0x0203c0f8 end:0x0203c118
-
-src/main/Graphics_GetProjectionMatrixStorage.c:
-    complete
-    .text       start:0x0203c118 end:0x0203c134
-
 src/main/SpriteResource_WaitForFileSlot.c:
     complete
     .text       start:0x0203c134 end:0x0203c160
@@ -5664,17 +5656,9 @@ src/main/Overlay_LoadAndStartImage.c:
     complete
     .text       start:0x02041d78 end:0x02041dd0
 
-src/main/Overlay_LoadSlot.c:
-    complete
-    .text       start:0x02041dd0 end:0x02041e10
-
 src/main/ScriptVm_CallFunction.c:
     complete
     .text       start:0x0203a9c4 end:0x0203aab4
-
-src/main/Overlay_UnloadCurrent.c:
-    complete
-    .text       start:0x02041e10 end:0x02041e44
 
 src/main/Overlay_UnloadById.c:
     complete
@@ -24934,3 +24918,13 @@ src/main/Task_InitializeResumeContext.s:
 src/main/ItemMenu_SortItemIds.s:
     complete
     .text       start:0x0210aca0 end:0x0210ad1c
+
+src/main/GraphicsProjectionMatrix.c:
+    complete
+    .text       start:0x0203c0f8 end:0x0203c134
+    .bss        start:0x02128f4c end:0x02128f90
+
+src/main/OverlaySlots.c:
+    complete
+    .text       start:0x02041dd0 end:0x02041e44
+    .data       start:0x0211c114 end:0x0211c118
