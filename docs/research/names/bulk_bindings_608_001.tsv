@@ -1,0 +1,29 @@
+field	TextObject_DrawListWithInlineGraphics|field:E.w0|w0	inlineGraphicId	keep	The original forwards this slot word to the inline renderer's graphic-ID dispatch for texture and rectangle selection.
+field	TextObject_DrawListWithInlineGraphics|field:E.a4|a4	xOffset	keep	The original adds this unsigned slot byte to the text record's signed X halfword before writing inline translation X.
+field	TextObject_DrawListWithInlineGraphics|field:E.a5|a5	yOffset	keep	The original adds this unsigned slot byte to the text record's signed Y halfword before writing inline translation Y.
+field	TextObject_DrawListWithInlineGraphics|field:E.f6|f6	occupied	keep	The original inline-slot allocator sets bit zero at offset six and the draw loop tests that same occupancy bit.
+type	TextObject_DrawListWithInlineGraphics|type|E	TextObjectInlineGraphicSlot	keep	This eight-byte slot matches the original allocator and renderer stride while retaining its raw padding byte.
+type	TextObject_DrawListWithInlineGraphics|type|N	TextObjectInlineDrawPrefixView	keep	This 0x148-byte prefix ends after four inline slots within the constructor's original 0x158-byte allocation.
+field	TextObject_DrawListWithInlineGraphics|field:N.f8|f8	objectId	keep	The original constructor stores the current list object-ID halfword here before incrementing the list's next ID.
+field	TextObject_DrawListWithInlineGraphics|field:N.fa|fa	positionX	keep	The original sign-extends this X halfword for inline offset addition and the glyph renderer writes it to translation X.
+field	TextObject_DrawListWithInlineGraphics|field:N.fc|fc	positionY	keep	The original sign-extends this Y halfword for inline offset addition and the glyph renderer writes it to translation Y.
+field	TextObject_DrawListWithInlineGraphics|field:N.f10|f10	positionZ	keep	Both original renderers forward this signed word unchanged as the third GPU translation operand.
+field	TextObject_DrawListWithInlineGraphics|field:N.f1c|f1c	revealDelay	keep	The original constructor copies the reveal-delay parameter here and both render paths require the word to be zero.
+field	TextObject_DrawListWithInlineGraphics|field:N.f20_0|f20_0	visible	keep	The original constructor copies the visible bit here and both render paths test that same bit before drawing.
+field	TextObject_DrawListWithInlineGraphics|field:N.f124|f124	vertexColor	keep	The original forwards this halfword to the inline renderer color operand and the glyph renderer writes it to the GPU color register.
+field	TextObject_DrawListWithInlineGraphics|field:N.f126|f126	polygonAlpha	keep	The original forwards this byte to inline polygon alpha and the glyph renderer shifts it into the polygon alpha field.
+field	TextObject_DrawListWithInlineGraphics|field:N.e|e	inlineGraphics	keep	The original second pass traverses four eight-byte slots from text-record offset 0x128.
+field	TextObject_DrawListWithInlineGraphics|field:S.f0|f0	graphicId	keep	The original inline renderer dispatches on this signed graphic-ID word for its item-icon and shared-texture paths.
+field	TextObject_DrawListWithInlineGraphics|field:S.f4|f4	x	keep	The original passes the text X plus unsigned slot offset in this word and the inline renderer writes it to GPU translation X.
+field	TextObject_DrawListWithInlineGraphics|field:S.f8|f8	y	keep	The original passes the text Y plus unsigned slot offset in this word and the inline renderer writes it to GPU translation Y.
+field	TextObject_DrawListWithInlineGraphics|field:S.fc|fc	z	keep	The original passes the text position Z in this word and the inline renderer writes it unchanged to GPU translation Z.
+field	TextObject_DrawListWithInlineGraphics|field:S.f10|f10	alpha	keep	The original inline renderer shifts this byte into its polygon-attribute alpha bits.
+field	TextObject_DrawListWithInlineGraphics|field:S.f12|f12	color	keep	The original inline renderer writes this halfword directly to the GPU color register.
+type	TextObject_DrawListWithInlineGraphics|type|S	UiInlineGraphicDrawParameters	keep	This 0x14-byte record matches the original inline renderer's graphic ID, translation, alpha and color loads with its padding retained.
+param	TextObject_DrawListWithInlineGraphics|param:TextObject_DrawGlyphQuads|n	textObject	keep	The original glyph receiver uses r0 as this text record and ignores the separate physical r1 argument preserved by the prototype.
+param	TextObject_DrawListWithInlineGraphics|param:UiInlineGraphic_DrawQuad|s	parameters	keep	The original inline receiver uses r0 as the graphic, translation, alpha and color parameter record.
+local	TextObject_DrawListWithInlineGraphics|local:TextObject_DrawListWithInlineGraphics:line64|s	drawParameters	keep	The original fills this 0x14-byte stack record with the occupied slot's ID and the text object's translated draw attributes.
+local	TextObject_DrawListWithInlineGraphics|local:TextObject_DrawListWithInlineGraphics:line65|e	inlineGraphics	keep	The original forms this four-slot base at text-record offset 0x128.
+local	TextObject_DrawListWithInlineGraphics|local:TextObject_DrawListWithInlineGraphics:line66|ep	inlineGraphic	keep	The original derives this slot pointer from the array base plus the current signed index times eight.
+local	TextObject_DrawListWithInlineGraphics|local:TextObject_DrawListWithInlineGraphics:line67|i	inlineGraphicIndex	keep	The original increments this signed index from zero while it is below four for each eligible text object.
+local	TextObject_DrawListWithInlineGraphics|local:TextObject_DrawListWithInlineGraphics:line69|n	textObject	keep	Both original passes traverse the text list through this record pointer and its next link at offset four.

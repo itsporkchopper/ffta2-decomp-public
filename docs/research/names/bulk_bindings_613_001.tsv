@@ -1,0 +1,46 @@
+field	SaveMenu_Initialize|field:TaskContextAccess.cb|cb	yieldCallback	keep	The original invokes this task slot at +0xc with delay1 while file, UI-resource and sound-archive completion remains pending.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.x|x	resourceBatchAddress	keep	The DSL receiver copies this word to request+0x10 and load completion uses it as the batch pointer for pending-count and callback updates.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.p|p	resourceName	keep	The original stores gSaveMenuDataLayoutName here and the DSL receiver formats the resource request path from this name pointer.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.a|a	allocationMode	keep	The original descriptor byte selects heap3 for value2 and heap6 otherwise while the receiver preserves its overwritten intermediate request-word store.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.b|b	firstTexturePreloadSelector	keep	The DSL receiver copies this byte to request+0xd, the first heap selector consumed by the texture-preload loop.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.c|c	secondTexturePreloadSelector	keep	The DSL receiver copies this byte to request+0xe, the second texture-preload selector, retaining the loop's zero-selector return.
+field	SaveMenu_Initialize|field:UiLoadDescriptor.d|d	thirdTexturePreloadSelector	keep	The DSL receiver copies this byte to request+0xf, the third texture-preload selector forwarded to pixel-heap resolution.
+field	SaveMenu_Initialize|field:PreviousSceneState.a|a	sceneId	keep	Original Scene_RequestChange stores the previous scene ID in this first halfword and startup tests it for its mode and return-scene branches.
+field	SaveMenu_Initialize|field:PreviousSceneState.b|b	submode	keep	Original Scene_RequestChange stores the previous scene submode in this second halfword and startup copies it without interpreting it.
+field	SaveMenu_Initialize|field:SaveMenuLifecycleAccess.w8|w8	uiUpdateTaskAddress	keep	The original stores the Scene_UpdateUiTask creation result here and SaveMenu_Shutdown passes this unsigned task-address slot to Task_Kill.
+field	SaveMenu_Initialize|field:SaveMenuLifecycleAccess.wc|wc	uiDrawTaskAddress	keep	The original stores the Scene_DrawUiTask creation result here and shutdown kills that same task-address slot.
+field	SaveMenu_Initialize|field:SaveMenuLifecycleAccess.w10|w10	deferredSourceFreeTaskAddress	keep	The original stores the deferred transfer-source cleanup task here and shutdown passes this slot to Task_Kill.
+field	SaveMenu_Initialize|field:SaveMenuLifecycleAccess.w14|w14	frameSubmissionTaskAddress	keep	The original stores the frame-command submission task here and shutdown passes this slot to Task_Kill.
+param	SaveMenu_Initialize|param:SoftReset_SetInhibit|a	inhibitBitIndex	keep	The original supplies1 and the receiver shifts one by this bit index before updating the inhibit byte.
+param	SaveMenu_Initialize|param:FileEntry_SetReadChunkSize|a	chunkByteCount	keep	The original supplies byte counts0x40000 and0x800 to the file read-chunk size setter at loading and backup-probe boundaries.
+param	SaveMenu_Initialize|param:Mem_AllocFromHeap|a	heapId	keep	The original supplies heap ID6 and the receiver resolves this argument through Mem_GetHeapEntry.
+param	SaveMenu_Initialize|param:Mem_AllocFromHeap|b	byteCount	keep	The original supplies 0x3408 for each payload buffer and0x264 for runtime storage through the allocation byte-count argument.
+param	SaveMenu_Initialize|param:Mem_AllocFromHeap|d	fromFront	keep	The receiver uses this argument to select positive or negative alignment and the original supplies1 for front allocation.
+param	SaveMenu_Initialize|param:MI_CpuFill8|p	destination	keep	The original passes the allocated save-menu runtime as this byte-clear destination.
+param	SaveMenu_Initialize|param:MI_CpuFill8|v	fillByte	keep	The original supplies zero as the unsigned byte-fill value for runtime initialization.
+param	SaveMenu_Initialize|param:MI_CpuFill8|n	byteCount	keep	The original supplies 0x264 as the byte count of the runtime clear.
+param	SaveMenu_Initialize|param:SaveMenu_SetMode|a	mode	keep	The original supplies mode2 under its previous-scene guard and the receiver stores the low byte in signed mode storage.
+param	SaveMenu_Initialize|param:Graphics_ConfigureDisplayLayout|a	layoutMode	keep	The original supplies selector4 and the receiver dispatches on this display-layout mode.
+param	SaveMenu_Initialize|param:GraphicsHeap_Init|a	heapMode	keep	The original supplies selector8 and the receiver dispatches on this graphics-heap initialization mode.
+param	SaveMenu_Initialize|param:Scene_InitializeUiResources|a	uiResourceMode	keep	The original supplies selector8 and the receiver uses it for font palette and message-group resource initialization.
+param	SaveMenu_Initialize|param:Task_Create|a	heapId	keep	The original supplies heap ID6 and Task_Create passes that heap through its task-record allocator.
+param	SaveMenu_Initialize|param:Task_Create|f	taskCallback	keep	The original supplies the four named UI and graphics task callbacks through this function-address argument.
+param	SaveMenu_Initialize|param:Task_Create|b	stackByteCount	keep	The original supplies zero stack bytes and Task_Create uses this byte count to select its stackless or stacked allocation path.
+param	SaveMenu_Initialize|param:Task_Create|c	taskId	keep	The receiver stores this task ID as a signed halfword and inserts tasks in ID order while the local prototype retains its signed-word carrier.
+param	SaveMenu_Initialize|param:UiTexture_GetOrLoad|a	resourceBatchAddress	keep	The texture receiver retains this batch address at request+0x10 for load-completion accounting while the original supplies zero.
+param	SaveMenu_Initialize|param:UiTexture_GetOrLoad|p	textureName	keep	The original supplies each texture name and the receiver uses it for cache lookup and resource-path formatting.
+param	SaveMenu_Initialize|param:UiTexture_GetOrLoad|b	graphicsHeapSelector	keep	The texture receiver forwards this graphics-heap selector to texture preparation and pixel-heap resolution.
+param	SaveMenu_Initialize|param:UiTexture_GetOrLoad|c	reservedPixelByteCount	keep	The texture receiver reserves this positive pixel byte count only when the cached pixel address is absent while startup supplies zero.
+param	SaveMenu_Initialize|param:UiDsl_InitLoadDescriptor|p	descriptor	keep	The original passes its stack descriptor and the receiver clears exactly12 bytes starting at that pointer.
+param	SaveMenu_Initialize|param:UiDsl_SubmitLoadDescriptor|p	descriptor	keep	The original passes the descriptor whose name, batch word and byte selectors feed the DSL load request.
+param	SaveMenu_Initialize|param:UiLayout_Load|p	resourceName	keep	The original supplies the help-layout resource name and the receiver forwards it to UiDsl_RequestLoad.
+param	SaveMenu_Initialize|param:UiLayout_Load|a	allocationMode	keep	The layout receiver forwards this allocation selector into the DSL descriptor byte while preserving the signed-word prototype.
+param	SaveMenu_Initialize|param:EventAudio_LoadMidi|a	midiEntryId	keep	The original supplies archive entry0x2c and EventAudio_LoadMidi forwards this entry ID to the packed MIDI archive loader.
+param	SaveMenu_Initialize|param:SndPlayer_FinishArchiveLoad|a	player	keep	Original r0 from the MIDI loader is retained as this sound-player pointer whose file load is polled and finalized.
+param	SaveMenu_Initialize|param:UiObj_Create|a	existingObjectAddress	keep	The constructor uses this carrier for optional existing object storage while the original supplies zero through the signed-word prototype.
+param	SaveMenu_Initialize|param:UiObj_Create|b	byteCount	keep	The original supplies 0x1c4 as the window object's allocation byte count.
+param	SaveMenu_Initialize|param:UiObj_Create|f	messageHandler	keep	The original supplies SaveMenu_HandleWindowMessage as the constructed window's handler.
+param	SaveMenu_Initialize|param:UiObj_Create|c	creationArgumentsAddress	keep	The original supplies zero through this signed address carrier for the constructor's creation arguments.
+param	SaveMenu_Initialize|param:FileEntry_SetBackupActivityMarker|a	markerValue	keep	The original supplies1 before probing backup storage and the receiver performs a byte store without Boolean normalization.
+param	SaveMenu_Initialize|param:SaveMenu_ProbeBackupCapacity|p	backupLockIdOut	keep	The original passes the backup lock-ID address and the probe stores the acquired halfword before identifying and testing backup capacity.
+local	SaveMenu_Initialize|local:SaveMenu_Initialize:line66|one	yieldDelay	keep	The original retains delay1 in this signed local and passes it to the task callback across its load-wait loops.

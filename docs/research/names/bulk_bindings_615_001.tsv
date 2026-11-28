@@ -1,0 +1,1 @@
+param	EfxCommand_NoopCleanup|param:EfxCommand_NoopCleanup|p	command	keep	All eight original lifecycle call sites pass the sequence command pointer before separately freeing it and clearing its slot while the original cleanup body only compares r0 with zero and returns.

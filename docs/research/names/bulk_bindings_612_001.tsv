@@ -1,0 +1,54 @@
+field	ItemSelect_DrawItemListRow|field:E.b22|b22	enabled	keep	The original updates element bit 22 at offset eight and UiElements_Draw tests that enabled bit before rendering.
+field	ItemSelect_DrawItemListRow|field:E.b27|b27	halfIntensity	keep	The original copies item flag bit zero into element bit 27 and UiElements_Draw halves render intensity when that bit is set.
+type	ItemSelect_DrawItemListRow|type|E	ItemSelectRowElementFlagsView	keep	This 0xc-byte element prefix covers the original flag word at offset eight while retaining its other raw bits and preceding storage.
+field	ItemSelect_DrawItemListRow|field:A.h9e|h9e	columnCount	keep	UiList_ConfigureGrid stores the signed column count at 0x9e and the original uses it as the row-index multiplier.
+field	ItemSelect_DrawItemListRow|field:A.ha2|ha2	cursorColumn	keep	The list setter stores the signed cursor column at 0xa2 and the original adds it to the scroll column in both index calculations.
+field	ItemSelect_DrawItemListRow|field:A.ha4|ha4	cursorRow	keep	The list setter stores the signed cursor row at 0xa4 and the original adds it to the scroll row for the selected index.
+field	ItemSelect_DrawItemListRow|field:A.ha6|ha6	scrollRow	keep	The original reads this signed scroll-row halfword at 0xa6 for both visible-base and selected-index calculations.
+field	ItemSelect_DrawItemListRow|field:A.ha8|ha8	scrollColumn	keep	The original reads this signed scroll-column halfword at 0xa8 and adds the relative cursor column without changing its width.
+type	ItemSelect_DrawItemListRow|type|A	ItemSelectRowListPrefixView	keep	This 0xaa-byte prefix ends at the signed scroll-column halfword within the larger list widget layout.
+field	ItemSelect_DrawItemListRow|field:O.f90|f90	itemIds	keep	The original loads this panel pointer at 0x90 and reads the indexed item ID as an unsigned halfword.
+field	ItemSelect_DrawItemListRow|field:O.f94|f94	itemFlags	keep	The original loads this panel pointer at 0x94 and reads the indexed item flags as an unsigned byte.
+field	ItemSelect_DrawItemListRow|field:O.f1e4|f1e4	itemIconPixelBuffer	keep	The panel handler allocates and frees a 0x400-byte icon buffer through this pointer and the original uses unchecked 0x80-byte row displacements within it.
+field	ItemSelect_DrawItemListRow|field:O.f1e8|f1e8	listWidget	keep	The original panel handler stores the list element runtime pointer here and the row callback follows it for grid and selection state.
+type	ItemSelect_DrawItemListRow|type|O	ItemSelectRowPanelPrefixView	keep	This 0x1ec-byte panel prefix reaches the list pointer within the original 0x1f0-byte panel allocation.
+type	ItemSelect_DrawItemListRow|type|R	ItemSelectExtendedItemPrefixView	keep	This six-byte projection reaches extended-item byte five while the original accessor selects complete eight-byte records.
+field	ItemSelect_DrawItemListRow|field:Row.a|a	firstIndicatorEnabled	keep	The original takes this word's low bit for row element nine's enabled field after its unchecked variant lookup.
+field	ItemSelect_DrawItemListRow|field:Row.b|b	secondIndicatorEnabled	keep	The original takes this word's low bit for row element 0xa's enabled field after its unchecked variant lookup.
+field	ItemSelect_DrawItemListRow|field:Row.c|c	thirdIndicatorEnabled	keep	The original takes this word's low bit for row element 0xb's enabled field after its unchecked variant lookup.
+type	ItemSelect_DrawItemListRow|type|Row	ItemSelectIndicatorVisibilityRow	keep	This 0xc-byte row matches the original three-word table stride whose low bits select indicator visibility.
+field	ItemSelect_DrawItemListRow|field:Tab.r|r	rows	keep	The original copies these four rows to the stack and retains its unchecked row selection.
+type	ItemSelect_DrawItemListRow|type|Tab	ItemSelectIndicatorVisibilityTable	keep	This 0x30-byte table matches the original three-block stack copy containing four 0xc-byte rows.
+param	ItemSelect_DrawItemListRow|param:SystemData_GetExtendedItemRecord|a	itemId	keep	The original accessor clamps this item ID to 431 through 634 before selecting an eight-byte record in system table 18.
+param	ItemSelect_DrawItemListRow|param:UiElement_FindById|p	elementStorage	keep	UiElement_FindById walks the element array and count in this storage before comparing descriptor IDs.
+param	ItemSelect_DrawItemListRow|param:ItemIcon_CopyTextureAndGetPaletteIndex|a	destination	keep	The original icon receiver preserves incoming r0 as the destination passed in MI_CpuCopy8 r1 for the 0x80-byte icon copy.
+param	ItemSelect_DrawItemListRow|param:ItemIcon_CopyTextureAndGetPaletteIndex|b	itemId	keep	The original icon receiver uses incoming r1 for bank selection, palette-nibble extraction and the 0x80-byte source offset.
+param	ItemSelect_DrawItemListRow|param:UiImage_QueueTextureUpload|p	imageElement	keep	The original upload receiver reads the texture pointer at offset 0x14 of this image element.
+param	ItemSelect_DrawItemListRow|param:UiImage_QueueTextureUpload|a	uploadIndex	keep	The original upload receiver multiplies this signed index by byte count and retains its owner-index override.
+param	ItemSelect_DrawItemListRow|param:UiImage_QueueTextureUpload|b	source	keep	The original upload receiver forwards this source pointer to GraphicsTransfer_QueueBuffer after checking it for zero.
+param	ItemSelect_DrawItemListRow|param:UiImage_QueueTextureUpload|c	byteCount	keep	The original upload receiver uses this signed byte count for destination indexing and forwards it as the transfer length.
+param	ItemSelect_DrawItemListRow|param:UiImage_SetPaletteIndex|p	imageElement	keep	UiImage_SetPaletteIndex stores the selected palette byte through this image element.
+param	ItemSelect_DrawItemListRow|param:UiImage_SetPaletteIndex|v	paletteIndex	keep	UiImage_SetPaletteIndex stores this operand's low byte at image offset 0x1c with the current signed declaration unchanged.
+param	ItemSelect_DrawItemListRow|param:UiText_SetMessage|p	textElement	keep	The original text receiver updates this element's string, glyph storage and upload state while its extra physical argument remains unchanged.
+param	ItemSelect_DrawItemListRow|param:UiText_SetMessage|v	messageId	keep	The original text receiver checks this message selector against 0xffff before forwarding it to Msg_GetString.
+param	ItemSelect_DrawItemListRow|param:Inventory_GetOwnedCount|id	itemId	keep	The original Inventory_GetOwnedCount forwards incoming r0 to Inventory_FindEntry before reading the owned-count signed byte.
+param	ItemSelect_DrawItemListRow|param:UiNumber_SetValue|p	numberElement	keep	The number receiver follows this element's descriptor and digit-image array to update its digits.
+param	ItemSelect_DrawItemListRow|param:UiNumber_SetValue|a	formatFlags	keep	The number receiver supplies these formatting flags to UpdateDigitImages after its default bit-zero padding check.
+param	ItemSelect_DrawItemListRow|param:UiNumber_SetValue|b	value	keep	The number receiver forwards this value operand to digit generation with the signed declaration unchanged.
+param	ItemSelect_DrawItemListRow|param:UiElement_SetVisibleWithChildren|p	element	keep	The visibility receiver writes the supplied element and its descriptor-defined contiguous children.
+param	ItemSelect_DrawItemListRow|param:UiElement_SetVisibleWithChildren|v	visible	keep	The visibility receiver assigns this operand's low bit to the enabled field of the element and each child.
+param	ItemSelect_DrawItemListRow|param:ItemSelect_DrawItemListRow|o	listPanel	keep	The original callback receives the owning list panel supplying item arrays, icon storage and the list-widget pointer.
+param	ItemSelect_DrawItemListRow|param:ItemSelect_DrawItemListRow|sub	rowElements	keep	The original callback receives the row element storage used for the icon, name, count and indicator lookups.
+param	ItemSelect_DrawItemListRow|param:ItemSelect_DrawItemListRow|idx	itemIndex	keep	The original uses its fourth physical argument as the unchecked item-array index and compares it with the selected list index.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line54|t	indicatorVisibility	keep	The original copies the complete 0x30-byte indicator table into this stack object before indexing it.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line55|id	itemId	keep	The original reads this item halfword for extended-record lookup, icon copying, name-message derivation and inventory count.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line56|z	isSelectedRow	keep	The original sets this local to one only when the item index matches the selected list index before updating selection indicators.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line57|fl	itemFlags	keep	The original loads this item's flag byte for the independent indicator and name half-intensity decisions.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line58|a	dimItemName	keep	The original sets this signed local from item flag bit zero before copying it into the item-name half-intensity bit.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line59|p	itemRecord	keep	The original retains the extended-item record pointer here to read its variant byte at offset five.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line60|k	indicatorVariantIndex	keep	The original maps extended-item byte five below two to zero and otherwise subtracts two before an unchecked table lookup.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line61|i1	firstVisibleIndex	keep	The original computes this signed index with the same column, scroll and cursor expression as ItemSelect_GetFirstVisibleIndex.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line62|i2	selectedIndex	keep	The original computes this selected index from signed cursor and scroll rows and columns with the column-count multiplier.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line63|addr	iconPixels	keep	The original derives this icon destination from the buffer and the unchanged unsigned item-minus-base displacement shifted left seven.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line64|e	rowElement	keep	The original reuses this pointer for successive row icon, name and visibility-indicator element lookups.
+local	ItemSelect_DrawItemListRow|local:ItemSelect_DrawItemListRow:line100|f	unselectedIndicatorEnabled	keep	The original sets this unsigned local to the inverse selected-row Boolean for element 0xd's enabled bit.
