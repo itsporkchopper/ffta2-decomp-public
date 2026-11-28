@@ -1,0 +1,1 @@
+data	data_021325f0	gSaveMenuBackupInitializationClearBase	keep	The sole original literal at 0x0210d038 supplies r0 for a zero-filled 0x40-byte prefix before backup probing, naming only the clear base of the released 0x44-byte export while preserving its unclassified final four bytes, neighbors and all storage without a split.

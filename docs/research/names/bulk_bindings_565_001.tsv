@@ -1,0 +1,28 @@
+field	PartyMenu_BuildGroupedUnitEntries|field:Item.w0|w0	unit	keep	The original stores a collected unit pointer at entry+0 and the selected-entry getter dereferences that same first word.
+field	PartyMenu_BuildGroupedUnitEntries|field:Item.b6e|b6e	tileX	keep	The original stores battle-slot property 0x2e at entry+0x6e and the restore path supplies it as MapCursor_SetTilePosition's first operand.
+field	PartyMenu_BuildGroupedUnitEntries|field:Item.b6f|b6f	tileY	keep	The original stores battle-slot property 0x2f at entry+0x6f and the restore path supplies it as MapCursor_SetTilePosition's second operand.
+type	PartyMenu_BuildGroupedUnitEntries|type|Item	PartyMenuGroupedUnitEntryView	keep	The original allocates and advances entries in 0x70-byte steps while this view preserves the mixed interior before the coordinate bytes.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.w4|w4	entryStorage	keep	The original stores the contiguous entry allocation here and PartyMenu_FreeContext frees that same base only for its established owning modes.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.item|item	entryPointers	keep	The declared 25-pointer array starts at context+8 and original construction, import and selection consumers index the same table.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.w6c|w6c	selectedEntry	keep	The original assigns the matching unit's entry at 0x6c and the selected-entry getter dereferences it as the current unit record.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.w70|w70	initialSelectedEntry	keep	The original saves the matching entry at 0x70 and the overlay exit path restores the current selection from that pointer.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.w74|w74	extraEntry	keep	The original clears context+0x74 and the alternate importer fills it with MenuUnitList_GetExtraEntry's result.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.n7|n7	entryRecordCount	keep	The original narrows the collector result to signed byte 0x607 and uses that signed value for allocation, clearing and record iteration.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.n8|n8	entryCount	keep	The original copies byte 0x607 into signed byte 0x608 and active selection and removal consumers use the latter count.
+field	PartyMenu_BuildGroupedUnitEntries|field:Self.cur|cur	selectedEntryIndex	keep	The original saves the matching entry index in signed byte 0x609 and selection and cycling consumers read that same index.
+type	PartyMenu_BuildGroupedUnitEntries|type|Self	PartyMenuGroupedUnitContextView	keep	The original context creator allocates and clears 0x624 bytes and the declared view preserves the opaque regions and packed tail controls.
+param	PartyMenu_BuildGroupedUnitEntries|param:alloc|sz	signedSizeBytes	keep	The original inline allocation derives direction from this signed size and passes its absolute magnitude to heap 5.
+local	PartyMenu_BuildGroupedUnitEntries|local:alloc:line42|ge	allocateFromFront	keep	The original sets this local from the size sign and the allocator uses it to choose front versus rear alignment.
+local	PartyMenu_BuildGroupedUnitEntries|local:alloc:line43|a	allocationSizeBytes	keep	The original converts this local to the absolute allocation magnitude before passing it to Mem_AllocFromHeap.
+param	PartyMenu_BuildGroupedUnitEntries|param:chk|r	unit	keep	The inline predicate forwards this unit word to Unit_GetProperty before masking the result.
+param	PartyMenu_BuildGroupedUnitEntries|param:chk|n	propertyId	keep	The inline predicate forwards this signed identifier as Unit_GetProperty's second operand.
+param	PartyMenu_BuildGroupedUnitEntries|param:chk|m	propertyMask	keep	The inline predicate tests this mask against the returned property word while retaining the original raw categories.
+param	PartyMenu_BuildGroupedUnitEntries|param:PartyMenu_BuildGroupedUnitEntries|self	context	keep	The original overlay stepper passes the allocated PartyMenu context to this builder for entry and selection initialization.
+field	PartyMenu_BuildGroupedUnitEntries|field|stk	sortWorkspace	keep	The original passes this 25-word field as workspace for sorting four-byte unit-pointer records.
+field	PartyMenu_BuildGroupedUnitEntries|field|groups	groupedUnits	keep	The original clears 0x90 bytes for the three twelve-word groups and retains their raw categories and unchecked indexing.
+field	PartyMenu_BuildGroupedUnitEntries|field|list	unitList	keep	The original collects up to the supplied 24-entry limit into this 0x60-byte field and COPY and FIRSTCOPY reuse the same field for ordered units.
+local	PartyMenu_BuildGroupedUnitEntries|local:PartyMenu_BuildGroupedUnitEntries:line72|cur	initialSelectedUnit	keep	The original preserves the initial-unit getter result for group ordering and comparison with each constructed entry's unit.
+local	PartyMenu_BuildGroupedUnitEntries|local:PartyMenu_BuildGroupedUnitEntries:line73|k	orderedUnitCount	keep	The original increments this same captured local after each COPY or FIRSTCOPY append into the ordered unit list.
+local	PartyMenu_BuildGroupedUnitEntries|local:PartyMenu_BuildGroupedUnitEntries:line73|i	unitIndex	keep	The original collection, copy macros and final construction all use this same signed local index without changing macro bindings.
+local	PartyMenu_BuildGroupedUnitEntries|local:PartyMenu_BuildGroupedUnitEntries:line75|p	entryCursor	keep	The original advances this pointer by 0x70 after storing the unit, coordinate bytes and table pointer.
+local	PartyMenu_BuildGroupedUnitEntries|local:PartyMenu_BuildGroupedUnitEntries:line90|v	candidateUnit	keep	The original holds the current collected unit here for the unchanged property-mask classification tests.
