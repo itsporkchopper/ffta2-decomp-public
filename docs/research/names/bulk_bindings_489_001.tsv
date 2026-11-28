@@ -1,0 +1,50 @@
+field	WorldMap_RunAreaMap|field:Self.cb|cb	yieldFrames	keep	The original incoming task callback at 0xc receives one or two frames throughout the area-map flow.
+type	WorldMap_RunAreaMap|type|Self	WorldMapAreaMapTaskPrefixView	keep	The unchanged sixteen-byte task prefix retains its opaque leading bytes and original yield callback.
+field	WorldMap_RunAreaMap|field:E8.b1|b1	firstNodeId	keep	The original inclusive first global node ID is subtracted for local indexing and forwarded as the route offset.
+field	WorldMap_RunAreaMap|field:E8.b2|b2	lastNodeId	keep	The original saved-node range test includes this last ID and the loader uses end minus start plus one for its range size.
+type	WorldMap_RunAreaMap|type|E8	WorldMapAreaNodeRangeRecord	keep	The unchanged eight-byte range record exposes the original inclusive node endpoints and leaves its other members raw.
+field	WorldMap_RunAreaMap|field:E30.f14|f14	effectChoice	keep	The original loader stores the selected effect choice here and this flow dispatches node menus and linked exits using it.
+field	WorldMap_RunAreaMap|field:E30.f18|f18	globalNodeId	keep	The original loader stores the global node-definition index here and this flow forwards that word to the node-state helper.
+type	WorldMap_RunAreaMap|type|E30	WorldMapAreaNodeRuntimeView	keep	The unchanged 0x30-byte node runtime view retains raw members around the original effect choice and global definition ID.
+field	WorldMap_RunAreaMap|field:Obj.f50|f50	playbackAndDrawingEnabled	keep	The original transform updater forwards this word to EfxCommon_SetHandlePlaybackAndDrawingEnabled while the area flow toggles it.
+type	WorldMap_RunAreaMap|type|Obj	WorldMapAreaCursorEffectPrefixView	keep	The unchanged 0x54-byte effect prefix exposes the original playback-and-drawing control while retaining the preceding bytes.
+field	WorldMap_RunAreaMap|field:G.fdc|fdc	areaMapData	keep	The original loader allocates and reads the area file into this pointer and this flow passes its header and point array to route operations.
+field	WorldMap_RunAreaMap|field:G.h106|h106	cursorNodeIndex	keep	The original cursor updater changes this signed node index before confirmation and route-destination selection.
+field	WorldMap_RunAreaMap|field:G.h108|h108	infoNodeIndex	keep	The original info-panel receiver uses this signed index for node labels, details and graphics selection.
+field	WorldMap_RunAreaMap|field:G.h10a|h10a	cachedInfoNodeIndex	keep	The original info-panel receiver compares this cached signed index with the requested info node and updates it on refresh.
+field	WorldMap_RunAreaMap|field:G.f13c|f13c	areaNodeRanges	keep	The original area-range pointer supplies stride-eight records whose inclusive endpoints select the saved-node area.
+field	WorldMap_RunAreaMap|field:G.f140|f140	nodeDefinitionRecords	keep	The original global-definition pointer is indexed with stride 0x18 to select the current area definition base.
+field	WorldMap_RunAreaMap|field:G.f164|f164	nodeInfoPanel	keep	The original area flow clears four text elements in this panel and the info updater fills those same element IDs.
+field	WorldMap_RunAreaMap|field:G.f1bc|f1bc	cursorEffectSlot	keep	The original cursor updater reads and writes this effect slot position while the area flow toggles its drawing control.
+field	WorldMap_RunAreaMap|field:G.f1c0|f1c0	markerEffectSlotAddress	keep	The original effect updater dereferences this marker-slot address and the area flow saves and restores it.
+field	WorldMap_RunAreaMap|field:G.f1c4|f1c4	firstAreaSlotAddress	keep	The original area loader stores its first allocated area effect slot here before this flow installs it as the marker slot.
+field	WorldMap_RunAreaMap|field:G.f2d8|f2d8	requestedMarkerSequence	keep	The original marker updater compares this requested sequence with its cache before issuing playback.
+field	WorldMap_RunAreaMap|field:G.f2dc|f2dc	cachedMarkerSequence	fix	The original updater copies the requested sequence into this comparison cache before the void playback call without active-sequence readback.
+field	WorldMap_RunAreaMap|field:G.f8360|f8360	nodeRuntimeEntries	keep	The original loader allocates the stride-0x30 node runtime array through this pointer.
+field	WorldMap_RunAreaMap|field:G.f8364|f8364	nodeCount	keep	The original loader stores the file node count here and the area flow retains it as an unchecked array limit.
+field	WorldMap_RunAreaMap|field:G.h8388|h8388	nodeLabelTextObjectId	keep	The original info updater stores its created label ID here and the area flow initializes this signed halfword to -1.
+field	WorldMap_RunAreaMap|field:G.f838c|f838c	cursorAttractionFactorFx12	keep	The original cursor updater multiplies position deltas by this signed factor divided by 4096 and changes it in steps of 0x88.
+type	WorldMap_RunAreaMap|type|G	WorldMapAreaMapRuntimeAccessView	keep	The unchanged runtime access view retains opaque ranges around the original cursor, node, marker, label and panel fields.
+param	WorldMap_RunAreaMap|param:WorldMap_RunAreaMap|self0	taskContext	keep	The original task pointer supplies the yield callback and named area-view task arguments.
+param	WorldMap_RunAreaMap|param:WorldMap_RunAreaMap|a1	animateAreaEntry	keep	The original argument reaches WorldMap_EnterAreaView whose nonzero entry-animation branch yields during interpolation.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line114|none	noTouchedNode	keep	The original constant -1 invalidates the remembered touched node when cursor feedback changes.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line115|keys2	repeatedKeys	keep	This halfword carries repeated keys or zero while node-state effects suppress input.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line117|fl	pressedOrSyntheticKeys	keep	This halfword carries pressed or touch-synthesized menu and confirmation bits and is mutable through cursor navigation.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line118|k	touchFlags	keep	This halfword carries touch flags or zero while node-state effects suppress input.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line119|e	areaNodeRange	keep	This pointer retains the stride-eight area range containing the saved global node ID.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line120|hdr	areaMapData	keep	This pointer retains the loaded area header and its offset-eight points array for route search and travel.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line121|bb	nodeIdFieldBase	keep	This pointer is the original node runtime base plus 0x18 and reads IDs with stride 0x30.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line122|self	yieldContext	keep	This preserved incoming task alias supplies the original yield callback and task receiver arguments.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line124|res	cursorUpdateResult	keep	The original signed cursor-update return must be nonnegative before confirmation or route travel.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line125|sv	savedMarkerEffectSlotAddress	keep	This word saves the original marker-slot address and restores it when area interaction ends.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line128|base	areaNodeDefinitions	keep	This pointer selects the area first global definition before local-node indexing for menus and exits.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line130|h	destinationNodeIndex	keep	This local retains the confirmed cursor node index passed as the route destination.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line131|t1	nodeRuntimeEntryAddress	keep	This signed address carrier retains the node runtime base for the original initial stride-0x30 scan.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line132|n1	nodeRuntimeEntryCount	keep	This signed local retains the original node runtime count for the initial scan.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line133|p3e	mainMenuResumeStateAddress	keep	This pointer addresses the signed main-menu resume byte tested before reopening the menu.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line134|p3d	saveLoadOptionsResumeStateAddress	keep	This pointer addresses the signed save/load-options resume byte tested before reopening the menu.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line135|pfl	pressedKeysAddress	keep	This pointer addresses the pressed-or-synthetic halfword that cursor navigation may clear.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line137|k6	cursorSoundId	keep	The original constant six supplies cursor feedback sound when the updater output changes to nonzero.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line138|k10	nodeSoundId	keep	The original constant ten supplies the sound for effect-choice cases ten and eleven.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line166|off	nodeByteOffset	keep	The original initial scan multiplies the node index by record stride 0x30 into this byte offset.
+local	WorldMap_RunAreaMap|local:WorldMap_RunAreaMap:line321|p	textElement	keep	This pointer receives each of the four panel elements whose string and rendered text are cleared.

@@ -1,0 +1,79 @@
+field	Battle_BuildScoredAiTargetTileList|field:C.b2|b2	targetTileScore	keep	Original 0x020c4440 clears the stride-four score byte and both scoring branches store their narrowed score at cell 0x2.
+type	Battle_BuildScoredAiTargetTileList|type|C	ScoredAiTargetGridCellView	keep	The unchanged four-byte cell projection exposes its score byte and retains the other three bytes raw.
+field	Battle_BuildScoredAiTargetTileList|field:R.b|b	areaKind	keep	The original byte at ability 0xb selects the whole-grid placement branch when its value equals five.
+field	Battle_BuildScoredAiTargetTileList|field:R.f1|f1	allowsSelfTarget	keep	Original 0x020c469c tests ability bit one before rejecting a footprint occupant equal to the acting unit.
+type	Battle_BuildScoredAiTargetTileList|type|R	ScoredAiTargetAbilityPrefixView	keep	The unchanged 0x24-byte ability projection exposes the area byte and self-target bit while preserving its separate raw policy bit.
+field	Battle_BuildScoredAiTargetTileList|field:O.u|u	actingUnit	keep	The original context word at 0x0 selects the actor, weapon and acting-unit tile properties.
+field	Battle_BuildScoredAiTargetTileList|field:O.b4|b4	sourceTileX	keep	The original context byte at 0x4 is passed as reference X to the filtered footprint-unit lookup.
+field	Battle_BuildScoredAiTargetTileList|field:O.b5|b5	sourceTileY	keep	The original context byte at 0x5 is passed as reference Y to the filtered footprint-unit lookup.
+field	Battle_BuildScoredAiTargetTileList|field:O.b8|b8	gridWidthTiles	keep	The original width byte bounds the X scan and multiplies Y in flattened tile indices.
+field	Battle_BuildScoredAiTargetTileList|field:O.b9|b9	gridHeightTiles	keep	The original height byte bounds the Y scan and multiplies width for score-byte clearing.
+type	Battle_BuildScoredAiTargetTileList|type|O	ScoredAiTargetContextPrefixView	keep	The unchanged twelve-byte context prefix exposes the acting unit, reference tile and grid dimensions with intervening bytes retained raw.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_BuildScoredAiTargetTileList|o	aiContext	keep	Original physical r0 supplies the active target-index list, grid workspaces, actor and source-position state.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_BuildScoredAiTargetTileList|a	evaluatedUnit	keep	Original physical r1 supplies the unit footprint required to intersect each accepted ability tile list.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_BuildScoredAiTargetTileList|b	abilityId	keep	The original script caller narrows this ability ID to a halfword before eligibility and ability-record lookup.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line28|ii	footprintTileIndex	keep	This signed index selects each original evaluated-unit footprint XY pair before constructing origin candidates.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line29|cnt1	footprintTileCount	keep	The original footprint collector return bounds the outer evaluated-unit tile loop.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line30|ay	evaluatedAnchorTileY	keep	The original byte-masked property 0x2f supplies the evaluated-unit anchor Y to footprint collection.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line31|i	gridCellIndex	keep	This signed index clears the score byte of every width-times-height grid cell at stride four.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line32|r	weaponId	keep	The original first-weapon return is retained in this halfword and forwarded to ability tile construction.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line33|sx	actingAnchorTileX	keep	The original acting-unit property 0x2e is byte-masked and later sign-extended for the tile-builder argument.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line34|sy	actingAnchorTileY	keep	The original acting-unit property 0x2f is byte-masked and later sign-extended for the tile-builder argument.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line35|q	actingUnitActor	keep	The original actor lookup return supplies the actor search-and-object guard for origin candidates.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line36|rr	abilityRecord	keep	The original ability-record pointer supplies the area kind and the independent self-target and diamond-policy bits.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line37|t	targetTileIndexList	keep	The original active halfword index-list pointer retains its unchecked count at element 0x400.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line38|buf	evaluatedUnitFootprintTiles	keep	The original twenty-byte stack region receives evaluated-unit footprint XY pairs without a new capacity assertion.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line39|n	gridCellCount	keep	The original SMULBB of the byte-loaded width and height supplies this word-sized grid-clearing bound.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line41|j	originTileIndex	keep	This signed index scans the flag-0x10 tile-builder output checked by the actor search-and-object guard.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line42|cnt2	originTileCount	keep	The original flag-0x10 tile-builder return bounds the origin-candidate scan.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line43|cnt3	abilityTileCount	keep	The original flag-one tile-builder return bounds the first area list used directly or as secondary centers.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line44|ay2	evaluatedFootprintTileY	keep	This word retains the current evaluated-footprint Y byte with the original signed-byte builder forwarding preserved.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line45|ax	evaluatedUnitTileX	keep	This word first retains evaluated anchor X and is subsequently overwritten by each evaluated-footprint X byte.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line68|x	placementTileX	keep	The original signed placement-loop X is compared with the grid width before byte-masked placement tests.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line69|y	placementTileY	keep	The original signed placement-loop Y is compared with the grid height before byte-masked placement tests.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line78|e	gridCell	keep	The original placement-cell pointer receives the inverse first-byte value in its score byte.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line92|cp	targetTileCountPointer	keep	The original pointer addresses active-list element 0x400 and advances its unchecked halfword append count.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line93|p6	originTilePairs	keep	This pointer addresses context 0x10008 containing the original flag-0x10 origin tile pairs.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line94|p7	abilityTilePairs	keep	This pointer addresses context 0x10808 containing the original flag-one area tile pairs.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line111|c	footprintTileUnit	keep	The original filtered footprint lookup returns this occupant before the independent self-target guard.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line112|k	footprintScore	keep	The original footprint score is tested for nonzero before byte-narrowed storage in the selected grid cell.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line113|w	targetTileIndex	keep	The original evaluated-footprint width-times-Y-plus-X index is narrowed to a halfword before duplicate testing and append.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line127|m	abilityTileIndex	keep	This signed index scans the first area list as centers for secondary ability tile construction.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line132|c3	secondaryAbilityTileCount	keep	The original secondary tile-builder return supplies the intersection-test and footprint-scoring counts.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line133|k	footprintScore	keep	The original footprint score is tested for nonzero before byte-narrowed storage in the selected grid cell.
+local	Battle_BuildScoredAiTargetTileList|local:Battle_BuildScoredAiTargetTileList:line134|w	targetTileIndex	keep	The original secondary-center width-times-Y-plus-X index is narrowed to a halfword before duplicate testing and append.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_GetAiTargetTileIndexList|o	aiContext	keep	The original receiver uses context 0x74 to choose an index-list bank at stride 0x802.
+param	Battle_BuildScoredAiTargetTileList|param:UnitActor_FindByUnit|g	actorManager	keep	The original thunk loads the actor-manager list at 0x25a0 before tail-calling key lookup.
+param	Battle_BuildScoredAiTargetTileList|param:UnitActor_FindByUnit|u	unit	keep	The original thunk preserves physical r1 as the unit key consumed by List_FindByKey.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ClassifyAiAbilityTargetEligibility|o	aiContext	keep	The original receiver uses the context acting unit and ability-unit records to classify target eligibility.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ClassifyAiAbilityTargetEligibility|a	targetUnit	keep	The original receiver searches and tests this target unit against the context actor.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ClassifyAiAbilityTargetEligibility|b	abilityId	keep	The original receiver forwards this ability ID to record lookup and target eligibility checks.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetBattleSlotProperty|u	unit	keep	The original receiver obtains the battle-slot property from the supplied unit.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetBattleSlotProperty|v	propertyId	keep	The original receiver dispatches on this signed property selector.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetFootprintTiles|buf	tilePairsOut	keep	The original receiver writes byte XY footprint pairs through this output pointer.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetFootprintTiles|a	unit	keep	The original receiver selects this unit footprint geometry and default anchor coordinates.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetFootprintTiles|x	originTileX	keep	The original receiver offsets footprint X from this anchor while retaining its 0xff sentinel behavior.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetFootprintTiles|y	originTileY	keep	The original receiver offsets footprint Y from this anchor while retaining its 0xff sentinel behavior.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetNthWeapon|u	unit	keep	The original receiver enumerates equipped weapon items belonging to this unit.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_GetNthWeapon|v	weaponIndex	keep	The original receiver compares its weapon count with this signed requested weapon index.
+param	Battle_BuildScoredAiTargetTileList|param:AbilityData_GetRecord|b	abilityId	keep	The original receiver clamps this ability ID before indexing the ability-data table.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_GetAiGridCellRecord|o	aiContext	keep	The original receiver addresses the stride-four grid at context 0x1100c.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_GetAiGridCellRecord|x	tileX	keep	The original receiver adds this tile X to width times Y before halfword index narrowing.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_GetAiGridCellRecord|y	tileY	keep	The original receiver multiplies this tile Y by context width before halfword index narrowing.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_FindFilteredUnitAtFootprintTile|u	footprintReferenceUnit	keep	The original receiver uses this unit as observer and as the unit whose anchor may be overridden.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_FindFilteredUnitAtFootprintTile|x	tileX	keep	The original receiver compares this tile X with each filtered unit footprint pair.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_FindFilteredUnitAtFootprintTile|y	tileY	keep	The original receiver compares this tile Y with each filtered unit footprint pair.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_FindFilteredUnitAtFootprintTile|bx	referenceTileX	keep	The original receiver supplies this reference X only when collecting the reference unit footprint.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_FindFilteredUnitAtFootprintTile|by	referenceTileY	keep	The original receiver byte-loads this reference Y only when collecting the reference unit footprint.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_FootprintIntersectsTileList|p	tilePairs	keep	The original receiver scans byte XY pairs through this list pointer.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_FootprintIntersectsTileList|n	tileCount	keep	The original receiver bounds its signed XY-pair scan by this tile count.
+param	Battle_BuildScoredAiTargetTileList|param:Unit_FootprintIntersectsTileList|a	unit	keep	The original receiver tests this unit footprint against the supplied tile pairs.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|o	aiContext	keep	The original receiver obtains the acting unit and per-ability target records through this AI context.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|p	affectedTilePairs	keep	The original receiver scans these affected tile XY pairs for filtered unit lookups.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|n	affectedTileCount	keep	The original receiver bounds its affected-tile scan with this signed count.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|b	abilityId	keep	The original receiver retains this ability ID for metadata and target-record lookups.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|x	candidateTileX	keep	The original receiver byte-loads this candidate X for footprint lookup and unit-distance checks.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|y	candidateTileY	keep	The original receiver byte-loads this candidate Y for footprint lookup and unit-distance checks.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_ScoreAiAbilityFootprint|z	footprintReferenceUnit	keep	The original receiver forwards this reference unit to every filtered footprint-tile lookup.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_HasAiTargetTileIndex|o	aiContext	keep	The original receiver selects the active target-index list through this context.
+param	Battle_BuildScoredAiTargetTileList|param:Battle_HasAiTargetTileIndex|w	tileIndex	keep	The original receiver compares this flattened index against existing halfword list entries.
