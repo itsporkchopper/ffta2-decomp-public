@@ -1,0 +1,38 @@
+param	NameEntry_CreateLayoutSelectorWindow|param:NameEntry_CreateLayoutSelectorWindow|a	nameEntryMode	keep	The original constructor stores the incoming mode byte at initialization offset zero and the handler copies it to window byte 0x84.
+param	NameEntry_CreateLayoutSelectorWindow|param:NameEntry_CreateLayoutSelectorWindow|b	selectedLayoutIndex	keep	The original constructor stores the selected-layout byte at offset one for NameEntry_SetLayoutSelectorSelection.
+param	NameEntry_CreateLayoutSelectorWindow|param:NameEntry_CreateLayoutSelectorWindow|c	initialFocusIndex	keep	The original constructor preserves this word at offset four for the signed focus receiver and the parent's minus-one sentinel.
+param	NameEntry_CreateLayoutSelectorWindow|param:NameEntry_CreateLayoutSelectorWindow|d	layoutResourceAddress	keep	The original constructor stores this address at offset eight for the handler's layout-0xd resource argument.
+param	NameEntry_CreateLayoutSelectorWindow|param:NameEntry_CreateLayoutSelectorWindow|e	parentWindowAddress	keep	The original fifth constructor argument is stored at offset 0xc and becomes the parent window address at 0x90.
+field	NameEntry_CreateLayoutSelectorWindow|field|a	nameEntryMode	keep	The original mode byte at initialization offset zero is copied by the handler into window byte 0x84.
+field	NameEntry_CreateLayoutSelectorWindow|field|b	selectedLayoutIndex	keep	The original offset-one byte is passed to the guarded layout-selection setter.
+field	NameEntry_CreateLayoutSelectorWindow|field|c	initialFocusIndex	keep	The original offset-four word is forwarded to the signed focus setter while retaining its u32 carrier.
+field	NameEntry_CreateLayoutSelectorWindow|field|d	layoutResourceAddress	keep	The original offset-eight word supplies the layout resource address for UiElements_BuildFromLayout.
+field	NameEntry_CreateLayoutSelectorWindow|field|e	parentWindowAddress	keep	The original offset-0xc word supplies the parent recipient and hit-set base stored at window offset 0x90.
+field	NameEntry_CreateLayoutSelectorWindow|field|p	initArguments	keep	The original message subobject's pointer word addresses the leading initialization block consumed by the handler.
+local	NameEntry_CreateLayoutSelectorWindow|local:NameEntry_CreateLayoutSelectorWindow:line17|s	layoutSelectorCreationStorage	keep	The original local combines the argument prefix with a distinct creation-message subobject and retains the uninitialized surrounding words.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|a	nameEntryMode	keep	The original constructor stores its first byte at initialization offset zero for the parent's name-entry mode.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|b	gridLayout	keep	The original constructor stores its second byte at offset one for NameEntry_SetKeyboardGridLayout.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|c	gridVariant	keep	The original constructor stores its third byte at offset two for NameEntry_SetKeyboardGridVariant.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|d	initialFocusRow	keep	The original fourth argument occupies offset four and is forwarded first as the keyboard focus row.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|e	initialFocusColumn	keep	The original fifth argument occupies offset eight and is forwarded second as the keyboard focus column.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|f	layoutResourceAddress	keep	The original sixth argument occupies offset 0xc and supplies the handler's layout-0xb resource address.
+param	NameEntry_CreateKeyboardWindow|param:NameEntry_CreateKeyboardWindow|g	parentWindowAddress	keep	The original seventh argument occupies offset 0x10 and becomes the keyboard's parent message recipient.
+field	NameEntry_CreateKeyboardWindow|field|a	nameEntryMode	keep	The original initialization byte zero is copied into keyboard-window mode byte 0x84.
+field	NameEntry_CreateKeyboardWindow|field|b	gridLayout	keep	The original initialization byte one is forwarded to the guarded keyboard-layout setter.
+field	NameEntry_CreateKeyboardWindow|field|c	gridVariant	keep	The original initialization byte two is forwarded to the layout-bounded keyboard-variant setter.
+field	NameEntry_CreateKeyboardWindow|field|d	initialFocusRow	keep	The original offset-four word is loaded before offset eight as the focus row while preserving its u32 sentinel carrier.
+field	NameEntry_CreateKeyboardWindow|field|e	initialFocusColumn	keep	The original offset-eight word is loaded after offset four as the focus column while preserving its u32 sentinel carrier.
+field	NameEntry_CreateKeyboardWindow|field|f	layoutResourceAddress	keep	The original offset-0xc word supplies the keyboard layout resource address.
+field	NameEntry_CreateKeyboardWindow|field|g	parentWindowAddress	keep	The original offset-0x10 word supplies the parent message recipient stored at keyboard offset 0xa0.
+field	NameEntry_CreateKeyboardWindow|field|p	initArguments	keep	The original creation-message pointer word addresses the leading keyboard initialization block.
+local	NameEntry_CreateKeyboardWindow|local:NameEntry_CreateKeyboardWindow:line19|s	keyboardCreationStorage	keep	The original stack aggregate retains the argument block and the separate message subobject passed to UiObj_Create.
+field	NameEntry_ProcessLayoutSelectorPadInput|field:O.b85|b85	selectedLayoutIndex	keep	The original selected-layout byte is written by the selection setter and gates fresh-edge handling at indices zero and two.
+field	NameEntry_ProcessLayoutSelectorPadInput|field:O.w88|w88	focusedLayoutIndex	keep	The original signed focus word is checked against minus one and forwarded in focus-navigation messages.
+field	NameEntry_ProcessLayoutSelectorPadInput|field:O.f0|f0	inputBlocked	keep	The original signed bit at 0x8c causes the pad handler to return before outgoing message processing.
+field	NameEntry_ProcessLayoutSelectorPadInput|field:O.w90|w90	parentWindowAddress	keep	The original parent-address word receives the constructor's parent and supplies both outgoing message recipients.
+type	NameEntry_ProcessLayoutSelectorPadInput|type|O	NameEntryLayoutSelectorPadInputWindowView	keep	The declared 0x94-byte view reaches the original parent-address word while keeping its unused bytes and bits raw.
+param	NameEntry_ProcessLayoutSelectorPadInput|param:NameEntry_ProcessLayoutSelectorPadInput|o	layoutSelectorWindow	keep	The original r0 window supplies the selected layout, signed focus, input gate and parent message address.
+local	NameEntry_ProcessLayoutSelectorPadInput|local:NameEntry_ProcessLayoutSelectorPadInput:line19|m	outgoingMessage	keep	The original three-word local carries focus-navigation or input-command messages while the command path leaves its third word unchanged.
+local	NameEntry_ProcessLayoutSelectorPadInput|local:NameEntry_ProcessLayoutSelectorPadInput:line20|a	pressedKeys	keep	The original local receives Pad_GetPressed and controls fresh directional-key tests.
+local	NameEntry_ProcessLayoutSelectorPadInput|local:NameEntry_ProcessLayoutSelectorPadInput:line21|b	repeatKeys	keep	The original local receives Pad_GetRepeat and controls repeat-enabled directional-key tests.
+local	NameEntry_ProcessLayoutSelectorPadInput|local:NameEntry_ProcessLayoutSelectorPadInput:line22|sel	inputCommand	keep	The original signed local starts at minus one and carries a selected command into parent message 0x12.

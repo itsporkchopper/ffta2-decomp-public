@@ -1,0 +1,10 @@
+field	UiList_UpdateNavigation|field:UiListNavigationView.c0|c0	scrollbarSideMode	keep	The original signed low two-bit selector adds width minus seven only for zero in both scrollbar drawing and hit-rectangle placement.
+field	UiList_UpdateNavigation|field:UiListNavigationView.b10|b10	outsideTouchCancelEnabled	keep	The original release path writes the cancel mask only when the outside-touch latch and signed control bit ten are both set.
+field	UiList_UpdateNavigation|field:UiListNavigationView.b11|b11	outsideTouchPending	keep	The original bit eleven records an initial touch outside active hit sets, clears on item or scrollbar hits and gates outside-release cancellation.
+param	UiList_UpdateNavigation|param:_s32_div_f|a	dividend	keep	The original r0 division operands carry signed scrollbar height, position and row-index numerators.
+param	UiList_UpdateNavigation|param:_s32_div_f|b	divisor	keep	The original r1 division operands supply signed row or column counts as the corresponding denominator.
+local	UiList_UpdateNavigation|local:UiList_UpdateNavigation:line67|touchPosition	touchYX	keep	The original Touch_GetPos receives byte-one as X output and byte-zero as Y output before hit tests and vertical scrollbar arithmetic.
+field	UiList_RenderHandler|field:UiListScrollbarRenderPrefixView.lo|lo	scrollbarSideMode	keep	The original signed two-bit render selector adds width minus seven to scrollbar X only when zero, matching the hit builder.
+field	UiList_RenderHandler|field:UiListRenderObjectView.x|x	xOffset	keep	The original signed child X is negated for scrollbar placement and the scroll updater stores negative scroll-column times cell width there.
+field	UiList_RenderHandler|field:UiListRenderObjectView.y|y	yOffset	keep	The original signed child Y is negated for scrollbar placement and the scroll updater stores negative scroll-row times cell height there.
+field	UiList_DrawItems|field:UiListDrawView.drawContext|drawContext	itemDrawCallbackContext	keep	The original loads list word 0x84 into callback r0 separately from element storage, per-cell render context and item index.

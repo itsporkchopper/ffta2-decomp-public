@@ -1,0 +1,36 @@
+field	UiList_ConfigureGrid|field:UiListGridView.child|child	rowRenderObject	keep	The original pointer at 0x7c is the UiList_RenderHandler child created by UiList_Create and receives the grid rectangle.
+field	UiList_ConfigureGrid|field:UiListGridView.h92|h92	viewportHeightLimit	keep	The original unsigned halfword at 0x92 is compared with child height and the smaller height supplies the visible-row calculation.
+field	UiList_ConfigureGrid|field:UiListGridView.haa|haa	hasScrollableRows	keep	The original signed halfword at 0xaa receives the visible-rows versus total-rows comparison and gates scrollbar rendering and input.
+param	UiList_ConfigureGrid|param:_s32_div_f|a	dividend	keep	The original r0 division operand combines the incoming item count with signed stored column count minus one while preserving the original narrowing order.
+param	UiList_ConfigureGrid|param:_s32_div_f|b	divisor	keep	The original r1 division operand is the signed column-count halfword reloaded after its store at 0x9e.
+param	UiList_ConfigureGrid|param:UiObj_SetRect|t	object	keep	The original first rectangle operand is the nullable object receiving position, dimensions and derived pivot halfwords.
+param	UiList_ConfigureGrid|param:UiObj_SetRect|a	x	keep	The original r1 rectangle operand is stored as the X halfword at 0x1c with its existing caller declaration preserved.
+param	UiList_ConfigureGrid|param:UiObj_SetRect|b	y	keep	The original r2 rectangle operand is stored as the Y halfword at 0x1e with its existing caller declaration preserved.
+param	UiList_ConfigureGrid|param:UiObj_SetRect|c	width	keep	The original r3 rectangle operand carries the low-halfword cell-width times column-count product to the width store.
+param	UiList_ConfigureGrid|param:UiObj_SetRect|d	height	keep	The original stack rectangle operand carries the low-halfword cell-height times row-count product to the height store.
+param	UiList_ConfigureGrid|param:UiList_GetVisibleRowCount|o	listWidget	keep	The original visible-row getter follows this list pointer through 0x7c to its child byte at 0x34.
+param	UiList_ConfigureGrid|param:UiList_GetRowsForHeight|o	listWidget	keep	The original height-to-rows receiver loads the signed cell-height halfword from this list at 0x96.
+param	UiList_ConfigureGrid|param:UiList_GetRowsForHeight|n	height	keep	The original signed height operand combines with cell height minus one before signed division by cell height.
+param	UiList_ConfigureGrid|param:UiList_SetVisibleRowCount|o	listWidget	keep	The original visible-row setter updates this list rectangle height and its child visible-row byte.
+param	UiList_ConfigureGrid|param:UiList_SetVisibleRowCount|n	rowCount	keep	The original requested row count is compared with the signed minimum-row halfword before multiplication and byte storage.
+param	UiList_ConfigureGrid|param:UiList_RebuildHitRects|o	listWidget	keep	The original first rebuild operand is the list passed unchanged to UiList_InitHitRects.
+param	UiList_ConfigureGrid|param:UiList_RebuildHitRects|p	hitRects	keep	The original second rebuild operand identifies the hit-set storage whose registration is preserved around initialization.
+param	UiList_ConfigureGrid|param:UiList_RebuildHitRects|a	elementId	keep	The original third rebuild operand forwards the stored element-ID halfword into the grid-hit initialization path.
+param	UiList_ConfigureGrid|param:UiList_RebuildHitRects|b	skipHitRectPopulation	keep	The original fourth rebuild operand reaches the nonzero UiList_InitHitRects branch that retains initialization but skips adding grid and scrollbar rectangles.
+param	UiList_ConfigureGrid|param:UiElements_ClearTextUploadMarks|p	elementStorage	keep	The original call passes row-render child plus 0x24 to the element-storage text-upload mark clearer.
+param	UiList_ConfigureGrid|param:UiList_ConfigureGrid|c	skipViewRefresh	keep	The original nonzero fourth grid argument returns after geometry and candidate visible-row calculation before view, hit and text-upload refresh.
+local	UiList_ConfigureGrid|local:UiList_ConfigureGrid:line36|child	rowRenderObject	keep	The original local retains list offset 0x7c as the row-render child used for rectangle and height calculations.
+field	UiList_HandleInput|field:UiListInputView.child|child	rowRenderObject	keep	The original pointer at 0x7c identifies the row-render child whose element text-upload marks are cleared after a changed scroll offset.
+field	UiList_HandleInput|field:UiListInputView.fb4|fb4	confirmKeyMask	keep	The original unsigned halfword at 0xb4 is tested against the mutable key mask before indexed confirmation event 0x8001.
+field	UiList_HandleInput|field:UiListInputView.fb6|fb6	cancelKeyMask	keep	The original unsigned halfword at 0xb6 is tested against the mutable key mask before indexed cancellation event 0x8002.
+param	UiList_HandleInput|param:UiList_UpdateNavigation|w	listWidget	keep	The original physical r0 navigation argument is the list supplying signed cursor and scroll halfwords and hit-set state.
+param	UiList_HandleInput|param:UiList_UpdateNavigation|k	keyMask	keep	The original physical r1 points to the spilled key-mask halfword that navigation can replace with synthetic confirmation or cancellation input.
+param	UiList_HandleInput|param:UiList_UpdateNavigation|a	navigationKeys	keep	The original physical r2 carries navigation-key bits while retaining this prototype s32 width and the receiver unsigned-halfword declaration.
+param	UiList_HandleInput|param:UiList_UpdateNavigation|x	touchInputBits	keep	The original fifth navigation argument is loaded as a halfword and forwarded on the stack for touch-phase and scrollbar tests.
+param	UiList_HandleInput|param:UiList_UpdateScrollOffset|w	listWidget	keep	The original scroll receiver reads this list signed scroll and cell-size halfwords and stores the resulting child XY halfwords.
+param	UiList_HandleInput|param:UiElements_ClearTextUploadMarks|p	elementStorage	keep	The original changed-scroll path passes the row-render child element storage at 0x24 to the text-upload mark clearer.
+param	UiList_HandleInput|param:UiList_SendIndexedControlEvent|w	listWidget	keep	The original indexed-event receiver uses this list selected-index arithmetic and parent pointer for control dispatch.
+param	UiList_HandleInput|param:UiList_SendIndexedControlEvent|a	eventCode	keep	The original event selector is 0x8000 for navigation, 0x8001 for confirmation or 0x8002 for cancellation.
+param	UiList_HandleInput|param:UiList_PlayActionSound|w	listWidget	keep	The original sound receiver uses this list suppression bit and signed sound-ID bytes while preserving the declared pointer view.
+param	UiList_HandleInput|param:UiList_PlayActionSound|a	actionCode	keep	The original sound action selector distinguishes navigation, cancellation and zero versus nonzero confirmation-handler result routes.
+local	UiList_HandleInput|local:UiList_HandleInput:line33|child	rowRenderObject	keep	The original local retains the row-render child before clearing its element text-upload marks after a changed scroll offset.
