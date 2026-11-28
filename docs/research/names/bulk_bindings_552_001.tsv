@@ -1,0 +1,36 @@
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.f0|f0	zTranslation	keep	The original negates the list depth word into this signed word and UiScrollbar_Draw writes it as the Z translation operand.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.f4|f4	xPosition	keep	The original stores side offset minus render-object X in this signed halfword and the scrollbar renderer uses it for X translation.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.f6|f6	yPosition	keep	The original negates render-object Y into this signed halfword and the scrollbar renderer adds its nine-unit vertical inset.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.f8|f8	height	keep	The original byte-narrows cell height times visible rows here and the scrollbar renderer subtracts its track inset from that byte.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.f9|f9	visibleRowCount	keep	The original byte-narrows the visible-row getter result here and the scrollbar renderer uses it when scaling thumb height.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.fa|fa	rowCount	keep	The original stores the signed row-count halfword here and the scrollbar renderer reads the same bits unsigned as total count.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.fc|fc	thumbPosition	keep	The original halfword-narrows the signed quotient here and the scrollbar renderer loads its bits unsigned for thumb placement.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.fe|fe	trackColorIndex	keep	The scrollbar renderer passes this byte to UiColor_Get for the track rectangle.
+field	UiList_RenderHandler|field:UiScrollbarDrawInfo.ff|ff	thumbColorIndex	keep	The scrollbar renderer passes this byte to UiColor_Get for the thumb rectangle.
+type	UiList_RenderHandler|type|UiListScrollbarView	UiListScrollbarRenderPrefixView	keep	This declared 0xc8-byte prefix preserves the original geometry and scrollbar-bit accesses while retaining its raw intervals and other packed modes.
+field	UiList_RenderHandler|field:UiListScrollbarView.f1c|f1c	xPosition	keep	DrawItems uses this corresponding list-position halfword for viewport X while the current signed declaration remains unchanged.
+field	UiList_RenderHandler|field:UiListScrollbarView.f1e|f1e	yPosition	keep	DrawItems uses this corresponding list-position halfword for viewport Y while the current signed declaration remains unchanged.
+field	UiList_RenderHandler|field:UiListScrollbarView.h20|h20	width	keep	The original zero-extends this width halfword before subtracting seven for the zero side-mode branch.
+field	UiList_RenderHandler|field:UiListScrollbarView.fa2|fa2	cursorColumn	keep	Navigation maintains this signed cursor-column halfword and the original includes it in the scrollbar numerator.
+field	UiList_RenderHandler|field:UiListScrollbarView.fa6|fa6	scrollRow	keep	The original multiplies this signed scroll-row halfword by column count in the scrollbar numerator.
+field	UiList_RenderHandler|field:UiListScrollbarView.fa8|fa8	scrollColumn	keep	The original adds this signed scroll-column halfword to cursorColumn in the scrollbar numerator.
+field	UiList_RenderHandler|field:UiListScrollbarView.faa|faa	hasScrollableRows	keep	ConfigureGrid derives this halfword from visible rows versus total rows and the original gates scrollbar drawing on it.
+field	UiList_RenderHandler|field:UiListScrollbarView.fac|fac	scrollbarTrackColorIndex	keep	The original copies this list byte to the draw record's track-color byte consumed by UiColor_Get.
+field	UiList_RenderHandler|field:UiListScrollbarView.fad|fad	scrollbarThumbColorIndex	keep	The original copies this list byte to the draw record's thumb-color byte consumed by UiColor_Get.
+field	UiList_RenderHandler|field:UiListScrollbarView.fae|fae	scrollbarXOffset	keep	The original adds this signed scrollbar offset before subtracting the render object's X position.
+field	UiList_RenderHandler|field:UiListScrollbarView.fb0|fb0	scrollbarDepthBase	keep	The original negates this word after DrawItems supplies its depth result and forwards it as the scrollbar Z translation.
+field	UiList_RenderHandler|field:UiListScrollbarView.b7|b7	scrollbarEnabled	keep	The original tests this signed bit with scrollable rows before constructing and drawing the scrollbar.
+param	UiList_RenderHandler|param:UiList_DrawItems|s	renderObject	keep	The original passes the list render child as the first DrawItems argument for its elements and position.
+param	UiList_RenderHandler|param:UiList_DrawItems|t	listWidget	keep	The original passes the parent list as the second DrawItems argument supplying grid dimensions and row callback.
+param	UiList_RenderHandler|param:UiList_DrawItems|p	renderContext	keep	The original loads the transient context from child offset 0x44 and forwards it as DrawItems' third argument.
+param	UiList_RenderHandler|param:UiScrollbar_InitDrawInfo|w	drawInfo	keep	The original passes the complete 16-byte local to the initializer which clears exactly that extent.
+param	UiList_RenderHandler|param:UiScrollbar_InitDrawInfo|x	source	keep	The original passes zero through this signed-word declaration and the initializer treats nonzero values as optional source-state addresses.
+param	UiList_RenderHandler|param:UiScrollbar_Draw|w	drawInfo	keep	The original passes the completed 16-byte geometry and color record to the scrollbar renderer.
+param	UiList_RenderHandler|param:UiList_GetVisibleRowCount|t	listWidget	keep	The getter receives this list and loads its child's unsigned visible-row byte at 0x34.
+param	UiList_RenderHandler|param:_s32_div_f|a	dividend	keep	The original signed division receives the scrollbar position expression as its dividend before halfword narrowing.
+param	UiList_RenderHandler|param:_s32_div_f|b	divisor	keep	The original signed division receives the signed column count as divisor with no added zero check.
+param	UiList_RenderHandler|param:UiList_RenderHandler|msg	message	keep	The original dispatches on the first signed word of this message pointer and preserves its existing initialization, draw and fallback values.
+local	UiList_RenderHandler|local:UiList_RenderHandler:line62|x	scrollbarSideOffset	keep	This local starts at zero and accumulates the optional width-minus-seven side offset and configured scrollbar X offset.
+local	UiList_RenderHandler|local:UiList_RenderHandler:line70|v	visibleRowCount	keep	This local retains the unsigned row-count getter result for byte-narrowed count and height calculations.
+local	UiList_RenderHandler|local:UiList_RenderHandler:line71|n	scrollbarPositionNumerator	keep	The original computes columnCount times scrollRow plus scrollColumn and cursorColumn while omitting cursorRow from this numerator.
+local	UiList_RenderHandler|local:UiList_RenderHandler:line72|nx	scrollbarX	keep	This local combines the configured side offset with negative signed render-object X before its halfword store.

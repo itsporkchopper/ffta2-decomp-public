@@ -1,0 +1,54 @@
+field	UiWindow_HandleItemRewardRowMessage|field:O.b24|b24		drop	The declared 0x58-byte array also contains render state and the original transition slots at object 0x48, beyond the actual element-storage header at 0x24 through 0x44.
+field	UiWindow_HandleItemRewardRowMessage|field:O.b7c|b7c	rowLifecycleState	keep	Original byte 0x7c takes the load and visibility lifecycle values read by the row-load query and reward-list controller.
+field	UiWindow_HandleItemRewardRowMessage|field:O.b80|b80	rowIndex	keep	Original byte 0x80 is copied from the creator and selects row placement, decoration visibility and icon texture rectangle.
+field	UiWindow_HandleItemRewardRowMessage|field:O.b81|b81	hideCountdown	keep	Original byte 0x81 receives the requested delay and decrements on update messages until its low byte reaches zero and hides the tree.
+field	UiWindow_HandleItemRewardRowMessage|field:O.h82|h82	itemId	keep	Original halfword 0x82 supplies the icon bank, icon pixels and item-name message selection.
+field	UiWindow_HandleItemRewardRowMessage|field:O.f84|f84	itemIconTexture	keep	Original initialization word 0x4 is retained at object 0x84 and the population receiver forwards it to UiImage_SetTexture.
+field	UiWindow_HandleItemRewardRowMessage|field:O.f88|f88	layoutResource	keep	Original word 0x88 supplies the resource argument of the layout-six builder.
+field	UiWindow_HandleItemRewardRowMessage|field:O.f8c|f8c	resourceLoadGroup	keep	Original word 0x8c retains the created loader group and is cleared after requesting group destruction on completion.
+type	UiWindow_HandleItemRewardRowMessage|type|O	ItemRewardRowStatePrefixView	keep	The declared state prefix ends at 0x90 while the original creator allocates 0x110 bytes and the population receiver uses the following 0x80 bytes for icon pixels.
+field	UiWindow_HandleItemRewardRowMessage|field:M.id|id	messageId	keep	The original first message word selects initialization, completion, visibility and update branches.
+field	UiWindow_HandleItemRewardRowMessage|field:M.p|p	initializationParameters	keep	Only initialization reads the original second message word as the creator-supplied parameter pointer.
+type	UiWindow_HandleItemRewardRowMessage|type|M	ItemRewardRowMessagePrefixView	keep	The declared eight-byte message prefix exposes precisely the original selector word and initialization pointer.
+field	UiWindow_HandleItemRewardRowMessage|field:R.h4|h4	originX	keep	Original layout halfword 0x4 is sign-extended into the rectangle X argument.
+field	UiWindow_HandleItemRewardRowMessage|field:R.h6|h6	originY	keep	Original layout halfword 0x6 is sign-extended before adding row index times height for rectangle Y.
+field	UiWindow_HandleItemRewardRowMessage|field:R.h8|h8	width	keep	Original layout halfword 0x8 is zero-extended into the rectangle width argument.
+field	UiWindow_HandleItemRewardRowMessage|field:R.ha|ha	height	keep	Original layout halfword 0xa supplies both row spacing and the fifth rectangle argument.
+type	UiWindow_HandleItemRewardRowMessage|type|R	ItemRewardRowLayoutHeaderPrefixView	keep	This twelve-byte prefix matches the signed origin and unsigned dimension fields read from the builder result.
+field	UiWindow_HandleItemRewardRowMessage|field:T.p|p	transitionStorage	keep	The original copies four halfword pairs and passes all sixteen bytes to the receiver that consumes two eight-byte descriptors.
+type	UiWindow_HandleItemRewardRowMessage|type|T	ItemRewardRowTransitionStorageView	keep	The declared sixteen-byte view retains the original four-pair copy representation while providing both transition descriptors.
+field	UiWindow_HandleItemRewardRowMessage|field:I.b0|b0	rowIndex	keep	The creator stores the row byte at initialization offset zero and the handler copies it to object 0x80.
+field	UiWindow_HandleItemRewardRowMessage|field:I.h2|h2	itemId	keep	The creator stores the item halfword at initialization 0x2 and the handler copies it to object 0x82.
+field	UiWindow_HandleItemRewardRowMessage|field:I.f4|f4	itemIconTexture	keep	The creator forwards its texture argument through initialization word 0x4 into the row texture carrier.
+field	UiWindow_HandleItemRewardRowMessage|field:I.f8|f8	layoutResource	keep	The creator forwards its layout-resource argument through initialization word 0x8 into the row.
+type	UiWindow_HandleItemRewardRowMessage|type|I	ItemRewardRowInitializationView	keep	The twelve-byte initialization view matches the original byte, halfword and two word loads while retaining the unused byte.
+param	UiWindow_HandleItemRewardRowMessage|param:ItemIcon_GetBankIndex|a	itemId	keep	The original passes the retained item halfword to the selector that derives and limits the icon-bank index.
+param	UiWindow_HandleItemRewardRowMessage|param:ResourceLoad_Start|a	descriptors	keep	Original r0 points to the single local descriptor consumed by the resource-load wrapper and its group constructor.
+param	UiWindow_HandleItemRewardRowMessage|param:ResourceLoad_Start|b	descriptorCount	keep	The original passes one as the descriptor count and the resource constructor uses that count when preparing load entries.
+param	UiWindow_HandleItemRewardRowMessage|param:ResourceLoad_Start|c	completionReceiver	keep	Original r2 passes the row object as the receiver retained for load-completion delivery.
+param	UiWindow_HandleItemRewardRowMessage|param:ResourceLoad_RequestDestroy|a	loadGroup	keep	The original passes its stored group address to the receiver that destroys a complete group or marks destruction pending.
+param	UiWindow_HandleItemRewardRowMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	Original r0 addresses object 0x24 for the runtime element-storage builder.
+param	UiWindow_HandleItemRewardRowMessage|param:UiElements_BuildFromLayout|b	layoutResource	keep	Original r1 carries the initialized layout resource into the resource lookup and element initializer.
+param	UiWindow_HandleItemRewardRowMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	Original r2 supplies layout ID 0x6 to the layout lookup.
+param	UiWindow_HandleItemRewardRowMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	Original r3 supplies the row object retained for child-list parent initialization.
+param	UiWindow_HandleItemRewardRowMessage|param:UiWindow_PopulateItemRewardRow|o	rowWindow	keep	The population receiver reads this row item and row index to fill its icon and item-name elements.
+param	UiWindow_HandleItemRewardRowMessage|param:UiWindow_PopulateItemRewardRow|a	itemIconTexture	keep	The population receiver preserves this texture carrier and forwards it unchanged to the icon image texture setter.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_SetRect|o	object	keep	The original row pointer supplies the object whose rectangle and pivot halfwords the receiver updates.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_SetRect|a	x	keep	The original signed layout X is forwarded in r1 and stored as the object X halfword.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_SetRect|b	y	keep	The original computes origin Y plus row index times height and sign-narrows the result before rectangle assignment.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_SetRect|c	width	keep	The original zero-extended layout width supplies r3 and the receiver preserves its halfword and half-width behavior.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_SetRect|d	height	keep	The original zero-extended layout height supplies the stack argument that the receiver reads as a halfword.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_ConfigureTransitions|o	object	keep	The original row object receives the configured transition slots at offsets 0x48 and 0x50.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_ConfigureTransitions|t	transitionDescriptors	keep	The receiver reads one descriptor at this address and the other eight bytes later.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_ShowTree|o	object	keep	The original passes the fully populated row as the tree root to show after transition configuration.
+param	UiWindow_HandleItemRewardRowMessage|param:UiObj_HideTree|o	object	keep	The original forwards the row tree to the hide receiver when the delayed-hide byte reaches zero.
+param	UiWindow_HandleItemRewardRowMessage|param:UiWindow_HandleItemRewardRowMessage|o	rowWindow	keep	The original physical r0 is the 0x110-byte reward-row object whose loading and visibility state this handler updates.
+param	UiWindow_HandleItemRewardRowMessage|param:UiWindow_HandleItemRewardRowMessage|m	message	keep	The original physical r1 supplies the selector and initialization pointer without changing event codes.
+local	UiWindow_HandleItemRewardRowMessage|local:UiWindow_HandleItemRewardRowMessage:line21|in	initializationParameters	keep	The original initialization branch retains this pointer while copying its row, item and resource fields.
+local	UiWindow_HandleItemRewardRowMessage|local:UiWindow_HandleItemRewardRowMessage:line23|k	layoutResource	keep	The original retains the row layout resource before forwarding it to the layout-six builder.
+local	UiWindow_HandleItemRewardRowMessage|local:UiWindow_HandleItemRewardRowMessage:line24|r	layoutHeader	keep	The original retains the builder return for origin and dimension loads with its unchecked null-result path preserved.
+local	UiWindow_HandleItemRewardRowMessage|local:UiWindow_HandleItemRewardRowMessage:line25|t	transitionStorage	keep	The original fills this local with all sixteen constant bytes before configuring both transitions.
+field	UiWindow_HandleItemRewardRowMessage|field:anonymous.b0|b0	resourceKind	keep	Original descriptor byte zero is set to 0xa and the resource handler dispatches that type to item-icon loading.
+field	UiWindow_HandleItemRewardRowMessage|field:anonymous.b1|b1	allocationHeapId	keep	Original descriptor byte one is set to heap 0x5 and the icon-load branch forwards it as the allocation heap.
+field	UiWindow_HandleItemRewardRowMessage|field:anonymous.f8|f8	packedIconLoadArgument	keep	The original stores the bank in the upper halfword and the load receiver decodes lower-halfword kind and upper-halfword bank independently.
+local	UiWindow_HandleItemRewardRowMessage|local:UiWindow_HandleItemRewardRowMessage:line26|req	iconLoadDescriptor	keep	The original submits this exact eight-byte local descriptor with kind 0xa, heap 0x5 and its packed icon-bank argument.

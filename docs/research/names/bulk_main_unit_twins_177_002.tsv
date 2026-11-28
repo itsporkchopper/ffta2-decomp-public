@@ -1,0 +1,2 @@
+func	func_0205448c	Obj_SetMessageAutoCloseSuppressedById	keep	The original normalizes the second argument into the looked-up object's 0x364 bit 0 without a null check and Obj_UpdateMessageWindow skips its completion-triggered close while that bit is set.
+func	func_02065fb4	Unit_UsesThreeByThreeFootprint	keep	The original category-two predicate selects the centered 3x3 offsets and twelve cardinal boundary candidates in separate original consumers while preserving the earlier six-tile branch and its twin's distinct wireless getter.
