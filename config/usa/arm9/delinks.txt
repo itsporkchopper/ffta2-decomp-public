@@ -14658,7 +14658,7 @@ src/main/UiList_GetVisibleColumnCount.c:
     complete
     .text       start:0x020b397c end:0x020b3990
 
-src/main/func_020b3ce8.c:
+src/main/UiList_GetTopRowStartIndex.c:
     complete
     .text       start:0x020b3ce8 end:0x020b3cf8
 
