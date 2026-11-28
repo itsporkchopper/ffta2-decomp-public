@@ -1,0 +1,52 @@
+field	Shop_DrawSellItemRow|field:X.s9e|s9e	columnCount	keep	The original signed halfword at 0x9e multiplies the scroll and cursor row values when deriving list indices.
+field	Shop_DrawSellItemRow|field:X.sa2|sa2	cursorColumn	keep	The original signed halfword at 0xa2 adds the cursor column to both list-index calculations.
+field	Shop_DrawSellItemRow|field:X.sa4|sa4	cursorRow	keep	The original signed halfword at 0xa4 supplies the cursor row in the selected-item index.
+field	Shop_DrawSellItemRow|field:X.sa6|sa6	scrollRow	keep	The original signed halfword at 0xa6 supplies the scroll row in both list-index calculations.
+field	Shop_DrawSellItemRow|field:X.sa8|sa8	scrollColumn	keep	The original signed halfword at 0xa8 supplies the horizontal scroll component in both index calculations.
+type	Shop_DrawSellItemRow|type|X	ShopSellRowListSelectionPrefixView	keep	The declared 0xaa-byte list prefix reaches exactly the original signed selection and scroll halfwords.
+field	Shop_DrawSellItemRow|field:W.f|f	flagsAndWeights	keep	The original reads and modifies the shared packed element word at 0x8 while retaining weights and unrelated control bits.
+type	Shop_DrawSellItemRow|type|W	ShopSellRowElementPrefixView	keep	This declared 0xc-byte element prefix reaches the original packed control word while retaining its first two raw words.
+field	Shop_DrawSellItemRow|field:G.p|p	shopRuntime	keep	The original follows the shop pointer at global offset 0x4 before reading the runtime item-ID array.
+type	Shop_DrawSellItemRow|type|G	ShopSellRowGlobalPrefixView	keep	This declared eight-byte global prefix exposes the original runtime pointer in the second word.
+field	Shop_DrawSellItemRow|field:O.x88|x88	itemList	keep	The constructor stores the child list at 0x88 and the renderer follows it for both list-index calculations.
+field	Shop_DrawSellItemRow|field:O.p90|p90	rowIconBufferAddresses	keep	The constructor allocates one 0x80-byte buffer per visible row and the renderer indexes the retained buffer-address array.
+field	Shop_DrawSellItemRow|field:O.h98|h98	selectionMarker	keep	The original shows this constructor-resolved element only when the row item equals the selected item index.
+field	Shop_DrawSellItemRow|field:O.w9c|w9c	selectedRowElement	keep	The original selected-item branch sets this element visibility bit and the other branch clears it.
+field	Shop_DrawSellItemRow|field:O.wa0|wa0	unselectedRowElement	keep	The original selected-item branch clears this element visibility bit and the other branch sets it.
+field	Shop_DrawSellItemRow|field:O.ha4|ha4	ownedCountElement	keep	The original supplies the narrowed owned-count byte to the numeric element retained at 0xa4.
+field	Shop_DrawSellItemRow|field:O.ha8|ha8	sellPriceElement	keep	The original supplies the sell-price result to the numeric element retained at 0xa8.
+field	Shop_DrawSellItemRow|field:O.wac|wac	itemNameTextElement	keep	The original installs the item-derived name message and sellability-dependent text controls on this retained text element.
+field	Shop_DrawSellItemRow|field:O.hb0|hb0	iconImageElement	keep	The original uploads icon bytes and assigns the returned palette index through this retained image element.
+type	Shop_DrawSellItemRow|type|O	ShopSellRowWindowPrefixView	keep	This declared 0xc8-byte window prefix reaches the original list, icon buffers and element references within the larger constructed window.
+type	Shop_DrawSellItemRow|type|Q	ShopSellRowExtendedItemPrefixView	keep	This six-byte extended-item prefix reaches the original decoration selector byte while retaining its unknown category meaning.
+param	Shop_DrawSellItemRow|param:UiElement_SetVisibleWithChildren|h	element	keep	The visibility receiver updates this element and its child elements.
+param	Shop_DrawSellItemRow|param:UiElement_SetVisibleWithChildren|v	visible	keep	The visibility receiver writes this Boolean into the element and child visibility bits.
+param	Shop_DrawSellItemRow|param:UiText_SetMessage|w	textElement	keep	The original supplies the retained item-name text element to message installation.
+param	Shop_DrawSellItemRow|param:UiText_SetMessage|a	messageId	keep	The original supplies the narrowed item-derived message ID through this text receiver argument.
+param	Shop_DrawSellItemRow|param:ItemMenu_CanSellItem|a	itemId	keep	The original passes the row item ID to the actual sellability predicate.
+param	Shop_DrawSellItemRow|param:UiColor_Get|a	colorIndex	keep	The color receiver bounds this table index before returning the selected color halfword.
+param	Shop_DrawSellItemRow|param:UiText_SetColor|w	textElement	keep	The original supplies the item-name text element to the color setter.
+param	Shop_DrawSellItemRow|param:UiText_SetColor|a	packedColor	keep	The color setter stores the low halfword of this returned packed color in the text element.
+param	Shop_DrawSellItemRow|param:Inventory_GetOwnedCount|a	itemId	keep	The original passes the row item ID to the owned-count query.
+param	Shop_DrawSellItemRow|param:ItemMenu_GetSellPrice|a	itemId	keep	The original passes the row item ID to the sell-price query.
+param	Shop_DrawSellItemRow|param:UiNumber_SetValue|h	numberElement	keep	The original supplies the owned-count or sell-price numeric element to the digit-image receiver.
+param	Shop_DrawSellItemRow|param:UiNumber_SetValue|a	formatFlags	keep	The number receiver forwards this format control to digit formatting while the row renderer supplies zero.
+param	Shop_DrawSellItemRow|param:UiNumber_SetValue|b	value	keep	The original supplies the owned-count byte or sell-price result as this numeric value.
+param	Shop_DrawSellItemRow|param:SystemData_GetExtendedItemRecord|a	itemId	keep	The original supplies the row item ID to the extended-item record accessor.
+param	Shop_DrawSellItemRow|param:ItemIcon_CopyTextureAndGetPaletteIndex|a	destinationAddress	keep	The icon receiver copies 0x80 texture bytes into this nonzero destination address.
+param	Shop_DrawSellItemRow|param:ItemIcon_CopyTextureAndGetPaletteIndex|b	itemId	keep	The icon receiver resolves its texture and packed palette data from this item ID.
+param	Shop_DrawSellItemRow|param:UiImage_QueueTextureUpload|h	imageElement	keep	The upload receiver follows this image element to its destination texture.
+param	Shop_DrawSellItemRow|param:UiImage_QueueTextureUpload|a	uploadIndex	keep	The upload receiver multiplies this index by the byte count unless its original owner mode substitutes a row slot.
+param	Shop_DrawSellItemRow|param:UiImage_QueueTextureUpload|b	sourceAddress	keep	The upload receiver supplies this address as the texture transfer source.
+param	Shop_DrawSellItemRow|param:UiImage_QueueTextureUpload|c	byteCount	keep	The upload receiver uses this count for both transfer length and indexed texture offset.
+param	Shop_DrawSellItemRow|param:UiImage_SetPaletteIndex|h	imageElement	keep	The palette receiver writes its selection into this image element.
+param	Shop_DrawSellItemRow|param:UiImage_SetPaletteIndex|a	paletteIndex	keep	The palette receiver stores the low byte of this palette index in the image state.
+param	Shop_DrawSellItemRow|param:calc1|x	list	keep	This inline receiver follows the list signed scroll and cursor fields while retaining its null-to-zero result.
+param	Shop_DrawSellItemRow|param:calc2|x	list	keep	This inline receiver follows the list signed row and column fields for the selected index while retaining its null-to-zero result.
+param	Shop_DrawSellItemRow|param:Shop_DrawSellItemRow|o	rowWindow	keep	The list draw callback receives its configured window context here and the constructor populates the fields read by this renderer.
+param	Shop_DrawSellItemRow|param:Shop_DrawSellItemRow|idx	itemIndex	keep	The original callback receives this signed item index for runtime item lookup and selected-row comparison.
+local	Shop_DrawSellItemRow|local:Shop_DrawSellItemRow:line59|v	itemId	keep	The original loads this item ID as an unsigned halfword from runtime offset 0x4 plus twice the item index.
+local	Shop_DrawSellItemRow|local:Shop_DrawSellItemRow:line60|d	visibleItemOffset	keep	The original derives this signed buffer index by subtracting the column-adjusted display-start index from the item index.
+local	Shop_DrawSellItemRow|local:Shop_DrawSellItemRow:line61|t	ownedCountByte	keep	The original explicitly masks the owned-count result to eight bits before numeric display.
+local	Shop_DrawSellItemRow|local:Shop_DrawSellItemRow:line62|u	sellPrice	keep	The original retains the sell-price result unchanged for its number element.
+local	Shop_DrawSellItemRow|local:Shop_DrawSellItemRow:line63|m	iconPaletteIndex	keep	The original retains the icon-copy palette result before forwarding it to the image palette setter.

@@ -1,0 +1,1 @@
+func	func_0206f04c	Battle_ClearCurrentUnitSetMarker	keep	The original clears only 0x40 at context 0xc930 after the current-unit setter stores 0xc918 and marks 0x60 while the separate 0x20 helpers and preview whole-word restore retain their distinct behavior.

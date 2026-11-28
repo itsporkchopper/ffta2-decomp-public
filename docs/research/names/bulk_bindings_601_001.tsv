@@ -1,0 +1,42 @@
+field	Text_SetLineListEntry|field:E.f0|f0	nextEntryAddress	keep	Original List_Prepend writes the previous head into a new entry's first word and Text_DrawLineListTask follows that word to the next entry.
+field	Text_SetLineListEntry|field:E.f4|f4	previousEntryAddress	keep	Original List_Prepend writes the new head into the old head's +4 word, establishing this previous-entry link without adding initialization.
+field	Text_SetLineListEntry|field:E.f8|f8	useCount	keep	The original increments this word on first assignment and Text_FindUnusedLineListEntry selects pool records whose same word is zero.
+field	Text_SetLineListEntry|field:E.f10|f10	glyphTextureAddress	keep	The original stores the heap glyph allocation in this signed address word and Text_DrawEncodedRun uses it for the glyph texture operand.
+field	Text_SetLineListEntry|field:E.f18|f18	positionZ	keep	The original initializes this signed word to -100 and Text_DrawLine forwards the corresponding payload word to the matrix Z translation port.
+field	Text_SetLineListEntry|field:E.f1c|f1c	encodedTextAddress	keep	The original retains the encoded-text address here for expanded-unit counting, glyph upload construction and drawing.
+field	Text_SetLineListEntry|field:E.f20|f20	glyphPaletteIndex	keep	The original stores the caller's palette index here and Text_DrawEncodedRun adds that index shifted by three to the glyph palette base.
+field	Text_SetLineListEntry|field:E.f28|f28	xyScaleFx12	keep	The original writes 0x1000 here and Text_DrawLine forwards this payload word to both X and Y scale ports.
+field	Text_SetLineListEntry|field:E.b2c|b2c	alpha	keep	The original initializes this byte to 31 and the renderer inserts it into polygon alpha while the line-list task skips values at most one.
+field	Text_SetLineListEntry|field:E.h2e|h2e	color	keep	The original initializes this color halfword to 0x7fff and the encoded-run renderer forwards it to glyph color and inline-graphic color.
+field	Text_SetLineListEntry|field:E.h34|h34	expandedUnitCount	keep	The original STRH retains the expanded-unit count here and its unsigned reload supplies the allocation size shifted left by six.
+field	Text_SetLineListEntry|field:E.h36|h36	lineWidth	keep	The original stores the incoming width halfword here and the screen-position callback reads it for horizontal alignment.
+type	Text_SetLineListEntry|type|E	TextLineListEntryView	keep	The declared 0x38-byte record matches the original pool stride and exposes its linked header and draw payload while retaining the raw gaps.
+field	Text_SetLineListEntry|field:T.f0|f0	entryListHeadAddress	keep	The original reads this line-list head, prepends the selected entry and replaces the head with the returned node address.
+type	Text_SetLineListEntry|type|T	TextLineListHeadView	keep	This private four-byte prefix exposes only the line-list head while the original pool scanner also uses later header and record storage.
+field	Text_SetLineListEntry|field:A.fc|fc	lineList	keep	The original follows the display instance's +0xc line-list pointer, matching the pointer replaced by Graphics_ExchangeDisplayLineList.
+type	Text_SetLineListEntry|type|A	TextLineDisplayInstancePrefixView	keep	This private 0x10-byte display-instance prefix reaches the original line-list pointer without assigning meanings to preceding storage.
+field	Text_SetLineListEntry|field:B.f14|f14	nodeDrawCallback	keep	The original installs Text_UpdateLineListEntryScreenPosition at node+0x14 and original display traversal calls this callback slot.
+field	Text_SetLineListEntry|field:B.f1c|f1c	lineListEntry	keep	The original stores the selected line entry at node+0x1c and its screen-position callback follows that pointer.
+type	Text_SetLineListEntry|type|B	TextLineDisplayNodePrefixView	keep	This private 0x20-byte display-node prefix reaches the callback and line-entry pointer while retaining its unclassified storage.
+param	Text_SetLineListEntry|param:Text_FindUnusedLineListEntry|t	lineList	keep	The original passes the line-list base to the scanner that tests use counts in 0x38-byte pool records.
+param	Text_SetLineListEntry|param:List_Prepend|a	listHeadAddress	keep	The original passes the line-list's current head address as the prepend receiver's first argument.
+param	Text_SetLineListEntry|param:List_Prepend|e	entry	keep	The original passes the selected unused line entry as the new list node.
+param	Text_SetLineListEntry|param:Heap_FreeById|a	heapId	keep	The original passes heap ID1 and the receiver preserves its scene-dependent remapping before freeing the allocation.
+param	Text_SetLineListEntry|param:Heap_FreeById|b	allocationAddressInOut	keep	The original passes the glyph allocation word's address and the receiver writes -1 there only after a successful free.
+param	Text_SetLineListEntry|param:MI_CpuFill8|p	destination	keep	The original passes entry+0x10 as the destination of its draw-payload clear.
+param	Text_SetLineListEntry|param:MI_CpuFill8|v	fillValue	keep	The original supplies zero as the byte fill value for the draw-payload clear.
+param	Text_SetLineListEntry|param:MI_CpuFill8|n	byteCount	keep	The original supplies byte count0x24, ending its clear before the entry's final count and width halfwords.
+param	Text_SetLineListEntry|param:Text_CountExpandedUnits|a	encodedTextAddress	keep	The original passes the retained encoded-text address to the expanded-unit counter through this unsigned carrier.
+param	Text_SetLineListEntry|param:Heap_AllocById|a	heapId	keep	The original passes heap ID1 and the receiver retains its scene-dependent heap remapping.
+param	Text_SetLineListEntry|param:Heap_AllocById|b	byteCount	keep	The original passes the unsigned retained unit count shifted left six as this allocation byte count.
+param	Text_SetLineListEntry|param:Text_BuildGlyphUpload|a	destinationAddress	keep	The original passes the glyph allocation address as the upload destination, distinct from the builder's temporary source buffer.
+param	Text_SetLineListEntry|param:Text_BuildGlyphUpload|b	encodedTextAddress	keep	The glyph-upload receiver reads and expands this encoded-text address into its temporary glyph buffer.
+param	Text_SetLineListEntry|param:Text_BuildGlyphUpload|d	immediateUpload	keep	The glyph-upload receiver tests this argument to choose immediate transfer or queued buffer ownership and this caller supplies zero.
+param	Text_SetLineListEntry|param:Text_SetLineListEntry|a	displayInstance	keep	Original r0 supplies the display instance whose +0xc word references the line list.
+param	Text_SetLineListEntry|param:Text_SetLineListEntry|b	displayNode	keep	Original r1 supplies the display node that retains the entry pointer and receives the screen-position callback.
+param	Text_SetLineListEntry|param:Text_SetLineListEntry|c	encodedTextAddress	keep	Original r2 supplies the encoded-text address retained for counting, glyph building and rendering.
+param	Text_SetLineListEntry|param:Text_SetLineListEntry|e	glyphPaletteIndex	keep	The original loads this stack argument into the entry's palette-index word consumed by encoded-run rendering.
+param	Text_SetLineListEntry|param:Text_SetLineListEntry|f	lineWidth	keep	The original loads this stack argument as a halfword and stores the line width used by the position callback.
+local	Text_SetLineListEntry|local:Text_SetLineListEntry:line50|p	entry	keep	The original retains the display node's line entry here for allocation release and draw-payload initialization.
+local	Text_SetLineListEntry|local:Text_SetLineListEntry:line71|r	expandedUnitCount	keep	The original stores the counter result through STRH, retaining this local's declared halfword count.
+local	Text_SetLineListEntry|local:Text_SetLineListEntry:line76|h	glyphTextureAddress	keep	The original retains the heap allocation result and stores that glyph-texture address in the line entry.

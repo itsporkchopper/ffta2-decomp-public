@@ -1,0 +1,40 @@
+field	SpriteAnim_TransferRenderState|field:T12.a|a	address	keep	Original range triplets place this first word in the texture or palette free callback's r0 and retain it as the transfer destination address.
+field	SpriteAnim_TransferRenderState|field:T12.b|b	sourceAddress	keep	SpriteAnimLayer_Update stores texture or palette source addresses in this second range word, which the original transfer clears after moving ownership.
+field	SpriteAnim_TransferRenderState|field:T12.c|c	byteCount	keep	The third range word supplies the byte count to the original texture or palette transfer receiver.
+type	SpriteAnim_TransferRenderState|type|T12	SpriteAnimTransferRangeState	keep	The original paired three-word LDM and STM operations copy each complete 12-byte address, source and byte-count range.
+field	SpriteAnim_TransferRenderState|field:E.f0|f0	animationEntryAddress	keep	The original transfers this animation-entry word and the layer updater follows it to command and frame-resource data.
+field	SpriteAnim_TransferRenderState|field:E.f4|f4	pieceTableAddress	keep	The layer updater derives this piece-table pointer from the frame table's offset and the original transfer copies the same word.
+field	SpriteAnim_TransferRenderState|field:E.f8|f8	currentCommandAddress	keep	The layer updater stores its selected command pointer at +8 and the original copies that word to the destination layer.
+field	SpriteAnim_TransferRenderState|field:E.fc|fc	graphicsRequest	keep	The original follows this pending request's +0x18 list, unlinks the request from the resource cache and frees it.
+field	SpriteAnim_TransferRenderState|field:E.t10|t10	textureRange	keep	The original copies or releases this complete 12-byte texture destination, source and byte-count range.
+field	SpriteAnim_TransferRenderState|field:E.t1c|t1c	paletteRange	keep	The original copies or releases this complete 12-byte palette destination, source and byte-count range.
+field	SpriteAnim_TransferRenderState|field:E.f28|f28	loadedGraphicsId	keep	The updater compares this graphics-ID halfword with command byte7 and the original transfer invalidates it with 0xffff.
+field	SpriteAnim_TransferRenderState|field:E.f2a|f2a	loadedPaletteIndex	keep	The updater caches the palette index plus its offset in this byte and the original transfer invalidates it with 0xff.
+field	SpriteAnim_TransferRenderState|field:E.f30|f30	nextCommandIndex	keep	The original clears this destination byte while the updater consumes the same storage as its signed next-command index.
+field	SpriteAnim_TransferRenderState|field:E.f32|f32	commandElapsed	keep	The original clears this destination halfword while the updater increments and compares its signed elapsed-command interpretation.
+field	SpriteAnim_TransferRenderState|field:E.f34|f34	commandDuration	keep	The original clears this destination halfword while the updater fills it from the command duration and reads it signed.
+type	SpriteAnim_TransferRenderState|type|E	SpriteAnimTransferLayerView	keep	The original multiplies layer indices by 0x44 and accesses this exact layer record while its private projections retain their declared widths.
+field	SpriteAnim_TransferRenderState|field:O.e|e	layerStates	keep	The original forms the layer base at animation+0x30 and advances by 0x44 using the source's signed count without adding an array bound.
+field	SpriteAnim_TransferRenderState|field:O.f140|f140	layerCount	keep	Original LDRSH instructions use this count both for the source loop and for the destination's accepted-layer comparison.
+field	SpriteAnim_TransferRenderState|field:O.f144|f144	animationFlags	keep	The original tests and updates this packed animation word while preserving all bits outside its specified masks.
+field	SpriteAnim_TransferRenderState|field:O.f14c|f14c	paletteOverrideAddress	keep	SpriteAnim_Update forwards this word as the first layer's palette-source override and the original transfer copies it between animations.
+type	SpriteAnim_TransferRenderState|type|O	SpriteAnimationRenderTransferView	keep	The private record spans 0x154 bytes, matching the original SpriteAnim_Release clear while preserving its unnamed and mixed storage.
+field	SpriteAnim_TransferRenderState|field:A.g|g	resourceCache	keep	The original follows this manager pointer at +0x5fa0 to the pending resource list head at cache+0x3dd0.
+field	SpriteAnim_TransferRenderState|field:A.fc0|fc0	freeTextureRangeCallback	keep	The original calls this manager slot with the texture range's first word when its source word is nonzero.
+field	SpriteAnim_TransferRenderState|field:A.fc4|fc4	freePaletteRangeCallback	keep	The original calls this manager slot with the palette range's first word when its source word is nonzero.
+type	SpriteAnim_TransferRenderState|type|A	SpriteAnimTransferManagerPrefixView	keep	This private 0x5fc8-byte prefix reaches the original cache pointer and range-free callbacks while leaving intervening storage unclassified.
+param	SpriteAnim_TransferRenderState|param:SpriteResource_FreeGraphicsRequests|v	graphicsRequestsAddress	keep	The original passes the pending request's +0x18 graphics-request list through this unsigned address carrier.
+param	SpriteAnim_TransferRenderState|param:List_Remove|a	listHeadAddress	keep	The original passes the cache list's current head and stores the returned head back at cache+0x3dd0.
+param	SpriteAnim_TransferRenderState|param:List_Remove|b	node	keep	The original passes the source layer's pending request as the node to unlink.
+param	SpriteAnim_TransferRenderState|param:Mem_Free|p	allocation	keep	The original frees the detached graphics-request allocation through this pointer argument.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_ArePaletteUpdatesEnabled|c	animation	keep	The receiver tests this animation's +0x144 word for the inverse palette-update suppression bit.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_SetPaletteUpdatesEnabled|b	animation	keep	The receiver updates this animation's palette-update suppression bit while preserving the rest of its control word.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_SetPaletteUpdatesEnabled|v	enabled	keep	The receiver clears suppression for a nonzero argument and sets suppression for zero.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_TransferRenderState|a	manager	keep	Original r0 supplies the manager containing the resource cache and texture and palette free callbacks.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_TransferRenderState|b	destinationAnimation	keep	Original r1 supplies the destination animation whose existing ranges are released before source state is copied.
+param	SpriteAnim_TransferRenderState|param:SpriteAnim_TransferRenderState|c	sourceAnimation	keep	Original r2 supplies the source animation whose ranges are transferred or released and whose active bit is cleared.
+local	SpriteAnim_TransferRenderState|local:SpriteAnim_TransferRenderState:line23|pb	destinationLayers	keep	The original forms this layer-array base by adding 0x30 to the destination animation.
+local	SpriteAnim_TransferRenderState|local:SpriteAnim_TransferRenderState:line24|pc	sourceLayers	keep	The original forms this layer-array base by adding 0x30 to the source animation.
+local	SpriteAnim_TransferRenderState|local:SpriteAnim_TransferRenderState:line25|i	layerIndex	keep	The original increments this signed layer index and compares it with the source's signed halfword layer count.
+local	SpriteAnim_TransferRenderState|local:SpriteAnim_TransferRenderState:line37|r7	destinationLayer	keep	The original derives this destination-layer pointer from its base plus layerIndex times 0x44.
+local	SpriteAnim_TransferRenderState|local:SpriteAnim_TransferRenderState:line38|r8	sourceLayer	keep	The original derives this source-layer pointer from its base plus layerIndex times 0x44.
