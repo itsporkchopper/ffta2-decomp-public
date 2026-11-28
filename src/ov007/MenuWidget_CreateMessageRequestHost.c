@@ -2,8 +2,8 @@
 typedef struct { u16 requestOperand; } MenuWidgetMessageRequestInitStorage;
 typedef struct { u32 x; MenuWidgetMessageRequestInitStorage *initArgs; u32 y; } MenuWidgetCreateMessageStorage;
 extern void MenuWidget_HandleMessageRequestHostMessage(void);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void UiObj_Create(u32 existingObject, u32 objectSize, void *messageHandler, void *initialMessage);
 void MenuWidget_CreateMessageRequestHost(u16 requestOperand)
 {
     MenuWidgetMessageRequestInitStorage initStorage;

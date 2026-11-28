@@ -2,34 +2,34 @@
 
 extern u8 gMenuWidgetCellOverlayPhasePeriods[];
 extern s16 gFxSinCosFirstQuadrantView[];
-extern u32 _s32_div_f(u32 a, u32 b);
-extern u8 *UiElement_FindById(u8 *p, u32 n);
+extern u32 _s32_div_f(u32 numerator, u32 denominator);
+extern u8 *UiElement_FindById(u8 *elementStorage, u32 elementId);
 
-void MenuWidget_UpdateCellOverlayOscillation(u8 *p)
+void MenuWidget_UpdateCellOverlayOscillation(u8 *cellOverlay)
 {
-    u32 m;
-    u16 ang;
-    s32 s;
-    u8 *r;
-    m = gMenuWidgetCellOverlayPhasePeriods[p[0xbc]];
-    switch (p[0xbc]) {
+    u32 phasePeriod;
+    u16 angle;
+    s32 sineFx12;
+    u8 *oscillatingElement;
+    phasePeriod = gMenuWidgetCellOverlayPhasePeriods[cellOverlay[0xbc]];
+    switch (cellOverlay[0xbc]) {
     case 0:
-        ang = _s32_div_f(p[0xbd] << 14, m);
+        angle = _s32_div_f(cellOverlay[0xbd] << 14, phasePeriod);
         break;
     case 1:
-        ang = _s32_div_f((m - p[0xbd]) << 14, m);
+        angle = _s32_div_f((phasePeriod - cellOverlay[0xbd]) << 14, phasePeriod);
         break;
     case 2:
-        ang = 0;
+        angle = 0;
         break;
     }
-    s = gFxSinCosFirstQuadrantView[(ang >> 4) * 2];
-    r = UiElement_FindById(p + 0x24, 0);
-    *(s16 *)(r + 0xe) = *(s16 *)(p + 0xba) + ((s << 2) / 4096);
-    if (++p[0xbd] >= m) {
-        p[0xbd] = 0;
-        if (++p[0xbc] == 3) {
-            p[0xbc] = 0;
+    sineFx12 = gFxSinCosFirstQuadrantView[(angle >> 4) * 2];
+    oscillatingElement = UiElement_FindById(cellOverlay + 0x24, 0);
+    *(s16 *)(oscillatingElement + 0xe) = *(s16 *)(cellOverlay + 0xba) + ((sineFx12 << 2) / 4096);
+    if (++cellOverlay[0xbd] >= phasePeriod) {
+        cellOverlay[0xbd] = 0;
+        if (++cellOverlay[0xbc] == 3) {
+            cellOverlay[0xbc] = 0;
         }
     }
 }

@@ -1,89 +1,89 @@
 #include "types.h"
 
 typedef struct Src { u8 pad[5]; u8 n; struct { u16 v; u8 b; u8 c; } e[4]; } Src;
-typedef struct Dst { u16 a; u16 b; u8 c; u8 d; } Dst;
-typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
+typedef struct MenuWidgetItemIconTextRow { u16 messageId; u16 itemId; u8 iconMode; u8 d; } MenuWidgetItemIconTextRow;
+typedef struct MenuWidgetItemListElementVisibilityPrefixView { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; } MenuWidgetItemListElementVisibilityPrefixView;
 
 extern u8 data_ov007_02142868[];
 extern u8 data_ov007_02142870[];
-extern u32 MenuWidget_IsEntryFlagSet(u32 a);
-extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
-extern Ent *UiElement_FindById(u8 *p, u32 n);
-extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
-extern void UiElement_SetVisibleWithChildren(Ent *e, u32 a);
-extern void UiNumber_SetValue(Ent *e, u32 a, u32 b);
-extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
-extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
-extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
-extern void MenuWidget_GetEntryResultValues(u32 a, u8 *b, u32 c);
-extern void UiList_ConfigureGrid(u32 a, s32 b, u32 c, u32 d);
+extern u32 MenuWidget_IsEntryFlagSet(u32 entryId);
+extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
+extern MenuWidgetItemListElementVisibilityPrefixView *UiElement_FindById(u8 *elementStorage, u32 elementId);
+extern void UiText_SetMessage(MenuWidgetItemListElementVisibilityPrefixView *textElement, u32 messageId, u32 b);
+extern void UiElement_SetVisibleWithChildren(MenuWidgetItemListElementVisibilityPrefixView *element, u32 visible);
+extern void UiNumber_SetValue(MenuWidgetItemListElementVisibilityPrefixView *numberElement, u32 formatFlags, u32 value);
+extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
+extern void UiImage_SetTextureRectIndex(MenuWidgetItemListElementVisibilityPrefixView *imageElement, u32 textureRectIndex);
+extern void UiImage_SetPaletteIndex(MenuWidgetItemListElementVisibilityPrefixView *imageElement, u32 paletteIndex);
+extern void MenuWidget_GetEntryResultValues(u32 entryId, u8 *resultValuesOut, u32 includeFourthResult);
+extern void UiList_ConfigureGrid(u32 listWidget, s32 columnCount, u32 itemCount, u32 skipViewRefresh);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id)
+void MenuWidget_PopulateItemIconTextList(u8 *window, u32 entryId)
 {
-    u8 buf[0x20];
+    u8 entryResultValues[0x20];
     u32 on = 1;
     u32 r5;
     u32 a6 = 0;
-    Ent *e;
-    Ent *e2;
-    Dst *dd;
-    s32 i;
+    MenuWidgetItemListElementVisibilityPrefixView *element;
+    MenuWidgetItemListElementVisibilityPrefixView *e2;
+    MenuWidgetItemIconTextRow *rows;
+    s32 resultIndex;
 
-    *(u16 *)(p + 0x84) = id;
-    if (id == 0xffff) {
+    *(u16 *)(window + 0x84) = entryId;
+    if (entryId == 0xffff) {
         on = 0;
     } else {
-        a6 = MenuWidget_IsEntryFlagSet(id);
+        a6 = MenuWidget_IsEntryFlagSet(entryId);
     }
-    r5 = (u32)SystemData_GetMenuEntryDefinition(id);
-    e = UiElement_FindById(p + 0x24, 0xf);
-    e->f = on;
+    r5 = (u32)SystemData_GetMenuEntryDefinition(entryId);
+    element = UiElement_FindById(window + 0x24, 0xf);
+    element->visible = on;
     if (on) {
-        UiText_SetMessage(e, (u16)(id + 0x1770), 0);
+        UiText_SetMessage(element, (u16)(entryId + 0x1770), 0);
     }
-    e = UiElement_FindById(p + 0x24, 0x14);
-    e->f = on;
-    e2 = UiElement_FindById(p + 0x24, 0x11);
+    element = UiElement_FindById(window + 0x24, 0x14);
+    element->visible = on;
+    e2 = UiElement_FindById(window + 0x24, 0x11);
     UiElement_SetVisibleWithChildren(e2, (u8)on);
     if (on) {
         UiNumber_SetValue(e2, 0, ((u8 *)r5)[2]);
     }
-    e2 = UiElement_FindById(p + 0x24, 0x10);
-    r5 = MenuWidget_GetEntryDisplayVariant(id);
+    e2 = UiElement_FindById(window + 0x24, 0x10);
+    r5 = MenuWidget_GetEntryDisplayVariant(entryId);
     on = (r5 == 0) ? 0 : (on = 0, 1);
-    e2->f = on;
+    e2->visible = on;
     if (on) {
         UiImage_SetTextureRectIndex(e2, data_ov007_02142868[(u32)r5]);
         UiImage_SetPaletteIndex(e2, data_ov007_02142870[(u32)r5]);
     }
-    e = UiElement_FindById(p + 0x24, 0x19);
-    e->f = (on && a6 != 0);
-    e = UiElement_FindById(p + 0x24, 9);
-    e->f = 0;
-    p[0x86] = 0;
+    element = UiElement_FindById(window + 0x24, 0x19);
+    element->visible = (on && a6 != 0);
+    element = UiElement_FindById(window + 0x24, 9);
+    element->visible = 0;
+    window[0x86] = 0;
     if (on) {
-        MenuWidget_GetEntryResultValues(*(u16 *)(p + 0x84), buf, 0);
-        i = 0;
+        MenuWidget_GetEntryResultValues(*(u16 *)(window + 0x84), entryResultValues, 0);
+        resultIndex = 0;
         goto cond;
     body:
-        dd = (Dst *)(p + 0x88);
+        rows = (MenuWidgetItemIconTextRow *)(window + 0x88);
         {
-            Dst *q = (Dst *)((u8 *)dd + p[0x86] * 6);
-            a6 = *(u16 *)(buf + 6 + i * 4);
-            q->a = a6 + 0x2af8;
-            a6 = *(u16 *)(buf + 6 + i * 4);
-            q->b = a6;
-            q->c = 1;
-            e2 = (Ent *)(buf + 8);
-            q->d = ((u8 *)e2)[i * 4];
-            i++;
-            p[0x86] = p[0x86] + 1;
+            MenuWidgetItemIconTextRow *row = (MenuWidgetItemIconTextRow *)((u8 *)rows + window[0x86] * 6);
+            a6 = *(u16 *)(entryResultValues + 6 + resultIndex * 4);
+            row->messageId = a6 + 0x2af8;
+            a6 = *(u16 *)(entryResultValues + 6 + resultIndex * 4);
+            row->itemId = a6;
+            row->iconMode = 1;
+            e2 = (MenuWidgetItemListElementVisibilityPrefixView *)(entryResultValues + 8);
+            row->d = ((u8 *)e2)[resultIndex * 4];
+            resultIndex++;
+            window[0x86] = window[0x86] + 1;
         }
     cond:
-        if (i < buf[5]) goto body;
+        if (resultIndex < entryResultValues[5]) goto body;
     }
-    UiList_ConfigureGrid(*(u32 *)(p + 0xac), *(s16 *)(*(u8 **)(p + 0xac) + 0x9e), p[0x86], 0);
+    UiList_ConfigureGrid(*(u32 *)(window + 0xac), *(s16 *)(*(u8 **)(window + 0xac) + 0x9e), window[0x86], 0);
 }

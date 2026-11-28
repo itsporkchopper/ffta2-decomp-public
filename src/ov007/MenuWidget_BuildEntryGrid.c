@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct MenuWidgetEntryGridCell { u16 entryId; u8 neighborMask; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } MenuWidgetEntryGridCell;
+typedef struct MenuWidgetEntryGridCell { u16 entryId; u8 neighborMask; u8 displayCode : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } MenuWidgetEntryGridCell;
 
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void MenuWidget_PopulateEntryGridCell(u8 *p, u32 id);
-extern s32 MenuWidget_GetEntryGridOrder(u32 id);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void MenuWidget_PopulateEntryGridCell(u8 *grid, u32 entryId);
+extern s32 MenuWidget_GetEntryGridOrder(u32 entryId);
 extern u8 gMenuWidgetGridNeighborFirstDeltaX[];
 extern u8 gMenuWidgetGridNeighborOffsetSuffix[];
 
@@ -33,7 +33,7 @@ b1:
     cellByteOffset = scanIndex << 2;
     MI_CpuFill8(cell, 0, 4);
     *(u16 *)((u8 *)cells + cellByteOffset) = 0xffff;
-    cell->lo = 0xb;
+    cell->displayCode = 0xb;
     scanIndex++;
 c1:
     if (scanIndex < 400) goto b1;
@@ -91,7 +91,7 @@ c5:
         }
     } else {
         cell->entryId = 0xffff;
-        cell->lo = 0xb;
+        cell->displayCode = 0xb;
     }
 n4:
     column++;

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-extern s32 MenuWidget_HandleCellOverlayMessage(u8 *a, u32 *b);
+extern void UiObj_Create(u32 objectStorage, u32 byteCount, void *messageHandler, void *initMessage);
+extern s32 MenuWidget_HandleCellOverlayMessage(u8 *cellOverlay, u32 *message);
 
 void MenuWidget_CreateCellOverlay(u32 layoutResource)
 {

@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void MenuWidget_ApplyCellOverlayPosition(u8 *p);
+extern void MenuWidget_ApplyCellOverlayPosition(u8 *cellOverlay);
 
-void MenuWidget_SetCellOverlayOrigin(u8 *p, s16 a, s16 b)
+void MenuWidget_SetCellOverlayOrigin(u8 *cellOverlay, s16 originX, s16 originY)
 {
-    if (p == 0) {
+    if (cellOverlay == 0) {
         return;
     }
-    *(s16 *)(p + 0x88) = a;
-    *(s16 *)(p + 0x8a) = b;
-    MenuWidget_ApplyCellOverlayPosition(p);
+    *(s16 *)(cellOverlay + 0x88) = originX;
+    *(s16 *)(cellOverlay + 0x8a) = originY;
+    MenuWidget_ApplyCellOverlayPosition(cellOverlay);
 }
