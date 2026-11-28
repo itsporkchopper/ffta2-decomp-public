@@ -1,0 +1,2 @@
+func	func_020880bc	Graphics_RequestBlackModeFadeIn	keep	Original mode 0 dispatch and the completed-black transition select this current-to-neutral request, whose backend ignores the starting operand and honors each screen's suppression guard.
+func	func_020880f0	Graphics_RequestWhiteModeFadeIn	keep	Original mode 2 dispatch and the completed-white transition select this current-to-neutral request, whose backend ignores the starting operand and honors each screen's suppression guard.

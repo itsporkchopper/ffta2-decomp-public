@@ -1,0 +1,76 @@
+type	ItemSelect_HandleListPanelMessage|type|Pt	ItemListPanelTransitionHalfwordPair	keep	The original copy loop moves both halfwords of this four-byte pair in each of four iterations.
+field	ItemSelect_HandleListPanelMessage|field:L.p|p	transitionHalfwordPairs	keep	The four declared pairs receive the full sixteen-byte preset that configures transition slots at offsets 0 and 8.
+type	ItemSelect_HandleListPanelMessage|type|L	ItemListPanelTransitionPairStorage	keep	This sixteen-byte storage holds the two descriptors consumed separately by UiObj_ConfigureTransitions.
+field	ItemSelect_HandleListPanelMessage|field:O.b7c|b7c	itemSelectObjectKind	keep	Creation stores 0x15 in this byte and the close-tree routine dispatches item-select kinds through the same offset 0x7c.
+field	ItemSelect_HandleListPanelMessage|field:O.f80_0|f80_0	ready	keep	Message 5 sets bit 0 after registering hit rectangles and ItemSelect_IsReady queries the same bit.
+field	ItemSelect_HandleListPanelMessage|field:O.f80_1|f80_1	closeRequested	keep	The original signed bit-1 test starts hiding and clears that request bit after UiObj_HideTree.
+field	ItemSelect_HandleListPanelMessage|field:O.f80_2|f80_2	closeRequestLatched	keep	ItemSelect_RequestCloseTree rejects an already-set bit 2 and sets it together with the close request.
+field	ItemSelect_HandleListPanelMessage|field:O.f80_3|f80_3	closed	keep	Message 6 sets bit 3 and ItemSelect_IsClosed queries that exact bit.
+field	ItemSelect_HandleListPanelMessage|field:O.f80_4|f80_4	destroyOnClose	keep	After setting the closed bit the original tests signed bit 4 and calls UiObj_Destroy when set.
+field	ItemSelect_HandleListPanelMessage|field:O.f1e4|f1e4	itemIconPixelBuffer	keep	Creation retains the 0x400-byte allocation here and row drawing uploads 0x80-byte icon slices before destruction frees it.
+type	ItemSelect_HandleListPanelMessage|type|T	ItemListWidgetPrefixView	keep	This unchanged 0xc0-byte view reaches the row render object, signed sound byte and cancel panel byte without claiming the remaining list fields.
+field	ItemSelect_HandleListPanelMessage|field:O.f1e8|f1e8	listWidget	keep	The original obtains this pointer from layout element 0x2b runtime data and uses it for callback and hit-rectangle setup.
+type	ItemSelect_HandleListPanelMessage|type|Q	ItemListParentPrefixView	keep	This unchanged 0x409-byte projection exposes the parent panel byte at 0x408 while preserving the intervening storage.
+field	ItemSelect_HandleListPanelMessage|field:O.f1ec|f1ec	parentObject	keep	Creation stores the supplied parent here and message 13 invokes that object's handler.
+type	ItemSelect_HandleListPanelMessage|type|O	ItemListPanelStateView	keep	This unchanged 0x1f0-byte view matches the constructor allocation and retains the panel's raw layout and lifecycle storage.
+field	ItemSelect_HandleListPanelMessage|field:T.f7c|f7c	rowRenderObjectAddress	keep	The original loads this list word as the row render object address before finding image element 0x10 in its element storage.
+field	ItemSelect_HandleListPanelMessage|field:T.bb9|bb9	confirmSoundId	keep	Creation writes -1 to this signed byte and accepted list confirmation selects the corresponding sound through UiList_PlayActionSound.
+field	ItemSelect_HandleListPanelMessage|field:T.bbf|bbf	cancelTouchPanelId	keep	The copied byte identifies the panel whose completed touch state makes UiList_UpdateNavigation synthesize the cancel mask.
+field	ItemSelect_HandleListPanelMessage|field:Q.b408|b408	cancelTouchPanelId	keep	The original copies this parent byte into list offset 0xbf where completed panel touch supplies cancel input.
+field	ItemSelect_HandleListPanelMessage|field:Msg.f0|f0	messageId	keep	The original loads the first message word to select the dispatch branch.
+field	ItemSelect_HandleListPanelMessage|field:Msg.f4|f4	argument0	keep	The original loads the second message word as the argument-record address in creation message 1.
+type	ItemSelect_HandleListPanelMessage|type|Msg	ItemListPanelMessagePrefixView	keep	This two-word prefix preserves exactly the dispatch word and first argument read by the handler.
+field	ItemSelect_HandleListPanelMessage|field:A.f4|f4	listContentsAddress	keep	Creation forwards this word to ItemSelect_SetListContents which reads and copies the list contents record.
+field	ItemSelect_HandleListPanelMessage|field:A.f8|f8	layoutResource	keep	Creation passes this resource word to layout lookup with layout ID 0xd.
+field	ItemSelect_HandleListPanelMessage|field:A.fc|fc	parentObject	keep	The original stores this creation parent as the handler target and reads its offset-0x408 panel byte.
+field	ItemSelect_HandleListPanelMessage|field:A.f10|f10	resourceLoaderAddress	keep	The original passes this loader address to ResourceLoad_GetItemIconTexture whose tail call requests payload type 0xb.
+type	ItemSelect_HandleListPanelMessage|type|A	ItemListPanelCreationArgs	keep	The constructor populates this twenty-byte record and the handler reads its contents, layout, parent and loader words without assigning the first byte a new role.
+field	ItemSelect_HandleListPanelMessage|field:Z.h4|h4	layoutOriginX	keep	The original LDRSH at layout offset 4 supplies the rectangle X argument.
+field	ItemSelect_HandleListPanelMessage|field:Z.h6|h6	layoutOriginY	keep	The original LDRSH at layout offset 6 supplies the rectangle Y argument.
+field	ItemSelect_HandleListPanelMessage|field:Z.h8|h8	layoutWidth	keep	The original LDRH at layout offset 8 supplies the rectangle width argument.
+field	ItemSelect_HandleListPanelMessage|field:Z.ha|ha	layoutHeight	keep	The original LDRH at layout offset 0xa supplies the stack rectangle height argument.
+type	ItemSelect_HandleListPanelMessage|type|Z	ItemListLayoutHeaderPrefixView	keep	This twelve-byte prefix retains the signed layout origins and unsigned dimensions read for UiObj_SetRect.
+field	ItemSelect_HandleListPanelMessage|field:E.f8|f8	flagsAndWeights	keep	The original clears bit 0x400000 in this packed word whose low bytes are initialized and consumed as opacity and intensity weights.
+field	ItemSelect_HandleListPanelMessage|field:E.f14|f14	runtimeData	keep	The original loads this element word at 0x14 as the child list runtime pointer.
+type	ItemSelect_HandleListPanelMessage|type|E	ItemListElementPrefixView	keep	This unchanged 0x18-byte projection exposes the packed controls and runtime pointer while leaving the other element members raw.
+param	ItemSelect_HandleListPanelMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original first argument is the panel's element-storage base at offset 0x24.
+param	ItemSelect_HandleListPanelMessage|param:UiElements_BuildFromLayout|b	layoutResource	keep	The original second argument carries the creation resource into the layout lookup receiver.
+param	ItemSelect_HandleListPanelMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original third argument is layout selector 0xd.
+param	ItemSelect_HandleListPanelMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original fourth argument is the panel object passed as parent to constructed child elements.
+param	ItemSelect_HandleListPanelMessage|param:UiElement_FindById|p	elementStorage	keep	The original first argument selects either the panel's or row render object's element storage.
+param	ItemSelect_HandleListPanelMessage|param:UiElement_FindById|id	elementId	keep	The original second argument selects elements 0x2b, 0x2a and 0x10 by ID.
+param	ItemSelect_HandleListPanelMessage|param:UiList_SetItemDrawCallback|p	listWidget	keep	The setter receives the child list pointer and writes its draw callback at offset 0xc8.
+param	ItemSelect_HandleListPanelMessage|param:UiList_SetItemDrawCallback|fn	drawCallback	keep	The original passes ItemSelect_DrawItemListRow as the callback stored by the setter.
+param	ItemSelect_HandleListPanelMessage|param:ResourceLoad_GetItemIconTexture|v	resourceLoaderAddress	keep	The getter preserves this incoming loader address while adding payload type 0xb and key 0.
+param	ItemSelect_HandleListPanelMessage|param:UiImage_SetTexture|p	imageElement	keep	The setter receives row image element 0x10 and stores its texture pointer at offset 0x14.
+param	ItemSelect_HandleListPanelMessage|param:UiImage_SetTexture|v	textureResourceAddress	keep	The setter's second argument carries the texture resource returned by the item-icon loader query.
+param	ItemSelect_HandleListPanelMessage|param:Mem_AllocFromHeap|a	heapId	keep	The original allocation call passes heap selector 5 as its first argument.
+param	ItemSelect_HandleListPanelMessage|param:Mem_AllocFromHeap|b	sizeBytes	keep	The original allocation call passes 0x400 as its byte-size argument.
+param	ItemSelect_HandleListPanelMessage|param:Mem_Free|p	allocation	keep	The original destructor passes the retained icon allocation to Mem_Free before clearing its owner word.
+param	ItemSelect_HandleListPanelMessage|param:ItemSelect_SetListContents|o	listPanel	keep	The contents receiver uses this panel's child list and copies the contents record into the panel at 0x88.
+param	ItemSelect_HandleListPanelMessage|param:ItemSelect_SetListContents|a	contentsAddress	keep	The original forwards the creation contents address as the receiver's second argument.
+param	ItemSelect_HandleListPanelMessage|param:UiList_InitHitRects|p	listWidget	keep	The original passes the configured child list as the first hit-rectangle initialization argument.
+param	ItemSelect_HandleListPanelMessage|param:UiList_InitHitRects|q	hitRectManager	keep	The original passes panel offset 0x98 as the manager that the receiver initializes and associates with the list.
+param	ItemSelect_HandleListPanelMessage|param:UiList_InitHitRects|a	elementId	keep	The original passes 0xffff through the receiver into UiList_AddGridHitRects as its element selector.
+param	ItemSelect_HandleListPanelMessage|param:HitRects_Register|p	hitRectManager	keep	Message 5 registers the manager at panel offset 0x98 through this argument.
+param	ItemSelect_HandleListPanelMessage|param:HitRects_Unregister|p	hitRectManager	keep	Message 4 unregisters the same manager at panel offset 0x98 through this argument.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_SetRect|o	object	keep	The rectangle receiver writes the supplied panel object's rectangle and half-dimension fields.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_SetRect|a	xPosition	keep	The original sign-extends layout offset 4 into this argument before the receiver stores its low halfword as X.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_SetRect|b	yPosition	keep	The original sign-extends layout offset 6 into this argument before the receiver stores its low halfword as Y.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_SetRect|c	width	keep	The original supplies the layout width and the receiver stores its low halfword and arithmetic half-width.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_SetRect|d	height	keep	The original supplies the unsigned layout height on the stack and the receiver loads its low halfword for height and half-height.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_ConfigureTransitions|o	object	keep	The transition receiver configures slots 0 and 1 in this panel object.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_ConfigureTransitions|p	descriptors	keep	The transition receiver reads two descriptors eight bytes apart from the staged sixteen-byte storage supplied here.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_ShowTree|o	object	keep	The original passes the initialized panel object to the tree-show receiver.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_Destroy|o	object	keep	The original passes the panel object for destruction after the signed destroy-on-close test.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_HideTree|o	object	keep	The original passes the panel object to the tree-hide receiver when its close request is set.
+param	ItemSelect_HandleListPanelMessage|param:UiObj_CallHandler|o	object	keep	Message 13 supplies the retained parent object as the handler target while preserving the original omitted message-argument declaration.
+param	ItemSelect_HandleListPanelMessage|param:ItemSelect_HandleListPanelMessage|o	listPanel	keep	The original first argument supplies the panel allocation whose fields and lifecycle the handler updates.
+param	ItemSelect_HandleListPanelMessage|param:ItemSelect_HandleListPanelMessage|m	message	keep	The original second argument supplies the dispatch word and creation argument address.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line95|a	creationArgs	keep	The original obtains this pointer from message word 4 and reads the creation record through it.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line96|z	layoutHeader	keep	The original retains the layout lookup result to read signed origins and unsigned dimensions.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line97|l	transitionPair	keep	The original copies all sixteen preset bytes into this local before configuring both transition slots.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line98|r7	itemIconTextureAddress	keep	The original retains the item-icon texture lookup result until passing it to the row image texture setter.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line99|fp	layoutResource	keep	The original retains creation offset 8 as the resource passed to layout ID 0xd lookup.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line100|q	parentObject	keep	The original retains the creation parent for storage in the panel and reading its cancel panel byte.
+local	ItemSelect_HandleListPanelMessage|local:ItemSelect_HandleListPanelMessage:line101|bv	cancelTouchPanelId	keep	The original holds the parent's panel byte here before copying it into the child list's cancel panel field.
