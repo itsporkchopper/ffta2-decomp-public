@@ -8352,7 +8352,7 @@ src/main/ScriptBuiltin_FindUnitAtTileExcept.c:
     complete
     .text       start:0x02068bb0 end:0x02068c58
 
-src/main/func_02066fd4.c:
+src/main/Unit_RecordAiFilterModeOneReclassificationBlock.c:
     complete
     .text       start:0x02066fd4 end:0x02066ff4
 
@@ -8364,7 +8364,7 @@ src/main/Unit_RecordReactionAbilityActivation.c:
     complete
     .text       start:0x0206706c end:0x0206708c
 
-src/main/func_020670a8.c:
+src/main/Unit_RecordAiOutcomeAdjustmentRequest.c:
     complete
     .text       start:0x020670a8 end:0x020670c8
 
@@ -8372,7 +8372,7 @@ src/main/Unit_RecordZeroHitChance.c:
     complete
     .text       start:0x02067154 end:0x02067174
 
-src/main/func_02066ff4.c:
+src/main/Unit_HasRecordedAiFilterModeOneReclassificationBlock.c:
     complete
     .text       start:0x02066ff4 end:0x02067010
 
@@ -8384,11 +8384,11 @@ src/main/Unit_HasRecordedReactionAbilityActivation.c:
     complete
     .text       start:0x0206708c end:0x020670a8
 
-src/main/func_020670c8.c:
+src/main/Unit_HasRecordedAiOutcomeAdjustmentRequest.c:
     complete
     .text       start:0x020670c8 end:0x020670e4
 
-src/main/func_020670e4.c:
+src/main/Unit_IsAiRecordedOutcomeAdjustmentSuppressed.c:
     complete
     .text       start:0x020670e4 end:0x02067100
 
@@ -8400,7 +8400,7 @@ src/main/Unit_ClearRecordedAbilityReflection.c:
     complete
     .text       start:0x02067010 end:0x02067030
 
-src/main/func_02067100.c:
+src/main/Unit_SetAiRecordedOutcomeAdjustmentSuppressed.c:
     complete
     .text       start:0x02067100 end:0x02067138
 
