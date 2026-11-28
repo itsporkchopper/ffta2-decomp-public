@@ -1,0 +1,166 @@
+field	CARDi_RequestStreamCommandCore|field:P.f0|f0	resultCode	keep	The original IPC word zero is read by CARD_GetResultCode and tested for zero by successful completion paths.
+field	CARDi_RequestStreamCommandCore|field:P.f4|f4	backupType	keep	The original identification input is stored at IPC 0x4 and read by CARD_GetCurrentBackupType without changing its encoded categories.
+field	CARDi_RequestStreamCommandCore|field:P.fc|fc	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommandCore|field:P.f10|f10	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommandCore|field:P.f14|f14	byteCount	keep	The original word supplies the transfer byte count without adding validation or changing the existing arithmetic.
+type	CARDi_RequestStreamCommandCore|type|P	CardStreamIpcArgumentPrefixView	keep	The exact 0x18-byte IPC prefix retains the original result, backup type and transfer words while leaving its unused word raw.
+field	CARDi_RequestStreamCommandCore|field:G.f0|f0	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+field	CARDi_RequestStreamCommandCore|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommandCore|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommandCore|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARDi_RequestStreamCommandCore|field:G.f2c|f2c	commandId	keep	The original word supplies the command sent through FIFO channel 0xb by CARDi_Request.
+field	CARDi_RequestStreamCommandCore|field:G.f30|f30	requestAttemptLimit	keep	The original operand supplies CARDi_Request retry count, decremented after result four while preserving its initial unconditional attempt.
+field	CARDi_RequestStreamCommandCore|field:G.f34|f34	transferMode	keep	The original word selects the unchanged staging, copy-back, direct-transfer and additional-request branches.
+field	CARDi_RequestStreamCommandCore|field:G.f38|f38	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+field	CARDi_RequestStreamCommandCore|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+field	CARDi_RequestStreamCommandCore|field:G.o44|o44	workerThreadStorage	keep	The original 0xc0-byte array at shared 0x44 is supplied as thread storage to OS_CreateThread and direct wakeup.
+field	CARDi_RequestStreamCommandCore|field:G.f10c|f10c	requestWaitQueueHead	keep	The original word at shared 0x10c is the request queue head used by the OS sleep and wake receivers.
+field	CARDi_RequestStreamCommandCore|field:G.f110|f110	requestWaitQueueTail	keep	The original word at shared 0x110 is the request queue tail used by the OS insertion and wake receivers.
+field	CARDi_RequestStreamCommandCore|field:G.f120|f120	transferBufferBase	keep	The original address at shared 0x120 supplies staging storage while its narrow declaration and wider accesses remain unchanged.
+type	CARDi_RequestStreamCommandCore|type|G	CardStreamCommandStatePrefixView	keep	The existing private command-state layout retains all member widths, gaps, thread array and narrow staging-buffer base view.
+param	CARDi_RequestStreamCommandCore|param:CARDi_RequestStreamCommandCore|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line18|mode	transferMode	keep	The original word selects the unchanged staging, copy-back, direct-transfer and additional-request branches.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line19|s	interruptState	keep	The local saves OS_DisableInterrupts return value and restores it after the original protected operations.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line20|limit	maximumChunkByteCount	keep	The original chunk ceiling starts at 0x100 and changes to the backup sector size for command 0xb.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line21|carg	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line22|arg	requestAttemptLimit	keep	The original operand supplies CARDi_Request retry count, decremented after result four while preserving its initial unconditional attempt.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line23|n	chunkByteCount	keep	The signed local receives the unsigned minimum of remaining bytes and the chunk ceiling before copy, cache and request operations.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line24|buf	stagingBuffer	keep	The original local addresses shared 0x120 for staged transfer and copy-back operations without claiming its declared capacity.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line25|cb	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+local	CARDi_RequestStreamCommandCore|local:CARDi_RequestStreamCommandCore:line26|cmd	commandId	keep	The original word supplies the command sent through FIFO channel 0xb by CARDi_Request.
+field	CARDi_TryReadCardDma|field:S.f4|f4	romControlWord	keep	The original masked ROM-header value stored at state 0x4 is written to hardware ROM control by CARDi_SetCardDma.
+type	CARDi_TryReadCardDma|type|S	CardRomDmaStatePrefixView	keep	The exact eight-byte ROM state prefix retains its raw first word and original DMA control word.
+field	CARDi_TryReadCardDma|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_TryReadCardDma|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_TryReadCardDma|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARDi_TryReadCardDma|field:G.f28|f28	dmaChannel	keep	The original word selects the DMA channel consumed by MI_StopDma and MIi_CardDmaCopy32 while preserving the invalid-channel sentinel.
+field	CARDi_TryReadCardDma|field:G.f118|f118	instructionCacheRangeThresholdBytes	keep	Original DMA preparation compares the unsigned transfer byte count against shared 0x118 to choose range or full instruction-cache invalidation.
+field	CARDi_TryReadCardDma|field:G.f11c|f11c	dataCacheRangeThresholdBytes	keep	Original DMA preparation compares the unsigned transfer byte count against shared 0x11c to choose data-cache range maintenance or full flushing.
+type	CARDi_TryReadCardDma|type|G	CardRomDmaCommonStateView	keep	The existing private DMA view retains source, destination, count, channel and cache thresholds with all raw gaps unchanged.
+field	CARDi_TryReadCardDma|field:C.f60|f60	romControlTemplate	keep	Original ROM-header word 0x60 supplies the template before mask 0x07000000 is cleared and 0xa1000000 is applied.
+type	CARDi_TryReadCardDma|type|C	CardRomHeaderControlPrefixView	keep	The exact 0x64-byte ROM-header prefix retains its original control-template word and preceding raw bytes.
+param	CARDi_TryReadCardDma|param:istcm|buf	bufferAddress	keep	The original overlap helper tests this address and its wrapped end against ITCM and DTCM ranges.
+param	CARDi_TryReadCardDma|param:istcm|len	byteCount	keep	The original byte count is added to the buffer address for the overlap test without overflow validation.
+local	CARDi_TryReadCardDma|local:istcm:line24|dtcm	dtcmAddress	keep	The original local receives OS_GetDTCMAddress and supplies the base of the 0x4000-byte DTCM interval.
+param	CARDi_TryReadCardDma|param:CARDi_TryReadCardDma|a	romState	keep	The original pointer addresses the ROM state whose control word is configured before card DMA.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line29|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line32|r5	transferByteCount	keep	The local receives shared transfer length and retains the original cache-range extension by 0x20 on its guarded branch.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line33|r6	dmaEligible	keep	The original Boolean requires channel, destination alignment, non-TCM range, block alignment and nonzero length before DMA setup.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line36|r9	destinationAddress	keep	The original local supplies destination cache addresses and preserves its existing cache-line alignment adjustment.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line37|r10	destinationCacheLineOffset	keep	The local retains destination address masked with 0x1f for the original cache-boundary branch.
+local	CARDi_TryReadCardDma|local:CARDi_TryReadCardDma:line55|irq	interruptState	keep	The local saves OS_DisableInterrupts return value and restores it after the original protected operations.
+field	CARDi_RequestStreamCommand|field:G.f0|f0	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+field	CARDi_RequestStreamCommand|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommand|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_RequestStreamCommand|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARDi_RequestStreamCommand|field:G.f2c|f2c	commandId	keep	The original word supplies the command sent through FIFO channel 0xb by CARDi_Request.
+field	CARDi_RequestStreamCommand|field:G.f30|f30	requestAttemptLimit	keep	The original operand supplies CARDi_Request retry count, decremented after result four while preserving its initial unconditional attempt.
+field	CARDi_RequestStreamCommand|field:G.f34|f34	transferMode	keep	The original word selects the unchanged staging, copy-back, direct-transfer and additional-request branches.
+field	CARDi_RequestStreamCommand|field:G.f38|f38	completionCallbackAddress	keep	The original word carries the callback address stored at 0x38 and invoked by terminal completion paths.
+field	CARDi_RequestStreamCommand|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+field	CARDi_RequestStreamCommand|field:G.f104|f104	requestThread	keep	The original word at 0x104 stores either the current synchronous thread or the scheduled worker for FIFO-completion wakeup.
+field	CARDi_RequestStreamCommand|field:G.f10c|f10c	requestWaitQueueHead	keep	The original word at shared 0x10c is the request queue head used by the OS sleep and wake receivers.
+field	CARDi_RequestStreamCommand|field:G.f110|f110	requestWaitQueueTail	keep	The original word at shared 0x110 is the request queue tail used by the OS insertion and wake receivers.
+type	CARDi_RequestStreamCommand|type|G	CardStreamRequestStatePrefixView	keep	The existing request-state prefix retains its word carriers, request queue and raw storage without expanding any view.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|a	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|b	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|c	byteCount	keep	The original word supplies the transfer byte count without adding validation or changing the existing arithmetic.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|d	completionCallbackAddress	keep	The original word carries the callback address stored at 0x38 and invoked by terminal completion paths.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|e	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|f	asynchronous	keep	The original nonzero operand selects task scheduling or immediate DMA return while zero retains synchronous completion behavior.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|g2	commandId	keep	The original word supplies the command sent through FIFO channel 0xb by CARDi_Request.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|h	requestAttemptLimit	keep	The original operand supplies CARDi_Request retry count, decremented after result four while preserving its initial unconditional attempt.
+param	CARDi_RequestStreamCommand|param:CARDi_RequestStreamCommand|i	transferMode	keep	The original word selects the unchanged staging, copy-back, direct-transfer and additional-request branches.
+local	CARDi_RequestStreamCommand|local:CARDi_RequestStreamCommand:line12|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_RequestStreamCommand|local:CARDi_RequestStreamCommand:line13|s	interruptState	keep	The local saves OS_DisableInterrupts return value and restores it after the original protected operations.
+field	CARDi_IdentifyBackupCore|field:Q.f0|f0	resultCode	keep	The original unsupported-type branch writes result three into IPC word zero returned by CARD_GetResultCode.
+field	CARDi_IdentifyBackupCore|field:Q.f4|f4	backupType	keep	The original identification input is stored at IPC 0x4 and read by CARD_GetCurrentBackupType without changing its encoded categories.
+field	CARDi_IdentifyBackupCore|field:Q.f18|f18	backupSizeBytes	keep	The original word derives one shifted by the encoded size exponent and supplies the backup total-size value.
+field	CARDi_IdentifyBackupCore|field:Q.f1c|f1c	backupSectorSizeBytes	keep	The original IPC word at 0x1c is returned by CARD_GetBackupSectorSize and supplies sector-sized request chunking.
+type	CARDi_IdentifyBackupCore|type|Q	CardBackupIdentificationArgumentPrefixView	keep	The exact 0x50-byte declared argument prefix preserves all raw configuration fields and the original wider 0x48-byte clear starting at 0x18.
+field	CARDi_IdentifyBackupCore|field:G.f0|f0	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+type	CARDi_IdentifyBackupCore|type|G	CardBackupIdentificationStatePrefixView	keep	The original four-byte state prefix contains only the shared IPC argument pointer.
+param	CARDi_IdentifyBackupCore|param:CARDi_IdentifyBackupCore|a	backupType	keep	The original identification input is stored at IPC 0x4 and read by CARD_GetCurrentBackupType without changing its encoded categories.
+local	CARDi_IdentifyBackupCore|local:CARDi_IdentifyBackupCore:line7|q	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+local	CARDi_IdentifyBackupCore|local:CARDi_IdentifyBackupCore:line8|bit	backupSizeBytes	keep	The original word derives one shifted by the encoded size exponent and supplies the backup total-size value.
+local	CARDi_IdentifyBackupCore|local:CARDi_IdentifyBackupCore:line9|kind	backupTypeCategory	keep	The original low byte of the encoded backup type selects the unchanged numeric identification branches.
+field	CARDi_ReadRom|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_ReadRom|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_ReadRom|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARDi_ReadRom|field:G.f28|f28	dmaChannel	keep	The original word selects the DMA channel consumed by MI_StopDma and MIi_CardDmaCopy32 while preserving the invalid-channel sentinel.
+field	CARDi_ReadRom|field:G.f38|f38	completionCallbackAddress	keep	The original word carries the callback address stored at 0x38 and invoked by terminal completion paths.
+field	CARDi_ReadRom|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+field	CARDi_ReadRom|field:G.f104|f104	requestThread	keep	The original word at 0x104 stores either the current synchronous thread or the scheduled worker for FIFO-completion wakeup.
+field	CARDi_ReadRom|field:G.o10c|o10c	requestWaitQueue	keep	The original eight-byte region at shared 0x10c is the head-and-tail queue passed to OS_SleepThread.
+type	CARDi_ReadRom|type|G	CardRomReadStatePrefixView	keep	The existing ROM-read state prefix retains original transfer words, thread pointer, eight-byte queue and raw gaps.
+param	CARDi_ReadRom|param:CARDi_ReadRom|a	dmaChannel	keep	The original word selects the DMA channel consumed by MI_StopDma and MIi_CardDmaCopy32 while preserving the invalid-channel sentinel.
+param	CARDi_ReadRom|param:CARDi_ReadRom|b	romOffset	keep	The original caller offset is added to gCardRomBaseOffset before the source word is installed.
+param	CARDi_ReadRom|param:CARDi_ReadRom|c	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+param	CARDi_ReadRom|param:CARDi_ReadRom|d	byteCount	keep	The original word supplies the transfer byte count without adding validation or changing the existing arithmetic.
+param	CARDi_ReadRom|param:CARDi_ReadRom|e	completionCallbackAddress	keep	The original word carries the callback address stored at 0x38 and invoked by terminal completion paths.
+param	CARDi_ReadRom|param:CARDi_ReadRom|f	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+param	CARDi_ReadRom|param:CARDi_ReadRom|g	asynchronous	keep	The original nonzero operand selects task scheduling or immediate DMA return while zero retains synchronous completion behavior.
+local	CARDi_ReadRom|local:CARDi_ReadRom:line17|r4	romState	keep	The original pointer addresses the ROM state whose control word is configured before card DMA.
+local	CARDi_ReadRom|local:CARDi_ReadRom:line18|p	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_ReadRom|local:CARDi_ReadRom:line19|irq	interruptState	keep	The local saves OS_DisableInterrupts return value and restores it after the original protected operations.
+field	CARD_IdentifyBackup|field:P.f0|f0	resultCode	keep	The original IPC word zero is read by CARD_GetResultCode and tested for zero by successful completion paths.
+field	CARD_IdentifyBackup|field:P.f4|f4	backupType	keep	The original identification input is stored at IPC 0x4 and read by CARD_GetCurrentBackupType without changing its encoded categories.
+field	CARD_IdentifyBackup|field:P.fc|fc	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARD_IdentifyBackup|field:P.f10|f10	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARD_IdentifyBackup|field:P.f14|f14	byteCount	keep	The original word supplies the transfer byte count without adding validation or changing the existing arithmetic.
+type	CARD_IdentifyBackup|type|P	CardBackupIdentifyIpcArgumentPrefixView	keep	The exact 0x18-byte IPC prefix retains result, backup-type and transfer operands while leaving its unused word unchanged.
+field	CARD_IdentifyBackup|field:G.f0|f0	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+field	CARD_IdentifyBackup|field:G.f38|f38	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+field	CARD_IdentifyBackup|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+field	CARD_IdentifyBackup|field:G.o44|o44	workerThreadStorage	keep	The original 0xc0-byte array at shared 0x44 is supplied as thread storage to OS_CreateThread and direct wakeup.
+field	CARD_IdentifyBackup|field:G.f104|f104	requestThread	keep	The original word at 0x104 stores either the current synchronous thread or the scheduled worker for FIFO-completion wakeup.
+field	CARD_IdentifyBackup|field:G.f10c|f10c	requestWaitQueueHead	keep	The original word at shared 0x10c is the request queue head used by the OS sleep and wake receivers.
+field	CARD_IdentifyBackup|field:G.f110|f110	requestWaitQueueTail	keep	The original word at shared 0x110 is the request queue tail used by the OS insertion and wake receivers.
+field	CARD_IdentifyBackup|field:G.f120|f120	transferBufferBase	keep	The original address at shared 0x120 supplies staging storage while its narrow declaration and wider accesses remain unchanged.
+type	CARD_IdentifyBackup|type|G	CardBackupIdentificationCommonStatePrefixView	keep	The existing common-state view preserves callback widths, worker storage, request queue and the narrow staging word.
+param	CARD_IdentifyBackup|param:CARD_IdentifyBackup|a	backupType	keep	The original identification input is stored at IPC 0x4 and read by CARD_GetCurrentBackupType without changing its encoded categories.
+local	CARD_IdentifyBackup|local:CARD_IdentifyBackup:line17|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARD_IdentifyBackup|local:CARD_IdentifyBackup:line18|s	requestInterruptState	keep	The local retains interrupt state while waiting for the request flag and installing cleared completion operands.
+local	CARD_IdentifyBackup|local:CARD_IdentifyBackup:line19|s2	completionInterruptState	keep	The local retains interrupt state while completion flags are cleared and request waiters are awakened.
+local	CARD_IdentifyBackup|local:CARD_IdentifyBackup:line20|arg	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+local	CARD_IdentifyBackup|local:CARD_IdentifyBackup:line21|cb	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+field	CARDi_OnReadCard|field:G.p0|p0	ipcArguments	keep	The original shared pointer supplies the IPC result word cleared on terminal ROM completion.
+field	CARDi_OnReadCard|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_OnReadCard|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARDi_OnReadCard|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARDi_OnReadCard|field:G.f28|f28	dmaChannel	keep	The original word selects the DMA channel consumed by MI_StopDma and MIi_CardDmaCopy32 while preserving the invalid-channel sentinel.
+field	CARDi_OnReadCard|field:G.f38|f38	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+field	CARDi_OnReadCard|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+field	CARDi_OnReadCard|field:G.o44|o44	workerThreadBase	keep	The original address of shared 0x44 is passed to direct thread wakeup while this private view exposes only its first word.
+field	CARDi_OnReadCard|field:G.o10c|o10c	requestWaitQueueHead	keep	The original word at shared 0x10c is the request queue head used by the OS sleep and wake receivers.
+type	CARDi_OnReadCard|type|G	CardRomCompletionStatePrefixView	keep	The completion-state view preserves its original word and pointer carriers and first-word-only thread and queue views.
+local	CARDi_OnReadCard|local:CARDi_OnReadCard:line15|p	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_OnReadCard|local:CARDi_OnReadCard:line16|cb	completionCallback	keep	The original function pointer is saved before completion flag updates and invoked only when nonzero with the stored argument.
+local	CARDi_OnReadCard|local:CARDi_OnReadCard:line17|arg	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+local	CARDi_OnReadCard|local:CARDi_OnReadCard:line18|irq	interruptState	keep	The local saves OS_DisableInterrupts return value and restores it after the original protected operations.
+local	CARDi_OnReadCard|local:CARDi_OnReadCard:line19|more	hasRemainingBytes	keep	The original Boolean tests the remaining-byte word after subtracting 0x200 to choose another DMA block or terminal completion.
+field	CARDi_InitCommon|field:G.f0|f0	ipcArguments	keep	The original shared pointer addresses the IPC arguments flushed and invalidated over 0x60 bytes by CARDi_Request.
+field	CARDi_InitCommon|field:G.f8|f8	resourceLockId	keep	Original lock operations compare and install this owner ID, initialized to minus three when unlocked.
+field	CARDi_InitCommon|field:G.fc|fc	resourceLockCount	keep	Original recursive lock and unlock operations increment and decrement this word, releasing the owner when it reaches zero.
+field	CARDi_InitCommon|field:G.f10|f10	resourceWaitQueueHead	keep	The original resource-lock queue starts at shared 0x10 and its first word is the OS queue head.
+field	CARDi_InitCommon|field:G.f14|f14	resourceWaitQueueTail	keep	The original resource-lock queue second word at shared 0x14 is the OS queue tail.
+field	CARDi_InitCommon|field:G.f18|f18	lockedResource	keep	The original lock receiver records the resource target here and checks it during recursive lock and unlock operations.
+field	CARDi_InitCommon|field:G.o44|o44	workerThreadStorage	keep	The original 0xc0-byte array at shared 0x44 is supplied as thread storage to OS_CreateThread and direct wakeup.
+field	CARDi_InitCommon|field:G.f108|f108	workerThreadPriority	keep	The original word at 0x108 supplies OS_CreateThread priority and is reapplied by CARDi_SetTask.
+field	CARDi_InitCommon|field:G.f10c|f10c	requestWaitQueueHead	keep	The original word at shared 0x10c is the request queue head used by the OS sleep and wake receivers.
+field	CARDi_InitCommon|field:G.f110|f110	requestWaitQueueTail	keep	The original word at shared 0x110 is the request queue tail used by the OS insertion and wake receivers.
+field	CARDi_InitCommon|field:G.f118|f118	instructionCacheRangeThresholdBytes	keep	Original DMA preparation compares the unsigned transfer byte count against shared 0x118 to choose range or full instruction-cache invalidation.
+field	CARDi_InitCommon|field:G.f11c|f11c	dataCacheRangeThresholdBytes	keep	Original DMA preparation compares the unsigned transfer byte count against shared 0x11c to choose data-cache range maintenance or full flushing.
+type	CARDi_InitCommon|type|G	CardCommonInitializationStateView	keep	The existing initialization view preserves volatile lock words, worker storage, queues and signed cache-threshold words.
+local	CARDi_InitCommon|local:CARDi_InitCommon:line19|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.
+local	CARDi_InitCommon|local:CARDi_InitCommon:line20|p	romHeaderSourceAddress	keep	The original source address 0x027ffe00 supplies the conditional 0x160-byte copy to source minus 0x380.
+field	CARD_Init|field:G.f1c|f1c	sourceAddress	keep	The original transfer carrier supplies the source operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARD_Init|field:G.f20|f20	destinationAddress	keep	The original transfer carrier supplies the destination operand to the request, CPU-copy or DMA path with its existing word width preserved.
+field	CARD_Init|field:G.f24|f24	remainingByteCount	keep	The original shared word at 0x24 holds the remaining byte count and is reduced after completed transfer blocks.
+field	CARD_Init|field:G.f28|f28	dmaChannel	keep	The original word selects the DMA channel consumed by MI_StopDma and MIi_CardDmaCopy32 while preserving the invalid-channel sentinel.
+field	CARD_Init|field:G.f38|f38	completionCallbackAddress	keep	The original word carries the callback address stored at 0x38 and invoked by terminal completion paths.
+field	CARD_Init|field:G.f3c|f3c	callbackArgument	keep	The original word at shared 0x3c is retained and forwarded in r0 to the completion callback.
+type	CARD_Init|type|G	CardRomInitializationStatePrefixView	keep	The existing ROM initialization prefix retains original signed DMA sentinel, transfer words, callback carriers and raw gaps.
+field	CARD_Init|field|f0	romBaseOffset	keep	The original initializer clears this word and CARDi_ReadRom adds it to caller ROM offsets.
+field	CARD_Init|field:anonymous.f20|f20	romAccessor	keep	The original initializer stores CARDi_GetRomAccessor result at the retained biased base plus 0x20 without changing its cross-boundary declaration.
+local	CARD_Init|local:CARD_Init:line9|g	cardState	keep	The original pointer supplies the shared CARD request, transfer, synchronization or completion state used by this routine.

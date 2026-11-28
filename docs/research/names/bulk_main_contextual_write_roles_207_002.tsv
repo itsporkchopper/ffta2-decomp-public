@@ -1,0 +1,1 @@
+func	func_0208328c	Battle_SetUnitActionOrTransitionFlag	keep	Original byte RMW replaces only context 0xc458 bit 0 with the input low bit, and all four callers set then clear it around unit action resolution or resource-backed movement transitions without identifying downstream policy.

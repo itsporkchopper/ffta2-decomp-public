@@ -1,0 +1,76 @@
+field	MenuWidget_RefreshContentLists|field:MenuWidgetContentListsAccess.f86|f86	menuKind	keep	The original byte at 0x86 comes from the composite menu kind and gates icon and preview setup.
+field	MenuWidget_RefreshContentLists|field:MenuWidgetContentListsAccess.f87|f87	viewIndex	keep	The original byte at 0x87 supplies MenuWidget_SetContentListView.
+field	MenuWidget_RefreshContentLists|field:MenuWidgetContentListsAccess.f1d7|f1d7	initialStringListIndex	keep	The original byte supplies both scroll and selection indices for the string list.
+field	MenuWidget_RefreshContentLists|field:MenuWidgetContentListsAccess.f30a|f30a	initialPreviewListIndex	keep	The original byte supplies preview selection with 0xff mapped to zero.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentParametersAccess.f86|f86	menuKind	keep	The original copies initializer byte 1 from the composite menu kind into 0x86.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentParametersAccess.f87|f87	viewIndex	keep	The original copies GetCompositePageView output from initializer byte 2 into 0x87.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentParametersAccess.f88|f88	contentId	keep	The original copies the shared composite content halfword into 0x88 for preview collection.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentParametersAccess.f1d7|f1d7	initialStringListIndex	keep	The original copies initializer byte 0x10 into the string-list scroll and selection input.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentParametersAccess.f30a|f30a	initialPreviewListIndex	keep	The original copies initializer byte 0x11 into the preview selection input.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentListsInitStorage.b|b	menuKind	keep	The composite caller supplies its menu kind in byte 1, copied to window 0x86.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentListsInitStorage.c|c	viewIndex	keep	The composite caller supplies GetCompositePageView in byte 2, copied to window 0x87.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentListsInitStorage.d|d	contentId	keep	The composite caller supplies its content ID in the halfword copied to window 0x88.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentListsInitStorage.g|g	initialStringListIndex	keep	The byte at 0x10 is copied to the initial string-list scroll and selection field.
+field	MenuWidget_CopyContentListsParameters|field:MenuWidgetContentListsInitStorage.h|h	initialPreviewListIndex	keep	The byte at 0x11 is copied to the preview selection field with its later 0xff fallback.
+field	MenuWidget_HandleCompositeMenuInput|field:O.f80_0|f80_0	childrenReady	keep	The original parent readiness loop combines existing child readiness into bit zero at 0x80, which this handler tests before processing input.
+field	MenuWidget_HandleCompositeMenuInput|field:O.f84|f84	menuKind	keep	The original byte selects the composite page-view table.
+field	MenuWidget_HandleCompositeMenuInput|field:O.f85|f85	resultCode	keep	The original publishes result codes 2 or 3 here and blocks input while it is nonzero.
+field	MenuWidget_HandleCompositeMenuInput|field:O.f88|f88	pageIndex	keep	The original increments, decrements and fresh-press wraps this page index.
+field	MenuWidget_HandleCompositeMenuInput|field:O.f89|f89	pageCount	keep	The original page count bounds navigation and enables it only for at least two pages.
+field	MenuWidget_HandleCompositeMenuInput|field:O.fec|fec	contentLists	keep	The child at 0xec receives content-view updates and list-scroll input.
+field	MenuWidget_HandleCompositeMenuInput|field:O.ff0|ff0	numberRow	keep	The child at 0xf0 supplies number-row hit rectangles and receives page image updates.
+field	MenuWidget_HandleCompositeMenuInput|field:O.ff8|ff8	choiceWindow	keep	The constructor installs the message request at 0xf8 and input is blocked while it exists.
+type	MenuWidget_HandleCompositeMenuInput|type|O	MenuWidgetCompositeInputPrefixView	keep	The exact 0xfc-byte prefix exposes readiness, page state and child pointers while preserving raw gaps.
+param	MenuWidget_HandleCompositeMenuInput|param:MenuWidget_HandleCompositeMenuInput|o	compositeMenu	keep	The argument supplies composite page state and the content-list, number-row and choice children.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line37|b	repeatInputBits	keep	The original repeat-pad value can be replaced by synthesized right input before page navigation.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line39|res	inputAction	keep	The resolved action selects result publication, choice creation or continued page input.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line40|changed	pageChanged	keep	The original local is set after a page-index update and suppresses list-scroll handling after refreshing the page-dependent children.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line41|a	pressedInputBits	keep	The original pressed-pad value can be replaced by touch-derived confirm, cancel or right input.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line42|p	inputChild	keep	This local successively holds content-list and number-row children for touch hit tests.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line43|v	touchCoordinates	keep	The original four-byte workspace retains separate byte X and Y outputs at indices 3/2 and 1/0 for the two child hit tests.
+local	MenuWidget_HandleCompositeMenuInput|local:MenuWidget_HandleCompositeMenuInput:line97|n	pageCount	keep	This local receives byte 0x89 and bounds previous and next page navigation.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f0|f0	sizeMode	keep	The original stores size mode 1 in the framed-window prefix forwarded by the message request.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f4|f4	verticalAnchorMode	keep	The original stores zero in the framed-window vertical-anchor operand at 0x4.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f8|f8	transitionMode	keep	The original stores transition mode 1 at 0x8 of the forwarded window parameters.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.fc|fc	frameStyle	keep	The original stores frame style zero at 0xc of the forwarded window parameters.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f10|f10	xPlacementOperand	keep	The signed halfword at 0x10 receives the original 0x7fff placement sentinel.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f12|f12	yPlacementOperand	keep	The signed halfword at 0x12 receives the original 0x7fff placement sentinel.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f18|f18	titleSelector	keep	The original clears the title selector at 0x18 before message-window construction.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f1c|f1c	revealDelayMode	keep	The word at 0x1c is forwarded to the message text setup reveal-delay operand.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.g3|g3	textAdvanceInputSuppressed	keep	The original creation bit three is copied through message text-setup bit zero into the framed window text advance-input suppression control.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f2c|f2c	advanceButtonMask	keep	The request handler reads halfword 0x2c as the input mask used to request advancement.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.f2e|f2e	minimumAdvanceFrames	keep	The request handler compares its elapsed advance counter with halfword 0x2e.
+field	MenuWidget_CreateCompositeChoiceWindow|field:MenuWidgetCompositeChoiceRequestStorage.h0|h0	choiceCallbacksEnabled	keep	The request handler copies bit 0 at 0x30 and uses it to send choice callbacks to the host.
+param	MenuWidget_CreateCompositeChoiceWindow|param:MI_CpuFill8|p	destination	keep	Both original fill calls receive the request workspace as destination.
+param	MenuWidget_CreateCompositeChoiceWindow|param:MI_CpuFill8|v	fillValue	keep	Both original fill calls pass zero as the byte fill value.
+param	MenuWidget_CreateCompositeChoiceWindow|param:MI_CpuFill8|n	byteCount	keep	The original clears 0x34 bytes first and later clears only the first 0x24 bytes, preserving the message ID, host and choice-control tail.
+param	MenuWidget_CreateCompositeChoiceWindow|param:UiWindow_CreateMessageRequest|p	requestParameters	keep	The original creator forwards this pointer as message-request initialization data.
+type	UiWindow_ResetRequestState|type|O	UiWindowResetRequestStatePrefixView	keep	The exact 0xac-byte private prefix preserves raw members around the common request fields reset by the original.
+field	UiWindow_ResetRequestState|field:O.f7c|f7c	requestOwnerAddress	keep	The original reset clears word 0x7c, which message-request initialization fills with the host address used for UiObj_CallHandler callbacks.
+field	UiWindow_ResetRequestState|field:O.f80|f80	requestKind	keep	The original writes sentinel 0xff to the byte dispatched by UiWindow_OpenRequest.
+field	UiWindow_ResetRequestState|field:O.f81|f81	layoutId	keep	The original writes 0xff to the byte supplied as the layout ID by the open path.
+field	UiWindow_ResetRequestState|field:O.f82|f82	relativePolygonIdOverride	keep	The original writes 0xff to the byte whose non-sentinel value overrides image polygon IDs during opening.
+field	UiWindow_ResetRequestState|field:O.f98|f98	layoutResource	keep	The original clears the word supplied to UiElements_BuildFromLayout by the request open path.
+field	UiWindow_ResetRequestState|field:O.fa3|fa3	requestLifecycleState	keep	The original clears the byte advanced through opening, active and closing request states.
+param	UiWindow_ResetRequestState|param:MI_CpuFill8|p	destination	keep	The original fill destination is the request prefix at 0x88.
+param	UiWindow_ResetRequestState|param:MI_CpuFill8|v	fillValue	keep	The original MI_CpuFill8 call passes zero as its fill byte.
+param	UiWindow_ResetRequestState|param:MI_CpuFill8|n	byteCount	keep	The original MI_CpuFill8 call clears exactly 0x10 bytes.
+param	UiWindow_ResetRequestState|param:UiWindow_ResetRequestState|o	requestWindow	keep	The argument supplies the common request state reset before each concrete request initializer.
+field	UiElements_Draw|field:UiElementDrawAccess.f27|f27	intensityHalved	keep	The original bit 27 halves the computed intensity byte before element draw dispatch.
+field	UiElements_Draw|field:UiElementDrawAccess.f30|f30	boundsCollectionEnabled	keep	For callback-kind elements the original bit 30 requests ObjBounds_Append with the computed rectangle.
+field	UiElements_Draw|field:UiElementDrawAccess.f31|f31	drawDepthCaptureEnabled	keep	For callback-kind elements the original bit 31 copies current draw depth into storage 0x18.
+field	UiElements_Draw|field:UiElementStorageAccess.f18|f18	capturedDrawDepth	keep	The original callback-kind branch copies the current render-context depth into storage word 0x18 when element bit 31 is set.
+field	UiElements_Draw|field:UiElementRenderContextAccess.f34|f34	drawDepth	keep	The original render depth word at 0x34 decreases by 100 for drawn or clipped processed slots and supplies the image renderer Z translation.
+field	UiElements_Draw|field:UiElementBounds.w|w	right	keep	The original stores the narrowed signed X origin plus the unsigned width into this signed halfword used as the right bound.
+field	UiElements_Draw|field:UiElementBounds.h|h	bottom	keep	The original stores the narrowed signed Y origin plus the unsigned height into this signed halfword used as the bottom bound.
+param	UiElements_Draw|param:ObjBounds_Append|r	bounds	keep	The original passes the computed four-halfword rectangle to the bounds collector.
+param	UiElements_Draw|param:UiElement_InvokeDrawCallback|e	element	keep	The original passes the current callback-kind element as the first operand.
+param	UiElements_Draw|param:UiElement_InvokeDrawCallback|b	renderContext	keep	The original passes the active render context as the callback wrapper second operand.
+param	UiElements_Draw|param:UiText_DrawElement|e	element	keep	The original passes the current text-kind element to its renderer.
+param	UiElements_Draw|param:UiText_DrawElement|b	renderContext	keep	The text renderer receives the active position, depth and modulation context.
+param	UiElements_Draw|param:UiImage_DrawQuad|e	element	keep	The original passes the current image-kind element to the quad renderer.
+param	UiElements_Draw|param:UiImage_DrawQuad|b	renderContext	keep	The quad renderer receives the active depth and modulation context.
+param	UiElements_Draw|param:UiImage_DrawQuad|w	vertices	keep	The original image-kind branch passes the vertex workspace beginning at stack offset 0x8, whose retained four halfwords were initialized before traversal.
+local	UiElements_Draw|local:UiElements_Draw:line76|i	elementIndex	keep	The unsigned original index walks storage elements until elementCount.
+local	UiElements_Draw|local:UiElements_Draw:line78|x	translatedOriginX	keep	The original adds render-context translation X to the caller horizontal offset before element positioning.
+local	UiElements_Draw|local:UiElements_Draw:line79|y	translatedOriginY	keep	The original adds render-context translation Y to the caller vertical offset before element positioning.

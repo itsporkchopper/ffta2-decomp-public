@@ -1,0 +1,1 @@
+data	data_02118ae8	gSndPitchTable	keep	The exact linked 0x600-byte original owner matches all 768 unsigned little-endian entries of retained snd_util.c PitchTable used by the primary SND_CalcTimer implementation, establishing table identity without asserting an original runtime reference.

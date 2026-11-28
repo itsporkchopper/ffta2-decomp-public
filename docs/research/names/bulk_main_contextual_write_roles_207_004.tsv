@@ -1,0 +1,1 @@
+func	func_02040630	SpriteResource_SetArchiveIndexLookupBaseWord	keep	Original STR writes its argument to the exact 4-byte base whose qualified archive-index loader and cache initializer access the separately owned pointer words at 0x4 and 0x8, leaving the first word's consumer semantics unknown.

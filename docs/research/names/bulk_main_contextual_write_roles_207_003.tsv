@@ -1,0 +1,1 @@
+func	func_020d9fd4	BattleScriptNative_SetUnitActionOrTransitionFlag	keep	Original native-table entry 97 decodes one integer, replaces context 0xc458 bit 0 with its low bit while preserving siblings, and returns status 2, matching the independently checked action-or-transition setter.

@@ -1,0 +1,1 @@
+data	data_0211b99c	gFsArchivePathSeparatorStorage	keep	Original sole literal 0x0200b914 supplies exactly two archive-path separator bytes immediately after the archive name, matching the retained SDK copy while preserving the exact 4-byte linked storage and its two unclassified trailing bytes.
