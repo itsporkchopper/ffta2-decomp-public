@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
 typedef struct G { u8 pad[0x34]; void *h; } G;
@@ -6,8 +6,8 @@ extern G *gAuctionSub;
 extern s32 AuctionSub_SelectInfoMessageId(void);
 extern void *AuctionSub_PrepareInfoWindowsAndMessage(G *, s32, s32);
 extern s32 Obj_GetStateById(void *);
-extern void Pad_ClearPressed(void);
-extern u32 Pad_GetPressed(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);

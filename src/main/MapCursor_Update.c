@@ -1,7 +1,7 @@
-#include "types.h"
-extern s32 Pad_GetHeld(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetPressed(void);
+#include "pad.h"
+
+
+
 extern s32 Touch_GetFlags(void);
 extern s32 Map_IsInitialized(void);
 extern void MapCursor_PanView(u8 *self, s32 a);

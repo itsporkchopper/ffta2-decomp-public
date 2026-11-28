@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 p0[0x7c];
@@ -66,7 +66,7 @@ extern void Obj_RequestCloseIfNeeded(s32 h);
 extern void Obj_RequestCloseById(s32 h);
 extern void Obj_DestroyById(s32 *h);
 extern s32 UiWindow_IsRequestReadyToAdvance(O *o);
-extern u32 Pad_GetPressed(void);
+
 extern void UiSequence_RequestAdvance(O *o);
 
 s32 UiWindow_HandleLoadedMessageRequest(O *request, M *message)

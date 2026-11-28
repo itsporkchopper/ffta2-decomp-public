@@ -1,10 +1,10 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; } Fl;
 
-extern u16 Pad_GetPressed(void);
-extern u16 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern BOOL Touch_GetPos(u8 *a, u8 *b);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 
@@ -22,8 +22,8 @@ struct WindowTextAndChoiceState {
 };
 
 extern struct { u8 pausedControlEntryIndex; u8 pad; u16 b; } gObjTimedTextPauseEntryIndex;
-extern u32 Pad_GetPressed(void);
-extern void Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
 extern s32 HitRects_HasOtherHitAt(s32 excludedHitRects, u32 xPosition, u32 yPosition);

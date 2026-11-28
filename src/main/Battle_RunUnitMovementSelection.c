@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 #pragma opt_common_subs off
 
@@ -42,7 +42,7 @@ extern s32 Battle_GetCameraMoveState(void);
 extern void Battle_RemoveFirstActionCommand();
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
-extern s32 Pad_GetPressed(void);
+
 extern s32 Battle_ApplyTouchConfirmCancel(s32 a);
 extern void UiTextPanel_HideGroup(s32 a);
 extern void Map_GetCursorTile(u8 *x, u8 *y);

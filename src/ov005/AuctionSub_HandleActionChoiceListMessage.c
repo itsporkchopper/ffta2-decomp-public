@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u16 h[8]; } T16;
 typedef struct { s32 a, b, c, d; } R16;
@@ -26,9 +26,9 @@ extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void HitRects_Register(void *);
 extern void UiTextPanel_HideById(u32);
 extern void HitRects_Unregister(void *);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);

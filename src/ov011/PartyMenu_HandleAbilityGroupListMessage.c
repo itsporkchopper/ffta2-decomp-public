@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u32 messageId;
@@ -63,9 +63,9 @@ extern s32 Stub_ReturnZero(PartyMenuAbilityGroupWindowView *, s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiTextPanel_HideById(s32);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiList_HandleInput(PartyMenuAbilityGroupListPrefixView *, u32, u32, u32, u32);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u32 a;
@@ -31,7 +31,7 @@ extern u32 Obj_CreateMessageWindow(T *t, U *u);
 extern void Obj_SetWindowFrameColorPreset(u32 h, s32 v);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);

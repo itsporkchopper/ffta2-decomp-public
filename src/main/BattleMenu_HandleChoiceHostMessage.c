@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u32 lo : 8;
@@ -126,7 +126,7 @@ extern s32 HelpWindow_IsClosed(void);
 extern s32 UiTextPanel_GetStateById(s32 a);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);
-extern u32 Pad_GetPressed(void);
+
 extern void Sound_PlayMenuEffect(s32 a);
 extern void BattleMenu_UpdateSelectedChoiceText(S *s);
 extern u32 BattleMenu_GetSelectedChoiceHelpMessageId(S *s);

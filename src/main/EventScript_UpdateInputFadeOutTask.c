@@ -1,8 +1,8 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; s32 f10; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0; R *f4; u32 f8, fc, f10, f14; } gEventMessageSegmentedTextPanelExitRequested;
-extern s32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void NNS_SndSetMasterVolume(s32 a);
 extern void GXx_SetMasterBrightness_(s32 a, s32 b);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct MessageWindowTaskCallbackView { u8 pad[0xc]; void (*yieldCallback)(u32); } MessageWindowTaskCallbackView;
 typedef struct MessageWindowCreationParameters {
@@ -13,7 +13,7 @@ extern u32 Obj_CreateMessageWindow(MessageWindowCreationParameters *parameters, 
 extern void Obj_RequestOpenById(void);
 extern u32 Obj_GetStateById(u32 windowId);
 extern void Obj_RequestCloseById(u32 windowId);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
 extern void Touch_ClearFlags(void);

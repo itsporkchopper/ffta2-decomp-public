@@ -1,5 +1,5 @@
 #pragma opt_propagation off
-#include "types.h"
+#include "pad.h"
 typedef struct {
     u8 pad[0x96];
     s16 cellHeight;
@@ -25,8 +25,8 @@ typedef struct {
 typedef struct { s32 v; u8 pad[0x10]; } E14;
 #define WW ((MenuWidgetScrollListStateView *)w8)
 extern s32 UiList_GetVisibleRowCount(MenuWidgetScrollListStateView *list);
-extern u16 Pad_GetHeld(void);
-extern u16 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
 extern s32 HitRects_FindFilteredIndexAt(void *hitRects, u32 x, u32 y, u32 flagMask);

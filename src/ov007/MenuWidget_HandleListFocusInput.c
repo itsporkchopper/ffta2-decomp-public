@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct {
     u8 pad[0x8c];
     u32 hitRectSetAddress;
@@ -34,9 +34,9 @@ typedef struct {
     s16 scrollRow;
     s16 scrollColumn;
 } MenuWidgetListFocusSelectionView;
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
 extern s32 HitRects_FindAt(void *hitRects, u32 x, u32 y, u32 flagMask);

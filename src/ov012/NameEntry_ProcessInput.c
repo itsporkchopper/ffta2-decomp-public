@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u8 pad[0x94]; s16 cellWidth; s16 cellHeight; } NameEntryKeyboardListCellGeometryPrefixView;
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     void *textSlots;
 } NameEntryInputWindowPrefixView;
 
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);

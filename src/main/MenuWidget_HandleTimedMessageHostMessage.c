@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u16 messageId, timeoutUpdateCount, inputDelayUpdateCount, advanceButtonMask; } MenuWidgetTimedMessagePageCondition;
 typedef struct {
     u8 pad0[0x7c];
@@ -52,7 +52,7 @@ extern void UiWindow_OpenRequest(void *);
 extern s32 UiWindow_IsRequestReadyToAdvance(void *);
 extern s32 UiWindow_IsRequestComplete(void *);
 extern void UiObj_HideTree(MenuWidgetTimedMessageHostView *);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern void UiWindow_DestroyRequest(void *);

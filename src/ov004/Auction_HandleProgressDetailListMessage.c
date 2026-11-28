@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x2c];
@@ -41,9 +41,9 @@ extern void Auction_DrawProgressDetailListItem(void);
 extern void UiObj_ShowTree(Obj *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern s32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(Obj *, s32);

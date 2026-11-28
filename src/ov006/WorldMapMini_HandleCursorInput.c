@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_propagation off
 
 typedef struct P {
@@ -29,7 +29,7 @@ typedef struct G {
 extern G *gWorldMapMiniRuntimeState;
 extern volatile s8 gAuctionSelectedAreaId;
 extern u8 *Auction_GetSavedState(void);
-extern u16 Pad_GetHeld(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);

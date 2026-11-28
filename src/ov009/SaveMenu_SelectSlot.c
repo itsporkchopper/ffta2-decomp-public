@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
 
@@ -23,9 +23,9 @@ typedef struct {
 
 extern SaveMenuSelectionAccess *gSaveMenu;
 
-extern void Pad_ClearPressed(void);
+
 extern void HitRects_Register(void *a);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);

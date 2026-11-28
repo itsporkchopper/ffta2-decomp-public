@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { s32 b0 : 1; s32 b1 : 1; } Fl;
 typedef struct {
     u8 pad0[0x84];
@@ -17,7 +17,7 @@ typedef struct {
     u32 f120;
     u32 f124;
 } O;
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);

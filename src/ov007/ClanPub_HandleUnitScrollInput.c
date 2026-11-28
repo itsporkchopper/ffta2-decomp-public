@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct ClanPubScrollInputAccess {
     u8 pad0[0xa8];
@@ -10,8 +10,8 @@ typedef struct ClanPubScrollInputAccess {
     s32 scrollInputBlocked : 1;
 } ClanPubScrollInputAccess;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern void MenuGraphics_RequestUnitStripScroll(u32 a);
 
 void ClanPub_HandleUnitScrollInput(ClanPubScrollInputAccess *window)

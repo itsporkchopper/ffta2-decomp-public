@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -70,9 +70,9 @@ extern void *UiTexture_FindByName(const u8 *textureName);
 extern void *UiTexture_GetRect(void *textureResource, s32 rectangleIndex);
 extern void *Mem_AllocSigned(s32 heapId, s32 signedSize);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
-extern s32 Pad_GetHeld(void);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
+
+
+
 extern ListFrameTextureResourcePrefixView *Obj_GetListFrameTextureRects(ListTextureRectView **textureRectOutputs, s32 frameStyleSelector);
 extern void Obj_InitBaseState(ListWindowCreationView *object);
 extern s32 Obj_ConfigureListWindowTitleGraphics(ListWindowCreationView *listWindow, ListWindowCreationConfigView *titleConfiguration);

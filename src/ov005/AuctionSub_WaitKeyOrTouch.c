@@ -1,8 +1,8 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
-extern void Pad_ClearPressed(void);
-extern u32 Pad_GetPressed(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);

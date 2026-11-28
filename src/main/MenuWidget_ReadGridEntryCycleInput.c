@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x9c];
@@ -6,8 +6,8 @@ typedef struct {
     s32 fa0;
 } S;
 
-extern u16 Pad_GetPressed(void);
-extern u16 Pad_GetRepeat(void);
+
+
 extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);
 extern u32 MenuWidget_GetPreviousGridEntryId(s32);
 extern u32 MenuWidget_GetNextGridEntryId(s32);

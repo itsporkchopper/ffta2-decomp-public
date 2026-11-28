@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_lifetimes off
 
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct {
 
 extern Glob gAuction;
 extern void Auction_RunScreenFade(C *, s32);
-extern void Pad_ClearPressed(void);
+
 extern Obj *UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void Auction_ProcessProgressThresholdEvents(C *);
@@ -37,7 +37,7 @@ extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetVisible(Obj *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
-extern s32 Pad_GetPressed(void);
+
 extern void Touch_ClearFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void UiTextPanel_HideById(s32);

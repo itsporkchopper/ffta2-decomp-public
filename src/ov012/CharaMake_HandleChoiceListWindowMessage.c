@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u8 pad[0xc4]; s32 pp : 4; s32 f : 1; } ChoiceListFlagAccess;
 
@@ -8,9 +8,9 @@ extern void UiList_SetItemDrawCallback(u8 *, u32);
 extern void UiObj_SetHitTestEnabled(u8 *, s32);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern void UiList_InitHitRects(u8 *, u8 *, s32, s32);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern s32 Touch_GetFlags(void);
 extern void UiList_HandleInput(u8 *, s32, s32, s32, s32);
 extern void HitRects_Register(u8 *);

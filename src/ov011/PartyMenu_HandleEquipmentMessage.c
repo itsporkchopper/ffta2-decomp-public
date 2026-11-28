@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     void *unit;
@@ -49,7 +49,7 @@ extern s32 ItemMenu_ReadEquipmentListResult(void *);
 extern void ItemInfo_ShowItemComparison(u16);
 extern s32 ItemMenu_GetEquipmentListInputEnabled(void);
 extern s32 ItemMenu_IsQuantitySelectionActive(void);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);

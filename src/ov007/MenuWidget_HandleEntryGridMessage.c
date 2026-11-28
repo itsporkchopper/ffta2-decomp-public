@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct MenuWidgetEntryGridFlowFlags { s32 closingChildren : 1; s32 closingDetails : 1; s32 detailsHidden : 1; s32 openingDetails : 1; s32 b4 : 1; s32 skipChildShowTransition : 1; s32 skipChildHideTransition : 1; } MenuWidgetEntryGridFlowFlags;
 typedef struct MenuWidgetEntryGridLifecycleFlags { s32 childrenReady : 1; s32 closeRequested : 1; s32 b2 : 1; s32 closed : 1; s32 destroyWhenClosed : 1; } MenuWidgetEntryGridLifecycleFlags;
@@ -66,7 +66,7 @@ extern void MenuWidget_SetIconGridInputSuppressed(u32 iconGrid, u32 suppressed);
 extern void UiTextPanel_HideById(u32 a);
 extern void MenuWidget_RequestGridObjectTreeClose(u32 object);
 extern BOOL MenuWidget_CanProcessGridInput(MenuWidgetEntryGridWindowView *grid);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 panelId);
 extern void MenuWidget_CreateGridEntryMessageRequest(MenuWidgetEntryGridWindowView *grid);

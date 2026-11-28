@@ -1,6 +1,6 @@
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0xc];
@@ -21,7 +21,7 @@ extern u32 SaveData_GetFlag(u32 a);
 extern void Shop_CreateMessageWindow(u32 *out, u32 a);
 extern void Shop_SetMessageWindowText(u32 *p, u32 a);
 extern void Shop_CreateMainChoiceWindow(u32 *out, u32 a);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern u32 Obj_GetStateById(u32 h);

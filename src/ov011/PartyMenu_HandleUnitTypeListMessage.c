@@ -1,5 +1,5 @@
 #pragma opt_propagation off
-#include "types.h"
+#include "pad.h"
 
 struct PartyMenuUnitTypeWindowAccess;
 
@@ -48,9 +48,9 @@ extern void PartyMenu_FreeWindowStorage(PartyMenuUnitTypeWindowAccess *);
 extern s32 PartyMenu_PollUnitCycleInput(PartyMenuUnitTypeContextAccess *, u16);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiList_HandleInput(void *, s32, s32, s32, s32);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x80];
@@ -16,8 +16,8 @@ typedef struct {
     void *choiceWindow;
 } MenuWidgetCompositeInputPrefixView;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32);
 extern u32 Touch_GetPos(u8 *, u8 *);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x6c];
@@ -29,8 +29,8 @@ typedef struct {
 } PartyCommandSelectionContextView;
 
 extern s32 Obj_GetStateById(s32);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetPressed(void);
+
+
 extern s32 PartyMenu_PollUnitCycleInput(PartyCommandSelectionContextView *, u32);
 extern s32 PartyMenu_GetEntryMode(void);
 extern s32 HelpWindow_IsClosed(void);

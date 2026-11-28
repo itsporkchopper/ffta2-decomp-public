@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x7c];
@@ -12,7 +12,7 @@ typedef struct {
 } PartyMenuSelectionWindowAccess;
 
 extern s32 Obj_GetStateById(void *);
-extern u32 Pad_GetRepeat(void);
+
 extern s32 PartyMenu_PollUnitCycleInput(void *, u16);
 extern s32 Obj_IsCurrentById(void *);
 extern void Obj_ClearCurrentById(void *);

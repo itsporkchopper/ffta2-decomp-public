@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 pad[0xc0]; void *f0c0; } H;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char gScriptBuiltinPreviewUnitMovementRangeArgumentFormat[];
@@ -17,7 +17,7 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Battle_GetUnitTileHighlightCode(s32 a);
 extern void Battle_HighlightTileSearchResults(void *p, s32 a, s32 b);
 extern void UnitActorManager_SetPaletteTintMode(u8 *p, s32 a);
-extern s32 Pad_GetHeld(void);
+
 extern void UnitActorManager_SetPaletteEffectsEnabled(u8 *p, s32 a);
 extern void Map_ClearAllTileHighlightCodes(void);
 extern void Map_SetTileHighlightDrawingEnabled(s32 a);

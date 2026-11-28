@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct S S;
 struct S { u8 pad0[0x7c]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h82; u8 b84; u8 b85; u16 h86[3]; u8 pad8c[4]; S *f90; S *f94[3]; u32 fa0; u32 fa4; };
 extern u32 ResourceLoad_GetSoundPlayerByKey(u32 a, s32 b);
@@ -11,7 +11,7 @@ extern S *UiWindow_CreateItemRewardRow(u8 a, u16 b, u32 c, u32 d);
 extern void UiWindow_RequestItemRewardRowHide(S *a, u32 b);
 extern S *UiObj_DestroyIfClosed(S *a);
 extern void UiObj_HideTree(S *a);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 

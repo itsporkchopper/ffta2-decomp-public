@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0xc];
@@ -27,7 +27,7 @@ extern u32 Obj_CreateMessageWindow(WorldMapMessageWindowCreationParametersView *
 extern void Obj_SetWindowFrameColorPreset(u32 windowId, u32 colorPreset);
 extern void Obj_RequestOpenById(u32 windowId);
 extern s32 Obj_GetStateById(u32 windowId);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
 extern void Obj_CloseAndDestroy(WorldMapMessageWaitTaskPrefixView *taskContext, u32 *windowIdAddress, u32 skipCloseRequest);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_lifetimes off
 
 typedef struct AuctionSubTaskView { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionSubTaskView;
@@ -13,12 +13,12 @@ extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiObj_SetVisible(void *, s32);
-extern u32 Pad_GetPressed(void);
+
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void Touch_ClearFlags(void);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
-extern void Pad_ClearPressed(void);
+
 extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);

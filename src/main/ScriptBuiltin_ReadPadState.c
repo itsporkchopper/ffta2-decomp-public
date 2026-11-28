@@ -1,10 +1,10 @@
 #include "script_vm_native.h"
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 pad[0x208]; s32 intResult; } S;
-extern s32 Pad_GetHeld(void);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetReleased(void);
+
+
+
+
 s32 ScriptBuiltin_ReadPadState(void *vmContext, u32 functionId)
 {
     S *vmView = vmContext;

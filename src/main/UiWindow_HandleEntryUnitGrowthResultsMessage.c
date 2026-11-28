@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_propagation off
 typedef struct { u32 b0 : 1; u32 closeProcessingActive : 1; u32 rest : 30; } Fu;
 typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
@@ -35,7 +35,7 @@ extern void UiWindow_CreateEntryUnitGrowthResults(UiEntryUnitGrowthResultsWindow
 extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 a);
 extern UiEntryUnitGrowthResultsWindowView *UiObj_DestroyIfClosed(UiEntryUnitGrowthResultsWindowView *o);
 extern void UiObj_HideTree(void *o);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);

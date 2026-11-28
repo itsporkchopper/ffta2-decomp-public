@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*waitCallback)(s32); } *taskContext; } BattleConfirmationTaskView;
 typedef struct { u8 pad[0x30]; s16 worldX; u8 pad2[2]; s16 worldZ; } UnitActorPositionPrefixView;
 typedef struct { u32 abilityId; u32 f4; u8 targetSelectionMode; u8 pad9[3]; u32 explicitTargetUnit; } AbilityTargetSelectionView;
@@ -32,7 +32,7 @@ extern void HitRects_Register(s32 h);
 extern s32 UiWindow_GetPercentValueBounds(s32 *r);
 extern s32 UiWindow_GetTargetConfirmationHitRect(s32 *r);
 extern void Task_WaitForInputOrTimeout(void *o, s32 a, s32 b, s32 c, s32 e);
-extern s32 Pad_GetPressed(void);
+
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);

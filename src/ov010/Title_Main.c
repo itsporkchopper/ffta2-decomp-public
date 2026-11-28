@@ -1,5 +1,5 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 p0[0x1c];
@@ -46,14 +46,14 @@ extern void SndPlayer_FadeVolume(void *, u32, u32);
 extern void SndPlayer_Start(void *, u32);
 extern void UiObj_SetVisible(void *, u32);
 extern void HitRects_Unregister(u32);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void HitRects_Register(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuExtEffect(u32);
-extern void Pad_ClearPressed(void);
+
 extern s32 Title_GetLanguageChoiceIndex(void);
 extern void SndPlayer_Stop(void *);
 extern void Title_ApplyLanguageChoice(u32);

@@ -1,5 +1,5 @@
 #pragma opt_propagation off
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x9e];
@@ -71,9 +71,9 @@ extern s32 UiWindow_GetSharedMessageWindowState(s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiTextPanel_HideById(s32);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiTextPanel_GetStateById(s32);

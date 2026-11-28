@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct WorldMapMiniTaskContext {
     u8 pad[0xc];
@@ -10,7 +10,7 @@ extern void WorldMapMini_Initialize(WorldMapMiniTaskContext *);
 extern void WorldMapMini_HandleCursorInput(void);
 extern void WorldMapMini_UpdateAreaText(s32);
 extern void WorldMapMini_Cleanup(WorldMapMiniTaskContext *);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void Sound_PlayMenuEffect(s32);

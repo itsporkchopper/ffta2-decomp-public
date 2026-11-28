@@ -1,7 +1,7 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-#include "types.h"
+#include "pad.h"
 
 typedef struct WorldMapRouteSegmentAccess { s16 endpointA, endpointB, firstPointIndex, lastPointIndex; } WorldMapRouteSegmentAccess;
 typedef struct WorldMapPointAccess { s16 x, y; } WorldMapPointAccess;
@@ -28,7 +28,7 @@ extern u32 WorldMap_ProcessNodeEventActions(u32 *taskContext, s32 nodeIndex, s32
 extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
 extern float _fsqrt(float value);
 extern float _fdiv(float numerator, float denominator);
-extern s32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void SaveData_SetByteVariable(u32 variableIndex, u32 value);
 

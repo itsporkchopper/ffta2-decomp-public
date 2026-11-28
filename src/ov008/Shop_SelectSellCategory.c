@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x19e];
@@ -8,7 +8,7 @@ typedef struct {
 } P;
 typedef struct { u32 a; P *p; } G;
 extern G gShop;
-extern u32 Pad_GetPressed(void);
+
 extern void Sound_PlayMenuEffect(u32 a);
 
 #pragma opt_loop_invariants off

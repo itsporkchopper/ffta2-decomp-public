@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x7c];
@@ -34,9 +34,9 @@ extern void UiObj_ConfigureTransitions(MenuWidgetListWindowView *o, void *p);
 extern void UiObj_ShowTree(MenuWidgetListWindowView *o);
 extern void HitRects_Register(void *p);
 extern void UiObj_HideTree(MenuWidgetListWindowView *o);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 UiObj_CallHandler(void *p);

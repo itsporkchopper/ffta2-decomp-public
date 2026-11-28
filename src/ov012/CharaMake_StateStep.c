@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 extern u8 *gCharaMakeState;
 extern void CharaMake_GetOrCreateState(void);
@@ -11,7 +11,7 @@ extern void CharaMake_RequestWindowDestruction(u8 *);
 extern void CharaMake_ApplyChoiceResult(u8 *);
 extern void CharaMake_ResetChoiceListPosition(u8 *);
 extern void CharaMake_UpdateMessageText(u8 *);
-extern s32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 

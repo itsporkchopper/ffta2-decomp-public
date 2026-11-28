@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u32 a; u32 b; u8 *runtime; } AuctionRecordChoiceGlobalPrefixView;
 extern AuctionRecordChoiceGlobalPrefixView gAuction;
@@ -10,7 +10,7 @@ extern int gAuctionTextToken27Value;
 extern int gAuctionTextToken28Value;
 
 extern int UiObj_Create(int, int, void *, int);
-extern void Pad_ClearPressed(void);
+
 extern void Touch_ClearFlags(void);
 extern void Auction_InitializeBidderSlots(void);
 extern void Auction_WriteBidderSlotTilemap(void);

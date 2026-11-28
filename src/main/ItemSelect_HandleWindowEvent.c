@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 loadType;
@@ -71,8 +71,8 @@ extern void *ItemSelect_PollAndDestroyClosed(void *window);
 extern s32 ItemSelect_IsReady(void *window);
 extern void UiObj_HideTree(void *object);
 extern void UiObj_Destroy(void *object);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
+
+
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
 extern s32 HitRects_FindAt(void *hitRects, u32 touchX, u32 touchY, s32 filterMask);

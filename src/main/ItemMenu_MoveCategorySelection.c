@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u32 f0;
@@ -13,7 +13,7 @@ typedef struct { u32 f0; u32 f4; G *listState; } H;
 
 extern H gItemMenuControlStateStorage;
 extern void ItemMenu_SetEquipmentListState(s32);
-extern u16 Pad_GetPressed(void);
+
 extern void Sound_PlayMenuEffect(s32);
 
 #pragma opt_common_subs off

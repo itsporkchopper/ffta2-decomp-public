@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u16 *inventoryEntry;
@@ -111,9 +111,9 @@ extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
 extern void PartyMenu_CleanupConfiguredWindow(PartyMenuBankedWindowAccess *, void *);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(u32);
 extern s32 PartyMenu_FindBankedListTouchHit(void *, u32);

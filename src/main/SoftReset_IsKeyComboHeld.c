@@ -1,11 +1,11 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u16 a;
     u8 cnt;
 } C;
 extern C gSoftResetControl;
-extern u16 Pad_GetHeld(void);
+
 
 u32 SoftReset_IsKeyComboHeld(void)
 {

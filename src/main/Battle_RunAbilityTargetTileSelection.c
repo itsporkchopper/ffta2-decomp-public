@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_common_subs off
 
 extern u32 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
@@ -9,7 +9,7 @@ extern void MapCursor_SetTilePosition(u32 tileX, u32 tileY);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern u16 Pad_GetPressed(void);
+
 extern u32 Battle_ApplyTouchConfirmCancel(u32);
 extern void UiTextPanel_HideGroup(u32 a);
 extern void Map_ClearAllTileHighlightCodes(void);

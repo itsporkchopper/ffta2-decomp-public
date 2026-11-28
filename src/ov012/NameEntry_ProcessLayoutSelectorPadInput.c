@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct NameEntryLayoutSelectorPadInputWindowView {
     u8 pad0[0x85];
@@ -10,8 +10,8 @@ typedef struct NameEntryLayoutSelectorPadInputWindowView {
     u32 parentWindowAddress;
 } NameEntryLayoutSelectorPadInputWindowView;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern s32 UiObj_CallHandler(u32, s32 *);
 
 void NameEntry_ProcessLayoutSelectorPadInput(NameEntryLayoutSelectorPadInputWindowView *layoutSelectorWindow)

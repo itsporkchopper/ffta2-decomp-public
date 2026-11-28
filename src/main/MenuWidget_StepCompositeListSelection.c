@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 f0;
@@ -31,8 +31,8 @@ typedef struct {
 } S;
 
 extern H gMenuWidgetGridContentFlowObject;
-extern u16 Pad_GetPressed(void);
-extern u16 Pad_GetRepeat(void);
+
+
 extern s32 MenuWidget_CanStepCompositeListSelection(S *);
 extern u32 MenuWidget_GetListPresetVisibleRowCount(u8);
 extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);

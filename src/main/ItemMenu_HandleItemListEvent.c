@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_lifetimes off
 typedef struct { u32 pad : 22; u32 enabled : 1; u32 mid : 8; u32 b31 : 1; } UiElementHeaderBitsAccess;
 typedef struct { u8 pad[8]; UiElementHeaderBitsAccess flagsAndWeights; } UiElementHeaderAccess;
@@ -68,9 +68,9 @@ extern void UiObj_ShowTree(void *object);
 extern void Sound_PlayMenuEffect(s32 menuEffectId);
 extern void HitRects_Register(void *hitRects);
 extern void HitRects_Unregister(void *hitRects);
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern s32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *listWidget, s32 pressedKeys, s32 repeatKeys, s32 heldKeys, s32 touchFlags);
 extern void ItemInfo_SetItem(u32 itemId);

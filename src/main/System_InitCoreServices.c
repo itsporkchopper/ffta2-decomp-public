@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 extern void OS_DisableMainExArena(void);
 extern void OS_Init(void);
@@ -12,8 +12,8 @@ extern void GX_Init(void);
 extern void GX_DispOff(void);
 extern void OS_EnableIrqMask(u32 a);
 extern void FS_Init(u32 a);
-extern void Pad_Init(void);
-extern void Pad_Update(void);
+
+
 extern void GX_VBlankIntr(u32 a);
 extern void SndPlayer_InitSystem(void);
 extern void Touch_Init(void);

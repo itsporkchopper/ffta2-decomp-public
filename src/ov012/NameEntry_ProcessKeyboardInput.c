@@ -1,11 +1,11 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u8 pad[0x87]; u8 visibleRowCount; u8 visibleColumnCount; u8 pad2[3]; s32 focusedRow; s32 focusedColumn; s32 focusedCellIndex; s32 inputBlocked : 1; u32 keyboardListAddress; u32 parentWindowAddress; } NameEntryKeyboardInputWindowPrefixView;
 typedef struct { s32 messageId; s32 sourceGroupAndDirection; u32 packedKeyboardFocus; } NameEntryKeyboardFocusNavigationMessage;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiObj_CallHandler(u32, NameEntryKeyboardFocusNavigationMessage *);
 extern void UiList_HandleInput(u32, u32, u32, u32, u32);

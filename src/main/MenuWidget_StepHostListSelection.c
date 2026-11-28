@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 b0; u8 b1; u16 h2; u16 h4; u16 h6; void *f8; } R;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u16 h4; u8 pad6[6]; u8 pad[0x400]; } T;
 typedef struct {
@@ -11,8 +11,8 @@ typedef struct {
     void *fd4;
 } O;
 extern struct { u32 pad; u8 *p; } gMenuWidgetTimedEntryFlowState;
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern s32 MenuWidget_GetListPresetVisibleRowCount(s32);
 extern void MenuWidget_MapTouchHitToPadInput(void *, u16 *, u16 *, s32);
 s32 MenuWidget_StepHostListSelection(O *o)

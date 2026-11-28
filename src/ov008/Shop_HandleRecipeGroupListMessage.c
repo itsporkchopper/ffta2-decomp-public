@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x7c];
@@ -45,9 +45,9 @@ extern void UiList_InitHitRects(ShopRecipeListSelectionAccess *x, void *a, u32 b
 extern void UiObj_ConfigureTransitions(ShopRecipeGroupWindowAccess *s, ShopRecipeGroupTransitionConfig *t);
 extern void UiObj_ShowTree(ShopRecipeGroupWindowAccess *s);
 extern void Sound_PlayMenuEffect(u32 a);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(ShopRecipeListSelectionAccess *x, u32 a, u32 b, u32 c, u32 d);
 extern void Shop_RequestRecipeGroupHelpRefresh(u32 a);

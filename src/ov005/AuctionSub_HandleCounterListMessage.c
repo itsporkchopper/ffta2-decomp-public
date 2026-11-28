@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct AuctionCounterListMessagePrefixView { s32 messageId; s32 controlCode; } AuctionCounterListMessagePrefixView;
 typedef struct AuctionCounterListStatePrefixView { u8 pad[0xb9]; u8 confirmSoundId; u8 pad2; s8 navigationSoundId; u8 pad3[8]; s32 b4 : 4; s32 hitTestEnabled : 1; s32 b6 : 1; s32 b7 : 26; } AuctionCounterListStatePrefixView;
@@ -15,11 +15,11 @@ extern u8 *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);
 extern s32 AuctionSub_DrawCounterRow(void *, void *, void *, u32);

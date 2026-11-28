@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 extern u8 *gWorldMap;
 extern s8 gWorldMapMainMenuResumeState;
 extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
@@ -19,9 +19,9 @@ extern void WorldMap_CreateEffectList();
 extern void WorldMap_UpdateCursorAreaInfo();
 extern void WorldMap_RunScreenFade();
 extern void WorldMap_BuildAreaJumpList();
-extern u32 Pad_GetPressed();
-extern u32 Pad_GetHeld();
-extern u32 Pad_GetRepeat();
+
+
+
 extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos();
 extern u32 WorldMap_IsMenuButtonTouched();

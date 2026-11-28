@@ -2604,14 +2604,6 @@ src/main/Graphics_InitHardware.c:
     complete
     .text       start:0x0201d8a4 end:0x0201d8b4
 
-src/main/Pad_Reset.c:
-    complete
-    .text       start:0x0201ea78 end:0x0201eab4
-
-src/main/Pad_Enable.c:
-    complete
-    .text       start:0x0201eab4 end:0x0201eac8
-
 src/main/System_InitCoreServices.c:
     complete
     .text       start:0x0201d8b4 end:0x0201d968
@@ -2620,37 +2612,13 @@ src/main/Graphics_EnableDisplays.c:
     complete
     .text       start:0x0201d968 end:0x0201d990
 
-src/main/Pad_GetHeld.c:
-    complete
-    .text       start:0x0201eac8 end:0x0201ead8
-
 src/main/System_InitApplicationServices.c:
     complete
     .text       start:0x0201d990 end:0x0201d9b0
 
-src/main/Pad_GetPressed.c:
-    complete
-    .text       start:0x0201ead8 end:0x0201eae8
-
 src/main/Task_ResetListPointers.c:
     complete
     .text       start:0x0201d9b0 end:0x0201d9d0
-
-src/main/Pad_GetRepeat.c:
-    complete
-    .text       start:0x0201eae8 end:0x0201eaf8
-
-src/main/Pad_GetReleased.c:
-    complete
-    .text       start:0x0201eaf8 end:0x0201eb08
-
-src/main/Pad_ClearPressed.c:
-    complete
-    .text       start:0x0201eb08 end:0x0201eb1c
-
-src/main/Pad_Disable.c:
-    complete
-    .text       start:0x0201eb1c end:0x0201eb38
 
 src/main/MslDecimal_RoundToDigits.c:
     complete
@@ -21454,10 +21422,6 @@ src/main/Task_Create.c:
     complete
     .text       start:0x0201db30 end:0x0201dcb8
 
-src/main/Pad_Update.c:
-    complete
-    .text       start:0x0201e8a8 end:0x0201ea78
-
 src/main/Battle_MoveUnitDisplacementMarkToFinalStep.c:
     complete
     .text       start:0x02076638 end:0x020766b0
@@ -22281,10 +22245,6 @@ src/main/CTRDGi_RestoreAccessCycle.c:
 src/main/MTX_Concat33.c:
     complete
     .text       start:0x020012e0 end:0x02001500
-
-src/main/Pad_Init.c:
-    complete
-    .text       start:0x0201e858 end:0x0201e8a8
 
 src/main/MTX_Concat43.c:
     complete
@@ -24678,10 +24638,6 @@ src/main/EventScriptDispatch.c:
     complete
     .text       start:0x0209c888 end:0x0209c930
 
-src/main/CommonSoundPlayers.c:
-    complete
-    .text       start:0x020a2918 end:0x020a2ae8
-
 src/main/UiTextureSharedPixelPool.c:
     complete
     .text       start:0x020a4b74 end:0x020a4c2c
@@ -24705,10 +24661,6 @@ src/main/ItemInfoIconOffsets.c:
     complete
     .text       start:0x0210dd8c end:0x0210e034
 
-src/main/NameEntryOverlayOwnership.c:
-    complete
-    .text       start:0x02113398 end:0x02113414
-
 src/main/SleepControl.c:
     complete
     .text       start:0x02113c70 end:0x02113dec
@@ -24722,3 +24674,18 @@ src/main/RenderScratch.c:
 src/main/StaffRollSceneExit.c:
     complete
     .text       start:0x021146e4 end:0x02114774
+
+src/main/Pad.c:
+    complete
+    .text       start:0x0201e858 end:0x0201eb38
+    .bss        start:0x02125fe4 end:0x02126000
+
+src/main/NameEntryOverlayOwnership.c:
+    complete
+    .text       start:0x02113398 end:0x02113414
+    .bss        start:0x02132e58 end:0x02132e60
+
+src/main/CommonSoundPlayers.c:
+    complete
+    .text       start:0x020a2918 end:0x020a2ae8
+    .bss        start:0x0212f29c end:0x0212f2ac

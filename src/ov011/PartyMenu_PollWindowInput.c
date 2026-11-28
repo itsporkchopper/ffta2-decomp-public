@@ -1,11 +1,11 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     s32 windowId;
 } PartyMenuWindowIdAccess;
 
 extern s32 Obj_GetStateById(s32);
-extern s32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void Obj_RequestCloseById(s32);
 extern u8 Obj_GetChoiceIndexById(s32);

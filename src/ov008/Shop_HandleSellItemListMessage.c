@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u16 h[8]; } ShopSellListTransitionConfig;
 typedef struct { u8 pad[8]; u32 lo : 31; u32 hi : 1; } ShopSellElementFlagAccess;
@@ -66,9 +66,9 @@ extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void Sound_PlayMenuEffect(u32);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern void Shop_RequestSellItemHelpRefresh(u32);

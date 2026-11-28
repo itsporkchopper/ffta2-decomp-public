@@ -1,7 +1,7 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0xc];
@@ -114,7 +114,7 @@ extern void UiObj_ShowTree(void *rootWidget);
 extern u32 MenuTransition_IsIdle(void);
 extern void Text_ReleaseInlineItemIconResources(u32 iconSlot);
 extern u32 Touch_GetFlags(void);
-extern u32 Pad_GetPressed(void);
+
 extern u32 UiTextPanel_GetTouchStateById(u32 panelId);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void MsgGroup_Unload(u32 messageGroupId);

@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-#include "types.h"
+#include "pad.h"
 
 
 typedef struct WorldMapAreaMapTaskPrefixView {
@@ -84,9 +84,9 @@ extern void WorldMap_RunScreenFade(WorldMapAreaMapTaskPrefixView *, s32);
 extern void WorldMap_ProcessPendingActions(WorldMapAreaMapTaskPrefixView *, s32, s32);
 extern void WorldMap_UpdateAuctionState(WorldMapAreaMapTaskPrefixView *);
 extern s32 WorldMap_HasPendingNodeStateEffects(void);
-extern u16 Pad_GetPressed(void);
-extern u16 Pad_GetHeld(void);
-extern u16 Pad_GetRepeat(void);
+
+
+
 extern u16 Touch_GetFlags(void);
 extern s32 WorldMap_HitTestSelectedNode(void);
 extern s32 WorldMap_IsMenuButtonTouched(void);

@@ -1,7 +1,7 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "pad.h"
 
 #define XCAT2(a, b) a##b
 #define XCAT(a, b) XCAT2(a, b)
@@ -110,8 +110,8 @@ extern s32 ItemMenu_ReadEquipmentListResult(s32);
 extern void ItemMenu_DismissPanels(s32, s32, void *, void *, void *, void *, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 ItemMenu_GetEquipmentListState(void);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 Touch_GetPos(u8 *, u8 *);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u16 f0; u16 pad2; u16 f4; u16 pad6; u16 f8; u16 fa; s32 fc; s32 f10; s32 f14; s32 f18; s32 f1c; } G;
 typedef struct { s32 f0; } H;
@@ -40,7 +40,7 @@ extern void Wireless_SetCommunicationActive(s32 a);
 extern s32 WH_GetSystemState(void);
 extern void WirelessManager_Finalize(void);
 extern void Wireless_SetPhase(s32 a);
-extern s32 Pad_GetPressed(void);
+
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void UiTextPanel_SetNormalBrightnessById(s32 a, s32 b);

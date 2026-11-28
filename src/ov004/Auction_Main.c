@@ -1,7 +1,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u16 a, b; } AuctionProgressCounterPair;
 typedef struct { u8 low : 4; u8 bit4 : 1; } FlagA1;
@@ -84,8 +84,8 @@ extern void Task_Kill(void *);
 extern void Auction_PlaySound(s32);
 extern void Auction_ResetBidderSchedulingState(void);
 extern void Auction_InitializeBidderCountdowns(void);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetHeld(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, s32, s32, s32);

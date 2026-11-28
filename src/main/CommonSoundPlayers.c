@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern struct { u8 pad[0x20]; u32 f20, f24, f28, f2c; } gUiMenuColorCount;
-extern u32 gCommonSoundPlayers[];
+u32 gCommonSoundPlayers[4] = {0};
 extern char gSoundMenuCommonBankArchiveNameStorage[], gSoundBattleCommonBankArchiveNameStorage[], gSoundAlternateMenuBankArchiveNameStorage[], gSoundAutoLoadCommonBankArchiveNameStorage[];
 extern u32 Sound_LoadCommonArchive(void *, u32, u32);
 void Sound_LoadCommonBanks(u32 m) {
@@ -42,7 +42,6 @@ void Sound_LoadCommonBanks(u32 m) {
     gCommonSoundPlayers[k] = Sound_LoadCommonArchive(s, 1, k);
 }
 
-extern void Sound_LoadCommonBanks(u32);
 void Sound_RequestCommonBanks(u32 m) {
     Sound_LoadCommonBanks(m);
 }

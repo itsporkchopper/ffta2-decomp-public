@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     s32 b0 : 1;
@@ -122,8 +122,8 @@ extern s32 PartyMenu_PollWindowSlotsAbsent(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ReleaseSharedWindowTextAllocation(PartyMenuTaskContextAccess *);
 extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuTaskContextAccess *);
 extern void PartyMenu_FreeContext(void);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 MapCursor_GetMode(void);
 extern s32 PartyMenu_AreItemInfoTextTransfersComplete(void);

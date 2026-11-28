@@ -1,5 +1,5 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad0[0x6e];
@@ -16,7 +16,7 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);

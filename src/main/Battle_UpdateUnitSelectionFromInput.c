@@ -1,12 +1,12 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct Q {
     u8 p0[0xc];
     s32 fc;
 } Q;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern s32 MapCursor_HasPositionSnapshotChanged(void);
 extern void MapCursor_GetPositionSnapshot(u8 *x, u8 *y);
 extern Q *UnitActorManager_FindActorCoveringTile(s32 a, s32 x, s32 y);

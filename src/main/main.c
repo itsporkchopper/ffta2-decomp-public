@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 extern void System_InitCoreServices(void);
 extern void SpriteResource_SetArchiveIndexLookupBaseWord(u32);
@@ -13,7 +13,7 @@ extern void System_InitApplicationServices(void);
 extern void Scene_InitTasks(void);
 extern void Graphics_EnableDisplays(void);
 extern void G3X_Reset(void);
-extern void Pad_Update(void);
+
 extern void Touch_Update(void);
 extern void Sleep_ProcessPendingRequest(void);
 extern void Task_RunAll(u32, u32);

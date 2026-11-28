@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct O {
     u8 pad0[0x88];
@@ -9,8 +9,8 @@ typedef struct O {
     u32 w94;
 } O;
 
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern s32 UiObj_CallHandler(u32, s32 *);
 extern void NameEntry_SetActionFocus(O *, s32);
 extern void Sound_PlayMenuEffect(u32);

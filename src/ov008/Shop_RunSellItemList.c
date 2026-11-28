@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x9e];
@@ -49,8 +49,8 @@ extern void Shop_SetSellCategory(void *, u32);
 extern void Shop_MarkSellConfirmationItems(void);
 extern void Shop_SelectSellCategory(u32, s32);
 extern u32 UiWindow_GetDefaultNumericWindowState(void);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);

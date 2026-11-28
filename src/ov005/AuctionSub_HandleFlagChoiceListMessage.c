@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct M { s32 type; s32 v; } M;
 typedef struct Pc { u8 pad[0xb8]; s8 b8; s8 b9; u8 pad2[5]; u8 bf; } Pc;
@@ -15,9 +15,9 @@ extern void UiObj_ShowTree(void *);
 extern void AuctionSub_UpdateFlagChoiceHelpText(void *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
-extern u32 Pad_GetHeld(void);
+
+
+
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);

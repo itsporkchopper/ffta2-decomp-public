@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     s32 sizeMode;
@@ -22,8 +22,8 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Obj_CreateMessageWindow(MessageWindowCreationParameters *, void *);
 extern void Obj_RequestOpenById(void);
 extern s32 Obj_GetStateById(s32);
-extern void Pad_ClearPressed(void);
-extern s32 Pad_GetPressed(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern void Obj_CloseAndDestroy(u8 *, s32 *, s32);

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0xc4];
@@ -34,9 +34,9 @@ extern s32 HelpWindow_IsClosed();
 extern void HelpWindow_RequestClose();
 extern void UiTextPanel_HideById();
 extern void Mem_Free();
-extern s32 Pad_GetPressed();
-extern s32 Pad_GetRepeat();
-extern s32 Pad_GetHeld();
+
+
+
 extern s32 Touch_GetFlags();
 extern s32 UiTextPanel_GetTouchStateById();
 extern s32 UiList_HandleInput();

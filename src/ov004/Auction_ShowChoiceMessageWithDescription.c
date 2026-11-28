@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u32 w0, w1, w2, w3;
@@ -12,7 +12,7 @@ typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
 typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
 
 extern const u16 gAuctionChoiceDescriptionMessageIds[2];
-extern int Pad_GetPressed(void);
+
 extern int Touch_GetFlags(void);
 extern int Touch_GetPos(u8 *, u8 *);
 extern Q *Auction_GetSavedState(void);

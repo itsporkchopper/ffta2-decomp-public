@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u32 f0 : 1; } Fl;
 typedef struct { u8 pad[0xc]; void (*yield)(u32); } DirectionSelectionTaskYieldView;
 typedef struct { u8 pad[0x10]; u8 *spriteAnimation; } DirectionSelectionAnimationEntryView;
@@ -21,7 +21,7 @@ extern void UnitActor_GetTilePosition(DirectionSelectionActorView *, u8 *, u8 *)
 extern u8 Battle_GetDirectionTowardNearestFilteredUnitOrRandom(u32, u32, u32);
 extern u8 Battle_GetPreferredUnitFacingDirection(u32, u32, u32);
 extern void Battle_RemoveFirstActionCommand(u8 *);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Battle_ApplyDirectionTouchInput(u32, DirectionSelectionActorView *, u8 *, u8 *);
 extern void *SaveData_GetMenuOptionFlags(void);
 extern void Sound_PlayMenuEffect(u32);

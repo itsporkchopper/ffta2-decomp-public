@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-#include "types.h"
+#include "pad.h"
 typedef struct { s16 endpointA; s16 endpointB; s16 firstPointIndex; s16 lastPointIndex; } WorldMapRouteSegmentAccess;
 typedef struct { s16 x; s16 y; } WorldMapPointAccess;
 typedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } WorldMapAreaNodeRangeAccess;
@@ -17,7 +17,7 @@ extern void WorldMap_ComputeCubicSpline(s16 *a, s32 n, void *scratch, void *tabl
 extern float WorldMap_EvalCubicSpline(float u, s32 n, s16 *arr);
 extern s32 WorldMap_GetDirectionSequence(float x, float y, float px, float py);
 extern float _fsqrt(float x);
-extern s32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void WorldMap_PlaySound(s32 x);
 extern void SaveData_AdvanceCalendarDay(void);

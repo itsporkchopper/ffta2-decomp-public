@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 extern u8 *gWorldMap;
 extern s8 gWorldMapMainMenuChoiceIndexStorage;
 extern s8 gWorldMapSaveLoadOptionsMenuResumeState;
@@ -12,7 +12,7 @@ extern void WorldMap_SetNodeInfoPanelVisible(u32 a);
 extern s32 WorldMap_RunMainMenu(u32 a);
 extern s32 WorldMap_RunSaveLoadOptionsMenu(u32 a);
 extern void System_RunOptionsMenu(u32 a);
-extern void Pad_ClearPressed(void);
+
 
 void WorldMap_RunMenu(u32 a)
 {

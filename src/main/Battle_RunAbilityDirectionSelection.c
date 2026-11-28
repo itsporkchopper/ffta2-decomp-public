@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
@@ -17,7 +17,7 @@ extern u32 Battle_UsesAutomaticUnitCommandInput(u32 a);
 extern void Task_WaitForInputOrTimeout(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 Dir_FromDelta(s32 a, s32 b);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Battle_ApplyDirectionTouchInput(u32 fallbackInputMask, u8 *unitActor, u8 *requestedDirectionOut, u8 *touchAnchorDirectionInOut);
 extern u32 *SaveData_GetMenuOptionFlags(void);
 extern void Sound_PlayMenuEffect(u32 a);

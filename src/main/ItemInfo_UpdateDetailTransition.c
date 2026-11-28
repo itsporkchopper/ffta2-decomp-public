@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 #pragma opt_common_subs off
 #pragma opt_propagation off
 
@@ -9,7 +9,7 @@ extern ItemInfoDetailRedrawStatePrefixView gItemInfoState[];
 extern u32 gItemInfoStatComparison;
 
 extern void Bg_SetSubScroll(u32 bgIndex, s32 scrollX, u32 scrollY);
-extern u32 Pad_GetPressed(void);
+
 extern void ItemInfo_PreviousAbilityPage(void);
 extern void ItemInfo_NextAbilityPage(void);
 extern void ItemInfo_ClearDetailContent(void);

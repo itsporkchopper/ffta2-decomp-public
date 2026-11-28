@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 pad[0x80];
@@ -12,9 +12,9 @@ typedef struct {
     void *listWidget;
 } ItemSelectListInputDispatchPrefixView;
 
-extern s32 Pad_GetPressed(void);
-extern s32 Pad_GetRepeat(void);
-extern s32 Pad_GetHeld(void);
+
+
+
 extern s32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *listWidget, s32 pressedButtons, s32 repeatedButtons, s32 heldButtons, s32 touchFlags);
 

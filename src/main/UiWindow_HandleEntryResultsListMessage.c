@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct UiEntryResultsListWindowView UiEntryResultsListWindowView;
 struct UiEntryResultsListWindowView {
     u8 pad0[0x7c]; u8 lifecyclePhase; u8 pad7d[3]; u16 saturatingUpdateCount; u16 inputAndCloseDelayFrames; u16 entryId; u8 pad86[0x3a];
@@ -34,7 +34,7 @@ extern void UiObj_ShowTree(void *object);
 extern u32 UiWindow_CreateEntryResultsMessageChild(u32 layoutResourceAddress);
 extern void UiWindow_AnimateEntryResultCounterIndicators(UiEntryResultsListWindowView *resultsWindow);
 extern void UiObj_HideTree(UiEntryResultsListWindowView *object);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *xOut, u8 *yOut);
 extern void MenuGraphics_ClearEntryResultCounterChangesPending(void);

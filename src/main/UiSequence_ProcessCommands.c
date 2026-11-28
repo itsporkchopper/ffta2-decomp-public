@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct UiSequenceCommand { u8 commandType; u8 pad[3]; u32 operand; } UiSequenceCommand;
 typedef struct UiSequenceObjectPrefix {
@@ -33,7 +33,7 @@ typedef struct UiSequenceSoundFadeCommand { u32 soundPlayer; u16 targetVolumePer
 extern u32 UiSequence_StepPositionAndOpacity(UiSequenceObjectPrefix *o, u32 p);
 extern u32 UiSequence_StepOpacityFadeIn(UiSequenceObjectPrefix *o, u32 p);
 extern u32 UiSequence_StepOpacityFadeOut(UiSequenceObjectPrefix *o, u32 p);
-extern u32 Pad_GetPressed();
+
 extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiObj_HideTree(UiSequenceObjectPrefix *o);

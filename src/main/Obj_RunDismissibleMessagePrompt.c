@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 typedef struct { u8 p[0xc]; void (*yieldCallback)(u32); } MessagePromptYieldContextView;
 typedef struct {
     u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle;
@@ -17,7 +17,7 @@ extern void Sound_PlayMenuCue(s32 cueSelector);
 extern u32 Obj_GetChoiceIndexById(u32 windowId);
 extern void Obj_DestroyById(u32 *windowIdAddress);
 extern void Obj_RequestCloseById(u32 windowId);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern void Text_ReleaseInlineItemIconResources(u32 iconSlotIndex);
 u32 Obj_RunDismissibleMessagePrompt(u32 messageId, s32 menuCueSelector, MessagePromptYieldContextView *yieldContext)

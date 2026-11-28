@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct UiUnitSummaryMessage { s32 id; s32 itemVisibilityMode; s32 unit; } UiUnitSummaryMessage;
 typedef struct UiUnitSummaryTransitionPresetView { u16 transitionHalfwords[8]; } UiUnitSummaryTransitionPresetView;
@@ -44,7 +44,7 @@ extern void Sound_PlayMenuEffect(s32 n);
 extern void HitRects_Init(void *p);
 extern void HitRects_Add(void *p, void *r, s32 n);
 extern void HitRects_Register(void *p);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);

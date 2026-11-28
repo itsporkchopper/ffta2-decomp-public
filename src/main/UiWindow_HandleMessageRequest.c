@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct {
     u8 p0[0x7c];
@@ -73,7 +73,7 @@ extern void Obj_DestroyById(s32 *h);
 extern s32 Touch_GetFlags(void);
 extern void UiWindow_SetRequestMessageId(UiMessageRequestStateView *o, u16 v);
 extern s32 UiWindow_IsRequestReadyToAdvance(UiMessageRequestStateView *o);
-extern u32 Pad_GetPressed(void);
+
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiSequence_RequestAdvance(UiMessageRequestStateView *o);
 

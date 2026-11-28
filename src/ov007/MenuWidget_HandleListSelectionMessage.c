@@ -1,4 +1,4 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct MenuWidgetPresetListSelectionRecord {
     u8 presetCode;
@@ -69,8 +69,8 @@ extern void MenuWidget_CloseTree(void *p);
 extern void UiTextPanel_HideById(u32 a);
 extern void *MenuWidget_PollClosedObject(void *p);
 extern void UiObj_HideTree(MenuWidgetListSelectionHostView *a);
-extern u32 Pad_GetPressed(void);
-extern u32 Pad_GetRepeat(void);
+
+
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 textPanelId);
 extern u32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);

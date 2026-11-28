@@ -1,9 +1,9 @@
-#include "types.h"
+#include "pad.h"
 
 typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
 extern s32 SaveWrite_ShowMessageWindow(Self *self);
-extern u32 Pad_GetPressed(void);
+
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void Obj_CloseAndDestroy(Self *self, s32 *h, s32 v);
