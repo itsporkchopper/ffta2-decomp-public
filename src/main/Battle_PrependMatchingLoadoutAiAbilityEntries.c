@@ -3,43 +3,43 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-typedef struct { u8 p0[0x10]; u16 h10; u8 p1[7]; u8 b19; u8 p2[2]; } E;
-typedef struct { void *head; u16 h4; s16 n; E e[1]; } A;
+typedef struct { u8 p0[0x10]; u16 abilityId; u8 p1[7]; u8 listExclusionMark; u8 p2[2]; } LoadoutMatchingAiAbilityRecordView;
+typedef struct { void *head; u16 linkedAbilityCount; s16 abilityRecordCount; LoadoutMatchingAiAbilityRecordView abilityRecords[1]; } LoadoutMatchingAiAbilityListPrefixView;
 extern s32 Unit_BuildUsableFilteredLoadoutAbilityRows(s32, void *, void *, s32);
 extern void *List_Prepend(void *, void *);
 extern u16 List_Count(void *);
 
-void Battle_PrependMatchingLoadoutAiAbilityEntries(void *x, A *a, s32 y)
+void Battle_PrependMatchingLoadoutAiAbilityEntries(void *unit, LoadoutMatchingAiAbilityListPrefixView *abilityList, s32 resourceBudget)
 {
-    E *base;
-    u8 buf[0x400];
-    s32 n;
-    s32 i;
-    A *ee;
-    u32 id;
-    E *ent;
-    s32 j;
-    n = Unit_BuildUsableFilteredLoadoutAbilityRows(0x80, buf, x, y);
-    base = a->e;
-    i = 0;
+    LoadoutMatchingAiAbilityRecordView *abilityRecordsBase;
+    u8 loadoutRowWorkspace[0x400];
+    s32 usableLoadoutRowCount;
+    s32 loadoutRowIndex;
+    LoadoutMatchingAiAbilityListPrefixView *loadoutIndexedListView;
+    u32 loadoutAbilityId;
+    LoadoutMatchingAiAbilityRecordView *scannedAbilityRecord;
+    s32 abilityRecordIndex;
+    usableLoadoutRowCount = Unit_BuildUsableFilteredLoadoutAbilityRows(0x80, loadoutRowWorkspace, unit, resourceBudget);
+    abilityRecordsBase = abilityList->abilityRecords;
+    loadoutRowIndex = 0;
     goto ocond;
 obody:
-    j = 0;
+    abilityRecordIndex = 0;
     goto icond;
 ibody:
-    id = *(u16 *)(buf + i * 8);
-    ee = (A *)((u8 *)a + i * sizeof(E));
-    ent = &base[j];
-    if (ent->h10 == id && ee->e[0].b19 == 0) {
-        a->head = List_Prepend(a->head, ent);
+    loadoutAbilityId = *(u16 *)(loadoutRowWorkspace + loadoutRowIndex * 8);
+    loadoutIndexedListView = (LoadoutMatchingAiAbilityListPrefixView *)((u8 *)abilityList + loadoutRowIndex * sizeof(LoadoutMatchingAiAbilityRecordView));
+    scannedAbilityRecord = &abilityRecordsBase[abilityRecordIndex];
+    if (scannedAbilityRecord->abilityId == loadoutAbilityId && loadoutIndexedListView->abilityRecords[0].listExclusionMark == 0) {
+        abilityList->head = List_Prepend(abilityList->head, scannedAbilityRecord);
         goto next;
     }
-    j++;
+    abilityRecordIndex++;
 icond:
-    if (j < ((volatile A *)a)->n) goto ibody;
+    if (abilityRecordIndex < ((volatile LoadoutMatchingAiAbilityListPrefixView *)abilityList)->abilityRecordCount) goto ibody;
 next:
-    i++;
+    loadoutRowIndex++;
 ocond:
-    if (i < n) goto obody;
-    a->h4 = List_Count(a->head);
+    if (loadoutRowIndex < usableLoadoutRowCount) goto obody;
+    abilityList->linkedAbilityCount = List_Count(abilityList->head);
 }

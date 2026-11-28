@@ -1,7 +1,7 @@
 #include "types.h"
-extern u32 Battle_GetCurrentAiActionList(u32 a);
-extern u32 Battle_FindAiAbilityUnitRecordInList(u32 a, u32 b, u32 c);
-u32 Battle_FindAiAbilityUnitRecord(u32 a, u32 b, u32 c)
+extern u32 Battle_GetCurrentAiActionList(u32 aiContext);
+extern u32 Battle_FindAiAbilityUnitRecordInList(u32 actionList, u32 abilityId, u32 targetUnit);
+u32 Battle_FindAiAbilityUnitRecord(u32 aiContext, u32 abilityId, u32 targetUnit)
 {
-    return Battle_FindAiAbilityUnitRecordInList(Battle_GetCurrentAiActionList(a), b, c);
+    return Battle_FindAiAbilityUnitRecordInList(Battle_GetCurrentAiActionList(aiContext), abilityId, targetUnit);
 }

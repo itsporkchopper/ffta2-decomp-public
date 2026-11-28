@@ -1,43 +1,43 @@
 #include "types.h"
-typedef struct { u8 p0[5]; u8 f5; u8 p1[5]; u8 b; u8 c; u8 d; } S;
-extern S *AbilityData_GetRecord(s32 c);
-extern S *ItemData_GetRecord(s32 b);
-extern BOOL Ability_UsesAdjacentDiamondTargeting(s32 c);
-extern BOOL ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(s32 b);
-extern s32 Battle_HasWeaponAttackAreaExpansion(s32 a, s32 c, s32 b);
-extern void Ability_GetDiamondAreaRadiusAndCenterPolicy(s32 c, s32 *out);
-s32 Battle_CalculateAiAbilityRangeEstimate(s32 a, s32 b, s32 c, s32 d) {
-    S *s = AbilityData_GetRecord(c);
-    s32 v;
-    s32 r;
-    if (Ability_UsesAdjacentDiamondTargeting(c) != 0) return d + 1;
-    switch (s->b) {
+typedef struct { u8 p0[5]; u8 weaponAttackRangeTiles; u8 p1[5]; u8 areaKind; u8 rangeTiles; u8 wideRayRangeTiles; } AiRangeAbilityOrWeaponPrefixView;
+extern AiRangeAbilityOrWeaponPrefixView *AbilityData_GetRecord(s32 abilityId);
+extern AiRangeAbilityOrWeaponPrefixView *ItemData_GetRecord(s32 itemId);
+extern BOOL Ability_UsesAdjacentDiamondTargeting(s32 abilityId);
+extern BOOL ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(s32 itemId);
+extern s32 Battle_HasWeaponAttackAreaExpansion(s32 unit, s32 abilityId, s32 weaponId);
+extern void Ability_GetDiamondAreaRadiusAndCenterPolicy(s32 abilityId, s32 *radiusOut);
+s32 Battle_CalculateAiAbilityRangeEstimate(s32 actingUnit, s32 weaponId, s32 abilityId, s32 rangeOffset) {
+    AiRangeAbilityOrWeaponPrefixView *rangeRecord = AbilityData_GetRecord(abilityId);
+    s32 diamondRangeEstimate;
+    s32 baseRangeTiles;
+    if (Ability_UsesAdjacentDiamondTargeting(abilityId) != 0) return rangeOffset + 1;
+    switch (rangeRecord->areaKind) {
     case 5: case 11: case 12: case 18:
         return 0xff;
     case 8:
-        return d + 1;
+        return rangeOffset + 1;
     case 0:
-        Ability_GetDiamondAreaRadiusAndCenterPolicy(c, &v);
-        r = s->c;
-        if (r == 0) r = 1;
-        v += r;
-        return v + d;
+        Ability_GetDiamondAreaRadiusAndCenterPolicy(abilityId, &diamondRangeEstimate);
+        baseRangeTiles = rangeRecord->rangeTiles;
+        if (baseRangeTiles == 0) baseRangeTiles = 1;
+        diamondRangeEstimate += baseRangeTiles;
+        return diamondRangeEstimate + rangeOffset;
     case 1:
         return 0xff;
     case 2:
-        return s->c + d;
+        return rangeRecord->rangeTiles + rangeOffset;
     case 4:
-        return d + 1;
+        return rangeOffset + 1;
     case 6:
-        return d + 3;
+        return rangeOffset + 3;
     case 7:
-        s = ItemData_GetRecord(b);
-        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(b) != 0) {
-            return (s->f5 + d + Battle_HasWeaponAttackAreaExpansion(a, c, b)) != 0;
+        rangeRecord = ItemData_GetRecord(weaponId);
+        if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(weaponId) != 0) {
+            return (rangeRecord->weaponAttackRangeTiles + rangeOffset + Battle_HasWeaponAttackAreaExpansion(actingUnit, abilityId, weaponId)) != 0;
         }
-        return s->f5 + d;
+        return rangeRecord->weaponAttackRangeTiles + rangeOffset;
     case 10: case 16: case 17:
-        return s->d + d;
+        return rangeRecord->wideRayRangeTiles + rangeOffset;
     case 9:
         return 0xff;
     case 13: case 14:

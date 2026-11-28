@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct { u8 pad[7]; u8 f7; } E;
+typedef struct { u8 pad[7]; u8 randomTieBreakKey; } AiPositionCandidateTieBreakView;
 
-extern s32 Battle_CompareAiTileCandidatesByPrimaryMode(E *a, E *b);
-extern s32 Battle_CompareAiTileCandidatesBySecondaryMode(E *a, E *b);
+extern s32 Battle_CompareAiTileCandidatesByPrimaryMode(AiPositionCandidateTieBreakView *leftCandidate, AiPositionCandidateTieBreakView *rightCandidate);
+extern s32 Battle_CompareAiTileCandidatesBySecondaryMode(AiPositionCandidateTieBreakView *leftCandidate, AiPositionCandidateTieBreakView *rightCandidate);
 
-s32 Battle_CompareAiPositionCandidates(E *a, E *b)
+s32 Battle_CompareAiPositionCandidates(AiPositionCandidateTieBreakView *leftCandidate, AiPositionCandidateTieBreakView *rightCandidate)
 {
-    u32 aa, bb;
-    s32 r = Battle_CompareAiTileCandidatesByPrimaryMode(a, b);
-    if (r == 0) {
-        r = Battle_CompareAiTileCandidatesBySecondaryMode(a, b);
+    u32 leftTieBreakKey, rightTieBreakKey;
+    s32 comparisonResult = Battle_CompareAiTileCandidatesByPrimaryMode(leftCandidate, rightCandidate);
+    if (comparisonResult == 0) {
+        comparisonResult = Battle_CompareAiTileCandidatesBySecondaryMode(leftCandidate, rightCandidate);
     }
-    if (r != 0) {
-        return r;
+    if (comparisonResult != 0) {
+        return comparisonResult;
     }
-    bb = b->f7;
-    aa = a->f7;
-    if (aa > bb) {
+    rightTieBreakKey = rightCandidate->randomTieBreakKey;
+    leftTieBreakKey = leftCandidate->randomTieBreakKey;
+    if (leftTieBreakKey > rightTieBreakKey) {
         return -1;
     }
-    if (aa < bb) {
+    if (leftTieBreakKey < rightTieBreakKey) {
         return 1;
     }
-    return r;
+    return comparisonResult;
 }
