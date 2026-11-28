@@ -7396,7 +7396,7 @@ gBattleAbtScriptPathFmt kind:data(any) addr:0x0211dec4
 gBattleScriptActionProgramEntryArgumentFormat kind:data(any) addr:0x0211dee0
 gUiWindowSharedTextChoiceAndSequenceStorage kind:data(any) addr:0x0211dee8
 gUiWindowBattleClearSequenceChildCommands kind:data(any) addr:0x0211df10
-data_0211df30 kind:data(any) addr:0x0211df30
+gUiWindowGameOverResourcePathFormats kind:data(any) addr:0x0211df30
 gUiWindowEntryTitleDisplayNodesPathFormatStorage kind:data(any) addr:0x0211df38
 gUiWindowEntryTitleDisplayEntriesPathFormatStorage kind:data(any) addr:0x0211df5c
 gUiWindowBattleStartBannerDisplayNodesPathFormatStorage kind:data(any) addr:0x0211df80
@@ -8265,7 +8265,9 @@ gMenuGraphicsSceneTaskDescriptors kind:bss addr:0x02132164
 data_02132204 kind:bss addr:0x02132204
 gMenuGraphicsSubTilemapSceneControl kind:bss addr:0x02132208
 gMenuGraphicsSubBgPaletteCycleUploadBuffer kind:bss addr:0x0213221c
-data_0213223a kind:bss addr:0x0213223a
+gMenuGraphicsSubPaletteLowerBoundVisitCount kind:bss addr:0x0213223a
+gMenuGraphicsSubSpriteAnimationTick kind:bss addr:0x0213223b
+gMenuGraphicsSubPaletteUpdateCount kind:bss addr:0x0213223c
 gMenuGraphicsSubTilemapLoadComplete kind:bss addr:0x02132240
 gMenuGraphicsSubBgPaletteCycleColors kind:bss addr:0x02132244
 gMenuGraphicsSubBgPaletteCycleRepeatColors kind:bss addr:0x02132262
