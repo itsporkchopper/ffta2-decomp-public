@@ -982,7 +982,7 @@ FileEntry_HashPath kind:function(arm,size=0x2c) addr:0x0201f590
 FileEntry_Initialize kind:function(arm,size=0x8c) addr:0x0201f5bc
 FileEntry_YieldToReadThread kind:function(arm,size=0x28) addr:0x0201f648
 FileEntry_WakeReadThread kind:function(arm,size=0x28) addr:0x0201f670
-func_0201f698 kind:function(arm,size=0x10) addr:0x0201f698
+FileEntry_SetBackupActivityMarker kind:function(arm,size=0x10) addr:0x0201f698
 FileEntry_LoadIndicesAndResetSlots kind:function(arm,size=0x13c) addr:0x0201f6a8
 FileEntry_GetFileSizeByPath kind:function(arm,size=0x30) addr:0x0201f7e4
 FileEntry_ReadFileBlocking kind:function(arm,size=0x3c) addr:0x0201f814
@@ -7824,7 +7824,7 @@ data_0212876c kind:bss addr:0x0212876c
 gEfxInstanceContextStateSnapshotStorage kind:bss addr:0x02128770
 gEfxInstanceRotationOffsetSnapshot kind:bss addr:0x02128780
 data_0212878c kind:bss addr:0x0212878c
-data_02128790 kind:bss addr:0x02128790
+gEfxContextInstanceStateCopy kind:bss addr:0x02128790
 gEfxInstanceColorModulationSnapshot kind:bss addr:0x021287a0
 data_021287a4 kind:bss addr:0x021287a4
 gEfxExternalAttachmentBattleSlotInput kind:bss addr:0x02128850

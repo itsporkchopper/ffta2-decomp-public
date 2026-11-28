@@ -3060,7 +3060,7 @@ src/main/FileEntry_WakeReadThread.c:
     complete
     .text       start:0x0201f670 end:0x0201f698
 
-src/main/func_0201f698.c:
+src/main/FileEntry_SetBackupActivityMarker.c:
     complete
     .text       start:0x0201f698 end:0x0201f6a8
 
