@@ -1,0 +1,86 @@
+field	Shop_RunRecipeSelectionMenu|field:ShopRecipeGroupWindowLinkAccess.list|list	recipeGroupList	keep	Original OV008 loads the child word at 0x88 for the modal parent and hit testing after Shop_BuildRecipeGroupList configures its grid.
+field	Shop_RunRecipeSelectionMenu|field:ShopRecipeGroupRecordAccess.w4|w4	recipeGroupData	keep	Shop_BuildRecipeGroupList stores the Shop_GetRecipeGroupData result at record 0x4 and ingredient selectability reads its recipe IDs.
+field	Shop_RunRecipeSelectionMenu|field:ShopRecipeRuntimeAccess.pad1716|pad1716	recipeGroupScrollRow	keep	Original group-list setup clamps the byte at 0x1716 and supplies it as the scroll-row argument to UiList_SetScrollAndSelection.
+param	Shop_RunRecipeSelectionMenu|param:Msg_LoadGroup|a	heapId	keep	The original message loader allocates its group buffer from this heap ID.
+param	Shop_RunRecipeSelectionMenu|param:Msg_LoadGroup|b	messageGroupId	keep	The original loader uses this group ID for lookup and the packed-file member index.
+param	Shop_RunRecipeSelectionMenu|param:Sound_HasCommonBank|a	bankMask	keep	The original receiver tests the selected common-bank bits against loaded player pointers.
+param	Shop_RunRecipeSelectionMenu|param:Sound_RequestCommonBanks|a	bankMask	keep	The original wrapper forwards this common-bank bit mask unchanged to the loader.
+param	Shop_RunRecipeSelectionMenu|param:Sound_FinishCommonBankLoads|a	bankMask	keep	The original receiver polls archive loading for each selected common-bank bit.
+param	Shop_RunRecipeSelectionMenu|param:ResourceHeap_Alloc|a	heapId	keep	The original receiver selects the resource heap using this ID.
+param	Shop_RunRecipeSelectionMenu|param:ResourceHeap_Alloc|b	sizeBytes	keep	The original receiver rounds this byte size to four-byte alignment before allocation.
+param	Shop_RunRecipeSelectionMenu|param:MI_CpuFill8|p	destination	keep	The original calls clear the shop allocation and selector initialization buffer through this destination.
+param	Shop_RunRecipeSelectionMenu|param:MI_CpuFill8|v	fillValue	keep	The original caller passes zero as the byte-fill value.
+param	Shop_RunRecipeSelectionMenu|param:MI_CpuFill8|n	byteCount	keep	The original caller supplies 0x18c0 and 0x88 as the exact fill lengths.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_Create|a	existingObject	keep	The original receiver reuses this object when nonzero and allocates a new object for the zero passed here.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_Create|b	objectSizeBytes	keep	The original calls allocate the group, help and selection-text objects with their exact byte sizes.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_Create|fn	messageHandler	keep	The original third argument installs the corresponding shop message handler in the object record.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_Create|d	initializationData	keep	The original receiver forwards this initialization-data carrier to UiObj_InitRecord.
+param	Shop_RunRecipeSelectionMenu|param:Shop_BuildRecipeGroupList|w	groupWindow	keep	The original receiver configures this window list child and refreshes its linked help window.
+param	Shop_RunRecipeSelectionMenu|param:SaveData_GetFlag|a	flagIndex	keep	The original receiver selects the requested saved flag by its numeric index.
+param	Shop_RunRecipeSelectionMenu|param:MenuTransition_Start|a	transitionId	keep	The original receiver stores this transition ID in the task state before invoking the transition dispatcher.
+param	Shop_RunRecipeSelectionMenu|param:MenuTransition_Start|o	transitionTask	keep	The original receiver runs on this task when supplied and creates a task for the zero argument used on the asynchronous path.
+param	Shop_RunRecipeSelectionMenu|param:Shop_SetPreviewRecipeGroup|a	recipeGroupId	keep	The original receiver stores the recipe-group ID in preview state and resolves its ingredient choices.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_ShowModalMessage|o	yieldTask	keep	The original modal helper calls this task yield callback while waiting for the message object to close.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_ShowModalMessage|a	parentWidget	keep	The original helper disables and restores this widget hit testing around its modal message.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_ShowModalMessage|b	messageId	keep	The original helper forwards this message ID to message-window creation.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_ShowModalMessage|d	soundControl	keep	The original helper narrows this physical argument to a signed byte before forwarding the message sound control.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_ShowModalMessage|e	titleSelector	keep	The original helper forwards this argument to the message constructor title-selector word.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_SetHitTestEnabled|a	widget	keep	The original receiver updates this widget hit-test bit and its hit rectangles.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_SetHitTestEnabled|b	enabled	keep	The original receiver narrows this argument to the enabled value stored in the widget and its hit rectangles.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_TestRegistryAbsence|p	targetAddress	keep	The original receiver compares this address with registered objects while retaining its zero-address all-entries behavior.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_RequestDestroy|p	widget	keep	The original receiver requests destruction or a hide transition for this widget.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_SetSelectionConfirmationSuppressed|a	suppressionValue	keep	The original receiver stores the low byte in the shared selection-confirmation suppression flag.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_SetCategoryFilterBit|p	selectorState	keep	The original receiver sets a bit in the category-filter halfword at state 0x86.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_SetCategoryFilterBit|a	categoryIndex	keep	The original receiver shifts one by this category index when setting its filter bit.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_ClearCategoryFilterBit|p	selectorState	keep	The original receiver clears a bit in the category-filter halfword at state 0x86.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_ClearCategoryFilterBit|a	categoryIndex	keep	The original receiver shifts one by this category index when clearing its filter bit.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_CreateWindow|a	layoutHandle	keep	The original constructor packages this shared-layout handle in the selector creation arguments.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_CreateWindow|p	initialState	keep	The original constructor packages this pointer to the prepared 0x88-byte selector state without changing its physical return ABI.
+param	Shop_RunRecipeSelectionMenu|param:Shop_UpdateRecipeIngredientSelectability|p	itemSelector	keep	The original receiver applies per-item selectability updates through this selector.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_SetWindowInputEnabled|p	itemSelector	keep	The original receiver validates this selector kind before changing its input state.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_SetWindowInputEnabled|a	enabled	keep	The original receiver forwards this enabled value after checking the selector kind.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_IsReady|p	itemSelector	keep	The original receiver reads this selector ready bit and preserves its ready result for a null pointer.
+param	Shop_RunRecipeSelectionMenu|param:Shop_SetPreviewIngredientSlot|a	ingredientSlot	keep	The original receiver narrows this argument to the selected preview ingredient slot byte.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_TryConsumeResult|p	itemSelector	keep	The original receiver checks this selector kind before consuming its pending result.
+param	Shop_RunRecipeSelectionMenu|param:ItemSelect_TryConsumeResult|ev	resultOut	keep	The original receiver forwards this event-output pointer to ItemSelect_ConsumeResult.
+param	Shop_RunRecipeSelectionMenu|param:Shop_RequestWindowDestroyAndWait|p	windowPointer	keep	The original helper destroys the pointed-to window, waits for registry absence and clears the caller pointer.
+param	Shop_RunRecipeSelectionMenu|param:Shop_RequestWindowDestroyAndWait|o	yieldTask	keep	The original helper invokes this task yield callback while waiting for destruction.
+param	Shop_RunRecipeSelectionMenu|param:Shop_CloseItemSelector|o	yieldTask	keep	The original helper invokes this task yield callback while waiting for the selector tree to close.
+param	Shop_RunRecipeSelectionMenu|param:Shop_CloseItemSelector|h	itemSelector	keep	The original helper closes and destroys this selector and preserves its physical zero return.
+param	Shop_RunRecipeSelectionMenu|param:Shop_GetPreviewIngredientBySlot|a	ingredientSlot	keep	The original receiver reads the selected preview ingredient halfword for slot indices below three.
+param	Shop_RunRecipeSelectionMenu|param:Shop_SetPreviewIngredient|p	itemSelector	keep	The original receiver forwards this selector to selected-item update calls while replacing or clearing the preview ingredient.
+param	Shop_RunRecipeSelectionMenu|param:Shop_SetPreviewIngredient|a	itemId	keep	The original receiver stores this item ID in the selected ingredient slot and uses zero to clear it.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_OpenMessageWindow|a	messageId	keep	The original receiver narrows this message ID to a halfword before message-record lookup.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_OpenMessageWindow|c	soundControl	keep	The original receiver uses this signed sound control to gate input setup and positive menu sound playback.
+param	Shop_RunRecipeSelectionMenu|param:MenuText_OpenMessageWindow|d	titleSelector	keep	The original receiver stores this value in the framed-window title-selector word at 0x18.
+param	Shop_RunRecipeSelectionMenu|param:Shop_WaitForChoiceConfirmation|o	yieldTask	keep	The original receiver invokes this task yield callback until the choice object confirms or cancels.
+param	Shop_RunRecipeSelectionMenu|param:Shop_WaitForChoiceConfirmation|h	messageObjectId	keep	The original receiver polls this object state and accepts choice index zero on confirmation.
+param	Shop_RunRecipeSelectionMenu|param:Obj_GetStateById|h	objectId	keep	The original receiver finds this object ID before reporting its state.
+param	Shop_RunRecipeSelectionMenu|param:Obj_DestroyById|h	objectIdPointer	keep	The original caller passes the address of each message object ID for destruction and invalidation.
+param	Shop_RunRecipeSelectionMenu|param:SaveData_SetFlag|a	flagIndex	keep	The original receiver clamps this saved flag index before the bit-array update.
+param	Shop_RunRecipeSelectionMenu|param:SaveData_SetFlag|b	flagValue	keep	The original receiver forwards this value to the saved flag bit-array update.
+param	Shop_RunRecipeSelectionMenu|param:MenuTransition_SetCompletionHold|a	holdValue	keep	The original setter writes this value to the transition completion-hold word.
+param	Shop_RunRecipeSelectionMenu|param:MenuTransition_SetBlackFadeEnabled|a	enabled	keep	The original setter writes this value to the black-fade enable word.
+param	Shop_RunRecipeSelectionMenu|param:ItemInfo_SetItem|a	itemId	keep	The original caller supplies the pending recipe result item to the item-info view.
+param	Shop_RunRecipeSelectionMenu|param:ItemMenu_SetItemListingFlag|a	itemId	keep	The original receiver clamps this item ID before setting its listing flag.
+param	Shop_RunRecipeSelectionMenu|param:ItemMenu_SetItemListingFlag|b	enabled	keep	The original receiver forwards this value to the item listing bit-array setter.
+param	Shop_RunRecipeSelectionMenu|param:ItemMenu_SetEquipmentRowIndicatorFlag|a	itemId	keep	The original receiver validates this item ID before updating its equipment-row indicator bit.
+param	Shop_RunRecipeSelectionMenu|param:ItemMenu_SetEquipmentRowIndicatorFlag|b	enabled	keep	The original receiver uses this nonzero test to set or clear the item indicator bit.
+param	Shop_RunRecipeSelectionMenu|param:Text_LoadInlineItemIcon|a	itemId	keep	The original receiver uses this item ID when starting the inline icon texture read.
+param	Shop_RunRecipeSelectionMenu|param:Text_LoadInlineItemIcon|b	iconSlot	keep	The original receiver indexes the inline icon texture and palette resources with this slot.
+param	Shop_RunRecipeSelectionMenu|param:Text_SetPrimaryArgument|a	argumentValue	keep	The original receiver writes this value to the primary encoded-text argument word.
+param	Shop_RunRecipeSelectionMenu|param:Obj_TranslateById|h	objectId	keep	The original receiver selects the message, framed or list window by this object ID.
+param	Shop_RunRecipeSelectionMenu|param:Obj_TranslateById|a	deltaX	keep	The original receiver forwards this horizontal translation argument to the selected window implementation.
+param	Shop_RunRecipeSelectionMenu|param:Obj_TranslateById|b	deltaY	keep	The original receiver forwards this vertical translation argument including the original negative 0x20 word passed here.
+param	Shop_RunRecipeSelectionMenu|param:Obj_SetTextAdvanceInputSuppressedById|h	objectId	keep	The original receiver selects the supported window by this object ID.
+param	Shop_RunRecipeSelectionMenu|param:Obj_SetTextAdvanceInputSuppressedById|a	suppressionBitValue	keep	The original receiver assigns this value to the text-advance input suppression bit.
+param	Shop_RunRecipeSelectionMenu|param:UiObj_ShowTree|p	rootWidget	keep	The original receiver starts the show transition on this root and traverses its child widgets.
+param	Shop_RunRecipeSelectionMenu|param:Text_ReleaseInlineItemIconResources|a	iconSlot	keep	The original receiver frees the texture and palette resources indexed by this inline icon slot.
+param	Shop_RunRecipeSelectionMenu|param:UiTextPanel_GetTouchStateById|a	panelId	keep	The original receiver finds this panel ID before polling its enabled touch state.
+param	Shop_RunRecipeSelectionMenu|param:MsgGroup_Unload|a	messageGroupId	keep	The original receiver converts this message-group ID to its group-entry lookup key.
+param	Shop_RunRecipeSelectionMenu|param:Sound_UnloadCommonBanks|a	bankMask	keep	The original caller releases the common-bank bit mask only when this task loaded it.
+param	Shop_RunRecipeSelectionMenu|param:Shop_RunRecipeMenuExitSequence|o	yieldTask	keep	The original caller passes the task used by the recipe-menu exit sequence.
+param	Shop_RunRecipeSelectionMenu|param:ResourceHeap_Free|a	heapId	keep	The original receiver selects the resource heap for the address being freed.
+param	Shop_RunRecipeSelectionMenu|param:ResourceHeap_Free|p	allocation	keep	The original receiver frees this allocation address from the selected resource heap.
+local	Shop_RunRecipeSelectionMenu|local:Shop_RunRecipeSelectionMenu:line130|buf	itemSelectorInitialState	keep	Original OV008 clears the 0x88-byte stack buffer, writes category-filter bits and initial halfwords, and passes its address to ItemSelect_CreateWindow.
+local	Shop_RunRecipeSelectionMenu|local:Shop_RunRecipeSelectionMenu:line139|sp08	ingredientSelectionPromptPending	keep	Original OV008 sets this word before ingredient selection and clears it when the guarded first successful-selection prompt is displayed.

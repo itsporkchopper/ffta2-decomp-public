@@ -1,0 +1,30 @@
+field	WorldMap_Init|field:AirLineTextureFileAccess.s0|s0	width	keep	The original LDRSH at texture offset 0 is copied to descriptor offset 2 and the texture receiver uses that halfword as width.
+field	WorldMap_Init|field:AirLineTextureFileAccess.s2|s2	height	keep	The original signed texture halfword at offset 2 supplies descriptor height and the airline Y placement and draw height.
+field	WorldMap_Init|field:AirLineTextureFileAccess.b4|b4	textureFormat	keep	The original LDRSB at texture offset 4 supplies descriptor byte 6 and UiTexture_ResolveHardwareFormat switches on that byte.
+field	WorldMap_Init|field:AirLineTextureFileAccess.s6|s6	paletteByteCount	keep	The original LDRSH at texture offset 6 is the byte-count argument to UiTexture_AddPaletteFromMemory.
+field	WorldMap_Init|field:AirLineTextureFileAccess.d|d	pixelDataPrefix	keep	The original uses texture data plus 0x10 for pixels and adds paletteByteOffset to that same prefix for palette upload.
+field	WorldMap_Init|field:WorldMapPointTableAccess.pts|pts	points	keep	The original adds 8 to the point resource and indexes four-byte XY pairs with an unchecked signed mapping byte.
+field	WorldMap_Init|field:TextureCreateDescriptorAccess.b|b	width	keep	The original descriptor halfword at offset 2 reaches the texture width field used by UiTexture_GetWidthExponent.
+field	WorldMap_Init|field:TextureCreateDescriptorAccess.c|c	height	keep	The original descriptor halfword at offset 4 carries the signed texture height into the pixel-buffer constructor.
+field	WorldMap_Init|field:TextureCreateDescriptorAccess.d|d	textureFormat	keep	The original descriptor byte at offset 6 carries the texture format consumed by UiTexture_ResolveHardwareFormat.
+field	WorldMap_Init|field:WorldMapInitAccess.fe8|fe8	airLineTexture	keep	The original stores the pixel-buffer constructor result at owner offset 0xe8 and the airline handler draws that texture.
+field	WorldMap_Init|field:WorldMapInitAccess.f170|f170	airLineWindow	keep	The original stores the UI object created with WorldMap_HandleAirLineMessage at offset 0x170 and shows it.
+field	WorldMap_Init|field:WorldMapInitAccess.f190|f190	sceneUiUpdateTask	keep	The original stores the Task_Create return for Scene_UpdateUiTask at owner offset 0x190.
+field	WorldMap_Init|field:WorldMapInitAccess.f194|f194	sceneUiDrawTask	keep	The original stores the Task_Create return for Scene_DrawUiTask at owner offset 0x194.
+field	WorldMap_Init|field:WorldMapInitAccess.f198|f198	deferredTransferFreeTask	keep	The original stores the Task_Create return for GraphicsTransferQueue_FreeDeferredSourcesTask at offset 0x198.
+field	WorldMap_Init|field:WorldMapInitAccess.f19c|f19c	sceneProjectionSetupTask	keep	The original stores the Task_Create return for Scene3D_SetupProjection at offset 0x19c.
+field	WorldMap_Init|field:WorldMapInitAccess.f1a0|f1a0	effectUpdateTask	keep	The original stores the Task_Create return for Efx_UpdateFrameTask at offset 0x1a0.
+field	WorldMap_Init|field:WorldMapInitAccess.f1a4|f1a4	rootTreeUpdateTask	keep	The original stores the Task_Create return for UiObj_UpdateRootTreesTask at offset 0x1a4.
+field	WorldMap_Init|field:WorldMapInitAccess.f1a8|f1a8	rootTreeRenderTask	keep	The original stores the Task_Create return for UiObj_RenderOrthographicRootTreesTask at offset 0x1a8.
+field	WorldMap_Init|field:WorldMapInitAccess.f1ac|f1ac	graphicsSubmitTask	keep	The original stores the Task_Create return for Graphics_SubmitFrameCommandsTask at offset 0x1ac.
+field	WorldMap_Init|field:WorldMapInitAccess.f2d8|f2d8	requestedMarkerSequence	keep	The original initializes offset 0x2d8 and the transform updater uses its value as the requested marker sequence.
+field	WorldMap_Init|field:WorldMapInitAccess.f2dc|f2dc	cachedMarkerSequence	keep	The original and transform updater copy the requested sequence to offset 0x2dc before playback without active-sequence readback.
+field	WorldMap_Init|field:WorldMapInitAccess.h8388|h8388	nodeLabelTextObjectId	keep	The initializer stores -1 here and the original node-info updater stores TextObject_CreateWithGlyphUpload return at offset 0x8388.
+field	WorldMap_Init|field:WorldMapInitAccess.f8470|f8470	backgroundSoundPlayerHandle	keep	The original stores EventAudio_LoadMidi return at offset 0x8470 then waits on and starts that same handle.
+field	WorldMap_Init|field:WorldMapInitAccess.h8880|h8880	airLineMapX	keep	The original stores mapped point X minus 4 at offset 0x8880 and the airline handler subtracts the X scroll divided by 4096.
+field	WorldMap_Init|field:WorldMapInitAccess.h8882|h8882	airLineMapY	keep	The original stores mapped point Y minus texture height plus 4 and the airline handler subtracts the Y scroll divided by 4096.
+field	WorldMap_Init|field:WorldMapInitAccess.h8884|h8884	airLineFullWidth	keep	The original stores 0xc8 here and the airline handler subtracts the current drawn width from this signed full-width halfword.
+field	WorldMap_Init|field:WorldMapInitAccess.h8886|h8886	airLineHeight	keep	The original stores the signed texture height here and the airline handler supplies it as quad height and texture extent.
+local	WorldMap_Init|local:WorldMap_Init:line292|i	areaPointIndex	keep	The original sign-extends mapping entry 9 before using it as an unchecked point-pair index.
+local	WorldMap_Init|local:WorldMap_Init:line294|x	areaPointX	keep	The original reads the selected signed X halfword before subtracting 4 for airline placement.
+local	WorldMap_Init|local:WorldMap_Init:line377|a	savedAreaId	keep	The original retains saved variable 0x16 in r4 and passes it as the first cursor-reset argument after a second saved-variable read.

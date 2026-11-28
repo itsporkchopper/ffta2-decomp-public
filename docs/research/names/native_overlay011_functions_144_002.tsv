@@ -1,0 +1,1 @@
+func	func_ov011_0214281c	MenuUnitList_GetEntryNoticeTrigger	keep	The OV011 getter returns the runtime-cleared and conditionally latched word at 0x140 whose sole qualified caller selects the entry-notice window through states 0x22 and 0x19 after its entry-mode overrides.

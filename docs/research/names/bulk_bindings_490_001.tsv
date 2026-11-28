@@ -1,0 +1,68 @@
+param	BattleResult_BuildUnitPresentation|param:Unit_TestFlag|id	unit	keep	The original receiver obtains this unit flag array through property 0x27.
+param	BattleResult_BuildUnitPresentation|param:Unit_TestFlag|k	flagIndex	keep	The original receiver forwards this index to BitArray_Test.
+param	BattleResult_BuildUnitPresentation|param:Battle_FindUnitFollowupAction|a	stateChangeAndFollowupContext	keep	The original receiver traverses the next-linked follow-up list rooted at context 0x8.
+param	BattleResult_BuildUnitPresentation|param:Battle_FindUnitFollowupAction|id	unit	keep	The original receiver compares this unit with queued record 0x10.
+param	BattleResult_BuildUnitPresentation|param:abs|a	value	keep	The original call supplies a sign-extended presentation halfword to integer absolute value.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_UsesBasicAttackResourceRecovery|a	abilityId	keep	The original receiver requires ability 0x31f before checking the weapon recovery attribute.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_UsesBasicAttackResourceRecovery|b	weaponItemId	keep	The original receiver forwards this item ID to the named item recovery-attribute predicate.
+param	BattleResult_BuildUnitPresentation|param:BattleCalc_CallFunction|p	calculationContext	keep	The original receiver selects the VM and class-specific program descriptor through this calculation context.
+param	BattleResult_BuildUnitPresentation|param:BattleCalc_CallFunction|a	programClassIndex	keep	The original receiver indexes its program descriptors with this class selector.
+param	BattleResult_BuildUnitPresentation|param:BattleCalc_CallFunction|b	functionIndex	keep	The original receiver forwards this function index to ScriptVm_CallFunction.
+param	BattleResult_BuildUnitPresentation|param:BattleCalc_CallFunction|c	argumentFormat	keep	The original receiver forwards this argument descriptor to ScriptVm_PushArgumentsV.
+param	BattleResult_BuildUnitPresentation|param:MI_CpuCopy8|d	source	keep	The original first physical copy argument addresses the source result flag words.
+param	BattleResult_BuildUnitPresentation|param:MI_CpuCopy8|s	destination	keep	The original second physical copy argument addresses the destination presentation flag words.
+param	BattleResult_BuildUnitPresentation|param:MI_CpuCopy8|n	byteCount	keep	Both original flag-set copies transfer exactly twelve bytes using this count.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_GetOutcomeFlags|a	effectResults	keep	The original wrapper passes this complete effect-result array to outcome aggregation.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_GetOutcomeFlags|n	effectResultCount	keep	The original wrapper preserves this signed effect-result count for outcome aggregation.
+param	BattleResult_BuildUnitPresentation|param:AbilityData_GetRecord|a	abilityId	keep	The original receiver uses this ability ID to select its clamped data-table record.
+param	BattleResult_BuildUnitPresentation|param:Unit_GetDataProperty|id	unit	keep	The original receiver resolves data properties through this unit template and type indices.
+param	BattleResult_BuildUnitPresentation|param:Unit_GetDataProperty|k	propertyId	keep	The original receiver forwards this property selector to UnitData_GetProperty.
+param	BattleResult_BuildUnitPresentation|param:BattleScript_CallUnitPresentationFallbackHook|p	entryScriptContext	keep	The original receiver loads the VM from this entry-script context before calling function five.
+param	BattleResult_BuildUnitPresentation|param:BattleScript_CallUnitPresentationFallbackHook|a	sourceUnit	keep	The original caller forwards its source unit as the first fallback-hook unit argument.
+param	BattleResult_BuildUnitPresentation|param:BattleScript_CallUnitPresentationFallbackHook|id	presentationUnit	keep	The original caller forwards the presentation recipient as the second fallback-hook unit argument.
+param	BattleResult_BuildUnitPresentation|param:BattleScript_CallUnitPresentationFallbackHook|b	abilityId	keep	The original receiver pushes this ability ID as the third fallback-hook argument.
+field	BattleResult_BuildUnitPresentation|field:A.b0c|b0c	valueChannel	keep	The original channel byte selects the independent channel-one or channel-two sum in BattleResult_SumPresentationValueChanges.
+field	BattleResult_BuildUnitPresentation|field:A.b0d|b0d	valueOperation	keep	The original operation byte selects signed-halfword addition for one and subtraction for two in the presentation sum consumer.
+field	BattleResult_BuildUnitPresentation|field:A.v|v	valueMagnitude	keep	The original signed-halfword value is sign-tested before operation reversal and absolute-value halfword storage with signed-minimum wrapping preserved.
+type	BattleResult_BuildUnitPresentation|type|A	UnitPresentationValueEntry	keep	The unchanged four-byte entry comprises channel and operation bytes followed by a signed value halfword.
+field	BattleResult_BuildUnitPresentation|field:E.w0|w0	outcomeFlags	keep	The original result word at 0x0 is merged into presentation outcomes before the pass filter and drives subsequent outcome tests.
+field	BattleResult_BuildUnitPresentation|field:E.w4|w4	hitChancePercent	keep	The matched producer evaluates hit chance into result 0x4 and compares that value with the percentage threshold 100.
+field	BattleResult_BuildUnitPresentation|field:E.w8|w8	effectValue	keep	The original result word at 0x8 supplies the effect value narrowed to a signed presentation halfword.
+field	BattleResult_BuildUnitPresentation|field:E.wc|wc	operationFunctionIndex	keep	The matched producer stores the selected operation function index in result 0xc before its later operation routing.
+field	BattleResult_BuildUnitPresentation|field:E.b4|b4	selfEffectRecord	keep	The original metadata bit 0x10 distinguishes self-effect records and is set or cleared by the producer self-effect path.
+field	BattleResult_BuildUnitPresentation|field:E.w28|w28	effectIndexAndFlags	keep	The producer combines a low-nibble effect index with independent control flags in the result word at 0x28.
+type	BattleResult_BuildUnitPresentation|type|E	UnitPresentationEffectResultView	keep	The unchanged 0x2c-byte view covers the complete effect-result record with its six flag words and final metadata word.
+field	BattleResult_BuildUnitPresentation|field:IX.idx|idx	valueEntryCount	keep	Original 0x02075c90 increments only the low-byte count with eight-bit wrapping while preserving its upper halfword controls.
+type	BattleResult_BuildUnitPresentation|type|IX	UnitPresentationValueCountBitsView	keep	The unchanged two-byte view separates the low-byte append count from its raw upper control byte.
+field	BattleResult_BuildUnitPresentation|field:O.w0|w0	outcomeFlags	keep	The original presentation outcome word accumulates each visited result outcome before the self-effect inclusion filter.
+field	BattleResult_BuildUnitPresentation|field:O.h4|h4	presentationFlags	keep	The original halfword accumulates mapped presentation flags and receives marker 0x80 for an empty included outcome.
+field	BattleResult_BuildUnitPresentation|field:O.h6|h6	weaponId	keep	The original caller stores the weapon ID at presentation 0x6 and forwards that same halfword as the recovery predicate item argument.
+field	BattleResult_BuildUnitPresentation|field:O.h8|h8	valueCountAndFlags	keep	The original halfword retains upper controls while its low byte indexes value entries and wraps on increment.
+field	BattleResult_BuildUnitPresentation|field:O.ha|ha	presentationAnimationId	keep	The original halfword at 0xa receives the requested animation followed by the exact outcome and empty-result replacements.
+field	BattleResult_BuildUnitPresentation|field:O.a|a	valueEntries	keep	The original low-byte count appends channel-operation-value entries through this unchanged four-entry view with unchecked indexing preserved.
+type	BattleResult_BuildUnitPresentation|type|O	UnitPresentationPrefixView	keep	The unchanged 0x34-byte prefix preserves its four-entry view and two flag sets within the original 0x38-byte presentation stride.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|g	battleContext	keep	Original physical r0 supplies calculation context 0xc46c, entry-script context 0xc494 and the script-result flag word.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|out	presentationOut	keep	Original physical r1 supplies the presentation prefix receiving outcomes, control flags, value entries and the selected animation.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|arr	effectResults	keep	Original physical r2 supplies the result array traversed at the exact stride 0x2c.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|count	effectResultCount	keep	Original physical r3 supplies the signed result-loop bound and the full-array outcome aggregation count.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a5	resultAnimationId	keep	The original halfword initializes the selected animation and gates outcome-based replacement only when below 0xff.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a6	emptyResultAnimationId	keep	The original halfword supplies the empty-outcome animation before the separate raw metadata override.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a7	selfEffectPass	keep	The original zero versus nonzero argument selects records with matching self-effect metadata bit four.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a8	secondaryPresentationPhase	keep	The original nonzero argument searches for the first phase marker while zero stops processing at that marker.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a9	sourceUnit	keep	The original caller forwards its source unit or zero to recovery calculations and the fallback script hook.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|id	presentationUnit	keep	The original unit argument supplies flag tests, follow-up lookup and the presentation recipient in calculation and fallback hooks.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a11	weaponItemId	keep	The original halfword argument is forwarded unchanged as the weapon item to the basic-attack recovery predicate.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a12	abilityId	keep	The original ability ID selects the ability record and is forwarded to the recovery predicate and fallback hook.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a13	commandId	keep	The original action-descriptor command ID is halfword-loaded and tested for zero before recovery calculation.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a14	stateChangeAndFollowupContext	keep	The original argument supplies the context whose list at 0x8 is searched for this unit follow-up.
+param	BattleResult_BuildUnitPresentation|param:BattleResult_BuildUnitPresentation|a15	fallbackHookEnabled	keep	The original nonzero gate enables the fallback hook after the no-included-outcome test.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line43|i	effectResultIndex	keep	The original signed index traverses 0x2c-byte results and retains the exact index-zero flag-copy special case.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line44|j	phaseSearchIndex	keep	The original signed scan index locates the first result carrying the secondary-phase marker.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line45|neg	valueIsNegative	keep	The original latch records the narrowed signed-halfword value being negative before operation reversal.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line46|flagC	noIncludedOutcome	keep	The original latch clears only after a record matches the self-effect pass and has outcome bits beyond the phase marker.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line48|flagA	suppressResultAnimation	keep	The original latch suppresses the selected animation only inside the outcome-based replacement branch.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line49|e	effectResult	keep	The original pointer selects the current complete 0x2c-byte effect result.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line50|r4	aggregateOutcomeFlags	keep	The original word retains full-array aggregated outcome flags for the final animation selection.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line51|p	abilityRecord	keep	The original pointer retains the ability data record used by the animation-selection bit test.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line52|k	valueEntryIndex	keep	The original temporary retains the low-byte value-entry index across signed-value normalization.
+local	BattleResult_BuildUnitPresentation|local:BattleResult_BuildUnitPresentation:line53|m	flagWordIndex	keep	The original unsigned index merges exactly three words in each presentation flag set.
