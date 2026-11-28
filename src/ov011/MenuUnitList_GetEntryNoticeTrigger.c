@@ -10,6 +10,6 @@ typedef struct {
 
 extern G gMenuUnitListRuntimeHeader;
 
-u32 func_ov011_0214281c(void) {
+u32 MenuUnitList_GetEntryNoticeTrigger(void) {
     return gMenuUnitListRuntimeHeader.w140;
 }

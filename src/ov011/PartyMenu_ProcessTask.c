@@ -80,7 +80,7 @@ extern void PartyMenu_TryResumeListHitTesting(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetMode(s32);
 extern s32 PartyMenu_GetEntryMode(void);
-extern s32 func_ov011_0214281c(void);
+extern s32 MenuUnitList_GetEntryNoticeTrigger(void);
 extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
 extern void PartyMenu_LoadViewMessageGroups(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuTaskContextAccess *);
@@ -237,7 +237,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             context->b612 = 4;
             context->messageId = 0xcb93;
             context->resumeTaskState = 0x21;
-        } else if (func_ov011_0214281c() != 0) {
+        } else if (MenuUnitList_GetEntryNoticeTrigger() != 0) {
             context->b612 = 4;
             context->messageId = 0xcb9e;
             context->resumeTaskState = 0x22;

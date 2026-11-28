@@ -12,7 +12,7 @@ typedef struct {
     u8 pad[0x80];
     u32 helpWindow;
     u32 pad84;
-    u32 list;
+    u32 recipeGroupList;
 } ShopRecipeGroupWindowLinkAccess;
 
 typedef struct {
@@ -39,14 +39,14 @@ typedef struct {
 typedef struct {
     u16 recipeGroupId;
     u16 pad;
-    u32 w4;
+    u32 recipeGroupData;
     s32 optionStates[10];
 } ShopRecipeGroupRecordAccess;
 
 typedef struct {
     u32 state;
     u8 pad4[0x1714 - 4];
-    u8 recipeGroupCount, selectedRecipeGroupIndex, pad1716, groupCloseRequested;
+    u8 recipeGroupCount, selectedRecipeGroupIndex, recipeGroupScrollRow, groupCloseRequested;
     u8 pad1718[0x18b2 - 0x1718];
     u8 flag18b2, ingredientChoiceCount, selectedChoiceIndex;
     s8 selectedIngredientSlot;
@@ -58,76 +58,76 @@ extern ShopRecipeRuntimeAccess *gShop;
 #define G ((u8 *)gShop)
 #define ENT(i) ((ShopRecipeGroupRecordAccess *)(G + 0x334))[i]
 
-extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
+extern s32 Msg_LoadGroup(u32 heapId, s32 messageGroupId, u32 c);
 extern u32 MsgGroup_PollAllPendingLoads(void);
-extern u32 Sound_HasCommonBank(u32 a);
-extern void Sound_RequestCommonBanks(u32 a);
-extern u32 Sound_FinishCommonBankLoads(u32 a);
-extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern ShopRecipeGroupWindowLinkAccess *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
-extern void Shop_BuildRecipeGroupList(ShopRecipeGroupWindowLinkAccess *w);
-extern u32 SaveData_GetFlag(u32 a);
-extern void MenuTransition_Start(u32 a, ShopRecipeTaskAccess *o);
-extern void Shop_SetPreviewRecipeGroup(u32 a);
-extern void MenuText_ShowModalMessage(ShopRecipeTaskAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
-extern u32 UiObj_TestRegistryAbsence(void *p);
-extern void UiObj_RequestDestroy(void *p);
+extern u32 Sound_HasCommonBank(u32 bankMask);
+extern void Sound_RequestCommonBanks(u32 bankMask);
+extern u32 Sound_FinishCommonBankLoads(u32 bankMask);
+extern u8 *ResourceHeap_Alloc(u32 heapId, u32 sizeBytes);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern ShopRecipeGroupWindowLinkAccess *UiObj_Create(u32 existingObject, u32 objectSizeBytes, void *messageHandler, u32 initializationData);
+extern void Shop_BuildRecipeGroupList(ShopRecipeGroupWindowLinkAccess *groupWindow);
+extern u32 SaveData_GetFlag(u32 flagIndex);
+extern void MenuTransition_Start(u32 transitionId, ShopRecipeTaskAccess *transitionTask);
+extern void Shop_SetPreviewRecipeGroup(u32 recipeGroupId);
+extern void MenuText_ShowModalMessage(ShopRecipeTaskAccess *yieldTask, u32 parentWidget, u32 messageId, u32 c, u32 soundControl, u32 titleSelector);
+extern void UiObj_SetHitTestEnabled(u32 widget, u32 enabled);
+extern u32 UiObj_TestRegistryAbsence(void *targetAddress);
+extern void UiObj_RequestDestroy(void *widget);
 extern void Shop_BeginSubDisplayPreviewTransition(u32 a);
 extern u32 Shop_IsPreviewScrollStopped(void);
 extern void Shop_BuildRecipeIngredientChoices(void);
-extern void ItemSelect_SetSelectionConfirmationSuppressed(u32 a);
-extern void ItemSelect_SetCategoryFilterBit(void *p, u32 a);
-extern void ItemSelect_ClearCategoryFilterBit(void *p, u32 a);
+extern void ItemSelect_SetSelectionConfirmationSuppressed(u32 suppressionValue);
+extern void ItemSelect_SetCategoryFilterBit(void *selectorState, u32 categoryIndex);
+extern void ItemSelect_ClearCategoryFilterBit(void *selectorState, u32 categoryIndex);
 extern u32 ItemMenu_GetSharedLayoutResource(void);
-extern void *ItemSelect_CreateWindow(u32 a, void *p);
-extern void Shop_UpdateRecipeIngredientSelectability(void *p);
-extern void ItemSelect_SetWindowInputEnabled(void *p, u32 a);
-extern u32 ItemSelect_IsReady(void *p);
-extern void Shop_SetPreviewIngredientSlot(s32 a);
-extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
-extern void Shop_RequestWindowDestroyAndWait(void **p, ShopRecipeTaskAccess *o);
-extern u32 Shop_CloseItemSelector(ShopRecipeTaskAccess *o, void *h);
+extern void *ItemSelect_CreateWindow(u32 layoutHandle, void *initialState);
+extern void Shop_UpdateRecipeIngredientSelectability(void *itemSelector);
+extern void ItemSelect_SetWindowInputEnabled(void *itemSelector, u32 enabled);
+extern u32 ItemSelect_IsReady(void *itemSelector);
+extern void Shop_SetPreviewIngredientSlot(s32 ingredientSlot);
+extern u32 ItemSelect_TryConsumeResult(void *itemSelector, void *resultOut);
+extern void Shop_RequestWindowDestroyAndWait(void **windowPointer, ShopRecipeTaskAccess *yieldTask);
+extern u32 Shop_CloseItemSelector(ShopRecipeTaskAccess *yieldTask, void *itemSelector);
 extern void Shop_UpdateRecipeSelectionTextBrightness(void);
-extern u32 Shop_GetPreviewIngredientBySlot(u32 a);
-extern void Shop_SetPreviewIngredient(void *p, u32 a);
-extern u32 MenuText_OpenMessageWindow(u32 a, u32 b, u32 c, u32 d);
-extern u32 Shop_WaitForChoiceConfirmation(ShopRecipeTaskAccess *o, u32 h);
-extern u32 Obj_GetStateById(u32 h);
-extern void Obj_DestroyById(u32 *h);
-extern void SaveData_SetFlag(u32 a, u32 b);
-extern void MenuTransition_SetCompletionHold(u32 a);
-extern void MenuTransition_SetBlackFadeEnabled(u32 a);
-extern void ItemInfo_SetItem(u32 a);
-extern void ItemMenu_SetItemListingFlag(u32 a, u32 b);
-extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32 a, u32 b);
+extern u32 Shop_GetPreviewIngredientBySlot(u32 ingredientSlot);
+extern void Shop_SetPreviewIngredient(void *itemSelector, u32 itemId);
+extern u32 MenuText_OpenMessageWindow(u32 messageId, u32 b, u32 soundControl, u32 titleSelector);
+extern u32 Shop_WaitForChoiceConfirmation(ShopRecipeTaskAccess *yieldTask, u32 messageObjectId);
+extern u32 Obj_GetStateById(u32 objectId);
+extern void Obj_DestroyById(u32 *objectIdPointer);
+extern void SaveData_SetFlag(u32 flagIndex, u32 flagValue);
+extern void MenuTransition_SetCompletionHold(u32 holdValue);
+extern void MenuTransition_SetBlackFadeEnabled(u32 enabled);
+extern void ItemInfo_SetItem(u32 itemId);
+extern void ItemMenu_SetItemListingFlag(u32 itemId, u32 enabled);
+extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32 itemId, u32 enabled);
 extern void Shop_RequestSelectedIngredientDecrements(void);
-extern u32 Text_LoadInlineItemIcon(u32 a, u32 b);
-extern void Text_SetPrimaryArgument(u32 a);
+extern u32 Text_LoadInlineItemIcon(u32 itemId, u32 iconSlot);
+extern void Text_SetPrimaryArgument(u32 argumentValue);
 extern void Sound_PlayMenuExtEffect(u32 a);
-extern void Obj_TranslateById(u32 h, u32 a, u32 b);
-extern void Obj_SetTextAdvanceInputSuppressedById(u32 h, u32 a);
+extern void Obj_TranslateById(u32 objectId, u32 deltaX, u32 deltaY);
+extern void Obj_SetTextAdvanceInputSuppressedById(u32 objectId, u32 suppressionBitValue);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
 extern ShopLinkedHelpWindowAccess *ItemMenu_CreateItemListMessageHost(void);
-extern void UiObj_ShowTree(void *p);
+extern void UiObj_ShowTree(void *rootWidget);
 extern u32 MenuTransition_IsIdle(void);
-extern void Text_ReleaseInlineItemIconResources(u32 a);
+extern void Text_ReleaseInlineItemIconResources(u32 iconSlot);
 extern u32 Touch_GetFlags(void);
 extern u32 Pad_GetPressed(void);
-extern u32 UiTextPanel_GetTouchStateById(u32 a);
+extern u32 UiTextPanel_GetTouchStateById(u32 panelId);
 extern void Sound_PlayMenuEffect(u32 a);
-extern void MsgGroup_Unload(u32 a);
-extern void Sound_UnloadCommonBanks(u32 a);
-extern void Shop_RunRecipeMenuExitSequence(ShopRecipeTaskAccess *o);
-extern void ResourceHeap_Free(u32 a, u8 *p);
+extern void MsgGroup_Unload(u32 messageGroupId);
+extern void Sound_UnloadCommonBanks(u32 bankMask);
+extern void Shop_RunRecipeMenuExitSequence(ShopRecipeTaskAccess *yieldTask);
+extern void ResourceHeap_Free(u32 heapId, u8 *allocation);
 extern void Shop_HandleRecipeGroupListMessage(void);
 extern void Shop_HandleRecipeGroupHelpMessage(void);
 extern void Shop_HandleRecipeSelectionTextMessage(void);
 
 void Shop_RunRecipeSelectionMenu(ShopRecipeTaskAccess *task, void *helpWindow, s32 i, void *a)
 {
-    u8 buf[0x88];
+    u8 itemSelectorInitialState[0x88];
     void *selectionTextWindow;
     ShopItemSelectionEventAccess selectionEvent;
     u32 exitPromptWindowId;
@@ -136,7 +136,7 @@ void Shop_RunRecipeSelectionMenu(ShopRecipeTaskAccess *task, void *helpWindow, s
     u32 initialTransitionPending;
     u32 unloadCommonBankOnExit;
     u32 confirmationPromptNeeded;
-    u32 sp08;
+    u32 ingredientSelectionPromptPending;
     s32 recipeOptionIndex;
     s32 t;
     u32 touchFlags;
@@ -206,10 +206,10 @@ e2:
     }
     if (SaveData_GetFlag(0x45) == 0) {
         task->yieldCallback(10);
-        MenuText_ShowModalMessage(task, ((ShopRecipeGroupWindowLinkAccess *)a)->list, 0xc362, 1, 0, 0);
+        MenuText_ShowModalMessage(task, ((ShopRecipeGroupWindowLinkAccess *)a)->recipeGroupList, 0xc362, 1, 0, 0);
         task->yieldCallback(10);
     }
-    UiObj_SetHitTestEnabled(((ShopRecipeGroupWindowLinkAccess *)a)->list, 1);
+    UiObj_SetHitTestEnabled(((ShopRecipeGroupWindowLinkAccess *)a)->recipeGroupList, 1);
 loopA:
     confirmationPromptNeeded = 1;
     if (UiObj_TestRegistryAbsence(a) != 0 && UiObj_TestRegistryAbsence(helpWindow) != 0) goto done;
@@ -220,7 +220,7 @@ loopA:
         }
     }
     if (gShop->state != 1) goto waitA;
-    sp08 = 1;
+    ingredientSelectionPromptPending = 1;
     UiObj_RequestDestroy(a);
     UiObj_RequestDestroy(helpWindow);
     do {
@@ -236,22 +236,22 @@ c5:
     gShop->selectedIngredientSlot = 0;
     Shop_BuildRecipeIngredientChoices();
     ItemSelect_SetSelectionConfirmationSuppressed(0);
-    MI_CpuFill8(buf, 0, 0x88);
+    MI_CpuFill8(itemSelectorInitialState, 0, 0x88);
     i = 0;
     goto c6;
 b6:
     t = i + 1;
     if (gShop->ingredientGroupCodes[0] != t && gShop->ingredientGroupCodes[1] != t && gShop->ingredientGroupCodes[2] != t) {
-        ItemSelect_ClearCategoryFilterBit(buf, (u8)t);
+        ItemSelect_ClearCategoryFilterBit(itemSelectorInitialState, (u8)t);
     } else {
-        ItemSelect_SetCategoryFilterBit(buf, (u8)t);
+        ItemSelect_SetCategoryFilterBit(itemSelectorInitialState, (u8)t);
     }
     i++;
 c6:
     if (i < 8) goto b6;
-    *(u16 *)buf = gShop->ingredientGroupCodes[0];
-    *(u16 *)(buf + 2) = 0;
-    a = ItemSelect_CreateWindow(ItemMenu_GetSharedLayoutResource(), buf);
+    *(u16 *)itemSelectorInitialState = gShop->ingredientGroupCodes[0];
+    *(u16 *)(itemSelectorInitialState + 2) = 0;
+    a = ItemSelect_CreateWindow(ItemMenu_GetSharedLayoutResource(), itemSelectorInitialState);
     Shop_UpdateRecipeIngredientSelectability(a);
     ItemSelect_SetWindowInputEnabled(a, 0);
     if (selectionTextWindow == 0) {
@@ -280,8 +280,8 @@ mainloop:
         switch (selectionEvent.eventKind) {
         case 1:
             Shop_SetPreviewIngredient(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selectedChoiceIndex * 2));
-            if (sp08 != 0 && SaveData_GetFlag(0x45) == 0) {
-                sp08 = selectionUpdatePerformed;
+            if (ingredientSelectionPromptPending != 0 && SaveData_GetFlag(0x45) == 0) {
+                ingredientSelectionPromptPending = selectionUpdatePerformed;
                 ItemSelect_SetWindowInputEnabled(a, selectionUpdatePerformed);
                 task->yieldCallback(0x1e);
                 MenuText_ShowModalMessage(task, selectionUpdatePerformed, 0xc365, 1, selectionUpdatePerformed, selectionUpdatePerformed);
