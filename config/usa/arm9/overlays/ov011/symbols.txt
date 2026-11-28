@@ -257,7 +257,7 @@ gMenuUnitListEntryCount kind:bss addr:0x02143ded
 gMenuUnitListSpriteCreationCursor kind:bss addr:0x02143dee
 gMenuUnitListSpriteCreationBatchSpan kind:bss addr:0x02143def
 gMenuSpritePaletteTintCounter kind:bss addr:0x02143df0
-data_ov011_02143df1 kind:bss addr:0x02143df1
+gMenuSpritePaletteTintCounterUnreferencedStorage kind:bss addr:0x02143df1
 gMenuSpritesContext kind:bss addr:0x02143df8
 gMenuSpritesHeapId kind:bss addr:0x02143dfc
-data_ov011_02143e00 kind:bss addr:0x02143e00
+gMenuSpritesHeapIdUnreferencedStorage kind:bss addr:0x02143e00

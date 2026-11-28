@@ -36,9 +36,9 @@ WorldMapMini_UpdateEffectTransformsAndSprites kind:function(arm,size=0xd0) addr:
 WorldMapMini_HandleCursorInput kind:function(arm,size=0x290) addr:0x02135db8
 WorldMapMini_Run kind:function(arm,size=0x88) addr:0x02136048
 gWorldMapMiniAreaElementColorSelectors kind:data(any) addr:0x021360d0
-data_ov006_021360d5 kind:data(any) addr:0x021360d5
+gWorldMapMiniAreaElementColorSelectorsUnreferencedData kind:data(any) addr:0x021360d5
 gWorldMapMiniReturnSceneSubmode kind:data(any) addr:0x02136100
-data_ov006_02136102 kind:data(any) addr:0x02136102
+gWorldMapMiniReturnSceneSubmodeUnreferencedStorage kind:data(any) addr:0x02136102
 gWorldMapMiniMiniWorldBackTextureName kind:data(any) addr:0x02136104
 gWorldMapMiniMiniWorldGraTextureName kind:data(any) addr:0x02136114
 gWorldMapMiniComFigureTextureName kind:data(any) addr:0x02136124
@@ -54,4 +54,4 @@ gWorldMapMiniSsNotRuleSelPalettePath kind:data(any) addr:0x021361b4
 gWorldMapMiniSsRulePalettePath kind:data(any) addr:0x021361d0
 gWorldMapMiniSsRuleSelPalettePath kind:data(any) addr:0x021361e4
 gWorldMapMiniRuntimeState kind:bss addr:0x02136200
-data_ov006_02136204 kind:bss addr:0x02136204
+gWorldMapMiniRuntimeStateUnreferencedStorage kind:bss addr:0x02136204

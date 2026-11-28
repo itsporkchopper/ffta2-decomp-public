@@ -188,11 +188,11 @@ src/ov004/Auction_WriteSelectionStateGlyph.c:
     complete
     .text       start:0x0213cfc4 end:0x0213d01c
 
-src/ov004/func_ov004_021359d8.c:
+src/ov004/Auction_DrawNextPointIndicationTexture.c:
     complete
     .text       start:0x021359d8 end:0x02135a2c
 
-src/ov004/func_ov004_02135a2c.c:
+src/ov004/Auction_DrawNextPointIndication2Texture.c:
     complete
     .text       start:0x02135a2c end:0x02135a80
 
@@ -436,7 +436,7 @@ src/ov004/Auction_ResetBidderSpriteStates.c:
     complete
     .text       start:0x02139fd8 end:0x0213a02c
 
-src/ov004/func_ov004_02138cfc.c:
+src/ov004/Auction_RunBidderStepsAndPresentResult.c:
     complete
     .text       start:0x02138cfc end:0x02138f3c
 
@@ -472,7 +472,7 @@ src/ov004/Auction_WriteTwoColumnTileBlock.c:
     complete
     .text       start:0x02133f94 end:0x02133fb8
 
-src/ov004/func_ov004_02133fb8.c:
+src/ov004/Auction_WriteFixedOrCopiedSixByTwoTileBlock.c:
     complete
     .text       start:0x02133fb8 end:0x02134064
 
@@ -484,7 +484,7 @@ src/ov004/Auction_WriteTwoDigitTileNumber.c:
     complete
     .text       start:0x02133eec end:0x02133f60
 
-src/ov004/func_ov004_02138430.c:
+src/ov004/Auction_DrawProgressThresholdRectPair.c:
     complete
     .text       start:0x02138430 end:0x02138514
 

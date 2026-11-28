@@ -92,7 +92,7 @@ gShopPreviewSelectedIngredientSlot kind:bss addr:0x02139b72
 gShopPreviewMatchedIndicatorGroup kind:bss addr:0x02139b73
 gShopPreviewIndicatorGroupMask kind:bss addr:0x02139b74
 gShopPreviewResultMarkerAnimationTick kind:bss addr:0x02139b75
-data_ov008_02139b76 kind:bss addr:0x02139b76
+gShopPreviewResultMarkerAnimationTickUnreferencedStorage kind:bss addr:0x02139b76
 gShopPreviewGroupLabelObjectIds kind:bss addr:0x02139b78
 gShopPreviewIngredientSlot0TextObjectId kind:bss addr:0x02139b84
 gShopPreviewIngredientSlot1TextObjectId kind:bss addr:0x02139b88
@@ -100,13 +100,13 @@ gShopPreviewIngredientSlot2TextObjectId kind:bss addr:0x02139b8c
 gShopPreviewResultTextObjectId kind:bss addr:0x02139b90
 gShopPreviewTextMessageIdCache kind:bss addr:0x02139b94
 gShopPreviewResultMessageIdCache kind:bss addr:0x02139ba0
-data_ov008_02139ba2 kind:bss addr:0x02139ba2
+gShopPreviewResultMessageIdCacheUnreferencedStorage kind:bss addr:0x02139ba2
 gShopPreviewSubObjIconFallbackBuffer kind:bss addr:0x02139ba4
 gShopPreviewYOffset kind:bss addr:0x02139ba8
 gShopPreviewScrollYStep kind:bss addr:0x02139baa
 gShopPreviewResultIconPaletteIndex kind:bss addr:0x02139bac
 gShopPreviewRenderFlags kind:bss addr:0x02139bad
-data_ov008_02139bae kind:bss addr:0x02139bae
+gShopPreviewRenderFlagsUnreferencedStorage kind:bss addr:0x02139bae
 gShopSubDisplaySpriteLoad kind:bss addr:0x02139bb0
 gShopSubDisplayObjPaletteLoad kind:bss addr:0x02139bd8
 gShopSubDisplayBgTilemapLoad kind:bss addr:0x02139bfc
@@ -115,7 +115,7 @@ gShopSubDisplayBgPaletteLoad kind:bss addr:0x02139c48
 gShopPreviewGroupLabelRightX kind:bss addr:0x02139c6c
 gShopPreviewIngredientLayoutParams kind:bss addr:0x02139c6e
 gShopPreviewTextAndIndicatorLayoutParams kind:bss addr:0x02139c7c
-data_ov008_02139c8c kind:bss addr:0x02139c8c
+gShopPreviewTextAndIndicatorLayoutParamsUnreferencedStorage kind:bss addr:0x02139c8c
 gShopSubBgIconFallbackBuffer kind:bss addr:0x02139c90
 gItemMenuAbilityPreviewContext kind:bss addr:0x02139d10
-data_ov008_02139d14 kind:bss addr:0x02139d14
+gItemMenuAbilityPreviewContextUnreferencedStorage kind:bss addr:0x02139d14

@@ -5,7 +5,7 @@ StaffRoll_CreateWindow kind:function(arm,size=0x48) addr:0x021334c4
 StaffRoll_IsWindowDone kind:function(arm,size=0x38) addr:0x0213350c
 gStaffRollFirstPageFadeInUpdateThreshold kind:data(any) addr:0x02133544
 gStaffRollLaterPageTimingThresholdsAndStopSentinel kind:data(any) addr:0x02133548
-data_ov015_0213361c kind:data(any) addr:0x0213361c
+gStaffRollLaterPageTimingThresholdsAndStopSentinelUnreferencedData kind:data(any) addr:0x0213361c
 gStaffRollBackTextureName kind:data(any) addr:0x02133640
 gStaffRollInitialTextureName kind:data(any) addr:0x0213364c
 gStaffRollTextureNameFormat kind:data(any) addr:0x02133658

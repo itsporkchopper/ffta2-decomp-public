@@ -154,17 +154,17 @@ gWirelessFoundParentBssidByte2 kind:bss addr:0x0213c252
 gWirelessFoundParentBssidByte3 kind:bss addr:0x0213c253
 gWirelessFoundParentBssidByte4 kind:bss addr:0x0213c254
 gWirelessFoundParentBssidByte5 kind:bss addr:0x0213c255
-data_ov013_0213c256 kind:bss addr:0x0213c256
+gWirelessFoundParentBssidByte5UnreferencedStorage kind:bss addr:0x0213c256
 gWirelessFoundParentCount kind:bss addr:0x0213d14c
 gWirelessUserGameInfo kind:bss addr:0x0213d150
 gWirelessConnectionPhaseBlocked kind:bss addr:0x0213d168
 gWirelessSelectedParentIndex kind:bss addr:0x0213d16c
 gWirelessHandshakeSendUpdatePending kind:bss addr:0x0213d170
-data_ov013_0213d174 kind:bss addr:0x0213d174
+gWirelessHandshakeSendUpdatePendingUnreferencedStorage kind:bss addr:0x0213d174
 gWirelessHandshakeSendSessionCounterStamp kind:bss addr:0x0213d178
-data_ov013_0213d17a kind:bss addr:0x0213d17a
+gWirelessHandshakeSendSessionCounterStampUnreferencedStorage kind:bss addr:0x0213d17a
 gWirelessHandshakeSendStage kind:bss addr:0x0213d17c
-data_ov013_0213d17d kind:bss addr:0x0213d17d
+gWirelessHandshakeSendStageUnreferencedStorage kind:bss addr:0x0213d17d
 gWirelessHandshakeParentData kind:bss addr:0x0213d184
 gWirelessHandshakeChildData kind:bss addr:0x0213d188
 gWirelessHandshakeStarted kind:bss addr:0x0213d18c
@@ -197,9 +197,9 @@ gWhParentParam kind:bss addr:0x0213e580
 gWhRecvBuffer kind:bss addr:0x0213e5e0
 gWhSendBuffer kind:bss addr:0x0213e6a0
 gWirelessWmWorkStorage kind:bss addr:0x0213e6c0
-data_ov013_0213ebdc kind:bss addr:0x0213ebdc ambiguous
-data_ov013_0213ec1c kind:bss addr:0x0213ec1c ambiguous
-data_ov013_0213ec3c kind:bss addr:0x0213ec3c ambiguous
+gWirelessWmWorkBytes51cTo55c kind:bss addr:0x0213ebdc ambiguous
+gWirelessWmWorkBytes55cTo57c kind:bss addr:0x0213ec1c ambiguous
+gWirelessWmWorkBytes57cToEnd kind:bss addr:0x0213ec3c ambiguous
 gWirelessDriverState kind:bss addr:0x0213f5c0
 bufMsgQ kind:bss addr:0x0213f5c8
 bufMsg kind:bss addr:0x0213f5e8

@@ -80,7 +80,7 @@ src/ov007/ClanPub_ApplyCurrentEntrySlotAssociations.c:
     complete
     .text       start:0x02135648 end:0x02135680
 
-src/ov007/func_ov007_02135680.c:
+src/ov007/ClanPub_RequestEntryHeaderCloseFromStateThree.c:
     complete
     .text       start:0x02135680 end:0x021356b0
 

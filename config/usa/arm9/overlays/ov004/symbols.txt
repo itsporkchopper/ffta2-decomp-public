@@ -35,7 +35,7 @@ Auction_ReleaseMainGraphics kind:function(arm,size=0xc8) addr:0x02133e24
 Auction_WriteTwoDigitTileNumber kind:function(arm,size=0x74) addr:0x02133eec
 Auction_WriteDoubleHeightTileGlyph kind:function(arm,size=0x34) addr:0x02133f60
 Auction_WriteTwoColumnTileBlock kind:function(arm,size=0x24) addr:0x02133f94
-func_ov004_02133fb8 kind:function(arm,size=0xac) addr:0x02133fb8
+Auction_WriteFixedOrCopiedSixByTwoTileBlock kind:function(arm,size=0xac) addr:0x02133fb8
 Auction_WriteBidderSlotTilemap kind:function(arm,size=0x114) addr:0x02134064
 Auction_WriteOrdinalAndCountGlyphs kind:function(arm,size=0x60) addr:0x02134178
 Auction_BeginAuxGraphicsLoad kind:function(arm,size=0xc8) addr:0x021341d8
@@ -62,8 +62,8 @@ Auction_ShowMessageAndWaitForInput kind:function(arm,size=0x128) addr:0x021355c8
 Auction_ShowMessageAndWaitForClose kind:function(arm,size=0xd8) addr:0x021356f0
 Auction_DrawDecimalDigits kind:function(arm,size=0x158) addr:0x021357c8
 Auction_DrawSlotAtlasCell kind:function(arm,size=0xb8) addr:0x02135920
-func_ov004_021359d8 kind:function(arm,size=0x54) addr:0x021359d8
-func_ov004_02135a2c kind:function(arm,size=0x54) addr:0x02135a2c
+Auction_DrawNextPointIndicationTexture kind:function(arm,size=0x54) addr:0x021359d8
+Auction_DrawNextPointIndication2Texture kind:function(arm,size=0x54) addr:0x02135a2c
 Auction_BlendPackedColors kind:function(arm,size=0xb4) addr:0x02135a80
 Auction_DrawProgressGauge kind:function(arm,size=0x170) addr:0x02135b34
 Auction_HandleBidderDisplayMessage kind:function(arm,size=0x77c) addr:0x02135ca4
@@ -92,7 +92,7 @@ Auction_BuildBidderOrderWithRandomTies kind:function(arm,size=0x25c) addr:0x0213
 Auction_BuildBidderOrderWithSlotTies kind:function(arm,size=0x204) addr:0x02137fec
 Auction_HandleRecordChoiceLayout0Message kind:function(arm,size=0x98) addr:0x021381f0
 Auction_HandleAreaAssignmentDisplayMessage kind:function(arm,size=0x1a8) addr:0x02138288
-func_ov004_02138430 kind:function(arm,size=0xe4) addr:0x02138430
+Auction_DrawProgressThresholdRectPair kind:function(arm,size=0xe4) addr:0x02138430
 Auction_UpdateSelectedRecordText kind:function(arm,size=0x138) addr:0x02138514
 Auction_HandleRecordChoiceLayout4Message kind:function(arm,size=0x11c) addr:0x0213864c
 Auction_DestroyListedUiObjects kind:function(arm,size=0x44) addr:0x02138768
@@ -100,7 +100,7 @@ Auction_ShowChoiceMessageWithDescription kind:function(arm,size=0x324) addr:0x02
 Auction_ShowChoiceMessage kind:function(arm,size=0xec) addr:0x02138ad0
 Auction_DrawColoredQuad kind:function(arm,size=0xc4) addr:0x02138bbc
 Auction_DrawColoredQuadTask kind:function(arm,size=0x7c) addr:0x02138c80
-func_ov004_02138cfc kind:function(arm,size=0x240) addr:0x02138cfc
+Auction_RunBidderStepsAndPresentResult kind:function(arm,size=0x240) addr:0x02138cfc
 Auction_CreateBidderSpriteContexts kind:function(arm,size=0x1a4) addr:0x02138f3c
 Auction_RunBidderSequenceWithSpriteContexts kind:function(arm,size=0x84) addr:0x021390e0
 Auction_QueueMainTilemaps kind:function(arm,size=0x34) addr:0x02139164
@@ -156,7 +156,7 @@ Auction_UnregisterInputHitRects kind:function(arm,size=0x20) addr:0x0213d264
 Auction_Main kind:function(arm,size=0x9e0) addr:0x0213d284
 Auction_LoadItemIconTileGraphics kind:function(arm,size=0x11c) addr:0x0213dc64
 gAuctionBidderSlotTransferCounts kind:data(any) addr:0x0213dd80
-data_ov004_0213dd86 kind:data(any) addr:0x0213dd86
+gAuctionBidderSlotTransferCountsPadding kind:data(any) addr:0x0213dd86
 gAuctionChoiceDescriptionMessageIds kind:data(any) addr:0x0213dd88
 gAuctionInputHitRects kind:data(any) addr:0x0213dd8c
 gAuctionCommand11ArgumentFormatStorage kind:data(any) addr:0x0213de00
@@ -203,5 +203,5 @@ gAuctionSsRuleSelPalettePath kind:data(any) addr:0x0213e088
 gAuctionGaugePalettePath kind:data(any) addr:0x0213e0a0
 gAuctionScriptEntryEmptyArgFormatStorage kind:data(any) addr:0x0213e0b8
 gAuctionSpriteSystem kind:bss addr:0x0213e0c0
-data_ov004_0213e0c4 kind:bss addr:0x0213e0c4
+gAuctionSpriteSystemUnreferencedStorage kind:bss addr:0x0213e0c4
 gAuction kind:bss addr:0x0213e0c8

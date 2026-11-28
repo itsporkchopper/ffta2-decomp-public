@@ -1,7 +1,7 @@
 gOsIrqHandlerTable kind:data(word[22]) addr:0x027e0000
 gCrtArm9DtcmMpuRegionConfigValueAlias kind:data(byte[0]) addr:0x027e0021
 gGraphicsPolygonIdCounter kind:data(any) addr:0x027e0058
-data_027e0059 kind:data(any) addr:0x027e0059
+gGraphicsPolygonIdCounterUnreferencedStorage kind:data(any) addr:0x027e0059
 gGraphicsVertexColoredTexturedQuadSubmissionGate kind:data(any) addr:0x027e005c
 gOsIrqWaitQueue kind:bss addr:0x027e0060
 gCallbackQueueThread0Stack kind:bss addr:0x027e0068
@@ -23,9 +23,9 @@ gGraphicsQuadViewMatrix kind:bss addr:0x027e1244
 gGraphicsCenteredQuadProjectionMatrix kind:bss addr:0x027e1274
 gGraphicsNormalizedThirdColumn kind:bss addr:0x027e12b4
 gGraphicsNormalizedSecondColumn kind:bss addr:0x027e12c0
-data_027e12c6 kind:bss addr:0x027e12c6
+gGraphicsNormalizedSecondColumnUnreferencedStorage kind:bss addr:0x027e12c6
 gGraphicsNormalizedFirstColumn kind:bss addr:0x027e12c8
-data_027e12ce kind:bss addr:0x027e12ce
+gGraphicsNormalizedFirstColumnUnreferencedStorage kind:bss addr:0x027e12ce
 gRandLcgState kind:bss addr:0x027e12d0
 gCurrentTransformPostMatrix kind:bss addr:0x027e12e8
 gCurrentTransformMatrix kind:bss addr:0x027e1328
@@ -33,4 +33,4 @@ gCurrentTransformYRow kind:bss addr:0x027e1338
 gCurrentTransformZRow kind:bss addr:0x027e1348
 gCurrentTransformTranslationRow kind:bss addr:0x027e1358
 gEfxResourceRelocationBaseScratch kind:bss addr:0x027e1368
-data_027e136c kind:bss addr:0x027e136c
+gEfxResourceRelocationBaseScratchUnreferencedStorage kind:bss addr:0x027e136c

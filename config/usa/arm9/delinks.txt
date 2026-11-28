@@ -2928,7 +2928,7 @@ src/main/Scene_GetSubmode.c:
     complete
     .text       start:0x0201f568 end:0x0201f578
 
-src/main/func_0201f578.c:
+src/main/Scene_SetTableEntryThirdWord.c:
     complete
     .text       start:0x0201f578 end:0x0201f590
 
@@ -2984,11 +2984,11 @@ src/main/NNSi_SndFaderIsFinished.c:
     complete
     .text       start:0x0201d604 end:0x0201d61c
 
-src/main/func_0201d61c.c:
+src/main/Language_GetLeadingByteOne.c:
     complete
     .text       start:0x0201d61c end:0x0201d62c
 
-src/main/func_0201d62c.c:
+src/main/Language_GetLeadingByteZero.c:
     complete
     .text       start:0x0201d62c end:0x0201d63c
 
@@ -6452,7 +6452,7 @@ src/main/Palette_TintByGrayLevelToRgb31G20B10.c:
     complete
     .text       start:0x02048a1c end:0x02048a3c
 
-src/main/func_02048a3c.c:
+src/main/ItemData_IsNoneOrTypeFourteen.c:
     complete
     .text       start:0x02048a3c end:0x02048a68
 
@@ -7236,7 +7236,7 @@ src/main/Battle_FindNextOccupiedUnitSlot.c:
     complete
     .text       start:0x0205d5e0 end:0x0205d618
 
-src/main/func_0205d62c.c:
+src/main/Unit_SelfCopyTwelveByteBuffer.c:
     complete
     .text       start:0x0205d62c end:0x0205d654
 
@@ -7420,7 +7420,7 @@ src/main/Unit_UsesMovementModeTwo.c:
     complete
     .text       start:0x02062208 end:0x02062228
 
-src/main/func_02062228.c:
+src/main/Unit_HaveDifferentUnitFlagsBit0.c:
     complete
     .text       start:0x02062228 end:0x02062270
 
@@ -13670,7 +13670,7 @@ src/main/UiTexture_GetRect.c:
     complete
     .text       start:0x020a38e8 end:0x020a391c
 
-src/main/func_020a391c.c:
+src/main/UiResource_SetDataByteThree.c:
     complete
     .text       start:0x020a391c end:0x020a3924
 
@@ -15058,7 +15058,7 @@ src/main/UnitRoster_CollectUnits.c:
     complete
     .text       start:0x020bb50c end:0x020bb714
 
-src/main/func_020bb714.c:
+src/main/UnitList_CollectUnitsWithHighestSlotPercentAtLeastFifty.c:
     complete
     .text       start:0x020bb714 end:0x020bb8cc
 
