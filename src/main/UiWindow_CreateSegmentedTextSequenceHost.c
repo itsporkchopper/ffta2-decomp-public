@@ -1,12 +1,12 @@
 #include "types.h"
-extern u32 UiObj_Create(s32 a, s32 b, void *c, void *d);
+extern u32 UiObj_Create(s32 existingObjectAddress, s32 objectSizeBytes, void *messageHandler, void *initializationMessage);
 extern void UiWindow_HandleSegmentedTextSequenceHost(void);
-void UiWindow_CreateSegmentedTextSequenceHost(u8 a, u32 b, u32 c)
+void UiWindow_CreateSegmentedTextSequenceHost(u8 textSequenceKind, u32 entryParametersAddress, u32 unitAddress)
 {
-    struct { u8 a; u32 c; u32 b; u32 t; void *p; u32 id; } s;
-    s.c = c;
-    s.a = a;
-    s.b = b;
-    s.p = &s;
-    UiObj_Create(0, 0x128, UiWindow_HandleSegmentedTextSequenceHost, &s.t);
+    struct { u8 textSequenceKind; u32 unitAddress; u32 entryParametersAddress; u32 t; void *initializationParameters; u32 id; } initializationStorage;
+    initializationStorage.unitAddress = unitAddress;
+    initializationStorage.textSequenceKind = textSequenceKind;
+    initializationStorage.entryParametersAddress = entryParametersAddress;
+    initializationStorage.initializationParameters = &initializationStorage;
+    UiObj_Create(0, 0x128, UiWindow_HandleSegmentedTextSequenceHost, &initializationStorage.t);
 }

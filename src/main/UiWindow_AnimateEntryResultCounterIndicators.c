@@ -1,60 +1,60 @@
 #include "types.h"
-typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } E;
-typedef struct { u8 pad[0x24]; u8 b24[0x8e]; s16 hb2[4]; E e[4]; } O;
-typedef struct { u8 pad[4]; u16 h4; u16 h6; u32 f8; } T;
-extern T gUiWindowEntryResultCounterElementIds[];
+typedef struct { u8 indicatorOriginXByte; u8 indicatorOriginYByte; u8 animationPhase; u8 phaseTick; } UiEntryResultCounterIndicatorAnimationStateView;
+typedef struct { u8 pad[0x24]; u8 b24[0x8e]; s16 counterChanges[4]; UiEntryResultCounterIndicatorAnimationStateView e[4]; } UiEntryResultCounterAnimationPrefixView;
+typedef struct { u8 pad[4]; u16 positiveIndicatorElementId; u16 nonpositiveIndicatorElementId; u32 f8; } UiEntryResultAnimatedCounterElementIdsView;
+extern UiEntryResultAnimatedCounterElementIdsView gUiWindowEntryResultCounterElementIds[];
 extern const u8 gUiWindowEntryResultCounterPhaseDurationsStorage[];
 extern s16 gFxSinCosFirstQuadrantView[];
-extern s32 _s32_div_f(s32 a, s32 b);
-extern u8 *UiElement_FindById(void *a, s32 b);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
+extern u8 *UiElement_FindById(void *elementStorage, s32 elementId);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void UiWindow_AnimateEntryResultCounterIndicators(O *op)
+void UiWindow_AnimateEntryResultCounterIndicators(UiEntryResultCounterAnimationPrefixView *window)
 {
-    u8 *r;
-    s32 i;
-    E *e;
-    T *t;
-    O *o;
-    s32 v;
-    u32 u;
-    u32 n;
-    s32 h;
-    o = op;
-    i = 0;
+    u8 *indicatorElementAddress;
+    s32 counterIndex;
+    UiEntryResultCounterIndicatorAnimationStateView *indicatorState;
+    UiEntryResultAnimatedCounterElementIdsView *counterElementIds;
+    UiEntryResultCounterAnimationPrefixView *animationWindow;
+    s32 indicatorYOffset;
+    u32 bounceAngle;
+    u32 phaseDurationTicks;
+    s32 counterChange;
+    animationWindow = window;
+    counterIndex = 0;
     goto cond;
 body:
-    h = o->hb2[i];
-    if (h == 0) goto next;
-    e = &((E *)((u8 *)o + 0xc4))[i];
-    if (e->b2 == 4) goto next;
-    t = &gUiWindowEntryResultCounterElementIds[i];
-    n = gUiWindowEntryResultCounterPhaseDurationsStorage[e->b2];
-    switch (e->b2) {
+    counterChange = animationWindow->counterChanges[counterIndex];
+    if (counterChange == 0) goto next;
+    indicatorState = &((UiEntryResultCounterIndicatorAnimationStateView *)((u8 *)animationWindow + 0xc4))[counterIndex];
+    if (indicatorState->animationPhase == 4) goto next;
+    counterElementIds = &gUiWindowEntryResultCounterElementIds[counterIndex];
+    phaseDurationTicks = gUiWindowEntryResultCounterPhaseDurationsStorage[indicatorState->animationPhase];
+    switch (indicatorState->animationPhase) {
     case 0:
-        u = (u16)_s32_div_f(e->b3 << 14, n);
+        bounceAngle = (u16)_s32_div_f(indicatorState->phaseTick << 14, phaseDurationTicks);
         break;
     case 1:
-        u = (u16)_s32_div_f((n - e->b3) << 14, n);
+        bounceAngle = (u16)_s32_div_f((phaseDurationTicks - indicatorState->phaseTick) << 14, phaseDurationTicks);
         break;
     case 2:
-        u = 0;
+        bounceAngle = 0;
         break;
     }
-    v = (gFxSinCosFirstQuadrantView[((s32)u >> 4) * 2] * 4) / 0x1000;
-    if (h > 0) {
-        r = UiElement_FindById(o->b24, t->h4);
-        v = -v;
+    indicatorYOffset = (gFxSinCosFirstQuadrantView[((s32)bounceAngle >> 4) * 2] * 4) / 0x1000;
+    if (counterChange > 0) {
+        indicatorElementAddress = UiElement_FindById(animationWindow->b24, counterElementIds->positiveIndicatorElementId);
+        indicatorYOffset = -indicatorYOffset;
     } else {
-        r = UiElement_FindById(o->b24, t->h6);
+        indicatorElementAddress = UiElement_FindById(animationWindow->b24, counterElementIds->nonpositiveIndicatorElementId);
     }
-    *(s16 *)(r + 0xe) = e->b1 + v;
-    if (++e->b3 >= n) {
-        e->b3 = 0;
-        if (++e->b2 == 3) e->b2 = 0;
+    *(s16 *)(indicatorElementAddress + 0xe) = indicatorState->indicatorOriginYByte + indicatorYOffset;
+    if (++indicatorState->phaseTick >= phaseDurationTicks) {
+        indicatorState->phaseTick = 0;
+        if (++indicatorState->animationPhase == 3) indicatorState->animationPhase = 0;
     }
 next:
-    i++;
+    counterIndex++;
 cond:
-    if (i < 4) goto body;
+    if (counterIndex < 4) goto body;
 }
