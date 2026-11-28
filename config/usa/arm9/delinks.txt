@@ -14630,7 +14630,7 @@ src/main/BattleSlot_FindByUnitSelector.c:
     complete
     .text       start:0x020b57c4 end:0x020b5860
 
-src/main/func_020b31e8.c:
+src/main/UiList_NoopMessageHandler.c:
     complete
     .text       start:0x020b31e8 end:0x020b3208
 
@@ -20670,7 +20670,7 @@ src/main/ItemSelect_SetItemSelectable.c:
     complete
     .text       start:0x0210cd8c end:0x0210cdcc
 
-src/main/func_0210cdcc.c:
+src/main/ItemSelect_SetItemRowMarkerVisible.c:
     complete
     .text       start:0x0210cdcc end:0x0210ce04
 
