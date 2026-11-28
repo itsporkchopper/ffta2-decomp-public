@@ -12,42 +12,42 @@ typedef struct {
 typedef struct {
     u8 f0;
     u8 pad1[2];
-    u8 f3;
-    u8 f4;
+    u8 selectedContentCode;
+    u8 selectionResultCode;
     u8 pad5;
-    u16 f6;
+    u16 selectedContentId;
     u8 pad8[0x450];
     s32 f458;
-    s32 f45c;
-} G;
+    s32 compositePageSelectionAddress;
+} CompositeGridFlowModelPrefixView;
 
 typedef struct {
     u32 f0;
     u32 f4;
-    G *f8;
-} H;
+    CompositeGridFlowModelPrefixView *flowModel;
+} CompositeGridFlowRegistryPrefixView;
 
 typedef struct {
     u8 pad[0x7c];
-    u8 f7c;
-    u8 f7d;
+    u8 flowState;
+    u8 flowResultCode;
     u8 pad7e[2];
     s32 b0 : 1;
-    s32 b1 : 1;
+    s32 compositeRefreshPending : 1;
     u8 pad84[0x18];
-    s32 f9c;
-    s32 fa0;
-} S;
+    s32 compositeMenu;
+    s32 entryGrid;
+} CompositeGridFlowControllerPrefixView;
 
 typedef struct {
-    u8 a;
-    u8 b;
-    u16 c;
-} T;
+    u8 resultCode;
+    u8 contentCode;
+    u16 contentId;
+} CompositeGridSelectionResultView;
 
-extern H gMenuWidgetGridContentFlowObject;
+extern CompositeGridFlowRegistryPrefixView gMenuWidgetGridContentFlowObject;
 
-extern s32 MenuWidget_TryReadContentSelectionResult(s32, T *);
+extern s32 MenuWidget_TryReadContentSelectionResult(s32, CompositeGridSelectionResultView *);
 extern void MenuWidget_TryCopyCompositePageSelection(s32, void *);
 extern void MenuWidget_RequestGridObjectTreeClose(s32);
 extern void Graphics_RequestScreenFade(s32, s32, s32, s32);
@@ -55,48 +55,48 @@ extern s32 MenuWidget_CanProcessEntryGridInput(s32);
 extern s32 MenuWidget_IsCompositeContentRefreshIdle(s32);
 extern void MenuWidget_SetCompositeInputEnabled(s32, s32);
 extern s32 MenuWidget_CanChangeCompositeEntry(s32);
-extern u32 MenuWidget_ReadGridEntryCycleInput(S *);
+extern u32 MenuWidget_ReadGridEntryCycleInput(CompositeGridFlowControllerPrefixView *);
 extern s32 MenuWidget_GetEntryGridDisplayCode(s32, u32);
 extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void MenuWidget_TrySelectGridEntryById(s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 
-s32 MenuWidget_ProcessCompositeGridSelection(S *s)
+s32 MenuWidget_ProcessCompositeGridSelection(CompositeGridFlowControllerPrefixView *flowController)
 {
-    T t;
-    u16 buf;
-    u32 r6;
-    s32 r5;
-    if (MenuWidget_TryReadContentSelectionResult(s->f9c, &t) != 0) {
-        gMenuWidgetGridContentFlowObject.f8->f4 = t.a;
-        gMenuWidgetGridContentFlowObject.f8->f3 = t.b;
-        gMenuWidgetGridContentFlowObject.f8->f6 = t.c;
-        MenuWidget_TryCopyCompositePageSelection(s->f9c, (u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
-        if (t.a == 5) {
-            gMenuWidgetGridContentFlowObject.f8->f45c = (s32)((u8 *)gMenuWidgetGridContentFlowObject.f8 + 0x458);
-            MenuWidget_RequestGridObjectTreeClose(s->fa0);
-            s->f7d = 1;
+    CompositeGridSelectionResultView selectionResult;
+    u16 compositePageSelection;
+    u32 nextEntryId;
+    s32 entryDisplayCode;
+    if (MenuWidget_TryReadContentSelectionResult(flowController->compositeMenu, &selectionResult) != 0) {
+        gMenuWidgetGridContentFlowObject.flowModel->selectionResultCode = selectionResult.resultCode;
+        gMenuWidgetGridContentFlowObject.flowModel->selectedContentCode = selectionResult.contentCode;
+        gMenuWidgetGridContentFlowObject.flowModel->selectedContentId = selectionResult.contentId;
+        MenuWidget_TryCopyCompositePageSelection(flowController->compositeMenu, (u8 *)gMenuWidgetGridContentFlowObject.flowModel + 0x458);
+        if (selectionResult.resultCode == 5) {
+            gMenuWidgetGridContentFlowObject.flowModel->compositePageSelectionAddress = (s32)((u8 *)gMenuWidgetGridContentFlowObject.flowModel + 0x458);
+            MenuWidget_RequestGridObjectTreeClose(flowController->entryGrid);
+            flowController->flowResultCode = 1;
             Graphics_RequestScreenFade(1, 3, 0x10, 0);
         } else {
-            gMenuWidgetGridContentFlowObject.f8->f45c = 0;
+            gMenuWidgetGridContentFlowObject.flowModel->compositePageSelectionAddress = 0;
         }
         return 0x14;
     }
-    if (MenuWidget_CanProcessEntryGridInput(s->fa0) == 0) return 0;
-    if (s->b1 != 0) {
-        if (MenuWidget_IsCompositeContentRefreshIdle(s->f9c) == 0) return 0;
-        MenuWidget_SetCompositeInputEnabled(s->f9c, 1);
-        s->b1 = 0;
+    if (MenuWidget_CanProcessEntryGridInput(flowController->entryGrid) == 0) return 0;
+    if (flowController->compositeRefreshPending != 0) {
+        if (MenuWidget_IsCompositeContentRefreshIdle(flowController->compositeMenu) == 0) return 0;
+        MenuWidget_SetCompositeInputEnabled(flowController->compositeMenu, 1);
+        flowController->compositeRefreshPending = 0;
     } else {
-        if (MenuWidget_CanChangeCompositeEntry(s->f9c) == 0) return 0;
-        r6 = MenuWidget_ReadGridEntryCycleInput(s);
-        if (r6 == 0xffff) return 0;
-        MenuWidget_TryCopyCompositePageSelection(s->f9c, &buf);
-        r5 = MenuWidget_GetEntryGridDisplayCode(s->fa0, r6);
-        MenuWidget_SetCompositeInputEnabled(s->f9c, 0);
-        MenuWidget_ReconfigureCompositeMenu(s->f9c, r5, r6, &buf);
-        s->b1 = 1;
-        MenuWidget_TrySelectGridEntryById(s->fa0, r6);
+        if (MenuWidget_CanChangeCompositeEntry(flowController->compositeMenu) == 0) return 0;
+        nextEntryId = MenuWidget_ReadGridEntryCycleInput(flowController);
+        if (nextEntryId == 0xffff) return 0;
+        MenuWidget_TryCopyCompositePageSelection(flowController->compositeMenu, &compositePageSelection);
+        entryDisplayCode = MenuWidget_GetEntryGridDisplayCode(flowController->entryGrid, nextEntryId);
+        MenuWidget_SetCompositeInputEnabled(flowController->compositeMenu, 0);
+        MenuWidget_ReconfigureCompositeMenu(flowController->compositeMenu, entryDisplayCode, nextEntryId, &compositePageSelection);
+        flowController->compositeRefreshPending = 1;
+        MenuWidget_TrySelectGridEntryById(flowController->entryGrid, nextEntryId);
         Sound_PlayMenuEffect(8);
     }
     return 0;

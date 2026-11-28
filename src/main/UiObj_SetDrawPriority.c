@@ -1,35 +1,35 @@
 #include "types.h"
 
 typedef struct {
-    u8 on;
-    u8 flag : 1;
+    u8 transitionKind;
+    u8 opacityScalingEnabled : 1;
     u8 padf : 7;
-    u16 f2;
-    s16 f4;
-    s16 f6;
-} Slot;
+    u16 durationFrames;
+    s16 xOffset;
+    s16 yOffset;
+} UiDrawPriorityTransitionSlotView;
 
-typedef struct O {
+typedef struct UiDrawPriorityObjectPrefixView {
     u32 f0;
-    struct O *parent;
-    struct O *child[4];
-    u8 count;
-    u8 idx;
+    struct UiDrawPriorityObjectPrefixView *parent;
+    struct UiDrawPriorityObjectPrefixView *child[4];
+    u8 childCount;
+    u8 traversalChildIndex;
     u8 pad1a[0x48 - 0x1a];
-    Slot slots[2];
-    s32 f58;
-    s32 f5c;
-    s16 f60;
-    u8 f62;
-    u8 f63;
-    u32 f64;
-    s16 f68;
+    UiDrawPriorityTransitionSlotView transitionSlots[2];
+    s32 transitionDurationFrames;
+    s32 transitionStartFrame;
+    s16 transitionCoefficientFx12;
+    u8 transitionState;
+    u8 activeTransitionIndex;
+    u32 xyScaleFx12;
+    s16 drawPriority;
     u8 pad6a[0x78 - 0x6a];
     u32 b0 : 1;
     u32 b1 : 1;
     u32 b2 : 1;
-    u32 b3 : 1;
-    u32 b4 : 1;
+    u32 registryOrderDirty : 1;
+    u32 childOrderDirty : 1;
     u32 b5 : 1;
     u32 b6 : 1;
     u32 b7 : 1;
@@ -38,19 +38,19 @@ typedef struct O {
     u32 busy : 1;
     u32 id : 8;
     u32 rest : 13;
-} O;
+} UiDrawPriorityObjectPrefixView;
 
 typedef struct { u32 a, b, c; } V3;
 
-void UiObj_SetDrawPriority(O *o, s16 v)
+void UiObj_SetDrawPriority(UiDrawPriorityObjectPrefixView *object, s16 drawPriority)
 {
-    if (o == 0) {
+    if (object == 0) {
         return;
     }
-    o->f68 = v;
-    if (o->parent == 0) {
-        o->b3 = 1;
+    object->drawPriority = drawPriority;
+    if (object->parent == 0) {
+        object->registryOrderDirty = 1;
     } else {
-        o->parent->b4 = 1;
+        object->parent->childOrderDirty = 1;
     }
 }

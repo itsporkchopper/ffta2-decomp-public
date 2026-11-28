@@ -6,7 +6,7 @@ typedef struct {
     u32 b : 1;
 } S;
 
-void func_ov007_0213bce0(S *s, int v)
+void MenuWidget_SetContentCloseSoundEnabled(S *s, int v)
 {
     if (s == 0) {
         return;

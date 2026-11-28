@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-extern void func_020915b8();
+extern void EventPath_MarkBuildActivity();
 extern u8 *EventPath_GetBuffer();
 extern void MI_CpuFill8();
 void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 endY)
@@ -17,7 +17,7 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
     s32 axisDistance;
     if (startX != endX && startY != endY) return;
     if (startX == endX && startY == endY) return;
-    func_020915b8(pathIndex);
+    EventPath_MarkBuildActivity(pathIndex);
     path = EventPath_GetBuffer(pathIndex);
     MI_CpuFill8(path, 0, 0x40);
     pointCount = 0;

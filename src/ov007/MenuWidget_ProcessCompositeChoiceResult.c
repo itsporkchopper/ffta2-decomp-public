@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x85];
-    u8 f85;
+    u8 resultCode;
     u8 pad86[0xd1 - 0x86];
     u8 choiceKind;
     s16 choiceResult;
@@ -22,7 +22,7 @@ extern u32 UiWindow_IsRequestComplete(void);
 extern void UiWindow_DestroyRequest(void *);
 extern void MenuWidget_SetCompositeListElementsVisible(u32);
 extern void MenuWidget_HideContentElements(void *);
-extern void func_ov007_0213bce0(void *, u32);
+extern void MenuWidget_SetContentCloseSoundEnabled(void *, u32);
 
 void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *window)
 {
@@ -38,7 +38,7 @@ void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *wi
     window->choiceWindow = 0;
     MenuWidget_SetCompositeListElementsVisible(1);
     if (window->choiceResult == -1) {
-        window->f85 = 0;
+        window->resultCode = 0;
         return;
     }
     resultCode = 0;
@@ -81,7 +81,7 @@ void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *wi
         checkDelayedFollowup = 0;
     }
     if (checkDelayedFollowup == 0 && resultCode != 0) {
-        func_ov007_0213bce0(window->contentLists, 0);
+        MenuWidget_SetContentCloseSoundEnabled(window->contentLists, 0);
     }
-    window->f85 = resultCode;
+    window->resultCode = resultCode;
 }
