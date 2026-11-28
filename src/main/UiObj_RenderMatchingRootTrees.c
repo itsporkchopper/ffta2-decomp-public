@@ -19,7 +19,7 @@ typedef struct UiObjectRenderTreeAccess {
     u8 pad8[0x10];
     u8 childCount;
     u8 pad19[0x52];
-    u8 selector;
+    u8 treeSelector;
     u8 pad6c[0xc];
     u32 g0 : 2;
     u32 visible : 1;
@@ -28,10 +28,10 @@ typedef struct UiObjectRenderTreeAccess {
 typedef struct { UiObjectRenderTreeAccess *registeredObjects[0x1c]; UiObjectRenderTreeAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
 extern UiObjectRegistryAccess (gUiObjectRegistry);
-extern void MTX_Identity43_(UiRenderContextAccess *b);
-extern void MI_Copy48B(UiRenderContextAccess *src, UiRenderContextAccess *dst);
-extern UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderTreeAccess *t, UiRenderContextAccess *b);
-extern UiObjectRenderTreeAccess *UiObj_StepPreorderCursor(UiObjectRenderTreeAccess *t, UiObjectRenderTreeAccess **out);
+extern void MTX_Identity43_(UiRenderContextAccess *matrix);
+extern void MI_Copy48B(UiRenderContextAccess *source, UiRenderContextAccess *destination);
+extern UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderTreeAccess *object, UiRenderContextAccess *parentContext);
+extern UiObjectRenderTreeAccess *UiObj_StepPreorderCursor(UiObjectRenderTreeAccess *cursor, UiObjectRenderTreeAccess **visitedObjectOut);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -40,9 +40,9 @@ void UiObj_RenderMatchingRootTrees(u32 selector)
 {
     UiAncestorRenderEntry ancestorContexts[4];
     UiObjectRenderTreeAccess *visitedObject;
-    s32 i;
+    s32 registryIndex;
     UiObjectRenderTreeAccess *object;
-    s32 k;
+    s32 ancestorContextIndex;
     s32 cursorChanged;
     signed long contextCount;
     UiRenderContextAccess *rootContext;
@@ -53,18 +53,18 @@ void UiObj_RenderMatchingRootTrees(u32 selector)
     UiRenderContextAccess *renderedContext;
     ancestorContexts[0].ownerObject = (void *)0;
     MTX_Identity43_(&ancestorContexts[0].context);
-    i = 0;
+    registryIndex = 0;
     rootContext = &ancestorContexts[0].context;
     rootContext->opacityFactor = 0x80;
     rootContext->intensityFactor = 0x80;
-    rootContext->renderCounter = i;
+    rootContext->renderCounter = registryIndex;
     goto icond;
 ibody:
-    object = gUiObjectRegistry.orderedObjects[i];
+    object = gUiObjectRegistry.orderedObjects[registryIndex];
     if (object == 0) goto inext;
     if (object->parent != 0) goto inext;
     if (object->visible == 0) goto inext;
-    if (object->selector != selector) goto inext;
+    if (object->treeSelector != selector) goto inext;
     renderedRootContext = UiObj_RenderWithContext(object, rootContext);
     rootContext->renderCounter = renderedRootContext->renderCounter;
     if (object->childCount == 0) goto inext;
@@ -82,24 +82,24 @@ ibody:
         if (object == 0) break;
         cursorChanged = 0;
         if (object != cursor) {
-            k = 0;
+            ancestorContextIndex = 0;
             goto kcond;
 kbody:
             {
                 void *parentObject = visitedObject->parent;
-                if (ancestorContexts[k].ownerObject == parentObject) {
-                    parentContextIndex = k;
+                if (ancestorContexts[ancestorContextIndex].ownerObject == parentObject) {
+                    parentContextIndex = ancestorContextIndex;
                     goto kdone;
                 }
             }
-            k++;
+            ancestorContextIndex++;
 kcond:
-            if (k < contextCount) goto kbody;
+            if (ancestorContextIndex < contextCount) goto kbody;
 kdone:
-            if (k == contextCount) {
+            if (ancestorContextIndex == contextCount) {
                 parentContextIndex = contextCount - 1;
             }
-            contextCount = k + 1;
+            contextCount = ancestorContextIndex + 1;
             cursor = object;
             cursorChanged = 1;
         }
@@ -121,7 +121,7 @@ kdone:
         contextCount++;
     }
 inext:
-    i++;
+    registryIndex++;
 icond:
-    if (i < 0x1c) goto ibody;
+    if (registryIndex < 0x1c) goto ibody;
 }

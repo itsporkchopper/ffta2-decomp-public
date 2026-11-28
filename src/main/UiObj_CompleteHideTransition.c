@@ -9,9 +9,9 @@ typedef struct UiObjectTransitionAccess {
     u32 g7 : 1;
 } UiObjectTransitionAccess;
 
-extern s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *o);
-extern void UiObj_Destroy(UiObjectTransitionAccess *o);
-extern void UiObj_SetVisibilityFlag(UiObjectTransitionAccess *o, s32 x);
+extern s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object);
+extern void UiObj_Destroy(UiObjectTransitionAccess *object);
+extern void UiObj_SetVisibilityFlag(UiObjectTransitionAccess *object, s32 visibilityValue);
 
 s32 UiObj_CompleteHideTransition(UiObjectTransitionAccess *object)
 {

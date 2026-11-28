@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct {
-    u8 on;
-    u8 flag : 1;
+    u8 transitionKind;
+    u8 opacityScalingEnabled : 1;
     u8 padf : 7;
-    u16 duration;
-    s16 f4;
-    s16 f6;
+    u16 durationFrames;
+    s16 xOffset;
+    s16 yOffset;
 } UiTransitionSlotAccess;
 
 typedef struct UiObjectTransitionAccess {
@@ -16,12 +16,12 @@ typedef struct UiObjectTransitionAccess {
     u8 count;
     u8 idx;
     u8 pad1a[0x48 - 0x1a];
-    UiTransitionSlotAccess slots[2];
-    s32 f58;
-    s32 f5c;
-    s16 f60;
-    u8 f62;
-    u8 f63;
+    UiTransitionSlotAccess transitionSlots[2];
+    s32 transitionDurationFrames;
+    s32 transitionStartFrame;
+    s16 transitionCoefficientFx12;
+    u8 transitionState;
+    u8 activeTransitionIndex;
     u32 f64;
     s16 f68;
     u8 pad6a[0x78 - 0x6a];
@@ -43,34 +43,34 @@ typedef struct UiObjectTransitionAccess {
 typedef struct { u32 a, b, c; } V3;
 
 typedef struct {
-    u16 duration;
-    s16 b;
-    s16 c;
+    u16 durationFrames;
+    s16 xOffset;
+    s16 yOffset;
     u8 f6;
 } UiTransitionDescriptorAccess;
 
-void UiObj_ConfigureTransitionSlot(UiObjectTransitionAccess *object, u32 i, UiTransitionDescriptorAccess *descriptor)
+void UiObj_ConfigureTransitionSlot(UiObjectTransitionAccess *object, u32 slotIndex, UiTransitionDescriptorAccess *descriptor)
 {
     UiTransitionSlotAccess *slot;
 
     if (object == 0) {
         return;
     }
-    if (i >= 2) {
+    if (slotIndex >= 2) {
         return;
     }
-    slot = &object->slots[i];
+    slot = &object->transitionSlots[slotIndex];
     if (descriptor == 0) {
-        slot->on = 0;
+        slot->transitionKind = 0;
         return;
     }
-    if (descriptor->duration == 0) {
-        slot->on = 0;
+    if (descriptor->durationFrames == 0) {
+        slot->transitionKind = 0;
         return;
     }
-    slot->on = 1;
-    slot->flag = descriptor->f6;
-    slot->duration = descriptor->duration;
-    slot->f4 = descriptor->b;
-    slot->f6 = descriptor->c;
+    slot->transitionKind = 1;
+    slot->opacityScalingEnabled = descriptor->f6;
+    slot->durationFrames = descriptor->durationFrames;
+    slot->xOffset = descriptor->xOffset;
+    slot->yOffset = descriptor->yOffset;
 }

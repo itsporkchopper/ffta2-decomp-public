@@ -13,7 +13,7 @@ typedef struct UiObjectSortAccess {
     u32 f0;
     struct UiObjectSortAccess *parent;
     struct UiObjectSortAccess *child[4];
-    u8 count;
+    u8 childCount;
     u8 idx;
     u8 pad1a[0x48 - 0x1a];
     Slot slots[2];
@@ -46,30 +46,30 @@ typedef struct { u32 a, b, c; } V3;
 void UiObj_SortChildrenByPriority(UiObjectSortAccess *parentNode)
 {
     s32 z = 0;
-    s32 j, m;
+    s32 childIndex, lastUnsortedChildIndex;
 
     if (parentNode == 0) {
         return;
     }
-    m = parentNode->count - 1;
+    lastUnsortedChildIndex = parentNode->childCount - 1;
     goto co;
 outer:
-    j = z;
+    childIndex = z;
     goto ci;
 inner:
     {
-        UiObjectSortAccess **childWindow = (UiObjectSortAccess **)parentNode + j;
-        UiObjectSortAccess *laterChild = childWindow[3];
-        UiObjectSortAccess *earlierChild = childWindow[2];
-        j++;
+        UiObjectSortAccess **childPairBase = (UiObjectSortAccess **)parentNode + childIndex;
+        UiObjectSortAccess *laterChild = childPairBase[3];
+        UiObjectSortAccess *earlierChild = childPairBase[2];
+        childIndex++;
         if (earlierChild->drawPriority < laterChild->drawPriority) {
-            childWindow[2] = laterChild;
-            childWindow[3] = earlierChild;
+            childPairBase[2] = laterChild;
+            childPairBase[3] = earlierChild;
         }
     }
 ci:
-    if (j < m) goto inner;
-    m--;
+    if (childIndex < lastUnsortedChildIndex) goto inner;
+    lastUnsortedChildIndex--;
 co:
-    if (m > 0) goto outer;
+    if (lastUnsortedChildIndex > 0) goto outer;
 }

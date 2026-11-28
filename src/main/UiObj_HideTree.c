@@ -1,27 +1,27 @@
 #include "types.h"
 
 typedef struct {
-    u8 on;
-    u8 flag : 1;
+    u8 transitionKind;
+    u8 opacityScalingEnabled : 1;
     u8 padf : 7;
-    u16 f2;
-    s16 f4;
-    s16 f6;
-} Slot;
+    u16 durationFrames;
+    s16 xOffset;
+    s16 yOffset;
+} UiHideTreeTransitionSlot;
 
-typedef struct O {
+typedef struct UiHideTreeObjectView {
     u32 f0;
-    struct O *parent;
-    struct O *child[4];
-    u8 count;
-    u8 idx;
+    struct UiHideTreeObjectView *parent;
+    struct UiHideTreeObjectView *child[4];
+    u8 childCount;
+    u8 traversalChildIndex;
     u8 pad1a[0x48 - 0x1a];
-    Slot slots[2];
-    s32 f58;
-    s32 f5c;
-    s16 f60;
-    u8 f62;
-    u8 f63;
+    UiHideTreeTransitionSlot transitionSlots[2];
+    s32 transitionDurationFrames;
+    s32 transitionStartFrame;
+    s16 transitionCoefficientFx12;
+    u8 transitionState;
+    u8 activeTransitionIndex;
     u32 f64;
     s16 f68;
     u8 pad6a[0x78 - 0x6a];
@@ -38,30 +38,30 @@ typedef struct O {
     u32 busy : 1;
     u32 id : 8;
     u32 rest : 13;
-} O;
+} UiHideTreeObjectView;
 
-typedef struct { u32 a, b, c; } V3;
+typedef struct { u32 messageId, b, c; } UiHideTreeMessage;
 
-extern const V3 gUiObjectHideTreeMessageTemplate;
-extern void UiObj_BeginVisibilityTransition(O *o, s32 v);
-extern O *UiObj_StepPreorderCursor(O *o, O **out);
-extern void UiObj_CallHandler(O *o, V3 *v);
+extern const UiHideTreeMessage gUiObjectHideTreeMessageTemplate;
+extern void UiObj_BeginVisibilityTransition(UiHideTreeObjectView *object, s32 show);
+extern UiHideTreeObjectView *UiObj_StepPreorderCursor(UiHideTreeObjectView *treeCursor, UiHideTreeObjectView **visitedObjectOut);
+extern void UiObj_CallHandler(UiHideTreeObjectView *object, UiHideTreeMessage *message);
 
-void UiObj_HideTree(O *o)
+void UiObj_HideTree(UiHideTreeObjectView *treeCursor)
 {
-    V3 v = gUiObjectHideTreeMessageTemplate;
-    O *out;
+    UiHideTreeMessage hideMessage = gUiObjectHideTreeMessageTemplate;
+    UiHideTreeObjectView *visitedObject;
 
-    UiObj_BeginVisibilityTransition(o, 0);
-    if (o == 0 || o->count == 0) {
+    UiObj_BeginVisibilityTransition(treeCursor, 0);
+    if (treeCursor == 0 || treeCursor->childCount == 0) {
         return;
     }
     for (;;) {
-        o = UiObj_StepPreorderCursor(o, &out);
-        if (o == 0) {
+        treeCursor = UiObj_StepPreorderCursor(treeCursor, &visitedObject);
+        if (treeCursor == 0) {
             return;
         }
-        if (out == 0) continue;
-        UiObj_CallHandler(o, &v);
+        if (visitedObject == 0) continue;
+        UiObj_CallHandler(treeCursor, &hideMessage);
     }
 }

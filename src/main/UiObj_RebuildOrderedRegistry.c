@@ -11,26 +11,26 @@ typedef struct {
 
 typedef struct {
     UiObjectPriorityAccess *object;
-    s16 key;
-    s16 idx;
+    s16 drawPriority;
+    s16 insertionIndex;
 } UiPrioritySortEntry;
 
 typedef struct {
-    UiObjectPriorityAccess *objects[28];
+    UiObjectPriorityAccess *registeredObjects[28];
     UiObjectPriorityAccess *orderedObjects[28];
     u32 n;
 } UiObjectRegistryAccess;
 
 extern UiObjectRegistryAccess gUiObjectRegistry;
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
 extern s32 UiObj_ComparePriorityEntries();
-extern void Array_SortRecordsWithWorkspace(void *work, void *base, u32 size, u32 n, void *cmp);
+extern void Array_SortRecordsWithWorkspace(void *workspace, void *records, u32 recordSize, u32 recordCount, void *compare);
 
 void UiObj_RebuildOrderedRegistry(void)
 {
     UiObjectRegistryAccess *registry;
     s32 i;
-    u8 work[0x68];
+    u8 sortWorkspace[0x68];
     s32 parentlessCount;
     UiPrioritySortEntry sortEntries[28];
     UiObjectPriorityAccess *object;
@@ -42,7 +42,7 @@ void UiObj_RebuildOrderedRegistry(void)
     i = 0;
     goto c1;
 b1:
-    object = registry->objects[i];
+    object = registry->registeredObjects[i];
     if (object != 0 && object->parentAddress == 0) {
         sortEntries[entryCount].object = object;
         *(s16 *)((u8 *)sortEntries + 6 + entryCount * 8) = entryCount;
@@ -56,7 +56,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    object = registry->objects[i];
+    object = registry->registeredObjects[i];
     if (object != 0 && object->parentAddress != 0) {
         sortEntries[entryCount].object = object;
         *(s16 *)((u8 *)sortEntries + 6 + entryCount * 8) = entryCount;
@@ -67,7 +67,7 @@ b2:
 c2:
     if (i < 0x1c) goto b2;
     if (parentlessCount > 0) {
-        Array_SortRecordsWithWorkspace(work, sortEntries, 8, parentlessCount, UiObj_ComparePriorityEntries);
+        Array_SortRecordsWithWorkspace(sortWorkspace, sortEntries, 8, parentlessCount, UiObj_ComparePriorityEntries);
     }
     MI_CpuFill8(registry->orderedObjects, 0, 0x70);
     entryCount = 0;

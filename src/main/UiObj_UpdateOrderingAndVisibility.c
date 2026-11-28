@@ -6,7 +6,7 @@ typedef struct UiObjectOrderAccess {
     u8 pad8[0x10];
     u8 childCount;
     u8 pad19[0x52];
-    u8 selector;
+    u8 processingSelector;
     u8 pad6c[0xc];
     u32 g0 : 2;
     u32 visible : 1;
@@ -17,26 +17,26 @@ typedef struct UiObjectOrderAccess {
 typedef struct { UiObjectOrderAccess *registeredObjects[0x1c]; UiObjectOrderAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
 extern UiObjectRegistryAccess gUiObjectRegistry;
-extern void UiObj_SortChildrenByPriority(UiObjectOrderAccess *t);
+extern void UiObj_SortChildrenByPriority(UiObjectOrderAccess *parentNode);
 extern void UiObj_RebuildOrderedRegistry(u32 a);
-extern s32 UiObj_CompleteHideTransition(UiObjectOrderAccess *t);
-extern UiObjectOrderAccess *UiObj_StepPreorderCursor(UiObjectOrderAccess *t, UiObjectOrderAccess **out);
+extern s32 UiObj_CompleteHideTransition(UiObjectOrderAccess *object);
+extern UiObjectOrderAccess *UiObj_StepPreorderCursor(UiObjectOrderAccess *cursor, UiObjectOrderAccess **visitedObjectOut);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void UiObj_UpdateOrderingAndVisibility(u32 selector)
+void UiObj_UpdateOrderingAndVisibility(u32 processingSelector)
 {
     UiObjectOrderAccess *visitedObject;
     UiObjectRegistryAccess *registry = &gUiObjectRegistry;
     s32 registryOrderDirty = 0;
-    s32 i;
+    s32 registryIndex;
     UiObjectOrderAccess *object;
-    i = registryOrderDirty;
+    registryIndex = registryOrderDirty;
     goto c1;
 b1:
-    object = registry->registeredObjects[i];
+    object = registry->registeredObjects[registryIndex];
     if (object == 0) goto x1;
-    if (object->selector != selector) goto x1;
+    if (object->processingSelector != processingSelector) goto x1;
     if (object->orderDirty != 0) {
         object->orderDirty = 0;
         registryOrderDirty = 1;
@@ -45,20 +45,20 @@ b1:
     UiObj_SortChildrenByPriority(object);
     object->childOrderDirty = 0;
 x1:
-    i++;
+    registryIndex++;
 c1:
-    if (i < 0x1c) goto b1;
+    if (registryIndex < 0x1c) goto b1;
     if (registryOrderDirty != 0) {
-        UiObj_RebuildOrderedRegistry(selector);
+        UiObj_RebuildOrderedRegistry(processingSelector);
     }
-    i = 0;
+    registryIndex = 0;
     goto c2;
 b2:
-    object = registry->orderedObjects[i];
+    object = registry->orderedObjects[registryIndex];
     if (object == 0) goto x2;
     if (object->parent != 0) return;
     if (object->visible == 0) goto x2;
-    if (object->selector != selector) goto x2;
+    if (object->processingSelector != processingSelector) goto x2;
     if (UiObj_CompleteHideTransition(object) != 0) goto x2;
     if (object->childCount == 0) goto x2;
     for (;;) {
@@ -66,13 +66,13 @@ b2:
         if (object == 0) break;
         if (visitedObject == 0) continue;
         if (visitedObject->visible == 0) continue;
-        if (visitedObject->selector != selector) continue;
+        if (visitedObject->processingSelector != processingSelector) continue;
         UiObj_CompleteHideTransition(visitedObject);
     }
 x2:
-    i++;
+    registryIndex++;
 c2:
-    if (i < 0x1c) goto b2;
+    if (registryIndex < 0x1c) goto b2;
 }
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset

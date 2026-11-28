@@ -1,37 +1,37 @@
 #pragma opt_strength_reduction off
 #include "types.h"
-typedef struct { u16 h; u8 b; u8 pad; } E;
-typedef struct { u8 pad[0x8a]; E e[3]; } O;
+typedef struct { u16 pulseCountdown; u8 imageElementTableIndex; u8 pad; } UiPulsingImageOpacityStateView;
+typedef struct { u8 pad[0x8a]; UiPulsingImageOpacityStateView pulsingImageStates[3]; } UiObjectPulsingImageOpacityPrefixView;
 extern const s16 gFxSinCosFirstQuadrantView[];
 extern const u16 gUiObjPulsingImageElementIds[];
-extern void *UiElement_FindById(void *p, u32 id);
-extern void UiImage_SetOpacityWeight(void *e, u32 v);
-void UiObj_UpdatePulsingImageOpacity(O *o)
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiImage_SetOpacityWeight(void *imageElement, u32 opacityWeight);
+void UiObj_UpdatePulsingImageOpacity(UiObjectPulsingImageOpacityPrefixView *object)
 {
-    u8 *t;
-    s32 i;
-    u32 v;
-    u32 w;
-    E *e;
-    i = 0;
+    u8 *pulseStateByteBase;
+    s32 pulseIndex;
+    u32 opacityWeight;
+    u32 previousPulseCountdown;
+    UiPulsingImageOpacityStateView *pulseState;
+    pulseIndex = 0;
     goto c;
 b:
-    t = (u8 *)o + 0x8a;
-    w = *(u16 *)(t + (i << 2));
-    e = (E *)(t + (i << 2));
-    v = 0;
-    if (w == 0) {
-        e->h = 0x24;
+    pulseStateByteBase = (u8 *)object + 0x8a;
+    previousPulseCountdown = *(u16 *)(pulseStateByteBase + (pulseIndex << 2));
+    pulseState = (UiPulsingImageOpacityStateView *)(pulseStateByteBase + (pulseIndex << 2));
+    opacityWeight = 0;
+    if (previousPulseCountdown == 0) {
+        pulseState->pulseCountdown = 0x24;
     } else {
-        e->h = w - 1;
+        pulseState->pulseCountdown = previousPulseCountdown - 1;
     }
-    if (e->h < 0x18) {
-        s32 x = (s32)e->h << 15;
-        s32 s = gFxSinCosFirstQuadrantView[(u16)(x / 24) >> 4 << 1];
-        v = ((s * 31) / 4096) & 0xff;
+    if (pulseState->pulseCountdown < 0x18) {
+        s32 angleNumerator = (s32)pulseState->pulseCountdown << 15;
+        s32 opacitySampleFx12 = gFxSinCosFirstQuadrantView[(u16)(angleNumerator / 24) >> 4 << 1];
+        opacityWeight = ((opacitySampleFx12 * 31) / 4096) & 0xff;
     }
-    UiImage_SetOpacityWeight(UiElement_FindById((u8 *)o + 0x24, gUiObjPulsingImageElementIds[e->b]), v);
-    i++;
+    UiImage_SetOpacityWeight(UiElement_FindById((u8 *)object + 0x24, gUiObjPulsingImageElementIds[pulseState->imageElementTableIndex]), opacityWeight);
+    pulseIndex++;
 c:
-    if (i < 3) goto b;
+    if (pulseIndex < 3) goto b;
 }
