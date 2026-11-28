@@ -14566,7 +14566,7 @@ src/main/Unit_IsType34.c:
     complete
     .text       start:0x020b50cc end:0x020b5110
 
-src/main/func_020b5110.c:
+src/main/Unit_HasResettableType.c:
     complete
     .text       start:0x020b5110 end:0x020b517c
 
