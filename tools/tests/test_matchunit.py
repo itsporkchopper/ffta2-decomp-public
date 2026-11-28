@@ -115,3 +115,38 @@ class RegistrationTests(unittest.TestCase):
             with patch.object(match, "ROOT", root), patch.object(match, "load_symbols", return_value=config):
                 with self.assertRaisesRegex(ValueError, "linker word boundary"):
                     matchunit.register(src, [], [(".bss", "gState", "gNext")])
+
+    def test_extend_grouped_unit_with_verified_bss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "build").mkdir()
+            src = root / "src/main/Group.c"
+            src.parent.mkdir(parents=True)
+            src.touch()
+            path = root / "delinks.txt"
+            path.write_text(
+                "    .text       start:0x00001000 end:0x00002000 kind:code align:4\n"
+                "    .bss        start:0x00003000 end:0x00004000 kind:bss align:4\n\n"
+                "src/main/Group.c:\n    complete\n    .text       start:0x00001000 end:0x00001008\n"
+            )
+            funcs = {name: match.Sym(name, "main", addr, 4, "function", "arm")
+                     for name, addr in (("First", 0x1000), ("Second", 0x1004))}
+            data = {name: match.Sym(name, "main", addr, 0, "bss", "")
+                    for name, addr in (("gState", 0x3000), ("gNext", 0x3004))}
+            elf = (
+                bytes(8),
+                [dict(name=".text", flags=2, align=4, size=8), dict(name=".bss", flags=2, align=4, size=4)],
+                [dict(name=name, type=2, shndx=0, value=sym.addr - 0x1000) for name, sym in funcs.items()],
+                {},
+            )
+            with patch.object(match, "ROOT", root), patch.object(match, "load_symbols", return_value={**funcs, **data}), \
+                    patch.object(match, "module_dirs", return_value=[("main", root)]), \
+                    patch.object(match, "compiler_overrides", return_value={}), \
+                    patch.object(match, "compile_src", return_value=(True, "")), \
+                    patch.object(match, "read_elf", return_value=elf), patch.object(match, "check", return_value=True), \
+                    patch.object(matchunit, "verify_data"), patch.object(matchunit, "verify_link_order"):
+                matchunit.register(src, ["First", "Second"], [(".bss", "gState", "gNext")])
+            result = path.read_text()
+            self.assertEqual(result.count("src/main/Group.c:"), 1)
+            self.assertIn("    .text       start:0x00001000 end:0x00001008\n"
+                          "    .bss        start:0x00003000 end:0x00003004\n", result)

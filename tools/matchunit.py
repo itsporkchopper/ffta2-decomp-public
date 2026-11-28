@@ -201,6 +201,7 @@ def register(src, names, data_ranges):
             if not bounds or not bounds[0] <= start < end <= bounds[1]:
                 raise ValueError(f"{name} is outside module {module}")
         replaced = set()
+        extending = False
         for block in blocks[1:]:
             old = section_ranges(block)
             heading = block.splitlines()[0]
@@ -211,12 +212,17 @@ def register(src, names, data_ranges):
                 replaced.add(heading)
                 continue
             if heading == f"{rel}:":
-                raise ValueError(f"{rel} is already registered with a different range")
+                if not old or any(ranges.get(kind) != span for kind, span in old.items()):
+                    raise ValueError(f"{rel} is already registered with a different range")
+                extending = True
+                continue
             for name, (start, end) in old.items():
                 if name in ranges and start < ranges[name][1] and ranges[name][0] < end:
                     raise ValueError(f"{name} overlaps {heading}")
             kept.append(block)
-        if replaced != prior.keys():
+        if extending and replaced:
+            raise ValueError("an existing grouped unit cannot replace other function sources")
+        if not extending and replaced != prior.keys():
             raise ValueError("each old function must have its own registered C source")
         write_registration(path, "\n".join(kept).rstrip("\n") + "\n\n" + record)
     print(f"registered {rel} with {len(funcs)} functions")
