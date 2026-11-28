@@ -9,10 +9,10 @@ typedef struct {
     s16 f6;
 } Slot;
 
-typedef struct O {
+typedef struct UiObjectDestroyRequestPrefixView {
     u32 f0;
-    struct O *parent;
-    struct O *child[4];
+    struct UiObjectDestroyRequestPrefixView *parent;
+    struct UiObjectDestroyRequestPrefixView *child[4];
     u8 count;
     u8 idx;
     u8 pad1a[0x48 - 0x1a];
@@ -25,12 +25,12 @@ typedef struct O {
     u32 f64;
     s16 f68;
     u8 pad6a[0x78 - 0x6a];
-    u32 b0 : 1;
+    u32 attached : 1;
     u32 b1 : 1;
-    u32 b2 : 1;
+    u32 visible : 1;
     u32 b3 : 1;
     u32 b4 : 1;
-    u32 b5 : 1;
+    u32 destroyRequested : 1;
     u32 b6 : 1;
     u32 b7 : 1;
     u32 b8 : 1;
@@ -38,28 +38,28 @@ typedef struct O {
     u32 busy : 1;
     u32 id : 8;
     u32 rest : 13;
-} O;
+} UiObjectDestroyRequestPrefixView;
 
-typedef struct { u32 a, b, c; } V3;
+typedef struct { u32 messageId, b, c; } UiObjectDestroyRequestMessage;
 
-extern const V3 gUiObjectRequestDestroyMessageTemplate;
-extern void UiObj_CallHandler(O *o, V3 *v);
-extern void UiObj_Destroy(O *o);
-extern void UiObj_HideTree(O *o);
+extern const UiObjectDestroyRequestMessage gUiObjectRequestDestroyMessageTemplate;
+extern void UiObj_CallHandler(UiObjectDestroyRequestPrefixView *object, UiObjectDestroyRequestMessage *message);
+extern void UiObj_Destroy(UiObjectDestroyRequestPrefixView *object);
+extern void UiObj_HideTree(UiObjectDestroyRequestPrefixView *object);
 
-void UiObj_RequestDestroy(O *o)
+void UiObj_RequestDestroy(UiObjectDestroyRequestPrefixView *object)
 {
-    V3 v;
+    UiObjectDestroyRequestMessage message;
 
-    if (o == 0) {
+    if (object == 0) {
         return;
     }
-    o->b5 = 1;
-    if (o->b0 == 0 || o->b2 == 0) {
-        v = gUiObjectRequestDestroyMessageTemplate;
-        UiObj_CallHandler(o, &v);
-        UiObj_Destroy(o);
+    object->destroyRequested = 1;
+    if (object->attached == 0 || object->visible == 0) {
+        message = gUiObjectRequestDestroyMessageTemplate;
+        UiObj_CallHandler(object, &message);
+        UiObj_Destroy(object);
         return;
     }
-    UiObj_HideTree(o);
+    UiObj_HideTree(object);
 }

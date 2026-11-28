@@ -5,14 +5,14 @@ typedef struct {
     u32 b0 : 1;
     u32 releaseStorage : 1;
     u32 pad2 : 8;
-    u32 busy : 1;
-    u32 id : 8;
+    u32 pooledRecordInUse : 1;
+    u32 poolReservationCode : 8;
     u32 rest : 13;
 } UiObjectReleaseAccess;
 
-extern void UiElements_ReleaseStorage(void *p);
-extern void UiObj_RemoveFromRegistry(void *p);
-extern void Mem_Free(void *p);
+extern void UiElements_ReleaseStorage(void *elementStorage);
+extern void UiObj_RemoveFromRegistry(void *object);
+extern void Mem_Free(void *allocation);
 
 void UiObj_ReleaseRecord(UiObjectReleaseAccess *object)
 {
@@ -24,9 +24,9 @@ void UiObj_ReleaseRecord(UiObjectReleaseAccess *object)
     if (object->releaseStorage == 0) {
         return;
     }
-    if (object->busy != 0) {
-        object->busy = 0;
-        object->id = 0;
+    if (object->pooledRecordInUse != 0) {
+        object->pooledRecordInUse = 0;
+        object->poolReservationCode = 0;
     } else {
         Mem_Free(object);
     }

@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct W {
+typedef struct UiObjectHitTestControlPrefixView {
     u8 pad[0xc4];
     u32 pad0 : 4;
-    u32 flag : 1;
+    u32 hitTestEnabled : 1;
     u32 rest : 27;
-} W;
+} UiObjectHitTestControlPrefixView;
 
-extern void UiObj_SetHitRectsEnabled(W *w, u8 b);
+extern void UiObj_SetHitRectsEnabled(UiObjectHitTestControlPrefixView *object, u8 enabled);
 
-void UiObj_SetHitTestEnabled(W *w, u8 b)
+void UiObj_SetHitTestEnabled(UiObjectHitTestControlPrefixView *object, u8 enabled)
 {
-    if (w != 0) {
-        w->flag = b;
+    if (object != 0) {
+        object->hitTestEnabled = enabled;
     }
-    UiObj_SetHitRectsEnabled(w, b);
+    UiObj_SetHitRectsEnabled(object, enabled);
 }

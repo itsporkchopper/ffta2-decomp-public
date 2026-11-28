@@ -13,7 +13,7 @@ extern void UiElement_SetOpacityWeightWithChildren(u32 a, u32 b);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov003_02135c48(O *a, u32 *b)
+u32 WorldMap_HandleAreaViewLayoutCMessage(O *a, u32 *b)
 {
     T *t;
     u32 f;

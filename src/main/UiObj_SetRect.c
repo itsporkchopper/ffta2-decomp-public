@@ -2,27 +2,27 @@
 
 typedef struct {
     u8 pad[0x1c];
-    u16 h1c;
-    u16 h1e;
-    u16 h20;
-    u16 h22;
+    u16 xPosition;
+    u16 yPosition;
+    u16 width;
+    u16 height;
     u8 pad2[0x6c - 0x24];
-    u16 h6c;
-    u16 h6e;
-} O;
+    u16 halfWidth;
+    u16 halfHeight;
+} UiObjectRectangleSetPrefixView;
 
-void UiObj_SetRect(O *o, u16 a, u16 b, s32 c, u16 d)
+void UiObj_SetRect(UiObjectRectangleSetPrefixView *object, u16 x, u16 y, s32 width, u16 height)
 {
-    if (o == 0) {
+    if (object == 0) {
         return;
     }
-    o->h1c = a;
-    o->h1e = b;
-    o->h20 = c;
-    o->h22 = d;
-    if (o == 0) {
+    object->xPosition = x;
+    object->yPosition = y;
+    object->width = width;
+    object->height = height;
+    if (object == 0) {
         return;
     }
-    o->h6c = c >> 1;
-    o->h6e = d >> 1;
+    object->halfWidth = width >> 1;
+    object->halfHeight = height >> 1;
 }

@@ -25,9 +25,9 @@ typedef struct O {
     u32 f64;
     s16 f68;
     u8 pad6a[0x78 - 0x6a];
-    u32 b0 : 1;
+    u32 attached : 1;
     u32 b1 : 1;
-    u32 b2 : 1;
+    u32 visible : 1;
     u32 b3 : 1;
     u32 b4 : 1;
     u32 b5 : 1;
@@ -42,15 +42,15 @@ typedef struct O {
 
 typedef struct { u32 a, b, c; } V3;
 
-extern void UiObj_SetVisibilityFlag(O *o, u8 v);
-extern void UiObj_AttachChild(O *p, O *c);
+extern void UiObj_SetVisibilityFlag(O *object, u8 visibilityValue);
+extern void UiObj_AttachChild(O *parentNode, O *childNode);
 
-void UiObj_SetVisible(O *o, u8 v)
+void UiObj_SetVisible(O *object, u8 visibilityValue)
 {
-    if (o->b0 != 0) {
-        UiObj_SetVisibilityFlag(o, v);
+    if (object->attached != 0) {
+        UiObj_SetVisibilityFlag(object, visibilityValue);
         return;
     }
-    o->b2 = v;
-    UiObj_AttachChild(0, o);
+    object->visible = visibilityValue;
+    UiObj_AttachChild(0, object);
 }

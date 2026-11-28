@@ -13,7 +13,7 @@ extern void UiElement_SetOpacityWeightWithChildren(u32 a, u32 b);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov003_02135eb8(O *a, u32 *b)
+u32 WorldMap_HandleAreaViewLayoutFMessage(O *a, u32 *b)
 {
     T *t;
     u32 f;
@@ -25,7 +25,7 @@ u32 func_ov003_02135eb8(O *a, u32 *b)
         if (a == 0) {
             t = 0;
         } else {
-            t = UiElements_BuildFromLayout((u8 *)a + 0x24, f, 0xe, a);
+            t = UiElements_BuildFromLayout((u8 *)a + 0x24, f, 0xf, a);
         }
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         if (a != 0) a->f70 = 0x20000;
@@ -34,7 +34,7 @@ u32 func_ov003_02135eb8(O *a, u32 *b)
     case 8:
         h = UiElement_FindById((u8 *)a + 0x24, 0);
         flag = 0;
-        if (*(u32 *)(gWorldMap + 0x8398) == 2) {
+        if (*(u32 *)(gWorldMap + 0x8398) == 3) {
             if (*(u32 *)(gWorldMap + 0x839c) != 0) flag = 1;
         }
         UiElement_SetVisibleWithChildren(h, flag & 0xff);

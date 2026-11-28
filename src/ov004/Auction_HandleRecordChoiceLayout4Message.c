@@ -11,7 +11,7 @@ extern int Stub_ReturnZero(u8 *, int);
 extern F *UiElement_FindById(u8 *, int);
 extern void Auction_UpdateSelectedRecordText(u8 *);
 
-int func_ov004_0213864c(u8 *obj, int *arg)
+int Auction_HandleRecordChoiceLayout4Message(u8 *obj, int *arg)
 {
     switch (*arg) {
     case 1: {

@@ -4,8 +4,8 @@ typedef struct UiObjectTreeAccess {
     u32 f0;
     struct UiObjectTreeAccess *parent;
     struct UiObjectTreeAccess *child[4];
-    u8 count;
-    u8 idx;
+    u8 childCount;
+    u8 traversalChildIndex;
     u8 pad1a[0x78 - 0x1a];
     u32 b0 : 1;
     u32 b1 : 1;
@@ -23,27 +23,27 @@ typedef struct UiObjectTreeAccess {
 
 void UiObj_RemoveChildEntry(UiObjectTreeAccess *parentNode, UiObjectTreeAccess *childNode)
 {
-    s32 i, m;
+    s32 childIndex, lastChildIndex;
 
     if (parentNode == 0) {
         return;
     }
-    i = 0;
+    childIndex = 0;
     goto cond;
 body:
-    if (childNode != parentNode->child[i]) goto next;
+    if (childNode != parentNode->child[childIndex]) goto next;
     goto chk;
 shift:
-    parentNode->child[i] = parentNode->child[i + 1];
-    i++;
+    parentNode->child[childIndex] = parentNode->child[childIndex + 1];
+    childIndex++;
 chk:
-    m = parentNode->count - 1;
-    if (i < m) goto shift;
-    parentNode->child[m] = 0;
-    parentNode->count = parentNode->count - 1;
+    lastChildIndex = parentNode->childCount - 1;
+    if (childIndex < lastChildIndex) goto shift;
+    parentNode->child[lastChildIndex] = 0;
+    parentNode->childCount = parentNode->childCount - 1;
     return;
 next:
-    i++;
+    childIndex++;
 cond:
-    if (i < ((volatile UiObjectTreeAccess *)parentNode)->count) goto body;
+    if (childIndex < ((volatile UiObjectTreeAccess *)parentNode)->childCount) goto body;
 }

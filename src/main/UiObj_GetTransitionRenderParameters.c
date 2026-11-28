@@ -11,28 +11,28 @@ typedef struct {
     u8 f63;
 } Q;
 
-void UiObj_GetTransitionRenderParameters(u8 *object, UiTransitionRenderParameters *out)
+void UiObj_GetTransitionRenderParameters(u8 *object, UiTransitionRenderParameters *renderParametersOut)
 {
     UiTransitionSlotAccess *slot;
     s32 coefficient;
-    u8 k;
-    out->y = 0;
-    out->x = 0;
-    out->opacityFactor = object[0x6a];
-    k = object[0x63];
-    if (k == 0xff) {
+    u8 activeTransitionIndex;
+    renderParametersOut->y = 0;
+    renderParametersOut->x = 0;
+    renderParametersOut->opacityFactor = object[0x6a];
+    activeTransitionIndex = object[0x63];
+    if (activeTransitionIndex == 0xff) {
         return;
     }
-    slot = (UiTransitionSlotAccess *)(object + 0x48) + k;
+    slot = (UiTransitionSlotAccess *)(object + 0x48) + activeTransitionIndex;
     coefficient = *(s16 *)(object + 0x60);
     if (slot->kind == 1) {
         s32 xOffset = slot->xOffset;
         s32 yOffset = slot->yOffset;
-        out->x = xOffset - (xOffset * coefficient) / 4096;
-        out->y = yOffset - (yOffset * coefficient) / 4096;
+        renderParametersOut->x = xOffset - (xOffset * coefficient) / 4096;
+        renderParametersOut->y = yOffset - (yOffset * coefficient) / 4096;
     }
     if (((u32)(slot->fl << 31) >> 31) == 0) {
         return;
     }
-    out->opacityFactor = (out->opacityFactor * coefficient) / 4096;
+    renderParametersOut->opacityFactor = (renderParametersOut->opacityFactor * coefficient) / 4096;
 }

@@ -14,17 +14,17 @@ extern struct { u32 pad; UiObjectPoolSlotAccess *objectPool; } gUiObjectPoolAndS
 UiObjectPoolSlotAccess *UiObj_ReservePoolSlot(void)
 {
     UiObjectPoolSlotAccess *slot = gUiObjectPoolAndSavedRenderCounters.objectPool;
-    s32 i = 0;
+    s32 poolSlotIndex = 0;
     goto cond;
 body:
     if (slot->busy == 0 && slot->id == 0) {
-        i++;
-        slot->id = i;
+        poolSlotIndex++;
+        slot->id = poolSlotIndex;
         return slot;
     }
-    i++;
+    poolSlotIndex++;
     slot++;
 cond:
-    if (i < 0x1c) goto body;
+    if (poolSlotIndex < 0x1c) goto body;
     return 0;
 }

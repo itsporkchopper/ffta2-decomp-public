@@ -4,7 +4,7 @@ typedef struct UiObjectTreeAccess {
     u32 f0;
     struct UiObjectTreeAccess *parent;
     struct UiObjectTreeAccess *child[4];
-    u8 count;
+    u8 childCount;
     u8 idx;
     u8 pad1a[0x78 - 0x1a];
     u32 b0 : 1;
@@ -21,30 +21,30 @@ typedef struct UiObjectTreeAccess {
     u32 rest : 13;
 } UiObjectTreeAccess;
 
-extern UiObjectTreeAccess *UiObj_StepPostorderCursor(UiObjectTreeAccess *n, void *out);
-extern void UiObj_ReleaseRecord(void *o);
-extern void UiObj_RemoveChildEntry(UiObjectTreeAccess *n, UiObjectTreeAccess *c);
+extern UiObjectTreeAccess *UiObj_StepPostorderCursor(UiObjectTreeAccess *cursor, void *visitedObjectOut);
+extern void UiObj_ReleaseRecord(void *object);
+extern void UiObj_RemoveChildEntry(UiObjectTreeAccess *parentNode, UiObjectTreeAccess *childNode);
 
-void UiObj_ReleaseTreeRecords(UiObjectTreeAccess *self)
+void UiObj_ReleaseTreeRecords(UiObjectTreeAccess *treeRoot)
 {
     UiObjectTreeAccess *cursor;
     UiObjectTreeAccess *parentNode;
-    void *visitedNode;
+    void *visitedObject;
 
-    if (self->count != 0) {
-        cursor = self;
+    if (treeRoot->childCount != 0) {
+        cursor = treeRoot;
         for (;;) {
-            cursor = UiObj_StepPostorderCursor(cursor, &visitedNode);
+            cursor = UiObj_StepPostorderCursor(cursor, &visitedObject);
             if (cursor == 0) break;
-            if (visitedNode != 0) {
-                UiObj_ReleaseRecord(visitedNode);
+            if (visitedObject != 0) {
+                UiObj_ReleaseRecord(visitedObject);
             }
         }
     }
-    parentNode = self->parent;
-    UiObj_ReleaseRecord(self);
+    parentNode = treeRoot->parent;
+    UiObj_ReleaseRecord(treeRoot);
     if (parentNode == 0) {
         return;
     }
-    UiObj_RemoveChildEntry(parentNode, self);
+    UiObj_RemoveChildEntry(parentNode, treeRoot);
 }

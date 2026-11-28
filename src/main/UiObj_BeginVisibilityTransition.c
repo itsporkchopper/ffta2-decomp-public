@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct {
-    u8 on;
-    u8 flag : 1;
+    u8 transitionKind;
+    u8 opacityScalingEnabled : 1;
     u8 padf : 7;
     u16 duration;
-    s16 f4;
-    s16 f6;
+    s16 xOffset;
+    s16 yOffset;
 } UiTransitionSlotAccess;
 
 typedef struct UiObjectTransitionAccess {
@@ -33,7 +33,7 @@ typedef struct UiObjectTransitionAccess {
     u32 b5 : 1;
     u32 b6 : 1;
     u32 b7 : 1;
-    u32 b8 : 1;
+    u32 visibilityTransitionActive : 1;
     u32 pad9 : 1;
     u32 busy : 1;
     u32 id : 8;
@@ -45,15 +45,15 @@ typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 extern const UiObjectMessageAccess gUiObjectVisibilityTransitionMessageTemplate;
 extern u32 gFrameCounter;
 extern const s16 gFxSinCosFirstQuadrantView[];
-extern s32 UiObj_CallHandler(UiObjectTransitionAccess *o, UiObjectMessageAccess *v);
-extern u32 _u32_div_f(u32 a, u32 b);
+extern s32 UiObj_CallHandler(UiObjectTransitionAccess *object, UiObjectMessageAccess *message);
+extern u32 _u32_div_f(u32 dividend, u32 divisor);
 
 void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
 {
     UiObjectMessageAccess message = gUiObjectVisibilityTransitionMessageTemplate;
     u32 duration;
-    u32 rem;
-    u32 q;
+    u32 remainingFrames;
+    u32 phaseAngle;
 
     if (object == 0) {
         return;
@@ -61,7 +61,7 @@ void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
     if (show != 0) {
         message.messageId = 3;
         UiObj_CallHandler(object, &message);
-        if (object->slots[0].on != 0) {
+        if (object->slots[0].transitionKind != 0) {
             duration = object->slots[0].duration;
             switch (object->transitionState) {
             case 0:
@@ -69,17 +69,17 @@ void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
                 object->transitionDuration = duration;
                 object->transitionStartCounter = gFrameCounter;
                 object->transitionCoefficient = 0;
-                object->b8 = 1;
+                object->visibilityTransitionActive = 1;
                 break;
             case 4:
-                rem = object->transitionDuration - (gFrameCounter - object->transitionStartCounter);
+                remainingFrames = object->transitionDuration - (gFrameCounter - object->transitionStartCounter);
                 if (duration != object->transitionDuration) {
-                    rem = _u32_div_f(duration * rem, object->transitionDuration);
+                    remainingFrames = _u32_div_f(duration * remainingFrames, object->transitionDuration);
                 }
                 object->transitionDuration = duration;
-                object->transitionStartCounter = gFrameCounter - rem;
-                q = _u32_div_f(rem << 14, duration);
-                object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)q >> 4) * 2];
+                object->transitionStartCounter = gFrameCounter - remainingFrames;
+                phaseAngle = _u32_div_f(remainingFrames << 14, duration);
+                object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)phaseAngle >> 4) * 2];
                 break;
             default:
                 return;
@@ -91,7 +91,7 @@ void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
         message.messageId = 4;
         UiObj_CallHandler(object, &message);
         if (object->visible == 0) goto off;
-        if (object->slots[1].on != 0) {
+        if (object->slots[1].transitionKind != 0) {
             duration = object->slots[1].duration;
             switch (object->transitionState) {
             case 0:
@@ -99,17 +99,17 @@ void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
                 object->transitionDuration = duration;
                 object->transitionStartCounter = gFrameCounter;
                 object->transitionCoefficient = 0x1000;
-                object->b8 = 1;
+                object->visibilityTransitionActive = 1;
                 break;
             case 2:
-                rem = object->transitionDuration - (gFrameCounter - object->transitionStartCounter);
+                remainingFrames = object->transitionDuration - (gFrameCounter - object->transitionStartCounter);
                 if (duration != object->transitionDuration) {
-                    rem = _u32_div_f(duration * rem, object->transitionDuration);
+                    remainingFrames = _u32_div_f(duration * remainingFrames, object->transitionDuration);
                 }
                 object->transitionDuration = duration;
-                object->transitionStartCounter = gFrameCounter - rem;
-                q = _u32_div_f((duration - rem) << 14, duration);
-                object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)q >> 4) * 2];
+                object->transitionStartCounter = gFrameCounter - remainingFrames;
+                phaseAngle = _u32_div_f((duration - remainingFrames) << 14, duration);
+                object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)phaseAngle >> 4) * 2];
                 break;
             default:
                 return;

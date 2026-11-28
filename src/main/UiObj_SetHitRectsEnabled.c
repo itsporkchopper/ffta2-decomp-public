@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct W {
+typedef struct UiObjectHitRectsPrefixView {
     u8 pad[0x8c];
-    void *f8c;
-} W;
+    void *hitRectStorage;
+} UiObjectHitRectsPrefixView;
 
-extern void HitRects_SetEnabled(void *p, u32 b);
+extern void HitRects_SetEnabled(void *hitRects, u32 enabled);
 
-void UiObj_SetHitRectsEnabled(W *w, u32 b)
+void UiObj_SetHitRectsEnabled(UiObjectHitRectsPrefixView *object, u32 enabled)
 {
-    if (w == 0 || w->f8c == 0) {
+    if (object == 0 || object->hitRectStorage == 0) {
         return;
     }
-    HitRects_SetEnabled(w->f8c, (u8)b);
+    HitRects_SetEnabled(object->hitRectStorage, (u8)enabled);
 }

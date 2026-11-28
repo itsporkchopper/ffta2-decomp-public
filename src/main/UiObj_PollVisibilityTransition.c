@@ -1,12 +1,12 @@
 #include "types.h"
 
 typedef struct {
-    u8 on;
-    u8 flag : 1;
+    u8 transitionKind;
+    u8 opacityScalingEnabled : 1;
     u8 padf : 7;
-    u16 f2;
-    s16 f4;
-    s16 f6;
+    u16 durationFrames;
+    s16 xOffset;
+    s16 yOffset;
 } UiTransitionSlotAccess;
 
 typedef struct UiObjectTransitionAccess {
@@ -33,7 +33,7 @@ typedef struct UiObjectTransitionAccess {
     u32 b5 : 1;
     u32 b6 : 1;
     u32 b7 : 1;
-    u32 b8 : 1;
+    u32 visibilityTransitionActive : 1;
     u32 pad9 : 1;
     u32 busy : 1;
     u32 id : 8;
@@ -44,9 +44,9 @@ typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 
 extern u32 gFrameCounter;
 extern const s16 gFxSinCosFirstQuadrantView[];
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern s32 UiObj_CallHandler(UiObjectTransitionAccess *o, UiObjectMessageAccess *v);
-extern u32 _u32_div_f(u32 a, u32 b);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
+extern s32 UiObj_CallHandler(UiObjectTransitionAccess *object, UiObjectMessageAccess *message);
+extern u32 _u32_div_f(u32 dividend, u32 divisor);
 
 s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object)
 {
@@ -54,7 +54,7 @@ s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object)
     u32 slotIndex;
     u32 samplePosition;
     s32 complete;
-    u32 q;
+    u32 phaseAngle;
 
     if (object == 0) {
         return 1;
@@ -63,7 +63,7 @@ s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object)
     if (slotIndex == 0xff) goto done;
     samplePosition = 0;
     complete = 1;
-    if (object->slots[slotIndex].on != 0) {
+    if (object->slots[slotIndex].transitionKind != 0) {
         samplePosition = gFrameCounter - object->transitionStartCounter;
         if (object->transitionDuration > samplePosition) {
             object->transitionCoefficient = 0x1000;
@@ -81,14 +81,14 @@ s32 UiObj_PollVisibilityTransition(UiObjectTransitionAccess *object)
         }
         UiObj_CallHandler(object, &message);
         object->activeTransitionIndex = 0xff;
-        object->b8 = 0;
+        object->visibilityTransitionActive = 0;
         return 1;
     }
     if (slotIndex == 1) {
         samplePosition = object->transitionDuration - samplePosition;
     }
-    q = _u32_div_f(samplePosition << 14, object->transitionDuration);
-    object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)q >> 4) * 2];
+    phaseAngle = _u32_div_f(samplePosition << 14, object->transitionDuration);
+    object->transitionCoefficient = gFxSinCosFirstQuadrantView[((u16)phaseAngle >> 4) * 2];
 done:
     return 0;
 }

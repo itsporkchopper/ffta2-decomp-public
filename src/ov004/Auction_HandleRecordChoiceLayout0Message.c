@@ -8,7 +8,7 @@ extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 
-int func_ov004_021381f0(u8 *obj, int *arg)
+int Auction_HandleRecordChoiceLayout0Message(u8 *obj, int *arg)
 {
     if (*arg == 1) {
         u8 *r;

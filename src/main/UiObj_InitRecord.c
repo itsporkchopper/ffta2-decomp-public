@@ -12,16 +12,16 @@ typedef struct {
     u8 pad63;
     u32 xyScale;
     u16 drawPriority;
-    u8 f6a;
-    u8 f6b;
-    u32 f6c;
-    u32 f70;
-    u32 f74;
+    u8 opacityFactor;
+    u8 treeSelector;
+    u32 packedPivotCoordinates;
+    u32 renderDepthBase;
+    u32 postRenderDepthSnapshot;
     u32 b0 : 1;
     u32 releaseStorage : 1;
     u32 visible : 1;
     u32 b3 : 4;
-    u32 b7 : 1;
+    u32 inputDispatchSuppressed : 1;
     u32 b8 : 2;
     u32 busy : 1;
     u32 id : 8;
@@ -33,11 +33,11 @@ typedef struct {
 } UiObjectMessageAccess;
 
 extern const UiObjectMessageAccess gUiObjectInitMessageTemplate;
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void UiElements_SetTextBufferSlotBlockCount(void *p, u8 v);
-extern void UiObj_SetRect(UiObjectInitAccess *o, s32 a, s32 b, s32 c, s32 d);
+extern void MI_CpuFill8(void *destination, s32 fillByte, u32 byteCount);
+extern void UiElements_SetTextBufferSlotBlockCount(void *elementStorage, u8 slotBlockCount);
+extern void UiObj_SetRect(UiObjectInitAccess *object, s32 x, s32 y, s32 width, s32 height);
 extern void Stub_ReturnZero();
-extern void UiObj_CallHandler(UiObjectInitAccess *o, void *p);
+extern void UiObj_CallHandler(UiObjectInitAccess *object, void *message);
 
 void UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, UiObjectMessageAccess *initMessage, u32 releaseStorage, u32 pooledRecord)
 {
@@ -48,12 +48,12 @@ void UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, 
         handlerAddress = (u32)Stub_ReturnZero;
     }
     object->handlerAddress = handlerAddress;
-    object->f6b = 0;
+    object->treeSelector = 0;
     object->visible = 1;
     object->releaseStorage = releaseStorage;
-    object->b7 = 0;
-    object->f6a = 0x80;
-    object->f74 = 0;
+    object->inputDispatchSuppressed = 0;
+    object->opacityFactor = 0x80;
+    object->postRenderDepthSnapshot = 0;
     object->drawPriority = 100;
     object->xyScale = 0x1000;
     if (pooledRecord != 0) {
@@ -67,7 +67,7 @@ void UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, 
         UiElements_SetTextBufferSlotBlockCount(object->elementStorage, 0x18);
     }
     if (object != 0) {
-        object->f70 = 0x4650;
+        object->renderDepthBase = 0x4650;
     }
     UiObj_SetRect(object, 0, 0, 0x100, 0xc0);
     if (initMessage != 0) {

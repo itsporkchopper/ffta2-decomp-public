@@ -11,7 +11,7 @@ extern void UiElement_UpdateImagePolygonIds(u32 a);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov003_02135b84(O *a, u32 *b)
+u32 WorldMap_HandleLayoutBMessage(O *a, u32 *b)
 {
     T *t;
     u32 f;
