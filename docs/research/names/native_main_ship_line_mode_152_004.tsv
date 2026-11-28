@@ -1,0 +1,1 @@
+func	func_020918b4	EventScript_GetWorldMapShipLineTravelMode	keep	The original unsigned byte load at state 0x39 matches the setter and selects OV003 ship-line resource loading and the ship-line travel task.

@@ -1,0 +1,41 @@
+field	ItemMenu_DrawItemRow|field:F8.b27|b27	dimmed	keep	The row sets word bit 27 under its original purchase and sale restrictions and UiElements_Draw halves intensity for that bit.
+type	ItemMenu_DrawItemRow|type|F8	ItemRowTextDimmingBits	keep	This four-byte packed header view exposes the proven intensity-halving bit while preserving its other bits.
+field	ItemMenu_DrawItemRow|field:F9.b22|b22	enabled	keep	The row toggles word bit 22 for the equipment indicator and the original element renderer gates drawing on that bit.
+type	ItemMenu_DrawItemRow|type|F9	ItemRowIndicatorVisibilityBits	keep	This four-byte packed header view exposes the indicator drawing-enable bit while preserving its other bits.
+field	ItemMenu_DrawItemRow|field:B.f8|f8	flagsAndWeights	keep	The word at 8 carries the item-name dimming bit alongside the renderer opacity and intensity weights.
+type	ItemMenu_DrawItemRow|type|B	ItemRowTextElementPrefixView	keep	This twelve-byte prefix reaches only the text element header word modified by the row callback.
+field	ItemMenu_DrawItemRow|field:C.f8|f8	flagsAndWeights	keep	The word at 8 carries the indicator enable bit alongside the common element flags and rendering weights.
+type	ItemMenu_DrawItemRow|type|C	ItemRowIndicatorElementPrefixView	keep	This twelve-byte prefix reaches only the indicator header word modified by the row callback.
+field	ItemMenu_DrawItemRow|field:W.f9e|f9e	columnCount	keep	The original signed halfword at 0x9e supplies the column multiplier in the visible and selected index expressions.
+field	ItemMenu_DrawItemRow|field:W.fa2|fa2	cursorColumn	keep	The signed halfword at 0xa2 adds cursor column to the original visible and selected flattened indices.
+field	ItemMenu_DrawItemRow|field:W.fa4|fa4	cursorRow	keep	The signed halfword at 0xa4 adds cursor row to scroll row when deriving the selected index.
+field	ItemMenu_DrawItemRow|field:W.fa6|fa6	scrollRow	keep	The signed halfword at 0xa6 supplies the scrolled row multiplied by column count.
+field	ItemMenu_DrawItemRow|field:W.fa8|fa8	scrollColumn	keep	The signed halfword at 0xa8 adds the horizontal scroll contribution to both original flattened indices.
+type	ItemMenu_DrawItemRow|type|W	ItemRowListSelectionPrefixView	keep	This 0xaa-byte list prefix preserves the signed selection and scroll halfwords through 0xa8 and its unread members.
+field	ItemMenu_DrawItemRow|field:O.f84|f84	iconUploadsPending	keep	The selection event sets byte 0x84 bit 0 and the row uploads icons while it is set until the original final-row test clears it.
+field	ItemMenu_DrawItemRow|field:O.f1fc|f1fc	equipmentRowIndicatorElement	keep	The pointer at 0x1fc addresses the element whose enable bit follows the equipment-row flag outside sale mode.
+type	ItemMenu_DrawItemRow|type|O	ItemMenuRowPanelPrefixView	keep	This 0x210-byte panel prefix preserves the list and element pointers established by the item-list handler and read by its callback.
+field	ItemMenu_DrawItemRow|field:Q.ba09|ba09	selectedIndex	keep	The selection event stores its flattened index at 0xa09 as one byte before reloading that narrowed index.
+field	ItemMenu_DrawItemRow|field:Q.fa0c|fa0c	selectedItem	keep	The selection event stores an item-storage halfword pointer at 0xa0c and dereferences it for ItemInfo_SetItem.
+type	ItemMenu_DrawItemRow|type|Q	ItemMenuRowListStateAccessView	keep	This 0xa14-byte access view retains the item-list fields and the original overlapping category-flag indexing without classifying its other words.
+type	ItemMenu_DrawItemRow|type|E	ItemRowItemRecordFlagPrefixView	keep	This 0x25-byte record prefix reaches the range-guarded item flag byte at 0x24 while retaining its raw bit meaning.
+param	ItemMenu_DrawItemRow|param:UiElement_SetVisibleWithChildren|o	element	keep	The receiver changes bit 22 of this element and the associated child elements.
+param	ItemMenu_DrawItemRow|param:UiElement_SetVisibleWithChildren|f	visible	keep	The receiver inserts the low bit of this visibility carrier into the element and child drawing-enable bits.
+param	ItemMenu_DrawItemRow|param:UiNumber_SetValue|o	numberElement	keep	The original supplies the price or quantity element whose digit images are selected by the numeric receiver.
+param	ItemMenu_DrawItemRow|param:UiNumber_SetValue|a	numberFlags	keep	The receiver forwards this flags word to digit updating after applying its zero-word element fallback for zero padding.
+param	ItemMenu_DrawItemRow|param:UiNumber_SetValue|b	value	keep	The original r2 carries the price or byte-masked quantity through the receiver to digit rendering.
+param	ItemMenu_DrawItemRow|param:UiText_SetMessage|o	textElement	keep	The original passes the item-name text element to the message-resolution and glyph-upload receiver.
+param	ItemMenu_DrawItemRow|param:UiText_SetMessage|a	messageId	keep	The original narrows item ID plus 0x2af8 to a halfword before passing this message selector to Msg_GetString.
+param	ItemMenu_DrawItemRow|param:ItemMenu_CheckPurchase|a	unitPrice	keep	The receiver compares this original r1 price against the saved available amount while retaining its declared signed carrier.
+param	ItemMenu_DrawItemRow|param:ItemMenu_CheckPurchase|b	ownedQuantity	keep	The receiver compares this original r2 owned quantity against 0x63 after the caller masks it to a byte.
+param	ItemMenu_DrawItemRow|param:ItemMenu_CheckSale|a	equippedQuantity	keep	The original r1 equipped quantity is compared with the owned quantity after the item sale-permission gate.
+param	ItemMenu_DrawItemRow|param:ItemMenu_CheckSale|b	ownedQuantity	keep	The receiver tests this original r2 owned quantity for zero and equality with the equipped count.
+param	ItemMenu_DrawItemRow|param:UiImage_QueueTextureUpload|o	imageElement	keep	The receiver derives the texture destination and owner upload controls from this image element.
+param	ItemMenu_DrawItemRow|param:UiImage_QueueTextureUpload|a	uploadIndex	keep	The receiver uses this segment index in destination arithmetic unless the owner control replaces it with its stored byte.
+param	ItemMenu_DrawItemRow|param:UiImage_QueueTextureUpload|b	sourceAddress	keep	The original r2 source address becomes the graphics-transfer source while retaining its signed scalar declaration.
+param	ItemMenu_DrawItemRow|param:UiImage_QueueTextureUpload|c	byteCount	keep	The original r3 value 0x80 becomes both transfer size and destination segment stride.
+param	ItemMenu_DrawItemRow|param:UiList_GetVisibleRowCount|w	listWidget	keep	The receiver loads the visible-row byte from this list widget child and preserves its null return path.
+param	ItemMenu_DrawItemRow|param:ItemIcon_CopyTextureAndGetPaletteIndex|a	destinationAddress	keep	The receiver passes this nonzero address as the destination of its original 0x80-byte icon copy.
+param	ItemMenu_DrawItemRow|param:UiImage_SetPaletteIndex|o	imageElement	keep	The receiver stores the palette byte at 0x1c of this icon image element.
+param	ItemMenu_DrawItemRow|param:UiImage_SetPaletteIndex|p	paletteIndexCarrier	keep	The returned icon palette index travels through this pointer-shaped declaration and the receiver stores its low byte.
+type	ItemMenu_DrawItemRow|type|Row	ItemMenuCategoryRowFlagsView	keep	This 0x100-byte category-row view preserves the original unchecked byte lookup whose low bit contributes to dimming.
