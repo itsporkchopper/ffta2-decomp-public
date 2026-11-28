@@ -11500,7 +11500,7 @@ src/main/Battle_AllocateTileSearchRequest.c:
     complete
     .text       start:0x02092664 end:0x020926cc
 
-src/main/func_020918b4.c:
+src/main/EventScript_GetWorldMapShipLineTravelMode.c:
     complete
     .text       start:0x020918b4 end:0x020918c4
 
