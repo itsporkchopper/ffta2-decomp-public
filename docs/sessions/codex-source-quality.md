@@ -3,35 +3,36 @@
 Worktree `../ffta2-decomp-codex-source-quality`, branch
 `agent/codex-source-quality`.
 
-- Removed all 14 tracked C drafts outside the DSD source list. The
-  registered name at `0x02017f20` is already `_dfix`, with an assembly match.
-- This branch groups 19 functions into eight inferred C units. They moved 20 bytes of
-  initialized data and 92 bytes of BSS into C. The Battle task handles
-  share a data-only file because their BSS and code orders differ.
-  EventScript's resume index shares an aligned block with the typed
-  scene state, preserving the initializer's 12-byte clear.
-- `match.py add-unit` verifies bytes, relocations and proposed link order
-  before replacing registrations. Main BSS ownership spans use whole
-  linker words. Naming tools handle grouped sources.
-- The event opcode table, generic builtin table and all four AI/battle
-  native VM tables are C definitions. Together they own 4,120 bytes of
-  read-only data. The 512 distinct callbacks have exact pointer types
-  across 515 slots. The event handler label stays relative to the table.
-- Applied 463 scoped renames with token, AST and matching checks,
-  including 416 dispatcher argument and view names in the latest pass.
+- Removed the 14 tracked C drafts outside the DSD source list.
+  `func_02017f20` is already `_dfix` and matches its registered assembly.
+- Grouped 103 functions into 29 inferred units on this branch. C now
+  owns 384 bytes of BSS and 20 bytes of initialized data through these
+  units. Pad has a shared public header across 102 consumer files. The Battle
+  task handles and EventScript scene state use data-only files to
+  preserve the original linker placement.
+- `match.py add-unit` verifies bytes, relocations, section boundaries
+  and global link order. Existing units can acquire verified data ranges
+  while retaining every previous ownership range. Inferred groups with
+  incompatible private declarations need type reconciliation.
+- The six requested dispatch tables own 4,120 bytes of read-only data
+  in C. The 512 distinct callbacks have exact C types across 515 slots.
+  The linker keeps the event handler alias relative to its table.
+- Applied 535 scoped renames with token, AST and matching checks. A
+  16-byte copy proved that `gEfxInstanceRotationOffsetSnapshotFourthWord`
+  is the final word of the snapshot. The partial mesh-data overlap
+  still needs a boundary audit. Evidence in `build/group-sweep/`.
 - `python3 tools/configure.py --bugfix && ninja` selects
-  `build/ffta2_usa_bugfix.nds`. The first annotated fix removes an empty
-  unit slot from the returned count. The default branch still matches.
+  `build/ffta2_usa_bugfix.nds`. The guarded corrections cover the
+  unit-list count, a stale projection attachment, and graphics queue
+  capacity. Host regression tests exercised the original and fixed
+  paths. The BUGFIX ROM independently reached the title menu.
 
-Growing `_dfix` by an ARM NOP moves `_ffix` four bytes. The scheduler
-initially restored stale addresses. Relative resume and yield targets and
-the secure-area CRC update allow the shifted ROM to reach the title menu
-in melonDS direct boot. The dispatch run also verified all 515 linked
-slots and the event alias. Baseline and shifted screenshots and game
-counters agree through frame 1903. The unshifted SHA-1 remains
-`7ec7646c527be6af87e3c7ab0ed454f952842001`. Evidence is in
-`build/shift/` and `build/dispatch-c/`.
+The one-instruction growth of `_dfix` moves `_ffix` four bytes. Relative
+scheduler resume and yield targets and the secure-area CRC update let
+the shifted ROM reach the title menu in melonDS direct boot. Its 515
+dispatch slots and event alias were verified. Shifted and baseline
+captures agree through frame 1903. The default SHA-1 is
+`7ec7646c527be6af87e3c7ab0ed454f952842001`.
 
-Continue grouping other inferred source units, bringing their owned
-storage into C, renaming weak bindings, replacing unreferenced span names
-when a consumer is verified, and annotating confirmed original bugs.
+Continue grouping inferred sources, migrating owned data, naming weak
+bindings and confirmed data spans, and annotating verified original bugs.
