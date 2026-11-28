@@ -1,10 +1,9 @@
-#include "types.h"
+#include "script_vm_native.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
-extern const char gBattleAiVmNativeDispatchTable[];
+extern const ScriptVmNativeEntry gBattleAiVmNativeDispatchTable[];
 extern void *gBattleCurrentUnitAiRuntime;
-extern s32 ScriptVm_DispatchNativeFunction(S *, u32, const char *, s32);
 extern void Battle_PushAiTileListLevel(void *);
 extern void Battle_PopAiTileListLevel(void *);
 extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(void *);

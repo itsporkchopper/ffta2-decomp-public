@@ -1,6 +1,5 @@
-#include "types.h"
-typedef struct { u32 functionId; s32 (*callback)(void *, u32); } T;
-s32 ScriptVm_DispatchNativeFunction(void *vm, u32 functionId, T *entry, s32 entryCount)
+#include "script_vm_native.h"
+s32 ScriptVm_DispatchNativeFunction(void *vm, u32 functionId, const ScriptVmNativeEntry *entry, s32 entryCount)
 {
     s32 i;
     s32 status;

@@ -1,6 +1,5 @@
-#include "types.h"
-extern s32 ScriptVm_DispatchNativeFunction(void *, u32, void *, s32);
-extern u8 gScriptBuiltinTable[];
+#include "script_vm_native.h"
+extern const ScriptVmNativeEntry gScriptBuiltinTable[];
 s32 ScriptVm_DispatchBuiltin(void *vm, u32 functionId)
 {
     s32 status = ScriptVm_DispatchNativeFunction(vm, functionId, gScriptBuiltinTable, 0x1c);
