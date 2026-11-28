@@ -6,7 +6,7 @@ extern u32 UnitActor_GetUnit(B *b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Array_ContainsBytePair(u32 c, u32 d, u32 e, u32 f);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(B *b, u32 j, u32 i, u16 n);
-s32 func_020c0b90(A *a, B *b, u32 c, u32 d)
+s32 Battle_PassesAiSelfTargetFootprintGate(A *a, B *b, u32 c, u32 d)
 {
     u32 v = Unit_GetBattleSlotProperty(UnitActor_GetUnit(b), 0x34);
     u8 j;

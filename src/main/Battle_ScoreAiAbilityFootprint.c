@@ -7,7 +7,7 @@ extern u32 UnitActor_FindByUnit(u32 actorManager, u32 unit);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 footprintReferenceUnit, u32 tileX, u32 tileY, u32 referenceTileX, u32 referenceTileY);
 extern AiFootprintCandidateFlagsPrefixView *Battle_FindAiAbilityUnitRecord(u32 *aiContext, u32 abilityId, u32 targetUnit);
 extern s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *aiContext, u32 abilityId, u32 targetUnit, AiFootprintCandidateFlagsPrefixView *abilityUnitRecord);
-extern s32 func_020c0b90(u32 *aiContext, u32 unitActor, u8 *affectedTilePairs, u32 affectedTileCount);
+extern s32 Battle_PassesAiSelfTargetFootprintGate(u32 *aiContext, u32 unitActor, u8 *affectedTilePairs, u32 affectedTileCount);
 extern s32 func_02062228(u32 firstUnit, u32 secondUnit);
 extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUnit);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
@@ -48,7 +48,7 @@ body:
         if (abilityRecord->b1 == 0 && affectedUnit == *aiContext) return 0;
         targetRecordDisallowed = Battle_IsAiAbilityTargetRecordAllowed(aiContext, abilityId, affectedUnit, abilityUnitRecord) == 0 ? 1 : 0;
         if (affectedUnit == *aiContext && targetRecordDisallowed) {
-            if (func_020c0b90(aiContext, actingUnitActor, affectedTilePairs, affectedTileCount) == 0) return 0;
+            if (Battle_PassesAiSelfTargetFootprintGate(aiContext, actingUnitActor, affectedTilePairs, affectedTileCount) == 0) return 0;
         }
         if (abilityUnitRecord->candidateFlags & 2) return 0;
         unitScoreBonus = 0;

@@ -2,18 +2,18 @@
 #pragma opt_propagation off
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-} Pool;
+    u32 commandBufferStartAddress;
+    u32 commandBufferByteCapacity;
+    u32 commandWriteAddress;
+} GraphicsSolidPrimitiveCommandBufferPrefixView;
 
 typedef struct {
-    u32 w[22];
-} Blk;
+    u32 commandTemplateWords[22];
+} GraphicsSolidPrimitiveTemplateCopyView;
 
 typedef struct {
     u32 f0;
-    u8 b4;
+    u8 polygonAlpha;
     u8 pad5[7];
     u32 fc;
     u32 f10;
@@ -28,42 +28,42 @@ typedef struct {
 } Src;
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-    u32 f10;
-    u32 pad14[(0x44 - 0x14) / 4];
-    s32 f44;
-    s32 f48;
-    s32 f4c;
-    u32 pad50;
-    u32 f54;
-    u32 f58;
-    u32 f5c;
-    u32 f60;
-    u32 f64;
-    u32 f68;
-    u32 f6c;
-    u32 f70;
-    u32 f74;
-    u32 f78;
-    u32 f7c;
-    u32 f80;
-    u32 f84;
-    u32 f88;
+    u32 materialCommandOpcodes;
+    u32 polygonAttributes;
+    u32 textureImageParameters;
+    u32 paletteBaseOperand;
+    u32 matrixAndBeginCommandOpcodes;
+    u32 matrixFirstTwelveWords[(0x44 - 0x14) / 4];
+    s32 matrixRow3X;
+    s32 matrixRow3Y;
+    s32 matrixRow3Z;
+    u32 matrixRow3W;
+    u32 primitiveMode;
+    u32 firstVertexCommandOpcodes;
+    u32 vertexColorBgr555;
+    u32 vertex0PackedXY;
+    u32 vertex0ZWord;
+    u32 vertex1PackedXY;
+    u32 vertex1ZWord;
+    u32 vertex2PackedXY;
+    u32 vertex2ZWord;
+    u32 lastVertexCommandOpcode;
+    u32 vertex3PackedXY;
+    u32 vertex3ZWord;
+    u32 endAndPopCommandOpcodes;
+    u32 matrixPopCount;
     u32 f8c;
     u32 f90;
     u32 f94;
     u32 f98;
     u32 f9c;
-} Cmd;
+} GraphicsSolidFourVertexCommandView;
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-} Tmp;
+    u32 positionTestX;
+    u32 positionTestY;
+    u32 positionTestZ;
+} GraphicsSolidPositionTestResultWords;
 
 static inline u32 pk(s32 hi, s32 lo)
 {
@@ -72,8 +72,8 @@ static inline u32 pk(s32 hi, s32 lo)
     return ((u32)(u16)h << 16) | (u16)l;
 }
 
-extern Pool *gGraphicsCommandContext;
-extern Blk gGraphicsCommandTemplateHeader;
+extern GraphicsSolidPrimitiveCommandBufferPrefixView *gGraphicsCommandContext;
+extern GraphicsSolidPrimitiveTemplateCopyView gGraphicsCommandTemplateHeader;
 extern u32 gGraphicsCommandTrailer[];
 extern u32 Graphics_AdvancePolygonId(void);
 extern void MI_Copy64B(u32, void *);
@@ -90,75 +90,75 @@ extern u32 G3X_GetClipMtx(void *);
 extern void Graphics_AppendCommandRecord(void *, u32, u32);
 extern u32 Graphics_GetProjectionMatrixStorage(void);
 
-void Graphics_QueueSolidFourVertexPrimitive(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9, u32 a10, u32 a11)
+void Graphics_QueueSolidFourVertexPrimitive(Src *material, u32 transformMatrixAddress, u16 *vertexCoordinateHalfwords, u32 vertexColorBgr555, u32 polygonId, u32 depthSortOffset, u32 projectionMatrixAddress, u32 viewMatrixAddress, u32 primitiveMode)
 {
-    Cmd *r4;
-    u32 flag = 0;
-    u32 al;
-    s16 x, y;
-    u32 q;
-    Tmp t;
+    GraphicsSolidFourVertexCommandView *drawCommand;
+    u32 restoreProjectionMatrix = 0;
+    u32 resolvedPolygonId;
+    s16 mapViewX, mapViewY;
+    u32 positionTestW;
+    GraphicsSolidPositionTestResultWords positionTestResult;
 
-    r4 = (Cmd *)gGraphicsCommandContext->f8;
-    gGraphicsCommandContext->f8 = (u32)r4 + 0x8c;
-    if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;
-    *(Blk *)r4 = gGraphicsCommandTemplateHeader;
-    al = (a5 == 0x20) ? Graphics_AdvancePolygonId() : a5;
-    if (p->b4 <= 1) return;
-    if (p->b4 > 0x1f) p->b4 = 0x1f;
-    r4->f4 = (al << 24) | 0xc0 | (p->b4 << 16);
-    MI_Copy64B(a1, (u8 *)r4 + 0x14);
-    if (a9 == 0 && a10 == 0) {
+    drawCommand = (GraphicsSolidFourVertexCommandView *)gGraphicsCommandContext->commandWriteAddress;
+    gGraphicsCommandContext->commandWriteAddress = (u32)drawCommand + 0x8c;
+    if (gGraphicsCommandContext->commandWriteAddress - gGraphicsCommandContext->commandBufferStartAddress > gGraphicsCommandContext->commandBufferByteCapacity) return;
+    *(GraphicsSolidPrimitiveTemplateCopyView *)drawCommand = gGraphicsCommandTemplateHeader;
+    resolvedPolygonId = (polygonId == 0x20) ? Graphics_AdvancePolygonId() : polygonId;
+    if (material->polygonAlpha <= 1) return;
+    if (material->polygonAlpha > 0x1f) material->polygonAlpha = 0x1f;
+    drawCommand->polygonAttributes = (resolvedPolygonId << 24) | 0xc0 | (material->polygonAlpha << 16);
+    MI_Copy64B(transformMatrixAddress, (u8 *)drawCommand + 0x14);
+    if (projectionMatrixAddress == 0 && viewMatrixAddress == 0) {
         if (Scene_GetCurrentId() == 2 || Scene_GetCurrentId() == 3) {
             if (DualScreen3D_IsEnabled() == 0) {
-                Map_GetViewPosition(&x, &y);
-                r4->f44 -= ((x + 0x80) << 12) / 100;
-                r4->f48 += ((y + 0x60) << 12) / 100;
+                Map_GetViewPosition(&mapViewX, &mapViewY);
+                drawCommand->matrixRow3X -= ((mapViewX + 0x80) << 12) / 100;
+                drawCommand->matrixRow3Y += ((mapViewY + 0x60) << 12) / 100;
             } else {
-                s32 v = r4->f4c;
-                if (_dfltu(v) != 81920.0) {
-                    r4->f4c = v + 0xcccc;
+                s32 matrixZWord = drawCommand->matrixRow3Z;
+                if (_dfltu(matrixZWord) != 81920.0) {
+                    drawCommand->matrixRow3Z = matrixZWord + 0xcccc;
                 }
             }
         }
         *(vu32 *)0x4000444 = 0;
-        G3_MultMtx44((u8 *)r4 + 0x14);
-        { u32 w2 = a2[2]; u32 w0 = a2[0]; u32 w1 = a2[1];
-        *(vu32 *)0x40005c4 = w0 | (w1 << 16);
-        *(vu32 *)0x40005c4 = w2; }
+        G3_MultMtx44((u8 *)drawCommand + 0x14);
+        { u32 positionTestInputZ = vertexCoordinateHalfwords[2]; u32 positionTestInputX = vertexCoordinateHalfwords[0]; u32 positionTestInputY = vertexCoordinateHalfwords[1];
+        *(vu32 *)0x40005c4 = positionTestInputX | (positionTestInputY << 16);
+        *(vu32 *)0x40005c4 = positionTestInputZ; }
     } else {
         *(vu32 *)0x4000444 = 0;
         *(vu32 *)0x4000440 = 0;
-        G3_LoadMtx44(a9);
+        G3_LoadMtx44(projectionMatrixAddress);
         *(vu32 *)0x4000440 = 2;
         *(vu32 *)0x4000444 = 0;
-        G3_LoadMtx43(a10);
-        G3_MultMtx44((u8 *)r4 + 0x14);
-        { u32 w2 = a2[2]; u32 w0 = a2[0]; u32 w1 = a2[1];
-        *(vu32 *)0x40005c4 = w0 | (w1 << 16);
-        *(vu32 *)0x40005c4 = w2; }
-        flag = 1;
+        G3_LoadMtx43(viewMatrixAddress);
+        G3_MultMtx44((u8 *)drawCommand + 0x14);
+        { u32 positionTestInputZ = vertexCoordinateHalfwords[2]; u32 positionTestInputX = vertexCoordinateHalfwords[0]; u32 positionTestInputY = vertexCoordinateHalfwords[1];
+        *(vu32 *)0x40005c4 = positionTestInputX | (positionTestInputY << 16);
+        *(vu32 *)0x40005c4 = positionTestInputZ; }
+        restoreProjectionMatrix = 1;
     }
-    r4->f54 = a11;
-    r4->f58 = 0x23232320;
-    r4->f78 = 0x23;
-    r4->f5c = a3;
-    r4->f60 = a2[0] | (a2[1] << 16);
-    r4->f64 = a2[2];
-    r4->f68 = a2[3] | (a2[4] << 16);
-    r4->f6c = a2[5];
-    r4->f70 = a2[6] | (a2[7] << 16);
-    r4->f74 = a2[8];
-    r4->f7c = a2[9] | (a2[10] << 16);
-    r4->f80 = a2[11];
-    { u32 e0 = gGraphicsCommandTrailer[0]; u32 e1 = gGraphicsCommandTrailer[1];
-    r4->f84 = e0;
-    r4->f88 = e1; }
-    do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
-    Graphics_AppendCommandRecord(r4, 0x8c, t.c - a6);
-    do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
+    drawCommand->primitiveMode = primitiveMode;
+    drawCommand->firstVertexCommandOpcodes = 0x23232320;
+    drawCommand->lastVertexCommandOpcode = 0x23;
+    drawCommand->vertexColorBgr555 = vertexColorBgr555;
+    drawCommand->vertex0PackedXY = vertexCoordinateHalfwords[0] | (vertexCoordinateHalfwords[1] << 16);
+    drawCommand->vertex0ZWord = vertexCoordinateHalfwords[2];
+    drawCommand->vertex1PackedXY = vertexCoordinateHalfwords[3] | (vertexCoordinateHalfwords[4] << 16);
+    drawCommand->vertex1ZWord = vertexCoordinateHalfwords[5];
+    drawCommand->vertex2PackedXY = vertexCoordinateHalfwords[6] | (vertexCoordinateHalfwords[7] << 16);
+    drawCommand->vertex2ZWord = vertexCoordinateHalfwords[8];
+    drawCommand->vertex3PackedXY = vertexCoordinateHalfwords[9] | (vertexCoordinateHalfwords[10] << 16);
+    drawCommand->vertex3ZWord = vertexCoordinateHalfwords[11];
+    { u32 endAndPopCommandOpcodes = gGraphicsCommandTrailer[0]; u32 matrixPopCount = gGraphicsCommandTrailer[1];
+    drawCommand->endAndPopCommandOpcodes = endAndPopCommandOpcodes;
+    drawCommand->matrixPopCount = matrixPopCount; }
+    do { } while (G3X_GetPositionTestResult(&positionTestResult, &positionTestW) != 0);
+    Graphics_AppendCommandRecord(drawCommand, 0x8c, positionTestResult.positionTestZ - depthSortOffset);
+    do { } while (G3X_GetClipMtx((u8 *)drawCommand + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
-    if (flag == 0) return;
+    if (restoreProjectionMatrix == 0) return;
     *(vu32 *)0x4000440 = 0;
     G3_LoadMtx44(Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x4000440 = 2;
