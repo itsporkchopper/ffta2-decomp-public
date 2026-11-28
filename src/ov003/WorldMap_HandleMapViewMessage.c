@@ -32,10 +32,10 @@ typedef struct {
     s16 y;
     u8 pad20[0x24 - 0x20];
     u8 sub[0x6b - 0x24];
-    u8 b6b;
+    u8 processingGroup;
     s16 pivotX;
     s16 pivotY;
-    u32 f70;
+    u32 drawDepthBase;
 } MapViewWindowAccess;
 
 typedef struct {
@@ -87,7 +87,7 @@ extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern void UiObj_SetXYScaleF32(MapViewWindowAccess *, float);
 extern s32 Stub_ReturnZero(MapViewWindowAccess *, s32);
 
-s32 WorldMap_HandleMapViewMessage(MapViewWindowAccess *self, s32 *message)
+s32 WorldMap_HandleMapViewMessage(MapViewWindowAccess *mapViewWindow, s32 *message)
 {
     s32 i;
     s32 j;
@@ -109,20 +109,20 @@ s32 WorldMap_HandleMapViewMessage(MapViewWindowAccess *self, s32 *message)
     goto deflt;
 case1:
         layoutResource = gWorldMap->worldGraLayoutResource;
-        if (self == 0) {
+        if (mapViewWindow == 0) {
             layoutBounds = 0;
         } else {
-            layoutBounds = UiElements_BuildFromLayout(&self->sub, layoutResource, 0, self);
+            layoutBounds = UiElements_BuildFromLayout(&mapViewWindow->sub, layoutResource, 0, mapViewWindow);
         }
-        if (self != 0) self->f70 = 0x40000;
-        if (self != 0) self->b6b = 1;
-        UiObj_SetRect(self, layoutBounds->x, layoutBounds->y, layoutBounds->width, layoutBounds->height);
+        if (mapViewWindow != 0) mapViewWindow->drawDepthBase = 0x40000;
+        if (mapViewWindow != 0) mapViewWindow->processingGroup = 1;
+        UiObj_SetRect(mapViewWindow, layoutBounds->x, layoutBounds->y, layoutBounds->width, layoutBounds->height);
         gWorldMap->horizontalScrollExtent = layoutBounds->width - 0x100;
         gWorldMap->verticalScrollExtent = layoutBounds->height - 0xc0;
         i = 1;
         goto c1;
     b1:
-        areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
+        areaElement = UiElement_FindById(&mapViewWindow->sub, gWorldMapAreaElementIds[i]);
         gWorldMap->areaElementRects[i].x = areaElement->x;
         gWorldMap->areaElementRects[i].y = areaElement->y;
         gWorldMap->areaElementRects[i].width = areaElement->width;
@@ -154,13 +154,13 @@ case8:
         WorldMapPointAccess *worldPoints = (WorldMapPointAccess *)(gWorldMap->worldPointData + 8);
         s32 viewPivotY = worldPoints[pointIndex].y;
         s32 viewPivotX = worldPoints[pointIndex].x;
-        if (self != 0) {
-            self->pivotX = viewPivotX;
-            self->pivotY = viewPivotY;
+        if (mapViewWindow != 0) {
+            mapViewWindow->pivotX = viewPivotX;
+            mapViewWindow->pivotY = viewPivotY;
         }
     }
     {
-        void *basePaletteElementGroup = UiElement_FindById(&self->sub, 0);
+        void *basePaletteElementGroup = UiElement_FindById(&mapViewWindow->sub, 0);
         i = 0;
         goto c2;
     b2:
@@ -209,7 +209,7 @@ c4:
     i = 1;
     goto c7;
 b7:
-    areaElement = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
+    areaElement = UiElement_FindById(&mapViewWindow->sub, gWorldMapAreaElementIds[i]);
     UiImage_SetPaletteBank(areaElement, (i == r8) ? gWorldMap->cursorAreaPaletteBank : gWorldMap->otherAreaPaletteBank);
     j = WorldMap_IsAreaEntryEnabled(i);
     areaElement->enabled = j;
@@ -223,12 +223,12 @@ b7:
     i++;
 c7:
     if ((u32)i < 0x15) goto b7;
-    UiObj_SetXYScaleF32(self, gWorldMap->zoom);
-    self->x = (-gWorldMap->scrollX) / 4096;
-    self->y = (-gWorldMap->scrollY) / 4096;
+    UiObj_SetXYScaleF32(mapViewWindow, gWorldMap->zoom);
+    mapViewWindow->x = (-gWorldMap->scrollX) / 4096;
+    mapViewWindow->y = (-gWorldMap->scrollY) / 4096;
     goto fin;
 deflt:
-    return Stub_ReturnZero(self, 0);
+    return Stub_ReturnZero(mapViewWindow, 0);
 fin:
     return 0;
 }

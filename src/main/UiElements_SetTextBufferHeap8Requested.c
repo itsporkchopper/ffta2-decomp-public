@@ -7,7 +7,7 @@ typedef struct {
     u32 rest : 28;
 } S;
 
-void func_020b18e4(S *s, s32 v)
+void UiElements_SetTextBufferHeap8Requested(S *s, s32 v)
 {
     u32 x;
     if (v != 0) {

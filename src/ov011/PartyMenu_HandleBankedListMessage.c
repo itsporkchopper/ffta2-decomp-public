@@ -1,46 +1,46 @@
 #include "types.h"
 
 typedef struct {
-    u16 *a;
-    u32 b;
-    u32 c;
-    s32 f0 : 1;
-    s32 f1 : 1;
+    u16 *inventoryEntry;
+    u32 itemNameTextAddress;
+    u32 equipmentCheckFlags;
+    s32 equipmentSelectionAllowed : 1;
+    s32 reorderMarked : 1;
 } PartyMenuBankedRowAccess;
 
 typedef struct {
-    PartyMenuBankedRowAccess s[0x90];
+    PartyMenuBankedRowAccess rows[0x90];
     u8 order[0x90];
-    s16 h990;
-    s16 cur;
-    s16 h994;
-    s16 h996;
-} Bank;
+    s16 rowCount;
+    s16 reorderSourceEntryIndex;
+    s16 firstVisibleIndex;
+    s16 selectedIndex;
+} PartyMenuBankedItemBank;
 
 typedef struct {
-    u32 lo : 8;
-    u32 mid : 8;
-    s32 f16 : 1;
+    u32 savedFirstVisibleIndex : 8;
+    u32 savedSelectedIndex : 8;
+    s32 itemReorderActive : 1;
 } PartyMenuBankedSelectionBits;
 
 typedef struct {
     s8 activeBankIndex;
-    s8 n;
-    s8 b2;
-    u8 b3;
+    s8 bankCount;
+    s8 equipmentSlotIndex;
+    u8 bankContentMode;
     u8 pad4[2];
-    s16 h6;
-    Bank banks[8];
+    s16 requestedTouchBankIndex;
+    PartyMenuBankedItemBank banks[8];
     u8 pad[0x440];
-    PartyMenuBankedSelectionBits fl;
+    PartyMenuBankedSelectionBits reorderSelection;
 } PartyMenuBankedListStateAccess;
 
 typedef struct {
     u8 pad[0x7c];
-    u8 *f7c;
+    u8 *contentWindow;
     u8 pad2[0xc4 - 0x80];
     u32 w_c4_0 : 5;
-    u32 f5 : 1;
+    u32 inputEnabled : 1;
 } PartyMenuBankedListChildAccess;
 
 typedef struct {
@@ -64,16 +64,16 @@ struct PartyMenuBankedWindowAccess {
     u8 pad2[4];
     PartyMenuBankedContextAccess *context;
     u8 f88[0x1d0 - 0x88];
-    void *f1d0;
+    void *bankTabsPanel;
     u8 pad3[0x1dc - 0x1d4];
     void (*destroyMessageCallback)(PartyMenuBankedWindowAccess *);
-    void (*f1e0)(PartyMenuBankedWindowAccess *, void *);
-    s32 (*f1e4)(PartyMenuBankedWindowAccess *, void *);
+    void (*selectionChangedCallback)(PartyMenuBankedWindowAccess *, void *);
+    s32 (*confirmationCallback)(PartyMenuBankedWindowAccess *, void *);
     u8 pad4[8];
     s32 (*windowResultCallback)(PartyMenuBankedWindowAccess *, u32);
     u8 messageWindowIdBytes[4];
     u32 choiceMode;
-    s8 b1fc;
+    s8 helpCloseWaitState;
     u8 pad5[3];
     u16 repeatInputBits;
     u16 pressedInputBits;
@@ -82,20 +82,20 @@ struct PartyMenuBankedWindowAccess {
     u16 messageId;
     u8 pad7[0x218 - 0x214];
     PartyMenuBankedListStateAccess *listState;
-    u32 lo : 8;
+    u32 messageInputFlags : 8;
     s32 f8 : 1;
     s32 f9 : 1;
     s32 f10 : 1;
     s32 f11 : 1;
     s32 f12 : 1;
-    s32 f13 : 1;
-    s32 f14 : 1;
-    s32 f15 : 1;
+    s32 transitionRefreshPending : 1;
+    s32 resultMessagePending : 1;
+    s32 messageCloseWaitPending : 1;
     s32 f16 : 1;
     s32 f17 : 1;
 };
 
-typedef struct { s32 type; s32 sub; s32 idx; } Msg;
+typedef struct { s32 messageId; s32 controlEventId; s32 rowIndex; } PartyMenuBankedWindowMessage;
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuBankedWindowAccess *, void *);
 extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuBankedWindowAccess *, void *);
@@ -149,12 +149,12 @@ extern void PartyMenu_FreeWindowStorage(PartyMenuBankedWindowAccess *);
 extern s32 Stub_ReturnZero(PartyMenuBankedWindowAccess *, u32);
 
 #pragma opt_propagation off
-s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *msg)
+s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, PartyMenuBankedWindowMessage *msg)
 {
     PartyMenuBankedListStateAccess *listState = window->listState;
     s32 z = 0;
 
-    switch (msg->type) {
+    switch (msg->messageId) {
     case 1:
         PartyMenu_InitConfiguredWindow(window, msg);
         break;
@@ -167,10 +167,10 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             HitRects_Register(window->f88);
         }
         if (window->f16) {
-            window->f15 = 1;
+            window->messageCloseWaitPending = 1;
             window->messageId = 0xcba4;
-            window->lo = 4;
-            *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, 0, 1, (u8)window->lo, 0);
+            window->messageInputFlags = 4;
+            *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, 0, 1, (u8)window->messageInputFlags, 0);
             UiObj_SetHitTestEnabled(window->listChild, 0);
             UiTextPanel_SetHitRectsEnabled(0x49, 0);
             UiTextPanel_SetHitRectsEnabled(0x24, 0);
@@ -181,18 +181,18 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             HitRects_Unregister(window->f88);
         }
         if (window->f12 && !window->f17) {
-            if (listState->b3 == 2) {
+            if (listState->bankContentMode == 2) {
                 ItemInfo_RequestMenuRestoreAfterUnitTypeEquipmentPermissionView();
             } else {
                 ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(window), 0);
             }
             window->f12 = 0;
         }
-        if (listState->b3 == 1) {
+        if (listState->bankContentMode == 1) {
             if (!window->f12 && !window->f17) {
                 ItemInfo_RequestItemToUnitViewTransition(PartyMenu_GetSelectedEntry(window));
             }
-        } else if (listState->b3 == 2) {
+        } else if (listState->bankContentMode == 2) {
             UiWindow_RequestDefaultNumericWindowClose();
             if (!window->f12 && !window->f17) {
                 if (window->context->requestedViewCode != 0xd) {
@@ -227,8 +227,8 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 pressedInputBits = 0x100;
             }
         } else if (touchFlags & 5) {
-            touchHitIndex = PartyMenu_FindBankedListTouchHit(window->f1d0, touchFlags);
-            if (touchHitIndex != -1 && listState->h6 != touchHitIndex) {
+            touchHitIndex = PartyMenu_FindBankedListTouchHit(window->bankTabsPanel, touchFlags);
+            if (touchHitIndex != -1 && listState->requestedTouchBankIndex != touchHitIndex) {
                 repeatInputBits = 0x10;
                 if (touchFlags & 4) {
                     pressedInputBits = repeatInputBits;
@@ -238,11 +238,11 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         if (UiList_HandleInput(window->listChild, pressedInputBits, repeatInputBits, heldInputBits, touchFlags) != 0) {
             break;
         }
-        if ((listState->n > 1 && (repeatInputBits & 0x30)) || (pressedInputBits & 0x30)) {
+        if ((listState->bankCount > 1 && (repeatInputBits & 0x30)) || (pressedInputBits & 0x30)) {
             window->repeatInputBits = repeatInputBits;
             window->pressedInputBits = pressedInputBits;
-            if (!listState->fl.f16) {
-                listState->h6 = touchHitIndex;
+            if (!listState->reorderSelection.itemReorderActive) {
+                listState->requestedTouchBankIndex = touchHitIndex;
             }
             UiList_SendIndexedControlEvent(window->listChild, 0x8004);
         } else if (pressedInputBits & 0x100) {
@@ -250,38 +250,38 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         } else if (pressedInputBits & 0x200) {
             UiList_SendIndexedControlEvent(window->listChild, 0x8006);
         } else if (pressedInputBits & 0x800) {
-            if (listState->b3 == 1 && !listState->fl.f16) {
+            if (listState->bankContentMode == 1 && !listState->reorderSelection.itemReorderActive) {
                 UiList_SendIndexedControlEvent(window->listChild, 0x8003);
             }
         }
         break;
     }
     case 8: {
-        s32 r = (ItemInfo_IsDetailTransitioning() == 1) ? z : 1;
+        s32 listInputEnabled = (ItemInfo_IsDetailTransitioning() == 1) ? z : 1;
         if (window->listChild != 0) {
-            window->listChild->f5 = r;
+            window->listChild->inputEnabled = listInputEnabled;
         }
-        if (window->f14) {
+        if (window->resultMessagePending) {
             UiObj_SetHitTestEnabled(window->listChild, 0);
             if (PartyMenu_PollWindowInput(window->messageWindowIdBytes, &window->windowResult, 0, window->choiceMode) != 0) {
                 s32 callbackResult = 0;
                 if (window->windowResultCallback != 0) {
                     callbackResult = window->windowResultCallback(window, window->windowResult);
                 }
-                window->f14 = 0;
-                if (callbackResult == 0 && !window->f15 && !window->f16) {
+                window->resultMessagePending = 0;
+                if (callbackResult == 0 && !window->messageCloseWaitPending && !window->f16) {
                     UiObj_SetHitTestEnabled(window->listChild, 1);
                 }
             }
             break;
         }
-        if (window->f13) {
+        if (window->transitionRefreshPending) {
             if (MenuTransition_IsIdle() == 0) {
                 break;
             }
-            if (!window->f12 && listState->b3 == 0) {
+            if (!window->f12 && listState->bankContentMode == 0) {
                 PartyMenuBankedListStateAccess *currentListState = window->listState;
-                Bank *bank = &currentListState->banks[currentListState->activeBankIndex];
+                PartyMenuBankedItemBank *bank = &currentListState->banks[currentListState->activeBankIndex];
                 u8 *listBytes = (u8 *)window->listChild;
                 s32 selectedRowIndex;
                 u16 *itemIdPointer;
@@ -291,27 +291,27 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                     selectedRowIndex = *(s16 *)(listBytes + 0x9e) * (*(s16 *)(listBytes + 0xa6) + *(s16 *)(listBytes + 0xa4))
                         + (*(s16 *)(listBytes + 0xa8) + *(s16 *)(listBytes + 0xa2));
                 }
-                itemIdPointer = bank->s[bank->order[selectedRowIndex]].a;
+                itemIdPointer = bank->rows[bank->order[selectedRowIndex]].inventoryEntry;
                 if (itemIdPointer != 0) {
                     z = *itemIdPointer;
                 }
                 ItemInfo_RequestRefresh();
                 PartyMenu_PreviewEquipmentSelection(window, z);
             }
-            window->f13 = 0;
+            window->transitionRefreshPending = 0;
         }
-        if (window->b1fc != 0) {
+        if (window->helpCloseWaitState != 0) {
             if (HelpWindow_IsClosed() != 0) {
-                window->b1fc = 0;
+                window->helpCloseWaitState = 0;
             }
-            if (window->b1fc == 0 && !window->f15 && !window->f16) {
+            if (window->helpCloseWaitState == 0 && !window->messageCloseWaitPending && !window->f16) {
                 UiObj_SetHitTestEnabled(window->listChild, 1);
             }
-        } else if (window->f15) {
-            if (PartyMenu_PollWindowInput(window->messageWindowIdBytes, 0, (u8)window->lo, 0) != 0) {
-                window->f15 = 0;
+        } else if (window->messageCloseWaitPending) {
+            if (PartyMenu_PollWindowInput(window->messageWindowIdBytes, 0, (u8)window->messageInputFlags, 0) != 0) {
+                window->messageCloseWaitPending = 0;
                 window->f16 = 0;
-                window->b1fc = 6;
+                window->helpCloseWaitState = 6;
                 UiTextPanel_SetHitRectsEnabled(0x49, 1);
                 UiTextPanel_SetHitRectsEnabled(0x24, 1);
             }
@@ -319,17 +319,17 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         break;
     }
     case 13:
-        switch (msg->sub - 0x8000) {
+        switch (msg->controlEventId - 0x8000) {
         case 0:
-            if (window->f1e0 != 0) {
-                window->f1e0(window, msg);
+            if (window->selectionChangedCallback != 0) {
+                window->selectionChangedCallback(window, msg);
             }
             break;
         case 1:
-            if (window->f1e4 != 0) {
-                s32 callbackResult = window->f1e4(window, msg);
+            if (window->confirmationCallback != 0) {
+                s32 callbackResult = window->confirmationCallback(window, msg);
                 if (callbackResult == 2) {
-                    window->f14 = 1;
+                    window->resultMessagePending = 1;
                     *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, &window->choiceMode, 1, 0, 0);
                     UiObj_SetHitTestEnabled(window->listChild, z);
                 }
@@ -337,17 +337,17 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             }
             return 1;
         case 2: {
-            Bank *bank = &listState->banks[listState->activeBankIndex];
-            PartyMenuBankedRowAccess *selectedRow = &bank->s[bank->order[msg->idx]];
+            PartyMenuBankedItemBank *bank = &listState->banks[listState->activeBankIndex];
+            PartyMenuBankedRowAccess *selectedRow = &bank->rows[bank->order[msg->rowIndex]];
             UiTextPanel_SetPaletteFlashEnabledById(0x24, 1);
-            if (listState->fl.f16) {
-                selectedRow->f1 = 0;
-                listState->fl.f16 = 0;
+            if (listState->reorderSelection.itemReorderActive) {
+                selectedRow->reorderMarked = 0;
+                listState->reorderSelection.itemReorderActive = 0;
                 PartyMenu_BuildBankedItemRows(window);
-                UiList_SetScrollAndSelection(window->listChild, listState->fl.lo, listState->fl.mid, 0);
+                UiList_SetScrollAndSelection(window->listChild, listState->reorderSelection.savedFirstVisibleIndex, listState->reorderSelection.savedSelectedIndex, 0);
                 PartyMenu_UpdateVisibleBankItemIcons(window);
-                if (window->listChild != 0 && window->listChild->f7c != 0) {
-                    UiElements_ClearTextUploadMarks(window->listChild->f7c + 0x24);
+                if (window->listChild != 0 && window->listChild->contentWindow != 0) {
+                    UiElements_ClearTextUploadMarks(window->listChild->contentWindow + 0x24);
                 }
             } else {
                 window->f17 = 0;
@@ -358,17 +358,17 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         case 3:
             Sound_PlayMenuEffect(0xb);
             window->messageId = 0xcb92;
-            window->f14 = 1;
+            window->resultMessagePending = 1;
             *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, &window->choiceMode, 1, 0, 0);
             UiObj_SetHitTestEnabled(window->listChild, z);
             break;
         case 4:
-            if (listState->fl.f16) {
+            if (listState->reorderSelection.itemReorderActive) {
                 if (window->pressedInputBits != 0) {
                     Sound_PlayMenuEffect(0xa);
                 }
             } else {
-                if (listState->h6 == z - 1) {
+                if (listState->requestedTouchBankIndex == z - 1) {
                     if (window->repeatInputBits & 0x10) {
                         if (PartyMenu_IsLastNonemptyBankSelected(window) == 0) {
                             z = PartyMenu_AdvanceBankSelection(window);
@@ -383,7 +383,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                         }
                     }
                 } else {
-                    z = PartyMenu_SelectBank(window, listState->h6);
+                    z = PartyMenu_SelectBank(window, listState->requestedTouchBankIndex);
                 }
                 if (z != 0) {
                     Sound_PlayMenuEffect(8);
@@ -394,16 +394,16 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         case 5:
             break;
         case 7: {
-            Bank *bank;
+            PartyMenuBankedItemBank *bank;
             UiTextPanel_SetPaletteFlashEnabledById(0x49, 1);
-            if (listState->b3 == 0) {
-                ItemInfo_ShowEquipment(listState->b2);
+            if (listState->bankContentMode == 0) {
+                ItemInfo_ShowEquipment(listState->equipmentSlotIndex);
             }
             window->f17 = 1;
             bank = &window->listState->banks[window->listState->activeBankIndex];
             Sound_PlayMenuEffect(8);
             window->context->savedTaskState = 0xf;
-            window->context->viewArgument1 = *bank->s[bank->order[msg->idx]].a;
+            window->context->viewArgument1 = *bank->rows[bank->order[msg->rowIndex]].inventoryEntry;
             window->context->viewArgument2 = window->context->viewCode;
             window->context->requestedViewCode = 0xd;
             window->f10 = 0;
@@ -415,23 +415,23 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             if (window->f12) {
                 if (func_02111664(PartyMenu_GetSelectedEntry(window)) != 0) {
                     window->f12 = 0;
-                    window->f13 = 1;
+                    window->transitionRefreshPending = 1;
                 }
             } else {
                 PartyMenuBankedListStateAccess *currentListState = window->listState;
-                Bank *bank = &currentListState->banks[currentListState->activeBankIndex];
-                u16 *rowValuePointer = bank->s[bank->order[msg->idx]].a;
+                PartyMenuBankedItemBank *bank = &currentListState->banks[currentListState->activeBankIndex];
+                u16 *rowValuePointer = bank->rows[bank->order[msg->rowIndex]].inventoryEntry;
                 if (rowValuePointer != 0) {
                     z = *rowValuePointer;
                 }
                 if (ItemInfo_RequestItemTransition(z, 0, 0) != 0) {
                     window->f12 = 1;
-                    window->f13 = 1;
+                    window->transitionRefreshPending = 1;
                 }
             }
-            if (window->f13) {
+            if (window->transitionRefreshPending) {
                 Sound_PlayMenuEffect(0x10);
-                window->b1fc = 6;
+                window->helpCloseWaitState = 6;
                 UiObj_SetHitTestEnabled(window->listChild, 0);
             }
             break;

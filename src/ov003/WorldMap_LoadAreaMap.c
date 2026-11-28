@@ -118,7 +118,7 @@ extern void *UiTexture_CreateFromPixelBuffer(void *textureDescriptor, void *pixe
 extern void UiTexture_AddPaletteFromMemory(void *textureResource, void *paletteData, s32 byteCount);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 EventScript_GetSavedEventState(void);
-extern s32 func_020b28f0(s32 a);
+extern s32 UiObj_GetPostRenderEffectDepth(s32 a);
 
 #define GP(t, off) (*(t *)(gWorldMap + (off)))
 
@@ -328,7 +328,7 @@ node_create:
     effectSlot->f4c = 0;
     effectSlot->positionX = 0;
     effectSlot->positionY = 0;
-    effectSlot->depth = func_020b28f0(GP(s32, 0x15c));
+    effectSlot->depth = UiObj_GetPostRenderEffectDepth(GP(s32, 0x15c));
     {
         s32 slotEffectChoice = -1;
         switch (GP(u32, 0x8398)) {

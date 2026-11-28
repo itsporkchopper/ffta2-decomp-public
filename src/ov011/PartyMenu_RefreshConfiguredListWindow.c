@@ -19,7 +19,7 @@ typedef struct {
 } Self;
 
 extern s32 PartyMenu_GetEntryMode(void);
-extern void func_020b18e4(void *, s32);
+extern void UiElements_SetTextBufferHeap8Requested(void *, s32);
 extern void UiElements_SetTextBufferSlotBlockCount(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
 extern void UiList_SetScrollAndSelection(void *, s32, u32, s32);
@@ -33,12 +33,12 @@ void PartyMenu_RefreshConfiguredListWindow(Self *self) {
         if (PartyMenu_GetEntryMode() == 3) {
             O *p = self->o ? self->o->p7c : 0;
             if (p != 0) {
-                func_020b18e4(p->x24, 1);
+                UiElements_SetTextBufferHeap8Requested(p->x24, 1);
             }
         } else {
             O *p = self->o ? self->o->p7c : 0;
             if (p != 0) {
-                func_020b18e4(p->x24, 0);
+                UiElements_SetTextBufferHeap8Requested(p->x24, 0);
             }
         }
         {
