@@ -4,8 +4,8 @@ typedef struct Src { u8 pad[5]; u8 n; struct { u16 v; u8 b; u8 c; } e[4]; } Src;
 typedef struct MenuWidgetItemIconTextRow { u16 messageId; u16 itemId; u8 iconMode; u8 d; } MenuWidgetItemIconTextRow;
 typedef struct MenuWidgetItemListElementVisibilityPrefixView { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; } MenuWidgetItemListElementVisibilityPrefixView;
 
-extern u8 data_ov007_02142868[];
-extern u8 data_ov007_02142870[];
+extern u8 gMenuWidgetItemIconTextListDisplayVariantTextureRectIndexBase[];
+extern u8 gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase[];
 extern u32 MenuWidget_IsEntryFlagSet(u32 entryId);
 extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
 extern MenuWidgetItemListElementVisibilityPrefixView *UiElement_FindById(u8 *elementStorage, u32 elementId);
@@ -56,8 +56,8 @@ void MenuWidget_PopulateItemIconTextList(u8 *window, u32 entryId)
     on = (r5 == 0) ? 0 : (on = 0, 1);
     e2->visible = on;
     if (on) {
-        UiImage_SetTextureRectIndex(e2, data_ov007_02142868[(u32)r5]);
-        UiImage_SetPaletteIndex(e2, data_ov007_02142870[(u32)r5]);
+        UiImage_SetTextureRectIndex(e2, gMenuWidgetItemIconTextListDisplayVariantTextureRectIndexBase[(u32)r5]);
+        UiImage_SetPaletteIndex(e2, gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase[(u32)r5]);
     }
     element = UiElement_FindById(window + 0x24, 0x19);
     element->visible = (on && a6 != 0);

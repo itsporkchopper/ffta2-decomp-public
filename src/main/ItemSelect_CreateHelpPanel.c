@@ -3,24 +3,24 @@
 typedef struct {
     u16 itemId;
     u32 layoutHandle;
-} S;
+} ItemSelectHelpPanelCreationArgs;
 
 typedef struct {
-    S s;
+    ItemSelectHelpPanelCreationArgs creationArgs;
     u32 x;
-    S *arguments;
+    ItemSelectHelpPanelCreationArgs *arguments;
     u32 y;
-} W;
+} ItemSelectHelpPanelCreationStorage;
 
 extern s32 ItemSelect_HandleHelpPanelEvent();
-extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
+extern s32 UiObj_Create(s32 objectStorage, s32 byteCount, void *messageHandler, void *initMessage);
 
 s32 ItemSelect_CreateHelpPanel(u16 itemId, u32 layoutHandle)
 {
-    W initArgs;
+    ItemSelectHelpPanelCreationStorage creationStorage;
 
-    initArgs.s.itemId = itemId;
-    initArgs.s.layoutHandle = layoutHandle;
-    initArgs.arguments = &initArgs.s;
-    return UiObj_Create(0, 0x88, ItemSelect_HandleHelpPanelEvent, &initArgs.x);
+    creationStorage.creationArgs.itemId = itemId;
+    creationStorage.creationArgs.layoutHandle = layoutHandle;
+    creationStorage.arguments = &creationStorage.creationArgs;
+    return UiObj_Create(0, 0x88, ItemSelect_HandleHelpPanelEvent, &creationStorage.x);
 }

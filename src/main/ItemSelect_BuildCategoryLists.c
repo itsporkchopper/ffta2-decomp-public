@@ -8,136 +8,136 @@ typedef struct { u8 a, b; } Pr;
 typedef struct { Pr p[4]; } L;
 
 typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    u16 h4;
-    u16 h6;
-    u16 *f8;
-    u8 *fc;
-} E;
+    u8 categoryId;
+    u8 selectionOffset;
+    u16 itemCount;
+    u16 firstVisibleIndex;
+    u16 selectedIndex;
+    u16 *itemIds;
+    u8 *itemFlags;
+} ItemSelectBuiltCategoryRecordView;
 
 typedef struct {
-    u16 h0;
-    u16 h2;
-    E e[1];
-} Out;
+    u16 categoryCount;
+    u16 selectedCategoryIndex;
+    ItemSelectBuiltCategoryRecordView categories[1];
+} ItemSelectBuiltCategoryTablePrefixView;
 
-typedef struct { u16 h0, h2, h4, h6; } Q;
+typedef struct { u16 categoryId, firstVisibleIndex, preferredItemId, selectionOffset; } ItemSelectSavedCategorySelectionView;
 
 typedef struct {
-    u16 h0;
-    u16 h2;
-    u16 h4;
-    Q t[1];
-} P;
+    u16 preferredCategoryId;
+    u16 preferredCategoryIndex;
+    u16 categoryStateCount;
+    ItemSelectSavedCategorySelectionView categoryStates[1];
+} ItemSelectSavedCategoryStatePrefixView;
 
 extern const L gItemSelectCategoryOrder;
-extern u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, u32 max);
-extern void ItemMenu_SortItemIds(void *p, u32 n);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern u32 ItemSelect_CollectOwnedItemsByCategory(u32 categoryId, u16 *itemIdsOut, u32 maximumCount);
+extern void ItemMenu_SortItemIds(void *itemIds, u32 itemCount);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
-void ItemSelect_BuildCategoryLists(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p0)
+void ItemSelect_BuildCategoryLists(ItemSelectBuiltCategoryTablePrefixView *categoryListsOut, s32 unused, u16 *itemIdBuffer, u8 *itemFlagBuffer, ItemSelectSavedCategoryStatePrefixView *savedStateInput)
 {
-    L l;
-    P *p = p0;
-    Out *out = o0;
-    u32 i;
-    u32 mask;
-    u32 n;
-    u32 off;
-    u32 b;
-    u16 *dst;
-    E *e;
-    u32 k;
-    Q *tb;
-    s32 j;
-    u32 t;
-    Q *q;
-    u32 h2v;
+    L categoryOrder;
+    ItemSelectSavedCategoryStatePrefixView *savedSelectionState = savedStateInput;
+    ItemSelectBuiltCategoryTablePrefixView *categoryLists = categoryListsOut;
+    u32 categoryIndex;
+    u32 categoryMask;
+    u32 collectedItemCount;
+    u32 itemBufferOffset;
+    u32 categoryId;
+    u16 *categoryItemIds;
+    ItemSelectBuiltCategoryRecordView *categoryList;
+    u32 itemIndex;
+    ItemSelectSavedCategorySelectionView *savedCategoryStates;
+    s32 savedCategoryIndex;
+    u32 preferredItemId;
+    ItemSelectSavedCategorySelectionView *savedCategoryState;
+    u32 preferredCategoryIndex;
 
-    l = gItemSelectCategoryOrder;
-    off = 0;
-    out->h0 = 0;
-    out->h2 = 0;
-    i = 0;
-    mask = *(u16 *)((u8 *)p + 0x86);
+    categoryOrder = gItemSelectCategoryOrder;
+    itemBufferOffset = 0;
+    categoryLists->categoryCount = 0;
+    categoryLists->selectedCategoryIndex = 0;
+    categoryIndex = 0;
+    categoryMask = *(u16 *)((u8 *)savedSelectionState + 0x86);
     goto c1;
 b1:
-    if (mask != 0) {
-        if (!(mask & (1 << ((u8 *)&l)[i]))) goto next;
+    if (categoryMask != 0) {
+        if (!(categoryMask & (1 << ((u8 *)&categoryOrder)[categoryIndex]))) goto next;
     }
-    b = ((u8 *)&l)[i];
-    dst = buf + off;
-    n = ItemSelect_CollectOwnedItemsByCategory(b, dst, (u16)(0xcc - off));
-    if (mask == 0 && n == 0) goto next;
-    e = &out->e[out->h0];
-    e->b0 = b;
-    e->h2 = n;
-    e->h4 = 0;
-    e->h6 = 0;
-    e->f8 = dst;
-    e->fc = buf2 + off;
-    if (n != 0) {
-        ItemMenu_SortItemIds(e->f8, (u8)n);
-        MI_CpuFill8(e->fc, 0, n);
-        off += n;
+    categoryId = ((u8 *)&categoryOrder)[categoryIndex];
+    categoryItemIds = itemIdBuffer + itemBufferOffset;
+    collectedItemCount = ItemSelect_CollectOwnedItemsByCategory(categoryId, categoryItemIds, (u16)(0xcc - itemBufferOffset));
+    if (categoryMask == 0 && collectedItemCount == 0) goto next;
+    categoryList = &categoryLists->categories[categoryLists->categoryCount];
+    categoryList->categoryId = categoryId;
+    categoryList->itemCount = collectedItemCount;
+    categoryList->firstVisibleIndex = 0;
+    categoryList->selectedIndex = 0;
+    categoryList->itemIds = categoryItemIds;
+    categoryList->itemFlags = itemFlagBuffer + itemBufferOffset;
+    if (collectedItemCount != 0) {
+        ItemMenu_SortItemIds(categoryList->itemIds, (u8)collectedItemCount);
+        MI_CpuFill8(categoryList->itemFlags, 0, collectedItemCount);
+        itemBufferOffset += collectedItemCount;
     }
-    out->h0++;
+    categoryLists->categoryCount++;
 next:
-    i++;
+    categoryIndex++;
 c1:
-    if (i < 8) goto b1;
-    h2v = p->h2;
-    out->h2 = h2v;
-    if (h2v >= out->h0) {
-        out->h2 = (u8)(out->h0 - 1);
+    if (categoryIndex < 8) goto b1;
+    preferredCategoryIndex = savedSelectionState->preferredCategoryIndex;
+    categoryLists->selectedCategoryIndex = preferredCategoryIndex;
+    if (preferredCategoryIndex >= categoryLists->categoryCount) {
+        categoryLists->selectedCategoryIndex = (u8)(categoryLists->categoryCount - 1);
     }
-    i = 0;
+    categoryIndex = 0;
     goto c2;
 b2:
-    if (p->h0 == out->e[i].b0) {
-        out->h2 = (u8)i;
+    if (savedSelectionState->preferredCategoryId == categoryLists->categories[categoryIndex].categoryId) {
+        categoryLists->selectedCategoryIndex = (u8)categoryIndex;
         goto d2;
     }
-    i++;
+    categoryIndex++;
 c2:
-    if ((s32)i < ((volatile Out *)out)->h0) goto b2;
+    if ((s32)categoryIndex < ((volatile ItemSelectBuiltCategoryTablePrefixView *)categoryLists)->categoryCount) goto b2;
 d2:
-    i = 0;
+    categoryIndex = 0;
     goto c3;
 b3:
-    e = &out->e[i];
-    j = 0;
-    tb = p->t;
+    categoryList = &categoryLists->categories[categoryIndex];
+    savedCategoryIndex = 0;
+    savedCategoryStates = savedSelectionState->categoryStates;
     goto c4;
 b4:
-    q = &tb[j];
-    if (e->b0 == q->h0) {
-        e->h4 = q->h2;
-        e->b1 = q->h6;
-        e->h6 = q->h2 + q->h6;
-        { u16 h2 = e->h2; if (e->h6 >= h2) e->h6 = h2 - 1; }
-        t = q->h4;
-        if (t != 0) {
-            k = 0;
+    savedCategoryState = &savedCategoryStates[savedCategoryIndex];
+    if (categoryList->categoryId == savedCategoryState->categoryId) {
+        categoryList->firstVisibleIndex = savedCategoryState->firstVisibleIndex;
+        categoryList->selectionOffset = savedCategoryState->selectionOffset;
+        categoryList->selectedIndex = savedCategoryState->firstVisibleIndex + savedCategoryState->selectionOffset;
+        { u16 itemCount = categoryList->itemCount; if (categoryList->selectedIndex >= itemCount) categoryList->selectedIndex = itemCount - 1; }
+        preferredItemId = savedCategoryState->preferredItemId;
+        if (preferredItemId != 0) {
+            itemIndex = 0;
             goto c5;
 b5:
-            if (t == e->f8[k]) {
-                e->h6 = k;
-                e->b1 = 0xff;
+            if (preferredItemId == categoryList->itemIds[itemIndex]) {
+                categoryList->selectedIndex = itemIndex;
+                categoryList->selectionOffset = 0xff;
                 goto n4;
             }
-            k = (u16)(k + 1);
+            itemIndex = (u16)(itemIndex + 1);
 c5:
-            if (k < e->h2) goto b5;
+            if (itemIndex < categoryList->itemCount) goto b5;
         }
     }
 n4:
-    j++;
+    savedCategoryIndex++;
 c4:
-    if (j < p->h4) goto b4;
-    i++;
+    if (savedCategoryIndex < savedSelectionState->categoryStateCount) goto b4;
+    categoryIndex++;
 c3:
-    if ((s32)i < out->h0) goto b3;
+    if ((s32)categoryIndex < categoryLists->categoryCount) goto b3;
 }

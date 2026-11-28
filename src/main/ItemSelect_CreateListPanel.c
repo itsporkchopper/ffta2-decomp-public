@@ -6,27 +6,27 @@ typedef struct {
     u32 layoutHandle;
     u32 parentSelector;
     u32 resourceOwner;
-} S;
+} ItemSelectListPanelCreationArgs;
 
 typedef struct {
-    S s;
+    ItemSelectListPanelCreationArgs creationArgs;
     u32 x;
-    S *arguments;
+    ItemSelectListPanelCreationArgs *arguments;
     u32 y;
-} W;
+} ItemSelectListPanelCreationStorage;
 
 extern s32 ItemSelect_HandleListPanelMessage();
-extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
+extern s32 UiObj_Create(s32 objectStorage, s32 byteCount, void *messageHandler, void *initMessage);
 
 s32 ItemSelect_CreateListPanel(u8 a, u32 contents, u32 layoutHandle, u32 parentSelector, u32 resourceOwner)
 {
-    W initArgs;
+    ItemSelectListPanelCreationStorage creationStorage;
 
-    initArgs.s.a = a;
-    initArgs.s.contents = contents;
-    initArgs.s.layoutHandle = layoutHandle;
-    initArgs.s.parentSelector = parentSelector;
-    initArgs.s.resourceOwner = resourceOwner;
-    initArgs.arguments = &initArgs.s;
-    return UiObj_Create(0, 0x1f0, ItemSelect_HandleListPanelMessage, &initArgs.x);
+    creationStorage.creationArgs.a = a;
+    creationStorage.creationArgs.contents = contents;
+    creationStorage.creationArgs.layoutHandle = layoutHandle;
+    creationStorage.creationArgs.parentSelector = parentSelector;
+    creationStorage.creationArgs.resourceOwner = resourceOwner;
+    creationStorage.arguments = &creationStorage.creationArgs;
+    return UiObj_Create(0, 0x1f0, ItemSelect_HandleListPanelMessage, &creationStorage.x);
 }

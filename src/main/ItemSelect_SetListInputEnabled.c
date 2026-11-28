@@ -6,11 +6,11 @@ typedef struct {
     u32 inputDisabled : 1;
     u8 pad2[0x1e8 - 0x84];
     void *listWidget;
-} O;
+} ItemSelectListInputPrefixView;
 
-extern void UiObj_SetHitTestEnabled(void *p, s32 v);
+extern void UiObj_SetHitTestEnabled(void *object, s32 enabled);
 
-void ItemSelect_SetListInputEnabled(O *listPanel, s32 enabled)
+void ItemSelect_SetListInputEnabled(ItemSelectListInputPrefixView *listPanel, s32 enabled)
 {
     if (listPanel == 0) return;
     listPanel->inputDisabled = enabled == 0;

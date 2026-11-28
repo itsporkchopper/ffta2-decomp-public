@@ -2,7 +2,7 @@
 
 extern u8 gItemSelectSelectionConfirmationSuppressedStorage;
 
-void ItemSelect_SetSelectionConfirmationSuppressed(u8 v)
+void ItemSelect_SetSelectionConfirmationSuppressed(u8 suppressionValue)
 {
-    gItemSelectSelectionConfirmationSuppressedStorage = v;
+    gItemSelectSelectionConfirmationSuppressedStorage = suppressionValue;
 }

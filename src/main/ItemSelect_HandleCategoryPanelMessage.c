@@ -3,9 +3,9 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-typedef struct { u16 a, b; } Pt;
+typedef struct { u16 a, b; } ItemCategoryPanelTransitionHalfwordPair;
 
-typedef struct { Pt transitionHalfwordPairs[4]; } CategoryPanelTransitionPairStorage;
+typedef struct { ItemCategoryPanelTransitionHalfwordPair transitionHalfwordPairs[4]; } CategoryPanelTransitionPairStorage;
 
 typedef struct {
     u8 pad[0x1c];
@@ -68,7 +68,7 @@ typedef struct {
     u32 flagsAndWeights;
 } CategoryTabElementPrefixView;
 
-typedef struct { s32 x0, y0, x1, y1; } CategoryPanelHitRect;
+typedef struct { s32 left, top, right, bottom; } CategoryPanelHitRect;
 
 extern const CategoryPanelTransitionPairStorage gItemSelectCategoryPanelTransitionPreset;
 extern const u8 gItemSelectFirstHiddenCategoryElementId[];
@@ -147,10 +147,10 @@ b2:
             UiImage_SetTextureRectIndex(selectedTabElement, textureRectIndex);
             {
                 Z *tabBounds = (Z *)selectedTabElement;
-                tabHitRect.x0 = categoryPanel->xPosition + tabBounds->elementX;
-                tabHitRect.y0 = categoryPanel->yPosition + tabBounds->elementY;
-                tabHitRect.x1 = tabHitRect.x0 + tabBounds->elementWidth;
-                tabHitRect.y1 = tabHitRect.y0 + tabBounds->elementHeight;
+                tabHitRect.left = categoryPanel->xPosition + tabBounds->elementX;
+                tabHitRect.top = categoryPanel->yPosition + tabBounds->elementY;
+                tabHitRect.right = tabHitRect.left + tabBounds->elementWidth;
+                tabHitRect.bottom = tabHitRect.top + tabBounds->elementHeight;
             }
             HitRects_Add(categoryPanel->hitRectManagerStorage, &tabHitRect, 4);
             UiImage_SetTextureRectIndex(UiElement_FindById(categoryPanel->f24, *(const u16 *)(gItemSelectCategoryTabElementIdTail + tabTableByteOffset)), (u8)(textureRectIndex + 1));

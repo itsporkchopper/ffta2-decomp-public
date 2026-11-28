@@ -1,31 +1,31 @@
 #include "types.h"
 
-typedef struct { u8 pad[4]; u8 b4; } R;
-extern s32 Inventory_GetOwnedCount(u32 a);
-extern R *SystemData_GetExtendedItemRecord(u32 a);
+typedef struct { u8 pad[4]; u8 categoryId; } ItemSelectExtendedItemCategoryAccess;
+extern s32 Inventory_GetOwnedCount(u32 itemId);
+extern ItemSelectExtendedItemCategoryAccess *SystemData_GetExtendedItemRecord(u32 itemId);
 
-u32 ItemSelect_CollectOwnedItemsByCategory(u32 a, u16 *buf, s32 max)
+u32 ItemSelect_CollectOwnedItemsByCategory(u32 categoryId, u16 *itemIdsOut, s32 maximumCount)
 {
-    s32 i;
-    u32 n;
-    R *r;
-    i = n = 0;
+    s32 itemOffset;
+    u32 collectedCount;
+    ItemSelectExtendedItemCategoryAccess *itemRecord;
+    itemOffset = collectedCount = 0;
     goto cond;
 body:
-    if (Inventory_GetOwnedCount((u16)(i + 0x1af)) == 0) goto next;
-    if (a != 0xff) {
-        r = SystemData_GetExtendedItemRecord(i + 0x1af);
-        if (r == 0) goto next;
-        if (r->b4 != a) goto next;
+    if (Inventory_GetOwnedCount((u16)(itemOffset + 0x1af)) == 0) goto next;
+    if (categoryId != 0xff) {
+        itemRecord = SystemData_GetExtendedItemRecord(itemOffset + 0x1af);
+        if (itemRecord == 0) goto next;
+        if (itemRecord->categoryId != categoryId) goto next;
     }
-    if (buf != 0 && max != 0) buf[n] = i + 0x1af;
-    n = (n + 1) & 0xff;
-    if (max == 0) goto next;
-    if ((s32)n >= max) goto done;
+    if (itemIdsOut != 0 && maximumCount != 0) itemIdsOut[collectedCount] = itemOffset + 0x1af;
+    collectedCount = (collectedCount + 1) & 0xff;
+    if (maximumCount == 0) goto next;
+    if ((s32)collectedCount >= maximumCount) goto done;
 next:
-    i++;
+    itemOffset++;
 cond:
-    if (i < 0xcc) goto body;
+    if (itemOffset < 0xcc) goto body;
 done:
-    return n;
+    return collectedCount;
 }

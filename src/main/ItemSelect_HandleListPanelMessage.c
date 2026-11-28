@@ -74,10 +74,10 @@ extern ItemListElementPrefixView *UiElement_FindById(void *elementStorage, u32 e
 extern void UiList_SetItemDrawCallback(void *listWidget, void *drawCallback);
 extern s32 ResourceLoad_GetItemIconTexture(u32 resourceLoaderAddress);
 extern void UiImage_SetTexture(void *imageElement, s32 textureResourceAddress);
-extern void *Mem_AllocFromHeap(s32 heapId, s32 sizeBytes, s32 c, s32 d);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 sizeBytes, s32 c, s32 fromFront);
 extern void Mem_Free(void *allocation);
 extern void ItemSelect_SetListContents(void *listPanel, s32 contentsAddress);
-extern void UiList_InitHitRects(void *listWidget, void *hitRectManager, s32 elementId, s32 b);
+extern void UiList_InitHitRects(void *listWidget, void *hitRectManager, s32 elementId, s32 skipHitRectPopulation);
 extern void HitRects_Register(void *hitRectManager);
 extern void HitRects_Unregister(void *hitRectManager);
 extern void UiObj_SetRect(void *object, s16 xPosition, s16 yPosition, s32 width, u16 height);

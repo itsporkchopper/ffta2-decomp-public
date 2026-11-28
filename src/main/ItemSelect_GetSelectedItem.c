@@ -2,13 +2,13 @@
 
 typedef struct {
     u8 pad[0x9e];
-    s16 h9e;
+    s16 columnCount;
     u8 pad2[2];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} A;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
+} ItemSelectListCursorPrefixView;
 
 typedef struct {
     u8 pad[0x8a];
@@ -16,12 +16,12 @@ typedef struct {
     u8 pad2[4];
     u16 *itemIds;
     u8 pad3[0x1e8 - 0x94];
-    A *listWidget;
-} O;
+    ItemSelectListCursorPrefixView *listWidget;
+} ItemSelectSelectedItemPanelAccess;
 
-u32 ItemSelect_GetSelectedItem(O *listPanel)
+u32 ItemSelect_GetSelectedItem(ItemSelectSelectedItemPanelAccess *listPanel)
 {
-    A *listWidget;
+    ItemSelectListCursorPrefixView *listWidget;
     s32 selectedIndex;
 
     if (listPanel == 0) return 0;
@@ -31,7 +31,7 @@ u32 ItemSelect_GetSelectedItem(O *listPanel)
     if (listWidget == 0) {
         selectedIndex = 0;
     } else {
-        selectedIndex = listWidget->h9e * (listWidget->ha6 + listWidget->ha4) + (listWidget->ha8 + listWidget->ha2);
+        selectedIndex = listWidget->columnCount * (listWidget->scrollRow + listWidget->cursorRow) + (listWidget->scrollColumn + listWidget->cursorColumn);
     }
     return listPanel->itemIds[selectedIndex];
 }
