@@ -1,209 +1,209 @@
 #include "types.h"
 
-struct Obj;
+struct WorldMapNodeStateEffectSlotPrefixView;
 typedef struct {
     u8 pad0[2];
-    s16 s2;
+    s16 removalState;
     u8 pad4[8];
-    s32 c;
-    s32 d10;
-    s32 f14;
+    s32 baseMapX;
+    s32 baseMapY;
+    s32 effectChoice;
     u8 pad18[4];
     s8 f1c;
-    s8 f1d;
-    s8 f1e;
-    s8 f1f;
-    struct Obj *o;
+    s8 stateEffectCountdown;
+    s8 stateEffectPhase;
+    s8 stateEffectCountdownEnabled;
+    struct WorldMapNodeStateEffectSlotPrefixView *effectSlot;
     u8 pad24[4];
     s32 f28;
     s32 f2c;
-} E;
+} WorldMapNodeStateEffectAccess;
 
-typedef struct Obj {
+typedef struct WorldMapNodeStateEffectSlotPrefixView {
     u8 pad0[2];
-    s16 s2;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    s32 h;
-    s32 f14[12];
-    s32 f44;
-    s32 f48;
-    s32 f4c;
-} Obj;
+    s16 transformMode;
+    s32 positionX;
+    s32 positionY;
+    s32 verticalOffset;
+    s32 effectHandle;
+    s32 transformMatrix[12];
+    s32 scale;
+    s32 depth;
+    s32 spriteAlphaMultiplier;
+} WorldMapNodeStateEffectSlotPrefixView;
 
 typedef struct {
     u8 pad0[0x204];
-    Obj *p[16];
-    s8 st[16];
+    WorldMapNodeStateEffectSlotPrefixView *nodeStateEffectSlots[16];
+    s8 cachedNodeStates[16];
     u8 pad1[0x8360 - 0x254];
-    E *e;
-} G;
+    WorldMapNodeStateEffectAccess *nodeEntries;
+} WorldMapNodeStateEffectContextPrefixView;
 
-extern G *gWorldMap;
-extern s32 SaveData_GetByteVariable(u16 a);
-extern s32 SaveData_GetFlag(u16 a);
-extern void SaveData_SetFlag(u16 a, s32 b);
-extern void SaveData_SetByteVariable(u16 a, s32 b);
-extern s32 EfxCommon_CreateInstanceHandleThunk(u8 a, void *b, void *c);
-extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 a, s32 b);
-extern void Efx_RequestHandleRelease(s32 a);
-extern void WorldMap_PlaySound(s32 a);
-extern void WorldMap_ReleaseNodeStateEffect(s32 i);
-extern Obj *WorldMap_AllocateEffectSlot(void);
+extern WorldMapNodeStateEffectContextPrefixView *gWorldMap;
+extern s32 SaveData_GetByteVariable(u16 variableIndex);
+extern s32 SaveData_GetFlag(u16 flagIndex);
+extern void SaveData_SetFlag(u16 flagIndex, s32 flagValue);
+extern void SaveData_SetByteVariable(u16 variableIndex, s32 value);
+extern s32 EfxCommon_CreateInstanceHandleThunk(u8 sequenceResourceIndex, void *drawTransformMatrixAddress, void *spriteAlphaMultiplierAddress);
+extern void EfxCommon_StartCachedInstanceSequenceFromByteId(s32 instanceHandle, s32 sequenceId);
+extern void Efx_RequestHandleRelease(s32 instanceHandle);
+extern void WorldMap_PlaySound(s32 soundCode);
+extern void WorldMap_ReleaseNodeStateEffect(s32 localNodeIndex);
+extern WorldMapNodeStateEffectSlotPrefixView *WorldMap_AllocateEffectSlot(void);
 
-#define EN(i) (gWorldMap->e + (i))
+#define EN(i) (gWorldMap->nodeEntries + (i))
 #define FLG8391 (*(s8 *)((u8 *)gWorldMap + 0x8391))
 
-void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
+void WorldMap_UpdateNodeStateEffect(s32 nodeIndex, s32 localNodeIndex, s32 nonzeroStateUpdatesEnabled, s32 *stateChangeSoundPlayed, s32 *pendingStateSoundPlayed)
 {
-    s32 r;
-    E *e = EN(i);
-    r = SaveData_GetByteVariable(a + 0xe4);
+    s32 savedNodeState;
+    WorldMapNodeStateEffectAccess *nodeEntry = EN(localNodeIndex);
+    savedNodeState = SaveData_GetByteVariable(nodeIndex + 0xe4);
 
-    switch (r) {
+    switch (savedNodeState) {
     case 9:
         return;
     case 0xa:
     case 0xb:
-        if (c == 0) return;
-        if (SaveData_GetFlag(a + 0x58d) == 0) return;
+        if (nonzeroStateUpdatesEnabled == 0) return;
+        if (SaveData_GetFlag(nodeIndex + 0x58d) == 0) return;
         if (FLG8391 == 0) return;
-        if (e->f1d != 0) {
-            if (e->f1f != 0) {
-                e->f1d = e->f1d - 1;
+        if (nodeEntry->stateEffectCountdown != 0) {
+            if (nodeEntry->stateEffectCountdownEnabled != 0) {
+                nodeEntry->stateEffectCountdown = nodeEntry->stateEffectCountdown - 1;
             }
             return;
         }
         {
-            Obj *o = e->o;
-            s32 h = o->h;
-            s32 v;
-            switch (e->f1e) {
+            WorldMapNodeStateEffectSlotPrefixView *existingEffectSlot = nodeEntry->effectSlot;
+            s32 existingEffectHandle = existingEffectSlot->effectHandle;
+            s32 replacementEffectHandle;
+            switch (nodeEntry->stateEffectPhase) {
             case 0:
-                EfxCommon_StartCachedInstanceSequenceFromByteId(h, 2);
-                e->f1e = 1;
-                e->f1d = 0x3c;
-                if (*f1 == 0) {
+                EfxCommon_StartCachedInstanceSequenceFromByteId(existingEffectHandle, 2);
+                nodeEntry->stateEffectPhase = 1;
+                nodeEntry->stateEffectCountdown = 0x3c;
+                if (*stateChangeSoundPlayed == 0) {
                     WorldMap_PlaySound(0x8004);
-                    *f1 = 1;
+                    *stateChangeSoundPlayed = 1;
                 }
                 return;
             case 1:
-                Efx_RequestHandleRelease(h);
-                e->f14 = 9;
-                v = EfxCommon_CreateInstanceHandleThunk(9, &e->o->f14[0], &e->o->f4c);
-                e->o->h = v;
-                EfxCommon_StartCachedInstanceSequenceFromByteId(v, 3);
-                e->f1e = 2;
-                e->f1d = 0x3c;
-                if (*f1 == 0) {
+                Efx_RequestHandleRelease(existingEffectHandle);
+                nodeEntry->effectChoice = 9;
+                replacementEffectHandle = EfxCommon_CreateInstanceHandleThunk(9, &nodeEntry->effectSlot->transformMatrix[0], &nodeEntry->effectSlot->spriteAlphaMultiplier);
+                nodeEntry->effectSlot->effectHandle = replacementEffectHandle;
+                EfxCommon_StartCachedInstanceSequenceFromByteId(replacementEffectHandle, 3);
+                nodeEntry->stateEffectPhase = 2;
+                nodeEntry->stateEffectCountdown = 0x3c;
+                if (*stateChangeSoundPlayed == 0) {
                     WorldMap_PlaySound(0x8003);
-                    *f1 = 1;
+                    *stateChangeSoundPlayed = 1;
                 }
                 return;
             case 2:
-                SaveData_SetFlag(a + 0x58d, 0);
-                e->f1e = 0;
-                SaveData_SetByteVariable(a + 0xe4, 9);
+                SaveData_SetFlag(nodeIndex + 0x58d, 0);
+                nodeEntry->stateEffectPhase = 0;
+                SaveData_SetByteVariable(nodeIndex + 0xe4, 9);
                 return;
             }
         }
         return;
     case 0x19:
-        if (c == 0) return;
-        gWorldMap->st[i] = r;
-        SaveData_SetFlag(a + 0x58d, 0);
+        if (nonzeroStateUpdatesEnabled == 0) return;
+        gWorldMap->cachedNodeStates[localNodeIndex] = savedNodeState;
+        SaveData_SetFlag(nodeIndex + 0x58d, 0);
         return;
     default:
         break;
     }
 
-    if (r != gWorldMap->st[i]) {
-        if (r == 0) {
-            if (e->f1e == 0) {
-                e->s2 = 1;
-                e->f1d = 0x3c;
-                e->f1e = 1;
-                EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->p[i]->h, 2);
-                if (*f1 == 0) {
+    if (savedNodeState != gWorldMap->cachedNodeStates[localNodeIndex]) {
+        if (savedNodeState == 0) {
+            if (nodeEntry->stateEffectPhase == 0) {
+                nodeEntry->removalState = 1;
+                nodeEntry->stateEffectCountdown = 0x3c;
+                nodeEntry->stateEffectPhase = 1;
+                EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->nodeStateEffectSlots[localNodeIndex]->effectHandle, 2);
+                if (*stateChangeSoundPlayed == 0) {
                     WorldMap_PlaySound(0x8004);
-                    *f1 = 1;
+                    *stateChangeSoundPlayed = 1;
                 }
                 return;
             }
-            if (e->f1d != 0) {
-                if (e->f1f != 0) {
-                    e->f1d = e->f1d - 1;
+            if (nodeEntry->stateEffectCountdown != 0) {
+                if (nodeEntry->stateEffectCountdownEnabled != 0) {
+                    nodeEntry->stateEffectCountdown = nodeEntry->stateEffectCountdown - 1;
                 }
                 return;
             }
-            e->f1e = 0;
-            e->s2 = 0;
-            WorldMap_ReleaseNodeStateEffect(i);
+            nodeEntry->stateEffectPhase = 0;
+            nodeEntry->removalState = 0;
+            WorldMap_ReleaseNodeStateEffect(localNodeIndex);
             return;
         }
 
-        if (c == 0) return;
-        WorldMap_ReleaseNodeStateEffect(i);
+        if (nonzeroStateUpdatesEnabled == 0) return;
+        WorldMap_ReleaseNodeStateEffect(localNodeIndex);
         {
-            Obj *o = WorldMap_AllocateEffectSlot();
-            gWorldMap->p[i] = o;
-            o->f44 = 0x1000;
-            o->s2 = 1;
-            o->f4 = e->c << 12;
-            o->f8 = e->d10 << 12;
-            o->fc = 0;
-            switch (r) {
+            WorldMapNodeStateEffectSlotPrefixView *newEffectSlot = WorldMap_AllocateEffectSlot();
+            gWorldMap->nodeStateEffectSlots[localNodeIndex] = newEffectSlot;
+            newEffectSlot->scale = 0x1000;
+            newEffectSlot->transformMode = 1;
+            newEffectSlot->positionX = nodeEntry->baseMapX << 12;
+            newEffectSlot->positionY = nodeEntry->baseMapY << 12;
+            newEffectSlot->verticalOffset = 0;
+            switch (savedNodeState) {
             case 2:
             case 3:
             case 0xc:
             case 0xd:
-                o->f48 = e->f28;
+                newEffectSlot->depth = nodeEntry->f28;
                 break;
             default:
-                o->f48 = e->f2c;
+                newEffectSlot->depth = nodeEntry->f2c;
                 break;
             }
-            o->f4c = 0x1f;
-            o->h = EfxCommon_CreateInstanceHandleThunk(r, &o->f14[0], &o->f4c);
+            newEffectSlot->spriteAlphaMultiplier = 0x1f;
+            newEffectSlot->effectHandle = EfxCommon_CreateInstanceHandleThunk(savedNodeState, &newEffectSlot->transformMatrix[0], &newEffectSlot->spriteAlphaMultiplier);
             {
-                s32 s;
-                if (SaveData_GetFlag(a + 0x58d) != 0) {
-                    s = 0x1e;
+                s32 initialStateEffectCountdown;
+                if (SaveData_GetFlag(nodeIndex + 0x58d) != 0) {
+                    initialStateEffectCountdown = 0x1e;
                 } else {
-                    EfxCommon_StartCachedInstanceSequenceFromByteId(o->h, 1);
-                    s = 0;
+                    EfxCommon_StartCachedInstanceSequenceFromByteId(newEffectSlot->effectHandle, 1);
+                    initialStateEffectCountdown = 0;
                 }
-                e->f1d = s;
+                nodeEntry->stateEffectCountdown = initialStateEffectCountdown;
             }
-            e->f1e = 0;
-            gWorldMap->st[i] = r;
+            nodeEntry->stateEffectPhase = 0;
+            gWorldMap->cachedNodeStates[localNodeIndex] = savedNodeState;
         }
         return;
     }
-    if (r == 0 || c == 0) return;
-    if (SaveData_GetFlag(a + 0x58d) == 0) return;
+    if (savedNodeState == 0 || nonzeroStateUpdatesEnabled == 0) return;
+    if (SaveData_GetFlag(nodeIndex + 0x58d) == 0) return;
     if (FLG8391 == 0) return;
-    if (e->f1d != 0) {
-        if (e->f1f != 0) {
-            e->f1d = e->f1d - 1;
+    if (nodeEntry->stateEffectCountdown != 0) {
+        if (nodeEntry->stateEffectCountdownEnabled != 0) {
+            nodeEntry->stateEffectCountdown = nodeEntry->stateEffectCountdown - 1;
         }
         return;
     }
-    switch (e->f1e) {
+    switch (nodeEntry->stateEffectPhase) {
     case 0:
-        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->p[i]->h, 3);
-        e->f1e = 1;
-        e->f1d = 0x3c;
-        if (*f2 == 0) {
+        EfxCommon_StartCachedInstanceSequenceFromByteId(gWorldMap->nodeStateEffectSlots[localNodeIndex]->effectHandle, 3);
+        nodeEntry->stateEffectPhase = 1;
+        nodeEntry->stateEffectCountdown = 0x3c;
+        if (*pendingStateSoundPlayed == 0) {
             WorldMap_PlaySound(0x8003);
-            *f2 = 1;
+            *pendingStateSoundPlayed = 1;
         }
         break;
     case 1:
-        SaveData_SetFlag(a + 0x58d, 0);
-        e->f1e = 0;
+        SaveData_SetFlag(nodeIndex + 0x58d, 0);
+        nodeEntry->stateEffectPhase = 0;
         break;
     }
 }

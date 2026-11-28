@@ -1,104 +1,104 @@
 #include "types.h"
 
-typedef struct P {
+typedef struct UiListHitParentPositionView {
     u8 pad[0x1c];
-    s16 f1c;
-    s16 f1e;
-} P;
+    s16 xPosition;
+    s16 yPosition;
+} UiListHitParentPositionView;
 
-typedef struct I {
+typedef struct UiListHitElementGeometryPrefixView {
     u8 pad[0xc];
-    s16 fc;
-    s16 fe;
-    u16 f10;
-    u16 f12;
-} I;
+    s16 xPosition;
+    s16 yPosition;
+    u16 width;
+    u16 height;
+} UiListHitElementGeometryPrefixView;
 
-typedef struct W {
+typedef struct UiListGridHitGeometryPrefixView {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
+    s16 xPosition;
+    s16 yPosition;
     u8 pad1[0x5c];
-    u8 *f7c;
-    P *f80;
+    u8 *contentObject;
+    UiListHitParentPositionView *parentObject;
     u8 pad2[0x10];
-    s16 f94;
-    s16 f96;
+    s16 cellWidth;
+    s16 cellHeight;
     u8 pad3[0x08];
-    s16 fa0;
+    s16 itemCount;
     u8 pad4[0x08];
-    s16 faa;
+    s16 hasScrollableRows;
     u8 pad5[0x10];
-    s16 fbc;
+    s16 hitElementId;
     u8 pad7[4];
     s32 b0 : 2;
     s32 b2 : 5;
-    s32 b7 : 1;
+    s32 scrollbarEnabled : 1;
     s32 rest : 24;
-} W;
+} UiListGridHitGeometryPrefixView;
 
-typedef struct Rc {
-    s32 x0, y0, x1, y1;
-} Rc;
+typedef struct UiListGridHitRect {
+    s32 left, top, right, bottom;
+} UiListGridHitRect;
 
-extern I *UiElement_FindById(void *p, u32 id);
-extern s32 UiList_GetVisibleRowCount(W *w);
-extern s32 UiList_GetVisibleColumnCount(W *w);
-extern void HitRects_Add(void *dst, Rc *r, s32 n);
+extern UiListHitElementGeometryPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
+extern s32 UiList_GetVisibleRowCount(UiListGridHitGeometryPrefixView *listWidget);
+extern s32 UiList_GetVisibleColumnCount(UiListGridHitGeometryPrefixView *listWidget);
+extern void HitRects_Add(void *hitRects, UiListGridHitRect *bounds, s32 hitFlags);
 
 #pragma opt_lifetimes off
-void UiList_AddGridHitRects(W *list, void *dst, u32 id, u8 flags)
+void UiList_AddGridHitRects(UiListGridHitGeometryPrefixView *list, void *hitRects, u32 elementId, u8 hitFlags)
 {
-    s32 yb;
-    s32 n;
-    s32 y;
-    s32 col;
-    s32 x;
-    s32 cw;
-    s32 row;
-    s32 ybase;
-    s32 ch;
-    Rc rect;
-    I *element;
+    s32 cellBottom;
+    s32 visibleCellIndex;
+    s32 cellTop;
+    s32 columnIndex;
+    s32 gridLeft;
+    s32 hitWidth;
+    s32 rowIndex;
+    s32 gridTop;
+    s32 hitHeight;
+    UiListGridHitRect hitRect;
+    UiListHitElementGeometryPrefixView *hitElement;
 
-    x = list->f80->f1c + list->f1c;
-    ybase = list->f80->f1e + list->f1e;
-    if (id != 0xffff) {
-        element = UiElement_FindById(list->f7c + 0x24, id);
-        x += element->fc;
-        ybase += element->fe;
-        list->fbc = id;
-        cw = element->f10;
-        ch = element->f12;
+    gridLeft = list->parentObject->xPosition + list->xPosition;
+    gridTop = list->parentObject->yPosition + list->yPosition;
+    if (elementId != 0xffff) {
+        hitElement = UiElement_FindById(list->contentObject + 0x24, elementId);
+        gridLeft += hitElement->xPosition;
+        gridTop += hitElement->yPosition;
+        list->hitElementId = elementId;
+        hitWidth = hitElement->width;
+        hitHeight = hitElement->height;
     } else {
-        cw = list->f94;
-        if (list->b7 && list->faa != 0) {
-            cw -= 8;
+        hitWidth = list->cellWidth;
+        if (list->scrollbarEnabled && list->hasScrollableRows != 0) {
+            hitWidth -= 8;
         }
-        ch = list->f96;
+        hitHeight = list->cellHeight;
     }
-    n = 0;
-    row = 0;
+    visibleCellIndex = 0;
+    rowIndex = 0;
     goto ocond;
 obody:
-    y = list->f96 * row + ybase;
-    yb = y + ch;
-    col = 0;
+    cellTop = list->cellHeight * rowIndex + gridTop;
+    cellBottom = cellTop + hitHeight;
+    columnIndex = 0;
     goto icond;
 ibody:
-    if (n >= list->fa0) {
+    if (visibleCellIndex >= list->itemCount) {
         return;
     }
-    rect.x0 = list->f94 * col + x;
-    rect.y0 = y;
-    rect.y1 = yb;
-    rect.x1 = rect.x0 + cw;
-    HitRects_Add(dst, &rect, flags);
-    col++;
-    n++;
+    hitRect.left = list->cellWidth * columnIndex + gridLeft;
+    hitRect.top = cellTop;
+    hitRect.bottom = cellBottom;
+    hitRect.right = hitRect.left + hitWidth;
+    HitRects_Add(hitRects, &hitRect, hitFlags);
+    columnIndex++;
+    visibleCellIndex++;
 icond:
-    if (col < UiList_GetVisibleColumnCount(list)) goto ibody;
-    row++;
+    if (columnIndex < UiList_GetVisibleColumnCount(list)) goto ibody;
+    rowIndex++;
 ocond:
-    if (row < UiList_GetVisibleRowCount(list)) goto obody;
+    if (rowIndex < UiList_GetVisibleRowCount(list)) goto obody;
 }

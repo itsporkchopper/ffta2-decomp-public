@@ -1,98 +1,98 @@
 #include "types.h"
 
-typedef struct M {
+typedef struct UiRequestElementKindPrefixView {
     u8 pad0[8];
     u32 pad : 19;
-    u32 t : 3;
+    u32 elementKind : 3;
     u32 rest : 10;
-} M;
+} UiRequestElementKindPrefixView;
 
-typedef struct R {
+typedef struct UiRequestLayoutHeaderPrefixView {
     u8 pad0[4];
-    s16 h4;
-    s16 h6;
-    u16 h8;
-    u16 ha;
-} R;
+    s16 originX;
+    s16 originY;
+    u16 width;
+    u16 height;
+} UiRequestLayoutHeaderPrefixView;
 
-typedef struct O {
+typedef struct UiRequestOpenStatePrefixView {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
+    s16 xPosition;
+    s16 yPosition;
     u8 pad20[0x24 - 0x20];
-    u8 f24[8];
-    u32 f2c;
+    u8 elementStoragePrefix[8];
+    u32 elementCount;
     u8 pad30[0x6a - 0x30];
-    u8 f6a;
+    u8 opacityFactorQ7;
     u8 pad6b[0x80 - 0x6b];
-    u8 f80, f81, f82, f83;
-    s16 f84;
-    s16 f86;
+    u8 requestKind, layoutId, relativePolygonIdOverride, f83;
+    s16 sequenceBaseX;
+    s16 sequenceBaseY;
     u8 pad88[0x98 - 0x88];
-    u32 f98;
+    u32 layoutResource;
     u8 pad9c[0xa3 - 0x9c];
-    u8 fa3;
-    u32 fa4;
+    u8 requestLifecycleState;
+    u32 commandElapsedSteps;
     u32 fa8;
-} O;
+} UiRequestOpenStatePrefixView;
 
-extern void UiWindow_StartTextRequest(O *o);
-extern void UiWindow_StartChoiceRequest(O *o);
-extern void UiWindow_OpenQueuedMessageRequest(O *o);
-extern void UiWindow_OpenLoadedMessageRequest(O *o);
-extern void UiWindow_ShowRequestTree(O *o);
-extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, O *o);
-extern M *UiElement_FindById(void *p, u32 i);
-extern void UiImage_SetRelativePolygonId(M *m, u32 v);
-extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ShowTree(O *o);
+extern void UiWindow_StartTextRequest(UiRequestOpenStatePrefixView *requestWindow);
+extern void UiWindow_StartChoiceRequest(UiRequestOpenStatePrefixView *requestWindow);
+extern void UiWindow_OpenQueuedMessageRequest(UiRequestOpenStatePrefixView *requestWindow);
+extern void UiWindow_OpenLoadedMessageRequest(UiRequestOpenStatePrefixView *requestWindow);
+extern void UiWindow_ShowRequestTree(UiRequestOpenStatePrefixView *requestWindow);
+extern UiRequestLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, u32 layoutId, UiRequestOpenStatePrefixView *parentObject);
+extern UiRequestElementKindPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiImage_SetRelativePolygonId(UiRequestElementKindPrefixView *imageElement, u32 relativePolygonId);
+extern void UiObj_SetRect(UiRequestOpenStatePrefixView *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ShowTree(UiRequestOpenStatePrefixView *object);
 
-static inline R *lk(O *o, u32 a, u32 b)
+static inline UiRequestLayoutHeaderPrefixView *lk(UiRequestOpenStatePrefixView *requestWindow, u32 layoutResource, u32 layoutId)
 {
-    if (o == 0) return 0;
-    return UiElements_BuildFromLayout(o->f24, a, b, o);
+    if (requestWindow == 0) return 0;
+    return UiElements_BuildFromLayout(requestWindow->elementStoragePrefix, layoutResource, layoutId, requestWindow);
 }
 
-void UiWindow_OpenRequest(O *o)
+void UiWindow_OpenRequest(UiRequestOpenStatePrefixView *requestWindow)
 {
-    R *r;
-    u32 i;
-    o->fa8 &= ~2;
-    switch (o->f80 - 0x80) {
+    UiRequestLayoutHeaderPrefixView *layoutHeader;
+    u32 elementId;
+    requestWindow->fa8 &= ~2;
+    switch (requestWindow->requestKind - 0x80) {
     case 0:
-        UiWindow_StartTextRequest(o);
+        UiWindow_StartTextRequest(requestWindow);
         return;
     case 1:
-        UiWindow_StartChoiceRequest(o);
+        UiWindow_StartChoiceRequest(requestWindow);
         return;
     case 2:
-        UiWindow_OpenQueuedMessageRequest(o);
+        UiWindow_OpenQueuedMessageRequest(requestWindow);
         return;
     case 3:
-        UiWindow_OpenLoadedMessageRequest(o);
+        UiWindow_OpenLoadedMessageRequest(requestWindow);
         return;
     case 4:
-        UiWindow_ShowRequestTree(o);
+        UiWindow_ShowRequestTree(requestWindow);
         return;
     }
-    o->f84 = o->f1c;
-    o->f86 = o->f1e;
-    r = lk(o, o->f98, o->f81);
-    if (o->f82 != 0xff) {
-        i = 0;
+    requestWindow->sequenceBaseX = requestWindow->xPosition;
+    requestWindow->sequenceBaseY = requestWindow->yPosition;
+    layoutHeader = lk(requestWindow, requestWindow->layoutResource, requestWindow->layoutId);
+    if (requestWindow->relativePolygonIdOverride != 0xff) {
+        elementId = 0;
         goto cond;
     body:
         {
-            M *m = UiElement_FindById(o->f24, i);
-            if (m->t == 2) UiImage_SetRelativePolygonId(m, o->f82);
-            i++;
+            UiRequestElementKindPrefixView *runtimeElement = UiElement_FindById(requestWindow->elementStoragePrefix, elementId);
+            if (runtimeElement->elementKind == 2) UiImage_SetRelativePolygonId(runtimeElement, requestWindow->relativePolygonIdOverride);
+            elementId++;
         }
     cond:
-        if (i < o->f2c) goto body;
+        if (elementId < requestWindow->elementCount) goto body;
     }
-    o->fa3 = 1;
-    o->fa4 = 0;
-    o->f6a = 0;
-    UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
-    UiObj_ShowTree(o);
+    requestWindow->requestLifecycleState = 1;
+    requestWindow->commandElapsedSteps = 0;
+    requestWindow->opacityFactorQ7 = 0;
+    UiObj_SetRect(requestWindow, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+    UiObj_ShowTree(requestWindow);
 }
