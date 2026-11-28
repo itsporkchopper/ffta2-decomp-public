@@ -20,7 +20,12 @@ void Graphics_AppendTypedCommandRecord(u32 a, u32 b, u32 c, s32 d) {
     u32 n = p->nb;
     ElemB *e;
     ElemB *base;
+#ifdef BUGFIX
+    if (n >= p->capB) return;
+#else
+    //! @bug The queue rejects its final allocated slot.
     if (n + 1 >= p->capB) return;
+#endif
     base = p->b;
     base[n].a = a;
     e = base + n;

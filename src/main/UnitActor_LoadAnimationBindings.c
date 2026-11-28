@@ -66,9 +66,16 @@ u32 UnitActor_LoadAnimationBindings(ActorProjectionManagerAccess *manager, Actor
                 entryCursor = manager->projectionCacheHeads[i];
                 goto icond;
             ibody:
+#ifdef BUGFIX
+                if (List_FindByKey(entryCursor->animation->instances, manager->projectionInstances + instanceOffset) != 0) {
+                    SpriteAnim_DetachInstance(entryCursor->animation, manager->projectionInstances + instanceOffset);
+                }
+#else
+                //! @bug The search checks only the cache head and can leave the projection attached to its previous animation.
                 if (List_FindByKey(manager->projectionCacheHeads[i]->animation->instances, manager->projectionInstances + instanceOffset) != 0) {
                     SpriteAnim_DetachInstance(manager->projectionCacheHeads[i]->animation, manager->projectionInstances + instanceOffset);
                 }
+#endif
                 entryCursor = entryCursor->next;
             icond:
                 if (entryCursor != 0) goto ibody;

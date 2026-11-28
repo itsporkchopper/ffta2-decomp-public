@@ -19,7 +19,12 @@ void Graphics_AppendCommandRecord(u32 a, u32 b, u32 c) {
     Ctx *p = gGraphicsCommandContext;
     u32 n = p->na;
     ElemA *e;
+#ifdef BUGFIX
+    if (n >= p->capA) return;
+#else
+    //! @bug The queue rejects its final allocated slot.
     if (n + 1 >= p->capA) return;
+#endif
     e = p->a + n;
     p->a[n].a = a;
     e->b = b;
