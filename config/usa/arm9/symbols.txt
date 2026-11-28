@@ -8328,7 +8328,7 @@ gSaveMenuMode kind:bss addr:0x021325e7
 gSaveMenuExtraSceneSaveConfirmationFlag kind:bss addr:0x021325e8
 data_021325e9 kind:bss addr:0x021325e9
 gSaveMenuWorkBuffer kind:bss addr:0x021325ec
-data_021325f0 kind:bss addr:0x021325f0
+gSaveMenuBackupInitializationClearBase kind:bss addr:0x021325f0
 gItemInfoState kind:bss addr:0x02132634
 gItemInfoStatTilemapPointers kind:bss addr:0x02132674
 gItemInfoStatComparison kind:bss addr:0x021326d4
