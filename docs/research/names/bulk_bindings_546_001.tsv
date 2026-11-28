@@ -1,0 +1,38 @@
+type	WorldMap_HandleAirLineMessage|type|Obj	AirLineUiObjectPrefixView	keep	The 0x74-byte private prefix exposes the original object position, transient render context, processing byte and depth seed while preserving its gaps.
+field	WorldMap_HandleAirLineMessage|field:Obj.f1c|f1c	xPosition	keep	The original subtracts the signed scroll-X quotient from map X, stores the halfword and the object renderer uses it as signed X.
+field	WorldMap_HandleAirLineMessage|field:Obj.f1e|f1e	yPosition	keep	The original subtracts the signed scroll-Y quotient from map Y, stores the halfword and the object renderer uses it as signed Y.
+field	WorldMap_HandleAirLineMessage|field:Obj.p44|p44	renderContext	keep	UiObj_RenderWithContext publishes its transient context at 0x44 and the original handler passes that pointer in r2 to the quad renderer.
+field	WorldMap_HandleAirLineMessage|field:Obj.f6b|f6b	processingSelector	keep	The original initializes byte 0x6b to one and the tree updater compares that byte with its processing selector.
+field	WorldMap_HandleAirLineMessage|field:Obj.f70|f70	drawDepthBase	keep	The original initializes word 0x70 to 0x20000 and the object renderer uses it minus the render-counter contribution as its depth seed.
+type	WorldMap_HandleAirLineMessage|type|G	WorldMapAirLineStatePrefixView	keep	The private world-map prefix reaches the original texture, signed scroll and air-line state fields while retaining the intervening storage.
+field	WorldMap_HandleAirLineMessage|field:G.fe8|fe8	airLineTexture	keep	WorldMap_Init stores the created air-line texture at 0xe8 and the original handler forwards it in r0 to UiTexture_DrawTexturedQuad.
+field	WorldMap_HandleAirLineMessage|field:G.fec|fec	scrollXFx12	keep	The original signed division by 4096 converts this scroll-X word before subtraction and WorldMap_GetScrollBounds produces the corresponding limits shifted by twelve.
+field	WorldMap_HandleAirLineMessage|field:G.ff0|ff0	scrollYFx12	keep	The original signed division by 4096 converts this scroll-Y word before subtraction and WorldMap_GetScrollBounds produces the corresponding limits shifted by twelve.
+field	WorldMap_HandleAirLineMessage|field:G.f100|f100	cursorAreaId	keep	The initializer stores the saved cursor-area ID at 0x100 and the original signed-halfword comparison with nine chooses crop direction.
+field	WorldMap_HandleAirLineMessage|field:G.f8880|f8880	airLineMapX	keep	The initializer derives this halfword from the route area point X and the original handler subtracts scroll X to position the object.
+field	WorldMap_HandleAirLineMessage|field:G.f8882|f8882	airLineMapY	keep	The initializer derives this halfword from the route area point Y and texture height and the original handler subtracts scroll Y.
+field	WorldMap_HandleAirLineMessage|field:G.f8884|f8884	airLineFullWidth	keep	The initializer stores 0xc8 in this signed halfword and WorldMap_ShipLineTravelTask multiplies it to obtain the drawn width fraction.
+field	WorldMap_HandleAirLineMessage|field:G.f8886|f8886	airLineHeight	keep	The initializer stores texture height in this halfword and the original handler forwards its bits as quad height and texture height.
+field	WorldMap_HandleAirLineMessage|field:G.f8888|f8888	airLineVisibleWidth	keep	The original travel task narrows its full-width fraction into this halfword and the handler sign-extends it before forwarding its bits as visible width.
+field	WorldMap_HandleAirLineMessage|field:S.h8|h8	positionX	keep	The original crop offset is stored at 0x8 and the renderer loads that halfword signed as local X translation.
+field	WorldMap_HandleAirLineMessage|field:S.ha|ha	positionY	keep	The original clear leaves halfword 0xa zero and the renderer loads it signed as local Y translation.
+field	WorldMap_HandleAirLineMessage|field:S.hc|hc	width	keep	The original copies the narrowed visible width to 0xc and the renderer loads it signed as quad width.
+field	WorldMap_HandleAirLineMessage|field:S.he|he	height	keep	The original copies the narrowed air-line height to 0xe and the renderer loads it signed as quad height.
+field	WorldMap_HandleAirLineMessage|field:S.h10|h10	textureStartS	keep	The original stores crop-offset bits at 0x10 and the renderer loads them unsigned as starting texture S.
+field	WorldMap_HandleAirLineMessage|field:S.h12|h12	textureStartT	keep	The original stores zero at 0x12 and the renderer loads that halfword unsigned as starting texture T.
+field	WorldMap_HandleAirLineMessage|field:S.h14|h14	textureWidth	keep	The original stores visible-width bits at 0x14 and the renderer adds that unsigned halfword to starting S.
+field	WorldMap_HandleAirLineMessage|field:S.h16|h16	textureHeight	keep	The original stores air-line-height bits at 0x16 and the renderer adds that unsigned halfword to starting T.
+field	WorldMap_HandleAirLineMessage|field:S.h18|h18	colorBgr555	keep	The original stores 0x7fff at 0x18 and the renderer separates its three five-bit color components for intensity modulation.
+field	WorldMap_HandleAirLineMessage|field:S.b1a|b1a	polygonId	keep	The original stores one at byte 0x1a and the renderer shifts that byte into the polygon-ID bits at 0x040004a4.
+field	WorldMap_HandleAirLineMessage|field:S.b1b|b1b	polygonAlpha	keep	The original stores 0x1f at byte 0x1b and the renderer directly shifts that byte into the polygon-alpha bits.
+field	WorldMap_HandleAirLineMessage|field:S.b1c|b1c	colorIntensity	keep	The original byte at 0x1c is scaled through the draw context and multiplies each five-bit color component.
+field	WorldMap_HandleAirLineMessage|field:S.b1d|b1d	paletteBankIndex	keep	The original clear leaves byte 0x1d zero and the renderer multiplies it by the texture palette-bank stride.
+type	WorldMap_HandleAirLineMessage|type|S	AirLineQuadDrawParametersPrefixView	keep	The exact 0x1e-byte declaration is a prefix of the original 0x20-byte cleared stack region and preserves its first eight raw bytes and trailing clear.
+param	WorldMap_HandleAirLineMessage|param:UiObj_SetDrawPriority|o	object	keep	The original receiver is the air-line object whose draw-priority halfword the callee updates.
+param	WorldMap_HandleAirLineMessage|param:UiObj_SetDrawPriority|a	drawPriority	keep	The original r1 value 0x64 reaches the callee's signed-halfword draw-priority store through this unchanged wide prototype.
+param	WorldMap_HandleAirLineMessage|param:WorldMap_HandleAirLineMessage|o	airLineObject	keep	The original receiver is the air-line object initialized on message one and positioned and rendered on message eleven.
+param	WorldMap_HandleAirLineMessage|param:WorldMap_HandleAirLineMessage|ev	message	keep	The original handler dispatches from the input message's first word while preserving its unconsumed payload.
+local	WorldMap_HandleAirLineMessage|local:WorldMap_HandleAirLineMessage:line27|s	drawParameters	keep	The original clears 0x20 bytes from this declared 0x1e-byte prefix and passes the filled coordinate and color slots to the quad renderer.
+local	WorldMap_HandleAirLineMessage|local:WorldMap_HandleAirLineMessage:line28|r4	horizontalCropOffset	keep	The original uses full width minus signed visible width for area nine and zero otherwise as both local X and starting texture S.
+local	WorldMap_HandleAirLineMessage|local:WorldMap_HandleAirLineMessage:line29|r5	visibleWidth	keep	The original local sign-extends the current drawn width before its bits are narrowed into quad and texture-width halfwords.
+local	WorldMap_HandleAirLineMessage|local:WorldMap_HandleAirLineMessage:line30|p	renderContext	keep	The original local reads object offset 0x44 and forwards that transient render-context pointer unchanged in physical r2.

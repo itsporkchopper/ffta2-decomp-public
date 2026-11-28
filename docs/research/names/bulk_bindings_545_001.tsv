@@ -1,0 +1,29 @@
+field	ItemMenu_RebuildAbilityPreview|field:D.f0|f0	abilityNameAddress	keep	The original stores the ability-name message pointer in this row word and the row renderer passes that word to UiText_SetString.
+field	ItemMenu_RebuildAbilityPreview|field:D.f4|f4	abilityId	keep	The original copies the learning-row ability halfword here and the indexed control receiver uses it for ability help.
+field	ItemMenu_RebuildAbilityPreview|field:D.lo|lo	progressLimit	keep	The original copies learning-row byte 0xa into these low eight bits and BuildLearningRows obtains that byte from the progress-limit output.
+type	ItemMenu_RebuildAbilityPreview|type|D	ItemAbilityPreviewDisplayRowView	keep	This declared 12-byte view matches the original display-row stride while retaining its remaining packed controls.
+field	ItemMenu_RebuildAbilityPreview|field:B.pad|pad	labelTextureData	keep	The original clears this exact 0x200-byte region and JobLabel_CopyTexture fills it before the renderer queues the same 0x200-byte upload.
+field	ItemMenu_RebuildAbilityPreview|field:B.f200|f200	paletteIndex	keep	The original initializes this byte and the row renderer loads it for UiImage_SetPaletteIndex.
+field	ItemMenu_RebuildAbilityPreview|field:B.flag0|flag0	textureUploadPending	keep	The original sets this bit before label construction and the row renderer clears it after queueing the texture upload.
+type	ItemMenu_RebuildAbilityPreview|type|B	ItemAbilityPreviewLabelTextureView	keep	This declared 0x208-byte view matches the renderer's label-state stride including its texture, palette byte and upload bit.
+field	ItemMenu_RebuildAbilityPreview|field:A.f80|f80	itemIconPaletteIndex	keep	The original narrows the icon-copy result into this byte and then loads it for the icon palette selection.
+field	ItemMenu_RebuildAbilityPreview|field:A.b|b	labelTextures	keep	The original and renderer index three 0x208-byte label states from storage offset 0x88 while retaining the separate oversized row declaration.
+type	ItemMenu_RebuildAbilityPreview|type|X	ItemAbilityPreviewListPrefixView	keep	This declared 0xc8-byte prefix preserves the child pointer, signed grid count and unchanged mixed control word.
+field	ItemMenu_RebuildAbilityPreview|field:X.f7c|f7c	contentObject	keep	The original reads this list child pointer before rebuilding runtime text buffers at child offset 0x24.
+field	ItemMenu_RebuildAbilityPreview|field:X.f9e|f9e	columnCount	keep	The original signed halfword load at 0x9e supplies ConfigureGrid's column-count argument.
+field	ItemMenu_RebuildAbilityPreview|field:O.f1c|f1c	xPosition	keep	The original sign-extends this X halfword before forwarding it to UiObj_SetRect.
+field	ItemMenu_RebuildAbilityPreview|field:O.f20|f20	width	keep	The original zero-extends this width halfword and forwards it unchanged while repositioning the panel.
+field	ItemMenu_RebuildAbilityPreview|field:O.f22|f22	height	keep	The original zero-extends this height halfword for both bottom placement and the rectangle setter's fifth argument.
+field	ItemMenu_RebuildAbilityPreview|field:O.f24|f24	elementStorage	keep	The initializer builds runtime elements at panel offset 0x24 and the original finds the item icon and name in that storage.
+field	ItemMenu_RebuildAbilityPreview|field:O.f7c|f7c	abilityList	keep	The initializer stores the child list here and the original configures its grid, child text buffers and hit rectangles.
+field	ItemMenu_RebuildAbilityPreview|field:O.f80|f80	previewStorage	keep	The original stores its exact 0x6f4-byte allocation here and the message handler frees and clears that pointer.
+field	ItemMenu_RebuildAbilityPreview|field:O.f84|f84	itemIconTexture	keep	The initializer copies the icon texture into this word and the original forwards it to UiImage_SetTexture.
+field	ItemMenu_RebuildAbilityPreview|field:O.f8c|f8c	hitRects	keep	The original initializes this exact 0x144-byte region through UiList_InitHitRects and the message handler registers the same address.
+field	ItemMenu_RebuildAbilityPreview|field:O.f1d0|f1d0	itemId	keep	The original item halfword feeds the item-name message lookup, icon copy and learning-row builder.
+field	ItemMenu_RebuildAbilityPreview|field:O.f1d6|f1d6	helpWaitState	keep	The original stores six in this signed byte and the message handler clears it once help becomes ready or closed.
+type	ItemMenu_RebuildAbilityPreview|type|O	ItemAbilityPreviewPanelPrefixView	keep	This declared 0x1d8-byte prefix covers the original panel accesses while leaving the help-window word at 0x1d8 outside it.
+param	ItemMenu_RebuildAbilityPreview|param:ItemMenu_RebuildAbilityPreview|o	previewPanel	keep	The original panel receiver is initialized by InitializeAbilityPreview and passed into rebuild by its message handler.
+local	ItemMenu_RebuildAbilityPreview|local:ItemMenu_RebuildAbilityPreview:line104|a	previewStorage	keep	This local retains the exact 0x6f4-byte allocation while preserving its overlapping display and learning views and oversized declared row array.
+local	ItemMenu_RebuildAbilityPreview|local:ItemMenu_RebuildAbilityPreview:line105|t	itemHeaderRow	keep	The original points this local at storage offset 0x6a0 and writes the selected item's ID and name address.
+local	ItemMenu_RebuildAbilityPreview|local:ItemMenu_RebuildAbilityPreview:line107|b	labelTexture	keep	This local indexes the 0x208-byte label state whose pixels are cleared and whose upload flag and palette byte are initialized.
+local	ItemMenu_RebuildAbilityPreview|local:ItemMenu_RebuildAbilityPreview:line110|m	learningRowByteOffset	keep	The original computes this offset as the learning-row index times twelve for its raw ID, control, label and progress-limit loads.
