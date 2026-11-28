@@ -4,7 +4,9 @@ from __future__ import annotations
 import argparse
 import fcntl
 import re
+import stat
 import struct
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -104,6 +106,36 @@ def verify_data(elf, placement, ranges, module, config_symbols, aliases=None):
             raise ValueError(f"{name} bytes differ at {start:#x}")
 
 
+def verify_link_order(path: Path, candidate: Path) -> None:
+    config = match.CONFIG / "config.yaml"
+    relative = path.relative_to(config.parent).as_posix()
+    replacement = candidate.relative_to(config.parent).as_posix()
+    value = re.compile(r"^(\s*delinks:\s*)" + re.escape(relative) + r"(?=[ \t]*$)", re.M)
+    proposed, count = value.subn(lambda found: found[1] + replacement, config.read_text())
+    if count != 1:
+        raise ValueError(f"{relative} is not a unique delink list in {config.name}")
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", dir=config.parent) as scratch:
+        scratch.write(proposed)
+        scratch.flush()
+        result = subprocess.run([str(match.TOOLS / "dsd"), "json", "delinks", "--config-path", scratch.name],
+                                cwd=match.ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if result.returncode:
+        raise ValueError(result.stderr.strip() or "dsd rejected the proposed link order")
+
+
+def write_registration(path: Path, text: str) -> None:
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as scratch:
+        candidate = Path(scratch.name)
+        try:
+            scratch.write(text)
+            scratch.close()
+            verify_link_order(path, candidate)
+            candidate.chmod(stat.S_IMODE(path.stat().st_mode))
+            candidate.replace(path)
+        finally:
+            candidate.unlink(missing_ok=True)
+
+
 def register(src, names, data_ranges):
     cfg = match.load_symbols()
     if len(set(names)) != len(names) or (len(names) < 2 and not data_ranges):
@@ -132,6 +164,9 @@ def register(src, names, data_ranges):
         if section not in DATA_SECTIONS or section in ranges or start.module != module \
                 or end.module != module or start.addr >= end.addr:
             raise ValueError(f"invalid range for {section}")
+        # The generated ARM9 LCF uses ALIGNALL(4) between BSS inputs.
+        if module == "main" and section == ".bss" and (start.addr % 4 or end.addr % 4):
+            raise ValueError("main BSS ranges must begin and end on a linker word boundary")
         ranges[section] = start.addr, end.addr
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -183,7 +218,7 @@ def register(src, names, data_ranges):
             kept.append(block)
         if replaced != prior.keys():
             raise ValueError("each old function must have its own registered C source")
-        path.write_text("\n".join(kept).rstrip("\n") + "\n\n" + record)
+        write_registration(path, "\n".join(kept).rstrip("\n") + "\n\n" + record)
     print(f"registered {rel} with {len(funcs)} functions")
 
 

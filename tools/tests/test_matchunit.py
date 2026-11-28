@@ -86,10 +86,32 @@ class RegistrationTests(unittest.TestCase):
                     patch.object(match, "module_dirs", return_value=[("main", root)]), \
                     patch.object(match, "compiler_overrides", return_value={}), \
                     patch.object(match, "compile_src", return_value=(True, "")), \
-                    patch.object(match, "read_elf", return_value=elf), patch.object(matchunit, "verify_data"):
+                    patch.object(match, "read_elf", return_value=elf), patch.object(matchunit, "verify_data"), \
+                    patch.object(matchunit, "verify_link_order"):
                 matchunit.register(src, [], [(".rodata", "gTable", "gNext")])
                 registered = path.read_text()
                 self.assertIn("src/main/Table.c:\n    complete\n    .rodata     start:0x00002000 end:0x00002004", registered)
                 with self.assertRaisesRegex(ValueError, "already registered"):
                     matchunit.register(src, [], [(".rodata", "gNext", "gEnd")])
                 self.assertEqual(path.read_text(), registered)
+
+    def test_link_order_failure_keeps_the_previous_registration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "delinks.txt"
+            path.write_text("before\n")
+            with patch.object(matchunit, "verify_link_order", side_effect=ValueError("cycle")):
+                with self.assertRaisesRegex(ValueError, "cycle"):
+                    matchunit.write_registration(path, "after\n")
+            self.assertEqual(path.read_text(), "before\n")
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+
+    def test_main_halfword_bss_needs_an_aligned_ownership_span(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            src = root / "src/main/State.c"
+            config = {name: match.Sym(name, "main", addr, 0, "bss", "")
+                      for name, addr in (("gState", 0x2000), ("gNext", 0x2002))}
+            with patch.object(match, "ROOT", root), patch.object(match, "load_symbols", return_value=config):
+                with self.assertRaisesRegex(ValueError, "linker word boundary"):
+                    matchunit.register(src, [], [(".bss", "gState", "gNext")])
