@@ -7,14 +7,14 @@ extern s32 Unit_TestFlag(void *, s32);
 extern s32 Battle_BuildAiActionCandidatesForUnits(void *, s32, s32, s32, void *);
 s32 ScriptBuiltin_BuildAiActionCandidatesForUnits(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     void *p;
     s32 x, y;
-    ScriptVm_ReadArguments(s, gScriptBuiltinBuildAiActionCandidatesForUnitsArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinBuildAiActionCandidatesForUnitsArgumentFormat, &a);
     p = *gBattleCurrentUnitAiRuntime;
     x = Unit_TestFlag(p, 0x1e);
     y = Unit_TestFlag(p, 0x1d);
-    s->f208 = Battle_BuildAiActionCandidatesForUnits(gBattleCurrentUnitAiRuntime, a, x, y, p);
+    vmView->f208 = Battle_BuildAiActionCandidatesForUnits(gBattleCurrentUnitAiRuntime, a, x, y, p);
     return 2;
 }

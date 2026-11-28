@@ -7,11 +7,11 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern B *SaveData_GetSecondaryBlockThunk(void);
 s32 ScriptBuiltin_SetSecondarySaveBitEight(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     B *b = SaveData_GetSecondaryBlockThunk();
-    if (s->f2d8 != 0) *(s32 *)0 = 1;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetSecondarySaveBitEightArgumentFormatStorage, &a);
+    if (vmView->f2d8 != 0) *(s32 *)0 = 1;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSetSecondarySaveBitEightArgumentFormatStorage, &a);
     b->f = a;
     return 2;
 }

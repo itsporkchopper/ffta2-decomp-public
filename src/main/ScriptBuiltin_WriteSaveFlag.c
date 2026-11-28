@@ -6,10 +6,10 @@ extern const char gScriptBuiltinWriteSaveFlagArgumentFormat[];
 extern void SaveData_SetFlag(u32, s32);
 s32 ScriptBuiltin_WriteSaveFlag(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    if (s->f2d8 != 0) *(s32 *)0 = 1;
-    ScriptVm_ReadArguments(s, gScriptBuiltinWriteSaveFlagArgumentFormat, &a, &b);
+    if (vmView->f2d8 != 0) *(s32 *)0 = 1;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinWriteSaveFlagArgumentFormat, &a, &b);
     SaveData_SetFlag((u16)a, b != 0);
     return 2;
 }

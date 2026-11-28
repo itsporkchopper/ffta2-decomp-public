@@ -7,19 +7,19 @@ typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; W *f2d0; } S;
 extern E *Battle_GetActionUnitEntryByIndex(void *, s32);
 s32 BattleScriptNative_HasMatchingActionUnitOrMissingEntry(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     W *w;
     s32 i;
-    w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeHasMatchingActionUnitOrMissingEntryArgumentFormatStorage, &a);
+    w = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeHasMatchingActionUnitOrMissingEntryArgumentFormatStorage, &a);
     i = 0;
-    s->f208 = 0;
+    vmView->f208 = 0;
     goto cond;
 body:
     {
         E *e = Battle_GetActionUnitEntryByIndex(w->f8, i);
-        if (e == 0 || (e != 0 && e->f10 == a)) { s->f208 = 1; goto done; }
+        if (e == 0 || (e != 0 && e->f10 == a)) { vmView->f208 = 1; goto done; }
     }
     i++;
 cond:

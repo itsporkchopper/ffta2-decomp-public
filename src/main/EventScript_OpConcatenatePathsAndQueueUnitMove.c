@@ -3,7 +3,7 @@ extern void Battle_SetActorPaletteTintMode(u32 a);
 extern void EventPath_Concatenate(u8 a, u8 b, u8 c);
 extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
 #pragma opt_common_subs off
-s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeContext, u8 *p) {
+s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeContext, u8 *command) {
     u8 *self = (u8 *)opcodeContext;
     s8 hi;
     s32 k;
@@ -14,9 +14,9 @@ s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeCon
     u8 h2;
     u8 l2;
     u32 t2;
-    h2 = (p[3] >> 4) & 0xf;
-    l2 = p[3] & 0xf;
-    t2 = p[4] & 0x1f;
+    h2 = (command[3] >> 4) & 0xf;
+    l2 = command[3] & 0xf;
+    t2 = command[4] & 0x1f;
     t = t2;
     lo = l2;
     hi = h2;
@@ -44,7 +44,7 @@ s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeCon
     c2:
         if (lo >= hi) goto b2;
     }
-    { s32 g, e; g = ((p[4] >> 6) & 1) ? 1 : 0; e = ((p[4] >> 5) & 1) ? 1 : 0; r = EventScript_QueueUnitMoveFromPath(self + 0x20, p[2], c, t, e, 0, g); }
+    { s32 g, e; g = ((command[4] >> 6) & 1) ? 1 : 0; e = ((command[4] >> 5) & 1) ? 1 : 0; r = EventScript_QueueUnitMoveFromPath(self + 0x20, command[2], c, t, e, 0, g); }
     if (r == 0) return 0x10;
     *(s32 *)(self + 8) = r;
     return 0x1d;

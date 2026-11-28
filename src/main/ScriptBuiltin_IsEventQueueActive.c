@@ -5,7 +5,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 EventScript_IsQueueActive(void);
 s32 ScriptBuiltin_IsEventQueueActive(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = EventScript_IsQueueActive();
+    S *vmView = vmContext;
+    vmView->f208 = EventScript_IsQueueActive();
     return 2;
 }

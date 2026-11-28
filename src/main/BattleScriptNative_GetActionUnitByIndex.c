@@ -6,12 +6,12 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetActionUnitEntryByIndex(void *, s32);
 s32 BattleScriptNative_GetActionUnitByIndex(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     u8 *r;
-    V *q = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeGetActionUnitByIndexArgumentFormatStorage, &a);
+    V *q = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeGetActionUnitByIndexArgumentFormatStorage, &a);
     r = Battle_GetActionUnitEntryByIndex(q->f8, a);
-    s->f208 = r == 0 ? 0 : *(u32 *)(r + 0x10);
+    vmView->f208 = r == 0 ? 0 : *(u32 *)(r + 0x10);
     return 2;
 }

@@ -7,8 +7,8 @@ extern u32 Task_Create(s32, void *, s32, s32);
 extern void BattleScriptNative_RunCounterTask(void);
 s32 BattleScriptNative_StartCounterTask(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    if (s->f2d0->f4 != 0) {
+    S *vmView = vmContext;
+    if (vmView->f2d0->f4 != 0) {
         Task_Resume();
         gBattleScriptCounterTaskState.f4 = 0;
         gBattleScriptCounterTaskState.f0 = Task_Create(6, (void *)BattleScriptNative_RunCounterTask, 0, 0xa9);

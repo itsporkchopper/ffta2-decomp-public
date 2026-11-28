@@ -6,9 +6,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_ClassifyUnitAiTileReachability(void *, s32, s32);
 s32 ScriptBuiltin_ClassifyAiTileReachability(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinClassifyAiTileReachabilityArgumentFormat, &a, &b);
-    s->f208 = Battle_ClassifyUnitAiTileReachability(gBattleCurrentUnitAiRuntime, (u8)a, (u8)b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinClassifyAiTileReachabilityArgumentFormat, &a, &b);
+    vmView->f208 = Battle_ClassifyUnitAiTileReachability(gBattleCurrentUnitAiRuntime, (u8)a, (u8)b);
     return 2;
 }

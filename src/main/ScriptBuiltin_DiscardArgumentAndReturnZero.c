@@ -5,9 +5,9 @@ extern const char gScriptBuiltinDiscardArgumentAndReturnZeroFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 s32 ScriptBuiltin_DiscardArgumentAndReturnZero(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinDiscardArgumentAndReturnZeroFormat, &a);
-    s->f208 = 0;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinDiscardArgumentAndReturnZeroFormat, &a);
+    vmView->f208 = 0;
     return 2;
 }

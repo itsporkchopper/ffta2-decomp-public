@@ -9,7 +9,7 @@ extern void BattleVisual_StartUnitPresentation(s32);
 extern s32 BattleVisual_IsPresentationTaskIdle(void);
 s32 ScriptBuiltin_RunUnitPresentationAndWait(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 r = MapCursor_GetMode();
     MapCursor_SetMode(0);
     BattleVisual_StartUnitPresentation(0);

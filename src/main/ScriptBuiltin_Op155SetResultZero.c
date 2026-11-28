@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 s32 ScriptBuiltin_Op155SetResultZero(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = 0;
+    S *vmView = vmContext;
+    vmView->f208 = 0;
     return 2;
 }

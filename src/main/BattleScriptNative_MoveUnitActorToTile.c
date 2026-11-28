@@ -13,12 +13,12 @@ extern void UnitActor_QueuePositionMove(s32, ActorHorizontalPositionAccess *, s1
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
 s32 BattleScriptNative_MoveUnitActorToTile(void *vmContext, u32 functionId)
 {
-    ScriptArgumentAccess *vm = vmContext;
+    ScriptArgumentAccess *vmView = vmContext;
     s32 unit, targetTileX, targetTileY, distanceDivisor;
     FxVector3 startPosition, destinationPosition;
     ActorHorizontalPositionAccess *actor;
     s32 r;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeMoveUnitActorToTileArgumentFormat, &unit, &targetTileX, &targetTileY, &distanceDivisor);
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeMoveUnitActorToTileArgumentFormat, &unit, &targetTileX, &targetTileY, &distanceDivisor);
     actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
     if (actor != 0) {
         startPosition.x = actor->worldX << 12;

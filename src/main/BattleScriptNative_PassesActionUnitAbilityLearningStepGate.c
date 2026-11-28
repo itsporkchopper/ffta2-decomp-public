@@ -7,12 +7,12 @@ extern void *Battle_GetActionUnitEntryByIndex(void *, s32);
 extern u32 BattleResult_PassesAbilityLearningStepGate(void *);
 s32 BattleScriptNative_PassesActionUnitAbilityLearningStepGate(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     void *p;
-    W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativePassesActionUnitAbilityLearningStepGateArgumentFormat, &a);
+    W *w = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativePassesActionUnitAbilityLearningStepGateArgumentFormat, &a);
     p = Battle_GetActionUnitEntryByIndex(w->f8, a);
-    if (p == 0) s->f208 = 0; else s->f208 = BattleResult_PassesAbilityLearningStepGate(p);
+    if (p == 0) vmView->f208 = 0; else vmView->f208 = BattleResult_PassesAbilityLearningStepGate(p);
     return 2;
 }

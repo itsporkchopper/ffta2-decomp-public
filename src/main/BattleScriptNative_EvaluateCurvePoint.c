@@ -9,12 +9,12 @@ typedef struct { u32 x, y, z, w; } CurveResultWordsAccess;
 extern CurveResultWordsAccess Curve_EvaluatePointF32(CurvePointWordsAccess *, s32, s32);
 s32 BattleScriptNative_EvaluateCurvePoint(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 parameterBits;
     s32 *xOut, *yOut, *zOut;
     CurveResultWordsAccess point;
-    CurveContextAccess *context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptEvaluateCurvePointArgumentFormat, &parameterBits, &xOut, &yOut, &zOut);
+    CurveContextAccess *context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptEvaluateCurvePointArgumentFormat, &parameterBits, &xOut, &yOut, &zOut);
     point = Curve_EvaluatePointF32(&context->points[context->curveStart], context->curveEnd - context->curveStart, parameterBits);
     *xOut = _ffix(point.x);
     *yOut = _ffix(point.y);

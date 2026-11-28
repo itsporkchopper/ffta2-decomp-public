@@ -2,7 +2,7 @@
 extern u32 EventAudio_GetPlayer(u32);
 extern void SndPlayer_FadeVolume(u32, u32, u32);
 extern void SndPlayer_Start(u32, u32);
-s32 EventScript_OpStartMidi(EventScriptContext *o, u8 *p)
+s32 EventScript_OpStartMidi(EventScriptContext *scriptContext, u8 *command)
 {
     u32 r = EventAudio_GetPlayer(0);
     if (r != 0) {

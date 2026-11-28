@@ -10,14 +10,14 @@ typedef struct { ScriptTaskCallbacksAccess *v; } BattleScriptContextAccess;
 typedef struct { u8 pad[0x2d0]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_SetUnitActorDirection(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 unitKey, directionCode;
     BattleScriptContextAccess *context;
     void *actor;
     u8 *battleContext;
     s32 animationId;
-    context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptSetUnitActorDirectionArgumentFormat, &unitKey, &directionCode);
+    context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptSetUnitActorDirectionArgumentFormat, &unitKey, &directionCode);
     actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unitKey);
     for (;;) {
         battleContext = Battle_GetContext();

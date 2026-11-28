@@ -6,9 +6,9 @@ typedef struct { u8 pad[0x208]; u32 integerResult; } S;
 extern const char gBattleScriptNativeGetUnitActorAlphaArgumentFormat[];
 s32 BattleScriptNative_GetUnitActorAlpha(void *vmContext, u32 functionId)
 {
-    S *vm = vmContext;
+    S *vmView = vmContext;
     s32 unit;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeGetUnitActorAlphaArgumentFormat, &unit);
-    vm->integerResult = *((u8 *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit) + 0x5a);
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeGetUnitActorAlphaArgumentFormat, &unit);
+    vmView->integerResult = *((u8 *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit) + 0x5a);
     return 2;
 }

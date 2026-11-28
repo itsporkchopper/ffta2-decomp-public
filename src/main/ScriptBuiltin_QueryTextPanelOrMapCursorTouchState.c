@@ -9,13 +9,13 @@ extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(void);
 s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinQueryTextPanelOrMapCursorTouchStateArgumentFormatStorage, &a);
     if (a >= 0x400) {
         s32 f;
         f = Touch_GetFlags();
-        s->f208 = 0;
+        vmView->f208 = 0;
         if (!(f & 2)) goto end;
         {
             u8 x, y;
@@ -40,7 +40,7 @@ s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(void *vmContext, u32 funct
                         in = 1;
                     }
                     if (in != 0) {
-                        s->f208 = 3;
+                        vmView->f208 = 3;
                     }
                 }
             }
@@ -49,25 +49,25 @@ s32 ScriptBuiltin_QueryTextPanelOrMapCursorTouchState(void *vmContext, u32 funct
     }
     switch (UiTextPanel_GetTouchStateById()) {
     case 1:
-        s->f208 = 1;
+        vmView->f208 = 1;
         break;
     case 2:
-        s->f208 = 2;
+        vmView->f208 = 2;
         break;
     case 3:
-        s->f208 = 3;
+        vmView->f208 = 3;
         break;
     case 4:
-        s->f208 = 4;
+        vmView->f208 = 4;
         break;
     case 5:
-        s->f208 = 4;
+        vmView->f208 = 4;
         break;
     case 6:
-        s->f208 = 4;
+        vmView->f208 = 4;
         break;
     default:
-        s->f208 = 0;
+        vmView->f208 = 0;
         break;
     }
 end:

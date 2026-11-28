@@ -6,18 +6,18 @@ extern const char gScriptMovementTileInteractionQueryArgumentFormat[];
 extern s32 Battle_HasMovementTileInteractionResult(void);
 s32 ScriptBuiltin_QueryMovementTileInteractionStatus(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptMovementTileInteractionQueryArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gScriptMovementTileInteractionQueryArgumentFormat, &a, &b);
     switch (b) {
     case 0:
-        s->f208 = Battle_HasMovementTileInteractionResult();
+        vmView->f208 = Battle_HasMovementTileInteractionResult();
         break;
     case 1:
-        s->f208 = 1;
+        vmView->f208 = 1;
         break;
     case 2:
-        s->f208 = 1;
+        vmView->f208 = 1;
         break;
     }
     return 2;

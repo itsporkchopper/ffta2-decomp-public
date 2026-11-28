@@ -4,7 +4,7 @@ extern s32 UnitList_GetSavedSceneFilterMask(void);
 extern s32 UnitList_CollectUnits(s32, s32, s32, s32);
 s32 ScriptBuiltin_CountUnitsForCurrentFilter(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = UnitList_CollectUnits(UnitList_GetSavedSceneFilterMask(), 0, 0, 0x18);
+    S *vmView = vmContext;
+    vmView->f208 = UnitList_CollectUnits(UnitList_GetSavedSceneFilterMask(), 0, 0, 0x18);
     return 2;
 }

@@ -32,7 +32,7 @@ static inline BOOL chk(u32 id)
     return (Unit_GetProperty(id, 8) & 1) != 0;
 }
 
-s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s, u32 functionId)
+s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *vm, u32 functionId)
 {
     u32 id;
     u8 pr[2];
@@ -40,7 +40,7 @@ s32 ScriptBuiltin_ProcessUnitHideAndRemovalSequence(void *s, u32 functionId)
     u32 r5;
     u32 r6;
 
-    ScriptVm_ReadArguments(s, gScriptBuiltinProcessUnitHideAndRemovalSequenceArgumentFormatStorage, &id);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinProcessUnitHideAndRemovalSequenceArgumentFormatStorage, &id);
     r4 = 0;
     Unit_GetTilePosition(id, &pr[1], &pr[0]);
     if (chk(id)) {

@@ -12,16 +12,16 @@ extern void Map_StartTextureAnimationRange(u32 a, s32 b, s32 c);
 extern W *Map_GetSavedAnimationStateByIndex(u32 a);
 extern s32 Map_IsTextureAnimationLooping(u32 a);
 extern s32 Map_IsTextureAnimationDoneOrMissing(u32 a);
-s32 EventScript_OpStartMapTextureAnimation(EventScriptContext *opcodeContext, u8 *p) {
+s32 EventScript_OpStartMapTextureAnimation(EventScriptContext *opcodeContext, u8 *command) {
     u8 *self = (u8 *)opcodeContext;
-    u32 id = p[2];
-    s32 b = (s8)p[3];
-    s32 c = (s8)p[4];
+    u32 id = command[2];
+    s32 b = (s8)command[3];
+    s32 c = (s8)command[4];
     W *w;
-    Map_SetTextureAnimationLoopEnabled(id, p[5] != 0);
+    Map_SetTextureAnimationLoopEnabled(id, command[5] != 0);
     Map_StartTextureAnimationRange(id, b, c);
     w = Map_GetSavedAnimationStateByIndex(id);
-    w->f18 = (p[5] != 0);
+    w->f18 = (command[5] != 0);
     w->lo = b;
     w->mid = c;
     w->a = 1;

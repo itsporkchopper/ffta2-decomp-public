@@ -7,9 +7,9 @@ extern void Sound_PlayMenuEffect(s32);
 extern void Sound_PlayBattleEffect(s32);
 s32 ScriptBuiltin_PlaySoundEffect(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSoundEfxArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSoundEfxArgumentFormat, &a, &b);
     switch (a) {
     case 0: Sound_PlayMenuEffect(b); break;
     case 1: Sound_PlayBattleEffect(b); break;

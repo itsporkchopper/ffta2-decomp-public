@@ -12,18 +12,18 @@ extern s32 ClanPub_GetSelectedEntryIndex(void);
 extern void ClanPub_CopyWorkingEntrySlots(u8 *, s32);
 s32 ScriptBuiltin_WaitForClanPubEntrySelectionAndCopySlots(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinWaitForClanPubEntrySelectionAndCopySlotsArgumentFormatStorage, &a);
     if (a != 0) ClanPub_RequestEntryHeaderCloseFromStateThree();
     for (;;) {
         Battle_GetContext()->vt->f(1);
         if (ClanPub_CanReadEntrySelectionResult() != 0) break;
     }
     if (ClanPub_HasEntrySelectionResult() == 0) {
-        s->f208 = -1;
+        vmView->f208 = -1;
     } else {
-        s->f208 = ClanPub_GetSelectedEntryIndex();
+        vmView->f208 = ClanPub_GetSelectedEntryIndex();
         ClanPub_CopyWorkingEntrySlots(Battle_GetContext()->f940 + 0x18, 6);
     }
     return 2;

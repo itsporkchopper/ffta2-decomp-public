@@ -7,19 +7,19 @@ extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_SelectAiActionForTargetUnit(void *, s32, s32, s32, u8 *, u8 *, s32, s32);
 s32 ScriptBuiltin_SelectAiActionForTargetUnit(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 A, B;
     s32 *D, *E, *F, *G;
     s32 C, H, I;
     u8 a0[2];
     u8 a1[2];
     u8 *r4, *r5;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H, &I);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H, &I);
     r5 = 0;
     r4 = r5;
     if (D != 0 && E != 0) r4 = a0;
     if (F != 0 && G != 0) r5 = a1;
-    s->f208 = Battle_SelectAiActionForTargetUnit(gBattleCurrentUnitAiRuntime, A, B, C, r4, r5, H, I);
+    vmView->f208 = Battle_SelectAiActionForTargetUnit(gBattleCurrentUnitAiRuntime, A, B, C, r4, r5, H, I);
     if (r4 != 0) {
         *D = r4[0];
         *E = r4[1];

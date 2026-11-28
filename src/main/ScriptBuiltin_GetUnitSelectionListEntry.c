@@ -6,9 +6,9 @@ extern const char gScriptBuiltinGetUnitSelectionListEntryArgumentFormat[];
 extern s32 MenuGraphics_GetUnitStripUnitByWrappedIndex(s32);
 s32 ScriptBuiltin_GetUnitSelectionListEntry(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetUnitSelectionListEntryArgumentFormat, &a);
-    s->f208 = MenuGraphics_GetUnitStripUnitByWrappedIndex((u8)a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetUnitSelectionListEntryArgumentFormat, &a);
+    vmView->f208 = MenuGraphics_GetUnitStripUnitByWrappedIndex((u8)a);
     return 2;
 }

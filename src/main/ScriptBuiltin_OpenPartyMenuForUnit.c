@@ -11,10 +11,10 @@ extern void MapCursor_SetMode(s32);
 extern void PartyMenu_StartOverlayTaskIfAbsent(s32, s32);
 s32 ScriptBuiltin_OpenPartyMenuForUnit(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     u8 b1, b0;
-    ScriptVm_ReadArguments(s, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);
     Unit_GetTilePosition(a, &b1, &b0);
     Map_GetCursorTile(&b1, &b0);
     UiWindow_HideSharedMessageWindow(0);

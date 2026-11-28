@@ -6,9 +6,9 @@ extern void EventScript_ClearSelectionValues(void);
 extern s32 Efx_IsCurrentResourceReady(void);
 extern s32 Scene_GetCommonResourceRequestFlag(void);
 extern void Scene_ReleaseSharedWindowTextures(void);
-s32 EventScript_OpLoadCurrentEffectResource(EventScriptContext *opcodeContext, u8 *p) {
+s32 EventScript_OpLoadCurrentEffectResource(EventScriptContext *opcodeContext, u8 *command) {
     u8 *self = (u8 *)opcodeContext;
-    u32 b = (Efx_BeginCurrentResourceLoad(p[2], (u16)(p[3] | (p[4] << 8)), p[5]) != 0) ? 1 : 0;
+    u32 b = (Efx_BeginCurrentResourceLoad(command[2], (u16)(command[3] | (command[4] << 8)), command[5]) != 0) ? 1 : 0;
     EventScript_SetEffectLoadRequestAccepted((u8)b);
     EventScript_SetSelectionCount(0);
     EventScript_ClearSelectionValues();

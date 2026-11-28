@@ -6,9 +6,9 @@ extern const char gScriptBuiltinGetDirectionFromDeltaArgumentFormat[];
 extern s32 Dir_FromDelta(s8, s8);
 s32 ScriptBuiltin_GetDirectionFromDelta(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetDirectionFromDeltaArgumentFormat, &a, &b);
-    s->f208 = Dir_FromDelta(a, b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetDirectionFromDeltaArgumentFormat, &a, &b);
+    vmView->f208 = Dir_FromDelta(a, b);
     return 2;
 }

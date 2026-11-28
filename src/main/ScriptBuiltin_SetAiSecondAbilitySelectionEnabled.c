@@ -4,10 +4,10 @@ typedef struct { u16 pad0[5]; u16 pad : 2; u16 f4 : 1; } X;
 extern const char gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat[];
 extern G *gBattleCurrentUnitAiRuntime;
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-s32 ScriptBuiltin_SetAiSecondAbilitySelectionEnabled(void *s, u32 functionId)
+s32 ScriptBuiltin_SetAiSecondAbilitySelectionEnabled(void *vm, u32 functionId)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat, &a);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinSetAiSecondAbilitySelectionEnabledArgumentFormat, &a);
     if (a != 0) {
         ((X *)gBattleCurrentUnitAiRuntime)->f4 = 1;
     } else {

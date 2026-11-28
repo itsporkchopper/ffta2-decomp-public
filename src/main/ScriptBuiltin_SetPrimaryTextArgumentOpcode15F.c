@@ -6,9 +6,9 @@ extern const char gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat[];
 extern void Text_SetPrimaryArgument(s32);
 s32 ScriptBuiltin_SetPrimaryTextArgumentOpcode15F(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSetPrimaryTextArgumentOpcode15FArgumentFormat, &a);
     Text_SetPrimaryArgument(a);
     return 2;
 }

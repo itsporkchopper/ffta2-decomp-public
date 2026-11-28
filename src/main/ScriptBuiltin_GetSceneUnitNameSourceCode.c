@@ -6,9 +6,9 @@ extern const char gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat[];
 extern s32 EventScript_SelectSceneUnitNameSourceCode(s32);
 s32 ScriptBuiltin_GetSceneUnitNameSourceCode(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat, &a);
-    s->f208 = EventScript_SelectSceneUnitNameSourceCode((u8)a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetSceneUnitNameSourceCodeArgumentFormat, &a);
+    vmView->f208 = EventScript_SelectSceneUnitNameSourceCode((u8)a);
     return 2;
 }

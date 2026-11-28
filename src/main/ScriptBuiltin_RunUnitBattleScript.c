@@ -10,11 +10,11 @@ extern s32 BattleScript_CallFunctionWithUnitArguments(void *, s32, s32);
 extern void BattleScript_ReleaseRuntime(void *);
 s32 ScriptBuiltin_RunUnitBattleScript(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
     u8 buf[16];
     s32 r;
-    ScriptVm_ReadArguments(s, gScriptBuiltinRunUnitBattleScriptArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinRunUnitBattleScriptArgumentFormat, &a);
     BattleScript_StartRuntimeLoad(buf, 0);
     goto c;
 b:

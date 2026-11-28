@@ -6,15 +6,15 @@ extern s32 Graphics_QueryScreenFadeComplete(u32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-s32 EventScript_OpConfigureAndWaitScreenFade(EventScriptContext *opcodeContext, u8 *p)
+s32 EventScript_OpConfigureAndWaitScreenFade(EventScriptContext *opcodeContext, u8 *command)
 {
-    O *o = (O *)opcodeContext;
+    O *scriptView = (O *)opcodeContext;
     struct { u32 a, b; u8 c; u8 pad; u16 d; u32 e; } s;
     u32 b;    u8 a;    u32 d;    u32 c;    s32 t;
 
-    t = p[2];
-    d = p[3];
-    c = p[4];
+    t = command[2];
+    d = command[3];
+    c = command[4];
     a = (t >> 4) & 0xf;
     b = t & 0xf;
     MI_CpuFill8(&s, 0, 0x10);
@@ -24,7 +24,7 @@ s32 EventScript_OpConfigureAndWaitScreenFade(EventScriptContext *opcodeContext, 
     s.d = d;
     Graphics_ConfigureScreenFadeFromDescriptor(&s);
     if (Graphics_QueryScreenFadeComplete(a) != 0) return 0x10;
-    o->f1c = (void *)Graphics_QueryScreenFadeComplete;
-    o->f8 = a;
+    scriptView->f1c = (void *)Graphics_QueryScreenFadeComplete;
+    scriptView->f8 = a;
     return 0x16;
 }

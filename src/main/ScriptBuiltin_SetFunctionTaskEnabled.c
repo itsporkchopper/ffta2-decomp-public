@@ -12,26 +12,26 @@ extern void Task_Kill(void *);
 extern void ScriptVm_RunFunctionTask(void *);
 s32 ScriptBuiltin_SetFunctionTaskEnabled(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     u32 a;
     s32 b;
     N *n;
-    ScriptVm_ReadArguments(s, gScriptBuiltinFunctionTaskEnableArgumentFormat, &a, &b);
-    n = List_FindByKey(s->list, a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinFunctionTaskEnableArgumentFormat, &a, &b);
+    n = List_FindByKey(vmView->list, a);
     if (b != 0) {
         if (n == 0) {
-            n = ScriptVm_FindFreeFunctionTaskSlot(s);
+            n = ScriptVm_FindFreeFunctionTaskSlot(vmView);
             n->key = a;
             n->cnt++;
             n->h = Task_Create(5, ScriptVm_RunFunctionTask, 0, 0xa9);
-            *(S **)((u8 *)n->h + 8) = s;
-            s->list = List_Prepend(s->list, n);
+            *(S **)((u8 *)n->h + 8) = vmView;
+            vmView->list = List_Prepend(vmView->list, n);
         }
     } else if (n != 0) {
         Task_Kill(n->h);
         n->h = 0;
         n->cnt--;
-        s->list = List_FindByKey(s->list, (u32)n);
+        vmView->list = List_FindByKey(vmView->list, (u32)n);
     }
     return 2;
 }

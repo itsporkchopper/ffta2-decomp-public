@@ -7,9 +7,9 @@ extern void *gBattleCurrentUnitAiRuntime;
 extern void Battle_InvalidateAiActionCandidatesByFlags(void *, s32);
 s32 ScriptBuiltin_InvalidateAiActionCandidatesByFlags(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat, &a);
     Battle_InvalidateAiActionCandidatesByFlags(gBattleCurrentUnitAiRuntime, a);
     return 2;
 }

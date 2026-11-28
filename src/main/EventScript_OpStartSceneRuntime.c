@@ -16,7 +16,7 @@ extern void Scene_GetSubmode(void);
 extern void Scene_StartRuntimeTasks(void);
 extern void EventScript_SetPendingSceneResourceEntryId(u32);
 extern void EventScript_SetSceneCheckResult(u32);
-s32 EventScript_OpStartSceneRuntime(EventScriptContext *o, u8 *p)
+s32 EventScript_OpStartSceneRuntime(EventScriptContext *scriptContext, u8 *command)
 {
     if (Scene_HasRuntimeTasks() != 0) {
         EventScript_ResetSceneLocalVariablesAndFlags();
@@ -24,7 +24,7 @@ s32 EventScript_OpStartSceneRuntime(EventScriptContext *o, u8 *p)
         return 0x10;
     }
     if (SaveData_GetSecondaryBlockThunk()->t == 0) {
-        s32 v = p[2] != 0;
+        s32 v = command[2] != 0;
         SaveData_GetSecondaryBlockThunk()->f = v;
     }
     if (SaveData_GetSecondaryBlockThunk()->t == 0) {

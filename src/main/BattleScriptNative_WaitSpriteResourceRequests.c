@@ -4,8 +4,8 @@ typedef struct { u8 pad[0x2d0]; V *f2d0; } S;
 extern u8 *Battle_GetContext(void);
 s32 BattleScriptNative_WaitSpriteResourceRequests(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    V *q = s->f2d0;
+    S *vmView = vmContext;
+    V *q = vmView->f2d0;
     for (;;) {
         if (*(s32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         q->v->f(1);

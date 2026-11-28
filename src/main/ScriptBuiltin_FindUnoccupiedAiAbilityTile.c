@@ -7,16 +7,16 @@ extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_FindUnoccupiedAiAbilityTile(void *, u16, s32, u8 *);
 s32 ScriptBuiltin_FindUnoccupiedAiAbilityTile(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     void *g = gBattleCurrentUnitAiRuntime;
     s32 A, B;
     s32 *C, *D;
     u8 a0[2];
     u8 *r5;
-    ScriptVm_ReadArguments(s, gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat, &A, &B, &C, &D);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinFindUnoccupiedAiAbilityTileArgumentFormat, &A, &B, &C, &D);
     r5 = 0;
     if (C != 0 && D != 0) r5 = a0;
-    s->f208 = Battle_FindUnoccupiedAiAbilityTile(g, A, B, r5);
+    vmView->f208 = Battle_FindUnoccupiedAiAbilityTile(g, A, B, r5);
     if (r5 != 0) {
         *C = r5[0];
         *D = r5[1];

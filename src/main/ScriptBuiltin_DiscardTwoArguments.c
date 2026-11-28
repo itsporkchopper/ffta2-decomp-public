@@ -5,9 +5,9 @@ extern const char gScriptBuiltinDiscardTwoArgumentsFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 s32 ScriptBuiltin_DiscardTwoArguments(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    if (s->f2d8 != 0) *(s32 *)0 = 1;
-    ScriptVm_ReadArguments(s, gScriptBuiltinDiscardTwoArgumentsFormat, &a, &b);
+    if (vmView->f2d8 != 0) *(s32 *)0 = 1;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinDiscardTwoArgumentsFormat, &a, &b);
     return 2;
 }

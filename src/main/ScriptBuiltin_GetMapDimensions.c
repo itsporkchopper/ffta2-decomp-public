@@ -6,10 +6,10 @@ extern const char gScriptBuiltinGetMapDimensionsArgumentFormat[];
 extern void Map_GetTileDimensions(u8 *, u8 *);
 s32 ScriptBuiltin_GetMapDimensions(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     u8 b1, b0;
     s32 *p, *q;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetMapDimensionsArgumentFormat, &p, &q);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetMapDimensionsArgumentFormat, &p, &q);
     Map_GetTileDimensions(&b1, &b0);
     *p = b1;
     *q = b0;

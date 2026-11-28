@@ -10,12 +10,12 @@ extern s32 List_FindByKey(s32, s32);
 extern void List_RemoveAndUpdateHead(H *, s32);
 s32 ScriptBuiltin_RemoveAiAbilityByKey(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     void *g = gBattleCurrentUnitAiRuntime;
     s32 a;
     H *h;
     s32 r;
-    ScriptVm_ReadArguments(s, gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat, &a);
     h = Battle_GetCurrentAiAbilityList(g);
     r = List_FindByKey(h->f0, a);
     if (r != 0) List_RemoveAndUpdateHead(h, r);

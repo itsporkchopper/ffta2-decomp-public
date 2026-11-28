@@ -13,7 +13,7 @@ typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
 s32 BattleScriptNative_PauseUnitAnimationAtLayerEvents(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s16 buf[8];
     s32 a, b, c, d, e;
     W *w;
@@ -21,8 +21,8 @@ s32 BattleScriptNative_PauseUnitAnimationAtLayerEvents(void *vmContext, u32 func
     s32 i;
     s32 j;
     s32 n;
-    w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativePauseUnitAnimationAtLayerEventsArgumentFormat, &a, &b, &c, &d, &e);
+    w = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativePauseUnitAnimationAtLayerEventsArgumentFormat, &a, &b, &c, &d, &e);
     o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (b != 0xff) UnitActor_QueueAnimationByUnit(a, (u16)b, c & 0xff, 0, 0);
 w0:

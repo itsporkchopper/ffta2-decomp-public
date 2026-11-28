@@ -8,9 +8,9 @@ extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 s32 ScriptBuiltin_RequestStatusIconVisibility(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinRequestStatusIconVisibilityArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinRequestStatusIconVisibilityArgumentFormat, &a);
     if (a != 0) {
         UnitActor_RequestStatusIconFadeIn();
         UnitActor_RequestStatusIconSelectionRebuild();

@@ -6,9 +6,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 abs(s32);
 s32 ScriptBuiltin_GetAbsoluteValue(void *vmContext, u32 functionId)
 {
-    S *vm = vmContext;
+    S *vmView = vmContext;
     s32 value;
-    ScriptVm_ReadArguments(vm, gScriptBuiltinAbsArgumentFormat, &value);
-    vm->intResult = abs(value);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinAbsArgumentFormat, &value);
+    vmView->intResult = abs(value);
     return 2;
 }

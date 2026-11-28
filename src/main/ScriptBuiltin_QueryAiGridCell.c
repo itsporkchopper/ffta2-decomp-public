@@ -6,10 +6,10 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_QueryAiGridCell(void *, s32, s32, s32);
 s32 ScriptBuiltin_QueryAiGridCell(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b, c;
     s32 d;
-    ScriptVm_ReadArguments(s, gScriptBuiltinQueryAiGridCellArgumentFormat, &a, &b, &c);
-    s->f208 = Battle_QueryAiGridCell(gBattleCurrentUnitAiRuntime, a, (u8)b, (u8)c);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinQueryAiGridCellArgumentFormat, &a, &b, &c);
+    vmView->f208 = Battle_QueryAiGridCell(gBattleCurrentUnitAiRuntime, a, (u8)b, (u8)c);
     return 2;
 }

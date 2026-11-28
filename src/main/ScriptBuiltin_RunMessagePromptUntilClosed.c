@@ -8,9 +8,9 @@ extern const char gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat[];
 extern s32 Obj_RunMessagePromptUntilClosed(s32, s32, s32, Vt *);
 s32 ScriptBuiltin_RunMessagePromptUntilClosed(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b, c, d;
-    ScriptVm_ReadArguments(s, gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat, &a, &b, &c);
-    s->f208 = Obj_RunMessagePromptUntilClosed(a, b, c, Battle_GetContext()->vt);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinRunMessagePromptUntilClosedArgumentFormat, &a, &b, &c);
+    vmView->f208 = Obj_RunMessagePromptUntilClosed(a, b, c, Battle_GetContext()->vt);
     return 2;
 }

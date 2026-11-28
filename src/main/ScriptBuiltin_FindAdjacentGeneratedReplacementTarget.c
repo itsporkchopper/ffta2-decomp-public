@@ -6,9 +6,9 @@ extern const char gScriptBuiltinFindAdjacentGeneratedReplacementTargetArgumentFo
 extern s32 Unit_FindAdjacentGeneratedReplacementTarget(s32);
 s32 ScriptBuiltin_FindAdjacentGeneratedReplacementTarget(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinFindAdjacentGeneratedReplacementTargetArgumentFormatStorage, &a);
-    s->f208 = Unit_FindAdjacentGeneratedReplacementTarget(a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinFindAdjacentGeneratedReplacementTargetArgumentFormatStorage, &a);
+    vmView->f208 = Unit_FindAdjacentGeneratedReplacementTarget(a);
     return 2;
 }

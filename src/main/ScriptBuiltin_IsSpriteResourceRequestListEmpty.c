@@ -6,8 +6,8 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 s32 ScriptBuiltin_IsSpriteResourceRequestListEmpty(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = 0;
-    if (Battle_GetContext()->f3dd0 == 0) s->f208 = 1;
+    S *vmView = vmContext;
+    vmView->f208 = 0;
+    if (Battle_GetContext()->f3dd0 == 0) vmView->f208 = 1;
     return 2;
 }

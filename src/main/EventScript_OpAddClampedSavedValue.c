@@ -1,3 +1,3 @@
 #include "event_script_opcode.h"
 extern void SaveData_AdjustBoundedIntCounter(s32 a);
-s32 EventScript_OpAddClampedSavedValue(EventScriptContext *s, u8 *a) { SaveData_AdjustBoundedIntCounter((s16)(a[2] | (a[3] << 8))); return 0x10; }
+s32 EventScript_OpAddClampedSavedValue(EventScriptContext *scriptContext, u8 *command) { SaveData_AdjustBoundedIntCounter((s16)(command[2] | (command[3] << 8))); return 0x10; }

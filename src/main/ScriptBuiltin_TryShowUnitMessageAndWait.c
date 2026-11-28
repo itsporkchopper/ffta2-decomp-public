@@ -8,10 +8,10 @@ extern const char gScriptBuiltinTryShowUnitMessageAndWaitArgumentFormat[];
 extern s32 EventMessage_IsUnitEligibleForGroup51Message(s32, s32);
 extern void EventMessage_StartScriptGroup51UnitMessageTask(s32, s32);
 extern s32 EventMessage_IsUnitMessageTaskAbsent(void);
-s32 ScriptBuiltin_TryShowUnitMessageAndWait(void *s, u32 functionId)
+s32 ScriptBuiltin_TryShowUnitMessageAndWait(void *vm, u32 functionId)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinTryShowUnitMessageAndWaitArgumentFormat, &a);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinTryShowUnitMessageAndWaitArgumentFormat, &a);
     if (EventMessage_IsUnitEligibleForGroup51Message(a, 0) != 0) {
         EventMessage_StartScriptGroup51UnitMessageTask(a, 0);
         goto c;

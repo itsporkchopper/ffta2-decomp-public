@@ -6,13 +6,13 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinPreparePartyMenuUnitAndYieldForeverArgumentFormatStorage[];
 extern void Battle_SaveAndHideUnitWindows(Vt *, u8 *, u8 *, u8 *, u32 *, u32 *);
 extern void EventScript_PreparePartyMenuUnit(s32);
-s32 ScriptBuiltin_PreparePartyMenuUnitAndYieldForever(void *s, u32 functionId)
+s32 ScriptBuiltin_PreparePartyMenuUnitAndYieldForever(void *vm, u32 functionId)
 {
     s32 a;
     u32 d, e;
     u8 c[0x10];
     u8 b1, b0;
-    ScriptVm_ReadArguments(s, gScriptBuiltinPreparePartyMenuUnitAndYieldForeverArgumentFormatStorage, &a);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinPreparePartyMenuUnitAndYieldForeverArgumentFormatStorage, &a);
     Battle_SaveAndHideUnitWindows(Battle_GetContext()->vt, &b1, &b0, c, &d, &e);
     EventScript_PreparePartyMenuUnit(a);
     for (;;) Battle_GetContext()->vt->f(1);

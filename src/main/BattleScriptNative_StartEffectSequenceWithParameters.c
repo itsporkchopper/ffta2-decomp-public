@@ -9,12 +9,12 @@ typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
 typedef struct { void *f0; u8 b4, b5, b6, b7; u8 flag : 1; u8 rest : 7; u8 p[3]; } T;
 s32 BattleScriptNative_StartEffectSequenceWithParameters(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
     s32 c, d;
     T t;
-    W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeStartEffectSequenceWithParametersArgumentFormat, &a, &b, &c, &d);
+    W *w = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeStartEffectSequenceWithParametersArgumentFormat, &a, &b, &c, &d);
     MI_CpuFill8(&t, 0, 12);
     t.f0 = w->f110;
     t.b4 = a;

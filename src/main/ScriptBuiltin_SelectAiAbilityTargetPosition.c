@@ -7,7 +7,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 s32 ScriptBuiltin_SelectAiAbilityTargetPosition(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     G *g = gBattleCurrentUnitAiRuntime;
     s32 A, B, C, D;
     s32 *E, *F, *G_, *H;
@@ -22,7 +22,7 @@ s32 ScriptBuiltin_SelectAiAbilityTargetPosition(void *vmContext, u32 functionId)
     u8 *r8;
     pd[0] = g->f4;
     pd[1] = g->f5;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G_, &H);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G_, &H);
     r8 = 0;
     r7 = r8;
     r6 = r8;
@@ -33,7 +33,7 @@ s32 ScriptBuiltin_SelectAiAbilityTargetPosition(void *vmContext, u32 functionId)
     }
     pc[1] = 0xff;
     pc[0] = 0xff;
-    s->f208 = 0;
+    vmView->f208 = 0;
     flag = 1;
     i = 0;
     goto cond;
@@ -41,7 +41,7 @@ body:
     res = Battle_SelectAiAbilityTargetPositionAndMarkFailure(g, (u16)A, g->arr[i], B, C, r7, r8, pd, r6);
     if (res < -1) goto after;
     if (res == -1) goto next;
-    s->f208 = res;
+    vmView->f208 = res;
     if (res == 2) {
         *E = r7[0];
         flag = 0;
@@ -64,7 +64,7 @@ after:
     if (flag != 0 && pc[0] != 0xff) {
         *G_ = pc[0];
         *H = pc[1];
-        s->f208 = 3;
+        vmView->f208 = 3;
     }
     return 2;
 }

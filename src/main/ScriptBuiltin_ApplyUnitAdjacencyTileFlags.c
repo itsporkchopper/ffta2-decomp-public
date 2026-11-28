@@ -5,9 +5,9 @@ extern const char gScriptBuiltinApplyUnitAdjacencyTileFlagsArgumentFormatStorage
 extern void Battle_ApplyUnitAdjacencyTileFlags(s32);
 s32 ScriptBuiltin_ApplyUnitAdjacencyTileFlags(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinApplyUnitAdjacencyTileFlagsArgumentFormatStorage, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinApplyUnitAdjacencyTileFlagsArgumentFormatStorage, &a);
     Battle_ApplyUnitAdjacencyTileFlags(a);
     return 2;
 }

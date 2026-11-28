@@ -5,10 +5,10 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinRequestProgramFileReplacementArgumentFormatStorage[];
 s32 ScriptBuiltin_RequestProgramFileReplacement(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    if (s->f2d8 != 0) *(s32 *)0 = 1;
-    ScriptVm_ReadArguments(s, gScriptBuiltinRequestProgramFileReplacementArgumentFormatStorage, &a);
-    s->f2d4 = a;
+    if (vmView->f2d8 != 0) *(s32 *)0 = 1;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinRequestProgramFileReplacementArgumentFormatStorage, &a);
+    vmView->f2d4 = a;
     return 3;
 }

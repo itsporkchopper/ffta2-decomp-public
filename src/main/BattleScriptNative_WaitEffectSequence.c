@@ -5,11 +5,11 @@ extern s32 Efx_IsHandleSequenceActive(s32, s32);
 typedef struct V { u8 pad[0xc]; void (*f)(s32); } V;
 s32 BattleScriptNative_WaitEffectSequence(void *vmContext, u32 functionId)
 {
-    u8 *s = vmContext;
-    V **t = *(V ***)(s + 0x2d0);
+    u8 *vmView = vmContext;
+    V **t = *(V ***)(vmView + 0x2d0);
     s32 a, b;
     s32 k;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeWaitEffectSequenceArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeWaitEffectSequenceArgumentFormat, &a, &b);
     switch (b) {
     case 1: k = 1; break;
     case 2: k = 2; break;

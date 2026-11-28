@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 s32 ScriptBuiltin_ClearUnitBattleScriptExtraArgument(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     *(u16 *)(Battle_GetContext() + 0xc93e) = 0;
     return 2;
 }

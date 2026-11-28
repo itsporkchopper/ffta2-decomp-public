@@ -13,7 +13,7 @@ extern void EventScript_ClearSelectionValues(void);
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-s32 EventScript_OpCreateSelectedEfxInstance(EventScriptContext *self, u8 *p) {
+s32 EventScript_OpCreateSelectedEfxInstance(EventScriptContext *self, u8 *command) {
     u8 buf[0x12];
     u8 first = 1;
     s32 j;
@@ -23,13 +23,13 @@ s32 EventScript_OpCreateSelectedEfxInstance(EventScriptContext *self, u8 *p) {
     n = EventScript_GetSelectionCount();
     if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
     MI_CpuFill8(buf, 0, 0x12);
-    t = p[2] & 0xf;
+    t = command[2] & 0xf;
     if (t == 4) {
         first = 0;
         t = 1;
     }
     buf[0] = t;
-    buf[2] = (p[2] >> 4) & 1;
+    buf[2] = (command[2] >> 4) & 1;
     if (buf[0] == 1) {
         i = 0;
         if (first != 0) {

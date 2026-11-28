@@ -7,9 +7,9 @@ extern const char gScriptBuiltinShowTextPanelBlockingArgumentFormat[];
 extern s32 UiTextPanel_Show(s32, s32, s32, s32);
 s32 ScriptBuiltin_ShowTextPanelBlocking(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b, c;
-    ScriptVm_ReadArguments(s, gScriptBuiltinShowTextPanelBlockingArgumentFormat, &a, &b, &c);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinShowTextPanelBlockingArgumentFormat, &a, &b, &c);
     for (;;) {
         if (a >= 16) {
             if (UiTextPanel_Show(1, a, (u16)b, (u8)c) != 0) break;

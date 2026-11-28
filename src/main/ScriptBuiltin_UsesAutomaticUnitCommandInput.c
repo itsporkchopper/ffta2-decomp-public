@@ -8,9 +8,9 @@ extern const char gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat[];
 extern s32 Battle_UsesAutomaticUnitCommandInput(s32);
 s32 ScriptBuiltin_UsesAutomaticUnitCommandInput(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat, &a);
-    s->f208 = Battle_UsesAutomaticUnitCommandInput(a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinUsesAutomaticUnitCommandInputArgumentFormat, &a);
+    vmView->f208 = Battle_UsesAutomaticUnitCommandInput(a);
     return 2;
 }

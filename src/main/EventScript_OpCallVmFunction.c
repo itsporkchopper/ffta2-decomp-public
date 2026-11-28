@@ -6,7 +6,7 @@ extern void ScriptVm_PushArguments(s32 a, const void *fmt, u32 b, u32 c, s32 d, 
 extern void ScriptVm_CallFunction(s32 a, u32 b, u32 c);
 extern void EventScript_SetResult(void);
 extern const char gEventScriptCallVmFunctionArgumentFormat[];
-s32 EventScript_OpCallVmFunction(EventScriptContext *self, u8 *p) {
+s32 EventScript_OpCallVmFunction(EventScriptContext *self, u8 *command) {
     u32 b;
     s32 h;
     u32 a;
@@ -15,12 +15,12 @@ s32 EventScript_OpCallVmFunction(EventScriptContext *self, u8 *p) {
     a = 0; b = 0;
     if (EventScript_GetVm() == -1) return 0x10;
     h = EventScript_GetVm();
-    x = p[5] | (p[6] << 8);
-    y = p[7] | (p[8] << 8);
-    z = p[9] | (p[10] << 8);
-    id = p[2];
-    if (p[3] != 0) a = Unit_ResolveSelector(p[3]);
-    if (p[4] != 0) b = Unit_ResolveSelector(p[4]);
+    x = command[5] | (command[6] << 8);
+    y = command[7] | (command[8] << 8);
+    z = command[9] | (command[10] << 8);
+    id = command[2];
+    if (command[3] != 0) a = Unit_ResolveSelector(command[3]);
+    if (command[4] != 0) b = Unit_ResolveSelector(command[4]);
     ScriptVm_PushArguments(h, gEventScriptCallVmFunctionArgumentFormat, a, b, x, y, z);
     ScriptVm_CallFunction(h, id, 1);
     EventScript_SetResult();

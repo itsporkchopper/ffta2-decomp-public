@@ -6,12 +6,12 @@ extern void EventScript_SetOriginSceneSelector(u32);
 extern void EventScript_SetOriginSceneId(s32);
 extern void Battle_StartActorResourceRefreshTask(void);
 extern void Battle_IsActorResourceRefreshTaskAbsent(void);
-s32 EventScript_OpSetOriginScene(EventScriptContext *opcodeContext, u8 *p)
+s32 EventScript_OpSetOriginScene(EventScriptContext *opcodeContext, u8 *command)
 {
-    u32 *o = (u32 *)opcodeContext;
+    u32 *scriptView = (u32 *)opcodeContext;
     s32 r;
     if (Battle_GetContext() != 0) Battle_SetActorPaletteTintMode(0);
-    switch (p[2]) {
+    switch (command[2]) {
     case 2: r = 2; break;
     case 3: r = 5; break;
     case 4: r = 4; break;
@@ -23,10 +23,10 @@ s32 EventScript_OpSetOriginScene(EventScriptContext *opcodeContext, u8 *p)
     case 10: r = 3; break;
     case 0xff: r = EventScript_GetDefaultOriginSceneId(); break;
     }
-    EventScript_SetOriginSceneSelector(p[2]);
+    EventScript_SetOriginSceneSelector(command[2]);
     EventScript_SetOriginSceneId(r);
     if (r != 2) return 0x10;
     Battle_StartActorResourceRefreshTask();
-    o[7] = (u32)Battle_IsActorResourceRefreshTaskAbsent;
+    scriptView[7] = (u32)Battle_IsActorResourceRefreshTaskAbsent;
     return 0x15;
 }

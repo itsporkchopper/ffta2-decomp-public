@@ -9,21 +9,21 @@ extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetReleased(void);
 s32 ScriptBuiltin_TestBButton(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinBButtonQueryArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinBButtonQueryArgumentFormat, &a);
     switch (a) {
     case 0:
-        s->f208 = (Pad_GetPressed() & 2) != 0;
+        vmView->f208 = (Pad_GetPressed() & 2) != 0;
         break;
     case 1:
-        s->f208 = (Pad_GetHeld() & 2) != 0;
+        vmView->f208 = (Pad_GetHeld() & 2) != 0;
         break;
     case 2:
-        s->f208 = (Pad_GetRepeat() & 2) != 0;
+        vmView->f208 = (Pad_GetRepeat() & 2) != 0;
         break;
     default:
-        s->f208 = (Pad_GetReleased() & 2) != 0;
+        vmView->f208 = (Pad_GetReleased() & 2) != 0;
         break;
     }
     return 2;

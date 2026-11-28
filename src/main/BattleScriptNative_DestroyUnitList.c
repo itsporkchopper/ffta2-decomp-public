@@ -3,8 +3,8 @@ extern void Mem_Free(void *);
 typedef struct T { u8 pad[0x124]; void *units; } T;
 s32 BattleScriptNative_DestroyUnitList(void *vmContext, u32 functionId)
 {
-    u8 *vm = vmContext;
-    T *context = *(T **)(vm + 0x2d0);
+    u8 *vmView = vmContext;
+    T *context = *(T **)(vmView + 0x2d0);
     if (context->units != 0) {
         Mem_Free(context->units);
         context->units = 0;

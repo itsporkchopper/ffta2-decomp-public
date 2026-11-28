@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern void UiWindow_HideNumberPair(void);
 s32 ScriptBuiltin_HideNumberPair(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     UiWindow_HideNumberPair();
     return 2;
 }

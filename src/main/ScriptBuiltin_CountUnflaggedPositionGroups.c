@@ -5,7 +5,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Dir_ReadPositionAndTestFlag(void *, s32);
 s32 ScriptBuiltin_CountUnflaggedPositionGroups(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     u32 buf;
     s32 n = 0, i;
     i = 0;
@@ -15,6 +15,6 @@ t:
     i++;
 c:
     if (i < 7) goto t;
-    s->f208 = 7 - n;
+    vmView->f208 = 7 - n;
     return 2;
 }

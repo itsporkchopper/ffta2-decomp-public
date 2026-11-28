@@ -7,9 +7,9 @@ extern void BattleVisual_BeginPresentationContext(s32, s32, s32);
 extern void BattleVisual_EndPresentationContext(s32, s32, s32, s32, s32);
 s32 ScriptBuiltin_SetPresentationContextActive(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetPresentationContextActiveArgumentFormat, &b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSetPresentationContextActiveArgumentFormat, &b);
     if (b != 0) {
         BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, *(s32 *)(Battle_GetContext() + 0xc90c));
     } else {

@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern s32 ScriptBuiltin_ReturnZeroForOpcode143(void);
 s32 ScriptBuiltin_SetResultZeroOpcode143(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = ScriptBuiltin_ReturnZeroForOpcode143();
+    S *vmView = vmContext;
+    vmView->f208 = ScriptBuiltin_ReturnZeroForOpcode143();
     return 2;
 }

@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern s32 EventScript_GetEntryDataHeaderValue(s32);
 s32 ScriptBuiltin_GetEntryPlacementDirection(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = (u8)EventScript_GetEntryDataHeaderValue(0);
+    S *vmView = vmContext;
+    vmView->f208 = (u8)EventScript_GetEntryDataHeaderValue(0);
     return 2;
 }

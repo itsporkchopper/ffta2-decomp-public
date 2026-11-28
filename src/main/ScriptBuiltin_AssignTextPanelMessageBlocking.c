@@ -7,9 +7,9 @@ extern s32 UiTextPanel_AssignMessageById(s32, s32, s32);
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 s32 ScriptBuiltin_AssignTextPanelMessageBlocking(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinAssignTextPanelMessageBlockingArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinAssignTextPanelMessageBlockingArgumentFormat, &a, &b);
     for (;;) {
         if (a >= 16) {
             if (UiTextPanel_AssignMessageById(1, a, (u16)b) != 0) break;

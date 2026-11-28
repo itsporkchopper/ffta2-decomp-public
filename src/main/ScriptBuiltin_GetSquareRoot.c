@@ -6,9 +6,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 _fsqrt(s32);
 s32 ScriptBuiltin_GetSquareRoot(void *vmContext, u32 functionId)
 {
-    S *vm = vmContext;
+    S *vmView = vmContext;
     s32 valueBits;
-    ScriptVm_ReadArguments(vm, gScriptBuiltinSqrtArgumentFormat, &valueBits);
-    vm->floatResultBits = _fsqrt(valueBits);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSqrtArgumentFormat, &valueBits);
+    vmView->floatResultBits = _fsqrt(valueBits);
     return 2;
 }

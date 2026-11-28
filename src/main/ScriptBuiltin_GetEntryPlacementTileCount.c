@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
 s32 ScriptBuiltin_GetEntryPlacementTileCount(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = ResourceLoad_GetEntryPlacementTileCount();
+    S *vmView = vmContext;
+    vmView->f208 = ResourceLoad_GetEntryPlacementTileCount();
     return 2;
 }

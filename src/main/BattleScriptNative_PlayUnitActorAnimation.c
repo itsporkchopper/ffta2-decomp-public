@@ -8,10 +8,10 @@ typedef struct { u8 pad[0xc]; void (*f)(s32); } ScriptTaskCallbacksAccess;
 typedef struct { u8 pad[0x2d0]; struct { ScriptTaskCallbacksAccess *v; } *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_PlayUnitActorAnimation(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 unitKey, animationId, directionCode;
-    void *context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptPlayUnitActorAnimationArgumentFormat, &unitKey, &animationId, &directionCode);
+    void *context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptPlayUnitActorAnimationArgumentFormat, &unitKey, &animationId, &directionCode);
     UnitActor_QueueAnimationByUnit(unitKey, animationId, directionCode, 0, 0);
     do {
         ((struct { ScriptTaskCallbacksAccess *v; } *)context)->v->f(1);

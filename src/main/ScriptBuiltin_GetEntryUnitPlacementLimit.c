@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern s32 Battle_GetEntryUnitPlacementLimit(void);
 s32 ScriptBuiltin_GetEntryUnitPlacementLimit(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = Battle_GetEntryUnitPlacementLimit();
+    S *vmView = vmContext;
+    vmView->f208 = Battle_GetEntryUnitPlacementLimit();
     return 2;
 }

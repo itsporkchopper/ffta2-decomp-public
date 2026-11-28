@@ -10,37 +10,37 @@ typedef struct { u8 pad[8]; Q *f8; } W;
 typedef struct { u8 pad[0x208]; s32 f208; u8 pad2[0xc4]; W *f2d0; } S;
 s32 BattleScriptNative_GetActionTile(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b, c;
     u8 u1, u0;
     u8 v1, v0;
-    W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptNativeGetActionTileArgumentFormat, &a, &b, &c);
+    W *w = vmView->f2d0;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeGetActionTileArgumentFormat, &a, &b, &c);
     if (a < 0) {
         Q *q;
         Unit_GetTilePosition(w->f8->f38, &u1, &u0);
         q = w->f8;
-        s->f208 = Battle_BuildAbilityTileList(0, q->f38, q->f2e, q->f1c, 1, u1, u0, q->f10, q->f11);
+        vmView->f208 = Battle_BuildAbilityTileList(0, q->f38, q->f2e, q->f1c, 1, u1, u0, q->f10, q->f11);
     } else {
         Q *q;
         s32 n;
         u8 *buf;
-        s->f208 = 1;
+        vmView->f208 = 1;
         Unit_GetTilePosition(w->f8->f38, &v1, &v0);
         q = w->f8;
         n = Battle_BuildAbilityTileList(0, q->f38, q->f2e, q->f1c, 1, v1, v0, q->f10, q->f11);
         if (n == 0) {
-            s->f208 = 0;
+            vmView->f208 = 0;
         } else {
             buf = Mem_AllocHeap5(n * 2);
             q = w->f8;
             n = Battle_BuildAbilityTileList(buf, q->f38, q->f2e, q->f1c, 1, v1, v0, q->f10, q->f11);
             if (a >= n) {
-                s->f208 = 0;
+                vmView->f208 = 0;
             } else {
                 *(s32 *)b = ((u8 (*)[2])buf)[a][0];
                 *(s32 *)c = ((u8 (*)[2])buf)[a][1];
-                s->f208 = 1;
+                vmView->f208 = 1;
             }
             Mem_Free(buf);
         }

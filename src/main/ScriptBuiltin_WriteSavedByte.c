@@ -6,10 +6,10 @@ extern const char gScriptBuiltinWriteSavedByteArgumentFormat[];
 extern void SaveData_SetByteVariable(u32, u32);
 s32 ScriptBuiltin_WriteSavedByte(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    if (s->f2d8 != 0) *(s32 *)0 = 1;
-    ScriptVm_ReadArguments(s, gScriptBuiltinWriteSavedByteArgumentFormat, &a, &b);
+    if (vmView->f2d8 != 0) *(s32 *)0 = 1;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinWriteSavedByteArgumentFormat, &a, &b);
     SaveData_SetByteVariable((u16)a, (u8)b);
     return 2;
 }

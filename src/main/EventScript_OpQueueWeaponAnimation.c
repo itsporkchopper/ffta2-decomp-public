@@ -8,21 +8,21 @@ extern s32 Unit_GetDirection(s32 o);
 extern void UnitActor_QueueWeaponAnimationInDirectionByUnit(s32 o, s32 b);
 extern void UnitActor_HasFirstLayerEvent9ByUnit(void);
 static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
-s32 EventScript_OpQueueWeaponAnimation(EventScriptContext *opcodeContext, u8 *a) {
-    S *s = (S *)opcodeContext;
-    s32 o = Unit_ResolveSelector(a[2]);
-    u32 m = a[3];
+s32 EventScript_OpQueueWeaponAnimation(EventScriptContext *opcodeContext, u8 *command) {
+    S *scriptView = (S *)opcodeContext;
+    s32 o = Unit_ResolveSelector(command[2]);
+    u32 m = command[3];
     if (z(o)) return 0x10;
     if ((m & 1) == 0) {
-        UnitActor_QueueWeaponTileAnimationByUnit(o, a[4], a[5]);
+        UnitActor_QueueWeaponTileAnimationByUnit(o, command[4], command[5]);
         UnitActor_QueueAnimationWaitByUnit(o);
     } else {
-        u32 r = a[4];
+        u32 r = command[4];
         if (r == 0x1f) r = Unit_GetDirection(o);
         UnitActor_QueueWeaponAnimationInDirectionByUnit(o, r);
         UnitActor_QueueAnimationWaitByUnit(o);
     }
-    s->f8 = o;
-    if (m >= 2) { s->f1c = UnitActor_HasFirstLayerEvent9ByUnit; return 0x17; }
+    scriptView->f8 = o;
+    if (m >= 2) { scriptView->f1c = UnitActor_HasFirstLayerEvent9ByUnit; return 0x17; }
     return 0x1c;
 }

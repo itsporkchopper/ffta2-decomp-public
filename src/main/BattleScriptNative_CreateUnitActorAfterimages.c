@@ -11,13 +11,13 @@ typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
 typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_CreateUnitActorAfterimages(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 unit, capacity;
     s32 color;
     AfterimageEntryAccess *afterimages;
     u32 extraSnapshotBytes;
-    AfterimageContextAccess *context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptCreateUnitActorAfterimagesArgumentFormat, &unit, &capacity, &color);
+    AfterimageContextAccess *context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptCreateUnitActorAfterimagesArgumentFormat, &unit, &capacity, &color);
     extraSnapshotBytes = (capacity - 1) * 0x54;
     afterimages = Mem_AllocHeap5(extraSnapshotBytes + 0x70);
     MI_CpuFill8(afterimages, 0, extraSnapshotBytes + 0x70);

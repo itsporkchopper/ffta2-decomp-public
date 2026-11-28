@@ -12,12 +12,12 @@ typedef struct BattleUnitListSortVm { u8 pad0[0x208]; s32 result; u8 pad1[0xc4];
 typedef struct BattleUnitListSortContext { u8 pad[0x114]; u16 unitCount; u8 pad2[0xe]; u32 *unitKeys; } BattleUnitListSortContext;
 s32 BattleScriptNative_SortOrReplaceUnitList(void *vmContext, u32 functionId)
 {
-    BattleUnitListSortVm *vm = vmContext;
+    BattleUnitListSortVm *vmView = vmContext;
     BattleUnitListSortContext *battleContext;
     u32 collectedUnits[12];
     s32 mode, meanX, meanY;
-    battleContext = (BattleUnitListSortContext *)vm->battleContext;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeSortOrReplaceUnitListArgumentFormat, &mode);
+    battleContext = (BattleUnitListSortContext *)vmView->battleContext;
+    ScriptVm_ReadArguments(vmView, gBattleScriptNativeSortOrReplaceUnitListArgumentFormat, &mode);
     MI_CpuFill8(collectedUnits, 0, 0x30);
     switch (mode) {
     case 0:
@@ -25,7 +25,7 @@ s32 BattleScriptNative_SortOrReplaceUnitList(void *vmContext, u32 functionId)
         gBattleScriptSortCenterX = meanX;
         gBattleScriptSortCenterY = meanY;
         MATH_QSort(battleContext->unitKeys, battleContext->unitCount, 4, BattleScript_CompareUnitsAroundCenter, 0);
-        vm->result = battleContext->unitCount;
+        vmView->result = battleContext->unitCount;
         break;
     case 1: {
         s32 collectedCount = BattleScript_CollectUnitsExcludingFlagOne(collectedUnits, 12);
@@ -36,7 +36,7 @@ s32 BattleScriptNative_SortOrReplaceUnitList(void *vmContext, u32 functionId)
         unitIndex++;
     c:
         if (unitIndex < collectedCount) goto b;
-        vm->result = collectedCount;
+        vmView->result = collectedCount;
         break;
     }
     }

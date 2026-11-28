@@ -15,21 +15,21 @@ extern s32 Ability_HasEffectOperation2COr3DOr0C(s32);
 #pragma opt_loop_invariants off
 s32 ScriptBuiltin_FindAiAbilityByFilter(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 mode;
     s32 i;
     H *h;
     i = (s32)gBattleCurrentUnitAiRuntime;
-    ScriptVm_ReadArguments(s, gScriptBuiltinFindAiAbilityByFilterArgumentFormat, &mode);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinFindAiAbilityByFilterArgumentFormat, &mode);
     h = Battle_GetCurrentAiAbilityList((void *)i);
     switch (mode) {
     case 0:
         i = 0;
-        s->f208 = 0;
+        vmView->f208 = 0;
         goto c0;
     t0:
         if (Ability_HasEffectOperation9F(h->e[i].id) != 0) {
-            s->f208 = h->e[i].id;
+            vmView->f208 = h->e[i].id;
             goto end;
         }
         i++;
@@ -40,12 +40,12 @@ s32 ScriptBuiltin_FindAiAbilityByFilter(void *vmContext, u32 functionId)
     case 1: {
         E *b;
         i = 0;
-        s->f208 = 0;
+        vmView->f208 = 0;
         b = (E *)((u8 *)h + 0x18);
         goto c1;
     t1:
         if (b[i].id == 0x25a) {
-            s->f208 = b[i].id;
+            vmView->f208 = b[i].id;
             goto end;
         }
         i++;
@@ -56,11 +56,11 @@ s32 ScriptBuiltin_FindAiAbilityByFilter(void *vmContext, u32 functionId)
     }
     case 2:
         i = 0;
-        s->f208 = 0;
+        vmView->f208 = 0;
         goto c2;
     t2:
         if (Ability_HasEffectOperation0F(h->e[i].id) != 0) {
-            s->f208 = h->e[i].id;
+            vmView->f208 = h->e[i].id;
             goto end;
         }
         i++;
@@ -70,11 +70,11 @@ s32 ScriptBuiltin_FindAiAbilityByFilter(void *vmContext, u32 functionId)
         goto end;
     case 3:
         i = 0;
-        s->f208 = 0;
+        vmView->f208 = 0;
         goto c3;
     t3:
         if (Ability_HasEffectOperation2COr3DOr0C(h->e[i].id) != 0) {
-            s->f208 = h->e[i].id;
+            vmView->f208 = h->e[i].id;
             goto end;
         }
         i++;

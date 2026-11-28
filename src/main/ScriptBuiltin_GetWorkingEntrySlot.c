@@ -7,10 +7,10 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinGetWorkingEntrySlotArgumentFormat[];
 s32 ScriptBuiltin_GetWorkingEntrySlot(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetWorkingEntrySlotArgumentFormat, &a);
-    s->f208 = 0;
-    if (a < 6) s->f208 = ((s32 *)Battle_GetContext()->f940)[a];
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetWorkingEntrySlotArgumentFormat, &a);
+    vmView->f208 = 0;
+    if (a < 6) vmView->f208 = ((s32 *)Battle_GetContext()->f940)[a];
     return 2;
 }

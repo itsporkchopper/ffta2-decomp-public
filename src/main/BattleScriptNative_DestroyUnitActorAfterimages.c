@@ -8,11 +8,11 @@ typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
 typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_DestroyUnitActorAfterimages(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 unit;
     void *afterimages;
-    AfterimageContextAccess *context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptDestroyUnitActorAfterimagesArgumentFormat, &unit);
+    AfterimageContextAccess *context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptDestroyUnitActorAfterimagesArgumentFormat, &unit);
     afterimages = List_FindByKey(context->afterimages, unit);
     context->afterimages = List_Remove(context->afterimages, afterimages);
     UnitActorAfterimage_Destroy(afterimages);

@@ -6,9 +6,9 @@ extern const char gScriptBuiltinSetFirstNumberPairValueArgumentFormat[];
 extern void UiWindow_SetFirstNumberPairValue(s32);
 s32 ScriptBuiltin_SetFirstNumberPairValue(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetFirstNumberPairValueArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSetFirstNumberPairValueArgumentFormat, &a);
     UiWindow_SetFirstNumberPairValue((u8)a);
     return 2;
 }

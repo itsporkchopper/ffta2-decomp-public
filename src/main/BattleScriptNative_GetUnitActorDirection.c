@@ -7,9 +7,9 @@ extern const char gBattleScriptGetUnitActorDirectionArgumentFormat[];
 extern u32 UnitActor_GetDirection(void *);
 s32 BattleScriptNative_GetUnitActorDirection(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 unitKey;
-    ScriptVm_ReadArguments(vm, gBattleScriptGetUnitActorDirectionArgumentFormat, &unitKey);
-    vm->result = UnitActor_GetDirection(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unitKey));
+    ScriptVm_ReadArguments(vmView, gBattleScriptGetUnitActorDirectionArgumentFormat, &unitKey);
+    vmView->result = UnitActor_GetDirection(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unitKey));
     return 2;
 }

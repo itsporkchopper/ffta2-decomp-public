@@ -12,7 +12,7 @@ extern void EventScript_SetSceneLoadParameters(u8 a, u8 b, u8 c, u8 d);
 extern void EventScript_SetSceneTransitionState(s16 a);
 s32 EventScript_OpRequestSceneTransition(EventScriptContext *self, u8 *opcodeCommand)
 {
-    u32 c0 = (u32)opcodeCommand;
+    u32 commandView = (u32)opcodeCommand;
     T *t;
     u16 id;
     u8 c;
@@ -20,10 +20,10 @@ s32 EventScript_OpRequestSceneTransition(EventScriptContext *self, u8 *opcodeCom
     u8 w;
     u8 lo;
     t = SaveData_GetSceneLoadParameters();
-    id = (u16)(((u8 *)c0)[2] | (((u8 *)c0)[3] << 8));
-    lo = ((u8 *)c0)[5] & 0xf;
-    c = ((u8 *)c0)[4];
-    hi = (((u8 *)c0)[5] >> 4) & 1;
+    id = (u16)(((u8 *)commandView)[2] | (((u8 *)commandView)[3] << 8));
+    lo = ((u8 *)commandView)[5] & 0xf;
+    c = ((u8 *)commandView)[4];
+    hi = (((u8 *)commandView)[5] >> 4) & 1;
     w = SaveData_GetByteVariable(0x16);
     if (SaveData_GetSecondaryBlockThunk()->f == 0) Map_ResetSavedAnimationStates();
     if (id == 0xffff) {

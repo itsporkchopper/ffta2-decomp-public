@@ -6,10 +6,10 @@ extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gScriptBuiltinWaitForTextPanelInactiveArgumentFormat[];
 extern s32 UiTextPanel_GetStateById(s32);
-s32 ScriptBuiltin_WaitForTextPanelInactive(void *s, u32 functionId)
+s32 ScriptBuiltin_WaitForTextPanelInactive(void *vm, u32 functionId)
 {
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinWaitForTextPanelInactiveArgumentFormat, &a);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinWaitForTextPanelInactiveArgumentFormat, &a);
     goto c;
 b: Battle_GetContext()->vt->f(1);
 c: if (UiTextPanel_GetStateById(a) == 6) goto e;

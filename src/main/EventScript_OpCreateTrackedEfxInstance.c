@@ -10,16 +10,16 @@ extern void EventScript_SetSelectionCount(u32 a);
 extern void EventScript_ClearSelectionValues(void);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-s32 EventScript_OpCreateTrackedEfxInstance(EventScriptContext *s, u8 *a) {
+s32 EventScript_OpCreateTrackedEfxInstance(EventScriptContext *scriptContext, u8 *command) {
     u8 buf[0x12];
     s32 n = EventScript_GetSelectionCount();
     s32 k; u8 i;
     if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
     MI_CpuFill8(buf, 0, 0x12);
-    buf[0] = a[3];
+    buf[0] = command[3];
     buf[2] = 1;
     buf[3] = 1;
-    buf[4] = a[2];
+    buf[4] = command[2];
     if (buf[0] == 1) {
         i = 0;
         buf[5] = n - 1;

@@ -4,10 +4,10 @@ extern void Battle_SetActorPaletteEffectsEnabled(u32 a);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern void Battle_IsActorPaletteEffectWaitGateClear(void);
-s32 EventScript_OpSetActorPaletteEffectsAndWait(EventScriptContext *opcodeContext, u8 *a) {
-    S *s = (S *)opcodeContext;
-    Battle_SetActorPaletteEffectsEnabled(a[2] != 0);
-    if (a[2] != 0) UnitActor_RequestStatusIconFadeIn(); else UnitActor_RequestStatusIconFadeOut();
-    s->f1c = Battle_IsActorPaletteEffectWaitGateClear;
+s32 EventScript_OpSetActorPaletteEffectsAndWait(EventScriptContext *opcodeContext, u8 *command) {
+    S *scriptView = (S *)opcodeContext;
+    Battle_SetActorPaletteEffectsEnabled(command[2] != 0);
+    if (command[2] != 0) UnitActor_RequestStatusIconFadeIn(); else UnitActor_RequestStatusIconFadeOut();
+    scriptView->f1c = Battle_IsActorPaletteEffectWaitGateClear;
     return 0x15;
 }

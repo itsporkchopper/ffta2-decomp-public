@@ -26,7 +26,7 @@ extern u32 Battle_CreateActionList(void);
 extern void Battle_ResolveActionSequence(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
 extern void Battle_ReleaseCurrentActionList(void);
-s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s, u32 functionId)
+s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *vm, u32 functionId)
 {
     T t;
     s32 v24;
@@ -38,7 +38,7 @@ s32 ScriptBuiltin_ResolveAndPresentUnitAction(void *s, u32 functionId)
     u8 *h;
     s32 x, y;
     MI_CpuFill8(&t, 0, 0x38);
-    ScriptVm_ReadArguments(s, gScriptBuiltinResolveAndPresentUnitActionArgumentFormat, &v24, &v18, &v14, &v20, &v1c, &v10);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinResolveAndPresentUnitActionArgumentFormat, &v24, &v18, &v14, &v20, &v1c, &v10);
     t.a = v18;
     t.b = v14;
     t.c = v1c;

@@ -6,9 +6,9 @@ extern const char gScriptBuiltinMenuCueArgumentFormat[];
 extern void Sound_PlayMenuCue(s32);
 s32 ScriptBuiltin_PlayMenuCue(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinMenuCueArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinMenuCueArgumentFormat, &a);
     Sound_PlayMenuCue(a);
     return 2;
 }

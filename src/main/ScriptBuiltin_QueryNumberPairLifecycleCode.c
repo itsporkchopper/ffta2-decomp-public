@@ -5,19 +5,19 @@ extern s32 Battle_GetContext(void);
 extern s32 UiWindow_GetNumberPairLifecycleCode(void);
 s32 ScriptBuiltin_QueryNumberPairLifecycleCode(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     switch (UiWindow_GetNumberPairLifecycleCode()) {
     case 0:
-        s->f208 = 0;
+        vmView->f208 = 0;
         break;
     case 1:
-        s->f208 = 1;
+        vmView->f208 = 1;
     case 3:
-        s->f208 = 2;
+        vmView->f208 = 2;
     case 4:
-        s->f208 = 3;
+        vmView->f208 = 3;
     case 5:
-        s->f208 = 4;
+        vmView->f208 = 4;
     }
     return 2;
 }

@@ -10,10 +10,10 @@ typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad[0x11c]; voi
 typedef struct { u8 pad[0x2d0]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_SetItemIconRendererEnabled(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vm = vmContext;
+    BattleScriptVmAccess *vmView = vmContext;
     s32 enableRequest;
-    BattleScriptContextAccess *context = vm->context;
-    ScriptVm_ReadArguments(vm, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &enableRequest);
+    BattleScriptContextAccess *context = vmView->context;
+    ScriptVm_ReadArguments(vmView, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &enableRequest);
     if (enableRequest != 0) {
         if (context->itemIconRenderer == 0) {
             context->itemIconRenderer = Mem_AllocHeap5(0x118);

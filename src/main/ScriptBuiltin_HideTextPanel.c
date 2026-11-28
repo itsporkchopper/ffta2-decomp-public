@@ -6,9 +6,9 @@ extern const char gScriptBuiltinHideTextPanelArgumentFormat[];
 extern void UiTextPanel_HideById(s32);
 s32 ScriptBuiltin_HideTextPanel(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinHideTextPanelArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinHideTextPanelArgumentFormat, &a);
     UiTextPanel_HideById(a);
     return 2;
 }

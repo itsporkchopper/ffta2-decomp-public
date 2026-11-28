@@ -6,9 +6,9 @@ extern const char gScriptBuiltinCreateTwoNumberWindowArgumentFormat[];
 extern void UiWindow_CreateNumberPair(s32, s32);
 s32 ScriptBuiltin_CreateTwoNumberWindow(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a, b;
-    ScriptVm_ReadArguments(s, gScriptBuiltinCreateTwoNumberWindowArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinCreateTwoNumberWindowArgumentFormat, &a, &b);
     UiWindow_CreateNumberPair((u8)a, (u8)b);
     return 2;
 }

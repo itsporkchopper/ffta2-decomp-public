@@ -7,9 +7,9 @@ extern const char gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgume
 extern X *gBattleCurrentUnitAiRuntime;
 s32 ScriptBuiltin_SetAiReferenceComparisonCommandModeEnabled(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSetAiReferenceComparisonCommandModeEnabledArgumentFormat, &a);
     if (a != 0) {
         gBattleCurrentUnitAiRuntime->f3 = 1;
     } else {

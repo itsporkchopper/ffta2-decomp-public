@@ -6,9 +6,9 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Unit_GetEventTemplateProperty(s32, s32);
 s32 ScriptBuiltin_GetUnitEventTemplateProperty(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 b, a;
-    ScriptVm_ReadArguments(s, gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat, &a, &b);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat, &a, &b);
     switch (b) {
     case 0: b = 0; break;
     case 1: b = 1; break;
@@ -22,6 +22,6 @@ s32 ScriptBuiltin_GetUnitEventTemplateProperty(void *vmContext, u32 functionId)
     case 9: b = 9; break;
     default: b = 0; break;
     }
-    s->f208 = Unit_GetEventTemplateProperty(a, b);
+    vmView->f208 = Unit_GetEventTemplateProperty(a, b);
     return 2;
 }

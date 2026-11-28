@@ -5,7 +5,7 @@ extern s32 Battle_GetContext(void);
 extern s32 ScriptBuiltin_ReturnOneForOpcode144(void);
 s32 ScriptBuiltin_SetResultOneOpcode144(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
-    s->f208 = ScriptBuiltin_ReturnOneForOpcode144();
+    S *vmView = vmContext;
+    vmView->f208 = ScriptBuiltin_ReturnOneForOpcode144();
     return 2;
 }

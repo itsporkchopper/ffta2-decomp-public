@@ -7,7 +7,7 @@ extern void *gBattleCurrentUnitAiRuntime;
 extern s32 Battle_SelectAiMapObjectFreeAbilityPosition(void *, u16 *, s32, s32, u8 *, u8 *, s32);
 s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(void *vmContext, u32 functionId)
 {
-    S *s = vmContext;
+    S *vmView = vmContext;
     s32 *A;
     s32 B, C;
     s32 *D, *E, *F, *G;
@@ -16,13 +16,13 @@ s32 ScriptBuiltin_SelectAiMapObjectFreeAbilityPosition(void *vmContext, u32 func
     u8 a0[2];
     u8 a1[2];
     u8 *r4, *r5;
-    ScriptVm_ReadArguments(s, gScriptBuiltinSelectAiMapObjectFreeAbilityPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H);
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiMapObjectFreeAbilityPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H);
     r5 = 0;
     r4 = r5;
     if (D != 0 && E != 0) r4 = a0;
     if (F != 0 && G != 0) r5 = a1;
     w = 0;
-    s->f208 = Battle_SelectAiMapObjectFreeAbilityPosition(gBattleCurrentUnitAiRuntime, &w, B, C, r4, r5, H);
+    vmView->f208 = Battle_SelectAiMapObjectFreeAbilityPosition(gBattleCurrentUnitAiRuntime, &w, B, C, r4, r5, H);
     *A = w;
     if (r4 != 0) {
         *D = r4[0];
