@@ -1,0 +1,1 @@
+data	data_0211e8d0	gResourceHeap4InitializationPending	keep	The linked four-byte word starts at one, gates both original heap-3 entry-pool and heap-4 backing allocations, then clears while the separate predecessor-plus-four address use remains unchanged.

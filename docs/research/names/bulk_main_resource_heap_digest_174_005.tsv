@@ -1,0 +1,1 @@
+data	data_0211e8d4	gFsEmptyOverlayDigestRangeAnchor	keep	The linked twelve-byte export anchors both original FS_StartOverlay literals 0x0200cca0 and 0x0200cca4 at the same address, producing the SDK digest range's zero count without interpreting its bytes or changing the predecessor-plus-four view.

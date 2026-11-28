@@ -1,0 +1,1 @@
+func	func_020d8cd0	BattleScriptNative_SetUnsortedSpritePositionCallbackFlag	keep	Original native 0x74b returns status 2 and normalizes its decoded argument into the unsorted position callback's physical r1 through context 0x9d94 mask 0x2, while the sorted prepass still supplies one and suppresses a second position update.

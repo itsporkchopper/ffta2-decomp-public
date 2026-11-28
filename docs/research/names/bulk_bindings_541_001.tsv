@@ -1,0 +1,58 @@
+field	Shop_HandleSellCategoryPanelMessage|field:Obj.fl|fl	enabled	keep	The original updates element word 0x8 bit 22 to enable the selected, unselected and multiple-category visual elements.
+field	Shop_HandleSellCategoryPanelMessage|field:Obj.c|c	xPosition	keep	The original stores layout-relative X as a halfword at 0xc and reloads it signed when adding panel X for hit testing.
+field	Shop_HandleSellCategoryPanelMessage|field:Obj.e|e	yPosition	keep	The original signed halfword at element 0xe is added to signed panel Y for the hit rectangle top.
+field	Shop_HandleSellCategoryPanelMessage|field:Obj.w|w	width	keep	The original unsigned halfword at element 0x10 is added to the rectangle left edge for its right edge.
+field	Shop_HandleSellCategoryPanelMessage|field:Obj.h|h	height	keep	The original unsigned halfword at element 0x12 is added to the rectangle top edge for its bottom edge.
+type	Shop_HandleSellCategoryPanelMessage|type|Obj	ShopSellCategoryElementAccessView	keep	The exact 0x14-byte private view reaches the original enable bit, signed XY and unsigned size fields while retaining its other carriers.
+type	Shop_HandleSellCategoryPanelMessage|type|T16	ShopSellCategoryTransitionPresetCopy	keep	The original copies eight halfwords into this exact 16-byte local and configures the two eight-byte transition slots from it.
+field	Shop_HandleSellCategoryPanelMessage|field:R.f4|f4	originX	keep	The original LDRSH at layout offset 0x4 supplies the panel rectangle X coordinate.
+field	Shop_HandleSellCategoryPanelMessage|field:R.f6|f6	originY	keep	The original LDRSH at layout offset 0x6 supplies the panel rectangle Y coordinate.
+field	Shop_HandleSellCategoryPanelMessage|field:R.f8|f8	width	keep	The original LDRH at layout offset 0x8 supplies the panel rectangle width.
+field	Shop_HandleSellCategoryPanelMessage|field:R.fa|fa	height	keep	The original LDRH at layout offset 0xa supplies the panel rectangle height through the fifth stack argument.
+type	Shop_HandleSellCategoryPanelMessage|type|R	ShopSellCategoryLayoutBoundsView	keep	The 12-byte prefix view preserves its first four raw bytes and exposes the signed origin and unsigned size consumed by the panel.
+field	Shop_HandleSellCategoryPanelMessage|field:Rect.v|v	bounds	keep	The original writes left, top, right and bottom into four signed words copied by HitRects_Add.
+type	Shop_HandleSellCategoryPanelMessage|type|Rect	ShopSellCategoryHitRect	keep	The complete 16-byte private rectangle carries the four original signed edges passed to HitRects_Add.
+field	Shop_HandleSellCategoryPanelMessage|field:M.a|a	selectedCategoryElements	keep	The eight pointers at 0x88 cache the variants enabled when their index equals the selected category and the category is not hidden.
+field	Shop_HandleSellCategoryPanelMessage|field:M.b|b	unselectedCategoryElements	keep	The eight pointers at 0xa8 cache the alternate variants enabled when their category is not selected and its flag differs from one.
+field	Shop_HandleSellCategoryPanelMessage|field:M.f_d0|f_d0	categoryNameElement	keep	The original caches element 0x26 at 0xd0 and sets its message to selected category plus 0x46b5.
+field	Shop_HandleSellCategoryPanelMessage|field:M.sub_d4|sub_d4	hitRects	keep	The exact 0x144-byte region at panel 0xd4 is initialized, populated and registered through the hit-rectangle receivers.
+field	Shop_HandleSellCategoryPanelMessage|field:M.f218|f218	hitRectPopulationPending	keep	The original initializes word 0x218 to one and clears it after the first selectable-category rectangle population pass.
+type	Shop_HandleSellCategoryPanelMessage|type|M	ShopSellCategoryPanelAccessView	keep	The constructor allocates 0x21c bytes for this handler and the private view reaches the original word at 0x218 while retaining raw gaps.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original first builder argument addresses the panel's runtime element storage at 0x24.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElements_BuildFromLayout|b	layoutResource	keep	The original second builder argument is the shared layout resource passed to UiResource_FindLayoutById.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The original third builder argument supplies layout ID 0xc to UiResource_FindLayoutById.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The original fourth builder argument supplies the panel parent passed to child-element initialization.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_SetRect|o	object	keep	The original rectangle receiver is the panel object whose bounds and half-size pivots are written.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_SetRect|a	xPosition	keep	The original signed layout X is passed in r1 and stored in the object X halfword.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_SetRect|b	yPosition	keep	The original signed layout Y is passed in r2 and stored in the object Y halfword.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_SetRect|c	width	keep	The original unsigned layout width in r3 supplies the stored width and half-width pivot.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_SetRect|d	height	keep	The original unsigned layout height is the fifth stack argument supplying the stored height and half-height pivot.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElement_FindById|a	elementStorage	keep	The original lookup receiver is the runtime element storage at panel plus 0x24.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElement_FindById|b	elementId	keep	The original lookup compares the supplied ID with each element descriptor ID.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Init|a	hitRects	keep	The original initializer receives panel plus 0xd4 and clears its exact 0x144-byte registry.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_ConfigureTransitions|a	object	keep	The original first transition argument is the panel object receiving both configured slots.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_ConfigureTransitions|b	transitionDescriptors	keep	The original second transition argument addresses the copied 16-byte preset consumed at offsets zero and eight.
+param	Shop_HandleSellCategoryPanelMessage|param:UiObj_ShowTree|a	object	keep	The original show receiver is the category panel after its transition configuration.
+param	Shop_HandleSellCategoryPanelMessage|param:UiText_SetMessage|a	textElement	keep	The original first text argument is the cached element 0x26 used to display the selected category message.
+param	Shop_HandleSellCategoryPanelMessage|param:UiText_SetMessage|b	messageId	keep	The original second text argument is category index plus 0x46b5 narrowed to 16 bits before the call.
+param	Shop_HandleSellCategoryPanelMessage|param:UiElement_GetLayoutRelativeX|a	element	keep	The original receiver reads descriptor X minus layout origin X and returns the signed-halfword result stored in the category variant.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Add|a	hitRects	keep	The original first add argument is the category registry at panel plus 0xd4.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Add|b	bounds	keep	The original second add argument addresses four signed edges copied and screen-clipped by the receiver.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Add|c	hitFlags	keep	The original third add argument supplies four as the metadata flags stored with the rectangle.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_SetEnabled|a	hitRects	keep	The original enable receiver is the panel's registry at 0xd4.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_SetEnabled|b	enabled	keep	The original enable argument is masked to its low bit and stored at registry byte 0x142.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Register|a	hitRects	keep	The original message-5 path registers the panel registry at 0xd4 in gHitRectRegistry.
+param	Shop_HandleSellCategoryPanelMessage|param:HitRects_Unregister|a	hitRects	keep	The original message-4 path unregisters the same registry at panel 0xd4.
+param	Shop_HandleSellCategoryPanelMessage|param:Shop_HandleSellCategoryPanelMessage|m	panel	keep	The original handler uses the 0x21c-byte panel as its receiver and each SUB invocation retains its own macro parameter binding.
+param	Shop_HandleSellCategoryPanelMessage|param:Shop_HandleSellCategoryPanelMessage|p	message	keep	The original first input word selects construction, refresh and registry lifecycle branches while the remaining message payload stays raw.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line47|r	layoutBounds	keep	The original layout-builder result supplies signed origin and unsigned size halfwords for UiObj_SetRect.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line48|t	transitionPreset	keep	The original local receives the complete 16-byte preset before UiObj_ConfigureTransitions consumes it.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line49|q	layoutResource	keep	The original local holds ItemMenu_GetSharedLayoutResource for layout ID 0xc construction.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line83|i	categoryIndex	keep	The original signed index traverses eight categories backward for positioning and forward for hit-rectangle population.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line84|a	selectedCategoryElement	keep	The original local loads the selected visual variant from the current category pointer at 0x88.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line85|b	unselectedCategoryElement	keep	The original local loads the unselected visual variant from the current category pointer at 0xa8.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line86|n	positionedCategoryCount	keep	The original increments this count with byte narrowing only after positioning both variants of a category whose flag differs from one.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line87|k	layoutSlotIndex	keep	The original subtracts the positioned count from seven to select the source layout element for each variant.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line116|cnt	selectableCategoryCount	keep	The original byte-narrowed count includes only category flags equal to zero, matching Shop_SelectSellCategory's selectable list.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line117|r	hitRect	keep	The original local contains the four signed screen edges passed to HitRects_Add for a selectable category.
+local	Shop_HandleSellCategoryPanelMessage|local:Shop_HandleSellCategoryPanelMessage:line125|o	hitElement	keep	The original local loads the selected-category variant whose signed position and unsigned size define the hit rectangle.

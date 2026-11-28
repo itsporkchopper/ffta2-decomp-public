@@ -1,0 +1,43 @@
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.b88|b88	entryGroupId	keep	The group-summary builder writes the entry definition's grouping byte to this output byte at window offset 0x88.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.b89|b89	entryGroupCount	keep	The summary builder writes its count at 0x89 and UpdateEntries copies that byte to the live entry count after the optional override to one.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.fa4|fa4	messageChoiceResult	keep	Original message 16 sign-extends the choice halfword into this word and message 17 stores minus one before the state processor tests it.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.b0|b0	entryDataPairLoadsStarted	keep	The entry-load preparer stores BeginEntryResourceLoads' started result in this signed bit and destruction gates pair release on it.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.b3|b3	unitSelectionRetryPending	keep	The original retries the stored unit request while bit three is set and clears it only after a nonzero request result.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2bc|f2bc	requestedUnit	keep	The selected-entry request helper stores its lead-slot unit at 0x2bc and the original retry call reloads that same word.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2c0|f2c0	entryHeader	keep	SetState stores the created entry-header widget at 0x2c0 and its state paths close and poll that widget.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2c4|f2c4	compositeMenu	keep	SetState stores the composite-menu widget at 0x2c4 and ProcessState checks its readiness and closure.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2c8|f2c8	contentLists	keep	SetState creates the preset content-lists widget at 0x2c8 and the state paths enable, close and destroy it.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2cc|f2cc	messageRequestHost	keep	ProcessState stores the message-request-host result at 0x2cc and polls DestroyIfClosed on it.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2d0|f2d0	messageRequest	keep	SetState stores the message request at 0x2d0 and ProcessState checks completion before destroying it.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2d8|f2d8	subDisplayTransitionTask	keep	The original stores the transition-state task's handle at 0x2d8 and kills then clears it during destruction.
+field	ClanPub_HandleMessage|field:ClanPubWindowAccess.f2dc|f2dc	sharedSubDisplayDrawTask	keep	The original stores the shared-sub-display draw task's handle at 0x2dc and kills then clears it during destruction.
+param	ClanPub_HandleMessage|param:MI_CpuFill8|p	destination	keep	The fill calls receive the working-entry and indexed-entry storage addresses as their destinations.
+param	ClanPub_HandleMessage|param:MI_CpuFill8|v	fillValue	keep	The original passes zero as the byte fill value in both entry-storage clears.
+param	ClanPub_HandleMessage|param:MI_CpuFill8|n	byteCount	keep	The original passes exact fill lengths 0x20 and 0x1f0 while preserving the existing aggregate views.
+param	ClanPub_HandleMessage|param:MI_CpuCopy8|src	source	keep	The original copy source is the snapshot's working-entry or indexed-entry storage.
+param	ClanPub_HandleMessage|param:MI_CpuCopy8|dst	destination	keep	The original copy destinations are the corresponding live regions at window offsets 0xac and 0xcc.
+param	ClanPub_HandleMessage|param:MI_CpuCopy8|n	byteCount	keep	The original snapshot copies retain their exact lengths of 0x20 and 0x1f0 bytes.
+param	ClanPub_HandleMessage|param:ResourceLoad_Start|a	descriptors	keep	The loader receives gClanPubResourceLoadDescriptors as its descriptor-array pointer.
+param	ClanPub_HandleMessage|param:ResourceLoad_Start|b	descriptorCount	keep	The supplied twelve is used by the loader's descriptor loops and narrowed into its initialization count byte.
+param	ClanPub_HandleMessage|param:ResourceLoad_Start|c	receiver	keep	The ClanPub window becomes the resource loader's completion-message receiver.
+param	ClanPub_HandleMessage|param:ResourceLoad_RequestDestroy|a	loadGroup	keep	The original passes the stored resource-load group to the deferred-destruction receiver.
+param	ClanPub_HandleMessage|param:UiObj_SetRect|a	object	keep	The rectangle setter receives the ClanPub window as the object whose bounds are stored.
+param	ClanPub_HandleMessage|param:UiObj_SetRect|b	x	keep	The original second argument becomes the rectangle X halfword in UiObj_SetRect.
+param	ClanPub_HandleMessage|param:UiObj_SetRect|c	y	keep	The original third argument becomes the rectangle Y halfword in UiObj_SetRect.
+param	ClanPub_HandleMessage|param:UiObj_SetRect|d	width	keep	The original fourth argument supplies width and its half-width result while retaining the receiver's signed word arithmetic.
+param	ClanPub_HandleMessage|param:UiObj_SetRect|e	height	keep	The original fifth argument supplies the height halfword and its half-height result.
+param	ClanPub_HandleMessage|param:UiObj_ShowTree|a	object	keep	The original passes the ClanPub window as the root of the tree to show.
+param	ClanPub_HandleMessage|param:MenuWidget_BuildEntryGroupSummary|a	entryId	keep	The entry halfword at window offset 0x80 reaches the entry-definition lookup through the summary wrapper.
+param	ClanPub_HandleMessage|param:MenuWidget_BuildEntryGroupSummary|b	summaryOut	keep	The original passes window plus 0x88 for the builder's complete 0x1c-byte output spanning the retained local views.
+param	ClanPub_HandleMessage|param:MenuWidget_SetResourceSource|a	sourceKind	keep	The receiver stores this argument's low byte as the widget resource-source kind.
+param	ClanPub_HandleMessage|param:MenuWidget_SetVariantSelector|a	variantSelector	keep	The receiver stores this argument's low byte as the widget variant selector.
+param	ClanPub_HandleMessage|param:Task_Create|a	heapId	keep	The original supplies heap three to Task_Create's allocation argument.
+param	ClanPub_HandleMessage|param:Task_Create|b	entryPoint	keep	The original supplies the qualified transition-update or shared-display-draw function as the task entry point.
+param	ClanPub_HandleMessage|param:Task_Create|c	stackBytes	keep	The supplied zero selects Task_Create's direct-callback path without a stack allocation.
+param	ClanPub_HandleMessage|param:Task_Create|d	taskId	keep	The original supplies 0xa4 through this wide declaration into Task_Create's signed halfword ordering ID.
+param	ClanPub_HandleMessage|param:Task_Kill|a	task	keep	The original passes each nonzero stored task handle to Task_Kill before clearing its field.
+param	ClanPub_HandleMessage|param:ClanPub_UpdateEntries|a	clanPubWindow	keep	The receiver updates this window's entry count and 0x7c-stride entry records.
+param	ClanPub_HandleMessage|param:ClanPub_SetState|a	clanPubWindow	keep	The original forwards the current ClanPub window to its state setter.
+param	ClanPub_HandleMessage|param:ClanPub_SetState|b	state	keep	The original forwards state two or the nonzero state returned by ProcessState as the next state.
+param	ClanPub_HandleMessage|param:ClanPub_ProcessState|a	clanPubWindow	keep	The original state processor reads this ClanPub window and returns the next state passed to SetState.
+param	ClanPub_HandleMessage|param:MenuGraphics_RequestUnitSelection|a	requestedUnit	keep	The original forwards the stored requested unit into the unit-selection lookup and strip-scroll request.

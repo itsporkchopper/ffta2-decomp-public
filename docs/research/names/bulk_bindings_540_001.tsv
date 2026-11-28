@@ -1,0 +1,75 @@
+field	SaveMenu_WriteSlot|field:C.cb|cb	yieldCallback	keep	The original loads task offset 0xc and invokes this callback with 8 after overwrite confirmation.
+type	SaveMenu_WriteSlot|type|C	SaveMenuWriteTaskContextView	keep	This declared 0x10-byte task prefix exposes only the original wait callback at 0xc.
+type	SaveMenu_WriteSlot|type|D	SaveSlotSummaryCopyView	keep	The original copies all 0x24 summary bytes while this private view preserves mixed and unclassified members.
+field	SaveMenu_WriteSlot|field:Rec.b4|b4	payloadRecordPresent	keep	The original sets this byte for new payload records and slot lookup requires its signed byte load to be nonzero.
+field	SaveMenu_WriteSlot|field:Rec.b5|b5	availableForWrite	keep	The original free-record scan selects this nonzero byte and allocation clears it while retiring an overwritten record sets it.
+field	SaveMenu_WriteSlot|field:Rec.b6|b6	saveSlotIndex	keep	The original stores the selected slot through signed-byte narrowing and lookup compares the signed record byte.
+field	SaveMenu_WriteSlot|field:Rec.b7|b7	secondaryPayloadIndex	keep	The original stores minus one here and the linked-slot loader reads this signed byte as the secondary-payload index.
+field	SaveMenu_WriteSlot|field:Rec.d|d	slotSummary	keep	The original builds and copies the complete 0x24-byte summary beginning at record offset 0x8.
+type	SaveMenu_WriteSlot|type|Rec	SaveDirectoryPayloadRecordView	keep	The original directory helpers scan four 0x2c-byte records containing state bytes, signed indices and the 0x24-byte summary.
+field	SaveMenu_WriteSlot|field:Buf.h0|h0	checksumBytes	keep	The original validator saves and clears this four-byte checksum field and the directory writer regenerates it.
+field	SaveMenu_WriteSlot|field:Buf.count|count	directorySequence	keep	The original increments this unsigned word and compares corresponding words across the two directory blocks.
+field	SaveMenu_WriteSlot|field:Buf.hA|hA	rememberedSlotIndex	keep	The original stores the selected slot in this signed byte and summary loading consults it when remembered selection is unset.
+field	SaveMenu_WriteSlot|field:Buf.rec|rec	payloadRecords	keep	The original indexes four payload records from block offset 0x2c at a 0x2c stride.
+type	SaveMenu_WriteSlot|type|Buf	SaveDirectoryBlockView	keep	The original validates and commits each complete 0xdc-byte directory block containing its four payload records.
+field	SaveMenu_WriteSlot|field:E.w0|w0	summaryPresent	keep	The original sets this cache word after copying a summary and the slot-row renderer tests it before displaying saved-slot data.
+field	SaveMenu_WriteSlot|field:E.d|d	slotSummary	keep	The original copies the complete 0x24-byte payload-record summary after the cached entry presence word.
+type	SaveMenu_WriteSlot|type|E	SaveMenuCachedSlotSummaryView	keep	The original cache stride is 0x28 bytes containing a presence word and the complete 0x24-byte summary.
+field	SaveMenu_WriteSlot|field:G.w20|w20	selectedSlotIndex	keep	The original selector updates menu offset 0x20 and the slot-row renderer uses it as the signed selected index.
+field	SaveMenu_WriteSlot|field:G.buf|buf	directoryBlocks	keep	The original reads 0x1b8 bytes into menu offset 0x34 as two 0xdc-byte directory blocks.
+field	SaveMenu_WriteSlot|field:G.e|e	cachedSlotSummaries	keep	The original addresses cached summaries at menu offset 0x1ec with a 0x28-byte stride while retaining the one-entry declaration.
+type	SaveMenu_WriteSlot|type|G	SaveMenuSlotWriteRuntimePrefixView	keep	This private prefix projects original directory and cache accesses while preserving intervening raw fields and the declared cache extent.
+param	SaveMenu_WriteSlot|param:SaveMenu_SelectSlot|c	taskContext	keep	The original selector invokes this task callback while waiting for navigation or confirmation.
+param	SaveMenu_WriteSlot|param:SaveMenu_SelectSlot|a	mode	keep	The original selector allows direct confirmation in mode 1 and otherwise requires a present cached summary.
+param	SaveMenu_WriteSlot|param:SaveMenu_SelectSlot|b	initialSlotIndex	keep	The original selector initializes navigation from this supplied index and returns the selected index or minus one.
+param	SaveMenu_WriteSlot|param:SaveMenu_ReadDirectoryBlocks|c	taskContext	keep	The original read wrapper forwards this task context to the blocking backup wait path.
+param	SaveMenu_WriteSlot|param:SaveMenu_ReadDirectoryBlocks|buf	directoryBlocksOut	keep	The original read wrapper fills this destination with exactly 0x1b8 bytes for both directory blocks.
+param	SaveMenu_WriteSlot|param:SaveMenu_ReadDirectoryBlocks|p	backupLockIdAddress	keep	The original read wrapper forwards this address to the backup reader that loads its lock ID as a halfword.
+param	SaveMenu_WriteSlot|param:SaveMenu_ShowTerminalMessage|c	taskContext	keep	The original receiver forwards this task context to the prompt and then invokes its callback indefinitely.
+param	SaveMenu_WriteSlot|param:SaveMenu_ShowTerminalMessage|a	messageId	keep	The original receiver forwards this value as the terminal prompt message identifier.
+param	SaveMenu_WriteSlot|param:SaveMenu_GetLatestDirectoryIndex|buf	directoryBlocks	keep	The original receiver compares unsigned sequence words at pair offsets 0x4 and 0xe0.
+param	SaveMenu_WriteSlot|param:SaveMenu_ValidateDirectoryBlock|e	directoryBlock	keep	The original validator checks this complete 0xdc-byte block and clears its checksum word during validation.
+param	SaveMenu_WriteSlot|param:SaveMenu_ValidateDirectoryBlock|p	validationErrorOut	keep	The original validator optionally writes zero or signature, availability and checksum error codes through this word output.
+param	SaveMenu_WriteSlot|param:SaveMenu_InitializeDirectoryBlock|e	directoryBlock	keep	The original initializer clears this complete 0xdc-byte directory block before initializing its four records.
+param	SaveMenu_WriteSlot|param:SaveMenu_InitializeDirectoryBlock|a	saveSlotIndex	keep	The original initializer signed-narrows this slot into the first record and conditionally into the remembered-slot byte.
+param	SaveMenu_WriteSlot|param:SaveMenu_InitializeDirectoryBlock|b	secondaryPayloadIndex	keep	The original initializer stores this argument's low byte as the signed secondary-payload index with minus one retained.
+param	SaveMenu_WriteSlot|param:SaveMenu_BuildSlotSummary|p	summaryOut	keep	The original builder writes summary members through this destination and the caller copies the complete 0x24-byte view.
+param	SaveMenu_WriteSlot|param:SaveMenu_BuildSlotSummary|a	returnSceneId	keep	The original builder stores the low byte at summary 0x1e and slot loading copies that signed byte into gSaveMenuReturnSceneId.
+param	SaveMenu_WriteSlot|param:SaveMenu_FindSlotPayloadIndex|e	directoryBlock	keep	The original lookup scans this block's four records beginning at offset 0x2c.
+param	SaveMenu_WriteSlot|param:SaveMenu_FindSlotPayloadIndex|a	saveSlotIndex	keep	The original lookup compares this slot against the signed slot byte of present nonreusable records.
+param	SaveMenu_WriteSlot|param:Text_SetPrimaryArgument|a	value	keep	The original passes the one-based selected slot as the primary text-substitution argument.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteDirectoryBlock|c	taskContext	keep	The original directory writer forwards this task context to the blocking backup writer.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteDirectoryBlock|e	directoryBlock	keep	The original writer clears and regenerates this block's checksum before writing 0xdc bytes.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteDirectoryBlock|n	directoryIndex	keep	The original writer multiplies this index by 0xdc to choose the physical backup destination.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteDirectoryBlock|p	backupLockIdAddress	keep	The original writer forwards this address to the backup writer's halfword lock-ID load.
+param	SaveMenu_WriteSlot|param:SaveMenu_FindFreePayloadIndex|b	directoryBlock	keep	The original receiver scans this block's four reuse bytes and still returns four when none is available.
+param	SaveMenu_WriteSlot|param:SaveMenu_OpenMessageWindow|c	taskContext	keep	The original receiver invokes this task callback until the progress window reaches its open state.
+param	SaveMenu_WriteSlot|param:SaveMenu_OpenMessageWindow|a	messageId	keep	The original receiver narrows this value to the message ID passed to Msg_CopyRecord.
+param	SaveMenu_WriteSlot|param:SaveMenu_OpenMessageWindow|b	yPlacementOperand	keep	The original receiver stores the low halfword as the signed Y-placement operand in the window constructor parameters.
+param	SaveMenu_WriteSlot|param:SaveMenu_EncodeMainPayload|a	encodedPayloadOut	keep	The original encoder writes a header and encoded 0x3400-byte body into this destination.
+param	SaveMenu_WriteSlot|param:SaveMenu_EncodeMainPayload|b	mainSaveBlock	keep	The original encoder copies 0x3400 bytes from this main save block before encoding the destination body.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteEncodedMainPayload|c	taskContext	keep	The original payload wrapper forwards this task context to the blocking backup writer.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteEncodedMainPayload|k	payloadIndex	keep	The original wrapper computes backup offset 0x1b8 plus this unchecked index times 0x3408.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteEncodedMainPayload|p	encodedPayload	keep	The original wrapper forwards this encoded buffer as the source of a 0x3408-byte write.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteEncodedMainPayload|q	backupLockIdAddress	keep	The original wrapper forwards this address to the blocking writer's backup-lock halfword.
+param	SaveMenu_WriteSlot|param:SaveMenu_HandleWriteError|c	taskContext	keep	The original error receiver retains this task context for window cleanup and the terminal error prompt.
+param	SaveMenu_WriteSlot|param:SaveMenu_HandleWriteError|p	messageWindowIdInOut	keep	The original error receiver forwards this window-ID pointer to Obj_CloseAndDestroy and ignores the extra third argument.
+param	SaveMenu_WriteSlot|param:Obj_CloseAndDestroy|c	taskContext	keep	The original receiver invokes this task callback while waiting for the window close state.
+param	SaveMenu_WriteSlot|param:Obj_CloseAndDestroy|p	windowIdInOut	keep	The original receiver reads the window ID through this pointer and forwards that same pointer to destruction.
+param	SaveMenu_WriteSlot|param:Obj_CloseAndDestroy|a	skipCloseRequest	keep	The original receiver requests closing only when this argument is zero before waiting and destroying the window.
+param	SaveMenu_WriteSlot|param:SaveMenu_ShowMessageAndWait|c	taskContext	keep	The original wrapper forwards this task context to the message wait receiver.
+param	SaveMenu_WriteSlot|param:SaveMenu_ShowMessageAndWait|a	messageId	keep	The original wrapper forwards this value as the completion prompt message ID.
+param	SaveMenu_WriteSlot|param:SaveMenu_SetRememberedSlotIndex|a	slotIndex	keep	The original signed-byte argument stores the selected slot in remembered-selection storage.
+param	SaveMenu_WriteSlot|param:SaveMenu_SetOperationStatus|a	status	keep	The original setter stores the supplied status in its operation-status byte.
+param	SaveMenu_WriteSlot|param:SaveMenu_WriteSlot|c	taskContext	keep	The original retains this task context for overwrite delay and all selection, message and backup wait paths.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line80|localc	directoryValidationError	keep	The original passes this stack word to the validator as its error output and branches on the separate return value.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line81|local8	progressWindowId	keep	The original stores the progress-window ID here and passes its address through success or error cleanup.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line82|idx	selectedSlotIndex	keep	The original retains the remembered or selected signed slot index and returns early when selection is negative.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line83|n	latestDirectoryIndex	keep	The original latest-directory selector returns this index used to choose the current block and alternate destination.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line84|x	existingPayloadIndex	keep	The original slot lookup returns this payload index controlling overwrite confirmation and old-record retirement.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line85|k	newPayloadIndex	keep	The original free-record scan or initializer supplies this index for the new record and encoded payload write.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line86|flag	rewriteOriginalDirectoryPending	keep	The original sets this flag for initialization or sequence wrap and then rewrites the original directory with sequence zero after alternate commit.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line87|b	directoryBlock	keep	The original begins at the directory pair and advances this pointer by the selected 0xdc-byte block index.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line88|r	newPayloadRecord	keep	The original assigns this pointer to the new payload record before setting its state and signed slot bytes.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line89|d	slotSummary	keep	The original builds the new record summary through this pointer and later copies its full 0x24 bytes into the display cache.
+local	SaveMenu_WriteSlot|local:SaveMenu_WriteSlot:line90|v	progressMessageId	keep	The original existing-payload test selects the progress message identifier stored in this scalar.
