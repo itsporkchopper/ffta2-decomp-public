@@ -39,7 +39,7 @@ extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
 extern s32 HitRects_FindFilteredIndexAt(u8 *p, s32 x, s32 y, s32 k);
 extern s32 HitRects_HasOtherHitAt(u8 *p, s32 x, s32 y);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_020b3ce8(UiListNavigationView *o);
+extern s32 UiList_GetTopRowStartIndex(UiListNavigationView *o);
 extern s32 UiList_SetCursorAndScrollFromIndices(UiListNavigationView *o, s32 a, s32 b);
 extern s32 UiList_UpdateScrollOffset(UiListNavigationView *o, s32 a, s32 b);
 extern s32 func_020b3c50(UiListNavigationView *o, s32 r);
@@ -111,7 +111,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
         }
     }
     if (r6 == -1) goto L3fc4;
-    n = func_020b3ce8(list);
+    n = UiList_GetTopRowStartIndex(list);
     if (n + r6 != posB(list)) {
         changed = 1;
         if (UiList_SetCursorAndScrollFromIndices(list, n, n + r6) != 0) {
