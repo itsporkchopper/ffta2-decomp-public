@@ -1,0 +1,32 @@
+type	UiList_DrawItems|type|R	UiListClipRect	keep	The declared eight-byte rectangle matches the original signed X and Y origins with unsigned width and height used by UiRect_TestOverlap.
+field	UiList_DrawItems|field:R.w|w	width	keep	The original overlap receiver adds this unsigned halfword width to the signed rectangle X origin.
+field	UiList_DrawItems|field:R.h|h	height	keep	The original overlap receiver adds this unsigned halfword height to the signed rectangle Y origin.
+field	UiList_DrawItems|field:UiRenderContextView.f32|f32	elementYOffset	keep	The original element renderers add this signed halfword at render-context offset 0x32 to element Y.
+field	UiList_DrawItems|field:UiRenderContextView.f34|f34	drawDepth	keep	The original element renderers negate this word for Z placement while UiElements_Draw decreases it by 100 per processed draw element.
+field	UiList_DrawItems|field:UiRenderContextView.f38|f38	renderCounter	keep	The original UiElements_Draw increments this word and the list retains the greatest resulting value for the parent context.
+field	UiList_DrawItems|field:UiListRenderObjectView.f1c|f1c	xOffset	keep	The original adds this signed halfword to viewport X when initializing and restarting each cell row.
+field	UiList_DrawItems|field:UiListRenderObjectView.f1e|f1e	yOffset	keep	The original adds this signed halfword to viewport Y when initializing the cell rectangle.
+field	UiList_DrawItems|field:UiListRenderObjectView.f3c|f3c	capturedElementDepth	keep	The original element-storage offset 0x18 aliases this render-object word and receives marked element depth while this routine retains its 0xffff sentinel.
+field	UiList_DrawItems|field:UiListRenderObjectView.f44|f44	elementYOffset	keep	The original sign-extends bits 4 through 11 of render-object word 0x40 into the cell-context signed Y offset.
+field	UiList_DrawItems|field:UiListDrawView.fb0|fb0	scrollbarDepthBase	keep	The original writes captured element depth or minimum cell depth here and UiList_RenderHandler negates it for scrollbar Z translation.
+param	UiList_DrawItems|param:UiRect_TestOverlap|a	firstRect	keep	The original supplies the viewport rectangle first to the signed-origin overlap receiver.
+param	UiList_DrawItems|param:UiRect_TestOverlap|b	secondRect	keep	The original supplies the current cell rectangle second to the signed-origin overlap receiver.
+param	UiList_DrawItems|param:UiElements_RestoreEnabledFlags|p	elementStorage	keep	The original supplies render-object offset 0x24 to the receiver that restores descriptor-defined enabled bits.
+param	UiList_DrawItems|param:UiElements_Draw|a	elementStorage	keep	The original supplies render-object offset 0x24 as the storage whose element pointer table UiElements_Draw traverses.
+param	UiList_DrawItems|param:UiElements_Draw|b	renderContext	keep	The original supplies the copied cell context whose draw depth and render counter the element receiver updates.
+param	UiList_DrawItems|param:UiElements_Draw|x	offsetX	keep	The original narrows the column-width product to a signed halfword before forwarding this horizontal draw offset.
+param	UiList_DrawItems|param:UiElements_Draw|y	offsetY	keep	The original narrows the row-height product to a signed halfword before forwarding this vertical draw offset.
+param	UiList_DrawItems|param:UiElements_Draw|z	xyScaleFx12	keep	The original supplies 0x1000 as XY scale and UiElements_Draw uses that unity value for screen clipping.
+param	UiList_DrawItems|param:UiList_DrawItems|self	renderObject	keep	The original render handler passes this render object containing the element storage, offsets and processed-cell byte.
+param	UiList_DrawItems|param:UiList_DrawItems|list	listWidget	keep	The original render handler passes this list widget containing signed grid dimensions, item count and draw callback.
+local	UiList_DrawItems|local:UiList_DrawItems:line67|t14	rowOffsetY	keep	The original multiplies signed cell height by the row index for matrix translation and narrowed element-draw Y placement.
+local	UiList_DrawItems|local:UiList_DrawItems:line69|px	columnOffsetX	keep	The original multiplies signed cell width by the column index for matrix translation and narrowed element-draw X placement.
+local	UiList_DrawItems|local:UiList_DrawItems:line72|elements	elementStorage	keep	The original derives this storage address at render-object offset 0x24 for enabled restoration, callback input and element drawing.
+local	UiList_DrawItems|local:UiList_DrawItems:line73|maxA	minimumDrawDepth	keep	The original retains the least cell draw-depth value and merges it back into the parent context after traversal.
+local	UiList_DrawItems|local:UiList_DrawItems:line74|maxB	maximumRenderCounter	keep	The original retains the greatest cell render-counter value and merges it back into the parent context after traversal.
+local	UiList_DrawItems|local:UiList_DrawItems:line75|cb	drawCallback	keep	The original loads this callback from list offset 0xc8 and a false return counts the cell while skipping drawing and rectangle-X advancement.
+local	UiList_DrawItems|local:UiList_DrawItems:line77|idx	itemIndex	keep	The original increments this flattened index per grid cell and compares it with the signed item count before invoking the callback.
+local	UiList_DrawItems|local:UiList_DrawItems:line83|x	viewportXBits	keep	The original loads list X as an unsigned halfword and preserves those bits when storing the signed viewport X origin.
+local	UiList_DrawItems|local:UiList_DrawItems:line83|y	viewportYBits	keep	The original loads list Y as an unsigned halfword and preserves those bits when storing the signed viewport Y origin.
+local	UiList_DrawItems|local:UiList_DrawItems:line85|w	viewportWidth	keep	The original copies the unsigned list width halfword to the viewport rectangle used for overlap testing.
+local	UiList_DrawItems|local:UiList_DrawItems:line85|h	viewportHeight	keep	The original copies the unsigned list height halfword to the viewport rectangle used for overlap testing.

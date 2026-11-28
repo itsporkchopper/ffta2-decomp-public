@@ -1,0 +1,47 @@
+field	Graphics_SubtractRectsFromColorQuad|field:R.x0|x0	minimumX	keep	The original LDRSH at rectangle offset 0 supplies the lower X bound for coverage and overlap comparisons.
+field	Graphics_SubtractRectsFromColorQuad|field:R.y0|y0	minimumY	keep	The original signed halfword at rectangle offset 2 supplies the lower Y bound for coverage and overlap comparisons.
+field	Graphics_SubtractRectsFromColorQuad|field:R.x1|x1	maximumX	keep	The original signed halfword at rectangle offset 4 supplies the upper X bound for coverage and overlap comparisons.
+field	Graphics_SubtractRectsFromColorQuad|field:R.y1|y1	maximumY	keep	The original signed halfword at rectangle offset 6 supplies the upper Y bound for coverage and overlap comparisons.
+type	Graphics_SubtractRectsFromColorQuad|type|R	GraphicsCutoutRectangleView	keep	The original walks eight-byte exclusion records containing four signed halfword bounds.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.x0|x0	vertex0X	keep	The original signed halfword at offset 0x0 becomes vertex 0 X in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.x1|x1	vertex1X	keep	The original signed halfword at offset 0x2 becomes vertex 1 X in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.x2|x2	vertex2X	keep	The original signed halfword at offset 0x4 becomes vertex 2 X in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.x3|x3	vertex3X	keep	The original signed halfword at offset 0x6 becomes vertex 3 X in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.y0|y0	vertex0Y	keep	The original signed halfword at offset 0x8 becomes vertex 0 Y in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.y1|y1	vertex1Y	keep	The original signed halfword at offset 0xa becomes vertex 1 Y in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.y2|y2	vertex2Y	keep	The original signed halfword at offset 0xc becomes vertex 2 Y in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.y3|y3	vertex3Y	keep	The original signed halfword at offset 0xe becomes vertex 3 Y in the backdrop renderer's four-vertex emission loop.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.c0|c0	vertex0ColorRgb555	keep	The original halfword at offset 0x10 supplies vertex 0 color to RGB555 interpolation and the backdrop GPU color write.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.c1|c1	vertex1ColorRgb555	keep	The original halfword at offset 0x12 supplies vertex 1 color to RGB555 interpolation and the backdrop GPU color write.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.c2|c2	vertex2ColorRgb555	keep	The original halfword at offset 0x14 supplies vertex 2 color to RGB555 interpolation and the backdrop GPU color write.
+field	Graphics_SubtractRectsFromColorQuad|field:Q.c3|c3	vertex3ColorRgb555	keep	The original halfword at offset 0x16 supplies vertex 3 color to RGB555 interpolation and the backdrop GPU color write.
+type	Graphics_SubtractRectsFromColorQuad|type|Q	GraphicsSplitColorQuadView	keep	The original copies and advances 0x38 bytes while each split initializes only the 0x18-byte coordinate and color prefix.
+param	Graphics_SubtractRectsFromColorQuad|param:MI_CpuCopy8|a	source	keep	The original passes the surviving input record in r0 to MI_CpuCopy8.
+param	Graphics_SubtractRectsFromColorQuad|param:MI_CpuCopy8|b	destination	keep	The original passes the current output address in r1 to MI_CpuCopy8.
+param	Graphics_SubtractRectsFromColorQuad|param:MI_CpuCopy8|n	byteCount	keep	The original passes 0x38 in r2 as the copy length.
+param	Graphics_SubtractRectsFromColorQuad|param:Color_InterpolateRgb555|a	startColor	keep	The original interpolator extracts three five-bit components from its first operand before adding interpolated differences.
+param	Graphics_SubtractRectsFromColorQuad|param:Color_InterpolateRgb555|b	endColor	keep	The original interpolator subtracts the first color components from the second color components.
+param	Graphics_SubtractRectsFromColorQuad|param:Color_InterpolateRgb555|c	interpolationSpan	keep	The original uses signed edge length as the divisor for the split-color component interpolation.
+param	Graphics_SubtractRectsFromColorQuad|param:Color_InterpolateRgb555|d	interpolationOffset	keep	The original multiplies component differences by its fourth operand before signed division.
+param	Graphics_SubtractRectsFromColorQuad|param:Graphics_SubtractRectsFromColorQuad|q	inputQuad	keep	The original reads this record for coverage and split tests and copies it when emitting a surviving piece.
+param	Graphics_SubtractRectsFromColorQuad|param:Graphics_SubtractRectsFromColorQuad|rects	cutoutRectangles	keep	The original rescans the same eight-byte rectangle array for both recursively generated pieces.
+param	Graphics_SubtractRectsFromColorQuad|param:Graphics_SubtractRectsFromColorQuad|n	cutoutRectangleCount	keep	The original uses this signed count for both rectangle scans without bounding the output cursor.
+param	Graphics_SubtractRectsFromColorQuad|param:Graphics_SubtractRectsFromColorQuad|out	outputCursor	keep	The original returns this cursor unchanged for full exclusion and threads recursive returns before 0x38-byte emission advances.
+param	Graphics_SubtractRectsFromColorQuad|param:Graphics_SubtractRectsFromColorQuad|o	outputCursor	keep	The original returns this cursor unchanged for full exclusion and threads recursive returns before 0x38-byte emission advances.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line15|den	interpolationSpan	keep	The original uses signed edge length as the divisor for the split-color component interpolation.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line16|t	splitOffset	keep	The original subtracts the input minimum coordinate from the selected cut boundary before interpolation.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line17|rx0	cutoutMinimumX	keep	The original loads this signed lower X bound for overlap rejection and X-coordinate splitting.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line18|ry0	cutoutMinimumY	keep	The original loads this signed lower Y bound for overlap rejection and Y-coordinate splitting.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line19|rx1	cutoutMaximumX	keep	The original loads this signed upper X bound for overlap rejection and X-coordinate splitting.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line20|p2	secondSplitQuad	keep	The original initializes this second piece's coordinate and color prefix and recurses on it after the first piece.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line21|ry1	cutoutMaximumY	keep	The original loads this signed upper Y bound for overlap rejection and Y-coordinate splitting.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line22|c3n	splitVertex3Color	keep	The original places this horizontal interpolation result at first-piece vertex 3 and second-piece vertex 0.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line23|i	rectangleIndex	keep	The original signed loop index selects eight-byte rectangle records in both passes.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line24|c2n	splitVertex2Color	keep	The original stores this interpolated boundary color at first-piece vertex 2 in all four split branches.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line25|p1	firstSplitQuad	keep	The original initializes this first piece's coordinate and color prefix and feeds its recursive return into the second call.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line26|c1n	splitVertex1Color	keep	The original places this vertical interpolation result at first-piece vertex 1 and second-piece vertex 0.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line32|ax	coverageMinimumX	keep	The original retains the signed rectangle lower X bound for the complete-coverage comparison.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line33|r	coverageRectangle	keep	The original retains the current eight-byte rectangle address while reading its remaining coverage bounds.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line34|bx	coverageMaximumX	keep	The original retains the signed rectangle upper X bound for the complete-coverage comparison.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line36|ay	coverageMinimumY	keep	The original reads this signed lower Y bound after complete X coverage succeeds.
+local	Graphics_SubtractRectsFromColorQuad|local:Graphics_SubtractRectsFromColorQuad:line37|by	coverageMaximumY	keep	The original compares this signed upper Y bound before returning the unchanged cursor for complete coverage.
