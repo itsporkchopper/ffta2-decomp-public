@@ -328,7 +328,7 @@ gMenuWidgetTextChoiceTransitionStorage kind:data(any) addr:0x021425da
 gMenuWidgetOptionalTextSuffixMessageIds kind:data(any) addr:0x021425ea
 gMenuWidgetListViewportElementIds kind:data(any) addr:0x021425f8
 gMenuWidgetListTransitionPrefixStorage kind:data(any) addr:0x021425fe
-data_ov007_0214260c kind:data(any) addr:0x0214260c
+gMenuWidgetContentListsVisibilityElementIdLookupBase kind:data(any) addr:0x0214260c
 gMenuWidgetContentPanelVisibilityElementIds kind:data(any) addr:0x0214260e
 gMenuWidgetContentPanelTransitions kind:data(any) addr:0x02142612
 gMenuWidgetTextRowTransitionStorage kind:data(any) addr:0x02142622

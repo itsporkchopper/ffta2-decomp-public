@@ -6414,7 +6414,7 @@ gMenuWidgetTimedEntryFlowLoadDescriptors kind:data(any) addr:0x0211b3f4
 gUiWindowEntryResultCounterElementIds kind:data(any) addr:0x0211b494
 gUiWindowSegmentedPageVariantZeroRecordPrefix kind:data(any) addr:0x0211b4c4
 gUiWindowSegmentedPageVariantOneRecordPrefix kind:data(any) addr:0x0211b53c
-data_0211b594 kind:data(any) addr:0x0211b594
+gUiWindowSegmentedTextVariantElementIdLookupBase kind:data(any) addr:0x0211b594
 gUiWindowSegmentedTextVariantElementIds kind:data(any) addr:0x0211b5d6
 gUiWindowSegmentedTextTransitionPreset kind:data(any) addr:0x0211b5e2
 data_0211b5f2 kind:data(any) addr:0x0211b5f2
