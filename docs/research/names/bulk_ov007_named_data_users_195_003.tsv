@@ -1,0 +1,1 @@
+data	data_ov007_02142778	gMenuWidgetPanelDisplayVariantPaletteIndexBase	keep	The landing ELF retains the exact one-byte base at 0x02142778, and original OV007 literal 0x02138df4 indexes only guarded variants 1..5 through the separate +1 palette array before STRB at image+0x1c, preserving unread slot zero and both neighbors.

@@ -1,0 +1,27 @@
+field	UiElement_SetAssociatedImageWidthPercent|field:A.f4|f4	elementIndex	keep	The original LDRB at descriptor offset 0x4 selects the storage-array position before adding one.
+type	UiElement_SetAssociatedImageWidthPercent|type|A	UiAssociatedImageWidthDescriptorIndexPrefixView	keep	This five-byte descriptor view contains the original byte index at 0x4 and four unchanged raw leading bytes.
+field	UiElement_SetAssociatedImageWidthPercent|field:B.f4|f4	elementAddresses	keep	The original LDR at storage offset 0x4 supplies the array of word-sized element addresses.
+type	UiElement_SetAssociatedImageWidthPercent|type|B	UiAssociatedImageWidthStoragePrefixView	keep	This eight-byte storage prefix contains the array pointer at 0x4 and retains its unrelated leading word.
+field	UiElement_SetAssociatedImageWidthPercent|field:C.a|a	descriptor	keep	The original element word at 0x0 supplies the descriptor whose byte at 0x4 selects the storage index.
+field	UiElement_SetAssociatedImageWidthPercent|field:C.b|b	elementStorage	keep	The original element word at 0x4 supplies storage containing the element-address array.
+type	UiElement_SetAssociatedImageWidthPercent|type|C	UiAssociatedImageWidthElementPrefixView	keep	This eight-byte element prefix consists of the two links used by the original associated-image lookup.
+param	UiElement_SetAssociatedImageWidthPercent|param:UiElement_SetAssociatedImageWidthPercent|c	element	keep	The original r0 supplies the descriptor and storage links used to retrieve the fourth following element.
+param	UiElement_SetAssociatedImageWidthPercent|param:UiElement_SetAssociatedImageWidthPercent|x	widthPercent	keep	The original r1 passes unchanged to UiImage_SetWidthPercent, which multiplies descriptor width and divides by 100 before halfword storage.
+local	UiElement_SetAssociatedImageWidthPercent|local:UiElement_SetAssociatedImageWidthPercent:line8|t	followingElementAddresses	keep	The original pointer starts one array entry after the descriptor index and reads its unchecked word at 0xc.
+local	UiElement_UpdateImagePolygonIds|local:UiElement_UpdateImagePolygonIds:line11|i	associatedElementIndex	keep	The original signed loop index visits following array entries and updates polygon IDs only for kind 2.
+local	UiElement_UpdateImagePolygonIds|local:UiElement_UpdateImagePolygonIds:line12|base	firstAssociatedElementIndex	keep	The original descriptor byte plus one sets both the first loop index and the base of the halfword span limit.
+local	UiElement_ClearImagePolygonIds|local:UiElement_ClearImagePolygonIds:line11|i	associatedElementIndex	keep	The original signed loop index visits following array entries and clears polygon IDs only for kind 2.
+local	UiElement_ClearImagePolygonIds|local:UiElement_ClearImagePolygonIds:line12|base	firstAssociatedElementIndex	keep	The original descriptor byte plus one sets both the first loop index and the base of the halfword span limit.
+field	UiElement_SetIntensityWeight|field:O.f8_1|f8_1	intensityWeight	keep	The original low-five-bit value occupies control bits 8 through 15, which UiElements_Draw multiplies by context intensity at 0x3d.
+type	UiElement_SetIntensityWeight|type|O	UiElementIntensityPrefixView	keep	This 0x20-byte private prefix retains unrelated storage while naming only the intensity byte in its control word.
+param	UiElement_SetIntensityWeight|param:UiElement_SetIntensityWeight|o	element	keep	The original r0 points to the element whose control word at 0x8 receives the intensity byte.
+param	UiElement_SetIntensityWeight|param:UiElement_SetIntensityWeight|v	intensityWeight	keep	The original r1 is masked with 0x1f before replacing the intensity byte in control bits 8 through 15.
+field	UiElement_SetColor|field:O.h1e|h1e	color	keep	The original STRH at 0x1e stores the UiColor_Get result consumed as tint color by UiImage_DrawQuad.
+type	UiElement_SetColor|type|O	UiElementColorPrefixView	keep	This 0x20-byte private setter view exposes the color halfword at 0x1e and retains all other fields raw.
+param	UiElement_SetColor|param:UiColor_Get|a	colorIndex	keep	The original UiColor_Get receiver checks r0 against signed bounds and indexes a halfword color table.
+param	UiElement_SetColor|param:UiElement_SetColor|o	element	keep	The original r0 receives the looked-up color through a halfword store at element offset 0x1e.
+param	UiElement_SetColor|param:UiElement_SetColor|v	colorIndex	keep	The original r1 becomes UiColor_Get input unchanged while this declaration retains its unsigned carrier.
+param	ItemSelect_SetWindowInputEnabled|param:ItemSelect_SetInputEnabled|p	selectorWindow	keep	The original forwarded r0 selects the window whose input-disabled bit at 0x80 and child list panel at 0x3fc are updated.
+param	ItemSelect_SetWindowInputEnabled|param:ItemSelect_SetInputEnabled|a	enabled	keep	The original signed r1 controls zero-disabled behavior and passes unchanged onward to the list-panel input setter.
+param	ItemSelect_SetWindowInputEnabled|param:ItemSelect_SetWindowInputEnabled|o	selectorWindow	keep	The original wrapper checks r0 for null and kind byte 0x13 before forwarding the selector window.
+param	ItemSelect_SetWindowInputEnabled|param:ItemSelect_SetWindowInputEnabled|a	enabled	keep	The original signed r1 passes unchanged through the kind guard to ItemSelect_SetInputEnabled.

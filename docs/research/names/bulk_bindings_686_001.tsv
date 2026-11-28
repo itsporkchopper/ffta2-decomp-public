@@ -1,0 +1,70 @@
+field	UiElement_SetOpacityWeightWithChildren|field:Fl.id|id	opacityWeight	keep	Original stores replace control byte 0x8 with the low five input bits and the renderer multiplies that byte into opacity.
+type	UiElement_SetOpacityWeightWithChildren|type|Ch	UiOpacityElementControlPrefixView	keep	The exact twelve-byte following-element prefix retains its first two words and the updated control word at 0x8.
+field	UiElement_SetOpacityWeightWithChildren|field:D.f4|f4	elementIndex	keep	Original descriptor byte 4 supplies the storage index used to locate following associated elements.
+type	UiElement_SetOpacityWeightWithChildren|type|D	UiOpacityDescriptorIndexPrefixView	keep	The exact five-byte descriptor prefix exposes its byte-4 index while retaining its leading bytes raw.
+field	UiElement_SetOpacityWeightWithChildren|field:X.arr|arr	elements	keep	Original owner+4 supplies the element-pointer array indexed during opacity propagation.
+type	UiElement_SetOpacityWeightWithChildren|type|X	UiOpacityElementStoragePrefixView	keep	The exact eight-byte storage prefix exposes the pointer array at offset 4 and retains its leading word.
+field	UiElement_SetOpacityWeightWithChildren|field:O.d|d	descriptor	keep	Original element word zero supplies the descriptor containing the storage index.
+field	UiElement_SetOpacityWeightWithChildren|field:O.x|x	elementStorage	keep	Original element word one supplies the owner containing the element-pointer array.
+field	UiElement_SetOpacityWeightWithChildren|field:O.f1e|f1e	associatedRecordSpan	keep	Original LDRH at 0x1e bounds the following-record traversal using the span stored by layout construction.
+type	UiElement_SetOpacityWeightWithChildren|type|O	UiOpacityElementSpanPrefixView	keep	The exact 0x20-byte prefix retains the descriptor, storage, control word and stored span with unrelated fields raw.
+param	UiElement_SetOpacityWeightWithChildren|param:UiElement_SetOpacityWeightWithChildren|o	element	keep	The original receiver gets its opacity byte updated before its following associated records.
+param	UiElement_SetOpacityWeightWithChildren|param:UiElement_SetOpacityWeightWithChildren|v	opacityWeight	keep	Original r1 is masked to 0x1f before the receiver and associated opacity-byte stores.
+local	UiElement_SetOpacityWeightWithChildren|local:UiElement_SetOpacityWeightWithChildren:line9|n	maskedOpacityWeight	keep	The original byte local holds the masked input used for every opacity update.
+local	UiElement_SetOpacityWeightWithChildren|local:UiElement_SetOpacityWeightWithChildren:line10|x	elementStorage	keep	The original local loads the owner that supplies following element pointers.
+local	UiElement_SetOpacityWeightWithChildren|local:UiElement_SetOpacityWeightWithChildren:line11|i	associatedElementIndex	keep	The original signed index advances through the receiver stored associated span.
+local	UiElement_SetOpacityWeightWithChildren|local:UiElement_SetOpacityWeightWithChildren:line12|base	firstAssociatedElementIndex	keep	The original descriptor index plus one supplies the first associated array position.
+field	UiElement_SetDimmedWithChildren|field:Fl.b27|b27	dimmed	keep	Original bit-27 insertion controls the renderer branch that halves intensity.
+type	UiElement_SetDimmedWithChildren|type|Ch	UiDimmingElementControlPrefixView	keep	The exact twelve-byte following-element prefix retains its first two words and control word at 0x8.
+field	UiElement_SetDimmedWithChildren|field:D.f4|f4	elementIndex	keep	Original descriptor byte 4 supplies the storage index used before dimming associated elements.
+type	UiElement_SetDimmedWithChildren|type|D	UiDimmingDescriptorIndexPrefixView	keep	The exact five-byte descriptor prefix exposes the byte-4 index and retains its preceding bytes raw.
+field	UiElement_SetDimmedWithChildren|field:X.arr|arr	elements	keep	Original owner+4 supplies the array visited during associated-element dimming.
+type	UiElement_SetDimmedWithChildren|type|X	UiDimmingElementStoragePrefixView	keep	The exact eight-byte storage prefix retains its leading word and exposes the element-pointer array.
+field	UiElement_SetDimmedWithChildren|field:O.d|d	descriptor	keep	Original element word zero supplies the descriptor used to locate following records.
+field	UiElement_SetDimmedWithChildren|field:O.x|x	elementStorage	keep	Original element word one supplies the owner holding the element-pointer array.
+field	UiElement_SetDimmedWithChildren|field:O.f1e|f1e	associatedRecordSpan	keep	Original halfword 0x1e bounds the dimming traversal over the layout-produced associated span.
+type	UiElement_SetDimmedWithChildren|type|O	UiDimmingElementSpanPrefixView	keep	The exact 0x20-byte prefix retains descriptor, storage, packed control and span without assigning roles to its gaps.
+param	UiElement_SetDimmedWithChildren|param:UiElement_SetDimmedWithChildren|o	element	keep	The original receiver receives bit-27 insertion before the same update visits following records.
+param	UiElement_SetDimmedWithChildren|param:UiElement_SetDimmedWithChildren|v	dimmed	keep	Original r1 contributes only its low bit to bit 27 without nonzero normalization.
+local	UiElement_SetDimmedWithChildren|local:UiElement_SetDimmedWithChildren:line9|x	elementStorage	keep	The original local loads the owner whose element array supplies associated records.
+local	UiElement_SetDimmedWithChildren|local:UiElement_SetDimmedWithChildren:line10|i	associatedElementIndex	keep	The original signed index advances from the first following element through the stored span.
+local	UiElement_SetDimmedWithChildren|local:UiElement_SetDimmedWithChildren:line11|base	firstAssociatedElementIndex	keep	Original descriptor index plus one supplies the first associated storage-array index.
+type	UiElement_ApplyImageListAttributes|type|M	UiImageAttributeListElementPrefixView	keep	The exact 0x20-byte list-element view retains kind-dependent image bytes and callback span with all gaps raw.
+field	UiElement_ApplyImageListAttributes|field:M.t|t	kind	keep	Original bits 19 through 21 distinguish callback-span skipping at kind one from image handling at kind two.
+field	UiElement_ApplyImageListAttributes|field:M.f1b|f1b	polygonId	keep	Original modes zero through two store image byte 0x1b which the renderer places in hardware polygon attributes.
+field	UiElement_ApplyImageListAttributes|field:M.f1c|f1c	paletteIndex	keep	Original mode three forwards the image to the palette setter whose byte store targets 0x1c.
+field	UiElement_ApplyImageListAttributes|field:M.f1e|f1e	associatedRecordSpan	keep	Original kind-one handling adds halfword 0x1e to the array index before the existing loop increment.
+param	UiElement_ApplyImageListAttributes|param:UiImage_SetPaletteIndex|m	imageElement	keep	Original mode three supplies the current kind-two image as the palette-setter receiver.
+param	UiElement_ApplyImageListAttributes|param:UiImage_SetPaletteIndex|v	paletteIndex	keep	Original mode three forwards this operand to the palette-index byte store at 0x1c.
+param	UiElement_ApplyImageListAttributes|param:UiElement_ApplyImageListAttributes|arr	elements	keep	The original first operand supplies the pointer array scanned for callback and image kinds.
+param	UiElement_ApplyImageListAttributes|param:UiElement_ApplyImageListAttributes|n	elementCount	keep	The original unsigned limit bounds the array scan including its stored-span skips.
+param	UiElement_ApplyImageListAttributes|param:UiElement_ApplyImageListAttributes|m	attributeMode	keep	Original modes zero through three select allocated, incrementing or shared polygon IDs and palette assignment.
+local	UiElement_ApplyImageListAttributes|local:UiElement_ApplyImageListAttributes:line21|i	elementIndex	keep	The original unsigned index advances once per record and additionally by callback-associated spans.
+local	UiElement_ApplyImageListAttributes|local:UiElement_ApplyImageListAttributes:line22|last	lastImageElement	keep	The original pointer retains the last kind-two element for the polygon-byte return in modes zero through two.
+local	UiElement_ApplyImageListAttributes|local:UiElement_ApplyImageListAttributes:line28|e	element	keep	The original local holds the current array element before its kind is tested.
+local	UiElement_ApplyImageListAttributes|local:UiElement_ApplyImageListAttributes:line29|k	elementKind	keep	The original local extracts the three-bit kind for callback and image dispatch.
+field	UiElement_ApplyStoredImageListAttributes|field:O.f28|f28	elements	keep	Original object+0x28 supplies the stored element-pointer array corresponding to element storage+4.
+field	UiElement_ApplyStoredImageListAttributes|field:O.f2c|f2c	elementCount	keep	Original object+0x2c supplies the stored element count corresponding to element storage+8.
+type	UiElement_ApplyStoredImageListAttributes|type|O	UiStoredElementAttributeListPrefixView	keep	The exact 0x30-byte view retains the raw object prefix and exposes its stored array and count.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyImageListAttributes|a	elements	keep	Original r0 forwards the stored array directly to the attribute-list scan.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyImageListAttributes|n	elementCount	keep	Original r1 forwards the stored count as the unsigned scan limit.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyImageListAttributes|m	attributeMode	keep	Original r2 forwards the selector for polygon-ID or palette handling.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyImageListAttributes|v	attributeValue	keep	Original r3 forwards the selected attribute value without narrowing in this wrapper.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyStoredImageListAttributes|o	object	keep	The original null-guarded receiver supplies its stored array and count while preserving the 0xff null result.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyStoredImageListAttributes|a	attributeMode	keep	The original second operand is forwarded unchanged as the list attribute mode.
+param	UiElement_ApplyStoredImageListAttributes|param:UiElement_ApplyStoredImageListAttributes|b	attributeValue	keep	The original third operand is forwarded unchanged as the mode-dependent attribute value.
+type	UiElement_ApplyReferencedImageListAttributes|type|A	UiReferencedImageDescriptorIndexPrefixView	keep	The exact five-byte descriptor prefix exposes its original byte-4 storage index.
+field	UiElement_ApplyReferencedImageListAttributes|field:A.f4|f4	elementIndex	keep	Original descriptor byte 4 identifies the element preceding the referenced following-record span.
+type	UiElement_ApplyReferencedImageListAttributes|type|B	UiReferencedImageElementStoragePrefixView	keep	The exact eight-byte owner prefix exposes its array-address word at offset 4.
+field	UiElement_ApplyReferencedImageListAttributes|field:B.f4|f4	elementsAddress	keep	Original owner+4 supplies the element-array address through the unchanged u32 field representation.
+type	UiElement_ApplyReferencedImageListAttributes|type|O	UiReferencedImageAttributeSpanPrefixView	keep	The exact 0x20-byte prefix retains mixed middle bytes and exposes descriptor, owner and stored span.
+field	UiElement_ApplyReferencedImageListAttributes|field:O.a|a	descriptor	keep	Original receiver word zero supplies the descriptor used to locate the following span.
+field	UiElement_ApplyReferencedImageListAttributes|field:O.b|b	elementStorage	keep	Original receiver word one supplies the owner containing the element-array address.
+field	UiElement_ApplyReferencedImageListAttributes|field:O.f1e|f1e	associatedRecordSpan	keep	Original halfword 0x1e supplies the count of following records forwarded to the scan.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyImageListAttributes|p	elements	keep	Original r0 points into the owner array at descriptor index plus one.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyImageListAttributes|n	elementCount	keep	Original r1 supplies the referenced associated-record span as the scan count.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyImageListAttributes|m	attributeMode	keep	Original r2 forwards the chosen attribute mode unchanged.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyImageListAttributes|v	attributeValue	keep	Original r3 forwards the selected attribute value unchanged.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyReferencedImageListAttributes|o	element	keep	The original receiver supplies the descriptor, owner and following span while preserving its 0xffffffff null result.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyReferencedImageListAttributes|m	attributeMode	keep	The original second operand is forwarded unchanged as the polygon-ID or palette selector.
+param	UiElement_ApplyReferencedImageListAttributes|param:UiElement_ApplyReferencedImageListAttributes|v	attributeValue	keep	The original third operand is forwarded unchanged as the selected mode value.

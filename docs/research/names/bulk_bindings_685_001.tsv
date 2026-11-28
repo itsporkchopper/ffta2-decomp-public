@@ -1,0 +1,84 @@
+param	SpriteAnim_Create|param:SpriteAnim_FindFree|g	manager	keep	Original first operand is the manager base whose 0x48 slots are scanned at stride 0x154 by FindFree.
+param	SpriteAnim_Create|param:MI_CpuFill8|p	destination	keep	Original fill destination is the selected animation slot with the existing unchecked null result preserved.
+param	SpriteAnim_Create|param:MI_CpuFill8|v	fillValue	keep	Original fill value is zero for animation-slot initialization.
+param	SpriteAnim_Create|param:MI_CpuFill8|n	byteCount	keep	Original fill extent is exactly 0x154 bytes.
+param	SpriteAnim_Create|param:SpriteResource_GetAnimationTableStride|p	animationTable	keep	Original stride query receives the cache's animation-table pointer and reads its second signed halfword plus one.
+param	SpriteAnim_Create|param:SpriteResource_HasAnimationLayer|c	resourceCache	keep	Original layer-presence query receives the resource cache containing the animation table.
+param	SpriteAnim_Create|param:SpriteResource_HasAnimationLayer|a	resourceId	keep	Original layer-presence r1 supplies the resource ID for table-row selection.
+param	SpriteAnim_Create|param:SpriteResource_HasAnimationLayer|b	animationId	keep	Original layer-presence r2 supplies the animation ID within the resource table row.
+param	SpriteAnim_Create|param:SpriteResource_HasAnimationLayer|i	directionBank	keep	Original r3 supplies the two-bank loop index used in layerBit equals layerIndex plus bank times four.
+param	SpriteAnim_Create|param:SpriteResource_HasAnimationLayer|j	layerIndex	keep	Original fifth physical operand supplies the four-layer loop index for the presence-bit query.
+param	SpriteAnim_Create|param:SpriteAnim_SetDirection|e	animation	keep	Original direction receiver is the initialized animation slot.
+param	SpriteAnim_Create|param:SpriteAnim_SetDirection|v	direction	keep	Original r1 supplies zero for the initial direction reset.
+param	SpriteAnim_Create|param:SpriteResource_RequestAnimation|c	resourceCache	keep	Original animation request receives the manager's resource cache.
+param	SpriteAnim_Create|param:SpriteResource_RequestAnimation|a	resourceId	keep	Original request r1 supplies the same resource ID used by the layer-presence queries.
+param	SpriteAnim_Create|param:SpriteResource_RequestAnimation|b	animationId	keep	Original request r2 supplies the same animation ID used by the layer-presence queries.
+field	SpriteAnim_Create|field:C.f3dd4|f3dd4	animationTable	keep	Original cache+0x3dd4 provides the table pointer used by the stride and presence queries.
+type	SpriteAnim_Create|type|C	SpriteAnimCreateResourceCacheAccess	keep	The exact 0x3dd8-byte cache view preserves its raw prefix before the table-pointer word.
+field	SpriteAnim_Create|field:G.fa0|fa0	resourceCache	keep	Original manager+0x5fa0 provides the resource cache for table lookup and animation requests.
+type	SpriteAnim_Create|type|G	SpriteAnimCreateManagerAccess	keep	The exact 0x5fa4-byte manager view preserves its slot-storage prefix and cache-pointer word.
+param	SpriteAnim_Create|param:SpriteAnim_Create|g	manager	keep	Original receiver supplies both the animation-slot array and its resource-cache pointer.
+param	SpriteAnim_Create|param:SpriteAnim_Create|a	resourceId	keep	Original resource operand is stored at animation+0x148 as a halfword and forwarded unchanged to queries and requests.
+param	SpriteAnim_Create|param:SpriteAnim_Create|b	animationId	keep	Original animation operand is stored at animation+0x14a as a halfword and forwarded unchanged to queries and requests.
+local	SpriteAnim_Create|local:SpriteAnim_Create:line28|e	animation	keep	Original local retains the selected slot through initialization and the returned pointer.
+local	SpriteAnim_Create|local:SpriteAnim_Create:line30|row	directionBankView	keep	Original bank-dependent base is animation plus bank times 0x10 with the layer words addressed through the retained +0x10 bias.
+local	SpriteAnim_Create|local:SpriteAnim_Create:line31|j	layerIndex	keep	Original unsigned inner loop selects four layer-presence bits for each bank.
+field	SpriteAnim_SetDirection|field:TB.tab|tab	directionLayerEntries	keep	Original two-by-four table stores absent -1, pending zero or animation-entry pointers for direction-bank selection.
+type	SpriteAnim_SetDirection|type|TB	SpriteAnimDirectionLayersPrefixView	keep	The exact 0x30-byte prefix preserves its first sixteen bytes and two four-word direction banks.
+field	SpriteAnim_SetDirection|field:T.f40|f40	layerCount	keep	Original signed halfword at animation+0x140 counts non-absent layers separately from the loop index.
+type	SpriteAnim_SetDirection|type|T	SpriteAnimLayerCountShiftedAccess	keep	The exact 0x42-byte shifted view is based at animation+0x100 and exposes the layer-count halfword at +0x40.
+field	SpriteAnim_SetDirection|field:T2.f43|f43	direction	keep	Original byte at animation+0x143 stores the direction later used for frame selection.
+field	SpriteAnim_SetDirection|field:T2.f44|f44	animationFlags	keep	Original word at animation+0x144 receives the direction-change mask with its unclassified bits preserved.
+type	SpriteAnim_SetDirection|type|T2	SpriteAnimDirectionFlagsAccess	keep	The exact 0x148-byte prefix exposes the direction byte and flag word while retaining preceding storage.
+param	SpriteAnim_SetDirection|param:SpriteAnim_SetDirection|e	animation	keep	Original receiver supplies the direction-bank table and receives layer-state resets, count and direction updates.
+param	SpriteAnim_SetDirection|param:SpriteAnim_SetDirection|v	direction	keep	Original unsigned operand selects its bank by bit zero, is compared in full with the stored byte and is finally stored by STRB.
+local	SpriteAnim_SetDirection|local:SpriteAnim_SetDirection:line25|k	invalidPaletteIndex	keep	Original local value 0xff invalidates the loaded-palette index byte at each present layer's +0x2a.
+local	SpriteAnim_SetDirection|local:SpriteAnim_SetDirection:line27|off	layerByteOffset	keep	Original unsigned offset is layerIndex times 0x44 for the existing biased state stores.
+local	SpriteAnim_SetDirection|local:SpriteAnim_SetDirection:line28|s	animationEntry	keep	Original selected table word distinguishes absent -1, pending zero and a nonzero animation-entry pointer.
+local	SpriteAnim_SetDirection|local:SpriteAnim_SetDirection:line29|i	layerIndex	keep	Original unsigned loop visits four bank entries while the separate signed layer count controls compacted entry-pointer stores.
+field	SpriteAnim_TrySetFrame|field:O.f10|f10	commandData	keep	Original resource-entry+0x10 pointer supplies the command header and sixteen-byte command records.
+type	SpriteAnim_TrySetFrame|type|O	SpriteAnimFrameCommandResourceAccess	keep	The exact 0x14-byte resource prefix exposes its command-data pointer after the retained leading bytes.
+field	SpriteAnim_TrySetFrame|field:E.f0|f0	animationEntry	keep	Original first layer word supplies the animation entry used to resolve command data.
+field	SpriteAnim_TrySetFrame|field:E.f4|f4	pieceTable	keep	Original layer+4 matches the piece-table pointer written by Layer_Update and used by layer rendering.
+field	SpriteAnim_TrySetFrame|field:E.f8|f8	currentCommand	keep	Original layer+8 receives commandData plus four plus the signed command-byte index times sixteen.
+field	SpriteAnim_TrySetFrame|field:E.f28|f28	loadedGraphicsId	keep	Original layer+0x28 is invalidated with 0xffff and Layer_Update compares it with the requested graphics ID.
+field	SpriteAnim_TrySetFrame|field:E.f30|f30	nextCommandIndex	keep	Original signed byte at layer+0x30 receives the narrowed requested index and drives the updater's next-command selection.
+field	SpriteAnim_TrySetFrame|field:E.f31|f31	currentCommandIndex	keep	Original signed byte at layer+0x31 receives the narrowed requested index and tracks the updater's current command.
+field	SpriteAnim_TrySetFrame|field:E.f32|f32	commandElapsed	keep	Original halfword at layer+0x32 is cleared here and read as signed elapsed command steps by Layer_Update.
+field	SpriteAnim_TrySetFrame|field:E.f34|f34	commandDuration	keep	Original halfword at layer+0x34 is cleared here and read as signed command duration by Layer_Update.
+type	SpriteAnim_TrySetFrame|type|E	SpriteAnimFrameSetLayerStateView	keep	The exact 0x44-byte private layer view preserves its mixed intervals around entry, command, graphics and timing fields.
+field	SpriteAnim_TrySetFrame|field:S.tab|tab	directionLayerEntries	keep	Original selected direction bank is scanned for four entries with the unchanged -1 absence sentinel.
+field	SpriteAnim_TrySetFrame|field:S.e|e	layers	keep	Original array supplies four 0x44-byte layer states corresponding to the bank entries.
+field	SpriteAnim_TrySetFrame|field:S.f143|f143	direction	keep	Original STRB stores direction at animation+0x143 alongside the separate cached byte at 0x142.
+field	SpriteAnim_TrySetFrame|field:S.f144|f144	animationFlags	keep	Original flags word is masked only when at least one layer's command state is rewritten.
+type	SpriteAnim_TrySetFrame|type|S	SpriteAnimFrameSetAccess	keep	The exact 0x148-byte animation view retains its raw intervals around direction banks, four layers, cached direction and flags.
+param	SpriteAnim_TrySetFrame|param:SpriteAnim_TrySetFrame|a	animation	keep	Original receiver supplies direction banks and receives each present layer's command-state updates.
+param	SpriteAnim_TrySetFrame|param:SpriteAnim_TrySetFrame|b	commandIndex	keep	Original signed index is compared before byte narrowing and then sign-extended from layer+0x30 for command addressing.
+param	SpriteAnim_TrySetFrame|param:SpriteAnim_TrySetFrame|c	direction	keep	Original physical direction selects the low-bit bank, is compared with the cached byte and is stored into both direction bytes.
+local	SpriteAnim_TrySetFrame|local:SpriteAnim_TrySetFrame:line17|i	layerIndex	keep	Original unsigned loop index visits four table entries and corresponding layer states.
+local	SpriteAnim_TrySetFrame|local:SpriteAnim_TrySetFrame:line17|any	anyLayerChanged	keep	Original Boolean records whether any command state was rewritten and gates the flag mask.
+local	SpriteAnim_TrySetFrame|local:SpriteAnim_TrySetFrame:line17|empty	noLayersPresent	keep	Original Boolean is cleared for every non-absent entry and its inverse supplies the layer-existence return.
+local	SpriteAnim_TrySetFrame|local:SpriteAnim_TrySetFrame:line17|ci	directionBank	keep	Original bank index is the low bit of the direction operand.
+local	SpriteAnim_TrySetFrame|local:SpriteAnim_TrySetFrame:line23|e	layerState	keep	Original pointer selects the current 0x44-byte layer for command and timing updates.
+param	SpriteAnim_SetFrame|param:SpriteAnim_TrySetFrame|a	animation	keep	Original first try-set operand is the same animation for the stored-direction attempt and zero-direction fallback.
+param	SpriteAnim_SetFrame|param:SpriteAnim_TrySetFrame|b	commandIndex	keep	Original second try-set operand forwards the signed command index unchanged.
+param	SpriteAnim_SetFrame|param:SpriteAnim_TrySetFrame|c	direction	keep	Original third try-set operand is the stored direction byte followed by zero only when the first bank has no layers.
+param	SpriteAnim_SetFrame|param:SpriteAnim_SetFrame|a	animation	keep	Original receiver supplies its direction byte before both frame-selection attempts.
+param	SpriteAnim_SetFrame|param:SpriteAnim_SetFrame|b	commandIndex	keep	Original signed command operand is forwarded unchanged to both attempts.
+local	SpriteAnim_SetFrame|local:SpriteAnim_SetFrame:line7|r	hasLayers	keep	Original local receives layer existence and controls the direction-zero fallback even when no command state changed.
+param	SpriteAnim_SetLayerPaletteOffset|param:SpriteAnim_SetLayerPaletteOffset|p	animation	keep	Original animation base supplies the 0x44-stride layer palette-offset and invalidation stores.
+param	SpriteAnim_SetLayerPaletteOffset|param:SpriteAnim_SetLayerPaletteOffset|i	layerIndex	keep	Original unchecked signed layer index multiplies the 0x44-byte stride.
+param	SpriteAnim_SetLayerPaletteOffset|param:SpriteAnim_SetLayerPaletteOffset|v	paletteIndexOffset	keep	Original byte operand is stored at layer+0x2b before invalidating its loaded-palette index at +0x2a.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_GetPaletteData|a	manager	keep	Original palette query receives the manager whose cache resolves the layer palette entry.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_GetPaletteData|b	animation	keep	Original palette query receives the animation containing the command and palette offset.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_GetPaletteData|out	paletteDataOut	keep	Original third query operand points to a source-pointer output that the getter may leave unwritten on its early returns.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:MI_CpuCopy8|a	source	keep	Original copy r0 receives the palette source pointer loaded from the getter's local output.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:MI_CpuCopy8|b	destination	keep	Original copy r1 receives the supplied palette override buffer.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:MI_CpuCopy8|c	byteCount	keep	Original copy r2 receives the getter's palette byte count unchanged.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_InvalidatePaletteUploads|b	animation	keep	Original invalidation receiver is the animation whose override-buffer word was just assigned.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_SetPaletteOverrideBuffer|a	manager	keep	Original manager operand reaches palette lookup on the copy and palette-source refresh paths.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_SetPaletteOverrideBuffer|b	animation	keep	Original animation operand receives the override pointer at 0x14c and the palette invalidation.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_SetPaletteOverrideBuffer|c	paletteOverrideBuffer	keep	Original word-sized buffer carrier is stored unchanged at animation+0x14c before the existing optional copy.
+param	SpriteAnim_SetPaletteOverrideBuffer|param:SpriteAnim_SetPaletteOverrideBuffer|d	copyPaletteData	keep	Original signed nonzero test selects the palette copy while zero retains the guarded source-refresh branch.
+local	SpriteAnim_SetPaletteOverrideBuffer|local:SpriteAnim_SetPaletteOverrideBuffer:line9|out	paletteData	keep	Original local holds the getter's palette pointer with the existing early-return unwritten-output behavior preserved.
+local	SpriteAnim_SetPaletteOverrideBuffer|local:SpriteAnim_SetPaletteOverrideBuffer:line12|r	paletteByteCount	keep	Original local holds the getter's byte count forwarded unchanged to MI_CpuCopy8.
