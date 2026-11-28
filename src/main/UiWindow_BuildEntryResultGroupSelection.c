@@ -1,57 +1,57 @@
 #include "types.h"
-typedef struct { u8 pad[0x7e]; u8 b7e; u8 b7f; u16 h80[12]; u16 h98; u8 pad9a[3]; u8 b9d; u8 pad9e[6]; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32 rest : 29; } O;
-typedef struct { u32 f0; u16 h[8]; s32 a : 1; s32 b : 1; s32 rest : 30; u8 b18; } L;
-extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32 a, void *b, s32 c);
-extern s32 MenuWidget_BuildEntryGroupSummary(u32 a, L *b);
-extern s32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 a);
-extern s32 MenuWidget_GetSavedEntryState(u32 a);
-s32 UiWindow_BuildEntryResultGroupSelection(O *o, s32 mode)
+typedef struct { u8 pad[0x7e]; u8 entryIndex; u8 entryCount; u16 selectedEntryIdsView[12]; u16 resultGroupEntryId; u8 pad9a[3]; u8 groupSummaryState; u8 pad9e[6]; u32 f0 : 1; u32 f1 : 1; u32 presentGroupAsOne : 1; u32 rest : 29; } UiEntryResultGroupSelectionWindowPrefixView;
+typedef struct { u32 f0; u16 entryIds[8]; s32 a : 1; s32 presentGroupAsOne : 1; s32 rest : 30; u8 groupSummaryState; } UiEntryResultGroupSummaryView;
+extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32 filterFlags, void *entryIds, s32 entryLimit);
+extern s32 MenuWidget_BuildEntryGroupSummary(u32 entryId, UiEntryResultGroupSummaryView *summary);
+extern s32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 entryId);
+extern s32 MenuWidget_GetSavedEntryState(u32 entryId);
+s32 UiWindow_BuildEntryResultGroupSelection(UiEntryResultGroupSelectionWindowPrefixView *window, s32 mode)
 {
-    L l;
-    u16 *hp;
-    s32 r5;
-    s32 n;
-    s32 i;
-    s32 k;
+    UiEntryResultGroupSummaryView groupSummary;
+    u16 *groupEntryIds;
+    s32 requiredEntryState;
+    s32 groupEntryCount;
+    s32 groupEntryIndex;
+    s32 entryFilterFlags;
     if (mode != 0) {
-        k = 0x4000;
-        r5 = 0;
+        entryFilterFlags = 0x4000;
+        requiredEntryState = 0;
     } else {
-        k = 0x400;
-        r5 = 0xa;
+        entryFilterFlags = 0x400;
+        requiredEntryState = 0xa;
     }
-    o->b7e = 0;
-    o->b7f = 0;
-    o->f0 = 0;
-    o->f1 = 0;
-    o->f2 = 0;
-    if (MenuWidget_CollectFilteredEntryIdsThunk(k, &o->h98, 1) == 0) return 0;
-    n = MenuWidget_BuildEntryGroupSummary(o->h98, &l);
-    o->b9d = l.b18;
-    if (n == 1) {
-        o->b7f = 1;
-        o->h80[0] = o->h98;
-        o->f1 = 1;
+    window->entryIndex = 0;
+    window->entryCount = 0;
+    window->f0 = 0;
+    window->f1 = 0;
+    window->presentGroupAsOne = 0;
+    if (MenuWidget_CollectFilteredEntryIdsThunk(entryFilterFlags, &window->resultGroupEntryId, 1) == 0) return 0;
+    groupEntryCount = MenuWidget_BuildEntryGroupSummary(window->resultGroupEntryId, &groupSummary);
+    window->groupSummaryState = groupSummary.groupSummaryState;
+    if (groupEntryCount == 1) {
+        window->entryCount = 1;
+        window->selectedEntryIdsView[0] = window->resultGroupEntryId;
+        window->f1 = 1;
         goto done;
     }
-    i = 0;
-    hp = l.h;
+    groupEntryIndex = 0;
+    groupEntryIds = groupSummary.entryIds;
     goto cond;
 body:
     if (mode != 0) {
-        if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(hp[i]) == 0) goto next;
+        if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(groupEntryIds[groupEntryIndex]) == 0) goto next;
     } else {
-        if (r5 != MenuWidget_GetSavedEntryState(hp[i])) goto next;
+        if (requiredEntryState != MenuWidget_GetSavedEntryState(groupEntryIds[groupEntryIndex])) goto next;
     }
-    o->h80[o->b7f] = hp[i];
-    o->b7f = o->b7f + 1;
+    window->selectedEntryIdsView[window->entryCount] = groupEntryIds[groupEntryIndex];
+    window->entryCount = window->entryCount + 1;
 next:
-    i++;
+    groupEntryIndex++;
 cond:
-    if (i < n) goto body;
-    o->f0 = 1;
-    if (l.a == 0) o->f1 = 1;
-    o->f2 = l.b;
+    if (groupEntryIndex < groupEntryCount) goto body;
+    window->f0 = 1;
+    if (groupSummary.a == 0) window->f1 = 1;
+    window->presentGroupAsOne = groupSummary.presentGroupAsOne;
 done:
     return 1;
 }

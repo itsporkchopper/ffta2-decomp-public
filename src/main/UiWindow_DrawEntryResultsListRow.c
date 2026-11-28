@@ -1,43 +1,43 @@
 #include "types.h"
-typedef struct { u16 h0; u8 b2; u8 b3; } E;
+typedef struct { u16 messageId; u8 rowKind; u8 quantityByte; } UiEntryResultListRowView;
 typedef struct { u32 pad : 22; u32 f : 1; u32 pad2 : 9; } F;
-typedef struct { u8 pad[0x88]; E e[1]; } O;
-typedef struct { u32 a, b; u32 f8; } X;
-extern X *UiElement_FindById(void *a, s32 b);
-extern void UiImage_QueueTextureUpload(void *a, u32 b, void *c, s32 d);
-extern void UiImage_SetPaletteIndex(void *a, u32 b);
-extern void UiText_SetMessage(void *a, u32 b, s32 c);
-extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void UiNumber_SetValue(void *a, u32 b, u32 c);
-s32 UiWindow_DrawEntryResultsListRow(O *o, void *p, s32 unused, s32 idx)
+typedef struct { u8 pad[0x88]; UiEntryResultListRowView resultRowsPrefix[1]; } UiEntryResultListRowWindowPrefixView;
+typedef struct { u32 a, b; u32 packedElementAttributes; } UiEntryResultRowElementPrefixView;
+extern UiEntryResultRowElementPrefixView *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiImage_QueueTextureUpload(void *imageElement, u32 uploadIndex, void *sourcePixels, s32 byteCount);
+extern void UiImage_SetPaletteIndex(void *imageElement, u32 paletteIndex);
+extern void UiText_SetMessage(void *textElement, u32 messageId, s32 c);
+extern void UiElement_SetVisibleWithChildren(void *element, u8 visible);
+extern void UiNumber_SetValue(void *numberElement, u32 formatFlags, u32 value);
+s32 UiWindow_DrawEntryResultsListRow(UiEntryResultListRowWindowPrefixView *window, void *rowElementStorage, s32 unused, s32 rowIndex)
 {
-    E *e = &o->e[idx];
-    u32 on;
-    u8 *src;
-    u32 w;
-    X *x;
-    void *y;
-    w = (u32)(src = 0);
-    switch (e->b2) {
+    UiEntryResultListRowView *resultRow = &window->resultRowsPrefix[rowIndex];
+    u32 itemIconAndQuantityVisible;
+    u8 *itemIconPixels;
+    u32 itemIconPaletteIndex;
+    UiEntryResultRowElementPrefixView *itemIconElement;
+    void *quantityElement;
+    itemIconPaletteIndex = (u32)(itemIconPixels = 0);
+    switch (resultRow->rowKind) {
     case 0:
-        on = 0;
+        itemIconAndQuantityVisible = 0;
         break;
     case 1:
-        on = 1;
-        if (((struct { s32 pad : 1; s32 f : 1; s32 pad2 : 30; } *)((u8 *)o + 0xd8))->f != 0) idx--;
-        w = *((u8 *)o + idx + 0xba);
-        src = (u8 *)*(u32 *)((u8 *)o + 0xc0) + (idx << 7);
+        itemIconAndQuantityVisible = 1;
+        if (((struct { s32 pad : 1; s32 f : 1; s32 pad2 : 30; } *)((u8 *)window + 0xd8))->f != 0) rowIndex--;
+        itemIconPaletteIndex = *((u8 *)window + rowIndex + 0xba);
+        itemIconPixels = (u8 *)*(u32 *)((u8 *)window + 0xc0) + (rowIndex << 7);
         break;
     }
-    x = UiElement_FindById(p, 3);
-    x->f8 = (x->f8 & ~0x400000) | ((on & 1) << 22);
-    if (on != 0) {
-        UiImage_QueueTextureUpload(x, 0, src, 0x80);
-        UiImage_SetPaletteIndex(x, w);
+    itemIconElement = UiElement_FindById(rowElementStorage, 3);
+    itemIconElement->packedElementAttributes = (itemIconElement->packedElementAttributes & ~0x400000) | ((itemIconAndQuantityVisible & 1) << 22);
+    if (itemIconAndQuantityVisible != 0) {
+        UiImage_QueueTextureUpload(itemIconElement, 0, itemIconPixels, 0x80);
+        UiImage_SetPaletteIndex(itemIconElement, itemIconPaletteIndex);
     }
-    UiText_SetMessage(UiElement_FindById(p, 4), e->h0, 0);
-    y = UiElement_FindById(p, 5);
-    UiElement_SetVisibleWithChildren(y, on);
-    if (on != 0) UiNumber_SetValue(y, 0, e->b3);
+    UiText_SetMessage(UiElement_FindById(rowElementStorage, 4), resultRow->messageId, 0);
+    quantityElement = UiElement_FindById(rowElementStorage, 5);
+    UiElement_SetVisibleWithChildren(quantityElement, itemIconAndQuantityVisible);
+    if (itemIconAndQuantityVisible != 0) UiNumber_SetValue(quantityElement, 0, resultRow->quantityByte);
     return 1;
 }
