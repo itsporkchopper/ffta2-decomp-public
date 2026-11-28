@@ -1,0 +1,44 @@
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.f0|f0	nodeResourcePathFormat	keep	The original first path pointer enters resource-load payload zero and the display initializer passes that payload as its node resource.
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.f4|f4	entryResourcePathFormat	keep	The original second path pointer enters resource-load payload one and the display initializer passes that payload as its entry resource.
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.b8|b8	textEntryCount	keep	The original resource-request handler uses this byte to count copied message-to-node bindings.
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.ha|ha	messageId	keep	The original halfword receives the sequence header value plus 0x36b0 and becomes the resource-display binding message ID.
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.hc|hc	nodeId	keep	The original halfword nine becomes the display binding node ID used by Graphics_FindDisplayInstanceNode.
+field	UiWindow_BuildBattleStartTextSequence|field:Ar.f1c|f1c	requestOwner	keep	The original stores the sequence-window pointer here and the resource-request handler copies it as the owner.
+type	UiWindow_BuildBattleStartTextSequence|type|Ar	UiBattleStartDisplayRequestParametersView	keep	The unchanged 0x20-byte request view retains the two formats, one text binding and owner with its raw bytes intact.
+field	UiWindow_BuildBattleStartTextSequence|field:E.b0|b0	requestSlotIndex	keep	The original decoder uses this byte to select request slot zero for the resource display or slot one for the message request.
+field	UiWindow_BuildBattleStartTextSequence|field:E.f4|f4	createRequestCallback	keep	The original decoder invokes this stored constructor callback with the sequence creation-argument record.
+field	UiWindow_BuildBattleStartTextSequence|field:E.hc|hc	drawPriorityOffset	keep	The original decoder interprets this priority offset as signed and applies it only when nonzero while this declaration remains u16.
+field	UiWindow_BuildBattleStartTextSequence|field:E.f10|f10	requestParameters	keep	The original decoder forwards this pointer as request creation data through its constructor argument record.
+type	UiWindow_BuildBattleStartTextSequence|type|E	UiBattleStartCreateRequestCommandView	keep	The unchanged 0x14-byte command view retains the original request slot, constructor, priority and parameter pointer with raw inline controls intact.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f0|f0	sizeMode	keep	The original copied parameter word reaches Obj_CreateFramedWindow sizeMode and retains both one and two initialization stores.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f4|f4	verticalAnchorMode	keep	The original copied parameter word reaches the framed-window vertical-anchor branch.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f8|f8	transitionMode	keep	The original copied parameter word reaches framed-window transitionMode and retains its zero then one overwrite.
+field	UiWindow_BuildBattleStartTextSequence|field:P.fc|fc	frameStyle	keep	The original copied parameter word reaches the framed-window frameStyle field.
+field	UiWindow_BuildBattleStartTextSequence|field:P.h10|h10	xPlacementOperand	keep	The original signed halfword reaches framed-window X placement with its 0x7fff sentinel unchanged.
+field	UiWindow_BuildBattleStartTextSequence|field:P.h12|h12	yPlacementOperand	keep	The original signed halfword reaches framed-window Y placement with the sentinel then 0x6e overwrite unchanged.
+field	UiWindow_BuildBattleStartTextSequence|field:P.b14|b14	widthOperandPixels	keep	The original byte 0xc8 reaches the framed-window width operand through the copied 0x24-byte prefix.
+field	UiWindow_BuildBattleStartTextSequence|field:P.b15|b15	heightPixels	keep	The original byte 0x38 reaches the framed-window height field through the copied parameter prefix.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f18|f18	titleSelector	keep	The original zero word reaches the framed-window title selector.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f1c|f1c	revealDelayMode	keep	The original word one reaches framed-text setup through the message constructor reveal-delay operand.
+field	UiWindow_BuildBattleStartTextSequence|field:P.f20|f20	creationControlBits	keep	The original full word carries OR-8 construction and text controls while retaining all unclassified bits.
+field	UiWindow_BuildBattleStartTextSequence|field:P.h24|h24	messageId	keep	The original header-derived message halfword lies outside the later 0x24-byte clear and is read by the message-request handler.
+field	UiWindow_BuildBattleStartTextSequence|field:P.o28|o28	callbackHostAddress	keep	The original sequence-window pointer lies outside the later prefix clear and becomes the message request callback host.
+type	UiWindow_BuildBattleStartTextSequence|type|P	UiBattleStartMessageRequestParametersView	keep	The unchanged 0x34-byte request view retains the framed-window prefix, message ID, callback host and original zeroed control tail.
+field	UiWindow_BuildBattleStartTextSequence|field:O.fb0|fb0	sequenceCreationMode	keep	The original zero and one creation wrappers supply this mode and its zero branch controls bookkeeping and upper-text transition commands.
+field	UiWindow_BuildBattleStartTextSequence|field:O.e|e	resourceRequestCommand	keep	The original embedded descriptor at 0x180 creates resource slot zero through sequence command 0xb.
+field	UiWindow_BuildBattleStartTextSequence|field:O.e2|e2	messageRequestCommand	keep	The original embedded descriptor at 0x194 creates message slot one through sequence command 0xb.
+field	UiWindow_BuildBattleStartTextSequence|field:O.p|p	messageRequestParameters	keep	The original embedded parameters at 0x1a8 supply the message request after the full clear and separate framed-prefix clear.
+field	UiWindow_BuildBattleStartTextSequence|field:O.ar|ar	displayRequestParameters	keep	The original embedded parameters at 0x1dc supply the resource formats, text binding and request owner.
+field	UiWindow_BuildBattleStartTextSequence|field:O.f1fc|f1fc	loopRequestSlotIndex	keep	The original sequence command 0x13 reads this zero word as the resource request slot before forwarding the two following loop words.
+field	UiWindow_BuildBattleStartTextSequence|field:O.f200|f200	loopStartBits	keep	The original sequence command forwards word 0x3f000000 unchanged into the resource-request loop-start storage.
+field	UiWindow_BuildBattleStartTextSequence|field:O.f204|f204	loopEndBits	keep	The original sequence command forwards word 0x3f800000 unchanged into the resource-request loop-end storage.
+field	UiWindow_BuildBattleStartTextSequence|field:O.b208|b208	textTransitionSelector	keep	The original selector byte one dispatches the upper sub-display text transition in sequence command 0xf.
+field	UiWindow_BuildBattleStartTextSequence|field:O.h20a|h20a	textTransitionMessageId	keep	The original header-derived halfword plus 0x36b0 is forwarded to the upper sub-display text transition.
+type	UiWindow_BuildBattleStartTextSequence|type|O	UiBattleStartTextSequenceWindowView	keep	The unchanged 0x20c-byte view matches the original sequence-window allocation and retains both request forms and loop and text-transition controls.
+field	UiWindow_BuildBattleStartTextSequence|field:D.f18|f18	nodeResourcePathFormat	keep	The original biased shared-storage load at 0x18 supplies the first display path format whose payload becomes the node resource.
+field	UiWindow_BuildBattleStartTextSequence|field:D.f1c|f1c	entryResourcePathFormat	keep	The original biased shared-storage load at 0x1c supplies the second display path format whose payload becomes the entry resource.
+type	UiWindow_BuildBattleStartTextSequence|type|D	UiBattleStartResourceFormatsPrefixView	keep	The unchanged 0x20-byte shared-storage prefix exposes the two resource-format words while retaining its preceding six raw words.
+param	UiWindow_BuildBattleStartTextSequence|param:UiWindow_BuildBattleStartTextSequence|o	sequenceWindow	keep	The original r0 points to the sequence window owning both embedded requests and the appended command buffer.
+local	UiWindow_BuildBattleStartTextSequence|local:UiWindow_BuildBattleStartTextSequence:line38|e	createRequestCommand	keep	This original pointer successively selects the resource and message request-creation descriptors.
+local	UiWindow_BuildBattleStartTextSequence|local:UiWindow_BuildBattleStartTextSequence:line39|a	displayRequestParameters	keep	This pointer selects the original display parameters populated with two resource formats, one text binding and the owner.
+local	UiWindow_BuildBattleStartTextSequence|local:UiWindow_BuildBattleStartTextSequence:line40|p	messageRequestParameters	keep	This pointer selects the message parameters whose framed prefix is cleared separately from its surviving message ID and callback host.

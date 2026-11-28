@@ -1,0 +1,1 @@
+data	data_02125a1e	gLanguageResourceIndex	keep	With exact cuts at 0x02125a1e and 0x02125a1f inside the released eight-byte owner, Language_SetResourceIndex writes this byte and both resource getters read it signed while the anonymous preceding getters, five-byte tail and base-relative carriers remain unchanged.

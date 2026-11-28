@@ -1,0 +1,2 @@
+data	data_0211e090	gUiWindowGameOverNodeResourcePathFormat	keep	The exact 0x20-byte allocation terminates at byte 31 and the original first table slot reaches localized loader kind seven, payload zero and the display initializer node-resource operand with biased carriers retained.
+data	data_0211e0b0	gUiWindowGameOverEntryResourcePathFormat	keep	The exact 0x20-byte allocation terminates at byte 31 and the original second table slot reaches localized loader kind seven, payload one and the display initializer entry-resource operand with biased carriers retained.
