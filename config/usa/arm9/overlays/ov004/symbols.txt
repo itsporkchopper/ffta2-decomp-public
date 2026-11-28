@@ -156,7 +156,7 @@ Auction_UnregisterInputHitRects kind:function(arm,size=0x20) addr:0x0213d264
 Auction_Main kind:function(arm,size=0x9e0) addr:0x0213d284
 Auction_LoadItemIconTileGraphics kind:function(arm,size=0x11c) addr:0x0213dc64
 gAuctionBidderSlotTransferCounts kind:data(any) addr:0x0213dd80
-gAuctionBidderSlotTransferCountsPadding kind:data(any) addr:0x0213dd86
+gAuctionBidderSlotTransferCountsUnreferencedStorage kind:data(any) addr:0x0213dd86
 gAuctionChoiceDescriptionMessageIds kind:data(any) addr:0x0213dd88
 gAuctionInputHitRects kind:data(any) addr:0x0213dd8c
 gAuctionCommand11ArgumentFormatStorage kind:data(any) addr:0x0213de00

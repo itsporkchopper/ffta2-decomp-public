@@ -6331,7 +6331,7 @@ gMapTextureHeightCodes kind:data(any) addr:0x0211a2dc
 gBattleTileSearchNeighborOffsets kind:data(any) addr:0x0211a2fc
 gEventMessageSegmentTextElementIds kind:data(any) addr:0x0211a31c
 gEventMessageSegmentedTextPanelTransitionPreset kind:data(any) addr:0x0211a32a
-gEventMessageSegmentedTextPanelTransitionPresetPadding kind:data(any) addr:0x0211a33a
+gEventMessageSegmentedTextPanelTransitionPresetUnreferencedStorage kind:data(any) addr:0x0211a33a
 gEventScriptOpcodeTable kind:data(any) addr:0x0211a33c
 gEventScriptOpcodeHandlers kind:data(any) addr:0x0211a340
 gMapCursorBobOffsets kind:data(any) addr:0x0211a904
@@ -6388,7 +6388,7 @@ gUiWindowMessageIndexSelectionRestrictedIndicesStorage kind:data(any) addr:0x021
 gUiWindowUnitFaceTextPaletteCycle kind:data(any) addr:0x0211b118
 gUiWindowUnitSummaryItemVisibilityMasks kind:data(any) addr:0x0211b120
 gUiWindowUnitSummaryRowEventTemplatePropertyIds kind:data(any) addr:0x0211b124
-gUiWindowUnitSummaryRowEventTemplatePropertyIdsPadding kind:data(any) addr:0x0211b12a
+gUiWindowUnitSummaryRowEventTemplatePropertyIdsUnreferencedStorage kind:data(any) addr:0x0211b12a
 gUiWindowNumericLayoutLoadDescriptor kind:data(any) addr:0x0211b12c
 gUiWindowNumericVariantElementIds kind:data(any) addr:0x0211b134
 gUiWindowNumericTransitionPreset kind:data(any) addr:0x0211b144
@@ -6417,7 +6417,7 @@ gUiWindowSegmentedPageVariantOneRecordPrefix kind:data(any) addr:0x0211b53c
 gUiWindowSegmentedTextVariantElementIdLookupBase kind:data(any) addr:0x0211b594
 gUiWindowSegmentedTextVariantElementIds kind:data(any) addr:0x0211b5d6
 gUiWindowSegmentedTextTransitionPreset kind:data(any) addr:0x0211b5e2
-gUiWindowSegmentedTextTransitionPresetPadding kind:data(any) addr:0x0211b5f2
+gUiWindowSegmentedTextTransitionPresetUnreferencedStorage kind:data(any) addr:0x0211b5f2
 gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor kind:data(any) addr:0x0211b5f4
 gUiWindowSegmentedTextLayoutLoadDescriptor kind:data(any) addr:0x0211b5fc
 gUiWindowEntryUnitGrowthLayoutTransitions kind:data(any) addr:0x0211b604
@@ -6436,10 +6436,10 @@ gUiWindowEntryResultCounterPhaseDurationsStorage kind:data(any) addr:0x0211b70c
 gMenuGraphicsAnimatedSubSpriteYPositions kind:data(any) addr:0x0211b710
 gMenuWidgetGridContentChoiceTypeCodesStorage kind:data(any) addr:0x0211b724
 gMenuWidgetGridContentFlowInitialStatePrefix kind:data(any) addr:0x0211b72c
-gMenuWidgetGridContentFlowInitialStatePrefixPadding kind:data(any) addr:0x0211b736
+gMenuWidgetGridContentFlowInitialStatePrefixUnreferencedStorage kind:data(any) addr:0x0211b736
 gMenuWidgetGridContentFlowLoadDescriptors kind:data(any) addr:0x0211b738
 gMenuWidgetGridContentFlowSelectorByChoiceType kind:data(any) addr:0x0211b7f0
-gMenuWidgetGridContentFlowSelectorByChoiceTypePadding kind:data(any) addr:0x0211b7f7
+gMenuWidgetGridContentFlowSelectorByChoiceTypeUnreferencedStorage kind:data(any) addr:0x0211b7f7
 gItemMenuCategoryPanelTransitionStorage kind:data(any) addr:0x0211b7f8
 gItemMenuHelpPanelTransitionStorage kind:data(any) addr:0x0211b808
 gItemMenuItemListTransitionStorage kind:data(any) addr:0x0211b818
