@@ -1,0 +1,31 @@
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f0|f0	sizeMode	keep	The original request handler copies this first word into the framed creation block and the constructor uses it for content-dependent sizing.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f4|f4	verticalAnchorMode	keep	The copied word at 0x4 reaches the framed constructor vertical placement switch and remains zero in this path.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f8|f8	transitionMode	keep	The original writes one to word 0x8 and the copied constructor value selects the framed open and close transition mode.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.fc|fc	frameStyle	keep	The original zero style at 0xc reaches the framed constructor frame-texture and geometry selection.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.h10|h10	xPlacementOperand	keep	The original writes 0x7fff to this unchanged unsigned halfword and the constructor recognizes that operand as the X-centering sentinel.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.h12|h12	yPlacementOperand	keep	The original writes 0x7fff to this unchanged unsigned halfword and the constructor recognizes that operand as the Y-centering sentinel.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f18|f18	titleSelector	keep	The copied word at 0x18 reaches the constructor title selector while this original path supplies zero.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f1c|f1c	revealDelayMode	keep	The original message constructor reads copied word 0x1c into the framed text reveal-delay setup.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.h24|h24	messageId	keep	The original halfword at 0x24 receives the selected message and the request initialization receiver forwards it to UiWindow_SetRequestMessageId.
+field	UiWindow_OpenSegmentedSequenceMessage|field:W.f28|f28	callbackHost	keep	The original stores the host at 0x28 outside the second clear and the request handler retains it in the callback-host field.
+type	UiWindow_OpenSegmentedSequenceMessage|type|W	UiSegmentedSequenceMessageParametersView	keep	This declared 0x34-byte parameter view matches the original full clear and retains its mixed control word and raw trailing storage.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.h84|h84	menuEntryIndex	keep	Original host halfword 0x84 supplies the entry-definition lookup and the entry-based text-substitution message ID.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.b90|b90	pageCount	keep	Original byte 0x90 is set to one and the page-advance receiver uses it to bound the incremented page index.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.b91|b91	pageIndex	keep	Original byte 0x91 is reset and the advance receiver increments and narrows it before comparing against page count.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.b92|b92	textSequenceKind	keep	The original scheduler copies the requested kind here and selects this opener specifically for kinds 0x4 through 0x6.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.h94|h94	advancePollCount	keep	The original resets halfword 0x94 and the poller increments it with unsigned saturation at 0xffff.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.h96|h96	automaticAdvancePollThreshold	keep	The poller accepts advancement when this nonzero halfword threshold is reached before considering its input gates.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.h98|h98	minimumAdvancePollCount	keep	The original stores 0x14 here and the poller rejects input advancement until the poll counter reaches this minimum.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.h9a|h9a	advanceButtonMask	keep	The original stores mask 0x3 here and the poller tests pressed buttons or a synthetic touch value against that mask.
+field	UiWindow_OpenSegmentedSequenceMessage|field:O.f120|f120	textRequestAddress	keep	The original retains the created request at 0x120 and the host scheduler passes it through readiness, advance, completion and destruction calls.
+type	UiWindow_OpenSegmentedSequenceMessage|type|O	UiSegmentedSequenceMessageHostPrefixView	keep	The declared 0x124-byte host prefix ends after the request address while the original creator allocates 0x128 bytes.
+field	UiWindow_OpenSegmentedSequenceMessage|field:Q.b2b|b2b	resultMessageOffset	keep	The original adds definition byte 0x2b to the message base and the entry-result flow tests that same byte before selecting sequence kind 0x6.
+type	UiWindow_OpenSegmentedSequenceMessage|type|Q	UiSegmentedSequenceEntryDefinitionPrefixView	keep	The declared 0x2c-byte definition prefix exposes the consumed byte while the original accessor selects complete 0x64-byte records.
+param	UiWindow_OpenSegmentedSequenceMessage|param:MI_CpuFill8|p	destination	keep	Both original byte-fill calls pass the local parameter block as their destination.
+param	UiWindow_OpenSegmentedSequenceMessage|param:MI_CpuFill8|v	fillValue	keep	Both original byte-fill calls pass zero as their fill value.
+param	UiWindow_OpenSegmentedSequenceMessage|param:MI_CpuFill8|n	byteCount	keep	The original supplies exact fill lengths 0x34 and 0x24 with the callback host outside the latter span.
+param	UiWindow_OpenSegmentedSequenceMessage|param:Sound_PlayMenuExtEffect|a	sequenceId	keep	The sound receiver forwards this argument as the sequence ID to SndPlayer_Start on its retained menu sound player.
+param	UiWindow_OpenSegmentedSequenceMessage|param:SystemData_GetMenuEntryDefinition|a	entryIndex	keep	The original accessor clamps this index and selects a 0x64-byte record from system table 0xb.
+param	UiWindow_OpenSegmentedSequenceMessage|param:UiWindow_CreateMessageRequest|w	requestParameters	keep	The original request constructor places this parameter address into the initialization message delivered to its handler.
+param	UiWindow_OpenSegmentedSequenceMessage|param:UiWindow_OpenSegmentedSequenceMessage|o	sequenceHost	keep	The original host scheduler forwards its current sequence object to this opener after the resource-completion dispatch.
+local	UiWindow_OpenSegmentedSequenceMessage|local:UiWindow_OpenSegmentedSequenceMessage:line42|w	requestParameters	keep	The original builds this exact 0x34-byte stack block through overlapping clears and forwards it unchanged to request creation.

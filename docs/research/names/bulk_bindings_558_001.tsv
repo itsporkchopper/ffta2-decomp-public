@@ -1,0 +1,49 @@
+field	EventScript_UpdateMessageWindowTask|field:W.f0|f0	sizeMode	keep	Original creation word 0 selects the framed constructor's four sizing cases and is set to 1 or 2 by this task.
+field	EventScript_UpdateMessageWindowTask|field:W.f4|f4	verticalAnchorMode	keep	Original creation word 0x4 selects direct versus bottom-relative Y placement after the centering-sentinel check.
+field	EventScript_UpdateMessageWindowTask|field:W.f8|f8	transitionMode	keep	Original creation word 0x8 receives the normalized task option and selects immediate or scale-based framed transitions.
+field	EventScript_UpdateMessageWindowTask|field:W.fc|fc	frameStyle	keep	The original constructor stores creation word 0xc as its standard, absent or full-width frame selector.
+field	EventScript_UpdateMessageWindowTask|field:W.f10|f10	xPlacementOperand	keep	The original constructor reads this signed halfword as X placement and treats 0x7fff as the centering sentinel.
+field	EventScript_UpdateMessageWindowTask|field:W.f12|f12	yPlacementOperand	keep	Original LDRSB of context+0x14 plus 0x10 supplies this signed Y operand to the framed constructor.
+field	EventScript_UpdateMessageWindowTask|field:W.f14|f14	widthOperandPixels	keep	The original constructor reads the byte at creation+0x14 as a width operand before its sizing-mode calculation.
+field	EventScript_UpdateMessageWindowTask|field:W.f15|f15	heightPixels	keep	The original task writes 0x38 at creation+0x15 and sizing mode 2 uses that byte as the explicit height.
+field	EventScript_UpdateMessageWindowTask|field:W.f18|f18	titleSelector	keep	Original context+0x13 plus one supplies this word to the constructor's title selector and rectangle lookup.
+field	EventScript_UpdateMessageWindowTask|field:W.f1c|f1c	revealDelayMode	keep	Original creation+0x1c is copied through the message text-setup block into the framed text reveal-delay field.
+field	EventScript_UpdateMessageWindowTask|field:W.b0|b0	openSoundSuppressed	keep	The original constructor maps this bit to window+0x270 bit 5, which suppresses the open sound.
+field	EventScript_UpdateMessageWindowTask|field:W.b1|b1	closeSoundSuppressed	keep	The original constructor maps this bit to window+0x270 bit 6, which suppresses the close sound.
+field	EventScript_UpdateMessageWindowTask|field:W.b3|b3	textAdvanceInputSuppressed	keep	Original constructor bit 3 reaches framed text-state bit 1, which forces the text-advance request to zero.
+field	EventScript_UpdateMessageWindowTask|field:W.b4|b4	choiceCancellationDisabled	keep	Original constructor bit 4 reaches framed text-state bit 2, which gates cancellation in the choice-input state.
+field	EventScript_UpdateMessageWindowTask|field:O.f8|f8	windowId	keep	Original context+0x8 stores the constructor's word-sized ID for state lookup, byte-choice retrieval and address-based destruction.
+field	EventScript_UpdateMessageWindowTask|field:O.fd|fd	taskState	keep	Original LDRB of context+0xd dispatches states 0 through 4 for loading, construction, polling and finalization.
+field	EventScript_UpdateMessageWindowTask|field:O.f10|f10	messageIndex	keep	The creator assembles two command bytes into context+0x10 and the original task LDRH forwards that index to the record reader.
+field	EventScript_UpdateMessageWindowTask|field:O.f13|f13	titleSelectorCode	keep	Original context+0x13 controls title lookup and its nonzero value plus one becomes the constructor title selector.
+field	EventScript_UpdateMessageWindowTask|field:O.f14|f14	yPlacementOffset	keep	The creator stores command byte 6 here and the original task sign-extends it before adding 0x10 for Y placement.
+field	EventScript_UpdateMessageWindowTask|field:O.f16|f16	scaleTransitionEnabled	keep	The original task tests this byte and stores transition mode 1 or 0, with mode 1 driving framed scale changes.
+field	EventScript_UpdateMessageWindowTask|field:O.f18|f18	textAdvanceInputSuppressed	keep	The original task tests context+0x18 before setting constructor bit 3, which reaches text-advance suppression.
+field	EventScript_UpdateMessageWindowTask|field:O.f19|f19	titleTextureLoadIssued	keep	The original sets context+0x19 after issuing the title request and uses it for polling and release despite ignoring the request result.
+field	EventScript_UpdateMessageWindowTask|field:O.f1a|f1a	choiceCancellationDisabled	keep	The original task tests context+0x1a before setting constructor bit 4, which reaches the choice-cancellation gate.
+field	EventScript_UpdateMessageWindowTask|field:S.o|o	taskContext	keep	The original task loads this word from task+0x8 and the finalizer frees that allocation before clearing the same word.
+type	EventScript_UpdateMessageWindowTask|type|W	EventScriptMessageWindowParameters	keep	The original clears exactly 0x24 bytes for this constructor block and its declared fields preserve the remaining raw bytes and bits.
+type	EventScript_UpdateMessageWindowTask|type|O	EventScriptMessageWindowStateView	keep	The original creator allocates and clears 0x1c bytes for this context while its declared byte, halfword and word accesses remain unchanged.
+type	EventScript_UpdateMessageWindowTask|type|S	EventScriptMessageWindowTaskPrefixView	keep	The declared twelve-byte task prefix exposes only the original context pointer at 0x8 and retains the first two words raw.
+param	EventScript_UpdateMessageWindowTask|param:MI_CpuFill8|p	destination	keep	The original MI_CpuFill8 calls pass the local creation block and message record as destinations.
+param	EventScript_UpdateMessageWindowTask|param:MI_CpuFill8|v	fillValue	keep	The original MI_CpuFill8 calls supply zero as the fill value for both local buffers.
+param	EventScript_UpdateMessageWindowTask|param:MI_CpuFill8|n	byteCount	keep	The original third fill operands are byte counts 0x24 for the creation block and 0x10 for the message record.
+param	EventScript_UpdateMessageWindowTask|param:UiTexture_FindByName|s	textureName	keep	The original title lookup, polling and release paths pass their respective stored name addresses to the cache lookup.
+param	EventScript_UpdateMessageWindowTask|param:UiTexture_GetOrLoad|a	completionContext	keep	The original load receiver saves this operand at request+0x10 for the completion counter and callback path, with this task passing zero.
+param	EventScript_UpdateMessageWindowTask|param:UiTexture_GetOrLoad|b	textureName	keep	The original load receiver uses its second operand for texture lookup, cache reservation and path construction.
+param	EventScript_UpdateMessageWindowTask|param:UiTexture_GetOrLoad|c	graphicsHeapSelector	keep	The original load receiver stores this selector as a byte at request+0xc and also maps it through UiTexture_GetPixelHeapId.
+param	EventScript_UpdateMessageWindowTask|param:UiTexture_GetOrLoad|d	pixelAllocationBytes	keep	The original load receiver uses a positive fourth operand as the pixel allocation byte count when the texture address is -1.
+param	EventScript_UpdateMessageWindowTask|param:EventMessage_ReadRecord|a	messageData	keep	The original record reader indexes from this base and adds the stored text offset back to the same message-data address.
+param	EventScript_UpdateMessageWindowTask|param:EventMessage_ReadRecord|c	messageIndex	keep	The original record reader multiplies its third operand by 0xa to locate the encoded message record.
+param	EventScript_UpdateMessageWindowTask|param:EventMessage_ReadRecord|d	messageRecordOut	keep	The original record reader writes dimensions, text span, text address and the ownership bit through this fourth operand.
+param	EventScript_UpdateMessageWindowTask|param:Obj_CreateMessageWindow|a	windowParameters	keep	The original message constructor forwards this block to the framed constructor and reads its reveal mode and text-control bits.
+param	EventScript_UpdateMessageWindowTask|param:Obj_CreateMessageWindow|b	textInput	keep	The original message constructor reads this record's dimension bytes and passes the same address into framed text setup.
+param	EventScript_UpdateMessageWindowTask|param:Obj_GetStateById|a	windowId	keep	The original state receiver resolves this word-sized ID and returns the window status or 6 when lookup fails.
+param	EventScript_UpdateMessageWindowTask|param:Obj_GetChoiceIndexById|a	windowId	keep	The original choice receiver resolves this word-sized ID and returns the window-type-specific choice byte in physical r0.
+param	EventScript_UpdateMessageWindowTask|param:Obj_DestroyById|p	windowIdAddress	keep	The original destroy call receives context+0x8 and overwrites that stored ID with -1 only on its established destruction paths.
+param	EventScript_UpdateMessageWindowTask|param:EventScript_FinalizeTaskContext|s	task	keep	The original finalizer reads context from this task's word 0x8, notifies its owner, frees the context and clears that word.
+param	EventScript_UpdateMessageWindowTask|param:EventScript_UpdateMessageWindowTask|s	task	keep	The original incoming task supplies the context pointer at 0x8 and is passed unchanged to finalization.
+local	EventScript_UpdateMessageWindowTask|local:EventScript_UpdateMessageWindowTask:line29|o	messageWindowContext	keep	The original retains task+0x8 as the context pointer for byte-state dispatch, constructor options and the stored window ID.
+local	EventScript_UpdateMessageWindowTask|local:EventScript_UpdateMessageWindowTask:line46|w	windowParameters	keep	The original clears this 0x24-byte local before filling the constructor's modes, coordinates, dimensions and controls.
+local	EventScript_UpdateMessageWindowTask|local:EventScript_UpdateMessageWindowTask:line47|b	messageRecord	keep	The original clears this sixteen-byte local, populates it through EventMessage_ReadRecord and passes it to the message constructor.
+local	EventScript_UpdateMessageWindowTask|local:EventScript_UpdateMessageWindowTask:line48|t	messageData	keep	The original preserves EventScript_GetMessageData in r5 across the secondary-section query and supplies it as the record-reader base.
