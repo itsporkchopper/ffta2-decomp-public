@@ -8,7 +8,7 @@ extern void WorldMap_EnableAreaEntry();
 extern u32 SaveData_GetFlag();
 extern void SaveData_AdvanceCalendarDays();
 extern void SaveData_SetFlag();
-extern u32 func_020918b4();
+extern u32 EventScript_GetWorldMapShipLineTravelMode();
 extern void WorldMap_PrepareShipLineTravel();
 extern void Task_ReplaceFunctionAndRestart();
 extern void WorldMap_ShipLineTravelTask();
@@ -69,7 +69,7 @@ void WorldMap_Main(Obj *obj)
         SaveData_AdvanceCalendarDays(1);
         SaveData_SetFlag(0x7c2, 0);
     }
-    if (func_020918b4()) {
+    if (EventScript_GetWorldMapShipLineTravelMode()) {
         WorldMap_PrepareShipLineTravel();
         Task_ReplaceFunctionAndRestart(obj, WorldMap_ShipLineTravelTask);
     }

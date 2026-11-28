@@ -13,7 +13,7 @@ extern Obj *Auction_GetSavedState(void);
 extern s32 SaveData_GetByteVariable(s32 x);
 extern s32 SaveData_GetCalendarMonth(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
-extern s32 func_020918b4(void);
+extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
 extern void MenuWidget_ProcessDeferredEntryStateUpdates(void);
 extern void WorldMap_PlaySound(s32 x);
 extern void WorldMap_SetMenuButtonVisible(s32 x);
@@ -52,7 +52,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
         o->f0 = 1;
         o->g3 = 1;
         WorldMap_ShowMessageWaitInput(a, 0xabe1, 0x4a);
-        if (func_020918b4() == 0) {
+        if (EventScript_GetWorldMapShipLineTravelMode() == 0) {
             WorldMap_SetMenuButtonVisible(1);
             OBJ50 = 1;
         }
@@ -80,7 +80,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
         SaveData_SetByteVariable(0x1b3, 1);
         WorldMap_AssignAuctionBidders();
         WorldMap_ShowMessageWaitInput(a, 0xabe2, 0x4a);
-        if (func_020918b4() == 0) {
+        if (EventScript_GetWorldMapShipLineTravelMode() == 0) {
             OBJ50 = 1;
             WorldMap_SetMenuButtonVisible(1);
         }

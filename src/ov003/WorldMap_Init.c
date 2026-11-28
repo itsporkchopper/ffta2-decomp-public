@@ -112,7 +112,7 @@ extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern FileReadBufferAccess *FileEntry_OpenAndRead(void *, s32);
-extern s32 func_020918b4(void);
+extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
 extern s32 FileEntry_GetSize(FileReadBufferAccess *);
 extern void FileEntry_Close(FileReadBufferAccess *);
 extern u8 UiTexture_AddPaletteFromMemory(s32, s32, s32);
@@ -225,7 +225,7 @@ void WorldMap_Init(TaskCallbackAccess *self)
     worldBack2PaletteFile = FileEntry_OpenAndRead(gWorldMapWolrdBack2PalettePath, 6);
     worldMiniFile = FileEntry_OpenAndRead(gWorldMapWorldMiniPath, 6);
     worldPointFile = FileEntry_OpenAndRead(gWorldMapWorldPath, 6);
-    if (func_020918b4() != 0) {
+    if (EventScript_GetWorldMapShipLineTravelMode() != 0) {
         shipLineFile = FileEntry_OpenAndRead(gWorldMapShipLinePath, 6);
         if (gWorldMap->cursorAreaId == 9) {
             airLineTextureFile = FileEntry_OpenAndRead(gWorldMapAirLine2TexturePath, 6);

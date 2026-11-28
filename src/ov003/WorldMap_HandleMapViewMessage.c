@@ -81,7 +81,7 @@ extern s32 UiElement_GetAssociatedMatchCount(void *);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern void UiElement_SetIntensityWeight(void *, u32);
 extern s32 func_ov003_0213380c(s32);
-extern s32 func_020918b4(void);
+extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern void UiObj_SetXYScaleF32(MapViewWindowAccess *, float);
@@ -205,7 +205,7 @@ c5:
 c4:
     if (areaId <= 0x14) goto b4;
     r8 = gWorldMap->cursorAreaId;
-    if (func_020918b4() != 0 || SaveData_GetByteVariable(0x14) == 1) r8 = -1;
+    if (EventScript_GetWorldMapShipLineTravelMode() != 0 || SaveData_GetByteVariable(0x14) == 1) r8 = -1;
     i = 1;
     goto c7;
 b7:

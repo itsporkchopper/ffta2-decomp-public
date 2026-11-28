@@ -2,7 +2,7 @@
 
 extern u8 *gWorldMap;
 extern const s8 gWorldMapAreaPointIndices[];
-extern s32 func_020918b4(void);
+extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
 extern s32 WorldMap_IsAreaEntryEnabled(s32 a);
 extern void Text_InitMessageInput(u16 a, void *b);
 extern u16 TextObject_CreateWithGlyphUpload(void *a);
@@ -19,7 +19,7 @@ void WorldMap_CreateCursorAreaLabel(void)
     u8 *pointBytes;
     s16 *areaPoint;
     if (*(s16 *)(gWorldMap + 0x837c) != -1) return;
-    if (func_020918b4() != 0) return;
+    if (EventScript_GetWorldMapShipLineTravelMode() != 0) return;
     if (WorldMap_IsAreaEntryEnabled(*(s16 *)(gWorldMap + 0x100)) == 0) return;
     worldMap = gWorldMap;
     pointData = *(u8 **)(worldMap + 0xd8);
