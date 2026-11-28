@@ -14,8 +14,8 @@ typedef struct O {
     u32 hi : 8;
 } O;
 
-extern T data_0211e8d4[];
-extern u8 data_0211e8d0[];
+extern T gFsEmptyOverlayDigestRangeAnchor[];
+extern u8 gResourceHeap4InitializationPending[];
 extern u32 FSi_GetOverlayBinarySize(O *);
 extern BOOL FSi_CompareDigest(T *, u8 *, u32);
 extern void MI_CpuFill8(u8 *, u32, u32);
@@ -32,8 +32,8 @@ void FS_StartOverlay(O *o)
     if (*(u16 *)0x027ffc40 == 2) {
         BOOL ok = 0;
         if (o->hi & 2) {
-            if (o->f0 < (T *)(data_0211e8d0 + 4) - data_0211e8d4) {
-                ok = FSi_CompareDigest(&data_0211e8d4[o->f0], o->f4, n);
+            if (o->f0 < (T *)(gResourceHeap4InitializationPending + 4) - gFsEmptyOverlayDigestRangeAnchor) {
+                ok = FSi_CompareDigest(&gFsEmptyOverlayDigestRangeAnchor[o->f0], o->f4, n);
             }
         }
         if (!ok) {

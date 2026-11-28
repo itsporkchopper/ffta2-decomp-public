@@ -6,24 +6,24 @@ typedef struct {
     u16 windowId;
     u8 entryCount, selectedEntryIndex;
     u8 pad1[0x88 - 0x84];
-    u8 b88, b89;
+    u8 entryGroupId, entryGroupCount;
     u8 pad2[0x9c - 0x8a];
     s32 f9c_0 : 1;
     s32 f9c_1 : 1;
     s32 f9c_rest : 30;
     u32 pad3;
-    s32 fa4;
-    s32 b0 : 1;
+    s32 messageChoiceResult;
+    s32 entryDataPairLoadsStarted : 1;
     s32 alternateCloseResult : 1;
     s32 closed : 1;
-    s32 b3 : 1;
+    s32 unitSelectionRetryPending : 1;
     s32 b4 : 1;
     s32 b5 : 1;
     s32 b6 : 1;
     s32 refreshWorkingEntryPending : 1;
     s32 brest : 24;
     u8 pad4[0x2bc - 0xac];
-    u32 f2bc, f2c0, f2c4, f2c8, f2cc, f2d0, resourceLoadHandle, f2d8, f2dc;
+    u32 requestedUnit, entryHeader, compositeMenu, contentLists, messageRequestHost, messageRequest, resourceLoadHandle, subDisplayTransitionTask, sharedSubDisplayDrawTask;
 } ClanPubWindowAccess;
 
 typedef struct {
@@ -42,26 +42,26 @@ typedef struct {
 
 extern u8 gClanPubResourceLoadDescriptors[];
 extern ClanPubWindowAccess *gClanPubWindow;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
-extern void ResourceLoad_RequestDestroy(u32 a);
-extern void UiObj_SetRect(ClanPubWindowAccess *a, u32 b, u32 c, u32 d, u32 e);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
+extern u32 ResourceLoad_Start(void *descriptors, u32 descriptorCount, void *receiver);
+extern void ResourceLoad_RequestDestroy(u32 loadGroup);
+extern void UiObj_SetRect(ClanPubWindowAccess *object, u32 x, u32 y, u32 width, u32 height);
 extern u32 Stub_ReturnZero(ClanPubWindowAccess *a, u32 b);
-extern void UiObj_ShowTree(ClanPubWindowAccess *a);
-extern void MenuWidget_BuildEntryGroupSummary(u32 a, void *b);
-extern void MenuWidget_SetResourceSource(u32 a);
-extern void MenuWidget_SetVariantSelector(u32 a);
+extern void UiObj_ShowTree(ClanPubWindowAccess *object);
+extern void MenuWidget_BuildEntryGroupSummary(u32 entryId, void *summaryOut);
+extern void MenuWidget_SetResourceSource(u32 sourceKind);
+extern void MenuWidget_SetVariantSelector(u32 variantSelector);
 extern void MapCursor_EnsureUpdateAndDrawTasks(void);
 extern void MapCursor_StopUpdateAndDrawTasks(void);
-extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
-extern void Task_Kill(u32 a);
+extern u32 Task_Create(u32 heapId, void *entryPoint, u32 stackBytes, u32 taskId);
+extern void Task_Kill(u32 task);
 extern void ClanPub_UpdateSubDisplayTransitionStateTask(void);
 extern void ClanPub_DrawSharedSubDisplayTask(void);
-extern void ClanPub_UpdateEntries(ClanPubWindowAccess *a);
-extern void ClanPub_SetState(ClanPubWindowAccess *a, u32 b);
-extern u32 ClanPub_ProcessState(ClanPubWindowAccess *a);
-extern s32 MenuGraphics_RequestUnitSelection(u32 a);
+extern void ClanPub_UpdateEntries(ClanPubWindowAccess *clanPubWindow);
+extern void ClanPub_SetState(ClanPubWindowAccess *clanPubWindow, u32 state);
+extern u32 ClanPub_ProcessState(ClanPubWindowAccess *clanPubWindow);
+extern s32 MenuGraphics_RequestUnitSelection(u32 requestedUnit);
 extern void ResourceLoad_ReleaseEntryDataPair(void);
 
 u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *message)
@@ -75,12 +75,12 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         window->eventKind = 0;
         window->entryCount = 0;
         window->selectedEntryIndex = 0;
-        window->f2bc = 0;
-        window->f2c0 = 0;
-        window->f2c4 = 0;
-        window->f2c8 = 0;
-        window->f2d0 = 0;
-        window->f2cc = 0;
+        window->requestedUnit = 0;
+        window->entryHeader = 0;
+        window->compositeMenu = 0;
+        window->contentLists = 0;
+        window->messageRequest = 0;
+        window->messageRequestHost = 0;
         MI_CpuFill8((u8 *)window + 0xac, 0, 0x20);
         MI_CpuFill8((u8 *)window + 0xcc, 0, 0x1f0);
         if (snapshot != 0) {
@@ -98,15 +98,15 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         MenuWidget_SetResourceSource(2);
         MenuWidget_SetVariantSelector(0);
         MapCursor_EnsureUpdateAndDrawTasks();
-        window->f2d8 = Task_Create(3, ClanPub_UpdateSubDisplayTransitionStateTask, 0, 0xa4);
-        window->f2dc = Task_Create(3, ClanPub_DrawSharedSubDisplayTask, 0, 0xa4);
+        window->subDisplayTransitionTask = Task_Create(3, ClanPub_UpdateSubDisplayTransitionStateTask, 0, 0xa4);
+        window->sharedSubDisplayDrawTask = Task_Create(3, ClanPub_DrawSharedSubDisplayTask, 0, 0xa4);
         gClanPubWindow = window;
         break;
     }
     case 7:
-        MenuWidget_BuildEntryGroupSummary(window->windowId, &window->b88);
+        MenuWidget_BuildEntryGroupSummary(window->windowId, &window->entryGroupId);
         if (window->f9c_1) {
-            window->b89 = 1;
+            window->entryGroupCount = 1;
         }
         UiObj_ShowTree(window);
         break;
@@ -116,9 +116,9 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         break;
     case 8: {
         u32 nextState;
-        if (window->b3) {
-            if (MenuGraphics_RequestUnitSelection(window->f2bc) != 0) {
-                window->b3 = 0;
+        if (window->unitSelectionRetryPending) {
+            if (MenuGraphics_RequestUnitSelection(window->requestedUnit) != 0) {
+                window->unitSelectionRetryPending = 0;
             }
         }
         nextState = ClanPub_ProcessState(window);
@@ -128,28 +128,28 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
         break;
     }
     case 16:
-        window->fa4 = (s16)message->f4;
+        window->messageChoiceResult = (s16)message->f4;
         break;
     case 17:
-        window->fa4 = -1;
+        window->messageChoiceResult = -1;
         break;
     case 6:
         window->closed = 1;
         break;
     case 2:
-        if (window->b0) {
+        if (window->entryDataPairLoadsStarted) {
             ResourceLoad_ReleaseEntryDataPair();
-            window->b0 = 0;
+            window->entryDataPairLoadsStarted = 0;
         }
         ResourceLoad_RequestDestroy(window->resourceLoadHandle);
         MapCursor_StopUpdateAndDrawTasks();
-        if (window->f2d8 != 0) {
-            Task_Kill(window->f2d8);
-            window->f2d8 = 0;
+        if (window->subDisplayTransitionTask != 0) {
+            Task_Kill(window->subDisplayTransitionTask);
+            window->subDisplayTransitionTask = 0;
         }
-        if (window->f2dc != 0) {
-            Task_Kill(window->f2dc);
-            window->f2dc = 0;
+        if (window->sharedSubDisplayDrawTask != 0) {
+            Task_Kill(window->sharedSubDisplayDrawTask);
+            window->sharedSubDisplayDrawTask = 0;
         }
         gClanPubWindow = 0;
         break;

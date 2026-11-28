@@ -1,173 +1,173 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } SaveMenuWriteTaskContextView;
 
 typedef struct {
     u32 w[7];
     u16 h1c;
     u16 h1e;
     u32 w20;
-} D;
+} SaveSlotSummaryCopyView;
 
 typedef struct {
     u8 pad0[4];
-    u8 b4;
-    u8 b5;
-    s8 b6;
-    s8 b7;
-    D d;
-} Rec;
+    u8 payloadRecordPresent;
+    u8 availableForWrite;
+    s8 saveSlotIndex;
+    s8 secondaryPayloadIndex;
+    SaveSlotSummaryCopyView slotSummary;
+} SaveDirectoryPayloadRecordView;
 
 typedef struct {
-    u8 h0[4];
-    u32 count;
+    u8 checksumBytes[4];
+    u32 directorySequence;
     u8 pad8[2];
-    s8 hA;
+    s8 rememberedSlotIndex;
     u8 padB[0x2c - 0xb];
-    Rec rec[4];
-} Buf;
+    SaveDirectoryPayloadRecordView payloadRecords[4];
+} SaveDirectoryBlockView;
 
 typedef struct {
-    u32 w0;
-    D d;
-} E;
+    u32 summaryPresent;
+    SaveSlotSummaryCopyView slotSummary;
+} SaveMenuCachedSlotSummaryView;
 
 typedef struct {
     u8 pad0[0x20];
-    s32 w20;
+    s32 selectedSlotIndex;
     u8 pad24[0x28 - 0x24 + 4];
     u32 w2c;
     u8 pad30[4];
-    Buf buf[2];
-    E e[1];
-} G;
+    SaveDirectoryBlockView directoryBlocks[2];
+    SaveMenuCachedSlotSummaryView cachedSlotSummaries[1];
+} SaveMenuSlotWriteRuntimePrefixView;
 
-extern G *gSaveMenu;
+extern SaveMenuSlotWriteRuntimePrefixView *gSaveMenu;
 extern u8 *gSaveMenuRewriteSourceBuffer;
 extern u8 *gSaveMenuSlotIoBuffer;
 extern u8 gSaveMenuBackupLockId[];
 
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
 extern s32 SaveMenu_GetMode(void);
-extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
+extern s32 SaveMenu_SelectSlot(SaveMenuWriteTaskContextView *taskContext, s32 mode, s32 initialSlotIndex);
 extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
-extern s32 SaveMenu_ReadDirectoryBlocks(C *c, void *buf, void *p);
-extern void SaveMenu_ShowTerminalMessage(C *c, u32 a);
-extern s32 SaveMenu_GetLatestDirectoryIndex(void *buf);
-extern s32 SaveMenu_ValidateDirectoryBlock(void *e, void *p);
-extern void SaveMenu_InitializeDirectoryBlock(void *e, s32 a, s32 b);
-extern void SaveMenu_BuildSlotSummary(void *p, u32 a);
+extern s32 SaveMenu_ReadDirectoryBlocks(SaveMenuWriteTaskContextView *taskContext, void *directoryBlocksOut, void *backupLockIdAddress);
+extern void SaveMenu_ShowTerminalMessage(SaveMenuWriteTaskContextView *taskContext, u32 messageId);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *directoryBlocks);
+extern s32 SaveMenu_ValidateDirectoryBlock(void *directoryBlock, void *validationErrorOut);
+extern void SaveMenu_InitializeDirectoryBlock(void *directoryBlock, s32 saveSlotIndex, s32 secondaryPayloadIndex);
+extern void SaveMenu_BuildSlotSummary(void *summaryOut, u32 returnSceneId);
 extern void *SaveData_GetMainBlock(void);
 extern void SaveData_PausePlayTime(void);
 extern void SaveData_ResumePlayTime(void);
-extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
-extern s32 SaveMenu_FindSlotPayloadIndex(void *e, s32 a);
-extern void Text_SetPrimaryArgument(s32 a);
-extern s32 SaveMenu_ReadAndDecodeMainPayload(C *c, s32 x, void *p, void *q);
-extern s32 SaveMenu_WriteDirectoryBlock(C *c, void *e, s32 n, void *p);
-extern s32 SaveMenu_FindFreePayloadIndex(void *b);
-extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
-extern void SaveMenu_EncodeMainPayload(void *a, void *b);
-extern s32 SaveMenu_WriteEncodedMainPayload(C *c, s32 k, void *p, void *q);
-extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
-extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
-extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
-extern void SaveMenu_SetRememberedSlotIndex(s8 a);
-extern void SaveMenu_SetOperationStatus(s32 a);
+extern void SaveMenu_HandleSlotReadError(SaveMenuWriteTaskContextView *c, u32 *p, s32 idx, u32 flag);
+extern s32 SaveMenu_FindSlotPayloadIndex(void *directoryBlock, s32 saveSlotIndex);
+extern void Text_SetPrimaryArgument(s32 value);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(SaveMenuWriteTaskContextView *c, s32 x, void *p, void *q);
+extern s32 SaveMenu_WriteDirectoryBlock(SaveMenuWriteTaskContextView *taskContext, void *directoryBlock, s32 directoryIndex, void *backupLockIdAddress);
+extern s32 SaveMenu_FindFreePayloadIndex(void *directoryBlock);
+extern u32 SaveMenu_OpenMessageWindow(SaveMenuWriteTaskContextView *taskContext, u32 messageId, u32 yPlacementOperand);
+extern void SaveMenu_EncodeMainPayload(void *encodedPayloadOut, void *mainSaveBlock);
+extern s32 SaveMenu_WriteEncodedMainPayload(SaveMenuWriteTaskContextView *taskContext, s32 payloadIndex, void *encodedPayload, void *backupLockIdAddress);
+extern void SaveMenu_HandleWriteError(SaveMenuWriteTaskContextView *taskContext, u32 *messageWindowIdInOut, s32 k);
+extern void Obj_CloseAndDestroy(SaveMenuWriteTaskContextView *taskContext, void *windowIdInOut, u32 skipCloseRequest);
+extern void SaveMenu_ShowMessageAndWait(SaveMenuWriteTaskContextView *taskContext, u32 messageId);
+extern void SaveMenu_SetRememberedSlotIndex(s8 slotIndex);
+extern void SaveMenu_SetOperationStatus(s32 status);
 
-u32 SaveMenu_WriteSlot(C *c)
+u32 SaveMenu_WriteSlot(SaveMenuWriteTaskContextView *taskContext)
 {
-    u32 localc;
-    u32 local8;
-    s32 idx;
-    s32 n;
-    s32 x;
-    s32 k;
-    s32 flag;
-    Buf *b;
-    Rec *r;
-    D *d;
-    u32 v;
+    u32 directoryValidationError;
+    u32 progressWindowId;
+    s32 selectedSlotIndex;
+    s32 latestDirectoryIndex;
+    s32 existingPayloadIndex;
+    s32 newPayloadIndex;
+    s32 rewriteOriginalDirectoryPending;
+    SaveDirectoryBlockView *directoryBlock;
+    SaveDirectoryPayloadRecordView *newPayloadRecord;
+    SaveSlotSummaryCopyView *slotSummary;
+    u32 progressMessageId;
 
-    idx = SaveMenu_GetRememberedSlotIndex();
+    selectedSlotIndex = SaveMenu_GetRememberedSlotIndex();
     for (;;) {
-        idx = SaveMenu_SelectSlot(c, SaveMenu_GetMode(), idx);
-        if (idx < 0) {
+        selectedSlotIndex = SaveMenu_SelectSlot(taskContext, SaveMenu_GetMode(), selectedSlotIndex);
+        if (selectedSlotIndex < 0) {
             return 0;
         }
-        b = gSaveMenu->buf;
-        if (SaveMenu_ReadDirectoryBlocks(c, b, gSaveMenuBackupLockId) == 1) {
-            SaveMenu_ShowTerminalMessage(c, 0x90ab);
+        directoryBlock = gSaveMenu->directoryBlocks;
+        if (SaveMenu_ReadDirectoryBlocks(taskContext, directoryBlock, gSaveMenuBackupLockId) == 1) {
+            SaveMenu_ShowTerminalMessage(taskContext, 0x90ab);
             return 4;
         }
-        flag = 0;
-        n = SaveMenu_GetLatestDirectoryIndex(b);
-        b = &b[n];
-        if (SaveMenu_ValidateDirectoryBlock(b, &localc) == 0) {
-            SaveMenu_InitializeDirectoryBlock(b, idx, -1);
-            k = 0;
-            x = -1;
-            flag = 1;
+        rewriteOriginalDirectoryPending = 0;
+        latestDirectoryIndex = SaveMenu_GetLatestDirectoryIndex(directoryBlock);
+        directoryBlock = &directoryBlock[latestDirectoryIndex];
+        if (SaveMenu_ValidateDirectoryBlock(directoryBlock, &directoryValidationError) == 0) {
+            SaveMenu_InitializeDirectoryBlock(directoryBlock, selectedSlotIndex, -1);
+            newPayloadIndex = 0;
+            existingPayloadIndex = -1;
+            rewriteOriginalDirectoryPending = 1;
         } else {
-            x = SaveMenu_FindSlotPayloadIndex(b, idx);
-            if (x >= 0) {
-                Text_SetPrimaryArgument(idx + 1);
-                if (Obj_RunMessagePromptAndCompareChoice(c, 0xcb85, 0x40, 0, 0, 0) != 0) {
+            existingPayloadIndex = SaveMenu_FindSlotPayloadIndex(directoryBlock, selectedSlotIndex);
+            if (existingPayloadIndex >= 0) {
+                Text_SetPrimaryArgument(selectedSlotIndex + 1);
+                if (Obj_RunMessagePromptAndCompareChoice(taskContext, 0xcb85, 0x40, 0, 0, 0) != 0) {
                     continue;
                 }
-                c->cb(8);
+                taskContext->yieldCallback(8);
             }
-            k = SaveMenu_FindFreePayloadIndex(b);
-            if (x >= 0) {
-                b->rec[x].b5 = 1;
+            newPayloadIndex = SaveMenu_FindFreePayloadIndex(directoryBlock);
+            if (existingPayloadIndex >= 0) {
+                directoryBlock->payloadRecords[existingPayloadIndex].availableForWrite = 1;
             }
-            r = &b->rec[k];
-            r->b4 = 1;
-            r->b5 = 0;
-            r->b6 = idx;
-            r->b7 = -1;
-            b->count++;
-            b->hA = idx;
-            if (b->count == 0) {
-                b->count = 1;
-                flag = 1;
+            newPayloadRecord = &directoryBlock->payloadRecords[newPayloadIndex];
+            newPayloadRecord->payloadRecordPresent = 1;
+            newPayloadRecord->availableForWrite = 0;
+            newPayloadRecord->saveSlotIndex = selectedSlotIndex;
+            newPayloadRecord->secondaryPayloadIndex = -1;
+            directoryBlock->directorySequence++;
+            directoryBlock->rememberedSlotIndex = selectedSlotIndex;
+            if (directoryBlock->directorySequence == 0) {
+                directoryBlock->directorySequence = 1;
+                rewriteOriginalDirectoryPending = 1;
             }
         }
         gSaveMenu->w2c = 1;
-        if (x < 0) {
-            v = 0xcb84;
+        if (existingPayloadIndex < 0) {
+            progressMessageId = 0xcb84;
         } else {
-            v = 0x90a5;
+            progressMessageId = 0x90a5;
         }
-        Text_SetPrimaryArgument(idx + 1);
-        local8 = SaveMenu_OpenMessageWindow(c, v, 0x40);
-        d = &b->rec[k].d;
-        SaveMenu_BuildSlotSummary(d, 4);
+        Text_SetPrimaryArgument(selectedSlotIndex + 1);
+        progressWindowId = SaveMenu_OpenMessageWindow(taskContext, progressMessageId, 0x40);
+        slotSummary = &directoryBlock->payloadRecords[newPayloadIndex].slotSummary;
+        SaveMenu_BuildSlotSummary(slotSummary, 4);
         SaveMenu_EncodeMainPayload(gSaveMenuSlotIoBuffer, SaveData_GetMainBlock());
         SaveData_PausePlayTime();
-        if (SaveMenu_WriteEncodedMainPayload(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
-            SaveMenu_HandleWriteError(c, &local8, k);
+        if (SaveMenu_WriteEncodedMainPayload(taskContext, newPayloadIndex, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
+            SaveMenu_HandleWriteError(taskContext, &progressWindowId, newPayloadIndex);
             return 4;
         }
-        if (SaveMenu_WriteDirectoryBlock(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
-            SaveMenu_HandleWriteError(c, &local8, k);
+        if (SaveMenu_WriteDirectoryBlock(taskContext, directoryBlock, (latestDirectoryIndex + 1) & 1, gSaveMenuBackupLockId) == 1) {
+            SaveMenu_HandleWriteError(taskContext, &progressWindowId, newPayloadIndex);
             return 4;
         }
-        if (flag != 0) {
-            b->count = 0;
-            if (SaveMenu_WriteDirectoryBlock(c, b, n, gSaveMenuBackupLockId) == 1) {
-                SaveMenu_HandleWriteError(c, &local8, k);
+        if (rewriteOriginalDirectoryPending != 0) {
+            directoryBlock->directorySequence = 0;
+            if (SaveMenu_WriteDirectoryBlock(taskContext, directoryBlock, latestDirectoryIndex, gSaveMenuBackupLockId) == 1) {
+                SaveMenu_HandleWriteError(taskContext, &progressWindowId, newPayloadIndex);
                 return 4;
             }
         }
-        gSaveMenu->e[idx].d = *d;
-        gSaveMenu->e[idx].w0 = 1;
+        gSaveMenu->cachedSlotSummaries[selectedSlotIndex].slotSummary = *slotSummary;
+        gSaveMenu->cachedSlotSummaries[selectedSlotIndex].summaryPresent = 1;
         SaveData_ResumePlayTime();
         gSaveMenu->w2c = 0;
-        Obj_CloseAndDestroy(c, &local8, 0);
-        Text_SetPrimaryArgument(idx + 1);
-        SaveMenu_ShowMessageAndWait(c, 0xcb86);
-        SaveMenu_SetRememberedSlotIndex(idx);
+        Obj_CloseAndDestroy(taskContext, &progressWindowId, 0);
+        Text_SetPrimaryArgument(selectedSlotIndex + 1);
+        SaveMenu_ShowMessageAndWait(taskContext, 0xcb86);
+        SaveMenu_SetRememberedSlotIndex(selectedSlotIndex);
         SaveMenu_SetOperationStatus(0);
     }
 }

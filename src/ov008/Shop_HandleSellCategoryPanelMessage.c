@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { u32 p0; u32 p4; u32 lo : 22; u32 fl : 1; u32 hi : 9; s16 c; s16 e; u16 w; u16 h; } Obj;
-typedef struct { u16 v[8]; } T16;
-typedef struct { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } R;
-typedef struct { s32 v[4]; } Rect;
+typedef struct { u32 p0; u32 p4; u32 lo : 22; u32 enabled : 1; u32 hi : 9; s16 xPosition; s16 yPosition; u16 width; u16 height; } ShopSellCategoryElementAccessView;
+typedef struct { u16 v[8]; } ShopSellCategoryTransitionPresetCopy;
+typedef struct { u8 pad[4]; s16 originX; s16 originY; u16 width; u16 height; } ShopSellCategoryLayoutBoundsView;
+typedef struct { s32 bounds[4]; } ShopSellCategoryHitRect;
 
 typedef struct {
     u8 pad0[0x1c];
@@ -11,150 +11,150 @@ typedef struct {
     s16 y;
     u8 pad1[4];
     u8 sub24[0x88 - 0x24];
-    Obj *a[8];
-    Obj *b[8];
-    Obj *f_c8;
-    Obj *f_cc;
-    void *f_d0;
-    u8 sub_d4[0x218 - 0xd4];
-    u32 f218;
-} M;
+    ShopSellCategoryElementAccessView *selectedCategoryElements[8];
+    ShopSellCategoryElementAccessView *unselectedCategoryElements[8];
+    ShopSellCategoryElementAccessView *f_c8;
+    ShopSellCategoryElementAccessView *f_cc;
+    void *categoryNameElement;
+    u8 hitRects[0x218 - 0xd4];
+    u32 hitRectPopulationPending;
+} ShopSellCategoryPanelAccessView;
 
 extern const u16 gShopSellCategoryPanelTransitions[8];
 extern u8 *gShop[];
 
 extern u32 ItemMenu_GetSharedLayoutResource(void);
-extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void *UiElement_FindById(void *a, u32 b);
-extern void HitRects_Init(void *a);
-extern void UiObj_ConfigureTransitions(void *a, void *b);
-extern void UiObj_ShowTree(void *a);
-extern void UiText_SetMessage(void *a, u32 b, u32 c);
-extern u16 UiElement_GetLayoutRelativeX(void *a);
-extern void HitRects_Add(void *a, void *b, u32 c);
-extern void HitRects_SetEnabled(void *a, u32 b);
-extern void HitRects_Register(void *a);
-extern void HitRects_Unregister(void *a);
+extern ShopSellCategoryLayoutBoundsView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, u32 layoutId, void *parentObject);
+extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void HitRects_Init(void *hitRects);
+extern void UiObj_ConfigureTransitions(void *object, void *transitionDescriptors);
+extern void UiObj_ShowTree(void *object);
+extern void UiText_SetMessage(void *textElement, u32 messageId, u32 c);
+extern u16 UiElement_GetLayoutRelativeX(void *element);
+extern void HitRects_Add(void *hitRects, void *bounds, u32 hitFlags);
+extern void HitRects_SetEnabled(void *hitRects, u32 enabled);
+extern void HitRects_Register(void *hitRects);
+extern void HitRects_Unregister(void *hitRects);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #define SUB(m) ((void *)((u8 *)(m) + 0x24))
 
-u32 Shop_HandleSellCategoryPanelMessage(M *m, u32 *p)
+u32 Shop_HandleSellCategoryPanelMessage(ShopSellCategoryPanelAccessView *panel, u32 *message)
 {
-    switch (*p) {
+    switch (*message) {
     case 1: {
-        R *r;
-        T16 t;
-        u32 q = ItemMenu_GetSharedLayoutResource();
-        if (m == 0) {
-            r = 0;
+        ShopSellCategoryLayoutBoundsView *layoutBounds;
+        ShopSellCategoryTransitionPresetCopy transitionPreset;
+        u32 layoutResource = ItemMenu_GetSharedLayoutResource();
+        if (panel == 0) {
+            layoutBounds = 0;
         } else {
-            r = UiElements_BuildFromLayout(SUB(m), q, 0xc, m);
+            layoutBounds = UiElements_BuildFromLayout(SUB(panel), layoutResource, 0xc, panel);
         }
-        UiObj_SetRect(m, r->f4, r->f6, r->f8, r->fa);
-        m->a[0] = UiElement_FindById(SUB(m), 0xf);
-        m->b[0] = UiElement_FindById(SUB(m), 0x10);
-        m->a[1] = UiElement_FindById(SUB(m), 0x12);
-        m->b[1] = UiElement_FindById(SUB(m), 0x13);
-        m->a[2] = UiElement_FindById(SUB(m), 0x15);
-        m->b[2] = UiElement_FindById(SUB(m), 0x16);
-        m->a[3] = UiElement_FindById(SUB(m), 0x18);
-        m->b[3] = UiElement_FindById(SUB(m), 0x19);
-        m->a[4] = UiElement_FindById(SUB(m), 0x1b);
-        m->b[4] = UiElement_FindById(SUB(m), 0x1c);
-        m->a[5] = UiElement_FindById(SUB(m), 0x1e);
-        m->b[5] = UiElement_FindById(SUB(m), 0x1f);
-        m->a[6] = UiElement_FindById(SUB(m), 0x21);
-        m->b[6] = UiElement_FindById(SUB(m), 0x22);
-        m->a[7] = UiElement_FindById(SUB(m), 0x24);
-        m->b[7] = UiElement_FindById(SUB(m), 0x25);
-        m->f_c8 = UiElement_FindById(SUB(m), 8);
-        m->f_cc = UiElement_FindById(SUB(m), 9);
-        m->f_d0 = UiElement_FindById(SUB(m), 0x26);
-        HitRects_Init(m->sub_d4);
-        m->f218 = 1;
-        t = *(const T16 *)gShopSellCategoryPanelTransitions;
-        UiObj_ConfigureTransitions(m, &t);
-        UiObj_ShowTree(m);
+        UiObj_SetRect(panel, layoutBounds->originX, layoutBounds->originY, layoutBounds->width, layoutBounds->height);
+        panel->selectedCategoryElements[0] = UiElement_FindById(SUB(panel), 0xf);
+        panel->unselectedCategoryElements[0] = UiElement_FindById(SUB(panel), 0x10);
+        panel->selectedCategoryElements[1] = UiElement_FindById(SUB(panel), 0x12);
+        panel->unselectedCategoryElements[1] = UiElement_FindById(SUB(panel), 0x13);
+        panel->selectedCategoryElements[2] = UiElement_FindById(SUB(panel), 0x15);
+        panel->unselectedCategoryElements[2] = UiElement_FindById(SUB(panel), 0x16);
+        panel->selectedCategoryElements[3] = UiElement_FindById(SUB(panel), 0x18);
+        panel->unselectedCategoryElements[3] = UiElement_FindById(SUB(panel), 0x19);
+        panel->selectedCategoryElements[4] = UiElement_FindById(SUB(panel), 0x1b);
+        panel->unselectedCategoryElements[4] = UiElement_FindById(SUB(panel), 0x1c);
+        panel->selectedCategoryElements[5] = UiElement_FindById(SUB(panel), 0x1e);
+        panel->unselectedCategoryElements[5] = UiElement_FindById(SUB(panel), 0x1f);
+        panel->selectedCategoryElements[6] = UiElement_FindById(SUB(panel), 0x21);
+        panel->unselectedCategoryElements[6] = UiElement_FindById(SUB(panel), 0x22);
+        panel->selectedCategoryElements[7] = UiElement_FindById(SUB(panel), 0x24);
+        panel->unselectedCategoryElements[7] = UiElement_FindById(SUB(panel), 0x25);
+        panel->f_c8 = UiElement_FindById(SUB(panel), 8);
+        panel->f_cc = UiElement_FindById(SUB(panel), 9);
+        panel->categoryNameElement = UiElement_FindById(SUB(panel), 0x26);
+        HitRects_Init(panel->hitRects);
+        panel->hitRectPopulationPending = 1;
+        transitionPreset = *(const ShopSellCategoryTransitionPresetCopy *)gShopSellCategoryPanelTransitions;
+        UiObj_ConfigureTransitions(panel, &transitionPreset);
+        UiObj_ShowTree(panel);
         break;
     }
     case 8: {
-        s32 i;
-        Obj *a;
-        Obj *b;
-        u32 n = 0;
-        u32 k;
-        i = 7;
+        s32 categoryIndex;
+        ShopSellCategoryElementAccessView *selectedCategoryElement;
+        ShopSellCategoryElementAccessView *unselectedCategoryElement;
+        u32 positionedCategoryCount = 0;
+        u32 layoutSlotIndex;
+        categoryIndex = 7;
         goto c1;
 b1:
         {
-            a = m->a[i];
-            b = m->b[i];
-            if (gShop[1][0x1b0 + i] == 1) {
-                a->fl = 0;
-                b->fl = 0;
+            selectedCategoryElement = panel->selectedCategoryElements[categoryIndex];
+            unselectedCategoryElement = panel->unselectedCategoryElements[categoryIndex];
+            if (gShop[1][0x1b0 + categoryIndex] == 1) {
+                selectedCategoryElement->enabled = 0;
+                unselectedCategoryElement->enabled = 0;
             } else {
-                if (i == gShop[1][0x19e]) {
-                    a->fl = 1;
-                    b->fl = 0;
-                    UiText_SetMessage(m->f_d0, (u16)(i + 0x46b5), 0);
+                if (categoryIndex == gShop[1][0x19e]) {
+                    selectedCategoryElement->enabled = 1;
+                    unselectedCategoryElement->enabled = 0;
+                    UiText_SetMessage(panel->categoryNameElement, (u16)(categoryIndex + 0x46b5), 0);
                 } else {
-                    a->fl = 0;
-                    b->fl = 1;
+                    selectedCategoryElement->enabled = 0;
+                    unselectedCategoryElement->enabled = 1;
                 }
-                k = 7 - n;
-                a->c = UiElement_GetLayoutRelativeX(m->a[k]);
-                b->c = UiElement_GetLayoutRelativeX(m->b[k]);
-                n = (u8)(n + 1);
+                layoutSlotIndex = 7 - positionedCategoryCount;
+                selectedCategoryElement->xPosition = UiElement_GetLayoutRelativeX(panel->selectedCategoryElements[layoutSlotIndex]);
+                unselectedCategoryElement->xPosition = UiElement_GetLayoutRelativeX(panel->unselectedCategoryElements[layoutSlotIndex]);
+                positionedCategoryCount = (u8)(positionedCategoryCount + 1);
             }
         }
-        i--;
+        categoryIndex--;
 c1:
-        if (i >= 0) goto b1;
+        if (categoryIndex >= 0) goto b1;
         {
-            u32 cnt = 0;
-            Rect r;
-            i = 0;
+            u32 selectableCategoryCount = 0;
+            ShopSellCategoryHitRect hitRect;
+            categoryIndex = 0;
             goto c2;
 b2:
             {
-                if (gShop[1][0x1b0 + i] == 0) {
-                    cnt = (u8)(cnt + 1);
-                    if (m->f218 != 0) {
-                        Obj *o = m->a[i];
-                        r.v[0] = m->x + o->c;
-                        r.v[1] = m->y + o->e;
-                        r.v[2] = r.v[0] + o->w;
-                        r.v[3] = r.v[1] + o->h;
-                        HitRects_Add(m->sub_d4, &r, 4);
+                if (gShop[1][0x1b0 + categoryIndex] == 0) {
+                    selectableCategoryCount = (u8)(selectableCategoryCount + 1);
+                    if (panel->hitRectPopulationPending != 0) {
+                        ShopSellCategoryElementAccessView *hitElement = panel->selectedCategoryElements[categoryIndex];
+                        hitRect.bounds[0] = panel->x + hitElement->xPosition;
+                        hitRect.bounds[1] = panel->y + hitElement->yPosition;
+                        hitRect.bounds[2] = hitRect.bounds[0] + hitElement->width;
+                        hitRect.bounds[3] = hitRect.bounds[1] + hitElement->height;
+                        HitRects_Add(panel->hitRects, &hitRect, 4);
                     }
                 }
             }
-            i++;
+            categoryIndex++;
 c2:
-            if (i < 8) goto b2;
-            m->f218 = 0;
-            if (cnt <= 1) {
-                m->f_c8->fl = 0;
-                m->f_cc->fl = 0;
+            if (categoryIndex < 8) goto b2;
+            panel->hitRectPopulationPending = 0;
+            if (selectableCategoryCount <= 1) {
+                panel->f_c8->enabled = 0;
+                panel->f_cc->enabled = 0;
             } else {
-                m->f_c8->fl = 1;
-                m->f_cc->fl = 1;
+                panel->f_c8->enabled = 1;
+                panel->f_cc->enabled = 1;
             }
         }
         break;
     }
     case 5:
-        HitRects_SetEnabled(m->sub_d4, 1);
-        HitRects_Register(m->sub_d4);
+        HitRects_SetEnabled(panel->hitRects, 1);
+        HitRects_Register(panel->hitRects);
         break;
     case 4:
-        HitRects_SetEnabled(m->sub_d4, 0);
-        HitRects_Unregister(m->sub_d4);
+        HitRects_SetEnabled(panel->hitRects, 0);
+        HitRects_Unregister(panel->hitRects);
         break;
     default:
-        return Stub_ReturnZero(m, 0);
+        return Stub_ReturnZero(panel, 0);
     }
     return 0;
 }

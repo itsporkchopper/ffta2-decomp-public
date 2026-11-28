@@ -9,7 +9,7 @@ extern E gResourceHeapSizes[];
 extern u32 gResourceHeapEntryPools[];
 extern char gResourceHeap4BaseAndSize[];
 extern char gResourceHeap4FreeList[];
-extern u32 data_0211e8d0;
+extern u32 gResourceHeap4InitializationPending;
 extern s32 Mem_AllocSigned(s32 a, u32 b);
 extern void ResourceHeap_InitEntryPool(s32 a);
 extern void ResourceHeap_ResetById(s32 a);
@@ -27,7 +27,7 @@ void ResourceHeap_InitDefaultLayout(void)
     gResourceHeapArena.remainingBytes = 0x29ee0;
     gResourceHeapArena.baseAddress = Mem_AllocSigned(4, 0x29ee0);
     ResourceHeap_InitEntryPool(0x258);
-    if (data_0211e8d0 != 0) {
+    if (gResourceHeap4InitializationPending != 0) {
         s16 entryCount = 0x80;
         u32 alignedPoolBytes = (entryCount * 0x14 + 0x1f) & ~0x1f;
         gResourceHeapEntryPools[0x14] = entryCount;
@@ -45,7 +45,7 @@ cond1:
     gResourceHeaps[0].f4 = 0x18800;
     gResourceHeaps[1].f0 = ResourceHeap_AllocArenaTail(0xe800);
     gResourceHeaps[1].f4 = 0xe800;
-    if (data_0211e8d0 != 0) {
+    if (gResourceHeap4InitializationPending != 0) {
         Heap_ResetDescriptor(gResourceHeap4BaseAndSize, gResourceHeapEntryPools);
         gResourceHeaps[4].f10 = 4;
         gResourceHeaps[4].f0 = Mem_AllocAbsoluteSizeFromHeapTail(3, 0xb400);
@@ -54,7 +54,7 @@ cond1:
         freeRegion->f8 = gResourceHeaps[4].f0;
         freeRegion->fc = gResourceHeaps[4].f4;
         DList_Append(freeRegion, gResourceHeap4FreeList);
-        data_0211e8d0 = 0;
+        gResourceHeap4InitializationPending = 0;
     }
     i = 0;
     goto cond2;
