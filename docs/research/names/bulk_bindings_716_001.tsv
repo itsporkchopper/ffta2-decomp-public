@@ -1,0 +1,125 @@
+type	WorldMap_HandleMenuButtonMessage|type|Cfg	WorldMapMenuButtonLayoutGeometryPrefixView	keep	The twelve-byte layout prefix retains its leading word, signed XY halfwords and unsigned width and height halfwords.
+field	WorldMap_HandleMenuButtonMessage|field:Cfg.f4|f4	originX	keep	The original signed load from layout 0x4 supplies rectangle X.
+field	WorldMap_HandleMenuButtonMessage|field:Cfg.f6|f6	originY	keep	The original signed load from layout 0x6 supplies rectangle Y.
+field	WorldMap_HandleMenuButtonMessage|field:Cfg.f8|f8	width	keep	The original unsigned halfword at layout 0x8 supplies rectangle width.
+field	WorldMap_HandleMenuButtonMessage|field:Cfg.fa|fa	height	keep	The original unsigned halfword at layout 0xa supplies the stack-passed rectangle height.
+type	WorldMap_HandleMenuButtonMessage|type|Obj	WorldMapMenuButtonRectanglePrefixView	keep	The exact 0x24-byte object prefix preserves signed XY and unsigned dimension fields.
+field	WorldMap_HandleMenuButtonMessage|field:Obj.f1c|f1c	positionX	keep	The signed halfword at object 0x1c supplies both the left edge and the width-adjusted right edge.
+field	WorldMap_HandleMenuButtonMessage|field:Obj.f1e|f1e	positionY	keep	The signed halfword at object 0x1e supplies both the top edge and the height-adjusted bottom edge.
+field	WorldMap_HandleMenuButtonMessage|field:Obj.f20|f20	width	keep	The unsigned halfword at object 0x20 is added to X for the right edge.
+field	WorldMap_HandleMenuButtonMessage|field:Obj.f22|f22	height	keep	The unsigned halfword at object 0x22 is added to Y for the bottom edge.
+type	WorldMap_HandleMenuButtonMessage|type|G	WorldMapMenuButtonLayoutResourcePrefixView	keep	The exact 0x190-byte world-map prefix exposes the layout-resource pointer after its unchanged raw bytes.
+field	WorldMap_HandleMenuButtonMessage|field:G.f18c|f18c	worldGraLayoutResourceAddress	keep	Original WorldMap_Init stores the layout loaded from gWorldMapWorldGraLayoutName at 0x18c and this callback selects layout 0x13 from it.
+param	WorldMap_HandleMenuButtonMessage|param:UiElements_BuildFromLayout|a	elementStorage	keep	The first argument supplies the object element-storage base at 0x24.
+param	WorldMap_HandleMenuButtonMessage|param:UiElements_BuildFromLayout|b	layoutResource	keep	The second argument supplies the shared world-map layout resource.
+param	WorldMap_HandleMenuButtonMessage|param:UiElements_BuildFromLayout|c	layoutId	keep	The third argument selects the original layout identifier 0x13.
+param	WorldMap_HandleMenuButtonMessage|param:UiElements_BuildFromLayout|d	parentObject	keep	The fourth argument supplies the owning object for layout-created children.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Init|a	hitRectList	keep	The original pointer addresses the hit-rectangle list at object 0x7c cleared over 0x144 bytes.
+param	WorldMap_HandleMenuButtonMessage|param:UiObj_SetRect|o	object	keep	The first argument is the object whose rectangle halfwords the receiver stores.
+param	WorldMap_HandleMenuButtonMessage|param:UiObj_SetRect|a	x	keep	The original signed layout X is forwarded in r1 to the rectangle setter.
+param	WorldMap_HandleMenuButtonMessage|param:UiObj_SetRect|b	y	keep	The original signed layout Y is forwarded in r2 to the rectangle setter.
+param	WorldMap_HandleMenuButtonMessage|param:UiObj_SetRect|c	width	keep	The original unsigned layout width is forwarded in r3 to the rectangle setter.
+param	WorldMap_HandleMenuButtonMessage|param:UiObj_SetRect|d	height	keep	The original unsigned layout height is passed on the stack to the rectangle setter.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Add|a	hitRectList	keep	The first argument addresses the initialized object hit-rectangle list.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Add|b	rectangle	keep	The second argument addresses four signed edge words copied into the hit-rectangle record.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Add|c	flags	keep	The third word is stored as the hit-rectangle flags without assigning a policy to raw value four.
+param	WorldMap_HandleMenuButtonMessage|param:UiElement_FindById|a	elementStorage	keep	The first argument addresses the object element storage at 0x24.
+param	WorldMap_HandleMenuButtonMessage|param:UiElement_FindById|b	elementId	keep	The second argument supplies the element identifier for the original lookup.
+param	WorldMap_HandleMenuButtonMessage|param:UiText_SetMessage|a	textElement	keep	The first argument receives the looked-up text element for message assignment.
+param	WorldMap_HandleMenuButtonMessage|param:UiText_SetMessage|b	messageId	keep	The second argument supplies the encoded message identifier to the text receiver.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_SetEnabled|a	hitRectList	keep	The first argument addresses the menu-button hit-rectangle list.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_SetEnabled|b	enabledBit	keep	The receiver masks the original second word to bit zero before storing the enabled byte at 0x142.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Register|a	hitRectList	keep	The original open-complete branch registers the list at object 0x7c.
+param	WorldMap_HandleMenuButtonMessage|param:HitRects_Unregister|a	hitRectList	keep	The original closing branch unregisters the list at object 0x7c.
+param	WorldMap_HandleMenuButtonMessage|param:WorldMap_HandleMenuButtonMessage|o	object	keep	The registered callback receives the object used for layout, rectangle construction and image polygon updates.
+param	WorldMap_HandleMenuButtonMessage|param:WorldMap_HandleMenuButtonMessage|ev	message	keep	The callback reads message word zero from original r1 for dispatch.
+local	WorldMap_HandleMenuButtonMessage|local:WorldMap_HandleMenuButtonMessage:line25|c	layoutGeometry	keep	The local receives the selected layout header while preserving the original null-object branch.
+local	WorldMap_HandleMenuButtonMessage|local:WorldMap_HandleMenuButtonMessage:line26|box	hitRectangle	keep	The four-word local stores the object-derived left, top, right and bottom edges.
+local	WorldMap_HandleMenuButtonMessage|local:WorldMap_HandleMenuButtonMessage:line27|p	layoutResource	keep	The local receives the world-map layout-resource pointer before the builder call.
+field	WorldMap_ShowMessageWaitInput|field:Obj.fn|fn	yieldCallback	keep	The original callback at task 0xc performs the opening, fixed-delay and dismissal waits.
+type	WorldMap_ShowMessageWaitInput|type|Obj	WorldMapMessageWaitTaskPrefixView	keep	The sixteen-byte task prefix retains twelve raw leading bytes and the original callback.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f0|f0	sizeMode	keep	The creator forwards configuration word zero to the framed-window size-mode switch.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f4|f4	verticalAnchorMode	keep	The framed-window receiver uses configuration word 0x4 to select vertical placement anchoring.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f8|f8	transitionMode	keep	The creator copies configuration word 0x8 into the framed-window transition mode.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.fc|fc	frameStyle	keep	The framed-window receiver uses configuration word 0xc to select frame graphics style.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f10|f10	xPlacementOperand	keep	The signed halfword at 0x10 supplies X placement with the original 0x7fff centering sentinel.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f12|f12	yPlacementOperand	keep	The signed halfword at 0x12 receives the caller Y operand and reaches framed-window placement.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f18|f18	titleSelector	keep	The word at 0x18 supplies the framed-window title selector.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.f1c|f1c	revealDelayMode	keep	The word at 0x1c reaches the framed-text reveal-delay mode through message creation.
+field	WorldMap_ShowMessageWaitInput|field:Cfg.bit3|bit3	textAdvanceInputSuppressed	keep	Original creation bit three becomes setup bit zero and then window 0x350 bit one, which suppresses text-advance requests.
+type	WorldMap_ShowMessageWaitInput|type|Cfg	WorldMapMessageWindowCreationParametersView	keep	The exact 0x24-byte configuration preserves placement, reveal fields and its remaining mixed control bits.
+param	WorldMap_ShowMessageWaitInput|param:Msg_CopyRecord|a	messageId	keep	The original message word is narrowed to sixteen bits before Msg_CopyRecord.
+param	WorldMap_ShowMessageWaitInput|param:Msg_CopyRecord|b	messageRecordOut	keep	The second argument addresses the sixteen-byte message-record local while preserving the copy helper partial-return behavior.
+param	WorldMap_ShowMessageWaitInput|param:MI_CpuFill8|a	destination	keep	The original first pointer addresses the local creation configuration being cleared.
+param	WorldMap_ShowMessageWaitInput|param:MI_CpuFill8|b	fillByte	keep	The original second fill word supplies zero.
+param	WorldMap_ShowMessageWaitInput|param:MI_CpuFill8|c	byteCount	keep	The original third fill word supplies the complete 0x24-byte clear length.
+param	WorldMap_ShowMessageWaitInput|param:Obj_CreateMessageWindow|a	windowParameters	keep	The first creation argument supplies the initialized window-placement and text-control configuration.
+param	WorldMap_ShowMessageWaitInput|param:Obj_CreateMessageWindow|b	textInput	keep	The second creation argument supplies the message record used for dimensions and framed-text setup.
+param	WorldMap_ShowMessageWaitInput|param:Obj_SetWindowFrameColorPreset|a	windowId	keep	The first argument is the created message-window ID.
+param	WorldMap_ShowMessageWaitInput|param:Obj_SetWindowFrameColorPreset|b	colorPreset	keep	The second argument selects the original frame-color preset zero.
+param	WorldMap_ShowMessageWaitInput|param:Obj_RequestOpenById|a	windowId	keep	The argument supplies the created window ID for its open request.
+param	WorldMap_ShowMessageWaitInput|param:Obj_GetStateById|a	windowId	keep	The argument supplies the created window ID queried until state two.
+param	WorldMap_ShowMessageWaitInput|param:Touch_GetPos|a	xOut	keep	The original first pointer receives the touch X byte when coordinates are available.
+param	WorldMap_ShowMessageWaitInput|param:Touch_GetPos|b	yOut	keep	The original second pointer receives the touch Y byte when coordinates are available.
+param	WorldMap_ShowMessageWaitInput|param:Obj_CloseAndDestroy|a	taskContext	keep	The first close argument supplies the task callback used during the close-state wait.
+param	WorldMap_ShowMessageWaitInput|param:Obj_CloseAndDestroy|b	windowIdAddress	keep	The second close argument addresses the window ID used for closing, state polling and destruction.
+param	WorldMap_ShowMessageWaitInput|param:Obj_CloseAndDestroy|c	skipCloseRequest	keep	The close helper requests closing only when the original third argument is zero.
+param	WorldMap_ShowMessageWaitInput|param:WorldMap_ShowMessageWaitInput|obj	taskContext	keep	The task argument supplies the callback used throughout the opening and dismissal waits.
+param	WorldMap_ShowMessageWaitInput|param:WorldMap_ShowMessageWaitInput|a	messageId	keep	The input word is narrowed to sixteen bits for the message-record lookup.
+param	WorldMap_ShowMessageWaitInput|param:WorldMap_ShowMessageWaitInput|b	yPlacementOperand	keep	The input signed halfword is stored in configuration 0x12 as the Y-placement operand.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line37|x	touchX	keep	The local byte is the first touch-coordinate output while the original validity branch controls dismissal.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line38|y	touchY	keep	The local byte is the second touch-coordinate output with the invalid-touch behavior preserved.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line39|h	windowId	keep	The local holds the message-window ID across creation, opening, state polling and destruction.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line40|buf	messageRecord	keep	The sixteen-byte local receives the message-record copy and is forwarded unchanged as text input.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line41|cfg	windowParameters	keep	The local holds the full cleared message-window creation configuration.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line42|r10	dismissInputBits	keep	The local carries pressed pad bits or touch-derived value one before the original mask-three dismissal test.
+local	WorldMap_ShowMessageWaitInput|local:WorldMap_ShowMessageWaitInput:line43|r9	touchFlags	keep	The local receives Touch_GetFlags and its mask 0x2 test converts a valid touch into dismissal input.
+field	WorldMap_RunMainMenu|field:S.f0|f0	configuredListLayoutMode	keep	The original constructor copies configuration word zero into the list-layout mode.
+field	WorldMap_RunMainMenu|field:S.f4|f4	configuredWidthMode	keep	The original constructor copies configuration word 0x4 into the width-calculation mode consumed by list sizing.
+field	WorldMap_RunMainMenu|field:S.f8|f8	configuredTransitionMode	keep	The original constructor copies configuration word 0x8 into the visibility-transition mode.
+field	WorldMap_RunMainMenu|field:S.fc|fc	placementCornerMode	keep	The placement receiver uses configuration word 0xc to choose the list-window placement corner.
+field	WorldMap_RunMainMenu|field:S.f10|f10	configuredFrameStyle	keep	The original constructor uses configuration word 0x10 to select frame and title graphics style.
+field	WorldMap_RunMainMenu|field:S.h14|h14	placementOffsetX	keep	The original signed halfword at 0x14 supplies the X offset in list-window placement.
+field	WorldMap_RunMainMenu|field:S.h16|h16	placementOffsetY	keep	The original signed halfword at 0x16 supplies the Y offset in list-window placement.
+field	WorldMap_RunMainMenu|field:S.b1a|b1a	configuredVisibleRowCount	keep	The configuration byte at 0x1a becomes the list visible-row count and is finalized to three before construction.
+field	WorldMap_RunMainMenu|field:S.b1b|b1b	configuredInitialChoice	keep	The remembered signed choice is narrowed into byte 0x1b before the original constructor selection setup.
+field	WorldMap_RunMainMenu|field:S.f20|f20	primaryTitleSelector	keep	The title-graphics receiver copies configuration 0x20 into its primary title selector.
+field	WorldMap_RunMainMenu|field:S.f24|f24	secondaryTitleSelector	keep	The title-graphics receiver copies configuration 0x24 into its secondary title selector.
+type	WorldMap_RunMainMenu|type|S	WorldMapMenuListCreationParametersView	keep	The exact 0x4c-byte creation view retains placement, choice and title operands while preserving raw remaining controls.
+field	WorldMap_RunMainMenu|field:Z.cnt|cnt	choiceCount	keep	The input leading byte supplies the choice count to constructor selection handling and text-row construction.
+field	WorldMap_RunMainMenu|field:Z.h0|h0	firstChoiceId	keep	Original row construction copies input halfword 0x408 into the first choice-ID slot used by item-ID lookup.
+field	WorldMap_RunMainMenu|field:Z.h1|h1	secondChoiceId	keep	Original row construction copies input halfword 0x40a into the second choice-ID slot used by item-ID lookup.
+field	WorldMap_RunMainMenu|field:Z.h2|h2	thirdChoiceId	keep	Original row construction copies input halfword 0x40c into the third choice-ID slot used by item-ID lookup.
+type	WorldMap_RunMainMenu|type|Z	WorldMapMenuListInputPrefixView	keep	The exact 0x410-byte declared input prefix retains its mixed array and choice IDs while preserving the wider original 0x510-byte clear.
+field	WorldMap_RunMainMenu|field:Self.wait|wait	yieldCallback	keep	The original task callback at 0xc is invoked during list opening and the confirmation-or-cancellation wait.
+type	WorldMap_RunMainMenu|type|Self	WorldMapMenuTaskPrefixView	keep	The sixteen-byte task prefix retains its three raw leading words and signed-argument yield callback.
+param	WorldMap_RunMainMenu|param:WorldMap_RunMainMenu|self	taskContext	keep	The task pointer supplies cooperative waits, screen fades and close-and-destroy calls.
+local	WorldMap_RunMainMenu|local:WorldMap_RunMainMenu:line63|s	listConfiguration	keep	The local holds the cleared list-creation configuration populated before construction.
+local	WorldMap_RunMainMenu|local:WorldMap_RunMainMenu:line64|z	choiceListData	keep	The local points to world-map 0x88b4, cleared over 0x510 bytes and populated with the original choice inputs.
+local	WorldMap_RunMainMenu|local:WorldMap_RunMainMenu:line65|h	menuWindowId	keep	The local holds the created list-window ID through opening, current-object handling and destruction.
+local	WorldMap_RunMainMenu|local:WorldMap_RunMainMenu:line66|r7	choiceConfirmed	keep	The Boolean becomes one only when the original window state reaches seven and gates subsequent choice dispatch.
+local	WorldMap_RunMainMenu|local:WorldMap_RunMainMenu:line67|r6	choiceIndex	keep	The local receives Obj_GetChoiceIndexById and is narrowed into the remembered main-menu choice byte.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f0|f0	configuredListLayoutMode	keep	The original constructor copies configuration word zero into the list-layout mode.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f4|f4	configuredWidthMode	keep	The original constructor copies configuration word 0x4 into the width-calculation mode consumed by list sizing.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f8|f8	configuredTransitionMode	keep	The original constructor copies configuration word 0x8 into the visibility-transition mode.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.fc|fc	placementCornerMode	keep	The placement receiver uses configuration word 0xc to choose the list-window placement corner.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f10|f10	configuredFrameStyle	keep	The original constructor uses configuration word 0x10 to select frame and title graphics style.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.h14|h14	placementOffsetX	keep	The original signed halfword at 0x14 supplies the X offset in list-window placement.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.h16|h16	placementOffsetY	keep	The original signed halfword at 0x16 supplies the Y offset in list-window placement.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.b1a|b1a	configuredVisibleRowCount	keep	The configuration byte at 0x1a becomes the list visible-row count and is finalized to three before construction.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.b1b|b1b	configuredInitialChoice	keep	The remembered signed choice is narrowed into byte 0x1b before the original constructor selection setup.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f20|f20	primaryTitleSelector	keep	The title-graphics receiver copies configuration 0x20 into its primary title selector.
+field	WorldMap_RunSaveLoadOptionsMenu|field:S.f24|f24	secondaryTitleSelector	keep	The title-graphics receiver copies configuration 0x24 into its secondary title selector.
+type	WorldMap_RunSaveLoadOptionsMenu|type|S	WorldMapMenuListCreationParametersView	keep	The exact 0x4c-byte creation view retains placement, choice and title operands while preserving raw remaining controls.
+field	WorldMap_RunSaveLoadOptionsMenu|field:Z.cnt|cnt	choiceCount	keep	The input leading byte supplies the choice count to constructor selection handling and text-row construction.
+field	WorldMap_RunSaveLoadOptionsMenu|field:Z.h0|h0	firstChoiceId	keep	Original row construction copies input halfword 0x408 into the first choice-ID slot used by item-ID lookup.
+field	WorldMap_RunSaveLoadOptionsMenu|field:Z.h1|h1	secondChoiceId	keep	Original row construction copies input halfword 0x40a into the second choice-ID slot used by item-ID lookup.
+field	WorldMap_RunSaveLoadOptionsMenu|field:Z.h2|h2	thirdChoiceId	keep	Original row construction copies input halfword 0x40c into the third choice-ID slot used by item-ID lookup.
+type	WorldMap_RunSaveLoadOptionsMenu|type|Z	WorldMapMenuListInputPrefixView	keep	The exact 0x410-byte declared input prefix retains its mixed array and choice IDs while preserving the wider original 0x510-byte clear.
+field	WorldMap_RunSaveLoadOptionsMenu|field:Self.wait|wait	yieldCallback	keep	The original task callback at 0xc is invoked during list opening and the confirmation-or-cancellation wait.
+type	WorldMap_RunSaveLoadOptionsMenu|type|Self	WorldMapMenuTaskPrefixView	keep	The sixteen-byte task prefix retains its three raw leading words and signed-argument yield callback.
+param	WorldMap_RunSaveLoadOptionsMenu|param:WorldMap_RunSaveLoadOptionsMenu|self	taskContext	keep	The task pointer supplies cooperative waits, screen fades and close-and-destroy calls.
+local	WorldMap_RunSaveLoadOptionsMenu|local:WorldMap_RunSaveLoadOptionsMenu:line61|s	listConfiguration	keep	The local holds the cleared list-creation configuration populated before construction.
+local	WorldMap_RunSaveLoadOptionsMenu|local:WorldMap_RunSaveLoadOptionsMenu:line62|z	choiceListData	keep	The local points to world-map 0x88b4, cleared over 0x510 bytes and populated with the original choice inputs.
+local	WorldMap_RunSaveLoadOptionsMenu|local:WorldMap_RunSaveLoadOptionsMenu:line63|h	menuWindowId	keep	The local holds the created list-window ID through opening, current-object handling and destruction.
+local	WorldMap_RunSaveLoadOptionsMenu|local:WorldMap_RunSaveLoadOptionsMenu:line64|r6	choiceConfirmed	keep	The Boolean becomes one only when the original window state reaches seven and gates subsequent choice dispatch.

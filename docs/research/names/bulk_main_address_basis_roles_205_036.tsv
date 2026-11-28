@@ -1,0 +1,1 @@
+data	data_0211c458	gGraphicsShadowAlphaPalettePath	keep	The complete original 24-byte owner contains the matching NUL-terminated shadow-alpha palette path referenced only by the second allocation-resource record alongside PaletteHeap_Alloc, preserving its exact endpoint and next owner.

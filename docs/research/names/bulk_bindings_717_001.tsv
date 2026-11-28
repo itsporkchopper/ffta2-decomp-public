@@ -1,0 +1,101 @@
+field	Auction_CreateSpriteContext|field:Elem.f3a|f3a	paletteIndexOffset	keep	Original animation-command handling loads this halfword and stores its low byte at animation 0x5b, the layer palette-index offset consumed by palette lookup.
+field	Auction_CreateSpriteContext|field:Elem.f48|f48	instanceKeyAddress	keep	The original stores context plus 0x3c at 0x48, giving the embedded instance key at offset 0xc that List_FindByKey compares against that same address.
+field	Auction_CreateSpriteContext|field:Elem.f4c|f4c	instanceFlags	keep	This word is embedded-instance offset 0x10 and its initial bit 0 gates drawing in the original SpriteAnim_Draw instance loop.
+field	Auction_CreateSpriteContext|field:Elem.f6c|f6c	scaleXFx12	keep	This word is embedded-instance offset 0x30, initialized to 0x1000 and forwarded as X scale by SpriteAnim_Draw.
+field	Auction_CreateSpriteContext|field:Elem.f70|f70	scaleYFx12	keep	This word is embedded-instance offset 0x34, initialized to 0x1000 and forwarded as Y scale by SpriteAnim_Draw.
+field	Auction_CreateSpriteContext|field:Elem.f7a|f7a	alpha	keep	The byte is embedded-instance offset 0x3e and SpriteAnim_Draw reads it as the layer draw alpha.
+field	Auction_CreateSpriteContext|field:Elem.f7c|f7c	depthOffset	keep	The retained unsigned halfword at context offset 0x7c is loaded signed at embedded-instance offset 0x40 and contributes to depth projection and layer depth.
+field	Auction_CreateSpriteContext|field:Elem.f80|f80	colorBgr555	keep	The halfword initializes to 0x7fff and SpriteAnim_Draw forwards it from embedded-instance offset 0x44 as the draw color.
+type	Auction_CreateSpriteContext|type|Elem	AuctionSpriteContextPrefixView	keep	The exact 0x84-byte private prefix retains the initialized embedded instance and selectors while the original clear continues through the full 0x9c-byte context.
+param	Auction_CreateSpriteContext|param:Auction_FindFreeSpriteContext|a	spriteSystem	keep	The argument supplies the sprite-system base scanned for a free context among eight 0x9c-byte slots.
+param	Auction_CreateSpriteContext|param:MI_CpuFill8|p	destination	keep	Original r0 is the newly acquired context cleared before its fields are initialized.
+param	Auction_CreateSpriteContext|param:MI_CpuFill8|v	fillByte	keep	Original r1 supplies zero for the context byte clear.
+param	Auction_CreateSpriteContext|param:MI_CpuFill8|n	byteCount	keep	Original r2 supplies 0x9c, preserving the full clear beyond the declared prefix.
+param	Auction_CreateSpriteContext|param:List_Prepend|l	head	keep	Original r0 loads the current sprite-context list head from system offset 0xa4d8.
+param	Auction_CreateSpriteContext|param:List_Prepend|k	node	keep	Original r1 supplies the newly initialized context to the linked-list prepend receiver.
+param	Auction_CreateSpriteContext|param:Auction_CreateSpriteContext|b	paletteIndexOffset	keep	The original second word is narrowed into context halfword 0x3a and later into the animation layer palette-offset byte.
+param	Auction_DrawProgressGauge|param:_s32_div_f|a	dividend	keep	The original signed division receiver divides the first word by the second while preserving unchecked denominators.
+param	Auction_DrawProgressGauge|param:_s32_div_f|b	divisor	keep	The original signed division receiver divides the first word by the second while preserving unchecked denominators.
+param	Auction_DrawProgressGauge|param:UiColor_Get|a	colorIndex	keep	The original argument selects UI palette color 0x20 or 0x21 as a gauge blend endpoint.
+param	Auction_DrawProgressGauge|param:Auction_BlendPackedColors|a	firstColors	keep	The blend reads packed colors from the original first pointer with weight 0x100 minus the supplied second-color weight.
+param	Auction_DrawProgressGauge|param:Auction_BlendPackedColors|b	secondColors	keep	The blend reads packed colors from the original second pointer and applies the supplied weight.
+param	Auction_DrawProgressGauge|param:Auction_BlendPackedColors|c	colorsOut	keep	The original third pointer receives the blended packed halfword color.
+param	Auction_DrawProgressGauge|param:Auction_BlendPackedColors|d	secondColorWeightQ8	keep	The original blend multiplies second-color components by this word, first-color components by 0x100 minus it, and shifts each sum right eight.
+param	Auction_DrawProgressGauge|param:Auction_BlendPackedColors|e	byteCount	keep	The original fifth word is divided by two to bound the halfword color loop.
+param	Auction_DrawProgressGauge|param:MI_CpuFill8|p	destination	keep	The original first pointer addresses the local quad parameters cleared before drawing.
+param	Auction_DrawProgressGauge|param:MI_CpuFill8|v	fillByte	keep	The original second word supplies zero for the quad-parameter byte clear.
+param	Auction_DrawProgressGauge|param:MI_CpuFill8|n	byteCount	keep	The original third word supplies the unchanged 0x20-byte parameter clear.
+param	Auction_DrawProgressGauge|param:UiTexture_DrawTexturedQuad|a	textureAddress	keep	Original r0 is the runtime texture address at 0x50 supplied to the textured-quad renderer.
+param	Auction_DrawProgressGauge|param:UiTexture_DrawTexturedQuad|b	drawParameters	keep	Original r1 points to the local quad parameters consumed by the named texture renderer.
+param	Auction_DrawProgressGauge|param:UiTexture_DrawTexturedQuad|c	drawContextAddress	keep	Original r2 loads object word 0x44 and supplies the draw-context address used for depth and modulation.
+param	Auction_DrawProgressGauge|param:UiTexture_DrawTexturedQuad|flag	refreshScaledModulation	keep	The original fourth argument is one and gates refreshing scaled alpha and color intensity in the receiver.
+field	Auction_DrawProgressGauge|field:S135.a|a	paletteSlotIndex	keep	The renderer reads parameter word zero as the palette-slot selector while this declaration retains its unsigned carrier.
+field	Auction_DrawProgressGauge|field:S135.b|b	depthValue	keep	The renderer reads parameter word 0x4 as the depth value used in its original translation arithmetic.
+field	Auction_DrawProgressGauge|field:S135.c|c	positionX	keep	The renderer reads parameter halfword 0x8 as signed X placement after the original narrow store.
+field	Auction_DrawProgressGauge|field:S135.d|d	positionY	keep	The renderer reads parameter halfword 0xa as signed Y placement after the original narrow store.
+field	Auction_DrawProgressGauge|field:S135.e|e	width	keep	The renderer reads parameter halfword 0xc as signed quad width while the private declaration remains unsigned.
+field	Auction_DrawProgressGauge|field:S135.f|f	height	keep	The renderer reads parameter halfword 0xe as signed quad height while the private declaration remains unsigned.
+field	Auction_DrawProgressGauge|field:S135.g|g	textureStartS	keep	The renderer reads halfword 0x10 as the starting texture S coordinate.
+field	Auction_DrawProgressGauge|field:S135.h|h	textureStartT	keep	The renderer reads halfword 0x12 as the starting texture T coordinate.
+field	Auction_DrawProgressGauge|field:S135.i|i	textureWidth	keep	The renderer adds halfword 0x14 to the starting S coordinate to obtain the texture endpoint.
+field	Auction_DrawProgressGauge|field:S135.j|j	textureHeight	keep	The renderer adds halfword 0x16 to the starting T coordinate to obtain the texture endpoint.
+field	Auction_DrawProgressGauge|field:S135.k|k	colorBgr555	keep	The renderer unpacks halfword 0x18 into five-bit color components for intensity modulation.
+field	Auction_DrawProgressGauge|field:S135.l|l	polygonId	keep	The renderer shifts byte 0x1a into the hardware polygon-ID field.
+field	Auction_DrawProgressGauge|field:S135.m|m	polygonAlpha	keep	The renderer uses byte 0x1b as the polygon alpha and scaled-modulation input.
+field	Auction_DrawProgressGauge|field:S135.n|n	colorIntensity	keep	The renderer uses byte 0x1c to scale the packed color components.
+field	Auction_DrawProgressGauge|field:S135.o|o	paletteBankIndex	keep	The renderer multiplies byte 0x1d by the texture palette-bank stride before selecting the palette address.
+type	Auction_DrawProgressGauge|type|S135	AuctionProgressGaugeQuadParameters	keep	The exact 0x20-byte local matches the original textured-quad parameter offsets while preserving all unsigned halfword declarations and trailing alignment.
+param	Auction_DrawProgressGauge|param:Auction_DrawProgressGauge|self	window	keep	The original object pointer supplies its render-context word at 0x44 for the gauge draw.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line20|v2	gaugeColorBgr555	keep	The halfword receives the interval-weighted blend and is copied into the quad draw color.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line20|v1	endColorBgr555	keep	The halfword receives UI color 0x21 as the second blend endpoint.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line20|v0	startColorBgr555	keep	The halfword receives UI color 0x20 as the first blend endpoint.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line21|s	drawParameters	keep	The original 0x20-byte local is cleared, populated and passed to the textured-quad renderer.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line22|r4	gaugeWidth	keep	The original signed quotient is progress times 0xd1 divided by total, capped only above 0xd1 and then incremented before the quad-width halfword store.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line22|r5	gaugeX	keep	The signed local loads runtime 0x9a4 and is narrowed into the quad X-position halfword.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line22|r8	thresholdIntervalSpan	keep	The original signed local is the first threshold or current minus previous threshold and supplies the unchecked interval denominator.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line23|g	auctionRuntime	keep	The local repeatedly receives the auction runtime pointer from the third global word.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line24|idx	progressThresholdIndex	keep	The original LDRSB at runtime offset 0x96d supplies the threshold index, including its signed unchecked indexing behavior.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line38|p	previousThreshold	keep	The signed word loads the threshold preceding the current index and is subtracted from progress and the current threshold.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line39|q	currentThreshold	keep	The signed word loads the current indexed threshold before the interval-span subtraction.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line52|t1	textureStartS	keep	The original constant ten is assigned to the quad starting texture S halfword.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line53|t2	textureStartT	keep	The original constant five is assigned to the quad starting texture T halfword.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line54|t3	depthValue	keep	The original zero word is assigned to the quad depth parameter.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line55|e	quadWidth	keep	The unsigned halfword retains gauge-width-plus-one narrowing before its draw-parameter store.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line56|f	quadHeight	keep	The unsigned halfword receives the original interval-step-derived height before its draw-parameter store.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line57|k	quadColorBgr555	keep	The halfword copies the blended packed color into the quad color parameter.
+local	Auction_DrawProgressGauge|local:Auction_DrawProgressGauge:line58|d	quadY	keep	The signed word computes 0xb5 minus the interval step before its original narrow Y-position store.
+field	Auction_UpdateProgressDetailText|field:Inner.f9e|f9e	columnCount	keep	The signed halfword at 0x9e is the original UiList column count multiplying scroll row plus cursor row in selected-index calculation.
+field	Auction_UpdateProgressDetailText|field:Inner.fa2|fa2	cursorColumn	keep	The signed halfword at 0xa2 is the UiList cursor column added to scroll column in the original selected-index expression.
+field	Auction_UpdateProgressDetailText|field:Inner.fa4|fa4	cursorRow	keep	The signed halfword at 0xa4 is the UiList cursor row added to scroll row before multiplying by column count.
+field	Auction_UpdateProgressDetailText|field:Inner.fa6|fa6	scrollRow	keep	The signed halfword at 0xa6 is the UiList scroll-row component of the selected-index expression.
+field	Auction_UpdateProgressDetailText|field:Inner.fa8|fa8	scrollColumn	keep	The signed halfword at 0xa8 is the UiList scroll-column component of the selected-index expression.
+type	Auction_UpdateProgressDetailText|type|Inner	AuctionProgressDetailListSelectionPrefixView	keep	The exact 0xaa-byte prefix retains the original signed UiList selection halfwords and leaves the unused item-count field and leading bytes unchanged.
+type	Auction_UpdateProgressDetailText|type|Flags	AuctionProgressDetailSavedFlagsView	keep	The exact saved-state byte view preserves the original bitfields at 0x9f and 0xa0 without assigning identities to the six tested progress flags.
+field	Auction_UpdateProgressDetailText|field:Obj.inner|inner	listWidget	keep	The original layout constructor stores element 0x15 payload word 0x14 at window offset 0x7c and registers the list-row callback on that widget.
+type	Auction_UpdateProgressDetailText|type|Obj	AuctionProgressDetailWindowPrefixView	keep	The exact 0x80-byte window prefix retains the list-widget pointer at 0x7c and the raw leading bytes.
+param	Auction_UpdateProgressDetailText|param:Auction_UpdateProgressDetailText|o	window	keep	The original window supplies the list-widget pointer and the progress-detail UI element storage.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line39|v	detailMessageId	keep	The word selects the default or saved-flag-dependent detail message and is narrowed to a halfword for Msg_GetString.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line40|cur	selectedItemIndex	keep	The word computes the signed UiList selection index with the original null-list fallback to zero.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line41|p	listWidget	keep	The local receives window 0x7c and supplies the signed list-selection geometry.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line42|r	savedState	keep	The local receives Auction_GetSavedState and supplies the retained raw progress-flag tests.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line44|items	textElements	keep	The three-pointer array stores elements 0x16 through 0x18 before the original text-setting loop.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line45|i	textElementIndex	keep	The signed index visits the three text-element pointers while advancing through message segments.
+local	Auction_UpdateProgressDetailText|local:Auction_UpdateProgressDetailText:line46|h	textSegment	keep	The pointer receives Msg_GetString and advances through Text_GetNextSegment between text-element updates.
+field	Auction_DrawProgressDetailListItem|field:Inner.f9e|f9e	columnCount	keep	The signed halfword at 0x9e is the original UiList column count multiplying scroll row plus cursor row in selected-index calculation.
+field	Auction_DrawProgressDetailListItem|field:Inner.fa2|fa2	cursorColumn	keep	The signed halfword at 0xa2 is the UiList cursor column added to scroll column in the original selected-index expression.
+field	Auction_DrawProgressDetailListItem|field:Inner.fa4|fa4	cursorRow	keep	The signed halfword at 0xa4 is the UiList cursor row added to scroll row before multiplying by column count.
+field	Auction_DrawProgressDetailListItem|field:Inner.fa6|fa6	scrollRow	keep	The signed halfword at 0xa6 is the UiList scroll-row component of the selected-index expression.
+field	Auction_DrawProgressDetailListItem|field:Inner.fa8|fa8	scrollColumn	keep	The signed halfword at 0xa8 is the UiList scroll-column component of the selected-index expression.
+type	Auction_DrawProgressDetailListItem|type|Inner	AuctionProgressDetailListSelectionPrefixView	keep	The exact 0xaa-byte prefix retains the original signed UiList selection halfwords and leaves the unused item-count field and leading bytes unchanged.
+type	Auction_DrawProgressDetailListItem|type|Flags	AuctionProgressDetailSavedFlagsView	keep	The exact saved-state byte view preserves the original bitfields at 0x9f and 0xa0 without assigning identities to the six tested progress flags.
+field	Auction_DrawProgressDetailListItem|field:Obj.inner|inner	listWidget	keep	The original layout constructor stores element 0x15 payload word 0x14 at window offset 0x7c and registers this callback on that list widget.
+type	Auction_DrawProgressDetailListItem|type|Obj	AuctionProgressDetailWindowPrefixView	keep	The exact 0x80-byte window prefix retains the list-widget pointer at 0x7c and the raw leading bytes.
+param	Auction_DrawProgressDetailListItem|param:Auction_DrawProgressDetailListItem|o	window	keep	The original window supplies the list-widget pointer and the progress-detail UI element storage.
+param	Auction_DrawProgressDetailListItem|param:Auction_DrawProgressDetailListItem|a	rowElementStorage	keep	The original UiList_DrawItems callback bridge passes the row render object plus 0x24 in r1 for per-row element lookup.
+param	Auction_DrawProgressDetailListItem|param:Auction_DrawProgressDetailListItem|c	itemIndex	keep	The original UiList_DrawItems bridge passes its running item index in r3, which this callback compares with the selected index and uses for label routing.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line38|v	labelMessageId	keep	The word selects the default or saved-flag-dependent row label and is narrowed to a halfword for UiText_SetMessage.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line39|sel	isSelected	keep	The Boolean compares the current selected index with the callback item index and controls element-zero visibility.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line40|cur	selectedItemIndex	keep	The word computes the signed UiList selection index with the original null-list fallback to zero.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line41|p	listWidget	keep	The local receives window 0x7c and supplies the signed list-selection geometry.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line42|r	savedState	keep	The local receives Auction_GetSavedState and supplies the retained raw progress-flag tests.
+local	Auction_DrawProgressDetailListItem|local:Auction_DrawProgressDetailListItem:line43|h	selectionElement	keep	The local receives row element zero and is passed to the visibility setter with the selection Boolean.

@@ -1,0 +1,1 @@
+data	data_0211c440	gGraphicsShadowAlphaTexturePath	keep	The complete original 24-byte owner contains the NUL-terminated shadow-alpha texture path referenced only by the first allocation-resource record alongside TextureHeap_Alloc, with no interior carrier or suffix ownership claim.

@@ -1,0 +1,1 @@
+data	data_02119c58	gGraphicsShadowAlphaAllocationResources	keep	The complete original 0x18-byte owner contains two twelve-byte shadow-alpha path and allocator records with TextureHeap_Alloc and tag zero followed by PaletteHeap_Alloc and tag one.

@@ -1,0 +1,1 @@
+data	data_02124db0	gNnsArchiveStreamPrepareThreadLookupBase	keep	Original main literals 0x0201d410 and 0x0201d474 use this base plus 0x4 to load gNnsArchiveStreamPrepareThread for mutex 0x4c8 and command-list 0x4e0 access while preserving the unclassified four-byte owner.

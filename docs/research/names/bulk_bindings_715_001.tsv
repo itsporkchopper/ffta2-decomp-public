@@ -1,0 +1,80 @@
+field	BattleVisual_RunReactionAbilityPresentation|field:T.f0c|f0c	yieldCallback	keep	The original indirect call uses offset 0xc for both the one-frame and 0x82 waits.
+type	BattleVisual_RunReactionAbilityPresentation|type|T	ReactionPresentationYieldContextView	keep	This 0x10-byte context prefix contains the callback at 0xc and preserves its leading words.
+field	BattleVisual_RunReactionAbilityPresentation|field:S.f90c|f90c	yieldContext	keep	The original loads battle offset 0xc90c for callback waits and effect readiness.
+type	BattleVisual_RunReactionAbilityPresentation|type|S	ReactionPresentationBattleContextPrefixView	keep	The private battle prefix exposes the pointer at 0xc90c without classifying its leading bytes.
+field	BattleVisual_RunReactionAbilityPresentation|field:A.f30|f30	reactionAbilityId	keep	The original reaction dispatcher reads the resolver-produced halfword at 0x30.
+field	BattleVisual_RunReactionAbilityPresentation|field:A.f32|f32	stateAnimationId	keep	The halfword at 0x32 originates from Unit_GetStateAnimationId and feeds the animation queue.
+field	BattleVisual_RunReactionAbilityPresentation|field:A.f34|f34	animationDirection	keep	The byte at 0x34 supplies the queued animation direction.
+field	BattleVisual_RunReactionAbilityPresentation|field:A.f38|f38	actingUnit	keep	The resolver-installed unit pointer at 0x38 feeds animation, property and indicator receivers.
+type	BattleVisual_RunReactionAbilityPresentation|type|A	ReactionAbilityPresentationInputPrefixView	keep	This 0x3c-byte result prefix contains the reaction, animation, direction and unit operands.
+param	BattleVisual_RunReactionAbilityPresentation|param:BattleVisual_RunReactionAbilityPresentation|s	battleContext	keep	The first argument supplies the battle yield context for presentation waits.
+param	BattleVisual_RunReactionAbilityPresentation|param:BattleVisual_RunReactionAbilityPresentation|a	actionResult	keep	The second argument supplies the reaction selector and unit presentation operands.
+local	BattleVisual_RunReactionAbilityPresentation|local:BattleVisual_RunReactionAbilityPresentation:line24|v	indicatorId	keep	The selected value is passed as the indicator operand to BattleVisual_QueueIndicatorAboveUnit.
+local	BattleVisual_RunReactionAbilityPresentation|local:BattleVisual_RunReactionAbilityPresentation:line25|r4	effectHandle	keep	The requested handle is retained through effect readiness, creation, completion and release.
+field	BattleVisual_RunUnitStateChangeSequence|field:Vt.f|f	yieldCallback	keep	The original callback at 0xc receives one during queue and display waits.
+type	BattleVisual_RunUnitStateChangeSequence|type|Vt	StateChangeSequenceYieldContextView	keep	The 0x10-byte view preserves the leading words and exposes the yield callback.
+field	BattleVisual_RunUnitStateChangeSequence|field:G.vt|vt	yieldContext	keep	The battle pointer at 0xc90c supplies nested callback and effect waits.
+type	BattleVisual_RunUnitStateChangeSequence|type|G	StateChangeSequenceBattleContextPrefixView	keep	The private view reaches the original yield-context pointer at battle offset 0xc90c.
+field	BattleVisual_RunUnitStateChangeSequence|field:L.f0|f0	scaledAnimationSwitchRequested	keep	The output word is cleared then set after the added-flag 0xb animation-switch request.
+field	BattleVisual_RunUnitStateChangeSequence|field:L.f4|f4	paletteDesaturationUpdateRequested	fix	The helper unconditionally sets this word after a void palette request whose actor lookup can fail.
+type	BattleVisual_RunUnitStateChangeSequence|type|L	StateChangeSequenceEffectFlags	keep	The helper clears and writes the two words of this exact eight-byte output record.
+param	BattleVisual_RunUnitStateChangeSequence|param:c400|p	unit	keep	The predicate forwards this unit to property 8 before testing mask 0x400.
+param	BattleVisual_RunUnitStateChangeSequence|param:c1|p	unit	keep	The predicate forwards this unit to property 8 before testing mask 1.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|a0	battleContext	keep	The first argument supplies the presentation context and calculation base at 0xc46c.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|vt	yieldContext	keep	The second argument supplies the callback context for display and effect waits.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p2	unit	keep	The third argument supplies the unit for tile, actor, state and removal operations.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p3	indicatorValue	keep	The fourth argument supplies the value forwarded to BattleVisual_QueueUnitValueIndicator.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p4	operationOutcomeFlags	keep	The caller forwards its calculation operation result through this argument to the state-effect helper.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p5	animationId	keep	The halfword gates animation queuing with sentinel 0xff and supplies animation receivers.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p7	unitFlagAdditionBits	keep	The caller passes the added-unit-flag array at battle offset 0xc4c0.
+param	BattleVisual_RunUnitStateChangeSequence|param:BattleVisual_RunUnitStateChangeSequence|p8	unitFlagRemovalBits	keep	The caller passes the removed-unit-flag array at battle offset 0xc4b4.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line49|r4	finalStateAnimationEnabled	keep	This local gates the final state-animation queue and is cleared after actor release and battle removal.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line50|r5	hideEffectHandle	keep	This local retains the optional hide handle through readiness, presentation and release.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line50|r6	droppedItemId	keep	The narrowed drop-query result supplies the item ID to the item increment and drop receiver.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line51|loc	stateChangeEffectFlags	keep	This eight-byte local receives the two state-effect output flags.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line86|h	requestedHideEffectHandle	keep	The block local receives the hide-resource request before readiness and instance creation.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line113|g	actorReleaseBattleContext	keep	This battle-context pointer supplies the actor-manager base passed to UnitActor_Release.
+local	BattleVisual_RunUnitStateChangeSequence|local:BattleVisual_RunUnitStateChangeSequence:line114|h	unitActor	keep	The actor returned by UnitActor_FindByUnit is passed to UnitActor_Release.
+field	BattleVisual_PresentActionListAndUnitMessages|field:T.f0c|f0c	yieldCallback	keep	The callback at 0xc receives the original queue and message wait values.
+type	BattleVisual_PresentActionListAndUnitMessages|type|T	ActionListPresentationYieldContextView	keep	This 0x10-byte view exposes the callback while preserving the leading words.
+field	BattleVisual_PresentActionListAndUnitMessages|field:S.f90c|f90c	yieldContext	keep	The original pointer at battle offset 0xc90c supplies setup, waits and notification presentation.
+type	BattleVisual_PresentActionListAndUnitMessages|type|S	ActionListPresentationBattleContextPrefixView	keep	This sparse prefix exposes the yield-context pointer at 0xc90c and preserves its leading bytes.
+field	BattleVisual_PresentActionListAndUnitMessages|field:A.f10|f10	presentationUnit	keep	The unit at 0x10 is turned and animated toward the first result unit before list presentation.
+field	BattleVisual_PresentActionListAndUnitMessages|field:A.f1c|f1c	initialAbilityId	keep	The sequence resolver stores the first command ability in halfword 0x1c for presentation setup.
+type	BattleVisual_PresentActionListAndUnitMessages|type|A	ActionListPresentationInputPrefixView	keep	This 0x20-byte list prefix exposes the presentation unit and initial ability halfword.
+field	BattleVisual_PresentActionListAndUnitMessages|field:Q.t|t	commandId	keep	The original extracts bits 3 through 7 of halfword 0x12 for command-specific message eligibility.
+field	BattleVisual_PresentActionListAndUnitMessages|field:Q.f38|f38	actingUnit	keep	The result unit at 0x38 supplies the facing target and unit-message receivers.
+type	BattleVisual_PresentActionListAndUnitMessages|type|Q	ActionListMessageResultPrefixView	keep	This 0x3c-byte result prefix exposes the command field and acting unit without naming its gaps.
+param	BattleVisual_PresentActionListAndUnitMessages|param:BattleVisual_PresentActionListAndUnitMessages|s	battleContext	keep	The first argument supplies the yield context and presentation manager bases.
+param	BattleVisual_PresentActionListAndUnitMessages|param:BattleVisual_PresentActionListAndUnitMessages|a	actionList	keep	The second argument supplies the action result, notification list and presentation runner.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line28|q	actionResultNode	keep	This local retains the first result node used for facing and unit-message eligibility.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line29|ang	facingDirection	keep	The direction returned by Dir_FromDelta feeds turning, animation and persistent direction updates.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line30|x0	resultUnitTileX	keep	This byte receives the result unit tile X before signed-byte delta narrowing.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line30|y0	resultUnitTileY	keep	This byte receives the result unit tile Y before signed-byte delta narrowing.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line30|x1	presentationUnitTileX	keep	This byte receives the presentation unit tile X before signed-byte delta narrowing.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line30|y1	presentationUnitTileY	keep	This byte receives the presentation unit tile Y before signed-byte delta narrowing.
+local	BattleVisual_PresentActionListAndUnitMessages|local:BattleVisual_PresentActionListAndUnitMessages:line62|t	commandId	keep	This local holds the five-bit command ID tested against zero and 0xc before message eligibility.
+field	BattleMapObject_RunTileInteractionEffect|field:D.fc|fc	yieldCallback	keep	The callback at context offset 0xc receives one in both completion loops.
+type	BattleMapObject_RunTileInteractionEffect|type|D	TileInteractionYieldContextPrefixView	keep	This 0x10-byte prefix preserves three words before the yield callback.
+field	BattleMapObject_RunTileInteractionEffect|field:A.f0|f0	unit	keep	The first interaction word supplies the unit for property, direction and queue checks.
+field	BattleMapObject_RunTileInteractionEffect|field:A.f4|f4	mapObjectEntry	keep	The second interaction word supplies the entry to BattleMapObject_GetTileData.
+type	BattleMapObject_RunTileInteractionEffect|type|A	TileInteractionRecordPrefixView	keep	The eight-byte prefix contains the unit and map-object entry of the larger interaction record.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f0|f0	primaryBattleSlot	keep	The property-2 low byte is stored here and copied to the instance primary battle-slot byte.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f4|f4	initialData	keep	The word at 0x4 points to the unit-slot byte copied into instance initial data.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f8|f8	initialDataByteCount	keep	The word at 0x8 supplies the constructor initial-data copy length of one byte.
+field	BattleMapObject_RunTileInteractionEffect|field:T.fc|fc	effectHandle	keep	The requested magic handle at 0xc is resolved by the instance constructor.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f10|f10	attachmentSignalCallback	keep	The constructor copies this callback from request 0x10 to instance 0x204.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f14|f14	attachmentSignalArgument	keep	The constructor copies this interaction-record argument from request 0x14 to instance 0x208.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f18|f18	primarySignalCallback	keep	The constructor copies this callback from request 0x18 to instance 0x20c.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f1c|f1c	primarySignalArgument	keep	The constructor copies this interaction-record argument from request 0x1c to instance 0x210.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f20|f20	cameraFocusTileX	keep	The interaction tile X is byte-narrowed here and copied to instance camera-focus offset 0x21c.
+field	BattleMapObject_RunTileInteractionEffect|field:T.f21|f21	cameraFocusTileY	keep	The interaction tile Y is byte-narrowed here and copied to instance camera-focus offset 0x21d.
+type	BattleMapObject_RunTileInteractionEffect|type|T	TileInteractionEffectInstanceRequest	keep	The original clears and passes the full 0x30-byte request while retaining its mixed twelve-byte tail.
+param	BattleMapObject_RunTileInteractionEffect|param:BattleMapObject_RunTileInteractionEffect|a	interactionRecord	keep	This argument supplies the unit and map-object entry and both effect callback arguments.
+param	BattleMapObject_RunTileInteractionEffect|param:BattleMapObject_RunTileInteractionEffect|b	cameraFocusTileX	keep	The caller passes interaction tile X in r1 for byte narrowing into the camera-focus request.
+param	BattleMapObject_RunTileInteractionEffect|param:BattleMapObject_RunTileInteractionEffect|c	cameraFocusTileY	keep	The caller passes interaction tile Y in r2 for byte narrowing into the camera-focus request.
+param	BattleMapObject_RunTileInteractionEffect|param:BattleMapObject_RunTileInteractionEffect|d	yieldContext	keep	The fourth argument supplies effect readiness and both completion-loop callbacks.
+local	BattleMapObject_RunTileInteractionEffect|local:BattleMapObject_RunTileInteractionEffect:line27|loc	unitSlot	keep	This byte holds unit property 2 and supplies the one-byte initial-data copy.
+local	BattleMapObject_RunTileInteractionEffect|local:BattleMapObject_RunTileInteractionEffect:line28|t	instanceRequest	keep	This local receives the complete 0x30-byte clear and populated instance request.
+local	BattleMapObject_RunTileInteractionEffect|local:BattleMapObject_RunTileInteractionEffect:line29|r4	effectHandle	keep	This local retains the magic resource handle through readiness and completion polling.
+local	BattleMapObject_RunTileInteractionEffect|local:BattleMapObject_RunTileInteractionEffect:line30|v	allActorQueuesEmpty	keep	This local is one without a battle context or receives UnitActor_AreAllQueuesEmpty.
