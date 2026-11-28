@@ -1,0 +1,35 @@
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_HasUnitPlacementCapacity|a	placementCapacity	keep	The receiver compares the placement count with this capacity and derives its original default when the argument is negative.
+param	Battle_FindUnoccupiedAiAbilityTile|param:EventScript_ResolvePlacementTemplateIndex|a	templateSelector	keep	The receiver resolves this direct or sentinel template selector and this caller passes 0x7f.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|p	tilePairsOut	keep	The receiver forwards this output pointer to the original tile-pair collectors.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|a	actingUnit	keep	The original supplies the acting unit from context offset 0x0 to this argument.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|b	weaponId	keep	The original supplies zero as this weapon identifier while preserving the receiver item-range lookup.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|c	abilityId	keep	The receiver uses this ability identifier to select its area geometry.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|d	flags	keep	The receiver interprets this raw mode-and-flags argument and this caller supplies zero.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|e	sourceTileX	keep	The original passes the unsigned source X byte from context offset 0x4 here.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|f	sourceTileY	keep	The original passes the unsigned source Y byte from context offset 0x5 here.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|g	targetTileX	keep	The original sign-extends the source X byte into this target-coordinate argument.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_BuildAbilityTileList|h	targetTileY	keep	The original sign-extends the source Y byte into this target-coordinate argument.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Unit_FindAtTile|a	tileX	keep	The occupancy receiver uses this first tile-pair byte as X.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Unit_FindAtTile|b	tileY	keep	The occupancy receiver uses this second tile-pair byte as Y.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_SortGridIndicesByMode|s	aiContext	keep	The sorter obtains its current tile-index list and dimensions through this context.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_SortGridIndicesByMode|k	sortMode	keep	The sorter indexes the original comparator table with this unchanged mode.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_SortGridIndicesByMode|n	initializeFullGrid	keep	The sorter rebuilds all grid indices when this argument is nonzero and preserves the filtered list when it is zero.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_GetSortedGridCoordinates|s	aiContext	keep	The coordinate getter reads this context width byte to decode the selected grid index.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_GetSortedGridCoordinates|i	sortedTileIndex	keep	The getter uses this signed sorted-list index with its original upper-bound-only check.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_GetSortedGridCoordinates|r	tileXOut	keep	The original stores the selected grid index remainder through this X byte pointer.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Array_GetSortedGridCoordinates|q	tileYOut	keep	The original stores the selected grid index quotient through this Y byte pointer.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_FindUnoccupiedAiAbilityTile|self	aiContext	keep	This context supplies the acting unit source coordinates map width and level-indexed tile workspace.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_FindUnoccupiedAiAbilityTile|a	abilityId	keep	This signed ability argument feeds the tile builder with its original narrowing preserved.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_FindUnoccupiedAiAbilityTile|b	sortMode	keep	This argument selects the comparator used to sort the collected unoccupied tile indices.
+param	Battle_FindUnoccupiedAiAbilityTile|param:Battle_FindUnoccupiedAiAbilityTile|c	tileCoordinatesOut	keep	The original passes this pointer and its following byte as the unchecked coordinate outputs.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line13|x	sourceTileX	keep	This word retains the source X byte for both unsigned source and signed target arguments.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line13|y	sourceTileY	keep	This word retains the source Y byte for both unsigned source and signed target arguments.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line14|cnt	tileCountPointer	keep	This pointer addresses the level-specific list count halfword at relative offset 0x800.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line15|p	abilityTileCursor	keep	This cursor advances by two bytes while testing generated ability tiles for occupancy.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line16|n	abilityTileCount	keep	This signed tile-builder result bounds the generated area scan.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line17|i	abilityTileIndex	keep	This signed index counts the ability tile pairs visited by the occupancy scan.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line18|base	tileIndexList	keep	This pointer addresses the halfword grid-index list selected with the original 0x802-byte level stride.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line33|t	tileIndices	keep	This halfword pointer writes each unoccupied grid index while retaining the count at element 0x400.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line41|v	unoccupiedTileCount	keep	This word zero-extends the unoccupied count halfword before the empty-list check.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line42|q	selectionSpan	keep	This signed local receives the count shifted right by two and retains the original unchecked remainder divisor.
+local	Battle_FindUnoccupiedAiAbilityTile|local:Battle_FindUnoccupiedAiAbilityTile:line43|r	selectedTileIndex	keep	This local receives the original signed-division remainder used to select a sorted tile.

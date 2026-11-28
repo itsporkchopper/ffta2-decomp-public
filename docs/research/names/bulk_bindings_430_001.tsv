@@ -1,0 +1,21 @@
+field	Battle_CalculateAiAbilityRangeEstimate|field:S.f5|f5	weaponAttackRangeTiles	keep	The original reads the weapon range byte at 0x5 and preserves Boolean normalization in its special item branch.
+field	Battle_CalculateAiAbilityRangeEstimate|field:S.b|b	areaKind	keep	The original dispatches the ability area-kind byte at 0xb using the same geometry cases as the tile builder.
+field	Battle_CalculateAiAbilityRangeEstimate|field:S.c|c	rangeTiles	keep	The original reads the ability range byte at 0xc and substitutes one for zero in its diamond calculation.
+field	Battle_CalculateAiAbilityRangeEstimate|field:S.d|d	wideRayRangeTiles	keep	The tile builder and this estimator use the byte at 0xd as the range for area kinds ten sixteen and seventeen.
+type	Battle_CalculateAiAbilityRangeEstimate|type|S	AiRangeAbilityOrWeaponPrefixView	keep	This unchanged fourteen-byte view preserves the shared ability-or-item interpretation and its raw intervening bytes.
+param	Battle_CalculateAiAbilityRangeEstimate|param:AbilityData_GetRecord|c	abilityId	keep	The receiver clamps this ability identifier before indexing its 52-byte records.
+param	Battle_CalculateAiAbilityRangeEstimate|param:ItemData_GetRecord|b	itemId	keep	The receiver clamps this item identifier before indexing its forty-byte records.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Ability_UsesAdjacentDiamondTargeting|c	abilityId	keep	The original targeting predicate forwards this physical ability argument to AbilityData_GetRecord.
+param	Battle_CalculateAiAbilityRangeEstimate|param:ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour|b	itemId	keep	The original category predicate forwards this physical item argument to ItemData_GetRecord.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_HasWeaponAttackAreaExpansion|a	unit	keep	The expansion receiver tests this unit flag 0x33 after its item and ability guards.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_HasWeaponAttackAreaExpansion|c	abilityId	keep	The expansion receiver compares this ability identifier with 0x31f before the unit-flag test.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_HasWeaponAttackAreaExpansion|b	weaponId	keep	The expansion receiver uses this weapon identifier in the item-category guard.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Ability_GetDiamondAreaRadiusAndCenterPolicy|c	abilityId	keep	The original radius helper preserves incoming r0 as the ability identifier for AbilityData_GetRecord.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Ability_GetDiamondAreaRadiusAndCenterPolicy|out	radiusOut	keep	The original helper writes the radius through this word pointer while its separate center-policy return remains ignored here.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_CalculateAiAbilityRangeEstimate|a	actingUnit	keep	The original forwards this unit to the guarded weapon-area expansion predicate.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_CalculateAiAbilityRangeEstimate|b	weaponId	keep	The original uses this weapon identifier for the item record and category checks.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_CalculateAiAbilityRangeEstimate|c	abilityId	keep	The original uses this ability identifier for its record targeting predicate and diamond-radius helper.
+param	Battle_CalculateAiAbilityRangeEstimate|param:Battle_CalculateAiAbilityRangeEstimate|d	rangeOffset	keep	This signed addend contributes to the original range branches while fixed sentinel and Boolean result branches remain unchanged.
+local	Battle_CalculateAiAbilityRangeEstimate|local:Battle_CalculateAiAbilityRangeEstimate:line10|s	rangeRecord	keep	This pointer first addresses the ability record and is reassigned to the item record in the weapon-area branch.
+local	Battle_CalculateAiAbilityRangeEstimate|local:Battle_CalculateAiAbilityRangeEstimate:line11|v	diamondRangeEstimate	keep	This signed local receives the diamond radius and adds the minimum-one ability range before the offset.
+local	Battle_CalculateAiAbilityRangeEstimate|local:Battle_CalculateAiAbilityRangeEstimate:line12|r	baseRangeTiles	keep	This signed local receives the unsigned ability range byte and retains its zero-to-one substitution.

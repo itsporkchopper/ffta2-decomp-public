@@ -1,0 +1,7 @@
+param	Battle_FindAiAbilityUnitRecord|param:Battle_GetCurrentAiActionList|a	aiContext	keep	The accessor uses this context and its halfword selector at 0x72 to locate the current action-list bank at base offset 0x20e8.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecordInList|a	actionList	keep	The original receiver scans this list with its signed count at 0x6, 0x48-byte stride and record-array start at 0x8.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecordInList|b	abilityId	keep	The original lookup compares physical r1 with each record ability halfword at list-relative offset 0x2c before its unit comparison.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecordInList|c	targetUnit	keep	The original lookup compares physical r2 with each target-unit word at list-relative offset 0x18 and returns the matching record pointer.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecord|a	aiContext	keep	The original wrapper passes this first argument to the current-action-list accessor before forwarding the resulting list to the record lookup.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecord|b	abilityId	keep	The original wrapper saves incoming r1 and restores it as the ability-ID argument to Battle_FindAiAbilityUnitRecordInList.
+param	Battle_FindAiAbilityUnitRecord|param:Battle_FindAiAbilityUnitRecord|c	targetUnit	keep	The original wrapper saves incoming r2 and restores it as the target-unit argument to Battle_FindAiAbilityUnitRecordInList.
