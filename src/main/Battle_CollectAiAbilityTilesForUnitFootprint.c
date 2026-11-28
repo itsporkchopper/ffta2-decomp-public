@@ -1,45 +1,45 @@
 #include "types.h"
 
-typedef struct { u8 x, y; } Pr;
-typedef struct { u32 f0; u8 pad[0x10004]; u8 t[1]; } S;
+typedef struct { u8 tileX, tileY; } AiFootprintCollectedTilePairView;
+typedef struct { u32 actingUnit; u8 pad[0x10004]; u8 t[1]; } AiFootprintTileCollectorContextPrefixView;
 
-extern u16 Unit_GetNthWeapon(u32 a, u32 b);
-extern s32 Unit_GetFootprintTiles(u8 *buf, u32 a, u32 b, u32 c);
-extern s32 Battle_BuildAbilityTileList(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern u32 Dir_AppendUniquePosition(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u16 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
+extern s32 Unit_GetFootprintTiles(u8 *tilePairsOut, u32 unit, u32 anchorTileX, u32 anchorTileY);
+extern s32 Battle_BuildAbilityTileList(u8 *tilePairsOut, u32 actingUnit, u16 weaponId, u16 abilityId, u32 flags, u32 sourceTileX, u32 sourceTileY, s32 targetTileX, s32 targetTileY);
+extern u32 Dir_AppendUniquePosition(u32 tilePairsAddress, u32 tileX, u32 tileY, u32 tileCount, u32 tileCapacity);
 
 #pragma opt_strength_reduction off
-u32 Battle_CollectAiAbilityTilesForUnitFootprint(S *s, u32 a, u32 idx, u32 b, u16 c, u8 d, u8 e)
+u32 Battle_CollectAiAbilityTilesForUnitFootprint(AiFootprintTileCollectorContextPrefixView *aiContext, u32 tilePairsOutAddress, u32 tileCapacity, u32 footprintUnit, u16 abilityId, u8 anchorTileX, u8 anchorTileY)
 {
-    u8 buf[0x14];
-    s32 cnt;
-    u16 id;
-    s32 k;
-    u32 acc;
-    s32 n;
-    s32 m;
-    u8 *base;
-    id = Unit_GetNthWeapon(s->f0, 0);
-    base = (u8 *)s + 8 + 0x10000 + idx * 2;
-    cnt = Unit_GetFootprintTiles(buf, b, d, e);
-    acc = 0;
-    k = 0;
+    u8 footprintTiles[0x14];
+    s32 footprintTileCount;
+    u16 weaponId;
+    s32 footprintTileIndex;
+    u32 uniqueTileCount;
+    s32 generatedTileCount;
+    s32 generatedTileIndex;
+    u8 *generatedTileScratch;
+    weaponId = Unit_GetNthWeapon(aiContext->actingUnit, 0);
+    generatedTileScratch = (u8 *)aiContext + 8 + 0x10000 + tileCapacity * 2;
+    footprintTileCount = Unit_GetFootprintTiles(footprintTiles, footprintUnit, anchorTileX, anchorTileY);
+    uniqueTileCount = 0;
+    footprintTileIndex = 0;
     goto kc;
 kb:
     {
-        u8 y = ((Pr *)(buf + 1))[k].x;
-        u8 x = ((Pr *)buf)[k].x;
-        n = Battle_BuildAbilityTileList(base, s->f0, id, c, 0x11, x, y, (s8)x, (s8)y);
+        u8 footprintTileY = ((AiFootprintCollectedTilePairView *)(footprintTiles + 1))[footprintTileIndex].tileX;
+        u8 footprintTileX = ((AiFootprintCollectedTilePairView *)footprintTiles)[footprintTileIndex].tileX;
+        generatedTileCount = Battle_BuildAbilityTileList(generatedTileScratch, aiContext->actingUnit, weaponId, abilityId, 0x11, footprintTileX, footprintTileY, (s8)footprintTileX, (s8)footprintTileY);
     }
-    m = 0;
+    generatedTileIndex = 0;
     goto mc;
 mb:
-    acc = Dir_AppendUniquePosition(a, ((Pr *)base)[m].x, ((Pr *)base)[m].y, acc, idx);
-    m++;
+    uniqueTileCount = Dir_AppendUniquePosition(tilePairsOutAddress, ((AiFootprintCollectedTilePairView *)generatedTileScratch)[generatedTileIndex].tileX, ((AiFootprintCollectedTilePairView *)generatedTileScratch)[generatedTileIndex].tileY, uniqueTileCount, tileCapacity);
+    generatedTileIndex++;
 mc:
-    if (m < n) goto mb;
-    k++;
+    if (generatedTileIndex < generatedTileCount) goto mb;
+    footprintTileIndex++;
 kc:
-    if (k < cnt) goto kb;
-    return acc;
+    if (footprintTileIndex < footprintTileCount) goto kb;
+    return uniqueTileCount;
 }
