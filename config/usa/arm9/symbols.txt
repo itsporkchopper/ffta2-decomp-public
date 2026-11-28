@@ -7341,7 +7341,7 @@ gBattleScriptStartCurrentEffectSequenceArgumentFormat kind:data(any) addr:0x0211
 gBattleScriptNativeStartEffectSequenceWithParametersArgumentFormat kind:data(any) addr:0x0211dce8
 gBattleScriptNativeRequestCachedWeaponAnimationLayerChangeArgumentFormatStorage kind:data(any) addr:0x0211dcf4
 gBattleScriptNativePauseUnitAnimationAtLayerEventsArgumentFormat kind:data(any) addr:0x0211dd00
-data_0211dd0c kind:data(any) addr:0x0211dd0c
+gBattleScriptSetUnsortedSpritePositionCallbackFlagArgumentFormat kind:data(any) addr:0x0211dd0c
 gBattleScriptQueueUnitActorAnimationArgumentFormat kind:data(any) addr:0x0211dd10
 gBattleScriptReleaseDropItemInstanceArgumentFormat kind:data(any) addr:0x0211dd1c
 gBattleScriptSetDropItemWorldPositionArgumentFormat kind:data(any) addr:0x0211dd20
