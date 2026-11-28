@@ -1,67 +1,67 @@
 #include "types.h"
 
-typedef struct Obj {
-    u8 pad0[0x1c]; s16 f1c; s16 f1e;
-    u8 pad1[0x44 - 0x20]; void *p44;
-    u8 pad2[0x6b - 0x48]; u8 f6b; u8 pad6c[3]; u32 f70;
-} Obj;
-typedef struct G {
-    u8 pad0[0xe8]; void *fe8; s32 fec; s32 ff0;
-    u8 pad1[0x100 - 0xf4]; s16 f100;
-    u8 pad2[0x8880 - 0x102]; s16 f8880; s16 f8882; s16 f8884; s16 f8886; s16 f8888;
-} G;
+typedef struct AirLineUiObjectPrefixView {
+    u8 pad0[0x1c]; s16 xPosition; s16 yPosition;
+    u8 pad1[0x44 - 0x20]; void *renderContext;
+    u8 pad2[0x6b - 0x48]; u8 processingSelector; u8 pad6c[3]; u32 drawDepthBase;
+} AirLineUiObjectPrefixView;
+typedef struct WorldMapAirLineStatePrefixView {
+    u8 pad0[0xe8]; void *airLineTexture; s32 scrollXFx12; s32 scrollYFx12;
+    u8 pad1[0x100 - 0xf4]; s16 cursorAreaId;
+    u8 pad2[0x8880 - 0x102]; s16 airLineMapX; s16 airLineMapY; s16 airLineFullWidth; s16 airLineHeight; s16 airLineVisibleWidth;
+} WorldMapAirLineStatePrefixView;
 typedef struct {
     u8 pad0[8];
-    s16 h8, ha, hc, he, h10, h12; u16 h14, h16; s16 h18;
-    u8 b1a, b1b, b1c, b1d;
-} S;
-extern G *gWorldMap;
-extern void UiObj_SetDrawPriority(Obj *o, u32 a);
-extern u32 Stub_ReturnZero(Obj *o, u32 a);
+    s16 positionX, positionY, width, height, textureStartS, textureStartT; u16 textureWidth, textureHeight; s16 colorBgr555;
+    u8 polygonId, polygonAlpha, colorIntensity, paletteBankIndex;
+} AirLineQuadDrawParametersPrefixView;
+extern WorldMapAirLineStatePrefixView *gWorldMap;
+extern void UiObj_SetDrawPriority(AirLineUiObjectPrefixView *object, u32 drawPriority);
+extern u32 Stub_ReturnZero(AirLineUiObjectPrefixView *o, u32 a);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void UiTexture_DrawTexturedQuad(void *, void *, void *, s32);
 
 #pragma opt_propagation off
-u32 WorldMap_HandleAirLineMessage(Obj *o, u32 *ev)
+u32 WorldMap_HandleAirLineMessage(AirLineUiObjectPrefixView *airLineObject, u32 *message)
 {
-    S s;
-    s32 r4;
-    s32 r5;
-    void *p;
-    switch (ev[0]) {
+    AirLineQuadDrawParametersPrefixView drawParameters;
+    s32 horizontalCropOffset;
+    s32 visibleWidth;
+    void *renderContext;
+    switch (message[0]) {
     case 1:
-        if (o != 0) o->f70 = 0x20000;
-        UiObj_SetDrawPriority(o, 0x64);
-        if (o != 0) o->f6b = 1;
+        if (airLineObject != 0) airLineObject->drawDepthBase = 0x20000;
+        UiObj_SetDrawPriority(airLineObject, 0x64);
+        if (airLineObject != 0) airLineObject->processingSelector = 1;
         break;
     case 11:
-        if (gWorldMap->fe8 == 0) break;
-        o->f1c = gWorldMap->f8880 - gWorldMap->fec / 4096;
-        o->f1e = gWorldMap->f8882 - gWorldMap->ff0 / 4096;
-        if (gWorldMap->f100 == 9) {
-            r5 = gWorldMap->f8888;
-            r4 = gWorldMap->f8884 - r5;
+        if (gWorldMap->airLineTexture == 0) break;
+        airLineObject->xPosition = gWorldMap->airLineMapX - gWorldMap->scrollXFx12 / 4096;
+        airLineObject->yPosition = gWorldMap->airLineMapY - gWorldMap->scrollYFx12 / 4096;
+        if (gWorldMap->cursorAreaId == 9) {
+            visibleWidth = gWorldMap->airLineVisibleWidth;
+            horizontalCropOffset = gWorldMap->airLineFullWidth - visibleWidth;
         } else {
-            r5 = gWorldMap->f8888;
-            r4 = 0;
+            visibleWidth = gWorldMap->airLineVisibleWidth;
+            horizontalCropOffset = 0;
         }
-        MI_CpuFill8(&s, 0, 0x20);
-        s.h12 = 0;
-        s.h14 = r5;
-        s.b1b = 0x1f;
-        s.h18 = 0x7fff;
-        s.b1c = 0x1f;
-        s.h10 = r4;
-        s.h16 = gWorldMap->f8886;
-        s.hc = s.h14;
-        s.h8 = (u16)r4;
-        s.he = s.h16;
-        s.b1a = 1;
-        p = o->p44;
-        UiTexture_DrawTexturedQuad(gWorldMap->fe8, &s, p, 1);
+        MI_CpuFill8(&drawParameters, 0, 0x20);
+        drawParameters.textureStartT = 0;
+        drawParameters.textureWidth = visibleWidth;
+        drawParameters.polygonAlpha = 0x1f;
+        drawParameters.colorBgr555 = 0x7fff;
+        drawParameters.colorIntensity = 0x1f;
+        drawParameters.textureStartS = horizontalCropOffset;
+        drawParameters.textureHeight = gWorldMap->airLineHeight;
+        drawParameters.width = drawParameters.textureWidth;
+        drawParameters.positionX = (u16)horizontalCropOffset;
+        drawParameters.height = drawParameters.textureHeight;
+        drawParameters.polygonId = 1;
+        renderContext = airLineObject->renderContext;
+        UiTexture_DrawTexturedQuad(gWorldMap->airLineTexture, &drawParameters, renderContext, 1);
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(airLineObject, 0);
     }
     return 0;
 }
