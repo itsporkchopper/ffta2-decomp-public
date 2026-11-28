@@ -8057,7 +8057,7 @@ gMenuGraphicsLowerTextTransitionWaitCount kind:bss addr:0x021301bc
 gMenuGraphicsCornerBlendDelayCount kind:bss addr:0x021301c0
 gMenuGraphicsUnitResourceStateBackup kind:bss addr:0x021301c4
 gMenuGraphicsRequestedUnit kind:bss addr:0x021301c8
-data_021301cc kind:bss addr:0x021301cc
+gMenuGraphicsSubOamAffineParameterBase kind:bss addr:0x021301cc
 gMenuGraphicsSubOamBaseAffinePa kind:bss addr:0x021301d2
 data_021301d4 kind:bss addr:0x021301d4
 gMenuGraphicsSubOamBaseAffinePb kind:bss addr:0x021301da
