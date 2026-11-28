@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u8 data_021276f8;
+extern u8 gFileEntryBackupActivityMarkerAnchor;
 
 void FileEntry_SetBackupActivityMarker(u8 v)
 {
-    data_021276f8 = v;
+    gFileEntryBackupActivityMarkerAnchor = v;
 }

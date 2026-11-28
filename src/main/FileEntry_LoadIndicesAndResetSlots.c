@@ -5,7 +5,7 @@
 typedef struct {
     u32 a, b;
 } E;
-extern u8 data_021276f8;
+extern u8 gFileEntryBackupActivityMarkerAnchor;
 extern const u8 gFileEntryPcIndexSizePath[];
 extern const u8 gFileEntryPcIndexReadPath[];
 extern const u8 gFileEntryEffectTableSizePath[];
@@ -33,7 +33,7 @@ void FileEntry_LoadIndicesAndResetSlots(void)
     s32 i;
     s32 f;
     s32 m;
-    data_021276f8 = 0;
+    gFileEntryBackupActivityMarkerAnchor = 0;
     n = FileEntry_GetFileSizeByPath(gFileEntryPcIndexSizePath);
     m = n;
     f = n < 0 ? 0 : (m = n, 1);

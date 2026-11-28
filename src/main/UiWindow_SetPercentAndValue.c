@@ -1,112 +1,112 @@
 #include "types.h"
 
-typedef struct E {
-    u8 *p0;
+typedef struct PercentValueElementPrefixView {
+    u8 *descriptor;
     u32 f4;
     u32 pad8 : 22;
-    u32 fl : 1;
+    u32 enabled : 1;
     u32 pad8b : 9;
-    s16 h0c;
+    s16 positionX;
     s16 h0e;
-    s16 h10;
+    s16 width;
     s16 h12;
     void *f14;
     u8 f18, f19, f1a;
-} E;
+} PercentValueElementPrefixView;
 
-typedef struct O {
+typedef struct PercentValueWindowPrefixView {
     u8 pad[0x24];
     u8 sub[0x59];
-    u8 f7d;
-    u16 f7e;
-    s16 h80;
-} O;
+    u8 percentInput;
+    u16 valueInputBits;
+    s16 minusSignXGap;
+} PercentValueWindowPrefixView;
 
-extern struct { s32 pad[8]; O *o; } gUiWindows;
-extern E *UiElement_FindById(void *p, s32 n);
-extern void UiNumber_SetValue(E *e, s32 a, s32 b);
-extern void UiImage_SetTextureRectIndex(E *e, s32 a);
-extern void UiObj_ShowTree(O *o);
-extern u8 *UiTexture_GetRect(void *a, s32 b);
+extern struct { s32 pad[8]; PercentValueWindowPrefixView *o; } gUiWindows;
+extern PercentValueElementPrefixView *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiNumber_SetValue(PercentValueElementPrefixView *numberElement, s32 formatFlags, s32 value);
+extern void UiImage_SetTextureRectIndex(PercentValueElementPrefixView *imageElement, s32 textureRectIndex);
+extern void UiObj_ShowTree(PercentValueWindowPrefixView *window);
+extern u8 *UiTexture_GetRect(void *texture, s32 rectangleIndex);
 
 #pragma opt_lifetimes off
-void UiWindow_SetPercentAndValue(u8 v, s32 w)
+void UiWindow_SetPercentAndValue(u8 percentInput, s32 valueInput)
 {
-    E *hs[3];
-    s32 i;
-    s32 n;
+    PercentValueElementPrefixView *digitElements[3];
+    s32 digitIndex;
+    s32 negativeValue;
     s32 x;
-    s32 pct;
-    E *h;
+    s32 displayPercent;
+    PercentValueElementPrefixView *imageElement;
 
-    n = 0;
+    negativeValue = 0;
     if (gUiWindows.o == 0) return;
-    gUiWindows.o->f7d = v;
-    gUiWindows.o->f7e = w;
-    if (v == 0xff) {
-        hs[0] = UiElement_FindById(gUiWindows.o->sub, 7);
-        hs[1] = UiElement_FindById(gUiWindows.o->sub, 8);
-        hs[2] = UiElement_FindById(gUiWindows.o->sub, 9);
-        i = 0;
+    gUiWindows.o->percentInput = percentInput;
+    gUiWindows.o->valueInputBits = valueInput;
+    if (percentInput == 0xff) {
+        digitElements[0] = UiElement_FindById(gUiWindows.o->sub, 7);
+        digitElements[1] = UiElement_FindById(gUiWindows.o->sub, 8);
+        digitElements[2] = UiElement_FindById(gUiWindows.o->sub, 9);
+        digitIndex = 0;
         goto c0;
 b0:
-        hs[i]->fl = 1;
-        UiImage_SetTextureRectIndex(hs[i], 0xd);
-        i++;
+        digitElements[digitIndex]->enabled = 1;
+        UiImage_SetTextureRectIndex(digitElements[digitIndex], 0xd);
+        digitIndex++;
 c0:
-        if (i < 3) goto b0;
-        pct = 0;
+        if (digitIndex < 3) goto b0;
+        displayPercent = 0;
     } else {
-        if (v > 100) pct = 100;
-        else pct = gUiWindows.o->f7d;
-        UiNumber_SetValue(UiElement_FindById(gUiWindows.o->sub, 6), 0, pct);
+        if (percentInput > 100) displayPercent = 100;
+        else displayPercent = gUiWindows.o->percentInput;
+        UiNumber_SetValue(UiElement_FindById(gUiWindows.o->sub, 6), 0, displayPercent);
     }
-    h = UiElement_FindById(gUiWindows.o->sub, 3);
-    if (pct == 0) {
-        h->fl = 0;
+    imageElement = UiElement_FindById(gUiWindows.o->sub, 3);
+    if (displayPercent == 0) {
+        imageElement->enabled = 0;
     } else {
-        h->fl = 1;
-        x = (*(s16 *)(h->p0 + 0xc) * pct) / 100;
-        if (x == 0 && pct > 0) x = 1;
-        h->h10 = x;
-        *(s16 *)(UiTexture_GetRect(h->f14, h->f1a) + 4) = x;
+        imageElement->enabled = 1;
+        x = (*(s16 *)(imageElement->descriptor + 0xc) * displayPercent) / 100;
+        if (x == 0 && displayPercent > 0) x = 1;
+        imageElement->width = x;
+        *(s16 *)(UiTexture_GetRect(imageElement->f14, imageElement->f1a) + 4) = x;
     }
-    hs[0] = UiElement_FindById(gUiWindows.o->sub, 0xb);
-    hs[1] = UiElement_FindById(gUiWindows.o->sub, 0xc);
-    hs[2] = UiElement_FindById(gUiWindows.o->sub, 0xd);
-    if (w == 10000) {
-        i = 0;
+    digitElements[0] = UiElement_FindById(gUiWindows.o->sub, 0xb);
+    digitElements[1] = UiElement_FindById(gUiWindows.o->sub, 0xc);
+    digitElements[2] = UiElement_FindById(gUiWindows.o->sub, 0xd);
+    if (valueInput == 10000) {
+        digitIndex = 0;
         goto c1;
 b1:
-        hs[i]->fl = 1;
-        UiImage_SetTextureRectIndex(hs[i], 0xd);
-        i++;
+        digitElements[digitIndex]->enabled = 1;
+        UiImage_SetTextureRectIndex(digitElements[digitIndex], 0xd);
+        digitIndex++;
 c1:
-        if (i < 3) goto b1;
-    } else if (w == 10001) {
-        i = 0;
+        if (digitIndex < 3) goto b1;
+    } else if (valueInput == 10001) {
+        digitIndex = 0;
         goto c2;
 b2:
-        hs[i]->fl = 1;
-        UiImage_SetTextureRectIndex(hs[i], 0xe);
-        i++;
+        digitElements[digitIndex]->enabled = 1;
+        UiImage_SetTextureRectIndex(digitElements[digitIndex], 0xe);
+        digitIndex++;
 c2:
-        if (i < 3) goto b2;
+        if (digitIndex < 3) goto b2;
     } else {
-        if (w < 0) n = 1;
-        if (w < 0) w = -w;
-        w = (s16)w;
+        if (valueInput < 0) negativeValue = 1;
+        if (valueInput < 0) valueInput = -valueInput;
+        valueInput = (s16)valueInput;
         x = 0x3e7;
-        if (x >= w) x = w;
+        if (x >= valueInput) x = valueInput;
         UiNumber_SetValue(UiElement_FindById(gUiWindows.o->sub, 0xa), 0, x);
     }
-    h = UiElement_FindById(gUiWindows.o->sub, 0xe);
-    h->fl = (n != 0);
-    if (n != 0) {
-        if (w < 10) i = 2;
-        else if (w < 100) i = 1;
-        else i = 0;
-        h->h0c = hs[i]->h0c - gUiWindows.o->h80;
+    imageElement = UiElement_FindById(gUiWindows.o->sub, 0xe);
+    imageElement->enabled = (negativeValue != 0);
+    if (negativeValue != 0) {
+        if (valueInput < 10) digitIndex = 2;
+        else if (valueInput < 100) digitIndex = 1;
+        else digitIndex = 0;
+        imageElement->positionX = digitElements[digitIndex]->positionX - gUiWindows.o->minusSignXGap;
     }
     UiObj_ShowTree(gUiWindows.o);
 }

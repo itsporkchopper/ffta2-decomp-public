@@ -1,114 +1,114 @@
 #include "types.h"
 #pragma opt_propagation off
 typedef struct {
-    u32 f0, f4, f8, fc;
-    s16 f10, f12;
-    u8 f14, f15, f16, f17;
-    u32 f18, f1c;
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
-} W;
-typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f10; u16 f12; u8 f14; u8 pad5; u16 f16; } O;
-typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern void Text_SetPrimaryArgument(u32 a);
-extern void Text_SetSecondaryArgument(u32 a);
+    u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle;
+    s16 xPlacementOperand, yPlacementOperand;
+    u8 widthOperandPixels, heightPixels, f16, f17;
+    u32 titleSelector, revealDelayMode;
+    u32 openSoundSuppressed : 1; u32 closeSoundSuppressed : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 choiceCancellationDisabled : 1; u32 pageAdvanceEnabled : 1;
+} EventArgumentMessageWindowParameters;
+typedef struct { u32 pad; u32 pad2; u32 windowId; u8 pad3[1]; u8 taskState; u8 pad4[2]; u16 argumentMessageMode; u16 primaryArgument; u8 secondaryArgument; u8 pad5; u16 customEventMessageIndex; } EventArgumentMessageTaskContextView;
+typedef struct { u32 pad; u32 pad2; EventArgumentMessageTaskContextView *context; } EventArgumentMessageTaskPrefixView;
+extern void Text_SetPrimaryArgument(u32 argument);
+extern void Text_SetSecondaryArgument(u32 argument);
 extern u32 EventScript_GetResult();
-extern s32 Text_LoadInlineItemIcon(u32 a, u32 b);
-extern void Text_ReleaseInlineItemIconResources(u32 a);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern s32 Text_LoadInlineItemIcon(u32 itemId, u32 iconSlotIndex);
+extern void Text_ReleaseInlineItemIconResources(u32 iconSlotIndex);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern u32 EventScript_GetMessageData(void);
 extern u32 EventScript_GetSecondaryResourceSection(void);
-extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
-extern void Msg_CopyRecord(u32 a, void *b);
-extern u32 Obj_CreateMessageWindow(void *a, void *b);
+extern void EventMessage_ReadRecord(u32 messageData, u32 b, u32 messageIndex, void *recordOut);
+extern void Msg_CopyRecord(u32 messageId, void *recordOut);
+extern u32 Obj_CreateMessageWindow(void *windowParameters, void *messageRecord);
 extern void Obj_RequestOpenById(s32);
-extern s32 Obj_GetStateById(u32 a);
-extern void Obj_DestroyById(void *p);
-extern void EventScript_FinalizeTaskContext(S *s);
-void EventScript_UpdateArgumentMessageWindowTask(S *s)
+extern s32 Obj_GetStateById(u32 windowId);
+extern void Obj_DestroyById(void *windowIdAddress);
+extern void EventScript_FinalizeTaskContext(EventArgumentMessageTaskPrefixView *task);
+void EventScript_UpdateArgumentMessageWindowTask(EventArgumentMessageTaskPrefixView *task)
 {
-    O *o = s->o;
-    if (o == 0) return;
-    switch (o->fd) {
+    EventArgumentMessageTaskContextView *messageContext = task->context;
+    if (messageContext == 0) return;
+    switch (messageContext->taskState) {
     case 0:
-        if (o->f10 == 0 || o->f10 == 1 || o->f10 == 0x400) {
-            if (o->f12 == 0xffff) o->f12 = EventScript_GetResult();
-            o->fd = 3;
+        if (messageContext->argumentMessageMode == 0 || messageContext->argumentMessageMode == 1 || messageContext->argumentMessageMode == 0x400) {
+            if (messageContext->primaryArgument == 0xffff) messageContext->primaryArgument = EventScript_GetResult();
+            messageContext->taskState = 3;
             break;
         }
-        o->fd = 1;
+        messageContext->taskState = 1;
         break;
     case 3:
-        if (Text_LoadInlineItemIcon(o->f12, 0) != 0) o->fd = 1;
+        if (Text_LoadInlineItemIcon(messageContext->primaryArgument, 0) != 0) messageContext->taskState = 1;
         break;
     case 1: {
-        W w;
-        u32 b[4];
+        EventArgumentMessageWindowParameters windowParameters;
+        u32 messageRecordWords[4];
         u32 one;
-        u32 n = 0x909b;
-        u16 k;
-        k = o->f10;
-        switch (k) {
+        u32 messageSelector = 0x909b;
+        u16 argumentMessageMode;
+        argumentMessageMode = messageContext->argumentMessageMode;
+        switch (argumentMessageMode) {
         case 0:
-            Text_SetPrimaryArgument(o->f12);
-            Text_SetSecondaryArgument(o->f14);
-            if (o->f14 != 1) n += 1;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetSecondaryArgument(messageContext->secondaryArgument);
+            if (messageContext->secondaryArgument != 1) messageSelector += 1;
             break;
         case 1:
-            Text_SetPrimaryArgument(o->f12);
-            Text_SetSecondaryArgument(o->f14);
-            if (o->f14 == 1) n += 2; else n += 3;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetSecondaryArgument(messageContext->secondaryArgument);
+            if (messageContext->secondaryArgument == 1) messageSelector += 2; else messageSelector += 3;
             break;
         case 2:
-            Text_SetPrimaryArgument(o->f12);
-            n += 5;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            messageSelector += 5;
             break;
         case 3:
-            Text_SetPrimaryArgument(o->f12);
-            n += 6;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            messageSelector += 6;
             break;
         case 4:
-            Text_SetPrimaryArgument(o->f12);
-            n += 4;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            messageSelector += 4;
             break;
         case 0x400:
-            Text_SetPrimaryArgument(o->f12);
-            Text_SetSecondaryArgument(o->f14);
-            n = o->f16;
+            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetSecondaryArgument(messageContext->secondaryArgument);
+            messageSelector = messageContext->customEventMessageIndex;
             break;
         }
-        if (o->f10 == 0x400) {
-            EventMessage_ReadRecord(EventScript_GetMessageData(), EventScript_GetSecondaryResourceSection(), n, b);
+        if (messageContext->argumentMessageMode == 0x400) {
+            EventMessage_ReadRecord(EventScript_GetMessageData(), EventScript_GetSecondaryResourceSection(), messageSelector, messageRecordWords);
         } else {
-            Msg_CopyRecord(n, b);
+            Msg_CopyRecord(messageSelector, messageRecordWords);
         }
-        MI_CpuFill8(&w, 0, 0x24);
+        MI_CpuFill8(&windowParameters, 0, 0x24);
         one = 1;
-        w.b3 = 1;
-        w.f18 = 0;
-        w.f1c = one;
-        w.f10 = 0x7fff;
-        w.f0 = one;
-        w.f4 = 0;
-        w.f8 = one;
-        w.fc = 0;
-        w.f12 = 0x40;
-        w.b3 = 0;
-        w.b5 = 1;
-        { u32 id = Obj_CreateMessageWindow(&w, b);
-        o->f8 = id;
-        Obj_RequestOpenById(id); }
-        o->fd = 2;
+        windowParameters.textAdvanceInputSuppressed = 1;
+        windowParameters.titleSelector = 0;
+        windowParameters.revealDelayMode = one;
+        windowParameters.xPlacementOperand = 0x7fff;
+        windowParameters.sizeMode = one;
+        windowParameters.verticalAnchorMode = 0;
+        windowParameters.transitionMode = one;
+        windowParameters.frameStyle = 0;
+        windowParameters.yPlacementOperand = 0x40;
+        windowParameters.textAdvanceInputSuppressed = 0;
+        windowParameters.pageAdvanceEnabled = 1;
+        { u32 windowId = Obj_CreateMessageWindow(&windowParameters, messageRecordWords);
+        messageContext->windowId = windowId;
+        Obj_RequestOpenById(windowId); }
+        messageContext->taskState = 2;
         break;
     }
     case 2:
-        switch (Obj_GetStateById(o->f8)) {
-        case 5: Obj_DestroyById(&o->f8); break;
-        case 6: o->fd = 4; break;
+        switch (Obj_GetStateById(messageContext->windowId)) {
+        case 5: Obj_DestroyById(&messageContext->windowId); break;
+        case 6: messageContext->taskState = 4; break;
         }
         break;
     case 4:
         Text_ReleaseInlineItemIconResources(0);
-        EventScript_FinalizeTaskContext(s);
+        EventScript_FinalizeTaskContext(task);
         break;
     }
 }
