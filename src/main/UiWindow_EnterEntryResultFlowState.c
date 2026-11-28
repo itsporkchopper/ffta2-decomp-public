@@ -3,13 +3,13 @@
 typedef struct {
     s32 b0 : 1;
     s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-} Fl;
+    s32 presentGroupAsOne : 1;
+    s32 messageImageResultEnabled : 1;
+} EntryResultTransitionControlBitsView;
 
 typedef struct {
-    u32 b0 : 1;
-} FlU;
+    u32 useVariantOneDescriptors : 1;
+} EntryResultDescriptorVariantBitsView;
 
 typedef struct {
     u8 pad[0x7c];
@@ -23,8 +23,8 @@ typedef struct {
     u16 currentEntryId;
     u8 savedEntryResultCode;
     u8 pad9d[3];
-    FlU fa0;
-    Fl fl;
+    EntryResultDescriptorVariantBitsView descriptorVariantFlags;
+    EntryResultTransitionControlBitsView flowControlFlags;
     s32 segmentedTextSequenceHost;
     s32 entryResultsListWindow;
     s32 unitGrowthResultsWindow;
@@ -33,7 +33,7 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x2b];
-    u8 b2b;
+    u8 resultMessageOffset;
     u8 pad2c[0x32];
     u8 baseGrowthGain;
 } UiEntryResultDefinitionView;
@@ -65,7 +65,7 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
     switch (requestedState) {
     case 2: {
         s32 groupEntryIndex;
-        self->fa0.b0 = 0;
+        self->descriptorVariantFlags.useVariantOneDescriptors = 0;
         if (UiWindow_BuildEntryResultGroupSelection(self, 0) == 0) {
             break;
         }
@@ -81,11 +81,11 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
     case 3: {
         s32 presentationEntryId;
         s32 initialTextSequenceKind;
-        u32 i;
+        u32 excludedEntryIndex;
         s32 presentationUnitAddress;
         self->currentEntryId = self->arr[self->entryIndex];
         self->savedEntryResultCode = MenuWidget_GetSavedEntryResultCode(self->currentEntryId);
-        if (self->fl.b2 != 0) {
+        if (self->flowControlFlags.presentGroupAsOne != 0) {
             presentationEntryId = UiWindow_SelectGroupedResultEntry(self->resultGroupEntryId);
             if (presentationEntryId == 0xffff) {
                 presentationEntryId = self->currentEntryId;
@@ -94,14 +94,14 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
             presentationEntryId = self->currentEntryId;
         }
         presentationUnitAddress = UiWindow_SelectEntryResultUnit(presentationEntryId, 0);
-        if (self->fl.b0 == 0) goto z3;
-        if (self->fl.b2 == 0) goto nz3;
+        if (self->flowControlFlags.b0 == 0) goto z3;
+        if (self->flowControlFlags.presentGroupAsOne == 0) goto nz3;
     z3:
         initialTextSequenceKind = 0;
         goto e3;
     nz3:
         if (self->entryIndex == self->entryCount - 1) {
-            if (self->fl.b1 != 0) {
+            if (self->flowControlFlags.b1 != 0) {
                 initialTextSequenceKind = 3;
             } else {
                 initialTextSequenceKind = 1;
@@ -110,15 +110,15 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
             initialTextSequenceKind = 1;
         }
     e3:
-        i = 0;
+        excludedEntryIndex = 0;
         goto c3;
     b3:
-        if (self->currentEntryId == gUiWindowEntryResultInitialTextExcludedEntryIds[i]) goto d3;
-        i++;
+        if (self->currentEntryId == gUiWindowEntryResultInitialTextExcludedEntryIds[excludedEntryIndex]) goto d3;
+        excludedEntryIndex++;
     c3:
-        if (i < 1) goto b3;
+        if (excludedEntryIndex < 1) goto b3;
     d3:
-        if (i < 1) {
+        if (excludedEntryIndex < 1) {
             self->segmentedTextSequenceHost = 0;
             break;
         }
@@ -129,9 +129,9 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         self->entryResultsListWindow = UiWindow_CreateEntryResultsList(self->resultGroupEntryId, 0, ResourceLoad_GetFilePayloadByKey(self->resourceLoadRequest, gUiWindowInitialEntryResultsLayoutKeyStorage));
         break;
     case 7:
-        self->fa0.b0 = 1;
+        self->descriptorVariantFlags.useVariantOneDescriptors = 1;
         self->selectedResultUnitAddress = 0;
-        *(u32 *)&self->fl &= ~8;
+        *(u32 *)&self->flowControlFlags &= ~8;
         if (UiWindow_BuildEntryResultGroupSelection(self, 1) != 0) {
             MenuWidget_ApplyEntryGroupStateSaveOperationsThunk(self->resultGroupEntryId);
         }
@@ -150,9 +150,9 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         u16 entryId = self->arr[self->entryIndex];
         UiEntryResultDefinitionView *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
         u16 *entryResourceRecord = SystemData_GetEntryResourceRecord(entryId);
-        s32 b = entryDefinition->baseGrowthGain;
+        s32 baseGrowthGain = entryDefinition->baseGrowthGain;
         s32 layoutDataAddress = ResourceLoad_GetFilePayloadByKey(self->resourceLoadRequest, gUiWindowEntryResultGrowthLayoutKeyStorage);
-        self->unitGrowthResultsWindow = UiWindow_CreateEntryUnitGrowthResultsWindow(entryId, *entryResourceRecord, 0, b, 1, layoutDataAddress);
+        self->unitGrowthResultsWindow = UiWindow_CreateEntryUnitGrowthResultsWindow(entryId, *entryResourceRecord, 0, baseGrowthGain, 1, layoutDataAddress);
         break;
     }
     case 12:
@@ -162,8 +162,8 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         self->entryResultsListWindow = UiWindow_CreateEntryResultsList(self->resultGroupEntryId, 1, ResourceLoad_GetFilePayloadByKey(self->resourceLoadRequest, gUiWindowFinalEntryResultsLayoutKeyStorage));
         break;
     case 14:
-        if (SystemData_GetMenuEntryDefinition(self->resultGroupEntryId)->b2b != 0) {
-            *(u32 *)&self->fl |= 8;
+        if (SystemData_GetMenuEntryDefinition(self->resultGroupEntryId)->resultMessageOffset != 0) {
+            *(u32 *)&self->flowControlFlags |= 8;
             self->stateDelayCount = 10;
         }
         break;
