@@ -1,102 +1,102 @@
 #include "types.h"
-typedef struct E {
+typedef struct DisplayTreeResourceNodePrefixView {
     u32 f0a : 5;
-    u32 f5 : 4;
+    u32 paletteEffectMode : 4;
     u32 f9 : 17;
-    u32 f26 : 1;
+    u32 skipPaletteBufferAllocation : 1;
     u32 rest : 5;
     u32 pad[7];
-    u32 w20;
+    u32 displayEntryIndex;
     u32 pad2[2];
-    u16 h2c;
+    u16 firstChildNodeIndex;
     u16 pad3;
-    u16 h30;
+    u16 nextSiblingNodeIndex;
     u16 pad4;
-    u16 h34;
+    u16 nextKeyframeIndex;
     u16 pad5;
-    u16 h38;
-} E;
-typedef struct C {
-    E *e;
-    u32 w4;
+    u16 nextVariantKeyframeIndex;
+} DisplayTreeResourceNodePrefixView;
+typedef struct DisplayTreeRuntimeNodeView {
+    DisplayTreeResourceNodePrefixView *rootAnimationKeyframe;
+    u32 resourceNodeIndex;
     u32 pad8;
-    u32 wc;
-    u32 w10;
+    u32 paletteBufferAddress;
+    u32 paletteUploadDestination;
     u32 pad14[3];
-    u8 b20;
-    u8 b21;
+    u8 nodeAlpha;
+    u8 alphaControlBits;
     u8 pad22[10];
-    struct C *n2c;
-    struct C *n30;
-    struct C *n34;
-    struct C *n38;
-} C;
-extern E *Graphics_GetDisplayResourceNode(u32 a, u32 i);
-extern u8 *Graphics_GetDisplayResourceEntry(u32 a, u32 i);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-u8 *Graphics_BuildDisplayInstanceTree(u8 *o, u32 a, u32 b, u16 c, u32 dd, u32 *outd)
+    struct DisplayTreeRuntimeNodeView *nextSibling;
+    struct DisplayTreeRuntimeNodeView *previousSibling;
+    struct DisplayTreeRuntimeNodeView *firstChild;
+    struct DisplayTreeRuntimeNodeView *parentNode;
+} DisplayTreeRuntimeNodeView;
+extern DisplayTreeResourceNodePrefixView *Graphics_GetDisplayResourceNode(u32 nodeResourceAddress, u32 nodeIndex);
+extern u8 *Graphics_GetDisplayResourceEntry(u32 entryResourceAddress, u32 entryIndex);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+u8 *Graphics_BuildDisplayInstanceTree(u8 *storageCursor, u32 nodeResourceAddress, u32 entryResourceAddress, u16 resourceNodeIndex, u32 initialPaletteDestination, u32 *paletteDestinationEndOut)
 {
-    u32 d = dd;
-    E *e;
-    E *p;
-    E *q;
-    C *prev;
+    u32 paletteDestinationCursor = initialPaletteDestination;
+    DisplayTreeResourceNodePrefixView *rootKeyframe;
+    DisplayTreeResourceNodePrefixView *keyframeCursor;
+    DisplayTreeResourceNodePrefixView *variantKeyframe;
+    DisplayTreeRuntimeNodeView *previousSibling;
     u32 m;
-    C *cell;
-    prev = 0;
-    e = Graphics_GetDisplayResourceNode(a, c);
+    DisplayTreeRuntimeNodeView *displayNode;
+    previousSibling = 0;
+    rootKeyframe = Graphics_GetDisplayResourceNode(nodeResourceAddress, resourceNodeIndex);
     goto ec;
 eb:
     m = 0;
-    if (!e->f26) {
-        p = e;
+    if (!rootKeyframe->skipPaletteBufferAllocation) {
+        keyframeCursor = rootKeyframe;
         goto pc;
     pb:
-        q = p;
+        variantKeyframe = keyframeCursor;
         goto qc;
     qb:
-        if (q->f5 != 0) {
-            u8 *x = Graphics_GetDisplayResourceEntry(b, q->w20);
-            if (x != 0) {
-                if (m < *x) m = *x;
+        if (variantKeyframe->paletteEffectMode != 0) {
+            u8 *displayEntry = Graphics_GetDisplayResourceEntry(entryResourceAddress, variantKeyframe->displayEntryIndex);
+            if (displayEntry != 0) {
+                if (m < *displayEntry) m = *displayEntry;
             }
         }
-        q = Graphics_GetDisplayResourceNode(a, q->h38);
+        variantKeyframe = Graphics_GetDisplayResourceNode(nodeResourceAddress, variantKeyframe->nextVariantKeyframeIndex);
     qc:
-        if (q != 0) goto qb;
-        p = Graphics_GetDisplayResourceNode(a, p->h34);
+        if (variantKeyframe != 0) goto qb;
+        keyframeCursor = Graphics_GetDisplayResourceNode(nodeResourceAddress, keyframeCursor->nextKeyframeIndex);
     pc:
-        if (p != 0) goto pb;
+        if (keyframeCursor != 0) goto pb;
     }
     m <<= 1;
-    cell = (C *)o;
-    MI_CpuFill8(o, 0, 0x3c);
-    cell->w4 = c;
+    displayNode = (DisplayTreeRuntimeNodeView *)storageCursor;
+    MI_CpuFill8(storageCursor, 0, 0x3c);
+    displayNode->resourceNodeIndex = resourceNodeIndex;
     if (m == 0) {
-        o += 0x3c;
+        storageCursor += 0x3c;
     } else {
-        u8 *n = o + 0x3c;
-        cell->wc = (u32)n;
-        cell->w10 = d;
-        o = n + m;
-        d += m;
+        u8 *paletteBufferStart = storageCursor + 0x3c;
+        displayNode->paletteBufferAddress = (u32)paletteBufferStart;
+        displayNode->paletteUploadDestination = paletteDestinationCursor;
+        storageCursor = paletteBufferStart + m;
+        paletteDestinationCursor += m;
     }
-    cell->e = e;
-    cell->b21 = 1;
-    cell->b20 = 0x1f;
-    if (e->h2c != 0xffff) {
-        u8 *o2 = o;
-        o = Graphics_BuildDisplayInstanceTree(o, a, b, e->h2c, d, &d);
-        ((C *)o2)->n38 = cell;
-        cell->n34 = (C *)o2;
+    displayNode->rootAnimationKeyframe = rootKeyframe;
+    displayNode->alphaControlBits = 1;
+    displayNode->nodeAlpha = 0x1f;
+    if (rootKeyframe->firstChildNodeIndex != 0xffff) {
+        u8 *childStorageStart = storageCursor;
+        storageCursor = Graphics_BuildDisplayInstanceTree(storageCursor, nodeResourceAddress, entryResourceAddress, rootKeyframe->firstChildNodeIndex, paletteDestinationCursor, &paletteDestinationCursor);
+        ((DisplayTreeRuntimeNodeView *)childStorageStart)->parentNode = displayNode;
+        displayNode->firstChild = (DisplayTreeRuntimeNodeView *)childStorageStart;
     }
-    if (prev != 0) prev->n2c = cell;
-    cell->n30 = prev;
-    c = e->h30;
-    prev = cell;
-    e = Graphics_GetDisplayResourceNode(a, c);
+    if (previousSibling != 0) previousSibling->nextSibling = displayNode;
+    displayNode->previousSibling = previousSibling;
+    resourceNodeIndex = rootKeyframe->nextSiblingNodeIndex;
+    previousSibling = displayNode;
+    rootKeyframe = Graphics_GetDisplayResourceNode(nodeResourceAddress, resourceNodeIndex);
 ec:
-    if (e != 0) goto eb;
-    *outd = d;
-    return o;
+    if (rootKeyframe != 0) goto eb;
+    *paletteDestinationEndOut = paletteDestinationCursor;
+    return storageCursor;
 }

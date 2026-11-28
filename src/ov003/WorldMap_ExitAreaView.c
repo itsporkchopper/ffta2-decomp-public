@@ -5,27 +5,27 @@ typedef struct { u8 pad[0x44]; s32 scale; s32 depth; s32 f4c; } WorldMapEffectTr
 typedef struct { s16 x, y; s32 pad; } AreaElementRectAccess;
 
 typedef struct {
-    u16 pal[96];
-    u16 *c0;
-    u16 *c4;
-    u16 *c8;
-    u16 *cc;
-    u16 *d0;
+    u16 paletteBlendColors[96];
+    u16 *selectPaletteData;
+    u16 *normalPaletteData;
+    u16 *locaPaletteData;
+    u16 *worldBackPaletteData;
+    u16 *worldBack2PaletteData;
     u32 padd4;
-    u8 *d8;
+    u8 *worldPointData;
     u8 pad_dc[0xec - 0xdc];
     s32 scrollX;
     s32 scrollY;
     u8 pad_f4[0xfc - 0xf4];
-    u8 bfc;
-    u8 bfd;
+    u8 selectedPaletteSlot;
+    u8 normalPaletteSlot;
     u8 bfe;
-    u8 bff;
+    u8 mapUnderPaletteSlot;
     s16 cursorAreaId;
     s16 viewAreaId;
     u8 pad_104[0x110 - 0x104];
     float zoom;
-    float f114;
+    float areaTextureScale;
     s32 areaTranslationX;
     s32 areaTranslationY;
     s32 areaPivotDeltaX;
@@ -36,30 +36,30 @@ typedef struct {
     s32 areaScalePivotY;
     s32 areaScale;
     u8 pad_13c[0x178 - 0x13c];
-    void *f178;
+    void *worldGraTexture;
     u8 pad_17c[0x184 - 0x17c];
-    void *f184;
+    void *mapUnderTexture;
     u8 pad_188[0x1c0 - 0x188];
     WorldMapEffectTransformAccess *markerEffectSlot;
-    WorldMapEffectTransformAccess *a1c4[16];
-    WorldMapEffectTransformAccess *a204[16];
+    WorldMapEffectTransformAccess *areaVisualSlots[16];
+    WorldMapEffectTransformAccess *nodeStateEffectSlots[16];
     u32 pad244[4];
-    WorldMapEffectTransformAccess *a254[32];
+    WorldMapEffectTransformAccess *listedVisualSlots[32];
     s32 listedEffectCount;
 } WorldMapExitAreaAccess;
 
 typedef struct {
     u8 pad[0x378];
-    s32 f378;
+    s32 areaViewOpacity;
     u8 pad_37c[0x398 - 0x37c];
     s32 f398;
     s32 f39c;
-    AreaElementRectAccess t3a0[1];
+    AreaElementRectAccess areaElementRectsPrefix[1];
     u8 pad_3a8[0x87c - 0x3a8];
     void *effectSlot;
-} H;
+} WorldMapExitAreaBiasedAccess;
 
-#define H8(g) ((H *)((u8 *)(g) + 0x8000))
+#define H8(g) ((WorldMapExitAreaBiasedAccess *)((u8 *)(g) + 0x8000))
 
 typedef struct {
     u8 pad[0xc];
@@ -95,7 +95,7 @@ void WorldMap_ExitAreaView(YieldCallbackAccess *self, s32 idx)
     s32 j;
     s32 startScrollX;
 
-    sx = (s32)(gWorldMap->d8 + 8);
+    sx = (s32)(gWorldMap->worldPointData + 8);
     startScrollX = gWorldMap->scrollX;
     pointIndex = gWorldMapAreaPointIndices[previousAreaId];
     i = gWorldMap->scrollY;
@@ -116,28 +116,28 @@ void WorldMap_ExitAreaView(YieldCallbackAccess *self, s32 idx)
     goto cond;
 body:
     idx = 0x100 - i;
-    gWorldMap->f114 = 0.5f + 0.5f * (float)idx / 256.0f;
+    gWorldMap->areaTextureScale = 0.5f + 0.5f * (float)idx / 256.0f;
     gWorldMap->zoom = 1.0f + (float)idx / 256.0f;
-    H8(gWorldMap)->f378 = (idx * 31) / 256;
+    H8(gWorldMap)->areaViewOpacity = (idx * 31) / 256;
     gWorldMap->areaScale = ((idx << 12) / 512) + 0x800;
     gWorldMap->areaScalePivotX = gWorldMap->areaTranslationX + (gWorldMap->areaPivotDeltaX << 12);
     gWorldMap->areaScalePivotY = gWorldMap->areaTranslationY + (gWorldMap->areaPivotDeltaY << 12);
     gWorldMap->markerEffectSlot->f4c = (i * 31) / 256;
     gWorldMap->markerEffectSlot->scale = ((idx << 12) / 256) + 0x1000;
-    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->f4c = H8(gWorldMap)->f378;
+    ((WorldMapEffectTransformAccess *)H8(gWorldMap)->effectSlot)->f4c = H8(gWorldMap)->areaViewOpacity;
     j = 0;
     goto jc;
 jb:
     {
-        WorldMapEffectTransformAccess *effectSlot = gWorldMap->a1c4[j];
-        if (effectSlot != 0) {
-            effectSlot->scale = gWorldMap->areaScale;
-            effectSlot->f4c = H8(gWorldMap)->f378;
+        WorldMapEffectTransformAccess *transitionVisualSlot = gWorldMap->areaVisualSlots[j];
+        if (transitionVisualSlot != 0) {
+            transitionVisualSlot->scale = gWorldMap->areaScale;
+            transitionVisualSlot->f4c = H8(gWorldMap)->areaViewOpacity;
         }
-        effectSlot = gWorldMap->a204[j];
-        if (effectSlot != 0) {
-            effectSlot->scale = gWorldMap->areaScale;
-            effectSlot->f4c = H8(gWorldMap)->f378;
+        transitionVisualSlot = gWorldMap->nodeStateEffectSlots[j];
+        if (transitionVisualSlot != 0) {
+            transitionVisualSlot->scale = gWorldMap->areaScale;
+            transitionVisualSlot->f4c = H8(gWorldMap)->areaViewOpacity;
         }
     }
     j++;
@@ -147,19 +147,19 @@ jc:
     goto kc;
 kb:
     {
-        WorldMapEffectTransformAccess *effectSlot = gWorldMap->a254[j];
+        WorldMapEffectTransformAccess *listedVisualSlot = gWorldMap->listedVisualSlots[j];
         j++;
-        effectSlot->f4c = gWorldMap->markerEffectSlot->f4c;
-        effectSlot->scale = gWorldMap->markerEffectSlot->scale;
+        listedVisualSlot->f4c = gWorldMap->markerEffectSlot->f4c;
+        listedVisualSlot->scale = gWorldMap->markerEffectSlot->scale;
     }
 kc:
     if (j < gWorldMap->listedEffectCount) goto kb;
-    WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c4, (u16 *)gWorldMap, i, 0x40);
-    WorldMap_BlendPalette(gWorldMap->c8, gWorldMap->c0, (u16 *)gWorldMap + 0x20, i, 0x40);
-    WorldMap_BlendPalette(gWorldMap->d0, gWorldMap->cc, (u16 *)gWorldMap + 0x40, i, 0x40);
-    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
-    UiTexture_ReplacePaletteFromMemory(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
-    UiTexture_ReplacePaletteFromMemory(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
+    WorldMap_BlendPalette(gWorldMap->locaPaletteData, gWorldMap->normalPaletteData, (u16 *)gWorldMap, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->locaPaletteData, gWorldMap->selectPaletteData, (u16 *)gWorldMap + 0x20, i, 0x40);
+    WorldMap_BlendPalette(gWorldMap->worldBack2PaletteData, gWorldMap->worldBackPaletteData, (u16 *)gWorldMap + 0x40, i, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->worldGraTexture, gWorldMap->normalPaletteSlot, gWorldMap, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->worldGraTexture, gWorldMap->selectedPaletteSlot, (u16 *)gWorldMap + 0x20, 0x40);
+    UiTexture_ReplacePaletteFromMemory(gWorldMap->mapUnderTexture, gWorldMap->mapUnderPaletteSlot, (u16 *)gWorldMap + 0x40, 0x40);
     WorldMap_StepScrollOffset(sx, targetScrollY);
     {
         AreaElementRectAccess *previousAreaRect = (AreaElementRectAccess *)((u8 *)gWorldMap + 0x83a0) + previousAreaId;

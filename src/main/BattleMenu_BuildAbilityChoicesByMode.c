@@ -1,147 +1,147 @@
 #include "types.h"
-extern struct { u32 pad[1]; u32 f4; } gBattleMenuRetainedChoiceState;
-extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_TestFlagSafe(u32 a, s32 b);
-extern u32 Unit_BuildFilteredLoadoutAbilityRows(s32 a, u8 *b, u32 c, void *w);
-extern u32 Unit_BuildAbilityRows(s32 a, u8 *b, u32 c, void *w);
-extern s32 Unit_UsesAlternateAbilityCostResource(u32 a);
-extern u32 BattleSlot_GetProperty(u32 a, s32 b);
-extern s32 SaveData_GetFlag(s32 a);
-extern void BitArray_Set(u8 *p, s32 i, s32 v);
-extern void BattleMenu_DisableEntry(void *self, s32 i);
+extern struct { u32 pad[1]; u32 rootAbilityId; } gBattleMenuRetainedChoiceState;
+extern u32 Msg_GetString(u32 messageId, s32 textAddressOut, s32 c);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern s32 Unit_TestFlagSafe(u32 unit, s32 flagId);
+extern u32 Unit_BuildFilteredLoadoutAbilityRows(s32 rowCapacity, u8 *outputRows, u32 unit, void *query);
+extern u32 Unit_BuildAbilityRows(s32 rowCapacity, u8 *outputRows, u32 unit, void *query);
+extern s32 Unit_UsesAlternateAbilityCostResource(u32 unit);
+extern u32 BattleSlot_GetProperty(u32 battleSlot, s32 propertyId);
+extern s32 SaveData_GetFlag(s32 saveFlagId);
+extern void BitArray_Set(u8 *bitArray, s32 bitIndex, s32 bitValue);
+extern void BattleMenu_DisableEntry(void *choiceHost, s32 choiceIndex);
 typedef struct {
     u8 pad0[0x7c];
-    u32 f7c;
-    u32 f80;
+    u32 unit;
+    u32 battleSlot;
     u8 pad1[0x5b0 - 0x84];
-    u32 f5b0;
+    u32 choiceArgument;
     u8 pad2[0x7da - 0x5b4];
-    u16 h7da;
-    u16 h7dc;
+    u16 secondaryResourceBudget;
+    u16 primaryResourceBudget;
     u8 pad3[0x7e0 - 0x7de];
-    u32 lo : 8;
-} S;
+    u32 abilityRowCount : 8;
+} BattleAbilityChoiceHostAccessView;
 typedef struct {
-    u32 f0;
+    u32 configuredListLayoutMode;
     u8 pad4[0x1a - 4];
-    u8 f1a;
+    u8 configuredVisibleRowCount;
     u8 pad1b[0x20 - 0x1b];
-    u32 f20;
+    u32 primaryTitleSelector;
     u8 pad24[0x2c - 0x24];
-    u32 f2c;
-    u8 f30;
-    u8 f31;
+    u32 secondaryTextAlignmentMode;
+    u8 columnGapPixels;
+    u8 rightPaddingPixels;
     u8 pad32[0x34 - 0x32];
-    u32 f34;
-} A;
+    u32 extraTextString;
+} BattleAbilityChoiceListConfigPrefixView;
 typedef struct {
-    u32 b0 : 8;
+    u32 abilityGroupId : 8;
     u32 b1 : 8;
-    u32 b2 : 8;
+    u32 loadoutFilterMode : 8;
     u32 f24 : 1;
     u32 f25 : 1;
-} W;
+} BattleAbilityChoiceQueryView;
 typedef struct {
-    u16 id;
+    u16 abilityId;
     u8 pad[2];
-    u8 v : 8;
-    u8 k0 : 1;
+    u8 costOrItemCount : 8;
+    u8 hasBaseCost : 1;
     u8 k1 : 1;
-    u8 k2 : 1;
+    u8 showCostOrItemCount : 1;
     u8 k3 : 1;
-    u8 k4 : 1;
+    u8 disabled : 1;
     u8 pad2[2];
-} E;
+} BattleAbilityChoiceRowView;
 typedef struct {
     u8 pad[0x400];
-    u8 f400 : 1;
-} Bit;
+    u8 secondaryValuesAreNumeric : 1;
+} BattleChoiceNumericFlagBiasedView;
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 BattleMenu_BuildAbilityChoicesByMode(S *self, A *a, u8 *b, s32 mode)
+s32 BattleMenu_BuildAbilityChoicesByMode(BattleAbilityChoiceHostAccessView *choiceHost, BattleAbilityChoiceListConfigPrefixView *listConfiguration, u8 *choiceListData, s32 mode)
 {
-    E *e;
-    u8 *base;
-    W w;
+    BattleAbilityChoiceRowView *abilityRow;
+    u8 *abilityRows;
+    BattleAbilityChoiceQueryView rowQuery;
     s32 sp4;
-    s32 r5;
-    s32 i;
-    s32 n;
-    s32 md;
-    s32 flag;
+    s32 availableCostResource;
+    s32 abilityRowIndex;
+    s32 choiceCount;
+    s32 buildMode;
+    s32 usesAlternateCostResource;
     u8 *s3;
-    md = mode;
-    base = (u8 *)self + 0x5c4;
-    sp4 = Unit_TestFlagSafe(self->f7c, 0x1c);
-    n = 0;
-    r5 = self->h7da;
-    a->f0 = n;
-    flag = n;
-    MI_CpuFill8(&w, 0, 4);
-    w.f24 = 1;
-    w.f25 = 0;
-    w.b1 = 3;
-    switch (md) {
+    buildMode = mode;
+    abilityRows = (u8 *)choiceHost + 0x5c4;
+    sp4 = Unit_TestFlagSafe(choiceHost->unit, 0x1c);
+    choiceCount = 0;
+    availableCostResource = choiceHost->secondaryResourceBudget;
+    listConfiguration->configuredListLayoutMode = choiceCount;
+    usesAlternateCostResource = choiceCount;
+    MI_CpuFill8(&rowQuery, 0, 4);
+    rowQuery.f24 = 1;
+    rowQuery.f25 = 0;
+    rowQuery.b1 = 3;
+    switch (buildMode) {
     case 1:
-        w.b2 = 1;
-        self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
-        a->f0 = 2;
-        a->f34 = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.f4 + 0x3b8 + 0x800), 0, 0);
+        rowQuery.loadoutFilterMode = 1;
+        choiceHost->abilityRowCount = Unit_BuildFilteredLoadoutAbilityRows(0x40, abilityRows, choiceHost->unit, &rowQuery);
+        listConfiguration->configuredListLayoutMode = 2;
+        listConfiguration->extraTextString = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.rootAbilityId + 0x3b8 + 0x800), 0, 0);
         break;
     case 0:
-        w.b0 = self->f5b0;
-        self->lo = Unit_BuildAbilityRows(0x40, base, self->f7c, &w);
-        a->f0 = 2;
-        a->f34 = Msg_GetString((u16)(self->f5b0 + 0x7d0), 0, 0);
+        rowQuery.abilityGroupId = choiceHost->choiceArgument;
+        choiceHost->abilityRowCount = Unit_BuildAbilityRows(0x40, abilityRows, choiceHost->unit, &rowQuery);
+        listConfiguration->configuredListLayoutMode = 2;
+        listConfiguration->extraTextString = Msg_GetString((u16)(choiceHost->choiceArgument + 0x7d0), 0, 0);
         break;
     case 2:
-        w.b2 = 0;
-        self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
-        a->f0 = 2;
-        a->f34 = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.f4 + 0x3b8 + 0x800), 0, 0);
+        rowQuery.loadoutFilterMode = 0;
+        choiceHost->abilityRowCount = Unit_BuildFilteredLoadoutAbilityRows(0x40, abilityRows, choiceHost->unit, &rowQuery);
+        listConfiguration->configuredListLayoutMode = 2;
+        listConfiguration->extraTextString = Msg_GetString((u16)(gBattleMenuRetainedChoiceState.rootAbilityId + 0x3b8 + 0x800), 0, 0);
         break;
     }
-    if (Unit_UsesAlternateAbilityCostResource(self->f7c) != 0) {
-        r5 = self->h7dc;
-        flag = 1;
+    if (Unit_UsesAlternateAbilityCostResource(choiceHost->unit) != 0) {
+        availableCostResource = choiceHost->primaryResourceBudget;
+        usesAlternateCostResource = 1;
     }
-    i = 0;
+    abilityRowIndex = 0;
     goto cond;
 body:
     {
-        s3 = (u8 *)self + 0x3c4;
-        e = (E *)((u8 *)self + 0x1c4 + 0x400) + i;
-        *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(e->id + 0x3b8 + 0x800), 0, 0);
-        *(u16 *)(b + n * 2 + 0x408) = i + 10;
-        if (e->k2) {
-            a->f2c = 2;
-            a->f30 = 8;
-            a->f31 = 0;
+        s3 = (u8 *)choiceHost + 0x3c4;
+        abilityRow = (BattleAbilityChoiceRowView *)((u8 *)choiceHost + 0x1c4 + 0x400) + abilityRowIndex;
+        *(u32 *)(choiceListData + choiceCount * 4 + 4) = Msg_GetString((u16)(abilityRow->abilityId + 0x3b8 + 0x800), 0, 0);
+        *(u16 *)(choiceListData + choiceCount * 2 + 0x408) = abilityRowIndex + 10;
+        if (abilityRow->showCostOrItemCount) {
+            listConfiguration->secondaryTextAlignmentMode = 2;
+            listConfiguration->columnGapPixels = 8;
+            listConfiguration->rightPaddingPixels = 0;
             {
-                u32 v = e->v;
-                ((Bit *)(b + 0x10c))->f400 = 1;
-                *(u32 *)(b + n * 4 + 0x204) = v;
-                if (v == 0) BattleMenu_DisableEntry(self, n);
+                u32 costOrItemCount = abilityRow->costOrItemCount;
+                ((BattleChoiceNumericFlagBiasedView *)(choiceListData + 0x10c))->secondaryValuesAreNumeric = 1;
+                *(u32 *)(choiceListData + choiceCount * 4 + 0x204) = costOrItemCount;
+                if (costOrItemCount == 0) BattleMenu_DisableEntry(choiceHost, choiceCount);
             }
         }
-        if (flag) {
-            if (e->k4 || (e->k0 && r5 <= e->v)) BattleMenu_DisableEntry(self, n);
+        if (usesAlternateCostResource) {
+            if (abilityRow->disabled || (abilityRow->hasBaseCost && availableCostResource <= abilityRow->costOrItemCount)) BattleMenu_DisableEntry(choiceHost, choiceCount);
         } else {
-            if (e->k4 || (e->k0 && r5 < e->v)) BattleMenu_DisableEntry(self, n);
+            if (abilityRow->disabled || (abilityRow->hasBaseCost && availableCostResource < abilityRow->costOrItemCount)) BattleMenu_DisableEntry(choiceHost, choiceCount);
         }
-        if (!e->k1 && sp4 != 0) BattleMenu_DisableEntry(self, n);
-        if (e->k3) {
+        if (!abilityRow->k1 && sp4 != 0) BattleMenu_DisableEntry(choiceHost, choiceCount);
+        if (abilityRow->k3) {
             /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
-            if (BattleSlot_GetProperty(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) BattleMenu_DisableEntry(self, n);
+            if (BattleSlot_GetProperty(choiceHost->battleSlot, 0x38) & (1 << ((u16)abilityRow->abilityId - 0x289))) BattleMenu_DisableEntry(choiceHost, choiceCount);
         }
-        if (SaveData_GetFlag(0x33) != 0 && e->id != 0x3f) BitArray_Set(s3 + 0x400, n, 1);
-        n++;
-        i++;
+        if (SaveData_GetFlag(0x33) != 0 && abilityRow->abilityId != 0x3f) BitArray_Set(s3 + 0x400, choiceCount, 1);
+        choiceCount++;
+        abilityRowIndex++;
     }
 cond:
-    if (i < self->lo) goto body;
-    a->f20 = 0;
-    a->f1a = n > 5 ? 5 : n;
-    return n;
+    if (abilityRowIndex < choiceHost->abilityRowCount) goto body;
+    listConfiguration->primaryTitleSelector = 0;
+    listConfiguration->configuredVisibleRowCount = choiceCount > 5 ? 5 : choiceCount;
+    return choiceCount;
 }
