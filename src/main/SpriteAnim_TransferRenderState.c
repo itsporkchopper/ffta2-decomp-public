@@ -1,88 +1,88 @@
 #include "types.h"
 
-typedef struct { u32 a, b, c; } T12;
+typedef struct { u32 address, sourceAddress, byteCount; } SpriteAnimTransferRangeState;
 typedef struct {
-    u32 f0, f4, f8; u8 *fc; T12 t10; T12 t1c; u16 f28; u8 f2a; u8 p0[5]; u8 f30; u8 p1; u16 f32, f34; u8 p2[0x44 - 0x36];
-} E;
+    u32 animationEntryAddress, pieceTableAddress, currentCommandAddress; u8 *graphicsRequest; SpriteAnimTransferRangeState textureRange; SpriteAnimTransferRangeState paletteRange; u16 loadedGraphicsId; u8 loadedPaletteIndex; u8 p0[5]; u8 nextCommandIndex; u8 p1; u16 commandElapsed, commandDuration; u8 p2[0x44 - 0x36];
+} SpriteAnimTransferLayerView;
 typedef struct {
-    u8 p0[0x30]; E e[4]; u8 p1[0x140 - 0x30 - 4 * 0x44]; s16 f140; u8 p2[0x144 - 0x142]; u32 f144; u8 p3[4]; u32 f14c; u32 f150;
-} O;
+    u8 p0[0x30]; SpriteAnimTransferLayerView layerStates[4]; u8 p1[0x140 - 0x30 - 4 * 0x44]; s16 layerCount; u8 p2[0x144 - 0x142]; u32 animationFlags; u8 p3[4]; u32 paletteOverrideAddress; u32 f150;
+} SpriteAnimationRenderTransferView;
 typedef struct {
-    u8 p0[0x5fa0]; u8 *g; u8 p1[0x5fc0 - 0x5fa4]; void (*fc0)(u32); void (*fc4)(u32);
-} A;
+    u8 p0[0x5fa0]; u8 *resourceCache; u8 p1[0x5fc0 - 0x5fa4]; void (*freeTextureRangeCallback)(u32); void (*freePaletteRangeCallback)(u32);
+} SpriteAnimTransferManagerPrefixView;
 
-extern void SpriteResource_FreeGraphicsRequests(u32 v);
-extern u32 List_Remove(u32 a, u8 *b);
-extern void Mem_Free(void *p);
-extern u32 SpriteAnim_ArePaletteUpdatesEnabled(O *c);
-extern void SpriteAnim_SetPaletteUpdatesEnabled(O *b, u32 v);
+extern void SpriteResource_FreeGraphicsRequests(u32 graphicsRequestsAddress);
+extern u32 List_Remove(u32 listHeadAddress, u8 *node);
+extern void Mem_Free(void *allocation);
+extern u32 SpriteAnim_ArePaletteUpdatesEnabled(SpriteAnimationRenderTransferView *animation);
+extern void SpriteAnim_SetPaletteUpdatesEnabled(SpriteAnimationRenderTransferView *animation, u32 enabled);
 
 #pragma opt_strength_reduction off
-void SpriteAnim_TransferRenderState(A *a, O *b, O *c)
+void SpriteAnim_TransferRenderState(SpriteAnimTransferManagerPrefixView *manager, SpriteAnimationRenderTransferView *destinationAnimation, SpriteAnimationRenderTransferView *sourceAnimation)
 {
-    E *pb;
-    E *pc;
-    s32 i;
-    if (c->f144 & 0x100000) return;
-    if (b->f144 & 0x100000) return;
-    if (b == c) return;
-    b->f150 = c->f150;
-    c->f150 = 0;
-    pc = c->e;
-    pb = b->e;
-    i = 0;
+    SpriteAnimTransferLayerView *destinationLayers;
+    SpriteAnimTransferLayerView *sourceLayers;
+    s32 layerIndex;
+    if (sourceAnimation->animationFlags & 0x100000) return;
+    if (destinationAnimation->animationFlags & 0x100000) return;
+    if (destinationAnimation == sourceAnimation) return;
+    destinationAnimation->f150 = sourceAnimation->f150;
+    sourceAnimation->f150 = 0;
+    sourceLayers = sourceAnimation->layerStates;
+    destinationLayers = destinationAnimation->layerStates;
+    layerIndex = 0;
     goto cond;
 body:
     {
-        E *r7 = &pb[i];
-        E *r8 = &pc[i];
-        if (r7->t10.b != 0) {
-            a->fc0(r7->t10.a);
-            r7->t10.b = 0;
+        SpriteAnimTransferLayerView *destinationLayer = &destinationLayers[layerIndex];
+        SpriteAnimTransferLayerView *sourceLayer = &sourceLayers[layerIndex];
+        if (destinationLayer->textureRange.sourceAddress != 0) {
+            manager->freeTextureRangeCallback(destinationLayer->textureRange.address);
+            destinationLayer->textureRange.sourceAddress = 0;
         }
-        if (r7->t1c.b != 0) {
-            a->fc4(r7->t1c.a);
-            r7->t1c.b = 0;
+        if (destinationLayer->paletteRange.sourceAddress != 0) {
+            manager->freePaletteRangeCallback(destinationLayer->paletteRange.address);
+            destinationLayer->paletteRange.sourceAddress = 0;
         }
-        if (i < b->f140) {
-            r7->t10 = r8->t10;
-            r7->t1c = r8->t1c;
-            r8->t10.b = 0;
-            r8->t1c.b = 0;
-            r7->f4 = r8->f4;
-            r7->f8 = r8->f8;
-            r7->f0 = r8->f0;
+        if (layerIndex < destinationAnimation->layerCount) {
+            destinationLayer->textureRange = sourceLayer->textureRange;
+            destinationLayer->paletteRange = sourceLayer->paletteRange;
+            sourceLayer->textureRange.sourceAddress = 0;
+            sourceLayer->paletteRange.sourceAddress = 0;
+            destinationLayer->pieceTableAddress = sourceLayer->pieceTableAddress;
+            destinationLayer->currentCommandAddress = sourceLayer->currentCommandAddress;
+            destinationLayer->animationEntryAddress = sourceLayer->animationEntryAddress;
         } else {
-            if (r8->t10.b != 0) {
-                a->fc0(r8->t10.a);
-                r8->t10.b = 0;
+            if (sourceLayer->textureRange.sourceAddress != 0) {
+                manager->freeTextureRangeCallback(sourceLayer->textureRange.address);
+                sourceLayer->textureRange.sourceAddress = 0;
             }
-            if (r8->t1c.b != 0) {
-                a->fc4(r8->t1c.a);
-                r8->t1c.b = 0;
+            if (sourceLayer->paletteRange.sourceAddress != 0) {
+                manager->freePaletteRangeCallback(sourceLayer->paletteRange.address);
+                sourceLayer->paletteRange.sourceAddress = 0;
             }
-            r8->f4 = 0;
-            r8->f8 = 0;
+            sourceLayer->pieceTableAddress = 0;
+            sourceLayer->currentCommandAddress = 0;
         }
-        r8->f28 = 0xffff;
-        r8->f2a = 0xff;
-        r7->f28 = 0xffff;
-        r7->f2a = 0xff;
-        r7->f34 = 0;
-        r7->f32 = 0;
-        r7->f30 = 0;
-        if (r8->fc != 0) {
-            SpriteResource_FreeGraphicsRequests(*(u32 *)(r8->fc + 0x18));
-            *(u32 *)(a->g + 0x3dd0) = List_Remove(*(u32 *)(a->g + 0x3dd0), r8->fc);
-            Mem_Free(r8->fc);
-            r8->fc = 0;
+        sourceLayer->loadedGraphicsId = 0xffff;
+        sourceLayer->loadedPaletteIndex = 0xff;
+        destinationLayer->loadedGraphicsId = 0xffff;
+        destinationLayer->loadedPaletteIndex = 0xff;
+        destinationLayer->commandDuration = 0;
+        destinationLayer->commandElapsed = 0;
+        destinationLayer->nextCommandIndex = 0;
+        if (sourceLayer->graphicsRequest != 0) {
+            SpriteResource_FreeGraphicsRequests(*(u32 *)(sourceLayer->graphicsRequest + 0x18));
+            *(u32 *)(manager->resourceCache + 0x3dd0) = List_Remove(*(u32 *)(manager->resourceCache + 0x3dd0), sourceLayer->graphicsRequest);
+            Mem_Free(sourceLayer->graphicsRequest);
+            sourceLayer->graphicsRequest = 0;
         }
-        i++;
+        layerIndex++;
     }
 cond:
-    if (i < c->f140) goto body;
-    b->f14c = c->f14c;
-    SpriteAnim_SetPaletteUpdatesEnabled(b, SpriteAnim_ArePaletteUpdatesEnabled(c));
-    c->f144 = c->f144 & ~1;
-    b->f144 = b->f144 & ~0x1080;
+    if (layerIndex < sourceAnimation->layerCount) goto body;
+    destinationAnimation->paletteOverrideAddress = sourceAnimation->paletteOverrideAddress;
+    SpriteAnim_SetPaletteUpdatesEnabled(destinationAnimation, SpriteAnim_ArePaletteUpdatesEnabled(sourceAnimation));
+    sourceAnimation->animationFlags = sourceAnimation->animationFlags & ~1;
+    destinationAnimation->animationFlags = destinationAnimation->animationFlags & ~0x1080;
 }

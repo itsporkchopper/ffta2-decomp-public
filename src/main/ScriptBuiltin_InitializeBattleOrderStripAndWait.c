@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
-extern void func_0206f04c(void);
+extern void Battle_ClearCurrentUnitSetMarker(void);
 extern s32 MenuGraphics_InitializeBattleOrderUnitStrip(void);
 extern u8 *Battle_GetContext(void);
 extern void UnitSelection_WaitUntilIdle(u32 a);
 s32 ScriptBuiltin_InitializeBattleOrderStripAndWait(void)
 {
     s32 t;
-    func_0206f04c();
+    Battle_ClearCurrentUnitSetMarker();
     t = 1;
 w:
     if (MenuGraphics_InitializeBattleOrderUnitStrip() == 0) {

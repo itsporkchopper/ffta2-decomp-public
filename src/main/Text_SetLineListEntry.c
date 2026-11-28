@@ -1,83 +1,83 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    s32 f8;
+    u32 nextEntryAddress;
+    u32 previousEntryAddress;
+    s32 useCount;
     u32 fc;
-    s32 f10;
+    s32 glyphTextureAddress;
     u8 pad14[4];
-    s32 f18;
-    u32 f1c;
-    u32 f20;
+    s32 positionZ;
+    u32 encodedTextAddress;
+    u32 glyphPaletteIndex;
     u32 f24;
-    s32 f28;
-    u8 b2c;
+    s32 xyScaleFx12;
+    u8 alpha;
     u8 pad2d;
-    u16 h2e;
+    u16 color;
     u8 pad30[4];
-    u16 h34;
-    u16 h36;
-} E;
+    u16 expandedUnitCount;
+    u16 lineWidth;
+} TextLineListEntryView;
 
 typedef struct {
-    u32 f0;
-} T;
+    u32 entryListHeadAddress;
+} TextLineListHeadView;
 
 typedef struct {
     u8 pad[0xc];
-    T *fc;
-} A;
+    TextLineListHeadView *lineList;
+} TextLineDisplayInstancePrefixView;
 
 typedef struct {
     u8 pad[0x14];
-    void *f14;
+    void *nodeDrawCallback;
     u32 pad18;
-    E *f1c;
-} B;
+    TextLineListEntryView *lineListEntry;
+} TextLineDisplayNodePrefixView;
 
-extern E *Text_FindUnusedLineListEntry(T *t);
-extern u32 List_Prepend(u32 a, E *e);
-extern void Heap_FreeById(s32 a, void *b);
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u16 Text_CountExpandedUnits(u32 a);
-extern u32 Heap_AllocById(s32 a, s32 b);
-extern void Text_BuildGlyphUpload(u32 a, u32 b, u32 c, s32 d);
+extern TextLineListEntryView *Text_FindUnusedLineListEntry(TextLineListHeadView *lineList);
+extern u32 List_Prepend(u32 listHeadAddress, TextLineListEntryView *entry);
+extern void Heap_FreeById(s32 heapId, void *allocationAddressInOut);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
+extern u16 Text_CountExpandedUnits(u32 encodedTextAddress);
+extern u32 Heap_AllocById(s32 heapId, s32 byteCount);
+extern void Text_BuildGlyphUpload(u32 destinationAddress, u32 encodedTextAddress, u32 c, s32 immediateUpload);
 extern void Text_UpdateLineListEntryScreenPosition(void);
 
-void Text_SetLineListEntry(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
+void Text_SetLineListEntry(TextLineDisplayInstancePrefixView *displayInstance, TextLineDisplayNodePrefixView *displayNode, u32 encodedTextAddress, u32 d, u32 glyphPaletteIndex, u16 lineWidth)
 {
-    E *p;
-    p = b->f1c;
-    if (p == 0) {
-        b->f1c = Text_FindUnusedLineListEntry(a->fc);
-        a->fc->f0 = List_Prepend(a->fc->f0, b->f1c);
-        b->f1c->f8 = b->f1c->f8 + 1;
+    TextLineListEntryView *entry;
+    entry = displayNode->lineListEntry;
+    if (entry == 0) {
+        displayNode->lineListEntry = Text_FindUnusedLineListEntry(displayInstance->lineList);
+        displayInstance->lineList->entryListHeadAddress = List_Prepend(displayInstance->lineList->entryListHeadAddress, displayNode->lineListEntry);
+        displayNode->lineListEntry->useCount = displayNode->lineListEntry->useCount + 1;
     } else {
-        if (p->f10 != -1) {
-            Heap_FreeById(1, &p->f10);
+        if (entry->glyphTextureAddress != -1) {
+            Heap_FreeById(1, &entry->glyphTextureAddress);
         }
     }
-    p = b->f1c;
-    MI_CpuFill8(&p->f10, 0, 0x24);
-    p->f18 = -100;
-    p->f28 = 0x1000;
-    p->b2c = 0x1f;
-    p->f20 = 0;
-    p->h2e = 0x7fff;
-    b->f1c->f1c = c;
-    b->f1c->f24 = d;
+    entry = displayNode->lineListEntry;
+    MI_CpuFill8(&entry->glyphTextureAddress, 0, 0x24);
+    entry->positionZ = -100;
+    entry->xyScaleFx12 = 0x1000;
+    entry->alpha = 0x1f;
+    entry->glyphPaletteIndex = 0;
+    entry->color = 0x7fff;
+    displayNode->lineListEntry->encodedTextAddress = encodedTextAddress;
+    displayNode->lineListEntry->f24 = d;
     {
-        u16 r = Text_CountExpandedUnits(b->f1c->f1c);
-        b->f1c->h34 = r;
+        u16 expandedUnitCount = Text_CountExpandedUnits(displayNode->lineListEntry->encodedTextAddress);
+        displayNode->lineListEntry->expandedUnitCount = expandedUnitCount;
     }
-    b->f1c->h36 = f;
+    displayNode->lineListEntry->lineWidth = lineWidth;
     {
-        u32 h = Heap_AllocById(1, b->f1c->h34 << 6);
-        b->f1c->f10 = h;
+        u32 glyphTextureAddress = Heap_AllocById(1, displayNode->lineListEntry->expandedUnitCount << 6);
+        displayNode->lineListEntry->glyphTextureAddress = glyphTextureAddress;
     }
-    b->f1c->f20 = e;
-    Text_BuildGlyphUpload(b->f1c->f10, b->f1c->f1c, b->f1c->f24, 0);
-    b->f14 = Text_UpdateLineListEntryScreenPosition;
-    b->f1c->f28 = 0x1000;
+    displayNode->lineListEntry->glyphPaletteIndex = glyphPaletteIndex;
+    Text_BuildGlyphUpload(displayNode->lineListEntry->glyphTextureAddress, displayNode->lineListEntry->encodedTextAddress, displayNode->lineListEntry->f24, 0);
+    displayNode->nodeDrawCallback = Text_UpdateLineListEntryScreenPosition;
+    displayNode->lineListEntry->xyScaleFx12 = 0x1000;
 }
