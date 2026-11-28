@@ -914,8 +914,10 @@ Task_SetPreCallback kind:function(arm,size=0x8) addr:0x0201ddf0
 Task_SetPostCallback kind:function(arm,size=0x8) addr:0x0201ddf8
 Thread_CallWithTemporaryStack kind:function(arm,size=0x40) addr:0x0201de00
 Task_InitializeResumeContext kind:function(arm,size=0xb0) addr:0x0201de40
+Task_ResumeTrampoline kind:label(arm) addr:0x0201de60
 Task_ReturnToSchedulerForRestart kind:label(arm) addr:0x0201de78
 Task_SwitchResumeContext kind:label(arm) addr:0x0201de84
+Task_SaveContextAndYieldToScheduler kind:label(arm) addr:0x0201de9c
 Thread_CallOnStackWithArgumentArray kind:label(arm) addr:0x0201deb4
 CallbackQueue_ThreadMain kind:function(arm,size=0x98) addr:0x0201def8
 CallbackQueue_YieldToWorkers kind:function(arm,size=0x1c) addr:0x0201df90
