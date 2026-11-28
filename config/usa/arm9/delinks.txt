@@ -10412,7 +10412,7 @@ src/main/Graphics_ConfigureScreenBrightnessFade.c:
     complete
     .text       start:0x02088020 end:0x020880bc
 
-src/main/func_020880bc.c:
+src/main/Graphics_RequestBlackModeFadeIn.c:
     complete
     .text       start:0x020880bc end:0x020880d8
 
@@ -10420,7 +10420,7 @@ src/main/Graphics_FadeToBlack.c:
     complete
     .text       start:0x020880d8 end:0x020880f0
 
-src/main/func_020880f0.c:
+src/main/Graphics_RequestWhiteModeFadeIn.c:
     complete
     .text       start:0x020880f0 end:0x02088108
 
