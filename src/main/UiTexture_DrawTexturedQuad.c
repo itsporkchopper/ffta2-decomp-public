@@ -1,112 +1,112 @@
 #include "types.h"
-typedef struct { s32 f0; s32 f4; s16 f8; s16 fa; s16 fc; s16 fe; u16 f10; u16 f12; u16 f14; u16 f16; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 f1d; } S;
-typedef struct { u8 pad0[6]; u8 f6; u8 pad1[5]; u16 fc; u8 pad2[2]; u8 f10; u8 f11; u16 f12; u8 pad3[0x24]; u32 f38; } O;
-typedef struct { u8 pad[0x34]; s32 f34; s32 f38; u8 f3c; u8 f3d; u8 f3e; u8 f3f; } P;
-extern u32 UiTexture_GetPaletteAddress(O *, s32);
+typedef struct { s32 paletteSlotIndex; s32 depthValue; s16 positionX; s16 positionY; s16 width; s16 height; u16 textureStartS; u16 textureStartT; u16 textureWidth; u16 textureHeight; u16 colorBgr555; u8 polygonId; u8 polygonAlpha; u8 colorIntensity; u8 paletteBankIndex; } UiTextureQuadDrawParameters;
+typedef struct { u8 pad0[6]; u8 textureFormat; u8 pad1[5]; u16 flags; u8 pad2[2]; u8 textureWidthCode; u8 textureHeightCode; u16 paletteBankStrideBytes; u8 pad3[0x24]; u32 textureAddress; } UiTextureQuadTexturePrefixView;
+typedef struct { u8 pad[0x34]; s32 drawDepthCursor; s32 quadDrawCount; u8 alphaScaleQ7; u8 colorIntensityScaleQ7; u8 scaledAlpha; u8 scaledColorIntensity; } UiTextureQuadDrawContextPrefixView;
+extern u32 UiTexture_GetPaletteAddress(UiTextureQuadTexturePrefixView *, s32);
 
-static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
-{ *(vu32 *)0x40004a8 = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
-static inline void G3_PolygonAttr(u32 light, u32 mode, u32 cull, u32 id, u32 alpha, u32 misc)
-{ *(vu32 *)0x40004a4 = light | (mode << 4) | (cull << 6) | misc | (id << 24) | (alpha << 16); }
-static inline void G3_TexCoord(s32 s, s32 t)
+static inline void G3_TexImageParam(u32 textureFormat, u32 coordinateGenerationMode, u32 textureWidthCode, u32 textureHeightCode, u32 repeatMode, u32 flip, u32 transparentPaletteZero, u32 textureAddress)
+{ *(vu32 *)0x40004a8 = (textureAddress >> 3) | (textureFormat << 26) | (coordinateGenerationMode << 30) | (textureWidthCode << 20) | (textureHeightCode << 23) | (repeatMode << 16) | (flip << 18) | (transparentPaletteZero << 29); }
+static inline void G3_PolygonAttr(u32 lightMask, u32 polygonMode, u32 cullMode, u32 polygonId, u32 alpha, u32 miscAttributeBits)
+{ *(vu32 *)0x40004a4 = lightMask | (polygonMode << 4) | (cullMode << 6) | miscAttributeBits | (polygonId << 24) | (alpha << 16); }
+static inline void G3_TexCoord(s32 textureSFx12, s32 textureTFx12)
 {
-    s32 a = s >> 8;
-    a = (s16)a;
-    *(vu32 *)0x4000488 = (u32)(u16)a | ((u32)(u16)(s16)(t >> 8) << 16);
+    s32 packedTextureS = textureSFx12 >> 8;
+    packedTextureS = (s16)packedTextureS;
+    *(vu32 *)0x4000488 = (u32)(u16)packedTextureS | ((u32)(u16)(s16)(textureTFx12 >> 8) << 16);
 }
 static inline void G3_Vtx(s16 x, s16 y, s16 z) { *(vu32 *)0x400048c = (u32)(u16)x | ((u32)(u16)y << 16); *(vu32 *)0x400048c = (u32)(u16)z; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { *(vu32 *)0x04000470 = x; *(vu32 *)0x04000470 = y; *(vu32 *)0x04000470 = z; }
-void UiTexture_DrawTexturedQuad(O *o, S *s, P *p, s32 flag) {
-    s32 cg;
-    u32 v;
-    u32 f6;
-    u32 h12;
-    s32 ys;
-    s32 cc;
-    s16 fc;
-    s32 cb;
-    s32 xb;
-    u8 b;
-    s32 y0;
-    s32 x1;
-    s32 cr;
-    s32 xc;
-    s32 x0;
-    s32 col;
-    s32 yt;
-    s16 fe;
-    s32 xa;
-    enum { SEARCH_W32_MIN = (-2147483647 - 1), SEARCH_W32_MAX = 2147483647 } y1;
-    s32 a;
-    if (o == 0) {
+void UiTexture_DrawTexturedQuad(UiTextureQuadTexturePrefixView *texture, UiTextureQuadDrawParameters *drawParameters, UiTextureQuadDrawContextPrefixView *drawContext, s32 refreshScaledModulation) {
+    s32 greenComponent;
+    u32 paletteAddress;
+    u32 textureFormat;
+    u32 paletteBankStrideBytes;
+    s32 topTextureTFx12;
+    s32 modulatedColorBgr555;
+    s16 quadWidth;
+    s32 blueComponent;
+    s32 bottomRightTextureSFx12;
+    u8 colorIntensity;
+    s32 textureStartT;
+    s32 textureEndS;
+    s32 redComponent;
+    s32 topRightTextureSFx12;
+    s32 textureStartS;
+    s32 sourceColorBgr555;
+    s32 bottomTextureTFx12;
+    s16 quadHeight;
+    s32 leftTextureSFx12;
+    enum { SEARCH_W32_MIN = (-2147483647 - 1), SEARCH_W32_MAX = 2147483647 } textureEndT;
+    s32 sourceAlpha;
+    if (texture == 0) {
         return;
     }
-    if ((o->fc & 4) == 0) {
+    if ((texture->flags & 4) == 0) {
         return;
     }
-    a = s->f1b;
-    b = s->f1c;
-    if (p != 0) {
-        if (flag != 0) {
-            p->f3e = (p->f3c * a) >> 7;
-            p->f3f = (p->f3d * b) >> 7;
+    sourceAlpha = drawParameters->polygonAlpha;
+    colorIntensity = drawParameters->colorIntensity;
+    if (drawContext != 0) {
+        if (refreshScaledModulation != 0) {
+            drawContext->scaledAlpha = (drawContext->alphaScaleQ7 * sourceAlpha) >> 7;
+            drawContext->scaledColorIntensity = (drawContext->colorIntensityScaleQ7 * colorIntensity) >> 7;
         }
-        b = p->f3f;
+        colorIntensity = drawContext->scaledColorIntensity;
     }
-    fe = s->fe;
-    x0 = s->f10;
-    xa = x0 << 12;
-    y0 = s->f12;
-    x1 = s->f10 + s->f14;
-    y1 = s->f12 + s->f16;
-    ys = y0 << 12;
-    fc = s->fc;
-    xb = x1 << 12;
-    yt = y1 << 12;
-    xc = xb;
-    if ((o->fc & 0x8000) != 0) {
-        xc = xa - 0x800;
-        xa = xb - 0x800;
-        xb = xc;
+    quadHeight = drawParameters->height;
+    textureStartS = drawParameters->textureStartS;
+    leftTextureSFx12 = textureStartS << 12;
+    textureStartT = drawParameters->textureStartT;
+    textureEndS = drawParameters->textureStartS + drawParameters->textureWidth;
+    textureEndT = drawParameters->textureStartT + drawParameters->textureHeight;
+    topTextureTFx12 = textureStartT << 12;
+    quadWidth = drawParameters->width;
+    bottomRightTextureSFx12 = textureEndS << 12;
+    bottomTextureTFx12 = textureEndT << 12;
+    topRightTextureSFx12 = bottomRightTextureSFx12;
+    if ((texture->flags & 0x8000) != 0) {
+        topRightTextureSFx12 = leftTextureSFx12 - 0x800;
+        leftTextureSFx12 = bottomRightTextureSFx12 - 0x800;
+        bottomRightTextureSFx12 = topRightTextureSFx12;
     }
-    G3_TexImageParam(o->f6, 0, o->f10, o->f11, 0, 0, 1, o->f38);
-    f6 = o->f6;
-    h12 = o->f12;
-    v = UiTexture_GetPaletteAddress(o, s->f0);
-    v = s->f1d * h12 + v;
-    *(vu32 *)0x040004ac = v >> (4 - (f6 == 2));
-    G3_PolygonAttr(0, 0, 3, s->f1a, s->f1b, 0);
+    G3_TexImageParam(texture->textureFormat, 0, texture->textureWidthCode, texture->textureHeightCode, 0, 0, 1, texture->textureAddress);
+    textureFormat = texture->textureFormat;
+    paletteBankStrideBytes = texture->paletteBankStrideBytes;
+    paletteAddress = UiTexture_GetPaletteAddress(texture, drawParameters->paletteSlotIndex);
+    paletteAddress = drawParameters->paletteBankIndex * paletteBankStrideBytes + paletteAddress;
+    *(vu32 *)0x040004ac = paletteAddress >> (4 - (textureFormat == 2));
+    G3_PolygonAttr(0, 0, 3, drawParameters->polygonId, drawParameters->polygonAlpha, 0);
     *(vu32 *)0x04000440 = 1;
     *(vu32 *)0x04000444 = 0;
-    if (p != 0) {
-        G3_Translate(s->f8, s->fa, (s32)(0u - ((u32)p->f34 - (u32)s->f4)));
-        p->f34 = (s32)((u32)p->f34 - 100u);
-        p->f38 = (s32)((u32)p->f38 + 1u);
+    if (drawContext != 0) {
+        G3_Translate(drawParameters->positionX, drawParameters->positionY, (s32)(0u - ((u32)drawContext->drawDepthCursor - (u32)drawParameters->depthValue)));
+        drawContext->drawDepthCursor = (s32)((u32)drawContext->drawDepthCursor - 100u);
+        drawContext->quadDrawCount = (s32)((u32)drawContext->quadDrawCount + 1u);
     } else {
-        G3_Translate(s->f8, s->fa, (s32)(0u - (u32)s->f4));
+        G3_Translate(drawParameters->positionX, drawParameters->positionY, (s32)(0u - (u32)drawParameters->depthValue));
     }
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x04000500 = 1;
-    col = s->f18;
-    cg = ((col & 0x3e0) >> 5) * b;
-    cr = (col & 0x1f) * b;
-    cb = ((col & 0x7c00) >> 10) * b;
-    cr = cr / 31;
-    cg = cg / 31;
-    cb = cb / 31;
-    cc = (u8)cr | ((u8)cg << 5) | ((u8)cb << 10);
-    cc = (u16)cc;
-    *(vu32 *)0x04000480 = cc;
-    G3_TexCoord(xa, ys);
+    sourceColorBgr555 = drawParameters->colorBgr555;
+    greenComponent = ((sourceColorBgr555 & 0x3e0) >> 5) * colorIntensity;
+    redComponent = (sourceColorBgr555 & 0x1f) * colorIntensity;
+    blueComponent = ((sourceColorBgr555 & 0x7c00) >> 10) * colorIntensity;
+    redComponent = redComponent / 31;
+    greenComponent = greenComponent / 31;
+    blueComponent = blueComponent / 31;
+    modulatedColorBgr555 = (u8)redComponent | ((u8)greenComponent << 5) | ((u8)blueComponent << 10);
+    modulatedColorBgr555 = (u16)modulatedColorBgr555;
+    *(vu32 *)0x04000480 = modulatedColorBgr555;
+    G3_TexCoord(leftTextureSFx12, topTextureTFx12);
     G3_Vtx(0, 0, 0);
-    G3_TexCoord(xa, yt);
-    G3_Vtx(0, fe, 0);
-    G3_TexCoord(xb, yt);
-    G3_Vtx(fc, fe, 0);
-    G3_TexCoord(xc, ys);
-    G3_Vtx(fc, 0, 0);
+    G3_TexCoord(leftTextureSFx12, bottomTextureTFx12);
+    G3_Vtx(0, quadHeight, 0);
+    G3_TexCoord(bottomRightTextureSFx12, bottomTextureTFx12);
+    G3_Vtx(quadWidth, quadHeight, 0);
+    G3_TexCoord(topRightTextureSFx12, topTextureTFx12);
+    G3_Vtx(quadWidth, 0, 0);
     *(vu32 *)0x04000504 = 0;
     *(vu32 *)0x04000448 = 1;
 }
