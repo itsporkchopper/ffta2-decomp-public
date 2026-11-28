@@ -2724,14 +2724,6 @@ src/main/String_CopyTerminated.c:
     complete
     .text       start:0x0201ed04 end:0x0201ed4c
 
-src/main/SoftReset_Init.c:
-    complete
-    .text       start:0x0201ed4c end:0x0201ed70
-
-src/main/SoftReset_IsKeyComboHeld.c:
-    complete
-    .text       start:0x0201ed70 end:0x0201edbc
-
 src/main/CallbackQueue_YieldToInitializingThread.c:
     complete
     .text       start:0x0201e204 end:0x0201e21c
@@ -2747,18 +2739,6 @@ src/main/Graphics_RequestSwapAndWaitForVBlankCount.c:
 src/main/System_WakeThreadsOnVBlank.c:
     complete
     .text       start:0x0201e1b8 end:0x0201e204
-
-src/main/SoftReset_Update.c:
-    complete
-    .text       start:0x0201edbc end:0x0201ee78
-
-src/main/SoftReset_ClearInhibit.c:
-    complete
-    .text       start:0x0201ee78 end:0x0201ee98
-
-src/main/SoftReset_SetInhibit.c:
-    complete
-    .text       start:0x0201ee98 end:0x0201eeb4
 
 src/main/Mem_InitializeDefaultHeaps.c:
     complete
@@ -5219,14 +5199,6 @@ src/main/Math_AcosFx32.c:
 src/main/SndPlayer_LoadArchiveAuto.c:
     complete
     .text       start:0x020424ec end:0x02042534
-
-src/main/Color_AllocateAndQueueTransferBuffer.c:
-    complete
-    .text       start:0x02040d08 end:0x02040d84
-
-src/main/Color_RequestZeroAddressAllocationFallback.c:
-    complete
-    .text       start:0x02040e48 end:0x02040e5c
 
 src/main/EfxElementResource_RelocateOamSpriteChannels.c:
     complete
@@ -23382,10 +23354,6 @@ src/main/Efx_UpdateSequenceContexts.c:
     complete
     .text       start:0x02038fbc end:0x020391f4
 
-src/main/Color_ModulateBgr555AndQueueTransfer.c:
-    complete
-    .text       start:0x02040d84 end:0x02040e48
-
 src/main/CARDi_InitCommon.c:
     complete
     .text       start:0x0200f414 end:0x0200f524
@@ -24689,3 +24657,13 @@ src/main/CommonSoundPlayers.c:
     complete
     .text       start:0x020a2918 end:0x020a2ae8
     .bss        start:0x0212f29c end:0x0212f2ac
+
+src/main/SoftResetControl.c:
+    complete
+    .text       start:0x0201ed4c end:0x0201eeb4
+    .bss        start:0x02126020 end:0x02126028
+
+src/main/ColorTransfer.c:
+    complete
+    .text       start:0x02040d08 end:0x02040e5c
+    .bss        start:0x02128fa4 end:0x02128fac
