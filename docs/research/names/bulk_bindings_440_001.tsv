@@ -1,0 +1,40 @@
+field	UiWindow_CreateSegmentedPageRequest|field:W.f8|f8	faceLoadEnabled	keep	The original prefix copy places this signed word at request-window 0xc8 where nonzero enables the eight-byte face descriptor and type-5 load.
+field	UiWindow_CreateSegmentedPageRequest|field:W.f18|f18	segmentedTextAddress	keep	The successful formatter path stores host 0xa0 here and the original request handler forwards the word as segmented text.
+field	UiWindow_CreateSegmentedPageRequest|field:W.f1c|f1c	textVariantIndex	keep	The original parameter word receives the formatter selector byte and is forwarded to the variant receiver with the fallback zero retained.
+field	UiWindow_CreateSegmentedPageRequest|field:W.f28|f28	faceLoadParameters	keep	The original request handler copies eight bytes through this pointer into its persistent face-load descriptor storage.
+field	UiWindow_CreateSegmentedPageRequest|field:W.f2c|f2c	callbackHost	keep	The original handler stores this parameter pointer at request-window 0x7c as its callback host.
+type	UiWindow_CreateSegmentedPageRequest|type|W	UiSegmentedPageRequestParametersView	keep	This unchanged 0x30-byte view contains the copied request prefix and original text, face and host carriers with the fallback initialization preserved.
+field	UiWindow_CreateSegmentedPageRequest|field:S.a|a	unitReferenceKind	keep	The original type-5 receiver uses value 1 in this byte to interpret the reference word as a direct unit address.
+field	UiWindow_CreateSegmentedPageRequest|field:S.b|b	faceTextureFlag	keep	The original type-5 receiver converts this byte to the face-texture flag and this initializer supplies zero.
+field	UiWindow_CreateSegmentedPageRequest|field:S.p|p	unitReference	keep	The original type-5 receiver passes this word directly to Unit_GetFaceTextureId for reference kind 1.
+type	UiWindow_CreateSegmentedPageRequest|type|S	SegmentedPageFaceLoadParametersView	keep	This unchanged eight-byte descriptor preserves the original reference-kind byte, face flag, alignment bytes and unit word.
+field	UiWindow_CreateSegmentedPageRequest|field:O.f80|f80	unitAddress	keep	The original host word supplies the formatter unit-property lookup and the direct unit reference in the face descriptor.
+field	UiWindow_CreateSegmentedPageRequest|field:O.h84|h84	menuEntryIndex	keep	The original host halfword supplies the entry transition and the formatter entry-label lookup.
+field	UiWindow_CreateSegmentedPageRequest|field:O.f8c|f8c	descriptorVariantFlags	keep	The original word's low bit selects the descriptor-table variant with the other bits preserved raw.
+field	UiWindow_CreateSegmentedPageRequest|field:O.b90|b90	pageCount	keep	The original descriptor-row first byte supplies the page count tested by advance and polling consumers.
+field	UiWindow_CreateSegmentedPageRequest|field:O.b91|b91	pageIndex	keep	The constructor clears this byte and the advance receiver increments it before selecting the next page descriptor.
+field	UiWindow_CreateSegmentedPageRequest|field:O.b92|b92	variantRecordIndex	keep	The original byte indexes descriptor rows with stride 0x1e in either variant table.
+field	UiWindow_CreateSegmentedPageRequest|field:O.b93|b93	textVariantSelector	keep	The formatter writes this byte and the constructor passes its value to the text-variant receiver.
+field	UiWindow_CreateSegmentedPageRequest|field:O.h94|h94	advancePollCount	keep	The original polling receiver increments this halfword up to 0xffff before checking the advance thresholds.
+field	UiWindow_CreateSegmentedPageRequest|field:O.h96|h96	automaticAdvancePollThreshold	keep	The original polling receiver advances at this nonzero halfword threshold and assigns 0x22 after starting the final-page fade.
+field	UiWindow_CreateSegmentedPageRequest|field:O.h98|h98	minimumAdvancePollCount	keep	The original polling receiver gates manual advance on this count threshold initialized to 0x14 or 0x3c.
+field	UiWindow_CreateSegmentedPageRequest|field:O.h9a|h9a	advanceButtonMask	keep	The original polling receiver intersects pressed input with this halfword and substitutes it for qualifying touch input.
+field	UiWindow_CreateSegmentedPageRequest|field:O.f9c|f9c	sequenceControlFlags	keep	This original word carries the sequence sound and advance controls with its remaining raw masks retained.
+field	UiWindow_CreateSegmentedPageRequest|field:O.f120|f120	textRequestId	keep	The original constructor's physical return is stored here and reused by request readiness, completion and destruction calls.
+field	UiWindow_CreateSegmentedPageRequest|field:O.f124|f124	resourceLoadObject	keep	The original load object supplies keyed sound and layout payload lookups and its eventual destruction request.
+type	UiWindow_CreateSegmentedPageRequest|type|O	UiSegmentedPageRequestHostPrefixView	keep	This unchanged 0x128-byte host prefix preserves the original unit, entry, page, threshold and request-resource fields with opaque spans retained.
+param	UiWindow_CreateSegmentedPageRequest|param:MI_CpuFill8|p	destination	keep	The original first fill argument points to the request parameters cleared by the existing 0x30-byte and repeated 0x18-byte calls.
+param	UiWindow_CreateSegmentedPageRequest|param:MI_CpuFill8|v	fillValue	keep	The original second fill argument supplies zero for both parameter clears.
+param	UiWindow_CreateSegmentedPageRequest|param:MI_CpuFill8|n	byteCount	keep	The original third fill argument supplies the clear extent in bytes.
+param	UiWindow_CreateSegmentedPageRequest|param:UiWindow_FormatSegmentedTextPage|o	pageHost	keep	The original formatter uses this host's selectors and writes its encoded segmented text at 0xa0.
+param	UiWindow_CreateSegmentedPageRequest|param:UiWindow_CreateSegmentedTextRequest|w	requestParameters	keep	The original request constructor forwards this pointer as the handler's initialization parameter payload.
+param	UiWindow_CreateSegmentedPageRequest|param:UiWindow_CreateSegmentedTextRequest|b	layoutResourceAddress	keep	The original request constructor forwards this payload address to the handler's layout builder.
+param	UiWindow_CreateSegmentedPageRequest|param:ResourceLoad_GetSoundPlayerByKey|a	resourceLoadObject	keep	The original sound lookup uses this load object to resolve a type-8 payload.
+param	UiWindow_CreateSegmentedPageRequest|param:ResourceLoad_GetSoundPlayerByKey|b	resourceKey	keep	The original sound lookup forwards this key to the type-and-key payload receiver with this caller supplying 0x2e.
+param	UiWindow_CreateSegmentedPageRequest|param:SndPlayer_Start|a	soundPlayer	keep	The original sound receiver uses this player object for archive and sequence startup and volume application.
+param	UiWindow_CreateSegmentedPageRequest|param:SndPlayer_Start|b	sequenceId	keep	The original sound receiver forwards this numeric sequence selector into either its standalone or sequence-archive startup path.
+param	UiWindow_CreateSegmentedPageRequest|param:MenuWidget_ApplyEntryStateFourteenTransition|a	entryIndex	keep	The original wrapper preserves this entry index through its saved-record lookup before requesting transition state 0xe.
+param	UiWindow_CreateSegmentedPageRequest|param:UiWindow_CreateSegmentedPageRequest|o	pageHost	keep	The original host argument supplies the formatter, callback host and page-advance state used by this request constructor.
+param	UiWindow_CreateSegmentedPageRequest|param:UiWindow_CreateSegmentedPageRequest|b	layoutResourceAddress	keep	The original host caller resolves this layout payload and forwards its address through the segmented-text request constructor.
+local	UiWindow_CreateSegmentedPageRequest|local:UiWindow_CreateSegmentedPageRequest:line49|w	requestParameters	keep	This unchanged local stores the original 0x30-byte request parameters including the zeroed text-address fallback path.
+local	UiWindow_CreateSegmentedPageRequest|local:UiWindow_CreateSegmentedPageRequest:line50|s	faceLoadParameters	keep	This unchanged eight-byte local is initialized for a nonzero unit and copied into persistent request storage before loading the face.
