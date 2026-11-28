@@ -1,0 +1,1 @@
+data	data_ov007_02142770	gMenuWidgetPanelDisplayVariantTextureRectIndexBase	keep	The active landing ELF exports one byte at 0x02142770, and qualified original literal 0x02138df0 provides the base for guarded variants 1 through 5 to index the separate five-byte texture-rectangle array for panel element 0x3e while slot zero remains unclassified.

@@ -1,0 +1,66 @@
+type	ItemSelect_CreateWindow|type|W	ItemSelectWindowCreationStorage	keep	The original uses twenty stack bytes for the byte-and-word initialization prefix and separate three-word creation message including the prior-state pointer.
+field	ItemSelect_CreateWindow|field:W.self|self	initArguments	keep	The original stores the argument-prefix address at stack offset 0xc, which supplies initialization message word one.
+param	ItemSelect_CreateWindow|param:UiObj_Create|a	objectStorage	keep	The original passes zero in r0 to request allocation through the optional existing-object argument.
+param	ItemSelect_CreateWindow|param:UiObj_Create|b	byteCount	keep	The original passes 0x454 in r1 as the exact object allocation and initialization size.
+param	ItemSelect_CreateWindow|param:UiObj_Create|fn	messageHandler	keep	The original main literal at 0x0210ce44 registers ItemSelect_HandleWindowEvent as the window handler.
+param	ItemSelect_CreateWindow|param:UiObj_Create|p	initMessage	keep	The original passes stack plus eight in r3 as the creation message distinct from its argument prefix.
+local	ItemSelect_CreateWindow|local:ItemSelect_CreateWindow:line17|initArgs	creationStorage	keep	The original local contains the constructor prefix and message words while retaining unwritten bytes and the first message word.
+field	ItemSelect_HandleWindowEvent|field:ItemSelectWindowPrefix.f80_2|f80_2	closeRequestLatched	keep	The original close requester tests and sets bit two at 0x80 to latch an issued close request.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuCopy8|src	source	keep	The original passes the optional previous-state pointer in r0 for the 0x88-byte initialization copy.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuCopy8|dst	destination	keep	The original passes window plus 0x86 in r1 as the state-copy destination.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuCopy8|n	byteCount	keep	The original passes 0x88 in r2 through the unchanged signed byte-count prototype.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuFill8|p	destination	keep	The original passes the saved-state region or item-ID buffer as the byte-fill destination.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuFill8|v	fillValue	keep	The original passes zero as the byte-fill value for both initialization regions.
+param	ItemSelect_HandleWindowEvent|param:MI_CpuFill8|n	byteCount	keep	The original passes exact byte counts 0x88 and 0x198 for the unchanged initialization clears.
+param	ItemSelect_HandleWindowEvent|param:SystemData_GetTable|v	tableIndex	keep	The original passes table index 0x12 before deciding whether category lists can be constructed immediately.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_BuildCategoryLists|out	categoryTableOut	keep	The original passes window plus 0x374 for the builder category-count, selected-index and category-record output.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_BuildCategoryLists|buf	itemIdBuffer	keep	The original passes window plus 0x10e in r2 as the halfword item-ID buffer.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_BuildCategoryLists|buf2	itemFlagBuffer	keep	The original passes window plus 0x2a6 in r3 as the parallel item-flag byte buffer.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_BuildCategoryLists|p	selectionState	keep	The original passes window plus 0x86 as the fifth physical builder argument containing saved category preferences and filter state.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_Start|tbl	loadDescriptors	keep	The original passes the assembled eight-byte load-descriptor array beginning at window plus 0x40c.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_Start|n	descriptorCount	keep	The original forwards the low-byte maintained descriptor count in r1 to the resource loader.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_Start|o	completionReceiver	keep	The original passes the window in r2 as the resource-completion receiver retained by ResourceLoad_StartWithPayload.
+param	ItemSelect_HandleWindowEvent|param:UiObj_SetRect|o	object	keep	The original passes the item-selection window in r0 as the rectangle receiver.
+param	ItemSelect_HandleWindowEvent|param:UiObj_SetRect|a	xPosition	keep	The original passes zero in r1 for the window X position.
+param	ItemSelect_HandleWindowEvent|param:UiObj_SetRect|b	yPosition	keep	The original passes zero in r2 for the window Y position.
+param	ItemSelect_HandleWindowEvent|param:UiObj_SetRect|c	width	keep	The original passes width 0x100 in r3 through the retained signed word prototype.
+param	ItemSelect_HandleWindowEvent|param:UiObj_SetRect|d	height	keep	The original passes height 0xc0 as the fifth physical rectangle argument through the retained signed word prototype.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_GetFilePayloadByKey|a	resourceLoadGroup	keep	The original loads the group pointer from window offset 0x450 for the file-payload lookup.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_GetFilePayloadByKey|b	resourceKey	keep	The original passes the layout payload key to the receiver that searches resource types zero and one.
+param	ItemSelect_HandleWindowEvent|param:UiObj_ShowTree|o	object	keep	The original shows the item-selection window after its completion branch resolves resources and category lists.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateCategoryPanel|b	categoryTable	keep	The original passes window plus 0x374 as the category table consumed by the category-panel initializer.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateCategoryPanel|c	layoutResource	keep	The original passes the loaded layout resource as the category-panel constructor third argument.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateListPanel|b	categoryContents	keep	The original passes the selected sixteen-byte category list record as the list-panel contents argument.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateListPanel|c	layoutResource	keep	The original passes the loaded layout resource as the list-panel constructor third argument.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateListPanel|d	parentWindow	keep	The original passes the item-selection window in r3 as the list-panel parent used for control-message forwarding.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateListPanel|e	resourceLoadGroup	keep	The original passes the load-group pointer as the fifth list-panel constructor argument used for item-icon texture lookup.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateHelpPanel|a	itemId	keep	The original supplies the selected item halfword or 0xffff for an empty category to create the help panel.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_CreateHelpPanel|b	layoutResource	keep	The original passes the loaded layout resource as the help-panel constructor second argument.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_SetGroupOffset|a	groupIndex	keep	The original supplies group index zero or two to select the text-panel offset halfword pair.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_SetGroupOffset|b	xOffset	keep	The original passes the horizontal offset in r1 for storage in the selected group X halfword.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_SetGroupOffset|c	yOffset	keep	The original passes the vertical offset in r2 for storage in the selected group Y halfword.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_Show|a	groupIndex	keep	The original passes group zero as the first text-panel show selector.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_Show|b	panelId	keep	The original passes the panel ID loaded from window byte 0x408 as the second show operand.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_Show|c	messageId	keep	The original passes the message ID in r2 for forwarding to UiTextPanel_AssignMessageAndShow.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_HideById|a	panelId	keep	The original loads the panel ID from window byte 0x408 before hiding that panel.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_RequestCloseTree|p	window	keep	The original forwards each nonnull category, list or help child to the close-tree requester.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_PollAndDestroyClosed|p	window	keep	The original polls each child and stores its returned live pointer or zero back into the corresponding child slot.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_IsReady|p	window	keep	The original queries each nonnull child readiness while combining the three results into parent readiness.
+param	ItemSelect_HandleWindowEvent|param:UiObj_HideTree|o	object	keep	The original hides the item-selection tree after all closing child slots become empty.
+param	ItemSelect_HandleWindowEvent|param:UiObj_Destroy|o	object	keep	The original destroys the closing root or remaining child objects through this receiver.
+param	ItemSelect_HandleWindowEvent|param:Touch_GetPos|a	touchXOut	keep	The original passes stack plus five in r0 for the touch X byte later forwarded to the hit query.
+param	ItemSelect_HandleWindowEvent|param:Touch_GetPos|b	touchYOut	keep	The original passes stack plus four in r1 for the touch Y byte later forwarded to the hit query.
+param	ItemSelect_HandleWindowEvent|param:HitRects_FindAt|p	hitRects	keep	The original passes category-panel plus 0x84 as the hit-rectangle manager.
+param	ItemSelect_HandleWindowEvent|param:HitRects_FindAt|a	touchX	keep	The original forwards the touch X byte from stack plus five in r1 to the hit query.
+param	ItemSelect_HandleWindowEvent|param:HitRects_FindAt|b	touchY	keep	The original forwards the touch Y byte from stack plus four in r2 to the hit query.
+param	ItemSelect_HandleWindowEvent|param:HitRects_FindAt|c	filterMask	keep	The original passes mask four in r3 for intersection with each stored rectangle filter word.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_SetCategorySelection|o	categoryPanel	keep	The original passes the category-panel child from window offset 0x3f8 to update its tab selection.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_SetCategorySelection|v	selectedIndex	keep	The original narrows the selected category index to u8 before forwarding it to the category selection setter.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_SetListContents|o	listPanel	keep	The original passes the list-panel child from window offset 0x3fc to update its contents.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_SetListContents|row	categoryContents	keep	The original passes the selected sixteen-byte category record containing item pointers, count and saved selection state.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_UpdateSelectedItemHelp|o	selectorWindow	keep	The original passes the selector window whose list and help children provide the selected item help update.
+param	ItemSelect_HandleWindowEvent|param:Sound_PlayMenuEffect|v	effectId	keep	The original forwards sound effect eight for category changes or four for cancellation.
+param	ItemSelect_HandleWindowEvent|param:UiTextPanel_GetTouchStateById|v	panelId	keep	The original forwards the panel ID stored at window byte 0x408 to query its touch state.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_ProcessListInput|p	listPanel	keep	The original forwards the list-panel child whose widget receives pad and touch input.
+param	ItemSelect_HandleWindowEvent|param:ItemSelect_GetFirstVisibleIndex|p	listPanel	keep	The original queries the list-panel child for the signed scroll-row and horizontal cursor-derived first-visible index.
+param	ItemSelect_HandleWindowEvent|param:ResourceLoad_RequestDestroy|p	resourceLoadGroup	keep	The original passes the load-group pointer from window offset 0x450 to request destruction before clearing its slot.

@@ -1,0 +1,35 @@
+type	ItemSelect_RequestCloseTree|type|O	ItemSelectCloseTreeAccess	keep	The exact 0x404-byte recursive view retains raw intervals while exposing kind, signed lifecycle bits, pending action and three child links.
+field	ItemSelect_RequestCloseTree|field:O.f7c|f7c	itemSelectObjectKind	keep	Original byte 0x7c selects kind 0x13 for recursive root handling while other kinds retain the common flag update.
+field	ItemSelect_RequestCloseTree|field:O.f0|f0	ready	keep	Original BIC clears bit zero when closing and the readiness getter returns that signed bit.
+field	ItemSelect_RequestCloseTree|field:O.f1|f1	closeRequested	keep	Original OR sets bit one after child requests and panel message handlers consume it to hide their trees.
+field	ItemSelect_RequestCloseTree|field:O.f2|f2	closeRequestLatched	keep	Original signed bit two rejects repeat close requests and is set with the first request.
+field	ItemSelect_RequestCloseTree|field:O.f3|f3	closed	keep	Original signed bit three rejects further close requests and is set by the panel closed-message handlers.
+field	ItemSelect_RequestCloseTree|field:O.f85|f85	pendingAction	keep	Original root byte 0x85 is cleared here and read and cleared by ItemSelect_ConsumeResult as the pending action.
+field	ItemSelect_RequestCloseTree|field:O.p3f8|p3f8	categoryPanel	keep	Original root+0x3f8 stores the category-panel constructor result and is visited by the recursive close path.
+field	ItemSelect_RequestCloseTree|field:O.p3fc|p3fc	listPanel	keep	Original root+0x3fc stores the list-panel constructor result and is visited by the recursive close path.
+field	ItemSelect_RequestCloseTree|field:O.p400|p400	helpPanel	keep	Original root+0x400 stores the help-panel constructor result and is visited by the recursive close path.
+param	ItemSelect_RequestCloseTree|param:ItemSelect_RequestCloseTree|o	window	keep	The original null-guarded receiver can be a root or panel before its signed latch and closed-bit tests.
+param	ItemSelect_DestroyWindow|param:UiObj_Destroy|p	object	keep	Original r0 forwards the nonnull window to UiObj_Destroy and its destruction-message path.
+param	ItemSelect_DestroyWindow|param:ItemSelect_DestroyWindow|p	window	keep	The original pointer is null-guarded before being forwarded unchanged to UiObj_Destroy.
+param	ItemSelect_PollAndDestroyClosed|param:ItemSelect_IsClosed|a	window	keep	Original r0 supplies the retained word-sized window carrier to the signed closed-state getter.
+param	ItemSelect_PollAndDestroyClosed|param:UiObj_Destroy|a	object	keep	Original r0 supplies that same window carrier to UiObj_Destroy after a nonzero closed result.
+param	ItemSelect_PollAndDestroyClosed|param:ItemSelect_PollAndDestroyClosed|a	window	keep	The original word-sized pointer is returned while open and becomes zero after null handling or closed destruction.
+param	ItemSelect_PollAndDestroyClosedWindow|param:ItemSelect_IsClosed|p	window	keep	Original r0 supplies the retained window pointer to the signed closed-state getter.
+param	ItemSelect_PollAndDestroyClosedWindow|param:ItemSelect_DestroyWindow|p	window	keep	Original r0 forwards the closed window to the null-guarded destruction wrapper.
+param	ItemSelect_PollAndDestroyClosedWindow|param:ItemSelect_PollAndDestroyClosedWindow|p	window	keep	The original pointer is retained through the signed return carrier while open and becomes zero after destruction.
+field	ItemSelect_IsReady|field:O.f0|f0	ready	keep	Original readiness messages set bit zero and close requests clear it before the getter sign-extends it.
+field	ItemSelect_IsReady|field:O.f1|f1	closeRequested	keep	Original close requests set bit one and panel message handlers consume it to hide their trees.
+field	ItemSelect_IsReady|field:O.f2|f2	closeRequestLatched	keep	Original RequestCloseTree tests and sets bit two as its repeat-request latch.
+field	ItemSelect_IsReady|field:O.f3|f3	closed	keep	Original closed-message handlers set bit three and the closed getter sign-extends it.
+type	ItemSelect_IsReady|type|O	ItemSelectSignedLifecyclePrefixView	keep	The exact 0x84-byte prefix retains its raw leading interval and four signed lifecycle bits at 0x80.
+param	ItemSelect_IsReady|param:ItemSelect_IsReady|o	window	keep	Original nonnull reads return the sign-extended readiness bit while null returns one.
+field	ItemSelect_IsClosed|field:O.f0|f0	ready	keep	Original readiness messages set bit zero and close requests clear it before the readiness getter reads it.
+field	ItemSelect_IsClosed|field:O.f1|f1	closeRequested	keep	Original close requests set bit one and panel message handlers consume it to hide their trees.
+field	ItemSelect_IsClosed|field:O.f2|f2	closeRequestLatched	keep	Original RequestCloseTree tests and sets bit two as its repeat-request latch.
+field	ItemSelect_IsClosed|field:O.f3|f3	closed	keep	Original closed-message handlers set bit three and this getter sign-extends it.
+type	ItemSelect_IsClosed|type|O	ItemSelectSignedLifecyclePrefixView	keep	The exact 0x84-byte prefix retains its raw leading interval and four signed lifecycle bits at 0x80.
+param	ItemSelect_IsClosed|param:ItemSelect_IsClosed|o	window	keep	Original nonnull reads return the sign-extended closed bit while null returns one.
+param	ItemSelect_SetCategoryFilterBit|param:ItemSelect_SetCategoryFilterBit|o	selectionState	keep	The original recipe caller passes selection-state storage whose halfword at 0x86 is tested by category-list construction.
+param	ItemSelect_SetCategoryFilterBit|param:ItemSelect_SetCategoryFilterBit|n	categoryId	keep	Original r1 is an unchecked signed shift operand selecting the category bit inserted before the halfword store.
+param	ItemSelect_ClearCategoryFilterBit|param:ItemSelect_ClearCategoryFilterBit|o	selectionState	keep	The original recipe caller passes selection-state storage whose halfword at 0x86 is tested by category-list construction.
+param	ItemSelect_ClearCategoryFilterBit|param:ItemSelect_ClearCategoryFilterBit|n	categoryId	keep	Original r1 is an unchecked signed shift operand selecting the category bit cleared before the halfword store.

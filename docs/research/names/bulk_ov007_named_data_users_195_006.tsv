@@ -1,0 +1,1 @@
+data	data_ov007_02142878	gMenuWidgetEntryDisplayVariantGridNibbleCodeBase	keep	The active landing ELF exports one byte at 0x02142878, and qualified original literal 0x021407a8 provides the base for guarded variants 1 through 5 to index the separate five-byte grid-code array before low-nibble storage while slot zero remains unclassified.

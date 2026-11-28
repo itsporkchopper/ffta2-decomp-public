@@ -1,0 +1,32 @@
+type	ItemSelect_ProcessListInput|type|O	ItemSelectListInputDispatchPrefixView	keep	The exact 0x1ec-byte private prefix reaches the signed disable bit at 0x80 and list pointer at 0x1e8 with unrelated state retained.
+param	ItemSelect_ProcessListInput|param:UiList_HandleInput|p	listWidget	keep	Original r0 receives the list widget from panel+0x1e8 after both pointer guards.
+param	ItemSelect_ProcessListInput|param:UiList_HandleInput|a	pressedButtons	keep	Original r1 receives Pad_GetPressed and the input receiver retains its halfword key-mask interpretation.
+param	ItemSelect_ProcessListInput|param:UiList_HandleInput|b	repeatedButtons	keep	Original r2 receives Pad_GetRepeat for the navigation-key operand.
+param	ItemSelect_ProcessListInput|param:UiList_HandleInput|c	heldButtons	keep	Original r3 receives Pad_GetHeld and is forwarded unchanged to UpdateNavigation.
+param	ItemSelect_ProcessListInput|param:UiList_HandleInput|d	touchFlags	keep	Original stack operand receives Touch_GetFlags and the input receiver loads its low halfword for navigation.
+type	ItemSelect_SetItemHelp|type|O	ItemSelectHelpPanelItemPrefixView	keep	The exact 0x86-byte C prefix exposes the item-ID halfword at 0x84 while retaining its mixed layout interval inside the separately allocated 0x88-byte object.
+param	ItemSelect_SetItemHelp|param:UiElement_FindById|p	elementStorage	keep	Original lookup r0 points to helpPanel+0x24 as the element-storage receiver.
+param	ItemSelect_SetItemHelp|param:UiElement_FindById|id	elementId	keep	Original lookup r1 selects descriptor IDs 10, 11 and 12 for the three help text elements.
+param	ItemSelect_SetItemHelp|param:Msg_GetString|a	messageId	keep	Original r0 carries the item-derived message ID with the unchanged 0xffff fallback and u16 narrowing.
+param	ItemSelect_SetItemHelp|param:Msg_GetString|b	textOut	keep	Original Msg_GetString r1 is an optional text-address output pointer passed as zero through this unchanged word declaration.
+param	ItemSelect_SetItemHelp|param:Text_GetNextSegment|p	text	keep	Original receiver scans the encoded text for its next segment while this caller guards each null pointer.
+param	ItemSelect_SetItemHelp|param:UiText_SetString|p	textElement	keep	Original first string operand is one of the three looked-up help text elements.
+param	ItemSelect_SetItemHelp|param:UiText_SetString|q	text	keep	Original second string operand is stored as the element text pointer or clears its text fields when null.
+field	ItemSelect_SetInputEnabled|field:O.f5|f5	inputDisabled	keep	Original bit 5 is set exactly when enabled equals zero and the selector's input branch exits when that bit is set.
+field	ItemSelect_SetInputEnabled|field:O.p3fc|p3fc	listPanel	keep	Original selector+0x3fc holds the created list-panel child forwarded to SetListInputEnabled.
+type	ItemSelect_SetInputEnabled|type|O	ItemSelectInputControlPrefixView	keep	The exact 0x400-byte private prefix reaches the input-disable bit and list-panel pointer while preserving unrelated flags and storage.
+param	ItemSelect_SetInputEnabled|param:ItemSelect_SetListInputEnabled|p	listPanel	keep	Original r0 passes the selector's list-panel child to its input-control setter.
+param	ItemSelect_SetInputEnabled|param:ItemSelect_SetListInputEnabled|a	enabled	keep	Original signed r1 is forwarded unchanged to the list setter's zero test and hit-test call.
+param	ItemSelect_SetInputEnabled|param:ItemSelect_SetInputEnabled|o	selectorWindow	keep	Original null-guarded receiver supplies the disable bit and list-panel link.
+param	ItemSelect_SetInputEnabled|param:ItemSelect_SetInputEnabled|a	enabled	keep	Original signed operand controls the selector's zero-tested disable bit and remains unchanged when forwarded to the list panel.
+type	ItemSelect_ConsumeResult|type|E	ItemSelectResultCategoryRecordView	keep	The exact sixteen-byte category view exposes its ID byte and retains the fifteen other bytes used only for stride here.
+type	ItemSelect_ConsumeResult|type|O	ItemSelectResultSelectorPrefixView	keep	The exact 0x388-byte C prefix exposes pending action and category selection while the separate original child-pointer read remains at 0x3fc.
+type	ItemSelect_ConsumeResult|type|R	ItemSelectConsumedResultView	keep	Original output stores action at byte 0 and category and item halfwords at 2 and 4, preserving byte 1 in this six-byte view.
+param	ItemSelect_ConsumeResult|param:ItemSelect_GetSelectedItem|p	listPanel	keep	Original r0 receives the selector's list-panel pointer at 0x3fc before the selected-item query.
+field	ItemSelect_SetCategorySelection|field:E.f|f	visible	keep	Original stores alter only element control bit 22 for selected and unselected category-tab images.
+type	ItemSelect_SetCategorySelection|type|E	ItemSelectCategoryTabVisibilityPrefixView	keep	The exact twelve-byte tab prefix exposes bit-22 visibility while retaining its leading words and packed neighbors.
+type	ItemSelect_SetCategorySelection|type|O	ItemSelectCategoryPanelSelectionPrefixView	keep	The exact 0x1d3-byte category prefix preserves its mixed layout interval and the selected byte, count and eight category-ID bytes.
+param	ItemSelect_SetCategorySelection|param:UiElement_FindById|p	elementStorage	keep	Original lookup r0 points to categoryPanel+0x24 for caption and tab-element lookup.
+param	ItemSelect_SetCategorySelection|param:UiElement_FindById|id	elementId	keep	Original lookup r1 supplies caption ID 0x26 or a halfword ID loaded with the six-byte tab-table stride.
+param	ItemSelect_SetCategorySelection|param:UiText_SetMessage|p	textElement	keep	Original first text operand receives caption element 0x26 for the selected category.
+param	ItemSelect_SetCategorySelection|param:UiText_SetMessage|v	messageId	keep	Original second text operand is selected category ID plus 0x46b4 narrowed to u16 before message lookup.
