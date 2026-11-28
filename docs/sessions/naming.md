@@ -24,10 +24,11 @@ Run one tools/selftest.sh and check its exit before committing tools.
 Commit tools and docs separately from src. Run one tools/land.sh gate
 without pushing. Keep the verdict rows as the durable evidence.
 
-The first 135 landings covered 5290 verified aliases.
-Batch 136 adds 109 scoped bindings.
-The tree has 9971/10278 global names and 25961 scoped bindings.
+The first 136 landings covered 5290 verified aliases.
+Batch 137 adds 12 global data names and 155 scoped bindings.
+The tree has 9983/10288 global names and 26116 scoped bindings.
 Verdict tables are under docs/research/names/. Use rebind.py for scoped maps.
 
+Original ARM biased-access leads include MenuGraphics sub-tilemap control and OV011 palette data.
 The 14 functions in pack 149 need new original evidence.
-Continue original-code review of named-reader data and check pack freshness.
+Check pack freshness before reuse.

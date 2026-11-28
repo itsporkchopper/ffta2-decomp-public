@@ -1,0 +1,1 @@
+data	data_0211b0a4	gUiTextPanelPositioningWidthSampleMessageIds	keep	The exact twelve-byte owner at 0x0211b0a4 supplies all six unsigned message halfwords through the unchanged predecessor offsets 0x2c through 0x36 in original UiTextPanel_PositionForMessage at 0x020de63c for its maximum concatenated-text width and horizontal positioning.

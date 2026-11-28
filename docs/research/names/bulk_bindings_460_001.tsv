@@ -1,0 +1,55 @@
+field	UiTextPanel_PositionForMessage|field:Ent.f7c|f7c	groupZeroOffsetX	keep	The original group initializer clears 0x7c and the indexed offset setter writes the first pair X halfword there.
+field	UiTextPanel_PositionForMessage|field:Ent.f7e|f7e	groupZeroOffsetY	keep	The original group initializer clears 0x7e and the indexed offset setter writes the first pair Y halfword there.
+field	UiTextPanel_PositionForMessage|field:Ent.f80|f80	groupOneOffsetX	keep	The original group initializer clears 0x80 and the indexed offset setter writes the second pair X halfword there.
+field	UiTextPanel_PositionForMessage|field:Ent.f82|f82	groupOneOffsetY	keep	The original group initializer clears 0x82 and the indexed offset setter writes the second pair Y halfword there.
+field	UiTextPanel_PositionForMessage|field:Ent.f84|f84	groupTwoOffsetX	keep	The original group initializer clears 0x84 and positioning reads it as the third offset pair X halfword.
+field	UiTextPanel_PositionForMessage|field:Ent.f86|f86	groupTwoOffsetY	keep	The original group initializer clears 0x86 and positioning reads it as the third offset pair Y halfword.
+type	UiTextPanel_PositionForMessage|type|Ent	UiTextPanelGroupOffsetPrefixView	keep	This unchanged 0x88-byte prefix retains the three signed offset pairs following the raw object prefix.
+field	UiTextPanel_PositionForMessage|field:Gl.f14|f14	panelGroup	keep	The original group handler publishes its object at global offset 0x14 and positioning follows that pointer for offsets.
+type	UiTextPanel_PositionForMessage|type|Gl	UiTextPanelGroupPointerPrefixView	keep	This unchanged 0x18-byte prefix exposes the group pointer while preserving the earlier global storage.
+field	UiTextPanel_PositionForMessage|field:Rec.f4|f4	originX	keep	The original signed load at layout offset 0x4 supplies the horizontal layout origin.
+field	UiTextPanel_PositionForMessage|field:Rec.f6|f6	originY	keep	The original signed load at layout offset 0x6 supplies the vertical layout origin.
+field	UiTextPanel_PositionForMessage|field:Rec.f8|f8	width	keep	The original layout header and builder establish the unsigned width halfword at 0x8 while this view preserves its declaration.
+field	UiTextPanel_PositionForMessage|field:Rec.fa|fa	height	keep	The original unsigned layout halfword at 0xa scales the vertical-slot displacement.
+type	UiTextPanel_PositionForMessage|type|Rec	UiTextPanelPositioningLayoutHeaderView	keep	This unchanged twelve-byte layout view preserves signed origin halfwords and unsigned dimensions.
+field	UiTextPanel_PositionForMessage|field:A6.h|h	messageIds	keep	The original six halfword loads populate this array and each indexed value is resolved for width sampling.
+type	UiTextPanel_PositionForMessage|type|A6	UiTextPanelWidthSampleMessageIdsView	keep	This unchanged twelve-byte view contains exactly the six copied sample message identifiers.
+field	UiTextPanel_PositionForMessage|field:Dim.f8|f8	xPosition	keep	The original builder uses descriptor offset 0x8 for X and this reader subtracts the layout X origin from that signed halfword.
+type	UiTextPanel_PositionForMessage|type|Dim	UiTextPanelPositioningDescriptorPrefixView	keep	This unchanged ten-byte descriptor prefix reaches only the signed X field while retaining its preceding raw bytes.
+field	UiTextPanel_PositionForMessage|field:P.f0|f0	descriptor	keep	The original element builder stores the descriptor pointer at 0 and positioning follows it for descriptor X.
+field	UiTextPanel_PositionForMessage|field:P.fc|fc	xPosition	keep	The original final halfword store at element offset 0xc writes its adjusted X coordinate.
+field	UiTextPanel_PositionForMessage|field:P.f10|f10	width	keep	The original unsigned load at element offset 0x10 supplies width before margin and text-width subtraction.
+field	UiTextPanel_PositionForMessage|field:P.f20|f20	encodedTextAddress	keep	The original text receivers store the encoded string address at 0x20 and this reader measures it when nonzero.
+type	UiTextPanel_PositionForMessage|type|P	UiTextPanelPositionedTextElementPrefixView	keep	This unchanged 0x24-byte element prefix preserves the descriptor, X, width and encoded-text carrier with raw gaps.
+field	UiTextPanel_PositionForMessage|field:Obj.f1c|f1c	xPosition	keep	The original signed window X halfword combines layout origin, group offset and conditional horizontal inset.
+field	UiTextPanel_PositionForMessage|field:Obj.f1e|f1e	yPosition	keep	The original signed window Y halfword combines layout origin, slot-height displacement and group offset.
+field	UiTextPanel_PositionForMessage|field:Obj.f81|f81	verticalSlotIndex	keep	The original byte argument scales layout height and is retained at window offset 0x81.
+field	UiTextPanel_PositionForMessage|field:Obj.f82|f82	messageId	keep	The original message assignment stores its identifier at 0x82 and this reader tests it for the width-sample branch.
+field	UiTextPanel_PositionForMessage|field:Obj.f84|f84	layoutId	keep	The original initializer stores its layout ID at 0x84 and this reader forwards that halfword to the layout lookup.
+field	UiTextPanel_PositionForMessage|field:Obj.f86|f86	horizontalGroupIndex	keep	The original signed byte at 0x86 selects group offset pairs and the direction of the horizontal inset.
+type	UiTextPanel_PositionForMessage|type|Obj	UiTextPanelPositioningWindowPrefixView	keep	This unchanged 0x8c-byte prefix preserves signed coordinates, selectors and partial raw identifier and mode fields.
+param	UiTextPanel_PositionForMessage|param:UiResource_FindLayoutById|g	layoutResourceAddress	keep	The original lookup searches layout entries in this resource address supplied from the shared help resource.
+param	UiTextPanel_PositionForMessage|param:UiResource_FindLayoutById|n	layoutId	keep	The original lookup compares this selector with layout IDs while this caller supplies the panel layout halfword.
+param	UiTextPanel_PositionForMessage|param:MI_CpuFill8|p	destination	keep	The original fill writes through this destination and this caller supplies the sample text buffer.
+param	UiTextPanel_PositionForMessage|param:MI_CpuFill8|v	fillValue	keep	The original fill uses this byte value and this caller supplies zero before concatenation.
+param	UiTextPanel_PositionForMessage|param:MI_CpuFill8|n	byteCount	keep	The original fill consumes this byte count and this caller supplies 0x3e without bounding later text copies.
+param	UiTextPanel_PositionForMessage|param:Msg_GetString|a	messageId	keep	The original message receiver resolves this ID for either the common prefix or the indexed width sample.
+param	UiTextPanel_PositionForMessage|param:Msg_GetString|b	textAddressOut	keep	The original message receiver optionally stores its resolved text address through this unchanged word-carried output.
+param	UiTextPanel_PositionForMessage|param:Text_Copy|p	destination	keep	The original copy receiver writes the encoded source and terminator through this destination pointer.
+param	UiTextPanel_PositionForMessage|param:Text_Copy|a	encodedTextAddress	keep	The original copy receiver reads encoded controls and the terminator through this word-carried text address.
+param	UiTextPanel_PositionForMessage|param:Text_ConcatFirstSegments|p	destination	keep	The original concatenation receiver writes the two first segments and terminator through this destination.
+param	UiTextPanel_PositionForMessage|param:Text_ConcatFirstSegments|q	firstSegmentText	keep	The original concatenation receiver reads its first encoded segment here while the caller aliases it with the destination.
+param	UiTextPanel_PositionForMessage|param:Text_ConcatFirstSegments|a	secondSegmentTextAddress	keep	The original concatenation receiver reads its second encoded first segment through this unchanged address carrier.
+param	UiTextPanel_PositionForMessage|param:Text_GetLineWidth|p	encodedText	keep	The original width receiver reads encoded tokens through this pointer and returns their summed width narrowed to a byte.
+param	UiTextPanel_PositionForMessage|param:UiTextPanel_PositionForMessage|o	window	keep	The original first argument supplies the panel coordinates, message and layout fields updated by positioning.
+param	UiTextPanel_PositionForMessage|param:UiTextPanel_PositionForMessage|a1	verticalSlotIndex	keep	The original byte argument scales the layout height and is stored at window offset 0x81.
+param	UiTextPanel_PositionForMessage|param:UiTextPanel_PositionForMessage|p	textElement	keep	The original caller supplies the resolved text element whose descriptor, width, text and X fields are used here.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line74|rec	layoutHeader	keep	This pointer retains the selected layout header for the original signed origin and unsigned dimension accesses.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line75|j	sampleIndex	keep	This signed index visits the six copied sample identifiers under the original fixed bound.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line76|d	horizontalInset	keep	The original signed subtraction clamps this horizontal inset at zero before adding or subtracting it from window X.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line77|m	positioningTextWidth	keep	This signed value holds the measured or maximum sampled line width before the original minimum of 0x54.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line78|buf	sampleTextBuffer	keep	This 0x3e-byte local is cleared for each sample while retaining the original unchecked text copying and concatenation.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line79|arr	widthSampleMessageIds	keep	This local retains all six halfwords read through predecessor offsets 0x2c through 0x36.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line80|w	sampleTextWidth	keep	This signed value receives each byte-narrowed sample line width for the maximum comparison.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line81|t	layoutOriginCoordinate	keep	This signed temporary carries the layout X or Y origin before its corresponding coordinate adjustment.
+local	UiTextPanel_PositionForMessage|local:UiTextPanel_PositionForMessage:line126|q	descriptorRelativeX	keep	This signed temporary becomes descriptor X minus layout origin X before the original absolute-magnitude adjustment.

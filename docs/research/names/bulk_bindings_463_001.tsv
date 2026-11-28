@@ -1,0 +1,35 @@
+field	Shop_RunSubDisplayPreviewTask|field:P.cb|cb	yieldCallback	keep	The original task calls this offset-0xc function pointer with argument 1 during load waits and each preview iteration.
+type	Shop_RunSubDisplayPreviewTask|type|P	ShopSubDisplayPreviewTaskPrefixView	keep	This unchanged sixteen-byte task prefix exposes the original yield callback while preserving its three preceding words.
+field	Shop_RunSubDisplayPreviewTask|field:G.f8|f8	previewStopRequested	keep	The original task clears this word and exits its loop after the qualified shop stop routine stores one.
+field	Shop_RunSubDisplayPreviewTask|field:G.fc|fc	previewReady	keep	The original task sets this word after loading positions and resources while the readiness getter returns it and stop clears it.
+type	Shop_RunSubDisplayPreviewTask|type|G	ShopPreviewTaskControlPrefixView	keep	This unchanged sixteen-byte shop prefix retains the stop-request and readiness words with its earlier raw words.
+field	Shop_RunSubDisplayPreviewTask|field:S.f44|f44	subObjIconFallbackBufferAddress	keep	The original task stores the allocated 0x80-byte icon copy here and the zero-item upload path consumes it before preview stop frees it.
+field	Shop_RunSubDisplayPreviewTask|field:S.flag0|flag0	redrawRequested	keep	The original byte bit at 0x4d requests sprite and label redraw and is cleared immediately before those updates.
+type	Shop_RunSubDisplayPreviewTask|type|S	ShopPreviewTaskStatePrefixView	keep	This unchanged 0x50-byte aggregate view retains the fallback-buffer word and redraw bit with its original raw gaps and alignment.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuFill8|p	destination	keep	The original fill calls clear the resource-load records through this destination pointer.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuFill8|v	fillValue	keep	The original fill receiver consumes this byte value while all caller clears supply zero.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuFill8|n	byteCount	keep	The original fill calls preserve the 0x24-byte and 0x28-byte resource-record clear extents.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_BeginResourceLoad|p	loadState	keep	The original load receiver writes the file handle and read-buffer address through this state pointer.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_BeginResourceLoad|a	resourceIndex	keep	The original load receiver preserves this resource index for the packed-file open call.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_BeginResourceLoad|b	allocationCategory	keep	The original load receiver forwards this allocation category with its file size to Mem_AllocByCategory.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_FinishResourceLoad|p	resourceLoadState	keep	The original finish receiver polls this record and extracts its resource payload before releasing the read buffer.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_FinishCharacterLoad|p	characterLoadState	keep	The original character finish receiver writes payload byte count, data address and pending character offset through this record.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_FinishTilemapLoad|p	tilemapLoadState	keep	The original tilemap finish receiver writes its payload and pending offset through this record while retaining allocation-policy branches.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_FinishSpriteLoad|p	spriteLoadState	keep	The original sprite finish receiver constructs runtime sprite lists and texture data through this record.
+param	Shop_RunSubDisplayPreviewTask|param:Mem_AllocByCategory|a	signedByteCount	keep	The original allocator interprets this unchanged word carrier as a signed size and this caller supplies 0x80.
+param	Shop_RunSubDisplayPreviewTask|param:Mem_AllocByCategory|b	allocationCategory	keep	The original allocator uses this category to select its heap and preserves the mode-dependent resource-heap routes.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuCopy8|dst	sourceAddress	keep	The original physical r0 points to sprite texture data plus 0x380 and supplies the copy source.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuCopy8|src	destinationAddress	keep	The original physical r1 retains the new allocation and supplies the copy destination.
+param	Shop_RunSubDisplayPreviewTask|param:MI_CpuCopy8|n	byteCount	keep	The original copy receiver consumes this byte count while the caller supplies 0x80.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubBgPalette|p	paletteLoadState	keep	The original palette receiver reads payload bytes and palette offset from this record for the sub-BG upload.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubBgCharacters|p	characterLoadState	keep	The original character receiver reads this payload record and stores its allocated sub-BG character offset.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubBgCharacters|a	bgIndex	keep	The original character receiver uses this index for the character allocator and selected sub-BG upload routine.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubBgTilemap|p	tilemapLoadState	keep	The original tilemap receiver reads this payload record and stores its screen upload offset.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubBgTilemap|a	bgIndex	keep	The original tilemap receiver selects the sub-BG screen upload routine with this index.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubObjPalette|p	paletteLoadState	keep	The original palette receiver uploads this record data to sub-OBJ palette memory with its existing release policy.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_UploadSubObjTextures|p	spriteLoadState	keep	The original sprite receiver uploads this record texture data and stores its allocated sub-OBJ texture offset.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_LoadSubResourcePositions|p	task	keep	The original position loader uses this task offset-0xc callback while its file read is pending.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_LoadSubResourcePositions|a	sectionIndex	keep	The original position loader uses this section selector for its four length words and preserves its unchecked out-of-range behavior.
+param	Shop_RunSubDisplayPreviewTask|param:MenuGraphics_LoadSubResourcePositions|b	destination	keep	The original position loader copies the selected section to this destination using its file-supplied byte length.
+param	Shop_RunSubDisplayPreviewTask|param:Shop_RunSubDisplayPreviewTask|p	task	keep	The original task argument supplies the yield callback used during resource waits and recurring preview updates.
+local	Shop_RunSubDisplayPreviewTask|local:Shop_RunSubDisplayPreviewTask:line53|t	fallbackIconBufferAddress	keep	This word retains the 0x80-byte allocation used as the original icon-copy destination and stored fallback-buffer address.
