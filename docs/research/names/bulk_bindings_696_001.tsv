@@ -1,0 +1,47 @@
+field	UiObj_SetRect|field:O.h1c|h1c	xPosition	keep	Original STRH at object+0x1c stores X, which RenderWithContext later loads signed for placement.
+field	UiObj_SetRect|field:O.h1e|h1e	yPosition	keep	Original STRH at object+0x1e stores Y, which RenderWithContext later loads signed for placement.
+field	UiObj_SetRect|field:O.h20|h20	width	keep	Original STRH at object+0x20 narrows the physical r3 width carrier.
+field	UiObj_SetRect|field:O.h22|h22	height	keep	Original LDRH of the fifth argument supplies the height stored at object+0x22.
+field	UiObj_SetRect|field:O.h6c|h6c	halfWidth	keep	Original ASR of full signed r3 computes half-width before the STRH at object+0x6c.
+field	UiObj_SetRect|field:O.h6e|h6e	halfHeight	keep	Original half-height calculation shifts the zero-extended height halfword before the STRH at object+0x6e.
+type	UiObj_SetRect|type|O	UiObjectRectangleSetPrefixView	keep	The private view is exactly 0x70 bytes through the final half-height halfword and preserves the intervening storage.
+param	UiObj_SetRect|param:UiObj_SetRect|o	object	keep	Original SetRect guards the receiver before writing its position, dimensions and half-dimensions.
+param	UiObj_SetRect|param:UiObj_SetRect|a	x	keep	Original SetRect stores physical r1 as X without changing this parameter's u16 declaration.
+param	UiObj_SetRect|param:UiObj_SetRect|b	y	keep	Original SetRect stores physical r2 as Y without changing this parameter's u16 declaration.
+param	UiObj_SetRect|param:UiObj_SetRect|c	width	keep	Original SetRect uses physical r3 both for the width halfword and the full-width signed half-width calculation.
+param	UiObj_SetRect|param:UiObj_SetRect|d	height	keep	Original SetRect loads the fifth operand with LDRH for the height and half-height stores.
+field	UiObj_SetVisible|field:O.b0|b0	attached	keep	Original SetVisible tests control bit 0, which AttachChild sets when installing the object into the tree or root registry.
+field	UiObj_SetVisible|field:O.b2|b2	visible	keep	Original SetVisible replaces control bit 2 with the incoming byte's low bit on the unattached path.
+param	UiObj_SetVisible|param:UiObj_SetVisibilityFlag|o	object	keep	Original SetVisibilityFlag receives the same object and changes its visibility control bit after its own null guard.
+param	UiObj_SetVisible|param:UiObj_SetVisibilityFlag|v	visibilityValue	keep	Original SetVisibilityFlag retains only the low bit of this byte operand.
+param	UiObj_SetVisible|param:UiObj_AttachChild|p	parentNode	keep	Original SetVisible supplies zero as the parent operand to request root attachment.
+param	UiObj_SetVisible|param:UiObj_AttachChild|c	childNode	keep	Original AttachChild receives the object as its child operand and updates that object's parent and attachment state.
+param	UiObj_SetVisible|param:UiObj_SetVisible|o	object	keep	Original SetVisible branches on this object's attachment bit before either mutating visibility or requesting root attachment.
+param	UiObj_SetVisible|param:UiObj_SetVisible|v	visibilityValue	keep	Original SetVisible preserves the byte carrier while using its low bit as the visibility value.
+field	UiObj_BeginVisibilityTransition|field:UiTransitionSlotAccess.on|on	transitionKind	keep	Original transition begin tests this slot byte for zero, while the render helper treats kind 1 as the offset transition.
+field	UiObj_BeginVisibilityTransition|field:UiTransitionSlotAccess.flag|flag	opacityScalingEnabled	keep	Original slot configuration copies descriptor bit 0 into this flag, and GetTransitionRenderParameters tests it before coefficient-scaling opacity.
+field	UiObj_BeginVisibilityTransition|field:UiTransitionSlotAccess.f4|f4	xOffset	keep	Original slot configuration copies a signed descriptor X halfword to slot+4, which the render helper scales as an X displacement.
+field	UiObj_BeginVisibilityTransition|field:UiTransitionSlotAccess.f6|f6	yOffset	keep	Original slot configuration copies a signed descriptor Y halfword to slot+6, which the render helper scales as a Y displacement.
+field	UiObj_BeginVisibilityTransition|field:UiObjectTransitionAccess.b8|b8	visibilityTransitionActive	keep	Original BeginVisibilityTransition sets control bit 8 for a timed start and PollVisibilityTransition clears it after completion dispatch.
+param	UiObj_BeginVisibilityTransition|param:UiObj_CallHandler|o	object	keep	Original BeginVisibilityTransition passes its object receiver to the handler for show and hide lifecycle messages.
+param	UiObj_BeginVisibilityTransition|param:UiObj_CallHandler|v	message	keep	Original BeginVisibilityTransition passes its twelve-byte stack message to the object's handler without reinterpreting its remaining words.
+param	UiObj_BeginVisibilityTransition|param:_u32_div_f|a	dividend	keep	Original reversal passes a multiplied remaining-duration or shifted-progress numerator in physical r0 to unsigned division.
+param	UiObj_BeginVisibilityTransition|param:_u32_div_f|b	divisor	keep	Original reversal passes the prior or selected duration in physical r1 as the unsigned division denominator.
+local	UiObj_BeginVisibilityTransition|local:UiObj_BeginVisibilityTransition:line55|rem	remainingFrames	keep	Original reversal subtracts elapsed frame-counter ticks from the duration and rescales that unsigned remainder when the selected duration changes.
+local	UiObj_BeginVisibilityTransition|local:UiObj_BeginVisibilityTransition:line56|q	phaseAngle	keep	Original reversal scales progress by 0x4000, then narrows this quotient to u16 before deriving the signed sine-table sample index.
+field	UiObj_PollVisibilityTransition|field:UiTransitionSlotAccess.on|on	transitionKind	keep	Original PollVisibilityTransition tests this slot byte to decide whether elapsed time participates in completion.
+field	UiObj_PollVisibilityTransition|field:UiTransitionSlotAccess.flag|flag	opacityScalingEnabled	keep	Original GetTransitionRenderParameters tests this configured low-bit flag before scaling the opacity factor by the transition coefficient.
+field	UiObj_PollVisibilityTransition|field:UiTransitionSlotAccess.f2|f2	durationFrames	keep	Original ConfigureTransitionSlot stores the nonzero descriptor duration halfword at slot+2, which BeginVisibilityTransition loads as the timing duration.
+field	UiObj_PollVisibilityTransition|field:UiTransitionSlotAccess.f4|f4	xOffset	keep	Original ConfigureTransitionSlot stores the signed descriptor X displacement at slot+4 for the render helper.
+field	UiObj_PollVisibilityTransition|field:UiTransitionSlotAccess.f6|f6	yOffset	keep	Original ConfigureTransitionSlot stores the signed descriptor Y displacement at slot+6 for the render helper.
+field	UiObj_PollVisibilityTransition|field:UiObjectTransitionAccess.b8|b8	visibilityTransitionActive	keep	Original PollVisibilityTransition clears control bit 8 after invoking the completion handler and invalidating the active slot byte.
+param	UiObj_PollVisibilityTransition|param:MI_CpuFill8|p	destination	keep	Original PollVisibilityTransition passes the address of its stack message as the byte-fill destination.
+param	UiObj_PollVisibilityTransition|param:MI_CpuFill8|v	fillValue	keep	Original PollVisibilityTransition supplies zero as the signed fill-value operand.
+param	UiObj_PollVisibilityTransition|param:MI_CpuFill8|n	byteCount	keep	Original PollVisibilityTransition supplies twelve as the count for clearing the complete stack message.
+param	UiObj_PollVisibilityTransition|param:UiObj_CallHandler|o	object	keep	Original PollVisibilityTransition forwards its object receiver to the completion-message handler.
+param	UiObj_PollVisibilityTransition|param:UiObj_CallHandler|v	message	keep	Original PollVisibilityTransition sends the cleared twelve-byte message with ID 5 or 6 through this pointer.
+param	UiObj_PollVisibilityTransition|param:_u32_div_f|a	dividend	keep	Original PollVisibilityTransition passes elapsed or remaining progress shifted left fourteen as the unsigned numerator.
+param	UiObj_PollVisibilityTransition|param:_u32_div_f|b	divisor	keep	Original PollVisibilityTransition passes the stored duration as the unsigned division denominator.
+local	UiObj_PollVisibilityTransition|local:UiObj_PollVisibilityTransition:line57|q	phaseAngle	keep	Original polling forms this scaled phase quotient from elapsed or remaining time and uses its narrowed low halfword for the sine-table lookup.
+param	UiObj_GetTransitionRenderParameters|param:UiObj_GetTransitionRenderParameters|out	renderParametersOut	keep	Original GetTransitionRenderParameters writes signed XY halfwords and an opacity byte through this output, which RenderWithContext consumes.
+local	UiObj_GetTransitionRenderParameters|local:UiObj_GetTransitionRenderParameters:line18|k	activeTransitionIndex	keep	Original GetTransitionRenderParameters loads byte 0x63 as this unchecked eight-byte slot index and returns early only for 0xff.

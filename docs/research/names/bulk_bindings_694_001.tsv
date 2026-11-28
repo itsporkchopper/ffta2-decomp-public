@@ -1,0 +1,46 @@
+param	UiObj_Create|param:Mem_AllocFromHeap|a	heapId	keep	The original physical r0 selects heap entry 3 in Mem_AllocFromHeap.
+param	UiObj_Create|param:Mem_AllocFromHeap|b	byteCount	keep	The original allocation operand is the signed-size magnitude while the unchanged original size is forwarded to initialization.
+param	UiObj_Create|param:Mem_AllocFromHeap|d	fromFront	keep	The original physical r3 selects positive or negative alignment in Mem_AllocFromHeap and this call supplies zero.
+param	UiObj_Create|param:UiObj_InitRecord|o	object	keep	The original physical r0 supplies the storage cleared and initialized by UiObj_InitRecord.
+param	UiObj_Create|param:UiObj_InitRecord|vt	handlerAddress	keep	The original physical r2 is stored as the word-zero handler address with Stub_ReturnZero substituted for zero.
+param	UiObj_Create|param:UiObj_InitRecord|src	initMessage	keep	The original optional physical r3 input contributes only words at 0x4 and 0x8 to the initialization message.
+param	UiObj_Create|param:UiObj_InitRecord|a	releaseStorage	keep	The original first stack operand contributes its low bit to the release-storage control tested by ReleaseRecord.
+param	UiObj_Create|param:UiObj_InitRecord|b	pooledRecord	keep	The original second stack operand gates initialization of the pool busy bit and tag.
+param	UiObj_Create|param:UiObj_Create|self	objectStorage	keep	The original nonzero storage pointer is reused while zero requests pool reservation or heap allocation.
+param	UiObj_Create|param:UiObj_Create|vt	handlerAddress	keep	The original physical r2 survives allocation and is forwarded as the initialization handler address.
+param	UiObj_Create|param:UiObj_Create|src	initMessage	keep	The original physical r3 survives allocation and is forwarded as the optional initialization-message pointer.
+local	UiObj_Create|local:UiObj_Create:line9|p	object	keep	The original local receives reused, reserved or allocated storage and supplies initialization and the return value.
+local	UiObj_Create|local:UiObj_Create:line10|flag	pooledRecord	keep	The original flag is set only after a nonnull pool reservation and forwarded as the pool-record initialization operand.
+local	UiObj_Create|local:UiObj_Create:line11|isnew	releaseStorage	keep	The original flag records absent caller storage and becomes the initialized storage-release control.
+field	UiObj_InitRecord|field:UiObjectInitAccess.f6a|f6a	opacityFactor	keep	The original byte at 0x6a is initialized to 0x80 and supplies the transition-render opacity factor.
+field	UiObj_InitRecord|field:UiObjectInitAccess.f6b|f6b	treeSelector	keep	The original byte at 0x6b is compared with selectors by input and ordering traversals for choosing the object tree.
+field	UiObj_InitRecord|field:UiObjectInitAccess.f6c|f6c	packedPivotCoordinates	keep	The original word at 0x6c contains two halfword pivots set from rectangle half-dimensions and read signed by scaled rendering.
+field	UiObj_InitRecord|field:UiObjectInitAccess.f70|f70	renderDepthBase	keep	The original word at 0x70 starts the render depth accumulator before subtracting one hundred times the inherited counter.
+field	UiObj_InitRecord|field:UiObjectInitAccess.f74|f74	postRenderDepthSnapshot	keep	The original word at 0x74 receives the final post-handler depth accumulator and supplies GetPostRenderEffectDepth.
+field	UiObj_InitRecord|field:UiObjectInitAccess.b7|b7	inputDispatchSuppressed	keep	The original control bit 7 gates input dispatch with clear meaning dispatch is allowed.
+param	UiObj_InitRecord|param:MI_CpuFill8|p	destination	keep	The original fill destination is the object storage supplied to initialization.
+param	UiObj_InitRecord|param:MI_CpuFill8|v	fillByte	keep	The original fill operand is zero for clearing the object-size interval.
+param	UiObj_InitRecord|param:MI_CpuFill8|n	byteCount	keep	The original size carrier is forwarded unchanged as the byte-fill count.
+param	UiObj_InitRecord|param:UiElements_SetTextBufferSlotBlockCount|p	elementStorage	keep	The original receiver points at object plus 0x24, whose element-storage byte 0x13 is set.
+param	UiObj_InitRecord|param:UiElements_SetTextBufferSlotBlockCount|v	slotBlockCount	keep	The original byte operand 0x18 is stored as the element-storage text-buffer slot-block count.
+param	UiObj_InitRecord|param:UiObj_SetRect|o	object	keep	The original rectangle receiver receives position, dimensions and half-size fields while preserving its null guard.
+param	UiObj_InitRecord|param:UiObj_SetRect|a	x	keep	The original physical r1 supplies the position halfword at object 0x1c.
+param	UiObj_InitRecord|param:UiObj_SetRect|b	y	keep	The original physical r2 supplies the position halfword at object 0x1e.
+param	UiObj_InitRecord|param:UiObj_SetRect|c	width	keep	The original physical r3 supplies narrowed width storage and the full-carrier half-width calculation.
+param	UiObj_InitRecord|param:UiObj_SetRect|d	height	keep	The original fifth operand is loaded as a stack halfword for height and half-height storage while this signed prototype stays unchanged.
+param	UiObj_InitRecord|param:UiObj_CallHandler|o	object	keep	The original receiver supplies the word-zero handler and remains physical r0 for dispatch.
+param	UiObj_InitRecord|param:UiObj_CallHandler|p	message	keep	The original physical r1 reaches the object handler unchanged as the message pointer.
+field	UiObj_CallHandler|field:O.fn|fn	messageHandler	keep	The original word-zero callback is tested for zero and otherwise invoked with the existing object and message carriers.
+type	UiObj_CallHandler|type|O	UiObjectMessageHandlerPrefixView	keep	This four-byte private prefix exposes only the original message-handler pointer read by dispatch.
+param	UiObj_CallHandler|param:UiObj_CallHandler|o	object	keep	The original receiver supplies its handler without adding a null-object check.
+param	UiObj_CallHandler|param:UiObj_CallHandler|v	message	keep	The original physical r1 supplies the handler message and the original handler result is returned.
+field	UiObj_AttachChild|field:UiObjectTreeAccess.count|count	childCount	keep	The original byte at 0x18 counts the four child pointers and increments only when a child is inserted.
+field	UiObj_AttachChild|field:UiObjectTreeAccess.idx|idx	traversalChildIndex	keep	The original byte at 0x19 is the child cursor incremented and reset by preorder traversal.
+field	UiObj_AttachChild|field:UiObjectTreeAccess.b3|b3	registryOrderDirty	keep	The original bit 3 is set on attachment and cleared when ordering schedules a registry rebuild.
+field	UiObj_AttachChild|field:UiObjectTreeAccess.b4|b4	childOrderDirty	keep	The original parent bit 4 is set after insertion and cleared after child-priority sorting.
+param	UiObj_AttachChild|param:UiObj_AddToRegistry|o	object	keep	The original registry receiver supplies the object address stored into the first empty slot before incrementing the registry count.
+field	UiObj_RemoveChildEntry|field:UiObjectTreeAccess.count|count	childCount	keep	The original byte at 0x18 bounds child search and decrements after a matched entry is compacted.
+field	UiObj_RemoveChildEntry|field:UiObjectTreeAccess.idx|idx	traversalChildIndex	keep	The original byte at 0x19 is the mutable child cursor used by preorder traversal of the same tree layout.
+local	UiObj_RemoveChildEntry|local:UiObj_RemoveChildEntry:line26|i	childIndex	keep	The original signed index searches child pointers and shifts following entries left after a match.
+local	UiObj_RemoveChildEntry|local:UiObj_RemoveChildEntry:line26|m	lastChildIndex	keep	The original count-minus-one value bounds compaction and selects the final child slot cleared to zero.
+local	UiObj_ReservePoolSlot|local:UiObj_ReservePoolSlot:line17|i	poolSlotIndex	keep	The original signed index scans 28 records at stride 0xc0 and its incremented value is narrowed into the signed eight-bit reservation tag.

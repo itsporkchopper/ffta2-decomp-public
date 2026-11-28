@@ -1,0 +1,41 @@
+type	UiObj_RequestDestroy|type|O	UiObjectDestroyRequestPrefixView	keep	This 0x7c-byte private prefix preserves raw transition and tree fields while exposing the original destroy-request control bits at 0x78.
+field	UiObj_RequestDestroy|field:O.b0|b0	attached	keep	The original mask-1 test selects immediate destruction for unattached objects and matches attachment writes.
+field	UiObj_RequestDestroy|field:O.b2|b2	visible	keep	The original mask-4 test selects immediate destruction for invisible objects and matches initialized visibility.
+field	UiObj_RequestDestroy|field:O.b5|b5	destroyRequested	keep	The original nonnull request always sets mask 0x20 before its immediate-destroy or hide-tree branch.
+field	UiObj_RequestDestroy|field:V3.a|a	messageId	keep	The original copied template word zero is passed as the message selector to the object handler.
+type	UiObj_RequestDestroy|type|V3	UiObjectDestroyRequestMessage	keep	The original request copies and dispatches this complete twelve-byte template record while retaining both payload words raw.
+param	UiObj_RequestDestroy|param:UiObj_CallHandler|o	object	keep	The original r0 supplies the object whose handler receives the immediate destroy request.
+param	UiObj_RequestDestroy|param:UiObj_Destroy|o	object	keep	The original r0 supplies the same requested object to the immediate destruction receiver.
+param	UiObj_RequestDestroy|param:UiObj_HideTree|o	object	keep	The original r0 supplies the attached visible object to its hide-tree receiver.
+param	UiObj_RequestDestroy|param:UiObj_RequestDestroy|o	object	keep	The original receiver is null-guarded before setting its request bit and selecting destruction or hiding.
+param	UiObj_RequestDestroy|param:UiObj_CallHandler|v	message	keep	The original physical r1 supplies the copied destroy-request message to the object callback.
+local	UiObj_RequestDestroy|local:UiObj_RequestDestroy:line52|v	message	keep	The original local holds the three template words supplied to the request handler.
+field	UiObj_DestroyIfClosed|field:O.f7c|f7c	lifecyclePhase	keep	The original byte at 0x7c is compared with phase 6, written upon closure by segmented-host and unit-growth handlers.
+type	UiObj_DestroyIfClosed|type|O	UiObjectClosePhasePrefixView	keep	This 0x7d-byte private prefix exposes only the checked lifecycle byte with preceding storage retained raw.
+param	UiObj_DestroyIfClosed|param:chk|o	object	keep	The original inline receiver reports closure from lifecycle byte 6 and treats null as closed.
+param	UiObj_DestroyIfClosed|param:UiObj_DestroyIfClosed|o	object	keep	The original receiver is retained until its lifecycle byte equals 6, then destroyed and replaced by null.
+field	UiObj_ReleaseRecord|field:UiObjectReleaseAccess.busy|busy	pooledRecordInUse	keep	The original mask 0x400 identifies pooled in-use records and release clears it instead of freeing their allocation.
+field	UiObj_ReleaseRecord|field:UiObjectReleaseAccess.id|id	poolReservationCode	keep	The original eight-bit reservation tag is cleared together with pool in-use state, matching reservation and initialization writes.
+param	UiObj_ReleaseRecord|param:UiElements_ReleaseStorage|p	elementStorage	keep	The original element-storage release receiver is object plus 0x24.
+param	UiObj_ReleaseRecord|param:UiObj_RemoveFromRegistry|p	object	keep	The original registry-removal receiver is the object address checked against both registry arrays.
+param	UiObj_ReleaseRecord|param:Mem_Free|p	allocation	keep	The original heap-release branch forwards the complete object allocation address to Mem_Free.
+field	UiObj_ReleaseTreeRecords|field:UiObjectTreeAccess.count|count	childCount	keep	The original byte at 0x18 gates descendant traversal and bounds the postorder child-array access.
+param	UiObj_ReleaseTreeRecords|param:UiObj_StepPostorderCursor|n	cursor	keep	The original physical r0 supplies the traversal cursor separately from its visited-object output.
+param	UiObj_ReleaseTreeRecords|param:UiObj_StepPostorderCursor|out	visitedObjectOut	keep	The original physical r1 receives a visited-object address independently of the returned cursor.
+param	UiObj_ReleaseTreeRecords|param:UiObj_ReleaseRecord|o	object	keep	The original release receiver is each visited descendant followed by the tree root.
+param	UiObj_ReleaseTreeRecords|param:UiObj_RemoveChildEntry|n	parentNode	keep	The original parent pointer is saved before root release and forwarded to child-entry removal.
+param	UiObj_ReleaseTreeRecords|param:UiObj_RemoveChildEntry|c	childNode	keep	The original child-removal operand retains the released root address for lookup in its parent array.
+param	UiObj_ReleaseTreeRecords|param:UiObj_ReleaseTreeRecords|self	treeRoot	keep	The original root supplies descendant traversal, root release and subsequent parent-entry removal.
+local	UiObj_ReleaseTreeRecords|local:UiObj_ReleaseTreeRecords:line32|visitedNode	visitedObject	keep	The original stack output receives each postorder object forwarded to record release.
+type	UiObj_SetHitRectsEnabled|type|W	UiObjectHitRectsPrefixView	keep	This 0x90-byte private prefix exposes the original hit-rectangle storage pointer and retains preceding storage raw.
+field	UiObj_SetHitRectsEnabled|field:W.f8c|f8c	hitRectStorage	keep	The original pointer at 0x8c is tested for null and forwarded to HitRects_SetEnabled.
+param	UiObj_SetHitRectsEnabled|param:HitRects_SetEnabled|p	hitRects	keep	The original receiver supplies hit-rectangle storage whose enable byte is written at 0x142.
+param	UiObj_SetHitRectsEnabled|param:HitRects_SetEnabled|b	enabled	keep	The original low-byte argument reaches HitRects_SetEnabled, which stores only its low bit.
+param	UiObj_SetHitRectsEnabled|param:UiObj_SetHitRectsEnabled|w	object	keep	The original null-guarded object supplies the optional hit-rectangle pointer at 0x8c.
+param	UiObj_SetHitRectsEnabled|param:UiObj_SetHitRectsEnabled|b	enabled	keep	The original word input is narrowed to a byte before forwarding rectangle enablement.
+type	UiObj_SetHitTestEnabled|type|W	UiObjectHitTestControlPrefixView	keep	This 0xc8-byte private prefix exposes the original hit-test control bit while retaining other storage raw.
+field	UiObj_SetHitTestEnabled|field:W.flag|flag	hitTestEnabled	keep	The original low input bit replaces mask 0x10 at 0xc4 before rectangle enablement is forwarded.
+param	UiObj_SetHitTestEnabled|param:UiObj_SetHitRectsEnabled|w	object	keep	The original tail call retains the object receiver for the optional hit-rectangle pointer lookup.
+param	UiObj_SetHitTestEnabled|param:UiObj_SetHitRectsEnabled|b	enabled	keep	The original tail call forwards the same byte after the local control-bit update.
+param	UiObj_SetHitTestEnabled|param:UiObj_SetHitTestEnabled|w	object	keep	The original receiver supplies control word 0xc4 and survives unchanged into the tail call.
+param	UiObj_SetHitTestEnabled|param:UiObj_SetHitTestEnabled|b	enabled	keep	The original byte contributes only its low bit to the local field and is forwarded without Boolean normalization.

@@ -1,0 +1,2 @@
+func	func_ov003_02135b84	WorldMap_HandleLayoutBMessage	keep	Original OV003 WorldMap_Init registers this callback through 0x021384f8, its message-1 path builds layout 0xb and its message-8 path refreshes element-zero polygon IDs.
+func	func_ov003_02135c48	WorldMap_HandleAreaViewLayoutCMessage	keep	Original OV003 registration through 0x021384fc installs the layout-0xc callback whose refresh gates visibility on choice zero and the area-view entry/exit flag while forwarding optional effect-slot opacity.

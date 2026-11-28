@@ -1,0 +1,2 @@
+func	func_ov004_021381f0	Auction_HandleRecordChoiceLayout0Message	keep	Original Auction_RunRecordChoiceLoop registers this callback through 0x0213976c, retains its layout-0 object through hide/restore, then requests destruction and waits for registry absence.
+func	func_ov004_0213864c	Auction_HandleRecordChoiceLayout4Message	keep	Original Auction_RunRecordChoiceLoop registers this layout-4 callback through 0x02139774 and sets the 0x8d9c refresh latch that message 8 clears before updating selected-record text.
