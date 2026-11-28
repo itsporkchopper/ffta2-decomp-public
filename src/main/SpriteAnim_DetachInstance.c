@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *List_Remove(void *p);
+extern void *List_Remove(void *listHead);
 
 void SpriteAnim_DetachInstance(u8 *animation)
 {

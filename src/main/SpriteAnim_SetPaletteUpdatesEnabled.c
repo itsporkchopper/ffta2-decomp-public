@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern BOOL SpriteAnim_ArePaletteUpdatesEnabled(void *o);
+extern BOOL SpriteAnim_ArePaletteUpdatesEnabled(void *animation);
 
-BOOL SpriteAnim_SetPaletteUpdatesEnabled(u8 *o, s32 f)
+BOOL SpriteAnim_SetPaletteUpdatesEnabled(u8 *animation, s32 enabled)
 {
-    BOOL r = SpriteAnim_ArePaletteUpdatesEnabled(o);
-    if (f != 0) {
-        *(u32 *)(o + 0x144) &= ~0x20000;
+    BOOL previouslyEnabled = SpriteAnim_ArePaletteUpdatesEnabled(animation);
+    if (enabled != 0) {
+        *(u32 *)(animation + 0x144) &= ~0x20000;
     } else {
-        *(u32 *)(o + 0x144) |= 0x20000;
+        *(u32 *)(animation + 0x144) |= 0x20000;
     }
-    return r;
+    return previouslyEnabled;
 }

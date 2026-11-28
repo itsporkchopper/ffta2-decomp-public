@@ -1,6 +1,6 @@
 ; RtcWaitBusy: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern data_02120a78
+    .extern gRtcRequestLockWaitBase
     .global RtcWaitBusy
     .type RtcWaitBusy, @function
     .arm
@@ -12,5 +12,5 @@ RtcWaitBusy:
     beq .L_0200f1b0
     bx lr
 .L_0200f1c0:
-    .word data_02120a78
+    .word gRtcRequestLockWaitBase
     .size RtcWaitBusy, .-RtcWaitBusy

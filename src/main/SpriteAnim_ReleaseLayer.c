@@ -8,8 +8,8 @@ extern void *List_Remove(void *listHead, void *node);
 extern void FileEntry_Close(void *fileEntry);
 extern void Mem_Free(void *allocation);
 extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
-extern void SpriteAnim_FreeTextureRange(void *manager, u32 v);
-extern void SpriteAnim_FreePaletteRange(void *manager, u32 v);
+extern void SpriteAnim_FreeTextureRange(void *manager, u32 rangeStart);
+extern void SpriteAnim_FreePaletteRange(void *manager, u32 rangeStart);
 
 typedef void (*SpriteRangeFreeCallback)(u32);
 

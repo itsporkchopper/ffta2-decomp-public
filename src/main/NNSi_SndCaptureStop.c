@@ -2,7 +2,7 @@
 extern struct { u32 f0; u8 pad[0x44]; u32 f48; } gNnsSoundCaptureThreadCreatedFlag;
 typedef struct G { u32 f0; u32 f4; u8 pad[0x18]; u32 f20; u32 f24; s32 f28; s32 f2c; } G;
 extern G gNnsSoundCaptureActive;
-extern u8 data_0212477c[];
+extern u8 gNnsSoundCaptureStopMessageQueueBase[];
 extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
 extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_FlushCommand(u32 a);
@@ -24,7 +24,7 @@ void NNSi_SndCaptureStop(void)
         r = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(r);
-        while (OS_ReceiveMessage(data_0212477c, 0, 0) != 0) {
+        while (OS_ReceiveMessage(gNnsSoundCaptureStopMessageQueueBase, 0, 0) != 0) {
         }
     }
     if (g->f28 != 0) NNS_SndUnlockCapture(g->f28);

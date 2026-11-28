@@ -1,26 +1,26 @@
 #include "types.h"
 
-extern void SpriteAnim_QueueAllTextureUploads(void *p);
-extern void SpriteAnim_InvalidatePaletteUploads(void *p);
+extern void SpriteAnim_QueueAllTextureUploads(void *manager);
+extern void SpriteAnim_InvalidatePaletteUploads(void *animation);
 
-typedef struct N {
-    struct N *next;
-} N;
+typedef struct SpriteAnimGraphicsUploadListLink {
+    struct SpriteAnimGraphicsUploadListLink *next;
+} SpriteAnimGraphicsUploadListLink;
 
 typedef struct {
     u8 pad[0x5fa4];
-    N *fa4;
-} G;
+    SpriteAnimGraphicsUploadListLink *activeAnimations;
+} SpriteAnimGraphicsUploadManagerPrefixView;
 
-void SpriteAnim_RequestAllGraphicsUploads(G *g)
+void SpriteAnim_RequestAllGraphicsUploads(SpriteAnimGraphicsUploadManagerPrefixView *manager)
 {
-    N *n;
-    SpriteAnim_QueueAllTextureUploads(g);
-    n = g->fa4;
+    SpriteAnimGraphicsUploadListLink *animation;
+    SpriteAnim_QueueAllTextureUploads(manager);
+    animation = manager->activeAnimations;
     goto c;
 b:
-    SpriteAnim_InvalidatePaletteUploads(n);
-    n = n->next;
+    SpriteAnim_InvalidatePaletteUploads(animation);
+    animation = animation->next;
 c:
-    if (n != 0) goto b;
+    if (animation != 0) goto b;
 }

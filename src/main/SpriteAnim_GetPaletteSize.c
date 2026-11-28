@@ -1,8 +1,8 @@
 #include "types.h"
 
-u32 SpriteAnim_GetPaletteSize(u32 a)
+u32 SpriteAnim_GetPaletteSize(u32 paletteSizeCode)
 {
-    switch (a) {
+    switch (paletteSizeCode) {
     case 0:
         return 0x40;
     case 1:

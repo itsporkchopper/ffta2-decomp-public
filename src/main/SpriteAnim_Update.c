@@ -1,32 +1,32 @@
 #include "types.h"
 
-extern u32 SpriteAnim_ResolveDirectionBank(void *e, u32 b);
-extern u32 SpriteAnim_GetLayerResourceIds(void *e, s32 i, u16 *a, u16 *b);
-extern u32 List_FindByKey(void *l, u32 k);
+extern u32 SpriteAnim_ResolveDirectionBank(void *animation, u32 requestedBank);
+extern u32 SpriteAnim_GetLayerResourceIds(void *animation, s32 layerIndex, u16 *resourceIdOut, u16 *animationIdOut);
+extern u32 List_FindByKey(void *listHead, u32 entryKey);
 extern s32 EventScript_GetNormalSpriteAnimationStepOverride(void);
-extern u32 SpriteAnimLayer_Update(void *g, void *p, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u32 SpriteAnimLayer_Update(void *manager, void *layer, u32 a, u32 b, u32 flags, u32 paletteOverride, u32 skipResourceUpdates);
 
 typedef struct {
     u8 pad[0x3dc0];
-    void *f3dc0;
-} C;
+    void *animationEntries;
+} SpriteAnimUpdateResourceCachePrefixView;
 
 typedef struct {
     u8 pad[0x5fa0];
-    C *fa0;
-} G;
+    SpriteAnimUpdateResourceCachePrefixView *resourceCache;
+} SpriteAnimUpdateManagerPrefixView;
 
 typedef struct {
     u8 pad[0x10];
-    u32 tab[2][4];
+    u32 directionLayerEntries[2][4];
     u8 pad2[0x140 - 0x30];
-    s16 f140;
-    u8 f142;
-    u8 f143;
-    u32 f144;
+    s16 layerCount;
+    u8 cachedDirection;
+    u8 direction;
+    u32 animationFlags;
     u8 pad3[0x14c - 0x148];
-    u32 f14c;
-} E;
+    u32 paletteOverrideAddress;
+} SpriteAnimUpdateAnimationPrefixView;
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -35,84 +35,84 @@ typedef struct {
 
 
 
-void SpriteAnim_Update(G *g, E *e)
+void SpriteAnim_Update(SpriteAnimUpdateManagerPrefixView *manager, SpriteAnimUpdateAnimationPrefixView *animation)
 {
-    u32 flags = e->f144;
-    u32 w;
+    u32 flags = animation->animationFlags;
+    u32 directionBank;
     s32 n2;
-    u32 ok2;
-    u32 B;
+    u32 allLayersAtEnd;
+    u32 layerIndex;
     u32 A;
-    u32 C;
-    u32 ok1;
-    u32 v;
-    u16 x, y;
+    u32 layerUpdateFlags;
+    u32 allLayerEntriesReady;
+    u32 animationEntryAddress;
+    u16 resourceId, animationId;
     u32 key;
-    u32 res;
+    u32 layerUpdateResult;
 
-    w = SpriteAnim_ResolveDirectionBank(e, e->f143);
-    if ((e->f144 & 0x1000) == 0) {
-        B = A = 0;
-        ok1 = 1;
+    directionBank = SpriteAnim_ResolveDirectionBank(animation, animation->direction);
+    if ((animation->animationFlags & 0x1000) == 0) {
+        layerIndex = A = 0;
+        allLayerEntriesReady = 1;
         goto lc;
     lb:
-        v = e->tab[w][B];
-        if (v == 0xffffffff) goto lnext;
-        if (v == 0) {
-            SpriteAnim_GetLayerResourceIds(e, A, &x, &y);
-            if ((s32)B > 0 && (e->f144 & 0x20000000)) {
-                key = ((y << 8) | ((w & 3) << 4) | 1) | (x << 16);
+        animationEntryAddress = animation->directionLayerEntries[directionBank][layerIndex];
+        if (animationEntryAddress == 0xffffffff) goto lnext;
+        if (animationEntryAddress == 0) {
+            SpriteAnim_GetLayerResourceIds(animation, A, &resourceId, &animationId);
+            if ((s32)layerIndex > 0 && (animation->animationFlags & 0x20000000)) {
+                key = ((animationId << 8) | ((directionBank & 3) << 4) | 1) | (resourceId << 16);
             } else {
-                key = (B | ((y << 8) | ((w & 3) << 4))) | (x << 16);
+                key = (layerIndex | ((animationId << 8) | ((directionBank & 3) << 4))) | (resourceId << 16);
             }
-            e->tab[w][B] = (u32)List_FindByKey(g->fa0->f3dc0, key);
-            v = e->tab[w][B];
-            if (v == 0) ok1 = 0;
+            animation->directionLayerEntries[directionBank][layerIndex] = (u32)List_FindByKey(manager->resourceCache->animationEntries, key);
+            animationEntryAddress = animation->directionLayerEntries[directionBank][layerIndex];
+            if (animationEntryAddress == 0) allLayerEntriesReady = 0;
         }
-        if (v != 0) {
-            u8 *p = (u8 *)e + A * 0x44;
-            *(u32 *)(p + 0x30) = v;
-            *(u16 *)(p + 0x58) = 0xffff;
-            p[0x5a] = 0xff;
+        if (animationEntryAddress != 0) {
+            u8 *layerStorageBase = (u8 *)animation + A * 0x44;
+            *(u32 *)(layerStorageBase + 0x30) = animationEntryAddress;
+            *(u16 *)(layerStorageBase + 0x58) = 0xffff;
+            layerStorageBase[0x5a] = 0xff;
         }
         A++;
     lnext:
-        B++;
+        layerIndex++;
     lc:
-        if (B < 4) goto lb;
-        if (ok1 == 0) return;
-        e->f144 = (e->f144 | 0x1000) & ~0x10000000;
+        if (layerIndex < 4) goto lb;
+        if (allLayerEntriesReady == 0) return;
+        animation->animationFlags = (animation->animationFlags | 0x1000) & ~0x10000000;
     }
-    if ((e->f144 & 1) == 0) return;
-    if (EventScript_GetNormalSpriteAnimationStepOverride() == 0 && (e->f144 & 0x18000000) == 0x18000000) {
+    if ((animation->animationFlags & 1) == 0) return;
+    if (EventScript_GetNormalSpriteAnimationStepOverride() == 0 && (animation->animationFlags & 0x18000000) == 0x18000000) {
         goto done;
     }
-    n2 = e->f140;
-    ok2 = 1;
-    if (n2 < 2) ok2 = 1;
-    B = 0;
+    n2 = animation->layerCount;
+    allLayersAtEnd = 1;
+    if (n2 < 2) allLayersAtEnd = 1;
+    layerIndex = 0;
     goto kc;
 kb:
-    C = flags;
-    if (B != 0) C = C & ~0x20000;
-    A = ((e->f144 & 0xc000000) == 0x4000000) ? 1 : 0;
+    layerUpdateFlags = flags;
+    if (layerIndex != 0) layerUpdateFlags = layerUpdateFlags & ~0x20000;
+    A = ((animation->animationFlags & 0xc000000) == 0x4000000) ? 1 : 0;
     if (EventScript_GetNormalSpriteAnimationStepOverride() != 0) A = 0;
 again:
-    res = SpriteAnimLayer_Update(g, (u8 *)e + 0x30 + B * 0x44, (e->f144 & 0x800) ? 1 : 0, (B == 0) ? 0 : (A, 1),
-                        C | ((B == 0) ? 0x10000 : 0), (B != 0) ? 0 : e->f14c, A);
+    layerUpdateResult = SpriteAnimLayer_Update(manager, (u8 *)animation + 0x30 + layerIndex * 0x44, (animation->animationFlags & 0x800) ? 1 : 0, (layerIndex == 0) ? 0 : (A, 1),
+                        layerUpdateFlags | ((layerIndex == 0) ? 0x10000 : 0), (layerIndex != 0) ? 0 : animation->paletteOverrideAddress, A);
     if (A != 0) {
         A = 0;
         goto again;
     }
-    if (B == 0 && (res & 1)) {
-        e->f144 |= 0x100;
-        e->f142 = e->f143;
+    if (layerIndex == 0 && (layerUpdateResult & 1)) {
+        animation->animationFlags |= 0x100;
+        animation->cachedDirection = animation->direction;
     }
-    if ((res & 2) == 0) ok2 = 0;
-    B++;
+    if ((layerUpdateResult & 2) == 0) allLayersAtEnd = 0;
+    layerIndex++;
 kc:
-    if ((s32)B < e->f140) goto kb;
-    if (ok2 != 0) e->f144 |= 0x80;
+    if ((s32)layerIndex < animation->layerCount) goto kb;
+    if (allLayersAtEnd != 0) animation->animationFlags |= 0x80;
 done:
-    e->f144 ^= 0x10000000;
+    animation->animationFlags ^= 0x10000000;
 }

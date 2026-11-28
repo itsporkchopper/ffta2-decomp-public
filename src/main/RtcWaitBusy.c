@@ -1,3 +1,3 @@
 #include "types.h"
-extern u32 data_02120a78;
-void RtcWaitBusy(void) { volatile u32 *p = (volatile u32 *)&data_02120a78; while (*p == 1) {} }
+extern u32 gRtcRequestLockWaitBase;
+void RtcWaitBusy(void) { volatile u32 *p = (volatile u32 *)&gRtcRequestLockWaitBase; while (*p == 1) {} }

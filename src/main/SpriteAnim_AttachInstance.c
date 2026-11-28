@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *List_Append(void *p);
+extern void *List_Append(void *listHead);
 
 void SpriteAnim_AttachInstance(u8 *animation)
 {

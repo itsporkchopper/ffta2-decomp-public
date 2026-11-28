@@ -5,7 +5,7 @@ typedef struct {
     u32 animationEntryAddress, pieceTableAddress, currentCommandAddress; u8 *graphicsRequest; SpriteAnimTransferRangeState textureRange; SpriteAnimTransferRangeState paletteRange; u16 loadedGraphicsId; u8 loadedPaletteIndex; u8 p0[5]; u8 nextCommandIndex; u8 p1; u16 commandElapsed, commandDuration; u8 p2[0x44 - 0x36];
 } SpriteAnimTransferLayerView;
 typedef struct {
-    u8 p0[0x30]; SpriteAnimTransferLayerView layerStates[4]; u8 p1[0x140 - 0x30 - 4 * 0x44]; s16 layerCount; u8 p2[0x144 - 0x142]; u32 animationFlags; u8 p3[4]; u32 paletteOverrideAddress; u32 f150;
+    u8 p0[0x30]; SpriteAnimTransferLayerView layerStates[4]; u8 p1[0x140 - 0x30 - 4 * 0x44]; s16 layerCount; u8 p2[0x144 - 0x142]; u32 animationFlags; u8 p3[4]; u32 paletteOverrideAddress; u32 instancesAddress;
 } SpriteAnimationRenderTransferView;
 typedef struct {
     u8 p0[0x5fa0]; u8 *resourceCache; u8 p1[0x5fc0 - 0x5fa4]; void (*freeTextureRangeCallback)(u32); void (*freePaletteRangeCallback)(u32);
@@ -26,8 +26,8 @@ void SpriteAnim_TransferRenderState(SpriteAnimTransferManagerPrefixView *manager
     if (sourceAnimation->animationFlags & 0x100000) return;
     if (destinationAnimation->animationFlags & 0x100000) return;
     if (destinationAnimation == sourceAnimation) return;
-    destinationAnimation->f150 = sourceAnimation->f150;
-    sourceAnimation->f150 = 0;
+    destinationAnimation->instancesAddress = sourceAnimation->instancesAddress;
+    sourceAnimation->instancesAddress = 0;
     sourceLayers = sourceAnimation->layerStates;
     destinationLayers = destinationAnimation->layerStates;
     layerIndex = 0;

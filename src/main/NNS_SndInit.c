@@ -15,7 +15,7 @@ typedef struct {
 
 extern S data_021219c0;
 extern u8 gNnsSoundPreSleepCallback[];
-extern u8 data_021219dc[];
+extern u8 gNnsSoundPostSleepCallbackStorageBase[];
 extern void SND_Init(void);
 extern void PM_PrependPreSleepCallback(void *p);
 extern void PM_AppendPostSleepCallback(void *p);
@@ -37,7 +37,7 @@ void NNS_SndInit(void)
     data_021219c0.f1c = (u32)NnsSound_EndSleep;
     data_021219c0.f20 = 0;
     PM_PrependPreSleepCallback(gNnsSoundPreSleepCallback);
-    PM_AppendPostSleepCallback(data_021219dc);
+    PM_AppendPostSleepCallback(gNnsSoundPostSleepCallbackStorageBase);
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();

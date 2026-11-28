@@ -7,8 +7,8 @@ typedef struct P {
 
 typedef struct {
     u8 pad[0x5fa4];
-    P *fa4;
-} G;
+    P *activeAnimations;
+} SpriteAnimFrameLoadManagerPrefixView;
 
 typedef struct {
     u32 w[0x11];
@@ -18,25 +18,25 @@ typedef struct {
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-void SpriteAnim_OnFrameGraphicsLoaded(u32 a, G *g)
+void SpriteAnim_OnFrameGraphicsLoaded(u32 completedGraphicsRequest, SpriteAnimFrameLoadManagerPrefixView *manager)
 {
-    s32 o;
-    P *p;
-    u32 z;
-    s32 j;
-    p = g->fa4;
-    z = 0;
+    s32 layerByteOffset;
+    P *animation;
+    u32 zeroValue;
+    s32 layerIndex;
+    animation = manager->activeAnimations;
+    zeroValue = 0;
     goto co;
 bo:
-    j = z;
+    layerIndex = zeroValue;
     goto ci;
 bi:
-    o = j * 0x44;
-    j++;
-    if (a == *(u32 *)((u8 *)p + 0x3c + o)) *(u32 *)((u8 *)p + 0x3c + o) = z;
+    layerByteOffset = layerIndex * 0x44;
+    layerIndex++;
+    if (completedGraphicsRequest == *(u32 *)((u8 *)animation + 0x3c + layerByteOffset)) *(u32 *)((u8 *)animation + 0x3c + layerByteOffset) = zeroValue;
 ci:
-    if (j < *(s16 *)((u8 *)p + 0x140)) goto bi;
-    p = p->next;
+    if (layerIndex < *(s16 *)((u8 *)animation + 0x140)) goto bi;
+    animation = animation->next;
 co:
-    if (p != 0) goto bo;
+    if (animation != 0) goto bo;
 }

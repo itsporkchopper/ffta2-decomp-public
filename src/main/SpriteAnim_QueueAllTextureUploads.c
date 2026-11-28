@@ -1,24 +1,24 @@
 #include "types.h"
 
-extern void SpriteAnim_QueueTextureUploads(void *p);
+extern void SpriteAnim_QueueTextureUploads(void *animation);
 
-typedef struct N {
-    struct N *next;
-} N;
+typedef struct SpriteAnimTextureUploadListLink {
+    struct SpriteAnimTextureUploadListLink *next;
+} SpriteAnimTextureUploadListLink;
 
 typedef struct {
     u8 pad[0x5fa4];
-    N *fa4;
-} G;
+    SpriteAnimTextureUploadListLink *activeAnimations;
+} SpriteAnimTextureUploadManagerPrefixView;
 
-u32 SpriteAnim_QueueAllTextureUploads(G *g)
+u32 SpriteAnim_QueueAllTextureUploads(SpriteAnimTextureUploadManagerPrefixView *manager)
 {
-    N *n = g->fa4;
+    SpriteAnimTextureUploadListLink *animation = manager->activeAnimations;
     goto c;
 b:
-    SpriteAnim_QueueTextureUploads(n);
-    n = n->next;
+    SpriteAnim_QueueTextureUploads(animation);
+    animation = animation->next;
 c:
-    if (n != 0) goto b;
+    if (animation != 0) goto b;
     return 1;
 }
