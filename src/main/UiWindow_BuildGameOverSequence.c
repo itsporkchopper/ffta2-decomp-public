@@ -1,77 +1,77 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0;
-    u32 f4;
+    u32 firstResourcePathFormat;
+    u32 secondResourcePathFormat;
     u8 pad[0x1c - 8];
-    void *f1c;
-} Q;
+    void *requestOwner;
+} UiGameOverDisplayRequestParametersView;
 
 typedef struct {
-    u8 b0;
-    void *f4;
+    u8 requestSlotIndex;
+    void *createRequestCallback;
     u32 f8;
-    u16 hc;
+    u16 drawPriorityOffset;
     u8 be;
     u8 bf;
-    Q *f10;
-} R;
+    UiGameOverDisplayRequestParametersView *requestParameters;
+} UiGameOverCreateRequestCommandView;
 
 typedef struct {
     u8 pad[0x170];
-    R r;
-    Q q;
+    UiGameOverCreateRequestCommandView createRequestCommand;
+    UiGameOverDisplayRequestParametersView displayRequestParameters;
     u8 pad1a4[0x1a4 - 0x1a4];
-    u32 f1a4;
-    u16 h1a8;
-    u16 h1aa;
-} O;
+    u32 soundPlayerAddress;
+    u16 targetVolumePercent;
+    u16 fadeStepCount;
+} UiGameOverSequencePrefixView;
 
 extern u32 gUiWindowSharedTextChoiceAndSequenceStorage[];
 extern void UiWindow_CreateAndOpenResourceRequestDisplay();
-extern u32 EventAudio_GetPlayer(s32 v);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void UiSequence_SetCommandBuffer(void *o, void *p, s32 n);
-extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
-extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
-extern void UiObj_ShowTree(void *o);
+extern u32 EventAudio_GetPlayer(s32 playerIndex);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void UiSequence_SetCommandBuffer(void *sequenceObject, void *commandBuffer, s32 commandCapacity);
+extern void UiSequence_AppendCommand(void *sequenceObject, s32 commandType, u32 operand);
+extern void UiObj_SetRect(void *object, u16 xPosition, u16 yPosition, s32 width, u16 height);
+extern void UiObj_ShowTree(void *object);
 
-void UiWindow_BuildGameOverSequence(O *o)
+void UiWindow_BuildGameOverSequence(UiGameOverSequencePrefixView *sequenceWindow)
 {
-    Q *q = &o->q;
-    R *r;
-    u32 t;
+    UiGameOverDisplayRequestParametersView *displayRequestParameters = &sequenceWindow->displayRequestParameters;
+    UiGameOverCreateRequestCommandView *createRequestCommand;
+    u32 soundPlayerAddress;
 
-    MI_CpuFill8(q, 0, 0x20);
-    q->f0 = gUiWindowSharedTextChoiceAndSequenceStorage[0x12];
-    q->f4 = gUiWindowSharedTextChoiceAndSequenceStorage[0x13];
-    q->f1c = o;
-    r = &o->r;
-    r->b0 = 0;
-    r->f4 = UiWindow_CreateAndOpenResourceRequestDisplay;
-    r->f8 = 0;
-    r->hc = 0;
-    r->be = 0x20;
-    r->bf = 0;
-    r->f10 = q;
-    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xb0, 0x18);
-    t = EventAudio_GetPlayer(0);
-    o->f1a4 = t;
-    o->h1a8 = 0;
-    o->h1aa = 0xb4;
-    UiSequence_AppendCommand(o, 0xb, (u32)&o->r);
-    UiSequence_AppendCommand(o, 0xe, 0x30000);
-    UiSequence_AppendCommand(o, 0x15, t);
-    UiSequence_AppendCommand(o, 5, 0x21c);
-    UiSequence_AppendCommand(o, 0x11, 0);
-    UiSequence_AppendCommand(o, 7, 0x5640003);
-    UiSequence_AppendCommand(o, 0x12, 0);
-    UiSequence_AppendCommand(o, 0x17, (u32)&o->f1a4);
-    UiSequence_AppendCommand(o, 5, 0x78);
-    UiSequence_AppendCommand(o, 0x18, 0x3c0301);
-    UiSequence_AppendCommand(o, 5, 0x3c);
-    UiSequence_AppendCommand(o, 0xd, 0);
-    UiSequence_AppendCommand(o, 0xa, 0);
-    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-    UiObj_ShowTree(o);
+    MI_CpuFill8(displayRequestParameters, 0, 0x20);
+    displayRequestParameters->firstResourcePathFormat = gUiWindowSharedTextChoiceAndSequenceStorage[0x12];
+    displayRequestParameters->secondResourcePathFormat = gUiWindowSharedTextChoiceAndSequenceStorage[0x13];
+    displayRequestParameters->requestOwner = sequenceWindow;
+    createRequestCommand = &sequenceWindow->createRequestCommand;
+    createRequestCommand->requestSlotIndex = 0;
+    createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenResourceRequestDisplay;
+    createRequestCommand->f8 = 0;
+    createRequestCommand->drawPriorityOffset = 0;
+    createRequestCommand->be = 0x20;
+    createRequestCommand->bf = 0;
+    createRequestCommand->requestParameters = displayRequestParameters;
+    UiSequence_SetCommandBuffer(sequenceWindow, (u8 *)sequenceWindow + 0xb0, 0x18);
+    soundPlayerAddress = EventAudio_GetPlayer(0);
+    sequenceWindow->soundPlayerAddress = soundPlayerAddress;
+    sequenceWindow->targetVolumePercent = 0;
+    sequenceWindow->fadeStepCount = 0xb4;
+    UiSequence_AppendCommand(sequenceWindow, 0xb, (u32)&sequenceWindow->createRequestCommand);
+    UiSequence_AppendCommand(sequenceWindow, 0xe, 0x30000);
+    UiSequence_AppendCommand(sequenceWindow, 0x15, soundPlayerAddress);
+    UiSequence_AppendCommand(sequenceWindow, 5, 0x21c);
+    UiSequence_AppendCommand(sequenceWindow, 0x11, 0);
+    UiSequence_AppendCommand(sequenceWindow, 7, 0x5640003);
+    UiSequence_AppendCommand(sequenceWindow, 0x12, 0);
+    UiSequence_AppendCommand(sequenceWindow, 0x17, (u32)&sequenceWindow->soundPlayerAddress);
+    UiSequence_AppendCommand(sequenceWindow, 5, 0x78);
+    UiSequence_AppendCommand(sequenceWindow, 0x18, 0x3c0301);
+    UiSequence_AppendCommand(sequenceWindow, 5, 0x3c);
+    UiSequence_AppendCommand(sequenceWindow, 0xd, 0);
+    UiSequence_AppendCommand(sequenceWindow, 0xa, 0);
+    UiObj_SetRect(sequenceWindow, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(sequenceWindow);
 }

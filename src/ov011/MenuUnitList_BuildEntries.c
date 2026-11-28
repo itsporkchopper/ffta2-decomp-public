@@ -2,38 +2,38 @@
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-} Sub;
+    u16 equipmentItemIds[5];
+} MenuUnitEquipmentSourcePrefixView;
 
 typedef struct {
-    Sub *p0;
+    MenuUnitEquipmentSourcePrefixView *unit;
     u8 pad4[0x5c - 4];
-    u16 h5c[5];
+    u16 equipmentItemIdsSnapshot[5];
     u16 h66;
-    u16 h68;
-    u16 h6a;
+    u16 rAbilityIdSnapshot;
+    u16 pAbilityIdSnapshot;
     u8 b6c;
     u8 b6d;
-    u8 b6e;
-    u8 b6f;
-} Ent;
+    u8 tileX;
+    u8 tileY;
+} MenuUnitListBuildEntryView;
 
 typedef struct {
     u8 pad0[8];
-    Ent *e8;
-    Ent *ec;
-    void *p10;
+    MenuUnitListBuildEntryView *entries;
+    MenuUnitListBuildEntryView *extraEntry;
+    void *animationManager;
     u8 pad14[4];
-    void *p18;
+    void *paletteOverrideBuffer;
     u8 pad1c[0x24 - 0x1c];
     u8 b24[0x144 - 0x24];
-    s8 b144;
-    s8 b145;
-    s8 b146;
-    s8 b147;
-} G;
+    s8 selectedEntryIndex;
+    s8 entryCount;
+    s8 spriteCreationCursor;
+    s8 spriteCreationBatchSpan;
+} MenuUnitListBuildContextPrefixView;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuUnitListBuildContextPrefixView gMenuUnitListRuntimeHeader;
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 UnitSort_GetComparator(s32);
@@ -46,68 +46,68 @@ extern void ItemInfo_ShowEquipment(s32);
 extern u32 Unit_GetProperty(void *, s32);
 
 #pragma opt_lifetimes off
-void MenuUnitList_BuildEntries(s32 arg) {
-    G *g = &gMenuUnitListRuntimeHeader;
-    u32 src[24];
-    u32 dst[24];
-    u8 buf[0x64];
-    s32 size;
-    s32 sg;
-    s32 m;
-    Ent *e;
-    s32 i;
-    g->b145 = UnitList_CollectUnits(6, 0, src, 0x18);
-    g->b144 = 0;
-    MI_CpuFill8(dst, 0, 0x60);
-    i = 0;
+void MenuUnitList_BuildEntries(s32 requestedBatchSpan) {
+    MenuUnitListBuildContextPrefixView *listContext = &gMenuUnitListRuntimeHeader;
+    u32 collectedUnits[24];
+    u32 sortedUnits[24];
+    u8 sortWorkspace[0x64];
+    s32 signedAllocationByteCount;
+    s32 allocateFromFront;
+    s32 entryStorageByteCount;
+    MenuUnitListBuildEntryView *entry;
+    s32 entryIndex;
+    listContext->entryCount = UnitList_CollectUnits(6, 0, collectedUnits, 0x18);
+    listContext->selectedEntryIndex = 0;
+    MI_CpuFill8(sortedUnits, 0, 0x60);
+    entryIndex = 0;
     goto c1;
 b1:
-    dst[i] = src[i];
-    i++;
+    sortedUnits[entryIndex] = collectedUnits[entryIndex];
+    entryIndex++;
 c1:
-    if (i < g->b145) goto b1;
-    Array_SortRecordsWithWorkspace(buf, dst, 4, g->b145, UnitSort_GetComparator(1));
-    m = (g->b145 + 2) * 0x70;
-    size = m; sg = m < 0 ? 0 : (size = m, 1);
-    g->e8 = Mem_AllocFromHeap(7, size >= 0 ? size : -size, 2, sg);
-    MI_CpuFill8(g->e8, 0, size);
-    g->p10 = MenuSprites_GetAnimationManager();
-    i = 0;
-    g->p18 = 0;
-    g->ec = 0;
-    e = g->e8;
+    if (entryIndex < listContext->entryCount) goto b1;
+    Array_SortRecordsWithWorkspace(sortWorkspace, sortedUnits, 4, listContext->entryCount, UnitSort_GetComparator(1));
+    entryStorageByteCount = (listContext->entryCount + 2) * 0x70;
+    signedAllocationByteCount = entryStorageByteCount; allocateFromFront = entryStorageByteCount < 0 ? 0 : (signedAllocationByteCount = entryStorageByteCount, 1);
+    listContext->entries = Mem_AllocFromHeap(7, signedAllocationByteCount >= 0 ? signedAllocationByteCount : -signedAllocationByteCount, 2, allocateFromFront);
+    MI_CpuFill8(listContext->entries, 0, signedAllocationByteCount);
+    listContext->animationManager = MenuSprites_GetAnimationManager();
+    entryIndex = 0;
+    listContext->paletteOverrideBuffer = 0;
+    listContext->extraEntry = 0;
+    entry = listContext->entries;
     goto c2;
 b2:
-    e->p0 = (Sub *)dst[i];
-    e->b6e = i % 6;
-    e->b6f = (i / 6) * 2 + 2;
-    if (e->p0 != 0) {
-        s32 j = 0;
+    entry->unit = (MenuUnitEquipmentSourcePrefixView *)sortedUnits[entryIndex];
+    entry->tileX = entryIndex % 6;
+    entry->tileY = (entryIndex / 6) * 2 + 2;
+    if (entry->unit != 0) {
+        s32 equipmentSlotIndex = 0;
         goto c3;
 b3:
-        e->h5c[j] = e->p0->h44[j];
-        j++;
+        entry->equipmentItemIdsSnapshot[equipmentSlotIndex] = entry->unit->equipmentItemIds[equipmentSlotIndex];
+        equipmentSlotIndex++;
 c3:
-        if (j < 5) goto b3;
-        e->h68 = Unit_GetProperty(e->p0, 0x28);
-        e->h6a = Unit_GetProperty(e->p0, 0x29);
+        if (equipmentSlotIndex < 5) goto b3;
+        entry->rAbilityIdSnapshot = Unit_GetProperty(entry->unit, 0x28);
+        entry->pAbilityIdSnapshot = Unit_GetProperty(entry->unit, 0x29);
     }
-    i++;
-    e++;
+    entryIndex++;
+    entry++;
 c2:
-    if (i < g->b145) goto b2;
+    if (entryIndex < listContext->entryCount) goto b2;
     if (PartyMenu_GetEntryMode() == 1) {
-        Ent *x = (Ent *)((u8 *)g->e8 + g->b145 * 0x70);
-        x->p0 = (Sub *)g->b24;
-        x->b6e = 0;
-        x->b6f = 0;
-        g->ec = x;
-        g->b144 = g->b145;
-        g->b145 = g->b145 + 1;
+        MenuUnitListBuildEntryView *extraEntry = (MenuUnitListBuildEntryView *)((u8 *)listContext->entries + listContext->entryCount * 0x70);
+        extraEntry->unit = (MenuUnitEquipmentSourcePrefixView *)listContext->b24;
+        extraEntry->tileX = 0;
+        extraEntry->tileY = 0;
+        listContext->extraEntry = extraEntry;
+        listContext->selectedEntryIndex = listContext->entryCount;
+        listContext->entryCount = listContext->entryCount + 1;
     }
-    ItemInfo_SetUnit(*(void **)((u8 *)g->e8 + g->b144 * 0x70));
+    ItemInfo_SetUnit(*(void **)((u8 *)listContext->entries + listContext->selectedEntryIndex * 0x70));
     ItemInfo_ShowEquipment(-1);
-    g->b146 = 0;
-    if (arg > g->b145) arg = g->b145;
-    g->b147 = arg;
+    listContext->spriteCreationCursor = 0;
+    if (requestedBatchSpan > listContext->entryCount) requestedBatchSpan = listContext->entryCount;
+    listContext->spriteCreationBatchSpan = requestedBatchSpan;
 }

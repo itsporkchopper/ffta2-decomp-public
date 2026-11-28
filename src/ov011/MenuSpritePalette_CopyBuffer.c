@@ -2,24 +2,24 @@
 
 typedef struct {
     u8 pad0[4];
-    u8 b4[0x58 - 4];
-    void *p58;
+    u8 projectionInstance[0x58 - 4];
+    void *animation;
     u8 pad5c[0x70 - 0x5c];
-} Ent;
+} MenuSpritePaletteCopyEntryView;
 
 typedef struct {
     u8 pad0[8];
-    Ent *e8;
+    MenuSpritePaletteCopyEntryView *entries;
     u8 pad0c[4];
-    void *p10;
+    void *animationManager;
     u8 pad14[4];
-    void *p18;
+    void *paletteOverrideBuffer;
     u8 pad1c[0x145 - 0x1c];
     u8 pad145[3];
-    s8 b148;
-} G;
+    s8 tintCounter;
+} MenuSpritePaletteCopyRuntimePrefixView;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuSpritePaletteCopyRuntimePrefixView gMenuUnitListRuntimeHeader;
 extern s32 SpriteAnim_GetPaletteData(void *, void *, void *);
 extern void Mem_Free(void *);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -27,22 +27,22 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void SpriteAnim_SetPaletteOverrideBuffer(void *, void *, void *, s32);
 
 s32 MenuSpritePalette_CopyBuffer(void) {
-    G *g = &gMenuUnitListRuntimeHeader;
-    Ent *e = &g->e8[((s8 *)g)[0x145] + 1];
-    s32 v;
-    void *buf;
-    s32 sg, m;
-    if (e->p58 == 0) return 1;
-    v = SpriteAnim_GetPaletteData(g->p10, e->p58, &buf);
-    if (v == 0) return 0;
-    if (g->p18 != 0) {
-        Mem_Free(g->p18);
-        g->p18 = 0;
+    MenuSpritePaletteCopyRuntimePrefixView *runtime = &gMenuUnitListRuntimeHeader;
+    MenuSpritePaletteCopyEntryView *stagingEntry = &runtime->entries[((s8 *)runtime)[0x145] + 1];
+    s32 paletteByteCount;
+    void *sourcePaletteData;
+    s32 allocateFromFront, signedAllocationByteCount;
+    if (stagingEntry->animation == 0) return 1;
+    paletteByteCount = SpriteAnim_GetPaletteData(runtime->animationManager, stagingEntry->animation, &sourcePaletteData);
+    if (paletteByteCount == 0) return 0;
+    if (runtime->paletteOverrideBuffer != 0) {
+        Mem_Free(runtime->paletteOverrideBuffer);
+        runtime->paletteOverrideBuffer = 0;
     }
-    m = v; sg = v < 0 ? 0 : (m = v, 1);
-    g->p18 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, sg);
-    g->b148 = -2;
-    MI_CpuCopy8(buf, g->p18, v);
-    SpriteAnim_SetPaletteOverrideBuffer(g->p10, e->p58, g->p18, 0);
+    signedAllocationByteCount = paletteByteCount; allocateFromFront = paletteByteCount < 0 ? 0 : (signedAllocationByteCount = paletteByteCount, 1);
+    runtime->paletteOverrideBuffer = Mem_AllocFromHeap(3, signedAllocationByteCount >= 0 ? signedAllocationByteCount : -signedAllocationByteCount, 2, allocateFromFront);
+    runtime->tintCounter = -2;
+    MI_CpuCopy8(sourcePaletteData, runtime->paletteOverrideBuffer, paletteByteCount);
+    SpriteAnim_SetPaletteOverrideBuffer(runtime->animationManager, stagingEntry->animation, runtime->paletteOverrideBuffer, 0);
     return 1;
 }
