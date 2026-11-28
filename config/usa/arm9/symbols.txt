@@ -4949,7 +4949,7 @@ BattleScriptNative_WasActionEffectRequested kind:function(arm,size=0x1c) addr:0x
 BattleScriptNative_IsActionEffectAndActorPhaseComplete kind:function(arm,size=0x1c) addr:0x020d89ac
 BattleScriptNative_RequestCachedWeaponAnimationLayerChange kind:function(arm,size=0x138) addr:0x020d89c8
 BattleScriptNative_PauseUnitAnimationAtLayerEvents kind:function(arm,size=0x1d0) addr:0x020d8b00
-func_020d8cd0 kind:function(arm,size=0x50) addr:0x020d8cd0
+BattleScriptNative_SetUnsortedSpritePositionCallbackFlag kind:function(arm,size=0x50) addr:0x020d8cd0
 BattleScriptNative_QueueUnitActorAnimation kind:function(arm,size=0x8c) addr:0x020d8d20
 BattleScriptNative_InitDropItemRenderer kind:function(arm,size=0x24) addr:0x020d8dac
 BattleScriptNative_DestroyDropItemRenderer kind:function(arm,size=0x18) addr:0x020d8dd0
@@ -7543,8 +7543,8 @@ data_0211e889 kind:data(any) addr:0x0211e889
 gItemInfoItemNameObjectId kind:data(any) addr:0x0211e88c
 gItemInfoItemNameCleanupObjectId kind:data(any) addr:0x0211e890
 gJobLabelIdsByAtlasIndexStorage kind:data(any) addr:0x0211e894
-data_0211e8d0 kind:data(any) addr:0x0211e8d0
-data_0211e8d4 kind:data(any) addr:0x0211e8d4
+gResourceHeap4InitializationPending kind:data(any) addr:0x0211e8d0
+gFsEmptyOverlayDigestRangeAnchor kind:data(any) addr:0x0211e8d4
 gGxSavedDisplayMode kind:bss addr:0x0211e8e0
 gGxVramLockId kind:bss addr:0x0211e8e2
 gGXState kind:bss addr:0x0211e8e4

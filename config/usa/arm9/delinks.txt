@@ -16794,7 +16794,7 @@ src/main/BattleScriptNative_DestroyUnitActorAfterimages.c:
     complete
     .text       start:0x020d86e8 end:0x020d8730
 
-src/main/func_020d8cd0.c:
+src/main/BattleScriptNative_SetUnsortedSpritePositionCallbackFlag.c:
     complete
     .text       start:0x020d8cd0 end:0x020d8d20
 
