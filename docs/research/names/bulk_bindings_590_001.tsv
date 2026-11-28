@@ -1,0 +1,22 @@
+field	Map_DrawLayers|field:G.b0:line5|b0	layerDrawingEnabled	keep	The original layer-drawing setter writes control bit 0 and Map_DrawLayers returns when that signed one-bit field is clear.
+field	Map_DrawLayers|field:G.b2|b2	cursorTileDrawingEnabled	keep	The original cursor-tile drawing setter writes control bit 2 and this draw path tests it before Map_DrawTileGeometry.
+field	Map_DrawLayers|field:G.b3|b3	tileHighlightDrawingEnabled	keep	The original highlight drawing setter writes control bit 3 and this path tests it before drawing highlighted tile geometry.
+field	Map_DrawLayers|field:G.b7|b7	drawStateChanged	keep	The original view-position and layer-offset setters mark control bit 7 and this routine tests then clears it after drawing.
+field	Map_DrawLayers|field:G.f1a|f1a	highlightTileCount	keep	The original highlight-code setter adjusts this halfword on zero transitions and drawing tests the count before rendering highlights.
+field	Map_DrawLayers|field:G.f20|f20	viewX	keep	The original getter exposes signed view X here and drawing subtracts the signed layer X offset from it.
+field	Map_DrawLayers|field:G.f22|f22	viewY	keep	The original getter exposes signed view Y here and drawing subtracts the signed layer Y offset from it.
+field	Map_DrawLayers|field:G.f24|f24	layerOffsetX	keep	The original layer-zero offset setter writes this signed X halfword which is forwarded to the qualified OV000 map-relative view receiver.
+field	Map_DrawLayers|field:G.f26|f26	layerOffsetY	keep	The original layer-zero offset setter writes this signed Y halfword which is forwarded to the qualified OV000 map-relative view receiver.
+field	Map_DrawLayers|field:G.f28|f28	viewportMinimumX	keep	The original stores view X minus layer X offset into this signed-halfword viewport edge.
+field	Map_DrawLayers|field:G.f2a|f2a	viewportMinimumY	keep	The original stores view Y minus layer Y offset into this signed-halfword viewport edge.
+field	Map_DrawLayers|field:G.f2c|f2c	viewportMaximumX	keep	The original sign-extends the stored minimum X before adding 0x100 and narrowing the maximum edge back to a halfword.
+field	Map_DrawLayers|field:G.f2e|f2e	viewportMaximumY	keep	The original sign-extends the stored minimum Y before adding 0xc0 and narrowing the maximum edge back to a halfword.
+field	Map_DrawLayers|field:G.f30|f30	viewScaleFx12	keep	The original view-scale accessors use this word and render-state reset assigns its unity value 0x1000.
+field	Map_DrawLayers|field:G.f34|f34	viewAngle	keep	The original halfword reaches OV000 function 0x01ffd06c whose sine and cosine lookup rotates the view up vector.
+field	Map_DrawLayers|field:G.b0:line15|b0	layerFogEnabled	keep	The original layer-zero fog setter writes this bit and drawing forwards its signed one-bit value unchanged to the forced-fog receiver.
+field	Map_DrawLayers|field:G.ff4|ff4	tileDataSection	keep	The original supplies this loaded tile section to both geometry receivers which use it for tile cell lookup.
+type	Map_DrawLayers|type|G	MapLayerDrawContextPrefixView	keep	This 0xf8-byte prefix reaches the original tile-section pointer at 0xf4 while preserving raw flags, counts and gaps.
+local	Map_DrawLayers|local:Map_DrawLayers:line30|n	drawTranslationZ	keep	The original retains the maximum renderer result here and increments it before successive overlay matrix Z translations.
+local	Map_DrawLayers|local:Map_DrawLayers:line31|g	matrixCommandRegisters	keep	The original volatile word pointer addresses the matrix-mode, identity, push, scale and translation command registers.
+local	Map_DrawLayers|local:Map_DrawLayers:line32|d	renderControlRegister	keep	The original volatile halfword pointer performs both read-modify-write accesses to render control at 0x04000060.
+local	Map_DrawLayers|local:Map_DrawLayers:line55|m	individualQuadMaximumTranslationZ	keep	The original retains the individual renderer maximum visible translation Z here before comparing it against the prior renderer result.

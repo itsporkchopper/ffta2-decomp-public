@@ -1,0 +1,1 @@
+func	func_0201f698	FileEntry_SetBackupActivityMarker	keep	The original stores its low byte unnormalized into the zero-initialized marker and five 1/0 intervals surround backup probing or sessions, slot writes, linked-payload loading and Title's language write without establishing reader-side effects.

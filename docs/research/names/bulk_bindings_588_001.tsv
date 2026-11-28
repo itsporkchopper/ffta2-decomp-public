@@ -1,0 +1,10 @@
+param	Battle_CountUnitsByDataGroup|param:BattleSlot_GetProperty|o	battleSlot	keep	The original queries each 0x48-byte battle slot through this pointer to obtain its unit.
+param	Battle_CountUnitsByDataGroup|param:BattleSlot_GetProperty|k	propertyId	keep	The original supplies property 0x4a to obtain the unit pointer stored at the start of each battle slot.
+param	Battle_CountUnitsByDataGroup|param:Unit_GetProperty|o	unit	keep	The original passes the resolved unit to its property 6, 8 and 5 queries.
+param	Battle_CountUnitsByDataGroup|param:Unit_GetProperty|m	propertyId	keep	The original supplies selectors 6, 8 and 5 for the existing filters and final group comparison.
+param	Battle_CountUnitsByDataGroup|param:Unit_TestFlagSafe|o	unit	keep	The original passes this resolved unit through the null-safe property 0x27 state-flag test receiver.
+param	Battle_CountUnitsByDataGroup|param:Unit_TestFlagSafe|k	flagIndex	keep	The original supplies flag indices 1 and 2 to the indexed property 0x27 flag storage test.
+param	Battle_CountUnitsByDataGroup|param:has|m	propertyMask	keep	The inline predicate intersects the complete property 8 result with this supplied mask.
+param	Battle_CountUnitsByDataGroup|param:Battle_CountUnitsByDataGroup|b	applyAdditionalFlagFilter	keep	The original enables the additional property 8 mask tests when this argument is nonzero while retaining their raw category meaning.
+local	Battle_CountUnitsByDataGroup|local:Battle_CountUnitsByDataGroup:line15|n	matchingUnitCount	keep	The original increments this signed count only after the existing filters and byte-narrowed property 5 comparison pass.
+local	Battle_CountUnitsByDataGroup|local:Battle_CountUnitsByDataGroup:line16|i	battleSlotIndex	keep	The original signed index iterates eighteen battle slots at a 0x48-byte stride.

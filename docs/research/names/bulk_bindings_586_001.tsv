@@ -1,0 +1,9 @@
+field	Auction_RunBidderStepSequence|field:G.a|a	mainGraphicsRequestsAddress	keep	The original main graphics loader stores the 0xb4-byte palette, character and tilemap request allocation in gAuction word 0.
+field	Auction_RunBidderStepSequence|field:G.b|b	auxGraphicsRequestsAddress	keep	The original auxiliary loader conditionally stores its 0x6c-byte graphics-request allocation in gAuction word 4.
+field	Auction_RunBidderStepSequence|field:G.p|p	auctionRuntime	keep	The original bidder-step routine loads gAuction word 8 before accessing progress, signed threshold indices and selected bidder words.
+type	Auction_RunBidderStepSequence|type|G	AuctionBidderStepGlobalPrefixView	keep	The declared twelve-byte prefix matches the two original graphics-request address words followed by the runtime pointer.
+field	Auction_RunBidderStepSequence|field:A.cb|cb	yieldCallback	keep	The original calls this task word at offset 0xc with four, the computed step delay and two at completion.
+type	Auction_RunBidderStepSequence|type|A	AuctionBidderStepTaskPrefixView	keep	The declared 0x10-byte task prefix reaches the original callback at offset 0xc while preserving its preceding words.
+param	Auction_RunBidderStepSequence|param:Auction_RunBidderStepSequence|arg	task	keep	The original retains incoming r0 as the task used for each callback yield.
+local	Auction_RunBidderStepSequence|local:Auction_RunBidderStepSequence:line23|h	stepYieldDelay	keep	The original passes the signed quotient 0xf0 divided by the adjusted remaining-threshold count as its per-step callback delay.
+local	Auction_RunBidderStepSequence|local:Auction_RunBidderStepSequence:line24|i	bidderIndex	keep	The original starts this signed index at one and uses it for bidder-list-count traversal and the four-byte-strided transfer operand.

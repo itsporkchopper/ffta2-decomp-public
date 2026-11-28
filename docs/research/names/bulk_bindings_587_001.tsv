@@ -1,0 +1,14 @@
+field	Battle_ResetMarkedRosterUnitState|field:O.f4|f4	battleSlotIndexPlusOne	keep	The original clears byte 0x4 which Unit_GetProperty selector 2 exposes as the battle-slot index plus one.
+field	Battle_ResetMarkedRosterUnitState|field:O.fa|fa	unitFlags	keep	The original clears only mask 0x800 in halfword 0xa which Unit_GetProperty selector 8 returns as the complete unit flags.
+field	Battle_ResetMarkedRosterUnitState|field:O.f28|f28	unitStateFlagStorage	keep	The original clears twelve bytes at 0x28 which property 0x27 supplies to the indexed unit flag test and set wrappers.
+field	Battle_ResetMarkedRosterUnitState|field:O.f34|f34	currentPrimaryResource	keep	The original restores halfword 0x34 from 0x36 and property 0x1d exposes that restored field as current primary resource.
+field	Battle_ResetMarkedRosterUnitState|field:O.f36|f36	maximumPrimaryResource	keep	The original loads halfword 0x36 into current primary resource and property 0x1e exposes the same maximum field.
+field	Battle_ResetMarkedRosterUnitState|field:O.f38|f38	currentSecondaryResource	keep	The original zeros halfword 0x38 and property 0x1f exposes that field as current secondary resource.
+type	Battle_ResetMarkedRosterUnitState|type|O	MarkedRosterUnitResetPrefixView	keep	This 0x3a-byte prefix reaches the original resource halfwords while preserving opaque gaps and the surrounding 0x11c-byte roster stride.
+param	Battle_ResetMarkedRosterUnitState|param:Unit_GetProperty|o	unit	keep	The original passes the current roster unit to the property 6 and 8 queries.
+param	Battle_ResetMarkedRosterUnitState|param:Unit_GetProperty|m	propertyId	keep	The original supplies selectors 6 and 8 to preserve its existing occupancy and reset-mark tests.
+param	Battle_ResetMarkedRosterUnitState|param:z|o	unit	keep	The inline predicate tests this unit property 6 for zero.
+param	Battle_ResetMarkedRosterUnitState|param:has|o	unit	keep	The inline predicate queries this unit property 8 for the complete flag value.
+param	Battle_ResetMarkedRosterUnitState|param:has|m	propertyMask	keep	The inline predicate intersects the property 8 result with this supplied mask.
+local	Battle_ResetMarkedRosterUnitState|local:Battle_ResetMarkedRosterUnitState:line16|o	rosterUnit	keep	The original advances this unit pointer by 0x11c while preserving the property 6 and mask 0x800 guards.
+local	Battle_ResetMarkedRosterUnitState|local:Battle_ResetMarkedRosterUnitState:line17|i	rosterIndex	keep	The original signed index iterates exactly 24 roster records.

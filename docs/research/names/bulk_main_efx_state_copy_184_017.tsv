@@ -1,0 +1,1 @@
+data	data_02128790	gEfxContextInstanceStateCopy	keep	The original context installer copies instance bytes 0x194 through 0x1a3 into the complete linked 16-byte owner before effect update or draw while wider biased and unchecked accesses retain their original expressions.

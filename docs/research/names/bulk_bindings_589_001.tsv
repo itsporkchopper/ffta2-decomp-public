@@ -1,0 +1,59 @@
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaNodeTravelAccess.w24|w24	travelDrawDepth	keep	The original copies node offset 0x24 into effect offset 0x48 and the transform updater uses its negation for matrix Z translation.
+type	WorldMap_TravelAreaRoute|type|WorldMapNodeWordAccess	WorldMapNodeTravelDepthStrideView	keep	The original biases the node base by 0x24 before applying a 0x30 stride and this view preserves the opaque cross-record remainder.
+field	WorldMap_TravelAreaRoute|field:WorldMapNodeWordAccess.w|w	travelDrawDepth	keep	The original loads this first word of the biased 0x30-stride view as the destination node depth.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelSlotAccess.w48|w48	drawDepth	keep	The original effect word at 0x48 supplies negated matrix Z and travel temporarily raises it before assigning the reached node depth.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.s106|s106	cursorNodeIndex	keep	Travel stores each reached local node in signed halfword 0x106 and the area-map controller reads it as its cursor node.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.s108|s108	infoNodeIndex	keep	The stopped-at node is stored in halfword 0x108 and the info-panel receiver uses that index for label and detail lookup.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.s10a|s10a	cachedInfoNodeIndex	keep	The info-panel receiver compares halfword 0x10a with the requested node and travel invalidates that cache with minus one.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.b244|b244		drop	The complete 0x94-byte field includes the proven effect-slot pointer list at 0x254 through 0x2d3 and its count at 0x2d4 through 0x2d7.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.w2d8|w2d8	requestedMarkerSequence	keep	The original stores the direction sequence at 0x2d8 and the transform updater forwards a changed request to marker sequence playback.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.cnt|cnt	selectedRouteEdgeCount	keep	The route selector stores the chosen edge count at 0x7df0 and travel uses it as the unchecked outer-loop bound.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.seq|seq	selectedAndSearchRouteEdgeIndices	keep	The declared 64-byte view contains the selected edge bytes at 0x7df8 and search edge bytes at 0x7e18 used by the original route copy.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.sx|sx	splinePointXCoordinates	keep	The original copies signed point X halfwords into the 32-element array at 0x7e38 before X spline solving.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.sy|sy	splinePointYCoordinates	keep	The original copies signed point Y halfwords into the 32-element array at 0x7e78 before Y spline solving.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.tmp|tmp	splineSolveWorkspace	keep	The original supplies the 0x84-byte region at 0x7eb8 as the shared floating solve workspace for both coordinate splines.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.tabA|tabA	xSplineCoefficients	keep	The original writes and evaluates X spline coefficients through the byte-declared 0x210-byte region at 0x7f3c.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.tabB|tabB	ySplineCoefficients	keep	The original writes and evaluates Y spline coefficients through the byte-declared 0x210-byte region at 0x814c.
+field	WorldMap_TravelAreaRoute|field:WorldMapAreaTravelAccess.n|n	splinePointCount	keep	The original stores the copied point count at 0x835c and forwards it unchecked to both spline solves and evaluations.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessPendingActions|a	taskContext	keep	The pending-action receiver forwards this task context through its event and result waits using callback offset 0xc.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessPendingActions|b	querySelector	keep	The pending-action receiver forwards this selector to scene-action processing unless it equals 0xc.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessPendingActions|c	queryResult	keep	The pending-action receiver retains the supplied query result for selector 0xc and otherwise replaces it with the scene-action result.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ComputeCubicSpline|a	pointCoordinates	keep	The spline solver reads the supplied signed coordinate halfwords into its coefficient records.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ComputeCubicSpline|b	pointCount	keep	The spline solver derives its segment count from this point count and uses it to bound coefficient construction.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ComputeCubicSpline|c	solveWorkspace	keep	The spline solver uses this argument as the floating elimination and substitution workspace.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ComputeCubicSpline|d	coefficients	keep	The spline solver writes four floating coefficients per point record through this output argument.
+param	WorldMap_TravelAreaRoute|param:WorldMap_EvalCubicSpline|a	splineParameter	keep	The evaluator selects a coefficient segment from this parameter and evaluates the fractional offset within that segment.
+param	WorldMap_TravelAreaRoute|param:WorldMap_EvalCubicSpline|b	pointCount	keep	The evaluator derives its segment bound from this point count while retaining the original behavior for small counts.
+param	WorldMap_TravelAreaRoute|param:WorldMap_EvalCubicSpline|c	coefficients	keep	The evaluator reads the cubic coefficient record selected within this supplied table.
+param	WorldMap_TravelAreaRoute|param:WorldMap_GetDirectionSequence|a	targetX	keep	The direction receiver subtracts origin X from this target X before its angle calculation.
+param	WorldMap_TravelAreaRoute|param:WorldMap_GetDirectionSequence|b	targetY	keep	The direction receiver subtracts origin Y from this target Y before its angle calculation.
+param	WorldMap_TravelAreaRoute|param:WorldMap_GetDirectionSequence|c	originX	keep	The original supplies the previous yielded X as the direction calculation origin X.
+param	WorldMap_TravelAreaRoute|param:WorldMap_GetDirectionSequence|d	originY	keep	The original supplies the previous yielded Y as the direction calculation origin Y.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ResetNodeEntryPositions|a	selectedNodeIndex	keep	The node-position receiver compares this local node index while updating the corresponding cursor effect coordinates.
+param	WorldMap_TravelAreaRoute|param:WorldMap_PlaySound|a	encodedSoundId	keep	The sound receiver interprets bit 0x8000 of this operand as the extended-sound selector and otherwise routes the ordinary ID.
+param	WorldMap_TravelAreaRoute|param:func_ov003_021337f4|a	globalNodeIndex	keep	The original passes the reached local node plus its area offset to the receiver that adds saved-flag base 0x4e0.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessNodeEventActions|a	taskContext	keep	The node-action receiver forwards this task context into pending actions and uses its callback for effect waits.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessNodeEventActions|b	nodeIndex	keep	The node-action receiver indexes the node runtime record with this reached local node index.
+param	WorldMap_TravelAreaRoute|param:WorldMap_ProcessNodeEventActions|c	allowActionSound	keep	The node-action receiver tests this control before playing the action sound when its scene-action query succeeds.
+param	WorldMap_TravelAreaRoute|param:_fsqrt|a	value	keep	The original passes the sum of squared consecutive sample deltas as the square-root operand.
+param	WorldMap_TravelAreaRoute|param:_fdiv|a	numerator	keep	The original passes the floating sample ordinal as this division numerator.
+param	WorldMap_TravelAreaRoute|param:_fdiv|b	denominator	keep	The original passes floating value 240 as this division denominator.
+param	WorldMap_TravelAreaRoute|param:SaveData_SetByteVariable|a	variableIndex	keep	The original supplies saved byte-variable index 0x15 through this argument.
+param	WorldMap_TravelAreaRoute|param:SaveData_SetByteVariable|b	value	keep	The original supplies the reached global node index masked to eight bits through this saved-value argument.
+param	WorldMap_TravelAreaRoute|param:WorldMap_TravelAreaRoute|context	taskContext	keep	The area-map caller supplies its task context and travel calls callback offset 0xc after distance-triggered updates.
+param	WorldMap_TravelAreaRoute|param:WorldMap_TravelAreaRoute|hdr	routeHeader	keep	The original reads the route edge word offset and edge count from the two words at this header.
+param	WorldMap_TravelAreaRoute|param:WorldMap_TravelAreaRoute|base	routePayloadWords	keep	The caller supplies area-map data plus eight bytes and the original adds the header word offset to locate edge records.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line37|i	routeStepIndex	keep	The original uses this signed loop index to fetch the unchecked selected-route edge byte.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line39|lx	lastUpdateX	keep	The original retains the last yielded X for direction calculation and refreshes it only on a distance-triggered update.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line39|ly	lastUpdateY	keep	The original retains the last yielded Y for direction calculation and refreshes it only on a distance-triggered update.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line42|pts	routePoints	keep	The original derives this signed XY point table immediately after the eight-byte route edge records.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line50|k	sourcePointIndex	keep	The original increments or decrements this point index while copying the selected edge in its traversal direction.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line53|px	previousSampleX	keep	The original retains the preceding sample X and refreshes it on every spline sample before the yield decision.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line53|py	previousSampleY	keep	The original retains the preceding sample Y and refreshes it on every spline sample before the yield decision.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line93|nodeWord	nodeDrawDepthView	keep	The original forms this view from node-entry base plus 0x24 and the destination node multiplied by 0x30.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line93|previousSlotValue	previousDrawDepth	keep	The original loads the existing effect depth into this local before its signed comparison with the destination depth.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line93|nodeValue	targetNodeDrawDepth	keep	The original loads the destination node depth into this local before conditionally raising the effect depth.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line98|t	splineParameter	keep	The original computes this spline parameter as the floating sample ordinal divided by 240.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line98|fx	samplePositionX	keep	The original scales the evaluated X coordinate by 4096 before distance calculation and effect-position conversion.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line98|fy	samplePositionY	keep	The original scales the evaluated Y coordinate by 4096 before distance calculation and effect-position conversion.
+local	WorldMap_TravelAreaRoute|local:WorldMap_TravelAreaRoute:line98|d	sampleStepDistance	keep	The original computes this Euclidean distance from consecutive scaled samples and adds it to accumulated travel distance.
