@@ -1,61 +1,61 @@
 #include "types.h"
-extern s32 Unit_UsesThreeByThreeFootprint(s32 a);
-extern s32 Battle_CollectFilteredDiamondTiles(u8 *out, s32 a, s32 m, s32 thr, s32 x, s32 y, s32 p, s32 q);
-extern void Map_GetTileDimensions(u8 *w, u8 *h);
-extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
-extern BOOL Battle_TestAndStoreHeightLimitedTile(u8 *out, s32 x, s32 y, s32 w, s32 h, s32 thr, s32 ang);
+extern s32 Unit_UsesThreeByThreeFootprint(s32 unit);
+extern s32 Battle_CollectFilteredDiamondTiles(u8 *tilePairsOut, s32 unit, s32 radiusTiles, s32 heightDifferenceLimit, s32 centerTileX, s32 centerTileY, s32 p, s32 q);
+extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
+extern s32 Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Map_GetTileHeightForMovementProfile(s32 movementProfile, void *tileInfo);
+extern BOOL Battle_TestAndStoreHeightLimitedTile(u8 *tilePairOut, s32 tileX, s32 tileY, s32 mapWidthTiles, s32 mapHeightTiles, s32 heightDifferenceLimit, s32 referenceHeight);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 Battle_CollectFootprintAdjacentTiles(u8 *out, s32 a, s32 x, s32 y, s32 thr) {
-    u32 cell[3];
-    u8 sz[2];
-    s32 i;
-    s32 n;
-    s32 ang;
+s32 Battle_CollectFootprintAdjacentTiles(u8 *tilePairsOut, s32 unit, s32 centerTileX, s32 centerTileY, s32 heightDifferenceLimit) {
+    u32 centerTileInfo[3];
+    u8 mapTileDimensionsHeightWidth[2];
+    s32 perimeterOffset;
+    s32 acceptedTileCount;
+    s32 referenceHeight;
     s32 z;
-    s32 t;
-    s32 t2;
-    if (Unit_UsesThreeByThreeFootprint(a) == 0) {
-        return Battle_CollectFilteredDiamondTiles(out, a, 1, thr, x, y, 0, 0);
+    s32 candidateTileY;
+    s32 candidateTileX;
+    if (Unit_UsesThreeByThreeFootprint(unit) == 0) {
+        return Battle_CollectFilteredDiamondTiles(tilePairsOut, unit, 1, heightDifferenceLimit, centerTileX, centerTileY, 0, 0);
     }
-    Map_GetTileDimensions(&sz[1], &sz[0]);
-    if (Map_GetTileInfo(cell, x, y) == 0) return 0;
-    ang = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(a, 0x45), cell);
-    z = n = 0;
-    i = -1;
+    Map_GetTileDimensions(&mapTileDimensionsHeightWidth[1], &mapTileDimensionsHeightWidth[0]);
+    if (Map_GetTileInfo(centerTileInfo, centerTileX, centerTileY) == 0) return 0;
+    referenceHeight = Map_GetTileHeightForMovementProfile(Unit_GetBattleSlotProperty(unit, 0x45), centerTileInfo);
+    z = acceptedTileCount = 0;
+    perimeterOffset = -1;
     goto c1;
 b1:
-    if (Battle_TestAndStoreHeightLimitedTile(out == 0 ? z : out + n * 2, x + i, y + 2, sz[1], sz[0], thr, ang) != 0) n++;
-    i++;
+    if (Battle_TestAndStoreHeightLimitedTile(tilePairsOut == 0 ? z : tilePairsOut + acceptedTileCount * 2, centerTileX + perimeterOffset, centerTileY + 2, mapTileDimensionsHeightWidth[1], mapTileDimensionsHeightWidth[0], heightDifferenceLimit, referenceHeight) != 0) acceptedTileCount++;
+    perimeterOffset++;
 c1:
-    if (i < 2) goto b1;
-    i = -1;
+    if (perimeterOffset < 2) goto b1;
+    perimeterOffset = -1;
     goto c2;
 b2:
-    t = y - i;
-    if (Battle_TestAndStoreHeightLimitedTile(out == 0 ? 0 : out + n * 2, x + 2, t, sz[1], sz[0], thr, ang) != 0) n++;
-    i++;
+    candidateTileY = centerTileY - perimeterOffset;
+    if (Battle_TestAndStoreHeightLimitedTile(tilePairsOut == 0 ? 0 : tilePairsOut + acceptedTileCount * 2, centerTileX + 2, candidateTileY, mapTileDimensionsHeightWidth[1], mapTileDimensionsHeightWidth[0], heightDifferenceLimit, referenceHeight) != 0) acceptedTileCount++;
+    perimeterOffset++;
 c2:
-    if (i < 2) goto b2;
-    i = -1;
+    if (perimeterOffset < 2) goto b2;
+    perimeterOffset = -1;
     goto c3;
 b3:
-    t = y - 2;
-    t2 = x - i;
-    if (Battle_TestAndStoreHeightLimitedTile(out == 0 ? 0 : out + n * 2, t2, t, sz[1], sz[0], thr, ang) != 0) n++;
-    i++;
+    candidateTileY = centerTileY - 2;
+    candidateTileX = centerTileX - perimeterOffset;
+    if (Battle_TestAndStoreHeightLimitedTile(tilePairsOut == 0 ? 0 : tilePairsOut + acceptedTileCount * 2, candidateTileX, candidateTileY, mapTileDimensionsHeightWidth[1], mapTileDimensionsHeightWidth[0], heightDifferenceLimit, referenceHeight) != 0) acceptedTileCount++;
+    perimeterOffset++;
 c3:
-    if (i < 2) goto b3;
-    i = -1;
+    if (perimeterOffset < 2) goto b3;
+    perimeterOffset = -1;
     goto c4;
 b4:
-    t2 = x - 2;
-    t = y - i;
-    if (Battle_TestAndStoreHeightLimitedTile(out == 0 ? 0 : out + n * 2, t2, t, sz[1], sz[0], thr, ang) != 0) n++;
-    i++;
+    candidateTileX = centerTileX - 2;
+    candidateTileY = centerTileY - perimeterOffset;
+    if (Battle_TestAndStoreHeightLimitedTile(tilePairsOut == 0 ? 0 : tilePairsOut + acceptedTileCount * 2, candidateTileX, candidateTileY, mapTileDimensionsHeightWidth[1], mapTileDimensionsHeightWidth[0], heightDifferenceLimit, referenceHeight) != 0) acceptedTileCount++;
+    perimeterOffset++;
 c4:
-    if (i < 2) goto b4;
-    return n;
+    if (perimeterOffset < 2) goto b4;
+    return acceptedTileCount;
 }

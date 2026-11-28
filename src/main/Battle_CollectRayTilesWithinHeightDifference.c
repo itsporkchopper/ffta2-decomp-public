@@ -1,58 +1,58 @@
 #include "types.h"
-extern void Map_GetTileDimensions(u8 *w, u8 *h);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Map_GetTileInfo(void *buf, s32 x, s32 y);
-extern s32 Map_GetTileHeightForMovementProfile(s32 h, void *buf);
-extern s32 Unit_UsesThreeByThreeFootprint(s32 h);
-extern BOOL Battle_IsTileInfoAllowedForCollection(void *buf);
-extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 x, s32 y);
-extern s32 abs(s32 v);
-extern s32 Unit_FootprintContainsTile(s32 h, s32 a, s32 b, s32 x, s32 y);
+extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
+extern s32 Map_GetTileHeightForMovementProfile(s32 movementProfileAddress, void *tileInfo);
+extern s32 Unit_UsesThreeByThreeFootprint(s32 unit);
+extern BOOL Battle_IsTileInfoAllowedForCollection(void *tileInfo);
+extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 worldX, s32 worldZ);
+extern s32 abs(s32 value);
+extern s32 Unit_FootprintContainsTile(s32 unit, s32 footprintOriginTileX, s32 footprintOriginTileY, s32 tileX, s32 tileY);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_common_subs off
-s32 Battle_CollectRayTilesWithinHeightDifference(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 range, s32 thr, s32 ang, u8 ua, u8 ub) {
-    u32 cell[3];
-    u8 sz[2];
-    s32 i;
-    s32 n = 0;
-    s32 h;
-    s32 px, py;
-    s32 lrange;
-    s32 lub, lua;
-    s32 lthr;
-    s32 ldy, ldx;
-    s32 q;
-    s32 lang;
-    Map_GetTileDimensions(&sz[1], &sz[0]);
-    h = Unit_GetBattleSlotProperty(a, 0x45);
-    if (Map_GetTileInfo(cell, (u8)x, (u8)y) == 0) return n;
-    lang = ang;
-    if (lang < 0) lang = Map_GetTileHeightForMovementProfile(h, cell);
-    q = Unit_UsesThreeByThreeFootprint(a);
-    i = 1;
-    ldx = dx; ldy = dy; lua = ua; lub = ub; lthr = thr; lrange = range;
+s32 Battle_CollectRayTilesWithinHeightDifference(u8 *tileCoordinatesOut, s32 unit, s32 originTileX, s32 originTileY, s8 tileStepX, s8 tileStepY, s32 maximumRayStep, s32 maximumHeightDifference, s32 referenceHeight, u8 footprintOriginTileX, u8 footprintOriginTileY) {
+    u32 tileInfo[3];
+    u8 mapTileDimensionsYX[2];
+    s32 rayStep;
+    s32 tileCount = 0;
+    s32 movementProfileAddress;
+    s32 candidateTileX, candidateTileY;
+    s32 rayStepLimit;
+    s32 footprintOriginY, footprintOriginX;
+    s32 heightDifferenceLimit;
+    s32 stepY, stepX;
+    s32 usesThreeByThreeFootprint;
+    s32 effectiveReferenceHeight;
+    Map_GetTileDimensions(&mapTileDimensionsYX[1], &mapTileDimensionsYX[0]);
+    movementProfileAddress = Unit_GetBattleSlotProperty(unit, 0x45);
+    if (Map_GetTileInfo(tileInfo, (u8)originTileX, (u8)originTileY) == 0) return tileCount;
+    effectiveReferenceHeight = referenceHeight;
+    if (effectiveReferenceHeight < 0) effectiveReferenceHeight = Map_GetTileHeightForMovementProfile(movementProfileAddress, tileInfo);
+    usesThreeByThreeFootprint = Unit_UsesThreeByThreeFootprint(unit);
+    rayStep = 1;
+    stepX = tileStepX; stepY = tileStepY; footprintOriginX = footprintOriginTileX; footprintOriginY = footprintOriginTileY; heightDifferenceLimit = maximumHeightDifference; rayStepLimit = maximumRayStep;
     goto cond;
 body:
-    px = x + ldx * i;
-    py = y + ldy * i;
-    if (px < 0 || py < 0 || !(px < sz[1] && py < sz[0])) goto done;
-    if (Map_GetTileInfo(cell, (u8)px, (u8)py) != 0) {
-        if (Battle_IsTileInfoAllowedForCollection(cell) != 0) {
-            if (abs(lang - Map_GetSurfaceHeightAtWorldPosition((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
-                if (q == 0 || Unit_FootprintContainsTile(a, lua, lub, (u8)px, (u8)py) == 0) {
-                    if (out != 0) {
-                        out[n * 2] = px;
-                        out[n * 2 + 1] = py;
+    candidateTileX = originTileX + stepX * rayStep;
+    candidateTileY = originTileY + stepY * rayStep;
+    if (candidateTileX < 0 || candidateTileY < 0 || !(candidateTileX < mapTileDimensionsYX[1] && candidateTileY < mapTileDimensionsYX[0])) goto done;
+    if (Map_GetTileInfo(tileInfo, (u8)candidateTileX, (u8)candidateTileY) != 0) {
+        if (Battle_IsTileInfoAllowedForCollection(tileInfo) != 0) {
+            if (abs(effectiveReferenceHeight - Map_GetSurfaceHeightAtWorldPosition((s16)(candidateTileX * 32 + 16), (s16)(candidateTileY * 32 + 16))) <= heightDifferenceLimit) {
+                if (usesThreeByThreeFootprint == 0 || Unit_FootprintContainsTile(unit, footprintOriginX, footprintOriginY, (u8)candidateTileX, (u8)candidateTileY) == 0) {
+                    if (tileCoordinatesOut != 0) {
+                        tileCoordinatesOut[tileCount * 2] = candidateTileX;
+                        tileCoordinatesOut[tileCount * 2 + 1] = candidateTileY;
                     }
-                    n++;
+                    tileCount++;
                 }
             }
         }
     }
-    i++;
+    rayStep++;
 cond:
-    if (i <= lrange) goto body;
+    if (rayStep <= rayStepLimit) goto body;
 done:
-    return n;
+    return tileCount;
 }
