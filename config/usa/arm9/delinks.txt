@@ -8936,7 +8936,7 @@ src/main/BattleScriptNative_MoveUnitActorToTile.c:
     complete
     .text       start:0x0206a480 end:0x0206a5c4
 
-src/main/func_0206da64.c:
+src/main/UnitActor_HasNoPendingMovementByUnit.c:
     complete
     .text       start:0x0206da64 end:0x0206daa0
 
