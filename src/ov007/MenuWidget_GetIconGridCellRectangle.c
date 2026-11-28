@@ -1,14 +1,14 @@
 #include "types.h"
 
-void MenuWidget_GetIconGridCellRectangle(u8 *p, s32 v, s16 *o)
+void MenuWidget_GetIconGridCellRectangle(u8 *iconGrid, s32 cellIndex, s16 *rectangleOut)
 {
-    if (p == 0 || o == 0) {
+    if (iconGrid == 0 || rectangleOut == 0) {
         return;
     }
-    o[0] = *(s16 *)(p + 0x90) * (v % 20);
-    o[0] = o[0] + *(s16 *)(p + 0x8c);
-    o[2] = o[0] + *(s16 *)(p + 0x90);
-    o[1] = *(s16 *)(p + 0x92) * (v / 20);
-    o[1] = o[1] + *(s16 *)(p + 0x8e);
-    o[3] = o[1] + *(s16 *)(p + 0x92);
+    rectangleOut[0] = *(s16 *)(iconGrid + 0x90) * (cellIndex % 20);
+    rectangleOut[0] = rectangleOut[0] + *(s16 *)(iconGrid + 0x8c);
+    rectangleOut[2] = rectangleOut[0] + *(s16 *)(iconGrid + 0x90);
+    rectangleOut[1] = *(s16 *)(iconGrid + 0x92) * (cellIndex / 20);
+    rectangleOut[1] = rectangleOut[1] + *(s16 *)(iconGrid + 0x8e);
+    rectangleOut[3] = rectangleOut[1] + *(s16 *)(iconGrid + 0x92);
 }

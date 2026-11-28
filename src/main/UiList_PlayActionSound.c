@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void Sound_PlayMenuEffect(s32 a);
+extern void Sound_PlayMenuEffect(s32 soundId);
 
 void UiList_PlayActionSound(u8 *list, u32 actionCode)
 {

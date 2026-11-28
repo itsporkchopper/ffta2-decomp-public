@@ -1,54 +1,54 @@
 #include "types.h"
 
-typedef struct W {
+typedef struct UiListSelectedMarkerPrefixView {
     u8 pad1[0x7c];
-    u8 *f7c;
+    u8 *rowRenderObject;
     u8 pad2[0x1e];
-    s16 f9e;
+    s16 columnCount;
     s16 fa0;
-    s16 fa2;
-    s16 fa4;
-    s16 fa6;
-    s16 fa8;
-} W;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
+} UiListSelectedMarkerPrefixView;
 
-typedef struct O {
+typedef struct UiListMarkerImagePrefixView {
     u8 pad[8];
     u32 f8;
-} O;
+} UiListMarkerImagePrefixView;
 
-extern void UiElement_SetVisibleWithChildren(void *p, u32 f);
-extern O *UiElement_GetFollowingElement(void *p, s32 a);
-extern u32 UiImage_GetDescriptorTextureRectIndex(O *o);
-extern void UiImage_SetTextureRectIndex(O *o, u32 v);
+extern void UiElement_SetVisibleWithChildren(void *element, u32 visible);
+extern UiListMarkerImagePrefixView *UiElement_GetFollowingElement(void *element, s32 followingIndex);
+extern u32 UiImage_GetDescriptorTextureRectIndex(UiListMarkerImagePrefixView *imageElement);
+extern void UiImage_SetTextureRectIndex(UiListMarkerImagePrefixView *imageElement, u32 textureRectIndex);
 
-static inline s32 pos(W *w)
+static inline s32 pos(UiListSelectedMarkerPrefixView *listWidget)
 {
-    if (w == 0) {
+    if (listWidget == 0) {
         return 0;
     }
-    return w->f9e * (w->fa6 + w->fa4) + (w->fa8 + w->fa2);
+    return listWidget->columnCount * (listWidget->scrollRow + listWidget->cursorRow) + (listWidget->scrollColumn + listWidget->cursorColumn);
 }
 
-void UiList_UpdateSelectedRowMarker(W *w, s32 unused, s32 k)
+void UiList_UpdateSelectedRowMarker(UiListSelectedMarkerPrefixView *listWidget, s32 unused, s32 itemIndex)
 {
-    u8 *lr = w != 0 ? w->f7c : 0;
+    u8 *rowRenderObject = listWidget != 0 ? listWidget->rowRenderObject : 0;
     u32 v = 0;
-    u8 *q;
-    void *s;
-    O *o;
+    u8 *elementStorage;
+    void *selectionMarkerRoot;
+    UiListMarkerImagePrefixView *imageElement;
 
-    if (k == pos(w)) {
+    if (itemIndex == pos(listWidget)) {
         v = 1;
     }
-    q = lr + 0x24;
-    s = q != 0 ? **(void ***)(lr + 0x28) : 0;
-    UiElement_SetVisibleWithChildren(s, v);
-    o = UiElement_GetFollowingElement(s, 3);
-    v = UiImage_GetDescriptorTextureRectIndex(o);
-    if (k == pos(w)) {
+    elementStorage = rowRenderObject + 0x24;
+    selectionMarkerRoot = elementStorage != 0 ? **(void ***)(rowRenderObject + 0x28) : 0;
+    UiElement_SetVisibleWithChildren(selectionMarkerRoot, v);
+    imageElement = UiElement_GetFollowingElement(selectionMarkerRoot, 3);
+    v = UiImage_GetDescriptorTextureRectIndex(imageElement);
+    if (itemIndex == pos(listWidget)) {
         v = (u8)(v + 1);
     }
-    UiImage_SetTextureRectIndex(o, v);
-    o->f8 |= 0x400000;
+    UiImage_SetTextureRectIndex(imageElement, v);
+    imageElement->f8 |= 0x400000;
 }

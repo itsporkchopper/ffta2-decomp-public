@@ -1,21 +1,21 @@
 #include "types.h"
 
-extern void MenuWidget_GetIconGridCellRectangle(u8 *o, s32 idx, s16 *out);
+extern void MenuWidget_GetIconGridCellRectangle(u8 *iconGrid, s32 cellIndex, s16 *rectangleOut);
 
-void MenuWidget_GetSelectedIconGridCellCenter(u8 *o, s16 *out)
+void MenuWidget_GetSelectedIconGridCellCenter(u8 *iconGrid, s16 *centerOut)
 {
-    s16 t[4];
-    u8 *p;
-    s32 idx;
-    if (o != 0 && out != 0) {
-        p = *(u8 **)(o + 0x88);
-        if (p == 0) {
-            idx = 0;
+    s16 cellRectangle[4];
+    u8 *iconList;
+    s32 selectedCellIndex;
+    if (iconGrid != 0 && centerOut != 0) {
+        iconList = *(u8 **)(iconGrid + 0x88);
+        if (iconList == 0) {
+            selectedCellIndex = 0;
         } else {
-            idx = *(s16 *)(p + 0x9e) * (*(s16 *)(p + 0xa6) + *(s16 *)(p + 0xa4)) + (*(s16 *)(p + 0xa8) + *(s16 *)(p + 0xa2));
+            selectedCellIndex = *(s16 *)(iconList + 0x9e) * (*(s16 *)(iconList + 0xa6) + *(s16 *)(iconList + 0xa4)) + (*(s16 *)(iconList + 0xa8) + *(s16 *)(iconList + 0xa2));
         }
-        MenuWidget_GetIconGridCellRectangle(o, idx, t);
-        out[0] = t[0] + *(s16 *)(o + 0x90) / 2;
-        out[1] = t[1] + *(s16 *)(o + 0x92) / 2;
+        MenuWidget_GetIconGridCellRectangle(iconGrid, selectedCellIndex, cellRectangle);
+        centerOut[0] = cellRectangle[0] + *(s16 *)(iconGrid + 0x90) / 2;
+        centerOut[1] = cellRectangle[1] + *(s16 *)(iconGrid + 0x92) / 2;
     }
 }

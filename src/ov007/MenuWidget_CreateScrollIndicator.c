@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-extern s32 MenuWidget_HandleScrollIndicatorMessage(u8 *a, u32 *b);
+extern void UiObj_Create(u32 objectStorage, u32 byteCount, void *messageHandler, void *initMessage);
+extern s32 MenuWidget_HandleScrollIndicatorMessage(u8 *indicator, u32 *message);
 
-void MenuWidget_CreateScrollIndicator(u32 a)
+void MenuWidget_CreateScrollIndicator(u32 layoutResource)
 {
-    struct { u32 a; u32 b; u32 *c; u32 d; } s;
-    s.a = a;
-    s.c = &s.a;
+    struct { u32 layoutResource; u32 b; u32 *initArguments; u32 d; } s;
+    s.layoutResource = layoutResource;
+    s.initArguments = &s.layoutResource;
     UiObj_Create(0, 0x84, MenuWidget_HandleScrollIndicatorMessage, &s.b);
 }

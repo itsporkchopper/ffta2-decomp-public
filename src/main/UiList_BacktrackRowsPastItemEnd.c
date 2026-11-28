@@ -1,44 +1,44 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct UiListRowBacktrackPrefixView {
     u8 pad0[0x9e];
-    s16 f9e;
-    s16 fa0;
-    s16 fa2;
-    s16 fa4;
-    s16 fa6;
-    s16 fa8;
-} O;
+    s16 columnCount;
+    s16 itemCount;
+    s16 cursorColumn;
+    s16 cursorRow;
+    s16 scrollRow;
+    s16 scrollColumn;
+} UiListRowBacktrackPrefixView;
 
-s32 UiList_BacktrackRowsPastItemEnd(O *o, s32 r)
+s32 UiList_BacktrackRowsPastItemEnd(UiListRowBacktrackPrefixView *listWidget, s32 changed)
 {
-    s32 n;
-    s32 lim;
+    s32 selectedIndex;
+    s32 itemCount;
     s32 t;
     goto cond;
 body:
-    if (o->fa4 > 0) {
-        o->fa4--;
+    if (listWidget->cursorRow > 0) {
+        listWidget->cursorRow--;
     } else {
-        if (o->fa6 <= 0) {
+        if (listWidget->scrollRow <= 0) {
             goto done;
         }
-        o->fa6--;
+        listWidget->scrollRow--;
     }
 next:
-    r = 1;
+    changed = 1;
 cond:
-    if (o == 0) {
-        n = 0;
+    if (listWidget == 0) {
+        selectedIndex = 0;
     } else {
-        n = o->fa8 + o->fa2 + o->f9e * (o->fa6 + o->fa4);
+        selectedIndex = listWidget->scrollColumn + listWidget->cursorColumn + listWidget->columnCount * (listWidget->scrollRow + listWidget->cursorRow);
     }
-    if (o != 0) {
-        lim = o->fa0;
+    if (listWidget != 0) {
+        itemCount = listWidget->itemCount;
     } else {
-        lim = 0;
+        itemCount = 0;
     }
-    if (n > lim - 1) goto body;
+    if (selectedIndex > itemCount - 1) goto body;
 done:
-    return r;
+    return changed;
 }

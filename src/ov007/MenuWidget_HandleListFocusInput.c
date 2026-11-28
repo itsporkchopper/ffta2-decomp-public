@@ -14,7 +14,7 @@ typedef struct {
     u32 f1 : 1;
     s32 textRowVisibilityRequest : 1;
     u32 f3 : 1;
-    u32 f4 : 1;
+    u32 attachedRowHideOnSelectionPending : 1;
     s32 f5 : 1;
     u32 f6 : 1;
     u8 pad3[0x309 - 0x2f0];
@@ -107,7 +107,7 @@ void MenuWidget_HandleListFocusInput(MenuWidgetListFocusWindowView *window) {
             }
         L164:
             if (r7) {
-                window->f4 = 0;
+                window->attachedRowHideOnSelectionPending = 0;
                 UiList_SetScrollAndSelection(window->previewListState, 0, selectionIndex, 1);
             }
         } else {
