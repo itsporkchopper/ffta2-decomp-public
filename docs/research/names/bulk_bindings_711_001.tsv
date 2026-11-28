@@ -1,0 +1,14 @@
+field	ItemInfo_DrawSprites|field:ItemAbilityLearningRowAccess.b7|b7	progressDisplaySuppressed	keep	The original builder stores the suppression byte at row offset 0x7, and this reader bypasses progress rendering while retaining the ability icon draw.
+field	ItemInfo_DrawItemStats|field:ItemAbilityLearningRowAccess.b7|b7	progressDisplaySuppressed	keep	The original item-stat reader tests row byte 0x7 before the learning-label and progress-limit block and draws the ability icon afterward.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|c	bgIndex	keep	The original fifth argument reaches creation word 0x18 and the text object background index at 0x388.
+param	ItemInfo_DrawItemStats|param:MenuText_UpdateCachedMessage|d	fontPaletteEntryIndex	keep	The original seventh argument reaches creation word 0x10 and the text object font-palette entry at 0x384.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|a	startOamIndex	keep	The original first draw argument is minus one, and the receiver substitutes the signed current OAM cursor for a negative starting index.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|b	spriteListAddress	keep	The original second draw argument addresses the chosen eight-byte sprite-list header within the loaded digit and sign resource.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|c	xTranslation	keep	The original third draw argument carries right X minus digit spacing times index after signed-halfword narrowing.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|d	yTranslation	keep	The original fourth draw argument carries number Y and the receiver adds it to each sprite signed Y offset before OAM packing.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|e	priority	keep	The original fifth draw argument is shifted by ten and combined into OAM attribute 2 as priority.
+param	ItemInfo_DrawNumber|param:MenuGraphics_DrawSubSprites|g	paletteOverride	keep	The original seventh draw argument selects the palette override with minus one retaining the sprite palette and signed mode selecting five or six.
+param	ItemInfo_DrawNumber|param:_u32_div_f|a	numerator	keep	The original unsigned-division calls supply the number or scaled decimal remainder in r0 as numerator.
+param	ItemInfo_DrawNumber|param:_u32_div_f|b	denominator	keep	The original unsigned-division calls supply the computed decimal power in r1 as denominator.
+param	ItemInfo_UpdateUnitLabels|param:MenuText_UpdateCachedMessage|c	bgIndex	keep	The original label calls place the background index in the fifth argument, which the wrapper stores through creation word 0x18 into object offset 0x388.
+param	ItemInfo_UpdateUnitLabels|param:MenuText_UpdateCachedMessage|e	fontPaletteEntryIndex	keep	The original label calls place the font-palette entry in the seventh argument, which the wrapper stores through creation word 0x10 into object offset 0x384.

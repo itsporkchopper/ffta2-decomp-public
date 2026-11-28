@@ -1,0 +1,1 @@
+func	func_02018b5c	Stub_ReturnIntMax	keep	The complete original MVN r0,0x80000000 followed by BX LR unconditionally returns signed INT_MAX without establishing any caller purpose or argument policy.

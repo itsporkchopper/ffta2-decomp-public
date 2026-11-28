@@ -1,0 +1,79 @@
+field	EfxCommon_AcquireHandleEntry|field:E.a|a	handle	keep	The original common creator stores its generated type-2 handle at entry 0x0 and common lookups compare that full word.
+field	EfxCommon_AcquireHandleEntry|field:E.b|b	instanceAddress	keep	The original common creator stores the instance pointer at entry 0x8 and the release and playback paths read that same word.
+type	EfxCommon_AcquireHandleEntry|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_AcquireHandleEntry|field|e	handleEntries	keep	The original loops address thirty-two common entries with 0x10-byte stride and compaction preserves each complete record.
+field	EfxCommon_AcquireHandleEntry|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+local	EfxCommon_AcquireHandleEntry|local:EfxCommon_AcquireHandleEntry:line20|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+local	EfxCommon_AcquireHandleEntry|local:EfxCommon_AcquireHandleEntry:line21|j	compactionIndex	keep	The original local shifts entries one through thirty-one into the preceding records after releasing entry zero.
+type	EfxCommon_ReleaseHandle|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_ReleaseHandle|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+local	EfxCommon_ReleaseHandle|local:EfxCommon_ReleaseHandle:line19|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+field	EfxCommon_UnregisterInstance|field:E.a|a	handle	keep	The original common creator stores its generated type-2 handle at entry 0x0 and common lookups compare that full word.
+field	EfxCommon_UnregisterInstance|field:E.b|b	instanceAddress	keep	The original common creator stores the instance pointer at entry 0x8 and the release and playback paths read that same word.
+type	EfxCommon_UnregisterInstance|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_UnregisterInstance|field|e	handleEntries	keep	The original loops address thirty-two common entries with 0x10-byte stride and compaction preserves each complete record.
+field	EfxCommon_UnregisterInstance|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+param	EfxCommon_UnregisterInstance|param:EfxCommon_UnregisterInstance|key	instanceAddress	keep	The original unregister compares this input against the instance-address word of each occupied common entry.
+local	EfxCommon_UnregisterInstance|local:EfxCommon_UnregisterInstance:line19|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+local	EfxCommon_UnregisterInstance|local:EfxCommon_UnregisterInstance:line20|q	instanceAddressSlot	keep	The original local addresses the instance word through the biased table base at entry offset 0x8 before comparing its contents.
+field	EfxCommon_FindHandleEntry|field:E.a|a	handle	keep	The original common creator stores its generated type-2 handle at entry 0x0 and common lookups compare that full word.
+field	EfxCommon_FindHandleEntry|field:E.b|b	instanceAddress	keep	The original common creator stores the instance pointer at entry 0x8 and the release and playback paths read that same word.
+type	EfxCommon_FindHandleEntry|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_FindHandleEntry|field|e	handleEntries	keep	The original loops address thirty-two common entries with 0x10-byte stride and compaction preserves each complete record.
+field	EfxCommon_FindHandleEntry|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+param	EfxCommon_FindHandleEntry|param:EfxCommon_FindHandleEntry|key	handle	keep	The original lookup compares this input against each full common handle word.
+local	EfxCommon_FindHandleEntry|local:EfxCommon_FindHandleEntry:line18|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+local	EfxCommon_FindHandleEntry|local:EfxCommon_FindHandleEntry:line19|v	entryHandle	keep	The original local holds the current full handle for the equality test and zero terminator check.
+field	EfxCommon_GetHandleStatus|field:E.a|a	handle	keep	The original common creator stores its generated type-2 handle at entry 0x0 and common lookups compare that full word.
+field	EfxCommon_GetHandleStatus|field:E.b|b	instanceAddress	keep	The original common creator stores the instance pointer at entry 0x8 and the release and playback paths read that same word.
+type	EfxCommon_GetHandleStatus|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_GetHandleStatus|field:X.b1ed|b1ed	playbackState	keep	The original helper reads or writes instance byte 0x1ed, which drives the original instance playback-state dispatcher.
+type	EfxCommon_GetHandleStatus|type|X	EfxCommonHandleStatusInstanceView	keep	This bounded instance view retains the original playback byte at 0x1ed and its surrounding raw members without extending their meanings.
+field	EfxCommon_GetHandleStatus|field|e	handleEntries	keep	The original loops address thirty-two common entries with 0x10-byte stride and compaction preserves each complete record.
+field	EfxCommon_GetHandleStatus|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+param	EfxCommon_GetHandleStatus|param:EfxCommon_GetHandleStatus|key	handle	keep	The original lookup compares this input against each full common handle word.
+local	EfxCommon_GetHandleStatus|local:EfxCommon_GetHandleStatus:line26|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+local	EfxCommon_GetHandleStatus|local:EfxCommon_GetHandleStatus:line27|x	instance	keep	The original local receives the matched common entry instance pointer before accessing its playback state.
+field	EfxCommon_SetPlaybackState|field:E.a|a	handle	keep	The original common creator stores its generated type-2 handle at entry 0x0 and common lookups compare that full word.
+field	EfxCommon_SetPlaybackState|field:E.b|b	instanceAddress	keep	The original common creator stores the instance pointer at entry 0x8 and the release and playback paths read that same word.
+type	EfxCommon_SetPlaybackState|type|E	EfxCommonHandleEntryView	keep	The original table advances and copies complete 0x10-byte handle records while retaining the other two words' existing views.
+field	EfxCommon_SetPlaybackState|field:X.b1ed|b1ed	playbackState	keep	The original helper reads or writes instance byte 0x1ed, which drives the original instance playback-state dispatcher.
+type	EfxCommon_SetPlaybackState|type|X	EfxCommonPlaybackStatePrefixView	keep	This bounded instance view retains the original playback byte at 0x1ed and its surrounding raw members without extending their meanings.
+field	EfxCommon_SetPlaybackState|field|e	handleEntries	keep	The original loops address thirty-two common entries with 0x10-byte stride and compaction preserves each complete record.
+field	EfxCommon_SetPlaybackState|field|n	handleCounter	keep	The original creators increment the separate word at aggregate 0x200 before packing the type-2 common handle.
+param	EfxCommon_SetPlaybackState|param:EfxCommon_SetPlaybackState|key	handle	keep	The original lookup compares this input against each full common handle word.
+param	EfxCommon_SetPlaybackState|param:EfxCommon_SetPlaybackState|val	playbackState	keep	The original setter stores the incoming byte at instance offset 0x1ed only when the current playback state is zero or one.
+local	EfxCommon_SetPlaybackState|local:EfxCommon_SetPlaybackState:line24|i	entryIndex	keep	The original signed local indexes the thirty-two common handle records without changing the lookup or compaction bounds.
+local	EfxCommon_SetPlaybackState|local:EfxCommon_SetPlaybackState:line25|x	instance	keep	The original local receives the matched common entry instance pointer before accessing its playback state.
+local	EfxCommon_SetPlaybackState|local:EfxCommon_SetPlaybackState:line26|v	currentPlaybackState	keep	The original local holds the current playback byte for the zero-or-one update guard.
+type	EfxPool_InitializeEntries|type|N	EfxPoolInitializationEntryView	keep	The original initializer clears each complete 0x28-byte pool record and links it into the sixteen-entry free list while retaining mixed storage.
+field	EfxPool_InitializeEntries|field:N.idx|idx	slotIndex	keep	The original initializer stores the entry index in the low six handle bits used by later pool lookup.
+field	EfxPool_InitializeEntries|field:N.mid|mid	handleGeneration	keep	The original load-request creator fills these exact twenty-two handle bits from the incremented generation counter.
+field	EfxPool_InitializeEntries|field:N.f|f	handleType	keep	The original initializer sets the high four handle bits to one, matching the pool handle routing type.
+field	EfxPool_InitializeEntries|field:N.w4|w4	resourceGroupAddress	keep	The original pool import stores the resource-group address at entry offset 0x4 and release forwards it to Efx_ReleaseResourceGroup.
+field	EfxPool_InitializeEntries|field:G.t|t	entries	keep	The original initializer clears and links sixteen records at an exact 0x28-byte stride.
+field	EfxPool_InitializeEntries|field:G.first|first	activeHead	keep	The original load-request creator appends acquired records to the active list whose head is stored at 0x280.
+field	EfxPool_InitializeEntries|field:G.last|last	activeTail	keep	The original load-request creator appends each acquired record after the active-list tail stored at 0x284.
+field	EfxPool_InitializeEntries|field:G.free|free	freeHead	keep	The original initializer points offset 0x288 at entry zero, and later acquisition removes records from this free-list head.
+field	EfxPool_InitializeEntries|field:G.cnt|cnt	handleGenerationCounter	keep	The original initializer clears offset 0x28c, and load-request creation increments it before filling the handle generation bits.
+field	EfxPool_InitializeEntries|field:G.b290|b290	resourceLoadActive	keep	The original resource loader sets byte 0x290 when starting a request and the release and completion paths clear that shared load gate.
+type	EfxPool_InitializeEntries|type|G	EfxPoolInitializationStateView	keep	This exact initialization view contains the sixteen pool records, list heads, generation counter and load gate while retaining the zero-only byte unchanged.
+local	EfxPool_InitializeEntries|local:EfxPool_InitializeEntries:line31|i	entryIndex	keep	The original signed loop index initializes all sixteen pool records and their adjacent list links.
+local	EfxPool_InitializeEntries|local:EfxPool_InitializeEntries:line32|e	entry	keep	The original local points to the current 0x28-byte pool record during its clear, handle initialization and linking.
+field	EfxPool_CreateInstanceFromHandle|field:Req.b0|b0	primaryBattleSlot	keep	The original EfxPool_CreateInstance receiver copies request byte 0x0 to instance byte 0x8 as the primary battle-slot input.
+field	EfxPool_CreateInstanceFromHandle|field:Req.w4|w4	initialData	keep	The original creation receiver forwards request word 0x4 as the source of its initial-data copy.
+field	EfxPool_CreateInstanceFromHandle|field:Req.w8|w8	initialDataSize	keep	The original creation receiver forwards request word 0x8 as the copy byte count and narrows it into instance byte 0x1ef.
+field	EfxPool_CreateInstanceFromHandle|field:Req.h|h	handle	keep	The original wrapper stores its input at request offset 0xc, which the creation receiver validates as the pool handle.
+type	EfxPool_CreateInstanceFromHandle|type|Req	EfxPoolHandleInstanceRequestView	keep	The original wrapper clears a complete 0x30-byte instance request and writes only its handle, retaining the grouped callback and option storage unchanged.
+param	EfxPool_CreateInstanceFromHandle|param:EfxPool_CreateInstanceFromHandle|a	handle	keep	The original input is saved across the request clear and stored at offset 0xc before forwarding to EfxPool_CreateInstance.
+local	EfxPool_CreateInstanceFromHandle|local:EfxPool_CreateInstanceFromHandle:line17|r	request	keep	The original 0x30-byte stack request is cleared, assigned its pool handle and passed to the instance creator.
+type	EfxPool_TryReleaseEntry|type|N	EfxPoolReleaseEntryPrefixView	keep	This original 0x18-byte prefix view exposes the pool handle, resource and load fields through the state byte while leaving the containing 0x28-byte record intact.
+field	EfxPool_TryReleaseEntry|field:N.w0|w0	handle	keep	The original pool request and lookup paths use the full word at entry offset 0x0 as the generated pool handle.
+field	EfxPool_TryReleaseEntry|field:N.w4|w4	resourceGroupAddress	keep	The original release branches load entry offset 0x4 and forward it directly to Efx_ReleaseResourceGroup.
+field	EfxPool_TryReleaseEntry|field:N.w8|w8	instanceAddress	keep	The original creator stores the instance pointer at entry offset 0x8, and the state-six release branch clears this word.
+field	EfxPool_TryReleaseEntry|field:N.wc|wc	loadRequestIndex	keep	The original release branches forward entry offset 0xc to Efx_PollLoadRequest and Efx_CancelLoadRequest.
+field	EfxPool_TryReleaseEntry|field:N.w10|w10	resourceByteCount	keep	The original loader stores the resource file size at entry offset 0x10 and forwards it as the load request byte count.
+field	EfxPool_TryReleaseEntry|field:N.h14|h14	resourceId	keep	The original load-request creator stores the resource ID as a halfword at entry offset 0x14 and the loader reads that same width.
+field	EfxPool_TryReleaseEntry|field:N.b16|b16	entryState	keep	The original release dispatcher reads only the low nibble at entry offset 0x16 and preserves the upper nibble during state changes.
+field	EfxPool_TryReleaseEntry|field|b290	resourceLoadActive	keep	The original release paths clear the shared byte at aggregate offset 0x290 after cancellation or resource release.
+param	EfxPool_TryReleaseEntry|param:EfxPool_TryReleaseEntry|n	entry	keep	The original receiver is the validated pool entry passed by EfxPool_RequestRelease before active-list unlinking and free-list insertion.

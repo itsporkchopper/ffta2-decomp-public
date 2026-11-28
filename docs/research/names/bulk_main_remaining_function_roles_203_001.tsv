@@ -1,0 +1,1 @@
+func	func_02003348	System_NoopCoreStartupStep	keep	The complete original is only BX LR and its sole original call is the unused-return startup step in System_InitCoreServices, establishing no SDK identity or argument semantics.
