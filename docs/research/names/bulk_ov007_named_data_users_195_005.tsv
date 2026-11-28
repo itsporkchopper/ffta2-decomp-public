@@ -1,0 +1,1 @@
+data	data_ov007_02142870	gMenuWidgetItemIconTextListDisplayVariantPaletteIndexBase	keep	The released one-byte symbol is the original OV007 literal base for guarded variant 1..5 loads feeding the palette byte at image+0x1c through the separate array at base+1 while the owned zero-index byte remains unread.

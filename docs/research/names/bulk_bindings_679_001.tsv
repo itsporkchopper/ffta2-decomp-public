@@ -1,0 +1,33 @@
+type	ItemSelect_CreateCategoryPanel|type|S	ItemSelectCategoryPanelCreationArgs	keep	The exact 12-byte initializer matches original stores of one byte and two words consumed by the category-panel handler.
+field	ItemSelect_CreateCategoryPanel|field:W.s|s	creationArgs	keep	Original message payload points to this leading constructor-argument subobject.
+type	ItemSelect_CreateCategoryPanel|type|W	ItemSelectCategoryPanelCreationStorage	keep	The exact 24-byte aggregate contains the 12-byte initializer and three message words with their unwritten contents preserved.
+param	ItemSelect_CreateCategoryPanel|param:UiObj_Create|a	objectStorage	keep	Original zero r0 requests allocation through UiObj_Create's optional-storage operand.
+param	ItemSelect_CreateCategoryPanel|param:UiObj_Create|b	byteCount	keep	Original r1 supplies 0x1d4 for category-panel allocation and initialization.
+param	ItemSelect_CreateCategoryPanel|param:UiObj_Create|fn	messageHandler	keep	Original main literal 0x0210b5e0 installs ItemSelect_HandleCategoryPanelMessage.
+param	ItemSelect_CreateCategoryPanel|param:UiObj_Create|c	initMessage	keep	Original r3 points to the stack message whose argument pointer UiObj_InitRecord forwards.
+local	ItemSelect_CreateCategoryPanel|local:ItemSelect_CreateCategoryPanel:line21|initArgs	creationStorage	keep	Original local combines the constructor argument record and separate initialization-message storage.
+type	ItemSelect_CreateHelpPanel|type|S	ItemSelectHelpPanelCreationArgs	keep	The exact eight-byte initializer matches the original item-ID halfword and layout-resource word read by the help handler.
+field	ItemSelect_CreateHelpPanel|field:W.s|s	creationArgs	keep	Original help initialization message addresses this leading argument subobject.
+type	ItemSelect_CreateHelpPanel|type|W	ItemSelectHelpPanelCreationStorage	keep	The exact 20-byte aggregate preserves the eight-byte initializer and three separate message words.
+param	ItemSelect_CreateHelpPanel|param:UiObj_Create|a	objectStorage	keep	Original zero r0 requests allocation through UiObj_Create's optional-storage operand.
+param	ItemSelect_CreateHelpPanel|param:UiObj_Create|b	byteCount	keep	Original r1 supplies 0x88 for help-panel allocation and initialization.
+param	ItemSelect_CreateHelpPanel|param:UiObj_Create|fn	messageHandler	keep	Original main literal 0x0210c040 installs ItemSelect_HandleHelpPanelEvent.
+param	ItemSelect_CreateHelpPanel|param:UiObj_Create|c	initMessage	keep	Original r3 points to the stack message whose payload leads to the help initialization record.
+local	ItemSelect_CreateHelpPanel|local:ItemSelect_CreateHelpPanel:line20|initArgs	creationStorage	keep	Original local contains both the help constructor arguments and initialization-message storage.
+type	ItemSelect_CreateListPanel|type|S	ItemSelectListPanelCreationArgs	keep	The exact 20-byte initializer matches the original byte and four word-sized operands read by the list-panel handler.
+field	ItemSelect_CreateListPanel|field:W.s|s	creationArgs	keep	Original list initialization message points to this leading argument subobject.
+type	ItemSelect_CreateListPanel|type|W	ItemSelectListPanelCreationStorage	keep	The exact 32-byte aggregate preserves its 20-byte constructor arguments and three message words.
+param	ItemSelect_CreateListPanel|param:UiObj_Create|a	objectStorage	keep	Original zero r0 requests allocation through UiObj_Create's optional-storage operand.
+param	ItemSelect_CreateListPanel|param:UiObj_Create|b	byteCount	keep	Original r1 supplies 0x1f0 for list-panel allocation and initialization.
+param	ItemSelect_CreateListPanel|param:UiObj_Create|fn	messageHandler	keep	Original main literal 0x0210bce8 installs ItemSelect_HandleListPanelMessage.
+param	ItemSelect_CreateListPanel|param:UiObj_Create|c	initMessage	keep	Original r3 points to the stack message whose initializer pointer reaches the list-panel handler.
+local	ItemSelect_CreateListPanel|local:ItemSelect_CreateListPanel:line23|initArgs	creationStorage	keep	Original local combines the list constructor arguments and initialization-message storage.
+param	ItemSelect_SetSelectionConfirmationSuppressed|param:ItemSelect_SetSelectionConfirmationSuppressed|v	suppressionValue	keep	Original STRB retains the input byte and the confirmation consumer suppresses processing only for an exact comparison with 1.
+param	ItemSelect_SetItemSelectable|param:ItemSelect_SetItemFlags|p	categoryTable	keep	Original first flag operand selects the category table at kind-0x13 window+0x374.
+param	ItemSelect_SetItemSelectable|param:ItemSelect_SetItemFlags|id	itemId	keep	Original second flag operand is matched against category item-ID halfwords.
+param	ItemSelect_SetItemSelectable|param:ItemSelect_SetItemFlags|mask	flagMask	keep	Original third flag operand is mask 1, applied to the matching item's flag byte.
+param	ItemSelect_SetItemSelectable|param:ItemSelect_SetItemFlags|set	setFlags	keep	Original fourth flag operand selects OR on nonzero and clear on zero after this caller computes selectable equal to zero.
+param	ItemSelect_SetItemSelectable|param:ItemSelect_SetItemSelectable|id	itemId	keep	Original item ID is forwarded unchanged after the selector-window kind and pointer guards.
+type	ItemSelect_SetListInputEnabled|type|O	ItemSelectListInputPrefixView	keep	The exact 0x1ec-byte private prefix preserves the unrelated fields between the disable bit at 0x80 and list pointer at 0x1e8.
+param	ItemSelect_SetListInputEnabled|param:UiObj_SetHitTestEnabled|p	object	keep	Original hit-test receiver is the list widget loaded from listPanel+0x1e8.
+param	ItemSelect_SetListInputEnabled|param:UiObj_SetHitTestEnabled|v	enabled	keep	Original operand is forwarded unchanged while the receiver stores its low bit at 0xc4 bit 4 and forwards its low byte to hit-rectangle enable handling.

@@ -1,0 +1,91 @@
+field	ItemSelect_BuildCategoryLists|field:E.b0|b0	categoryId	keep	Original STRB places the category-order value at record+0 before it is compared with saved category IDs.
+field	ItemSelect_BuildCategoryLists|field:E.b1|b1	selectionOffset	keep	Original record+1 receives the narrowed saved selection offset or 0xff after a preferred-item match.
+field	ItemSelect_BuildCategoryLists|field:E.h2|h2	itemCount	keep	Original record+2 holds the collected item count used to bound preferred-item searches and selected indices.
+field	ItemSelect_BuildCategoryLists|field:E.h4|h4	firstVisibleIndex	keep	Original record+4 receives the saved visible index and is forwarded as the first index to list positioning.
+field	ItemSelect_BuildCategoryLists|field:E.h6|h6	selectedIndex	keep	Original record+6 holds the restored or preferred-item selected index after halfword bounds handling.
+field	ItemSelect_BuildCategoryLists|field:E.f8|f8	itemIds	keep	Original record+8 receives the category item-ID slice used by sorting and preferred-item lookup.
+field	ItemSelect_BuildCategoryLists|field:E.fc|fc	itemFlags	keep	Original record+0xc receives the parallel byte flag slice cleared for the collected count.
+type	ItemSelect_BuildCategoryLists|type|E	ItemSelectBuiltCategoryRecordView	keep	The original sixteen-byte stride contains the category and selection fields plus item-ID and flag pointers.
+field	ItemSelect_BuildCategoryLists|field:Out.h0|h0	categoryCount	keep	Original output+0 increments once for each emitted category record and bounds subsequent record traversal.
+field	ItemSelect_BuildCategoryLists|field:Out.h2|h2	selectedCategoryIndex	keep	Original output+2 stores the bounded preferred category index and can be replaced by a matching category ID.
+field	ItemSelect_BuildCategoryLists|field:Out.e|e	categories	keep	Original output+4 begins the sixteen-byte category records indexed through the unchanged one-record declaration.
+type	ItemSelect_BuildCategoryLists|type|Out	ItemSelectBuiltCategoryTablePrefixView	keep	This twenty-byte prefix retains the two halfword controls and one declared sixteen-byte record with unchecked indexing.
+field	ItemSelect_BuildCategoryLists|field:Q.h0|h0	categoryId	keep	Original saved record+0 is compared with each generated category-ID byte.
+field	ItemSelect_BuildCategoryLists|field:Q.h2|h2	firstVisibleIndex	keep	Original saved record+2 is copied to the category visible-index halfword.
+field	ItemSelect_BuildCategoryLists|field:Q.h4|h4	preferredItemId	keep	Original saved record+4 supplies the nonzero item ID searched before replacing the selected index.
+field	ItemSelect_BuildCategoryLists|field:Q.h6|h6	selectionOffset	keep	Original saved record+6 is added to the visible index and separately narrowed into the output offset byte.
+type	ItemSelect_BuildCategoryLists|type|Q	ItemSelectSavedCategorySelectionView	keep	The original eight-byte saved record contains four halfwords for category, visible index, item preference and offset.
+field	ItemSelect_BuildCategoryLists|field:P.h0|h0	preferredCategoryId	keep	Original saved prefix+0 supplies the category ID sought after restoring the fallback category index.
+field	ItemSelect_BuildCategoryLists|field:P.h2|h2	preferredCategoryIndex	keep	Original saved prefix+2 supplies the preferred category index before output-count bounding.
+field	ItemSelect_BuildCategoryLists|field:P.h4|h4	categoryStateCount	keep	Original saved prefix+4 bounds the scan of eight-byte category-state records.
+field	ItemSelect_BuildCategoryLists|field:P.t|t	categoryStates	keep	Original saved prefix+6 begins the eight-byte states traversed through the unchanged one-record declaration.
+type	ItemSelect_BuildCategoryLists|type|P	ItemSelectSavedCategoryStatePrefixView	keep	The fourteen-byte declared saved-state prefix retains the separate casted halfword read at 0x86.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_CollectOwnedItemsByCategory|a	categoryId	keep	Original r0 passes the category-order byte to the collector that compares extended-item category byte 4.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_CollectOwnedItemsByCategory|buf	itemIdsOut	keep	Original r1 supplies the current category slice of the halfword item-ID output buffer.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_CollectOwnedItemsByCategory|max	maximumCount	keep	Original r2 receives the remaining 0xcc capacity narrowed to u16 while the existing unsigned prototype remains unchanged.
+param	ItemSelect_BuildCategoryLists|param:ItemMenu_SortItemIds|p	itemIds	keep	Original r0 passes the category item-ID slice to the sorter that uses two-byte records.
+param	ItemSelect_BuildCategoryLists|param:ItemMenu_SortItemIds|n	itemCount	keep	Original r1 receives the collected count narrowed to a byte before sorting.
+param	ItemSelect_BuildCategoryLists|param:MI_CpuFill8|p	destination	keep	Original r0 addresses the category flag slice cleared by MI_CpuFill8.
+param	ItemSelect_BuildCategoryLists|param:MI_CpuFill8|v	fillValue	keep	Original r1 supplies zero for clearing the parallel item flag bytes.
+param	ItemSelect_BuildCategoryLists|param:MI_CpuFill8|n	byteCount	keep	Original r2 supplies the collected count so exactly one flag byte per item is cleared.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_BuildCategoryLists|o0	categoryListsOut	keep	Original r0 supplies the destination category header and generated sixteen-byte records.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_BuildCategoryLists|buf	itemIdBuffer	keep	Original r2 supplies the halfword buffer partitioned by accumulated category item counts.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_BuildCategoryLists|buf2	itemFlagBuffer	keep	Original r3 supplies the parallel byte buffer partitioned and cleared for each category.
+param	ItemSelect_BuildCategoryLists|param:ItemSelect_BuildCategoryLists|p0	savedStateInput	keep	The original stack argument supplies category preferences, saved selection records and the separately addressed mask.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line42|l	categoryOrder	keep	Original paired byte loads copy all eight category-order bytes before their bytewise traversal.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line43|p	savedSelectionState	keep	The original local retains the saved input for preference fields, category-state scans and the 0x86 mask read.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line44|out	categoryLists	keep	The original local retains the output header and sixteen-byte category records throughout construction.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line45|i	categoryIndex	keep	The original index traverses the category-order bytes and later the emitted category records.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line46|mask	categoryMask	keep	Original LDRH at saved input+0x86 supplies bits tested by each category-order value before collection.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line47|n	collectedItemCount	keep	The original collector result determines record count, sort length, cleared flag bytes and buffer advancement.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line48|off	itemBufferOffset	keep	The original accumulated item count offsets both the halfword ID buffer and byte flag buffer.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line49|b	categoryId	keep	The original local holds the current category-order byte passed to collection and stored in the output record.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line50|dst	categoryItemIds	keep	The original local addresses the current category slice of the halfword ID buffer.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line51|e	categoryList	keep	The original local selects a sixteen-byte generated record for population and saved selection restoration.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line52|k	itemIndex	keep	The original preferred-item search index increments with u16 narrowing before comparing against the item count.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line53|tb	savedCategoryStates	keep	The original local points at saved input+6 for the eight-byte category-state scan.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line54|j	savedCategoryIndex	keep	The original signed index advances through the saved category-state count.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line55|t	preferredItemId	keep	The original local holds a saved nonzero item ID compared against the generated ID slice.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line56|q	savedCategoryState	keep	The original pointer selects the saved record supplying visible index, selection offset and item preference.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line57|h2v	preferredCategoryIndex	keep	The original unsigned local receives the saved preferred category index before output-count bounding.
+local	ItemSelect_BuildCategoryLists|local:ItemSelect_BuildCategoryLists:line120|h2	itemCount	keep	The original inner local snapshots the item-count halfword before bounding the restored selected index.
+field	ItemSelect_CollectOwnedItemsByCategory|field:R.b4|b4	categoryId	keep	Original extended-item byte 4 is compared with the requested category unless the request is 0xff.
+type	ItemSelect_CollectOwnedItemsByCategory|type|R	ItemSelectExtendedItemCategoryAccess	keep	The exact five-byte item prefix exposes category byte 4 and leaves its first four bytes raw.
+param	ItemSelect_CollectOwnedItemsByCategory|param:Inventory_GetOwnedCount|a	itemId	keep	Original r0 supplies each scanned item ID narrowed to u16 before testing its nonzero owned count.
+param	ItemSelect_CollectOwnedItemsByCategory|param:SystemData_GetExtendedItemRecord|a	itemId	keep	Original r0 supplies the scanned extended-item ID to the record lookup before reading its category byte.
+param	ItemSelect_CollectOwnedItemsByCategory|param:ItemSelect_CollectOwnedItemsByCategory|a	categoryId	keep	The original first operand selects a category or bypasses category filtering when equal to 0xff.
+param	ItemSelect_CollectOwnedItemsByCategory|param:ItemSelect_CollectOwnedItemsByCategory|buf	itemIdsOut	keep	The original nullable halfword output receives matching IDs only when the limit is nonzero.
+param	ItemSelect_CollectOwnedItemsByCategory|param:ItemSelect_CollectOwnedItemsByCategory|max	maximumCount	keep	The original signed limit is tested after byte-narrowed count increment while zero retains count-only collection.
+local	ItemSelect_CollectOwnedItemsByCategory|local:ItemSelect_CollectOwnedItemsByCategory:line9|i	itemOffset	keep	The original signed offset scans 0 through 0xcb and is added to 0x1af to obtain each item ID.
+local	ItemSelect_CollectOwnedItemsByCategory|local:ItemSelect_CollectOwnedItemsByCategory:line10|n	collectedCount	keep	The original unsigned result count is incremented with low-byte narrowing for each matching owned item.
+local	ItemSelect_CollectOwnedItemsByCategory|local:ItemSelect_CollectOwnedItemsByCategory:line11|r	itemRecord	keep	The original local receives the extended-item prefix whose category byte is tested after its null guard.
+type	ItemSelect_SetListContents|type|O	ItemSelectListContentsPanelAccess	keep	This exact 0x1ec-byte access view retains the raw prefix and list pointer at 0x1e8.
+field	ItemSelect_SetListContents|field:M.b0|b0	categoryId	keep	The copied first byte is the category ID written by the sixteen-byte category-record producer.
+type	ItemSelect_SetListContents|type|M	ItemSelectListContentsPrefixView	keep	The eight-byte declaration retains the original sixteen-byte copy from its address into panel+0x88.
+param	ItemSelect_SetListContents|param:UiList_ConfigureGrid|p	listWidget	keep	Original r0 supplies panel+0x1e8 to the grid configuration receiver.
+param	ItemSelect_SetListContents|param:UiList_ConfigureGrid|a	columnCount	keep	Original LDRSH at list+0x9e supplies the column count in r1.
+param	ItemSelect_SetListContents|param:UiList_ConfigureGrid|b	itemCount	keep	Original LDRSH at category+2 supplies the item count in r2.
+param	ItemSelect_SetListContents|param:UiList_ConfigureGrid|c	skipViewRefresh	keep	Original r3 is zero so the receiver performs its view and hit-rectangle refresh path.
+param	ItemSelect_SetListContents|param:UiList_GetVisibleRowCount|p	listWidget	keep	Original r0 supplies the configured list widget to the visible-row query.
+param	ItemSelect_SetListContents|param:MI_CpuCopy8|a	source	keep	Original r0 addresses the category record used as the sixteen-byte copy source.
+param	ItemSelect_SetListContents|param:MI_CpuCopy8|b	destination	keep	Original r1 addresses panel+0x88 as the copy destination.
+param	ItemSelect_SetListContents|param:MI_CpuCopy8|n	byteCount	keep	Original r2 is 0x10 despite the retained eight-byte source declaration.
+param	ItemSelect_SetListContents|param:UiList_SetScrollAndSelection|p	listWidget	keep	Original r0 supplies the same list widget for publishing the adjusted scroll and selection.
+param	ItemSelect_SetListContents|param:UiList_SetScrollAndSelection|a	firstVisibleIndex	keep	Original r1 loads the adjusted visible-index halfword at category+4.
+param	ItemSelect_SetListContents|param:UiList_SetScrollAndSelection|b	selectedIndex	keep	Original r2 loads the bounded selected-index halfword at category+6.
+param	ItemSelect_SetListContents|param:UiList_SetScrollAndSelection|c	sendSelectionEvent	keep	Original r3 is zero and the receiver emits selection event 0x8000 only for nonzero input.
+local	ItemSelect_SetListContents|local:ItemSelect_SetListContents:line23|visibleCount	visibleRowCount	keep	The original signed query result bounds adjustments to the category visible index.
+field	ItemSelect_GetFirstVisibleIndex|field:A.h9e|h9e	columnCount	keep	Original signed halfword 0x9e multiplies the list scroll row in the index formula.
+field	ItemSelect_GetFirstVisibleIndex|field:A.ha2|ha2	cursorColumn	keep	Original signed halfword 0xa2 is added to the scroll column even in this first-visible-index helper.
+field	ItemSelect_GetFirstVisibleIndex|field:A.ha4|ha4	cursorRow	keep	The original list-position receiver writes cursor row at 0xa4 and the selected-item helper reads it there.
+field	ItemSelect_GetFirstVisibleIndex|field:A.ha6|ha6	scrollRow	keep	Original signed halfword 0xa6 supplies the scroll row multiplied by the column count.
+field	ItemSelect_GetFirstVisibleIndex|field:A.ha8|ha8	scrollColumn	keep	Original signed halfword 0xa8 supplies the scroll column added to the cursor column.
+type	ItemSelect_GetFirstVisibleIndex|type|A	ItemSelectListCursorPrefixView	keep	The exact 0xaa-byte prefix retains the signed cursor and scroll halfwords and all raw intervals.
+type	ItemSelect_GetFirstVisibleIndex|type|O	ItemSelectFirstVisiblePanelAccess	keep	The exact 0x1ec-byte panel view retains its raw prefix and list-widget pointer with the original null exits.
+field	ItemSelect_GetSelectedItem|field:A.h9e|h9e	columnCount	keep	Original signed halfword 0x9e multiplies the combined scroll and cursor rows.
+field	ItemSelect_GetSelectedItem|field:A.ha2|ha2	cursorColumn	keep	Original signed halfword 0xa2 supplies the cursor column in the unchecked selected-item index.
+field	ItemSelect_GetSelectedItem|field:A.ha4|ha4	cursorRow	keep	Original signed halfword 0xa4 supplies the cursor row added to the scroll row.
+field	ItemSelect_GetSelectedItem|field:A.ha6|ha6	scrollRow	keep	Original signed halfword 0xa6 supplies the scroll row in the selected-item index.
+field	ItemSelect_GetSelectedItem|field:A.ha8|ha8	scrollColumn	keep	Original signed halfword 0xa8 supplies the scroll column added to the cursor column.
+type	ItemSelect_GetSelectedItem|type|A	ItemSelectListCursorPrefixView	keep	The exact 0xaa-byte prefix retains the signed list cursor and scroll fields and raw surrounding intervals.
+type	ItemSelect_GetSelectedItem|type|O	ItemSelectSelectedItemPanelAccess	keep	The exact panel view retains the count at 0x8a, item pointer at 0x90 and widget pointer at 0x1e8 with unchecked item indexing.

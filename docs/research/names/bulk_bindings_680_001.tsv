@@ -1,0 +1,50 @@
+type	ItemSelect_HandleCategoryPanelMessage|type|Pt	ItemCategoryPanelTransitionHalfwordPair	keep	The original copies four two-halfword groups into the unchanged sixteen-byte category-panel transition storage.
+field	ItemSelect_HandleCategoryPanelMessage|field:CategoryPanelHitRect.x0|x0	left	keep	The original rectangle word is the signed panel X plus the signed tab-element X passed to HitRects_Add.
+field	ItemSelect_HandleCategoryPanelMessage|field:CategoryPanelHitRect.y0|y0	top	keep	The original rectangle word is the signed panel Y plus the signed tab-element Y passed to HitRects_Add.
+field	ItemSelect_HandleCategoryPanelMessage|field:CategoryPanelHitRect.x1|x1	right	keep	The original rectangle word adds the unsigned tab width to the left bound passed to HitRects_Add.
+field	ItemSelect_HandleCategoryPanelMessage|field:CategoryPanelHitRect.y1|y1	bottom	keep	The original rectangle word adds the unsigned tab height to the top bound passed to HitRects_Add.
+type	ItemSelect_HandleHelpPanelEvent|type|Pt	ItemHelpPanelTransitionHalfwordPair	keep	The original help-panel transition loop copies these two-halfword groups without altering their four-byte layout.
+field	ItemSelect_HandleHelpPanelEvent|field:L.p|p	transitionHalfwordPairs	keep	The original copies exactly four halfword pairs before passing the sixteen-byte local preset to UiObj_ConfigureTransitions.
+type	ItemSelect_HandleHelpPanelEvent|type|L	ItemHelpPanelTransitionPairStorage	keep	This exact sixteen-byte storage holds the original two eight-byte visibility-transition descriptors.
+field	ItemSelect_HandleHelpPanelEvent|field:O.b7c|b7c	itemSelectObjectKind	keep	The original initialization stores object kind 0x16 at offset 0x7c in the registered help-panel object.
+field	ItemSelect_HandleHelpPanelEvent|field:O.f80_0|f80_0	ready	keep	The original message five sets bit zero, which the readiness getter reads and close requester clears.
+field	ItemSelect_HandleHelpPanelEvent|field:O.f80_1|f80_1	closeRequested	keep	The original update branch tests bit one to hide the help-panel tree and clears the request afterward.
+field	ItemSelect_HandleHelpPanelEvent|field:O.f80_2|f80_2	closeRequestLatched	keep	The original close requester tests and sets bit two to latch an issued close request.
+field	ItemSelect_HandleHelpPanelEvent|field:O.f80_3|f80_3	closed	keep	The original message six sets bit three read by the closed-state polling helper.
+field	ItemSelect_HandleHelpPanelEvent|field:O.f80_4|f80_4	destroyOnClose	keep	The original message six tests this signed one-bit control before destroying the closed help panel.
+type	ItemSelect_HandleHelpPanelEvent|type|O	ItemHelpPanelStatePrefixView	keep	This exact 0x84-byte help-panel prefix retains the raw element bytes and exposes kind and lifecycle fields before the later item ID.
+field	ItemSelect_HandleHelpPanelEvent|field:Msg.f0|f0	messageId	keep	The original first message word selects the help-panel initialization and lifecycle branches.
+field	ItemSelect_HandleHelpPanelEvent|field:Msg.f4|f4	argument0	keep	The original second message word carries the initialization-argument pointer for message one.
+type	ItemSelect_HandleHelpPanelEvent|type|Msg	ItemHelpPanelMessagePrefixView	keep	This exact eight-byte message prefix exposes dispatch and the first argument carrier without extending the message view.
+field	ItemSelect_HandleHelpPanelEvent|field:A.h0|h0	itemId	keep	The original initializer halfword supplies ItemSelect_SetItemHelp, which stores the item ID and resolves its help segments.
+field	ItemSelect_HandleHelpPanelEvent|field:A.f4|f4	layoutResource	keep	The original initializer word at 0x4 supplies the layout resource for layout ID 0x14.
+type	ItemSelect_HandleHelpPanelEvent|type|A	ItemHelpPanelCreationArgsView	keep	This exact eight-byte initializer matches the help-panel constructor item-ID halfword and layout-resource word with unchanged padding.
+field	ItemSelect_HandleHelpPanelEvent|field:Z.h4|h4	layoutOriginX	keep	The original signed layout halfword at 0x4 supplies the rectangle X origin.
+field	ItemSelect_HandleHelpPanelEvent|field:Z.h6|h6	layoutOriginY	keep	The original signed layout halfword at 0x6 supplies the rectangle Y origin.
+field	ItemSelect_HandleHelpPanelEvent|field:Z.h8|h8	layoutWidth	keep	The original unsigned layout halfword at 0x8 supplies the rectangle width.
+field	ItemSelect_HandleHelpPanelEvent|field:Z.ha|ha	layoutHeight	keep	The original unsigned layout halfword at 0xa supplies the rectangle height.
+type	ItemSelect_HandleHelpPanelEvent|type|Z	ItemHelpPanelLayoutHeaderPrefixView	keep	This exact twelve-byte layout prefix retains four raw bytes before signed origins and unsigned dimensions.
+param	ItemSelect_HandleHelpPanelEvent|param:UiElements_BuildFromLayout|a	elementStorage	keep	The original passes help-panel plus 0x24 in r0 as the layout element-storage receiver.
+param	ItemSelect_HandleHelpPanelEvent|param:UiElements_BuildFromLayout|b	layoutResource	keep	The original passes the creation record layout-resource word in r1.
+param	ItemSelect_HandleHelpPanelEvent|param:UiElements_BuildFromLayout|c	layoutId	keep	The original passes layout ID 0x14 in r2 to the layout builder.
+param	ItemSelect_HandleHelpPanelEvent|param:UiElements_BuildFromLayout|d	parentObject	keep	The original passes the help-panel object in r3 as the layout parent.
+param	ItemSelect_HandleHelpPanelEvent|param:ItemSelect_SetItemHelp|o	helpPanel	keep	The original passes the initialized help panel in r0 to receive item-help text segments.
+param	ItemSelect_HandleHelpPanelEvent|param:ItemSelect_SetItemHelp|v	itemId	keep	The original passes the creation halfword item ID in r1 while retaining the help setter 0xffff fallback.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_SetRect|o	object	keep	The original passes the help-panel object as the rectangle receiver.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_SetRect|a	xPosition	keep	The original forwards the signed layout X halfword in r1 through the existing s16 prototype.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_SetRect|b	yPosition	keep	The original forwards the signed layout Y halfword in r2 through the existing s16 prototype.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_SetRect|c	width	keep	The original forwards the zero-extended layout width in r3 through the existing signed word prototype.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_SetRect|d	height	keep	The original passes the layout-height halfword as the fifth physical rectangle argument.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_ConfigureTransitions|o	object	keep	The original passes the help-panel object to configure its two runtime transition slots.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_ConfigureTransitions|p	descriptors	keep	The original passes the local sixteen-byte transition copy containing two eight-byte descriptors.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_ShowTree|o	object	keep	The original passes the help-panel object to begin its tree visibility transition.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_Destroy|o	object	keep	The original passes the closed help-panel object selected by the destroy-on-close bit.
+param	ItemSelect_HandleHelpPanelEvent|param:UiObj_HideTree|o	object	keep	The original passes the help-panel tree selected by the close-request bit.
+param	ItemSelect_HandleHelpPanelEvent|param:ItemSelect_HandleHelpPanelEvent|o	helpPanel	keep	The registered original handler receives the help-panel object in r0 for initialization and lifecycle processing.
+param	ItemSelect_HandleHelpPanelEvent|param:ItemSelect_HandleHelpPanelEvent|m	message	keep	The registered original handler receives the message in r1 and reads its initialization pointer from word one.
+local	ItemSelect_HandleHelpPanelEvent|local:ItemSelect_HandleHelpPanelEvent:line53|a	creationArgs	keep	The original local receives the initialization pointer carrying the item halfword and layout-resource word.
+local	ItemSelect_HandleHelpPanelEvent|local:ItemSelect_HandleHelpPanelEvent:line54|z	layoutHeader	keep	The original local receives the layout header supplying rectangle origins and dimensions.
+local	ItemSelect_HandleHelpPanelEvent|local:ItemSelect_HandleHelpPanelEvent:line55|l	transitionPair	keep	The original local holds the sixteen-byte copy of four halfword pairs passed to the transition receiver.
+local	ItemSelect_HandleHelpPanelEvent|local:ItemSelect_HandleHelpPanelEvent:line56|fp	layoutResource	keep	The original local carries the initializer layout-resource pointer to the layout builder.
+param	ItemSelect_HandleListPanelMessage|param:Mem_AllocFromHeap|d	fromFront	keep	The original passes zero in r3, which Mem_AllocFromHeap interprets as from-front false and converts to negative alignment for back allocation.
+param	ItemSelect_HandleListPanelMessage|param:UiList_InitHitRects|b	skipHitRectPopulation	keep	The original passes zero as the fourth hit-rect initializer argument whose full nonzero value skips population while its low bit is stored.
