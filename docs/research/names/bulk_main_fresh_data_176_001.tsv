@@ -1,0 +1,1 @@
+data	data_0211dd0c	gBattleScriptSetUnsortedSpritePositionCallbackFlagArgumentFormat	fix	The exact four-byte aligned owner supplies the terminated integer format decoded into the native caller's one 32-bit output by original ScriptVm_ReadArguments, and the spelling follows existing BattleScript argument-format peers while preserving alignment.

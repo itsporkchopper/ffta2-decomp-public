@@ -1,0 +1,49 @@
+field	WorldMap_UpdateNodeStateEffect|field:E.s2|s2	removalState	keep	The original halfword at 0x2 marks the changed-to-zero removal sequence and is cleared before release, matching the removal-idle predicate.
+field	WorldMap_UpdateNodeStateEffect|field:E.c|c	baseMapX	keep	The loader stores node point-table X at 0xc and the original shifts that word by twelve for effect position X.
+field	WorldMap_UpdateNodeStateEffect|field:E.d10|d10	baseMapY	keep	The loader stores node point-table Y at 0x10 and the original shifts that word by twelve for effect position Y.
+field	WorldMap_UpdateNodeStateEffect|field:E.f14|f14	effectChoice	keep	The loader records the effect choice at node 0x14 and the original replacement branch stores raw choice nine there.
+field	WorldMap_UpdateNodeStateEffect|field:E.f1d|f1d	stateEffectCountdown	keep	The original signed byte at 0x1d stores phase countdowns and decrements only when the separate enable byte is nonzero.
+field	WorldMap_UpdateNodeStateEffect|field:E.f1e|f1e	stateEffectPhase	keep	The original signed byte at 0x1e dispatches and advances effect start, replacement and save-state acknowledgement phases.
+field	WorldMap_UpdateNodeStateEffect|field:E.f1f|f1f	stateEffectCountdownEnabled	keep	The original signed byte at 0x1f gates countdown decrement with its existing nonzero test and byte arithmetic.
+field	WorldMap_UpdateNodeStateEffect|field:E.o|o	effectSlot	keep	The original pointer at node 0x20 supplies the existing handle and replacement matrix and alpha-word addresses.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.s2|s2	transformMode	keep	The original halfword at slot 0x2 selects the transform updater's coordinate-projection branch.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f4|f4	positionX	keep	The original stores node X shifted by twelve at slot 0x4 and the transform updater consumes that signed word.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f8|f8	positionY	keep	The original stores node Y shifted by twelve at slot 0x8 and the transform updater consumes that signed word.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.fc|fc	verticalOffset	keep	The original zeroed word at slot 0xc is added to projected Y before signed division and translation negation.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.h|h	effectHandle	keep	The original word at slot 0x10 stores the created instance handle used for sequence playback and release.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f14|f14	transformMatrix	keep	The original slot 0x14 array is attached as the draw-transform address and receives complete twelve-word matrix operations.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f44|f44	scale	keep	The original 0x1000 word at slot 0x44 supplies the transform updater's horizontal and vertical scale axes.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f48|f48	depth	keep	The original chooses a node depth word for slot 0x48 and the transform updater negates it for matrix Z translation.
+field	WorldMap_UpdateNodeStateEffect|field:Obj.f4c|f4c	spriteAlphaMultiplier	keep	The original initializes slot word 0x4c to 0x1f and attaches its address as the instance sprite-alpha multiplier source.
+field	WorldMap_UpdateNodeStateEffect|field:G.p|p	nodeStateEffectSlots	keep	The original pointer view at 0x204 is indexed for node-effect creation, playback and release with unchecked indexing retained.
+field	WorldMap_UpdateNodeStateEffect|field:G.st|st	cachedNodeStates	keep	The original signed cache bytes are compared with saved node states and updated or cleared after creation, acknowledgement or release.
+field	WorldMap_UpdateNodeStateEffect|field:G.e|e	nodeEntries	keep	The original pointer at 0x8360 supplies node records indexed with an exact 0x30-byte stride.
+type	WorldMap_UpdateNodeStateEffect|type|E	WorldMapNodeStateEffectAccess	keep	The declared 0x30-byte node access matches the original record stride and preserves its unclassified fields.
+type	WorldMap_UpdateNodeStateEffect|type|Obj	WorldMapNodeStateEffectSlotPrefixView	fix	The corrected spelling preserves the exact 0x50-byte used prefix within the original 0x58-byte slot stride and avoids an address-like identifier run.
+type	WorldMap_UpdateNodeStateEffect|type|G	WorldMapNodeStateEffectContextPrefixView	keep	The private context prefix exposes node-effect pointers, signed state cache and the node-record pointer while retaining raw intervening storage.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_GetByteVariable|a	variableIndex	keep	The original narrowed index addresses the save byte-variable region after the receiver's upper-limit handling.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_GetFlag|a	flagIndex	keep	The original narrowed index reaches the save flag bit-array test after its upper-limit handling.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_SetFlag|a	flagIndex	keep	The original narrowed index selects the save flag passed to the bit-array write receiver.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_SetFlag|b	flagValue	keep	The original zero value reaches the bit-array write to acknowledge the pending save flag.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_SetByteVariable|a	variableIndex	keep	The original narrowed index selects the save byte variable updated after the replacement phases.
+param	WorldMap_UpdateNodeStateEffect|param:SaveData_SetByteVariable|b	value	keep	The original signed carrier supplies the low byte stored in the selected save variable.
+param	WorldMap_UpdateNodeStateEffect|param:EfxCommon_CreateInstanceHandleThunk|a	sequenceResourceIndex	keep	The original low state byte reaches common-handle acquisition and the instance sequence-resource selector through the thunk.
+param	WorldMap_UpdateNodeStateEffect|param:EfxCommon_CreateInstanceHandleThunk|b	drawTransformMatrixAddress	keep	The original physical r1 supplies the slot matrix address stored as the instance draw-transform address.
+param	WorldMap_UpdateNodeStateEffect|param:EfxCommon_CreateInstanceHandleThunk|c	spriteAlphaMultiplierAddress	keep	The original physical r2 supplies the slot alpha-word address stored as the instance sprite-alpha multiplier address.
+param	WorldMap_UpdateNodeStateEffect|param:EfxCommon_StartCachedInstanceSequenceFromByteId|a	instanceHandle	keep	The original first argument is the slot instance handle matched by the cached-instance sequence starter.
+param	WorldMap_UpdateNodeStateEffect|param:EfxCommon_StartCachedInstanceSequenceFromByteId|b	sequenceId	keep	The original second argument is narrowed to its low byte before reaching the cached sequence starter.
+param	WorldMap_UpdateNodeStateEffect|param:Efx_RequestHandleRelease|a	instanceHandle	keep	The original release calls forward the existing slot instance handle unchanged.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_PlaySound|a	soundCode	keep	The original sound code retains bit 0x8000 bank selection and its lower code forwarded to the selected menu sound receiver.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_ReleaseNodeStateEffect|i	localNodeIndex	keep	The original local-node index selects the node-effect pointer and cache byte cleared by the release helper.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_UpdateNodeStateEffect|a	nodeIndex	keep	The original caller supplies node-record word 0x18 to select the node-indexed save variable and flag.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_UpdateNodeStateEffect|i	localNodeIndex	keep	The original argument indexes the current-area node record, slot pointer and signed state cache without added bounds.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_UpdateNodeStateEffect|c	nonzeroStateUpdatesEnabled	keep	The original argument gates nonzero-state creation and pending progression while changed-to-zero removal remains independent.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_UpdateNodeStateEffect|f1	stateChangeSoundPlayed	keep	The original caller clears this word once per pass and the updater tests and sets it around changed-state and replacement sounds.
+param	WorldMap_UpdateNodeStateEffect|param:WorldMap_UpdateNodeStateEffect|f2	pendingStateSoundPlayed	keep	The original caller clears this separate word once per pass and the updater tests and sets it around unchanged-state pending playback sound.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line60|r	savedNodeState	keep	The original local retains the node-indexed save-byte state for raw dispatch and signed-cache comparison.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line61|e	nodeEntry	keep	The original local addresses the current node record with incoming local index times 0x30.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line79|o	existingEffectSlot	keep	The original local retains node pointer 0x20 while the existing effect is released and replaced.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line80|h	existingEffectHandle	keep	The original local retains the existing slot handle supplied to sequence-start and release branches.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line81|v	replacementEffectHandle	keep	The original local retains the replacement handle stored in the existing slot before sequence three starts.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line150|o	newEffectSlot	keep	The original local retains the allocated effect slot installed in the current node pointer array before initialization.
+local	WorldMap_UpdateNodeStateEffect|local:WorldMap_UpdateNodeStateEffect:line171|s	initialStateEffectCountdown	keep	The original local chooses countdown 0x1e or zero and narrows it into the node's signed countdown byte.

@@ -1,0 +1,45 @@
+type	UiList_AddGridHitRects|type|P	UiListHitParentPositionView	keep	This declared 0x20-byte prefix exposes the original signed parent-position halfwords while retaining its earlier storage.
+field	UiList_AddGridHitRects|field:P.f1c|f1c	xPosition	keep	The original sign-extends the parent's X halfword and adds it to the signed list X.
+field	UiList_AddGridHitRects|field:P.f1e|f1e	yPosition	keep	The original sign-extends the parent's Y halfword and adds it to the signed list Y.
+type	UiList_AddGridHitRects|type|I	UiListHitElementGeometryPrefixView	keep	This declared 0x14-byte prefix exposes signed element offsets and unsigned dimensions while retaining its first twelve bytes.
+field	UiList_AddGridHitRects|field:I.fc|fc	xPosition	keep	The original sign-extends the selected element's X offset and adds it to the grid's parent-relative X base.
+field	UiList_AddGridHitRects|field:I.fe|fe	yPosition	keep	The original sign-extends the selected element's Y offset and adds it to the grid's parent-relative Y base.
+field	UiList_AddGridHitRects|field:I.f10|f10	width	keep	The original zero-extends this element halfword for hit width.
+field	UiList_AddGridHitRects|field:I.f12|f12	height	keep	The original zero-extends this element halfword for hit height.
+type	UiList_AddGridHitRects|type|W	UiListGridHitGeometryPrefixView	keep	This declared 0xc8-byte prefix matches the original list geometry and scrollbar-bit accesses while retaining its gaps and mixed controls.
+field	UiList_AddGridHitRects|field:W.f1c|f1c	xPosition	keep	The original adds this signed list X halfword to its parent's X before applying cell and element offsets.
+field	UiList_AddGridHitRects|field:W.f1e|f1e	yPosition	keep	The original adds this signed list Y halfword to its parent's Y before applying cell and element offsets.
+field	UiList_AddGridHitRects|field:W.f7c|f7c	contentObject	keep	The original uses this child object's runtime element storage and its visible row and column bytes.
+field	UiList_AddGridHitRects|field:W.f80|f80	parentObject	keep	The constructor stores its parent argument here and the original uses that object's position while indexed control events use it as receiver.
+field	UiList_AddGridHitRects|field:W.f94|f94	cellWidth	keep	The original signed cell-width halfword supplies horizontal stride and the default hit width.
+field	UiList_AddGridHitRects|field:W.f96|f96	cellHeight	keep	The original signed cell-height halfword supplies vertical stride and the default hit height.
+field	UiList_AddGridHitRects|field:W.fa0|fa0	itemCount	keep	The original signed item-count halfword stops attempted-cell iteration before another rectangle is created.
+field	UiList_AddGridHitRects|field:W.faa|faa	hasScrollableRows	keep	ConfigureGrid derives this halfword from visible rows versus total rows and the original tests it before reserving scrollbar width.
+field	UiList_AddGridHitRects|field:W.fbc|fbc	hitElementId	keep	The original stores the selected element ID as a halfword here and later grid reconfiguration reloads it for hit rebuilding.
+field	UiList_AddGridHitRects|field:W.b7|b7	scrollbarEnabled	keep	The original tests this signed bit together with scrollable rows and the scrollbar-rectangle builder uses the same gate.
+type	UiList_AddGridHitRects|type|Rc	UiListGridHitRect	keep	This complete 16-byte private rectangle supplies the four signed edges copied and clipped by HitRects_Add.
+field	UiList_AddGridHitRects|field:Rc.x0|x0	left	keep	The original computes this first signed edge from cell width times column plus the grid X base.
+field	UiList_AddGridHitRects|field:Rc.y0|y0	top	keep	The original stores the current cell top in this second signed edge.
+field	UiList_AddGridHitRects|field:Rc.x1|x1	right	keep	The original computes this third signed edge as left plus hit width.
+field	UiList_AddGridHitRects|field:Rc.y1|y1	bottom	keep	The original stores cell top plus hit height in this fourth signed edge.
+param	UiList_AddGridHitRects|param:UiElement_FindById|p	elementStorage	keep	The original passes the content object's runtime element storage at child offset 0x24 to the lookup.
+param	UiList_AddGridHitRects|param:UiElement_FindById|id	elementId	keep	The original forwards the selected geometry element ID only when it differs from the 0xffff sentinel.
+param	UiList_AddGridHitRects|param:UiList_GetVisibleRowCount|w	listWidget	keep	The getter receives this list and loads its child's unsigned visible-row byte at 0x34.
+param	UiList_AddGridHitRects|param:UiList_GetVisibleColumnCount|w	listWidget	keep	The getter receives this list and loads its child's unsigned visible-column byte at 0x35.
+param	UiList_AddGridHitRects|param:HitRects_Add|dst	hitRects	keep	The original passes this destination registry to the receiver which stores up to sixteen rectangles.
+param	UiList_AddGridHitRects|param:HitRects_Add|r	bounds	keep	The receiver copies these four signed bounds before applying its original screen-edge clipping.
+param	UiList_AddGridHitRects|param:HitRects_Add|n	hitFlags	keep	The receiver stores this metadata word alongside the bounds and hit lookup later masks it with the requested flags.
+param	UiList_AddGridHitRects|param:UiList_AddGridHitRects|dst	hitRects	keep	The original forwards this registry as the destination of every attempted visible-cell rectangle.
+param	UiList_AddGridHitRects|param:UiList_AddGridHitRects|id	elementId	keep	The original uses this argument to select element geometry or the 0xffff default-cell geometry path.
+param	UiList_AddGridHitRects|param:UiList_AddGridHitRects|flags	hitFlags	keep	The original forwards this flags argument to rectangle metadata while retaining its existing byte declaration and physical carrier.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line52|yb	cellBottom	keep	The original computes this local as the current cell top plus selected hit height.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line53|n	visibleCellIndex	keep	This flattened visible-cell counter advances after each add attempt even when the registry is full and is checked against itemCount.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line54|y	cellTop	keep	The original computes this local from signed cell height times row plus the grid Y base.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line55|col	columnIndex	keep	The signed inner-loop index supplies horizontal cell stride and is bounded by the visible-column getter.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line56|x	gridLeft	keep	The original combines parent and list X with the optional element X offset before column stepping.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line57|cw	hitWidth	keep	This local holds unsigned element width or signed cell width minus the original conditional eight-unit scrollbar reservation.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line58|row	rowIndex	keep	The signed outer-loop index supplies vertical cell stride and is bounded by the visible-row getter.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line59|ybase	gridTop	keep	The original combines parent and list Y with the optional element Y offset before row stepping.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line60|ch	hitHeight	keep	This local receives unsigned element height or signed cell height before the bottom edge is computed.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line61|rect	hitRect	keep	The original fills this local's four signed edges and passes its address to HitRects_Add.
+local	UiList_AddGridHitRects|local:UiList_AddGridHitRects:line62|element	hitElement	keep	The original lookup result supplies signed element offsets and unsigned dimensions while its unchecked-null path remains unchanged.

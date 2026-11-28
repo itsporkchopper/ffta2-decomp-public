@@ -1,0 +1,47 @@
+type	UiWindow_OpenRequest|type|M	UiRequestElementKindPrefixView	keep	The declared twelve-byte view contains the original control-word kind extraction at bits 19 through 21 without describing the remaining element.
+field	UiWindow_OpenRequest|field:M.t|t	elementKind	keep	Original control-word shifts extract precisely these three kind bits and select the image setter for value 0x2.
+type	UiWindow_OpenRequest|type|R	UiRequestLayoutHeaderPrefixView	keep	This twelve-byte layout prefix matches the original signed origin and unsigned dimension loads through offset 0xa.
+field	UiWindow_OpenRequest|field:R.h4|h4	originX	keep	Original LDRSH at layout 0x4 supplies rectangle X and the layout builder subtracts that origin from element X.
+field	UiWindow_OpenRequest|field:R.h6|h6	originY	keep	Original LDRSH at layout 0x6 supplies rectangle Y and the layout builder subtracts that origin from element Y.
+field	UiWindow_OpenRequest|field:R.h8|h8	width	keep	Original LDRH at layout 0x8 supplies the rectangle width in r3.
+field	UiWindow_OpenRequest|field:R.ha|ha	height	keep	Original LDRH at layout 0xa supplies the fifth rectangle argument on the stack.
+type	UiWindow_OpenRequest|type|O	UiRequestOpenStatePrefixView	keep	The declared prefix ends at 0xac and retains the original packed 0xa8 word and all uninterpreted gaps.
+field	UiWindow_OpenRequest|field:O.f1c|f1c	xPosition	keep	Original signed object halfword 0x1c is copied into the sequence base and participates in render-context translation.
+field	UiWindow_OpenRequest|field:O.f1e|f1e	yPosition	keep	Original signed object halfword 0x1e is copied into the sequence base and participates in render-context translation.
+field	UiWindow_OpenRequest|field:O.f24|f24	elementStoragePrefix	keep	The declared eight-byte field begins the original layout-and-element-pointer storage while the following count remains a separate field.
+field	UiWindow_OpenRequest|field:O.f2c|f2c	elementCount	keep	The layout builder stores its count at storage 0x8 and the opener compares its unsigned loop value against object 0x2c.
+field	UiWindow_OpenRequest|field:O.f6a|f6a	opacityFactorQ7	keep	The original clears byte 0x6a and the fade receivers scale it by 0x80 before the render path combines opacity factors with a seven-bit shift.
+field	UiWindow_OpenRequest|field:O.f80|f80	requestKind	keep	Original byte 0x80 selects the five specialized request openers before the generic layout branch.
+field	UiWindow_OpenRequest|field:O.f81|f81	layoutId	keep	Original byte 0x81 passes unchanged in r2 to the builder and becomes the layout lookup ID.
+field	UiWindow_OpenRequest|field:O.f82|f82	relativePolygonIdOverride	keep	Original byte 0x82 supplies the image polygon override while 0xff bypasses the entire override loop.
+field	UiWindow_OpenRequest|field:O.f84|f84	sequenceBaseX	keep	Original object X is saved at 0x84 and the position stepper adds its computed displacement to this signed base halfword.
+field	UiWindow_OpenRequest|field:O.f86|f86	sequenceBaseY	keep	Original object Y is saved at 0x86 and the position stepper adds its computed displacement to this signed base halfword.
+field	UiWindow_OpenRequest|field:O.f98|f98	layoutResource	keep	Original word 0x98 passes to the layout builder and then supplies the resource searched by UiResource_FindLayoutById.
+field	UiWindow_OpenRequest|field:O.fa3|fa3	requestLifecycleState	keep	Original byte 0xa3 is set to one and the lifecycle receiver maps that same byte into externally queried request codes.
+field	UiWindow_OpenRequest|field:O.fa4|fa4	commandElapsedSteps	keep	Original word 0xa4 is reset before opening and the sequence processor and fade receivers increment it as their elapsed-step counter.
+param	UiWindow_OpenRequest|param:UiWindow_StartTextRequest|o	requestWindow	keep	The text opener reads the incoming request message list and constructor parameters and stores the created window ID back into it.
+param	UiWindow_OpenRequest|param:UiWindow_StartChoiceRequest|o	requestWindow	keep	The choice opener reads this request host and choice count and stores the newly constructed list-window ID.
+param	UiWindow_OpenRequest|param:UiWindow_OpenQueuedMessageRequest|o	requestWindow	keep	The queued-message opener reads this request message ID and parameters and retains its created message-window ID.
+param	UiWindow_OpenRequest|param:UiWindow_OpenLoadedMessageRequest|o	requestWindow	keep	Original request kind 0x83 forwards the same physical r0 request pointer to the loaded-message opener.
+param	UiWindow_OpenRequest|param:UiWindow_ShowRequestTree|o	requestWindow	keep	The resource show receiver reads this request initialization flags and shows the request object tree.
+param	UiWindow_OpenRequest|param:UiElements_BuildFromLayout|p	elementStorage	keep	Original r0 identifies runtime storage whose layout pointer, element-pointer array and count the builder writes.
+param	UiWindow_OpenRequest|param:UiElements_BuildFromLayout|a	layoutResource	keep	Original r1 is preserved as the resource passed to layout lookup and element initialization receivers.
+param	UiWindow_OpenRequest|param:UiElements_BuildFromLayout|b	layoutId	keep	Original r2 becomes the ID compared by the layout-resource lookup receiver.
+param	UiWindow_OpenRequest|param:UiElements_BuildFromLayout|o	parentObject	keep	Original r3 is retained and forwarded as the child-list parent when descriptor kind is 0x4.
+param	UiWindow_OpenRequest|param:UiElement_FindById|p	elementStorage	keep	The lookup receiver traverses the element-pointer array and count at this storage address.
+param	UiWindow_OpenRequest|param:UiElement_FindById|i	elementId	keep	The lookup receiver compares this argument with each descriptor ID and returns zero when no entry matches.
+param	UiWindow_OpenRequest|param:UiImage_SetRelativePolygonId|m	imageElement	keep	The original forwards the lookup result as r0 only after its runtime kind equals the image kind 0x2.
+param	UiWindow_OpenRequest|param:UiImage_SetRelativePolygonId|v	relativePolygonId	keep	The original setter adds 0x1c to this argument and stores only the resulting byte at image offset 0x1b.
+param	UiWindow_OpenRequest|param:UiObj_SetRect|o	object	keep	The original request pointer supplies the object whose rectangle and pivot halfwords the receiver writes.
+param	UiWindow_OpenRequest|param:UiObj_SetRect|a	x	keep	The original signed layout X reaches r1 and the rectangle receiver stores its low halfword at object 0x1c.
+param	UiWindow_OpenRequest|param:UiObj_SetRect|b	y	keep	The original signed layout Y reaches r2 and the rectangle receiver stores its low halfword at object 0x1e.
+param	UiWindow_OpenRequest|param:UiObj_SetRect|c	width	keep	The original width reaches r3 and the receiver stores its halfword and arithmetic half-width without altering this declaration.
+param	UiWindow_OpenRequest|param:UiObj_SetRect|d	height	keep	The original height is passed as the fifth argument and the receiver explicitly reads its low halfword for height and half-height.
+param	UiWindow_OpenRequest|param:UiObj_ShowTree|o	object	keep	The tree receiver shows the incoming root and its preorder descendants while preserving its original null behavior.
+param	UiWindow_OpenRequest|param:lk|o	requestWindow	keep	The inline wrapper passes this request storage at 0x24 and the same request as the layout child-list parent.
+param	UiWindow_OpenRequest|param:lk|a	layoutResource	keep	The inline wrapper forwards this word as the builder resource argument.
+param	UiWindow_OpenRequest|param:lk|b	layoutId	keep	The inline wrapper forwards this value as the builder layout ID.
+param	UiWindow_OpenRequest|param:UiWindow_OpenRequest|o	requestWindow	keep	The incoming original r0 request supplies both specialized request dispatch and generic layout initialization.
+local	UiWindow_OpenRequest|local:UiWindow_OpenRequest:line58|r	layoutHeader	keep	The original retains the builder return in r4 for signed origin and unsigned dimension loads without a new null guard.
+local	UiWindow_OpenRequest|local:UiWindow_OpenRequest:line59|i	elementId	keep	The original unsigned counter is passed as the lookup ID and increments until the element-count bound without validating lookup success.
+local	UiWindow_OpenRequest|local:UiWindow_OpenRequest:line86|m	runtimeElement	keep	The original lookup result supplies the control-word kind and optional image polygon setter without a null check.
