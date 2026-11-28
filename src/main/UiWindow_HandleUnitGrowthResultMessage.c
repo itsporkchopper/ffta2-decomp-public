@@ -1,81 +1,81 @@
 #include "types.h"
-typedef struct { u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 rest : 29; } Fu;
-typedef struct { s32 b0 : 1; s32 b1 : 1; s32 rest : 30; } Fs;
-typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
-typedef struct { u32 f0; u8 b4; u8 b5; u8 b6; u8 b7; u16 h8; u16 pada; Fs fc; u32 f10; } D;
-typedef struct { s32 type; D *p; u32 id; } M;
-typedef struct { u32 pad[2]; u32 f8; } E;
+typedef struct { u32 maximumBonusSelected : 1; u32 hideBonusDisplay : 1; u32 growthStageIncreased : 1; u32 rest : 29; } UiUnitGrowthResultRuntimeFlags;
+typedef struct { s32 maximumBonusSelected : 1; s32 hideBonusDisplay : 1; s32 rest : 30; } UiUnitGrowthResultCreationFlags;
+typedef struct { u8 pad[4]; s16 layoutOriginX; s16 layoutOriginY; u16 layoutWidth; u16 layoutHeight; } UiUnitGrowthResultLayoutHeaderPrefixView;
+typedef struct { u32 unitAddress; u8 unitResultCount; u8 unitResultIndex; u8 resultCode; u8 growthGain; u16 growthBonus; u16 pada; UiUnitGrowthResultCreationFlags resultFlags; u32 layoutDataAddress; } UiUnitGrowthResultCreationArgs;
+typedef struct { s32 messageId; UiUnitGrowthResultCreationArgs *creationArgs; u32 id; } UiUnitGrowthResultMessagePrefixView;
+typedef struct { u32 pad[2]; u32 flagsAndWeights; } UiUnitGrowthResultElementPrefixView;
 typedef struct {
     u8 pad[0x7c];
-    u8 b7c;
+    u8 lifecyclePhase;
     u8 pad7d[3];
-    u32 f80;
-    u8 b84;
-    u8 b85;
-    u8 b86;
-    u8 b87;
-    u16 h88;
+    u32 unitAddress;
+    u8 unitResultCount;
+    u8 unitResultIndex;
+    u8 resultCode;
+    u8 growthGain;
+    u16 growthBonus;
     u8 pad8a[14];
-    Fu f98;
-} O;
-typedef struct { u16 h[8]; } Tab;
+    UiUnitGrowthResultRuntimeFlags resultFlags;
+} UiUnitGrowthResultWindowView;
+typedef struct { u16 transitionHalfwords[8]; } UiUnitGrowthResultTransitionPairStorage;
 extern const u8 gUiWindowUnitGrowthResultTransitionPreset[];
-extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern E *UiElement_FindById(void *p, u32 id);
-extern void UiWindow_ApplyAndDisplayUnitGrowthResults(O *o);
-extern void UiObj_UpdatePulsingImageOpacity(O *o);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ConfigureTransitions(void *o, void *t);
-extern void UiObj_ShowTree(void *o);
-extern void UiObj_SaveRenderCounters(void *o);
-extern void UiObj_RestoreRenderCounters(void *o);
+extern UiUnitGrowthResultLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutDataAddress, s32 layoutId, void *parentObject);
+extern UiUnitGrowthResultElementPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiWindow_ApplyAndDisplayUnitGrowthResults(UiUnitGrowthResultWindowView *window);
+extern void UiObj_UpdatePulsingImageOpacity(UiUnitGrowthResultWindowView *object);
+extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
+extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
+extern void UiObj_ShowTree(void *object);
+extern void UiObj_SaveRenderCounters(void *object);
+extern void UiObj_RestoreRenderCounters(void *object);
 extern s32 Stub_ReturnZero(void *o, s32 a);
-s32 UiWindow_HandleUnitGrowthResultMessage(O *o, M *m)
+s32 UiWindow_HandleUnitGrowthResultMessage(UiUnitGrowthResultWindowView *window, UiUnitGrowthResultMessagePrefixView *message)
 {
-    Tab tab;
-    P *p;
-    D *d;
-    E *e;
-    u32 id;
-    switch (m->type) {
+    UiUnitGrowthResultTransitionPairStorage transitionPair;
+    UiUnitGrowthResultLayoutHeaderPrefixView *layoutHeader;
+    UiUnitGrowthResultCreationArgs *creationArgs;
+    UiUnitGrowthResultElementPrefixView *resultElement;
+    u32 layoutDataAddress;
+    switch (message->messageId) {
     case 1:
-        d = m->p;
-        o->f80 = d->f0;
-        o->b84 = d->b4;
-        o->b85 = d->b5;
-        o->b86 = d->b6;
-        o->b87 = d->b7;
-        o->h88 = d->h8;
-        o->f98.b0 = d->fc.b0;
-        o->f98.b1 = d->fc.b1;
-        o->f98.b2 = 0;
-        id = d->f10;
-        if (o == 0) p = 0;
-        else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 4, o);
-        e = UiElement_FindById((u8 *)o + 0x24, 0x3e);
-        e->f8 |= 0x40000000;
-        UiWindow_ApplyAndDisplayUnitGrowthResults(o);
-        o->b7c = 3;
-        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        tab = *(Tab *)gUiWindowUnitGrowthResultTransitionPreset;
-        UiObj_ConfigureTransitions(o, &tab);
-        UiObj_ShowTree(o);
+        creationArgs = message->creationArgs;
+        window->unitAddress = creationArgs->unitAddress;
+        window->unitResultCount = creationArgs->unitResultCount;
+        window->unitResultIndex = creationArgs->unitResultIndex;
+        window->resultCode = creationArgs->resultCode;
+        window->growthGain = creationArgs->growthGain;
+        window->growthBonus = creationArgs->growthBonus;
+        window->resultFlags.maximumBonusSelected = creationArgs->resultFlags.maximumBonusSelected;
+        window->resultFlags.hideBonusDisplay = creationArgs->resultFlags.hideBonusDisplay;
+        window->resultFlags.growthStageIncreased = 0;
+        layoutDataAddress = creationArgs->layoutDataAddress;
+        if (window == 0) layoutHeader = 0;
+        else layoutHeader = UiElements_BuildFromLayout((u8 *)window + 0x24, layoutDataAddress, 4, window);
+        resultElement = UiElement_FindById((u8 *)window + 0x24, 0x3e);
+        resultElement->flagsAndWeights |= 0x40000000;
+        UiWindow_ApplyAndDisplayUnitGrowthResults(window);
+        window->lifecyclePhase = 3;
+        UiObj_SetRect(window, layoutHeader->layoutOriginX, layoutHeader->layoutOriginY, layoutHeader->layoutWidth, layoutHeader->layoutHeight);
+        transitionPair = *(UiUnitGrowthResultTransitionPairStorage *)gUiWindowUnitGrowthResultTransitionPreset;
+        UiObj_ConfigureTransitions(window, &transitionPair);
+        UiObj_ShowTree(window);
         break;
     case 5:
-        o->b7c = 4;
+        window->lifecyclePhase = 4;
         break;
     case 10:
-        if (((s32)(*(u32 *)&o->f98 << 31) >> 31) != 0) UiObj_UpdatePulsingImageOpacity(o);
-        if (o->b85 != o->b84 - 1) UiObj_SaveRenderCounters(o);
+        if (((s32)(*(u32 *)&window->resultFlags << 31) >> 31) != 0) UiObj_UpdatePulsingImageOpacity(window);
+        if (window->unitResultIndex != window->unitResultCount - 1) UiObj_SaveRenderCounters(window);
         break;
     case 11:
-        if (o->b85 != o->b84 - 1) UiObj_RestoreRenderCounters(o);
+        if (window->unitResultIndex != window->unitResultCount - 1) UiObj_RestoreRenderCounters(window);
         break;
     case 6:
-        o->b7c = 6;
+        window->lifecyclePhase = 6;
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

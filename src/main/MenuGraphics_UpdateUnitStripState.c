@@ -8,11 +8,11 @@ typedef struct {
     u8 p3[0x76d - 0x6d6]; u8 unitPreviewPresentationEnabled;
     u8 p4[0x860 - 0x76e]; s32 previewTaskHandle;
     u32 fb0 : 1; u32 statusDisplayEnabled : 1; u32 unitDetailsEnabled : 1; u32 fb3 : 1; u32 fb4 : 1; u32 fb5 : 1; u32 fb6 : 1; u32 fb7 : 1;
-    u32 fb8 : 1; u32 fb9 : 1; u32 fb10 : 1; u32 fb11 : 1;
+    u32 fb8 : 1; u32 stripSpriteGroupsAbsent : 1; u32 fb10 : 1; u32 fb11 : 1;
 } MenuGraphicsUnitStripTransitionStateView;
 typedef struct { u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; } MenuGraphicsTransitionUnitRawFlags;
 typedef struct { u8 transitionPending; u8 transitionUnitCount; u8 p[2]; u32 transitionUnits[12]; u32 replacementUnits[9]; MenuGraphicsTransitionUnitRawFlags unitFlags[16]; } MenuGraphicsUnitListTransitionView;
-typedef struct { u8 pad[0x2e0]; u32 unitKey; u32 fileHandle; u32 readByteCount; u32 readBuffer; u8 b2f0; u8 b2f1; u8 resourceFlags; u8 b2f3; } MenuGraphicsUnitResourceBufferEntryView;
+typedef struct { u8 pad[0x2e0]; u32 unitKey; u32 fileHandle; u32 readByteCount; u32 readBuffer; u8 cachedPaletteEffectMode; u8 cachedPaletteIntensity; u8 resourceFlags; u8 b2f3; } MenuGraphicsUnitResourceBufferEntryView;
 typedef struct { u32 fileHandle; u32 readBuffer; } MenuGraphicsRetiredResourceRead;
 typedef struct { u8 pad[0x90]; MenuGraphicsUnitResourceBufferEntryView unitResourceEntries[0x18]; u8 p1[0x2dc + 0x5400 - 0x90 - 0x18 * 0x2f4]; MenuGraphicsRetiredResourceRead retiredReads[0x18]; } MenuGraphicsUnitResourceStateView;
 extern MenuGraphicsUnitResourceStateView *gMenuGraphicsUnitResourceState;

@@ -138,7 +138,7 @@ extern void UiElements_ClearTextUploadMarks(void *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_IsLastNonemptyBankSelected(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
-extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
+extern s32 PartyMenu_IsBankSelectionAtStart(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_SelectPreviousNonemptyBank(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_SelectBank(PartyMenuBankedWindowAccess *, s32);
 extern void PartyMenu_RefreshCurrentBankView(PartyMenuBankedWindowAccess *);
@@ -376,7 +376,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                             z = PartyMenu_AdvanceBankSelection(window);
                         }
                     } else if (window->repeatInputBits & 0x20) {
-                        if (func_ov011_02139c00(window) == 0) {
+                        if (PartyMenu_IsBankSelectionAtStart(window) == 0) {
                             z = PartyMenu_SelectPreviousNonemptyBank(window);
                         } else if (window->pressedInputBits & 0x20) {
                             z = PartyMenu_SelectPreviousNonemptyBank(window);
