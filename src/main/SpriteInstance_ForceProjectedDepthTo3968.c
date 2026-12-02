@@ -1,6 +1,7 @@
 #include "types.h"
-s32 SpriteInstance_ForceProjectedDepthTo3968(u8 *s)
+#include "sprite_instance.h"
+s32 SpriteInstance_ForceProjectedDepthTo3968(SpriteInstance *instance)
 {
-    *(u16 *)(s + 0x24) = 0xf80;
+    instance->projectedZBits = 0xf80;
     return 1;
 }

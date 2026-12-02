@@ -1,3 +1,3 @@
 #include "types.h"
-extern void EventMessage_StartGroup51UnitMessageTask(void *a, void *b, s32 c);
-void EventMessage_StartActionListGroup51UnitMessageTask(void *a, void *b) { EventMessage_StartGroup51UnitMessageTask(a, b, 0); }
+extern void EventMessage_StartGroup51UnitMessageTask(void *arg, void *unused, s32 flag);
+void EventMessage_StartActionListGroup51UnitMessageTask(void *unit, void *b) { EventMessage_StartGroup51UnitMessageTask(unit, b, 0); }

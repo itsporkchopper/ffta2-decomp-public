@@ -1,14 +1,14 @@
-#include "types.h"
+#include "save_data.h"
 extern void *BattleMapObject_GetEntryListHead(void *);
 extern void *BattleMapObject_GetNextEntry(void *);
-extern u32 *BattleMapObject_GetTileData(void *);
-void BattleMapObject_EnableAllTileAuxPlaybackOverrides(void *o)
+extern SaveMapObjectTileData *BattleMapObject_GetTileData(void *);
+void BattleMapObject_EnableAllTileAuxPlaybackOverrides(void *mapObjectContext)
 {
-    void *p = BattleMapObject_GetEntryListHead(o);
+    void *mapObjectEntry = BattleMapObject_GetEntryListHead(mapObjectContext);
     goto cond;
 body:
-    *BattleMapObject_GetTileData(p) |= 0x20000;
-    p = BattleMapObject_GetNextEntry(p);
+    BattleMapObject_GetTileData(mapObjectEntry)->auxPlaybackOverride = 1;
+    mapObjectEntry = BattleMapObject_GetNextEntry(mapObjectEntry);
 cond:
-    if (p != 0) goto body;
+    if (mapObjectEntry != 0) goto body;
 }

@@ -1,8 +1,8 @@
-#include "types.h"
+#include "ui_list.h"
 
-void UiList_SetItemDrawCallback(u8 *o, u32 v)
+void UiList_SetItemDrawCallback(UiList *list, UiListDrawCallback drawCallback)
 {
-    if (o != 0) {
-        *(u32 *)(o + 0xc8) = v;
+    if (list != 0) {
+        list->drawCallback = drawCallback;
     }
 }

@@ -1,34 +1,23 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct N {
-    struct N *next;
-    u8 pad[0xc];
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    u32 f1c;
-    u32 f20;
-    u16 h24;
-} N;
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
+extern AiActionCandidate *Battle_GetAiActionCandidateByIndex(UnitAiRuntime *aiContext, s32 candidateIndex);
 
-extern void *Battle_GetCurrentAiActionList(void *);
-extern N *Battle_GetAiActionCandidateByIndex(void *, s32);
-
-s32 Battle_FindAiActionCandidateIndex(void *a, s32 idx, s32 key, s32 key2)
+s32 Battle_FindAiActionCandidateIndex(UnitAiRuntime *aiContext, s32 candidateIndex, s32 targetUnit, s32 abilityId)
 {
-    N *n;
-    Battle_GetCurrentAiActionList(a);
-    n = Battle_GetAiActionCandidateByIndex(a, idx);
+    AiActionCandidate *candidate;
+    Battle_GetCurrentAiActionList(aiContext);
+    candidate = Battle_GetAiActionCandidateByIndex(aiContext, candidateIndex);
     goto cond;
 body:
-    if (key != 0) {
-        if (n->f10 == key) return idx;
-    } else if (key2 >= 0) {
-        if (n->h24 == key2) return idx;
+    if (targetUnit != 0) {
+        if (candidate->targetUnit == targetUnit) return candidateIndex;
+    } else if (abilityId >= 0) {
+        if (candidate->abilityId == abilityId) return candidateIndex;
     }
-    n = n->next;
-    idx++;
+    candidate = candidate->next;
+    candidateIndex++;
 cond:
-    if (n != 0) goto body;
+    if (candidate != 0) goto body;
     return -1;
 }

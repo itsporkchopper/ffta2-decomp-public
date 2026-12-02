@@ -1,17 +1,16 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "script_vm.h"
 extern const char gScriptBuiltinReadAiActionCandidateArgumentFormat[];
-extern S *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 Battle_ReadAiActionCandidate(void *, s32, s32, u16 *);
+#include "battle_action.h"
+extern s32 Battle_ReadAiActionCandidate(UnitAiRuntime *, s32, s32, u16 *);
 s32 ScriptBuiltin_ReadAiActionCandidate(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 a, b;
     s32 *c;
     u16 x;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinReadAiActionCandidateArgumentFormat, &a, &b, &c);
-    vmView->f208 = Battle_ReadAiActionCandidate(gBattleCurrentUnitAiRuntime, a, b, &x);
+    vmView->intResult = Battle_ReadAiActionCandidate(gBattleCurrentUnitAiRuntime[0], a, b, &x);
     *c = x;
     return 2;
 }

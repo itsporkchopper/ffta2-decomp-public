@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct FsArchiveView {
     u8 pad0[0x1c];
     u32 flags;
     u8 pad20[8];
     u32 baseAddress, fatOffset, fatByteCount, fntOffset, fntByteCount, initialFatOffset, initialFntOffset, f44, readCallback, writeCallback, tableReadCallback;
-} O;
+} FsArchiveView;
 
 extern void FSi_ReadMemCallback(void);
 extern void FSi_WriteMemCallback(void);
 
-BOOL FS_LoadArchive(O *archive, u32 baseAddress, u32 fatOffset, u32 fatByteCount, u32 fntOffset, u32 fntByteCount, void *readCallback, void *writeCallback)
+BOOL FS_LoadArchive(FsArchiveView *archive, u32 baseAddress, u32 fatOffset, u32 fatByteCount, u32 fntOffset, u32 fntByteCount, void *readCallback, void *writeCallback)
 {
     archive->baseAddress = baseAddress;
     archive->fatByteCount = fatByteCount;

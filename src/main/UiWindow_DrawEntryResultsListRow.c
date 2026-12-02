@@ -1,9 +1,8 @@
-#include "types.h"
+#include "ui_element.h"
 typedef struct { u16 messageId; u8 rowKind; u8 quantityByte; } UiEntryResultListRowView;
 typedef struct { u32 pad : 22; u32 f : 1; u32 pad2 : 9; } F;
 typedef struct { u8 pad[0x88]; UiEntryResultListRowView resultRowsPrefix[1]; } UiEntryResultListRowWindowPrefixView;
-typedef struct { u32 a, b; u32 packedElementAttributes; } UiEntryResultRowElementPrefixView;
-extern UiEntryResultRowElementPrefixView *UiElement_FindById(void *elementStorage, s32 elementId);
+extern UiElement *UiElement_FindById(void *elementStorage, s32 elementId);
 extern void UiImage_QueueTextureUpload(void *imageElement, u32 uploadIndex, void *sourcePixels, s32 byteCount);
 extern void UiImage_SetPaletteIndex(void *imageElement, u32 paletteIndex);
 extern void UiText_SetMessage(void *textElement, u32 messageId, s32 c);
@@ -15,7 +14,7 @@ s32 UiWindow_DrawEntryResultsListRow(UiEntryResultListRowWindowPrefixView *windo
     u32 itemIconAndQuantityVisible;
     u8 *itemIconPixels;
     u32 itemIconPaletteIndex;
-    UiEntryResultRowElementPrefixView *itemIconElement;
+    UiElement *itemIconElement;
     void *quantityElement;
     itemIconPaletteIndex = (u32)(itemIconPixels = 0);
     switch (resultRow->rowKind) {
@@ -30,7 +29,7 @@ s32 UiWindow_DrawEntryResultsListRow(UiEntryResultListRowWindowPrefixView *windo
         break;
     }
     itemIconElement = UiElement_FindById(rowElementStorage, 3);
-    itemIconElement->packedElementAttributes = (itemIconElement->packedElementAttributes & ~0x400000) | ((itemIconAndQuantityVisible & 1) << 22);
+    itemIconElement->flagsWord = (itemIconElement->flagsWord & ~UI_ELEMENT_FLAG_VISIBLE) | ((itemIconAndQuantityVisible & 1) << 22);
     if (itemIconAndQuantityVisible != 0) {
         UiImage_QueueTextureUpload(itemIconElement, 0, itemIconPixels, 0x80);
         UiImage_SetPaletteIndex(itemIconElement, itemIconPaletteIndex);

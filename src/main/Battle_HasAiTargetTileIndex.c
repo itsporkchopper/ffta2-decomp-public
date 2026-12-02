@@ -1,15 +1,15 @@
-#include "types.h"
-extern u16 *Battle_GetAiTargetTileIndexList(u32 o);
+#include "battle_action.h"
+extern UnitAiTileIndexList *Battle_GetAiTargetTileIndexList(UnitAiRuntime *aiContext);
 #pragma opt_strength_reduction off
-s32 Battle_HasAiTargetTileIndex(u32 o, u32 v)
+s32 Battle_HasAiTargetTileIndex(UnitAiRuntime *aiContext, u32 tileIndex)
 {
-    u16 *t = Battle_GetAiTargetTileIndexList(o);
+    UnitAiTileIndexList *targetTileIndexList = Battle_GetAiTargetTileIndexList(aiContext);
     s32 i = 0;
     goto cond;
 body:
-    if (v == t[i]) return 1;
+    if (tileIndex == targetTileIndexList->tileIndices[i]) return 1;
     i++;
 cond:
-    if (i < ((volatile u16 *)t)[0x400]) goto body;
+    if (i < ((volatile UnitAiTileIndexList *)targetTileIndexList)->tileCount) goto body;
     return 0;
 }

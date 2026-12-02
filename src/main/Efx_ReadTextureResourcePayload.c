@@ -1,6 +1,6 @@
-#include "types.h"
+#include "efx_resource_group.h"
 
-typedef struct {
+typedef struct EfxTexturePayloadAccessView {
     u8 pad0[0xa0];
     u8 payloadFormatCode, a1, paletteSizeCode;
     u8 borrowsPayloadData : 1;
@@ -11,13 +11,6 @@ typedef struct {
     u32 textureFormat;
 } EfxTexturePayloadAccessView;
 
-typedef struct {
-    u8 pad[2];
-    u8 lo : 3;
-    u8 borrowTexturePayloadData : 1;
-} EfxTexturePayloadBorrowFlagView;
-
-extern EfxTexturePayloadBorrowFlagView *gEfxCurrentResourceGroup;
 extern void Efx_ReleaseTextureResourcePayload(EfxTexturePayloadAccessView *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Mem_AllocByCategory(u32, u32);

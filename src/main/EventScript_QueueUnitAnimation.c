@@ -3,17 +3,17 @@ extern u32 Unit_GetProperty(u32, u32);
 extern void UnitActor_QueueAnimationWaitByUnit();
 extern u32 Unit_GetDirection();
 extern void UnitActor_QueueAnimationByUnit();
-static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
-u32 EventScript_QueueUnitAnimation(u32 a, u32 b, u32 c, s32 d, u8 e, s32 f)
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+u32 EventScript_QueueUnitAnimation(u32 unit, u32 animationId, u32 direction, s32 looping, u8 forceLayerPalettes, s32 skipTrailingWait)
 {
-    s32 v;
-    if (!z6(a)) {
-        v = d != 0 ? 4 : 0;
-        if (e != 0) v |= 0x40;
-        UnitActor_QueueAnimationWaitByUnit(a);
-        if (c == 0x1f) c = Unit_GetDirection(a);
-        UnitActor_QueueAnimationByUnit(a, b, c, v, 0);
-        if ((v & 4) == 0 && f == 0) UnitActor_QueueAnimationWaitByUnit(a);
+    s32 animationFlags;
+    if (!z6(unit)) {
+        animationFlags = looping != 0 ? 4 : 0;
+        if (forceLayerPalettes != 0) animationFlags |= 0x40;
+        UnitActor_QueueAnimationWaitByUnit(unit);
+        if (direction == 0x1f) direction = Unit_GetDirection(unit);
+        UnitActor_QueueAnimationByUnit(unit, animationId, direction, animationFlags, 0);
+        if ((animationFlags & 4) == 0 && skipTrailingWait == 0) UnitActor_QueueAnimationWaitByUnit(unit);
     }
-    return a;
+    return unit;
 }

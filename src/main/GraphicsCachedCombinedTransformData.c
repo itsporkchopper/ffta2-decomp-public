@@ -1,0 +1,3 @@
+#include "graphics_cached_transform_storage.h"
+
+EfxMeshMatrix4x4 gGraphicsCachedCombinedTransformMatrix;

@@ -1,0 +1,13 @@
+# fixture: auction-exits
+# Appended to the auction-exits fixture at frame 13125 (round 3's bidding,
+# before its Start). Click the Retire button (Start: the retire question
+# opens, RT+0x9a0 = 1, Auction_HandleRoundExitChoiceInput.c:28), then
+# Retire in the question, centred over the canvas (its cursor starts on
+# Continue): the round is retired and the clans bid alone (RT+0x9f0 = 1,
+# :85).
+13125 pointer 544 308
+13127 pointer -
+13175 dumpref 0213e0d0 9a0 4 expect:01000000
+13190 pointer 300 184
+13192 pointer -
+13350 dumpref 0213e0d0 9f0 4 expect:01000000

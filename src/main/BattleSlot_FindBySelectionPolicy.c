@@ -1,21 +1,21 @@
-#include "types.h"
+#include "battle_slot.h"
 
-extern u8 *BattleSlot_GetArray(void);
-extern u32 BattleSlot_GetProperty(void *r, s32 id);
-extern u32 Unit_GetProperty(void *w, s32 id);
-extern u32 Unit_TestFlagSafe(void *w, s32 id);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 sz, s32 n, void *cmp);
-extern s32 Unit_CompareBattleSlotIndices(void *a, void *b);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern u32 BattleSlot_GetProperty(void *battleSlot, s32 propertyId);
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
+extern u32 Unit_TestFlagSafe(void *unit, s32 flagIndex);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void Array_SortRecordsWithWorkspace(void *workspace, void *base, s32 recordSize, s32 recordCount, void *compare);
+extern s32 Unit_CompareBattleSlotIndices(void *leftUnitEntry, void *rightUnitEntry);
 
 static inline BOOL isz(void *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-static inline BOOL nzb(s32 a)
+static inline BOOL nzb(s32 value)
 {
-    switch (a) {
+    switch (value) {
     default:
         return 1;
     case 0:
@@ -23,26 +23,26 @@ static inline BOOL nzb(s32 a)
     }
 }
 
-static inline BOOL has(void *unit, u32 m)
+static inline BOOL has(void *unit, u32 flagMask)
 {
-    return (Unit_GetProperty(unit, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-u32 BattleSlot_FindBySelectionPolicy(s32 id)
+u32 BattleSlot_FindBySelectionPolicy(s32 selector)
 {
     void *candidateUnits[18];
     u8 sortScratch[0x64];
-    u8 *battleSlot;
+    BattleSlot *battleSlot;
     void *unit;
     s32 i;
-    s32 n;
-    s32 a;
-    s32 b;
+    s32 candidateUnitCount;
+    s32 koOrFlag0x9Or0xbSet;
+    s32 koOrFlag0x9Set;
 
     battleSlot = BattleSlot_GetArray();
-    n = 0;
+    candidateUnitCount = 0;
     MI_CpuFill8(candidateUnits, 0, 0x48);
     i = 0;
     goto cond;
@@ -51,24 +51,24 @@ body:
     if (isz(unit)) {
         goto next;
     }
-    if (id >= 0xfc) {
-        a = 1;
-        b = 1;
+    if (selector >= 0xfc) {
+        koOrFlag0x9Or0xbSet = 1;
+        koOrFlag0x9Set = 1;
         if (Unit_TestFlagSafe(unit, 1) == 0) {
             if (Unit_TestFlagSafe(unit, 9) == 0) {
-                b = 0;
+                koOrFlag0x9Set = 0;
             }
         }
-        if (b == 0) {
+        if (koOrFlag0x9Set == 0) {
             if (Unit_TestFlagSafe(unit, 0xb) == 0) {
-                a = 0;
+                koOrFlag0x9Or0xbSet = 0;
             }
         }
-        if (nzb(a)) {
+        if (nzb(koOrFlag0x9Or0xbSet)) {
             goto next;
         }
     }
-    switch (id - 0xf8) {
+    switch (selector - 0xf8) {
     case 1:
     case 4:
         if (!has(unit, 4)) {
@@ -92,8 +92,8 @@ body:
         if (has(unit, 4)) {
             goto next;
         }
-        candidateUnits[n] = unit;
-        n++;
+        candidateUnits[candidateUnitCount] = unit;
+        candidateUnitCount++;
         goto next;
     case 0:
     case 3:
@@ -105,8 +105,8 @@ body:
             goto next;
         }
         if (!has(unit, 4)) {
-            candidateUnits[n] = unit;
-            n++;
+            candidateUnits[candidateUnitCount] = unit;
+            candidateUnitCount++;
         }
         goto next;
     default:
@@ -114,15 +114,15 @@ body:
     }
 next:
     i++;
-    battleSlot += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
-    if (n == 0) {
+    if (candidateUnitCount == 0) {
         return 0;
     }
-    Array_SortRecordsWithWorkspace(sortScratch, candidateUnits, 4, n, Unit_CompareBattleSlotIndices);
+    Array_SortRecordsWithWorkspace(sortScratch, candidateUnits, 4, candidateUnitCount, Unit_CompareBattleSlotIndices);
     unit = 0;
-    if (id == 0xfa || id == 0xfd) {
+    if (selector == 0xfa || selector == 0xfd) {
         i = 0;
         goto c1;
     b1:
@@ -132,10 +132,10 @@ cond:
         }
         i++;
     c1:
-        if (i < n) goto b1;
+        if (i < candidateUnitCount) goto b1;
     }
 after1:
-    if (unit == 0 && id == 0xf8) {
+    if (unit == 0 && selector == 0xf8) {
         i = 0;
         goto c2;
     b2:
@@ -145,7 +145,7 @@ after1:
         }
         i++;
     c2:
-        if (i < n) goto b2;
+        if (i < candidateUnitCount) goto b2;
     }
 after2:
     if (unit == 0) {

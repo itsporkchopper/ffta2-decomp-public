@@ -8,13 +8,13 @@ typedef struct { P2 p[15]; } S30;
 extern const char gEfxCommonAllResourceFilePath[], gEfxEventResourcePathPrefix[], gEfxEventResourceFilenameFormat[], gEfxMapCommonResourcePathPrefix[], gEfxMapCommonResourceFilenameFormat[];
 extern const char gEfxMagicResourcePathPrefix[], gEfxMagicResourceFilenameFormat[], gEfxWorldMapCommonResourcePathFormat[], gEfxAuctionCommonResourcePathFormat[], gEfxTitleCommonResourceFilePath[];
 extern const char gEfxLocalizedTitleLoopDirectoryFormat[], gEfxTitleLoopSizeQueryFileNameFormatStorage[];
-extern void sprintf(char *d, const char *f, u32 a);
-extern void strcat(char *d, const char *s);
+extern void sprintf(char *buf, const char *fmt, u32 a);
+extern void strcat(char *dst, const char *src);
 extern u32 Language_GetResourceCode(void);
-extern void OS_SPrintf(char *d, const char *f, u32 a);
-extern u32 FileEntry_Open(char *s);
-extern u32 FileEntry_GetSize(u32 a);
-extern void FileEntry_Close(u32 a);
+extern void OS_SPrintf(char *buf, const char *fmt, u32 a);
+extern u32 FileEntry_Open(char *pathAddress);
+extern u32 FileEntry_GetSize(u32 entry);
+extern void FileEntry_Close(u32 slot);
 u32 Efx_GetResourceFileSize(u32 resourceKind, u32 resourceId)
 {
     char path[256];

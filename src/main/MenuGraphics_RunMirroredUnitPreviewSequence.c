@@ -1,14 +1,12 @@
-#include "types.h"
-typedef struct { u32 pad : 8; u32 temporaryPreviewSoundPlayerLoadEnabled : 1; } MenuGraphicsPreviewSoundSaveFlagsView;
-typedef struct { u8 pad[0xc]; void (*yieldToScheduler)(s32); } MenuGraphicsTaskYieldContextPrefix;
-typedef struct { s32 state; u8 pad[0x24]; } MenuGraphicsUnitPreviewStateView;
-typedef struct { u32 pad : 13; u32 m : 3; u32 rest : 16; u8 p4[0x3c]; u16 w40; u16 p42; u16 w44; u16 p46; u16 w48 : 6; u16 q48 : 10; u16 w4a : 6; u16 q4a : 10; } Dc;
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_task_yield_context.h"
+#include "save_data.h"
+
+typedef struct { u32 pad : 13; u32 windowDisplayEnableBits : 3; u32 rest : 16; u8 p4[0x3c]; u16 w40; u16 p42; u16 w44; u16 p46; u16 w48 : 6; u16 q48 : 10; u16 w4a : 6; u16 q4a : 10; } Dc;
 typedef struct { u16 v : 6; } W6;
 typedef struct { u16 priority : 2; } MenuGraphicsBgPriorityRegisterView;
-extern MenuGraphicsUnitPreviewStateView gMenuGraphicsFirstUnitPreviewState[];
-extern struct { u8 pad[0x76f]; u8 previewScrollStepIndex; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern struct { u8 pad[0x10]; u32 mirroredPreviewSequenceComplete; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern MenuGraphicsPreviewSoundSaveFlagsView *SaveData_GetSecondaryBlockThunk(void);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 extern void EventAudio_StartTemporarySoundEffectPlayerTask(void);
 extern s32 EventAudio_IsTemporarySoundEffectPlayerLoaded(void);
 extern u32 G2S_GetBG0CharPtr(void);
@@ -35,7 +33,7 @@ void MenuGraphics_RunMirroredUnitPreviewSequence(MenuGraphicsTaskYieldContextPre
     s32 previewIndex;
     s32 firstPreviewSoundPending;
     firstPreviewSoundPending = 1;
-    if (SaveData_GetSecondaryBlockThunk()->temporaryPreviewSoundPlayerLoadEnabled) {
+    if (SaveData_GetSecondaryBlockThunk()->controlFlags.unitPresentationRecorded) {
         EventAudio_StartTemporarySoundEffectPlayerTask();
         goto c1;
 b1:
@@ -75,7 +73,7 @@ bf:
     }
     previewIndex++;
 cf:
-    if (previewIndex < 6) goto bf;
+    if (previewIndex < MENU_GRAPHICS_UNIT_PREVIEW_COUNT) goto bf;
     goto c2;
 b2:
     taskContext->yieldToScheduler(1);
@@ -84,7 +82,7 @@ c2:
     if (firstPreviewSoundPending == 0) {
         SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 3);
     }
-    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.previewScrollStepIndex = 0;
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewScrollStepIndex = 0;
     goto c3;
 b3:
     taskContext->yieldToScheduler(1);
@@ -93,9 +91,9 @@ c3:
     MI_CpuFill8(G2S_GetBG3CharPtr(), 0, 0x4000);
     MI_CpuFill8(G2S_GetBG3ScrPtr(), 0, 0x1000);
     ((volatile MenuGraphicsBgPriorityRegisterView *)0x400100e)->priority = 0;
-    ((volatile Dc *)0x4001000)->m = 0;
+    ((volatile Dc *)0x4001000)->windowDisplayEnableBits = 0;
     taskContext->yieldToScheduler(0x3c);
-    if (SaveData_GetSecondaryBlockThunk()->temporaryPreviewSoundPlayerLoadEnabled) {
+    if (SaveData_GetSecondaryBlockThunk()->controlFlags.unitPresentationRecorded) {
         EventAudio_UnloadTemporarySoundEffectArchive();
         goto c4;
 b4:

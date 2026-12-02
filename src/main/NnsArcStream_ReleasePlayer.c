@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct S {
+typedef struct NnsArcStreamPlayerView {
     u8 pad0[0xe8];
     u8 sub[0x28];
     s32 f0 : 1;
@@ -18,20 +18,20 @@ typedef struct S {
     s32 w158;
     s32 w15c;
     u8 pad160[8];
-    void (*fn168)(struct S *);
+    void (*fn168)(struct NnsArcStreamPlayerView *);
     u32 w16c;
-    void (*fn170)(struct S *);
-} S;
+    void (*fn170)(struct NnsArcStreamPlayerView *);
+} NnsArcStreamPlayerView;
 
 
-void NnsArcStream_ReleasePlayer(S *o)
+void NnsArcStream_ReleasePlayer(NnsArcStreamPlayerView *player)
 {
-    s32 *p = o->p14c;
+    s32 *p = player->p14c;
     if (p != 0) {
         *p = 0;
-        o->p14c = 0;
+        player->p14c = 0;
     }
-    o->f0 = 0;
-    o->f2 = 0;
-    o->f1 = 0;
+    player->f0 = 0;
+    player->f2 = 0;
+    player->f1 = 0;
 }

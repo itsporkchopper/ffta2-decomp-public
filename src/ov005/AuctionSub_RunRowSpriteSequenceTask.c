@@ -1,24 +1,24 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
 extern void AuctionSub_PlayMenuSound(u32);
-extern u8 *AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
+extern AuctionSubSpriteEntry *AuctionSub_QueueSprite(s32 metadataIndex, s32 x, s32 y, s32 priority, s32 spriteGroupId);
 extern void AuctionSub_DeactivateSpriteEntry(u8 *);
 
-typedef struct { u32 a; u32 b; } S6;
-typedef struct { u8 pad[8]; S6 *p; void (*cb)(s32); } S7;
+typedef struct { u32 a; u32 rowIndex; } S6;
+typedef struct { u8 pad[8]; S6 *rowState; void (*yieldCallback)(s32); } AuctionSubRowSpriteTaskView;
 
-void AuctionSub_RunRowSpriteSequenceTask(S7 *obj)
+void AuctionSub_RunRowSpriteSequenceTask(AuctionSubRowSpriteTaskView *task)
 {
-    u8 *e;
-    S6 *s;
+    AuctionSubSpriteEntry *spriteEntry;
+    S6 *rowState;
     AuctionSub_PlayMenuSound(0x8019);
-    s = obj->p;
-    e = AuctionSub_QueueSprite(8, 0x80, (s->b << 5) + 0x60, 0, 2);
+    rowState = task->rowState;
+    spriteEntry = AuctionSub_QueueSprite(8, 0x80, (rowState->rowIndex << 5) + 0x60, 0, 2);
     do {
-        obj->cb(2);
-        (*(s16 *)(e + 6))++;
-    } while (*(s16 *)(e + 6) != 0x1f);
-    obj->cb(2);
-    AuctionSub_DeactivateSpriteEntry(e);
-    s->a = 1;
+        task->yieldCallback(2);
+        spriteEntry->metadataIndex++;
+    } while (spriteEntry->metadataIndex != 0x1f);
+    task->yieldCallback(2);
+    AuctionSub_DeactivateSpriteEntry((u8 *)spriteEntry);
+    rowState->a = 1;
 }

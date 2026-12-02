@@ -1,0 +1,24 @@
+# A title screen on the whole 16:9 canvas, composed from the textures of the
+# title effect file (effect/common/c_all_title.efx; image efxtex) over the
+# paper theme's backdrop. Texture numbers count the file's texture payloads
+# in order: 0 the red "A2", 1 the FINAL FANTASY TACTICS lettering, 2 the
+# subtitle, 3 a spark, 4 the crest, 7 the publisher's band (its ground is
+# opaque). The placement is this example's, not the game's.
+theme paper
+ground 0 0 640 360
+vignette 0 0 640 360 inner=150 strength=150
+
+# the crest behind the name, faint
+image 192 8 efxtex "effect/common/c_all_title.efx" 4 w=256 h=256 alpha=110
+
+# the name, the mark beside it, the subtitle, a spark on the mark
+image 156 104 efxtex "effect/common/c_all_title.efx" 1
+image 380 92 efxtex "effect/common/c_all_title.efx" 0
+image 256 168 efxtex "effect/common/c_all_title.efx" 2
+image 432 98 efxtex "effect/common/c_all_title.efx" 3
+
+# the prompt and the publisher's band
+text 0 262 300 16 "Press" align=right ink=0
+button 306 262 START
+fill 0 322 640 38 #000000
+image 192 326 efxtex "effect/common/c_all_title.efx" 7

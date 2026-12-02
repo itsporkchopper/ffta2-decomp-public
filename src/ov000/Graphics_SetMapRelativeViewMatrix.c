@@ -1,28 +1,25 @@
-#include "types.h"
-typedef struct { s32 x, y, z; } V3;
-extern V3 gGraphicsMapRelativeViewEyeTemplate;
-extern V3 gGraphicsMapRelativeViewUpTemplate;
-extern s16 gFxSinCosFirstQuadrantView[];
+#include "graphics_overlay_view_tables.h"
+extern const s16 gFxSinCosTable[];
 extern BOOL Map_IsInitialized(void);
-extern void Map_GetViewPosition(s16 *a, s16 *b);
-extern void G3i_LookAt_(V3 *a, V3 *b, V3 *c, u32 d, u32 e);
-void Graphics_SetMapRelativeViewMatrix(s32 a, s32 b, s32 ang, u32 e)
+extern void Map_GetViewPosition(s16 *viewXOut, s16 *viewYOut);
+extern void G3i_LookAt_(GraphicsViewVector *eyePosition, GraphicsViewVector *upVector, GraphicsViewVector *targetPosition, u32 loadToGeometry, u32 viewMatrixOut);
+void Graphics_SetMapRelativeViewMatrix(s32 offsetX, s32 offsetY, s32 ang, u32 viewMatrixOut)
 {
-    V3 p = gGraphicsMapRelativeViewEyeTemplate;
-    V3 z = {0, 0, 0};
-    V3 q = gGraphicsMapRelativeViewUpTemplate;
-    s16 sx, sy;
+    GraphicsViewVector eyePosition = gGraphicsMapRelativeViewEyeTemplate[0];
+    GraphicsViewVector targetPosition = {0, 0, 0};
+    GraphicsViewVector upVector = gGraphicsMapRelativeViewUpTemplate;
+    s16 viewX, viewY;
     if (Map_IsInitialized()) {
         s32 x, y;
-        Map_GetViewPosition(&sx, &sy);
-        x = sx + 0x80 - a;
-        y = sy + 0x60 - b;
-        p.x = x;
-        p.y = y;
-        z.x = x;
-        z.y = y;
+        Map_GetViewPosition(&viewX, &viewY);
+        x = viewX + 0x80 - offsetX;
+        y = viewY + 0x60 - offsetY;
+        eyePosition.x = x;
+        eyePosition.y = y;
+        targetPosition.x = x;
+        targetPosition.y = y;
     }
-    q.x = gFxSinCosFirstQuadrantView[(((u16)ang) >> 4) * 2];
-    q.y = -gFxSinCosFirstQuadrantView[(((u16)ang) >> 4) * 2 + 1];
-    G3i_LookAt_(&p, &q, &z, 1, e);
+    upVector.x = gFxSinCosTable[(((u16)ang) >> 4) * 2];
+    upVector.y = -gFxSinCosTable[(((u16)ang) >> 4) * 2 + 1];
+    G3i_LookAt_(&eyePosition, &upVector, &targetPosition, 1, viewMatrixOut);
 }

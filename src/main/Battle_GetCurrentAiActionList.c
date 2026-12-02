@@ -1,6 +1,6 @@
-#include "types.h"
+#include "battle_action.h"
 
-void *Battle_GetCurrentAiActionList(u8 *a)
+AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext)
 {
-    return a + 0x20e8 + *(u16 *)(a + 0x72) * 0x6c08;
+    return &aiContext->actionLists[aiContext->workingListBank];
 }

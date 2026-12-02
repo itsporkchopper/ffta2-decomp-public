@@ -1,6 +1,4 @@
-#include "types.h"
-
-extern void EfxSequenceResource_Release(s32);
+#include "efx_sequence_resource.h"
 
 u8 *EfxSequenceResource_ProcessReleaseCommand(u8 *commandBytes)
 {

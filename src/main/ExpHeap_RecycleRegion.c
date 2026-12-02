@@ -18,7 +18,7 @@ typedef struct {
     Blk *tail;
 } L2;
 
-extern Blk *ExpHeap_RemoveBlock(L2 *l, Blk *b);
+extern Blk *ExpHeap_RemoveBlock(L2 *l, Blk *n);
 extern Blk *ExpHeap_InitBlock(Range *r, u16 magic);
 extern Blk *ExpHeap_InsertBlockAfter(L2 *l, Blk *n, Blk *after);
 

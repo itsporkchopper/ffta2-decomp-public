@@ -7,11 +7,11 @@
 typedef struct M { s32 m[12]; } M;
 typedef struct Kf {
     u32 paletteEffectStrength : 5;
-    u32 b : 4;
+    u32 paletteEffectMode : 4;
     u32 keyframeAlpha : 5;
     u32 pad : 9;
-    u32 f23 : 1;
-    u32 f24 : 1;
+    u32 wrapsAtLastKeyframeTime : 1;
+    u32 wrapsAtResourceDuration : 1;
 } Kf;
 typedef struct K {
     Kf f0;
@@ -39,10 +39,10 @@ typedef struct S4 {
     float resourceAnimationDuration;
 } S4;
 typedef struct P0 {
-    u8 b0;
+    u8 paletteColorCount;
     u8 pad1;
-    u16 h2;
-    u16 h4;
+    u16 paletteOffsetBlocks16;
+    u16 resourcePaletteOffsetBlocks16;
 } P0;
 typedef struct N {
     K *rootAnimationKeyframe;
@@ -52,7 +52,7 @@ typedef struct N {
     void (*nodeDrawCallback)(M *, void *, void *);
     u8 pad18[8];
     u8 nodeAlpha;
-    u8 b21;
+    u8 alphaControlBits;
     u16 displayEntryIndexOffset;
     s16 additionalPreRotationX;
     s16 additionalPreRotationY;
@@ -78,7 +78,7 @@ typedef struct C {
     u32 f1c;
 } C;
 
-extern const volatile s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern double fmod(double, double);
 extern K *Graphics_GetDisplayResourceNode(S4 *, u32);
 extern P0 *Graphics_GetDisplayResourceEntry(P0 *, u32);
@@ -137,7 +137,7 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
     K *variantKeyframe;
     K *startKeyframe;
     float effectiveAnimationTime;
-    s32 pc;
+    s32 nextVertexColorRgb5;
     enum { DY_MIN = (-2147483647 - 1), DY_MAX = 2147483647 } dy;
     enum { DX_MIN = (-2147483647 - 1), DX_MAX = 2147483647 } dx;
     float maximumKeyframeTime;
@@ -148,14 +148,14 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
     nodeTransform = *parentTransform;
     rootKeyframe = displayNode->rootAnimationKeyframe;
     effectiveAnimationTime = animationTime;
-    if (rootKeyframe->f0.f24) {
-        S4 *s4 = displayInstance->animationResourceBase;
-        if (effectiveAnimationTime > s4->resourceAnimationDuration) {
-            float lim = s4->resourceAnimationDuration;
-            effectiveAnimationTime = (float)fmod((double)animationTime, (double)lim);
+    if (rootKeyframe->f0.wrapsAtResourceDuration) {
+        S4 *animationResourceBase = displayInstance->animationResourceBase;
+        if (effectiveAnimationTime > animationResourceBase->resourceAnimationDuration) {
+            float animationDuration = animationResourceBase->resourceAnimationDuration;
+            effectiveAnimationTime = (float)fmod((double)animationTime, (double)animationDuration);
         }
     }
-    if (rootKeyframe->f0.f23) {
+    if (rootKeyframe->f0.wrapsAtLastKeyframeTime) {
         maximumKeyframeTime = 0;
         for (keyframeCursor = rootKeyframe; ; keyframeCursor = Graphics_GetDisplayResourceNode(displayInstance->animationResourceBase, keyframeCursor->nextKeyframeIndex)) {
             if (keyframeCursor == 0) break;
@@ -207,7 +207,7 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
     vertexGreenFx12 = ((startKeyframe->vertexColorRgb5 >> 5) & 0x1f) << 12;
     vertexBlueFx12 = ((startKeyframe->vertexColorRgb5 >> 10) & 0x1f) << 12;
     effectiveAlphaFx12 = (((s32)startKeyframe->f0.keyframeAlpha * inheritedAlpha) / 31) << 12;
-    paletteEffectMode = startKeyframe->f0.b;
+    paletteEffectMode = startKeyframe->f0.paletteEffectMode;
     paletteEffectStrengthFx12 = startKeyframe->f0.paletteEffectStrength;
     if (paletteEffectMode == 0) paletteEffectStrengthFx12 = 0;
     paletteEffectStrengthFx12 <<= 12;
@@ -231,12 +231,12 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
         nextPreRotationTranslationY = variantKeyframe->keyframePreRotationY;
         nextScaleXFx12 = FX(variantKeyframe->scaleX);
         nextScaleYFx12 = FX(variantKeyframe->scaleY);
-        pc = variantKeyframe->vertexColorRgb5;
-        nextVertexRedFx12 = (pc & 0x1f) << 12;
-        nextVertexGreenFx12 = ((pc >> 5) & 0x1f) << 12;
-        nextVertexBlueFx12 = ((pc >> 10) & 0x1f) << 12;
+        nextVertexColorRgb5 = variantKeyframe->vertexColorRgb5;
+        nextVertexRedFx12 = (nextVertexColorRgb5 & 0x1f) << 12;
+        nextVertexGreenFx12 = ((nextVertexColorRgb5 >> 5) & 0x1f) << 12;
+        nextVertexBlueFx12 = ((nextVertexColorRgb5 >> 10) & 0x1f) << 12;
         nextInheritedAlpha = ((s32)variantKeyframe->f0.keyframeAlpha * inheritedAlpha) / 31;
-        nextPaletteEffectMode = variantKeyframe->f0.b;
+        nextPaletteEffectMode = variantKeyframe->f0.paletteEffectMode;
         nextPaletteEffectStrength = variantKeyframe->f0.paletteEffectStrength;
         if (nextPaletteEffectMode == 0) nextPaletteEffectStrength = 0;
         dx = (nextTranslationX << 12) - translationXFx12;
@@ -289,14 +289,14 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
     {
         s32 rotationAngleIndex = ((rotationDegreesFx12 >> 12) * 0xffff) / 360;
         s32 sinCosIndex = (u16)rotationAngleIndex >> 4;
-        s32 rotationCosineFx12 = gFxSinCosFirstQuadrantView[sinCosIndex * 2 + 1];
-        MTX_RotZ43_(&rotationTransform, gFxSinCosFirstQuadrantView[sinCosIndex * 2], rotationCosineFx12);
+        s32 rotationCosineFx12 = ((const volatile s16 *)gFxSinCosTable)[sinCosIndex * 2 + 1];
+        MTX_RotZ43_(&rotationTransform, ((const volatile s16 *)gFxSinCosTable)[sinCosIndex * 2], rotationCosineFx12);
     }
     {
-        s32 a = displayNode->nodeAlpha << 12;
-        if ((displayNode->b21 & 1) == 0) a = 0;
-        if (displayNode->b21 & 2) a >>= 1;
-        effectiveAlphaFx12 = FX_Div(fxm(a, effectiveAlphaFx12), 0x1f000);
+        s32 nodeAlphaFx12 = displayNode->nodeAlpha << 12;
+        if ((displayNode->alphaControlBits & 1) == 0) nodeAlphaFx12 = 0;
+        if (displayNode->alphaControlBits & 2) nodeAlphaFx12 >>= 1;
+        effectiveAlphaFx12 = FX_Div(fxm(nodeAlphaFx12, effectiveAlphaFx12), 0x1f000);
     }
     MTX_Concat43(&scaleTransform, &preRotationTranslationTransform, &nodeTransform);
     MTX_Concat43(&nodeTransform, &rotationTransform, &nodeTransform);
@@ -314,7 +314,7 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
         u32 paletteEntryIndex;
         s32 sourcePaletteColor;
         s32 paletteRed, paletteGreen, paletteBlue;
-        sourcePalette = (u16 *)((u8 *)displayInstance->displayResourceBase + (displayInstance->displayResourceBase->h4 << 4) + (drawContext.displayResourceEntry->h2 << 4));
+        sourcePalette = (u16 *)((u8 *)displayInstance->displayResourceBase + (displayInstance->displayResourceBase->resourcePaletteOffsetBlocks16 << 4) + (drawContext.displayResourceEntry->paletteOffsetBlocks16 << 4));
         paletteEntryIndex = 0;
         goto c3;
     b3:
@@ -369,9 +369,9 @@ void Graphics_TraverseAnimatedDisplayNodes(Self *displayInstance, M *parentTrans
         displayNode->paletteBuffer[paletteEntryIndex] = paletteRed | (paletteGreen << 5) | (paletteBlue << 10);
         paletteEntryIndex = (u16)(paletteEntryIndex + 1);
     c3:
-        if ((s32)paletteEntryIndex < drawContext.displayResourceEntry->b0) goto b3;
+        if ((s32)paletteEntryIndex < drawContext.displayResourceEntry->paletteColorCount) goto b3;
         if (GraphicsTransferQueue_ContainsTransfer(displayNode->paletteBuffer, displayNode->paletteUploadDestination) == 0) {
-            TransferQueue_Push(1, displayNode->paletteUploadDestination, displayNode->paletteBuffer, drawContext.displayResourceEntry->b0 * 2);
+            TransferQueue_Push(1, displayNode->paletteUploadDestination, displayNode->paletteBuffer, drawContext.displayResourceEntry->paletteColorCount * 2);
         }
     }
     if (displayNode->nodeDrawCallback != 0) displayNode->nodeDrawCallback(&nodeTransform, displayInstance, &drawContext);

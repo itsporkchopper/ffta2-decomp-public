@@ -1,35 +1,6 @@
-#include "types.h"
+#include "clan_pub.h"
 
-typedef struct ClanPubStateAccess {
-    u8 pad0[0x7c];
-    u8 state;
-    u8 f7d;
-    u8 eventKind;
-    u8 delayCounter;
-    u16 entryId;
-    u8 entryCount;
-    u8 selectedEntryIndex;
-    u8 adjustedRosterCount;
-    u8 pad85[0x8c - 0x85];
-    u16 entryIds[10];
-    u8 pada0[0xa8 - 0xa0];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    s32 b4 : 1;
-    s32 b5 : 1;
-    s32 b6 : 1;
-    s32 refreshWorkingEntryPending : 1;
-    s32 padaa : 24;
-    u8 fac[0x8];
-    u8 fb4[0x2c0 - 0xb4];
-    u32 entryHeader;
-    u32 compositeMenu;
-    u32 contentLists;
-    u32 f2cc;
-    u32 messageRequest;
-} ClanPubStateAccess;
+typedef ClanPubWindow ClanPubStateAccess;
 
 typedef struct ClanPubMessageRequestStorage {
     u32 sizeMode;
@@ -41,7 +12,7 @@ typedef struct ClanPubMessageRequestStorage {
     u32 w14;
     u32 titleSelector;
     u32 revealDelayMode;
-    s32 b0 : 1;
+    s32 openSoundSuppressed : 1;
     s32 b1 : 1;
     s32 b2 : 1;
     s32 b3 : 1;
@@ -59,32 +30,33 @@ typedef struct ClanPubCompositeMenuCreateFlags { s32 hitRegionEnabled : 1; s32 c
 
 extern u8 gClanPubEntryEvaluationScaleOverrideTableStorage[];
 extern u32 gTextSubstitutionToken37Value;
-
+struct UiRequestOpenStatePrefixView;
 extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
-extern u32 MenuWidget_CreateCompositeMenu(u32 menuKind, u32 contentId, void *inputFlags, u32 d);
+extern u32 MenuWidget_CreateCompositeMenu(u32 menuKind, u32 contentId, void *inputFlags, u32 initialPageSelection);
 extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *clanPubWindow, s32 entryIndex);
 extern void MenuWidget_Destroy(u32 widget);
 extern void ClanPub_SetEntrySlots(ClanPubStateAccess *clanPubWindow, s32 entryIndex, void *slotValues, s32 requestedSlotCount, s32 updateEvaluation);
-extern u32 ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(ClanPubStateAccess *clanPubWindow);
+extern u8 ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(ClanPubStateAccess *clanPubWindow);
 extern void ClanPub_UpdateSelectedEntryUnitStripFlags(ClanPubStateAccess *clanPubWindow);
-extern u32 ClanPub_CreatePresetContentLists(u32 entryId, u32 selectedEntryIndex);
+struct MenuWidgetContentLists;
+extern struct MenuWidgetContentLists *ClanPub_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex);
 extern void Sound_PlayMenuEffect(u32 soundEffectId);
 extern u32 MenuWidget_GetEntryInitialDayCountdown(u32 entryId);
 extern BOOL ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(ClanPubStateAccess *clanPubWindow);
 extern BOOL MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(u32 entryId);
-extern u32 UiWindow_CreateMessageRequest(ClanPubMessageRequestStorage *requestParameters);
-extern void UiWindow_OpenRequest(void);
+extern void *UiWindow_CreateMessageRequest(u32 requestCreationData);
+extern void UiWindow_OpenRequest(struct UiRequestOpenStatePrefixView *request);
 extern void MenuWidget_CloseTree(u32 widget);
 extern void ClanPub_UpdateUnitStripScrollingEnabled(ClanPubStateAccess *clanPubWindow, u32 enabled);
 extern void ClanPub_PrepareSelectedEntryResourceLoads(ClanPubStateAccess *clanPubWindow);
 extern u32 ClanPub_GetResource(void);
-extern u8 *ClanPub_GetSelectedEntry(ClanPubStateAccess *clanPubWindow);
+extern ClanPubEntry *ClanPub_GetSelectedEntry(ClanPubStateAccess *clanPubWindow);
 extern u32 ClanPub_CreateEntryHeader(u32 messageOffset, u32 entryIndex, u32 entryCount, u32 layoutResource);
 extern void ClanPub_SuspendMapCursor(void);
 extern void MenuWidget_SetInteractionEnabled(u32 widget, u32 enabled);
-extern void Graphics_RequestScreenFade(u32 fadeMode, u32 screenSelection, u32 duration, u32 d);
+extern void Graphics_RequestScreenFade(u32 fadeMode, u32 screenSelection, u32 duration, u32 unusedParameter);
 
 u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
 {
@@ -93,7 +65,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
     u8 displayVariantModes[6];
     u32 r4;
     u32 layoutResource;
-    u8 *selectedEntry;
+    ClanPubEntry *selectedEntry;
     if (window == 0) {
         return 0;
     }
@@ -111,25 +83,27 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         window->compositeMenu = MenuWidget_CreateCompositeMenu(displayVariantModes[r4], window->entryId, &compositeFlags, 0);
         window->adjustedRosterCount = ClanPub_GetAdjustedRosterCount(window, -1);
         if (window->adjustedRosterCount == 0) {
-            window->b5 = 1;
+            window->flags.noRosterUnits = 1;
         }
         break;
-    case 4:
+    case 4: {
+        u8 initialPreviewIndex;
         if (window->contentLists != 0) {
             MenuWidget_Destroy(window->contentLists);
         }
-        ClanPub_SetEntrySlots(window, window->selectedEntryIndex, window->fb4, 6, 1);
-        r4 = ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(window);
-        if (r4 == 0xff) {
+        ClanPub_SetEntrySlots(window, window->selectedEntryIndex, window->workingEntry.slotUnits, 6, 1);
+        initialPreviewIndex = ClanPub_FindEntryIndexWithoutLeadSlotWithStateExclusions(window);
+        if (initialPreviewIndex == 0xff) {
             window->selectedEntryIndex = window->entryCount;
         } else {
-            window->selectedEntryIndex = r4;
+            window->selectedEntryIndex = initialPreviewIndex;
         }
         ClanPub_UpdateSelectedEntryUnitStripFlags(window);
-        window->contentLists = ClanPub_CreatePresetContentLists(window->entryId, r4);
-        window->b4 = 0;
+        window->contentLists = (u32)ClanPub_CreatePresetContentLists(window->entryId, initialPreviewIndex);
+        window->flags.entryHeaderStage = 0;
         Sound_PlayMenuEffect(0xc);
         break;
+    }
     case 6:
         r4 = 0;
         MI_CpuFill8(&requestStorage, 0, 0x34);
@@ -145,10 +119,10 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         requestStorage.transitionMode = 1;
         requestStorage.sizeMode = 1;
         requestStorage.host = window;
-        requestStorage.b0 = 1;
+        requestStorage.openSoundSuppressed = 1;
         switch (window->eventKind) {
         case 1:
-            if (window->b6 != 0) {
+            if (window->flags.evaluationConfirmed != 0) {
                 requestStorage.messageId = 0xafff;
                 gTextSubstitutionToken37Value = MenuWidget_GetEntryInitialDayCountdown(window->entryId);
             } else if (ClanPub_AreEntryLeadSlotsPopulatedWithStateExclusions(window) == 0) {
@@ -163,7 +137,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
             requestStorage.messageId = 0xb000;
             break;
         case 7:
-            if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(window->entryIds[window->selectedEntryIndex]) != 0) {
+            if (MenuWidget_IsEntryInStatesFiveSixEightTenToTwelveOrFourteen(window->entryGroup.entryIds[window->selectedEntryIndex]) != 0) {
                 requestStorage.messageId = 0xb060;
             } else {
                 requestStorage.messageId = 0xb003;
@@ -174,8 +148,8 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         if (requestStorage.choiceCallbacksEnabled == 0) {
             requestStorage.advanceButtonMask = 3;
         }
-        window->messageRequest = UiWindow_CreateMessageRequest(&requestStorage);
-        UiWindow_OpenRequest();
+        window->messageRequest = (u32)UiWindow_CreateMessageRequest((u32)&requestStorage);
+        UiWindow_OpenRequest((struct UiRequestOpenStatePrefixView *)window->messageRequest);
         if (r4 == 0) {
             Sound_PlayMenuEffect(1);
         }
@@ -188,11 +162,11 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         ClanPub_PrepareSelectedEntryResourceLoads(window);
         layoutResource = ClanPub_GetResource();
         selectedEntry = ClanPub_GetSelectedEntry(window);
-        if (window->refreshWorkingEntryPending == 0) {
-            MI_CpuCopy8(selectedEntry, window->fac, 0x20);
+        if (window->flags.refreshWorkingEntryPending == 0) {
+            MI_CpuCopy8(selectedEntry, &window->workingEntry, sizeof(ClanPubEntryPrefix));
         }
-        window->entryHeader = ClanPub_CreateEntryHeader(selectedEntry[2], window->selectedEntryIndex, window->entryCount, layoutResource);
-        window->b4 = 1;
+        window->entryHeader = ClanPub_CreateEntryHeader(selectedEntry->prefix.messageOffset, window->selectedEntryIndex, window->entryCount, layoutResource);
+        window->flags.entryHeaderStage = 1;
         Sound_PlayMenuEffect(0xc);
         break;
     case 11:
@@ -203,7 +177,7 @@ u32 ClanPub_SetState(ClanPubStateAccess *window, u32 state)
         }
         break;
     case 12:
-        switch (window->f7d) {
+        switch (window->pendingMessageKind) {
         case 1:
             MenuWidget_SetInteractionEnabled(window->contentLists, 0);
             window->delayCounter = 8;

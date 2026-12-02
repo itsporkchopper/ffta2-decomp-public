@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void SaveData_GetByteVariable();
+extern u8 SaveData_GetByteVariable(u32 variableIndex);
 
-void EventScript_QuerySavedByte()
+u8 EventScript_QuerySavedByte(u32 variableIndex)
 {
-    SaveData_GetByteVariable();
+    return SaveData_GetByteVariable(variableIndex);
 }

@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { s32 x, y, z; } V;
+typedef struct { s32 x, y, z; } VecFx32;
 
-void VEC_Add(V *a, V *b, V *r)
+void VEC_Add(VecFx32 *firstVector, VecFx32 *secondVector, VecFx32 *sumOut)
 {
-    r->x = a->x + b->x;
-    r->y = a->y + b->y;
-    r->z = a->z + b->z;
+    sumOut->x = firstVector->x + secondVector->x;
+    sumOut->y = firstVector->y + secondVector->y;
+    sumOut->z = firstVector->z + secondVector->z;
 }

@@ -17,13 +17,13 @@ typedef struct {
     u32 active : 1;
     u32 ownsArchiveData : 1;
     u32 f6 : 1;
-} S;
+} SndPlayerView;
 
-extern S gSndPlayers[];
+extern SndPlayerView gSndPlayers[];
 
 extern void NNS_SndPlayerStopSeq(void *, s32);
 
-void SndPlayer_FadeOutAndStop(S *player, s32 fadeStepCount)
+void SndPlayer_FadeOutAndStop(SndPlayerView *player, s32 fadeStepCount)
 {
     player->volumeFx12 = 0;
     player->fadeStepsRemaining = 0;

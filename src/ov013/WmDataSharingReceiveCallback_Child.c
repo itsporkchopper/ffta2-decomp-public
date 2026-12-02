@@ -2,61 +2,61 @@
 
 typedef struct {
     u8 p0[0x808];
-    u16 f8;
+    u16 writeIndex;
     u8 pa[0xa];
-    u16 f14;
+    u16 dataSetLength;
     u8 p16[6];
-    u16 f1c;
-} B;
+    u16 state;
+} DataSharingInfo;
 
 typedef struct {
     u16 f0;
-    u16 f2;
-    u16 f4;
+    u16 errorCode;
+    u16 eventCode;
     u8 p6[6];
-    u16 *fc;
-    u16 f10;
+    u16 *receivedData;
+    u16 receivedLength;
     u8 p12[8];
     u16 f1a;
-    B *f1c;
-} M;
+    DataSharingInfo *dataSharingInfo;
+} WmPortCallbackMessage;
 
 extern s32 WM_GetAID(void);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 
-void WmDataSharingReceiveCallback_Child(M *m)
+void WmDataSharingReceiveCallback_Child(WmPortCallbackMessage *message)
 {
-    B *b;
-    u32 n;
-    u32 bits;
-    u16 *src;
-    s32 slot;
+    DataSharingInfo *dataSharingInfo;
+    u32 receivedLength;
+    u32 receivedAidBitmap;
+    u16 *receivedData;
+    s32 ownAid;
 
-    b = m->f1c;
-    if (b == 0) {
+    dataSharingInfo = message->dataSharingInfo;
+    if (dataSharingInfo == 0) {
         return;
     }
-    if (m->f2 == 0) {
-        switch (m->f4) {
+    if (message->errorCode == 0) {
+        switch (message->eventCode) {
         case 0x15:
-            src = m->fc;
-            n = m->f10;
-            bits = *src;
-            slot = WM_GetAID();
-            if (n != b->f14) {
-                if (n > 0x200) {
-                    n = 0x200;
+            receivedData = message->receivedData;
+            receivedLength = message->receivedLength;
+            receivedAidBitmap = *receivedData;
+            ownAid = WM_GetAID();
+            if (receivedLength != dataSharingInfo->dataSetLength) {
+                if (receivedLength > 0x200) {
+                    receivedLength = 0x200;
                 }
             }
-            if (n < 4) {
+            if (receivedLength < 4) {
                 return;
             }
-            if (!(bits & (1 << slot))) {
+            if (!(receivedAidBitmap & (1 << ownAid))) {
                 return;
             }
-            MIi_CpuCopy16(src, (u8 *)b + (b->f8 << 9), n);
-            *(u16 *)((u8 *)b + b->f8 * 2 + 0x800) = m->f1a >> 1;
-            b->f8 = (b->f8 + 1) & 3;
+            MIi_CpuCopy16(receivedData, (u8 *)dataSharingInfo + (dataSharingInfo->writeIndex << 9), receivedLength);
+            *(u16 *)((u8 *)dataSharingInfo + dataSharingInfo->writeIndex * 2 + 0x800) = message->f1a >> 1;
+            dataSharingInfo->writeIndex = (dataSharingInfo->writeIndex + 1) & 3;
             break;
         case 7:
         case 9:
@@ -65,6 +65,6 @@ void WmDataSharingReceiveCallback_Child(M *m)
             break;
         }
     } else {
-        b->f1c = 5;
+        dataSharingInfo->state = 5;
     }
 }

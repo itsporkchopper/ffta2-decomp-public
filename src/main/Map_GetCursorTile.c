@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { u8 p0[7]; u8 f7, f8; } G;
+typedef struct { u8 p0[7]; u8 cursorTileX, cursorTileY; } G;
 extern G *gMapControl;
 extern s32 Map_IsTileDataReady();
-BOOL Map_GetCursorTile(u8 *a, u8 *b)
+BOOL Map_GetCursorTile(u8 *tileXOut, u8 *tileYOut)
 {
     if (Map_IsTileDataReady() == 0) return 0;
-    *a = gMapControl->f7;
-    *b = gMapControl->f8;
+    *tileXOut = gMapControl->cursorTileX;
+    *tileYOut = gMapControl->cursorTileY;
     return 1;
 }

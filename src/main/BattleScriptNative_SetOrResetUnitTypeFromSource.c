@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetOrResetUnitTypeFromSourceArgumentFormat[];
 extern void Unit_ApplyMappedTypeFromSource(s32, s32);
 extern void Unit_ResetTypeAndBaseProperties(s32, s32);

@@ -1,15 +1,10 @@
-#include "types.h"
+#include "unit.h"
 
-typedef struct {
-    void *battleSlot;
-    u8 battleSlotIndexPlusOne;
-} UnitBattleBindingView;
+extern void *Unit_GetProperty(void *unit, u32 propertyId);
+extern void *Unit_BindBattleSlot(Unit *unit, void *battleSlot, u32 slotIndex);
+extern void *BattleSlot_FindFreeRecord(u8 *slotIndexOut);
 
-extern void *Unit_GetProperty(void *u, u32 n);
-extern void *Unit_BindBattleSlot(UnitBattleBindingView *a, void *s, u32 n);
-extern void *BattleSlot_FindFreeRecord(u8 *idx);
-
-void *Unit_InitBattleSlot(UnitBattleBindingView *unit)
+void *Unit_InitBattleSlot(Unit *unit)
 {
     void *battleSlot;
     u8 slotIndex;
@@ -17,7 +12,7 @@ void *Unit_InitBattleSlot(UnitBattleBindingView *unit)
     if (unit == 0) return 0;
     battleSlot = Unit_GetProperty(unit, 1);
     if (battleSlot != 0) {
-        return Unit_BindBattleSlot(unit, battleSlot, (u8)(unit->battleSlotIndexPlusOne - 1));
+        return Unit_BindBattleSlot(unit, battleSlot, (u8)(unit->battleSlotNumber - 1));
     }
     battleSlot = BattleSlot_FindFreeRecord(&slotIndex);
     return Unit_BindBattleSlot(unit, battleSlot, slotIndex);

@@ -1,21 +1,17 @@
-#include "types.h"
-
-extern void *EfxElementResource_Allocate(s32 idx, s32 kind, s32 size);
+#include "efx_packed_resource.h"
+#include "efx_resource_relocation_scratch.h"
+#include "efx_element.h"
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void EfxElementResource_RelocateByKind(void *o, void *p);
-extern s32 gEfxResourceRelocationBaseScratch;
 
-typedef struct { u16 id; s8 kind; } H;
-
-void *EfxElementResource_Copy(u8 *packedRecord, s32 payloadBytes)
+u8 *EfxElementResource_Copy(EfxPackedResourceHeader *packedRecord, s32 payloadBytes)
 {
-    u16 kindValue = ((H *)packedRecord)->kind;
-    u32 id = ((H *)packedRecord)->id;
-    u8 *resource;
+    u16 kindValue = packedRecord->kindSelector;
+    u32 id = packedRecord->resourceId;
+    EfxElementResource *resource;
     s32 copyBytes = payloadBytes;
-    resource = EfxElementResource_Allocate(id, kindValue, copyBytes);
+    resource = EfxElementResource_Allocate(id, (s16)kindValue, copyBytes);
     if (resource == 0) return 0;
-    MI_CpuCopy8(packedRecord + 4, resource, copyBytes);
-    EfxElementResource_RelocateByKind(resource, resource + gEfxResourceRelocationBaseScratch);
-    return packedRecord + 4 + copyBytes;
+    MI_CpuCopy8(packedRecord + 1, resource, copyBytes);
+    EfxElementResource_RelocateByKind(resource, (s32)((u32)resource + gEfxResourceRelocationBaseScratch.relocationBase));
+    return (u8 *)(packedRecord + 1) + copyBytes;
 }

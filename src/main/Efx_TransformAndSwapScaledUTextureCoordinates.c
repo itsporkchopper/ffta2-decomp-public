@@ -1,25 +1,24 @@
-#include "types.h"
+#include "efx_element_resource.h"
 #pragma opt_propagation off
-typedef struct { u32 x, y; } P;
-typedef struct { u32 x, y, s; } Q;
+typedef struct { u32 u, v; } EfxTextureCoordinatePair;
 
-void Efx_TransformAndSwapScaledUTextureCoordinates(P *in, P *out, Q *p, s32 n) {
+void Efx_TransformAndSwapScaledUTextureCoordinates(EfxTextureCoordinatePair *sourceCoordinates, EfxTextureCoordinatePair *outputCoordinates, EfxComponentUvMapping *uvMapping, s32 pairCount) {
     s32 i = 0;
     goto cond;
 body:
     {
-        u32 a = in->x;
-        u32 s = p->s;
-        u32 b = in->y;
-        u32 m = a * s;
-        u32 px = p->x;
-        out->x = (b & 0xfffff) + p->y;
-        out->y = px + (m >> 12);
+        u32 sourceU = sourceCoordinates->u;
+        u32 uSpanFx12 = uvMapping->textureUSpanFx12;
+        u32 sourceV = sourceCoordinates->v;
+        u32 uSpanProduct = sourceU * uSpanFx12;
+        u32 uOffsetFx12 = uvMapping->textureUOffsetFx12;
+        outputCoordinates->u = (sourceV & 0xfffff) + uvMapping->textureVOffsetFx12;
+        outputCoordinates->v = uOffsetFx12 + (uSpanProduct >> 12);
     }
     i++;
-    in++;
-    out++;
+    sourceCoordinates++;
+    outputCoordinates++;
 cond:
-    if (i < n) goto body;
+    if (i < pairCount) goto body;
 }
 

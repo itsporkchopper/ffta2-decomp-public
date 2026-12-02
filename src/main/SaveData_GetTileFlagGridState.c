@@ -1,5 +1,5 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 u8 *SaveData_GetTileFlagGridState(void) {
-    return SaveData_GetSecondaryBlockThunk() + 0x13c4;
+    return (u8 *)&SaveData_GetSecondaryBlockThunk()->tileFlagGrid;
 }

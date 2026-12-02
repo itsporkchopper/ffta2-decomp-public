@@ -1,6 +1,6 @@
 #include "types.h"
-extern u8 *MenuWidget_GetMessageImageOrderStorage();
-u8 MenuWidget_GetMessageImageOrder(void)
+extern u8 *MenuWidget_GetMessageImageOrderStorage(u32 i);
+u8 MenuWidget_GetMessageImageOrder(u32 i)
 {
-    return *MenuWidget_GetMessageImageOrderStorage();
+    return *MenuWidget_GetMessageImageOrderStorage(i);
 }

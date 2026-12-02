@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void NnsSndArc_ClearDisposedFileAddress(u32 a, u32 b, u32 c);
+extern void NnsSndArc_ClearDisposedFileAddress(u32 mem, u32 ownerArchive, u32 fileId);
 extern void SND_InvalidateSeqData(u32 a, u32 b);
 
 void NnsSndArc_DisposeSequenceFile(u32 mem, u32 sizeBytes, u32 ownerArchive, u32 fileId)

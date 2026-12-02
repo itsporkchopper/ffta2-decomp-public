@@ -1,6 +1,4 @@
-#include "types.h"
-typedef struct G { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; } G;
-extern G gGxTextureLoadState;
+#include "gx_vram_load_state.h"
 extern s32 GXi_DmaId;
 extern void MI_WaitDma(s32 h);
 extern void GX_SetBankForTexPltt(u32 a);
@@ -9,7 +7,7 @@ void GX_EndLoadTexPltt(void)
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForTexPltt(gGxTextureLoadState.fc);
-    gGxTextureLoadState.fc = 0;
-    gGxTextureLoadState.f8 = 0;
+    GX_SetBankForTexPltt(gGxTextureLoadState.texturePaletteBank);
+    gGxTextureLoadState.texturePaletteBank = 0;
+    gGxTextureLoadState.texturePaletteBase = 0;
 }

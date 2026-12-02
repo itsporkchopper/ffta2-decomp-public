@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s16 x, y; u8 opacityFactor; } UiTransitionRenderParameters;
-typedef struct { u8 kind; u8 fl; u16 pad; s16 xOffset; s16 yOffset; } UiTransitionSlotAccess;
+typedef struct { u8 kind; u8 slotFlags; u16 pad; s16 xOffset; s16 yOffset; } UiTransitionSlotAccess;
 typedef struct {
     u8 pad0[0x48];
     UiTransitionSlotAccess e[1];
@@ -31,7 +31,7 @@ void UiObj_GetTransitionRenderParameters(u8 *object, UiTransitionRenderParameter
         renderParametersOut->x = xOffset - (xOffset * coefficient) / 4096;
         renderParametersOut->y = yOffset - (yOffset * coefficient) / 4096;
     }
-    if (((u32)(slot->fl << 31) >> 31) == 0) {
+    if (((u32)(slot->slotFlags << 31) >> 31) == 0) {
         return;
     }
     renderParametersOut->opacityFactor = (renderParametersOut->opacityFactor * coefficient) / 4096;

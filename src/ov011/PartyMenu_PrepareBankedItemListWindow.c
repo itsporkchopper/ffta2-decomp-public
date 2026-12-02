@@ -1,4 +1,5 @@
-#include "types.h"
+#include "ui_object.h"
+#include "ui_list.h"
 
 typedef struct {
     u16 *inventoryEntry;
@@ -11,7 +12,7 @@ typedef struct {
     PartyMenuBankedInventoryRowView rows[0x90];
     u8 rowOrder[0x90];
     s16 rowCount;
-    s16 h992;
+    s16 reorderSourceEntryIndex;
     s16 firstVisibleIndex;
     s16 selectedIndex;
 } PartyMenuBankedItemBank;
@@ -26,15 +27,6 @@ typedef struct {
     PartyMenuBankedItemBank banks[8];
 } PartyMenuBankedItemStatePrefixView;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 columnCount;
-    u8 pada0[2];
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-} PartyMenuBankedListSelectionPrefixView;
 
 typedef struct {
     u8 pad0[0x5ec];
@@ -50,14 +42,10 @@ typedef struct {
     s32 f14 : 1;
 } PartyMenuBankedItemContextPrefixView;
 
-typedef struct {
-    u8 pad0[8];
-    u32 flagsAndWeights;
-} PartyMenuBankedElementPrefixView;
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuBankedListSelectionPrefixView *listWidget;
+    UiList *listWidget;
     u8 pad80[4];
     PartyMenuBankedItemContextPrefixView *partyMenuContext;
     u8 pad88[0x214 - 0x88];
@@ -72,7 +60,7 @@ typedef struct {
 } PartyMenuBankedListWindowPrefixView;
 
 extern void PartyMenu_EnsureAndClearWindowStorage(PartyMenuBankedListWindowPrefixView *, s32);
-extern PartyMenuBankedElementPrefixView *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void PartyMenu_BuildBankedItemRows(PartyMenuBankedListWindowPrefixView *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedListWindowPrefixView *);
@@ -86,7 +74,7 @@ extern void PartyMenu_ShowBankedItemMessagePanel(PartyMenuBankedListWindowPrefix
 s32 PartyMenu_PrepareBankedItemListWindow(PartyMenuBankedListWindowPrefixView *window) {
     PartyMenuBankedItemStatePrefixView *bankedItemState;
     PartyMenuBankedItemBank *activeBank;
-    PartyMenuBankedListSelectionPrefixView *listWidget;
+    UiList *listWidget;
     s32 selectedRowIndex;
     u16 *inventoryEntry;
     u32 selectedItemId;
@@ -107,10 +95,10 @@ s32 PartyMenu_PrepareBankedItemListWindow(PartyMenuBankedListWindowPrefixView *w
         if (window->partyMenuContext->viewCode != 0x16) {
             bankedItemState->bankContentMode = 1;
         } else {
-            PartyMenuBankedElementPrefixView *o;
+            UiElement *partyMenuBankedElementPrefix;
             bankedItemState->bankContentMode = 2;
-            o = UiElement_FindById((u8 *)window + 0x24, 0x12);
-            o->flagsAndWeights |= 0x40000000;
+            partyMenuBankedElementPrefix = UiElement_FindById(&((UiObj *)window)->elementStorage, 0x12);
+            partyMenuBankedElementPrefix->flagsWord |= UI_ELEMENT_FLAG_BOUNDS_COLLECTION;
         }
         bankedItemState->bankCount = 8;
     }

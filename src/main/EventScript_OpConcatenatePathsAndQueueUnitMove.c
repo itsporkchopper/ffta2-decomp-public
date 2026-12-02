@@ -1,51 +1,49 @@
-#include "event_script_opcode.h"
-extern void Battle_SetActorPaletteTintMode(u32 a);
-extern void EventPath_Concatenate(u8 a, u8 b, u8 c);
-extern s32 EventScript_QueueUnitMoveFromPath(u8 *a, u32 b, u8 c, s8 d, s32 e, s32 f, s32 g);
+#include "event_script_context.h"
+extern void Battle_SetActorPaletteTintMode(u32 paletteTintMode);
+extern void EventPath_Concatenate(u8 destinationIndex, u8 firstSourceIndex, u8 secondSourceIndex);
 #pragma opt_common_subs off
 s32 EventScript_OpConcatenatePathsAndQueueUnitMove(EventScriptContext *opcodeContext, u8 *command) {
-    u8 *self = (u8 *)opcodeContext;
-    s8 hi;
-    s32 k;
+    s8 lastPathIndex;
+    s32 destinationPathIndex;
     s8 t;
-    s8 lo;
-    s8 c;
-    s32 r;
-    u8 h2;
-    u8 l2;
+    s8 sourcePathIndex;
+    s8 movePathIndex;
+    s32 movingUnit;
+    u8 lastPathField;
+    u8 firstPathField;
     u32 t2;
-    h2 = (command[3] >> 4) & 0xf;
-    l2 = command[3] & 0xf;
+    lastPathField = (command[3] >> 4) & 0xf;
+    firstPathField = command[3] & 0xf;
     t2 = command[4] & 0x1f;
     t = t2;
-    lo = l2;
-    hi = h2;
-    c = 0x10;
-    if (lo == hi) c = lo;
+    sourcePathIndex = firstPathField;
+    lastPathIndex = lastPathField;
+    movePathIndex = 0x10;
+    if (sourcePathIndex == lastPathIndex) movePathIndex = sourcePathIndex;
     Battle_SetActorPaletteTintMode(1);
-    if (lo < hi) {
-        EventPath_Concatenate(c, lo, (s8)(lo + 1));
-        lo += 2;
-        k = c;
+    if (sourcePathIndex < lastPathIndex) {
+        EventPath_Concatenate(movePathIndex, sourcePathIndex, (s8)(sourcePathIndex + 1));
+        sourcePathIndex += 2;
+        destinationPathIndex = movePathIndex;
         goto c1;
     b1:
-        EventPath_Concatenate(k, k, lo);
-        lo++;
+        EventPath_Concatenate(destinationPathIndex, destinationPathIndex, sourcePathIndex);
+        sourcePathIndex++;
     c1:
-        if (lo <= hi) goto b1;
-    } else if (lo > hi) {
-        EventPath_Concatenate(c, lo, (s8)(lo - 1));
-        lo -= 2;
-        k = c;
+        if (sourcePathIndex <= lastPathIndex) goto b1;
+    } else if (sourcePathIndex > lastPathIndex) {
+        EventPath_Concatenate(movePathIndex, sourcePathIndex, (s8)(sourcePathIndex - 1));
+        sourcePathIndex -= 2;
+        destinationPathIndex = movePathIndex;
         goto c2;
     b2:
-        EventPath_Concatenate(k, k, lo);
-        lo--;
+        EventPath_Concatenate(destinationPathIndex, destinationPathIndex, sourcePathIndex);
+        sourcePathIndex--;
     c2:
-        if (lo >= hi) goto b2;
+        if (sourcePathIndex >= lastPathIndex) goto b2;
     }
-    { s32 g, e; g = ((command[4] >> 6) & 1) ? 1 : 0; e = ((command[4] >> 5) & 1) ? 1 : 0; r = EventScript_QueueUnitMoveFromPath(self + 0x20, command[2], c, t, e, 0, g); }
-    if (r == 0) return 0x10;
-    *(s32 *)(self + 8) = r;
+    { s32 removeFlaggedTilePoints, e; removeFlaggedTilePoints = ((command[4] >> 6) & 1) ? 1 : 0; e = ((command[4] >> 5) & 1) ? 1 : 0; movingUnit = EventScript_QueueUnitMoveFromPath(&opcodeContext->pathPoints, command[2], (u8)movePathIndex, t, e, 0, removeFlaggedTilePoints); }
+    if (movingUnit == 0) return 0x10;
+    opcodeContext->waitValue = movingUnit;
     return 0x1d;
 }

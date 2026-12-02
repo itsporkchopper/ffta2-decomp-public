@@ -1,0 +1,12 @@
+# fixture: auction-rounds
+# Appended to the auction-rounds fixture at frame 17560 (the records
+# screen counting, the Bonuses award about to show). Click the sheet to
+# close the award, click it again to leave the records once every counter
+# is in, and reach the hall.
+17640 dumpref 0213e0d0 d60 1 expect:01
+17650 pointer 320 180
+17652 pointer -
+17800 pointer 320 180
+17802 pointer -
+17808 dumpref 0213e0d0 d61 1 expect:01
+18100 dump 0211c114 4 expect:05000000

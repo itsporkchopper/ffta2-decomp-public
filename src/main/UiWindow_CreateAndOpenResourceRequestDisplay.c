@@ -8,8 +8,8 @@ extern void UiWindow_OpenRequest(R *);
 
 R *UiWindow_CreateAndOpenResourceRequestDisplay(T *t)
 {
-    R *r = UiWindow_CreateResourceRequestDisplay(t->f4);
-    r->b82 = t->f0->b6;
-    UiWindow_OpenRequest(r);
-    return r;
+    R *resourceRequestDisplay = UiWindow_CreateResourceRequestDisplay(t->f4);
+    resourceRequestDisplay->b82 = t->f0->b6;
+    UiWindow_OpenRequest(resourceRequestDisplay);
+    return resourceRequestDisplay;
 }

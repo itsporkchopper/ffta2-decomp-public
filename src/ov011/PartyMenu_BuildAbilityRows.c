@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct {
-    u32 w0;
+    u32 labelText;
     u16 abilityId;
     u16 entryIndex;
     u32 progressDivisor : 8;
@@ -67,7 +67,7 @@ u16 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *self, u8 abilityGro
     PartyMenuAbilityDisplayRowAccess *displayRow;
     u8 *unit;
     u16 i;
-    u16 n;
+    u16 rowCount;
     u8 *progressByte;
     u16 abilityId;
     u16 entryIndex;
@@ -98,7 +98,7 @@ u16 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *self, u8 abilityGro
         break;
     }
     sourceRows = Mem_AllocFromHeap(5, 0x200, 2, 1);
-    n = Unit_BuildAbilityRows(0x3f, sourceRows, unit, &query);
+    rowCount = Unit_BuildAbilityRows(0x3f, sourceRows, unit, &query);
     rowStorage = self->rowStorage;
     displayRow = (PartyMenuAbilityDisplayRowAccess *)(rowStorage + 0x84);
     sourceRow = (PartyMenuAbilitySourceRowAccess *)sourceRows;
@@ -106,7 +106,7 @@ u16 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *self, u8 abilityGro
     if (self->context->viewCode == 0x10) {
         displayRow->abilityId = 0;
         displayRow->entryIndex = 0;
-        displayRow->w0 = Msg_GetString(0x23d8, 0, 0);
+        displayRow->labelText = Msg_GetString(0x23d8, 0, 0);
         displayRow->progressDivisor = 0;
         displayRow->b17 = 1;
         displayRow->b18 = 0;
@@ -117,7 +117,7 @@ u16 PartyMenu_BuildAbilityRows(PartyMenuAbilityWindowAccess *self, u8 abilityGro
 body: {
         displayRow->abilityId = sourceRow->abilityId;
         displayRow->entryIndex = sourceRow->entryIndex;
-        displayRow->w0 = Msg_GetString(displayRow->abilityId + 0xbb8, 0, 0);
+        displayRow->labelText = Msg_GetString(displayRow->abilityId + 0xbb8, 0, 0);
         entryIndex = displayRow->entryIndex;
         abilityId = displayRow->abilityId;
         progressByte = Unit_GetAbilityProgressPointer(unit, abilityId, entryIndex, Unit_GetProperty(unit, 6), &progressDivisor, 0, 1);
@@ -138,7 +138,7 @@ body: {
         displayRow++;
     }
 cond:
-    if (i < n) goto body;
+    if (i < rowCount) goto body;
     Mem_Free(sourceRows);
     if (outMessageId != 0) {
         *outMessageId = messageId;
@@ -158,12 +158,12 @@ cond:
                 }
                 i = j;
             c2:
-                if (i < n) goto b2;
+                if (i < rowCount) goto b2;
             }
         }
     end:
-        n++;
+        rowCount++;
     }
-    return n;
+    return rowCount;
 }
 #pragma opt_lifetimes reset

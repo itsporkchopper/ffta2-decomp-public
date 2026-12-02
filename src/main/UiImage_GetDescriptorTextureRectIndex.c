@@ -1,15 +1,6 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u8 pad[0x15];
-    u8 textureRectIndex;
-} UiImageRectIndexDescriptorPrefixView;
-
-typedef struct {
-    UiImageRectIndexDescriptorPrefixView *descriptor;
-} UiImageDescriptorPointerPrefixView;
-
-u8 UiImage_GetDescriptorTextureRectIndex(UiImageDescriptorPointerPrefixView *image)
+u8 UiImage_GetDescriptorTextureRectIndex(UiImageElement *image)
 {
-    return image->descriptor->textureRectIndex;
+    return ((UiImageElementDescriptor *)image->header.descriptor)->rectIndex;
 }

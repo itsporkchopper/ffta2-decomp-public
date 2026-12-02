@@ -1,27 +1,20 @@
-#include "types.h"
+#include "entry_data.h"
+#include "world_map_data.h"
 
-typedef struct {
-    u8 pad[0x21];
-    u8 v;
-} S;
-extern S *SystemData_GetMenuEntryDefinition(void);
-extern s32 SystemData_GetTable(u32 a);
-extern u8 *SystemData_GetWorldMapAreaNodeRange(u32 a);
-
-u8 MenuWidget_FindEntryMessageOffset(void)
+u8 MenuWidget_FindEntryMessageOffset(u32 entryId)
 {
-    S *s = SystemData_GetMenuEntryDefinition();
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
     s32 i;
-    if (SystemData_GetTable(0xb) == 0 || SystemData_GetTable(8) == 0) {
+    if (SystemData_GetTable(SYSTEM_DATA_MENU_ENTRY) == 0 || SystemData_GetTable(SYSTEM_DATA_WORLD_MAP_AREA_NODE_RANGE) == 0) {
         return 0;
     }
     i = 1;
     goto cond;
 body:
     {
-        u8 *e = SystemData_GetWorldMapAreaNodeRange(i);
-        u8 v = s->v;
-        if (v >= e[1] && v <= e[2]) {
+        WorldMapAreaNodeRange *areaNodeRange = SystemData_GetWorldMapAreaNodeRange(i);
+        u8 locationNodeId = entryDefinition->locationNodeId;
+        if (locationNodeId >= areaNodeRange->firstNodeId && locationNodeId <= areaNodeRange->lastNodeId) {
             return i;
         }
     }

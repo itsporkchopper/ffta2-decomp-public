@@ -1,5 +1,5 @@
 #include "types.h"
-u32 BattleVisual_GetDisplayTextureAddress(u8 *p)
+u32 BattleVisual_GetDisplayTextureAddress(u8 *displayInstance)
 {
-    return *(u32 *)(p + 0x10);
+    return *(u32 *)(displayInstance + 0x10);
 }

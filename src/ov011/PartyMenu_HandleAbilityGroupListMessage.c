@@ -1,9 +1,10 @@
 #include "pad.h"
+#include "ui_list.h"
 
 typedef struct {
     u32 messageId;
-    s32 w4;
-    u32 w8;
+    s32 messageCode;
+    u32 rowIndex;
 } PartyMenuAbilityGroupMessageView;
 
 typedef struct {
@@ -14,18 +15,6 @@ typedef struct {
     u32 rest : 16;
 } PartyMenuAbilityGroupRowView;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 columnCount;
-    u8 pad9f[0xa2 - 0xa0];
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-    u8 padaa[0xc4 - 0xaa];
-    u32 pad0c4 : 5;
-    u32 inputEnabled : 1;
-} PartyMenuAbilityGroupListPrefixView;
 
 typedef struct {
     u8 pad0[0x5f4];
@@ -39,7 +28,7 @@ typedef struct {
 typedef struct PartyMenuAbilityGroupWindowView PartyMenuAbilityGroupWindowView;
 struct PartyMenuAbilityGroupWindowView {
     u8 pad0[0x7c];
-    PartyMenuAbilityGroupListPrefixView *listChild;
+    UiList *listChild;
     u8 pad80[4];
     PartyMenuAbilityGroupContextPrefixView *context;
     u8 x88[0x1dc - 0x88];
@@ -68,14 +57,14 @@ extern void UiTextPanel_HideById(s32);
 
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 UiList_HandleInput(PartyMenuAbilityGroupListPrefixView *, u32, u32, u32, u32);
+extern s32 UiList_HandleInput(UiList *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern void UiList_SendIndexedControlEvent(PartyMenuAbilityGroupListPrefixView *, s32);
+extern void UiList_SendIndexedControlEvent(UiList *, s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
-extern void UiObj_SetHitTestEnabled(PartyMenuAbilityGroupListPrefixView *, s32);
+extern void UiObj_SetHitTestEnabled(UiList *, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern void ItemInfo_ShowAbilityCategory(u32);
@@ -124,7 +113,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(PartyMenuAbilityGroupWindowView *sel
                 Sound_PlayMenuEffect(8);
                 UiList_SendIndexedControlEvent(self->listChild, 0x8003);
             } else if (pressedKeys & 0x100) {
-                PartyMenuAbilityGroupListPrefixView *listChild = self->listChild;
+                UiList *listChild = self->listChild;
                 s32 selectedRowIndex;
                 if (listChild == 0) {
                     selectedRowIndex = 0;
@@ -142,7 +131,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(PartyMenuAbilityGroupWindowView *sel
     }
     case 8: {
         s32 listInputEnabled;
-        PartyMenuAbilityGroupListPrefixView *listChild;
+        UiList *listChild;
         listInputEnabled = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (listInputEnabled = 0, 1);
         listChild = self->listChild;
         if (listChild != 0) {
@@ -159,7 +148,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(PartyMenuAbilityGroupWindowView *sel
         break;
     }
     case 13:
-        switch (msg->w4 - 0x8000) {
+        switch (msg->messageCode - 0x8000) {
         case 0:
         case 3:
             PartyMenu_DispatchWindowCallback(self, msg);
@@ -176,12 +165,12 @@ s32 PartyMenu_HandleAbilityGroupListMessage(PartyMenuAbilityGroupWindowView *sel
             s32 detailView = ItemInfo_GetDetailView();
             UiTextPanel_SetPaletteFlashEnabledById(0x24, 1);
             if (detailView == 1) {
-                ItemInfo_ShowAbilityCategory(self->groupRows[msg->w8].abilityGroupId);
+                ItemInfo_ShowAbilityCategory(self->groupRows[msg->rowIndex].abilityGroupId);
                 Sound_PlayMenuEffect(8);
             } else if (detailView == 4) {
                 ItemInfo_ShowEquipment(-1);
                 Sound_PlayMenuEffect(8);
-                self->context->viewArgument0 = self->groupRows[msg->w8].abilityGroupId;
+                self->context->viewArgument0 = self->groupRows[msg->rowIndex].abilityGroupId;
                 self->context->viewArgument1 = 0x65;
                 self->context->nextViewCode = 0xf;
                 self->w21c &= ~0x400;

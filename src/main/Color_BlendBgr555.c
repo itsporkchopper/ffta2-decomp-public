@@ -1,6 +1,6 @@
 #include "types.h"
-extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
-extern s32 FX_Div(s32 a, s32 b);
+extern void Color_Bgr555ToFx32(u32 color, s32 *redOut, s32 *greenOut, s32 *blueOut);
+extern s32 FX_Div(s32 numerator, s32 denominator);
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 u16 Color_BlendBgr555(u32 startColor, u32 endColor, s32 strength)
 {

@@ -1,0 +1,8 @@
+# fixture: clan-territory
+# Appended to the clan-territory fixture at frame 5400 (Clan Territory up,
+# the cursor on Targ Wood). Click Jytras' corner of the map (a held touch
+# steers the cursor there: the last input area becomes 12).
+5400 dumpref 02136200 258 4 expect:01000000
+5410 pointer 310 57
+5412 pointer -
+5500 dumpref 02136200 258 4 expect:0c000000

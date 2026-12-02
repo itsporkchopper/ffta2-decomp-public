@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 UiWindow_QueryRequestLifecycleCode(void *p);
-extern void UiSequence_RequestAdvance(void *p);
+extern s32 UiWindow_QueryRequestLifecycleCode(void *requestWindow);
+extern void UiSequence_RequestAdvance(void *requestAddress);
 
 void UiSequence_TryAdvanceWindowRequest(void *p)
 {

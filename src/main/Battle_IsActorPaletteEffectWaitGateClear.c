@@ -1,6 +1,6 @@
-#include "types.h"
-extern struct { u32 pad[2]; u32 n; } gBattleControl;
+#include "battle_context.h"
+extern BattleControl gBattleControl;
 BOOL Battle_IsActorPaletteEffectWaitGateClear(void)
 {
-    return gBattleControl.n == 0;
+    return gBattleControl.actorPaletteEffectWaitCount == 0;
 }

@@ -16,20 +16,20 @@ void MslDecimal_MultiplySignificands(decimal *result, const decimal *x, const de
 {
     u32 accumulator = 0;
     s32 i;
-    u8 *mp;
-    u8 *end;
+    u8 *productCursor;
+    u8 *productEnd;
     s32 k;
     s32 j;
     s32 n;
     const u8 *ip;
     const u8 *jp;
     u8 *p;
-    u8 c;
+    u8 roundingDigit;
     u8 mantissa[64];
 
     i = x->sig.length + y->sig.length - 1;
-    mp = mantissa + i + 1;
-    end = mp;
+    productCursor = mantissa + i + 1;
+    productEnd = productCursor;
     result->sign = 0;
     for (; i > 0; i--) {
         j = y->sig.length - 1;
@@ -49,35 +49,35 @@ void MslDecimal_MultiplySignificands(decimal *result, const decimal *x, const de
             ip++;
             jp--;
         }
-        mp--;
-        *mp = accumulator % 10;
+        productCursor--;
+        *productCursor = accumulator % 10;
         accumulator /= 10;
     }
     result->exp = x->exp + y->exp;
     if (accumulator != 0) {
-        mp--;
-        *mp = accumulator;
+        productCursor--;
+        *productCursor = accumulator;
         result->exp++;
     }
-    for (i = 0; i < 32 && mp < end; i++) {
-        result->sig.text[i] = *mp;
-        mp++;
+    for (i = 0; i < 32 && productCursor < productEnd; i++) {
+        result->sig.text[i] = *productCursor;
+        productCursor++;
     }
     result->sig.length = i;
-    if (mp >= end) {
+    if (productCursor >= productEnd) {
         return;
     }
-    c = *mp;
-    if (c < 5) {
+    roundingDigit = *productCursor;
+    if (roundingDigit < 5) {
         return;
     }
-    if (c == 5) {
-        for (p = mp + 1; p < end; p++) {
+    if (roundingDigit == 5) {
+        for (p = productCursor + 1; p < productEnd; p++) {
             if (*p != 0) {
                 goto up;
             }
         }
-        if (!(mp[-1] & 1)) {
+        if (!(productCursor[-1] & 1)) {
             return;
         }
     }

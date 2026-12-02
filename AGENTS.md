@@ -15,7 +15,7 @@ branches, the batch queue, processes.
   drafts live here too.
 - `config/usa/arm9/`: dsd config. `symbols.txt` and `relocs.txt` describe
   the ROM; `delinks.txt` lists registered sources.
-- `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
+- `include/`: `types.h` and shared record/ABI headers.
 - `tools/`: each tool's docstring says what it does and how to call it.
   Matching: `match.py` (check/score/add plus brief, lines, regs, args,
   diff, siblings), `search.py` (variant search; shared history in
@@ -25,6 +25,7 @@ branches, the batch queue, processes.
   `alias.py`, `renumber.py`. Coordination: `claim.py` (batch queue),
   `status.py`, `msg.py` (messages), `board.py` (confirmed fixes),
   `worktree.sh`, `land.sh`. Records: `ingest.py`, `records.py`.
+  Doc cites: `citecheck.py`.
   Planning: `census.py`, `regions.py`, `batches_by_score.py`. Data:
   `renames.txt` (runtime helper names), `asm_functions.txt`
   (hand-written asm, never decompile).
@@ -80,10 +81,10 @@ pattern; they are too long to read whole.
   target. `check` must print MATCH; the full build is the final proof.
 - Register only with `match.py add` (or `remove`). Never edit `config/` by
   hand.
-- One function per file, named exactly as in `symbols.txt` (except
-  `src/main/func_020aa33c.c`); declare
-  callees and data as `extern` with their `symbols.txt` names. No inline
-  asm. No game text, dialogue or asset bytes in source files.
+- One function per file, named exactly as in `symbols.txt` (one
+  exception, see HANDOFF); declare callees and data as `extern`
+  with their `symbols.txt` names. No inline asm. No game text,
+  dialogue or asset bytes in source files.
 - The compiler is mwccarm 2.0/sp1p5 with the flags in `tools/configure.py`.
   `tools/compiler_overrides.txt` lists the few functions built with another
   version (sp1p6, sp1p2); the build, `match.py`, `search.py` and

@@ -2,21 +2,21 @@
 
 typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 
-extern void ItemSelect_RequestCloseTree(void *p);
-extern u32 ItemSelect_IsClosed(void *p);
-extern void ItemSelect_DestroyWindow(void *p);
+extern void ItemSelect_RequestCloseTree(void *window);
+extern u32 ItemSelect_IsClosed(void *window);
+extern void ItemSelect_DestroyWindow(void *window);
 
-u32 Shop_CloseItemSelector(CB *p, void *h)
+u32 Shop_CloseItemSelector(CB *yieldTask, void *itemSelector)
 {
-    if (h == 0) {
+    if (itemSelector == 0) {
         return 0;
     }
-    ItemSelect_RequestCloseTree(h);
+    ItemSelect_RequestCloseTree(itemSelector);
     goto c;
 b:
-    p->cb(1);
+    yieldTask->cb(1);
 c:
-    if (ItemSelect_IsClosed(h) == 0) goto b;
-    ItemSelect_DestroyWindow(h);
+    if (ItemSelect_IsClosed(itemSelector) == 0) goto b;
+    ItemSelect_DestroyWindow(itemSelector);
     return 0;
 }

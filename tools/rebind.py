@@ -18,8 +18,9 @@ MAP is tab-separated: function_symbol, scope, old, new, then anything
 (evidence). A header row and `#` comments are skipped. The file edited is
 the function's own source. Scopes:
     param[:OWNER]            a parameter of OWNER (default: the row's function)
-    local[:OWNER][:lineN]    a local variable; every local of that name in
-                             OWNER unless lineN gives its declaration line
+    local[:OWNER][:lineN]    a local variable; every selected local of that
+                             name in OWNER unless lineN gives its declaration
+                             line. The default declarations take priority.
     static                   a file-scope static variable, including its
                              redeclarations spelled in the same file
     field:TYPE.OLD           a field of struct/union TYPE (tag or typedef
@@ -40,7 +41,8 @@ that has since been renamed is followed through tools/renames.txt.
 Anything else is reported as unsupported.
 
 How a file is checked, in order; all of it is exact:
-1. clang parses the file; param, local, static, field and enum rows are resolved
+1. clang parses the default and, where used, BUGFIX profiles. Param, local,
+   static, field and enum rows are resolved
    to declarations, and each use is found through the declaration it
    refers to, so a same-named binding elsewhere is left alone. A use that
    is spelled inside a macro body outside the file, or a token-pasted one,
@@ -55,7 +57,9 @@ How a file is checked, in order; all of it is exact:
 4. The two clang ASTs are equal up to the renames: same shape, and every
    use refers to the declaration at the same position. A rename that
    captured or shadowed another binding changes this.
-5. `match.py check` on the proposed file prints MATCH.
+5. Compile the proposed file once per compiler and instruction mode.
+   `match.py check` verifies every function in the resulting object. For
+   BUGFIX inputs, compile both guarded versions and compare linked content.
 
 Not covered: assembly sources, macro parameters, a file clang cannot
 parse (reported; fix the map or edit by hand and use match.py check), and
@@ -64,12 +68,14 @@ field renamed in one file keeps its old name in the others.
 """
 from __future__ import annotations
 import contextlib
+import functools
 import io
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,6 +87,9 @@ TOKEN = re.compile(r"""/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 HEXID = re.compile(r"^0x[0-9a-f]+$")
+BUGFIX = "-DBUGFIX=1"
+BUGFIX_WORD = re.compile(r"\bBUGFIX\b")
+INCLUDE_TRACE = re.compile(r"^\.+ (.+)$", re.M)
 KEYWORDS = set("""auto break case char const continue default do double else enum
 extern float for goto if inline int long register return short signed sizeof
 static struct switch typedef union unsigned void volatile while asm
@@ -160,16 +169,23 @@ def read_map(path: Path) -> list[Row]:
 
 # ------------------------------------------------------------------ clang
 
-def clang_ast(path: Path, root: Path):
+def clang_ast(path: Path, root: Path, guarded: bool = False, includes: list[Path] | None = None):
     cmd = [CLANG, "-x", "c", "-target", "armv5te-none-eabi", "-fno-builtin", "-Wno-everything",
            "-ferror-limit=5", "-I" + str(root / "include"), "-Xclang", "-ast-dump=json",
            "-fsyntax-only", str(path)]
+    if guarded:
+        cmd.insert(1, BUGFIX)
+    if includes is not None:
+        cmd.insert(1, "-H")
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
-        first = next((ln for ln in r.stderr.splitlines() if "error" in ln), r.stderr.strip()[:200])
-        raise Problem(f"clang cannot parse {path.name}: {first}")
+        first = next((ln for ln in r.stderr.splitlines() if "error:" in ln), r.stderr.strip()[:200])
+        profile = " (BUGFIX)" if guarded else ""
+        raise Problem(f"clang cannot parse {path.name}{profile}: {first}")
     tree = json.loads(r.stdout)
     _stamp_files(tree, [None])
+    if includes is not None:
+        includes.extend(Path(header).absolute() for header in INCLUDE_TRACE.findall(r.stderr))
     return tree
 
 
@@ -192,9 +208,11 @@ def _stamp_files(node, cur):
 class FileModel:
     """Declarations and uses of one source file."""
 
-    def __init__(self, path: Path, text: str, root: Path):
+    def __init__(self, path: Path, text: str, root: Path, guarded: bool = False):
         self.path, self.text = path, text
-        self.tree = clang_ast(path, root)
+        self.guarded = guarded
+        self.includes = []
+        self.tree = clang_ast(path, root, guarded, self.includes if not guarded else None)
         self.decls = []          # dicts: id kind name offset line function records type
         self.uses = {}           # declaration id -> [location dict]
         self.previous_vars = {}  # variable declaration id -> previous declaration id
@@ -233,12 +251,14 @@ class FileModel:
         if kind == "VarDecl":
             self.previous_vars[n["id"]] = n.get("previousDecl")
         if kind in VAR_KINDS | TYPE_KINDS and n.get("name"):
-            off = self.own_offset(n.get("loc", {}), n["name"])
+            location = n.get("loc", {})
+            off = self.own_offset(location, n["name"])
             if off is not None:
                 names = []
                 for r in records[:-1] if kind == "RecordDecl" else records:
                     names += [x for x in (r.get("name"), self.typedef_of.get(r["id"])) if x]
                 self.decls.append(dict(id=n["id"], kind=kind, name=n["name"], offset=off,
+                                       expansion=location.get("expansionLoc", {}).get("offset"),
                                        line=self.text.count("\n", 0, off) + 1, function=function,
                                        records=names, record_ids=[r["id"] for r in records],
                                        storage=n.get("storageClass"),
@@ -259,6 +279,35 @@ class FileModel:
 
     def named(self, name):
         return [d for d in self.decls if d["name"] == name]
+
+    def bindings_at(self, edits):
+        """All declaration IDs using the edited token spellings in this AST."""
+        names = {old for old, _ in edits.values()}
+        bindings = {}
+
+        def add(location, name, decl_id):
+            if name not in names:
+                return
+            offset = self.own_offset(location, name)
+            if offset in edits:
+                bindings.setdefault(offset, set()).add(decl_id)
+
+        nodes = list(_nodes(self.tree))
+        labels = {n["declId"]: n["name"] for n in nodes if n.get("kind") == "LabelStmt"}
+        for node in nodes:
+            kind = node.get("kind", "")
+            if kind.endswith("Decl") and "loc" in node:
+                add(node["loc"], node.get("name"), node["id"])
+            elif kind == "LabelStmt":
+                add(node["range"]["begin"], node["name"], node["declId"])
+            elif kind in ("GotoStmt", "AddrLabelExpr"):
+                target = node.get("targetLabelDeclId") or node.get("labelDeclId")
+                add(node["range"]["end"], labels.get(target), target)
+        for decl_id, uses in self.uses.items():
+            for location, node in uses:
+                reference = node.get("referencedDecl") or node
+                add(location, reference.get("name"), decl_id)
+        return bindings
 
     def first_var_decl(self, decl_id):
         while self.previous_vars.get(decl_id):
@@ -307,8 +356,40 @@ def field_in_record(decl, record):
 
 # ------------------------------------------------------------------ planning
 
-def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, str]], list[str]]:
+def select_decls(model: FileModel, row: Row):
+    want = {"param": "ParmVarDecl", "local": "VarDecl", "static": "VarDecl",
+            "field": "FieldDecl", "enum": "EnumConstantDecl"}[row.kind]
+    targets = [d for d in model.named(row.old) if d["kind"] == want]
+    if row.kind in ("param", "local"):
+        targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
+    if row.kind == "static":
+        roots = {model.first_var_decl(d["id"]) for d in targets if model.scope_of(d) == "static"}
+        declarations = {decl_id for decl_id in model.previous_vars if model.first_var_decl(decl_id) in roots}
+        targets = [d for d in targets if d["id"] in declarations]
+        if len(targets) != len(declarations):
+            raise Problem(f"{row}: a declaration is not spelled in this file")
+    owner = row.owner
+    if row.kind == "field" and row.record:
+        fields = targets
+        targets = [d for d in fields if field_in_record(d, row.record)]
+        if not targets and (row.record in model.globals or current_name(row.record) in model.globals):
+            targets, owner = fields, row.record      # field:VAR.OLD, VAR a global
+    if row.kind == "field" and owner:
+        words, unnamed = model.globals.get(owner) or model.globals.get(current_name(owner)) or (set(), None)
+        targets = [d for d in targets if words & set(d["records"]) or unnamed in d["record_ids"]]
+    if row.line is not None:
+        targets = [d for d in targets if d["line"] == row.line]
+        if row.kind == "field" and len(targets) > 1:
+            raise Problem(f"{row}: more than one field is declared on line {row.line}")
+    return targets
+
+
+def plan_file(model: FileModel, rows: list[Row],
+              guarded: FileModel | None = None) -> tuple[dict[int, tuple[str, str]], list[str]]:
     """offset -> (old, new) for every token to change, and row errors."""
+    models = (model, guarded) if guarded is not None else (model,)
+    allowed = [{} for _ in models]
+    scoped_pairs = set()
     edits, errors = {}, []
 
     def put(off, row):
@@ -324,8 +405,8 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
         if not IDENT.match(row.new) or row.old == row.new:
             errors.append(f"{row}: NEW is not a usable name")
             continue
-        named = model.named(row.old)
         if row.kind in ("type", "macro"):
+            named = [d for profile in models for d in profile.named(row.old)]
             other = [d for d in named if d["kind"] in VAR_KINDS]
             is_type = any(d["kind"] in TYPE_KINDS for d in named)
             if row.kind == "type" and not is_type or row.kind == "macro" and row.old not in model.macros:
@@ -338,46 +419,43 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
                     if m.group() == row.old:
                         put(m.start(), row)
             continue
-        want = {"param": "ParmVarDecl", "local": "VarDecl", "static": "VarDecl",
-                "field": "FieldDecl", "enum": "EnumConstantDecl"}[row.kind]
-        targets = [d for d in named if d["kind"] == want]
-        if row.kind in ("param", "local"):
-            targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
-        if row.kind == "static":
-            roots = {model.first_var_decl(d["id"]) for d in targets if model.scope_of(d) == "static"}
-            declarations = {decl_id for decl_id in model.previous_vars
-                            if model.first_var_decl(decl_id) in roots}
-            targets = [d for d in targets if d["id"] in declarations]
-            if len(targets) != len(declarations):
-                errors.append(f"{row}: a declaration is not spelled in this file")
-                continue
-        owner = row.owner
-        if row.kind == "field" and row.record:
-            fields = targets
-            targets = [d for d in fields if field_in_record(d, row.record)]
-            if not targets and (row.record in model.globals or current_name(row.record) in model.globals):
-                targets, owner = fields, row.record      # field:VAR.OLD, VAR a global
-        if row.kind == "field" and owner:
-            words, unnamed = model.globals.get(owner) or model.globals.get(current_name(owner)) \
-                or (set(), None)
-            targets = [d for d in targets if words & set(d["records"]) or unnamed in d["record_ids"]]
-        if row.line is not None:
-            targets = [d for d in targets if d["line"] == row.line]
-            if row.kind == "field" and len(targets) > 1:
-                errors.append(f"{row}: more than one field is declared on line {row.line}")
-                continue
-        if not targets:
-            have = ", ".join(sorted({model.scope_of(d) for d in named})) or "nothing"
+        try:
+            selections = [select_decls(profile, row) for profile in models]
+        except Problem as error:
+            errors.append(str(error))
+            continue
+        primary = next((targets for targets in selections if targets), [])
+        if not primary:
+            have = ", ".join(sorted({profile.scope_of(d) for profile in models
+                                    for d in profile.named(row.old)})) or "nothing"
             errors.append(f"{row}: no such binding (the file declares {row.old} as: {have})")
             continue
-        for d in targets:
-            put(d["offset"], row)
-            for loc, node in model.uses.get(d["id"], []):
-                off = model.own_offset(loc, row.old)
-                if off is None:
-                    errors.append(f"{row}: a use is not spelled in this file (macro body or pasted token)")
-                    break
-                put(off, row)
+        anchors = {(d["offset"], d["expansion"]) for d in primary}
+        pair = row.old, row.new
+        scoped_pairs.add(pair)
+        for profile, targets, bindings in zip(models, selections, allowed):
+            chosen = [d for d in targets if (d["offset"], d["expansion"]) in anchors]
+            if row.kind == "static":
+                roots = {profile.first_var_decl(d["id"]) for d in chosen}
+                chosen = [d for d in targets if profile.first_var_decl(d["id"]) in roots]
+            for d in chosen:
+                bindings.setdefault(pair, set()).add(d["id"])
+                put(d["offset"], row)
+                for loc, _ in profile.uses.get(d["id"], []):
+                    off = profile.own_offset(loc, row.old)
+                    if off is None:
+                        errors.append(f"{row}: a use is not spelled in this file (macro body or pasted token)")
+                        break
+                    put(off, row)
+    if guarded is not None and not errors:
+        scoped_edits = {off: pair for off, pair in edits.items() if pair in scoped_pairs}
+        for profile, bindings in zip(models, allowed):
+            label = "BUGFIX" if profile.guarded else "default"
+            for offset, decl_ids in profile.bindings_at(scoped_edits).items():
+                pair = scoped_edits[offset]
+                if decl_ids - bindings.get(pair, set()):
+                    line = model.text.count("\n", 0, offset) + 1
+                    errors.append(f"{model.path.name}:{line} ({label}): {pair[0]} also refers to another binding")
     return edits, errors
 
 
@@ -388,6 +466,11 @@ def _blank_noncode(text: str) -> str:
         t = m.group()
         out.append(" " * len(t) if t[0] in "\"'" or t.startswith(("/*", "//")) else t)
     return "".join(out)
+
+
+def uses_bugfix(text: str) -> bool:
+    text = text.replace("\\\r\n", "").replace("\\\n", "")
+    return bool(BUGFIX_WORD.search(text) and BUGFIX_WORD.search(_blank_noncode(text)))
 
 
 def rewrite(text: str, edits: dict[int, tuple[str, str]]) -> str:
@@ -463,6 +546,8 @@ def name_problems(rows: list[Row], base: str, symbols: set) -> list[str]:
     for row in rows:
         if row.new in KEYWORDS:
             out.append(f"{row}: NEW is a keyword or a types.h name")
+        elif row.new == "BUGFIX":
+            out.append(f"{row}: NEW is the BUGFIX build macro")
         elif row.new in symbols:
             out.append(f"{row}: NEW is a symbol")
         elif row.new in macro_words and row.kind != "macro":
@@ -470,14 +555,85 @@ def name_problems(rows: list[Row], base: str, symbols: set) -> list[str]:
     return out
 
 
-def compile_matches(func: str, src: Path) -> tuple[bool, str]:
-    buf = io.StringIO()
-    try:
-        with contextlib.redirect_stdout(buf):
-            ok = match.check(func, src, match.compiler_for(func), quiet=True)
-    except SystemExit as e:
-        return False, str(e)
-    return bool(ok), buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
+def compile_mismatches(funcs: list[str], src: Path) -> list[tuple[str, str]]:
+    symbols = match.load_symbols()
+    mismatches = []
+    with tempfile.TemporaryDirectory() as directory:
+        compiled = {}
+        for func in funcs:
+            if func not in symbols:
+                mismatches.append((func, f"unknown symbol {func}"))
+                continue
+            compiler = match.compiler_for(func)
+            thumb = symbols[func].mode == "thumb"
+            profile = (compiler, thumb)
+            if profile not in compiled:
+                obj = Path(directory) / f"{len(compiled)}.o"
+                ok, diagnostic = match.compile_src(src, obj, compiler, thumb)
+                compiled[profile] = (obj if ok else None, diagnostic)
+            obj, diagnostic = compiled[profile]
+            if obj is None:
+                lines = diagnostic.splitlines()
+                mismatches.append((func, lines[-1] if lines else "COMPILE ERROR"))
+                continue
+
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    ok = match.check(func, src, compiler, quiet=True, obj=obj)
+            except SystemExit as error:
+                mismatches.append((func, str(error)))
+            else:
+                if not ok:
+                    lines = buf.getvalue().strip().splitlines()
+                    mismatches.append((func, lines[-1] if lines else ""))
+    return mismatches
+
+
+def linked_content(path: Path):
+    """Runtime sections, public definitions, and relocation referents without debug metadata."""
+    data, sections, symbols, relocs = match.read_elf(path)
+    allocated = [i for i, section in enumerate(sections) if section["flags"] & 2]
+    order = {index: number for number, index in enumerate(allocated)}
+    content = []
+    for index in allocated:
+        section = sections[index]
+        name, kind, flags, size, align, offset = (section[key] for key in
+                                                  ("name", "type", "flags", "size", "align", "off"))
+        raw = data[offset:offset + size] if kind != 8 else b""
+        references = []
+        for off, reloc, target, addend in relocs.get(index, []):
+            target_section = target["shndx"]
+            address = ("section", order[target_section]) if target_section in order else ("special", target_section)
+            # An allocated local symbol is identified by its section and value.
+            # Preserve public and undefined names used for linkage.
+            label = target["name"] if target["bind"] or target_section not in order else ""
+            references.append((off, reloc, address, target["value"], label, addend))
+        content.append((name, kind, flags, size, align, raw, tuple(references)))
+    public = sorted((sym["name"], sym["bind"], sym["type"], sym["value"], sym["size"],
+                     order.get(sym["shndx"], sym["shndx"]))
+                    for sym in symbols if sym["bind"] and
+                    (sym["shndx"] in order or sym["shndx"] in (0xfff1, 0xfff2)))
+    return content, public
+
+
+def guarded_compile_mismatch(funcs: list[str], base: Path, proposed: Path) -> str:
+    symbols = match.load_symbols()
+    profiles = dict.fromkeys((match.compiler_for(func), symbols[func].mode == "thumb") for func in funcs)
+    with tempfile.TemporaryDirectory() as directory:
+        original_obj = Path(directory) / "original.o"
+        proposed_obj = Path(directory) / "proposed.o"
+        for compiler, thumb in profiles:
+            profile = f"BUGFIX {compiler} {'thumb' if thumb else 'arm'}"
+            for src, obj in ((base, original_obj), (proposed, proposed_obj)):
+                ok, diagnostic = match.compile_src(src, obj, compiler, thumb, extra=(BUGFIX,))
+                if not ok:
+                    lines = diagnostic.splitlines()
+                    version = "original" if src == base else "proposed"
+                    return f"{profile} {version} compile failed ({lines[-1] if lines else 'no diagnostic'})"
+            if linked_content(original_obj) != linked_content(proposed_obj):
+                return f"{profile} linked object content differs"
+    return ""
 
 
 _RENAMES = None
@@ -520,12 +676,25 @@ def process(rows: list[Row], root: Path, compile_: bool):
             results.append((None, None, [f"{row}: {e}"], 0))
     out_dir = Path(os.environ.get("REBIND_TMP") or match.ROOT / "build" / "rebind")
     grouped = match.grouped_c_sources() if compile_ else {}
+
+    @functools.lru_cache(maxsize=None)
+    def guarded_header(header: Path) -> bool:
+        if not header.is_relative_to(root):
+            return False
+        try:
+            return uses_bugfix(header.read_text())
+        except OSError:
+            # The default AST included it, so verify both profiles if it disappeared.
+            return True
+
     for path, frows in by_file.items():
         base = path.read_text()
         errors, proposed, edits = [], None, {}
         try:
             model = FileModel(path, base, root)
-            edits, errors = plan_file(model, frows)
+            has_guard = uses_bugfix(base) or any(guarded_header(header) for header in model.includes)
+            guarded = FileModel(path, base, root, guarded=True) if has_guard else None
+            edits, errors = plan_file(model, frows, guarded)
             errors += name_problems(frows, base, symbols)
             if not errors:
                 proposed = rewrite(base, edits)
@@ -537,15 +706,20 @@ def process(rows: list[Row], root: Path, compile_: bool):
                 tmp = out_dir / path.parent.name / path.name
                 tmp.parent.mkdir(parents=True, exist_ok=True)
                 tmp.write_text(proposed)
-                why = ast_check(model.tree, clang_ast(tmp, root), pairs)
-                if why:
-                    errors.append(f"{path.name}: {why}")
-                elif compile_:
+                profiles = (model, guarded) if guarded is not None else (model,)
+                for profile in profiles:
+                    why = ast_check(profile.tree, clang_ast(tmp, root, profile.guarded), pairs)
+                    if why:
+                        label = " (BUGFIX)" if profile.guarded else ""
+                        errors.append(f"{path.name}{label}: {why}")
+                if not errors and compile_:
                     funcs = grouped.get(path.relative_to(root).as_posix(), [current_name(frows[0].func)])
-                    for func in funcs:
-                        ok, last = compile_matches(func, tmp)
-                        if not ok:
-                            errors.append(f"{path.name}: match.py check {func} does not print MATCH ({last})")
+                    for func, diagnostic in compile_mismatches(funcs, tmp):
+                        errors.append(f"{path.name}: match.py check {func} does not print MATCH ({diagnostic})")
+                    if not errors and guarded is not None:
+                        why = guarded_compile_mismatch(funcs, path, tmp)
+                        if why:
+                            errors.append(f"{path.name}: {why}")
         except Problem as e:
             errors.append(str(e))
         results.append((path, proposed, errors, len(edits)))

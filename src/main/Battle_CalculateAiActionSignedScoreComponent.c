@@ -1,9 +1,8 @@
-#include "types.h"
-extern s32 Battle_RollScaledAiActionScore(u32 aiContext, s32 baseScore);
+#include "battle_action.h"
+extern s32 Battle_RollScaledAiActionScore(UnitAiRuntime *aiContext, s32 baseScore);
 extern s32 Ability_IsKindTen(u32 abilityId);
-typedef struct { u8 p[0x18]; u32 evaluatedOutcomeFlags; u8 p1c[8]; u16 abilityId; s16 averageHitChance; } AiSignedScoreCandidatePrefixView;
 
-s32 Battle_CalculateAiActionSignedScoreComponent(u32 aiContext, AiSignedScoreCandidatePrefixView *actionCandidate)
+s32 Battle_CalculateAiActionSignedScoreComponent(UnitAiRuntime *aiContext, AiActionCandidate *actionCandidate)
 {
     u32 evaluatedOutcomeFlags = actionCandidate->evaluatedOutcomeFlags;
     if (evaluatedOutcomeFlags & 0x40) return Battle_RollScaledAiActionScore(aiContext, actionCandidate->averageHitChance);

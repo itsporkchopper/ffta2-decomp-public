@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct N { struct N *next; u8 p[0x18]; u32 task; } N;
-typedef struct { N *head; u32 requests; u16 requestCount; u16 completed; } S;
-typedef struct { u8 p[0xc]; void (*yield)(u32); } B;
-void FileLoadQueue_Wait(S *queue, B *task)
+typedef struct FileLoadRequest { struct FileLoadRequest *next; u8 p[0x18]; u32 task; } FileLoadRequest;
+typedef struct { FileLoadRequest *head; u32 requests; u16 requestCount; u16 completed; } FileLoadQueue;
+typedef struct { u8 p[0xc]; void (*yield)(u32); } YieldCallbackAccess;
+void FileLoadQueue_Wait(FileLoadQueue *queue, YieldCallbackAccess *task)
 {
     queue->completed = 0;
     if (queue->head == 0) return;
     for (;;) {
-        N *request;
+        FileLoadRequest *request;
         u32 allComplete = 1;
         request = queue->head;
         goto c;

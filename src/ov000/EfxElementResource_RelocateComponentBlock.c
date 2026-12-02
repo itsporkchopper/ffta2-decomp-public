@@ -1,25 +1,20 @@
 #include "types.h"
 
-typedef struct {
-    u8 pad0[0x91];
-    u8 f91;
-    u16 lo:4;
-    u16 f92:2;
-} O;
+#include "efx_element.h"
 extern void Curve_RelocateVectorTables(void *, s32);
 extern void Curve_RelocateColorTables(void *, s32);
 extern void Curve_RelocateChannelTables(void *, s32);
 extern void Curve_RelocateLinearChannelTables(void *, s32);
-extern void EfxElementResource_ResolveComponentReferences(void *);
+extern void EfxElementResource_ResolveComponentReferences(EfxElementComponentResource *);
 
-u8 *EfxElementResource_RelocateComponentBlock(u8 *self, s32 a) {
-    Curve_RelocateVectorTables(self, a);
-    Curve_RelocateColorTables(self + 0x34, a);
-    Curve_RelocateChannelTables(self + 0x78, a);
-    Curve_RelocateLinearChannelTables(self + 0xc8, a);
-    if (((O *)self)->f92 == 0) {
-        ((O *)self)->f91 = 0;
+u8 *EfxElementResource_RelocateComponentBlock(EfxElementComponentResource *self, s32 relocationDelta) {
+    Curve_RelocateVectorTables(&self->textureCoordinates, relocationDelta);
+    Curve_RelocateColorTables(&self->color, relocationDelta);
+    Curve_RelocateChannelTables(&self->value, relocationDelta);
+    Curve_RelocateLinearChannelTables(&self->unk_c8, relocationDelta);
+    if (self->unk_92_4 == 0) {
+        self->vertexColorMode = 0;
     }
     EfxElementResource_ResolveComponentReferences(self);
-    return self + 0xd8;
+    return (u8 *)(self + 1);
 }

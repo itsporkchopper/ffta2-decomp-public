@@ -1,9 +1,7 @@
-#include "types.h"
-typedef struct { void (*f)(u32); u32 b; u8 c; u8 pad[3]; } E;
-extern E gSndAlarmCallbacks[];
-void SNDi_CallAlarmHandler(u32 v) {
-    E *e = &gSndAlarmCallbacks[(u8)v];
-    if ((u8)((s32)v >> 8) != e->c) return;
-    if (e->f == 0) return;
-    e->f(e->b);
+#include "snd_alarm_callbacks.h"
+void SNDi_CallAlarmHandler(u32 alarmHandle) {
+    SndAlarmCallback *callback = &gSndAlarmCallbacks[(u8)alarmHandle];
+    if ((u8)((s32)alarmHandle >> 8) != callback->alarmId) return;
+    if (callback->handler == 0) return;
+    callback->handler(callback->handlerArgument);
 }

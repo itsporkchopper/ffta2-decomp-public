@@ -1,27 +1,8 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct UiObjectTreeAccess {
-    u32 f0;
-    struct UiObjectTreeAccess *parent;
-    struct UiObjectTreeAccess *child[4];
-    u8 childCount;
-    u8 traversalChildIndex;
-    u8 pad1a[0x78 - 0x1a];
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 b5 : 1;
-    u32 b6 : 1;
-    u32 b7 : 1;
-    u32 pad8 : 2;
-    u32 busy : 1;
-    u32 id : 8;
-    u32 rest : 13;
-} UiObjectTreeAccess;
 
-void UiObj_RemoveChildEntry(UiObjectTreeAccess *parentNode, UiObjectTreeAccess *childNode)
+
+void UiObj_RemoveChildEntry(UiObj *parentNode, UiObj *childNode)
 {
     s32 childIndex, lastChildIndex;
 
@@ -31,19 +12,19 @@ void UiObj_RemoveChildEntry(UiObjectTreeAccess *parentNode, UiObjectTreeAccess *
     childIndex = 0;
     goto cond;
 body:
-    if (childNode != parentNode->child[childIndex]) goto next;
+    if (childNode != parentNode->children[childIndex]) goto next;
     goto chk;
 shift:
-    parentNode->child[childIndex] = parentNode->child[childIndex + 1];
+    parentNode->children[childIndex] = parentNode->children[childIndex + 1];
     childIndex++;
 chk:
     lastChildIndex = parentNode->childCount - 1;
     if (childIndex < lastChildIndex) goto shift;
-    parentNode->child[lastChildIndex] = 0;
+    parentNode->children[lastChildIndex] = 0;
     parentNode->childCount = parentNode->childCount - 1;
     return;
 next:
     childIndex++;
 cond:
-    if (childIndex < ((volatile UiObjectTreeAccess *)parentNode)->childCount) goto body;
+    if (childIndex < ((volatile UiObj *)parentNode)->childCount) goto body;
 }

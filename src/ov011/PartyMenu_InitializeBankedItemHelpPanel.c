@@ -1,39 +1,40 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
-    u16 *a;
+    u16 *inventoryEntry;
     u32 b;
     u32 c;
     u32 d;
-} Slot;
+} PartyMenuBankedRowAccess;
 
 typedef struct {
-    Slot s[0x90];
-    u8 order[0x90];
+    PartyMenuBankedRowAccess rows[0x90];
+    u8 rowOrder[0x90];
     u8 tail[8];
-} Bank;
+} PartyMenuBankedItemBank;
 
 typedef struct {
-    s8 bank;
+    s8 activeBankIndex;
     u8 pad[7];
-    Bank banks[8];
-} St2;
+    PartyMenuBankedItemBank banks[8];
+} PartyMenuBankedItemStateAccess;
 
 typedef struct {
-    void *p[4];
+    void *textElements[4];
     u8 pad[0x50 - 0x10];
-    u32 w50;
-} St;
+    u32 textStorage;
+} PartyMenuBankedPanelResourceAccess;
 
-typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x218 - 0x80]; St2 *st; } Obj2;
+typedef struct { u8 pad[0x7c]; UiList *listChild; u8 pad2[0x218 - 0x80]; PartyMenuBankedItemStateAccess *bankedItemState; } PartyMenuBankedListWindowAccess;
 
 typedef struct {
     u8 pad[0x24];
-    u8 f24[0x1d4 - 0x24];
-    Obj2 *f1d4;
+    u8 elementStorage[0x1d4 - 0x24];
+    PartyMenuBankedListWindowAccess *bankedItemListWindow;
     u8 pad2[0x218 - 0x1d8];
-    St *st;
-} Obj;
+    PartyMenuBankedPanelResourceAccess *panelStorage;
+} PartyMenuBankedItemHelpPanelAccess;
 
 extern void PartyMenu_EnsureAndClearWindowStorage(void *, u32);
 extern u32 Heap_AllocById(u32, u32);
@@ -41,38 +42,38 @@ extern u32 *UiElement_FindById(void *, u32);
 extern s32 PartyMenu_GetEntryMode(void);
 extern void PartyMenu_UpdateBankedItemHelp(void *, u32);
 
-s32 PartyMenu_InitializeBankedItemHelpPanel(Obj *o)
+s32 PartyMenu_InitializeBankedItemHelpPanel(PartyMenuBankedItemHelpPanelAccess *bankedItemHelpPanel)
 {
-    St *st;
-    St2 *st2;
-    Bank *bank;
-    Obj2 *p;
-    u8 *s;
-    s32 v;
-    u16 *a;
+    PartyMenuBankedPanelResourceAccess *panelStorage;
+    PartyMenuBankedItemStateAccess *bankedItemState;
+    PartyMenuBankedItemBank *bank;
+    PartyMenuBankedListWindowAccess *bankedItemListWindow;
+    UiList *listChild;
+    s32 selectedRowIndex;
+    u16 *inventoryEntry;
 
-    PartyMenu_EnsureAndClearWindowStorage(o, 0x54);
-    st = o->st;
-    st->w50 = Heap_AllocById(1, 0x3200);
-    st->p[0] = UiElement_FindById(o->f24, 0xa);
-    st->p[1] = UiElement_FindById(o->f24, 0xb);
-    st->p[2] = UiElement_FindById(o->f24, 0xc);
-    st->p[3] = UiElement_FindById(o->f24, 0xd);
+    PartyMenu_EnsureAndClearWindowStorage(bankedItemHelpPanel, 0x54);
+    panelStorage = bankedItemHelpPanel->panelStorage;
+    panelStorage->textStorage = Heap_AllocById(1, 0x3200);
+    panelStorage->textElements[0] = UiElement_FindById(bankedItemHelpPanel->elementStorage, 0xa);
+    panelStorage->textElements[1] = UiElement_FindById(bankedItemHelpPanel->elementStorage, 0xb);
+    panelStorage->textElements[2] = UiElement_FindById(bankedItemHelpPanel->elementStorage, 0xc);
+    panelStorage->textElements[3] = UiElement_FindById(bankedItemHelpPanel->elementStorage, 0xd);
     if (PartyMenu_GetEntryMode() == 7) {
-        u32 *w = UiElement_FindById(o->f24, 0xe);
-        w[2] |= 0x40000000;
+        u32 *element = UiElement_FindById(bankedItemHelpPanel->elementStorage, 0xe);
+        element[2] |= 0x40000000;
     }
-    p = o->f1d4;
-    st2 = p->st;
-    bank = &st2->banks[st2->bank];
-    s = p->sub;
-    if (s == 0) {
-        v = 0;
+    bankedItemListWindow = bankedItemHelpPanel->bankedItemListWindow;
+    bankedItemState = bankedItemListWindow->bankedItemState;
+    bank = &bankedItemState->banks[bankedItemState->activeBankIndex];
+    listChild = bankedItemListWindow->listChild;
+    if (listChild == 0) {
+        selectedRowIndex = 0;
     } else {
-        v = *(s16 *)(s + 0x9e) * (*(s16 *)(s + 0xa6) + *(s16 *)(s + 0xa4))
-            + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
+        selectedRowIndex = listChild->columnCount * (listChild->scrollRow + listChild->cursorRow)
+            + (listChild->scrollColumn + listChild->cursorColumn);
     }
-    a = bank->s[bank->order[v]].a;
-    PartyMenu_UpdateBankedItemHelp(o, a != 0 ? *a : 0);
+    inventoryEntry = bank->rows[bank->rowOrder[selectedRowIndex]].inventoryEntry;
+    PartyMenu_UpdateBankedItemHelp(bankedItemHelpPanel, inventoryEntry != 0 ? *inventoryEntry : 0);
     return 0;
 }

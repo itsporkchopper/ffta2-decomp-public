@@ -1,4 +1,4 @@
-#include "types.h"
+#include "ability_data.h"
 
 typedef struct {
     u32 abilityGroupId : 8;
@@ -10,15 +10,13 @@ typedef struct {
 } AbilityListQueryView;
 
 typedef struct { u16 id; u16 entryIndex; u32 y; } AbilityListRowView;
-typedef struct { u32 pad[8]; u32 flag : 1; } AbilityRecordView;
 
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern AbilityListRowView *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void Mem_Free(void *p);
+extern s32 Unit_GetProperty(s32 unit, s32 n);
+extern AbilityListRowView *Mem_AllocFromHeap(s32 heapId, s32 size, s32 unusedParameter, s32 fromFront);
+extern void Mem_Free(void *ptr);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_BuildAbilityRows(s32 a, void *p, s32 o, AbilityListQueryView *w);
-extern AbilityRecordView *AbilityData_GetRecord(s32 id);
-extern void Unit_SetAbilityLearned(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 Unit_BuildAbilityRows(s32 rowCapacity, void *outputRows, s32 unit, AbilityListQueryView *query);
+extern void Unit_SetAbilityLearned(s32 unit, s32 b, s32 abilityId, s32 kind, s32 learned);
 
 static inline BOOL z6(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 
@@ -45,8 +43,8 @@ void Unit_SetPrimaryAbilityLearning(s32 unit, s32 b, s32 learned)
 body:
     id = abilityRows[i].id;
     if (id >= 1 && id <= 0x335) {
-        AbilityRecordView *abilityRecord = AbilityData_GetRecord(id);
-        if (abilityRecord->flag == 0 && b == 0) {
+        AbilityDataRecord *abilityRecord = AbilityData_GetRecord(id);
+        if (abilityRecord->flags.bits.flag00 == 0 && b == 0) {
         } else {
             Unit_SetAbilityLearned(unit, 0xa, id, 0, learned);
         }

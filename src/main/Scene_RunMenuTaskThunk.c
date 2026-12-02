@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Scene_RunMenuTask(void);
+extern void Scene_RunMenuTask(void *task);
 
-void Scene_RunMenuTaskThunk(void)
+void Scene_RunMenuTaskThunk(void *task)
 {
-    Scene_RunMenuTask();
+    Scene_RunMenuTask(task);
 }

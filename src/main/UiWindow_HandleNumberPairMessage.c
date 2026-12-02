@@ -1,95 +1,87 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct { u16 a, b; } Pt;
 
-typedef struct { Pt p[4]; } L;
+typedef struct { Pt p[4]; } UiNumberPairTransitionDataView;
 
 typedef struct {
-    u8 pad[0x24];
-    u8 f24[0x58];
-    u8 b7c;
-    u8 b7d;
-    u8 b7e;
-} O;
+    UiObj base;
+    u8 lifecycleState;
+    u8 secondValue;
+    u8 firstValue;
+} UiNumberPairWindowView;
 
 typedef struct {
-    u32 f0;
-    u32 f4;
-    u32 f8;
-} Msg;
+    u32 messageId;
+    u32 firstValue;
+    u32 secondValue;
+} UiNumberPairMessage;
 
-typedef struct {
-    u8 pad[4];
-    s16 h4;
-    s16 h6;
-    u16 h8;
-    u16 ha;
-} Z;
 
-typedef struct { u32 pad[10]; void *f28; } G1;
+typedef struct { u32 pad[10]; void *numberPairWindow; } UiNumberPairRegistryView;
 
-extern G1 gUiWindows;
-extern Z *gUiWindowSharedStatusLayoutResource;
-extern const L gUiWindowNumberPairTransitionPreset;
+extern UiNumberPairRegistryView gUiWindows;
+extern void *gUiWindowSharedStatusLayoutResource;
+extern const UiNumberPairTransitionDataView gUiWindowNumberPairTransitionPreset;
 
-extern Z *UiElements_BuildFromLayout(void *a, Z *b, s32 c, void *d);
-extern void *UiElement_FindById(void *p, s32 v);
-extern void UiImage_SetRelativePolygonId(void *p, s32 v);
-extern void UiNumber_UpdateDigitImages(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
-extern void UiObj_ConfigureTransitions(void *o, void *p);
-extern void UiObj_ShowTree(void *o);
-extern void UiObj_Destroy(void *o);
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, void *parentObject);
+extern void *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiImage_SetRelativePolygonId(void *image, s32 polygonIdOffset);
+extern void UiNumber_UpdateDigitImages(void *images, s32 base, s32 fieldWidth, s32 formatFlags, s32 value);
+extern void UiObj_SetRect(void *object, s16 x, s16 y, s32 width, u16 height);
+extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
+extern void UiObj_ShowTree(void *treeCursor);
+extern void UiObj_Destroy(void *object);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
-u32 UiWindow_HandleNumberPairMessage(O *o, Msg *m)
+u32 UiWindow_HandleNumberPairMessage(UiNumberPairWindowView *object, UiNumberPairMessage *message)
 {
-    switch (m->f0) {
+    switch (message->messageId) {
     case 1: {
-        Z *z;
-        L l;
-        void *p;
-        void *q;
-        Z *g;
-        g = gUiWindowSharedStatusLayoutResource;
-        if (o == 0) {
-            z = 0;
+        UiLayoutHeader *layoutHeader;
+        UiNumberPairTransitionDataView transitionDescriptors;
+        void *firstDigitImages;
+        void *secondDigitImages;
+        void *layoutResource;
+        layoutResource = gUiWindowSharedStatusLayoutResource;
+        if (object == 0) {
+            layoutHeader = 0;
         } else {
-            z = UiElements_BuildFromLayout(o->f24, g, 0, o);
+            layoutHeader = UiElements_BuildFromLayout(&object->base.elementStorage, layoutResource, 0, object);
         }
-        gUiWindows.f28 = o;
-        o->b7c = 0;
-        o->b7e = m->f4;
-        o->b7d = m->f8;
-        p = UiElement_FindById(o->f24, 2);
-        UiImage_SetRelativePolygonId(p, 0);
-        UiNumber_UpdateDigitImages(p, 3, 1, 0, o->b7e);
-        UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, 4), 0);
-        q = UiElement_FindById(o->f24, 3);
-        UiImage_SetRelativePolygonId(q, 0);
-        UiNumber_UpdateDigitImages(q, 3, 1, 0, o->b7d);
-        UiImage_SetRelativePolygonId(UiElement_FindById(o->f24, 5), 0);
-        UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
-        l = gUiWindowNumberPairTransitionPreset;
-        UiObj_ConfigureTransitions(o, &l);
-        UiObj_ShowTree(o);
+        gUiWindows.numberPairWindow = object;
+        object->lifecycleState = 0;
+        object->firstValue = message->firstValue;
+        object->secondValue = message->secondValue;
+        firstDigitImages = UiElement_FindById(&object->base.elementStorage, 2);
+        UiImage_SetRelativePolygonId(firstDigitImages, 0);
+        UiNumber_UpdateDigitImages(firstDigitImages, 3, 1, 0, object->firstValue);
+        UiImage_SetRelativePolygonId(UiElement_FindById(&object->base.elementStorage, 4), 0);
+        secondDigitImages = UiElement_FindById(&object->base.elementStorage, 3);
+        UiImage_SetRelativePolygonId(secondDigitImages, 0);
+        UiNumber_UpdateDigitImages(secondDigitImages, 3, 1, 0, object->secondValue);
+        UiImage_SetRelativePolygonId(UiElement_FindById(&object->base.elementStorage, 5), 0);
+        UiObj_SetRect(object, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        transitionDescriptors = gUiWindowNumberPairTransitionPreset;
+        UiObj_ConfigureTransitions(object, &transitionDescriptors);
+        UiObj_ShowTree(object);
         break;
     }
     case 3:
-        o->b7c = 1;
+        object->lifecycleState = 1;
         break;
     case 5:
-        o->b7c = 2;
+        object->lifecycleState = 2;
         break;
     case 6:
-        o->b7c = 3;
-        UiObj_Destroy(o);
+        object->lifecycleState = 3;
+        UiObj_Destroy(object);
         break;
     case 2:
-        gUiWindows.f28 = 0;
+        gUiWindows.numberPairWindow = 0;
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }

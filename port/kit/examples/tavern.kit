@@ -1,0 +1,45 @@
+# A screen that is not in the game, built from its pieces.
+gradient 0 0 640 360 #1c2c50 #0c0e1e
+fill 0 0 640 20 #100e14d0
+text 8 2 300 16 "The Gilded Flagon" ink=14 shadow
+label 500 2 132 16 "Gil" "12,500"
+
+frame 12 28 250 200 style=framed title=2
+face 20 60 64 96 5
+text 92 44 160 16 "Barkeep" ink=9
+text 92 62 160 64 "Fresh rumours and cold drinks. What will it be?" wrap valign=top
+gaugeart 92 140 0 65
+number 170 139 party 65 digits=3
+status 92 156 0
+status 110 156 3
+status 128 156 14
+
+list 276 28 200 120 selected=1 visible=5 header=1
+  row "Potion" "x12" icon=1
+  row "Hi-Potion" "x3" icon=2
+  row "Ether" "x1" icon=3 disabled
+  row "Phoenix Down" "x7" icon=6
+  row "Remedy" "x2" icon=7
+  row "Elixir" "x1" icon=8
+  row "Antidote" "x9" icon=4
+
+textbox 490 28 138 44 "Buy for 300 gil?" center
+indicator 500 84 selected
+text 512 80 60 16 "Yes" ink=9
+indicator 500 100
+text 512 96 60 16 "No"
+
+messagebox 12 236 616 104 "{A} to order, {B} to leave. The more marker bobs as it does in the game." placement=2 face=12 more width=420
+tabs 276 156 300 16 0 "Drinks" "Rumours" "Rooms"
+unit 276 180 0
+unit 312 180 3
+unit 348 180 6
+cursor 292 180
+scrollbar 600 150 80 4 12 3
+piece 500 150 com_signal 12
+slice 500 180 90 16 Hensei_4bit 24 8 8
+
+hints 0 344 640 16 device=xbox
+  hint A "Order"
+  hint B "Leave"
+  hint START "Menu"

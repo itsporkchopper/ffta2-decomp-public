@@ -1,49 +1,30 @@
-#include "types.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 b6;
-    u8 pad7;
-    u32 f8;
-    u8 bc;
-    u8 bd;
-    u8 pade[2];
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u16 h1c;
-    u8 pad1e[6];
-    u32 flag : 1;
-} Req;
+#include "obj_tile_text.h"
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u16, void *, void *);
-extern void Obj_CreateTileText(void *);
 
-void AuctionSub_CreateTextWithCentering(u32 a, s32 b, s32 c, u32 d)
+u32 AuctionSub_CreateTextWithCentering(u32 messageSelector, s32 gridX, s32 gridY, u32 centerHorizontally)
 {
-    Req r;
+    ObjTileTextCreateInfo parameters;
 
-    MI_CpuFill8(&r, 0, 0x28);
-    r.f18 = 1;
-    r.f10 = 0;
-    r.x = b << 3;
-    r.y = c << 3;
-    r.z = 0;
-    r.b6 = 0;
-    r.flag = d;
-    if (a == 1) {
-        r.f8 = Text_ResolveSubstitution(a, 0);
+    MI_CpuFill8(&parameters, 0, sizeof(parameters));
+    parameters.bgIndex = 1;
+    parameters.fontPaletteEntryIndex = 0;
+    parameters.positionX = gridX << 3;
+    parameters.positionY = gridY << 3;
+    parameters.width = 0;
+    parameters.height = 0;
+    parameters.centerHorizontally = centerHorizontally;
+    if (messageSelector == 1) {
+        parameters.encodedText = (u8 *)Text_ResolveSubstitution(messageSelector, 0);
     } else {
-        Msg_GetString(a, &r.f8, &r.f14);
-        r.h1c = a;
+        Msg_GetString(messageSelector, &parameters.encodedText, &parameters.textMetadata);
+        parameters.messageId = messageSelector;
     }
-    r.bc = 0;
-    r.bd = 0;
-    r.f10 = 0;
-    r.f18 = 1;
-    Obj_CreateTileText(&r);
+    parameters.glyphAdvanceReduction = 0;
+    parameters.unused_0d = 0;
+    parameters.fontPaletteEntryIndex = 0;
+    parameters.bgIndex = 1;
+    return Obj_CreateTileText(&parameters);
 }

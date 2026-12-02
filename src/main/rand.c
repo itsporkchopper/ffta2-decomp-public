@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 gMslRandState;
+u32 gMslRandState = 1;
 
 u32 rand(void)
 {

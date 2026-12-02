@@ -1,6 +1,6 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern u32 SpriteAnim_GetLayerResourceIds(void *animation, s32 layerIndex, u16 *resourceIdOut, u16 *animationIdOut);
+extern void SpriteAnim_GetLayerResourceIds(SpriteAnimation *animation, s32 layerIndex, u16 *resourceIdOut, u16 *animationIdOut);
 extern u8 *List_FindByKey(void *listHead, u32 entryKey);
 extern void SpriteResource_ReleaseAnimation(void *resourceCache, u32 animationEntryAddress);
 extern void SpriteResource_FreeGraphicsRequests(void *graphicsRequests);
@@ -20,23 +20,10 @@ typedef struct {
     void *pendingLoads;
 } SpriteAnimLayerReleaseCachePrefixView;
 
-typedef struct {
-    u8 pad[0x5fa0];
-    SpriteAnimLayerReleaseCachePrefixView *resourceCache;
-} SpriteAnimLayerReleaseManagerPrefixView;
-
-typedef struct {
-    u8 pad[0x10];
-    u32 animationEntrySlots[8];
-    u8 pad2[0x140 - 0x30];
-    s16 layerCount;
-    u8 pad3[0x144 - 0x142];
-    u32 animationFlags;
-} SpriteAnimationLayerReleasePrefixView;
 
 typedef struct {
     u8 pad[8];
-    s32 f8;
+    s32 referenceCount;
     u8 pad2[0x14 - 0xc];
     void *fileEntry;
     void *graphicsRequests;
@@ -48,7 +35,7 @@ typedef struct {
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-void SpriteAnim_ReleaseLayer(SpriteAnimLayerReleaseManagerPrefixView *manager, SpriteAnimationLayerReleasePrefixView *animation, s32 layerIndex)
+void SpriteAnim_ReleaseLayer(SpriteAnimManager *manager, SpriteAnimation *animation, s32 layerIndex)
 {
     u32 directionBank;
     u32 animationEntrySlotValue;
@@ -59,29 +46,28 @@ void SpriteAnim_ReleaseLayer(SpriteAnimLayerReleaseManagerPrefixView *manager, S
     u8 *animationEntry;
     u8 *textureSourceFieldBase;
     u32 layerByteOffset;
-    u8 *q;
     u8 *t;
     u8 *paletteSourceFieldBase;
 
     directionBank = 0;
     goto oc;
 ob:
-    animationEntrySlotValue = *(u32 *)((u8 *)animation + directionBank * 16 + layerIndex * 4 + 0x10);
+    animationEntrySlotValue = ((s32 *)((u8 *)animation->directionLayerEntries + directionBank * sizeof(animation->directionLayerEntries[0])))[layerIndex];
     if (animationEntrySlotValue == 0xffffffff) goto onext;
     if (animationEntrySlotValue != 0) goto rel;
     SpriteAnim_GetLayerResourceIds(animation, layerIndex, &resourceId, &animationId);
-    if (layerIndex > 0 && (animation->animationFlags & 0x20000000)) {
+    if (layerIndex > 0 && (animation->flags & SPRITE_ANIMATION_FLAG_SHARED_LAYER_KEY)) {
         animationEntryKey = ((animationId << 8) | ((directionBank & 3) << 4) | 1) | (resourceId << 16);
     } else {
         animationEntryKey = (layerIndex | ((animationId << 8) | ((directionBank & 3) << 4))) | (resourceId << 16);
     }
-    *(u32 *)((u8 *)animation + directionBank * 16 + layerIndex * 4 + 0x10) = (u32)List_FindByKey(manager->resourceCache->animationEntries, animationEntryKey);
-    animationEntrySlotValue = *(u32 *)((u8 *)animation + directionBank * 16 + layerIndex * 4 + 0x10);
+    ((s32 *)((u8 *)animation->directionLayerEntries + directionBank * sizeof(animation->directionLayerEntries[0])))[layerIndex] = (s32)List_FindByKey(manager->resourceCache->animationEntries, animationEntryKey);
+    animationEntrySlotValue = ((s32 *)((u8 *)animation->directionLayerEntries + directionBank * sizeof(animation->directionLayerEntries[0])))[layerIndex];
     if (animationEntrySlotValue != 0) goto rel;
     pendingLoadRequest = (SpriteAnimationLoadRequestReleasePrefixView *)List_FindByKey(manager->resourceCache->pendingLoads, resourceId);
     if (pendingLoadRequest == 0) goto onext;
-    pendingLoadRequest->f8 = pendingLoadRequest->f8 - 1;
-    if (pendingLoadRequest->f8 > 0) goto more;
+    pendingLoadRequest->referenceCount = pendingLoadRequest->referenceCount - 1;
+    if (pendingLoadRequest->referenceCount > 0) goto more;
     SpriteResource_FreeGraphicsRequests(pendingLoadRequest->graphicsRequests);
     manager->resourceCache->pendingLoads = List_Remove(manager->resourceCache->pendingLoads, pendingLoadRequest);
     if (pendingLoadRequest->fileEntry != 0) {
@@ -93,7 +79,7 @@ more:
     pendingAnimationIndex = 0;
     goto mc;
 mb:
-    if (*(u16 *)((u8 *)animation + 0x14a) == pendingLoadRequest->animationIds[pendingAnimationIndex]) {
+    if (animation->animationId == pendingLoadRequest->animationIds[pendingAnimationIndex]) {
         MI_CpuCopy8(&pendingLoadRequest->animationIds[pendingAnimationIndex + 1], &pendingLoadRequest->animationIds[pendingAnimationIndex], (pendingAnimationCount - pendingAnimationIndex - 1) * 2);
         pendingLoadRequest->pendingAnimationCount = pendingLoadRequest->pendingAnimationCount - 1;
         goto onext;
@@ -115,24 +101,23 @@ onext:
 oc:
     if (directionBank <= 1) goto ob;
     if (animation->layerCount <= layerIndex) return;
-    textureSourceFieldBase = (u8 *)animation + 0x44;
-    layerByteOffset = layerIndex * 0x44;
-    q = (u8 *)animation + layerByteOffset;
-    *(u16 *)(q + 0x5c) = 0xffff;
+    textureSourceFieldBase = (u8 *)&animation->layers->textureSource;
+    layerByteOffset = layerIndex * sizeof(SpriteAnimationLayer);
+    ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->overrideResourceId = 0xffff;
     if (*(u32 *)(textureSourceFieldBase + layerByteOffset) != 0) {
-        if ((animation->animationFlags & 0x100000) == 0) {
-            (*(SpriteRangeFreeCallback *)((u8 *)manager + 0x5fc0))(*(u32 *)(q + 0x40));
+        if ((animation->flags & SPRITE_ANIMATION_FLAG_SHARED) == 0) {
+            manager->freeTexture((void *)((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->textureAddress);
         } else {
-            SpriteAnim_FreeTextureRange(manager, *(u32 *)(q + 0x40));
+            SpriteAnim_FreeTextureRange(manager, ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->textureAddress);
         }
         *(u32 *)(textureSourceFieldBase + layerByteOffset) = 0;
     }
-    paletteSourceFieldBase = (u8 *)animation + 0x50;
+    paletteSourceFieldBase = (u8 *)&animation->layers->paletteSource;
     if (*(u32 *)(paletteSourceFieldBase + layerByteOffset) == 0) return;
-    if ((animation->animationFlags & 0x100000) == 0) {
-        (*(SpriteRangeFreeCallback *)((u8 *)manager + 0x5fc4))(*(u32 *)((u8 *)animation + layerByteOffset + 0x4c));
+    if ((animation->flags & SPRITE_ANIMATION_FLAG_SHARED) == 0) {
+        manager->freePalette((void *)((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->paletteAddress);
     } else {
-        SpriteAnim_FreePaletteRange(manager, *(u32 *)((u8 *)animation + layerByteOffset + 0x4c));
+        SpriteAnim_FreePaletteRange(manager, ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->paletteAddress);
     }
     *(u32 *)(paletteSourceFieldBase + layerByteOffset) = 0;
 }

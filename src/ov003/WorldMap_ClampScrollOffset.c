@@ -1,8 +1,7 @@
-#include "types.h"
+#include "world_map_state.h"
 
-typedef struct { u8 pad[0xec]; s32 scrollX; s32 scrollY; } G;
-extern G *gWorldMap;
-extern void WorldMap_GetScrollBounds(s32 *a, s32 *b, s32 *c, s32 *d);
+extern WorldMapState *gWorldMap;
+extern void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *maxYOut);
 
 void WorldMap_ClampScrollOffset(void)
 {

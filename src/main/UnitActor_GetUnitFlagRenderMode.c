@@ -1,15 +1,14 @@
-#include "types.h"
+#include "unit_data.h"
 extern u32 Unit_TestFlag(u32, u32);
-extern u8 *SystemData_GetUnitFlagRecord(u32);
-u32 UnitActor_GetUnitFlagRenderMode(u32 a)
+u32 UnitActor_GetUnitFlagRenderMode(u32 unit)
 {
     u32 i = 0;
-    u32 r;
+    u32 renderMode;
     goto cond;
 body:
-    if (Unit_TestFlag(a, i) != 0) {
-        r = SystemData_GetUnitFlagRecord(i)[6] & 0x7f;
-        if (r != 0) return r;
+    if (Unit_TestFlag(unit, i) != 0) {
+        renderMode = SystemData_GetUnitFlagRecord(i)->renderMode & 0x7f;
+        if (renderMode != 0) return renderMode;
     }
     i++;
 cond:

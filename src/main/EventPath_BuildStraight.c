@@ -1,16 +1,15 @@
-#include "types.h"
+#include "event_path.h"
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 extern void EventPath_MarkBuildActivity();
-extern u8 *EventPath_GetBuffer();
 extern void MI_CpuFill8();
 void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 endY)
 {
     s8 coordinate;
-    u8 *path;
-    u8 *point;
+    EventPathPoint *path;
+    EventPathPoint *point;
     s8 lastX;
     s8 lastY;
     s32 pointCount;
@@ -31,9 +30,9 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
             { coordinate = startY;
             goto c1;
         b1:
-            point = path + pointCount * 4;
-            point[2] = startX;
-            point[3] = coordinate;
+            point = &path[pointCount];
+            point->destinationTileX = startX;
+            point->destinationTileY = coordinate;
             lastX = startX;
             lastY = coordinate;
             pointCount++;
@@ -45,9 +44,9 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
             { coordinate = startY;
             goto c2;
         b2:
-            point = path + pointCount * 4;
-            point[2] = startX;
-            point[3] = coordinate;
+            point = &path[pointCount];
+            point->destinationTileX = startX;
+            point->destinationTileY = coordinate;
             lastX = startX;
             lastY = coordinate;
             pointCount++;
@@ -66,9 +65,9 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
             { coordinate = startX;
             goto c3;
         b3:
-            point = path + pointCount * 4;
-            point[2] = coordinate;
-            point[3] = startY;
+            point = &path[pointCount];
+            point->destinationTileX = coordinate;
+            point->destinationTileY = startY;
             lastX = coordinate;
             lastY = startY;
             pointCount++;
@@ -80,9 +79,9 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
             { coordinate = startX;
             goto c4;
         b4:
-            point = path + pointCount * 4;
-            point[2] = coordinate;
-            point[3] = startY;
+            point = &path[pointCount];
+            point->destinationTileX = coordinate;
+            point->destinationTileY = startY;
             lastX = coordinate;
             lastY = startY;
             pointCount++;
@@ -93,8 +92,8 @@ void EventPath_BuildStraight(u32 pathIndex, u8 startX, u8 startY, u8 endX, u8 en
         }
     }
     }
-    point = path + pointCount * 4;
-    point[2] = lastX;
-    point[3] = lastY;
-    point[1] = 0xff;
+    point = &path[pointCount];
+    point->destinationTileX = lastX;
+    point->destinationTileY = lastY;
+    point->opcode = 0xff;
 }

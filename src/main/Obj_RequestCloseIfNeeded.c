@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern s32 Obj_GetStateById(void);
-extern s32 Obj_RequestCloseById(s32 a);
+extern s32 Obj_GetStateById(s32 windowId);
+extern s32 Obj_RequestCloseById(s32 windowId);
 
-s32 Obj_RequestCloseIfNeeded(s32 a)
+s32 Obj_RequestCloseIfNeeded(s32 windowId)
 {
-    s32 r;
-    if (a == -1) {
-        return a;
+    s32 windowState;
+    if (windowId == -1) {
+        return windowId;
     }
-    r = Obj_GetStateById();
-    if (r != 4 && r != 5 && r != 6) {
+    windowState = Obj_GetStateById(windowId);
+    if (windowState != 4 && windowState != 5 && windowState != 6) {
         goto go;
     }
-    return r;
+    return windowState;
 go:
-    return Obj_RequestCloseById(a);
+    return Obj_RequestCloseById(windowId);
 }

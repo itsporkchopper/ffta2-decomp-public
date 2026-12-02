@@ -4,7 +4,7 @@ extern void UiResource_UpdateLoadRequests(void);
 extern s32 SystemData_PollLoads(void);
 extern s32 MsgGroup_PollAllPendingLoads(void);
 extern s32 Scene_GetSubmode(void);
-extern s32 Text_LoadInlineItemIcon(s32 a, s32 b);
+extern s32 Text_LoadInlineItemIcon(s32 itemId, s32 inlineItemIconIndex);
 extern s32 UiResource_AreLoadsComplete(void);
 
 s32 Scene_PollSharedResourceLoads(void)

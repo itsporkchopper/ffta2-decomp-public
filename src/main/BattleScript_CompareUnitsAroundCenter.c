@@ -1,6 +1,6 @@
 #include "types.h"
-extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
-extern s32 BattleScript_GetUnitSortQuadrant(s16 *p);
+extern void UnitActor_GetRenderPositionByUnit(u32 unit, s16 *renderPositionOut);
+extern s32 BattleScript_GetUnitSortQuadrant(s16 *projectedPosition);
 s32 BattleScript_CompareUnitsAroundCenter(u32 *leftUnit, u32 *rightUnit)
 {
     s16 leftPosition[3];

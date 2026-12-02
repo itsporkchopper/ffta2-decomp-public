@@ -1,6 +1,6 @@
 #include "event_script_opcode.h"
-extern void EventScript_CreateCustomArgumentMessageWindowTask(void);
+#include "event_script_task.h"
 s32 EventScript_OpCreateCustomArgumentMessageWindowTask(EventScriptContext *context, u8 *command) {
-    EventScript_CreateCustomArgumentMessageWindowTask();
+    EventScript_CreateCustomArgumentMessageWindowTask(context, command);
     return 0x13;
 }

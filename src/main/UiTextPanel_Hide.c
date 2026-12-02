@@ -8,9 +8,9 @@ typedef struct UiTextPanelHideAccess {
     s32 f88_18 : 1;
 } UiTextPanelHideAccess;
 
-extern void UiObj_SetVisible(UiTextPanelHideAccess *o, s32 a);
-extern void UiObj_HideTree(UiTextPanelHideAccess *o);
-extern void UiTextPanel_ClearText(UiTextPanelHideAccess *o);
+extern void UiObj_SetVisible(UiTextPanelHideAccess *object, s32 visibilityValue);
+extern void UiObj_HideTree(UiTextPanelHideAccess *treeCursor);
+extern void UiTextPanel_ClearText(UiTextPanelHideAccess *panel);
 
 void UiTextPanel_Hide(UiTextPanelHideAccess *panel, s32 deactivate)
 {

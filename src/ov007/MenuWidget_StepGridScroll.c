@@ -1,29 +1,29 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern s32 LineStepper_IsDone(u8 *stepper);
-extern void LineStepper_Step(u8 *stepper);
-extern void MenuWidget_ApplyGridScrollOffset(u8 *grid, s32 offsetX, s32 offsetY);
-extern BOOL MenuWidget_CanProcessGridInput(u8 *grid);
-extern void MenuWidget_SetIconGridInputReady(u32 iconGrid, s32 inputReady);
+extern s32 LineStepper_IsDone(LineStepper *stepper);
+extern void LineStepper_Step(LineStepper *stepper);
+extern void MenuWidget_ApplyGridScrollOffset(MenuWidgetEntryGrid *grid, s32 offsetX, s32 offsetY);
+extern BOOL MenuWidget_CanProcessGridInput(MenuWidgetEntryGrid *grid);
+extern void MenuWidget_SetIconGridInputReady(MenuWidgetMaskedIconList *iconGrid, s32 inputReady);
 
-void MenuWidget_StepGridScroll(u8 *grid)
+void MenuWidget_StepGridScroll(MenuWidgetEntryGrid *grid)
 {
     s32 axisStepped = 0;
-    if (LineStepper_IsDone(grid + 0x6d8) == 0) {
-        LineStepper_Step(grid + 0x6d8);
+    if (LineStepper_IsDone(&grid->scrollStepperX) == 0) {
+        LineStepper_Step(&grid->scrollStepperX);
         axisStepped = 1;
     }
-    if (LineStepper_IsDone(grid + 0x6ee) == 0) {
-        LineStepper_Step(grid + 0x6ee);
+    if (LineStepper_IsDone(&grid->scrollStepperY) == 0) {
+        LineStepper_Step(&grid->scrollStepperY);
         axisStepped = 1;
     }
     if (axisStepped == 0) {
-        if (grid[0x85] != 0) {
-            grid[0x85]--;
+        if (grid->scrollDelayCounter != 0) {
+            grid->scrollDelayCounter--;
         }
     }
-    MenuWidget_ApplyGridScrollOffset(grid, *(s16 *)(grid + 0x6d8), *(s16 *)(grid + 0x6ee));
-    if (*(u32 *)(grid + 0x720) != 0) {
-        MenuWidget_SetIconGridInputReady(*(u32 *)(grid + 0x720), MenuWidget_CanProcessGridInput(grid));
+    MenuWidget_ApplyGridScrollOffset(grid, grid->scrollStepperX.currentX, grid->scrollStepperY.currentX);
+    if (grid->maskedIconList != 0) {
+        MenuWidget_SetIconGridInputReady(grid->maskedIconList, MenuWidget_CanProcessGridInput(grid));
     }
 }

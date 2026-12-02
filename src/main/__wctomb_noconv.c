@@ -1,8 +1,8 @@
-#include "types.h"
+#include "msl_locale.h"
 
-s32 __wctomb_noconv(u8 *dst, u8 c)
+s32 __wctomb_noconv(char *destination, u16 character)
 {
-    if (dst == 0) return 0;
-    *dst = c;
+    if (destination == 0) return 0;
+    *destination = (char)character;
     return 1;
 }

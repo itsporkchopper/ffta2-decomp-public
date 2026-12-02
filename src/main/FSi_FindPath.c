@@ -1,32 +1,32 @@
 #include "types.h"
 
 typedef struct {
-    u32 a;
-    u16 b;
-    u16 c;
-    u32 d;
-} L;
+    u32 archive;
+    u16 ownId;
+    u16 index;
+    u32 position;
+} FsDirPosition;
 
-typedef struct P {
+typedef struct FsArchiveState {
     u8 pad0[0x1c];
     u32 flags;
-} P;
+} FsArchiveState;
 
-typedef struct O {
+typedef struct FsFileState {
     u8 pad0[8];
-    u32 f8;
+    u32 archive;
     u8 padc[0x24];
-    L l30;
-    u8 *f3c;
-    u32 f40;
-    u32 f44;
-} O;
+    FsDirPosition requestedPosition;
+    u8 *path;
+    u32 isDirectory;
+    u32 out;
+} FsFileState;
 
-extern L gFsCurrentDirectory;
-extern P *FS_FindArchive(u8 *, u32);
-extern u32 FSi_SendCommand(O *, u32);
+extern FsDirPosition gFsCurrentDirectory;
+extern FsArchiveState *FS_FindArchive(u8 *, u32);
+extern u32 FSi_SendCommand(FsFileState *, u32);
 
-static inline BOOL chk(P *p)
+static inline BOOL chk(FsArchiveState *p)
 {
     switch (p->flags & 2) {
     default:
@@ -36,38 +36,38 @@ static inline BOOL chk(P *p)
     }
 }
 
-u32 FSi_FindPath(O *o, u8 *path, u32 x, u32 y)
+u32 FSi_FindPath(FsFileState *file, u8 *path, u32 fileOut, u32 directoryOut)
 {
-    L l;
+    FsDirPosition startPosition;
     s32 i;
-    P *p;
+    FsArchiveState *archive;
 
     if (path[0] == '/' || path[0] == '\\') {
-        l.b = 0;
-        l.a = gFsCurrentDirectory.a;
-        l.d = 0;
-        l.c = 0;
+        startPosition.ownId = 0;
+        startPosition.archive = gFsCurrentDirectory.archive;
+        startPosition.position = 0;
+        startPosition.index = 0;
         path++;
     } else {
-        l = gFsCurrentDirectory;
+        startPosition = gFsCurrentDirectory;
         i = 0;
         do {
-            u32 c = path[i];
-            if (c == 0 || c == '/' || c == '\\') {
+            u32 pathChar = path[i];
+            if (pathChar == 0 || pathChar == '/' || pathChar == '\\') {
                 break;
             }
-            if (c == ':') {
-                p = FS_FindArchive(path, i);
-                if (p == 0) {
+            if (pathChar == ':') {
+                archive = FS_FindArchive(path, i);
+                if (archive == 0) {
                     return 0;
                 }
-                if (!chk(p)) {
+                if (!chk(archive)) {
                     return 0;
                 }
-                l.a = (u32)p;
-                l.d = 0;
-                l.c = 0;
-                l.b = 0;
+                startPosition.archive = (u32)archive;
+                startPosition.position = 0;
+                startPosition.index = 0;
+                startPosition.ownId = 0;
                 path += i + 1;
                 if (*path == '/' || *path == '\\') {
                     path++;
@@ -77,15 +77,15 @@ u32 FSi_FindPath(O *o, u8 *path, u32 x, u32 y)
             i++;
         } while (i <= 3);
     }
-    o->f8 = l.a;
-    o->f3c = path;
-    o->l30 = l;
-    if (y != 0) {
-        o->f40 = 1;
-        o->f44 = y;
+    file->archive = startPosition.archive;
+    file->path = path;
+    file->requestedPosition = startPosition;
+    if (directoryOut != 0) {
+        file->isDirectory = 1;
+        file->out = directoryOut;
     } else {
-        o->f40 = 0;
-        o->f44 = x;
+        file->isDirectory = 0;
+        file->out = fileOut;
     }
-    return FSi_SendCommand(o, 4);
+    return FSi_SendCommand(file, 4);
 }

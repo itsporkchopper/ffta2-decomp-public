@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct { u32 a, b, c; } S;
-typedef struct { u8 pad[0x269c]; S *f; } A;
+typedef struct { u32 a, textureAddress, paletteAddress; } S;
+typedef struct { u8 pad[0x269c]; S *splashFrameSet; } A;
 extern const u8 gNaSplashPath[];
-extern u32 File_ReadAllocated(const void *a, u32 *b, u32 c, s32 d);
-extern void SpriteFrame_AllocateTextureAndPalette(u32 a, u32 *b, u32 *c);
-extern void UnitActorManager_CreateSplashFrame(A *o, u32 a, u32 b, u32 c);
-extern void SpriteFrame_UploadGraphicsAndWait(u32 a, u32 b, u32 c, u32 d);
-extern void Mem_Free(u32 a);
+extern u32 File_ReadAllocated(const void *path, u32 *byteCountOut, u32 task, s32 allocateFromHeap5);
+extern void SpriteFrame_AllocateTextureAndPalette(u32 resource, u32 *textureAddressOut, u32 *paletteAddressOut);
+extern void UnitActorManager_CreateSplashFrame(A *unitActorManager, u32 frameResource, u32 textureAddress, u32 paletteAddress);
+extern void SpriteFrame_UploadGraphicsAndWait(u32 resource, u32 textureAddress, u32 paletteAddress, u32 task);
+extern void Mem_Free(u32 ptr);
 
-void UnitActorManager_LoadSplashGraphics(A *o, u32 b, s32 c)
+void UnitActorManager_LoadSplashGraphics(A *actorManager, u32 task, s32 frameAlreadyCreated)
 {
-u32 s8, s4, s0; u32 r = File_ReadAllocated(gNaSplashPath, &s8, b, 1); u32 x, y; if (c == 0) { SpriteFrame_AllocateTextureAndPalette(r, &s4, &s0); UnitActorManager_CreateSplashFrame(o, r, s4, s0); } else { x = o->f->b; y = o->f->c; } SpriteFrame_UploadGraphicsAndWait(r, x, y, b); Mem_Free(r);
+u32 byteCount, textureAddress, paletteAddress; u32 frameResource = File_ReadAllocated(gNaSplashPath, &byteCount, task, 1); u32 x, y; if (frameAlreadyCreated == 0) { SpriteFrame_AllocateTextureAndPalette(frameResource, &textureAddress, &paletteAddress); UnitActorManager_CreateSplashFrame(actorManager, frameResource, textureAddress, paletteAddress); } else { x = actorManager->splashFrameSet->textureAddress; y = actorManager->splashFrameSet->paletteAddress; } SpriteFrame_UploadGraphicsAndWait(frameResource, x, y, task); Mem_Free(frameResource);
 }

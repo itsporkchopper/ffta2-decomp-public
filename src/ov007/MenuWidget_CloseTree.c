@@ -1,39 +1,32 @@
-#include "types.h"
-typedef struct O {
-    u8 pad[0x80];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-} O;
-extern void MenuWidget_CloseTree(u8 *o);
-void MenuWidget_CloseTree(u8 *a)
+#include "menu_widget_kinds.h"
+
+extern void MenuWidget_CloseTree(MenuWidgetObject *widget);
+void MenuWidget_CloseTree(MenuWidgetObject *widget)
 {
-    O *o = (O *)a;
-    if (a == 0) return;
-    if (o->b2 != 0) return;
-    if (o->b3 != 0) return;
-    switch (a[0x7c]) {
-    case 0:
-        a[0x87] = 0;
-        if (*(u8 **)(a + 0xac) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xac));
-        if (*(u8 **)(a + 0xb0) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xb0));
-        if (*(u8 **)(a + 0xb4) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xb4));
+    if (widget == 0) return;
+    if (widget->lifecycleFlags.closing != 0) return;
+    if (widget->lifecycleFlags.closed != 0) return;
+    switch (widget->kind) {
+    case MENU_WIDGET_KIND_LIST_SELECTION_HOST:
+        ((MenuWidgetListSelectionHost *)widget)->resultCode = 0;
+        if (((MenuWidgetListSelectionHost *)widget)->textChoice != 0) MenuWidget_CloseTree(&((MenuWidgetListSelectionHost *)widget)->textChoice->widget);
+        if (((MenuWidgetListSelectionHost *)widget)->indexedTextPanel != 0) MenuWidget_CloseTree(&((MenuWidgetListSelectionHost *)widget)->indexedTextPanel->widget);
+        if (((MenuWidgetListSelectionHost *)widget)->contentList != 0) MenuWidget_CloseTree(&((MenuWidgetListSelectionHost *)widget)->contentList->widget);
         break;
-    case 4:
-        a[0x85] = 0;
-        if (*(u8 **)(a + 0xe8) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xe8));
-        if (*(u8 **)(a + 0xec) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xec));
-        if (*(u8 **)(a + 0xf0) != 0) MenuWidget_CloseTree(*(u8 **)(a + 0xf0));
+    case MENU_WIDGET_KIND_COMPOSITE_MENU:
+        ((MenuWidgetCompositeMenu *)widget)->resultCode = 0;
+        if (((MenuWidgetCompositeMenu *)widget)->contentPanel != 0) MenuWidget_CloseTree(&((MenuWidgetCompositeMenu *)widget)->contentPanel->widget);
+        if (((MenuWidgetCompositeMenu *)widget)->contentLists != 0) MenuWidget_CloseTree(&((MenuWidgetCompositeMenu *)widget)->contentLists->widget);
+        if (((MenuWidgetCompositeMenu *)widget)->numberRow != 0) MenuWidget_CloseTree(&((MenuWidgetCompositeMenu *)widget)->numberRow->widget);
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 5:
-    case 6:
+    case MENU_WIDGET_KIND_TEXT_CHOICE:
+    case MENU_WIDGET_KIND_LIST:
+    case MENU_WIDGET_KIND_INDEXED_TEXT_PANEL:
+    case MENU_WIDGET_KIND_CONTENT_PANEL:
+    case MENU_WIDGET_KIND_CONTENT_LISTS:
         break;
     }
-    o->b0 = 0;
-    o->b1 = 1;
-    o->b2 = 1;
+    widget->lifecycleFlags.ready = 0;
+    widget->lifecycleFlags.closeRequested = 1;
+    widget->lifecycleFlags.closing = 1;
 }

@@ -1,5 +1,5 @@
 #include "pad.h"
-typedef struct { u8 p[0xc]; void (*yieldCallback)(u32); } MessagePromptYieldContextView;
+typedef struct MessagePromptYieldContextView { u8 p[0xc]; void (*yieldCallback)(u32); } MessagePromptYieldContextView;
 typedef struct {
     u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle;
     s16 xPlacementOperand; s16 yPlacementOperand; u32 f14; u32 titleSelector; u32 revealDelayMode;

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 TextureHeap_Alloc(u32 v);
-void SpriteFrame_AllocTextureForResource(u16 *a, u32 *out)
+extern u32 TextureHeap_Alloc(u32 sizeBytes);
+void SpriteFrame_AllocTextureForResource(u16 *resource, u32 *textureAddressOut)
 {
-    *out = TextureHeap_Alloc(a[1] << 4);
+    *textureAddressOut = TextureHeap_Alloc(resource[1] << 4);
 }

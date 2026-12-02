@@ -1,8 +1,8 @@
-#include "types.h"
-extern void MenuWidget_SetContentViewGate(u32 a);
-void MenuWidget_SetCompositeContentViewGate(u8 *a)
+#include "menu_widget_kinds.h"
+extern void MenuWidget_SetContentViewGate(MenuWidgetContentLists *contentLists, u32 enabled);
+void MenuWidget_SetCompositeContentViewGate(MenuWidgetCompositeMenu *compositeMenu, u32 enabled)
 {
-    u32 p;
-    if (a == 0 || (p = *(u32 *)(a + 0xec)) == 0) return;
-    MenuWidget_SetContentViewGate(p);
+    MenuWidgetContentLists *contentLists;
+    if (compositeMenu == 0 || (contentLists = compositeMenu->contentLists) == 0) return;
+    MenuWidget_SetContentViewGate(contentLists, enabled);
 }

@@ -1,8 +1,8 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 
 void AuctionSub_EnableSpriteDrawing(void)
 {
-    *(u32 *)(gAuctionSub + 0x1ac) = 1;
+    gAuctionSub->spriteDrawingEnabled = 1;
 }

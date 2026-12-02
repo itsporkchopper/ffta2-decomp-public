@@ -3,15 +3,15 @@
 /* NitroSDK STD_TVSNPrintf. Built with mwccarm 2.0/sp1p2 (also matches
    2.0/base and 2.0/sp1), not with the project default 2.0/sp1p5. */
 
-typedef struct Out {
-    u32 n;
-    s8 *p;
+typedef struct StdFormatOutput {
+    u32 remaining;
+    s8 *cursor;
     s8 *start;
-} Out;
+} StdFormatOutput;
 
-extern void StdFormat_PutChar(Out *o, s8 c);
-extern void StdFormat_FillChar(Out *o, s8 c, s32 n);
-extern void StdFormat_PutString(Out *o, const s8 *s, s32 n);
+extern void StdFormat_PutChar(StdFormatOutput *buffer, s8 character);
+extern void StdFormat_FillChar(StdFormatOutput *buffer, s8 character, s32 n);
+extern void StdFormat_PutString(StdFormatOutput *buffer, const s8 *src, s32 n);
 
 #define VA_ARG(ap, T) (*(T *)((ap += (sizeof(T) + 3) & ~3) - ((sizeof(T) + 3) & ~3)))
 
@@ -30,88 +30,88 @@ enum {
 
 s32 StdFormat_FormatVaList(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
 {
-    s8 buf[24];
-    s32 n_buf;
-    s8 prefix[2];
-    s32 n_prefix;
-    const s8 *s = fmt;
-    Out str;
+    s8 digitBuffer[24];
+    s32 digitCount;
+    s8 signPrefix[2];
+    s32 signPrefixLength;
+    const s8 *formatCursor = fmt;
+    StdFormatOutput output;
 
-    str.n = len, str.p = str.start = dst;
+    output.remaining = len, output.cursor = output.start = dst;
 
-    while (*s) {
-        if ((u32)(((u8)*s ^ 0x20) - 0xa1) < 0x3c) {
-            StdFormat_PutChar(&str, *s++);
-            if (*s)
-                StdFormat_PutChar(&str, *s++);
-        } else if (*s != '%') {
-            StdFormat_PutChar(&str, *s++);
+    while (*formatCursor) {
+        if ((u32)(((u8)*formatCursor ^ 0x20) - 0xa1) < 0x3c) {
+            StdFormat_PutChar(&output, *formatCursor++);
+            if (*formatCursor)
+                StdFormat_PutChar(&output, *formatCursor++);
+        } else if (*formatCursor != '%') {
+            StdFormat_PutChar(&output, *formatCursor++);
         } else {
-            s32 flag = 0, width = 0, precision = -1, radix = 10;
+            s32 flags = 0, width = 0, precision = -1, radix = 10;
             s8 hex = 'a' - 10;
-            const s8 *p_start = s;
+            const s8 *specStart = formatCursor;
             for (;;) {
-                switch (*++s) {
+                switch (*++formatCursor) {
                 case '+':
-                    if (s[-1] != ' ')
+                    if (formatCursor[-1] != ' ')
                         break;
-                    flag |= F_PLUS;
+                    flags |= F_PLUS;
                     continue;
                 case ' ':
-                    flag |= F_BLANK;
+                    flags |= F_BLANK;
                     continue;
                 case '-':
-                    flag |= F_MINUS;
+                    flags |= F_MINUS;
                     continue;
                 case '0':
-                    flag |= F_ZERO;
+                    flags |= F_ZERO;
                     continue;
                 }
                 break;
             }
-            if (*s == '*') {
-                ++s, width = VA_ARG(ap, s32);
+            if (*formatCursor == '*') {
+                ++formatCursor, width = VA_ARG(ap, s32);
                 if (width < 0)
-                    width = -width, flag |= F_MINUS;
+                    width = -width, flags |= F_MINUS;
             } else {
-                while ((*s >= '0') && (*s <= '9'))
-                    width = (width * 10) + *s++ - '0';
+                while ((*formatCursor >= '0') && (*formatCursor <= '9'))
+                    width = (width * 10) + *formatCursor++ - '0';
             }
-            if (*s == '.') {
-                ++s, precision = 0;
-                if (*s == '*') {
-                    ++s, precision = VA_ARG(ap, s32);
+            if (*formatCursor == '.') {
+                ++formatCursor, precision = 0;
+                if (*formatCursor == '*') {
+                    ++formatCursor, precision = VA_ARG(ap, s32);
                     if (precision < 0)
                         precision = -1;
                 } else {
-                    while ((*s >= '0') && (*s <= '9'))
-                        precision = (precision * 10) + *s++ - '0';
+                    while ((*formatCursor >= '0') && (*formatCursor <= '9'))
+                        precision = (precision * 10) + *formatCursor++ - '0';
                 }
             }
-            switch (*s) {
+            switch (*formatCursor) {
             case 'h':
-                if (*++s != 'h')
-                    flag |= F_H1;
+                if (*++formatCursor != 'h')
+                    flags |= F_H1;
                 else
-                    ++s, flag |= F_H2;
+                    ++formatCursor, flags |= F_H2;
                 break;
             case 'l':
-                if (*++s != 'l')
-                    flag |= F_L1;
+                if (*++formatCursor != 'l')
+                    flags |= F_L1;
                 else
-                    ++s, flag |= F_L2;
+                    ++formatCursor, flags |= F_L2;
                 break;
             }
-            switch (*s) {
+            switch (*formatCursor) {
             case 'd':
             case 'i':
                 goto put_integer;
             case 'o':
                 radix = 8;
-                flag |= F_UNSIGNED;
+                flags |= F_UNSIGNED;
                 goto put_integer;
             case 'u':
-                flag |= F_UNSIGNED;
+                flags |= F_UNSIGNED;
                 goto put_integer;
             case 'X':
                 hex = 'A' - 10;
@@ -119,7 +119,7 @@ s32 StdFormat_FormatVaList(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
             case 'x':
                 goto put_hexadecimal;
             case 'p':
-                flag |= F_SHARP;
+                flags |= F_SHARP;
                 precision = 8;
                 goto put_hexadecimal;
             case 'c':
@@ -128,15 +128,15 @@ s32 StdFormat_FormatVaList(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
                 {
                     s32 c = VA_ARG(ap, s32);
                     width -= 1;
-                    if (flag & F_MINUS) {
-                        StdFormat_PutChar(&str, (s8)c);
-                        StdFormat_FillChar(&str, ' ', width);
+                    if (flags & F_MINUS) {
+                        StdFormat_PutChar(&output, (s8)c);
+                        StdFormat_FillChar(&output, ' ', width);
                     } else {
-                        s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
-                        StdFormat_FillChar(&str, pad, width);
-                        StdFormat_PutChar(&str, (s8)c);
+                        s8 pad = (s8)((flags & F_ZERO) ? '0' : ' ');
+                        StdFormat_FillChar(&output, pad, width);
+                        StdFormat_PutChar(&output, (s8)c);
                     }
-                    ++s;
+                    ++formatCursor;
                 }
                 break;
             case 's': {
@@ -150,165 +150,165 @@ s32 StdFormat_FormatVaList(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
                         ++n_bufs;
                 }
                 width -= n_bufs;
-                if (flag & F_MINUS) {
-                    StdFormat_PutString(&str, p_bufs, n_bufs);
-                    StdFormat_FillChar(&str, ' ', width);
+                if (flags & F_MINUS) {
+                    StdFormat_PutString(&output, p_bufs, n_bufs);
+                    StdFormat_FillChar(&output, ' ', width);
                 } else {
-                    s8 pad = (s8)((flag & F_ZERO) ? '0' : ' ');
-                    StdFormat_FillChar(&str, pad, width);
-                    StdFormat_PutString(&str, p_bufs, n_bufs);
+                    s8 pad = (s8)((flags & F_ZERO) ? '0' : ' ');
+                    StdFormat_FillChar(&output, pad, width);
+                    StdFormat_PutString(&output, p_bufs, n_bufs);
                 }
-                ++s;
+                ++formatCursor;
             } break;
             case 'n': {
-                s32 count = str.p - str.start;
-                if (flag & F_H2)
+                s32 count = output.cursor - output.start;
+                if (flags & F_H2)
                     ;
-                else if (flag & F_H1)
+                else if (flags & F_H1)
                     *VA_ARG(ap, s16 *) = (s16)count;
-                else if (flag & F_L2)
+                else if (flags & F_L2)
                     *VA_ARG(ap, u64 *) = (u64)count;
                 else
                     *VA_ARG(ap, s32 *) = count;
             }
-                ++s;
+                ++formatCursor;
                 break;
             case '%':
-                if (p_start + 1 != s)
+                if (specStart + 1 != formatCursor)
                     goto put_invalid;
-                StdFormat_PutChar(&str, *s++);
+                StdFormat_PutChar(&output, *formatCursor++);
                 break;
             default:
                 goto put_invalid;
             put_invalid:
-                StdFormat_PutString(&str, p_start, s - p_start);
+                StdFormat_PutString(&output, specStart, formatCursor - specStart);
                 break;
             put_hexadecimal:
                 radix = 16;
-                flag |= F_UNSIGNED;
+                flags |= F_UNSIGNED;
             put_integer: {
-                u64 val = 0;
-                n_prefix = 0;
-                if (flag & F_MINUS)
-                    flag &= ~F_ZERO;
+                u64 value = 0;
+                signPrefixLength = 0;
+                if (flags & F_MINUS)
+                    flags &= ~F_ZERO;
                 if (precision < 0)
                     precision = 1;
                 else
-                    flag &= ~F_ZERO;
-                if (flag & F_UNSIGNED) {
-                    if (flag & F_H2)
-                        val = VA_ARG(ap, u8);
-                    else if (flag & F_H1)
-                        val = VA_ARG(ap, u16);
-                    else if (flag & F_L2)
-                        val = VA_ARG(ap, u64);
+                    flags &= ~F_ZERO;
+                if (flags & F_UNSIGNED) {
+                    if (flags & F_H2)
+                        value = VA_ARG(ap, u8);
+                    else if (flags & F_H1)
+                        value = VA_ARG(ap, u16);
+                    else if (flags & F_L2)
+                        value = VA_ARG(ap, u64);
                     else
-                        val = VA_ARG(ap, u32);
-                    flag &= ~(F_PLUS | F_BLANK);
-                    if (flag & F_SHARP) {
+                        value = VA_ARG(ap, u32);
+                    flags &= ~(F_PLUS | F_BLANK);
+                    if (flags & F_SHARP) {
                         if (radix == 16) {
-                            if (val != 0) {
-                                prefix[0] = (s8)(hex + ('x' - 'a' + 10));
-                                prefix[1] = '0';
-                                n_prefix = 2;
+                            if (value != 0) {
+                                signPrefix[0] = (s8)(hex + ('x' - 'a' + 10));
+                                signPrefix[1] = '0';
+                                signPrefixLength = 2;
                             }
                         } else if (radix == 8) {
-                            prefix[0] = '0';
-                            n_prefix = 1;
+                            signPrefix[0] = '0';
+                            signPrefixLength = 1;
                         }
                     }
                 } else {
-                    if (flag & F_H2)
-                        val = VA_ARG(ap, s8);
-                    else if (flag & F_H1)
-                        val = VA_ARG(ap, s16);
-                    else if (flag & F_L2)
-                        val = VA_ARG(ap, u64);
+                    if (flags & F_H2)
+                        value = VA_ARG(ap, s8);
+                    else if (flags & F_H1)
+                        value = VA_ARG(ap, s16);
+                    else if (flags & F_L2)
+                        value = VA_ARG(ap, u64);
                     else
-                        val = VA_ARG(ap, s32);
-                    if ((val >> 32) & 0x80000000) {
-                        val = ~val + 1;
-                        prefix[0] = '-';
-                        n_prefix = 1;
+                        value = VA_ARG(ap, s32);
+                    if ((value >> 32) & 0x80000000) {
+                        value = ~value + 1;
+                        signPrefix[0] = '-';
+                        signPrefixLength = 1;
                     } else {
-                        if (val || precision) {
-                            if (flag & F_PLUS) {
-                                prefix[0] = '+';
-                                n_prefix = 1;
-                            } else if (flag & F_BLANK) {
-                                prefix[0] = ' ';
-                                n_prefix = 1;
+                        if (value || precision) {
+                            if (flags & F_PLUS) {
+                                signPrefix[0] = '+';
+                                signPrefixLength = 1;
+                            } else if (flags & F_BLANK) {
+                                signPrefix[0] = ' ';
+                                signPrefixLength = 1;
                             }
                         }
                     }
                 }
-                n_buf = 0;
+                digitCount = 0;
                 switch (radix) {
                 case 8:
-                    while (val != 0) {
-                        s32 d = (s32)(val & 0x07);
-                        val >>= 3;
-                        buf[n_buf++] = (s8)(d + '0');
+                    while (value != 0) {
+                        s32 d = (s32)(value & 0x07);
+                        value >>= 3;
+                        digitBuffer[digitCount++] = (s8)(d + '0');
                     }
                     break;
                 case 10:
-                    if ((val >> 32) == 0) {
-                        u32 v = (u32)val;
+                    if ((value >> 32) == 0) {
+                        u32 v = (u32)value;
                         while (v != 0) {
                             u32 r = v / 10;
                             s32 d = (s32)(v - (r * 10));
                             v = r;
-                            buf[n_buf++] = (s8)(d + '0');
+                            digitBuffer[digitCount++] = (s8)(d + '0');
                         }
                     } else {
-                        while (val != 0) {
-                            u64 r = val / 10;
-                            s32 d = (s32)(val - (r * 10));
-                            val = r;
-                            buf[n_buf++] = (s8)(d + '0');
+                        while (value != 0) {
+                            u64 r = value / 10;
+                            s32 d = (s32)(value - (r * 10));
+                            value = r;
+                            digitBuffer[digitCount++] = (s8)(d + '0');
                         }
                     }
                     break;
                 case 16:
-                    while (val != 0) {
-                        s32 d = (s32)(val & 0x0f);
-                        val >>= 4;
-                        buf[n_buf++] = (s8)((d < 10) ? (d + '0') : (d + hex));
+                    while (value != 0) {
+                        s32 d = (s32)(value & 0x0f);
+                        value >>= 4;
+                        digitBuffer[digitCount++] = (s8)((d < 10) ? (d + '0') : (d + hex));
                     }
                     break;
                 }
-                if ((n_prefix > 0) && (prefix[0] == '0')) {
-                    n_prefix = 0;
-                    buf[n_buf++] = '0';
+                if ((signPrefixLength > 0) && (signPrefix[0] == '0')) {
+                    signPrefixLength = 0;
+                    digitBuffer[digitCount++] = '0';
                 }
             }
                 goto put_to_stream;
             put_to_stream: {
-                s32 n_pad = precision - n_buf;
-                if (flag & F_ZERO) {
-                    if (n_pad < width - n_buf - n_prefix)
-                        n_pad = width - n_buf - n_prefix;
+                s32 zeroPadCount = precision - digitCount;
+                if (flags & F_ZERO) {
+                    if (zeroPadCount < width - digitCount - signPrefixLength)
+                        zeroPadCount = width - digitCount - signPrefixLength;
                 }
-                if (n_pad > 0)
-                    width -= n_pad;
-                width -= n_prefix + n_buf;
-                if (!(flag & F_MINUS))
-                    StdFormat_FillChar(&str, ' ', width);
-                while (n_prefix > 0)
-                    StdFormat_PutChar(&str, prefix[--n_prefix]);
-                StdFormat_FillChar(&str, '0', n_pad);
-                while (n_buf > 0)
-                    StdFormat_PutChar(&str, buf[--n_buf]);
-                if (flag & F_MINUS)
-                    StdFormat_FillChar(&str, ' ', width);
-                ++s;
+                if (zeroPadCount > 0)
+                    width -= zeroPadCount;
+                width -= signPrefixLength + digitCount;
+                if (!(flags & F_MINUS))
+                    StdFormat_FillChar(&output, ' ', width);
+                while (signPrefixLength > 0)
+                    StdFormat_PutChar(&output, signPrefix[--signPrefixLength]);
+                StdFormat_FillChar(&output, '0', zeroPadCount);
+                while (digitCount > 0)
+                    StdFormat_PutChar(&output, digitBuffer[--digitCount]);
+                if (flags & F_MINUS)
+                    StdFormat_FillChar(&output, ' ', width);
+                ++formatCursor;
             } break;
             }
         }
     }
-    if (str.n != 0)
-        *str.p = '\0';
+    if (output.remaining != 0)
+        *output.cursor = '\0';
     else if (len != 0)
-        *(str.start + len - 1) = '\0';
-    return str.p - str.start;
+        *(output.start + len - 1) = '\0';
+    return output.cursor - output.start;
 }

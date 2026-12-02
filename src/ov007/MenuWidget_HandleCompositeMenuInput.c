@@ -1,22 +1,5 @@
 #include "pad.h"
-
-typedef struct {
-    u8 pad0[0x80];
-    s32 childrenReady : 1;
-    u32 f80_rest : 31;
-    u8 menuKind;
-    u8 resultCode;
-    u8 pad86[2];
-    u8 pageIndex;
-    u8 pageCount;
-    u8 pad8a[0xec - 0x8a];
-    u8 *contentLists;
-    u8 *numberRow;
-    u8 padf4[4];
-    void *choiceWindow;
-} MenuWidgetCompositeInputPrefixView;
-
-
+#include "menu_widget_kinds.h"
 
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32);
@@ -24,48 +7,49 @@ extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Touch_SuppressRelease(void);
 extern void MenuWidget_SetCompositeListElementsVisible(u32);
-extern u32 MenuWidget_ResolveCompositeInputAction(void *, u32);
-extern void MenuWidget_CreateCompositeChoiceWindow(void *, u32);
+extern u32 MenuWidget_ResolveCompositeInputAction(MenuWidgetCompositeMenu *, u32);
+extern void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeMenu *, u32);
 extern u32 MenuWidget_GetCompositePageView(u32, u32);
-extern void MenuWidget_SetContentListView(void *, u32);
-extern void MenuWidget_UpdateNumberRowImage(void *, u32);
+extern void MenuWidget_SetContentListView(MenuWidgetContentLists *, u32);
+extern void MenuWidget_UpdateNumberRowImage(MenuWidgetNumberRow *, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void MenuWidget_HandleListScrollInput(void *);
+extern void MenuWidget_HandleListScrollInput(MenuWidgetContentLists *);
 
-void MenuWidget_HandleCompositeMenuInput(MenuWidgetCompositeInputPrefixView *compositeMenu)
+void MenuWidget_HandleCompositeMenuInput(MenuWidgetCompositeMenu *compositeMenu)
 {
     u32 repeatInputBits;
     u32 t;
     u32 inputAction;
     u32 pageChanged;
     u32 pressedInputBits;
-    u8 *inputChild;
+    MenuWidgetContentLists *contentLists;
+    MenuWidgetNumberRow *numberRow;
     u8 touchCoordinates[4];
     pressedInputBits = Pad_GetPressed();
     repeatInputBits = Pad_GetRepeat();
     t = Touch_GetFlags();
     inputAction = 0x13;
     pageChanged = 0;
-    if (!compositeMenu->childrenReady) {
+    if (!compositeMenu->widget.lifecycleFlags.ready) {
         return;
     }
     if (compositeMenu->choiceWindow != 0 || compositeMenu->resultCode != 0) {
         return;
     }
-    inputChild = compositeMenu->contentLists;
-    if (inputChild != 0 && (t & 2)) {
-        if (UiTextPanel_GetTouchStateById(inputChild[0x1d5]) == 3) {
+    contentLists = compositeMenu->contentLists;
+    if (contentLists != 0 && (t & 2)) {
+        if (UiTextPanel_GetTouchStateById(contentLists->textPanelId) == 3) {
             pressedInputBits = 2;
         } else if (Touch_GetPos(&touchCoordinates[3], &touchCoordinates[2]) != 0) {
-            if (HitRects_FindAt(inputChild + 0x8c, touchCoordinates[3], touchCoordinates[2], 1) >= 0) {
+            if (HitRects_FindAt(contentLists->hitRects, touchCoordinates[3], touchCoordinates[2], 1) >= 0) {
                 pressedInputBits = 1;
             }
         }
     }
-    inputChild = compositeMenu->numberRow;
-    if (inputChild != 0 && (t & 0xc)) {
+    numberRow = compositeMenu->numberRow;
+    if (numberRow != 0 && (t & 0xc)) {
         if (Touch_GetPos(&touchCoordinates[1], &touchCoordinates[0]) != 0) {
-            if (HitRects_FindAt(inputChild + 0x88, touchCoordinates[1], touchCoordinates[0], 8) >= 0) {
+            if (HitRects_FindAt(numberRow->hitRects, touchCoordinates[1], touchCoordinates[0], 8) >= 0) {
                 if (t & 4) {
                     pressedInputBits = 0x10;
                     repeatInputBits = pressedInputBits;

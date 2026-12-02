@@ -22,6 +22,7 @@ case, so a batch is safe on case-insensitive filesystems. A C draft and
 assembly for the same symbol may share an object path.
 
 apply rewrites every whole-word occurrence of OLD in config/, src/,
+include/ (shared headers declare functions and data),
 tools/asm_functions.txt and tools/compiler_overrides.txt, moves the
 source file src/MODULE/OLD(.thumb).c or .s to NEW with `git mv` (delinks.txt
 names it, so the path there changes with the word), and appends
@@ -89,6 +90,7 @@ def symbol_names() -> dict[str, str]:
 def tree_files() -> list[Path]:
     files = [p for p in (ROOT / "config").rglob("*.txt")]
     files += [p for p in (ROOT / "src").rglob("*") if p.suffix in (".c", ".h", ".s")]
+    files += [p for p in (ROOT / "include").rglob("*.h")]
     files += [ROOT / e for e in EXTRA if (ROOT / e).exists()]
     return files
 

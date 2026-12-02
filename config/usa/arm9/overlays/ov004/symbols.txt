@@ -158,7 +158,7 @@ Auction_LoadItemIconTileGraphics kind:function(arm,size=0x11c) addr:0x0213dc64
 gAuctionBidderSlotTransferCounts kind:data(any) addr:0x0213dd80
 gAuctionBidderSlotTransferCountsUnreferencedStorage kind:data(any) addr:0x0213dd86
 gAuctionChoiceDescriptionMessageIds kind:data(any) addr:0x0213dd88
-gAuctionInputHitRects kind:data(any) addr:0x0213dd8c
+gAuctionInputHitRects kind:data(word[24]) addr:0x0213dd8c
 gAuctionCommand11ArgumentFormatStorage kind:data(any) addr:0x0213de00
 gAuctionCommand12ArgumentFormatStorage kind:data(any) addr:0x0213de0c
 gAuctionTipTextureFileName kind:data(any) addr:0x0213de18
@@ -202,6 +202,6 @@ gAuctionSsRulePalettePath kind:data(any) addr:0x0213e074
 gAuctionSsRuleSelPalettePath kind:data(any) addr:0x0213e088
 gAuctionGaugePalettePath kind:data(any) addr:0x0213e0a0
 gAuctionScriptEntryEmptyArgFormatStorage kind:data(any) addr:0x0213e0b8
-gAuctionSpriteSystem kind:bss addr:0x0213e0c0
+gAuctionSpriteSystem kind:bss(size=0x4) addr:0x0213e0c0
 gAuctionSpriteSystemUnreferencedStorage kind:bss addr:0x0213e0c4
-gAuction kind:bss addr:0x0213e0c8
+gAuction kind:bss(size=0xc) addr:0x0213e0c8

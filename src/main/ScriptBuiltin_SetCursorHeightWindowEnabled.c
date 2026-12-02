@@ -1,6 +1,6 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSetCursorHeightWindowEnabledArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Battle_EnableCursorHeightWindow(void);
 extern void Battle_DisableCursorHeightWindow(void);
 s32 ScriptBuiltin_SetCursorHeightWindowEnabled(void *vm, u32 functionId)

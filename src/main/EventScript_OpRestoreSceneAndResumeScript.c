@@ -1,83 +1,75 @@
-#include "event_script_opcode.h"
-typedef struct S {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 *f14;
-    s32 flag : 1;
-} S;
+#include "event_script_context.h"
+#include "save_data.h"
 extern EventScriptOpcodeFunction EventScript_OpEnd;
-extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
-extern void EventScript_GetSavedCursorTilePosition(u8 *a, u8 *b);
-extern void MapCursor_SetTilePosition(s32 a, s32 b);
-extern void EventScript_GetSavedMapViewPosition(s16 *a, s16 *b);
-extern void Map_SetViewPosition(s32 a, s32 b);
-extern void EventScript_ReleaseResourcesAndResetSelection(s32 a);
-extern void EventScript_GetResumeEventFileIndex(void);
-extern void EventScript_SetSavedEventFileIndexThunk(void);
-extern void EventScript_GetSavedSceneResourceEntryId(void);
-extern void EventScript_SetSceneResourceEntryId(void);
-extern void EventScript_LoadResourcesFromSavedSelection(s32 a);
-extern u32 *SaveData_GetSecondaryBlockThunk(void);
-extern void SaveData_GetUnitFromSavedBattleSlotIndex(void);
-extern void Battle_SetCurrentUnit(void);
-extern void Mem_Free(u8 *p);
+extern u8 *Mem_AllocFromHeap(s32 heapId, s32 size, s32 unusedParameter, s32 fromFront);
+extern void MI_CpuCopy8(u8 *sourceAddress, u8 *destination, s32 byteCount);
+extern void EventScript_GetSavedCursorTilePosition(u8 *tileXOut, u8 *tileYOut);
+extern void MapCursor_SetTilePosition(s32 tileX, s32 tileY);
+extern void EventScript_GetSavedMapViewPosition(s16 *viewXOut, s16 *viewYOut);
+extern void Map_SetViewPosition(s32 viewX, s32 viewY);
+extern void EventScript_ReleaseResourcesAndResetSelection(s32 clearSavedSelection);
+extern u16 EventScript_GetResumeEventFileIndex(void);
+extern void EventScript_SetSavedEventFileIndexThunk(u16 eventFileIndex);
+extern u16 EventScript_GetSavedSceneResourceEntryId(void);
+extern void EventScript_SetSceneResourceEntryId(u16 sceneResourceEntryId);
+extern void EventScript_LoadResourcesFromSavedSelection(s32 selectionMode);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+extern u32 SaveData_GetUnitFromSavedBattleSlotIndex(void);
+extern void Battle_SetCurrentUnit(u32 unitAddress);
+extern void Mem_Free(u8 *ptr);
 extern void EventScript_ClearQueue(void);
 extern s32 EventScript_GetResumeQueuedScriptId(void);
-extern void EventScript_Enqueue(s32 a);
+extern void EventScript_Enqueue(s32 scriptId);
 extern u32 *EventScript_GetScriptOffsets(void);
 extern s32 EventScript_PeekQueuedScript(void);
 extern s32 EventScript_GetResumeCommandOffset(void);
-extern void EventScript_SetSceneResumeFlag(s32 a);
-extern void EventScript_SetSceneMode(s32 a);
-extern void MapCursor_SetSuspended(s32 a);
+extern void EventScript_SetSceneResumeFlag(s32 sceneResumeFlag);
+extern void EventScript_SetSceneMode(s32 sceneMode);
+extern void MapCursor_SetSuspended(s32 suspended);
 s32 EventScript_OpRestoreSceneAndResumeScript(EventScriptContext *opcodeContext, u8 *cmd) {
-    S *self = (S *)opcodeContext;
     switch (cmd[2]) {
     case 0: {
-        u8 b[2];
-        s16 c[2];
-        s32 r = EventScript_MeasureCommandBlock(cmd, EventScript_OpEnd);
-        s32 fl;
-        s32 m = r;
-        fl = r < 0 ? 0 : (m = r, 1);
-        self->f14 = Mem_AllocFromHeap(2, m >= 0 ? m : -m, 2, fl);
-        MI_CpuCopy8(cmd, self->f14, m);
-        self->f10 = 0;
-        self->flag = 1;
-        EventScript_GetSavedCursorTilePosition(&b[1], &b[0]);
-        MapCursor_SetTilePosition(b[1], b[0]);
-        EventScript_GetSavedMapViewPosition(&c[1], &c[0]);
-        Map_SetViewPosition(c[1], c[0]);
+        u8 savedCursorTile[2];
+        s16 savedViewPosition[2];
+        s32 commandBlockByteCount = EventScript_MeasureCommandBlock(cmd, EventScript_OpEnd);
+        s32 fromFront;
+        s32 byteCount = commandBlockByteCount;
+        fromFront = commandBlockByteCount < 0 ? 0 : (byteCount = commandBlockByteCount, 1);
+        opcodeContext->programBase = Mem_AllocFromHeap(2, byteCount >= 0 ? byteCount : -byteCount, 2, fromFront);
+        MI_CpuCopy8(cmd, opcodeContext->programBase, byteCount);
+        opcodeContext->commandOffset = 0;
+        opcodeContext->ownsProgramBuffer = 1;
+        EventScript_GetSavedCursorTilePosition(&savedCursorTile[1], &savedCursorTile[0]);
+        MapCursor_SetTilePosition(savedCursorTile[1], savedCursorTile[0]);
+        EventScript_GetSavedMapViewPosition(&savedViewPosition[1], &savedViewPosition[0]);
+        Map_SetViewPosition(savedViewPosition[1], savedViewPosition[0]);
         EventScript_ReleaseResourcesAndResetSelection(0);
-        EventScript_GetResumeEventFileIndex();
-        EventScript_SetSavedEventFileIndexThunk();
-        EventScript_GetSavedSceneResourceEntryId();
-        EventScript_SetSceneResourceEntryId();
+        EventScript_SetSavedEventFileIndexThunk(
+            EventScript_GetResumeEventFileIndex());
+        EventScript_SetSceneResourceEntryId(EventScript_GetSavedSceneResourceEntryId());
         EventScript_LoadResourcesFromSavedSelection(0);
         break;
     }
     case 1: {
-        u32 *p = SaveData_GetSecondaryBlockThunk();
-        *p &= ~0x200;
-        SaveData_GetUnitFromSavedBattleSlotIndex();
-        Battle_SetCurrentUnit();
+        SaveSecondaryBlock *secondarySaveBlock = SaveData_GetSecondaryBlockThunk();
+        secondarySaveBlock->controlFlags.preserveSavedState = 0;
+        Battle_SetCurrentUnit(SaveData_GetUnitFromSavedBattleSlotIndex());
         break;
     }
     case 2: {
-        u32 *t;
-        u32 *p;
-        if (self->flag) {
-            Mem_Free(self->f14);
-            self->flag = 0;
+        u32 *scriptOffsets;
+        SaveSecondaryBlock *secondarySaveBlock;
+        if (opcodeContext->ownsProgramBuffer) {
+            Mem_Free(opcodeContext->programBase);
+            opcodeContext->ownsProgramBuffer = 0;
         }
         EventScript_ClearQueue();
         EventScript_Enqueue((s16)EventScript_GetResumeQueuedScriptId());
-        t = EventScript_GetScriptOffsets();
-        self->f14 = (u8 *)t + t[EventScript_PeekQueuedScript()];
-        self->f10 = EventScript_GetResumeCommandOffset();
-        p = SaveData_GetSecondaryBlockThunk();
-        *p &= ~0x200;
+        scriptOffsets = EventScript_GetScriptOffsets();
+        opcodeContext->programBase = (u8 *)scriptOffsets + scriptOffsets[EventScript_PeekQueuedScript()];
+        opcodeContext->commandOffset = EventScript_GetResumeCommandOffset();
+        secondarySaveBlock = SaveData_GetSecondaryBlockThunk();
+        secondarySaveBlock->controlFlags.preserveSavedState = 0;
         EventScript_SetSceneResumeFlag(1);
         EventScript_SetSceneMode(2);
         MapCursor_SetSuspended(0);

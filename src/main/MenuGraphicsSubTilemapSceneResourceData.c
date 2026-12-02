@@ -1,0 +1,14 @@
+#include "menu_graphics_sub_tilemap_scene_storage.h"
+
+// linker-alias: gMenuGraphicsSubTilemapSceneObjPaletteResource gMenuGraphicsSubTilemapSceneSpriteResource 0x28 .bss
+// linker-alias: gMenuGraphicsSubBg0TilemapLoadPrefix gMenuGraphicsSubTilemapSceneSpriteResource 0x4c .bss
+// linker-alias: gMenuGraphicsSubBg0TilemapScreenOffset gMenuGraphicsSubTilemapSceneSpriteResource 0x68 .bss
+// linker-alias: gMenuGraphicsSubBg0TilemapHeapAndFlags gMenuGraphicsSubTilemapSceneSpriteResource 0x6c .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBg1TilemapResource gMenuGraphicsSubTilemapSceneSpriteResource 0x74 .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBg2TilemapResource gMenuGraphicsSubTilemapSceneSpriteResource 0x9c .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBg3TilemapResource gMenuGraphicsSubTilemapSceneSpriteResource 0xc4 .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBg2CharacterResource gMenuGraphicsSubTilemapSceneSpriteResource 0xec .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBg0CharacterResource gMenuGraphicsSubTilemapSceneSpriteResource 0x110 .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneAnimatedPaletteResource gMenuGraphicsSubTilemapSceneSpriteResource 0x134 .bss
+// linker-alias: gMenuGraphicsSubTilemapSceneBgPaletteResource gMenuGraphicsSubTilemapSceneSpriteResource 0x158 .bss
+MenuGraphicsSubTilemapSceneResourceStorage gMenuGraphicsSubTilemapSceneSpriteResource;

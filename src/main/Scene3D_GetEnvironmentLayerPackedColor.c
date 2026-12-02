@@ -1,10 +1,10 @@
 #include "types.h"
 extern u8 *Scene3D_GetEnvironmentLayerColor(u32 k);
-u16 Scene3D_GetEnvironmentLayerPackedColor(u32 k)
+u16 Scene3D_GetEnvironmentLayerPackedColor(u32 layerIndex)
 {
-    u8 *p = Scene3D_GetEnvironmentLayerColor(k);
-    if (p == 0) {
+    u8 *layerColor = Scene3D_GetEnvironmentLayerColor(layerIndex);
+    if (layerColor == 0) {
         return 0;
     }
-    return p[0] | (p[1] << 5) | (p[2] << 10);
+    return layerColor[0] | (layerColor[1] << 5) | (layerColor[2] << 10);
 }

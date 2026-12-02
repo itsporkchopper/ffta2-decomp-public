@@ -1,16 +1,15 @@
 #include "types.h"
-extern void Unit_ResolveSpriteResource(u32, u32);
-extern BOOL SpriteAnim_ResourceDisablesDirectionFlips(void);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern s32 SpriteAnim_ResourceDisablesDirectionFlips(s32 resourceId);
 extern BOOL Unit_UsesThreeByThreeFootprint(u32);
-extern BOOL Unit_IsType89(u32);
+extern BOOL Unit_IsNeukhiaCore(u32);
 extern BOOL Unit_UsesThreeByTwoFootprint(u32);
-extern BOOL Unit_IsType8A(u32);
-BOOL Unit_UsesFixedSpriteFacing(u32 a)
+extern BOOL Unit_IsNeukhiaWisp(u32);
+BOOL Unit_UsesFixedSpriteFacing(u32 unit)
 {
-    Unit_ResolveSpriteResource(a, 0);
-    if (SpriteAnim_ResourceDisablesDirectionFlips()) return 1;
-    if (Unit_UsesThreeByThreeFootprint(a)) return 1;
-    if (Unit_IsType89(a)) return 1;
-    if (Unit_UsesThreeByTwoFootprint(a)) return 1;
-    return Unit_IsType8A(a) != 0;
+    if (SpriteAnim_ResourceDisablesDirectionFlips(Unit_ResolveSpriteResource(unit, 0))) return 1;
+    if (Unit_UsesThreeByThreeFootprint(unit)) return 1;
+    if (Unit_IsNeukhiaCore(unit)) return 1;
+    if (Unit_UsesThreeByTwoFootprint(unit)) return 1;
+    return Unit_IsNeukhiaWisp(unit) != 0;
 }

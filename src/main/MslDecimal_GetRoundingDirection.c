@@ -12,18 +12,18 @@ typedef struct {
 
 s32 MslDecimal_GetRoundingDirection(const decimal *d, s32 digits)
 {
-    const u8 *i = d->sig.text + digits;
-    const u8 *e;
+    const u8 *digitCursor = d->sig.text + digits;
+    const u8 *textEnd;
 
-    if (*i > 5) {
+    if (*digitCursor > 5) {
         return 1;
     }
-    if (*i < 5) {
+    if (*digitCursor < 5) {
         return -1;
     }
-    e = &d->sig.text[d->sig.length];
-    for (i++; i < e; i++) {
-        if (*i != 0) {
+    textEnd = &d->sig.text[d->sig.length];
+    for (digitCursor++; digitCursor < textEnd; digitCursor++) {
+        if (*digitCursor != 0) {
             return 1;
         }
     }

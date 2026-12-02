@@ -3,25 +3,25 @@ static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); 
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 extern s32 FX_Div(s32, s32);
 #pragma opt_propagation off
-void Vec3_EvaluateQuadraticBSplineFx32(s32 c, s32 *m, s32 *o)
+void Vec3_EvaluateQuadraticBSplineFx32(s32 parameterFx12, s32 *controlPoints, s32 *positionOut)
 {
-    s32 q = 0x1000 - c;
-    s32 A, B;
-    s32 C;
-    s32 ta, tb, tc;
-    A = FX_Div(fxm(q, q), 0x2000);
-    B = fxm(q, c) + 0x800;
-    C = FX_Div(fxm(c, c), 0x2000);
-    tb = FM(B, m[4]);
-    ta = FM(A, m[0]);
-    tc = FM(C, m[8]);
-    o[0] = tc + (ta + tb);
-    tb = FM(B, m[5]);
-    ta = FM(A, m[1]);
-    tc = FM(C, m[9]);
-    o[1] = tc + (ta + tb);
-    tb = FM(B, m[6]);
-    ta = FM(A, m[2]);
-    tc = FM(C, m[10]);
-    o[2] = tc + (ta + tb);
+    s32 inverseParameterFx12 = 0x1000 - parameterFx12;
+    s32 firstWeightFx12, secondWeightFx12;
+    s32 thirdWeightFx12;
+    s32 firstTerm, secondTerm, thirdTerm;
+    firstWeightFx12 = FX_Div(fxm(inverseParameterFx12, inverseParameterFx12), 0x2000);
+    secondWeightFx12 = fxm(inverseParameterFx12, parameterFx12) + 0x800;
+    thirdWeightFx12 = FX_Div(fxm(parameterFx12, parameterFx12), 0x2000);
+    secondTerm = FM(secondWeightFx12, controlPoints[4]);
+    firstTerm = FM(firstWeightFx12, controlPoints[0]);
+    thirdTerm = FM(thirdWeightFx12, controlPoints[8]);
+    positionOut[0] = thirdTerm + (firstTerm + secondTerm);
+    secondTerm = FM(secondWeightFx12, controlPoints[5]);
+    firstTerm = FM(firstWeightFx12, controlPoints[1]);
+    thirdTerm = FM(thirdWeightFx12, controlPoints[9]);
+    positionOut[1] = thirdTerm + (firstTerm + secondTerm);
+    secondTerm = FM(secondWeightFx12, controlPoints[6]);
+    firstTerm = FM(firstWeightFx12, controlPoints[2]);
+    thirdTerm = FM(thirdWeightFx12, controlPoints[10]);
+    positionOut[2] = thirdTerm + (firstTerm + secondTerm);
 }

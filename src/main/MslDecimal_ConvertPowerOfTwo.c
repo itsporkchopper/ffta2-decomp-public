@@ -12,27 +12,27 @@ typedef struct {
 
 extern void __str2dec(decimal *, const char *, s16);
 extern void MslDecimal_MultiplySignificands(decimal *, const decimal *, const decimal *);
-extern const char gMslDecimalTwoToNegative64DigitsStorage[];
-extern const char gMslDecimalTwoToNegative53DigitsStorage[];
-extern const char gMslDecimalTwoToNegative32Digits[];
-extern const char gMslDecimalTwoToNegative16DigitsStorage[];
-extern const char gMslDecimalTwoToNegative8DigitsStorage[];
-extern const char gMslDecimalTwoToNegative7DigitsStorage[];
-extern const char gMslDecimalTwoToNegative6DigitsStorage[];
-extern const char gMslDecimalTwoToNegative5DigitsStorage[];
-extern const char gMslDecimalTwoToNegative4Digits[];
-extern const char gMslDecimalTwoToNegative3Digits[];
-extern const char gMslDecimalTwoToNegative2DigitsStorage[];
-extern const char gMslDecimalTwoToNegative1DigitsStorage[];
-extern const char gMslDecimalTwoTo0DigitsStorage[];
-extern const char gMslDecimalTwoTo1DigitsStorage[];
-extern const char gMslDecimalTwoTo2Digits[];
-extern const char gMslDecimalTwoTo3Digits[];
-extern const char gMslDecimalTwoTo4Digits[];
-extern const char gMslDecimalTwoTo5Digits[];
-extern const char gMslDecimalTwoTo6Digits[];
-extern const char gMslDecimalTwoTo7Digits[];
-extern const char gMslDecimalTwoTo8Digits[];
+extern char gMslDecimalTwoToNegative64DigitsStorage[46];
+extern char gMslDecimalTwoToNegative53DigitsStorage[39];
+extern char gMslDecimalTwoToNegative32Digits[24];
+extern char gMslDecimalTwoToNegative16DigitsStorage[13];
+extern char gMslDecimalTwoToNegative8DigitsStorage[7];
+extern char gMslDecimalTwoToNegative7DigitsStorage[6];
+extern char gMslDecimalTwoToNegative6DigitsStorage[6];
+extern char gMslDecimalTwoToNegative5DigitsStorage[5];
+extern char gMslDecimalTwoToNegative4Digits[4];
+extern char gMslDecimalTwoToNegative3Digits[4];
+extern char gMslDecimalTwoToNegative2DigitsStorage[3];
+extern char gMslDecimalTwoToNegative1DigitsStorage[2];
+extern char gMslDecimalTwoTo0DigitsStorage[2];
+extern char gMslDecimalTwoTo1DigitsStorage[2];
+extern char gMslDecimalTwoTo2Digits[2];
+extern char gMslDecimalTwoTo3Digits[2];
+extern char gMslDecimalTwoTo4Digits[3];
+extern char gMslDecimalTwoTo5Digits[3];
+extern char gMslDecimalTwoTo6Digits[3];
+extern char gMslDecimalTwoTo7Digits[4];
+extern char gMslDecimalTwoTo8Digits[4];
 
 void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
 {

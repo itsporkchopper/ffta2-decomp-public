@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct N {
-    void (*f0)(u32);
-    u32 f4;
-    struct N *f8;
-} N;
+typedef struct PowerListNode {
+    void (*callback)(u32);
+    u32 callbackArg;
+    struct PowerListNode *next;
+} PowerListNode;
 
-void PMi_ExecuteList(N *n)
+void PMi_ExecuteList(PowerListNode *node)
 {
-    if (n == 0) {
+    if (node == 0) {
         return;
     }
     do {
-        n->f0(n->f4);
-        n = n->f8;
-    } while (n != 0);
+        node->callback(node->callbackArg);
+        node = node->next;
+    } while (node != 0);
 }

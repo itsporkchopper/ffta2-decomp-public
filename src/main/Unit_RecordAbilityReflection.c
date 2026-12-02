@@ -1,8 +1,8 @@
-#include "types.h"
-extern u8 *Unit_GetProperty(u32 a, u32 b);
-void Unit_RecordAbilityReflection(u32 a)
+#include "battle_slot.h"
+extern BattleSlot *Unit_GetProperty(u32 unit, u32 propertyId);
+void Unit_RecordAbilityReflection(u32 unit)
 {
-    u8 *r = Unit_GetProperty(a, 1);
-    if (r != 0)
-        r[0x3f] |= 0x4;
+    BattleSlot *battleSlot = Unit_GetProperty(unit, 1);
+    if (battleSlot != 0)
+        battleSlot->recordedOutcomeBytes[3] |= 0x4;
 }

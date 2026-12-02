@@ -1,34 +1,29 @@
-#include "types.h"
-typedef struct { u8 pad0[4]; s32 x; s32 y; u8 pad1[0x30 - 0xc]; } E;
-typedef struct {
-    u8 pad0[0x108]; s16 idx;
-    u8 pad1[0x118 - 0x10a]; s32 px; s32 py;
-    u8 pad2[0x8360 - 0x120]; E *arr;
-} S;
-extern S *gWorldMap;
+#include "world_map_state.h"
+typedef struct { u8 pad0[4]; s32 x; s32 y; u8 pad1[0x30 - 0xc]; } WorldMapAreaNodeRuntimeView;
+extern WorldMapState *gWorldMap;
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 s32 WorldMap_HitTestSelectedNode(void)
 {
-    u8 x;
-    u8 y;
-    if (Touch_GetPos(&x, &y) != 0) {
-        s32 i = gWorldMap->idx;
-        s32 l = gWorldMap->arr[i].x + gWorldMap->px / 4096 - 8;
-        s32 t = gWorldMap->arr[i].y + gWorldMap->py / 4096 - 8;
-        s32 h = l + 16;
-        s32 v = t + 16;
-        s32 xx = x;
-        s32 yy = y;
-        s32 in;
-        if (xx < l || xx > h) {
-            in = 0;
-        } else if (yy < t || yy > v) {
-            in = 0;
+    u8 touchX;
+    u8 touchY;
+    if (Touch_GetPos(&touchX, &touchY) != 0) {
+        s32 selectedNodeIndex = gWorldMap->infoNodeIndex;
+        s32 nodeLeft = gWorldMap->nodeEntries[selectedNodeIndex].x + gWorldMap->areaTranslationX / 4096 - 8;
+        s32 nodeTop = gWorldMap->nodeEntries[selectedNodeIndex].y + gWorldMap->areaTranslationY / 4096 - 8;
+        s32 nodeRight = nodeLeft + 16;
+        s32 nodeBottom = nodeTop + 16;
+        s32 xx = touchX;
+        s32 yy = touchY;
+        s32 touchInside;
+        if (xx < nodeLeft || xx > nodeRight) {
+            touchInside = 0;
+        } else if (yy < nodeTop || yy > nodeBottom) {
+            touchInside = 0;
         } else {
-            in = 1;
+            touchInside = 1;
         }
-        if (in) {
-            return i;
+        if (touchInside) {
+            return selectedNodeIndex;
         }
     }
     return -1;

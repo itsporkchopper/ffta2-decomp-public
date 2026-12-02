@@ -1,4 +1,4 @@
-#include "types.h"
+#include "unit.h"
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 UnitRoster_GetArray();
 extern u32 Unit_FindByTemplate();
@@ -92,7 +92,7 @@ u32 Unit_FindOrCreateAndPlaceFromConfig(UnitPlacementConfigRequestView *placemen
         break;
     }
 end:
-    *(u8 *)(unit + 8) = placementRequest->assignedSelector;
+    ((Unit *)unit)->assignedSelector = placementRequest->assignedSelector;
     Unit_PlaceInBattle(unit, placementRequest->tileX, placementRequest->tileY, placementDirection);
     return unit;
 }

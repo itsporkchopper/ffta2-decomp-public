@@ -1,11 +1,12 @@
 #include "types.h"
-extern void EfxElementResource_RelocateBaseChannels(u8 *o, s32 t);
-extern void Curve_RelocateColorTables(u8 *p, s32 t);
-extern void Curve_RelocateChannelTables(u8 *p, s32 t);
-u8 *EfxElementResource_RelocateFogCurves(u8 *o, s32 t)
+#include "efx_element.h"
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *o, s32 t);
+extern void Curve_RelocateColorTables(void *colorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateChannelTables(void *channel, s32 k);
+u8 *EfxElementResource_RelocateFogCurves(EfxFogElementResource *o, s32 t)
 {
-    EfxElementResource_RelocateBaseChannels(o, t);
-    Curve_RelocateColorTables(o + 0x50, t);
-    Curve_RelocateChannelTables(o + 0x94, t);
-    return o + 0xa8;
+    EfxElementResource_RelocateBaseChannels(&o->base, t);
+    Curve_RelocateColorTables(&o->color, t);
+    Curve_RelocateChannelTables(&o->density, t);
+    return (u8 *)(o + 1);
 }

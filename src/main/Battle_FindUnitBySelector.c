@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void *BattleSlot_FindByUnitSelector(s32 id);
-extern u32 BattleSlot_GetProperty(void *r, s32 id);
+extern void *BattleSlot_FindByUnitSelector(s32 selector);
+extern u32 BattleSlot_GetProperty(void *battleSlot, s32 propertyId);
 
-u32 Battle_FindUnitBySelector(s32 id)
+u32 Battle_FindUnitBySelector(s32 selector)
 {
-    return BattleSlot_GetProperty(BattleSlot_FindByUnitSelector(id), 0x4a);
+    return BattleSlot_GetProperty(BattleSlot_FindByUnitSelector(selector), 0x4a);
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern s32 Unit_IsTileTraversable(s32 a, s32 b, s8 c);
-extern s32 Ability_CheckTileRequirement(s32 a, s32 b, s32 c, s32 d);
+extern s32 Unit_IsTileTraversable(s32 unit, s32 tileX, s8 tileY);
+extern s32 Ability_CheckTileRequirement(s32 unused, s32 abilityId, s32 tileX, s32 tileY);
 
-s32 Battle_CheckAbilityPlacementTile(s32 a, s32 b, s32 c, s32 d)
+s32 Battle_CheckAbilityPlacementTile(s32 unit, s32 abilityId, s32 tileX, s32 tileY)
 {
-    if (Unit_IsTileTraversable(a, (s8)c, (s8)d) == 0) {
+    if (Unit_IsTileTraversable(unit, (s8)tileX, (s8)tileY) == 0) {
         return 0;
     }
-    return Ability_CheckTileRequirement(a, b, c, d) != 0;
+    return Ability_CheckTileRequirement(unit, abilityId, tileX, tileY) != 0;
 }

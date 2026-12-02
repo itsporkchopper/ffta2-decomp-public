@@ -1,26 +1,26 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct UnitOrderRecord {
     u32 id;
-    s16 h4;
-    u8 b6, b7, b8, b9, ba;
-} O;
+    s16 readiness;
+    u8 b6, b7, b8, flag4Set, isCurrentUnit;
+} UnitOrderRecord;
 
-s32 Battle_CompareUnitOrderRecords(O *a, O *b)
+s32 Battle_CompareUnitOrderRecords(UnitOrderRecord *left, UnitOrderRecord *right)
 {
-    if (a == b) return 0;
-    if (a->ba != 0) return -1;
-    if (b->ba != 0) return 1;
-    if (a->b9 != 0) {
-        if (b->ba != 0) return 1;
+    if (left == right) return 0;
+    if (left->isCurrentUnit != 0) return -1;
+    if (right->isCurrentUnit != 0) return 1;
+    if (left->flag4Set != 0) {
+        if (right->isCurrentUnit != 0) return 1;
         return -1;
     }
-    if (b->b9 != 0) {
-        if (a->ba != 0) return -1;
+    if (right->flag4Set != 0) {
+        if (left->isCurrentUnit != 0) return -1;
         return 1;
     }
-    if (a->h4 > b->h4) return -1;
-    if (a->h4 < b->h4) return 1;
-    if (a->id < b->id) return -1;
+    if (left->readiness > right->readiness) return -1;
+    if (left->readiness < right->readiness) return 1;
+    if (left->id < right->id) return -1;
     return 1;
 }

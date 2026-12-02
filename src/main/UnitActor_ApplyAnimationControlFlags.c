@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct { u8 pad[0x2c]; u32 instanceFlags; } ActorInstanceFlagsAccess;
-extern void UnitActorManager_SetAnimationLooping(u32, ActorInstanceFlagsAccess *, u32);
-extern void UnitActorManager_SetAnimationPaused(u32, ActorInstanceFlagsAccess *, u32);
-extern void UnitActor_ForceLayerPalettes(ActorInstanceFlagsAccess *, u32);
-extern void UnitActorManager_SetAlternateFrameAnimationStepEnabled(u32, ActorInstanceFlagsAccess *, u32);
-extern void UnitActorManager_SetDoubleAnimationStepEnabled(u32, ActorInstanceFlagsAccess *, u32);
-extern u32 UnitActor_ArePaletteUpdatesEnabled(ActorInstanceFlagsAccess *);
-extern void UnitActor_RefreshPaletteEffectMode(ActorInstanceFlagsAccess *);
-extern void UnitActor_RebuildPaletteBuffer(u32, ActorInstanceFlagsAccess *);
-void UnitActor_ApplyAnimationControlFlags(u32 manager, ActorInstanceFlagsAccess *actor, u32 controlFlags)
+#include "unit_actor.h"
+extern void UnitActorManager_SetAnimationLooping(u32, UnitActor *, u32);
+extern void UnitActorManager_SetAnimationPaused(u32, UnitActor *, u32);
+extern void UnitActor_ForceLayerPalettes(UnitActor *, u32);
+extern void UnitActorManager_SetAlternateFrameAnimationStepEnabled(u32, UnitActor *, u32);
+extern void UnitActorManager_SetDoubleAnimationStepEnabled(u32, UnitActor *, u32);
+extern u32 UnitActor_ArePaletteUpdatesEnabled(UnitActor *);
+extern void UnitActor_RefreshPaletteEffectMode(UnitActor *);
+extern void UnitActor_RebuildPaletteBuffer(u32, UnitActor *);
+void UnitActor_ApplyAnimationControlFlags(u32 manager, UnitActor *actor, u32 controlFlags)
 {
     UnitActorManager_SetAnimationLooping(manager, actor, (controlFlags & 4) != 0);
     UnitActorManager_SetAnimationPaused(manager, actor, (controlFlags & 2) != 0);

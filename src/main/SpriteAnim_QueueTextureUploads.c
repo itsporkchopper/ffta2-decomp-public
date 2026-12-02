@@ -1,23 +1,19 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern s32 SpriteAnimLayer_QueueTextureUpload(void *layer);
-
-typedef struct {
-    u8 b[0x44];
-} E;
+extern u32 SpriteAnimLayer_QueueTextureUpload(SpriteAnimationLayer *layer);
 
 #pragma opt_strength_reduction off
-u32 SpriteAnim_QueueTextureUploads(u8 *animation)
+u32 SpriteAnim_QueueTextureUploads(SpriteAnimation *animation)
 {
     s32 layerIndex = 0;
     u32 allLayerUploadResultsZero = 1;
     goto c;
 b:
-    if (SpriteAnimLayer_QueueTextureUpload(&((E *)(animation + 0x30))[layerIndex]) != 0) {
+    if (SpriteAnimLayer_QueueTextureUpload(&animation->layers[layerIndex]) != 0) {
         allLayerUploadResultsZero = 0;
     }
     layerIndex++;
 c:
-    if (layerIndex < *(s16 *)(animation + 0x140)) goto b;
+    if (layerIndex < animation->layerCount) goto b;
     return allLayerUploadResultsZero;
 }

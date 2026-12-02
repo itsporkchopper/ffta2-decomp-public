@@ -1,21 +1,12 @@
 #include "types.h"
+#include "unit_actor.h"
 #pragma opt_lifetimes off
-
-typedef struct ActorSwitchFadeAccess {
-    u8 pad[0x56];
-    s8 f56;
-    s8 f57;
-    u8 pad2[2];
-    u8 alpha;
-    u8 pad3[0xf4 - 0x5b];
-    u8 ff4;
-} ActorSwitchFadeAccess;
 
 typedef struct AnimationSwitchContext {
     u8 pad[4];
-    ActorSwitchFadeAccess *actor;
+    UnitActor *actor;
     u8 pad2[0xc];
-    s32 f14;
+    s32 shrinking;
     s32 fadeOutReady;
     s32 fadeInComplete;
 } AnimationSwitchContext;
@@ -30,15 +21,15 @@ void UnitActor_RunAnimationSwitchFadeTask(TaskYieldAccess *self)
 {
     AnimationSwitchContext *context = self->context;
     s32 i;
-    s8 a, b;
-    context->actor->ff4 |= 4;
-    a = context->actor->f56;
-    b = context->actor->f57;
-    if (context->f14 == 0) {
+    s8 savedUnk56, savedUnk57;
+    context->actor->unk_f4 |= 4;
+    savedUnk56 = context->actor->unk_56;
+    savedUnk57 = context->actor->unk_57;
+    if (context->shrinking == 0) {
         i = 0;
         goto c1;
     b1:
-        context->actor->f57 = b - i;
+        context->actor->unk_57 = savedUnk57 - i;
         self->yield(1);
         i++;
     c1:
@@ -56,8 +47,8 @@ b2:
 c2:
     if (i >= 0) goto b2;
     context->actor->alpha = 0;
-    context->actor->f56 = a;
-    context->actor->f57 = b;
+    context->actor->unk_56 = savedUnk56;
+    context->actor->unk_57 = savedUnk57;
     i = 1;
     context->fadeOutReady = 1;
     goto c3;
@@ -74,6 +65,6 @@ b4:
 c4:
     if (i < 0x1f) goto b4;
     context->actor->alpha = 0x1f;
-    context->actor->ff4 &= ~4;
+    context->actor->unk_f4 &= ~4;
     context->fadeInComplete = 1;
 }

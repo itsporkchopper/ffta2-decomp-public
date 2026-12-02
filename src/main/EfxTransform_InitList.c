@@ -1,7 +1,4 @@
-#include "types.h"
-
-typedef struct { u32 head; u32 tail; } G;
-extern G *gEfxCurrentTransformList;
+#include "efx_transform_attachment.h"
 
 void EfxTransform_InitList(void)
 {

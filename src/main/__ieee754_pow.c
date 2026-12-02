@@ -5,9 +5,15 @@ extern double fabs(double);
 extern double scalbn(double, s32);
 extern const float gMslFloatNaN;
 extern s32 gMslErrno;
-extern const double gMslPowLog2HighParts[2];
-extern const double gMslPowReductionBases[2];
-extern const double gMslPowLog2LowParts[2];
+const double gMslPowReductionBases[2] = {
+    1.0, 1.5,
+};
+const double gMslPowLog2HighParts[2] = {
+    0.0, 0.5849624872207642,
+};
+const double gMslPowLog2LowParts[2] = {
+    0.0, 1.350039202129749e-08,
+};
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))

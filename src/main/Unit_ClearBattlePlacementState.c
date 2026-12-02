@@ -1,12 +1,13 @@
-#include "types.h"
-extern u32 Unit_GetProperty(void *a, s32 b);
-static inline BOOL tst(void *p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
-void Unit_ClearBattlePlacementState(u8 *o)
+#include "unit.h"
+#include "battle_slot.h"
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
+static inline BOOL tst(void *unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
+void Unit_ClearBattlePlacementState(Unit *unit)
 {
-    u8 *r;
-    *(s16 *)(o + 0x34) = 0;
-    if (tst(o)) return;
-    r = (u8 *)Unit_GetProperty(o, 1);
-    r[9] = 0xff;
-    r[8] = 0xff;
+    BattleSlot *battleSlot;
+    unit->currentPrimaryResource = 0;
+    if (tst(unit)) return;
+    battleSlot = (BattleSlot *)Unit_GetProperty(unit, 1);
+    battleSlot->tileY = 0xff;
+    battleSlot->tileX = 0xff;
 }

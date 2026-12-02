@@ -1,12 +1,10 @@
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "ui_object.h"
+#include "menu_widget_display_presets.h"
 
-typedef struct { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; } MenuWidgetVisibilityElementAccess;
 
-extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *p, u32 i);
-extern void UiImage_SetTextureRectIndex(MenuWidgetVisibilityElementAccess *b);
-extern u8 gMenuWidgetListImagePresets[][4];
-extern u8 gMenuWidgetListImageElementIds[];
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiImage_SetTextureRectIndex(UiElement *imageElement, u8 textureRectIndex);
 
 void MenuWidget_ApplyListImagePreset(u8 *window, u32 presetIndex)
 {
@@ -14,8 +12,8 @@ void MenuWidget_ApplyListImagePreset(u8 *window, u32 presetIndex)
     elementIndex = 0;
     goto cond;
 body: {
-        MenuWidgetVisibilityElementAccess *element = UiElement_FindById(window + 0x24, gMenuWidgetListImageElementIds[elementIndex]);
-        switch (gMenuWidgetListImagePresets[presetIndex][elementIndex]) {
+        UiElement *element = UiElement_FindById(&((UiObj *)window)->elementStorage, gMenuWidgetListImageElementIds.listImageElementIds[elementIndex]);
+        switch (gMenuWidgetListImagePresets[presetIndex].elementActions[elementIndex]) {
         case 0xfe:
             element->visible = 1;
             break;
@@ -23,7 +21,7 @@ body: {
             element->visible = 0;
             break;
         default:
-            UiImage_SetTextureRectIndex(element);
+            UiImage_SetTextureRectIndex(element, gMenuWidgetListImagePresets[presetIndex].elementActions[elementIndex]);
             break;
         }
         elementIndex++;

@@ -1,60 +1,61 @@
 #pragma opt_lifetimes off
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
-extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-static inline BOOL z(u8 *o) {
-    return Unit_GetProperty(o, 6) == 0;
+#include "unit.h"
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
+extern u32 BattleSlot_GetProperty(BattleSlot *battleSlot, u32 propertyId);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+static inline BOOL z(Unit *unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(u8 *o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(Unit *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 #pragma opt_strength_reduction off
-void Battle_AssignEntryAndInitializeSlotValues(u16 val) {
-    s32 c;
-    u8 *p;
-    u8 *o;
+void Battle_AssignEntryAndInitializeSlotValues(u16 entryId) {
+    s32 unitFlagsBits5And12Set;
+    BattleSlot *battleSlot;
+    Unit *unit;
     s32 i;
-    s32 b;
-    s32 a;
+    s32 unitFlagsBits0And2And5Clear;
+    s32 unitFlagsBits0And2Clear;
     s32 zero;
-    p = BattleSlot_GetArray();
+    battleSlot = BattleSlot_GetArray();
     i = 0;
     goto c1;
 b1:
-    o = (u8 *)BattleSlot_GetProperty(p, 0x4a);
-    if (z(o)) goto n1;
-    b = 0;
-    a = 0;
-    if (!has(o, 1)) {
-        if (!has(o, 4)) a = 1;
+    unit = (Unit *)BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (z(unit)) goto n1;
+    unitFlagsBits0And2And5Clear = 0;
+    unitFlagsBits0And2Clear = 0;
+    if (!has(unit, 1)) {
+        if (!has(unit, 4)) unitFlagsBits0And2Clear = 1;
     }
-    if (a != 0) {
-        if (!has(o, 0x20)) b = 1;
+    if (unitFlagsBits0And2Clear != 0) {
+        if (!has(unit, 0x20)) unitFlagsBits0And2And5Clear = 1;
     }
-    if (b != 0) *(u16 *)(o + 0x18) = val;
+    if (unitFlagsBits0And2And5Clear != 0) unit->assignedEntryId = entryId;
 n1:
     i++;
-    p += 0x48;
+    battleSlot++;
 c1:
     if (i < 0x12) goto b1;
-    p = BattleSlot_GetArray();
+    battleSlot = BattleSlot_GetArray();
     i = zero = 0;
     goto c2;
 b2:
-    o = (u8 *)BattleSlot_GetProperty(p, 0x4a);
-    if (z(o)) goto n2;
-    if (has(o, 0x40)) goto n2;
-    c = 0;
-    if (has(o, 0x20)) {
-        if (has(o, 0x1000)) c = 1;
+    unit = (Unit *)BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (z(unit)) goto n2;
+    if (has(unit, 0x40)) goto n2;
+    unitFlagsBits5And12Set = 0;
+    if (has(unit, 0x20)) {
+        if (has(unit, 0x1000)) unitFlagsBits5And12Set = 1;
     }
-    if (c != 0) goto n2;
-    *(u16 *)(p + 4) = Unit_GetProperty(o, 0x1d);
-    *(u16 *)(p + 6) = zero;
+    if (unitFlagsBits5And12Set != 0) goto n2;
+    battleSlot->unk_04 = Unit_GetProperty(unit, 0x1d);
+    battleSlot->unk_06 = zero;
 n2:
     i++;
-    p += 0x48;
+    battleSlot++;
 c2:
     if (i < 0x12) goto b2;
 }

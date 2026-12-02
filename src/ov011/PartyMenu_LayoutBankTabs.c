@@ -3,45 +3,45 @@
 typedef struct {
     u32 w0;
     u32 w4;
-    u32 w8;
-    s16 hc;
-    s16 he;
-    u16 h10;
-    u16 h12;
-} E;
+    u32 flagsAndWeights;
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
+} PartyMenuBankTabElementAccess;
 
 typedef struct {
-    E *p[8];
-    E *q[8];
+    PartyMenuBankTabElementAccess *activeTabElements[8];
+    PartyMenuBankTabElementAccess *inactiveTabElements[8];
     u8 pad[0x40 - 0x40];
-    u8 f40[1];
-} St;
+    u8 hitRects[1];
+} PartyMenuBankTabsStateAccess;
 
 typedef struct {
     u8 pad[0x990];
-    s16 h990;
+    s16 rowCount;
     u8 pad2[0x998 - 0x992];
-} Bank;
+} PartyMenuBankedItemBank;
 
 typedef struct {
     s8 bank;
-    s8 n;
+    s8 bankCount;
     u8 pad[6];
-    Bank banks[8];
-} St2;
+    PartyMenuBankedItemBank banks[8];
+} PartyMenuBankedItemStateAccess;
 
-typedef struct { u8 pad[0x218]; St2 *st; } Obj2;
+typedef struct { u8 pad[0x218]; PartyMenuBankedItemStateAccess *bankedItemState; } PartyMenuBankedListWindowAccess;
 
 typedef struct {
     u8 pad[0x1c];
-    s16 h1c;
-    s16 h1e;
+    s16 x;
+    s16 y;
     u8 padx[4];
-    u8 f24[0x1d4 - 0x24];
-    Obj2 *f1d4;
+    u8 elementStorage[0x1d4 - 0x24];
+    PartyMenuBankedListWindowAccess *bankedItemListWindow;
     u8 pad2[0x218 - 0x1d8];
-    St *st;
-} Obj;
+    PartyMenuBankTabsStateAccess *bankTabsState;
+} PartyMenuBankTabsPanelAccess;
 
 extern void *UiElement_FindById(void *, u32);
 extern s32 UiElement_GetLayoutRelativeX(void *);
@@ -51,41 +51,41 @@ extern void UiText_SetMessage(void *, u32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void PartyMenu_LayoutBankTabs(Obj *o, s32 sel, s32 flag)
+void PartyMenu_LayoutBankTabs(PartyMenuBankTabsPanelAccess *bankTabsPanel, s32 activeBankIndex, s32 addHitRects)
 {
-    St *st;
-    E **q;
-    Bank *bank;
+    PartyMenuBankTabsStateAccess *bankTabsState;
+    PartyMenuBankTabElementAccess **inactiveTabElements;
+    PartyMenuBankedItemBank *bank;
     s32 i;
-    s32 x;
-    s32 y;
-    void *w;
-    St2 *st2;
-    s32 v[4];
+    s32 activeTabOffsetX;
+    s32 inactiveTabOffsetX;
+    void *labelElement;
+    PartyMenuBankedItemStateAccess *bankedItemState;
+    s32 hitRect[4];
 
-    st = o->st;
-    st2 = o->f1d4->st;
-    x = 0;
-    y = 0;
-    q = st->q;
-    w = UiElement_FindById(o->f24, 0x1f);
-    i = st2->n - 1;
+    bankTabsState = bankTabsPanel->bankTabsState;
+    bankedItemState = bankTabsPanel->bankedItemListWindow->bankedItemState;
+    activeTabOffsetX = 0;
+    inactiveTabOffsetX = 0;
+    inactiveTabElements = bankTabsState->inactiveTabElements;
+    labelElement = UiElement_FindById(bankTabsPanel->elementStorage, 0x1f);
+    i = bankedItemState->bankCount - 1;
     goto cond1;
 body1:
-    bank = &st2->banks[i];
+    bank = &bankedItemState->banks[i];
     {
-        E *e = st->p[i];
-        e->hc = x + UiElement_GetLayoutRelativeX(e);
+        PartyMenuBankTabElementAccess *activeTabElement = bankTabsState->activeTabElements[i];
+        activeTabElement->x = activeTabOffsetX + UiElement_GetLayoutRelativeX(activeTabElement);
     }
-    if (bank->h990 == 0 && i > 0) {
-        x += UiElement_GetLayoutRelativeX(st->p[i]) - UiElement_GetLayoutRelativeX(st->p[i - 1]);
+    if (bank->rowCount == 0 && i > 0) {
+        activeTabOffsetX += UiElement_GetLayoutRelativeX(bankTabsState->activeTabElements[i]) - UiElement_GetLayoutRelativeX(bankTabsState->activeTabElements[i - 1]);
     }
     {
-        E *e = q[i];
-        e->hc = y + UiElement_GetLayoutRelativeX(e);
+        PartyMenuBankTabElementAccess *inactiveTabElement = inactiveTabElements[i];
+        inactiveTabElement->x = inactiveTabOffsetX + UiElement_GetLayoutRelativeX(inactiveTabElement);
     }
-    if (bank->h990 == 0 && i > 0) {
-        y += UiElement_GetLayoutRelativeX(q[i]) - UiElement_GetLayoutRelativeX(q[i - 1]);
+    if (bank->rowCount == 0 && i > 0) {
+        inactiveTabOffsetX += UiElement_GetLayoutRelativeX(inactiveTabElements[i]) - UiElement_GetLayoutRelativeX(inactiveTabElements[i - 1]);
     }
     i--;
 cond1:
@@ -94,33 +94,33 @@ cond1:
     i = 0;
     goto cond2;
 body2:
-    bank = &st2->banks[i];
-    if (flag != 0) {
-        if (bank->h990 != 0) {
-            v[0] = o->h1c + st->p[i]->hc;
-            v[1] = o->h1e + st->p[i]->he;
-            v[2] = v[0] + st->p[i]->h10;
-            v[3] = v[1] + st->p[i]->h12;
+    bank = &bankedItemState->banks[i];
+    if (addHitRects != 0) {
+        if (bank->rowCount != 0) {
+            hitRect[0] = bankTabsPanel->x + bankTabsState->activeTabElements[i]->x;
+            hitRect[1] = bankTabsPanel->y + bankTabsState->activeTabElements[i]->y;
+            hitRect[2] = hitRect[0] + bankTabsState->activeTabElements[i]->width;
+            hitRect[3] = hitRect[1] + bankTabsState->activeTabElements[i]->height;
         } else {
-            v[0] = -16;
-            v[1] = -16;
-            v[2] = -16;
-            v[3] = -16;
+            hitRect[0] = -16;
+            hitRect[1] = -16;
+            hitRect[2] = -16;
+            hitRect[3] = -16;
         }
-        HitRects_Add(st->f40, v, 4);
+        HitRects_Add(bankTabsState->hitRects, hitRect, 4);
     }
-    if (sel == i) {
-        *(volatile u32 *)&st->p[i]->w8 |= 0x400000;
-        q[i]->w8 &= ~0x400000;
-        UiText_SetMessage(w, (u16)(i + 0x4656), 0);
-    } else if (bank->h990 != 0) {
-        st->p[i]->w8 &= ~0x400000;
-        q[i]->w8 |= 0x400000;
+    if (activeBankIndex == i) {
+        *(volatile u32 *)&bankTabsState->activeTabElements[i]->flagsAndWeights |= 0x400000;
+        inactiveTabElements[i]->flagsAndWeights &= ~0x400000;
+        UiText_SetMessage(labelElement, (u16)(i + 0x4656), 0);
+    } else if (bank->rowCount != 0) {
+        bankTabsState->activeTabElements[i]->flagsAndWeights &= ~0x400000;
+        inactiveTabElements[i]->flagsAndWeights |= 0x400000;
     } else {
-        st->p[i]->w8 &= ~0x400000;
-        q[i]->w8 &= ~0x400000;
+        bankTabsState->activeTabElements[i]->flagsAndWeights &= ~0x400000;
+        inactiveTabElements[i]->flagsAndWeights &= ~0x400000;
     }
     i++;
 cond2:
-    if (i < st2->n) goto body2;
+    if (i < bankedItemState->bankCount) goto body2;
 }

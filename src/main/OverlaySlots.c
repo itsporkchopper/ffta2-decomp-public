@@ -2,8 +2,8 @@
 
 u32 gLoadedOverlayId = (u32)-1;
 extern void Overlay_UnloadCurrent(void);
-extern void FS_LoadOverlay(u32 a, u32 b);
-extern void FS_UnloadOverlay(u32 a);
+extern BOOL FS_LoadOverlay(u32 isArm7, u32 overlayId);
+extern BOOL FS_UnloadOverlay(u32 isArm7, u32 overlayId);
 
 void Overlay_LoadSlot(u32 overlayId)
 {
@@ -17,9 +17,10 @@ void Overlay_LoadSlot(u32 overlayId)
 
 void Overlay_UnloadCurrent(void)
 {
-    if (gLoadedOverlayId == -1) {
+    u32 overlayId = gLoadedOverlayId;
+    if (overlayId == -1) {
         return;
     }
-    FS_UnloadOverlay(0);
+    FS_UnloadOverlay(0, overlayId);
     gLoadedOverlayId = -1;
 }

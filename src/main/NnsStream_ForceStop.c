@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct S { u8 pad[0x24]; s32 f24_0 : 1; s32 f24_1 : 1; u8 pad2[0x18]; s32 f40; u32 f44; } S;
-extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
-extern void PM_DeletePreSleepCallback(void *p);
-extern void PM_DeletePostSleepCallback(void *p);
+extern void SND_StopTimer(u32 channels, u32 captures, u32 alarms, u32 flags);
+extern void PM_DeletePreSleepCallback(void *callback);
+extern void PM_DeletePostSleepCallback(void *callback);
 extern u32 SND_GetCurrentCommandTag(void);
-extern void SND_FlushCommand(u32 a);
-extern void SND_WaitForCommandProc(u32 a);
+extern void SND_FlushCommand(u32 flags);
+extern void SND_WaitForCommandProc(u32 n);
 extern void NnsStream_ReleaseState(S *s);
 void NnsStream_ForceStop(S *s)
 {

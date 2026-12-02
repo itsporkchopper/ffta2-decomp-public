@@ -1,34 +1,34 @@
 #include "types.h"
 
 typedef struct {
-    u16 a;
+    u16 received;
     u16 pad;
-    u32 p;
-} R;
+    u32 valueOut;
+} PowerRegisterSlot;
 
 typedef struct {
     u8 pad0[0x1c];
-    u32 f1c;
-    u32 f20;
+    u32 completionCallback;
+    u32 callbackArg;
     u8 pad24[0x1c];
-    R r[32];
-} T;
+    PowerRegisterSlot r[32];
+} PowerManagementState;
 
-extern T gPowerManagementState;
+extern PowerManagementState gPowerManagementState;
 extern s32 PMi_Lock(void);
 extern void PMi_SendPxiData(u32);
 
-u32 PMi_ReadRegisterAsync(u32 a, u32 b, u32 c, u32 d)
+u32 PMi_ReadRegisterAsync(u32 registerIndex, u32 valueOut, u32 completionCallback, u32 callbackArg)
 {
-    u32 x;
+    u32 packetWord;
     if (PMi_Lock() == 0) {
         return 1;
     }
-    x = (a & 0xff) | 0x6500;
-    gPowerManagementState.f1c = c;
-    gPowerManagementState.f20 = d;
-    gPowerManagementState.r[a].a = 0;
-    gPowerManagementState.r[a].p = b;
-    PMi_SendPxiData(x | 0x3000000);
+    packetWord = (registerIndex & 0xff) | 0x6500;
+    gPowerManagementState.completionCallback = completionCallback;
+    gPowerManagementState.callbackArg = callbackArg;
+    gPowerManagementState.r[registerIndex].received = 0;
+    gPowerManagementState.r[registerIndex].valueOut = valueOut;
+    PMi_SendPxiData(packetWord | 0x3000000);
     return 0;
 }

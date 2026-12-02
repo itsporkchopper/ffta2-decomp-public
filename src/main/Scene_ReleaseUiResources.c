@@ -10,11 +10,11 @@ extern void Scene_SetSharedUiMessageUnloadGate();
 extern void MsgGroup_Unload();
 void Scene_ReleaseUiResources(void)
 {
-    s32 r4 = Scene_GetCurrentId();
+    s32 currentId = Scene_GetCurrentId();
     Text_ReleaseFontPaletteAllocationThunk();
     Obj_ReleaseListStorage();
     TextObject_ReleaseListsAndInlineTexture();
-    switch (r4) {
+    switch (currentId) {
     case 9:
         MsgGroup_Unload(0x34);
     case 7:
@@ -89,16 +89,16 @@ void Scene_ReleaseUiResources(void)
         MsgGroup_Unload(0xd);
         MsgGroup_Unload(5);
         MsgGroup_Unload(7);
-        if (r4 == 5) {
+        if (currentId == 5) {
             MsgGroup_Unload(0x2c);
             MsgGroup_Unload(0x10);
             MsgGroup_Unload(0xb);
             MsgGroup_Unload(0x36);
-        } else if (r4 == 6) {
+        } else if (currentId == 6) {
             MsgGroup_Unload(0x10);
             MsgGroup_Unload(0xb);
             MsgGroup_Unload(0x36);
-        } else if (r4 == 4) {
+        } else if (currentId == 4) {
             MsgGroup_Unload(0x2c);
             MsgGroup_Unload(0x23);
             MsgGroup_Unload(0x20);

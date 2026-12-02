@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Battle_BuildUnitOrder(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern void Battle_BuildUnitOrder(s32 orderedUnitsOut, s32 turnOffset, s32 outputCount, s32 applyToUnits, s32 excludedUnits, s32 excludedUnitCount, s32 firstReadinessCost);
 
-void Battle_BuildUnitOrderWithDefaultCost(s32 a, s32 b, s32 c, s32 d)
+void Battle_BuildUnitOrderWithDefaultCost(s32 orderedUnitsOut, s32 turnOffset, s32 outputCount, s32 applyToUnits)
 {
-    Battle_BuildUnitOrder(a, b, c, d, 0, 0, 0x32);
+    Battle_BuildUnitOrder(orderedUnitsOut, turnOffset, outputCount, applyToUnits, 0, 0, 0x32);
 }

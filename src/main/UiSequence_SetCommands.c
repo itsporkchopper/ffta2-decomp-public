@@ -1,7 +1,7 @@
 #include "types.h"
 
-void UiSequence_SetCommands(u8 *o, u32 p, u8 n)
+void UiSequence_SetCommands(u8 *object, u32 commandAddress, u8 n)
 {
-    *(u32 *)(o + 0x9c) = p;
-    o[0xa0] = n;
+    *(u32 *)(object + 0x9c) = commandAddress;
+    object[0xa0] = n;
 }

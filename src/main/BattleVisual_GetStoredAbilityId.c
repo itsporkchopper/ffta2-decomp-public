@@ -1,8 +1,6 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad0[0x1c]; u32 f1c; } S;
-
-u16 BattleVisual_GetStoredAbilityId(S *s)
+u16 BattleVisual_GetStoredAbilityId(BattleActionResult *actionContext)
 {
-    return s->f1c;
+    return actionContext->descriptor.abilityId;
 }

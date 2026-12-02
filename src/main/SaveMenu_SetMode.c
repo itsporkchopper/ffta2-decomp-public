@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { s8 a, b, c, d, e; } G;
+typedef struct { s8 a, b, c, mode, e; } G;
 extern G gSystemAgbCartridgeCompatibilityFlag;
 
 void SaveMenu_SetMode(s32 mode)
 {
-    gSystemAgbCartridgeCompatibilityFlag.d = mode;
+    gSystemAgbCartridgeCompatibilityFlag.mode = mode;
 }

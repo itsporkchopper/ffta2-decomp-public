@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct { u8 pad[0x7c]; u8 st; } P;
-typedef struct { u32 pad[6]; P *f18; P *f1c; P *f20; } G;
-extern G gUiWindows;
-extern void UiObj_HideTree(P *);
+typedef struct { u8 pad[0x7c]; u8 lifecyclePhase; } UiWindowView;
+typedef struct { u32 pad[6]; UiWindowView *f18; UiWindowView *f1c; UiWindowView *percentAndValueWindow; } UiWindowsSlotView;
+extern UiWindowsSlotView gUiWindows;
+extern void UiObj_HideTree(UiWindowView *);
 void UiWindow_HidePercentAndValue(void)
 {
-    P *p = gUiWindows.f20;
-    u32 s;
-    if (p == 0) return;
-    s = p->st;
-    if (s != 0) { if (s != 5) { if (s != 6) goto go; } } return; go:;
-    UiObj_HideTree(p);
+    UiWindowView *window = gUiWindows.percentAndValueWindow;
+    u32 lifecyclePhase;
+    if (window == 0) return;
+    lifecyclePhase = window->lifecyclePhase;
+    if (lifecyclePhase != 0) { if (lifecyclePhase != 5) { if (lifecyclePhase != 6) goto go; } } return; go:;
+    UiObj_HideTree(window);
 }

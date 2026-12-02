@@ -1,31 +1,23 @@
-#include "types.h"
+#include "sprite_resource.h"
+#include "sprite_instance.h"
 typedef struct { s16 x, y, width, height; } SpritePieceRect;
 typedef struct { s32 pieceCount; SpritePieceRect pieces[1]; } SpritePieceTableView;
-typedef struct { s16 x, y, z; } SpriteProjectedPositionS16;
 typedef struct {
     s32 polygonMode; u8 alpha; u8 p68[3]; s32 fogEnabled, textureFormat, textureCoordinateGenerationMode, textureWidthCode, textureHeightCode, textureRepeatAxes, textureFlipAxes, colorZeroTransparent, textureAddress, paletteFormat, paletteAddress;
 } SpriteDrawDescriptorView;
-typedef struct {
-    struct { u8 pad[0x10]; u8 *commandData; } *animationEntry;
-    SpritePieceTableView *pieceTable;
-    u8 *currentCommand;
-    u8 *graphicsRequest;
-    u8 *textureAddress;
-    u8 p0[0x36 - 0x14];
-    u16 layerFlags;
-} SpriteAnimLayerDrawView;
+typedef struct { u8 pad[0x10]; u8 *commandData; } SpriteAnimLayerDrawResourceView;
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_PushMtx(void) { REG(0x4000444) = 0; }
 static inline void G3_PopMtx(s32 matrixPopCount) { REG(0x4000448) = matrixPopCount; }
 static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0x4000470) = y; REG(0x4000470) = z; }
 static inline void G3_Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
-extern const s16 gFxSinCosFirstQuadrantView[8192];
+extern const s16 gFxSinCosTable[8192];
 extern void G3_RotZ(s32 sineFx12, s32 cosineFx12);
 extern s32 Texture_GetWidthCodeThunk(s32 textureWidth);
 extern s32 Texture_GetHeightCodeThunk(s32 textureHeight);
 extern void Graphics_QueueTexturedQuadWithMatrix43(void *material, s32 transformMatrix43, void *vertexPositions, void *vertexColors, void *textureCoordinatesFx12, s32 polygonId);
 
-s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32 polygonId, SpriteProjectedPositionS16 *projectedPosition, u32 flags, u16 color, u8 alpha, s32 pivotX, s32 pivotY,
+s32 SpriteAnimLayer_Draw(SpriteAnimationLayer *layer, s32 paletteAddress, s32 polygonId, SpriteInstanceVec3 *projectedPosition, u32 flags, u16 color, u8 alpha, s32 pivotX, s32 pivotY,
                   s32 scaleX, s32 scaleY, u16 rotationAngle, s32 usePieceDepth, s16 *pieceDepths, s32 depthOffset, s32 scaleZ)
 {
     SpriteDrawDescriptorView descriptor;
@@ -53,10 +45,10 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
     s32 pieceTop;
     s32 q;
     s32 effectiveDrawFlags;
-    if (layer->layerFlags & 4) return polygonId;
+    if (layer->layerFlags & SPRITE_ANIMATION_LAYER_FLAG_HIDDEN) return polygonId;
     if (layer->pieceTable == 0 || layer->currentCommand == 0) return polygonId;
     if (layer->animationEntry == 0) return polygonId;
-    commandData = layer->animationEntry->commandData;
+    commandData = ((SpriteAnimLayerDrawResourceView *)layer->animationEntry)->commandData;
     if (commandData == 0) return polygonId;
     if (layer->currentCommand[0] == 6) return polygonId;
     effectiveDrawFlags = (flags & layer->currentCommand[6] & 1) | ((flags ^ layer->currentCommand[6]) & 6);
@@ -98,7 +90,7 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
         layerOffsetY = savedLayerOffsetX;
     }
     G3_PushMtx();
-    G3_Translate(projectedPosition->x + layerOffsetX, projectedPosition->y + 8 + layerOffsetY, depthOffset << 7);
+    G3_Translate(projectedPosition->x + layerOffsetX, projectedPosition->y + 8 + layerOffsetY, (s32)((u32)depthOffset << 7));
     mirroredPivotX = pivotX;
     mirroredPivotY = pivotY;
     adjustedRotation = rotationAngle;
@@ -113,10 +105,10 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
     }
     G3_Translate(mirroredPivotX, mirroredPivotY, 0);
     sineCosineTableIndex = (adjustedRotation >> 4) * 2;
-    G3_RotZ(gFxSinCosFirstQuadrantView[sineCosineTableIndex], gFxSinCosFirstQuadrantView[sineCosineTableIndex + 1]);
+    G3_RotZ(gFxSinCosTable[sineCosineTableIndex], gFxSinCosTable[sineCosineTableIndex + 1]);
     G3_Scale(scaleX, scaleY, scaleZ);
     G3_Translate(-mirroredPivotX, -mirroredPivotY, 0);
-    switch (layer->animationEntry->commandData[3]) {
+    switch (((SpriteAnimLayerDrawResourceView *)layer->animationEntry)->commandData[3]) {
     case 0:
         descriptor.textureFormat = 1;
         descriptor.colorZeroTransparent = 0;
@@ -141,7 +133,7 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
     descriptor.textureRepeatAxes = 3;
     textureByteOffset = 0;
     descriptor.textureFlipAxes = textureByteOffset;
-    pieceCount = layer->pieceTable->pieceCount;
+    pieceCount = ((SpritePieceTableView *)layer->pieceTable)->pieceCount;
     if (flags & 0x40) pieceCount = 1;
     pieceIndex = 0;
     pieceVertexZ = (s16)(projectedPosition->z + ((s16 *)layer->currentCommand)[2]);
@@ -151,7 +143,7 @@ s32 SpriteAnimLayer_Draw(SpriteAnimLayerDrawView *layer, s32 paletteAddress, s32
     textureCoordinates[0][2] = pieceIndex;
     if (pieceCount > 0) do {
         piece = (SpritePieceRect *)((u8 *)layer->pieceTable + 4 + pieceIndex * 8);
-        descriptor.textureAddress = (s32)(layer->textureAddress + textureByteOffset);
+        descriptor.textureAddress = (s32)((u8 *)layer->textureAddress + textureByteOffset);
         descriptor.textureWidthCode = Texture_GetWidthCodeThunk(piece->width);
         descriptor.textureHeightCode = Texture_GetHeightCodeThunk(piece->height);
         textureUEndFx12 = (s32)((u32)(s32)piece->width << 12);

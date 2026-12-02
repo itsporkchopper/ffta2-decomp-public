@@ -1,21 +1,20 @@
-#include "types.h"
+#include "unit.h"
 
-typedef struct { u8 pad[8]; u8 b8; } O;
 extern s32 Unit_ResolveSelector(u32);
-extern s32 Unit_GetProperty(O *, s32);
+extern s32 Unit_GetProperty(Unit *, s32);
 
-static inline BOOL z6(O *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL z6(Unit *unit) { return Unit_GetProperty(unit, 6) == 0; }
 
-void Unit_AssignUnusedSelector(u32 a, u32 b)
+void Unit_AssignUnusedSelector(u32 assignedSelector, u32 unitSelector)
 {
-    O *o;
-    if (a < 0xc0) return;
-    if (a > 0xd1) return;
-    if (Unit_ResolveSelector(a) != 0) return;
-    if (b >= 0xc0 && b <= 0xd1) return;
-    o = (O *)Unit_ResolveSelector(b);
-    if (Unit_GetProperty(o, 3) != 0) return;
-    if (!z6(o)) {
-        o->b8 = a;
+    Unit *unit;
+    if (assignedSelector < 0xc0) return;
+    if (assignedSelector > 0xd1) return;
+    if (Unit_ResolveSelector(assignedSelector) != 0) return;
+    if (unitSelector >= 0xc0 && unitSelector <= 0xd1) return;
+    unit = (Unit *)Unit_ResolveSelector(unitSelector);
+    if (Unit_GetProperty(unit, 3) != 0) return;
+    if (!z6(unit)) {
+        unit->assignedSelector = assignedSelector;
     }
 }

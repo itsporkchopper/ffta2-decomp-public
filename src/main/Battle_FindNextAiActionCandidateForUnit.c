@@ -1,8 +1,8 @@
-#include "types.h"
+#include "battle_action.h"
 
-extern s32 Battle_FindAiActionCandidateIndex(void *, s32, s32, s32);
+extern s32 Battle_FindAiActionCandidateIndex(UnitAiRuntime *aiContext, s32 candidateIndex, s32 targetUnit, s32 abilityId);
 
-s32 Battle_FindNextAiActionCandidateForUnit(void *a, s32 b, s32 c)
+s32 Battle_FindNextAiActionCandidateForUnit(UnitAiRuntime *aiContext, s32 candidateIndex, s32 targetUnit)
 {
-    return Battle_FindAiActionCandidateIndex(a, b + 1, c, -1);
+    return Battle_FindAiActionCandidateIndex(aiContext, candidateIndex + 1, targetUnit, -1);
 }

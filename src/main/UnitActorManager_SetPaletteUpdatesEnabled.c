@@ -1,14 +1,11 @@
 #include "types.h"
+#include "unit_actor.h"
 
 extern void UnitActor_SetPaletteUpdatesEnabled(void *n, u32 x);
 
-typedef struct ActorListNodeAccess {
-    struct ActorListNodeAccess *next;
-} ActorListNodeAccess;
-
-void UnitActorManager_SetPaletteUpdatesEnabled(u8 *manager, u32 enabled)
+void UnitActorManager_SetPaletteUpdatesEnabled(UnitActorManager *manager, u32 enabled)
 {
-    ActorListNodeAccess *actor = *(ActorListNodeAccess **)(manager + 0x25a0);
+    UnitActor *actor = manager->activeActorHead;
     goto cond;
 body:
     UnitActor_SetPaletteUpdatesEnabled(actor, enabled);

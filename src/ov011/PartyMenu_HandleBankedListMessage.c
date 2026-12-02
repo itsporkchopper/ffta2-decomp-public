@@ -1,4 +1,6 @@
 #include "pad.h"
+#include "ui_object.h"
+#include "ui_list.h"
 
 typedef struct {
     u16 *inventoryEntry;
@@ -35,13 +37,6 @@ typedef struct {
     PartyMenuBankedSelectionBits reorderSelection;
 } PartyMenuBankedListStateAccess;
 
-typedef struct {
-    u8 pad[0x7c];
-    u8 *contentWindow;
-    u8 pad2[0xc4 - 0x80];
-    u32 w_c4_0 : 5;
-    u32 inputEnabled : 1;
-} PartyMenuBankedListChildAccess;
 
 typedef struct {
     u8 pad[0x5ec];
@@ -54,16 +49,16 @@ typedef struct {
     u8 savedTaskState;
     u8 pad4[0x620 - 0x604];
     u32 w620_0 : 11;
-    s32 f11 : 1;
+    s32 rememberedItemViewSelected : 1;
 } PartyMenuBankedContextAccess;
 
 typedef struct PartyMenuBankedWindowAccess PartyMenuBankedWindowAccess;
 struct PartyMenuBankedWindowAccess {
     u8 pad[0x7c];
-    PartyMenuBankedListChildAccess *listChild;
+    UiList *listChild;
     u8 pad2[4];
     PartyMenuBankedContextAccess *context;
-    u8 f88[0x1d0 - 0x88];
+    u8 hitRects[0x1d0 - 0x88];
     void *bankTabsPanel;
     u8 pad3[0x1dc - 0x1d4];
     void (*destroyMessageCallback)(PartyMenuBankedWindowAccess *);
@@ -87,7 +82,7 @@ struct PartyMenuBankedWindowAccess {
     s32 f9 : 1;
     s32 f10 : 1;
     s32 f11 : 1;
-    s32 f12 : 1;
+    s32 itemViewSelected : 1;
     s32 transitionRefreshPending : 1;
     s32 resultMessagePending : 1;
     s32 messageCloseWaitPending : 1;
@@ -160,11 +155,11 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
         break;
     case 3:
         PartyMenu_RefreshConfiguredListWindow(window, msg);
-        window->f12 = window->context->f11;
+        window->itemViewSelected = window->context->rememberedItemViewSelected;
         break;
     case 5:
         if (window->listChild != 0) {
-            HitRects_Register(window->f88);
+            HitRects_Register(window->hitRects);
         }
         if (window->f16) {
             window->messageCloseWaitPending = 1;
@@ -178,33 +173,33 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
         break;
     case 4:
         if (window->listChild != 0) {
-            HitRects_Unregister(window->f88);
+            HitRects_Unregister(window->hitRects);
         }
-        if (window->f12 && !window->f17) {
+        if (window->itemViewSelected && !window->f17) {
             if (listState->bankContentMode == 2) {
                 ItemInfo_RequestMenuRestoreAfterUnitTypeEquipmentPermissionView();
             } else {
                 ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(window), 0);
             }
-            window->f12 = 0;
+            window->itemViewSelected = 0;
         }
         if (listState->bankContentMode == 1) {
-            if (!window->f12 && !window->f17) {
+            if (!window->itemViewSelected && !window->f17) {
                 ItemInfo_RequestItemToUnitViewTransition(PartyMenu_GetSelectedEntry(window));
             }
         } else if (listState->bankContentMode == 2) {
             UiWindow_RequestDefaultNumericWindowClose();
-            if (!window->f12 && !window->f17) {
+            if (!window->itemViewSelected && !window->f17) {
                 if (window->context->requestedViewCode != 0xd) {
                     ItemInfo_RequestMenuRestoreAfterItemView();
                 }
             }
         } else {
-            if (!window->f12 && !window->f17) {
+            if (!window->itemViewSelected && !window->f17) {
                 ItemInfo_ClearStatComparison();
             }
         }
-        window->context->f11 = window->f12;
+        window->context->rememberedItemViewSelected = window->itemViewSelected;
         UiTextPanel_SetGroupOffset(2, 0, 0);
         UiTextPanel_HideById(0x24);
         if (!window->f17) {
@@ -279,17 +274,17 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
             if (MenuTransition_IsIdle() == 0) {
                 break;
             }
-            if (!window->f12 && listState->bankContentMode == 0) {
+            if (!window->itemViewSelected && listState->bankContentMode == 0) {
                 PartyMenuBankedListStateAccess *currentListState = window->listState;
                 PartyMenuBankedItemBank *bank = &currentListState->banks[currentListState->activeBankIndex];
-                u8 *listBytes = (u8 *)window->listChild;
+                UiList *selectionList = window->listChild;
                 s32 selectedRowIndex;
                 u16 *itemIdPointer;
-                if (listBytes == 0) {
+                if (selectionList == 0) {
                     selectedRowIndex = 0;
                 } else {
-                    selectedRowIndex = *(s16 *)(listBytes + 0x9e) * (*(s16 *)(listBytes + 0xa6) + *(s16 *)(listBytes + 0xa4))
-                        + (*(s16 *)(listBytes + 0xa8) + *(s16 *)(listBytes + 0xa2));
+                    selectedRowIndex = selectionList->columnCount * (selectionList->scrollRow + selectionList->cursorRow)
+                        + (selectionList->scrollColumn + selectionList->cursorColumn);
                 }
                 itemIdPointer = bank->rows[bank->order[selectedRowIndex]].inventoryEntry;
                 if (itemIdPointer != 0) {
@@ -346,8 +341,8 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
                 PartyMenu_BuildBankedItemRows(window);
                 UiList_SetScrollAndSelection(window->listChild, listState->reorderSelection.savedFirstVisibleIndex, listState->reorderSelection.savedSelectedIndex, 0);
                 PartyMenu_UpdateVisibleBankItemIcons(window);
-                if (window->listChild != 0 && window->listChild->contentWindow != 0) {
-                    UiElements_ClearTextUploadMarks(window->listChild->contentWindow + 0x24);
+                if (window->listChild != 0 && window->listChild->renderObject != 0) {
+                    UiElements_ClearTextUploadMarks(&window->listChild->renderObject->elementStorage);
                 }
             } else {
                 window->f17 = 0;
@@ -412,9 +407,9 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
         }
         case 6: {
             UiTextPanel_SetPaletteFlashEnabledById(0x49, z);
-            if (window->f12) {
+            if (window->itemViewSelected) {
                 if (ItemInfo_RequestUnitTransitionForCurrentView(PartyMenu_GetSelectedEntry(window)) != 0) {
-                    window->f12 = 0;
+                    window->itemViewSelected = 0;
                     window->transitionRefreshPending = 1;
                 }
             } else {
@@ -425,7 +420,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Party
                     z = *rowValuePointer;
                 }
                 if (ItemInfo_RequestItemTransition(z, 0, 0) != 0) {
-                    window->f12 = 1;
+                    window->itemViewSelected = 1;
                     window->transitionRefreshPending = 1;
                 }
             }

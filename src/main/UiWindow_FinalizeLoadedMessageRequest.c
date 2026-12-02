@@ -1,12 +1,9 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
-    u8 p0[0x78];
-    u32 f78_0 : 7;
-    u32 f78_7 : 1;
-    u32 f78_r : 24;
+    UiObj base;
     u8 p1[0x27];
-    u8 fa3;
+    u8 requestLifecycleState;
     s32 fa4;
     u32 fa8_0 : 4;
     s32 fa8_4 : 1;
@@ -20,30 +17,30 @@ typedef struct {
     u8 pb6[2];
     u8 fb8[0xc];
     u8 fc4[0x18];
-    s32 fdc;
-    void *fe0;
-} O;
+    s32 messageWindowId;
+    void *resourceLoadRequest;
+} UiLoadedMessageRequestWindowView;
 
-extern s32 Obj_GetStateById(s32 h);
-extern void Obj_DestroyById(s32 *h);
-extern void ResourceLoad_RequestDestroy(void *p);
+extern s32 Obj_GetStateById(s32 windowId);
+extern void Obj_DestroyById(s32 *objectIdAddress);
+extern void ResourceLoad_RequestDestroy(void *loadGroup);
 
-void UiWindow_FinalizeLoadedMessageRequest(O *o)
+void UiWindow_FinalizeLoadedMessageRequest(UiLoadedMessageRequestWindowView *requestWindow)
 {
-    if (o == 0) {
+    if (requestWindow == 0) {
         return;
     }
-    if (o != 0) {
-        o->f78_7 = 1;
+    if (requestWindow != 0) {
+        requestWindow->base.dispatchSuppressed = 1;
     }
-    if (Obj_GetStateById(o->fdc) != 6) {
-        Obj_DestroyById(&o->fdc);
+    if (Obj_GetStateById(requestWindow->messageWindowId) != 6) {
+        Obj_DestroyById(&requestWindow->messageWindowId);
     }
-    o->fdc = -1;
-    o->fa8_6 = 1;
-    if (o->fe0 != 0) {
-        ResourceLoad_RequestDestroy(o->fe0);
-        o->fe0 = 0;
+    requestWindow->messageWindowId = -1;
+    requestWindow->fa8_6 = 1;
+    if (requestWindow->resourceLoadRequest != 0) {
+        ResourceLoad_RequestDestroy(requestWindow->resourceLoadRequest);
+        requestWindow->resourceLoadRequest = 0;
     }
-    o->fa3 = 0x80;
+    requestWindow->requestLifecycleState = 0x80;
 }

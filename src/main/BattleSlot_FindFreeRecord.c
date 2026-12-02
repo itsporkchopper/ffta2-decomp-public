@@ -1,23 +1,23 @@
-#include "types.h"
+#include "battle_slot.h"
 
-extern u8 *BattleSlot_GetArray(void);
-extern void *BattleSlot_GetProperty(void *p, u32 n);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern void *BattleSlot_GetProperty(void *battleSlot, u32 propertyId);
 
-u8 *BattleSlot_FindFreeRecord(u8 *slotIndexOut)
+BattleSlot *BattleSlot_FindFreeRecord(u8 *slotIndexOut)
 {
-    u8 *slotCursor;
+    BattleSlot *battleSlot;
     u32 i;
 
-    slotCursor = BattleSlot_GetArray();
+    battleSlot = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:
-    if (BattleSlot_GetProperty(slotCursor, 0x4a) == 0) {
+    if (BattleSlot_GetProperty(battleSlot, 0x4a) == 0) {
         if (slotIndexOut != 0) *slotIndexOut = i;
-        return slotCursor;
+        return battleSlot;
     }
     i++;
-    slotCursor += 0x48;
+    battleSlot++;
 cond:
     if ((s32)i < 0x12) goto body;
     return 0;

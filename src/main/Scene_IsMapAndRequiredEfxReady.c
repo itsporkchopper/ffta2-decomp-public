@@ -1,14 +1,12 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct { u8 b0; u8 b1; } S;
-
-extern S *EventScript_GetSceneLoadParameters(void);
+extern u8 *EventScript_GetSceneLoadParameters(void);
 extern s32 Map_IsLoaded(void);
 extern s32 EfxMapController_GetStatus(void);
 
 s32 Scene_IsMapAndRequiredEfxReady(void)
 {
-    if (EventScript_GetSceneLoadParameters()->b1 != 0) {
+    if (((SaveSceneLoadParameters *)(EventScript_GetSceneLoadParameters() - 4))->mapEffectResourceId != 0) {
         if (Map_IsLoaded() != 0) {
             if (EfxMapController_GetStatus() == 2) {
                 return 1;

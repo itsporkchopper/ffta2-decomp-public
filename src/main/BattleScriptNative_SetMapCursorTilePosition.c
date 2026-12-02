@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetMapCursorTilePositionArgumentFormat[];
 extern void MapCursor_SetTilePosition(u32, u32);
 s32 BattleScriptNative_SetMapCursorTilePosition(void *vm, u32 functionId)

@@ -1,12 +1,12 @@
-#include "types.h"
+#include "oam_sprite.h"
 
 typedef struct {
     u8 partCount;
     u8 pad[3];
-    u8 *parts;
+    OamSpritePart *parts;
 } EfxOamSpriteFrameView;
 
-typedef struct {
+typedef struct EfxOamSpriteResourcePayloadView {
     u32 pad[4];
     u8 frameCount;
     u8 pad1[3];
@@ -23,7 +23,7 @@ extern void *Mem_AllocByCategory(u32 allocationByteCount, u32 allocationCategory
 extern void *Mem_AllocSigned(s32 heapId, u32 signedByteCount);
 extern s32 Heap_AllocById(s32 heapId, u32 byteCount);
 extern void TransferQueue_PushAndFree(s32 transferKind, s32 destinationAddress, u8 *sourceBuffer, u32 byteCount);
-extern s32 gEfxOamSpriteGraphicsHeapSelector;
+s32 gEfxOamSpriteGraphicsHeapSelector = 4;
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -53,7 +53,7 @@ ibody:
         MI_CpuCopy8(payloadCursor, frame, 1);
         payloadCursor++;
         {
-            u8 *partStorage = Mem_AllocByCategory(*((u8 *)frames + (frameIndex << 3)) << 4, 0);
+            OamSpritePart *partStorage = Mem_AllocByCategory(*((u8 *)frames + (frameIndex << 3)) << 4, 0);
             frame->parts = partStorage;
             MI_CpuFill8(partStorage, 0, *((u8 *)frames + (frameIndex << 3)) << 4);
         }
@@ -61,7 +61,7 @@ ibody:
         goto jcond;
     jbody:
         {
-            decodedPart = frame->parts + partIndex * 16;
+            decodedPart = (u8 *)&frame->parts[partIndex];
             MI_CpuCopy8(payloadCursor, decodedPart, partPrefixByteCount);
             MI_CpuCopy8(payloadCursor + 11, decodedPart + 10, 3);
             MI_CpuCopy8(payloadCursor + 15, decodedPart + 13, 3);

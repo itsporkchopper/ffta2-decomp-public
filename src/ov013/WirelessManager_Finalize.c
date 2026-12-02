@@ -1,3 +1,4 @@
+#include "wireless_wh_system_state.h"
 #include "types.h"
 
 extern void WH_ChangeSysState(s32 a);
@@ -6,7 +7,6 @@ extern s32 WH_EndKeySharing(void);
 extern s32 WH_StateInEndChildMP(void);
 extern s32 WH_StateInEndParentKeyShare(void);
 extern s32 WH_StateInEndParentMP(void);
-extern u32 sSysState;
 extern u32 gWirelessConnectMode;
 
 void WirelessManager_Finalize(void)

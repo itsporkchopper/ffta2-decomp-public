@@ -1,16 +1,16 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 extern void *UiElement_FindById(void *, int);
 extern void UiNumber_UpdateDigitImages(void *, int, int, int, u32);
 
-void MenuWidget_SetNumberRowValue(u8 *a, u32 b)
+void MenuWidget_SetNumberRowValue(MenuWidgetNumberRow *numberRow, u32 value)
 {
-    if (a == 0) {
+    if (numberRow == 0) {
         return;
     }
-    if (a[0x7c] != 7) {
+    if (numberRow->widget.kind != MENU_WIDGET_KIND_NUMBER_ROW) {
         return;
     }
-    a[0x84] = b;
-    UiNumber_UpdateDigitImages(UiElement_FindById(a + 0x24, 6), 0xc, 1, 0, b);
+    numberRow->value = value;
+    UiNumber_UpdateDigitImages(UiElement_FindById(&numberRow->widget.object.elementStorage, 6), 0xc, 1, 0, value);
 }

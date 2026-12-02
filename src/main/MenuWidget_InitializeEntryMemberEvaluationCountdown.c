@@ -1,15 +1,13 @@
-#include "types.h"
-typedef struct { u8 b0, b1; } R;
-typedef struct { u8 p[0x21]; u8 b21; } T;
-extern R *MenuWidget_GetSavedEntryRecord(u32 id);
-extern T *SystemData_GetMenuEntryDefinition(u32 id);
-extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 v, s32 f);
-extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
-void MenuWidget_InitializeEntryMemberEvaluationCountdown(u32 id, u32 v)
+#include "entry_data.h"
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+extern void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 entryId, u32 mappingSelector, s32 setMapping);
+extern void MenuWidget_TransitionEntryState(u32 entryId, u32 newState, u32 sceneEntryParameters);
+void MenuWidget_InitializeEntryMemberEvaluationCountdown(u32 entryId, u32 dayCountdown)
 {
-    R *r = MenuWidget_GetSavedEntryRecord(id);
-    T *t = SystemData_GetMenuEntryDefinition(id);
-    MenuWidget_UpdateEntryMappedFlagsAndBytes(id, t->b21, 0);
-    r->b1 = v;
-    MenuWidget_TransitionEntryState(id, 7, 0);
+    MenuWidgetSavedEntryRecord *savedEntryRecord = MenuWidget_GetSavedEntryRecord(entryId);
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    MenuWidget_UpdateEntryMappedFlagsAndBytes(entryId, entryDefinition->locationNodeId, 0);
+    savedEntryRecord->countdown = dayCountdown;
+    MenuWidget_TransitionEntryState(entryId, 7, 0);
 }

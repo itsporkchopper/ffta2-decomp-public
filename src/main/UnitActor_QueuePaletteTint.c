@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct { u8 pad[0x10]; u8 b10; u8 p; u16 h12; s32 f14; s32 f18; u16 h1c; } T;
-extern T *UnitActor_EnqueueCommand(u32, u32);
+#include "unit_actor.h"
+extern UnitActorCommand *UnitActor_EnqueueCommand(u32, u32);
 extern s32 _s32_div_f(s32, s32);
-void UnitActor_QueuePaletteTint(u32 a, u32 b, s32 c, s32 d, u16 e)
+void UnitActor_QueuePaletteTint(u32 manager, u32 actor, s32 stepCount, s32 tintStrength, u16 tintColor)
 {
-    T *t = UnitActor_EnqueueCommand(a, b);
-    t->h12 = 1;
-    t->b10 = 0xf;
-    t->f14 = d << 12;
-    t->h1c = e;
-    if (c < 0) {
-        t->f18 = 0;
+    UnitActorCommand *command = UnitActor_EnqueueCommand(manager, actor);
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
+    command->kind = UNIT_ACTOR_COMMAND_KIND_PALETTE_TINT;
+    command->tint.strength = tintStrength << 12;
+    command->tint.color = tintColor;
+    if (stepCount < 0) {
+        command->tint.step = 0;
         return;
     }
-    t->f18 = _s32_div_f(t->f14, c);
-    if (t->f18 <= 0) t->f18 = 1;
+    command->tint.step = _s32_div_f(command->tint.strength, stepCount);
+    if (command->tint.step <= 0) command->tint.step = 1;
 }

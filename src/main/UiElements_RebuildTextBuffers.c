@@ -1,44 +1,22 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u32 f0 : 32;
-    u32 f4;
-} Dummy;
+extern void UiText_RebuildBuffer(UiTextElement *textElement);
 
-typedef struct UiTextElementAccess {
-    u32 descriptor;
-    u32 owner;
-    u32 pad : 19;
-    u32 kind : 3;
-    u32 rest : 10;
-    u8 pad2[8];
-    u16 f14;
-} UiTextElementAccess;
-
-typedef struct UiElementResourceAccess {
-    u32 f0;
-    UiTextElementAccess **list;
-    s32 count;
-    u32 resource;
-} UiElementResourceAccess;
-
-extern void UiText_RebuildBuffer(UiTextElementAccess *e);
-
-void UiElements_RebuildTextBuffers(UiElementResourceAccess *storage)
+void UiElements_RebuildTextBuffers(UiElementStorage *storage)
 {
-    UiTextElementAccess *textElement;
+    UiTextElement *textElement;
     s32 i;
 
-    if (storage == 0 || storage->resource == 0 || storage->list == 0) {
+    if (storage == 0 || storage->resource == 0 || storage->elements == 0) {
         return;
     }
-    i = storage->count - 1;
+    i = storage->elementCount - 1;
     goto cond;
 body:
-    textElement = storage->list[i];
-    if (textElement->kind == 3) {
+    textElement = (UiTextElement *)storage->elements[i];
+    if (textElement->header.kind == UI_ELEMENT_KIND_TEXT) {
         UiText_RebuildBuffer(textElement);
-        textElement->f14 = 0;
+        textElement->uploadMark = 0;
     }
     i--;
 cond:

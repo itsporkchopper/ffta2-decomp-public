@@ -42,10 +42,10 @@ extern void Heap_FreeById(s32 heapId, void *allocationAddressInOut);
 extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
 extern u16 Text_CountExpandedUnits(u32 encodedTextAddress);
 extern u32 Heap_AllocById(s32 heapId, s32 byteCount);
-extern void Text_BuildGlyphUpload(u32 destinationAddress, u32 encodedTextAddress, u32 c, s32 immediateUpload);
+extern void Text_BuildGlyphUpload(u32 destinationAddress, u32 encodedTextAddress, u32 unused, s32 immediateUpload);
 extern void Text_UpdateLineListEntryScreenPosition(void);
 
-void Text_SetLineListEntry(TextLineDisplayInstancePrefixView *displayInstance, TextLineDisplayNodePrefixView *displayNode, u32 encodedTextAddress, u32 d, u32 glyphPaletteIndex, u16 lineWidth)
+void Text_SetLineListEntry(TextLineDisplayInstancePrefixView *displayInstance, TextLineDisplayNodePrefixView *displayNode, u32 encodedTextAddress, u32 glyphBuildArgument, u32 glyphPaletteIndex, u16 lineWidth)
 {
     TextLineListEntryView *entry;
     entry = displayNode->lineListEntry;
@@ -66,7 +66,7 @@ void Text_SetLineListEntry(TextLineDisplayInstancePrefixView *displayInstance, T
     entry->glyphPaletteIndex = 0;
     entry->color = 0x7fff;
     displayNode->lineListEntry->encodedTextAddress = encodedTextAddress;
-    displayNode->lineListEntry->f24 = d;
+    displayNode->lineListEntry->f24 = glyphBuildArgument;
     {
         u16 expandedUnitCount = Text_CountExpandedUnits(displayNode->lineListEntry->encodedTextAddress);
         displayNode->lineListEntry->expandedUnitCount = expandedUnitCount;

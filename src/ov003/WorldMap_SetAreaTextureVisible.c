@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *gWorldMap;
-void WorldMap_SetAreaTextureVisible(int a)
+#include "world_map_state.h"
+extern WorldMapState *gWorldMap;
+void WorldMap_SetAreaTextureVisible(int visible)
 {
-    gWorldMap[0x8376] = (a == 0);
+    gWorldMap->areaTextureHidden = (visible == 0);
 }

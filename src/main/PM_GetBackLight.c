@@ -2,18 +2,18 @@
 
 extern u32 PMi_ReadRegister(u32, u16 *);
 
-u32 PM_GetBackLight(u32 *p, u32 *q)
+u32 PM_GetBackLight(u32 *light0Enabled, u32 *light1Enabled)
 {
-    u16 v;
-    u32 r = PMi_ReadRegister(0, &v);
-    if (r != 0) {
-        return r;
+    u16 registerValue;
+    u32 result = PMi_ReadRegister(0, &registerValue);
+    if (result != 0) {
+        return result;
     }
-    if (p != 0) {
-        *p = (v & 8) != 0;
+    if (light0Enabled != 0) {
+        *light0Enabled = (registerValue & 8) != 0;
     }
-    if (q != 0) {
-        *q = (v & 4) != 0;
+    if (light1Enabled != 0) {
+        *light1Enabled = (registerValue & 4) != 0;
     }
-    return r;
+    return result;
 }

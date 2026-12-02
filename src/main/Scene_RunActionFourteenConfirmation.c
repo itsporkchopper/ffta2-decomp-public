@@ -2,9 +2,9 @@
 
 typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 
-extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
-extern void SaveData_SetFlag(u32 a, u32 b);
-extern void EventScript_ProcessSceneActionWithStatusChecks(u32 a);
+extern s32 Obj_RunMessageChoicePrompt(T *task, u32 messageId);
+extern void SaveData_SetFlag(u32 flagIndex, u32 flagValue);
+extern void EventScript_ProcessSceneActionWithStatusChecks(u32 sceneAction);
 
 s32 Scene_RunActionFourteenConfirmation(T *t)
 {

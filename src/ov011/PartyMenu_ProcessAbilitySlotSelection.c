@@ -1,10 +1,6 @@
 #include "types.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad0[0xb9];
-    s8 b9;
-    s8 ba;
-} PartyMenuAbilityListGateAccess;
 
 typedef struct {
     u8 pad0[0x5ec];
@@ -21,13 +17,13 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuAbilityListGateAccess *listChild;
+    UiList *listChild;
     u8 pad80[4];
     PartyMenuAbilityContextAccess *context;
     u8 pad88[0x208 - 0x88];
     s32 abilityListMode;
     u8 pad20c[6];
-    u16 h212;
+    u16 messageId;
     u8 pad214[0x218 - 0x214];
     u8 *rowStorage;
 } PartyMenuAbilityWindowAccess;
@@ -50,26 +46,26 @@ s32 PartyMenu_ProcessAbilitySlotSelection(PartyMenuAbilityWindowAccess *self, Pa
     PartyMenuAbilityEntryAccess *abilityEntry = (PartyMenuAbilityEntryAccess *)(self->rowStorage + 0x84 + selectionEvent->rowIndex * 12);
     u32 abilityId;
     if (self->listChild != 0) {
-        self->listChild->b9 = -1;
+        self->listChild->confirmSoundId = -1;
     }
     if (self->listChild != 0) {
-        self->listChild->ba = -1;
+        self->listChild->confirmNonzeroResultSoundId = -1;
     }
     if (self->abilityListMode == 0x65) {
         if (self->listChild != 0) {
-            self->listChild->ba = 10;
+            self->listChild->confirmNonzeroResultSoundId = 10;
         }
         return 1;
     }
     if (self->context->viewCode != 0x10) {
         if (self->listChild != 0) {
-            self->listChild->ba = 10;
+            self->listChild->confirmNonzeroResultSoundId = 10;
         }
         return 1;
     }
     if (abilityEntry->f17) {
         if (self->listChild != 0) {
-            self->listChild->ba = 10;
+            self->listChild->confirmNonzeroResultSoundId = 10;
         }
         return 1;
     }
@@ -82,9 +78,9 @@ s32 PartyMenu_ProcessAbilitySlotSelection(PartyMenuAbilityWindowAccess *self, Pa
         }
         if (Unit_PreviewEquipmentAbilityChange(unit, abilityId) != 0) {
             if (self->listChild != 0) {
-                self->listChild->ba = 11;
+                self->listChild->confirmNonzeroResultSoundId = 11;
             }
-            self->h212 = 0xcb26;
+            self->messageId = 0xcb26;
             return 2;
         }
     }

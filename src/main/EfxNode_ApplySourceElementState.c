@@ -1,42 +1,39 @@
 #include "types.h"
+#include "efx_node.h"
 
-typedef struct F { u8 pad[0x265]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } F;
-typedef struct O { u8 pad[0xec]; F *nodeResource; } O;
-#define W(p, off) (*(s32 *)((u8 *)(p) + (off)))
+extern void Color_MultiplyRgbaBytes(u8 *out, u8 *b, u8 *c);
 
-extern void Color_MultiplyRgbaBytes(u8 *a, u8 *b, u8 *c);
-
-void EfxNode_ApplySourceElementState(O *node, u8 *sourceElement)
+void EfxNode_ApplySourceElementState(EfxNode *node, EfxElement *sourceElement)
 {
     if (sourceElement == 0) return;
-    if (node->nodeResource->b0) {
-        W(node, 0x7c) += W(sourceElement, 0x90);
-        W(node, 0x80) += W(sourceElement, 0x94);
-        W(node, 0x84) += W(sourceElement, 0x98);
-        W(node, 0x8c) += W(sourceElement, 0xa0);
-        W(node, 0x90) += W(sourceElement, 0xa4);
-        W(node, 0x94) += W(sourceElement, 0xa8);
-        W(node, 0x9c) += W(sourceElement, 0xb0);
-        W(node, 0xa0) += W(sourceElement, 0xb4);
-        W(node, 0xa4) += W(sourceElement, 0xb8);
+    if (node->nodeResource->addSourcePositionAndSteps) {
+        node->positionDelta.x += sourceElement->positionDelta.x;
+        node->positionDelta.y += sourceElement->positionDelta.y;
+        node->positionDelta.z += sourceElement->positionDelta.z;
+        node->positionDeltaStep.x += sourceElement->positionDeltaStep.x;
+        node->positionDeltaStep.y += sourceElement->positionDeltaStep.y;
+        node->positionDeltaStep.z += sourceElement->positionDeltaStep.z;
+        node->positionDeltaStepChange.x += sourceElement->positionDeltaStepChange.x;
+        node->positionDeltaStepChange.y += sourceElement->positionDeltaStepChange.y;
+        node->positionDeltaStepChange.z += sourceElement->positionDeltaStepChange.z;
     }
-    if (node->nodeResource->b1) {
-        W(node, 0xe0) = (W(node, 0xe0) * W(sourceElement, 0x1d8)) >> 12;
-        W(node, 0xe4) += W(sourceElement, 0x1dc);
-        W(node, 0xe8) += W(sourceElement, 0x1e0);
+    if (node->nodeResource->applySourceMotionValues) {
+        node->motionValue0 = (node->motionValue0 * sourceElement->motionChannel0) >> 12;
+        node->motionValue1 += sourceElement->motionChannel1;
+        node->motionValue2 += sourceElement->motionChannel2;
     }
-    if (node->nodeResource->b2) {
-        W(node, 0xac) += W(sourceElement, 0xf0);
-        W(node, 0xb0) += W(sourceElement, 0xf4);
-        W(node, 0xb4) += W(sourceElement, 0xf8);
-        W(node, 0xbc) += W(sourceElement, 0xd0);
-        W(node, 0xc0) += W(sourceElement, 0xd4);
-        W(node, 0xc4) += W(sourceElement, 0xd8);
+    if (node->nodeResource->addSourceRotationAndSteps) {
+        node->baseRotation.x += sourceElement->rotation.x;
+        node->baseRotation.y += sourceElement->rotation.y;
+        node->baseRotation.z += sourceElement->rotation.z;
+        node->rotationStep.x += sourceElement->rotationStep.x;
+        node->rotationStep.y += sourceElement->rotationStep.y;
+        node->rotationStep.z += sourceElement->rotationStep.z;
     }
-    if (node->nodeResource->b3) {
-        W(node, 0xcc) = (W(node, 0xcc) * W(sourceElement, 0x100)) >> 12;
-        W(node, 0xd0) = (W(node, 0xd0) * W(sourceElement, 0x104)) >> 12;
-        W(node, 0xd4) = (W(node, 0xd4) * W(sourceElement, 0x108)) >> 12;
+    if (node->nodeResource->multiplySourceScale) {
+        node->baseScale.x = (node->baseScale.x * sourceElement->scale.x) >> 12;
+        node->baseScale.y = (node->baseScale.y * sourceElement->scale.y) >> 12;
+        node->baseScale.z = (node->baseScale.z * sourceElement->scale.z) >> 12;
     }
-    if (node->nodeResource->b4) Color_MultiplyRgbaBytes((u8 *)node + 0xdc, (u8 *)node + 0xdc, sourceElement + 0x1d0);
+    if (node->nodeResource->multiplySourceColor) Color_MultiplyRgbaBytes(node->colorModulation.channels, node->colorModulation.channels, sourceElement->colorModulation.channels);
 }

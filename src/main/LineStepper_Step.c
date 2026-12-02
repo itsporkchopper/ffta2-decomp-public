@@ -1,32 +1,32 @@
 #include "types.h"
 
 typedef struct {
-    s16 x0, y0, x1, y1;
-    s16 sx, sy;
-    s16 dx, dy;
-    s16 err, half, cnt;
+    s16 currentX, currentY, x1, y1;
+    s16 stepX, stepY;
+    s16 deltaX, deltaY;
+    s16 error, halfDeltaY, remainingSteps;
 } L;
 
-void LineStepper_Step(L *l)
+void LineStepper_Step(L *stepper)
 {
-    if (l->cnt <= 0) {
+    if (stepper->remainingSteps <= 0) {
         return;
     }
-    l->cnt--;
-    l->y0 = l->y0 + l->sy;
-    l->err = l->err + l->dx;
+    stepper->remainingSteps--;
+    stepper->currentY = stepper->currentY + stepper->stepY;
+    stepper->error = stepper->error + stepper->deltaX;
     goto cond;
 body:
-    l->x0 = l->x0 + l->sx;
-    l->err = l->err - l->dy;
+    stepper->currentX = stepper->currentX + stepper->stepX;
+    stepper->error = stepper->error - stepper->deltaY;
 cond:
-    if (l->err >= l->dy) goto body;
-    if (l->half <= 0) {
+    if (stepper->error >= stepper->deltaY) goto body;
+    if (stepper->halfDeltaY <= 0) {
         return;
     }
-    if (l->err < l->half) {
+    if (stepper->error < stepper->halfDeltaY) {
         return;
     }
-    l->err = l->err - l->dy;
-    l->x0 = l->x0 + l->sx;
+    stepper->error = stepper->error - stepper->deltaY;
+    stepper->currentX = stepper->currentX + stepper->stepX;
 }

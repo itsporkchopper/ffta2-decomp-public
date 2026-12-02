@@ -1,23 +1,10 @@
 #include "types.h"
-typedef struct { u8 p[0x1a4]; u32 renderAsTransformedQuad : 1; } EfxTransformedQuadResourceFlagView;
-typedef struct {
-    u8 p0[0x10]; EfxTransformedQuadResourceFlagView *elementResource;
-    u8 p14[0xdc];
-    s32 rotationXIndex, rotationYIndex, rotationZIndex;
-    u8 pf[0x4];
-    s32 scaleXFx12, scaleYFx12, scaleZFx12;
-    u8 p10c[0xc8];
-    u8 red, green, blue, alpha;
-    u8 p1d8[0x20];
-    s32 translationXFx12, translationYFx12, translationZFx12;
-    u8 p204[4];
-    s32 depthSortOffset;
-} EfxTransformedQuadElementView;
-typedef struct { u32 polygonMode; u8 polygonAlpha; u32 c, textureFormat, e, textureWidthCode, textureHeightCode, h, i, j, textureAddress, l, m; } EfxTransformedQuadMaterialView;
+#include "efx_element.h"
+typedef struct { u32 polygonMode; u8 polygonAlpha; u32 c, textureFormat, textureCoordinateGenerationMode, textureWidthCode, textureHeightCode, textureRepeatMode, textureFlipMode, transparentPaletteZero, textureAddress, l, m; } EfxTransformedQuadMaterialView;
 typedef struct { s16 coordinates[12]; } EfxQuadVertexPositionsS16;
 typedef struct { s32 textureCoordinates[12]; } EfxQuadTextureCoordinateWords;
 typedef struct { s32 elementsFx12[16]; } EfxQuadMatrix44Fx12;
-extern s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern void MTX_RotX44_(EfxQuadMatrix44Fx12 *, s32, s32);
 extern void MTX_RotY44_(EfxQuadMatrix44Fx12 *, s32, s32);
 extern void MTX_RotZ44_(EfxQuadMatrix44Fx12 *, s32, s32);
@@ -27,7 +14,7 @@ extern void MTX_Concat44(EfxQuadMatrix44Fx12 *, void *, void *);
 extern void MTX_ScaleApply44(void *, void *, s32, s32, s32);
 extern void Graphics_QueueTexturedFourVertexPrimitive(EfxTransformedQuadMaterialView *, void *, EfxQuadVertexPositionsS16 *, u32, EfxQuadTextureCoordinateWords *, u32, u32, u32, u32, u32, u32, u32);
 #pragma opt_propagation off
-void EfxElement_DrawTransformed3DQuad(EfxTransformedQuadElementView *element)
+void EfxElement_DrawTransformed3DQuad(EfxDualScreen3DElement *element)
 {
     EfxTransformedQuadMaterialView quadMaterial;
     EfxQuadVertexPositionsS16 quadVertices;
@@ -35,19 +22,19 @@ void EfxElement_DrawTransformed3DQuad(EfxTransformedQuadElementView *element)
     EfxQuadMatrix44Fx12 quadTransform, rotationXMatrix, rotationYMatrix, rotationZMatrix;
     u16 vertexColorRgb555;
     s32 sinCosTableIndex, cosineFx12, sineFx12;
-    if (element->elementResource->renderAsTransformedQuad == 0) return;
-    if (element->alpha <= 1) return;
-    vertexColorRgb555 = element->red | (element->green << 5) | (element->blue << 10);
+    if (((EfxDualScreen3DElementResource *)element->base.elementResource)->drawAsTransformedQuad == 0) return;
+    if (element->base.drawColor.channels[3] <= 1) return;
+    vertexColorRgb555 = element->base.drawColor.channels[0] | (element->base.drawColor.channels[1] << 5) | (element->base.drawColor.channels[2] << 10);
     quadMaterial.polygonMode = 0;
-    quadMaterial.polygonAlpha = element->alpha;
+    quadMaterial.polygonAlpha = element->base.drawColor.channels[3];
     quadMaterial.c = 0;
     quadMaterial.textureFormat = 7;
-    quadMaterial.e = 0;
+    quadMaterial.textureCoordinateGenerationMode = 0;
     quadMaterial.textureWidthCode = 5;
     quadMaterial.textureHeightCode = 5;
-    quadMaterial.h = 3;
-    quadMaterial.i = 0;
-    quadMaterial.j = 0;
+    quadMaterial.textureRepeatMode = 3;
+    quadMaterial.textureFlipMode = 0;
+    quadMaterial.transparentPaletteZero = 0;
     quadMaterial.textureAddress = 0;
     quadVertices.coordinates[0] = -0x147a;
     quadVertices.coordinates[1] = 0xf5c;
@@ -73,19 +60,19 @@ void EfxElement_DrawTransformed3DQuad(EfxTransformedQuadElementView *element)
     quadTextureCoordinates.textureCoordinates[9] = 0x100000;
     quadTextureCoordinates.textureCoordinates[10] = 0;
     quadTextureCoordinates.textureCoordinates[11] = 0;
-    cosineFx12 = gFxSinCosFirstQuadrantView[((s32)(u16)element->rotationXIndex >> 4) * 2 + 1]; sineFx12 = gFxSinCosFirstQuadrantView[((s32)(u16)element->rotationXIndex >> 4) * 2];
+    cosineFx12 = gFxSinCosTable[((s32)(u16)element->base.rotation.x >> 4) * 2 + 1]; sineFx12 = gFxSinCosTable[((s32)(u16)element->base.rotation.x >> 4) * 2];
     MTX_RotX44_(&rotationXMatrix, sineFx12, cosineFx12);
-    sinCosTableIndex = ((s32)(u16)element->rotationYIndex >> 4) * 2;
-    cosineFx12 = gFxSinCosFirstQuadrantView[sinCosTableIndex + 1]; sineFx12 = gFxSinCosFirstQuadrantView[sinCosTableIndex];
+    sinCosTableIndex = ((s32)(u16)element->base.rotation.y >> 4) * 2;
+    cosineFx12 = gFxSinCosTable[sinCosTableIndex + 1]; sineFx12 = gFxSinCosTable[sinCosTableIndex];
     MTX_RotY44_(&rotationYMatrix, sineFx12, cosineFx12);
-    sinCosTableIndex = ((s32)(u16)element->rotationZIndex >> 4) * 2;
-    cosineFx12 = gFxSinCosFirstQuadrantView[sinCosTableIndex + 1]; sineFx12 = gFxSinCosFirstQuadrantView[sinCosTableIndex];
+    sinCosTableIndex = ((s32)(u16)element->base.rotation.z >> 4) * 2;
+    cosineFx12 = gFxSinCosTable[sinCosTableIndex + 1]; sineFx12 = gFxSinCosTable[sinCosTableIndex];
     MTX_RotZ44_(&rotationZMatrix, sineFx12, cosineFx12);
     MTX_Identity44_(&quadTransform);
-    MTX_TransApply44(&quadTransform, &quadTransform, element->translationXFx12, element->translationYFx12, element->translationZFx12);
+    MTX_TransApply44(&quadTransform, &quadTransform, element->translation.x, element->translation.y, element->translation.z);
     MTX_Concat44(&rotationXMatrix, &quadTransform, &quadTransform);
     MTX_Concat44(&rotationYMatrix, &quadTransform, &quadTransform);
     MTX_Concat44(&rotationZMatrix, &quadTransform, &quadTransform);
-    MTX_ScaleApply44(&quadTransform, &quadTransform, element->scaleXFx12, element->scaleYFx12, element->scaleZFx12);
+    MTX_ScaleApply44(&quadTransform, &quadTransform, element->base.scale.x, element->base.scale.y, element->base.scale.z);
     Graphics_QueueTexturedFourVertexPrimitive(&quadMaterial, &quadTransform, &quadVertices, vertexColorRgb555, &quadTextureCoordinates, 0x20, element->depthSortOffset, 0, 0, 0, 0, 1);
 }

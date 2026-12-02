@@ -1,0 +1,56 @@
+#include "menu_graphics_unit_strip_storage.h"
+
+// linker-alias: gMenuGraphicsFirstStripSlotXStep gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0xc .bss
+// linker-alias: gMenuGraphicsFirstStripSlotXStepResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0xe .bss
+// linker-alias: gMenuGraphicsFirstStripSlotStatusIconStatePrefix gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x10 .bss
+// linker-alias: gMenuGraphicsFirstStripSlotStatusIconResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x29 .bss
+// linker-alias: gMenuGraphicsFirstStripSlotAffineIndex gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x2c .bss
+// linker-alias: gMenuGraphicsFirstStripSlotAlternateSpriteVariantFlagBase gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x2d .bss
+// linker-alias: gMenuGraphicsUnitStripSlotsAfterFirstStorage gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x30 .bss
+// linker-alias: gMenuGraphicsUnitStripStateCode gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1b0 .bss
+// linker-alias: gMenuGraphicsUnitStripScrollRequestMode gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1b4 .bss
+// linker-alias: gMenuGraphicsUnitStripScaleFx12 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1b8 .bss
+// linker-alias: gMenuGraphicsUnitStripScaleStepFx12 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1bc .bss
+// linker-alias: gMenuGraphicsUnitStripSecondaryScaleState gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1c0 .bss
+// linker-alias: gMenuGraphicsUnitListTransitionHeader gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1c8 .bss
+// linker-alias: gMenuGraphicsUnitListTransitionHeaderResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1ca .bss
+// linker-alias: gMenuGraphicsUnitListTransitionPayload gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x1cc .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftActive gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x22c .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftActiveResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x22d .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftMode gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x230 .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftUnits gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x234 .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftStepCount gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x258 .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftStepIndex gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x259 .bss
+// linker-alias: gMenuGraphicsFirstQueuedUnitStripShiftStepIndexResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x25a .bss
+// linker-alias: gMenuGraphicsQueuedUnitStripShiftRequests1To19 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x25c .bss
+// linker-alias: gMenuGraphicsQueuedUnitStripShiftRequest20Prefix gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x5ec .bss
+// linker-alias: gMenuGraphicsQueuedUnitStripShiftRequests20To23TailStorage gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x600 .bss
+// linker-alias: gMenuGraphicsUnitPropertyIconStates gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6ac .bss
+// linker-alias: gMenuGraphicsUnitPropertyIconStatesResetGap gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6b5 .bss
+// linker-alias: gMenuGraphicsPropertyIconCachedUnit gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6b8 .bss
+// linker-alias: gMenuGraphicsUnitStripCenterScaleAdvanceGate gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6bc .bss
+// linker-alias: gMenuGraphicsUnitStripSelectedOrderPosition gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6c0 .bss
+// linker-alias: gMenuGraphicsUnitStripCachedDigitOrderPosition gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6c1 .bss
+// linker-alias: gMenuGraphicsUnitDetailTextCacheKey gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6c2 .bss
+// linker-alias: gMenuGraphicsUnitStripTensDigitTileIndex gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6c4 .bss
+// linker-alias: gMenuGraphicsUnitStripOnesDigitTileIndex gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6c8 .bss
+// linker-alias: gMenuGraphicsStatusTextObjectId gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6cc .bss
+// linker-alias: gMenuGraphicsDetailTextObjectId gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6d0 .bss
+// linker-alias: gMenuGraphicsCachedStatusIconFlag gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6d4 .bss
+// linker-alias: gMenuGraphicsUnitStripRefreshDelay gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6d5 .bss
+// linker-alias: gMenuGraphicsUnitStripDisplayMode gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6d6 .bss
+// linker-alias: gMenuGraphicsUnitStripMarkerState gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6d7 .bss
+// linker-alias: gMenuGraphicsUnitStripFlagOneStorage gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6db .bss
+// linker-alias: gMenuGraphicsCollectedUnitStripUnits gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x6f4 .bss
+// linker-alias: gMenuGraphicsCollectedUnitStripEntryFlagBytes gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x754 .bss
+// linker-alias: gMenuGraphicsUnitStripCountAndPreviewBytes gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x76c .bss
+// linker-alias: gMenuGraphicsFirstUnitPreviewState gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x770 .bss
+// linker-alias: gMenuGraphicsFirstUnitPreviewUnit gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x774 .bss
+// linker-alias: gMenuGraphicsFirstUnitPreviewSpriteYFx12 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x778 .bss
+// linker-alias: gMenuGraphicsFirstUnitPreviewSpriteYStepFx12 gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x77c .bss
+// linker-alias: gMenuGraphicsFirstUnitPreviewReadAndTransferState gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x780 .bss
+// linker-alias: gMenuGraphicsUnitPreviewArrayTailStorage gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x790 .bss
+// linker-alias: gMenuGraphicsUnitPreviewTaskHandle gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x860 .bss
+// linker-alias: gMenuGraphicsUnitStripControlFlags gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix 0x864 .bss
+
+MenuGraphicsUnitStripStorage gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;

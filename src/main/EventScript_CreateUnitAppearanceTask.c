@@ -1,17 +1,16 @@
+#include "event_script_context.h"
 #include "types.h"
-typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[0x18]; u8 f26, f27, f28, f29; } O;
-typedef struct { u8 pad[8]; O *o; } R;
-extern R *EventScript_CreateTask(u32 a, void *b, s32 c, u32 *d);
-extern void EventScript_UpdateUnitAppearanceTask(void);
-R *EventScript_CreateUnitAppearanceTask(u32 *a, u32 b, u8 c, u8 d, u8 e, u8 f)
+#include "event_script_task.h"
+extern void EventScript_UpdateUnitAppearanceTask(TaskRecord *task);
+TaskRecord *EventScript_CreateUnitAppearanceTask(struct EventScriptContext *eventContext, u32 unit, u8 appearanceKind, u8 requestedStartValue, u8 endValue, u8 stepCount)
 {
-    R *r = EventScript_CreateTask(0x2c, EventScript_UpdateUnitAppearanceTask, *(s16 *)a[1], a);
-    O *o = r->o;
-    o->f8 = b;
-    o->fd = 0;
-    o->f26 = c;
-    o->f27 = d;
-    o->f28 = e;
-    o->f29 = f;
-    return r;
+    TaskRecord *task = EventScript_CreateTask(0x2c, EventScript_UpdateUnitAppearanceTask, eventContext->task->id, eventContext);
+    EventScriptTaskContext *appearanceContext = task->context;
+    appearanceContext->unit = unit;
+    appearanceContext->state = 0;
+    appearanceContext->unitAppearance.appearanceKind = appearanceKind;
+    appearanceContext->unitAppearance.requestedStartValue = requestedStartValue;
+    appearanceContext->unitAppearance.endValue = endValue;
+    appearanceContext->unitAppearance.stepCount = stepCount;
+    return task;
 }

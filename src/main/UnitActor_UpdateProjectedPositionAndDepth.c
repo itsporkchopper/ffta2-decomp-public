@@ -1,48 +1,58 @@
-#include "types.h"
-typedef struct { s16 x, y, z; } V;
-typedef struct { s16 a, b; } T;
-extern const T gUnitActorFirstDepthCornerXOffset[];
-extern const T gUnitActorDepthCornerOffsetTail[];
-extern void Map_ProjectWorldPositionVector(V *, V *);
-extern s32 Map_GetWorldPositionDepthOffsetThunk(V *);
-extern u32 UnitActor_GetUnit(u8 *);
+#include "map_projection.h"
+#include "unit_actor.h"
+
+/* Interleaved X and Z offsets. The tail begins at the first Z. */
+extern const s16 gUnitActorFirstDepthCornerXOffset[4];
+extern const s16 gUnitActorDepthCornerOffsetTail[3];
+extern u32 UnitActor_GetUnit(UnitActor *actor);
 extern BOOL Unit_UsesThreeByThreeFootprint(u32);
-typedef struct { u8 pad[0xc8]; u8 f_c8[4]; s16 fcc; s16 fce[2]; V fd2; } O;
-void UnitActor_UpdateProjectedPositionAndDepth(O *o, s32 x, s32 y, s32 z, s32 e)
+
+/* Keep one loop index for the corner tables and the output array. */
+#pragma opt_strength_reduction off
+void UnitActor_UpdateProjectedPositionAndDepth(UnitActor *actor, s32 worldX, s32 worldHeight,
+    s32 worldZ, u32 applySplashDepthBias, s16 *drawCornerDepths)
 {
-    struct { V a; V b; } l;
+    struct {
+        SpriteInstanceVec3 projectedPosition;
+        SpriteInstanceVec3 cornerWorldPosition;
+    } scratch;
     u32 i;
-    if (x == o->fd2.x && z == o->fd2.z && y == o->fd2.y) return;
-    o->fd2.x = x;
-    o->fd2.y = y;
-    o->fd2.z = z;
-    Map_ProjectWorldPositionVector((V *)o->f_c8, &o->fd2);
-    if (Unit_UsesThreeByThreeFootprint(UnitActor_GetUnit((u8 *)o)) == 0 || e != 0) {
-        s32 k;
-        o->fcc = o->fcc + Map_GetWorldPositionDepthOffsetThunk(&o->fd2);
-        if (e != 0) k = 1; else k = -3;
-        o->fcc = o->fcc + k;
+    if (worldX == actor->groundEffectWorldPosition.x && worldZ == actor->groundEffectWorldPosition.z
+        && worldHeight == actor->groundEffectWorldPosition.y) return;
+    actor->groundEffectWorldPosition.x = worldX;
+    actor->groundEffectWorldPosition.y = worldHeight;
+    actor->groundEffectWorldPosition.z = worldZ;
+    Map_ProjectWorldPositionVector(actor->groundEffectProjectedPosition.components,
+        actor->groundEffectWorldPosition.components);
+    if (Unit_UsesThreeByThreeFootprint(UnitActor_GetUnit(actor)) == 0 || applySplashDepthBias != 0) {
+        s32 depthBias;
+        actor->groundEffectProjectedPosition.z = actor->groundEffectProjectedPosition.z + Map_GetWorldPositionDepthOffsetThunk(actor->groundEffectWorldPosition.components);
+        if (applySplashDepthBias != 0) depthBias = 1; else depthBias = -3;
+        actor->groundEffectProjectedPosition.z = actor->groundEffectProjectedPosition.z + depthBias;
         return;
     }
-    l.b.x = o->fd2.x + 0x20;
-    l.b.z = o->fd2.z + 0x20;
-    l.b.y = o->fd2.y;
-    Map_ProjectWorldPositionVector(&l.a, &l.b);
-    l.a.z = l.a.z + Map_GetWorldPositionDepthOffsetThunk(&l.b);
-    l.a.z = l.a.z - 3;
-    o->fcc = l.a.z;
+    scratch.cornerWorldPosition.x = actor->groundEffectWorldPosition.x + 0x20;
+    scratch.cornerWorldPosition.z = actor->groundEffectWorldPosition.z + 0x20;
+    scratch.cornerWorldPosition.y = actor->groundEffectWorldPosition.y;
+    Map_ProjectWorldPositionVector(scratch.projectedPosition.components, scratch.cornerWorldPosition.components);
+    scratch.projectedPosition.z = scratch.projectedPosition.z + Map_GetWorldPositionDepthOffsetThunk(scratch.cornerWorldPosition.components);
+    scratch.projectedPosition.z = scratch.projectedPosition.z - 3;
+    actor->groundEffectProjectedPosition.z = scratch.projectedPosition.z;
     i = 0;
     goto cond;
 body:
     {
-        l.b.x = o->fd2.x + gUnitActorFirstDepthCornerXOffset[i].a;
-        l.b.z = o->fd2.z + gUnitActorDepthCornerOffsetTail[i].a;
-        Map_ProjectWorldPositionVector(&l.a, &l.b);
-        l.a.z = l.a.z + Map_GetWorldPositionDepthOffsetThunk(&l.b);
-        l.a.z = l.a.z - 3;
-        o->fce[i] = l.a.z;
+        scratch.cornerWorldPosition.x = actor->groundEffectWorldPosition.x + gUnitActorFirstDepthCornerXOffset[i * 2];
+        scratch.cornerWorldPosition.z = actor->groundEffectWorldPosition.z + gUnitActorDepthCornerOffsetTail[i * 2];
+        Map_ProjectWorldPositionVector(scratch.projectedPosition.components, scratch.cornerWorldPosition.components);
+        scratch.projectedPosition.z = scratch.projectedPosition.z + Map_GetWorldPositionDepthOffsetThunk(scratch.cornerWorldPosition.components);
+        scratch.projectedPosition.z = scratch.projectedPosition.z - 3;
+        actor->groundEffectCornerDepths[i] = scratch.projectedPosition.z;
         i++;
     }
 cond:
     if (i < 2) goto body;
 }
+
+// linker-alias: gUnitActorDepthCornerOffsetTail gUnitActorFirstDepthCornerXOffset 2 .rodata
+const s16 gUnitActorFirstDepthCornerXOffset[4] = { 0, 32, 32, 0 };

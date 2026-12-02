@@ -1,6 +1,6 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-u8 *EfxCommand_GetEntryBody(u8 *p)
+u32 EfxCommand_GetEntryBody(EfxCommandEntryPrefix *entry, u32 unusedRelocationAddress)
 {
-    return p + 0x10;
+    return (u32)entry + sizeof(EfxScheduledCommandEntry);
 }

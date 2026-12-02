@@ -1,11 +1,12 @@
 #include "types.h"
-extern void UnitActor_GetTilePosition(void *o, u8 *a, u8 *b);
-void UnitActor_GetEffectiveTilePosition(u8 *o, u8 *a, u8 *b)
+#include "unit_actor.h"
+extern void UnitActor_GetTilePosition(void *actor, u8 *tileXOut, u8 *tileYOut);
+void UnitActor_GetEffectiveTilePosition(UnitActor *actor, u8 *tileXOut, u8 *tileYOut)
 {
-    if (*(u8 **)(o + 0x70) != 0) {
-        *a = *(s16 *)(*(u8 **)(o + 0x70) + 0x14) / 32;
-        *b = *(s16 *)(*(u8 **)(o + 0x70) + 0x18) / 32;
+    if (actor->positionSource != 0) {
+        *tileXOut = ((SpriteInstance *)actor->positionSource)->worldX / 32;
+        *tileYOut = ((SpriteInstance *)actor->positionSource)->worldZ / 32;
     } else {
-        UnitActor_GetTilePosition(o, a, b);
+        UnitActor_GetTilePosition(actor, tileXOut, tileYOut);
     }
 }

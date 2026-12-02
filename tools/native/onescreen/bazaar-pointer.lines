@@ -1,0 +1,24 @@
+# fixture: bazaar
+# Appended to the bazaar fixture at frame 4560 (the group list, row 0).
+# Click row 1, click row 0 twice (A: the loot picker), click the selected
+# loot row (A: slot 0 filled), click the second tab (the Flora slot), click
+# its loot (A: the recipe matches and the trade prompt opens).
+4570 dumpref 02139b40 1715 1 expect:00
+4580 pointer 100 88
+4582 pointer -
+4640 dumpref 02139b40 1715 1 expect:01
+4650 pointer 100 72
+4652 pointer -
+4700 dumpref 02139b40 1715 1 expect:00
+4710 pointer 100 72
+4712 pointer -
+4820 dumpref 02139b40 0 4 expect:01000000
+4830 pointer 100 84
+4832 pointer -
+4900 dumpref 02139b40 18b5 1 expect:00
+4910 pointer 95 40
+4912 pointer -
+5000 dumpref 02139b40 18b5 1 expect:01
+5010 pointer 100 84
+5012 pointer -
+5120 dumpref 02139b40 18ba 2 expect:4501

@@ -33,4 +33,4 @@ gCurrentTransformYRow kind:bss addr:0x027e1338
 gCurrentTransformZRow kind:bss addr:0x027e1348
 gCurrentTransformTranslationRow kind:bss addr:0x027e1358
 gEfxResourceRelocationBaseScratch kind:bss addr:0x027e1368
-gEfxResourceRelocationBaseScratchUnreferencedStorage kind:bss addr:0x027e136c
+gEfxResourceRelocationBaseScratchUnreferencedStorage kind:bss(size=0x14) addr:0x027e136c

@@ -1,38 +1,31 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct R {
-    u8 pad0[4];
-    s16 s4;
-    s16 s6;
-    u16 u8;
-    u16 ua;
-} R;
 
-typedef struct G {
+typedef struct WorldMapMiniRuntimeStatePrefix {
     u8 pad[0x1c];
-    u32 f1c;
-} G;
+    u32 mapLayoutId;
+} WorldMapMiniRuntimeStatePrefix;
 
-extern G *gWorldMapMiniRuntimeState;
-extern R *UiElements_BuildFromLayout(void *, u32, u32, void *);
+extern WorldMapMiniRuntimeStatePrefix *gWorldMapMiniRuntimeState;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
 
-s32 WorldMapMini_HandleBaseWindowMessage(u8 *a, u32 *b)
+s32 WorldMapMini_HandleBaseWindowMessage(u8 *object, u32 *message)
 {
-    if (*b == 1) {
-        R *r;
-        u32 f = gWorldMapMiniRuntimeState->f1c;
-        if (a == 0) {
-            r = 0;
+    if (*message == 1) {
+        UiLayoutHeader *layoutHeader;
+        u32 mapLayoutId = gWorldMapMiniRuntimeState->mapLayoutId;
+        if (object == 0) {
+            layoutHeader = 0;
         } else {
-            r = UiElements_BuildFromLayout(a + 0x24, f, 0, a);
+            layoutHeader = UiElements_BuildFromLayout(&((UiObj *)object)->elementStorage, mapLayoutId, 0, object);
         }
-        UiObj_SetRect(a, r->s4, r->s6, r->u8, r->ua);
-        UiObj_ShowTree(a);
+        UiObj_SetRect(object, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        UiObj_ShowTree(object);
     } else {
-        return Stub_ReturnZero(a, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }

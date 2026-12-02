@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const s32 gWorldMapDirectionSequences[];
+s32 gWorldMapDirectionSequences[8] = { 7, 2, 8, 4, 6, 1, 5, 3 };
 extern double atan2(double a, double b);
 
 s32 WorldMap_GetDirectionSequence(float targetX, float targetY, float originX, float originY)
@@ -8,12 +8,12 @@ s32 WorldMap_GetDirectionSequence(float targetX, float targetY, float originX, f
     float step;
     float angle;
     float sectorLowerBound;
-    s32 i;
+    s32 directionSectorIndex;
     double deltaY = targetY - originY;
     double deltaX = targetX - originX;
     angle = atan2(deltaY, deltaX);
     sectorLowerBound = -2.748893f;
-    i = 0;
+    directionSectorIndex = 0;
     step = 0.785398f;
     goto test;
 body:
@@ -23,10 +23,10 @@ body:
             goto done;
         }
         sectorLowerBound = sectorLowerBound + step;
-        i++;
+        directionSectorIndex++;
     }
 test:
-    if (i < 7) goto body;
+    if (directionSectorIndex < 7) goto body;
 done:
-    return gWorldMapDirectionSequences[i];
+    return gWorldMapDirectionSequences[directionSectorIndex];
 }

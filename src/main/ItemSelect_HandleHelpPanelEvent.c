@@ -1,12 +1,11 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct { u16 a, b; } ItemHelpPanelTransitionHalfwordPair;
 
 typedef struct { ItemHelpPanelTransitionHalfwordPair transitionHalfwordPairs[4]; } ItemHelpPanelTransitionPairStorage;
 
 typedef struct {
-    u8 pad[0x24];
-    u8 f24[0x58];
+    UiObj base;
     u8 itemSelectObjectKind;
     u8 pad7d[3];
     u32 ready : 1;
@@ -27,17 +26,10 @@ typedef struct {
     void *layoutResource;
 } ItemHelpPanelCreationArgsView;
 
-typedef struct {
-    u8 pad[4];
-    s16 layoutOriginX;
-    s16 layoutOriginY;
-    u16 layoutWidth;
-    u16 layoutHeight;
-} ItemHelpPanelLayoutHeaderPrefixView;
 
 extern const ItemHelpPanelTransitionPairStorage gItemSelectHelpPanelTransitionStorage;
 
-extern ItemHelpPanelLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, void *parentObject);
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, void *parentObject);
 extern void ItemSelect_SetItemHelp(void *helpPanel, u32 itemId);
 extern void UiObj_SetRect(void *object, s16 xPosition, s16 yPosition, s32 width, u16 height);
 extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
@@ -51,7 +43,7 @@ u32 ItemSelect_HandleHelpPanelEvent(ItemHelpPanelStatePrefixView *helpPanel, Ite
     switch (message->messageId) {
     case 1: {
         ItemHelpPanelCreationArgsView *creationArgs;
-        ItemHelpPanelLayoutHeaderPrefixView *layoutHeader;
+        UiLayoutHeader *layoutHeader;
         ItemHelpPanelTransitionPairStorage transitionPair;
         void *layoutResource;
         creationArgs = (ItemHelpPanelCreationArgsView *)message->argument0;
@@ -60,11 +52,11 @@ u32 ItemSelect_HandleHelpPanelEvent(ItemHelpPanelStatePrefixView *helpPanel, Ite
         if (helpPanel == 0) {
             layoutHeader = 0;
         } else {
-            layoutHeader = UiElements_BuildFromLayout(helpPanel->f24, layoutResource, 0x14, helpPanel);
+            layoutHeader = UiElements_BuildFromLayout(&helpPanel->base.elementStorage, layoutResource, 0x14, helpPanel);
         }
         *(u32 *)((u8 *)helpPanel + 0x80) = 0;
         ItemSelect_SetItemHelp(helpPanel, creationArgs->itemId);
-        UiObj_SetRect(helpPanel, layoutHeader->layoutOriginX, layoutHeader->layoutOriginY, layoutHeader->layoutWidth, layoutHeader->layoutHeight);
+        UiObj_SetRect(helpPanel, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
         transitionPair = gItemSelectHelpPanelTransitionStorage;
         UiObj_ConfigureTransitions(helpPanel, &transitionPair);
         UiObj_ShowTree(helpPanel);
@@ -90,3 +82,5 @@ u32 ItemSelect_HandleHelpPanelEvent(ItemHelpPanelStatePrefixView *helpPanel, Ite
     }
     return 0;
 }
+
+const ItemHelpPanelTransitionPairStorage gItemSelectHelpPanelTransitionStorage = { { { 15, 0 }, { 96, 0 }, { 6, 0 }, { 96, 0 } } };

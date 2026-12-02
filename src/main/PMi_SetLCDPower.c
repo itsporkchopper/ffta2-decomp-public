@@ -2,39 +2,39 @@
 
 typedef struct {
     u8 pad[0x10];
-    u32 f10;
-} T;
+    u32 lcdOffTimestamp;
+} PowerManagementState;
 
-extern T gPowerManagementState;
+extern PowerManagementState gPowerManagementState;
 extern u32 PMi_SetLED(u32);
 extern u32 PMi_SetLEDAsync(u32, u32, u32);
 
-u32 PMi_SetLCDPower(u32 a, u32 b, u32 c, u32 d)
+u32 PMi_SetLCDPower(u32 a, u32 ledPattern, u32 c, u32 synchronous)
 {
     if (a != 0) {
         if (a == 1) {
             if (c == 0) {
-                if (*(u32 *)0x27ffc3c - gPowerManagementState.f10 <= 7) {
+                if (*(u32 *)0x27ffc3c - gPowerManagementState.lcdOffTimestamp <= 7) {
                     return 0;
                 }
             }
-            if (b != 0) {
-                if (d != 0) {
-                    PMi_SetLED(b);
+            if (ledPattern != 0) {
+                if (synchronous != 0) {
+                    PMi_SetLED(ledPattern);
                 } else {
-                    PMi_SetLEDAsync(b, 0, 0);
+                    PMi_SetLEDAsync(ledPattern, 0, 0);
                 }
             }
             *(vu16 *)0x4000304 |= 1;
         }
     } else {
         *(vu16 *)0x4000304 &= ~1;
-        gPowerManagementState.f10 = *(u32 *)0x27ffc3c;
-        if (b != 0) {
-            if (d != 0) {
-                PMi_SetLED(b);
+        gPowerManagementState.lcdOffTimestamp = *(u32 *)0x27ffc3c;
+        if (ledPattern != 0) {
+            if (synchronous != 0) {
+                PMi_SetLED(ledPattern);
             } else {
-                PMi_SetLEDAsync(b, 0, 0);
+                PMi_SetLEDAsync(ledPattern, 0, 0);
             }
         }
     }

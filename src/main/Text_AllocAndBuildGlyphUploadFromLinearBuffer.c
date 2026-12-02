@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 Text_CountExpandedUnits(void);
-extern s32 GraphicsHeap_GetAndAdvanceGlyphUploadCursor(s32 a);
-extern void Text_BuildGlyphUpload(s32 r, s32 a, s32 c, s32 z);
+extern s32 Text_CountExpandedUnits(u8 *text);
+extern s32 GraphicsHeap_GetAndAdvanceGlyphUploadCursor(s32 n);
+extern u8 *Text_BuildGlyphUpload(s32 destination, s32 text, s32 unused, s32 z);
 
-void Text_AllocAndBuildGlyphUploadFromLinearBuffer(s32 a, s32 *out, s32 c)
+u8 *Text_AllocAndBuildGlyphUploadFromLinearBuffer(s32 encodedText, s32 *out, s32 glyphBuildArgument)
 {
-    s32 n = Text_CountExpandedUnits();
-    Text_BuildGlyphUpload(*out = GraphicsHeap_GetAndAdvanceGlyphUploadCursor(n << 6), a, c, 0);
+    s32 expandedUnitCount = Text_CountExpandedUnits(encodedText);
+    return Text_BuildGlyphUpload(*out = GraphicsHeap_GetAndAdvanceGlyphUploadCursor(expandedUnitCount << 6), encodedText, glyphBuildArgument, 0);
 }

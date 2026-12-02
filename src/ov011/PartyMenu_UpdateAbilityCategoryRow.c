@@ -1,28 +1,24 @@
-#include "types.h"
+#include "ui_element.h"
 
 typedef struct {
     u8 pad0[0x88];
-    u32 w88;
+    u32 labelText;
     u16 h8c;
-    u16 h8e;
+    u16 categoryCode;
     s32 f0 : 1;
     s32 f1 : 1;
-} Ent;
+} PartyMenuAbilityCategoryRowAccess;
 
-typedef struct {
-    u8 pad0[8];
-    u32 w8;
-} Obj;
 
 typedef struct {
     u8 pad0[0x7c];
-    void *rec;
+    void *listChild;
     u8 pad80[0x218 - 0x80];
-    Ent *tab;
-} Self;
+    PartyMenuAbilityCategoryRowAccess *rows;
+} PartyMenuAbilityCategoryWindowAccess;
 
 extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
-extern Obj *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
 extern void UiText_SetColor(void *, s32);
@@ -30,37 +26,37 @@ extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
 extern void UiImage_SetPaletteIndex(void *, s32);
 
-s32 PartyMenu_UpdateAbilityCategoryRow(Self *self, void *a, s32 b, s32 c) {
-    Ent *e = &self->tab[c];
-    Obj *o;
-    s32 z;
-    u32 v;
-    z = 0;
-    UiList_UpdateSelectedRowMarker(self->rec, b, c);
-    o = UiElement_FindById(a, 8);
-    UiText_SetString(o, e->w88, z);
-    if (e->f0 && !e->f1) {
-        o->w8 |= 0x8000000;
+s32 PartyMenu_UpdateAbilityCategoryRow(PartyMenuAbilityCategoryWindowAccess *self, void *rowElements, s32 unused, s32 rowIndex) {
+    PartyMenuAbilityCategoryRowAccess *row = &self->rows[rowIndex];
+    UiElement *element;
+    s32 paletteIndex;
+    u32 textureRectIndex;
+    paletteIndex = 0;
+    UiList_UpdateSelectedRowMarker(self->listChild, unused, rowIndex);
+    element = UiElement_FindById(rowElements, 8);
+    UiText_SetString(element, row->labelText, paletteIndex);
+    if (row->f0 && !row->f1) {
+        element->flagsWord |= UI_ELEMENT_FLAG_DIMMED;
     } else {
-        o->w8 &= ~0x8000000;
+        element->flagsWord &= ~UI_ELEMENT_FLAG_DIMMED;
     }
-    if (e->f0 && e->f1) {
-        UiText_SetColor(o, UiColor_Get(0x2a));
+    if (row->f0 && row->f1) {
+        UiText_SetColor(element, UiColor_Get(0x2a));
     } else {
-        UiText_SetColor(o, UiColor_Get(0));
+        UiText_SetColor(element, UiColor_Get(0));
     }
-    o = UiElement_FindById(a, 0xa);
-    v = UiImage_GetDescriptorTextureRectIndex(o);
-    switch (e->h8e) {
+    element = UiElement_FindById(rowElements, 0xa);
+    textureRectIndex = UiImage_GetDescriptorTextureRectIndex(element);
+    switch (row->categoryCode) {
     case 0x63:
-        v = (v + 1) & 0xff;
+        textureRectIndex = (textureRectIndex + 1) & 0xff;
         break;
     case 0x64:
-        v = (v + 2) & 0xff;
-        z = 1;
+        textureRectIndex = (textureRectIndex + 2) & 0xff;
+        paletteIndex = 1;
         break;
     }
-    UiImage_SetTextureRectIndex(o, v);
-    UiImage_SetPaletteIndex(o, z);
+    UiImage_SetTextureRectIndex(element, textureRectIndex);
+    UiImage_SetPaletteIndex(element, paletteIndex);
     return 1;
 }

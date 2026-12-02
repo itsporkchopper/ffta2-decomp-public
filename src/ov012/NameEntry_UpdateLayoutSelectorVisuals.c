@@ -1,32 +1,31 @@
-#include "types.h"
+#include "name_entry_input_presets.h"
 
-typedef struct { u16 h[8]; } E;
-extern E gNameEntryFirstLayoutSelectorHiddenElementId[];
-extern E gNameEntryFirstKeyboardLayoutVariantLimit[];
+typedef struct { u16 elementIds[8]; } NameEntryLayoutElementIdRow;
+extern NameEntryLayoutElementIdRow gNameEntryFirstLayoutSelectorHiddenElementId[];
 
-extern u8 *UiElement_FindById(void *, u32);
-extern void UiElement_SetVisibleWithChildren(u8 *, u32);
+extern UiElement *UiElement_FindById(void *, u32);
+extern void UiElement_SetVisibleWithChildren(UiElement *, u32);
 
 #pragma opt_strength_reduction off
-void NameEntry_UpdateLayoutSelectorVisuals(u8 *layoutSelectorWindow)
+void NameEntry_UpdateLayoutSelectorVisuals(NameEntryLayoutSelectorWindow *layoutSelectorWindow)
 {
     s32 layoutIndex = 0;
     goto cond;
 body:
     {
-        u8 *visualElement;
-        u16 *visualElementIdPair;
-        UiElement_SetVisibleWithChildren(UiElement_FindById(layoutSelectorWindow + 0x24, gNameEntryFirstLayoutSelectorHiddenElementId[layoutIndex].h[0]), 0);
-        if (layoutIndex == layoutSelectorWindow[0x85]) {
-            visualElementIdPair = &gNameEntryFirstKeyboardLayoutVariantLimit[layoutIndex].h[4];
+        UiElement *visualElement;
+        const u16 *visualElementIdPair;
+        UiElement_SetVisibleWithChildren(UiElement_FindById(&layoutSelectorWindow->header.object.elementStorage, gNameEntryFirstLayoutSelectorHiddenElementId[layoutIndex].elementIds[0]), 0);
+        if (layoutIndex == layoutSelectorWindow->selectedLayoutIndex) {
+            visualElementIdPair = gNameEntryFirstKeyboardLayoutVariantLimit[layoutIndex].selectedElementIds;
         } else {
-            visualElementIdPair = &gNameEntryFirstKeyboardLayoutVariantLimit[layoutIndex].h[6];
+            visualElementIdPair = gNameEntryFirstKeyboardLayoutVariantLimit[layoutIndex].unselectedElementIds;
         }
-        visualElement = UiElement_FindById(layoutSelectorWindow + 0x24, (layoutIndex == *(s32 *)(layoutSelectorWindow + 0x88)) ? visualElementIdPair[1] : visualElementIdPair[0]);
-        *(u32 *)(visualElement + 8) |= 0x400000;
+        visualElement = UiElement_FindById(&layoutSelectorWindow->header.object.elementStorage, (layoutIndex == layoutSelectorWindow->focusedLayoutIndex) ? visualElementIdPair[1] : visualElementIdPair[0]);
+        visualElement->flagsWord |= UI_ELEMENT_FLAG_VISIBLE;
         layoutIndex++;
     }
 cond:
-    if (layoutIndex < 3) goto body;
+    if (layoutIndex < NAME_ENTRY_LAYOUT_COUNT) goto body;
 }
 #pragma opt_strength_reduction reset

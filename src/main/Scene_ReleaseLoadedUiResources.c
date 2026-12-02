@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void SystemData_FreeTable(s32 a);
-extern void MsgGroup_Unload(s32 a);
+extern void SystemData_FreeTable(s32 idx);
+extern void MsgGroup_Unload(s32 groupNumber);
 extern s32 Scene_GetSubmode(void);
-extern void Text_ReleaseInlineItemIconResources(s32 a);
+extern void Text_ReleaseInlineItemIconResources(s32 inlineItemIconIndex);
 extern void UiTexture_ReleaseAll(void);
 extern void UiResource_ReleaseAllLoadRequests(void);
 extern void Scene_NoopUiCleanup(void);

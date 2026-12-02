@@ -1,14 +1,9 @@
-#include "types.h"
+#include "party_menu.h"
 
-typedef struct {
-    u8 pad[0x6c];
-    void **selectedEntryRecord;
-} PartyMenuSelectionContextAccess;
-
-void *PartyMenu_GetSelectedEntry(u8 *self) {
-    PartyMenuSelectionContextAccess *context = *(PartyMenuSelectionContextAccess **)(self + 0x84);
-    if (context->selectedEntryRecord != 0) {
-        return *context->selectedEntryRecord;
+void *PartyMenu_GetSelectedEntry(PartyMenuListWindow *self) {
+    PartyMenuContext *context = self->context;
+    if (context->selectedEntry != 0) {
+        return *(void **)context->selectedEntry;
     }
     return 0;
 }

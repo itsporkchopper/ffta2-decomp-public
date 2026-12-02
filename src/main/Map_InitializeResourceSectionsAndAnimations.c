@@ -1,15 +1,11 @@
+#include "map_texture_animation.h"
 #include "types.h"
-typedef struct { u8 p0[1]; u8 frameCount; u16 frameUpdateInterval; u16 initialDelayUpdates; u8 p6[6]; u32 fc; } MapTextureAnimationDefinitionPrefixView;
-typedef struct { MapTextureAnimationDefinitionPrefixView *definition; u8 currentFrameIndex, firstFrameIndex, lastFrameIndex, b7; u16 frameUpdatesRemaining, delayUpdatesRemaining; u32 paused : 1; } MapTextureAnimationState;
-typedef struct { u8 p0[8]; u8 animationCount; u8 p9[3]; u32 definitionOffsets[1]; } MapTextureAnimationSectionView;
-typedef struct { u8 p0[8]; u16 n; u8 pad[2]; s16 xy[1]; } H1;
-typedef struct { s16 firstVertexX, firstVertexY, x2, y2; } MapQuadExtentScanPrefixView;
-typedef struct { s16 x0, y0, a, b; } Dummy;
+
 typedef struct {
     u8 p0[0x3e]; s16 minimumQuadX, minimumQuadY, maximumQuadX, maximumQuadY;
     u8 p46[0x8a];
     u8 *resourceSections[7];
-    MapTextureAnimationState *textureAnimationStates;
+    MapTextureAnimation *textureAnimationStates;
 } MapResourceSectionInitializationView;
 typedef struct { u8 p0[0x10]; u8 sectionsByteOffset; u8 sectionCount; } MapResourceHeaderPrefixView;
 extern s32 Map_FindResourceSectionType(void *);
@@ -53,20 +49,20 @@ c1:
         goto c2;
 b2:
         {
-            MapQuadExtentScanPrefixView *quadPrefix = (MapQuadExtentScanPrefixView *)(layer->resourceSections[0] + 0xc + i * 0x3c);
+            MapLayerQuad *quadPrefix = &((MapLayerQuadSection *)layer->resourceSections[0])->quads[i];
             i++;
-            if (quadPrefix->firstVertexX < layer->minimumQuadX) layer->minimumQuadX = quadPrefix->firstVertexX;
-            if (((s16 *)quadPrefix)[12] > layer->maximumQuadX) layer->maximumQuadX = ((s16 *)quadPrefix)[12];
-            if (quadPrefix->firstVertexY < layer->minimumQuadY) layer->minimumQuadY = quadPrefix->firstVertexY;
-            if (((s16 *)quadPrefix)[13] > layer->maximumQuadY) layer->maximumQuadY = ((s16 *)quadPrefix)[13];
+            if (quadPrefix->vertices[0].x < layer->minimumQuadX) layer->minimumQuadX = quadPrefix->vertices[0].x;
+            if (quadPrefix->vertices[2].x > layer->maximumQuadX) layer->maximumQuadX = quadPrefix->vertices[2].x;
+            if (quadPrefix->vertices[0].y < layer->minimumQuadY) layer->minimumQuadY = quadPrefix->vertices[0].y;
+            if (quadPrefix->vertices[2].y > layer->maximumQuadY) layer->maximumQuadY = quadPrefix->vertices[2].y;
         }
 c2:
-        if (i < *(u16 *)(layer->resourceSections[0] + 8)) goto b2;
+        if (i < ((MapLayerQuadSection *)layer->resourceSections[0])->quadCount) goto b2;
     }
     if (layer->resourceSections[4] != 0) {
-        s32 animationCount = *(u8 *)(layer->resourceSections[4] + 8);
-        MapTextureAnimationState *animationState;
-        u8 *animationSection;
+        s32 animationCount = ((MapTextureAnimationSection *)layer->resourceSections[4])->animationCount;
+        MapTextureAnimation *animationState;
+        MapTextureAnimationSection *animationSection;
         s32 animationStateByteCount = animationCount << 4;
         animationState = Mem_AllocFromHeap(6, animationStateByteCount >= 0 ? animationStateByteCount : -animationStateByteCount, 5, 1);
         MI_CpuFill8(animationState, 0, animationStateByteCount);
@@ -74,17 +70,17 @@ c2:
         layer->textureAnimationStates = animationState;
         goto c3;
 b3:
-        animationSection = ((volatile MapResourceSectionInitializationView *)layer)->resourceSections[4];
-        animationState->definition = (MapTextureAnimationDefinitionPrefixView *)(animationSection + *(u32 *)(animationSection + i * 4 + 0xc));
+        animationSection = (MapTextureAnimationSection *)((volatile MapResourceSectionInitializationView *)layer)->resourceSections[4];
+        animationState->definition = (MapTextureAnimationDefinition *)((u8 *)animationSection + animationSection->definitionOffsets[i]);
         animationState->currentFrameIndex = 0;
         animationState->firstFrameIndex = 0;
         animationState->lastFrameIndex = animationState->definition->frameCount - 1;
-        animationState->frameUpdatesRemaining = animationState->definition->frameUpdateInterval;
-        animationState->delayUpdatesRemaining = animationState->definition->initialDelayUpdates;
-        if ((animationState->definition->fc & 1) == 0) animationState->paused = 1;
+        animationState->frameTicksRemaining = animationState->definition->frameDurationTicks;
+        animationState->stepDelayRemaining = animationState->definition->initialStepDelay;
+        if ((animationState->definition->flags & MAP_TEXTURE_ANIMATION_FLAG_STARTS_RUNNING) == 0) animationState->paused = 1;
         i++;
         animationState++;
 c3:
-        if (i < *(u8 *)(layer->resourceSections[4] + 8)) goto b3;
+        if (i < ((MapTextureAnimationSection *)layer->resourceSections[4])->animationCount) goto b3;
     }
 }

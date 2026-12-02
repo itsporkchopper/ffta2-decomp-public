@@ -1,73 +1,65 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct Rec {
-    u8 pad0[4];
-    s16 f4;
-    s16 f6;
-    u16 f8;
-    u16 fa;
-} Rec;
 
-typedef struct Tbl {
-    u16 h[8];
-} Tbl;
+typedef struct UiFixedPointValueTransitionPair {
+    u16 descriptorHalfwords[8];
+} UiFixedPointValueTransitionPair;
 
-typedef struct Obj {
-    u8 pad0[0x24];
-    u8 f24[0x58];
-    u8 f7c;
+typedef struct UiFixedPointValueWindowView {
+    UiObj base;
+    u8 lifecyclePhase;
     u8 f7d;
-    u16 f7e;
-} Obj;
+    u16 fixedPointValue;
+} UiFixedPointValueWindowView;
 
-typedef struct Gl {
+typedef struct UiFixedPointValueRegistryView {
     u8 pad[0x18];
-    Obj *f18;
-} Gl;
+    UiFixedPointValueWindowView *fixedPointValueWindow;
+} UiFixedPointValueRegistryView;
 
-extern Gl gUiWindows;
+extern UiFixedPointValueRegistryView gUiWindows;
 extern void *gUiWindowSharedStatusLayoutResource;
-extern Tbl gUiWindowFixedPointValueTransitionPreset;
+extern UiFixedPointValueTransitionPair gUiWindowFixedPointValueTransitionPreset;
 
-extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
-extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void UiObj_ConfigureTransitions(Obj *o, void *t);
-extern s32 Stub_ReturnZero(Obj *o, s32 a);
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, UiFixedPointValueWindowView *parentObject);
+extern void UiObj_SetRect(UiFixedPointValueWindowView *object, s32 x, s32 y, s32 width, s32 height);
+extern void UiObj_ConfigureTransitions(UiFixedPointValueWindowView *object, void *descriptors);
+extern s32 Stub_ReturnZero(UiFixedPointValueWindowView *o, s32 a);
 
-s32 UiWindow_HandleFixedPointValueMessage(Obj *self, s32 *msg)
+s32 UiWindow_HandleFixedPointValueMessage(UiFixedPointValueWindowView *self, s32 *msg)
 {
-    Rec *r;
-    Tbl t;
-    void *g;
+    UiLayoutHeader *layoutRect;
+    UiFixedPointValueTransitionPair transitions;
+    void *layoutResource;
 
     switch (*msg) {
     case 1:
-        g = gUiWindowSharedStatusLayoutResource;
+        layoutResource = gUiWindowSharedStatusLayoutResource;
         if (self == 0) {
-            r = 0;
+            layoutRect = 0;
         } else {
-            r = UiElements_BuildFromLayout(self->f24, g, 6, self);
+            layoutRect = UiElements_BuildFromLayout(&self->base.elementStorage, layoutResource, 6, self);
         }
-        gUiWindows.f18 = self;
-        self->f7e = 0;
-        UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
-        t = gUiWindowFixedPointValueTransitionPreset;
-        UiObj_ConfigureTransitions(self, &t);
+        gUiWindows.fixedPointValueWindow = self;
+        self->fixedPointValue = 0;
+        UiObj_SetRect(self, layoutRect->originX, layoutRect->originY, layoutRect->width, layoutRect->height);
+        transitions = gUiWindowFixedPointValueTransitionPreset;
+        UiObj_ConfigureTransitions(self, &transitions);
         break;
     case 3:
-        self->f7c = 3;
+        self->lifecyclePhase = 3;
         break;
     case 5:
-        self->f7c = 4;
+        self->lifecyclePhase = 4;
         break;
     case 4:
-        self->f7c = 5;
+        self->lifecyclePhase = 5;
         break;
     case 6:
-        self->f7c = 6;
+        self->lifecyclePhase = 6;
         break;
     case 2:
-        gUiWindows.f18 = 0;
+        gUiWindows.fixedPointValueWindow = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

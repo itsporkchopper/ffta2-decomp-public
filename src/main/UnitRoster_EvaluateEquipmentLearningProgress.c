@@ -1,20 +1,20 @@
-#include "types.h"
-extern u8 *UnitRoster_GetArray(void);
-extern u32 Unit_EvaluateEquipmentLearningProgress(u8 *o, s32 a, s32 b);
+#include "unit.h"
+extern Unit *UnitRoster_GetArray(void);
+extern u32 Unit_EvaluateEquipmentLearningProgress(Unit *unit, s32 progressIncrement, s32 testOnly);
 #pragma opt_strength_reduction off
 BOOL UnitRoster_EvaluateEquipmentLearningProgress(s32 progressIncrement, s32 testOnly) {
-    u8 *unit;
+    Unit *unit;
     s32 i;
-    s32 r;
+    s32 anyUnitCompleted;
     unit = UnitRoster_GetArray();
-    r = 0;
+    anyUnitCompleted = 0;
     i = 0;
     goto cond;
 body:
-    if (Unit_EvaluateEquipmentLearningProgress(unit, progressIncrement, testOnly) != 0) r = 1;
+    if (Unit_EvaluateEquipmentLearningProgress(unit, progressIncrement, testOnly) != 0) anyUnitCompleted = 1;
     i++;
-    unit += 0x11c;
+    unit++;
 cond:
     if (i < 0x18) goto body;
-    return r;
+    return anyUnitCompleted;
 }

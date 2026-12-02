@@ -1,11 +1,10 @@
-#include "types.h"
-
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u32 BattleMapObject_IsTileAuxPlaybackAllowed(u32 *);
+#include "battle_context.h"
+#include "save_data.h"
+#include "script_vm.h"
+extern u32 BattleMapObject_IsTileAuxPlaybackAllowed(SaveMapObjectTileData *);
 extern void BattleMapObject_EnableAllTileAuxPlaybackOverrides(u8 *);
 extern void BattleMapObject_RefreshAuxPlayback(u8 *);
-extern u8 *Battle_GetContext(void);
-extern s32 ScriptVm_DispatchBuiltin(void *, u32);
+extern BattleContext *Battle_GetContext(void);
 extern const char gBattleMapObjectReadTileDataLowNibblesArgumentFormat[];
 extern const char gBattleMapObjectReadTileDataNibbleTwoArgumentFormat[];
 extern const char gBattleMapObjectReadTileDataNibbleThreeArgumentFormat[];
@@ -13,72 +12,52 @@ extern const char gBattleMapObjectReadTileDataBitSixteenArgumentFormat[];
 extern const char gBattleMapObjectIsTileAuxPlaybackAllowedArgumentFormat[];
 extern const char gBattleMapObjectReadTileDataHighByteArgumentFormat[];
 
-typedef struct {
-    u32 f0 : 4;
-    u32 f4 : 4;
-    u32 f8 : 4;
-    u32 f12 : 4;
-    u32 f16 : 4;
-    u32 f20 : 4;
-    u32 f24 : 4;
-    u32 f28 : 4;
-} Bits;
-
-typedef struct {
-    u32 pad : 16;
-    u32 f16 : 1;
-} Bit16;
-
-typedef struct {
-    u32 pad[0x82];
-    u32 f208;
-} Self;
-
-s32 BattleMapObject_DispatchScriptBuiltin(Self *self, u32 id)
+s32 BattleMapObject_DispatchScriptBuiltin(void *vmContext, u32 functionId)
 {
-    Bits *p20;
-    u32 *p1c;
-    u32 *p18;
-    Bits *a;
-    Bits *b;
-    Bit16 *c;
-    u32 *d;
-    u32 *e;
+    ScriptVm *vm = vmContext;
+    SaveMapObjectTileData *tileData;
+    u32 *nibble0Out;
+    u32 *nibble1Out;
+    SaveMapObjectTileData *nibbleTwoTileData;
+    SaveMapObjectTileData *nibbleThreeTileData;
+    SaveMapObjectTileData *bitSixteenTileData;
+    SaveMapObjectTileData *auxPlaybackTileData;
+    SaveMapObjectTileData *highByteTileData;
 
-    u32 t = id - 0xc00;
-    switch (t) {
+    u32 builtinIndex = functionId - 0xc00;
+    switch (builtinIndex) {
     case 0:
-        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataLowNibblesArgumentFormat, &p20, &p1c, &p18);
-        *p1c = p20->f0;
-        *p18 = p20->f4;
+        ScriptVm_ReadArguments(vm, gBattleMapObjectReadTileDataLowNibblesArgumentFormat, &tileData, &nibble0Out, &nibble1Out);
+        *nibble0Out = tileData->tileX;
+        *nibble1Out = tileData->tileY;
         return 2;
     case 1:
-        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataNibbleTwoArgumentFormat, &a);
-        self->f208 = a->f8;
+        ScriptVm_ReadArguments(vm, gBattleMapObjectReadTileDataNibbleTwoArgumentFormat, &nibbleTwoTileData);
+        vm->intResult = nibbleTwoTileData->auxPlaybackSelector;
         return 2;
     case 2:
-        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataNibbleThreeArgumentFormat, &b);
-        self->f208 = b->f12;
+        ScriptVm_ReadArguments(vm, gBattleMapObjectReadTileDataNibbleThreeArgumentFormat, &nibbleThreeTileData);
+        vm->intResult = nibbleThreeTileData->groupId;
         return 2;
     case 3:
-        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataBitSixteenArgumentFormat, &c);
-        self->f208 = c->f16;
+        ScriptVm_ReadArguments(vm, gBattleMapObjectReadTileDataBitSixteenArgumentFormat, &bitSixteenTileData);
+        vm->intResult = bitSixteenTileData->isAllocated;
         return 2;
     case 4:
-        ScriptVm_ReadArguments(self, gBattleMapObjectIsTileAuxPlaybackAllowedArgumentFormat, &d);
-        self->f208 = BattleMapObject_IsTileAuxPlaybackAllowed(d);
+        ScriptVm_ReadArguments(vm, gBattleMapObjectIsTileAuxPlaybackAllowedArgumentFormat, &auxPlaybackTileData);
+        vm->intResult = BattleMapObject_IsTileAuxPlaybackAllowed(auxPlaybackTileData);
         return 2;
     case 5:
-        ScriptVm_ReadArguments(self, gBattleMapObjectReadTileDataHighByteArgumentFormat, &e);
-        self->f208 = (*e) >> 24;
+        ScriptVm_ReadArguments(vm, gBattleMapObjectReadTileDataHighByteArgumentFormat, &highByteTileData);
+        vm->intResult = highByteTileData->unk_bits24;
         return 2;
     case 6:
-        BattleMapObject_EnableAllTileAuxPlaybackOverrides(Battle_GetContext() + 0xc728);
+        BattleMapObject_EnableAllTileAuxPlaybackOverrides(Battle_GetContext()->mapObjectManager);
         return 2;
     case 7:
-        BattleMapObject_RefreshAuxPlayback(Battle_GetContext() + 0xc728);
+        BattleMapObject_RefreshAuxPlayback(Battle_GetContext()->mapObjectManager);
         return 2;
     default:
-        return ScriptVm_DispatchBuiltin(self, id);
+        return ScriptVm_DispatchBuiltin(vmContext, functionId);
     }
 }

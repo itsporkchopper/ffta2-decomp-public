@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 Unit_GetProperty(u32 o, u32 m);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 extern s32 Unit_GetFirstFlagAnimationId(s32 v, s32 *out);
 static inline BOOL has(u32 o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;

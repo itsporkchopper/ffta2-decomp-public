@@ -4,7 +4,7 @@ typedef struct {
     u32 baseAddress, heapHandle;
 } E;
 extern E *Mem_GetHeapEntry(u32 n);
-extern u32 NNS_FndAllocFromExpHeapEx(u32 a, s32 b, s32 c);
+extern u32 NNS_FndAllocFromExpHeapEx(u32 heap, s32 sizeBytes, s32 alignment);
 
 u32 Mem_AllocFromHeap(u32 heapId, s32 size, u32 unusedParameter, s32 fromFront)
 {

@@ -1,33 +1,22 @@
 #include "types.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-    u8 pada0[2];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-    u8 pada;
-    u8 padab[0xb9 - 0xab];
-    s8 bb9;
-} O;
 
 typedef struct {
     u8 pad0[0x6c];
-    void *p6c;
+    void *selectedEntryRecord;
 } Q;
 
 typedef struct Self Self;
 struct Self {
     u8 pad0[0x7c];
-    O *o;
+    UiList *listChild;
     u8 pad80[0x84 - 0x80];
-    Q *q;
+    Q *context;
     u8 pad88[0x1e8 - 0x88];
-    void (*f1e8)(Self *);
+    void (*refreshCallback)(Self *);
     u8 pad1ec[0x212 - 0x1ec];
-    u16 h212;
+    u16 messageId;
 };
 
 extern void PartyMenu_RestoreEntryEquipmentSnapshot(void *, s32);
@@ -36,46 +25,46 @@ extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void PartyMenu_ApplyEquipmentSlotRemoval(Self *, void *);
 
-s32 PartyMenu_ProcessEquipmentConfirmation(Self *self, s32 a) {
+s32 PartyMenu_ProcessEquipmentConfirmation(Self *self, s32 windowResult) {
     u32 msg[3];
-    if (self->h212 == 0xcb74) {
-        if (a == 0) {
-            PartyMenu_RestoreEntryEquipmentSnapshot(self->q->p6c, 1);
-            if (self->f1e8 != 0) {
-                self->f1e8(self);
+    if (self->messageId == 0xcb74) {
+        if (windowResult == 0) {
+            PartyMenu_RestoreEntryEquipmentSnapshot(self->context->selectedEntryRecord, 1);
+            if (self->refreshCallback != 0) {
+                self->refreshCallback(self);
             }
             ItemInfo_RequestRefresh();
             Sound_PlayMenuHenseiEffect(0);
         }
         return 1;
     }
-    if (self->h212 == 0xcba0) {
-        if (a == 0) {
-            if (self->o != 0) {
-                self->o->bb9 = -1;
+    if (self->messageId == 0xcba0) {
+        if (windowResult == 0) {
+            if (self->listChild != 0) {
+                self->listChild->confirmSoundId = -1;
             }
-            PartyMenu_ApplyBuiltEquipmentSet(self->q);
-            if (self->f1e8 != 0) {
-                self->f1e8(self);
+            PartyMenu_ApplyBuiltEquipmentSet(self->context);
+            if (self->refreshCallback != 0) {
+                self->refreshCallback(self);
             }
             ItemInfo_RequestRefresh();
             Sound_PlayMenuHenseiEffect(0);
         }
         return 1;
     }
-    if (a != 0) {
+    if (windowResult != 0) {
         return 0;
     }
     msg[1] = 0x8005;
     {
-        O *o = self->o;
-        s32 t;
-        if (o == 0) {
-            t = 0;
+        UiList *listChild = self->listChild;
+        s32 selectedRowIndex;
+        if (listChild == 0) {
+            selectedRowIndex = 0;
         } else {
-            t = o->ha8 + o->ha2 + o->h9e * (o->ha6 + o->ha4);
+            selectedRowIndex = listChild->scrollColumn + listChild->cursorColumn + listChild->columnCount * (listChild->scrollRow + listChild->cursorRow);
         }
-        msg[2] = t;
+        msg[2] = selectedRowIndex;
     }
     PartyMenu_ApplyEquipmentSlotRemoval(self, msg);
     return 0;

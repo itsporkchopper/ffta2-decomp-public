@@ -1,33 +1,32 @@
-#include "types.h"
-typedef struct { u8 pad[0xa]; u16 h; } O;
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
-extern u32 Unit_GetProperty(O *o, u32 m);
-static inline BOOL z(O *o) {
-    return Unit_GetProperty(o, 6) == 0;
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+static inline BOOL z(Unit *unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(O *o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(Unit *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
-void Unit_AppendIndexToSavedByteList(O *o) {
+void Unit_AppendIndexToSavedByteList(Unit *unit) {
     s32 i;
-    s32 slot;
-    u8 *p;
-    p = SaveData_GetSecondaryBlockThunk() + 0x15d0;
-    slot = -1;
-    if (z(o)) return;
-    if (has(o, 0x100)) return;
-    o->h |= 0x100;
+    s32 freeEntryIndex;
+    u8 *savedByteList;
+    savedByteList = SaveData_GetSecondaryBlockThunk()->savedUnitIndexBytes;
+    freeEntryIndex = -1;
+    if (z(unit)) return;
+    if (has(unit, 0x100)) return;
+    unit->flags |= 0x100;
     i = 0;
     goto cond;
 body:
-    if (p[i] == 0) {
-        slot = i;
+    if (savedByteList[i] == 0) {
+        freeEntryIndex = i;
         goto done;
     }
     i++;
 cond:
     if (i < 8) goto body;
 done:
-    if (slot < 0) return;
-    p[slot] = Unit_GetProperty(o, 2) + 1;
+    if (freeEntryIndex < 0) return;
+    savedByteList[freeEntryIndex] = Unit_GetProperty(unit, 2) + 1;
 }

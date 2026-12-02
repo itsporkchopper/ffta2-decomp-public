@@ -4,12 +4,12 @@ typedef struct { u8 pad[0xfa0]; E graphicsEntries[0x190]; } C;
 #pragma opt_strength_reduction off
 E *SpriteResource_FindFreeGraphicsEntry(C *cache)
 {
-    u32 i = 0;
+    u32 graphicsEntryIndex = 0;
     goto cond;
 body:
-    if (cache->graphicsEntries[i].textureData == 0) return &cache->graphicsEntries[i];
-    i++;
+    if (cache->graphicsEntries[graphicsEntryIndex].textureData == 0) return &cache->graphicsEntries[graphicsEntryIndex];
+    graphicsEntryIndex++;
 cond:
-    if (i < 0x190) goto body;
+    if (graphicsEntryIndex < 0x190) goto body;
     return 0;
 }

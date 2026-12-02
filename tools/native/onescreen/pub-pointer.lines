@@ -1,0 +1,17 @@
+# fixture: pub
+# frames: 52000
+# Appended to the pub fixture (the quest movie's pub, game counts) at count
+# 47100: the pub menu coming up, the cursor on Quest Roster (it takes
+# clicks from about 47130). Click it (A: the
+# list, flow state 9), click the quest (A: its sheet, state 12), then the
+# Back hint (the list again).
+47100 dumpref 02131b7c 7c 1 expect:06
+47130 pointer 50 64
+47132 pointer -
+47240 dumpref 02131b7c 7c 1 expect:09
+47250 pointer 100 90
+47252 pointer -
+47360 dumpref 02131b7c 7c 1 expect:0c
+47370 pointer 620 352
+47372 pointer -
+47480 dumpref 02131b7c 7c 1 expect:09

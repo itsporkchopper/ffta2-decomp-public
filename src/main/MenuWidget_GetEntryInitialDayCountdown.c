@@ -1,9 +1,7 @@
-#include "types.h"
-typedef struct { u8 p[0x63]; u8 b63; } C;
-extern C *SystemData_GetMenuEntryDefinition(u32 id);
-u32 MenuWidget_GetEntryInitialDayCountdown(u32 id)
+#include "entry_data.h"
+u32 MenuWidget_GetEntryInitialDayCountdown(u32 entryId)
 {
-    C *c = SystemData_GetMenuEntryDefinition(id);
-    if (c != 0) return c->b63;
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    if (entryDefinition != 0) return entryDefinition->initialDayCountdown;
     return 0;
 }

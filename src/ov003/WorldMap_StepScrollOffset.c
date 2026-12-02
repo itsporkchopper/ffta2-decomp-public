@@ -1,7 +1,6 @@
-#include "types.h"
+#include "world_map_state.h"
 
-typedef struct { u8 pad[0xec]; s32 scrollX; s32 scrollY; } G;
-extern G *gWorldMap;
+extern WorldMapState *gWorldMap;
 
 u32 WorldMap_StepScrollOffset(s32 targetX, s32 targetY)
 {

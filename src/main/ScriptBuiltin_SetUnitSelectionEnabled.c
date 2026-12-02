@@ -1,7 +1,7 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSetUnitSelectionEnabledArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void Battle_SetUnitSelectionEnabled(s32 a);
+extern void Battle_SetUnitSelectionEnabled(s32 enabled);
 s32 ScriptBuiltin_SetUnitSelectionEnabled(void *self, u32 functionId)
 {
     s32 a;

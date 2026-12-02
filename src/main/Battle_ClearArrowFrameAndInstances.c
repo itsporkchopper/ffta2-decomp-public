@@ -1,10 +1,10 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern void BattleVisual_ReleaseArrowFrame(u8 *);
-extern void MI_CpuFill8(u8 *, u32, u32);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern void BattleVisual_ReleaseArrowFrame(BattleArrowCards *);
+extern void MI_CpuFill8(void *, u32, u32);
 void Battle_ClearArrowFrameAndInstances(void)
 {
-    if (*(u16 *)(Battle_GetContext() + 0xc5e0) == 0) return;
-    BattleVisual_ReleaseArrowFrame(Battle_GetContext() + 0xc5e0);
-    MI_CpuFill8(Battle_GetContext() + 0xc5e0, 0, 0x148);
+    if (Battle_GetContext()->arrowCards.frameLoaded == 0) return;
+    BattleVisual_ReleaseArrowFrame(&Battle_GetContext()->arrowCards);
+    MI_CpuFill8(&Battle_GetContext()->arrowCards, 0, 0x148);
 }

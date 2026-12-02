@@ -1,11 +1,11 @@
-#include "types.h"
+#include "sprite_resource.h"
 
 static inline BOOL t(u32 *p)
 {
-    return (*p & 0x80) != 0;
+    return (*p & SPRITE_ANIMATION_FLAG_FINISHED) != 0;
 }
 
-BOOL SpriteAnim_IsFinished(u8 *o)
+BOOL SpriteAnim_IsFinished(SpriteAnimation *animation)
 {
-    return t((u32 *)(o + 0x144));
+    return t(&animation->flags);
 }

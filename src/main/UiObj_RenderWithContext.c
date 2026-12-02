@@ -1,7 +1,7 @@
-#include "types.h"
+#include "ui_object.h"
+#include "ui_object_message_template.h"
 
 typedef struct { s16 x, y; u8 opacityFactor; } UiTransitionRenderParameters;
-typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 
 typedef struct UiRenderContextAccess {
     u8 m[0x34];
@@ -11,26 +11,7 @@ typedef struct UiRenderContextAccess {
     u8 intensityFactor;
 } UiRenderContextAccess;
 
-typedef struct UiObjectRenderAccess {
-    u8 pad0[0x1c];
-    s16 x;
-    s16 y;
-    u8 pad20[4];
-    u8 f24[0x12];
-    u8 processedCellCount;
-    u8 pad37[9];
-    u32 drawElements : 1;
-    u32 f40r : 31;
-    UiRenderContextAccess *renderContext;
-    u8 pad48[0x1c];
-    s32 xyScale;
-    s16 drawPriority;
-    s16 f6a;
-    s16 pivotX;
-    s16 pivotY;
-    s32 renderDepthBase;
-    s32 postRenderDepthSnapshot;
-} UiObjectRenderAccess;
+
 
 typedef struct {
     u8 pad0[0x3c];
@@ -42,17 +23,16 @@ typedef struct {
     u8 intensityFactor;
 } UiRenderScratchAccess;
 
-extern UiObjectMessageAccess gUiObjectBeforeRenderMessageTemplate;
-extern UiObjectMessageAccess gUiObjectAfterRenderMessageTemplate;
 extern UiRenderScratchAccess gUiObjectPoolAndSavedRenderCounters;
-extern UiRenderContextAccess gUiRenderScratchContext;
+typedef char UiRenderContextAccessSizeCheck[(sizeof(UiRenderContextAccess) == 0x40) ? 1 : -1];
+UiRenderContextAccess gUiRenderScratchContext;
 extern void G3_MultMtx43(void *matrix);
 extern s32 G3X_GetClipMtx(void *matrixOut);
 extern void MTX_Copy44To43_(void *sourceMatrix, void *destinationMatrix);
-extern void Graphics_GetProjectionMatrixStorage(void);
-extern void G3_LoadMtx44(void);
-extern void UiObj_GetTransitionRenderParameters(UiObjectRenderAccess *object, UiTransitionRenderParameters *renderParametersOut);
-extern s32 UiObj_CallHandler(UiObjectRenderAccess *object, UiObjectMessageAccess *message);
+extern u8 *Graphics_GetProjectionMatrixStorage(void);
+extern void G3_LoadMtx44(void *projectionMatrix);
+extern void UiObj_GetTransitionRenderParameters(UiObj *object, UiTransitionRenderParameters *renderParametersOut);
+extern s32 UiObj_CallHandler(UiObj *object, UiObjectMessageTemplate *message);
 extern void UiElements_Draw(void *elementStorage, UiRenderContextAccess *renderContext, s32 xOffset, s32 yOffset, s32 xyScale);
 
 static inline void trans(s32 x, s32 y, s32 z)
@@ -69,10 +49,10 @@ static inline void scale(s32 x, s32 y, s32 z)
     *(vu32 *)0x400046c = z;
 }
 
-UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiRenderContextAccess *parentContext)
+UiRenderContextAccess *UiObj_RenderWithContext(UiObj *object, UiRenderContextAccess *parentContext)
 {
-    UiObjectMessageAccess beforeRenderMessage = gUiObjectBeforeRenderMessageTemplate;
-    UiObjectMessageAccess afterRenderMessage = gUiObjectAfterRenderMessageTemplate;
+    UiObjectMessageTemplate beforeRenderMessage = gUiObjectBeforeRenderMessageTemplate;
+    UiObjectMessageTemplate afterRenderMessage = gUiObjectAfterRenderMessageTemplate;
     u32 clipMatrix[16];
     UiTransitionRenderParameters transitionParameters;
     s32 renderCounter;
@@ -103,25 +83,24 @@ UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiR
     MTX_Copy44To43_(clipMatrix, &gUiRenderScratchContext);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    Graphics_GetProjectionMatrixStorage();
-    G3_LoadMtx44();
+    G3_LoadMtx44(Graphics_GetProjectionMatrixStorage());
     *(vu32 *)0x4000440 = 2;
     object->renderContext = &gUiRenderScratchContext;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
     G3_MultMtx43(&gUiRenderScratchContext);
     UiObj_CallHandler(object, &beforeRenderMessage);
-    if (object->drawElements) {
-        object->processedCellCount = 0;
-        UiElements_Draw(object->f24, object->renderContext, 0, 0, object->xyScale);
+    if (object->elementStorage.drawElements) {
+        object->elementStorage.currentCellIndex = 0;
+        UiElements_Draw(&object->elementStorage, object->renderContext, 0, 0, object->xyScale);
     }
-    object->renderContext->renderCounter += 1;
-    object->renderContext->drawDepthCursor -= 100;
+    ((UiRenderContextAccess *)object->renderContext)->renderCounter += 1;
+    ((UiRenderContextAccess *)object->renderContext)->drawDepthCursor -= 100;
     UiObj_CallHandler(object, &afterRenderMessage);
     *(vu32 *)0x4000448 = 1;
-    object->renderContext->renderCounter += 1;
-    object->renderContext->drawDepthCursor -= 100;
-    object->postRenderDepthSnapshot = object->renderContext->drawDepthCursor;
+    ((UiRenderContextAccess *)object->renderContext)->renderCounter += 1;
+    ((UiRenderContextAccess *)object->renderContext)->drawDepthCursor -= 100;
+    object->postRenderDepthSnapshot = ((UiRenderContextAccess *)object->renderContext)->drawDepthCursor;
     object->renderContext = 0;
     return &gUiRenderScratchContext;
 }

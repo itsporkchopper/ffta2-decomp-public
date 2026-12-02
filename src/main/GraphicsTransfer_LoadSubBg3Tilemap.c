@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 GXS_LoadBG3Scr();
-s32 GraphicsTransfer_LoadSubBg3Tilemap(void)
+extern void GXS_LoadBG3Scr(u32 source, u32 destinationOffset, u32 byteCount);
+void GraphicsTransfer_LoadSubBg3Tilemap(u32 source, u32 destinationOffset, u32 byteCount)
 {
-    return GXS_LoadBG3Scr();
+    GXS_LoadBG3Scr(source, destinationOffset, byteCount);
 }

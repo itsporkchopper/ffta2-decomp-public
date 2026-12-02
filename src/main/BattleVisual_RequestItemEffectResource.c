@@ -1,21 +1,19 @@
-#include "types.h"
+#include "item_data.h"
 
-typedef struct { u8 pad0[0xa]; u16 ha; u8 b; u8 c; } Src;
-typedef struct { void *p0; u16 h4; u16 h6; u16 h8; u16 ha; } Out;
+typedef struct { void *effectHandle; u16 itemId; u16 hitEffectId; u16 hitSoundId; u16 ha; } ItemEffectResourceEntry;
 
-extern Src *ItemData_GetRecord(u32 a);
-extern void *Efx_RequestMagicResource(u32 a, u32 b);
-extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32 a);
+extern void *Efx_RequestMagicResource(u32 magicResourceId, u32 sequenceResourceIndex);
+extern s32 ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(u32 itemId);
 
-s32 BattleVisual_RequestItemEffectResource(u32 a, Out *o)
+s32 BattleVisual_RequestItemEffectResource(u32 itemId, ItemEffectResourceEntry *resourceEntry)
 {
-    Src *s = ItemData_GetRecord(a);
-    if (s->ha == 0) return 0;
-    o->p0 = Efx_RequestMagicResource(s->ha, s->b);
-    if (o->p0 == 0) return 0;
-    o->h4 = a;
-    o->h6 = s->b;
-    o->h8 = s->c;
-    if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(a) != 0) o->ha = 0x20; else o->ha = 0x1f;
+    ItemDataRecord *itemData = ItemData_GetRecord(itemId);
+    if (itemData->attackEffectId == 0) return 0;
+    resourceEntry->effectHandle = Efx_RequestMagicResource(itemData->attackEffectId, itemData->hitEffectId);
+    if (resourceEntry->effectHandle == 0) return 0;
+    resourceEntry->itemId = itemId;
+    resourceEntry->hitEffectId = itemData->hitEffectId;
+    resourceEntry->hitSoundId = itemData->hitSoundId;
+    if (ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(itemId) != 0) resourceEntry->ha = 0x20; else resourceEntry->ha = 0x1f;
     return 1;
 }

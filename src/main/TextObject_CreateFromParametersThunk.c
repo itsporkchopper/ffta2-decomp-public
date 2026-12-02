@@ -1,6 +1,6 @@
 #include "types.h"
-extern void *TextObject_CreateFromParameters(void);
-void *TextObject_CreateFromParametersThunk(void)
+extern void *TextObject_CreateFromParameters(void *parameters);
+void *TextObject_CreateFromParametersThunk(void *parameters)
 {
-    return TextObject_CreateFromParameters();
+    return TextObject_CreateFromParameters(parameters);
 }

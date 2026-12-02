@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void EventScript_GetLastWindowChoiceIndex();
+extern u8 EventScript_GetLastWindowChoiceIndex(void);
 
-void EventScript_QueryLastWindowChoiceIndex()
+u8 EventScript_QueryLastWindowChoiceIndex(void)
 {
-    EventScript_GetLastWindowChoiceIndex();
+    return EventScript_GetLastWindowChoiceIndex();
 }

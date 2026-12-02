@@ -1,7 +1,9 @@
 #include "types.h"
 
-typedef struct { s32 a[9]; } T;
-extern T gShopSellCategoryItemBounds;
+typedef struct { s32 limits[9]; } ShopSellCategoryBounds;
+const ShopSellCategoryBounds gShopSellCategoryItemBounds = {{
+    431, 459, 486, 507, 540, 574, 596, 614, 635,
+}};
 
 static inline u32 inr(u32 v)
 {
@@ -13,11 +15,11 @@ static inline u32 inr(u32 v)
 
 u32 Shop_IsItemInSellCategory(u32 v, s32 sel)
 {
-    T t = gShopSellCategoryItemBounds;
+    ShopSellCategoryBounds shopSellCategoryItemBounds = gShopSellCategoryItemBounds;
     if (inr(v) == 0) {
         return 0;
     }
-    if ((s32)v >= t.a[sel] && (s32)v < t.a[sel + 1]) {
+    if ((s32)v >= shopSellCategoryItemBounds.limits[sel] && (s32)v < shopSellCategoryItemBounds.limits[sel + 1]) {
         return 1;
     }
     return 0;

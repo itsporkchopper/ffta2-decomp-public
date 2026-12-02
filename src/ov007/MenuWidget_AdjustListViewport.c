@@ -1,50 +1,47 @@
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct { u8 pad[0xe]; s16 y; } B2;
-typedef struct { u8 pad[0x12]; u16 w; } B1;
-
-extern void *UiElement_FindById(void *p, u32 i);
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
-extern u8 *UiResource_FindLayoutById(void *p, u32 v);
+extern u8 *UiResource_FindLayoutById(void *resource, u32 layoutId);
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 gMenuWidgetResourceSource[];
 
-void MenuWidget_AdjustListViewport(u8 *p)
+void MenuWidget_AdjustListViewport(MenuWidgetList *window)
 {
-    B1 *o1[3];
-    B2 *o2[3];
-    u8 a[3];
-    u8 b[3];
+    UiElement *resizedElements[3];
+    UiElement *shiftedElements[3];
+    u8 resizedElementIds[3];
+    u8 shiftedElementIds[3];
     s32 i;
-    u8 *r;
-    s32 d;
-    r = 0;
-    a[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ec];
-    a[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ed];
-    a[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ee];
-    b[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ef];
-    b[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f0];
-    b[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f1];
-    switch (p[0x84]) {
+    u8 *layoutHeader;
+    s32 heightDelta;
+    layoutHeader = 0;
+    resizedElementIds[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ec];
+    resizedElementIds[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ed];
+    resizedElementIds[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ee];
+    shiftedElementIds[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ef];
+    shiftedElementIds[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f0];
+    shiftedElementIds[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f1];
+    switch (window->presetIndex) {
     case 0:
     case 3:
     case 4:
         switch (gMenuWidgetResourceSource[0]) {
         case 0:
-            r = MenuWidget_GetTimedEntryFlowLayoutResource();
+            layoutHeader = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            r = MenuWidget_GetGridContentFlowLayoutResource();
+            layoutHeader = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
-            r = ClanPub_GetResource();
+            layoutHeader = ClanPub_GetResource();
             break;
         }
-        r = UiResource_FindLayoutById(r, 9);
+        layoutHeader = UiResource_FindLayoutById(layoutHeader, 9);
         break;
     case 1:
     case 2:
@@ -54,22 +51,22 @@ void MenuWidget_AdjustListViewport(u8 *p)
     i = 0;
     goto c1;
 b1:
-    o1[i] = UiElement_FindById(p + 0x24, a[i]);
-    o2[i] = UiElement_FindById(p + 0x24, b[i]);
+    resizedElements[i] = UiElement_FindById(&window->object.elementStorage, resizedElementIds[i]);
+    shiftedElements[i] = UiElement_FindById(&window->object.elementStorage, shiftedElementIds[i]);
     i++;
 c1:
     if (i < 3) goto b1;
-    if (r == 0) {
+    if (layoutHeader == 0) {
         return;
     }
-    d = *(u16 *)(r + 0xa) - 4;
-    *(s16 *)(p + 0x1e) -= d;
-    *(u16 *)(p + 0x22) += d;
+    heightDelta = *(u16 *)(layoutHeader + 0xa) - 4;
+    window->object.y -= heightDelta;
+    window->object.heightBits += heightDelta;
     i = 0;
     goto c2;
 b2:
-    o1[i]->w += d;
-    o2[i]->y += d;
+    resizedElements[i]->heightBits += heightDelta;
+    shiftedElements[i]->y += heightDelta;
     i++;
 c2:
     if (i < 3) goto b2;

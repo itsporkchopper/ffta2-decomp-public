@@ -1,2 +1,2 @@
 #include "types.h"
-u32 SND_GetWaveDataCount(u8 *o) { return *(u32 *)(o + 0x38); }
+u32 SND_GetWaveDataCount(u8 *waveArc) { return *(u32 *)(waveArc + 0x38); }

@@ -1,7 +1,8 @@
 #include "event_script_opcode.h"
-extern u32 *SaveData_GetSecondaryBlockThunk(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 s32 EventScript_OpSetSecondarySaveBitFourteen(EventScriptContext *self, u8 *cmd) {
-    u32 *p = SaveData_GetSecondaryBlockThunk();
-    *p |= 0x4000;
+    SaveSecondaryBlock *secondarySaveBlock = SaveData_GetSecondaryBlockThunk();
+    secondarySaveBlock->controlFlags.bit14 = 1;
     return 0x10;
 }

@@ -1,12 +1,11 @@
-#include "types.h"
+#include "msl_locale.h"
 
-extern s32 wctomb(void *buf, u32 ch);
 extern void strncpy(void *dst, void *src, u32 n);
 
 u32 wcstombs(u8 *dst, u16 *src, u32 max)
 {
     u32 n;
-    u8 tmp[4];
+    char tmp[4];
     u32 len = 0;
     if (dst == 0 || src == 0) return 0;
     do {

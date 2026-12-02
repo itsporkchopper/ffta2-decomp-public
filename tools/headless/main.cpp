@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <zlib.h>
 
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -164,14 +165,201 @@ static bool write_png(const std::string& path, const std::vector<uint32_t>& pixe
 }
 
 // ---------------------------------------------------------------------------
+// Watchpoints. Every ARM9 load or store (and ARM9 DMA access) that leaves the
+// TCMs goes through the virtual NDS::ARM9Read/Write8/16/32, so a subclass
+// sees each one with the CPU state at that moment.
+
+struct WriteHit
+{
+    uint64_t frame;
+    uint32_t addr, val, pc, lr, sp;
+    uint32_t stack[8];             // the words at sp, sp+4, ... when the write happened
+    int size;
+    bool thumb, dma, read;
+};
+
+// Execution probes capture registers and optional RAM snapshots before an ARM9 instruction.
+unsigned int Ffta2ProbeFirst = 0, Ffta2ProbeLast = 0;
+
+struct ProbeAddress
+{
+    int reg, index;
+    uint32_t base, offset, pointer_offset;
+    int length;
+    bool deref;
+    uint32_t mask, expected;
+};
+
+struct ExecProbe
+{
+    std::vector<ProbeAddress> snapshots;
+    std::vector<ProbeAddress> filters;
+};
+
+struct ExecHit
+{
+    uint64_t frame;
+    uint32_t pc;
+    std::array<uint32_t, 16> regs;
+    std::vector<std::string> snapshots;
+};
+
+class WatchNDS : public NDS
+{
+public:
+    WatchNDS(NDSArgs&& args, void* userdata) : NDS(std::move(args), userdata) {}
+
+    struct Watch
+    {
+        uint32_t start, end;         // [start, end)
+        uint32_t pc_lo, pc_hi;       // record only writes whose pc is in range (0, 0: any)
+        uint32_t lr_lo, lr_hi;       // likewise for lr
+        bool reads, writes;
+    };
+    std::vector<Watch> watches;
+    std::vector<WriteHit> hits;
+    size_t dropped = 0;
+    const uint64_t* frame = nullptr;
+    std::map<uint32_t, ExecProbe> probes;
+    std::vector<ExecHit> exec_hits;
+    size_t probe_bytes = 0;
+    size_t probes_dropped = 0;
+
+    void probe(const ARM& cpu, uint32_t pc)
+    {
+        auto found = probes.find(pc);
+        if (found == probes.end()) return;
+        const auto& spec = found->second;
+        for (const auto& filter : spec.filters)
+        {
+            uint32_t addr = resolve_probe_address(cpu, filter);
+            if (!probe_ram(addr, 4) || (ViewRead32(addr) & filter.mask) != filter.expected) return;
+        }
+        if (exec_hits.size() >= 8192 || probe_bytes >= 8 * 1024 * 1024)
+        {
+            probes_dropped++;
+            return;
+        }
+        ExecHit hit {frame ? *frame : 0, pc, {}, {}};
+        memcpy(hit.regs.data(), cpu.R, sizeof cpu.R);
+        static const char hex[] = "0123456789abcdef";
+        for (const auto& snapshot : spec.snapshots)
+        {
+            auto& bytes = hit.snapshots.emplace_back();
+            uint32_t addr = resolve_probe_address(cpu, snapshot);
+            if (!probe_ram(addr, snapshot.length)) continue;
+            bytes.reserve(2 * snapshot.length);
+            for (int i = 0; i < snapshot.length; i++)
+            {
+                uint8_t value = ViewRead8(addr + i);
+                bytes.push_back(hex[value >> 4]);
+                bytes.push_back(hex[value & 15]);
+            }
+            probe_bytes += bytes.size();
+        }
+        exec_hits.push_back(std::move(hit));
+    }
+
+    void ARM9Write8(u32 addr, u8 val) override { check(addr, 1, val, false); NDS::ARM9Write8(addr, val); }
+    void ARM9Write16(u32 addr, u16 val) override { check(addr, 2, val, false); NDS::ARM9Write16(addr, val); }
+    void ARM9Write32(u32 addr, u32 val) override { check(addr, 4, val, false); NDS::ARM9Write32(addr, val); }
+    u8 ARM9Read8(u32 addr) override { u8 v = NDS::ARM9Read8(addr); if (reading) check(addr, 1, v, true); return v; }
+    u16 ARM9Read16(u32 addr) override { u16 v = NDS::ARM9Read16(addr); if (reading) check(addr, 2, v, true); return v; }
+    u32 ARM9Read32(u32 addr) override { u32 v = NDS::ARM9Read32(addr); if (reading) check(addr, 4, v, true); return v; }
+    bool reading = false;            // any watch on reads: keeps the hot read path cheap
+
+private:
+    bool probe_ram(uint32_t addr, uint32_t length) const
+    {
+        return (addr >= 0x02000000 && addr < 0x02400000 && length <= 0x02400000 - addr) ||
+               (InDtcm(addr) && InDtcm(addr + length - 1));
+    }
+
+    uint32_t resolve_probe_address(const ARM& cpu, const ProbeAddress& spec)
+    {
+        uint32_t addr = spec.reg == -1 ? spec.base : cpu.R[spec.reg];
+        if (spec.deref)
+        {
+            addr += spec.pointer_offset;
+            if (!probe_ram(addr, 4)) return 0;
+            addr = ViewRead32(addr);
+        }
+        if (spec.index != -1) addr += cpu.R[spec.index];
+        return addr + spec.offset;
+    }
+
+    void check(uint32_t addr, int size, uint32_t val, bool read)
+    {
+        if (watches.empty()) return;
+        // The bus ignores the low address bits of halfword and word writes.
+        uint32_t a = addr & ~(uint32_t)(size - 1);
+        for (auto& w : watches)
+        {
+            if (a >= w.end || a + size <= w.start) continue;
+            if (read ? !w.reads : !w.writes) continue;
+            bool thumb = (ARM9.CPSR & 0x20) != 0;
+            // R[15] runs two instructions ahead of the executing one.
+            uint32_t pc = ARM9.R[15] - (thumb ? 4u : 8u), lr = ARM9.R[14];
+            if (w.pc_hi && (pc < w.pc_lo || pc >= w.pc_hi)) continue;
+            if (w.lr_hi && (lr < w.lr_lo || lr >= w.lr_hi)) continue;
+            if (hits.size() >= 100000) { dropped++; return; }
+            WriteHit h {frame ? *frame : 0, a, val, pc, lr, ARM9.R[13], {}, size, thumb, DMAsRunning(0), read};
+            // Saved return addresses of the callers, for writes made by a shared setter.
+            for (int i = 0; i < 8; i++) h.stack[i] = peek32(h.sp + 4 * i);
+            hits.push_back(h);
+            return;
+        }
+    }
+
+    // Reads without side effects: DTCM (where the stack lives) or main RAM.
+    uint32_t peek32(uint32_t a)
+    {
+        a &= ~3u;
+        if ((a & ARM9.DTCMMask) == ARM9.DTCMBase)
+        {
+            uint32_t v;
+            memcpy(&v, &ARM9.DTCM[a & (DTCMPhysicalSize - 1)], 4);
+            return v;
+        }
+        if ((a >> 24) == 0x02) return NDS::ARM9Read32(a);
+        return 0;
+    }
+
+public:
+    // The ARM9's view for the player's read and write commands: DTCM (which
+    // the bus functions do not see) when the address is in it, else the bus,
+    // bypassing the watches.
+    bool InDtcm(uint32_t a) const { return (a & ARM9.DTCMMask) == ARM9.DTCMBase; }
+    u8 ViewRead8(uint32_t a)
+    {
+        return InDtcm(a) ? ARM9.DTCM[a & (DTCMPhysicalSize - 1)] : NDS::ARM9Read8(a);
+    }
+    uint32_t ViewRead32(uint32_t a)
+    {
+        return ViewRead8(a) | (uint32_t)ViewRead8(a + 1) << 8 | (uint32_t)ViewRead8(a + 2) << 16 |
+               (uint32_t)ViewRead8(a + 3) << 24;
+    }
+    void ViewWrite8(uint32_t a, u8 v)
+    {
+        if (InDtcm(a)) ARM9.DTCM[a & (DTCMPhysicalSize - 1)] = v;
+        else NDS::ARM9Write8(a, v);
+    }
+};
+
+void Ffta2ProbeArm9(const ARM& cpu, unsigned int pc)
+{
+    static_cast<WatchNDS&>(cpu.NDS).probe(cpu, pc);
+}
 
 struct Player
 {
-    std::unique_ptr<NDS> nds;
+    std::unique_ptr<WatchNDS> nds;
     std::string rom_path;
     std::string rom_sha1;
     uint64_t frame = 0;
     FILE* movie = nullptr;
+    FILE* trace = nullptr;             // per-frame TSV rows (trace_start)
+    std::vector<uint32_t> trace_words; // addresses read after each frame
     std::vector<int16_t> audio;
     bool capture_audio = false;
     bool quit = false;
@@ -245,7 +433,8 @@ bool Player::boot(const std::string& path, const std::string& sav_path, std::str
     NDSArgs args;
     args.Firmware = Firmware(0);
     args.JIT = std::nullopt;
-    nds = std::make_unique<NDS>(std::move(args), this);
+    nds = std::make_unique<WatchNDS>(std::move(args), this);
+    nds->frame = &frame;
 
     std::unique_ptr<u8[]> romdata(new u8[rom.size()]);
     memcpy(romdata.get(), rom.data(), rom.size());
@@ -293,6 +482,13 @@ void Player::run_frames(int n, uint32_t pressed, bool touching, int tx, int ty)
         {
             uint32_t rec[3] = {pressed, touching ? 1u : 0u, (uint32_t)((ty << 16) | (tx & 0xFFFF))};
             fwrite(rec, sizeof(rec), 1, movie);
+        }
+        if (trace)
+        {
+            fprintf(trace, "%llu\t%03x\t%d\t%d\t%d", (unsigned long long)frame, pressed & 0xFFF,
+                    touching ? 1 : 0, touching ? tx : 0, touching ? ty : 0);
+            for (uint32_t a : trace_words) fprintf(trace, "\t%08x", nds->ViewRead32(a));
+            fputc('\n', trace);
         }
         frame++;
     }
@@ -382,7 +578,7 @@ std::string Player::handle(const JsonObject& c)
         std::string hex;
         for (int i = 0; i < len; i++)
         {
-            snprintf(buf, sizeof buf, "%02x", nds->ARM9Read8(addr + i));
+            snprintf(buf, sizeof buf, "%02x", nds->ViewRead8(addr + i));
             hex += buf;
         }
         return "{\"hex\":\"" + hex + "\"}";
@@ -393,7 +589,108 @@ std::string Player::handle(const JsonObject& c)
         std::string hex = get_str(c, "hex");
         if (hex.size() % 2) return error_reply("hex must have an even number of digits");
         for (size_t i = 0; i < hex.size(); i += 2)
-            nds->ARM9Write8(addr + (uint32_t)(i / 2), (u8)strtoul(hex.substr(i, 2).c_str(), nullptr, 16));
+            nds->ViewWrite8(addr + (uint32_t)(i / 2), (u8)strtoul(hex.substr(i, 2).c_str(), nullptr, 16));
+    }
+    else if (cmd == "watch")
+    {
+        uint32_t addr = (uint32_t)strtoul(get_str(c, "addr").c_str(), nullptr, 16);
+        int len = get_int(c, "len", 1);
+        if (len < 1) return error_reply("len must be >= 1");
+        auto hex = [&](const char* k) { return (uint32_t)strtoul(get_str(c, k, "0").c_str(), nullptr, 16); };
+        std::string kind = get_str(c, "kind", "w");
+        if (kind != "w" && kind != "r" && kind != "rw") return error_reply("kind must be w, r or rw");
+        bool r = kind.find('r') != std::string::npos, w = kind.find('w') != std::string::npos;
+        nds->watches.push_back({addr, addr + (uint32_t)len, hex("pc_lo"), hex("pc_hi"),
+                                hex("lr_lo"), hex("lr_hi"), r, w});
+        nds->reading = nds->reading || r;
+    }
+    else if (cmd == "unwatch")
+    {
+        nds->watches.clear();
+        nds->reading = false;
+    }
+    else if (cmd == "hits")
+    {
+        // Returns and clears the recorded writes, oldest first.
+        std::string out = "{\"frame\":" + std::to_string(frame) + ",\"dropped\":" +
+                          std::to_string(nds->dropped) + ",\"hits\":[";
+        for (size_t i = 0; i < nds->hits.size(); i++)
+        {
+            const WriteHit& h = nds->hits[i];
+            snprintf(buf, sizeof buf,
+                     "%s{\"frame\":%llu,\"addr\":\"%08x\",\"size\":%d,\"val\":\"%0*x\","
+                     "\"pc\":\"%08x\",\"lr\":\"%08x\",\"sp\":\"%08x\",\"kind\":\"%s\",\"thumb\":%s,\"dma\":%s,\"stack\":[",
+                     i ? "," : "", (unsigned long long)h.frame, h.addr, h.size, h.size * 2, h.val,
+                     h.pc, h.lr, h.sp, h.read ? "r" : "w", h.thumb ? "true" : "false", h.dma ? "true" : "false");
+            out += buf;
+            for (int k = 0; k < 8; k++)
+            {
+                snprintf(buf, sizeof buf, "%s\"%08x\"", k ? "," : "", h.stack[k]);
+                out += buf;
+            }
+            out += "]}";
+        }
+        out += "]}";
+        nds->hits.clear();
+        nds->dropped = 0;
+        return out;
+    }
+    else if (cmd == "probe" || cmd == "probe_read" || cmd == "probe_filter")
+    {
+        auto hex = [&](const char* key, const char* def = "0") {
+            return (uint32_t)strtoul(get_str(c, key, def).c_str(), nullptr, 16);
+        };
+        uint32_t pc = hex("pc");
+        if (pc == 0 || pc >= 0xfffffffe || pc % 2) return error_reply("invalid probe PC");
+        if (cmd == "probe")
+        {
+            nds->probes.try_emplace(pc);
+            Ffta2ProbeFirst = nds->probes.begin()->first;
+            Ffta2ProbeLast = nds->probes.rbegin()->first + 1;
+        }
+        else
+        {
+            auto found = nds->probes.find(pc);
+            if (found == nds->probes.end()) return error_reply("register the probe PC first");
+            ProbeAddress spec {get_int(c, "reg", -1), get_int(c, "index", -1),
+                               hex("base"), hex("offset"), hex("pointer_offset"), get_int(c, "len", 4),
+                               get_str(c, "deref") == "true", hex("mask", "ffffffff"),
+                               hex("expected")};
+            if (spec.reg < -1 || spec.reg > 15 || spec.index < -1 || spec.index > 15 ||
+                (spec.reg == -1 && spec.base == 0) || spec.length < 1 || spec.length > 65536)
+                return error_reply("invalid probe address or length");
+            auto& list = cmd == "probe_read" ? found->second.snapshots : found->second.filters;
+            if (list.size() >= 8) return error_reply("too many probe reads or filters");
+            list.push_back(spec);
+        }
+    }
+    else if (cmd == "probe_hits")
+    {
+        std::ostringstream out;
+        out << "{\"dropped\":" << nds->probes_dropped << ",\"hits\":[";
+        bool first_hit = true;
+        for (const auto& hit : nds->exec_hits)
+        {
+            if (!first_hit) out << ',';
+            first_hit = false;
+            out << "{\"frame\":" << hit.frame << ",\"pc\":" << hit.pc << ",\"regs\":[";
+            for (size_t i = 0; i < hit.regs.size(); i++)
+            {
+                if (i) out << ',';
+                out << hit.regs[i];
+            }
+            out << "],\"memory\":[";
+            for (size_t i = 0; i < hit.snapshots.size(); i++)
+            {
+                if (i) out << ',';
+                out << '"' << hit.snapshots[i] << '"';
+            }
+            out << "]}";
+        }
+        out << "]}";
+        nds->exec_hits.clear();
+        nds->probe_bytes = nds->probes_dropped = 0;
+        return out.str();
     }
     else if (cmd == "save")
     {
@@ -430,6 +727,31 @@ std::string Player::handle(const JsonObject& c)
     {
         if (movie) fclose(movie);
         movie = nullptr;
+    }
+    else if (cmd == "trace_start")
+    {
+        // One TSV row per emulated frame from now on: frame, the pad mask
+        // applied (hex, bit n = kButtons[n]), touch, x, y, then the 32-bit
+        // word at each address in "words" (comma-separated hex), read after
+        // the frame. "names" (comma-separated) heads those columns.
+        if (trace) fclose(trace);
+        trace_words.clear();
+        std::stringstream ws(get_str(c, "words")), ns(get_str(c, "names"));
+        std::string w, n, head = "frame\tkeys\ttouch\tx\ty";
+        while (std::getline(ws, w, ','))
+        {
+            if (w.empty()) continue;
+            trace_words.push_back((uint32_t)strtoul(w.c_str(), nullptr, 16));
+            head += "\t" + (std::getline(ns, n, ',') && !n.empty() ? n : w);
+        }
+        trace = fopen(get_str(c, "path").c_str(), "w");
+        if (!trace) return error_reply("cannot open trace file");
+        fprintf(trace, "%s\n", head.c_str());
+    }
+    else if (cmd == "trace_stop")
+    {
+        if (trace) fclose(trace);
+        trace = nullptr;
     }
     else if (cmd == "audio")
     {

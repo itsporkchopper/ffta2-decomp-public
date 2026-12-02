@@ -1,21 +1,20 @@
-#include "types.h"
-typedef struct { u8 f0; u8 n; u16 f2; u16 ids[8]; u8 pad[8]; } S;
-extern s32 MenuWidget_BuildEntryGroupSummary(u32 id, S *o);
-extern s32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 id);
-s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 id)
+#include "menu_widget_kinds.h"
+extern s32 MenuWidget_BuildEntryGroupSummary(u32 entryId, MenuWidgetEntryGroupSummary *summary);
+extern s32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 entryId);
+s32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 entryId)
 {
-    S s;
-    u16 *ids;
-    s32 n;
+    MenuWidgetEntryGroupSummary summary;
+    u16 *entryIds;
+    s32 entryCount;
     s32 i;
-    n = MenuWidget_BuildEntryGroupSummary(id, &s);
+    entryCount = MenuWidget_BuildEntryGroupSummary(entryId, &summary);
     i = 0;
-    ids = s.ids;
+    entryIds = summary.entryIds;
     goto cond;
 body:
-    if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(ids[i]) != 0) return 1;
+    if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(entryIds[i]) != 0) return 1;
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < entryCount) goto body;
     return 0;
 }

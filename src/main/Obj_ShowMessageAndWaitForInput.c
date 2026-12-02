@@ -11,8 +11,8 @@ typedef struct {
     u8 heightPixels;
     s32 titleSelector;
     s32 revealDelayMode;
-    u32 b0 : 1;
-    u32 b1 : 1;
+    u32 openSoundSuppressed : 1;
+    u32 closeSoundSuppressed : 1;
     u32 b2 : 1;
     u32 textAdvanceInputSuppressed : 1;
 } MessageWindowCreationParameters;
@@ -20,7 +20,7 @@ typedef struct {
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Obj_CreateMessageWindow(MessageWindowCreationParameters *, void *);
-extern void Obj_RequestOpenById(void);
+extern void Obj_RequestOpenById(s32 objectId);
 extern s32 Obj_GetStateById(s32);
 
 
@@ -40,6 +40,7 @@ void Obj_ShowMessageAndWaitForInput(u8 *taskContext, s32 messageId, s16 yPlaceme
 {
     MessageWindowWaitWorkspace messageWindowWorkspace;
     s32 dismissInputMask;
+    s32 windowId;
 
     Msg_CopyRecord((u16)messageId, messageWindowWorkspace.messageRecord);
     MI_CpuFill8(&messageWindowWorkspace.windowParameters, 0, 0x24);
@@ -49,8 +50,8 @@ void Obj_ShowMessageAndWaitForInput(u8 *taskContext, s32 messageId, s16 yPlaceme
     messageWindowWorkspace.windowParameters.xPlacementOperand = 0x7fff;
     messageWindowWorkspace.windowParameters.yPlacementOperand = yPlacementOperand;
     messageWindowWorkspace.windowParameters.frameStyle = 0;
-    messageWindowWorkspace.windowParameters.b0 = 1;
-    messageWindowWorkspace.windowParameters.b1 = 0;
+    messageWindowWorkspace.windowParameters.openSoundSuppressed = 1;
+    messageWindowWorkspace.windowParameters.closeSoundSuppressed = 0;
     messageWindowWorkspace.windowParameters.revealDelayMode = 1;
     messageWindowWorkspace.windowParameters.verticalAnchorMode = 0;
     messageWindowWorkspace.windowParameters.sizeMode = 1;
@@ -58,8 +59,9 @@ void Obj_ShowMessageAndWaitForInput(u8 *taskContext, s32 messageId, s16 yPlaceme
     messageWindowWorkspace.windowParameters.heightPixels = 0;
     messageWindowWorkspace.windowParameters.titleSelector = 0;
     messageWindowWorkspace.windowParameters.transitionMode = 1;
-    messageWindowWorkspace.windowId = Obj_CreateMessageWindow(&messageWindowWorkspace.windowParameters, messageWindowWorkspace.messageRecord);
-    Obj_RequestOpenById();
+    windowId = Obj_CreateMessageWindow(&messageWindowWorkspace.windowParameters, messageWindowWorkspace.messageRecord);
+    messageWindowWorkspace.windowId = windowId;
+    Obj_RequestOpenById(windowId);
     for (;;) {
         if (Obj_GetStateById(messageWindowWorkspace.windowId) == 2) break;
         (*(void (**)(s32))(taskContext + 0xc))(1);

@@ -1,8 +1,8 @@
 #include "types.h"
+#include "map_projection.h"
 typedef struct { u8 pad[0x10]; s16 worldX, worldHeight, worldZ; u8 pad2[0x1a]; void *animationTask; void *renderer; } E;
-extern E *DropItemRenderer_CreateInstance(void *o);
-extern void Map_GetTileSurfaceWorldPosition(void *a, void *b, void *c, s32 d, s32 e);
-extern u8 *Task_Create(s32 a, void *fn, s32 b, s32 c);
+extern E *DropItemRenderer_CreateInstance(void *renderer);
+extern u8 *Task_Create(s32 heapId, void *entryPoint, s32 stackByteCount, s32 taskId);
 extern void DropItemRenderer_RunBounceTask(void *);
 s32 DropItemRenderer_SpawnBounceAtTile(void *renderer, s32 tileX, s32 tileY)
 {

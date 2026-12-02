@@ -1,18 +1,9 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct Node {
-    u8 pad0[0xe0];
-    u8 *resource;
-    u8 pad1[4];
-    struct Node *next;
-} Node;
-typedef struct { Node *head; } G;
-extern G *gEfxCurrentTransformList;
-
-void EfxTransform_ReplaceResourceReferences(u8 *oldResource, u8 *newResource)
+void EfxTransform_ReplaceResourceReferences(EfxTransformResourcePrefix *oldResource, EfxTransformResourcePrefix *newResource)
 {
-    Node *transform = gEfxCurrentTransformList->head;
-    Node *nextTransform;
+    EfxTransformAttachmentState *transform = gEfxCurrentTransformList->head;
+    EfxTransformAttachmentState *nextTransform;
     goto cond;
 body:
     nextTransform = transform->next;

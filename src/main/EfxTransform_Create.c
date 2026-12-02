@@ -1,50 +1,35 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
 extern void *Mem_AllocTailByCategory(s32 size, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void EfxTransform_Init(void *p, s32 a, s32 b);
-extern s32 EfxTransform_InitPath(void *p);
 
-typedef struct Node {
-    u8 pad0[0xe0];
-    u8 *resource;
-    struct Node *prev;
-    struct Node *next;
-    u8 pad1[8];
-    u16 key;
-    s8 contextIndex;
-} Node;
-typedef struct { Node *head; Node *tail; } G;
-typedef struct { u8 **resources; } T;
-extern T *gEfxCurrentTransformResourceTableSlot;
-extern G *gEfxCurrentTransformList;
-
-BOOL EfxTransform_Create(s32 resourceIndex, s32 unused, u16 key, s8 contextIndex, u8 s0, u8 s1)
+BOOL EfxTransform_Create(s32 resourceIndex, s32 unused, u32 key, s32 contextIndex,
+    u8 attachmentTileX, u8 attachmentTileY)
 {
-    u8 *resource;
-    Node *transform = 0;
+    EfxTransformResourcePrefix *resource;
+    EfxTransformAttachmentState *transform = 0;
     resource = gEfxCurrentTransformResourceTableSlot->resources[resourceIndex];
     if (resource == 0) return 0;
-    switch (resource[0x9e]) {
+    switch (resource->pathKind) {
     case 0:
-        transform = Mem_AllocTailByCategory(0x148, 0);
-        MI_CpuFill8(transform, 0, 0x148);
+        transform = Mem_AllocTailByCategory(sizeof(EfxTransformAttachmentState), 0);
+        MI_CpuFill8(transform, 0, sizeof(EfxTransformAttachmentState));
         break;
     case 1:
-        transform = Mem_AllocTailByCategory(0x194, 0);
-        MI_CpuFill8(transform, 0, 0x194);
+        transform = Mem_AllocTailByCategory(sizeof(EfxTwoAttachmentTransformState), 0);
+        MI_CpuFill8(transform, 0, sizeof(EfxTwoAttachmentTransformState));
         break;
     case 2:
-        transform = Mem_AllocTailByCategory(0x198, 0);
-        MI_CpuFill8(transform, 0, 0x198);
+        transform = Mem_AllocTailByCategory(sizeof(EfxThreePointPathTransformState), 0);
+        MI_CpuFill8(transform, 0, sizeof(EfxThreePointPathTransformState));
         break;
     case 3:
-        transform = Mem_AllocTailByCategory(0x19c, 0);
-        MI_CpuFill8(transform, 0, 0x19c);
+        transform = Mem_AllocTailByCategory(sizeof(EfxFourPointPathTransformState), 0);
+        MI_CpuFill8(transform, 0, sizeof(EfxFourPointPathTransformState));
         break;
     }
     if (transform == 0) return 0;
-    EfxTransform_Init(transform, s0, s1);
+    EfxTransform_Init(transform, attachmentTileX, attachmentTileY);
     transform->key = key;
     transform->contextIndex = contextIndex;
     transform->resource = resource;

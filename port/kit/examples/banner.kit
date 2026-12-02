@@ -1,0 +1,10 @@
+# A battle banner across the whole 16:9 canvas over a world map area.
+image 0 0 area 1 w=640 h=360 mode=cover
+dim 0 0 640 360 alpha=12
+display 0 0 Battle_Start_1 fit=cover tick=40
+# the same banner at the game's own size in a corner window
+frame 372 164 264 192 style=full
+fill 376 168 256 184 #101420
+display 376 164 Battle_Start_1 fit=none w=256 h=192 at=topleft tick=40
+hints 0 340 360 20 device=xbox left
+  hint A "Begin"

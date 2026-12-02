@@ -1,8 +1,8 @@
 #include "types.h"
-extern void SpriteResource_InitCache(void *p, u32 a, u32 b, u32 c);
+extern void SpriteResource_InitCache(void *cache, u32 allocPrimaryBuffer, u32 allocFallbackBuffer, u32 allocReadBuffer);
 extern void SpriteResource_WaitForFileSlot(void *x);
-extern void SpriteResource_StartAnimationTableRead(void *p, void *buf);
-extern void SpriteResource_FinishAnimationTableRead(void *p, void *buf, void *x);
+extern void SpriteResource_StartAnimationTableRead(void *cache, void *buf);
+extern void SpriteResource_FinishAnimationTableRead(void *cache, void *buf, void *x);
 void SpriteResource_InitCacheBlocking(void *cache, void *task, u32 allocPrimaryBuffer, u32 allocFallbackBuffer, u32 allocReadBuffer)
 {
     u32 readRequest[2];

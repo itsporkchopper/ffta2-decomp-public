@@ -3,130 +3,130 @@
 typedef struct {
     u16 f0;
     u8 p2[0x806];
-    u16 f8;
-    u16 fa;
-    u16 fc;
-    u16 fe;
-    u16 f10;
-    u16 f12;
-    u16 f14;
-    u16 f16;
-    u16 f18;
-    u16 f1a;
-    u16 f1c;
-} B;
+    u16 writeIndex;
+    u16 sendIndex;
+    u16 readIndex;
+    u16 aidBitmap;
+    u16 dataLength;
+    u16 stationCount;
+    u16 dataSetLength;
+    u16 port;
+    u16 doubleMode;
+    u16 currentSequence;
+    u16 state;
+} DataSharingInfo;
 
 extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
 extern s32 WM_GetAID(void);
-extern s32 WMi_GetMPReadyAIDs(void);
-extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
+extern u16 WMi_GetMPReadyAIDs(void);
+extern s32 WM_SetMPDataToPortEx(void *callbackAddress, void *callbackArgument, void *sendData, u32 sendDataSize, u32 e, u32 port, u32 g);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
-extern void WmDataSharingSendDataSet(B *p, s32 v);
-extern void WmDataSharingReceiveData(B *p, s32 v, void *q);
+extern void WmDataSharingSendDataSet(DataSharingInfo *p, s32 v);
+extern void WmDataSharingReceiveData(DataSharingInfo *p, s32 v, void *q);
 extern void WmDataSharingSetDataCallback(void);
 
 #pragma opt_lifetimes off
-s32 WM_StepDataSharing(B *p, void *a, void *b)
+s32 WM_StepDataSharing(DataSharingInfo *dataSharingInfo, void *sendData, void *dataSet)
 {
-    u32 ok;
-    s32 st;
+    u32 readyAids;
+    s32 state;
     s32 r;
-    s32 fl;
+    s32 suppressParentBit;
     s32 slot;
     s32 idx;
-    s32 t;
-    u8 *q;
-    s32 ret;
+    s32 sendRequested;
+    u8 *sendSet;
+    s32 stepResult;
 
     r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
-    if (p == 0) {
+    if (dataSharingInfo == 0) {
         return 6;
     }
-    if (a == 0) {
+    if (sendData == 0) {
         return 6;
     }
-    if (b == 0) {
+    if (dataSet == 0) {
         return 6;
     }
     slot = WM_GetAID();
     if (slot == 0) {
-        ok = WMi_GetMPReadyAIDs();
+        readyAids = WMi_GetMPReadyAIDs();
     }
-    st = p->f1c;
-    if (st == 5) {
+    state = dataSharingInfo->state;
+    if (state == 5) {
         return 1;
     }
-    if (st != 1 && st != 4) {
+    if (state != 1 && state != 4) {
         return 3;
     }
-    ret = 5;
+    stepResult = 5;
     if (slot == 0) {
-        fl = slot = 0;
-        if (st == 4) {
-            p->f1c = 1;
-            idx = (p->f8 + 3) & 3;
-            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, (u8 *)p + (idx << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
+        suppressParentBit = slot = 0;
+        if (state == 4) {
+            dataSharingInfo->state = 1;
+            idx = (dataSharingInfo->writeIndex + 3) & 3;
+            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dataSharingInfo, (u8 *)dataSharingInfo + (idx << 9), dataSharingInfo->dataSetLength, (u16)(dataSharingInfo->aidBitmap & readyAids), dataSharingInfo->port, 1);
             if (r == 7) {
-                *(u16 *)((u8 *)p + idx * 2 + 0x800) = 0xffff;
-                p->fa = (p->fa + 1) & 3;
+                *(u16 *)((u8 *)dataSharingInfo + idx * 2 + 0x800) = 0xffff;
+                dataSharingInfo->sendIndex = (dataSharingInfo->sendIndex + 1) & 3;
             } else if (r != 0 && r != 2) {
-                p->f1c = 5;
+                dataSharingInfo->state = 5;
                 return 1;
             }
         }
-        if (p->fc != p->fa) {
-            idx = p->fc << 9;
-            *(u16 *)((u8 *)p + idx) |= 1;
-            MIi_CpuCopy16((u8 *)p + (p->fc << 9), b, 0x200);
+        if (dataSharingInfo->readIndex != dataSharingInfo->sendIndex) {
+            idx = dataSharingInfo->readIndex << 9;
+            *(u16 *)((u8 *)dataSharingInfo + idx) |= 1;
+            MIi_CpuCopy16((u8 *)dataSharingInfo + (dataSharingInfo->readIndex << 9), dataSet, 0x200);
             slot = 1;
-            ret = 0;
-            p->f1a = *(u16 *)((u8 *)p + p->fc * 2 + 0x800);
-            p->fc = (p->fc + 1) & 3;
-            if (p->f18 == 0 && ok != 0 && *(u16 *)((u8 *)p + (p->f8 << 9)) == 1) {
-                fl = slot;
+            stepResult = 0;
+            dataSharingInfo->currentSequence = *(u16 *)((u8 *)dataSharingInfo + dataSharingInfo->readIndex * 2 + 0x800);
+            dataSharingInfo->readIndex = (dataSharingInfo->readIndex + 1) & 3;
+            if (dataSharingInfo->doubleMode == 0 && readyAids != 0 && *(u16 *)((u8 *)dataSharingInfo + (dataSharingInfo->writeIndex << 9)) == 1) {
+                suppressParentBit = slot;
             } else {
-                fl = 0;
+                suppressParentBit = 0;
             }
         }
-        WmDataSharingSendDataSet(p, 0);
+        WmDataSharingSendDataSet(dataSharingInfo, 0);
         if (slot != 0) {
-            WmDataSharingReceiveData(p, 0, a);
-            if (p->f18 == 0) {
-                WmDataSharingSendDataSet(p, fl);
+            WmDataSharingReceiveData(dataSharingInfo, 0, sendData);
+            if (dataSharingInfo->doubleMode == 0) {
+                WmDataSharingSendDataSet(dataSharingInfo, suppressParentBit);
             }
         }
     } else {
-        t = 0;
-        if (st == 4) {
-            t = 1;
-            p->f1c = 1;
-        } else if (p->fc != p->f8) {
-            idx = p->fc << 9;
-            r = *(u16 *)((u8 *)p + idx);
+        sendRequested = 0;
+        if (state == 4) {
+            sendRequested = 1;
+            dataSharingInfo->state = 1;
+        } else if (dataSharingInfo->readIndex != dataSharingInfo->writeIndex) {
+            idx = dataSharingInfo->readIndex << 9;
+            r = *(u16 *)((u8 *)dataSharingInfo + idx);
             if (!(r & 1)) {
-                *(u16 *)((u8 *)p + idx) = r | 1;
+                *(u16 *)((u8 *)dataSharingInfo + idx) = r | 1;
             } else {
-                MIi_CpuCopy16((u8 *)p + idx, b, 0x200);
-                t = 1;
-                ret = 0;
-                p->f1a = *(u16 *)((u8 *)p + p->fc * 2 + 0x800);
-                p->fc = (p->fc + 1) & 3;
+                MIi_CpuCopy16((u8 *)dataSharingInfo + idx, dataSet, 0x200);
+                sendRequested = 1;
+                stepResult = 0;
+                dataSharingInfo->currentSequence = *(u16 *)((u8 *)dataSharingInfo + dataSharingInfo->readIndex * 2 + 0x800);
+                dataSharingInfo->readIndex = (dataSharingInfo->readIndex + 1) & 3;
             }
         }
-        if (t != 0) {
-            q = (u8 *)p + (p->fa << 9);
-            MIi_CpuCopy16(a, q + 0x20, p->f10);
-            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, q + 0x20, p->f10, p->fe, p->f16, 1);
-            p->fa = (p->fa + 1) & 3;
+        if (sendRequested != 0) {
+            sendSet = (u8 *)dataSharingInfo + (dataSharingInfo->sendIndex << 9);
+            MIi_CpuCopy16(sendData, sendSet + 0x20, dataSharingInfo->dataLength);
+            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, dataSharingInfo, sendSet + 0x20, dataSharingInfo->dataLength, dataSharingInfo->aidBitmap, dataSharingInfo->port, 1);
+            dataSharingInfo->sendIndex = (dataSharingInfo->sendIndex + 1) & 3;
             if (r != 2 && r != 0) {
-                p->f1c = 5;
-                ret = 1;
+                dataSharingInfo->state = 5;
+                stepResult = 1;
             }
         }
     }
-    return ret;
+    return stepResult;
 }
 #pragma opt_lifetimes reset

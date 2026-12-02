@@ -1,11 +1,11 @@
-#include "types.h"
-extern u8 *gWorldMap;
-void WorldMap_ClampScrollOffsetToCursorX(void){ u8 *s; s32 *pd; s32 *pa; s32 a; s32 d; s = gWorldMap; pa = (s32 *)(*(u8 **)(s + 0x1bc) + 4); pd = (s32 *)(s + 0xec); d = *pd; a = *pa; d = a - d;
+#include "world_map_state.h"
+extern WorldMapState *gWorldMap;
+void WorldMap_ClampScrollOffsetToCursorX(void){ WorldMapState *worldMap; s32 *scrollXPointer; s32 *cursorXPointer; s32 cursorX; s32 d; worldMap = gWorldMap; cursorXPointer = (s32 *)&worldMap->cursorEffectSlot->positionX; scrollXPointer = (s32 *)(&worldMap->scrollX); d = *scrollXPointer; cursorX = *cursorXPointer; d = cursorX - d;
     if (d < 0x40000) {
-        *pd = a - 0x40000;
+        *scrollXPointer = cursorX - 0x40000;
         return;
     }
     if (d > 0xc0000) {
-        *pd = a - 0xc0000;
+        *scrollXPointer = cursorX - 0xc0000;
     }
 }

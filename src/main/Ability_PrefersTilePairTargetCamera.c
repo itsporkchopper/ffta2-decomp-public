@@ -1,9 +1,8 @@
-#include "types.h"
-typedef struct { u16 a; u8 p[0x12]; u16 b; } S;
-extern S *SystemData_GetAbilityVisualEntry(void);
-BOOL Ability_PrefersTilePairTargetCamera(void)
+#include "ability_data.h"
+
+BOOL Ability_PrefersTilePairTargetCamera(s32 abilityId)
 {
-    S *s = SystemData_GetAbilityVisualEntry();
-    if (s->b == 0x11) return 1;
-    return s->a == 0;
+    AbilityVisualEntry *abilityVisual = SystemData_GetAbilityVisualEntry(abilityId);
+    if (abilityVisual->scriptId == 0x11) return 1;
+    return abilityVisual->magicResourceId == 0;
 }

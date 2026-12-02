@@ -108,7 +108,7 @@ extern EventScriptOpcodeFunction EventScript_OpCreateTrackedEfxInstance;
 extern EventScriptOpcodeFunction EventScript_OpWaitTrackedCommonEfxSequence;
 extern EventScriptOpcodeFunction EventScript_OpTryReleaseTrackedEfxByKey;
 extern EventScriptOpcodeFunction EventScript_OpStartTrackedCommonEfxSequence;
-extern EventScriptOpcodeFunction EventScript_OpWriteSavedThreeBitValue;
+extern EventScriptOpcodeFunction EventScript_OpSetSavedEntryResultCode;
 extern EventScriptOpcodeFunction EventScript_OpLoadSubTilemaps;
 extern EventScriptOpcodeFunction EventScript_OpLoadOrReleaseSignalTexture;
 extern EventScriptOpcodeFunction EventScript_OpMarkEligibleUnitsForEntryPlacement;
@@ -296,7 +296,7 @@ const EventScriptOpcode gEventScriptOpcodeTable[] = {
     { 3, EventScript_OpWaitTrackedCommonEfxSequence },
     { 3, EventScript_OpTryReleaseTrackedEfxByKey },
     { 4, EventScript_OpStartTrackedCommonEfxSequence },
-    { 5, EventScript_OpWriteSavedThreeBitValue },
+    { 5, EventScript_OpSetSavedEntryResultCode },
     { 2, EventScript_OpLoadSubTilemaps },
     { 3, EventScript_OpLoadOrReleaseSignalTexture },
     { 2, EventScript_OpMarkEligibleUnitsForEntryPlacement },

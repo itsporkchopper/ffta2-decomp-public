@@ -1,20 +1,15 @@
-#include "types.h"
+#include "party_menu.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    void **p;
-} Self;
-
-extern s32 PartyMenu_BuildEquipmentSet(Self *, u16 *);
+extern s32 PartyMenu_BuildEquipmentSet(PartyMenuContext *, u16 *);
 extern void Unit_ClearEquipmentSlots(void *);
 extern void Unit_SetEquipmentSlot(void *, u8, u32, s32);
 
-void PartyMenu_ApplyBuiltEquipmentSet(Self *self) {
+void PartyMenu_ApplyBuiltEquipmentSet(PartyMenuContext *self) {
     u16 buf[5];
     void *o;
     s32 i;
 
-    o = *self->p;
+    o = *(void **)self->selectedEntry;
     if (o == 0) return;
     if (PartyMenu_BuildEquipmentSet(self, buf) == 0) return;
     Unit_ClearEquipmentSlots(o);

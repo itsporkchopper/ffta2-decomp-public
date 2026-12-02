@@ -1,22 +1,17 @@
-#include "types.h"
-typedef struct { u8 kind; s32 val; } Out;
-typedef struct { Out stack[0x40]; u8 pad[0x16]; s16 sp; } Ctx;
-typedef union { s32 i; float f; } Val;
+#include "script_vm.h"
 
-extern void ScriptVm_PopOperand(Out *, Ctx *);
-extern s32 ScriptVm_DecodeOperand(Ctx *, Val *, Out *);
-
-void ScriptVm_ApplyLogicalNot(s32 unused, Out *in, Ctx *c) {
-    Val v;
-    s32 m;
-    Out *o;
-    ScriptVm_PopOperand(in, c);
-    m = ScriptVm_DecodeOperand(c, &v, in);
-    o = &c->stack[c->sp++];
-    o->kind = 0;
-    if (m == 1) {
-        o->val = v.i == 0;
+/* unused: ScriptVm_Run passes &instruction (ScriptVm_Run.c:87) */
+void ScriptVm_ApplyLogicalNot(u8 **unused, ScriptVmOperand *operand, ScriptVm *vm) {
+    ScriptVmValue value;
+    s32 operandKind;
+    ScriptVmOperand *resultOperand;
+    ScriptVm_PopOperand(operand, vm);
+    operandKind = ScriptVm_DecodeOperand(vm, (s32 *)&value, operand);
+    resultOperand = &vm->operands[vm->operandDepth++];
+    resultOperand->kind = 0;
+    if (operandKind == 1) {
+        resultOperand->value = value.i == 0;
     } else {
-        o->val = !v.f;
+        resultOperand->value = !value.f;
     }
 }

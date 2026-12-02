@@ -1,11 +1,15 @@
-#include "types.h"
-typedef struct { u8 b[24]; } E;
-extern E *SystemData_GetTable(s32 n);
-E *SystemData_GetWorldMapNodeDefinition(s32 i)
+#include "world_map_data.h"
+
+WorldMapNodeDefinition *SystemData_GetWorldMapNodeDefinition(s32 idx)
 {
-    E *t = SystemData_GetTable(9);
-    if (t == 0) return 0;
-    if (i < 0) i = 0;
-    else if (i > 0x89) i = 0x89;
-    return &t[i];
+    WorldMapNodeDefinition *t = SystemData_GetTable(SYSTEM_DATA_WORLD_MAP_NODE);
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 0) {
+        idx = 0;
+    } else if (idx > 137) {
+        idx = 137;
+    }
+    return &t[idx];
 }

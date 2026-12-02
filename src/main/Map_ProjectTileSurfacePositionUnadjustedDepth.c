@@ -1,10 +1,15 @@
-#include "types.h"
-extern s32 Map_GetTileSurfaceWorldPosition(s16 *, s16 *, s16 *, s32, u8);
-extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s16, s16, s16);
-s32 Map_ProjectTileSurfacePositionUnadjustedDepth(s16 *a, s16 *b, s16 *c, s32 d, u8 g)
+#include "map_projection.h"
+s32 Map_ProjectTileSurfacePositionUnadjustedDepth(s16 *screenXOut, s16 *screenYOut,
+    s16 *depthOut, s32 tileX, u32 tileY)
 {
     s16 x, y, z;
-    s32 r = Map_GetTileSurfaceWorldPosition(&x, &y, &z, d, g);
-    Map_ProjectWorldPosition(a, b, c, x, y, z);
-    return r;
+#ifdef __MWERKS__
+    /* ARM9 reads the low byte of the incoming Y word. */
+    u8 tileYByte = *(const u8 *)&tileY;
+#else
+    u8 tileYByte = (u8)tileY;
+#endif
+    s32 terrainResult = Map_GetTileSurfaceWorldPosition(&x, &y, &z, tileX, tileYByte);
+    Map_ProjectWorldPosition(screenXOut, screenYOut, depthOut, x, y, z);
+    return terrainResult;
 }

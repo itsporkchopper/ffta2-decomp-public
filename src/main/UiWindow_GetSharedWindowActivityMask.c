@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 UiWindow_GetSharedMessageWindowState(s32 a);
+extern s32 UiWindow_GetSharedMessageWindowState(s32 windowId);
 extern s32 UiWindow_GetFixedPointValueState(void);
 u8 UiWindow_GetSharedWindowActivityMask(void)
 {

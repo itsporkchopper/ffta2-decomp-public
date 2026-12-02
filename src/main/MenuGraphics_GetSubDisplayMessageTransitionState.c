@@ -1,14 +1,13 @@
-#include "types.h"
-extern struct { u32 pad[5]; u32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
+#include "menu_graphics_sub_display_text.h"
+#include "menu_graphics_sub_display_transition.h"
 extern s32 Obj_GetTileTextSubBgLayer(u32);
 s32 MenuGraphics_GetSubDisplayMessageTransitionState(void)
 {
-    switch (gMenuGraphicsSubDisplayTransitionOffsetX.f14) {
+    switch (MENU_GRAPHICS_SUB_DISPLAY_TRANSITION_CONTROL.subDisplayState) {
     case 0:
         return 0;
     case 1:
-        if (Obj_GetTileTextSubBgLayer(gMenuGraphicsLowerSubDisplayTextObjectId.fc) == 1) {
+        if (Obj_GetTileTextSubBgLayer(gMenuGraphicsLowerSubDisplayTextObjectId.messageLineTextObjectId) == 1) {
             return 2;
         }
         return 1;

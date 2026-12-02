@@ -1,20 +1,19 @@
-#include "types.h"
-typedef struct { u8 p0[0x10]; u8 e[16]; } S;
-extern S *AbilityData_GetRecord(void);
-BOOL Ability_HasSelfEffectOperation0EWithZeroArgument(void)
+#include "ability_data.h"
+
+BOOL Ability_HasSelfEffectOperation0EWithZeroArgument(s32 abilityId)
 {
-    S *s = AbilityData_GetRecord();
+    AbilityDataRecord *abilityData = AbilityData_GetRecord(abilityId);
     s32 i = 0;
-    u8 a, b, c;
+    u8 eligibility, operation, effectValue;
     goto cond;
 body:
     switch (i) {
-    case 0: a = s->e[0]; b = s->e[1]; c = s->e[3]; break;
-    case 1: a = s->e[4]; b = s->e[5]; c = s->e[7]; break;
-    case 2: a = s->e[8]; b = s->e[9]; c = s->e[11]; break;
-    case 3: a = s->e[12]; b = s->e[13]; c = s->e[15]; break;
+    case 0: eligibility = abilityData->effects[0].eligibility; operation = abilityData->effects[0].operation; effectValue = abilityData->effects[0].effectValue; break;
+    case 1: eligibility = abilityData->effects[1].eligibility; operation = abilityData->effects[1].operation; effectValue = abilityData->effects[1].effectValue; break;
+    case 2: eligibility = abilityData->effects[2].eligibility; operation = abilityData->effects[2].operation; effectValue = abilityData->effects[2].effectValue; break;
+    case 3: eligibility = abilityData->effects[3].eligibility; operation = abilityData->effects[3].operation; effectValue = abilityData->effects[3].effectValue; break;
     }
-    if (a == 10 && c == 0 && b == 14) return 1;
+    if (eligibility == 10 && effectValue == 0 && operation == 14) return 1;
     i++;
 cond:
     if (i < 4) goto body;

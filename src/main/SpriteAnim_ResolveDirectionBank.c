@@ -1,18 +1,16 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-u32 SpriteAnim_ResolveDirectionBank(u8 *bankData, u32 requestedBank)
+u32 SpriteAnim_ResolveDirectionBank(SpriteAnimation *animation, u32 requestedBank)
 {
-    u32 *bankView;
     u32 selectedBank;
     u32 slotIndex = 0;
     selectedBank = requestedBank & 1;
-    bankView = (u32 *)(bankData + selectedBank * 16);
     for (;;) {
-        if (slotIndex >= 4) {
+        if (slotIndex >= SPRITE_ANIMATION_LAYER_COUNT) {
             selectedBank = 0;
             break;
         }
-        if (bankView[4 + slotIndex] != 0xffffffff) break;
+        if (animation->directionLayerEntries[selectedBank][slotIndex] != SPRITE_ANIMATION_NO_LAYER) break;
         slotIndex++;
     }
     return selectedBank;

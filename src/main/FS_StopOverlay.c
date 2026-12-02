@@ -2,8 +2,8 @@
 
 extern void FS_EndOverlay(u32);
 
-BOOL FS_StopOverlay(u32 a)
+BOOL FS_StopOverlay(u32 overlayInfo)
 {
-    FS_EndOverlay(a);
+    FS_EndOverlay(overlayInfo);
     return 1;
 }

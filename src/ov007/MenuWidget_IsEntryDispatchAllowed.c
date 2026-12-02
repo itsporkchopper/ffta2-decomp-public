@@ -1,15 +1,13 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u8 *SystemData_GetMenuEntryDefinition(void);
-
-u32 MenuWidget_IsEntryDispatchAllowed(void)
+u32 MenuWidget_IsEntryDispatchAllowed(u32 entryId)
 {
-    u8 *entryDefinition = SystemData_GetMenuEntryDefinition();
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
     if (entryDefinition == 0) {
         return 0;
     }
-    if (entryDefinition[0x2a] == 0) {
+    if (entryDefinition->dispatchAllowed == 0) {
         return 0;
     }
-    return entryDefinition[0] == 2;
+    return entryDefinition->entryKind == 2;
 }

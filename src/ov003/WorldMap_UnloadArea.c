@@ -1,22 +1,7 @@
-#include "types.h"
+#include "world_map_state.h"
 
-typedef struct {
-    u8 pad0[0xdc];
-    void *areaMapData;
-    void *nodeGraRecords;
-    u8 pade4[0x160 - 0xe4];
-    void *areaLabelWindow;
-    u8 pad164[0x1c4 - 0x164];
-    struct { u8 pad[0x10]; u32 effectHandle; } *areaVisualSlots[16];
-    u8 pad204[0x8360 - 0x204];
-    void *nodeRuntimeEntries;
-    void *f8364;
-    void *areaTexture;
-    void *f836c;
-    void *nodeGraPixelBuffer;
-} WorldMapAreaUnloadStateView;
 
-extern WorldMapAreaUnloadStateView *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
 extern void UiTexture_Release(void *);
@@ -54,17 +39,17 @@ void WorldMap_UnloadArea(void)
     z = areaVisualIndex;
     goto cond;
 body:
-    if (gWorldMap->areaVisualSlots[areaVisualIndex] != 0) {
-        Efx_RequestHandleRelease(gWorldMap->areaVisualSlots[areaVisualIndex]->effectHandle);
-        *(u16 *)gWorldMap->areaVisualSlots[areaVisualIndex] = z;
-        gWorldMap->areaVisualSlots[areaVisualIndex] = (void *)z;
+    if (gWorldMap->areaEffectSlots[areaVisualIndex] != 0) {
+        Efx_RequestHandleRelease(gWorldMap->areaEffectSlots[areaVisualIndex]->effectHandle);
+        *(u16 *)gWorldMap->areaEffectSlots[areaVisualIndex] = z;
+        gWorldMap->areaEffectSlots[areaVisualIndex] = (void *)z;
     }
     areaVisualIndex++;
 cond:
     if (areaVisualIndex < 0x10) goto body;
     WorldMap_ReleaseNodeStateEffects();
-    if (gWorldMap->nodeRuntimeEntries != 0) {
-        Mem_Free(gWorldMap->nodeRuntimeEntries);
-        gWorldMap->nodeRuntimeEntries = 0;
+    if (gWorldMap->nodeEntries != 0) {
+        Mem_Free(gWorldMap->nodeEntries);
+        gWorldMap->nodeEntries = 0;
     }
 }

@@ -1,45 +1,39 @@
-#include "types.h"
-typedef struct { s32 x, y, z, d; } EfxFourPointPathVectorCarrier;
-typedef struct { u8 pad[0x1e5]; u8 f1e5_0 : 1; u8 useInitialFirstControlPointAngle : 1; u8 pad2[0x7f]; u8 f265_0 : 1; u8 useInitialSecondControlPointAngle : 1; } EfxFourPointPathControlFlagsView;
-typedef struct { u8 pad[0xe0]; u8 *resource; u8 pad2[0xc]; s32 positionWhole; u8 pad3[0xa0]; s32 initialFirstControlPointAngle; s32 initialSecondControlPointAngle; } EfxFourPointPathTransformAccessView;
-extern s32 EfxTransform_UpdateCurves(EfxFourPointPathTransformAccessView *transform);
-extern s32 Curve_EvaluateAttachedPosition(u8 *attachmentDescriptor, EfxFourPointPathTransformAccessView *transform, u8 *cachedAttachmentMatrix, EfxFourPointPathVectorCarrier *positionOut);
-extern void EfxTransform_EvaluatePathControlPointWithAngle(u8 *controlPointCurves, s32 evaluationIndex, EfxFourPointPathVectorCarrier *startPoint, EfxFourPointPathVectorCarrier *endPoint, EfxFourPointPathVectorCarrier *controlPointOut, s32 angleOverride);
-extern void EfxTransform_EvaluatePathControlPoint(u8 *controlPointCurves, s32 evaluationIndex, EfxFourPointPathVectorCarrier *startPoint, EfxFourPointPathVectorCarrier *endPoint, EfxFourPointPathVectorCarrier *controlPointOut);
-extern s32 Vec3_CalculateDistance(EfxFourPointPathVectorCarrier *firstPoint, EfxFourPointPathVectorCarrier *secondPoint);
+#include "efx_transform_attachment.h"
+extern s32 Vec3_CalculateDistance(EfxElementVec4 *firstPoint, EfxElementVec4 *secondPoint);
 extern s32 FX_Div(s32 numerator, s32 denominator);
-extern s32 Curve_EvaluateChannel(u8 *channel, s32 evaluationIndex);
-extern void Vec3_SubtractInPlace(EfxFourPointPathVectorCarrier *destination, EfxFourPointPathVectorCarrier *subtrahend);
-extern void Vec3_MultiplyFx32InPlace(EfxFourPointPathVectorCarrier *vector, s32 factorFx12);
-extern void Vec3_AddTo(EfxFourPointPathVectorCarrier *destination, EfxFourPointPathVectorCarrier *addend);
-extern void Vec3_EvaluateQuadraticBSplineFx32(s32 parameterFx12, EfxFourPointPathVectorCarrier *controlPoints, EfxFourPointPathVectorCarrier *positionOut);
-extern void EfxTransform_BuildMatrices(EfxFourPointPathTransformAccessView *transform, EfxFourPointPathVectorCarrier *pathPosition);
+extern s32 Curve_EvaluateChannel(EfxCurve *channel, s32 evaluationIndex);
+extern void Vec3_SubtractInPlace(EfxElementVec4 *destination, EfxElementVec4 *subtrahend);
+extern void Vec3_MultiplyFx32InPlace(EfxElementVec4 *vector, s32 factorFx12);
+extern void Vec3_AddTo(EfxElementVec4 *destination, EfxElementVec4 *addend);
+extern void Vec3_EvaluateQuadraticBSplineFx32(s32 parameterFx12, EfxElementVec4 *controlPoints, EfxElementVec4 *positionOut);
 
 #pragma opt_lifetimes off
-s32 EfxTransform_UpdateFourPointPath(EfxFourPointPathTransformAccessView *transform, u32 deltaFx12)
+s32 EfxTransform_UpdateFourPointPath(EfxFourPointPathTransformState *transform, u32 deltaFx12)
 {
-    EfxFourPointPathVectorCarrier endPoint, secondControlPoint, firstControlPoint, startPoint, position;
+    EfxElementVec4 endPoint, secondControlPoint, firstControlPoint, startPoint, position;
     s32 l2;
     s32 a;
     s32 doubledPolylineLength;
-    u8 *resource;
+    EfxFourPointPathResourcePrefix *resource;
     s32 splineJoinParameterFx12;
     s32 l3;
     s32 pathParameterFx12;
-    resource = transform->resource;
+    resource = (EfxFourPointPathResourcePrefix *)transform->attachments.base.resource;
 
-    if (EfxTransform_UpdateCurves(transform) == 0) return 1;
-    if (Curve_EvaluateAttachedPosition(resource + 0xac, transform, (u8 *)transform + 0xfc, &startPoint) == 0) return 0;
-    if (Curve_EvaluateAttachedPosition(resource + 0x130, transform, (u8 *)transform + 0x148, &endPoint) == 0) return 0;
-    if (((EfxFourPointPathControlFlagsView *)resource)->useInitialFirstControlPointAngle) {
-        EfxTransform_EvaluatePathControlPointWithAngle(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint, transform->initialFirstControlPointAngle);
+    if (EfxTransform_UpdateCurves(&transform->attachments.base, deltaFx12) == 0) return 1;
+    if (Curve_EvaluateAttachedPosition(&resource->attachments.firstAttachment, &transform->attachments.base,
+            &transform->attachments.base.firstAttachment, &startPoint) == 0) return 0;
+    if (Curve_EvaluateAttachedPosition(&resource->attachments.secondAttachment, &transform->attachments.base,
+            &transform->attachments.secondAttachment, &endPoint) == 0) return 0;
+    if (resource->firstControlPoint.useInitialAngle) {
+        EfxTransform_EvaluatePathControlPointWithAngle(&resource->firstControlPoint, transform->attachments.base.positionWhole, &startPoint, &endPoint, &firstControlPoint, transform->initialFirstControlPointAngle);
     } else {
-        EfxTransform_EvaluatePathControlPoint(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint);
+        EfxTransform_EvaluatePathControlPoint(&resource->firstControlPoint, transform->attachments.base.positionWhole, &startPoint, &endPoint, &firstControlPoint);
     }
-    if (((EfxFourPointPathControlFlagsView *)resource)->useInitialSecondControlPointAngle) {
-        EfxTransform_EvaluatePathControlPointWithAngle(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint, transform->initialSecondControlPointAngle);
+    if (resource->secondControlPoint.useInitialAngle) {
+        EfxTransform_EvaluatePathControlPointWithAngle(&resource->secondControlPoint, transform->attachments.base.positionWhole, &startPoint, &endPoint, &secondControlPoint, transform->initialSecondControlPointAngle);
     } else {
-        EfxTransform_EvaluatePathControlPoint(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint);
+        EfxTransform_EvaluatePathControlPoint(&resource->secondControlPoint, transform->attachments.base.positionWhole, &startPoint, &endPoint, &secondControlPoint);
     }
     a = Vec3_CalculateDistance(&firstControlPoint, &startPoint);
     l2 = Vec3_CalculateDistance(&secondControlPoint, &firstControlPoint);
@@ -50,7 +44,7 @@ s32 EfxTransform_UpdateFourPointPath(EfxFourPointPathTransformAccessView *transf
     splineJoinParameterFx12 = FX_Div(l2, doubledPolylineLength) + (a << 1);
     l2 = a << 1;
     l3 = 0x1000 - FX_Div(l3, doubledPolylineLength);
-    pathParameterFx12 = Curve_EvaluateChannel(resource + 0x2b4, transform->positionWhole);
+    pathParameterFx12 = Curve_EvaluateChannel(&resource->pathParameter, transform->attachments.base.positionWhole);
     if (pathParameterFx12 < a) {
         if (l2 == 0) {
             position = startPoint;
@@ -87,6 +81,6 @@ s32 EfxTransform_UpdateFourPointPath(EfxFourPointPathTransformAccessView *transf
             Vec3_EvaluateQuadraticBSplineFx32(FX_Div(pathParameterFx12 - splineJoinParameterFx12, secondSplineParameterSpanFx12), &firstControlPoint, &position);
         }
     }
-    EfxTransform_BuildMatrices(transform, &position);
+    EfxTransform_BuildMatrices(&transform->attachments.base, &position);
     return 1;
 }

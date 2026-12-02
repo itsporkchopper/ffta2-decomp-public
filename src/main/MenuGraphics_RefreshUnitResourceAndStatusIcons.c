@@ -1,28 +1,25 @@
-#include "types.h"
-typedef struct { u8 pad[0x2e0]; u32 key; u32 f2e4; u32 f2e8; u32 f2ec; u8 pad2[0x2f4 - 0x2f0]; } B;
-typedef struct { u8 e[0x90]; B b[0x18]; } G;
-typedef struct { u32 f0; u8 f4[0x2c]; } Slot;
-extern G *gMenuGraphicsUnitResourceState;
-extern Slot gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[];
-extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
-extern s32 MenuGraphics_FindUnitResourceSlot(u32);
-extern void MenuGraphics_ResetUnitResourceSlot(void);
-extern void MenuGraphics_RebuildUnitStatusIconSelection(void *);
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_unit_resource_io.h"
+#include "menu_graphics_unit_resource.h"
+
+extern void *MenuGraphics_FindUnitResourceSlot(u32 key);
+extern void MenuGraphics_ResetUnitResourceSlot(MenuGraphicsUnitAnimationSlot *slot);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void MenuGraphics_RefreshUnitResourceAndStatusIcons(u32 a) {
+void MenuGraphics_RefreshUnitResourceAndStatusIcons(u32 unit) {
     s32 i;
     i = 0;
     goto cond;
 body:
     {
-        B *b = &gMenuGraphicsUnitResourceState->b[i];
-        if (a == b->key && b->key != 0) {
-            if (b->f2e4 == 0 && b->f2ec == 0) {
-                b->f2ec = MenuGraphics_BeginUnitResourceRead(a, &b->f2e4, &b->f2e8, 0);
-                if (MenuGraphics_FindUnitResourceSlot(a) != 0) {
-                    MenuGraphics_ResetUnitResourceSlot();
+        MenuGraphicsUnitResourceEntry *resourceEntry = &gMenuGraphicsUnitResourceState->resources.unitResourceEntries[i];
+        if (unit == (u32)resourceEntry->unitKey && resourceEntry->unitKey != 0) {
+            if (resourceEntry->fileEntry == 0 && resourceEntry->readBuffer == 0) {
+                resourceEntry->readBuffer = MenuGraphics_BeginUnitResourceRead((void *)unit, &resourceEntry->fileEntry, &resourceEntry->readByteCount, 0);
+                {
+                    MenuGraphicsUnitAnimationSlot *slot = MenuGraphics_FindUnitResourceSlot(unit);
+                    if (slot != 0) MenuGraphics_ResetUnitResourceSlot(slot);
                 }
             }
             goto second;
@@ -36,9 +33,9 @@ second:
     goto cond2;
 body2:
     {
-        Slot *s = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix[i];
-    if (s->f0 == a) {
-        MenuGraphics_RebuildUnitStatusIconSelection(&s->f4[0xc]);
+        MenuGraphicsUnitStripSlot *stripSlot = &gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.slots[i];
+    if ((u32)stripSlot->unit == unit) {
+        MenuGraphics_RebuildUnitStatusIconSelection(&stripSlot->statusIcons, stripSlot->unit);
         return;
     }
     }

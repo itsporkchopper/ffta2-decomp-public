@@ -1,12 +1,12 @@
 #include "types.h"
 
-u32 MenuWidget_TryGetIndexedMessageResult(u8 *a, u8 *out)
+u32 MenuWidget_TryGetIndexedMessageResult(u8 *host, u8 *resultOut)
 {
-    u8 v = a[0x87];
-    if (v == 0) {
+    u8 resultCode = host[0x87];
+    if (resultCode == 0) {
         return 0;
     }
-    out[0] = v;
-    *(u16 *)(out + 2) = (a + a[0x86])[0x88];
+    resultOut[0] = resultCode;
+    *(u16 *)(resultOut + 2) = (host + host[0x86])[0x88];
     return 1;
 }

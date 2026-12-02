@@ -11,8 +11,8 @@ typedef struct {
     u32 size;
 } Blk;
 
-void ExpHeap_GetAllocationRegion(Out *o, Blk *b)
+void ExpHeap_GetAllocationRegion(Out *o, Blk *blk)
 {
-    o->a = (u8 *)b - (u16)((s16)(b->hdr >> 8 & 0x7f) << 16 >> 16);
-    o->b = (u8 *)b->size + ((u32)b + 0x10);
+    o->a = (u8 *)blk - (u16)((s16)(blk->hdr >> 8 & 0x7f) << 16 >> 16);
+    o->b = (u8 *)blk->size + ((u32)blk + 0x10);
 }

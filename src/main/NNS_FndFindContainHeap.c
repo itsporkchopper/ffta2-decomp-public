@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 gFndHeapRootList[];
-extern void *FndHeap_FindDeepestContainingHeap(void *l, u32 addr);
+extern void *FndHeap_FindDeepestContainingHeap(void *heapList, u32 addr);
 
 void *NNS_FndFindContainHeap(u32 addr)
 {

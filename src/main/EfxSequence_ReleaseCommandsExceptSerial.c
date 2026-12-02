@@ -1,18 +1,20 @@
-#include "types.h"
-typedef struct { u8 pad[4]; s16 serial; } C;
-extern void EfxCommand_NoopCleanup(C *);
-extern void Mem_FreeAny(C *);
+#include "efx_sequence_state.h"
+
+extern void EfxCommand_NoopCleanup(void *);
+extern void Mem_FreeAny(void *);
 extern void EfxNode_ReleaseExceptSerial(s32);
-void EfxSequence_ReleaseCommandsExceptSerial(C **commands, s32 serial) {
+
+void EfxSequence_ReleaseCommandsExceptSerial(EfxSequenceContext *sequence, s32 serial)
+{
     s32 i;
-    if (commands == 0) return;
+    if (sequence == 0) return;
     i = 0;
     goto cond;
 body:
-    if (commands[i] != 0 && serial != commands[i]->serial) {
-        EfxCommand_NoopCleanup(commands[i]);
-        Mem_FreeAny(commands[i]);
-        commands[i] = 0;
+    if (sequence->commandSlots[i] != 0 && serial != sequence->commandSlots[i]->serial) {
+        EfxCommand_NoopCleanup(sequence->commandSlots[i]);
+        Mem_FreeAny(sequence->commandSlots[i]);
+        sequence->commandSlots[i] = 0;
     }
     i++;
 cond:

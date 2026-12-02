@@ -3,46 +3,46 @@
 #pragma opt_strength_reduction off
 typedef struct N {
     u8 pad[0x21];
-    u8 f;
-    s16 h22;
+    u8 alphaControlBits;
+    s16 displayEntryIndexOffset;
     u8 pad2[8];
     struct N *next;
 } N;
-extern u32 abs(u32 a);
+extern u32 abs(u32 x);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 v);
 extern s32 strlen(char *buf);
 extern const char gGraphicsDisplayInstanceNumberFormatStorage[];
-extern N *Graphics_FindDisplayInstanceNode(u32 a, u32 b);
-s32 Graphics_SetDisplayInstanceNumber(u32 a, u32 b, u32 c, u32 fl)
+extern N *Graphics_FindDisplayInstanceNode(u32 displayInstance, u32 nodeId);
+s32 Graphics_SetDisplayInstanceNumber(u32 displayInstance, u32 nodeId, u32 value, u32 paddingFlags)
 {
-    char buf[0x20];
-    s32 len, i, n;
-    N *p;
-    OS_SPrintf(buf, gGraphicsDisplayInstanceNumberFormatStorage, abs(c));
-    len = strlen(buf);
-    p = Graphics_FindDisplayInstanceNode(a, b);
-    n = 0;
+    char digitText[0x20];
+    s32 digitCount, i, shownNodeCount;
+    N *node;
+    OS_SPrintf(digitText, gGraphicsDisplayInstanceNumberFormatStorage, abs(value));
+    digitCount = strlen(digitText);
+    node = Graphics_FindDisplayInstanceNode(displayInstance, nodeId);
+    shownNodeCount = 0;
     i = 0;
     goto cond;
 body:
-    p->f &= ~3;
-    if (i < len) {
-        p->h22 = buf[len - i - 1] - 0x30;
-        n++;
-        p->f |= 1;
+    node->alphaControlBits &= ~3;
+    if (i < digitCount) {
+        node->displayEntryIndexOffset = digitText[digitCount - i - 1] - 0x30;
+        shownNodeCount++;
+        node->alphaControlBits |= 1;
     } else {
-        p->h22 = 0;
-        if (fl & 2) {
-            n++;
-            p->f |= 3;
-        } else if (fl & 1) {
-            n++;
-            p->f |= 1;
+        node->displayEntryIndexOffset = 0;
+        if (paddingFlags & 2) {
+            shownNodeCount++;
+            node->alphaControlBits |= 3;
+        } else if (paddingFlags & 1) {
+            shownNodeCount++;
+            node->alphaControlBits |= 1;
         }
     }
-    p = p->next;
+    node = node->next;
     i++;
 cond:
-    if (p != 0) goto body;
-    return n;
+    if (node != 0) goto body;
+    return shownNodeCount;
 }

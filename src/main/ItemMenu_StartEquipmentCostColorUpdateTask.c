@@ -15,12 +15,12 @@ typedef struct {
     u32 f20;
     u32 f24;
     u32 f28;
-} G;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
 extern void ItemMenu_UpdateEquipmentCostColorsTask(void);
-extern void Task_Create(s32 a, void *b, s32 c, s32 d);
+extern void Task_Create(s32 heapId, void *entryPoint, s32 stackByteCount, s32 taskId);
 
 void ItemMenu_StartEquipmentCostColorUpdateTask(void)
 {

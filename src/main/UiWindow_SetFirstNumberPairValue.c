@@ -1,16 +1,19 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct { u8 pad[0x24]; u8 sub[0x5a]; u8 f7e; } O;
-extern struct { s32 pad[10]; O *o; } gUiWindows;
-extern s32 UiElement_FindById(void *p, s32 n);
-extern void UiNumber_UpdateDigitImages(s32 a, s32 b, s32 c, s32 d, s32 e);
+typedef struct {
+    UiObj base;
+    u8 unk_7c[0x2]; u8 firstValue;
+} UiNumberPairWindowView;
+extern struct { s32 pad[10]; UiNumberPairWindowView *o; } gUiWindows;
+extern s32 UiElement_FindById(void *elementStorage, s32 n);
+extern void UiNumber_UpdateDigitImages(s32 images, s32 base, s32 fieldWidth, s32 flag, s32 val);
 
-void UiWindow_SetFirstNumberPairValue(u8 v)
+void UiWindow_SetFirstNumberPairValue(u8 value)
 {
-    s32 h;
+    s32 digitImages;
 
     if (gUiWindows.o == 0) return;
-    gUiWindows.o->f7e = v;
-    h = UiElement_FindById(gUiWindows.o->pad + 0x24, 2);
-    UiNumber_UpdateDigitImages(h, 3, 1, 0, gUiWindows.o->f7e);
+    gUiWindows.o->firstValue = value;
+    digitImages = UiElement_FindById(&gUiWindows.o->base.elementStorage, 2);
+    UiNumber_UpdateDigitImages(digitImages, 3, 1, 0, gUiWindows.o->firstValue);
 }

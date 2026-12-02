@@ -1,64 +1,62 @@
-#include "types.h"
+#include "ability_data.h"
 #pragma opt_propagation off
-typedef struct { u8 pad[4]; s16 h4; } L;
-typedef struct { u8 pad[0x20]; u32 f20; } R;
-extern L *Battle_GetCurrentAiActionList(u8 *s);
-extern s32 Battle_ReadAiActionCandidate(u8 *s, s32 i, u32 *id, u16 *h);
-extern R *AbilityData_GetRecord(u32 h);
-extern s32 Battle_FindReachableSortedGridDestination(u8 *s, s32 a, s32 b, u8 *c);
-extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
-s32 Battle_SelectAiActionAbilityAndPosition(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
+#include "battle_action.h"
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
+extern s32 Battle_ReadAiActionCandidate(UnitAiRuntime *aiContext, s32 candidateIndex, u32 *targetUnitOut, u16 *abilityIdOut);
+extern s32 Battle_FindReachableSortedGridDestination(UnitAiRuntime *aiContext, s32 sortMode, s32 searchNodeValueCap, u8 *destinationTileOut);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(UnitAiRuntime *aiContext, s32 abilityId, s32 targetUnit, s32 primarySortMode, s32 secondarySortMode, u8 *targetTileOut, u8 *originTileOut, u8 *currentOriginTile, u8 *fallbackDestinationTile);
+s32 Battle_SelectAiActionAbilityAndPosition(UnitAiRuntime *aiContext, s32 primarySortMode, s32 secondarySortMode, s32 candidateLimit, u16 *abilityIdOut, u8 *targetTileOutInput, u8 *originOrFallbackTileOut)
 {
-    struct { u8 pr[4]; u16 h; u32 id; } w;
-    u8 *e2;
+    struct { u8 originAndFallbackTiles[4]; u16 abilityId; u32 targetUnit; } candidateState;
+    u8 *targetTileOut;
     s32 i;
-    L *l;
-    s32 j;
-    s32 r;
-    R *x;
-    u8 *f2 = f;
-    u32 ff;
-    w.pr[0] = self[4];
-    w.pr[1] = self[5];
-    ff = 0xff;
-    w.pr[3] = ff;
-    w.pr[2] = ff;
-    l = Battle_GetCurrentAiActionList(self);
-    j = i = 0;
-    e2 = e;
+    AiActionList *actionList;
+    s32 evaluatedCandidateCount;
+    s32 selectionResult;
+    AbilityDataRecord *abilityData;
+    u8 *originOrFallbackTile = originOrFallbackTileOut;
+    u32 unsetTileCoordinate;
+    candidateState.originAndFallbackTiles[0] = aiContext->sourceTileX;
+    candidateState.originAndFallbackTiles[1] = aiContext->sourceTileY;
+    unsetTileCoordinate = 0xff;
+    candidateState.originAndFallbackTiles[3] = unsetTileCoordinate;
+    candidateState.originAndFallbackTiles[2] = unsetTileCoordinate;
+    actionList = Battle_GetCurrentAiActionList(aiContext);
+    evaluatedCandidateCount = i = 0;
+    targetTileOut = targetTileOutInput;
     goto cd;
 bd:
-    if (Battle_ReadAiActionCandidate(self, i, &w.id, &w.h) <= 0) goto nx;
-    x = AbilityData_GetRecord(w.h);
-    if (w.id == *(u32 *)self) {
-        if (((x->f20 << 30) >> 31) == 0) goto nx;
+    if (Battle_ReadAiActionCandidate(aiContext, i, &candidateState.targetUnit, &candidateState.abilityId) <= 0) goto nx;
+    abilityData = AbilityData_GetRecord(candidateState.abilityId);
+    if (candidateState.targetUnit == aiContext->actingUnit) {
+        if (((abilityData->flags.word << 30) >> 31) == 0) goto nx;
     }
-    if (j >= c) {
-        if (w.pr[2] != 0xff) goto end;
-        if ((*(u32 *)(self + 0x11008) & 2) == 0) goto end;
-        if (f2 != 0) {
-            if (Battle_FindReachableSortedGridDestination(self, b, 0xff, f2) != 0) return 3;
+    if (evaluatedCandidateCount >= candidateLimit) {
+        if (candidateState.originAndFallbackTiles[2] != 0xff) goto end;
+        if ((aiContext->controlFlags & 2) == 0) goto end;
+        if (originOrFallbackTile != 0) {
+            if (Battle_FindReachableSortedGridDestination(aiContext, secondarySortMode, 0xff, originOrFallbackTile) != 0) return 3;
         }
         return 0;
     }
-    j++;
-    r = Battle_SelectAiAbilityTargetPositionAndMarkFailure(self, w.h, w.id, a, b, e2, f2, w.pr, w.pr + 2);
-    if (r == -1) goto nx;
-    if (r < -1) goto end;
-    if (r != 1 && r != 2) goto nx;
-    *out = w.h;
-    return r;
+    evaluatedCandidateCount++;
+    selectionResult = Battle_SelectAiAbilityTargetPositionAndMarkFailure(aiContext, candidateState.abilityId, candidateState.targetUnit, primarySortMode, secondarySortMode, targetTileOut, originOrFallbackTile, candidateState.originAndFallbackTiles, candidateState.originAndFallbackTiles + 2);
+    if (selectionResult == -1) goto nx;
+    if (selectionResult < -1) goto end;
+    if (selectionResult != 1 && selectionResult != 2) goto nx;
+    *abilityIdOut = candidateState.abilityId;
+    return selectionResult;
 nx:
     i++;
 cd:
-    if (i < l->h4) goto bd;
+    if (i < actionList->linkedCandidateCount) goto bd;
 end:
-    if (w.pr[0] == w.pr[2] && w.pr[1] == w.pr[3]) return 0;
-    if (w.pr[2] != 0xff && (*(u32 *)(self + 0x11008) & 2) && f2 != 0) {
-        u8 q2 = ((volatile u8 *)w.pr)[2];
-        u8 q3 = w.pr[3];
-        f2[0] = q2;
-        f2[1] = q3;
+    if (candidateState.originAndFallbackTiles[0] == candidateState.originAndFallbackTiles[2] && candidateState.originAndFallbackTiles[1] == candidateState.originAndFallbackTiles[3]) return 0;
+    if (candidateState.originAndFallbackTiles[2] != 0xff && (aiContext->controlFlags & 2) && originOrFallbackTile != 0) {
+        u8 fallbackTileX = ((volatile u8 *)candidateState.originAndFallbackTiles)[2];
+        u8 fallbackTileY = candidateState.originAndFallbackTiles[3];
+        originOrFallbackTile[0] = fallbackTileX;
+        originOrFallbackTile[1] = fallbackTileY;
         return 3;
     }
     return 0;

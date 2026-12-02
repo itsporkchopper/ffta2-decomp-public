@@ -1,10 +1,10 @@
 #include "types.h"
 extern u8 *Scene3D_GetEnvironmentLayer(u32 k);
-u8 Scene3D_GetEnvironmentLayerAlpha(u32 k)
+u8 Scene3D_GetEnvironmentLayerAlpha(u32 layerIndex)
 {
-    u8 *p = Scene3D_GetEnvironmentLayer(k);
-    if (p != 0) {
-        return p[6];
+    u8 *layer = Scene3D_GetEnvironmentLayer(layerIndex);
+    if (layer != 0) {
+        return layer[6];
     }
     return 0;
 }

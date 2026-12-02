@@ -1,4 +1,4 @@
-#include "types.h"
+#include "entry_data.h"
 
 typedef struct {
     s32 b0 : 1;
@@ -27,15 +27,10 @@ typedef struct {
     s32 resourceLoadRequest;
 } EntryResultProcessWindowView;
 
-typedef struct {
-    u8 pad[0x2c];
-    u8 messageImageId;
-} EntryResultMessageImageDefinitionPrefixView;
 
 extern s32 UiObj_DestroyIfClosed(s32);
 extern void MenuWidget_SetEntryResultBonusSelector(s32);
 extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
-extern EntryResultMessageImageDefinitionPrefixView *SystemData_GetMenuEntryDefinition(u16);
 extern void MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag(s32);
 extern s32 ResourceLoad_ReleaseAndRestoreDisplacedCommonBanks(s32);
 extern void UiObj_RequestDestroy(EntryResultProcessWindowView *);
@@ -185,7 +180,7 @@ s32 UiWindow_ProcessEntryResultFlowState(EntryResultProcessWindowView *self)
         }
         return 0x10;
     case 16: {
-        EntryResultMessageImageDefinitionPrefixView *entryDefinition = SystemData_GetMenuEntryDefinition(self->resultGroupEntryId);
+        MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(self->resultGroupEntryId);
         if (self->flowControlFlags.messageImageResultEnabled != 0) {
             if (entryDefinition->messageImageId != 0xff) {
                 MenuWidget_AssignMessageImageOrderIfAbsentAndSetFlag(entryDefinition->messageImageId);

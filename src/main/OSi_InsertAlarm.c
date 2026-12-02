@@ -1,37 +1,22 @@
-#include "types.h"
-typedef struct A {
-    void (*handler)(u32);
-    u32 arg;
-    u32 pad[1];
-    u32 fireLo, fireHi;
-    struct A *prev;
-    struct A *next;
-    u32 periodLo, periodHi;
-    u32 startLo, startHi;
-} A;
-extern struct { u32 pad; A *head; A *tail; } gOsAlarmState;
+#include "os_alarm.h"
 extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64, u64);
-extern void OSi_SetTimer(A *);
-#define P(alarm) (*(u64 *)&(alarm)->periodLo)
-#define F(alarm) (*(u64 *)&(alarm)->fireLo)
-#define S(alarm) (*(u64 *)&(alarm)->startLo)
-void OSi_InsertAlarm(A *alarm, u64 fireTick) {
-    A *queuedAlarm;
-    if (P(alarm) != 0) {
+void OSi_InsertAlarm(OsAlarm *alarm, u64 fireTick) {
+    OsAlarm *queuedAlarm;
+    if (alarm->period != 0) {
         u64 now = OS_GetTick();
-        fireTick = S(alarm);
+        fireTick = alarm->startTick;
         if (fireTick < now) {
-            u64 period = P(alarm);
+            u64 period = alarm->period;
             u64 elapsedPeriods = _ll_udiv(now - fireTick, period);
             fireTick += period * (elapsedPeriods + 1);
         }
     }
-    F(alarm) = fireTick;
+    alarm->fireTick = fireTick;
     queuedAlarm = gOsAlarmState.head;
     if (queuedAlarm != 0) {
         do {
-            s64 tickDifference = fireTick - F(queuedAlarm);
+            s64 tickDifference = fireTick - queuedAlarm->fireTick;
             if (tickDifference < 0) {
                 alarm->prev = queuedAlarm->prev;
                 queuedAlarm->prev = alarm;

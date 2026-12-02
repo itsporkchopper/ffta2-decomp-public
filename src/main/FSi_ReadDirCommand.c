@@ -1,14 +1,15 @@
-#include "types.h"
-typedef struct P P;
-typedef struct { u32 archive; u16 h4; u16 h6; u32 dirPosition; u32 isDirectory; u32 nameLength; u8 name[1]; } D;
-typedef struct { P *archive; u32 pos; } X;
-typedef struct { u8 pad0[8]; P *archive; u8 pad[0x1a]; u16 fileIndex; u32 dirPosition; u32 parentDirId; D *entry; u32 skipName; } F;
-typedef struct { u8 nameFlags; u8 pad; u16 directoryId; } Bf;
-extern s32 FSi_ReadTable(X *, void *, u32);
-s32 FSi_ReadDirCommand(F *dir) {
-    D *entry = dir->entry;
-    X tableCursor;
-    Bf entryHeader;
+#include "fs_default_commands.h"
+typedef struct FsArchiveState FsArchiveState;
+typedef struct { u32 archive; u16 entryId; u16 h6; u32 dirPosition; u32 isDirectory; u32 nameLength; u8 name[1]; } FsDirEntry;
+typedef struct { FsArchiveState *archive; u32 pos; } FsTableCursor;
+typedef struct { u8 pad0[8]; FsArchiveState *archive; u8 pad[0x1a]; u16 fileIndex; u32 dirPosition; u32 parentDirId; FsDirEntry *entry; u32 skipName; } FsFileState;
+typedef struct { u8 nameFlags; u8 pad; u16 directoryId; } FsEntryHeader;
+extern s32 FSi_ReadTable(FsTableCursor *, void *, u32);
+s32 FSi_ReadDirCommand(FSFile *request) {
+    FsFileState *dir = (FsFileState *)request;
+    FsDirEntry *entry = dir->entry;
+    FsTableCursor tableCursor;
+    FsEntryHeader entryHeader;
     s32 result;
     s32 nameFlags;
     tableCursor.archive = dir->archive;
@@ -30,12 +31,12 @@ s32 FSi_ReadDirCommand(F *dir) {
         result = FSi_ReadTable(&tableCursor, &entryHeader.directoryId, 2);
         if (result != 0) return result;
         entry->archive = (u32)dir->archive;
-        entry->h4 = entryHeader.directoryId & 0xfff;
+        entry->entryId = entryHeader.directoryId & 0xfff;
         entry->h6 = 0;
         entry->dirPosition = 0;
     } else {
         entry->archive = (u32)dir->archive;
-        *(u32 *)&entry->h4 = dir->fileIndex;
+        *(u32 *)&entry->entryId = dir->fileIndex;
         dir->fileIndex++;
     }
     dir->dirPosition = tableCursor.pos;

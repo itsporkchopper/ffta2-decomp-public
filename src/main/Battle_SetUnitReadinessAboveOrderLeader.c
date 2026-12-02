@@ -1,25 +1,25 @@
-#include "types.h"
+#include "battle_slot.h"
 
-extern void Battle_BuildUnitOrderWithDefaultCost(s32 *out, s32 a, s32 b, s32 c);
-extern s32 Unit_TestFlag(s32 a, s32 b);
-extern void Unit_SetFlag(s32 a, s32 b, s32 c);
-extern u8 *Unit_GetProperty(s32 a, s32 b);
+extern void Battle_BuildUnitOrderWithDefaultCost(s32 *orderedUnitsOut, s32 turnOffset, s32 outputCount, s32 applyToUnits);
+extern s32 Unit_TestFlag(s32 unit, s32 flagIndex);
+extern void Unit_SetFlag(s32 unit, s32 flagIndex, s32 flagValue);
+extern u8 *Unit_GetProperty(s32 unit, s32 propertyId);
 
-void Battle_SetUnitReadinessAboveOrderLeader(s32 x)
+void Battle_SetUnitReadinessAboveOrderLeader(s32 unit)
 {
-    s32 buf[18];
-    s32 a, h;
-    u8 *p;
-    Battle_BuildUnitOrderWithDefaultCost(buf, 0, 0x12, 0);
-    a = buf[0];
-    if (Unit_TestFlag(a, 4) != 0) {
-        Unit_SetFlag(a, 4, 0);
-        Battle_BuildUnitOrderWithDefaultCost(buf, 0, 0x12, 0);
-        a = buf[0];
+    s32 orderedUnits[18];
+    s32 leaderUnit, leaderReadiness;
+    BattleSlot *battleSlot;
+    Battle_BuildUnitOrderWithDefaultCost(orderedUnits, 0, 0x12, 0);
+    leaderUnit = orderedUnits[0];
+    if (Unit_TestFlag(leaderUnit, 4) != 0) {
+        Unit_SetFlag(leaderUnit, 4, 0);
+        Battle_BuildUnitOrderWithDefaultCost(orderedUnits, 0, 0x12, 0);
+        leaderUnit = orderedUnits[0];
     }
-    if (a == x) return;
-    h = *(s16 *)(Unit_GetProperty(a, 1) + 0x12);
-    p = Unit_GetProperty(x, 1);
-    if (h > 100) *(s16 *)(p + 0x12) = h + 10;
-    else *(s16 *)(p + 0x12) = 0x6e;
+    if (leaderUnit == unit) return;
+    leaderReadiness = ((BattleSlot *)Unit_GetProperty(leaderUnit, 1))->readiness;
+    battleSlot = (BattleSlot *)Unit_GetProperty(unit, 1);
+    if (leaderReadiness > 100) battleSlot->readiness = leaderReadiness + 10;
+    else battleSlot->readiness = 0x6e;
 }

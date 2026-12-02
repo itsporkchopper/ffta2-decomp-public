@@ -1,9 +1,8 @@
-#include "types.h"
+#include "entry_data.h"
 
 extern void Graphics_ConfigureDisplayLayout(s32);
 extern void GraphicsHeap_Init(s32);
 extern void Scene_InitializeUiResources(s32);
-extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void Scene_BeginSharedResourceLoads(s32);
 extern s32 Scene_PollSharedResourceLoads(void);
@@ -23,11 +22,7 @@ extern void EventScript_SetOverlayLoadHandshakeState(s32);
 extern s32 EventScript_IsQueueActive(void);
 extern void EventScript_ReleaseResourcesAndResetSelection(s32);
 extern void EventScript_DestroyQueueTask(void);
-extern s32 SystemData_PollLoads(void);
-extern s32 SystemData_GetEntryResourceRecord(s32);
-extern s32 SystemData_GetMenuEntryDefinition(s32);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(s32, s32);
-extern void SystemData_FreeTable(s32);
 extern void Scene_StopRuntimeTasks(void);
 extern void MsgGroup_Unload(s32);
 extern void Efx_ReleaseSceneRuntimeResources(void);
@@ -83,21 +78,21 @@ void Setup_StepPostInitialEventScene(u32 *self) {
     case 9:
         EventScript_ReleaseResourcesAndResetSelection(1);
         EventScript_DestroyQueueTask();
-        SystemData_LoadTable(10, -1);
-        SystemData_LoadTable(11, -1);
+        SystemData_LoadTable(SYSTEM_DATA_ENTRY_RESOURCE, -1);
+        SystemData_LoadTable(SYSTEM_DATA_MENU_ENTRY, -1);
         self[2] = 10;
         break;
     case 10: {
-        s32 a, b;
+        s32 entryResourceRecord, menuEntryDefinition;
         if (SystemData_PollLoads() == 0) return;
-        a = SystemData_GetEntryResourceRecord(1);
-        b = SystemData_GetMenuEntryDefinition(1);
+        entryResourceRecord = (s32)SystemData_GetEntryResourceRecord(1);
+        menuEntryDefinition = (s32)SystemData_GetMenuEntryDefinition(1);
         MenuWidget_StartEntryGroupDayCountdownThunk(1, 1);
-        EventScript_ResetAndSelectSceneResources(1, a, b);
+        EventScript_ResetAndSelectSceneResources(1, entryResourceRecord, menuEntryDefinition);
         EventScript_SetSavedEventFileIndexThunk(0x67);
         EventScript_Enqueue(0);
-        SystemData_FreeTable(10);
-        SystemData_FreeTable(11);
+        SystemData_FreeTable(SYSTEM_DATA_ENTRY_RESOURCE);
+        SystemData_FreeTable(SYSTEM_DATA_MENU_ENTRY);
         self[2] = 11;
         break;
     }

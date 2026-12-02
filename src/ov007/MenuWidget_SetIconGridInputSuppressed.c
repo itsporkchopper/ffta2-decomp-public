@@ -1,12 +1,9 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-typedef struct { s32 f0 : 1; s32 f1 : 1; } Fl;
-typedef struct { u8 pad[0x9c]; Fl fl; } O;
-
-void MenuWidget_SetIconGridInputSuppressed(O *o, s32 v)
+void MenuWidget_SetIconGridInputSuppressed(MenuWidgetMaskedIconList *iconGrid, s32 suppressed)
 {
-    if (o == 0 || v == o->fl.f0) {
+    if (iconGrid == 0 || suppressed == iconGrid->inputFlags.inputSuppressed) {
         return;
     }
-    o->fl.f0 = v;
+    iconGrid->inputFlags.inputSuppressed = suppressed;
 }

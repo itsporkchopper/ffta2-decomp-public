@@ -267,7 +267,14 @@ void Map_EmitMergedTileQuads(s32 unused, MapTileMergeBlock *mergeBlockIn, s32 un
             vertexIndex = 0;
             goto ec;
         eb:
-            { s32 x = quadVertices[vertexIndex].x, y = quadVertices[vertexIndex].y, textureUValue = quadVertices[vertexIndex].u, textureVValue = quadVertices[vertexIndex].v; G3_TexCoord(textureUValue << 12, textureVValue << 12); G3_Vtx(x, y, biasedDepth); }
+            {
+                s32 x = quadVertices[vertexIndex].x;
+                s32 y = quadVertices[vertexIndex].y;
+                s32 textureUValue = quadVertices[vertexIndex].u;
+                s32 textureVValue = quadVertices[vertexIndex].v;
+                G3_TexCoord(textureUValue * 0x1000, textureVValue * 0x1000);
+                G3_Vtx(x, y, biasedDepth);
+            }
             vertexIndex++;
         ec:
             if (vertexIndex < 4) goto eb;

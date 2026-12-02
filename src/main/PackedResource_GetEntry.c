@@ -21,10 +21,10 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-typedef struct { u8 b[16]; } E;
-typedef struct { u16 key; u16 entryIndex; } H;
+typedef struct { u8 b[16]; } PackedResourceEntry;
+typedef struct { u16 key; u16 entryIndex; } PackedResourceNode;
 
-E *PackedResource_GetEntry(E *entries, H *node)
+PackedResourceEntry *PackedResource_GetEntry(PackedResourceEntry *entries, PackedResourceNode *node)
 {
     return entries + node->entryIndex;
 }

@@ -1,42 +1,42 @@
 #include "types.h"
 extern u32 Rand_NextU32(u32 a);
-extern s32 abs(s32 a);
-typedef struct { u8 pad[0x26]; s16 f26; s16 f28; s16 f2a; } S;
+extern s32 abs(s32 x);
+#include "battle_action.h"
 
-void Rand_GenerateScaledSignedOffsetPair(S *s, s32 *px, s32 *py)
+void Rand_GenerateScaledSignedOffsetPair(AiActionCandidate *candidate, s32 *primaryValueRollOut, s32 *secondaryValueRollOut)
 {
     s32 t, v, sc;
-    *px = s->f28;
-    *py = s->f2a;
-    v = *px;
-    sc = s->f26;
+    *primaryValueRollOut = candidate->targetPrimaryValueEstimate;
+    *secondaryValueRollOut = candidate->targetSecondaryValueEstimate;
+    v = *primaryValueRollOut;
+    sc = candidate->averageHitChance;
     if (v != 0) {
         t = v * sc / 100;
         if (t == 0) {
-            if (v > 0) *px = 1; else *px = -1;
+            if (v > 0) *primaryValueRollOut = 1; else *primaryValueRollOut = -1;
         } else {
-            *px = t;
+            *primaryValueRollOut = t;
         }
     }
-    v = *py;
+    v = *secondaryValueRollOut;
     if (v != 0) {
         t = v * sc / 100;
         if (t == 0) {
-            if (v > 0) *py = 1; else *py = -1;
+            if (v > 0) *secondaryValueRollOut = 1; else *secondaryValueRollOut = -1;
         } else {
-            *py = t;
+            *secondaryValueRollOut = t;
         }
     }
-    v = *px;
+    v = *primaryValueRollOut;
     if (v > 0) {
-        *px = Rand_NextU32(0) % abs(v) + 1;
+        *primaryValueRollOut = Rand_NextU32(0) % abs(v) + 1;
     } else if (v < 0) {
-        *px = -(Rand_NextU32(0) % abs(v)) - 1;
+        *primaryValueRollOut = -(Rand_NextU32(0) % abs(v)) - 1;
     }
-    v = *py;
+    v = *secondaryValueRollOut;
     if (v > 0) {
-        *py = Rand_NextU32(0) % abs(v) + 1;
+        *secondaryValueRollOut = Rand_NextU32(0) % abs(v) + 1;
     } else if (v < 0) {
-        *py = -(Rand_NextU32(0) % abs(v)) - 1;
+        *secondaryValueRollOut = -(Rand_NextU32(0) % abs(v)) - 1;
     }
 }

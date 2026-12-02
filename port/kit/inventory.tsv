@@ -1,0 +1,72 @@
+# Every file path the game's code names (string literals under src/), by
+# what the kit does with it. port/tests/kit_inventory_test.sh fails when a
+# path in src/ matches no row, when a row matches no path, or when a "kit"
+# or "part" row's source file does not mention its token.
+#
+# class: kit   the kit loads it
+#        part  the kit loads the part named in the note
+#        none  not loaded, by design (the note says why)
+#        open  an asset the kit does not load yet
+# columns: class, path prefix, source file, token in that file, note
+kit	auction/ss_	port/kit/kit_assets.c	auction/ss_rule.plt	kit_palette_file
+kit	auction/gauge_pal.plt	port/kit/kit_assets.c	auction/gauge_pal.plt	kit_palette_file
+part	auction/	port/kit/kit_assets.c	auction/%s	the .tex files (kit_memtex); AuctionMain.sbn is a script
+kit	battle/arrow_card/	port/kit/kit_assets.c	battle/arrow_card/card.bin	kit_cel
+kit	battle/na_bin_dropitem.bin	port/kit/kit_assets.c	battle/na_bin_dropitem.bin	kit_cel
+kit	battle/nadircursor.bin	port/kit/kit_assets.c	battle/nadircursor.bin	kit_cel
+kit	battle/bt_title/	port/kit/kit_display.c	battle/bt_title/%s/Title_Quest.ebn	kit_display.h
+kit	battle/low/laweff/	port/kit/kit_display.c	battle/low/laweff/%s/Law_Ihan.ebn	kit_display.h
+kit	battle/st_num/	port/kit/kit_display.c	battle/st_num/%s/bt_num.ebn	kit_display.h
+none	battle/abtanim/	-	-	script programs (.sbn); no pictures
+none	battle/ai/	-	-	script programs (.sbn)
+none	battle/calc/	-	-	script programs (.sbn)
+none	battle/low/low	-	-	script programs (.sbn)
+none	battle/atprocess.sbn	-	-	script program
+none	battle/btlprocess.sbn	-	-	script program
+none	battle/dspproc.sbn	-	-	script program
+kit	char/NaShadow.bin	port/kit/kit_assets.c	char/NaShadow.bin	kit_cel
+kit	char/NaXLShadow.bin	port/kit/kit_assets.c	char/NaXLShadow.bin	kit_cel
+kit	char/NaSplash.bin	port/kit/kit_assets.c	char/NaSplash.bin	kit_cel
+kit	char/NaUnitAnimTable.bin	port/kit/kit_sprite.c	NaUnitAnimTable	kit_sprite.h
+kit	char/rom/	port/kit/kit_sprite.c	UnitSst	kit_sprite.h
+part	effect/	port/kit/kit_efx.c	effect/common/c_all.efx	the pictures (textures, sprite frames, OAM sprites, BG3 screens; kit_efx.h); the effect programs are not run
+none	effect/common/c_kirari.bin	-	-	keyframe tracks for an effect (EfxAux_ParseResource.c); no pictures
+none	effect/common/c_trap.bin	-	-	keyframe tracks for an effect (EfxAux_ParseResource.c); no pictures
+none	master/effect_file.bin	-	-	loaded by the game, no reader (docs/formats/effect-file.md)
+none	event/rom/ev_all	-	-	event scripts
+none	event/rom/btscr_all	-	-	battle scripts
+kit	event/rom/ev_msg	port/kit/kit_event_text.c	event/rom/ev_msg%d.pak	kit_event_message
+open	event/shadow_alpha.	-	-	named only in an allocation table no traced code reads; the names resolve to two effect files kit_efx reads, but that the game uses them is not established
+part	map/background/	port/tests/kit_reach_test.c	Weather_%02d_dst.bin	the weather textures load as UI textures (kit_texture_at); the command streams that place them are not read
+kit	map/rom/MapCtrl.bin	port/kit/kit_map.c	MapCtrl.bin	kit_map_record
+part	map/rom/MapData.	port/kit/kit_map.c	MapData	the TEX and PLTT sections; geometry is not drawn
+kit	map/rom/TexData.	port/kit/kit_map.c	TexData	kit_map_texture
+kit	map/rom/PlttData.	port/kit/kit_map.c	PlttData	kit_map_texture
+none	map/rom/Map%04d.	-	-	names the loader prints and never opens (docs/formats/map.md)
+kit	master/pc.	port/ui/romfs.c	master/pc.idx	romfs_read
+kit	menu/atl_rom/	port/kit/kit_assets.c	atl_rom	menu unit pictures
+kit	menu/face_rom/	port/kit/kit_assets.c	face_rom	faces
+kit	menu/dsl_bin/	port/ui/dsl.c	dsl_bin	layouts (kit_layout.h, kit_view.h)
+kit	menu/dst_bin/menu_color.bin	port/kit/kit_assets.c	menu_color	menu colours
+kit	menu/dst_bin/	port/kit/kit_assets.c	dst_bin	UI textures
+kit	menu/font/	port/ui/font.c	FontWidthTable	font, palettes, character list
+kit	menu/icon_rom/icon_anim	port/kit/kit_nc.c	icon_anim	kit_nc.h
+kit	menu/icon_rom/itemicon	port/kit/kit_assets.c	itemicon	item icons
+kit	menu/nc_rom/	port/kit/kit_nc.c	SubResPos	kit_nc.h
+none	sound/	-	-	audio; kit_sound.h names the menu sounds and a host plays them
+none	strm/	-	-	audio streams
+none	system/rom/entrydata	-	-	game data (formations), not interface art or text
+kit	system/rom/JD_message_	port/ui/text.c	JD_message	kit_text.h
+kit	system/rom/JH_	port/kit/kit_event_text.c	JH_questtext	kit_book_message
+part	system/rom/sysdata	port/kit/kit_sprite.c	sysdata	the tables the kit's loaders use
+kit	worldmap/s_	port/kit/kit_assets.c	worldmap/s_select.plt	kit_palette_file
+kit	worldmap/Wolrd_back	port/kit/kit_assets.c	worldmap/Wolrd_back.plt	kit_palette_file
+kit	worldmap/Air_Line_	port/kit/kit_assets.c	worldmap/Air_Line_%d.tex	kit_memtex
+kit	worldmap/%02d.tex	port/kit/kit_assets.c	worldmap/%02d.tex	kit_memtex, kit_worldmap_area
+kit	worldmap/kakusi/	port/kit/kit_assets.c	worldmap/kakusi/node%03d.bin	kit_worldmap_patch
+kit	worldmap/node_gra.bin	port/kit/kit_assets.c	worldmap/node_gra.bin	kit_node_gra
+kit	worldmap/world_mini.bin	port/kit/kit_worldmap.c	worldmap/world_mini.bin	kit_worldmap_area_at (an area lookup map, not a picture)
+kit	worldmap/mini_world_mini.bin	port/kit/kit_worldmap.c	worldmap/mini_world_mini.bin	kit_worldmap_area_at
+kit	worldmap/World.bin	port/kit/kit_worldmap.c	worldmap/World.bin	kit_worldmap_graph
+kit	worldmap/ship_line.bin	port/kit/kit_worldmap.c	worldmap/ship_line.bin	kit_worldmap_graph
+kit	worldmap/AREA_%02d_%s.bin	port/kit/kit_worldmap.c	worldmap/AREA_%02d_%s.bin	kit_worldmap_graph

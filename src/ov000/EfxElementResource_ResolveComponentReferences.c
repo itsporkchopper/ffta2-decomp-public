@@ -1,45 +1,40 @@
+#include "efx_resource_node.h"
 #include "types.h"
 
-typedef struct {
-    u8 pad0[0x88];
-    u8 componentKind, meshResourceId, textureResourceId, f8b, f8c, spriteResourceId, spriteSequenceResourceId;
-    u8 pad8f[9];
-    void *meshResource, *textureResource, *fa0, *spriteResource, *spriteSequenceResource;
-} EfxComponentReferenceResolutionView;
-extern void *Efx_FindResourceNodeByKeyParts(void *, s32, s32);
+#include "efx_element.h"
 
-void EfxElementResource_ResolveComponentReferences(EfxComponentReferenceResolutionView *componentResource) {
-    switch (componentResource->componentKind) {
+void EfxElementResource_ResolveComponentReferences(EfxElementComponentResource *componentResource) {
+    switch (componentResource->kind) {
     case 0:
         break;
     case 1:
         componentResource->meshResource = 0;
-        if (componentResource->meshResourceId != 0) {
-            componentResource->meshResource = Efx_FindResourceNodeByKeyParts(0, 0x54, componentResource->meshResourceId);
+        if (componentResource->meshNumber != 0) {
+            componentResource->meshResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x54, componentResource->meshNumber);
         }
         break;
     case 2:
         componentResource->textureResource = 0;
-        componentResource->fa0 = 0;
-        if (componentResource->textureResourceId != 0) {
-            componentResource->textureResource = Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->textureResourceId);
+        componentResource->secondTextureResource = 0;
+        if (componentResource->textureNumber != 0) {
+            componentResource->textureResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->textureNumber);
         }
-        if (componentResource->f8b != 0) {
-            if (componentResource->f8b & 0x80) {
-                componentResource->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x53, componentResource->f8b & 0x7f);
+        if (componentResource->secondTextureNumber != 0) {
+            if (componentResource->secondTextureNumber & 0x80) {
+                componentResource->secondTextureResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x53, componentResource->secondTextureNumber & 0x7f);
             } else {
-                componentResource->fa0 = Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->f8b);
+                componentResource->secondTextureResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x52, componentResource->secondTextureNumber);
             }
         }
         break;
     case 3:
         componentResource->spriteResource = 0;
         componentResource->spriteSequenceResource = 0;
-        if (componentResource->spriteResourceId != 0) {
-            componentResource->spriteResource = Efx_FindResourceNodeByKeyParts(0, 0x50, componentResource->spriteResourceId);
+        if (componentResource->spriteNumber != 0) {
+            componentResource->spriteResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x50, componentResource->spriteNumber);
         }
-        if (componentResource->spriteSequenceResourceId != 0) {
-            componentResource->spriteSequenceResource = Efx_FindResourceNodeByKeyParts(0, 0x51, componentResource->spriteSequenceResourceId);
+        if (componentResource->spriteSequenceNumber != 0) {
+            componentResource->spriteSequenceResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x51, componentResource->spriteSequenceNumber);
         }
         break;
     case 4:

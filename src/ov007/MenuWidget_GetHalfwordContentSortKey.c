@@ -1,43 +1,42 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u8 *SystemData_GetMenuEntryDefinition(void);
-extern u32 MenuWidget_GetSavedEntryStateOrder(u32 a);
-extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 a);
+extern u32 MenuWidget_GetSavedEntryStateOrder(u32 entryId);
+extern u32 MenuWidget_GetSavedEntryDisplayValue(u32 entryId);
 
-s32 MenuWidget_GetHalfwordContentSortKey(u32 a, u32 b, u32 c)
+s32 MenuWidget_GetHalfwordContentSortKey(u32 entryId, u32 presetCode, u32 sortMode)
 {
-    s32 r = 0;
-    u8 *p = SystemData_GetMenuEntryDefinition();
-    switch (c) {
+    s32 sortKey = 0;
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    switch (sortMode) {
     case 1:
-        r = 0xff - MenuWidget_GetSavedEntryStateOrder(a);
-        switch (p[0]) {
+        sortKey = 0xff - MenuWidget_GetSavedEntryStateOrder(entryId);
+        switch (entryDefinition->entryKind) {
         case 1:
-            r = -2;
+            sortKey = -2;
             break;
         case 4:
-            r = -1;
+            sortKey = -1;
             break;
         }
         break;
     case 3:
-        switch (b) {
+        switch (presetCode) {
         case 1:
         case 2:
         case 6:
-            r = p[0x10];
+            sortKey = entryDefinition->durationDays;
             break;
         default:
-            r = MenuWidget_GetSavedEntryDisplayValue(a);
+            sortKey = MenuWidget_GetSavedEntryDisplayValue(entryId);
             break;
         }
         break;
     case 4:
-        r = p[2];
+        sortKey = entryDefinition->unk_02;
         break;
     case 5:
-        r = p[0x13];
+        sortKey = entryDefinition->requiredAmountUnits;
         break;
     }
-    return r;
+    return sortKey;
 }

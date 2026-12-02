@@ -1,8 +1,6 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
 
-extern u8 gSceneRuntimeTaskAndSharedTextureControlStorage[];
-
-u8 *Scene_GetRuntimeTaskTable(void)
+SceneRuntimeTaskControl *Scene_GetRuntimeTaskTable(void)
 {
-    return gSceneRuntimeTaskAndSharedTextureControlStorage;
+    return &gSceneRuntimeTaskAndSharedTextureControlStorage;
 }

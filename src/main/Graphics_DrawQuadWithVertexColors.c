@@ -45,7 +45,7 @@ static inline u32 vtx(s32 yFx12, s32 xFx12)
 
 #define W(a) (*(vu32 *)(a))
 
-static inline void tr(s32 x, s32 y, s32 z) { W(0x04000470) = x; W(0x04000470) = y; W(0x04000470) = z; }
+static inline void tr(s32 translateX, s32 translateY, s32 translateZ) { W(0x04000470) = translateX; W(0x04000470) = translateY; W(0x04000470) = translateZ; }
 void Graphics_DrawQuadWithVertexColors(GraphicsVertexColorQuadParametersView *quad)
 {
     if (quad->textureFormat == 0) {
@@ -60,7 +60,7 @@ void Graphics_DrawQuadWithVertexColors(GraphicsVertexColorQuadParametersView *qu
     W(0x040004a4) = (quad->polygonAlpha << 16) | ((quad->polygonId << 24) | 0xc0);
     W(0x04000440) = 1;
     W(0x04000444) = 0;
-    { s32 z = -quad->depthOffset; z += quad->depthBias; tr(quad->drawOffsetX, quad->drawOffsetY, z); }
+    { s32 translateDepth = -quad->depthOffset; translateDepth += quad->depthBias; tr(quad->drawOffsetX, quad->drawOffsetY, translateDepth); }
     W(0x04000500) = 1;
     W(0x04000480) = quad->vertex0Color;
     if (quad->textureFormat != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u8 pad[8]; s32 state; } O;
+typedef struct { u8 pad[8]; s32 state; } SetupTaskView;
 
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
@@ -38,8 +38,8 @@ extern void Sound_RequestCommonBanks(s32);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern void Setup_FinishInitialEventSequence(void);
 
-void Setup_SequenceStep(O *o) {
-    switch (o->state) {
+void Setup_SequenceStep(SetupTaskView *task) {
+    switch (task->state) {
     case 0:
         break;
     case 1:
@@ -62,7 +62,7 @@ void Setup_SequenceStep(O *o) {
         UiResource_ClearLoadRequests();
         UiTexture_InitCache();
         Setup_InitializeRuntimeDefaults();
-        o->state = 2;
+        task->state = 2;
         break;
     case 2:
         if (FileEntry_AreAllDone() == 0) break;
@@ -72,12 +72,12 @@ void Setup_SequenceStep(O *o) {
         UiResource_FinishFaceArchiveIndexLoad();
         SystemData_LoadTable(3, -1);
         SystemData_LoadTable(2, -1);
-        o->state = 3;
+        task->state = 3;
         break;
     case 3:
         if (SystemData_PollLoads() == 0) break;
         ResourceLoad_BeginEntryDataPairLoads(0, 7);
-        o->state = 4;
+        task->state = 4;
         break;
     case 4:
         if (ResourceLoad_PollEntryDataPairLoads() == 0) break;
@@ -86,20 +86,20 @@ void Setup_SequenceStep(O *o) {
         SystemData_FreeTable(2);
         SystemData_FreeTable(3);
         Setup_StartInitialEventScript();
-        o->state = 5;
+        task->state = 5;
         break;
     case 5:
         if (EventScript_IsQueueActive() != 0) break;
         Sound_UnloadCommonBanks(2);
         Sound_RequestCommonBanks(5);
-        o->state = 6;
+        task->state = 6;
         break;
     case 6:
         if (Sound_FinishCommonBankLoads(5) == 0) break;
         if (FileEntry_AreAllDone() == 0) break;
         FileEntry_SetReadChunkSize(0x800);
         Setup_FinishInitialEventSequence();
-        o->state = 8;
+        task->state = 8;
         break;
     }
 }

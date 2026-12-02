@@ -1,11 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void UnitActor_QueueAnimationWait(u8 *a, u8 *b, s32 c);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void UnitActor_QueueAnimationWait(u8 *manager, u8 *actor, s32 prepend);
 
-void UnitActor_QueueAnimationWaitByUnit(s32 a)
+void UnitActor_QueueAnimationWaitByUnit(s32 unit)
 {
-    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h == 0) return;
-    UnitActor_QueueAnimationWait(Battle_GetContext() + 0x1b8 + 0x9c00, h, 0);
+    u8 *unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return;
+    UnitActor_QueueAnimationWait((u8 *)&Battle_GetContext()->actorManager, unitActor, 0);
 }

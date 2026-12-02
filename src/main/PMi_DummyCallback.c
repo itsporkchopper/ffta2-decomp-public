@@ -1,6 +1,6 @@
 #include "types.h"
 
-void PMi_DummyCallback(u32 a, u32 *p)
+void PMi_DummyCallback(u32 result, u32 *resultOut)
 {
-    *p = a;
+    *resultOut = result;
 }

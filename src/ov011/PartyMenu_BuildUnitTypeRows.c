@@ -1,12 +1,14 @@
-#include "types.h"
+#include "unit_data.h"
+#include "unit.h"
+#include "ui_list.h"
 
 typedef struct {
     u32 textPointer;
     u16 unitTypeId;
-    u16 h6;
-    u8 b8;
-    u8 b9;
-    u8 ba;
+    u16 helpContentKey;
+    u8 movementCostLimitDelta;
+    u8 stepHeightLimitDelta;
+    u8 evasionDelta;
     u8 bb;
     u32 learningPercent : 8;
     u32 learningComplete : 1;
@@ -22,19 +24,10 @@ typedef struct {
     u32 rest : 14;
 } PartyMenuUnitTypeRowAccess;
 
-typedef struct {
-    u8 pad0[6];
-    u8 unitTypeId;
-} PartyMenuUnitTypeAccess;
-
-typedef struct {
-    u8 pad0[0x9e];
-    s16 columnCount;
-} PartyMenuUnitTypeListAccess;
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuUnitTypeListAccess *listChild;
+    UiList *listChild;
     u8 pad80[0x1fe - 0x80];
     s16 rowClearCount;
     u8 pad200[0x214 - 0x200];
@@ -42,50 +35,38 @@ typedef struct {
     PartyMenuUnitTypeRowAccess *rows;
 } PartyMenuUnitTypeWindowAccess;
 
-typedef struct {
-    u16 prerequisiteSaveFlagIndex;
-    u8 b2;
-    u8 unitTypeId;
-    u8 firstAllowedTemplateId;
-    u8 secondAllowedTemplateId;
-    u8 firstAbilityGroupId;
-    u8 firstGroupCountThreshold;
-    u8 secondAbilityGroupId;
-    u8 secondGroupCountThreshold;
-} PartyMenuUnitTypeChoiceMetadataAccess;
 
-extern PartyMenuUnitTypeAccess *PartyMenu_GetSelectedEntry(PartyMenuUnitTypeWindowAccess *);
+extern Unit *PartyMenu_GetSelectedEntry(PartyMenuUnitTypeWindowAccess *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 Unit_GetDataProperty(PartyMenuUnitTypeAccess *, s32);
-extern void Unit_CalculateEquipmentStats(void *, PartyMenuUnitTypeAccess *, s32);
-extern s32 Unit_GetProperty(PartyMenuUnitTypeAccess *, s32);
+extern s32 Unit_GetDataProperty(Unit *, s32);
+extern void Unit_CalculateEquipmentStats(void *, Unit *, s32);
+extern s32 Unit_GetProperty(Unit *, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
-extern s32 Unit_HasItemClassPermissionOverride(PartyMenuUnitTypeAccess *);
-extern PartyMenuUnitTypeChoiceMetadataAccess *SystemData_GetUnitTypeRequirementRecord(s32);
+extern s32 Unit_HasItemClassPermissionOverride(Unit *);
 extern s32 UnitData_GetProperty(s32, s32, s32);
 extern void *Msg_GetString(u16, s32, s32);
-extern s32 Unit_SummarizeAbilityGroupLearning(PartyMenuUnitTypeAccess *, u8, void *);
-extern s32 PartyMenu_MeetsCurrentUnitTypeLearningRequirements(PartyMenuUnitTypeAccess *);
-extern s32 SaveData_GetFlag(void);
+extern s32 Unit_SummarizeAbilityGroupLearning(Unit *, u8, void *);
+extern s32 PartyMenu_MeetsCurrentUnitTypeLearningRequirements(Unit *);
+extern s32 SaveData_GetFlag(u32 flagIndex);
 extern s32 Unit_CheckEquipmentForTemplateAndType(s32, s32, s32, s32, void *, s32, s32);
-extern s32 Unit_CalculateDerivedProperty(PartyMenuUnitTypeAccess *, s32, s32);
-extern s32 Unit_HasResettableType(PartyMenuUnitTypeAccess *);
+extern s32 Unit_CalculateDerivedProperty(Unit *, s32, s32);
+extern s32 Unit_HasResettableType(Unit *);
 extern void PartyMenu_SortUnitTypeRows(PartyMenuUnitTypeWindowAccess *, s32);
-extern void UiList_ConfigureGrid(PartyMenuUnitTypeListAccess *, s16, s32, s32);
-extern void UiList_SetScrollAndSelection(PartyMenuUnitTypeListAccess *, s32, s32, s32);
+extern void UiList_ConfigureGrid(UiList *, s16, s32, s32);
+extern void UiList_SetScrollAndSelection(UiList *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
     PartyMenuUnitTypeRowAccess *row;
-    PartyMenuUnitTypeAccess *unit;
-    PartyMenuUnitTypeChoiceMetadataAccess *choiceMetadata;
+    Unit *unit;
+    UnitTypeRequirementRecord *choiceMetadata;
     s32 i;
     s32 unitTemplateId;
     s32 rowCount;
     u8 originalUnitTypeId;
-    s32 a;
+    s32 race;
     s32 classPermissionOverride;
     s16 baselineEquipmentStats[9];
     u8 equipmentBytes[10];
@@ -98,7 +79,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
     MI_CpuFill8(row, 0, window->rowClearCount << 4);
     if (Unit_GetDataProperty(unit, 0x8a) != 0) {
         Unit_CalculateEquipmentStats((u8 *)baselineEquipmentStats, unit, rowCount);
-        a = (u8)Unit_GetProperty(unit, 5);
+        race = (u8)Unit_GetProperty(unit, 5);
         unitTemplateId = (u8)Unit_GetProperty(unit, 4);
         originalUnitTypeId = (u8)Unit_GetProperty(unit, 6);
         equippedPAbilityId = (u16)Unit_GetProperty(unit, 0x29);
@@ -108,7 +89,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
         goto cond;
     body:
         choiceMetadata = SystemData_GetUnitTypeRequirementRecord(i);
-        if (a != UnitData_GetProperty(0, choiceMetadata->unitTypeId, 0x5a)) {
+        if (race != UnitData_GetProperty(0, choiceMetadata->unitType, 0x5a)) {
             goto next;
         }
         if (choiceMetadata->firstAllowedTemplateId == 0 && choiceMetadata->secondAllowedTemplateId == 0) {
@@ -120,14 +101,14 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
                 goto next;
             }
         }
-        row->unitTypeId = choiceMetadata->unitTypeId;
+        row->unitTypeId = choiceMetadata->unitType;
         row->textPointer = (u32)Msg_GetString(row->unitTypeId + 0x3e8, 0, 0);
         row->selectionEnabled = 1;
         row->currentTypeLearningRequirementsMet = 1;
-        row->h6 = i + 0xcb2f;
+        row->helpContentKey = i + 0xcb2f;
         row->nameHiddenBySaveFlag = 0;
         row->isCurrentUnitType = 0;
-        if (originalUnitTypeId == choiceMetadata->unitTypeId) {
+        if (originalUnitTypeId == choiceMetadata->unitType) {
             row->selectionEnabled = 0;
             row->isCurrentUnitType = 1;
         }
@@ -151,7 +132,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
             }
         }
         if (choiceMetadata->prerequisiteSaveFlagIndex != 0) {
-            if (SaveData_GetFlag() == 0) {
+            if (SaveData_GetFlag(choiceMetadata->prerequisiteSaveFlagIndex) == 0) {
                 row->textPointer = (u32)Msg_GetString(0x23c2, 0, 0);
                 row->selectionEnabled = 0;
                 row->nameHiddenBySaveFlag = 1;
@@ -159,16 +140,16 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
         }
         if (row->selectionEnabled) {
             row->currentTypeLearningRequirementsMet = PartyMenu_MeetsCurrentUnitTypeLearningRequirements(unit);
-            row->equipmentCheckFailed = Unit_CheckEquipmentForTemplateAndType(unitTemplateId, choiceMetadata->unitTypeId, classPermissionOverride, equippedPAbilityId, equipmentBytes, 0, -1) != 0;
+            row->equipmentCheckFailed = Unit_CheckEquipmentForTemplateAndType(unitTemplateId, choiceMetadata->unitType, classPermissionOverride, equippedPAbilityId, equipmentBytes, 0, -1) != 0;
         }
         if (!row->nameHiddenBySaveFlag) {
-            unit->unitTypeId = choiceMetadata->unitTypeId;
-            row->b8 = Unit_CalculateDerivedProperty(unit, 0, 0x5d) - baselineEquipmentStats[4];
-            row->b9 = Unit_CalculateDerivedProperty(unit, 0, 0x5e) - baselineEquipmentStats[5];
-            row->ba = Unit_CalculateDerivedProperty(unit, 0, 0x75) - baselineEquipmentStats[6];
-            unit->unitTypeId = originalUnitTypeId;
+            unit->unitType = choiceMetadata->unitType;
+            row->movementCostLimitDelta = Unit_CalculateDerivedProperty(unit, 0, 0x5d) - baselineEquipmentStats[4];
+            row->stepHeightLimitDelta = Unit_CalculateDerivedProperty(unit, 0, 0x5e) - baselineEquipmentStats[5];
+            row->evasionDelta = Unit_CalculateDerivedProperty(unit, 0, 0x75) - baselineEquipmentStats[6];
+            unit->unitType = originalUnitTypeId;
         }
-        Unit_SummarizeAbilityGroupLearning(unit, (u8)UnitData_GetProperty(0, choiceMetadata->unitTypeId, 0x7a), learningTotals);
+        Unit_SummarizeAbilityGroupLearning(unit, (u8)UnitData_GetProperty(0, choiceMetadata->unitType, 0x7a), learningTotals);
         if (learningTotals[0] == learningTotals[1]) {
             row->learningComplete = 1;
         }
@@ -188,7 +169,7 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
             row->textPointer = (u32)Msg_GetString(row->unitTypeId + 0x3e8, 0, 0);
             row->selectionEnabled = 0;
             row->isCurrentUnitType = 1;
-            row->h6 = 0xcb91;
+            row->helpContentKey = 0xcb91;
             row->learningProgressEnabled = 1;
             Unit_SummarizeAbilityGroupLearning(unit, (u8)UnitData_GetProperty(0, (u8)row->unitTypeId, 0x7a), learningTotals);
             if (learningTotals[0] == learningTotals[1]) {
@@ -203,22 +184,22 @@ s32 PartyMenu_BuildUnitTypeRows(PartyMenuUnitTypeWindowAccess *window) {
             }
             row->selectionEnabled = 1;
             row->isCurrentUnitType = 0;
-            row->h6 = 0xcb91;
+            row->helpContentKey = 0xcb91;
             row->learningProgressEnabled = 1;
             row->resetTypeOption = 1;
-            unit->unitTypeId = 0x34;
-            row->b8 = Unit_CalculateDerivedProperty(unit, 0, 0x5d) - baselineEquipmentStats[4];
-            row->b9 = Unit_CalculateDerivedProperty(unit, 0, 0x5e) - baselineEquipmentStats[5];
-            row->ba = Unit_CalculateDerivedProperty(unit, 0, 0x75) - baselineEquipmentStats[6];
+            unit->unitType = 0x34;
+            row->movementCostLimitDelta = Unit_CalculateDerivedProperty(unit, 0, 0x5d) - baselineEquipmentStats[4];
+            row->stepHeightLimitDelta = Unit_CalculateDerivedProperty(unit, 0, 0x5e) - baselineEquipmentStats[5];
+            row->evasionDelta = Unit_CalculateDerivedProperty(unit, 0, 0x75) - baselineEquipmentStats[6];
             rowCount = 2;
-            unit->unitTypeId = originalUnitTypeId;
+            unit->unitType = originalUnitTypeId;
         }
         if (Unit_GetProperty(unit, 4) == 7) {
             row->unitTypeId = Unit_GetProperty(unit, 6);
             row->textPointer = (u32)Msg_GetString(row->unitTypeId + 0x3e8, 0, 0);
             row->selectionEnabled = 0;
             row->isCurrentUnitType = 1;
-            row->h6 = 0xcb91;
+            row->helpContentKey = 0xcb91;
             row->learningProgressEnabled = 1;
             Unit_SummarizeAbilityGroupLearning(unit, (u8)UnitData_GetProperty(0, (u8)row->unitTypeId, 0x7a), learningTotals);
             if (learningTotals[0] == learningTotals[1]) {

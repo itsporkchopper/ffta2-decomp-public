@@ -1,5 +1,5 @@
 #pragma opt_rotateloops off
-#include "types.h"
+#include "obj_window.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -11,14 +11,13 @@ extern void Text_CopyEncodedGlyphToTiles(u32 encodedGlyph, u8 *destination, s32 
 extern s32 Text_IsControlCode(u32 encodedByte);
 extern u32 Text_GetControlArgument(u8 *controlToken);
 extern u32 Text_GetControlCode(u32 encodedByte);
-extern s32 EventMessage_GetTokenAdvance(u8 *token, s32 v);
+extern s32 EventMessage_GetTokenAdvance(u8 *token, s32 unused);
 extern void Text_QueueFontPaletteEntryUpload(s32 fontPaletteEntryIndex);
 extern u32 SubBgChar_AllocTiles(s32 bgIndex, s32 tileCount);
 extern void TransferQueue_PushAndFree(s32 transferKind, s32 destinationByteOffset, void *sourceBuffer, s32 byteCount);
 extern void TransferQueue_Push(s32 transferKind, s32 destinationByteOffset, void *sourceBuffer, s32 byteCount);
-typedef struct { u8 encodedByteCount; u8 pad[3]; u32 paletteGroupWords[1]; } TileTextEncodedLinePrefixView;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
-void Obj_BuildAndUploadTileTextGraphics(u8 *tileTextObject, u8 glyphAdvanceReduction, u8 p2, u8 *encodedLine, u8 *suppliedTileGraphics)
+void Obj_BuildAndUploadTileTextGraphics(ObjTileText *tileTextObject, u8 glyphAdvanceReduction, u8 p2, u8 *encodedLine, u8 *suppliedTileGraphics)
 {
     signed long r4;
     signed long glyphScanlineByteOffset;
@@ -32,7 +31,7 @@ void Obj_BuildAndUploadTileTextGraphics(u8 *tileTextObject, u8 glyphAdvanceReduc
     u8 *graphicsAllocation;
     s32 glyphXOffsetPixels;
     s32 glyphTable;
-    TileTextEncodedLinePrefixView *encodedLineAttributes;
+    u8 *encodedLineAttributes;
     s32 screenTransferKind;
     s32 characterTransferKind;
     s32 upperGlyphRowByteOffset;
@@ -41,20 +40,20 @@ void Obj_BuildAndUploadTileTextGraphics(u8 *tileTextObject, u8 glyphAdvanceReduc
     u8 shiftedGlyphRowBytes[9];
     u8 tiledGlyphPixels[0x80];
     u8 scanlineGlyphPixels[0x80];
-    rasterRowByteCount = tileTextObject[0x370] << 2;
-    *(s32 *)(tileTextObject + 0x38c) = rasterRowByteCount * (tileTextObject[0x371] << 3);
+    rasterRowByteCount = tileTextObject->rowTileCount << 2;
+    tileTextObject->graphicsByteCount = rasterRowByteCount * (tileTextObject->lineCount << 3);
     if (suppliedTileGraphics == 0) {
-        graphicsAllocation = Mem_AllocByCategory(*(s32 *)(tileTextObject + 0x38c) * 2, 0);
-        *(u8 **)(tileTextObject + 0x390) = graphicsAllocation;
-        MI_CpuFill8(graphicsAllocation, 0, *(s32 *)(tileTextObject + 0x38c));
-        rasterBuffer = (u8 *)((u32)graphicsAllocation + (u32)*(s32 *)(tileTextObject + 0x38c));
-        MI_CpuFill8(rasterBuffer, 0, *(s32 *)(tileTextObject + 0x38c));
+        graphicsAllocation = Mem_AllocByCategory(tileTextObject->graphicsByteCount * 2, 0);
+        tileTextObject->graphicsBuffer = graphicsAllocation;
+        MI_CpuFill8(graphicsAllocation, 0, tileTextObject->graphicsByteCount);
+        rasterBuffer = (u8 *)((u32)graphicsAllocation + (u32)tileTextObject->graphicsByteCount);
+        MI_CpuFill8(rasterBuffer, 0, tileTextObject->graphicsByteCount);
         glyphTable = Text_GetGlyphTable();
-        r6 = *(s16 *)(tileTextObject + 0x12) & 7;
+        r6 = tileTextObject->base.y & 7;
         if (r6 < 4) verticalRasterByteOffset = r6 * rasterRowByteCount;
         else verticalRasterByteOffset = (r6 - 8) * rasterRowByteCount;
-        encodedLineAttributes = (TileTextEncodedLinePrefixView *)(tileTextObject + 0x274);
-        glyphXOffsetPixels = *(s16 *)(tileTextObject + 0x10) & 7;
+        encodedLineAttributes = &tileTextObject->encodedByteCount;
+        glyphXOffsetPixels = tileTextObject->base.x & 7;
         r5 = 0;
         goto cond;
 body:
@@ -79,7 +78,7 @@ body:
         }
         goto next;
 plain:
-        Text_CopyEncodedGlyphToTiles(encodedLine[r5], tiledGlyphPixels, glyphTable, ((u32 *)((u8 *)encodedLineAttributes + 4))[r5] & 0xff);
+        Text_CopyEncodedGlyphToTiles(encodedLine[r5], tiledGlyphPixels, glyphTable, ((u32 *)(encodedLineAttributes + 4))[r5] & 0xff);
         r6 = 0;
         goto c1;
 b1:
@@ -102,7 +101,7 @@ b2:
         rasterByteOffset = verticalRasterByteOffset + r6 * rasterRowByteCount + (glyphXOffsetPixels >> 1);
         if (rasterByteOffset < 0) {
             rasterByteOffset = 0;
-        } else if ((u32)rasterByteOffset >= *(u32 *)(tileTextObject + 0x38c)) {
+        } else if ((u32)rasterByteOffset >= tileTextObject->graphicsByteCount) {
             goto done;
         }
         if ((glyphXOffsetPixels & 1) == 0) {
@@ -113,7 +112,7 @@ b3:
             {
                 u8 alignedGlyphPixelByte = scanlineGlyphPixels[(u32)(rowByteIndex + r6 * 8)];
                 u8 alignedDestinationPixelByte = rasterRowDestination[rowByteIndex];
-                if ((u32)(rasterByteOffset + rowByteIndex) >= *(u32 *)(tileTextObject + 0x38c)) goto n2;
+                if ((u32)(rasterByteOffset + rowByteIndex) >= tileTextObject->graphicsByteCount) goto n2;
                 if ((alignedGlyphPixelByte & 3) && !(alignedDestinationPixelByte & 0xf)) alignedDestinationPixelByte = (u8)(alignedDestinationPixelByte & 0xf0) | (alignedGlyphPixelByte & 0xf);
                 if ((alignedGlyphPixelByte & 0x30) && !(alignedDestinationPixelByte & 0xf0)) alignedDestinationPixelByte = (u8)((alignedDestinationPixelByte & 0xf) | (alignedGlyphPixelByte & 0xf0));
                 rasterRowDestination[rowByteIndex] = alignedDestinationPixelByte;
@@ -142,7 +141,7 @@ b5:
             {
                 u8 shiftedGlyphPixelByte = shiftedGlyphRowBytes[rowByteIndex];
                 u8 shiftedDestinationPixelByte = rasterRowDestination[rowByteIndex];
-                if ((u32)(rasterByteOffset + rowByteIndex) >= *(u32 *)(tileTextObject + 0x38c)) goto n2;
+                if ((u32)(rasterByteOffset + rowByteIndex) >= tileTextObject->graphicsByteCount) goto n2;
                 if ((shiftedGlyphPixelByte & 3) && !(shiftedDestinationPixelByte & 0xf)) shiftedDestinationPixelByte = (u8)(shiftedDestinationPixelByte & 0xf0) | (shiftedGlyphPixelByte & 0xf);
                 if ((shiftedGlyphPixelByte & 0x30) && !(shiftedDestinationPixelByte & 0xf0)) shiftedDestinationPixelByte = (u8)((shiftedDestinationPixelByte & 0xf) | (shiftedGlyphPixelByte & 0xf0));
                 rasterRowDestination[rowByteIndex] = shiftedDestinationPixelByte;
@@ -160,7 +159,7 @@ done:
 next:
         r5++;
 cond:
-        if (r5 < encodedLineAttributes->encodedByteCount) goto body;
+        if (r5 < *encodedLineAttributes) goto body;
         r4 = 0;
         goto c6;
 b6:
@@ -170,20 +169,20 @@ b7:
         r6 = 0;
         goto c8;
 b8:
-        *(u32 *)(graphicsAllocation + (((tileTextObject[0x370] * r4 + r5) << 5) + (r6 << 2))) =
+        *(u32 *)(graphicsAllocation + (((tileTextObject->rowTileCount * r4 + r5) << 5) + (r6 << 2))) =
             *(u32 *)(rasterBuffer + (r6 * rasterRowByteCount + ((r5 << 2) + ((r4 * rasterRowByteCount) << 3))));
         r6++;
 c8:
         if (r6 < 8) goto b8;
         r5++;
 c7:
-        if (r5 < tileTextObject[0x370]) goto b7;
+        if (r5 < tileTextObject->rowTileCount) goto b7;
         r4++;
 c6:
-        if (r4 < tileTextObject[0x371]) goto b6;
+        if (r4 < tileTextObject->lineCount) goto b6;
     }
-    Text_QueueFontPaletteEntryUpload(*(s32 *)(tileTextObject + 0x384));
-    switch (*(u32 *)(tileTextObject + 0x388)) {
+    Text_QueueFontPaletteEntryUpload(tileTextObject->fontPaletteEntryIndex);
+    switch (tileTextObject->subBgLayer) {
     case 0: screenTransferKind = 0x18; break;
     case 1: screenTransferKind = 0x19; break;
     case 2: screenTransferKind = 0x1a; break;
@@ -194,22 +193,22 @@ c6:
 b9:
     {
         u16 *tilemapRowBuffer = Mem_AllocByCategory(0xf8, 0);
-        tilemapRowBuffer[0] = SubBgChar_AllocTiles(*(s32 *)(tileTextObject + 0x388), tileTextObject[0x370]);
-        *(u16 *)(tileTextObject + r4 * 2 + 0x37c) = tilemapRowBuffer[0];
-        tilemapRowBuffer[0] = tilemapRowBuffer[0] | ((u32)(*(s32 *)(tileTextObject + 0x384) >> 2) << 12);
+        tilemapRowBuffer[0] = SubBgChar_AllocTiles(tileTextObject->subBgLayer, tileTextObject->rowTileCount);
+        tileTextObject->characterTileIndices[r4] = tilemapRowBuffer[0];
+        tilemapRowBuffer[0] = tilemapRowBuffer[0] | ((u32)(tileTextObject->fontPaletteEntryIndex >> 2) << 12);
         r5 = 1;
         goto c10;
 b10:
         tilemapRowBuffer[r5] = tilemapRowBuffer[r5 - 1] + 1;
         r5++;
 c10:
-        if (r5 < tileTextObject[0x370]) goto b10;
-        TransferQueue_PushAndFree(screenTransferKind, *(s32 *)(tileTextObject + r4 * 4 + 0x374), tilemapRowBuffer, tileTextObject[0x370] << 1);
+        if (r5 < tileTextObject->rowTileCount) goto b10;
+        TransferQueue_PushAndFree(screenTransferKind, tileTextObject->tilemapTransferOffsets[r4], tilemapRowBuffer, tileTextObject->rowTileCount << 1);
         r4++;
     }
 c9:
-    if (r4 < tileTextObject[0x371]) goto b9;
-    switch (*(u32 *)(tileTextObject + 0x388)) {
+    if (r4 < tileTextObject->lineCount) goto b9;
+    switch (tileTextObject->subBgLayer) {
     case 0: characterTransferKind = 0x14; break;
     case 1: characterTransferKind = 0x15; break;
     case 2: characterTransferKind = 0x16; break;
@@ -220,25 +219,25 @@ c9:
         goto c11;
 b11:
         {
-            s32 rowTileCount = tileTextObject[0x370];
-            TransferQueue_Push(characterTransferKind, *(u16 *)(tileTextObject + r4 * 2 + 0x37c) << 5, suppliedTileGraphics + ((r4 * rowTileCount) << 5), rowTileCount << 5);
+            s32 rowTileCount = tileTextObject->rowTileCount;
+            TransferQueue_Push(characterTransferKind, tileTextObject->characterTileIndices[r4] << 5, suppliedTileGraphics + ((r4 * rowTileCount) << 5), rowTileCount << 5);
             r4++;
         }
 c11:
-        if (r4 < tileTextObject[0x371]) goto b11;
-        *(u8 **)(tileTextObject + 0x380) = (u8 *)((u32)suppliedTileGraphics + (((tileTextObject[0x371] - 1u) * tileTextObject[0x370]) << 5));
+        if (r4 < tileTextObject->lineCount) goto b11;
+        tileTextObject->lastLineTileGraphics = (u8 *)((u32)suppliedTileGraphics + (((tileTextObject->lineCount - 1u) * tileTextObject->rowTileCount) << 5));
         return;
     }
-    TransferQueue_PushAndFree(characterTransferKind, *(u16 *)(tileTextObject + 0x37c) << 5, graphicsAllocation, tileTextObject[0x370] << 5);
+    TransferQueue_PushAndFree(characterTransferKind, tileTextObject->characterTileIndices[0] << 5, graphicsAllocation, tileTextObject->rowTileCount << 5);
     r4 = 1;
     goto c12;
 b12:
     {
-        s32 rowTileCount = tileTextObject[0x370];
-        TransferQueue_Push(characterTransferKind, *(u16 *)(tileTextObject + r4 * 2 + 0x37c) << 5, graphicsAllocation + ((r4 * rowTileCount) << 5), rowTileCount << 5);
+        s32 rowTileCount = tileTextObject->rowTileCount;
+        TransferQueue_Push(characterTransferKind, tileTextObject->characterTileIndices[r4] << 5, graphicsAllocation + ((r4 * rowTileCount) << 5), rowTileCount << 5);
         r4++;
     }
 c12:
-    if (r4 < tileTextObject[0x371]) goto b12;
-    *(u8 **)(tileTextObject + 0x380) = (u8 *)((u32)graphicsAllocation + (((tileTextObject[0x371] - 1u) * tileTextObject[0x370]) << 5));
+    if (r4 < tileTextObject->lineCount) goto b12;
+    tileTextObject->lastLineTileGraphics = (u8 *)((u32)graphicsAllocation + (((tileTextObject->lineCount - 1u) * tileTextObject->rowTileCount) << 5));
 }

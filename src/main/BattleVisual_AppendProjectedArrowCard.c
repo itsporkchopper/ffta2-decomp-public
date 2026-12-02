@@ -1,34 +1,35 @@
-#include "types.h"
+#include "battle_context.h"
+#include "map_projection.h"
 
-typedef struct { u8 b0, b1; u16 h2; s16 a, b, c; } E;
-typedef struct { u16 f0; u16 n; u32 pad; E e[1]; } S;
-typedef struct { u16 a, b, c; } T;
-extern void Map_ProjectWorldPositionVector(void *dst, void *src);
-
-void BattleVisual_AppendProjectedArrowCard(S *s, u16 a, u16 b, u16 c, u8 p5, u16 p6, u8 p7)
+void BattleVisual_AppendProjectedArrowCard(BattleArrowCards *arrowCards, s32 worldX, s32 worldHeight, s32 worldZ, u32 alpha, u16 rotation, u8 orientationIndex)
 {
-    E *e;
+    BattleArrowCard *card;
     s32 i;
-    T t;
+    s16 worldPosition[3];
 
-    if (s->n + 1 > 0x20) return;
-    t.b = b;
-    t.c = c;
-    t.a = a;
-    e = &s->e[s->n];
-    Map_ProjectWorldPositionVector(&e->a, &t);
+    if (arrowCards->cardCount + 1 > BATTLE_ARROW_CARD_COUNT) return;
+    worldPosition[1] = (s16)worldHeight;
+    worldPosition[2] = (s16)worldZ;
+    worldPosition[0] = (s16)worldX;
+    card = &arrowCards->cards[arrowCards->cardCount];
+    Map_ProjectWorldPositionVector(card->projectedPosition, worldPosition);
     i = 0;
     goto cond;
 body:
-    if (e->c == s->e[i].c) {
-        e->c++;
+    if (card->drawZ == arrowCards->cards[i].drawZ) {
+        card->drawZ++;
         i = 0;
     }
     i++;
 cond:
-    if (i < s->n) goto body;
-    s->n++;
-    e->h2 = p6;
-    e->b1 = p5;
-    e->b0 = p7;
+    if (i < arrowCards->cardCount) goto body;
+    arrowCards->cardCount++;
+    card->rotation = rotation;
+#ifdef __MWERKS__
+    /* Preserve the byte load from the ARM9 alpha argument word. */
+    card->alpha = *(const u8 *)&alpha;
+#else
+    card->alpha = (u8)alpha;
+#endif
+    card->frameId = orientationIndex;
 }

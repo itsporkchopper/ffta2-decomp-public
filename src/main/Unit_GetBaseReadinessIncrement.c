@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
 
 s32 Unit_GetBaseReadinessIncrement(s32 a)
 {

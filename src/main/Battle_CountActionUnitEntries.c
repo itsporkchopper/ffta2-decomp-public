@@ -3,15 +3,15 @@
 extern u32 Battle_GetPrimaryActionUnitList(void *);
 extern u32 Battle_GetNextActionUnitEntry(void *, u32);
 
-u32 Battle_CountActionUnitEntries(void *a)
+u32 Battle_CountActionUnitEntries(void *actionResultNode)
 {
-    u32 n = 0;
-    u32 p = Battle_GetPrimaryActionUnitList(a);
+    u32 primaryUnitResultCount = 0;
+    u32 unitResultNode = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto cond;
 body:
-    n++;
-    p = Battle_GetNextActionUnitEntry(a, p);
+    primaryUnitResultCount++;
+    unitResultNode = Battle_GetNextActionUnitEntry(actionResultNode, unitResultNode);
 cond:
-    if (p != 0) goto body;
-    return n;
+    if (unitResultNode != 0) goto body;
+    return primaryUnitResultCount;
 }

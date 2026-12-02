@@ -4,8 +4,8 @@ typedef struct {
     u8 pad0[4];
     void (*cb)(u32, u32, u32);
     u8 pad8[0x30];
-    u16 f38;
-    u16 f3a;
+    u16 requestErrorFlags;
+    u16 busyRequestFlags;
 } T;
 
 extern T gTouchPanelSdkState;
@@ -20,17 +20,17 @@ static inline BOOL ok(void)
 
 void TP_RequestSamplingAsync(void)
 {
-    u32 s = OS_DisableInterrupts();
+    u32 savedInterruptState = OS_DisableInterrupts();
     if (!ok()) {
-        OS_RestoreInterrupts(s);
-        gTouchPanelSdkState.f38 |= 1;
+        OS_RestoreInterrupts(savedInterruptState);
+        gTouchPanelSdkState.requestErrorFlags |= 1;
         if (gTouchPanelSdkState.cb == 0) {
             return;
         }
         gTouchPanelSdkState.cb(0, 4, 0);
         return;
     }
-    gTouchPanelSdkState.f3a |= 1;
-    gTouchPanelSdkState.f38 &= ~1;
-    OS_RestoreInterrupts(s);
+    gTouchPanelSdkState.busyRequestFlags |= 1;
+    gTouchPanelSdkState.requestErrorFlags &= ~1;
+    OS_RestoreInterrupts(savedInterruptState);
 }

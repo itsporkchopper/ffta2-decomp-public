@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 UiResource_GetTextureNameCount(void *a);
-extern s32 UiResource_GetTextureNameEntry(void *a, s32 i);
+extern s32 UiResource_GetTextureNameCount(void *resourceData);
+extern s32 UiResource_GetTextureNameEntry(void *resourceData, s32 i);
 
 s32 UiResource_CopyTextureNamePointers(void *resourceData, s32 *out, s32 max)
 {

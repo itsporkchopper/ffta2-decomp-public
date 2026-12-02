@@ -13,7 +13,7 @@ typedef struct {
     u32 a88;
     u16 actionRequestCode;
     u16 resultMessageId;
-    u16 h90;
+    u16 assignedEntryId;
     u8 phase;
     u8 pad93;
     PartyMenuRecordActionFlags fl;
@@ -27,8 +27,8 @@ typedef struct {
 extern s32 Unit_GetProperty(void *, s32);
 extern void SystemData_LoadTable(s32, s32);
 extern s32 SystemData_PollLoads(void);
-extern void MenuWidget_GetEntryGroupRepresentativeId(u16);
-extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(void);
+extern u32 MenuWidget_GetEntryGroupRepresentativeId(u32 entryId);
+extern void MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(u32 entryId);
 extern void SystemData_FreeTable(s32);
 extern void PartyMenu_SetAllEntrySpritesWhiteColor(void *);
 extern void MapCursor_SetMode(s32);
@@ -72,12 +72,12 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
         break;
     case 3:
         self->fl.repeatRosterCopy = 0;
-        self->h90 = 0;
+        self->assignedEntryId = 0;
         if (self->actionRequestCode == 8 || self->actionRequestCode == 0xc) {
             if (!chk(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry)) {
                 self->phase = 0;
             } else {
-                self->h90 = Unit_GetProperty(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry, 0x12);
+                self->assignedEntryId = Unit_GetProperty(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry, 0x12);
                 self->phase = 0x12;
             }
         } else {
@@ -96,8 +96,8 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             break;
         case 19:
             if (SystemData_PollLoads() != 0) {
-                MenuWidget_GetEntryGroupRepresentativeId(self->h90);
-                MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk();
+                MenuWidget_ClearEntryGroupMappingsAndResetCountdownThunk(
+                    MenuWidget_GetEntryGroupRepresentativeId(self->assignedEntryId));
                 SystemData_FreeTable(0xb);
                 PartyMenu_SetAllEntrySpritesWhiteColor(self->context);
                 self->phase = 0;
@@ -133,19 +133,19 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             }
             break;
         case 4: {
-            u32 a[6];
-            u32 b[4];
+            u32 windowParameters[6];
+            u32 messageRecord[4];
             u8 r4;
             u32 randomValue;
-            MI_CpuFill8(a, 0, 0x18);
-            a[3] = 0;
-            MI_CpuFill8(b, 0, 0x10);
-            a[0] = 2;
-            a[2] = 1;
+            MI_CpuFill8(windowParameters, 0, 0x18);
+            windowParameters[3] = 0;
+            MI_CpuFill8(messageRecord, 0, 0x10);
+            windowParameters[0] = 2;
+            windowParameters[2] = 1;
             r4 = Unit_GetDataProperty(*((PartyMenuRecordActionContextAccess *)self->context)->selectedEntry, 0xb5);
             randomValue = Rand_NextU32(0);
-            Msg_CopyRecord((u16)(0xbb80 + (u8)(r4 + (u8)(randomValue % 3))), b);
-            self->messageObjectId = Obj_CreateSideSlidingMessageWindow(a, b);
+            Msg_CopyRecord((u16)(0xbb80 + (u8)(r4 + (u8)(randomValue % 3))), messageRecord);
+            self->messageObjectId = Obj_CreateSideSlidingMessageWindow(windowParameters, messageRecord);
             self->phase = 5;
             break;
         }
@@ -168,7 +168,7 @@ s32 PartyMenu_HandleUnitRecordActionMessage(PartyMenuRecordActionWindowAccess *s
             break;
         case 7:
             if (PartyMenu_RestoreUnitGridAfterRecordAction(self->context) != 0) {
-                if (self->h90 != 0) {
+                if (self->assignedEntryId != 0) {
                     self->phase = 8;
                 } else {
                     self->phase = 0xa;

@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetFallbackActionUnitList(u8 *a) { return *(u32 *)(a + 0x40); }
+BattleUnitResult *Battle_GetFallbackActionUnitList(BattleActionResult *actionContext) { return actionContext->selfEffectUnitResults; }

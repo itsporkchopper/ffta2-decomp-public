@@ -1,37 +1,24 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x85];
-    u8 resultCode;
-    u8 pad86[0xd1 - 0x86];
-    u8 choiceKind;
-    s16 choiceResult;
-    u16 choiceDelayCounter;
-    u8 padd6[0xec - 0xd6];
-    void *contentLists;
-    u8 pad0f0[0xf8 - 0xf0];
-    void *choiceWindow;
-} MenuWidgetCompositeChoiceAccess;
+#include "menu_widget_kinds.h"
 
 extern u8 gMenuWidgetCompositeChoiceKindTwoResultCodes[];
 extern u8 gMenuWidgetCompositeChoiceKindThreeResultCodes[];
 extern u8 gMenuWidgetCompositeChoiceKindFourResultCodes[];
 extern u8 gMenuWidgetCompositeChoiceKindFiveResultCodes[];
 extern u8 gMenuWidgetCompositeChoiceKindSevenResultCodes[];
-extern u32 UiWindow_IsRequestComplete(void);
+extern BOOL UiWindow_IsRequestComplete(u8 *requestAddress);
 extern void UiWindow_DestroyRequest(void *);
 extern void MenuWidget_SetCompositeListElementsVisible(u32);
-extern void MenuWidget_HideContentElements(void *);
-extern void MenuWidget_SetContentCloseSoundEnabled(void *, u32);
+extern void MenuWidget_HideContentElements(MenuWidgetContentLists *);
+extern void MenuWidget_SetContentCloseSoundEnabled(MenuWidgetContentLists *, u32);
 
-void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *window)
+void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeMenu *window)
 {
     u32 checkDelayedFollowup = 0;
     u32 resultCode;
     if (window->choiceWindow == 0) {
         return;
     }
-    if (UiWindow_IsRequestComplete() == 0) {
+    if (UiWindow_IsRequestComplete(window->choiceWindow) == 0) {
         return;
     }
     UiWindow_DestroyRequest(window->choiceWindow);

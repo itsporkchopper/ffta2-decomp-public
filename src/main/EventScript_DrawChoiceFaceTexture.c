@@ -1,8 +1,8 @@
+#include "event_message_task.h"
 #include "types.h"
-extern struct { u32 pad[4]; void *p; } gEventMessageSegmentedTextPanelExitRequested;
-extern void UiTexture_DrawPairedRectList(void *p, u32 a, u32 b, u32 c, u32 d, u32 e);
-void EventScript_DrawChoiceFaceTexture(u32 a, u32 b, u32 c)
+extern void UiTexture_DrawPairedRectList(void *texture, u32 x, u32 y, u32 depthValue, u32 unused, u32 renderContextAddress);
+void EventScript_DrawChoiceFaceTexture(u32 x, u32 y, u32 depthValue)
 {
-    if (gEventMessageSegmentedTextPanelExitRequested.p == 0) return;
-    UiTexture_DrawPairedRectList(gEventMessageSegmentedTextPanelExitRequested.p, a, b, c, 0, 0);
+    if (gEventMessageTaskState.choiceFaceTexture == 0) return;
+    UiTexture_DrawPairedRectList(gEventMessageTaskState.choiceFaceTexture, x, y, depthValue, 0, 0);
 }

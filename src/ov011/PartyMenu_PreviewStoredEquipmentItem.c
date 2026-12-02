@@ -2,42 +2,42 @@
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-} Obj;
+    u16 equippedItemIds[5];
+} PartyMenuEquippedUnitView;
 
 typedef struct {
-    Obj *o;
-} P6;
+    PartyMenuEquippedUnitView *unit;
+} PartyMenuUnitEntryView;
 
 typedef struct {
     u8 pad[0x6c];
-    P6 *p6c;
-} Ctx;
+    PartyMenuUnitEntryView *selectedEntry;
+} PartyMenuContextPrefixView;
 
 typedef struct {
     u8 pad[0x7c];
-    Ctx *ctx;
+    PartyMenuContextPrefixView *context;
     u8 pad80[0xc];
-    u32 lo : 16;
+    u32 itemId : 16;
     u32 hi : 16;
-    u32 w90;
+    u32 equipmentSlotIndex;
 } Self;
 
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ItemInfo_PreviewEquipmentStats(void *);
 
 void PartyMenu_PreviewStoredEquipmentItem(Self *self) {
-    u16 buf[5];
+    u16 previewItemIds[5];
     s32 i;
-    MI_CpuCopy8(self->ctx->p6c->o->h44, buf, 10);
+    MI_CpuCopy8(self->context->selectedEntry->unit->equippedItemIds, previewItemIds, 10);
     i = 0;
     goto cond;
 body:
-    if (i == self->w90) {
-        buf[i] = self->lo;
+    if (i == self->equipmentSlotIndex) {
+        previewItemIds[i] = self->itemId;
     }
     i++;
 cond:
     if (i < 5) goto body;
-    ItemInfo_PreviewEquipmentStats(buf);
+    ItemInfo_PreviewEquipmentStats(previewItemIds);
 }

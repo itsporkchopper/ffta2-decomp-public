@@ -4,6 +4,7 @@
 # `sh tools/integrate.sh && git commit ...` never commits a broken state.
 set -e
 cd "$(dirname "$0")/.."
+if [ -f tools/fastpython.sh ]; then . tools/fastpython.sh; fi
 # Scan for old names as fixed strings when ripgrep is available, then
 # replay the registry in order over the files that mention any old name.
 scratch=$(mktemp -d)
@@ -19,9 +20,9 @@ if [ -s "$rules" ]; then
   status=0
   if command -v rg >/dev/null 2>&1; then
     rg --no-config --hidden --no-ignore --text --no-unicode \
-      -F -w -l -0 -f "$names" src config >"$paths" || status=$?
+      -F -w -l -0 -f "$names" src include config >"$paths" || status=$?
   else
-    LC_ALL=C grep --null -rlwF -f "$names" src config >"$paths" || status=$?
+    LC_ALL=C grep --null -rlwF -f "$names" src include config >"$paths" || status=$?
   fi
   [ "$status" -le 1 ] || exit "$status"
   xargs -0 -r perl -pi "$rules" <"$paths"

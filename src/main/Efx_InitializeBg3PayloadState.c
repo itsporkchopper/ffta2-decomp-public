@@ -1,10 +1,9 @@
-#include "types.h"
+#include "efx_resource_node.h"
 
-typedef struct EfxBg3PayloadKeyRecord { s16 resourceKeyId; s8 resourceKind; s8 resourceId; } EfxBg3PayloadKeyRecord;
 typedef struct EfxBg3PayloadInitializationView { u32 nextResourceAddress, previousResourceAddress, f8; s16 resourceKeyId; s8 resourceKind; s8 resourceId; u8 pad[0x10]; u32 sourcePaletteAddress, modulatedPaletteAddress, palettedScreenDataAddress, screenDataAddress; } EfxBg3PayloadInitializationView;
 extern void Efx_ReleaseBg3PayloadBuffers(EfxBg3PayloadInitializationView *payloadState);
 
-void Efx_InitializeBg3PayloadState(EfxBg3PayloadInitializationView *payloadState, EfxBg3PayloadKeyRecord *resourceKey)
+void Efx_InitializeBg3PayloadState(EfxBg3PayloadInitializationView *payloadState, EfxResourceKey *resourceKey)
 {
     payloadState->nextResourceAddress = 0;
     payloadState->previousResourceAddress = 0;

@@ -1,62 +1,62 @@
 #include "types.h"
-typedef struct P P;
-typedef struct O O;
-struct O { u8 pad0[4]; O *next; P *p; u32 flags; u8 pad10[8]; u8 q[0x30]; };
-struct P { u8 pad0[0x14]; u8 q14[8]; u32 f1c; u8 pad20[4]; O *head; u8 pad28[0x2c]; s32 (*fn)(O *, u32); u32 mask; };
+typedef struct FsArchiveState FsArchiveState;
+typedef struct FsFileState FsFileState;
+struct FsFileState { u8 pad0[4]; FsFileState *next; FsArchiveState *archive; u32 flags; u8 pad10[8]; u8 waitQueue[0x30]; };
+struct FsArchiveState { u8 pad0[0x14]; u8 waitQueue[8]; u32 flags; u8 pad20[4]; FsFileState *head; u8 pad28[0x2c]; s32 (*archiveProc)(FsFileState *, u32); u32 procCommandMask; };
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_WakeupThread(void *);
-extern void FS_InitFile(O *);
-extern void FSi_ReleaseCommand(O *, s32);
-static inline BOOL f1(P *p, u32 m) { switch (((volatile P *)p)->f1c & m) { default: return 1; case 0: return 0; } }
-static inline BOOL f2(O *o, u32 m) { switch (((volatile O *)o)->flags & m) { default: return 1; case 0: return 0; } }
-O *FSi_NextCommand(P *p) {
+extern void FS_InitFile(FsFileState *);
+extern void FSi_ReleaseCommand(FsFileState *, s32);
+static inline BOOL f1(FsArchiveState *archive, u32 flagMask) { switch (((volatile FsArchiveState *)archive)->flags & flagMask) { default: return 1; case 0: return 0; } }
+static inline BOOL f2(FsFileState *file, u32 flagMask) { switch (((volatile FsFileState *)file)->flags & flagMask) { default: return 1; case 0: return 0; } }
+FsFileState *FSi_NextCommand(FsArchiveState *archive) {
     u32 irq;
-    O *o;
-    O *n;
+    FsFileState *file;
+    FsFileState *n;
     irq = OS_DisableInterrupts();
-    if (f1(p, 0x20)) {
-        p->f1c &= ~0x20;
-        o = p->head;
-        if (o != 0) {
+    if (f1(archive, 0x20)) {
+        archive->flags &= ~0x20;
+        file = archive->head;
+        if (file != 0) {
             do {
-                n = o->next;
-                if (f2(o, 2)) {
-                    if (p->head == o) p->head = n;
-                    FSi_ReleaseCommand(o, 3);
-                    if (n == 0) n = p->head;
+                n = file->next;
+                if (f2(file, 2)) {
+                    if (archive->head == file) archive->head = n;
+                    FSi_ReleaseCommand(file, 3);
+                    if (n == 0) n = archive->head;
                 }
-                o = n;
+                file = n;
             } while (n != 0);
         }
     }
-    if (!f1(p, 0x40) && !f1(p, 8) && (n = p->head) != 0) {
-        BOOL c = !f1(p, 0x10);
-        if (c) p->f1c |= 0x10;
+    if (!f1(archive, 0x40) && !f1(archive, 8) && (n = archive->head) != 0) {
+        BOOL needsLock = !f1(archive, 0x10);
+        if (needsLock) archive->flags |= 0x10;
         OS_RestoreInterrupts(irq);
-        if (c && (p->mask & 0x200)) p->fn(n, 9);
+        if (needsLock && (archive->procCommandMask & 0x200)) archive->archiveProc(n, 9);
         irq = OS_DisableInterrupts();
         n->flags |= 0x40;
         if (f2(n, 4)) {
-            OS_WakeupThread(n->q);
+            OS_WakeupThread(n->waitQueue);
             OS_RestoreInterrupts(irq);
             return 0;
         }
         OS_RestoreInterrupts(irq);
         return n;
     }
-    if (f1(p, 0x10)) {
-        p->f1c &= ~0x10;
-        if (p->mask & 0x400) {
-            O l;
-            FS_InitFile(&l);
-            l.p = p;
-            p->fn(&l, 10);
+    if (f1(archive, 0x10)) {
+        archive->flags &= ~0x10;
+        if (archive->procCommandMask & 0x400) {
+            FsFileState dummyFile;
+            FS_InitFile(&dummyFile);
+            dummyFile.archive = archive;
+            archive->archiveProc(&dummyFile, 10);
         }
     }
-    if (f1(p, 0x40)) {
-        p->f1c = (p->f1c & ~0x40) | 8;
-        OS_WakeupThread(p->q14);
+    if (f1(archive, 0x40)) {
+        archive->flags = (archive->flags & ~0x40) | 8;
+        OS_WakeupThread(archive->waitQueue);
     }
     OS_RestoreInterrupts(irq);
     return 0;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u16 f0; u16 n; s32 *h4; } S;
-extern void SpriteFrame_FreeRuntime(s32 *p);
+extern void SpriteFrame_FreeRuntime(s32 *frameSet);
 
 void BattleVisual_ReleaseArrowFrame(S *s)
 {

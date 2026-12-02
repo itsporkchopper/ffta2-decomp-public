@@ -1,6 +1,7 @@
 #include "event_script_opcode.h"
-extern u8 *SaveData_GetSceneLoadParameters(void);
-s32 EventScript_OpSelectMessageRecord(EventScriptContext *self, u8 *cmd) {
-    SaveData_GetSceneLoadParameters()[0x12] = cmd[2];
+#include "save_data.h"
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
+s32 EventScript_OpSelectMessageRecord(EventScriptContext *scriptContext, u8 *command) {
+    SaveData_GetSceneLoadParameters()->selectedMessageRecordIndex = command[2];
     return 0x10;
 }

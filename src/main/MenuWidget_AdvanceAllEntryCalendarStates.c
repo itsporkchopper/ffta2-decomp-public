@@ -1,14 +1,14 @@
-#include "types.h"
-extern u8 *SaveData_GetMainBlock(void);
-extern void *SystemData_GetTable(s32 n);
-extern void MenuWidget_UpdateEntryStateForCalendarDay(u32 id);
-extern void MenuWidget_RefreshEntryConditionState(u32 id);
+#include "entry_data.h"
+#include "save_data.h"
+extern SaveMainBlock *SaveData_GetMainBlock(void);
+extern void MenuWidget_UpdateEntryStateForCalendarDay(u32 entryId);
+extern void MenuWidget_RefreshEntryConditionState(u32 entryId);
 void MenuWidget_AdvanceAllEntryCalendarStates(void)
 {
-    u8 *p = SaveData_GetMainBlock() + 0x390 + 0x3000;
+    SaveDeferredEntryState *deferredEntryState = &SaveData_GetMainBlock()->deferredEntryState;
     u32 i;
-    if (SystemData_GetTable(11) == 0) {
-        p[2]++;
+    if (SystemData_GetTable(SYSTEM_DATA_MENU_ENTRY) == 0) {
+        deferredEntryState->pendingCalendarAdvanceCount++;
         return;
     }
     i = 0;

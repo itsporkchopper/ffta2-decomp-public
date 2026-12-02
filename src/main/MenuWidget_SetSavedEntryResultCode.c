@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u8 a : 4; u8 b : 3; u8 c : 1; } S;
-extern S *MenuWidget_GetSavedEntryRecord();
-void MenuWidget_SetSavedEntryResultCode(u32 x, u8 v)
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+void MenuWidget_SetSavedEntryResultCode(u32 entryId, u8 resultCode)
 {
-    S *s = MenuWidget_GetSavedEntryRecord();
-    if (s->b != v) {
-        s->b = v;
+    MenuWidgetSavedEntryRecord *savedEntryRecord = MenuWidget_GetSavedEntryRecord(entryId);
+    if (savedEntryRecord->resultCode != resultCode) {
+        savedEntryRecord->resultCode = resultCode;
     }
 }

@@ -1,62 +1,61 @@
-#include "types.h"
+#include "auction_sub_window_presets.h"
+#include "auction_sub_state.h"
 #pragma opt_lifetimes off
 
-typedef struct { u16 h0; u16 pad[2]; u16 h6; } D;
-typedef struct { u8 pad[0x9c]; u8 f9c : 1; } Q;
+#include "save_data.h"
 
-extern D gAuctionSubChoiceHelpMessageIds;
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 
-extern Q *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern s32 Auction_GetAssignedBidder(s32);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
-extern void SaveData_GetByteVariable(u32);
-extern s32 Auction_TestMappedAssignmentGroupFlag(void);
+extern u8 SaveData_GetByteVariable(u32 variableIndex);
+extern u32 Auction_TestMappedAssignmentGroupFlag(u32 groupOrAssignmentSelector);
 
 s32 AuctionSub_UpdateChoiceHelpState(void)
 {
-    Q *q;
+    SaveAuctionState *savedState;
     s32 r;
     s32 i;
 
-    gAuctionSubChoiceHelpMessageIds.h0 = 0xabfc;
-    gAuctionSubChoiceHelpMessageIds.h6 = 0xabfc + 0xe;
+    gAuctionSubChoiceHelpMessageIds[0] = 0xabfc;
+    gAuctionSubChoiceHelpMessageIds[3] = 0xabfc + 0xe;
     i = 0;
     r = 1;
-    q = Auction_GetSavedState();
+    savedState = Auction_GetSavedState();
     for (;;) {
-        u8 *pp = (u8 *)q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
-        s8 c = *(s8 *)((u8 *)pp + 0x74 + i);
+        s8 lineupEntry = *((s8 *)savedState->groupLineupAreaIds + gAuctionSub->assignmentGroupIndex * 5 + i);
         i++;
-        if (c == 0) {
+        if (lineupEntry == 0) {
             break;
         }
-        if (Auction_GetAssignedBidder(c) == 0x20) {
+        if (Auction_GetAssignedBidder(lineupEntry) == 0x20) {
             r = 0;
             break;
         }
     }
     if (r != 0) {
-        gAuctionSubChoiceHelpMessageIds.h6 = 0xac0b;
+        gAuctionSubChoiceHelpMessageIds[3] = 0xac0b;
     }
     if (r != 0) {
         if (r == 0) {
-            gAuctionSubChoiceHelpMessageIds.h6 = 0xac0d;
+            gAuctionSubChoiceHelpMessageIds[3] = 0xac0d;
         }
     }
     if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
-        gAuctionSubChoiceHelpMessageIds.h6 = 0xabff;
+        gAuctionSubChoiceHelpMessageIds[3] = 0xabff;
     }
-    if (q->f9c == 0) {
-        gAuctionSubChoiceHelpMessageIds.h0 = 0xabfe;
+    if ((u32)(savedState->flagBytes[0] << 31) >> 31 == 0) {
+        gAuctionSubChoiceHelpMessageIds[0] = 0xabfe;
         return 1;
     }
     r = 0;
-    SaveData_GetByteVariable(0x16);
-    if (Auction_TestMappedAssignmentGroupFlag() != 0) {
-        gAuctionSubChoiceHelpMessageIds.h0 = 0xabfd;
-        gAuctionSubChoiceHelpMessageIds.h6 = 0xabfd + 0x15;
+    if (Auction_TestMappedAssignmentGroupFlag(SaveData_GetByteVariable(0x16)) != 0) {
+        gAuctionSubChoiceHelpMessageIds[0] = 0xabfd;
+        gAuctionSubChoiceHelpMessageIds[3] = 0xabfd + 0x15;
         r = 1;
     }
     return r;
 }
+
+u16 gAuctionSubChoiceHelpMessageIds[4] = { 44028, 44038, 44040, 44042 };

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeFadeSoundPlayerVolumeArgumentFormat[];
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 s32 BattleScriptNative_FadeSoundPlayerVolume(void *vm, u32 functionId)

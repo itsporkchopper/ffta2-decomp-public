@@ -1,40 +1,40 @@
 #include "types.h"
 
-typedef struct { void *f0; u16 f4; u8 p6[0xe]; u16 f14; u8 p16[0x1e]; u16 f34; u16 f36; } S;
+typedef struct { void *gameInfo; u16 gameInfoLength; u8 p6[0xe]; u16 f14; u8 p16[0x1e]; u16 f34; u16 f36; } ParentParameter;
 
 extern s32 WMi_CheckStateEx(s32 a, s32 b);
-extern s32 WmCheckParentParameter(S *s);
-extern void WMi_SetCallbackTable(s32 a, s32 b);
+extern s32 WmCheckParentParameter(ParentParameter *s);
+extern void WMi_SetCallbackTable(s32 commandId, s32 callbackTable);
 extern void DC_StoreRange(void *p, u32 n);
-extern s32 WMi_SendCommand(s32 a, s32 b, S *c);
+extern s32 WMi_SendCommand(s32 a, s32 b, ParentParameter *c);
 
-s32 WM_SetParentParameter(s32 a, S *s)
+s32 WM_SetParentParameter(s32 callbackAddress, ParentParameter *parentParameter)
 {
-    s32 r;
+    s32 result;
 
-    r = WMi_CheckStateEx(1, 2);
-    if (r != 0) {
-        return r;
+    result = WMi_CheckStateEx(1, 2);
+    if (result != 0) {
+        return result;
     }
-    if (s == 0) {
+    if (parentParameter == 0) {
         return 6;
     }
-    if (s->f4 != 0 && s->f0 == 0) {
+    if (parentParameter->gameInfoLength != 0 && parentParameter->gameInfo == 0) {
         return 6;
     }
-    if (s->f34 + (s->f14 != 0 ? 0x2a : 0) > 0x200
-        || s->f36 + (s->f14 != 0 ? 6 : 0) > 0x200) {
+    if (parentParameter->f34 + (parentParameter->f14 != 0 ? 0x2a : 0) > 0x200
+        || parentParameter->f36 + (parentParameter->f14 != 0 ? 6 : 0) > 0x200) {
         return 6;
     }
-    WmCheckParentParameter(s);
-    WMi_SetCallbackTable(7, a);
-    DC_StoreRange(s, 0x40);
-    if (s->f4 != 0) {
-        DC_StoreRange(s->f0, s->f4);
+    WmCheckParentParameter(parentParameter);
+    WMi_SetCallbackTable(7, callbackAddress);
+    DC_StoreRange(parentParameter, 0x40);
+    if (parentParameter->gameInfoLength != 0) {
+        DC_StoreRange(parentParameter->gameInfo, parentParameter->gameInfoLength);
     }
-    r = WMi_SendCommand(7, 1, s);
-    if (r == 0) {
-        r = 2;
+    result = WMi_SendCommand(7, 1, parentParameter);
+    if (result == 0) {
+        result = 2;
     }
-    return r;
+    return result;
 }

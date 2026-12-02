@@ -16,10 +16,6 @@ src/ov007/ClanPub_DrawSharedSubDisplayTask.c:
     complete
     .text       start:0x02133000 end:0x0213300c
 
-src/ov007/ClanPub_GetEntryEvaluationScale.c:
-    complete
-    .text       start:0x0213300c end:0x02133098
-
 src/ov007/ClanPub_BuildEntryEvaluationThresholds.c:
     complete
     .text       start:0x02133098 end:0x02133120
@@ -56,42 +52,6 @@ src/ov007/ClanPub_ClassifyUnitEvaluationGroupMatch.c:
     complete
     .text       start:0x021333f4 end:0x02133480
 
-src/ov007/ClanPub_Create.c:
-    complete
-    .text       start:0x02135440 end:0x02135488
-
-src/ov007/ClanPub_CopySnapshot.c:
-    complete
-    .text       start:0x021354cc end:0x0213554c
-
-src/ov007/ClanPub_DestroyIfClosed.c:
-    complete
-    .text       start:0x0213554c end:0x0213557c
-
-src/ov007/ClanPub_AreWindowEntryLeadSlotsPopulatedWithStateExclusions.c:
-    complete
-    .text       start:0x021355f0 end:0x02135614
-
-src/ov007/ClanPub_GetResource.c:
-    complete
-    .text       start:0x02135614 end:0x02135644
-
-src/ov007/ClanPub_ApplyCurrentEntrySlotAssociations.c:
-    complete
-    .text       start:0x02135648 end:0x02135680
-
-src/ov007/ClanPub_RequestEntryHeaderCloseFromStateThree.c:
-    complete
-    .text       start:0x02135680 end:0x021356b0
-
-src/ov007/ClanPub_HasEntrySelectionResult.c:
-    complete
-    .text       start:0x021356e8 end:0x02135714
-
-src/ov007/ClanPub_GetSelectedEntryIndex.c:
-    complete
-    .text       start:0x02135714 end:0x02135730
-
 src/ov007/MenuWidget_HideUnitPreviewsIfDisabled.c:
     complete
     .text       start:0x02139e80 end:0x02139e98
@@ -107,10 +67,6 @@ src/ov007/MenuWidget_RefreshEntryContentPanel.c:
 src/ov007/MenuWidget_SetAttachedTextRowVisibility.c:
     complete
     .text       start:0x0213af90 end:0x0213afc8
-
-src/ov007/ClanPub_GetCloseStatus.c:
-    complete
-    .text       start:0x02135488 end:0x021354cc
 
 src/ov007/MenuWidget_SetContentViewGate.c:
     complete
@@ -160,10 +116,6 @@ src/ov007/MenuWidget_CreateNumberRow.c:
     complete
     .text       start:0x0213c09c end:0x0213c0d4
 
-src/ov007/ClanPub_CanReadEntrySelectionResult.c:
-    complete
-    .text       start:0x021356b0 end:0x021356e8
-
 src/ov007/MenuWidget_DrawStringListRow.c:
     complete
     .text       start:0x0213a280 end:0x0213a310
@@ -179,14 +131,6 @@ src/ov007/MenuWidget_FindPackedChoiceIndexByType.c:
 src/ov007/MenuWidget_GetPackedChoiceCodeByType.c:
     complete
     .text       start:0x0213e5c0 end:0x0213e604
-
-src/ov007/ClanPub_GetSelectedEntryIndicatorCount.c:
-    complete
-    .text       start:0x02135730 end:0x0213575c
-
-src/ov007/ClanPub_CopyEntryPrefixes.c:
-    complete
-    .text       start:0x0213557c end:0x021355f0
 
 src/ov007/MenuWidget_SetupStringList.c:
     complete
@@ -212,10 +156,6 @@ src/ov007/MenuWidget_CreateIndexedTextPanel.c:
     complete
     .text       start:0x02136f9c end:0x02136fd0
 
-src/ov007/MenuWidget_UpdateIndexedTextPanel.c:
-    complete
-    .text       start:0x02136df4 end:0x02136e9c
-
 src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c:
     complete
     .text       start:0x02136e9c end:0x02136f9c
@@ -231,18 +171,6 @@ src/ov007/ClanPub_GetMemberSlotEvaluationComparisonByte.c:
 src/ov007/ClanPub_CalculateMemberSlotEvaluationValue.c:
     complete
     .text       start:0x021336bc end:0x02133708
-
-src/ov007/ClanPub_CopyWorkingEntrySlots.c:
-    complete
-    .text       start:0x0213575c end:0x021357cc
-
-src/ov007/ClanPub_SetWorkingEntrySlots.c:
-    complete
-    .text       start:0x021357cc end:0x02135800
-
-src/ov007/MenuWidget_GetUnitPreviewAnimationId.c:
-    complete
-    .text       start:0x02135874 end:0x021358a0
 
 src/ov007/MenuWidget_FindPackedChoiceTypeByKey.c:
     complete
@@ -267,10 +195,6 @@ src/ov007/MenuWidget_StepOscillatingCellOverlayPosition.c:
 src/ov007/ClanPub_CalculateAverageSlotGrowthStage.c:
     complete
     .text       start:0x021339c4 end:0x02133a28
-
-src/ov007/ClanPub_CopySlotEvaluationCodes.c:
-    complete
-    .text       start:0x02135800 end:0x02135874
 
 src/ov007/MenuWidget_PollAndReleaseHostMessageRequest.c:
     complete
@@ -407,14 +331,6 @@ src/ov007/MenuWidget_HandleTextPanelHostMessage.c:
 src/ov007/MenuWidget_CreateTextPanelHost.c:
     complete
     .text       start:0x0213f214 end:0x0213f250
-
-src/ov007/MenuWidget_HandleHitRegionMessage.c:
-    complete
-    .text       start:0x0213c0d4 end:0x0213c2f0
-
-src/ov007/MenuWidget_HandleNumberRowMessage.c:
-    complete
-    .text       start:0x0213be30 end:0x0213c09c
 
 src/ov007/MenuWidget_DrawIconTextListItem.c:
     complete
@@ -712,10 +628,6 @@ src/ov007/MenuWidget_HandleCompositeMenuInput.c:
     complete
     .text       start:0x0213c774 end:0x0213c9ec
 
-src/ov007/ClanPub_BuildEntrySlotEvaluations.c:
-    complete
-    .text       start:0x02133708 end:0x021339c4
-
 src/ov007/MenuWidget_HandleListSelectionMessage.c:
     complete
     .text       start:0x021383fc end:0x02138ba4
@@ -744,10 +656,6 @@ src/ov007/MenuWidget_DestroyIfClosed.c:
     complete
     .text       start:0x0213deb0 end:0x0213dedc
 
-src/ov007/ClanPub_HandleEntryHeaderMessage.c:
-    complete
-    .text       start:0x02133c80 end:0x02133f08
-
 src/ov007/MenuWidget_GetEntryMessageOffset.c:
     complete
     .text       start:0x0213e298 end:0x0213e2a4
@@ -763,14 +671,6 @@ src/ov007/MenuWidget_InitializeEntryPreview.c:
 src/ov007/MenuWidget_TryGetListSelectionResult.c:
     complete
     .text       start:0x02138ba4 end:0x02138c00
-
-src/ov007/ClanPub_HandleMessage.c:
-    complete
-    .text       start:0x02135158 end:0x02135440
-
-src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c:
-    complete
-    .text       start:0x02135bf0 end:0x0213602c
 
 src/ov007/MenuWidget_GetSelectedIconGridCellCenter.c:
     complete
@@ -807,18 +707,6 @@ src/ov007/MenuWidget_CreateMaskedIconList.c:
 src/ov007/MenuWidget_CreateListHost.c:
     complete
     .text       start:0x02140504 end:0x02140594
-
-src/ov007/MenuWidget_HandleMaskedIconListMessage.c:
-    complete
-    .text       start:0x0213fdc8 end:0x02140004
-
-src/ov007/MenuWidget_HandleListHostMessage.c:
-    complete
-    .text       start:0x02140258 end:0x02140504
-
-src/ov007/ClanPub_ProcessState.c:
-    complete
-    .text       start:0x02134b5c end:0x02135158
 
 src/ov007/MenuWidget_PopulateEntryGridCell.c:
     complete
@@ -1016,10 +904,6 @@ src/ov007/MenuWidget_AdjustListViewport.c:
     complete
     .text       start:0x02137724 end:0x021378ac
 
-src/ov007/ClanPub_BuildEntryEvaluationSummary.c:
-    complete
-    .text       start:0x02133a28 end:0x02133c80
-
 src/ov007/MenuWidget_HandleEntryGridMessage.c:
     complete
     .text       start:0x0214116c end:0x02141a3c
@@ -1039,18 +923,6 @@ src/ov007/MenuWidget_CreateCompositeChoiceWindow.c:
 src/ov007/MenuWidget_ScrollGridSelectionIntoView.c:
     complete
     .text       start:0x02140bd0 end:0x02140e14
-
-src/ov007/MenuWidget_DrawMaskedIconListItem.c:
-    complete
-    .text       start:0x0213f8f0 end:0x0213fb80
-
-src/ov007/ClanPub_HasValueInOtherEntries.c:
-    complete
-    .text       start:0x021358a0 end:0x02135928
-
-src/ov007/ClanPub_UnitMatchesEvaluationGroup.c:
-    complete
-    .text       start:0x02133368 end:0x021333f4
 
 src/ov007/MenuWidget_UpdateEntryDetailMessages.c:
     complete
@@ -1096,10 +968,6 @@ src/ov007/MenuWidget_SortByteContentList.c:
     complete
     .text       start:0x02136564 end:0x02136648
 
-src/ov007/MenuWidget_HandleContentListsMessage.c:
-    complete
-    .text       start:0x0213b45c end:0x0213bb5c
-
 src/ov007/MenuWidget_UpdateEntryPanelTextAndNumbers.c:
     complete
     .text       start:0x02138dfc end:0x0213916c
@@ -1140,10 +1008,6 @@ src/ov007/MenuWidget_SetupIconTextList.c:
     complete
     .text       start:0x0213a578 end:0x0213a70c
 
-src/ov007/MenuWidget_CreateGridEntryMessageRequest.c:
-    complete
-    .text       start:0x02140fd0 end:0x02141138
-
 src/ov007/MenuWidget_PopulateItemIconTextList.c:
     complete
     .text       start:0x0213f250 end:0x0213f478
@@ -1168,10 +1032,6 @@ src/ov007/MenuWidget_BuildEntryGroupDisplayData.c:
     complete
     .text       start:0x0213df34 end:0x0213e298
 
-src/ov007/ClanPub_Noop.c:
-    complete
-    .text       start:0x02135644 end:0x02135648
-
 src/ov007/MenuWidget_NoopContentViewUpdate.c:
     complete
     .text       start:0x02139864 end:0x02139868
@@ -1183,3 +1043,131 @@ src/ov007/MenuWidget_DrawUnitPreviewListRow.c:
 src/ov007/MenuWidget_UpdateEntryGroupDisplays.c:
     complete
     .text       start:0x02139b10 end:0x02139d30
+
+src/ov007/ClanPubWindow.c:
+    complete
+    .text       start:0x02134b5c end:0x02135928
+    .rodata     start:0x02142284 end:0x021422e4
+    .bss        start:0x02142960 end:0x02142964
+
+src/ov007/ClanPub_BuildEntrySlotEvaluations.c:
+    complete
+    .text       start:0x02133708 end:0x021339c4
+    .rodata     start:0x02142238 end:0x02142254
+
+src/ov007/ClanPub_BuildEntryEvaluationSummary.c:
+    complete
+    .text       start:0x02133a28 end:0x02133c80
+    .rodata     start:0x02142254 end:0x02142264
+
+src/ov007/MenuWidgetGridNeighborOffsets.c:
+    complete
+    .rodata     start:0x02142820 end:0x02142840
+
+src/ov007/MenuWidgetChoiceWindowOptions.c:
+    complete
+    .rodata     start:0x0214270c end:0x0214276c
+
+src/ov007/MenuWidgetIndexedMessageHostLoadDescriptors.c:
+    complete
+    .rodata     start:0x021422e4 end:0x02142304
+
+src/ov007/MenuWidgetEntryGridLoadDescriptors.c:
+    complete
+    .rodata     start:0x02142858 end:0x02142868
+
+src/ov007/ClanPubEntryHeaderResourceLoadDescriptor.c:
+    complete
+    .rodata     start:0x02142264 end:0x0214226c
+
+src/ov007/MenuWidget_DrawMaskedIconListItem.c:
+    complete
+    .text       start:0x0213f8f0 end:0x0213fb80
+    .rodata     start:0x021427e0 end:0x02142800
+
+src/ov007/MenuWidget_CreateGridEntryMessageRequest.c:
+    complete
+    .text       start:0x02140fd0 end:0x02141138
+    .rodata     start:0x02142840 end:0x02142858
+
+src/ov007/MenuWidgetVisibilityPresets.c:
+    complete
+    .rodata     start:0x02142304 end:0x021425c0
+
+src/ov007/ClanPub_GetEntryEvaluationScale.c:
+    complete
+    .text       start:0x0213300c end:0x02133098
+    .rodata     start:0x021421c8 end:0x021421e8
+
+src/ov007/ClanPub_HandleEntryHeaderMessage.c:
+    complete
+    .text       start:0x02133c80 end:0x02133f08
+    .rodata     start:0x0214226c end:0x02142284
+
+src/ov007/MenuWidget_HandleContentListsMessage.c:
+    complete
+    .text       start:0x0213b45c end:0x0213bb5c
+    .rodata     start:0x021426dc end:0x021426ec
+
+src/ov007/MenuWidget_HandleNumberRowMessage.c:
+    complete
+    .text       start:0x0213be30 end:0x0213c09c
+    .rodata     start:0x021426ec end:0x021426fc
+
+src/ov007/MenuWidget_HandleHitRegionMessage.c:
+    complete
+    .text       start:0x0213c0d4 end:0x0213c2f0
+    .rodata     start:0x021426fc end:0x0214270c
+
+src/ov007/MenuWidget_HandleMaskedIconListMessage.c:
+    complete
+    .text       start:0x0213fdc8 end:0x02140004
+    .rodata     start:0x02142800 end:0x02142810
+
+src/ov007/MenuWidget_HandleListHostMessage.c:
+    complete
+    .text       start:0x02140258 end:0x02140504
+    .rodata     start:0x02142810 end:0x02142820
+
+src/ov007/MenuWidgetListPresets.c:
+    complete
+    .data       start:0x021428e4 end:0x02142920
+
+src/ov007/ClanPubResourceNames.c:
+    complete
+    .data       start:0x021428a0 end:0x021428e4
+
+src/ov007/MenuWidgetEntryGridResourceNames.c:
+    complete
+    .data       start:0x02142920 end:0x02142960
+
+src/ov007/ClanPub_UnitMatchesEvaluationGroup.c:
+    complete
+    .text       start:0x02133368 end:0x021333f4
+    .rodata     start:0x021421e8 end:0x02142238
+
+src/ov007/MenuWidgetDisplayRecordData.c:
+    complete
+    .rodata     start:0x021425c0 end:0x021426dc
+
+src/ov007/MenuWidgetPanelAndChoiceRecordData.c:
+    complete
+    .rodata     start:0x0214276c end:0x021427e0
+
+src/ov007/MenuWidgetItemAndGridVariantData.c:
+    complete
+    .rodata     start:0x02142868 end:0x02142880
+
+src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c:
+    complete
+    .text       start:0x02135bf0 end:0x0213602c
+    .bss        start:0x02142968 end:0x0214296c
+
+src/ov007/MenuWidgetSelectionState.c:
+    complete
+    .bss        start:0x02142970 end:0x02142980
+
+src/ov007/MenuWidget_UpdateIndexedTextPanel.c:
+    complete
+    .text       start:0x02136df4 end:0x02136e9c
+    .bss        start:0x02142984 end:0x021429c2

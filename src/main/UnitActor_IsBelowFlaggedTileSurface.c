@@ -1,16 +1,14 @@
-#include "types.h"
+#include "map_tile_info.h"
+#include "unit_actor.h"
 extern BOOL Unit_UsesMovementModeTwo(u32);
-extern void UnitActor_GetTilePosition(u8 *, u8 *, u8 *);
-extern BOOL Map_GetTileInfo(u8 *, u32, u32);
-extern s32 Map_GetTileInfoSurfaceHeight(u8 *);
-typedef struct { u8 pad[0xc]; u32 f0c; u8 pad1[0x22]; s16 f32; u8 pad2[0x40]; u32 f74; } O;
-BOOL UnitActor_IsBelowFlaggedTileSurface(O *o)
+extern void UnitActor_GetTilePosition(UnitActor *, u8 *, u8 *);
+BOOL UnitActor_IsBelowFlaggedTileSurface(UnitActor *actor)
 {
-    struct { u8 b0; u8 b1; u8 pad[2]; u8 buf[4]; u32 f8; u8 pad2[4]; } s;
-    if (!Unit_UsesMovementModeTwo(o->f0c)) return 0;
-    UnitActor_GetTilePosition((u8 *)o, &s.b1, &s.b0);
-    if (!Map_GetTileInfo(s.buf, s.b1, s.b0)) return 0;
-    if (!(s.f8 & 2)) return 0;
-    if (o->f74 == 0) return 0;
-    return o->f32 < (s16)Map_GetTileInfoSurfaceHeight(s.buf);
+    struct { u8 tileY; u8 tileX; u8 pad[2]; MapTileInfoView tileInfo; } tileProbe;
+    if (!Unit_UsesMovementModeTwo(actor->unit)) return 0;
+    UnitActor_GetTilePosition(actor, &tileProbe.tileX, &tileProbe.tileY);
+    if (!Map_GetTileInfo(&tileProbe.tileInfo, tileProbe.tileX, tileProbe.tileY)) return 0;
+    if (!(tileProbe.tileInfo.tileFlags & 2)) return 0;
+    if (actor->animationEntry == 0) return 0;
+    return actor->worldHeight < (s16)Map_GetTileInfoSurfaceHeight(&tileProbe.tileInfo);
 }

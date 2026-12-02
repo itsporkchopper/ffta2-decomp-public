@@ -1,28 +1,28 @@
-#include "types.h"
-typedef struct { u8 pad[0xc91c]; u32 f91c; } G;
-extern G *Battle_GetContext(void);
+#include "battle_context.h"
+#include "unit.h"
+extern BattleContext *Battle_GetContext(void);
 extern void UnitActor_RequestStatusIconFadeOut(void);
 extern void Battle_CreateAndResolveUnitAbilityActionList(s32, s32, s32, s32);
 extern void BattleCalc_Release(void *);
 extern void BattleVisual_PresentActionListAndUnitMessages(void *, u32, s32, s32);
-extern void *Unit_GetProperty(s32, s32);
-extern void BattleSlot_UpdateDerivedProperties(void *);
+extern u32 Unit_GetProperty(Unit *unit, s32 propertyId);
+extern void BattleSlot_UpdateDerivedProperties(struct BattleSlot *slot);
 extern void Battle_ReleaseActionList(u32);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
-void Battle_ExecuteAndPresentUnitAbility(s32 a, s32 b, s32 c, s32 d)
+void Battle_ExecuteAndPresentUnitAbility(s32 actingUnit, s32 abilityId, s32 abilityArgument, s32 actionPresentationKind)
 {
     UnitActor_RequestStatusIconFadeOut();
-    Battle_CreateAndResolveUnitAbilityActionList(a, b, c, d);
-    BattleCalc_Release((u8 *)Battle_GetContext() + 0xc46c);
+    Battle_CreateAndResolveUnitAbilityActionList(actingUnit, abilityId, abilityArgument, actionPresentationKind);
+    BattleCalc_Release((u8 *)&Battle_GetContext()->calcRuntime);
     {
-        G *g1 = Battle_GetContext();
-        G *g2 = Battle_GetContext();
-        BattleVisual_PresentActionListAndUnitMessages(g1, g2->f91c, 0, 0);
+        BattleContext *battleContext = Battle_GetContext();
+        BattleContext *g2 = Battle_GetContext();
+        BattleVisual_PresentActionListAndUnitMessages(battleContext, g2->currentActionList, 0, 0);
     }
-    BattleSlot_UpdateDerivedProperties(Unit_GetProperty(a, 1));
-    Battle_ReleaseActionList(Battle_GetContext()->f91c);
-    Battle_GetContext()->f91c = 0;
+    BattleSlot_UpdateDerivedProperties((struct BattleSlot *)Unit_GetProperty((Unit *)actingUnit, 1));
+    Battle_ReleaseActionList(Battle_GetContext()->currentActionList);
+    Battle_GetContext()->currentActionList = 0;
     UnitActor_RequestStatusIconSelectionRebuild();
     UnitActor_RequestStatusIconFadeIn();
 }

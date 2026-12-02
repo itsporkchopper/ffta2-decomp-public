@@ -7,7 +7,8 @@
 # Waits for the landing lock, merges each BRANCH onto the current main in the
 # landing worktree (../ffta2-decomp-landing, its own build/), runs
 # tools/integrate.sh there and commits any renames it applied. Only if the
-# build prints the OK SHA-1 line does main move: the main checkout is
+# build prints the OK SHA-1 line and every doc source citation of the merged
+# tree still resolves (tools/citecheck.py) does main move: the main checkout is
 # fast-forwarded and, with --push, pushed to origin. If main moved during the
 # build or the main checkout has local edits in the landed files, main is
 # left alone and the reason is printed. Merged agent branches are left in place.
@@ -19,6 +20,7 @@
 # The log of each landing is ../ffta2-decomp-land-TIMESTAMP.log.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
+[ -f "$here/tools/fastpython.sh" ] && . "$here/tools/fastpython.sh"
 common=$(cd "$here" && cd "$(git rev-parse --git-common-dir)" && pwd)
 root=$(dirname "$common")   # the main checkout, wherever this runs from
 # Always land with main's copy of this script: a branch's copy may be older.
@@ -94,6 +96,14 @@ if [ "$(stat -f %m "$elf" 2>/dev/null || stat -c %Y "$elf" 2>/dev/null)" != "$be
     "$wt/.ninja_log" >>"$log" 2>/dev/null || true
 fi
 grep -E "^OK build|^total|^link " "$log"
+# A branch that moved or regrouped a source can leave doc citations pointing
+# at files that no longer exist; refuse the combination rather than land them.
+if [ -f "$wt/tools/citecheck.py" ] && ! (cd "$wt" && python3 -B tools/citecheck.py) >>"$log" 2>&1; then
+  echo "built OK, but doc citations are stale in the merged tree; main unchanged." >&2
+  grep -E "stale citations|: no such source|outside" "$log" | tail -10 >&2
+  echo "Run python3 tools/citecheck.py --fix on the branch (after merging main), commit, land again." >&2
+  exit 1
+fi
 budget=$( [ -f "$wt/tools/docbudget.sh" ] && sh "$wt/tools/docbudget.sh" ) || true
 git -C "$wt" add -A src config
 git -C "$wt" diff --cached --quiet || git -C "$wt" commit -q -m "config: apply symbol renames"

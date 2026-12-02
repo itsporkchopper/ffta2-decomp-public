@@ -1,15 +1,9 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct {
-    u8 pad[0x10];
-    u32 a;
-    u32 b;
-    u32 c;
-} O;
-
-u16 UnitActor_NextRandomU16(O *o)
+u16 UnitActor_NextRandomU16(UnitActor *actor)
 {
-    u32 s = o->c + o->b * o->a;
-    o->a = s;
-    return s >> 16;
+    u32 nextState = actor->randomIncrement + actor->randomMultiplier * actor->randomState;
+    actor->randomState = nextState;
+    return nextState >> 16;
 }

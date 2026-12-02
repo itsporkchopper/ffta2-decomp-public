@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u8 pad[0x10]; u8 b10; u8 p; u16 h12; } T;
-extern T *UnitActor_EnqueueCommand(u32, u32);
-void UnitActor_QueuePaletteOverrideUpdate(u32 a, u32 b)
+#include "unit_actor.h"
+extern UnitActorCommand *UnitActor_EnqueueCommand(u32, u32);
+void UnitActor_QueuePaletteOverrideUpdate(u32 manager, u32 actor)
 {
-    T *t = UnitActor_EnqueueCommand(a, b);
-    t->h12 = 1;
-    t->b10 = 0xe;
+    UnitActorCommand *command = UnitActor_EnqueueCommand(manager, actor);
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
+    command->kind = UNIT_ACTOR_COMMAND_KIND_PALETTE_OVERRIDE_UPDATE;
 }

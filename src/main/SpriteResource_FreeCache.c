@@ -1,29 +1,25 @@
-#include "types.h"
-typedef struct { u8 pad[0x10]; void *f10; } E;
-typedef struct {
-    u8 pad[0x3dc0];
-    s32 f3dc0; E *f3dc4; u32 f3dc8; u32 f3dcc; void *f3dd0; void *f3dd4;
-} C;
-extern void Mem_Free(void *p);
-extern E *List_Remove(E *a, E *b);
-extern void SpriteResource_ReleaseAnimation(void *p, s32 v);
+#include "sprite_resource.h"
+typedef struct { u8 pad[0x10]; void *buffer; } E;
+extern void Mem_Free(void *ptr);
+extern E *List_Remove(E *head, E *node);
+extern void SpriteResource_ReleaseAnimation(void *cache, s32 animationEntry);
 extern void SpriteResource_FreeReadRequests(void *p);
-void SpriteResource_FreeCache(C *p)
+void SpriteResource_FreeCache(SpriteResourceCache *cache)
 {
-    E *e;
-    s32 v;
-    Mem_Free(p->f3dd4);
+    E *entry;
+    s32 animationEntry;
+    Mem_Free(cache->animationTable);
     for (;;) {
-        e = p->f3dc4;
-        if (e == 0) break;
-        p->f3dc4 = List_Remove(e, e);
-        Mem_Free(e->f10);
+        entry = cache->graphicsEntries;
+        if (entry == 0) break;
+        cache->graphicsEntries = List_Remove(entry, entry);
+        Mem_Free(entry->buffer);
     }
     goto c2;
 b2:
-    SpriteResource_ReleaseAnimation(p, v);
+    SpriteResource_ReleaseAnimation(cache, animationEntry);
 c2:
-    v = p->f3dc0;
-    if (v != 0) goto b2;
-    SpriteResource_FreeReadRequests(p->f3dd0);
+    animationEntry = cache->animationEntries;
+    if (animationEntry != 0) goto b2;
+    SpriteResource_FreeReadRequests(cache->pendingLoads);
 }

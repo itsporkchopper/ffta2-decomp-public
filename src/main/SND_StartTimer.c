@@ -1,5 +1,5 @@
 #include "types.h"
 extern void PushCommand_impl(u32, u32, u32, u32, u32);
-void SND_StartTimer(u32 a, u32 b, u32 c, u32 d) {
-    PushCommand_impl(0xc, a, b, c, d);
+void SND_StartTimer(u32 channels, u32 captures, u32 alarms, u32 flags) {
+    PushCommand_impl(0xc, channels, captures, alarms, flags);
 }

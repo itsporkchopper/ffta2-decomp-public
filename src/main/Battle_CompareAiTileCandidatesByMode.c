@@ -1,67 +1,65 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 x, y, p2, p3, b, c, d; } P;
+extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern s32 abs(s32 x);
 
-extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 abs(s32 v);
-
-s32 Battle_CompareAiTileCandidatesByMode(P *a, P *b, u32 mode, u32 *ctx)
+s32 Battle_CompareAiTileCandidatesByMode(UnitAiPositionCandidate *leftCandidate, UnitAiPositionCandidate *rightCandidate, u32 mode, UnitAiRuntime *aiContext)
 {
     switch (mode) {
     case 0:
-        if (a->b > b->b) return -1;
-        if (a->b < b->b) return 1;
+        if (leftCandidate->primaryInfluence > rightCandidate->primaryInfluence) return -1;
+        if (leftCandidate->primaryInfluence < rightCandidate->primaryInfluence) return 1;
         break;
     case 1:
-        if (a->b < b->b) return -1;
-        if (a->b > b->b) return 1;
+        if (leftCandidate->primaryInfluence < rightCandidate->primaryInfluence) return -1;
+        if (leftCandidate->primaryInfluence > rightCandidate->primaryInfluence) return 1;
         break;
     case 2:
-        if (a->c > b->c) return -1;
-        if (a->c < b->c) return 1;
+        if (leftCandidate->secondaryInfluence > rightCandidate->secondaryInfluence) return -1;
+        if (leftCandidate->secondaryInfluence < rightCandidate->secondaryInfluence) return 1;
         break;
     case 3:
-        if (a->c < b->c) return -1;
-        if (a->c > b->c) return 1;
+        if (leftCandidate->secondaryInfluence < rightCandidate->secondaryInfluence) return -1;
+        if (leftCandidate->secondaryInfluence > rightCandidate->secondaryInfluence) return 1;
         break;
     case 4: {
-        s32 da = a->c - a->b;
-        s32 db = b->c - b->b;
-        if (da > db) return -1;
-        if (da < db) return 1;
+        s32 leftInfluenceDifference = leftCandidate->secondaryInfluence - leftCandidate->primaryInfluence;
+        s32 rightInfluenceDifference = rightCandidate->secondaryInfluence - rightCandidate->primaryInfluence;
+        if (leftInfluenceDifference > rightInfluenceDifference) return -1;
+        if (leftInfluenceDifference < rightInfluenceDifference) return 1;
         break;
     }
     case 5: {
-        s32 da = a->c - a->b;
-        s32 db = b->c - b->b;
-        if (da < db) return -1;
-        if (da > db) return 1;
+        s32 leftInfluenceDifference = leftCandidate->secondaryInfluence - leftCandidate->primaryInfluence;
+        s32 rightInfluenceDifference = rightCandidate->secondaryInfluence - rightCandidate->primaryInfluence;
+        if (leftInfluenceDifference < rightInfluenceDifference) return -1;
+        if (leftInfluenceDifference > rightInfluenceDifference) return 1;
         break;
     }
     case 6:
-        if (a->d > b->d) return -1;
-        if (a->d < b->d) return 1;
+        if (leftCandidate->score > rightCandidate->score) return -1;
+        if (leftCandidate->score < rightCandidate->score) return 1;
         break;
     case 7:
-        if (a->d < b->d) return -1;
-        if (a->d > b->d) return 1;
+        if (leftCandidate->score < rightCandidate->score) return -1;
+        if (leftCandidate->score > rightCandidate->score) return 1;
         break;
     case 8: {
-        s8 px = Unit_GetBattleSlotProperty(*ctx, 0x2e);
-        s8 py = Unit_GetBattleSlotProperty(*ctx, 0x2f);
-        s32 da = abs(px - a->x) + abs(py - a->y);
-        s32 db = abs(px - b->x) + abs(py - b->y);
-        if (da < db) return -1;
-        if (da > db) return 1;
+        s8 actingUnitTileX = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2e);
+        s8 actingUnitTileY = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2f);
+        s32 leftDistance = abs(actingUnitTileX - leftCandidate->originTileX) + abs(actingUnitTileY - leftCandidate->originTileY);
+        s32 rightDistance = abs(actingUnitTileX - rightCandidate->originTileX) + abs(actingUnitTileY - rightCandidate->originTileY);
+        if (leftDistance < rightDistance) return -1;
+        if (leftDistance > rightDistance) return 1;
         break;
     }
     case 9: {
-        s8 px = Unit_GetBattleSlotProperty(*ctx, 0x2e);
-        s8 py = Unit_GetBattleSlotProperty(*ctx, 0x2f);
-        s32 da = abs(px - a->x) + abs(py - a->y);
-        s32 db = abs(px - b->x) + abs(py - b->y);
-        if (da > db) return -1;
-        if (da < db) return 1;
+        s8 actingUnitTileX = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2e);
+        s8 actingUnitTileY = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x2f);
+        s32 leftDistance = abs(actingUnitTileX - leftCandidate->originTileX) + abs(actingUnitTileY - leftCandidate->originTileY);
+        s32 rightDistance = abs(actingUnitTileX - rightCandidate->originTileX) + abs(actingUnitTileY - rightCandidate->originTileY);
+        if (leftDistance > rightDistance) return -1;
+        if (leftDistance < rightDistance) return 1;
         break;
     }
     }

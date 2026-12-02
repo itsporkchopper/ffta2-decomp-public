@@ -1,5 +1,5 @@
-#include "types.h"
-void OS_CreateAlarm(u32 *alarm) {
-    alarm[0] = 0;
-    alarm[2] = 0;
+#include "os_alarm.h"
+void OS_CreateAlarm(OsAlarm *alarm) {
+    alarm->handler = 0;
+    alarm->tag = 0;
 }

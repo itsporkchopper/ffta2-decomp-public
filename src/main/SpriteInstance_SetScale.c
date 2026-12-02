@@ -1,7 +1,8 @@
 #include "types.h"
+#include "sprite_instance.h"
 
-void SpriteInstance_SetScale(u8 *instance, u32 scaleX, u32 scaleY)
+void SpriteInstance_SetScale(SpriteInstance *instance, u32 scaleX, u32 scaleY)
 {
-    *(u32 *)(instance + 0x30) = scaleX;
-    *(u32 *)(instance + 0x34) = scaleY;
+    instance->scaleX = scaleX;
+    instance->scaleY = scaleY;
 }

@@ -1,21 +1,15 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x605];
-    u8 b605;
-    u8 b606;
-} Self;
+#include "party_menu.h"
 
 extern s32 MsgGroup_GetLoadState(u8);
 
-s32 PartyMenu_AreStoredMessageGroupsLoaded(Self *self) {
-    if (self->b605 != 0xff) {
-        if (MsgGroup_GetLoadState(self->b605) != 2) {
+s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuContext *self) {
+    if (self->storedMessageGroupIds[0] != 0xff) {
+        if (MsgGroup_GetLoadState(self->storedMessageGroupIds[0]) != 2) {
             return 0;
         }
     }
-    if (self->b606 != 0xff) {
-        if (MsgGroup_GetLoadState(self->b606) != 2) {
+    if (self->storedMessageGroupIds[1] != 0xff) {
+        if (MsgGroup_GetLoadState(self->storedMessageGroupIds[1]) != 2) {
             return 0;
         }
     }

@@ -2,7 +2,7 @@
 typedef struct {
     u16 f0;
     u8 p2[0xa];
-    struct { s32 layerDrawingEnabled : 1, b1 : 1, cursorTileDrawingEnabled : 1, tileHighlightDrawingEnabled : 1, b4 : 1, b5 : 1, b6 : 1, drawStateChanged : 1, rest : 24; } fl;
+    struct { s32 layerDrawingEnabled : 1, b1 : 1, cursorTileDrawingEnabled : 1, tileHighlightDrawingEnabled : 1, b4 : 1, b5 : 1, b6 : 1, drawStateChanged : 1, rest : 24; } stateFlags;
     u8 p10[0xa];
     u16 highlightTileCount;
     u8 p1c[4];
@@ -31,7 +31,7 @@ void Map_DrawLayers(void)
     vu32 *matrixCommandRegisters;
     vu16 *renderControlRegister;
     if (Map_IsLoaded() == 0) return;
-    if (gMapControl->fl.layerDrawingEnabled == 0) return;
+    if (gMapControl->stateFlags.layerDrawingEnabled == 0) return;
     Graphics_SetMapRelativeViewMatrix(gMapControl->layerOffsetX, gMapControl->layerOffsetY, gMapControl->viewAngle, 0);
     matrixCommandRegisters = (vu32 *)0x4000440;
     matrixCommandRegisters[0] = 3;
@@ -47,7 +47,7 @@ void Map_DrawLayers(void)
     gMapControl->viewportMinimumY = gMapControl->viewY - gMapControl->layerOffsetY;
     gMapControl->viewportMaximumY = gMapControl->viewportMinimumY + 0xc0;
     gMapControl->fc8.b1 = 0;
-    if (gMapControl->fl.drawStateChanged == 0 && gMapControl->viewAngle == 0) {
+    if (gMapControl->stateFlags.drawStateChanged == 0 && gMapControl->viewAngle == 0) {
         if (gMapControl->viewScaleFx12 >= 0x1000) gMapControl->fc8.b1 = 1;
     }
     drawTranslationZ = Map_DrawBatchedLayerQuads((u8 *)gMapControl + 0x20);
@@ -57,7 +57,7 @@ void Map_DrawLayers(void)
     }
     drawTranslationZ++;
     Graphics_SetForcedPolygonFogEnabled(0);
-    if (gMapControl->fl.tileHighlightDrawingEnabled != 0 && gMapControl->highlightTileCount != 0) {
+    if (gMapControl->stateFlags.tileHighlightDrawingEnabled != 0 && gMapControl->highlightTileCount != 0) {
         matrixCommandRegisters = (vu32 *)0x4000444;
         matrixCommandRegisters[0] = 0;
         matrixCommandRegisters[10] = 0x1000;
@@ -70,7 +70,7 @@ void Map_DrawLayers(void)
         Map_DrawVisibleTileGeometry((u8 *)gMapControl + 0x10, gMapControl->tileDataSection);
         *(vu32 *)0x4000448 = 1;
     }
-    if (gMapControl->fl.cursorTileDrawingEnabled != 0) {
+    if (gMapControl->stateFlags.cursorTileDrawingEnabled != 0) {
         matrixCommandRegisters = (vu32 *)0x4000444;
         matrixCommandRegisters[0] = 0;
         matrixCommandRegisters[10] = 0x1000;
@@ -82,5 +82,5 @@ void Map_DrawLayers(void)
         Map_DrawTileGeometry((u8 *)gMapControl + 7, gMapControl->tileDataSection);
         *(vu32 *)0x4000448 = 1;
     }
-    gMapControl->fl.drawStateChanged = 0;
+    gMapControl->stateFlags.drawStateChanged = 0;
 }

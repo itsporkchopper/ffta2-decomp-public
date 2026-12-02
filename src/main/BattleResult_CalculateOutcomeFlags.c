@@ -15,53 +15,53 @@ extern s32 SystemData_TestTable20Record204EvenBit(s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-u32 BattleResult_CalculateOutcomeFlags(E *e, s32 n, s32 z)
+u32 BattleResult_CalculateOutcomeFlags(E *effectResults, s32 effectResultCount, s32 z)
 {
     s32 i, k;
-    u32 r;
+    u32 outcomeFlags;
     s32 sum;
     s16 t;
-    E *p;
+    E *effectResult;
     s16 x, y;
-    u32 fl;
-    BattleResult_SumTargetValueChanges(e, n, &x, &y);
+    u32 effectResultFlags;
+    BattleResult_SumTargetValueChanges(effectResults, effectResultCount, &x, &y);
     t = 0;
     if (x > 0) t = t + x;
     sum = 0;
     if (y > 0) t = t + y;
-    r = sum;
+    outcomeFlags = sum;
     i = sum;
     goto cond;
 body:
-    p = (E *)((u8 *)e + i * 0x2c);
-    sum += p->f4;
-    if (*(u32 *)((u8 *)e + i * 0x2c) & 0x4000) {
-        r = 2;
+    effectResult = (E *)((u8 *)effectResults + i * 0x2c);
+    sum += effectResult->f4;
+    if (*(u32 *)((u8 *)effectResults + i * 0x2c) & 0x4000) {
+        outcomeFlags = 2;
         goto next;
     }
-    if (*(u32 *)((u8 *)e + i * 0x2c) & 1) {
-        if (*(s32 *)((u8 *)e + 8 + i * 0x2c) > 0) r = (r & ~7) | 9;
-        else if (*(s32 *)((u8 *)e + 8 + i * 0x2c) < 0) r = (r & ~7) | 2;
-        r |= 8;
+    if (*(u32 *)((u8 *)effectResults + i * 0x2c) & 1) {
+        if (*(s32 *)((u8 *)effectResults + 8 + i * 0x2c) > 0) outcomeFlags = (outcomeFlags & ~7) | 9;
+        else if (*(s32 *)((u8 *)effectResults + 8 + i * 0x2c) < 0) outcomeFlags = (outcomeFlags & ~7) | 2;
+        outcomeFlags |= 8;
     }
-    if (*(u32 *)((u8 *)e + i * 0x2c) & 2) {
-        if (*(s32 *)((u8 *)e + 8 + i * 0x2c) < 0) r = (r & ~7) | 1;
-        else if (*(s32 *)((u8 *)e + 8 + i * 0x2c) > 0) r = (r & ~7) | 2;
+    if (*(u32 *)((u8 *)effectResults + i * 0x2c) & 2) {
+        if (*(s32 *)((u8 *)effectResults + 8 + i * 0x2c) < 0) outcomeFlags = (outcomeFlags & ~7) | 1;
+        else if (*(s32 *)((u8 *)effectResults + 8 + i * 0x2c) > 0) outcomeFlags = (outcomeFlags & ~7) | 2;
     }
-    if (*(u32 *)((u8 *)e + i * 0x2c) & 4) r |= 0x100;
-    if (*(u32 *)((u8 *)e + i * 0x2c) & 8) r |= 0x200;
-    if ((*(u32 *)((u8 *)e + i * 0x2c) & 4) && (*(u32 *)((u8 *)e + i * 0x2c) & 8)) r |= 0x1000;
-    if (BitArray_Test((u8 *)p + 0x1c, 0x3b)) r |= 0x400;
-    if (p->on) r |= 0x20;
-    fl = p->flags;
-    if ((fl & 0x8000) || (fl & 0x20000) || (fl & 0x10000) || (fl & 0x1000) || (fl & 0x40)) r |= 0x40;
-    if (BattleResult_HasUnitFlagAdditionBits(p)) {
+    if (*(u32 *)((u8 *)effectResults + i * 0x2c) & 4) outcomeFlags |= 0x100;
+    if (*(u32 *)((u8 *)effectResults + i * 0x2c) & 8) outcomeFlags |= 0x200;
+    if ((*(u32 *)((u8 *)effectResults + i * 0x2c) & 4) && (*(u32 *)((u8 *)effectResults + i * 0x2c) & 8)) outcomeFlags |= 0x1000;
+    if (BitArray_Test((u8 *)effectResult + 0x1c, 0x3b)) outcomeFlags |= 0x400;
+    if (effectResult->on) outcomeFlags |= 0x20;
+    effectResultFlags = effectResult->flags;
+    if ((effectResultFlags & 0x8000) || (effectResultFlags & 0x20000) || (effectResultFlags & 0x10000) || (effectResultFlags & 0x1000) || (effectResultFlags & 0x40)) outcomeFlags |= 0x40;
+    if (BattleResult_HasUnitFlagAdditionBits(effectResult)) {
         k = 0;
         goto c1;
 b1:
-        if (BitArray_Test((u8 *)p + 0x1c, k)) {
-            if (SystemData_TestTable20Record204EvenBit(k) || k == 0x35) r |= 0x40;
-            else r |= 0x80;
+        if (BitArray_Test((u8 *)effectResult + 0x1c, k)) {
+            if (SystemData_TestTable20Record204EvenBit(k) || k == 0x35) outcomeFlags |= 0x40;
+            else outcomeFlags |= 0x80;
             goto d1;
         }
         k++;
@@ -69,13 +69,13 @@ c1:
         if (k < 0x49) goto b1;
 d1:;
     }
-    if (t <= 0 && !(r & 0xc0) && BattleResult_HasUnitFlagRemovalBits(p)) {
+    if (t <= 0 && !(outcomeFlags & 0xc0) && BattleResult_HasUnitFlagRemovalBits(effectResult)) {
         k = 0;
         goto c2;
 b2:
-        if (BitArray_Test((u8 *)p + 0x10, k)) {
-            if (SystemData_TestTable20Record204EvenBit(k)) r |= 0x880;
-            else r |= 0x40;
+        if (BitArray_Test((u8 *)effectResult + 0x10, k)) {
+            if (SystemData_TestTable20Record204EvenBit(k)) outcomeFlags |= 0x880;
+            else outcomeFlags |= 0x40;
             goto d2;
         }
         k++;
@@ -86,7 +86,7 @@ d2:;
 next:
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < effectResultCount) goto body;
     if (z == 0 && sum == 0) return 0;
-    return r;
+    return outcomeFlags;
 }

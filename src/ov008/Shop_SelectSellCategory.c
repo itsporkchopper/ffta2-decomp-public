@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u32 a; P *p; } G;
 extern G gShop;
 
-extern void Sound_PlayMenuEffect(u32 a);
+extern void Sound_PlayMenuEffect(u32 effectId);
 
 #pragma opt_loop_invariants off
 void Shop_SelectSellCategory(u32 dir, s32 sel)

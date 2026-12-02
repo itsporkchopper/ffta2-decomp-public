@@ -1,17 +1,17 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern u32 MenuWidget_ReadEntryGridResult(void *s, void *out);
+extern u32 MenuWidget_ReadEntryGridResult(MenuWidgetEntryGrid *grid, void *resultOut);
 
-u32 MenuWidget_TryReadEntryGridResult(u8 *s, void *out)
+u32 MenuWidget_TryReadEntryGridResult(MenuWidgetEntryGrid *grid, void *resultOut)
 {
-    if (s == 0) return 0;
-    switch (s[0x7c]) {
-    case 10:
-        return MenuWidget_ReadEntryGridResult(s, out);
-    case 11:
-    case 12:
-    case 13:
-    case 14:
+    if (grid == 0) return 0;
+    switch (grid->widget.kind) {
+    case MENU_WIDGET_KIND_ENTRY_GRID:
+        return MenuWidget_ReadEntryGridResult(grid, resultOut);
+    case MENU_WIDGET_KIND_SCROLL_INDICATOR:
+    case MENU_WIDGET_KIND_ITEM_ICON_TEXT_LIST:
+    case MENU_WIDGET_KIND_MASKED_ICON_LIST:
+    case MENU_WIDGET_KIND_LIST_HOST:
         break;
     }
     return 0;

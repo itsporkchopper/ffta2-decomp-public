@@ -1,4 +1,4 @@
-#include "types.h"
+#include "world_map_state.h"
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 
@@ -10,14 +10,9 @@ typedef struct WorldMapListedEffectSlotPrefixView {
     u8 pad14[0x44 - 0x14];
     s32 scale, depth;
 } WorldMapListedEffectSlotPrefixView;
-typedef struct WorldMapListedEffectStatePrefixView {
-    u8 pad0[0xd8]; u8 *worldPointData;
-    u8 pad1[0x254 - 0xdc]; WorldMapListedEffectSlotPrefixView *listedEffectSlots[32];
-    s32 listedEffectCount;
-} WorldMapListedEffectStatePrefixView;
 typedef struct { s16 x, y; } WorldMapEffectListPoint;
 
-extern WorldMapListedEffectStatePrefixView *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetFlag(u32);
 extern WorldMapListedEffectSlotPrefixView *WorldMap_AllocateEffectSlot(void);
@@ -45,7 +40,7 @@ body:
             pointByteOffset = pointIndex << 2;
             point = (WorldMapEffectListPoint *)((u8 *)pointTable + pointByteOffset);
             effectSlot = WorldMap_AllocateEffectSlot();
-            gWorldMap->listedEffectSlots[gWorldMap->listedEffectCount] = effectSlot;
+            gWorldMap->listedEffectSlots[gWorldMap->listedEffectCount] = (WorldMapEffectSlot *)effectSlot;
             gWorldMap->listedEffectCount++;
             effectSlot->scale = 0x1000;
             effectSlot->transformMode = 0;

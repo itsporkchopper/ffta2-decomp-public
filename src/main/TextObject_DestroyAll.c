@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct N { u8 pad0[4]; struct N *next; } N;
-extern N *gTextObjectLists;
-extern void TextObject_Destroy(N *n);
+typedef struct TextObjectNode { u8 pad0[4]; struct TextObjectNode *next; } TextObjectNode;
+extern TextObjectNode *gTextObjectLists;
+extern void TextObject_Destroy(TextObjectNode *n);
 
 void TextObject_DestroyAll(void)
 {
-    N *n = gTextObjectLists;
-    N *nx;
+    TextObjectNode *textObject = gTextObjectLists;
+    TextObjectNode *nextTextObject;
     goto cond;
 body:
-    nx = n->next;
-    TextObject_Destroy(n);
-    n = nx;
+    nextTextObject = textObject->next;
+    TextObject_Destroy(textObject);
+    textObject = nextTextObject;
 cond:
-    if (n != 0) goto body;
+    if (textObject != 0) goto body;
 }

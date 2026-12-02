@@ -1,101 +1,94 @@
-#include "types.h"
+#include "ui_object.h"
+#include "obj_window.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
 typedef struct {
-    u8 p0[0x78];
-    u32 f78_0 : 7;
-    u32 f78_7 : 1;
-    u32 f78_r : 24;
-    u32 f7c;
+    UiObj base;
+    u32 callbackHostAddress;
     u8 p1[0x23];
-    u8 fa3;
-    s32 fa4;
+    u8 requestState;
+    s32 commandElapsedSteps;
     u32 fa8_0 : 6;
     u32 fa8_6 : 1;
     u32 fa8_r : 25;
-    u8 pac[0x4c];
-    u16 ff8;
+    ObjListWindowCreateInfo listWindowParameters;
+    u16 choiceCount;
     u8 pfa[6];
-    s32 f100;
-} O;
-
-typedef struct {
-    u8 n;
-    u8 pad[3];
-    u32 a[0x100];
-    u8 rest[0x10c];
-} Buf;
+    s32 listWindowId;
+} UiChoiceRequestStateView;
 
 typedef struct {
     u32 a;
-    u16 id;
+    u16 messageId;
     u16 pad;
-    u32 b;
-} W;
+    u32 choiceDisabled;
+} UiChoiceRowQueryResult;
 
 typedef struct {
     u32 cmd;
-    u32 idx;
-    void *buf;
-} Req;
+    u32 choiceIndex;
+    void *choiceRowResult;
+} UiChoiceRowQueryMessage;
 
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void UiObj_CallHandler(u32 a, Req *r);
-extern void Msg_GetString(u16 a, u32 *b, void *c);
-extern s32 Obj_CreateListWindow(void *a, void *b);
-extern void Obj_RequestOpenById(void);
-extern void Obj_DisableChoiceById(s32 h, s32 i);
-extern void UiObj_ShowTree(void *o);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void UiObj_CallHandler(u32 object, UiChoiceRowQueryMessage *message);
+extern void Msg_GetString(u16 messageId, u32 *textAddressOut, void *out2);
+extern s32 Obj_CreateListWindow(ObjListWindowCreateInfo *config, u8 *listData);
+extern void Obj_RequestOpenById(s32 objectId);
+extern void Obj_DisableChoiceById(s32 objectId, s32 choiceIndex);
+extern void UiObj_ShowTree(void *treeCursor);
 
-void UiWindow_StartChoiceRequest(O *o)
+void UiWindow_StartChoiceRequest(UiChoiceRequestStateView *requestWindow)
 {
-    Buf s;
-    Req q;
-    u8 mask[16];
-    W w;
+    ObjListWindowRowData listData;
+    UiChoiceRowQueryMessage rowQuery;
+    u8 disabledChoiceMask[16];
+    UiChoiceRowQueryResult choiceRow;
     s32 i;
-    MI_CpuFill8(&s, 0, 0x510);
-    s.n = o->ff8;
-    q.cmd = 0xe;
-    q.buf = &w.id;
-    MI_CpuFill8(mask, 0, 0x10);
+    s32 windowId;
+    MI_CpuFill8(&listData, 0, 0x510);
+    listData.rowCount = requestWindow->choiceCount;
+    rowQuery.cmd = 0xe;
+    rowQuery.choiceRowResult = &choiceRow.messageId;
+    MI_CpuFill8(disabledChoiceMask, 0, 0x10);
     i = 0;
     goto c1;
 b1:
-    q.idx = i;
-    MI_CpuFill8(&w.id, 0, 8);
-    UiObj_CallHandler(o->f7c, &q);
-    Msg_GetString(w.id, &s.a[i], &w);
-    if (w.a != 0) {
-        *(u32 *)s.rest = w.a;
+    rowQuery.choiceIndex = i;
+    MI_CpuFill8(&choiceRow.messageId, 0, 8);
+    UiObj_CallHandler(requestWindow->callbackHostAddress, &rowQuery);
+    Msg_GetString(choiceRow.messageId, &listData.primaryTexts[i], &choiceRow);
+    if (choiceRow.a != 0) {
+        listData.unk_404 = choiceRow.a;
     }
-    if (w.b != 0) {
-        mask[i / 8] |= 1 << (i % 8);
+    if (choiceRow.choiceDisabled != 0) {
+        disabledChoiceMask[i / 8] |= 1 << (i % 8);
     }
     i++;
 c1:
-    if (i < o->ff8) {
+    if (i < requestWindow->choiceCount) {
         goto b1;
     }
-    o->f100 = Obj_CreateListWindow(o->pac, &s);
-    Obj_RequestOpenById();
+    windowId = Obj_CreateListWindow(&requestWindow->listWindowParameters, (u8 *)&listData);
+    requestWindow->listWindowId = windowId;
+    Obj_RequestOpenById(windowId);
     i = 0;
     goto c2;
 b2:
-    if (mask[i / 8] & (1 << (i % 8))) {
-        Obj_DisableChoiceById(o->f100, i & 0xff);
+    if (disabledChoiceMask[i / 8] & (1 << (i % 8))) {
+        Obj_DisableChoiceById(requestWindow->listWindowId, i & 0xff);
     }
     i++;
 c2:
-    if (i < o->ff8) {
+    if (i < requestWindow->choiceCount) {
         goto b2;
     }
-    o->fa3 = 1;
-    o->fa4 = 0;
-    o->fa8_6 = 0;
-    if (o != 0) {
-        o->f78_7 = 0;
+    requestWindow->requestState = 1;
+    requestWindow->commandElapsedSteps = 0;
+    requestWindow->fa8_6 = 0;
+    if (requestWindow != 0) {
+        requestWindow->base.dispatchSuppressed = 0;
     }
-    UiObj_ShowTree(o);
+    UiObj_ShowTree(requestWindow);
 }

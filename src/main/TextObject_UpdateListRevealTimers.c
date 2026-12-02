@@ -18,23 +18,23 @@ typedef struct N {
 } N;
 
 extern N *gTextObjectLists;
-extern void TextObject_UpdateRevealTimers(N *n, s32 v);
+extern void TextObject_UpdateRevealTimers(N *n, s32 advanceTimers);
 
 void TextObject_UpdateListRevealTimers(void)
 {
     N *n = gTextObjectLists;
     s32 z = 0;
-    s32 v;
+    s32 advanceTimers;
     goto cond;
 body:
     if (n->f20_0 == 1) {
-        v = 1;
+        advanceTimers = 1;
         if (n->q != 0) {
             if (n->q->b1 == 0 || n->q->b3 != 0) {
-                v = z;
+                advanceTimers = z;
             }
         }
-        TextObject_UpdateRevealTimers(n, v);
+        TextObject_UpdateRevealTimers(n, advanceTimers);
     }
     n = n->next;
 cond:

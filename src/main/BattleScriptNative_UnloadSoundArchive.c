@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeUnloadSoundArchiveArgumentFormat[];
 extern void SndPlayer_UnloadArchive(s32);
 s32 BattleScriptNative_UnloadSoundArchive(void *vm, u32 functionId)

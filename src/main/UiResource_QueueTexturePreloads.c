@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
-typedef struct { u8 pad[0xc]; u16 fc; } UiPreloadTextureAccess;
-typedef struct { u8 pad[0xa]; u8 fa; } UiPreloadCounterAccess;
+typedef struct { u8 pad[0xc]; u16 flags; } UiPreloadTextureAccess;
+typedef struct { u8 pad[0xa]; u8 pendingLoadCount; } UiPreloadCounterAccess;
 typedef struct { u8 pad[0x10]; UiPreloadCounterAccess *loadCounter; } UiPreloadContextAccess;
 extern s32 UiResource_GetTextureNameCount(u8 *);
 extern s32 UiResource_GetTextureNameEntry(u8 *, s32);
@@ -14,7 +14,7 @@ extern UiPreloadTextureAccess *UiTexture_GetOrLoad(s32, s32, u32, s32);
 void UiResource_QueueTexturePreloads(u8 *resource, u8 *selectors, UiPreloadContextAccess *context) {
     s32 textureNames[20];
     s32 fileSize;
-    s32 k;
+    s32 textureIndex;
     u32 selector;
     UiPreloadCounterAccess *loadCounter;
     s32 textureName;
@@ -41,23 +41,23 @@ b2:
     if (selector == 0) {
         return;
     }
-    k = 0;
+    textureIndex = 0;
     goto c3;
 b3:
-    textureName = textureNames[k];
+    textureName = textureNames[textureIndex];
     if (UiTexture_FindByName(textureName) != 0) goto next;
     fileSize = UiTexture_GetFileSize(textureName);
     if (GraphicsHeap_GetFreeSizeById(UiTexture_GetPixelHeapId(selector)) < fileSize) goto next;
     texture = UiTexture_GetOrLoad(0, textureName, selector, fileSize);
-    texture->fc |= 0x80;
+    texture->flags |= 0x80;
     resource[2] = 0x80;
     if (loadCounter != 0) {
-        loadCounter->fa++;
+        loadCounter->pendingLoadCount++;
     }
 next:
-    k++;
+    textureIndex++;
 c3:
-    if (k < textureCount) goto b3;
+    if (textureIndex < textureCount) goto b3;
     i++;
 c2:
     if (i < 4) goto b2;

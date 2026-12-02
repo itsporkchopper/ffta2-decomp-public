@@ -1,11 +1,11 @@
-#include "types.h"
-typedef struct { u32 pad : 19; u32 f : 1; } W;
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
-extern W *Map_GetSavedAnimationStateByIndex(s32 i);
+#include "save_data.h"
+typedef struct { u32 pad : 19; u32 f : 1; } SavedMapAnimationState;
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+extern SavedMapAnimationState *Map_GetSavedAnimationStateByIndex(s32 i);
 extern void MI_CpuFill8(void *, u32, u32);
 void Map_ResetSavedAnimationStates(void) {
     s32 i;
-    MI_CpuFill8(SaveData_GetSecondaryBlockThunk() + 0x14d0, 0, 0x100);
+    MI_CpuFill8(SaveData_GetSecondaryBlockThunk()->mapAnimationStates, 0, 0x100);
     i = 0;
     goto cond;
 body:

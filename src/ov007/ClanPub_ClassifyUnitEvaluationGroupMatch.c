@@ -1,27 +1,26 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
-extern BOOL ClanPub_UnitMatchesEvaluationGroup(u32 a, u32 key);
+extern BOOL ClanPub_UnitMatchesEvaluationGroup(u32 unit, u32 key);
 
-u32 ClanPub_ClassifyUnitEvaluationGroupMatch(u32 a, u32 id)
+u32 ClanPub_ClassifyUnitEvaluationGroupMatch(u32 unit, u32 entryId)
 {
-    u8 *p = SystemData_GetMenuEntryDefinition(id);
-    if (p == 0) {
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    if (entryDefinition == 0) {
         return 4;
     }
-    if (a == 0) {
+    if (unit == 0) {
         return 4;
     }
-    if (ClanPub_UnitMatchesEvaluationGroup(a, p[0x2f])) {
+    if (ClanPub_UnitMatchesEvaluationGroup(unit, entryDefinition->evaluationGroupIds[0])) {
         return 1;
     }
-    if (ClanPub_UnitMatchesEvaluationGroup(a, p[0x30])) {
+    if (ClanPub_UnitMatchesEvaluationGroup(unit, entryDefinition->evaluationGroupIds[1])) {
         return 1;
     }
-    if (ClanPub_UnitMatchesEvaluationGroup(a, p[0x31])) {
+    if (ClanPub_UnitMatchesEvaluationGroup(unit, entryDefinition->evaluationGroupIds[2])) {
         return 2;
     }
-    if (ClanPub_UnitMatchesEvaluationGroup(a, p[0x32])) {
+    if (ClanPub_UnitMatchesEvaluationGroup(unit, entryDefinition->evaluationGroupIds[3])) {
         return 2;
     }
     return 0;

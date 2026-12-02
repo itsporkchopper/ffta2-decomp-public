@@ -1,11 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 extern void MenuGraphics_SetUnitStripScrollingEnabled(u32);
-void Battle_SetUnitSelectionEnabled(u32 a)
+void Battle_SetUnitSelectionEnabled(u32 enabled)
 {
-    *(u32 *)(Battle_GetContext() + 0xc930) &= ~1;
-    if (a != 0) {
-        *(u32 *)(Battle_GetContext() + 0xc930) |= 1;
+    Battle_GetContext()->battleFlags &= ~1;
+    if (enabled != 0) {
+        Battle_GetContext()->battleFlags |= 1;
     }
-    MenuGraphics_SetUnitStripScrollingEnabled((*(u32 *)(Battle_GetContext() + 0xc930) & 1) != 0);
+    MenuGraphics_SetUnitStripScrollingEnabled((Battle_GetContext()->battleFlags & 1) != 0);
 }

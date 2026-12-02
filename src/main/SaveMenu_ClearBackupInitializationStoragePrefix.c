@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuFill8(void *p, s32 a, s32 b);
-extern u8 gSaveMenuBackupInitializationClearBase[];
+u8 gSaveMenuBackupInitializationClearBase[0x40];
 
 void SaveMenu_ClearBackupInitializationStoragePrefix(void)
 {

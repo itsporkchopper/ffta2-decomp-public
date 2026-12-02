@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u32 SND_GetWaveDataAddress(u32 *a, u32 b);
-extern u32 SND_GetWaveDataCount(u32 *a);
-extern void SND_SetWaveDataAddress(u32 *a, u32 b, u32 c);
-extern u32 NNS_SndHeapAlloc(u32 a, u32 b, void *c, u32 *d, u32 e);
-extern u32 NNS_SndArcReadFile(u32 a, u32 b, u32 c, u32 d);
+extern u32 SND_GetWaveDataAddress(u32 *waveArc, u32 i);
+extern u32 SND_GetWaveDataCount(u32 *waveArc);
+extern void SND_SetWaveDataAddress(u32 *waveArc, u32 i, u32 address);
+extern u32 NNS_SndHeapAlloc(u32 heap, u32 sizeBytes, void *callback, u32 *data1, u32 data2);
+extern u32 NNS_SndArcReadFile(u32 idx, u32 buf, u32 count, u32 off);
 extern void DC_StoreRange(u32 a, u32 b);
 extern void NnsSndArc_DisposeSingleWave(void);
 

@@ -1,81 +1,81 @@
 #include "pad.h"
-typedef struct { u8 pad[0xc0]; void *f0c0; } H;
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+#include "unit_actor.h"
+#include "battle_context.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinPreviewUnitMovementRangeArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern void Battle_SetUnitSelectionEnabled(s32 a);
+extern BattleContext *Battle_GetContext(void);
+extern void Battle_SetUnitSelectionEnabled(s32 enabled);
 extern s32 MapCursor_GetMode(void);
-extern void MapCursor_SetMode(s32 a);
-extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void Map_GetTileDimensions(u8 *a, u8 *b);
-extern void *Battle_AllocateTileSearchRequest(u8 a, u8 b);
-extern void Battle_InitializeTileSearchRequestFromUnit(void *p, s32 x);
-extern void Battle_EnqueueTileSearchRequest(void *p);
-extern s32 Battle_IsTileSearchRequestQueued(void *p);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Battle_GetUnitTileHighlightCode(s32 a);
-extern void Battle_HighlightTileSearchResults(void *p, s32 a, s32 b);
-extern void UnitActorManager_SetPaletteTintMode(u8 *p, s32 a);
+extern void MapCursor_SetMode(s32 mode);
+extern UnitActor *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
+extern void *Battle_AllocateTileSearchRequest(u8 widthTiles, u8 heightTiles);
+extern void Battle_InitializeTileSearchRequestFromUnit(void *request, s32 unit);
+extern void Battle_EnqueueTileSearchRequest(void *request);
+extern s32 Battle_IsTileSearchRequestQueued(void *request);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Battle_GetUnitTileHighlightCode(s32 unit);
+extern void Battle_HighlightTileSearchResults(void *tileSearchRequest, s32 highlightCode, s32 searchNodeValueLimit);
+extern void UnitActorManager_SetPaletteTintMode(u8 *actorManager, s32 paletteTintMode);
 
-extern void UnitActorManager_SetPaletteEffectsEnabled(u8 *p, s32 a);
+extern void UnitActorManager_SetPaletteEffectsEnabled(u8 *actorManager, s32 enabled);
 extern void Map_ClearAllTileHighlightCodes(void);
-extern void Map_SetTileHighlightDrawingEnabled(s32 a);
-extern void Mem_Free(void *p);
-s32 ScriptBuiltin_PreviewUnitMovementRange(void *self, u32 functionId)
+extern void Map_SetTileHighlightDrawingEnabled(s32 enabled);
+extern void Mem_Free(void *ptr);
+s32 ScriptBuiltin_PreviewUnitMovementRange(void *vm, u32 functionId)
 {
-    s32 a;
-    u8 x, y;
-    u32 fl;
-    s32 st;
+    s32 unit;
+    u8 mapWidthTiles, mapHeightTiles;
+    u32 savedBattleFlags;
+    s32 savedCursorMode;
     s32 id;
-    H *h;
-    void *c;
-    void *p;
+    UnitActor *unitActor;
+    void *allocatedSearchRequest;
+    void *tileSearchRequest;
     s32 t;
-    ScriptVm_ReadArguments(self, gScriptBuiltinPreviewUnitMovementRangeArgumentFormat, &a);
-    fl = *(u32 *)(Battle_GetContext() + 0xc000 + 0x930);
+    ScriptVm_ReadArguments(vm, gScriptBuiltinPreviewUnitMovementRangeArgumentFormat, &unit);
+    savedBattleFlags = Battle_GetContext()->battleFlags;
     Battle_SetUnitSelectionEnabled(0);
-    st = MapCursor_GetMode();
+    savedCursorMode = MapCursor_GetMode();
     MapCursor_SetMode(3);
-    id = a;
-    c = 0;
+    id = unit;
+    allocatedSearchRequest = 0;
     if (id != 0) {
-        h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id);
-        if (h != 0) {
-            if (h->f0c0 == 0) {
-                Map_GetTileDimensions(&x, &y);
-                c = Battle_AllocateTileSearchRequest(x, y);
-                Battle_InitializeTileSearchRequestFromUnit(c, a);
-                Battle_EnqueueTileSearchRequest(c);
+        unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, id);
+        if (unitActor != 0) {
+            if (unitActor->tileSearchRequest == 0) {
+                Map_GetTileDimensions(&mapWidthTiles, &mapHeightTiles);
+                allocatedSearchRequest = Battle_AllocateTileSearchRequest(mapWidthTiles, mapHeightTiles);
+                Battle_InitializeTileSearchRequestFromUnit(allocatedSearchRequest, unit);
+                Battle_EnqueueTileSearchRequest(allocatedSearchRequest);
             }
             t = 1;
-            p = 0;
+            tileSearchRequest = 0;
         w:
-            if (Battle_IsTileSearchRequestQueued(p) != 0) {
-                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            if (Battle_IsTileSearchRequestQueued(tileSearchRequest) != 0) {
+                Battle_GetContext()->task->yield(t);
                 goto w;
             }
-            if (c != 0) p = c; else p = h->f0c0;
-            t = Unit_GetBattleSlotProperty(a, 0x34);
-            Battle_HighlightTileSearchResults(p, (u8)Battle_GetUnitTileHighlightCode(a), (u16)t);
+            if (allocatedSearchRequest != 0) tileSearchRequest = allocatedSearchRequest; else tileSearchRequest = unitActor->tileSearchRequest;
+            t = Unit_GetBattleSlotProperty(unit, 0x34);
+            Battle_HighlightTileSearchResults(tileSearchRequest, (u8)Battle_GetUnitTileHighlightCode(unit), (u16)t);
         }
     }
-    UnitActorManager_SetPaletteTintMode(Battle_GetContext() + 0x1b8 + 0x9c00, 4);
-    ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(1);
+    UnitActorManager_SetPaletteTintMode((u8 *)&Battle_GetContext()->actorManager, 4);
+    Battle_GetContext()->task->yield(1);
     t = 1;
 w2:
     if (Pad_GetHeld() & 2) {
-        ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+        Battle_GetContext()->task->yield(t);
         goto w2;
     }
-    UnitActorManager_SetPaletteTintMode(Battle_GetContext() + 0x1b8 + 0x9c00, 0);
-    UnitActorManager_SetPaletteEffectsEnabled(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
+    UnitActorManager_SetPaletteTintMode((u8 *)&Battle_GetContext()->actorManager, 0);
+    UnitActorManager_SetPaletteEffectsEnabled((u8 *)&Battle_GetContext()->actorManager, 1);
     Map_ClearAllTileHighlightCodes();
     Map_SetTileHighlightDrawingEnabled(0);
-    if (c != 0) Mem_Free(c);
-    MapCursor_SetMode(st);
-    *(u32 *)(Battle_GetContext() + 0xc000 + 0x930) = fl;
-    Battle_SetUnitSelectionEnabled((*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 1) != 0);
+    if (allocatedSearchRequest != 0) Mem_Free(allocatedSearchRequest);
+    MapCursor_SetMode(savedCursorMode);
+    Battle_GetContext()->battleFlags = savedBattleFlags;
+    Battle_SetUnitSelectionEnabled((Battle_GetContext()->battleFlags & 1) != 0);
     return 2;
 }

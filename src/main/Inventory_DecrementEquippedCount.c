@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u16 id; s8 equippedCount; s8 ownedCount; } InventoryEntry;
-extern InventoryEntry *Inventory_FindEntry(u32);
+#include "save_data.h"
+extern SaveInventoryEntry *Inventory_FindEntry(u32);
 u32 Inventory_DecrementEquippedCount(u32 itemId)
 {
-    InventoryEntry *entry;
+    SaveInventoryEntry *entry;
     if (itemId < 1 || itemId > 0x19b) return 0;
     entry = Inventory_FindEntry(itemId);
     if (entry != 0) {

@@ -1,49 +1,37 @@
-#include "types.h"
+#include "ui_element.h"
 #pragma opt_propagation off
 
-typedef struct UiImageAttributeListElementPrefixView {
-    u8 pad0[8];
-    u32 pad : 19;
-    u32 kind : 3;
-    u32 rest : 10;
-    u8 pad0c[0x1b - 0xc];
-    u8 polygonId;
-    u8 paletteIndex;
-    u8 f1d;
-    u16 associatedRecordSpan;
-} UiImageAttributeListElementPrefixView;
-
 extern u8 Graphics_AdvancePolygonId();
-extern void UiImage_SetPaletteIndex(UiImageAttributeListElementPrefixView *imageElement, u32 paletteIndex);
+extern void UiImage_SetPaletteIndex(UiElement *imageElement, u32 paletteIndex);
 
-u32 UiElement_ApplyImageListAttributes(UiImageAttributeListElementPrefixView **elements, u32 elementCount, u32 attributeMode, u32 v)
+u32 UiElement_ApplyImageListAttributes(UiElement **elements, u32 elementCount, u32 attributeMode, u32 attributeValue)
 {
     u32 elementIndex;
-    UiImageAttributeListElementPrefixView *lastImageElement = 0;
+    UiImageElement *lastImageElement = 0;
     if (elements == 0) return 0xff;
     elementIndex = 0;
     goto cond;
 body:
     {
-        UiImageAttributeListElementPrefixView *element = elements[elementIndex];
+        UiElement *element = elements[elementIndex];
         u32 elementKind = element->kind;
         if (elementKind == 1) {
-            elementIndex += element->associatedRecordSpan;
+            elementIndex += ((UiCallbackElement *)element)->associatedRecordSpan;
         } else if (elementKind == 2) {
-            lastImageElement = element;
+            lastImageElement = (UiImageElement *)element;
             switch (attributeMode) {
             case 0:
                 lastImageElement->polygonId = Graphics_AdvancePolygonId(element);
                 break;
             case 1:
-                element->polygonId = v;
-                v++;
+                ((UiImageElement *)element)->polygonId = attributeValue;
+                attributeValue++;
                 break;
             case 2:
-                element->polygonId = v;
+                ((UiImageElement *)element)->polygonId = attributeValue;
                 break;
             case 3:
-                UiImage_SetPaletteIndex(element, v);
+                UiImage_SetPaletteIndex(element, attributeValue);
                 break;
             }
         }
@@ -52,11 +40,11 @@ body:
 cond:
     if (elementIndex < elementCount) goto body;
     if (attributeMode != 0 && attributeMode != 1 && attributeMode != 2) goto neg;
-    if (lastImageElement != 0) v = lastImageElement->polygonId;
-    else v = -1;
+    if (lastImageElement != 0) attributeValue = lastImageElement->polygonId;
+    else attributeValue = -1;
     goto done;
 neg:
-    v = -1;
+    attributeValue = -1;
 done:
-    return v;
+    return attributeValue;
 }

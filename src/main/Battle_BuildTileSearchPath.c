@@ -1,57 +1,58 @@
-#include "types.h"
-typedef struct { u8 a, b, c, d; } Q;
-typedef struct { u8 pad[0x14]; u8 mode; } S;
-typedef struct { u16 h0; u8 b2; u8 b3; } E;
-extern E *Battle_GetTileSearchNode();
+#include "unit_actor_movement.h"
+typedef struct { u8 pad[0x14]; u8 mode; } TileSearchRequestPrefixView;
+typedef struct { u16 pathCost; u8 predecessorTileX; u8 predecessorTileY; } TileSearchGridNodeView;
+extern TileSearchGridNodeView *Battle_GetTileSearchNode();
 #pragma opt_lifetimes off
-s32 Battle_BuildTileSearchPath(S *s, Q *buf, s32 a, s32 b)
+s32 Battle_BuildTileSearchPath(void *request,
+    UnitActorMovementCommand *movementCommands, s32 destinationTileX, s32 destinationTileY)
 {
+    TileSearchRequestPrefixView *tileSearchRequest = request;
     s32 n;
     s32 i;
     s32 j;
     s32 x;
     s32 y;
-    E *e;
-    x = a;
-    y = b;
+    TileSearchGridNodeView *searchNode;
+    x = destinationTileX;
+    y = destinationTileY;
     n = 0;
     do {
-        e = Battle_GetTileSearchNode(s, x, y);
+        searchNode = Battle_GetTileSearchNode(tileSearchRequest, x, y);
         n++;
-        x = e->b2;
-        y = e->b3;
-    } while (e->h0 != 0);
-    if (buf != 0) {
+        x = searchNode->predecessorTileX;
+        y = searchNode->predecessorTileY;
+    } while (searchNode->pathCost != 0);
+    if (movementCommands != 0) {
         i = n - 1;
         if (i < 0) return n;
-        buf[i].b = 0xff;
-        buf[i].c = a;
-        buf[i].d = b;
+        movementCommands[i].opcode = 0xff;
+        movementCommands[i].destinationTileX = destinationTileX;
+        movementCommands[i].destinationTileY = destinationTileY;
         if (i > 0) {
             j = i - 1;
-            e = Battle_GetTileSearchNode(s, a, b);
-            x = e->b2;
-            y = e->b3;
+            searchNode = Battle_GetTileSearchNode(tileSearchRequest, destinationTileX, destinationTileY);
+            x = searchNode->predecessorTileX;
+            y = searchNode->predecessorTileY;
             do {
-                e = Battle_GetTileSearchNode(s, x, y);
-                buf[j].c = a;
-                buf[j].d = b;
-                a = x;
-                b = y;
+                searchNode = Battle_GetTileSearchNode(tileSearchRequest, x, y);
+                movementCommands[j].destinationTileX = destinationTileX;
+                movementCommands[j].destinationTileY = destinationTileY;
+                destinationTileX = x;
+                destinationTileY = y;
                 j--;
-                x = e->b2;
-                y = e->b3;
+                x = searchNode->predecessorTileX;
+                y = searchNode->predecessorTileY;
                 if (j < 0) break;
-            } while (e->h0 != 0);
+            } while (searchNode->pathCost != 0);
         }
     }
-    if (s->mode == 3 && n > 1 && n < 3) {
+    if (tileSearchRequest->mode == 3 && n > 1 && n < 3) {
         n++;
-        if (buf != 0) {
-            Q *p = &buf[n - 2];
-            Q *q = &buf[n - 1];
-            *q = *p;
-            p->b = 0;
+        if (movementCommands != 0) {
+            UnitActorMovementCommand *oldTerminator = &movementCommands[n - 2];
+            UnitActorMovementCommand *newTerminator = &movementCommands[n - 1];
+            *newTerminator = *oldTerminator;
+            oldTerminator->opcode = 0;
         }
     }
     return n;

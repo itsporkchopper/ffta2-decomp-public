@@ -1,17 +1,17 @@
 #include "types.h"
 
 #pragma opt_strength_reduction off
-typedef struct { u8 pad[4]; s8 f4; s8 f5; s8 f6; u8 pad2[0x25]; } E;
+typedef struct { u8 pad[4]; s8 inUse; s8 superseded; s8 saveSlotIndex; u8 pad2[0x25]; } E;
 
-s32 SaveMenu_FindSlotPayloadIndex(u8 *p, s32 v)
+s32 SaveMenu_FindSlotPayloadIndex(u8 *directoryBlock, s32 saveSlotIndex)
 {
     s32 i;
     i = 0;
     goto c;
 b:
     {
-        E *e = &((E *)(p + 0x2c))[i];
-        if (e->f4 != 0 && e->f5 == 0 && v == e->f6) return i;
+        E *payloadEntry = &((E *)(directoryBlock + 0x2c))[i];
+        if (payloadEntry->inUse != 0 && payloadEntry->superseded == 0 && saveSlotIndex == payloadEntry->saveSlotIndex) return i;
     }
     i++;
 c:

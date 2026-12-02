@@ -1,19 +1,15 @@
-#include "types.h"
+#include "efx_packed_resource.h"
+#include "efx_resource_relocation_scratch.h"
+#include "efx_node.h"
 
-typedef struct G { u8 **resourceTable; } G;
-typedef struct R { u8 pad[0x220]; u16 id; s8 kindSelector; } R;
-typedef struct Sr { u16 resourceId; s8 kindSelector; u8 pad; R payload; } Sr;
-extern G *gEfxCurrentNodeResourceTableSlot;
-extern u8 *gEfxResourceRelocationBaseScratch;
-extern void EfxNodeResource_RelocateByKind(u8 *a, u8 *b);
 
-u8 *EfxNodeResource_Bind(Sr *packedRecord, s32 payloadBytes)
+u8 *EfxNodeResource_Bind(EfxPackedResourceHeader *packedRecord, s32 payloadBytes)
 {
     u16 resourceId = packedRecord->resourceId;
-    R *resource = &packedRecord->payload;
-    resource->kindSelector = packedRecord->kindSelector;
+    EfxNodeResource *resource = (EfxNodeResource *)(packedRecord + 1);
+    resource->emitterKind = packedRecord->kindSelector;
     resource->id = resourceId;
-    gEfxCurrentNodeResourceTableSlot->resourceTable[resourceId] = (u8 *)resource;
-    EfxNodeResource_RelocateByKind((u8 *)resource, (u8 *)resource + (u32)gEfxResourceRelocationBaseScratch);
-    return (u8 *)&packedRecord->payload + payloadBytes;
+    gEfxCurrentNodeResourceTableSlot->resources[resourceId] = resource;
+    EfxNodeResource_RelocateByKind(resource, (s32)((u32)resource + gEfxResourceRelocationBaseScratch.relocationBase));
+    return (u8 *)(packedRecord + 1) + payloadBytes;
 }

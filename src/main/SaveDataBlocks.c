@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u8 gMainSaveBlock[];
+u8 gMainSaveBlock[0x3400];
+u8 gSecondarySaveBlock[0x1600];
 u8 *SaveData_GetMainBlock(void)
 {
     return gMainSaveBlock;
 }
 
-extern u8 gSecondarySaveBlock[];
 u8 *SaveData_GetSecondaryBlock(void)
 {
     return gSecondarySaveBlock;

@@ -2,29 +2,29 @@
 
 typedef struct {
     u8 pad0[4];
-    void *f4;
+    void *player;
     u8 pad8[0x24];
-    u8 f2c;
+    u8 active;
     u8 pad2d[0x17];
-} Ch;
+} SequenceSlot;
 
 typedef struct {
     u8 pad[0x24];
-} E;
+} PlayerEntry;
 
-extern E gNnsPlayers[];
-extern Ch gNnsSequencePlayers[];
-extern void NNSi_SndPlayerStopSeq(Ch *c, u32 v);
+extern PlayerEntry gNnsPlayers[];
+extern SequenceSlot gNnsSequencePlayers[];
+extern void NNSi_SndPlayerStopSeq(SequenceSlot *seqPlayer, u32 flag);
 
-void NNS_SndPlayerStopSeqByPlayerNo(u32 idx, u32 v)
+void NNS_SndPlayerStopSeqByPlayerNo(u32 playerIndex, u32 stopFlag)
 {
     s32 i;
-    Ch *c;
-    E *e = &gNnsPlayers[idx];
-    c = gNnsSequencePlayers;
-    for (i = 0; i < 16; i++, c++) {
-        if (c->f2c != 0 && c->f4 == e) {
-            NNSi_SndPlayerStopSeq(c, v);
+    SequenceSlot *sequenceSlot;
+    PlayerEntry *player = &gNnsPlayers[playerIndex];
+    sequenceSlot = gNnsSequencePlayers;
+    for (i = 0; i < 16; i++, sequenceSlot++) {
+        if (sequenceSlot->active != 0 && sequenceSlot->player == player) {
+            NNSi_SndPlayerStopSeq(sequenceSlot, stopFlag);
         }
     }
 }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 SaveMenu_CalculateBlockChecksum(void *p, u32 n);
-extern void SaveMenu_WriteBackupBlocking(u32 a, u32 b, void *c, u32 d, u32 e);
+extern u32 SaveMenu_CalculateBlockChecksum(void *data, u32 n);
+extern s32 SaveMenu_WriteBackupBlocking(u32 task, u32 backupLockIdAddress, void *buf, u32 byteCount, u32 backupOffset);
 
-void SaveMenu_WriteDirectoryBlock(u32 a, u32 *p, u32 n, u32 b)
+s32 SaveMenu_WriteDirectoryBlock(u32 task, u32 *directoryBlock, u32 directoryIndex, u32 backupLockIdAddress)
 {
-    *p = 0;
-    *p = SaveMenu_CalculateBlockChecksum(p, 0xdc);
-    SaveMenu_WriteBackupBlocking(a, b, p, 0xdc, n * 0xdc);
+    *directoryBlock = 0;
+    *directoryBlock = SaveMenu_CalculateBlockChecksum(directoryBlock, 0xdc);
+    return SaveMenu_WriteBackupBlocking(task, backupLockIdAddress, directoryBlock, 0xdc, directoryIndex * 0xdc);
 }

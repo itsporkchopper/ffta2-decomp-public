@@ -1,15 +1,14 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G gAuction;
+extern AuctionControl gAuction;
 
 void Auction_ResetBidderSlotSelections(void)
 {
     s32 i = 0;
-    s32 v = 4;
+    s32 noSlotIndex = 4;
     goto cond;
 body:
-    ((s32 *)(gAuction.q + 0x68))[i] = v;
+    gAuction.runtime->bidderSelectedSlots[i] = noSlotIndex;
     i++;
 cond:
     if (i < 6) goto body;

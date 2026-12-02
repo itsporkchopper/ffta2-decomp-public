@@ -114,7 +114,7 @@ WorldMap_ChangeMusicTask kind:function(arm,size=0x54) addr:0x0213eb88
 WorldMap_StartMusicChange kind:function(arm,size=0x40) addr:0x0213ebdc
 WorldMap_IsMusicChangeComplete kind:function(arm,size=0x20) addr:0x0213ec1c
 WorldMap_SetAreaTextureVisible kind:function(arm,size=0x24) addr:0x0213ec3c
-gWorldMapNodeDepthStorage kind:data(any) addr:0x0213ec60
+gWorldMapNodeDepthStorage kind:data(word[38]) addr:0x0213ec60
 gWorldMapArea15FileSuffix kind:data(any) addr:0x0213ed00
 gWorldMapArea00FileSuffix kind:data(any) addr:0x0213ed08
 gWorldMapArea19FileSuffix kind:data(any) addr:0x0213ed10
@@ -136,8 +136,8 @@ gWorldMapArea14FileSuffix kind:data(any) addr:0x0213ed88
 gWorldMapArea16FileSuffix kind:data(any) addr:0x0213ed94
 gWorldMapArea11FileSuffix kind:data(any) addr:0x0213eda0
 gWorldMapArea09FileSuffix kind:data(any) addr:0x0213edac
-gWorldMapAreaFileNames kind:data(any) addr:0x0213edb8
-gWorldMapDirectionSequences kind:data(any) addr:0x0213ee0c
+gWorldMapAreaFileNames kind:data(word[21]) addr:0x0213edb8
+gWorldMapDirectionSequences kind:data(word[8]) addr:0x0213ee0c
 gWorldMapAreaPointIndices kind:data(any) addr:0x0213ee2c
 gWorldMapAreaElementIds kind:data(any) addr:0x0213ee44
 gWorldMapNodeGraTextureKey kind:data(any) addr:0x0213ee5c
@@ -172,4 +172,4 @@ gWorldMapTexturePathFmt kind:data(any) addr:0x0213f034
 gWorldMapAreaPathFmt kind:data(any) addr:0x0213f048
 gWorldMapNodeGraPath kind:data(any) addr:0x0213f064
 gWorldMapAreaTextureKey kind:data(any) addr:0x0213f07c
-gWorldMap kind:bss addr:0x0213f0a0
+gWorldMap kind:bss(size=0x4) addr:0x0213f0a0

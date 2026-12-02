@@ -1,26 +1,8 @@
-#include "types.h"
+#include "sprite_resource.h"
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 
-typedef struct {
-    u8 pad[0x10];
-    s32 directionLayerEntries[2][4];
-} SpriteAnimDirectionLayersPrefixView;
-
-typedef struct {
-    u8 pad[0x40];
-    s16 layerCount;
-} SpriteAnimLayerCountShiftedAccess;
-
-typedef struct {
-    u8 pad[0x143];
-    u8 direction;
-    u32 animationFlags;
-} SpriteAnimDirectionFlagsAccess;
-
-
-
-void SpriteAnim_SetDirection(u8 *animation, u32 direction)
+void SpriteAnim_SetDirection(SpriteAnimation *animation, u32 direction)
 {
     u32 invalidPaletteIndex;
     u32 z;
@@ -30,29 +12,28 @@ void SpriteAnim_SetDirection(u8 *animation, u32 direction)
     invalidPaletteIndex = 0xff;
     layerIndex = 0;
     z = 0;
-    ((SpriteAnimLayerCountShiftedAccess *)(animation + 0x100))->layerCount = 0;
+    animation->layerCount = 0;
     goto c;
 b:
-    animationEntry = ((SpriteAnimDirectionLayersPrefixView *)animation)->directionLayerEntries[direction & 1][layerIndex];
-    if (animationEntry != -1) {
+    animationEntry = animation->directionLayerEntries[direction & 1][layerIndex];
+    if (animationEntry != SPRITE_ANIMATION_NO_LAYER) {
         if (animationEntry != 0) {
-            *(s32 *)(animation + ((SpriteAnimLayerCountShiftedAccess *)(animation + 0x100))->layerCount * 0x44 + 0x30) = animationEntry;
+            animation->layers[animation->layerCount].animationEntry = (void *)animationEntry;
         }
-        layerByteOffset = layerIndex * 0x44;
-        (animation + layerByteOffset)[0x60] = z;
-        (animation + layerByteOffset)[0x61] = z;
-        *(u16 *)((animation + layerByteOffset) + 0x62) = z;
-        *(u16 *)(animation + 0x66 + layerByteOffset) &= ~8;
-        *(u16 *)((animation + layerByteOffset) + 0x64) = z;
-        (animation + layerByteOffset)[0x5a] = invalidPaletteIndex;
-        *(u16 *)((animation + layerByteOffset) + 0x58) = 0xffff;
-        *(s16 *)(animation + 0x140) += 1;
+        layerByteOffset = layerIndex * sizeof(SpriteAnimationLayer);
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->nextCommandIndex = z;
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->currentCommandIndex = z;
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->commandElapsed = z;
+        *(u16 *)((u8 *)&animation->layers->layerFlags + layerByteOffset) &= ~SPRITE_ANIMATION_LAYER_FLAG_NO_RESOURCE_UPDATES;
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->commandDuration = z;
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->loadedPaletteIndex = invalidPaletteIndex;
+        ((SpriteAnimationLayer *)((u8 *)animation->layers + layerByteOffset))->loadedGraphicsId = 0xffff;
+        animation->layerCount += 1;
     }
     layerIndex++;
 c:
-    if (layerIndex < 4) goto b;
-    if (((SpriteAnimDirectionFlagsAccess *)animation)->direction == direction) return;
-    ((SpriteAnimDirectionFlagsAccess *)animation)->animationFlags &= 0xffffae7f;
-    ((SpriteAnimDirectionFlagsAccess *)animation)->direction = direction;
+    if (layerIndex < SPRITE_ANIMATION_LAYER_COUNT) goto b;
+    if (animation->direction == direction) return;
+    animation->flags &= 0xffffae7f;
+    animation->direction = direction;
 }
-

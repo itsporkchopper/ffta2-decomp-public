@@ -1,3 +1,3 @@
 #include "types.h"
-extern void EventScript_GetSavedEventFileIndex();
-void EventScript_GetSavedEventFileIndexThunk(void) { EventScript_GetSavedEventFileIndex(); }
+extern u16 EventScript_GetSavedEventFileIndex(void);
+u16 EventScript_GetSavedEventFileIndexThunk(void) { return EventScript_GetSavedEventFileIndex(); }

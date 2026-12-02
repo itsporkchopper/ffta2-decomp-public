@@ -1,8 +1,8 @@
 #include "types.h"
 
-void UiSequence_AppendCommand(u8 *o, u8 t, u32 v)
+void UiSequence_AppendCommand(u8 *sequenceObject, u8 commandType, u32 operand)
 {
-    (*(u8 **)(o + 0x9c))[o[0xa0] * 8] = t;
-    *(u32 *)(*(u8 **)(o + 0x9c) + o[0xa0] * 8 + 4) = v;
-    o[0xa0] = o[0xa0] + 1;
+    (*(u8 **)(sequenceObject + 0x9c))[sequenceObject[0xa0] * 8] = commandType;
+    *(u32 *)(*(u8 **)(sequenceObject + 0x9c) + sequenceObject[0xa0] * 8 + 4) = operand;
+    sequenceObject[0xa0] = sequenceObject[0xa0] + 1;
 }

@@ -1,26 +1,26 @@
 #include "types.h"
 typedef struct {
     u32 b0 : 3;
-    u32 f3 : 1;
-    u32 f4 : 1;
-} Fl;
+    u32 textureLayerFogEnabled : 1;
+    u32 backdropLayerFogEnabled : 1;
+} EnvironmentFlags;
 typedef struct {
     u8 p0[0x40];
-    Fl f40;
-} G;
-extern G *gScene3DEnvironmentContextPointerStorage;
+    EnvironmentFlags environmentFlags;
+} EnvironmentContextView;
+extern EnvironmentContextView *gScene3DEnvironmentContextPointerStorage;
 extern s32 Scene3D_HasMapEnvironmentContext(void);
-void Scene3D_SetEnvironmentLayerFogEnabled(s32 w, u8 v)
+void Scene3D_SetEnvironmentLayerFogEnabled(s32 layerIndex, u8 enabled)
 {
     if (Scene3D_HasMapEnvironmentContext() == 0) {
         return;
     }
-    switch (w) {
+    switch (layerIndex) {
     case 1:
-        gScene3DEnvironmentContextPointerStorage->f40.f3 = v;
+        gScene3DEnvironmentContextPointerStorage->environmentFlags.textureLayerFogEnabled = enabled;
         return;
     case 2:
-        gScene3DEnvironmentContextPointerStorage->f40.f4 = v;
+        gScene3DEnvironmentContextPointerStorage->environmentFlags.backdropLayerFogEnabled = enabled;
         return;
     }
 }

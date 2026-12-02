@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 FX_Div(s32 a, s32 b);
+extern s32 FX_Div(s32 numerator, s32 denominator);
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 void Color_BlendFx32Channels(s32 *redOut, s32 *greenOut, s32 *blueOut, s32 startRedFx12, s32 startGreenFx12, s32 startBlueFx12, s32 endRedFx12, s32 endGreenFx12, s32 endBlueFx12, s32 strengthFx12)
 {

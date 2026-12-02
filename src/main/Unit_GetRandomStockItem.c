@@ -1,19 +1,20 @@
 #include "types.h"
+#include "unit.h"
 
-extern u32 Unit_GetProperty(void *w, s32 k);
+extern u32 Unit_GetProperty(void *unit, s32 k);
 extern void *Battle_CalculateUnitGrowthAverage(s32 k);
 extern void *Unit_GetStockRecordCodeForGrowthAverage(void *p);
-extern u32 Unit_GetStockRecordItemAtIndex(void *p, s32 k);
+extern u32 Unit_GetStockRecordItemAtIndex(void *stockRecordId, s32 k);
 extern u32 Rand_NextU32(s32 k);
 
 static inline BOOL c1(void *unit)
 {
-    return (Unit_GetProperty(unit, 8) & 1) != 0;
+    return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0;
 }
 
 static inline BOOL c4(void *unit)
 {
-    return (Unit_GetProperty(unit, 8) & 4) != 0;
+    return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0;
 }
 
 u16 Unit_GetRandomStockItem(void *unit)

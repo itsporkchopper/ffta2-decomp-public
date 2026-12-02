@@ -1,8 +1,6 @@
-#include "types.h"
+#include "task.h"
 
-typedef struct T { s16 id; u8 p2; s8 st; s8 pause; } T;
-
-void Task_Kill(T *t)
+void Task_Kill(TaskRecord *task)
 {
-    *(s8 *)((u8 *)t + 2) = 1;
+    task->taskState = 1;
 }

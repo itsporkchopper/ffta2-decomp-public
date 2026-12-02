@@ -1,11 +1,15 @@
-#include "types.h"
-typedef struct { u8 b[28]; } E;
-extern E *SystemData_GetTable(s32 n);
-E *UnitTemplate_GetData(s32 i)
+#include "unit_data.h"
+
+UnitTemplateData *UnitTemplate_GetData(s32 idx)
 {
-    E *t = SystemData_GetTable(0);
-    if (t == 0) return 0;
-    if (i < 0) i = 0;
-    else if (i > 0x71) i = 0x71;
-    return &t[i];
+    UnitTemplateData *t = SystemData_GetTable(SYSTEM_DATA_UNIT_TEMPLATE);
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 0) {
+        idx = 0;
+    } else if (idx > 113) {
+        idx = 113;
+    }
+    return &t[idx];
 }

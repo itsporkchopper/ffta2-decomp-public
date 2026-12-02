@@ -1,25 +1,20 @@
-#include "types.h"
+#include "name_entry.h"
+#include "ui_object_message_template.h"
 
 extern void NameEntry_HandleLayoutSelectorMessage(void);
-extern void UiObj_Create(u32, u32, void *, void *);
+extern void *UiObj_Create(u32, u32, void *, void *);
 
-void NameEntry_CreateLayoutSelectorWindow(u8 nameEntryMode, u8 selectedLayoutIndex, u32 initialFocusIndex, u32 layoutResourceAddress, u32 parentWindowAddress)
+void *NameEntry_CreateLayoutSelectorWindow(u8 nameEntryMode, u8 selectedLayoutIndex, s32 initialFocusIndex, void *layoutResource, NameEntryWindow *parentWindow)
 {
     struct {
-        u8 nameEntryMode;
-        u8 selectedLayoutIndex;
-        u32 initialFocusIndex;
-        u32 layoutResourceAddress;
-        u32 parentWindowAddress;
-        u32 pad;
-        void *initArguments;
-        u32 pad2;
+        NameEntryLayoutSelectorInitArgs args;
+        UiObjectMessageTemplate message;
     } layoutSelectorCreationStorage;
-    layoutSelectorCreationStorage.nameEntryMode = nameEntryMode;
-    layoutSelectorCreationStorage.selectedLayoutIndex = selectedLayoutIndex;
-    layoutSelectorCreationStorage.initialFocusIndex = initialFocusIndex;
-    layoutSelectorCreationStorage.layoutResourceAddress = layoutResourceAddress;
-    layoutSelectorCreationStorage.parentWindowAddress = parentWindowAddress;
-    layoutSelectorCreationStorage.initArguments = &layoutSelectorCreationStorage;
-    UiObj_Create(0, 0x94, NameEntry_HandleLayoutSelectorMessage, &layoutSelectorCreationStorage.pad);
+    layoutSelectorCreationStorage.args.nameEntryMode = nameEntryMode;
+    layoutSelectorCreationStorage.args.selectedLayoutIndex = selectedLayoutIndex;
+    layoutSelectorCreationStorage.args.initialFocusIndex = initialFocusIndex;
+    layoutSelectorCreationStorage.args.layoutResource = layoutResource;
+    layoutSelectorCreationStorage.args.parentWindow = parentWindow;
+    layoutSelectorCreationStorage.message.argument0 = (u32)&layoutSelectorCreationStorage.args;
+    return UiObj_Create(0, sizeof(NameEntryLayoutSelectorWindow), NameEntry_HandleLayoutSelectorMessage, &layoutSelectorCreationStorage.message);
 }

@@ -1,8 +1,6 @@
-#include "types.h"
-extern struct { u8 pad[0x76e]; u8 f76e; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
-extern u8 gMenuGraphicsFirstUnitPreviewState[];
+#include "menu_graphics_unit_strip_storage.h"
 extern void MI_CpuFill8(void *, s32, s32);
 void MenuGraphics_ClearUnitPreviewEntries(void) {
-    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e = 0;
-    MI_CpuFill8(gMenuGraphicsFirstUnitPreviewState, 0, 0xf0);
+    gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount = 0;
+    MI_CpuFill8(gMenuGraphicsFirstUnitPreviewState, 0, sizeof(MenuGraphicsUnitPreviewState[MENU_GRAPHICS_UNIT_PREVIEW_COUNT]));
 }

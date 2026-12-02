@@ -4,7 +4,7 @@ extern void BattleMenu_CopyChoiceResult(void *);
 
 s32 EventScript_QueryBattleChoiceCode(void)
 {
-    s32 b[4];
-    BattleMenu_CopyChoiceResult(b);
-    return b[0];
+    s32 choiceResult[4];
+    BattleMenu_CopyChoiceResult(choiceResult);
+    return choiceResult[0];
 }

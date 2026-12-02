@@ -1,24 +1,12 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct AiActionSelectionCandidatePrefixView {
-    struct AiActionSelectionCandidatePrefixView *next;
-    u8 pad[0xc];
-    s32 targetUnit;
-    s32 score;
-    u32 evaluatedOutcomeFlags;
-    u32 baselineOutcomeFlags;
-    u32 candidateFlags;
-    u16 abilityId;
-} AiActionSelectionCandidatePrefixView;
-typedef struct { u8 pad[4]; u8 sourceTileX; u8 sourceTileY; } AiActionSelectionSourceTilePrefixView;
-
-extern s32 Battle_FindAiActionCandidateIndexByKey(AiActionSelectionSourceTilePrefixView *, s32);
-extern AiActionSelectionCandidatePrefixView *Battle_GetAiActionCandidateByIndex(AiActionSelectionSourceTilePrefixView *, s32);
-extern s32 Battle_FindNextAiActionCandidateForUnit(AiActionSelectionSourceTilePrefixView *, s32, s32);
-extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(AiActionSelectionSourceTilePrefixView *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
+extern s32 Battle_FindAiActionCandidateIndexByKey(UnitAiRuntime *, s32);
+extern AiActionCandidate *Battle_GetAiActionCandidateByIndex(UnitAiRuntime *, s32);
+extern s32 Battle_FindNextAiActionCandidateForUnit(UnitAiRuntime *, s32, s32);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(UnitAiRuntime *, u32, s32, s32, s32, s32, u8 *, u8 *, u8 *);
 
 #pragma opt_propagation off
-s32 Battle_SelectAiActionForTargetUnit(AiActionSelectionSourceTilePrefixView *aiContext, s32 targetUnit, s32 secondarySortMode, u32 *selectedAbilityIdOut, s32 targetTileOutAddress, u8 *originTileOut, s32 pg, s32 ph)
+s32 Battle_SelectAiActionForTargetUnit(UnitAiRuntime *aiContext, s32 targetUnit, s32 secondarySortMode, u32 *selectedAbilityIdOut, s32 targetTileOutAddress, u8 *originTileOut, s32 pg, s32 ph)
 {
     u8 originAndFallbackTiles[4];
     s32 lh;
@@ -26,11 +14,11 @@ s32 Battle_SelectAiActionForTargetUnit(AiActionSelectionSourceTilePrefixView *ai
     s32 selectionResult;
     s32 forwardedTargetTileOutAddress;
     s32 lg;
-    AiActionSelectionCandidatePrefixView *actionCandidate;
+    AiActionCandidate *actionCandidate;
     u8 fallbackTileX;
     u8 fallbackTileY;
     u32 evaluatedOutcomeFlags;
-    u32 f7;
+    u32 outcomeClassBits;
     originAndFallbackTiles[3] = 0xff;
     originAndFallbackTiles[2] = 0xff;
     originAndFallbackTiles[0] = aiContext->sourceTileX;
@@ -45,11 +33,11 @@ body:
     if (actionCandidate->score <= 0) goto after;
     if ((actionCandidate->candidateFlags & 0x108) != 0) goto next;
     evaluatedOutcomeFlags = actionCandidate->evaluatedOutcomeFlags;
-    f7 = evaluatedOutcomeFlags & 7;
+    outcomeClassBits = evaluatedOutcomeFlags & 7;
     if (lg != 0) {
-        if (f7 == 1) goto next;
+        if (outcomeClassBits == 1) goto next;
         if (lh == 0) {
-            if (f7 != 2) goto next;
+            if (outcomeClassBits != 2) goto next;
             if ((evaluatedOutcomeFlags & 0x100) == 0) goto next;
         } else {
             if ((evaluatedOutcomeFlags & 0x40) != 0) goto next;
@@ -57,9 +45,9 @@ body:
             if ((evaluatedOutcomeFlags & 0x400) != 0) goto next;
         }
     } else {
-        if (f7 == 2) goto next;
+        if (outcomeClassBits == 2) goto next;
         if (lh == 0) {
-            if (f7 == 1 && (evaluatedOutcomeFlags & 0x100) == 0) goto next;
+            if (outcomeClassBits == 1 && (evaluatedOutcomeFlags & 0x100) == 0) goto next;
         } else {
             if ((evaluatedOutcomeFlags & 0x80) != 0) goto next;
         }

@@ -6,14 +6,14 @@ typedef struct {
     void *fa0;
 } O;
 
-extern void UiWindow_ReleaseUnitFaceTexture(void *h);
+extern void UiWindow_ReleaseUnitFaceTexture(void *faceTextureHandle);
 
-void UiWindow_ClearUnitFaceTexture(O *o)
+void UiWindow_ClearUnitFaceTexture(O *window)
 {
-    if (o == 0 || o->fa0 == 0) {
+    if (window == 0 || window->fa0 == 0) {
         return;
     }
-    UiWindow_ReleaseUnitFaceTexture(o->fa0);
-    o->fa0 = 0;
-    o->f9c = 0;
+    UiWindow_ReleaseUnitFaceTexture(window->fa0);
+    window->fa0 = 0;
+    window->f9c = 0;
 }

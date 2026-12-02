@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
+typedef struct { u32 f0; u32 f4; u32 f8; void (*yieldCallback)(s32); } S;
 extern u32 gUiWindowSharedHelpLayoutResource;
 extern void UiTextPanel_ReleaseGroup(void);
 extern void EventScript_ReleaseChoiceFaceTexture(void);
@@ -11,7 +11,7 @@ extern void SystemData_FreeTable(s32);
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitDefaultLayout(void);
 
-void ItemMenu_ReleaseListResources(S *a, s32 b)
+void ItemMenu_ReleaseListResources(S *task, s32 b)
 {
     s32 i;
     if (b == 0) UiTextPanel_ReleaseGroup();
@@ -35,6 +35,6 @@ void ItemMenu_ReleaseListResources(S *a, s32 b)
     SystemData_FreeTable(0x19);
     SystemData_FreeTable(0x1a);
     ResourceHeap_Shutdown();
-    a->fc(1);
+    task->yieldCallback(1);
     ResourceHeap_InitDefaultLayout();
 }

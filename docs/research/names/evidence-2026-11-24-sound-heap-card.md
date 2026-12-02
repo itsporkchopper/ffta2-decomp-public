@@ -330,7 +330,7 @@ References: `src/main/SpriteAnim_InitManager.c:18`, `src/main/SpriteAnim_InitMan
 
 Uses free metadata record and descending allocated-list gaps to reserve requested integer range from high end; returns start address/offset or-1, not CPU memory.
 
-References: `src/main/func_02049300.c:5`, `src/main/func_0203d9f8.c:7`, `src/main/func_0203d9bc.c:7`.
+References: `src/main/RangePool_AllocFromEnd.c:5`, `src/main/SpriteAnim_AllocPaletteRange.c:6`, `src/main/SpriteAnim_AllocTextureRange.c:6`.
 
 ### func_02049404 → RangePool_FindAllocation
 
@@ -342,31 +342,31 @@ References: `src/main/func_02049404.c:4`, `src/main/func_0204942c.c:9`.
 
 Finds allocation by range start,removes its metadata node from list and zeros the complete0x18-byte record to make it available; no memory-byte free implied.
 
-References: `src/main/func_0203d9dc.c:7`, `src/main/func_0204942c.c:7`, `src/main/func_0203da18.c:7`.
+References: `src/main/SpriteAnim_FreeTextureRange.c:6`, `src/main/RangePool_Free.c:7`, `src/main/SpriteAnim_FreePaletteRange.c:6`.
 
 ### func_0203d9bc → SpriteAnim_AllocTextureRange
 
 Uses manager+0x5fac range pool identified by SpriteAnim_InitManager; layer update calls with texture byte count and stores result as texture address/offset.
 
-References: `src/main/SpriteAnimLayer_Update.c:179`, `src/main/func_0203d9bc.c:4`.
+References: `src/main/SpriteAnimLayer_Update.c:144`, `src/main/SpriteAnim_AllocTextureRange.c:3`.
 
 ### func_0203d9dc → SpriteAnim_FreeTextureRange
 
 Uses same manager+0x5fac range pool; SpriteAnimLayer_Update/ReleaseLayer pass layer texture address to paired range free. Implicit second argument preserved in ROM.
 
-References: `src/main/func_0203d9dc.c:4`, `src/main/SpriteAnimLayer_Update.c:173`, `src/main/SpriteAnim_ReleaseLayer.c:126`.
+References: `src/main/SpriteAnim_FreeTextureRange.c:3`, `src/main/SpriteAnimLayer_Update.c:138`, `src/main/SpriteAnim_ReleaseLayer.c:111`.
 
 ### func_0203d9f8 → SpriteAnim_AllocPaletteRange
 
 Uses manager+0x5fb0 palette range pool; layer update allocates palette byte count and stores returned address/offset in palette allocation field.
 
-References: `src/main/func_0203d9f8.c:4`, `src/main/SpriteAnimLayer_Update.c:228`.
+References: `src/main/SpriteAnim_AllocPaletteRange.c:3`, `src/main/SpriteAnimLayer_Update.c:193`.
 
 ### func_0203da18 → SpriteAnim_FreePaletteRange
 
 Uses manager+0x5fb0 palette range pool; layer update/release pass stored palette allocation to paired range free; preserves original omitted C argument.
 
-References: `src/main/SpriteAnimLayer_Update.c:222`, `src/main/func_0203da18.c:4`, `src/main/SpriteAnim_ReleaseLayer.c:135`.
+References: `src/main/SpriteAnimLayer_Update.c:187`, `src/main/SpriteAnim_FreePaletteRange.c:3`, `src/main/SpriteAnim_ReleaseLayer.c:120`.
 
 ### func_0206f2c4 → Battle_OnAtProcessLoaded
 

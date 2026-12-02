@@ -2,9 +2,9 @@
 
 extern s32 gMenuGraphicsCharacterStagingBufferReserved;
 
-void MenuGraphics_ReleaseCharacterStagingBuffer(u32 p)
+void MenuGraphics_ReleaseCharacterStagingBuffer(u32 stagingBufferAddress)
 {
-    if (p != 0x6898000 || gMenuGraphicsCharacterStagingBufferReserved == 0) {
+    if (stagingBufferAddress != 0x6898000 || gMenuGraphicsCharacterStagingBufferReserved == 0) {
         return;
     }
     gMenuGraphicsCharacterStagingBufferReserved = 0;

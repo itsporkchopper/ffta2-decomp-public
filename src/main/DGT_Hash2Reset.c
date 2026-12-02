@@ -1,15 +1,13 @@
-#include "types.h"
+#include "dgt_hash2.h"
 
-typedef struct { u32 f[8]; } H;
-
-void DGT_Hash2Reset(H *h)
+void DGT_Hash2Reset(DgtHash2Context *hashContext)
 {
-    h->f[0] = 0x67452301;
-    h->f[1] = 0xefcdab89;
-    h->f[2] = 0x98badcfe;
-    h->f[3] = 0x10325476;
-    h->f[4] = 0xc3d2e1f0;
-    h->f[5] = 0;
-    h->f[6] = 0;
-    h->f[7] = 0;
+    hashContext->state[0] = 0x67452301;
+    hashContext->state[1] = 0xefcdab89;
+    hashContext->state[2] = 0x98badcfe;
+    hashContext->state[3] = 0x10325476;
+    hashContext->state[4] = 0xc3d2e1f0;
+    hashContext->bitCountLow = 0;
+    hashContext->bitCountHigh = 0;
+    hashContext->bufferedByteCount = 0;
 }

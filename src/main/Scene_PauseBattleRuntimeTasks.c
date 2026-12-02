@@ -1,14 +1,12 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
 
-typedef struct { void *p[0x18]; } G;
-extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern void Task_Pause(void *);
 
 void Scene_PauseBattleRuntimeTasks(void)
 {
-    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
-    if (g->p[0] != 0) Task_Pause(g->p[0]);
-    if (g->p[1] != 0) Task_Pause(g->p[1]);
-    if (g->p[2] != 0) Task_Pause(g->p[2]);
-    if (g->p[3] != 0) Task_Pause(g->p[3]);
+    SceneRuntimeTaskControl *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
+    if (g->taskHandles[SCENE_TASK_BATTLE_UPDATE] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_UPDATE]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_SCRIPT] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_SCRIPT]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_DRAW] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_DRAW]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_BACKGROUND_WORKERS] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_BACKGROUND_WORKERS]);
 }

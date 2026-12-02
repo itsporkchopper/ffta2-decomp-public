@@ -1,20 +1,4 @@
-#include "types.h"
-typedef struct { u8 kind; u8 p1, p2, p3; u32 value; } E;
-typedef struct { u32 a, b; } W;
-typedef struct {
-    E operands[64];
-    s16 valueStackTop, frameBase;
-    s32 loopCounter, intResult, floatResultBits;
-    s32 instructionOffset;
-    s16 savedStackTop, operandDepth;
-    u8 pad218[4];
-    s32 (*nativeCallback)(void *, u32);
-    u8 pad220[0xa4];
-    u8 *program;
-    s32 *globals;
-    s32 *valueStack;
-} S;
-typedef struct { s8 opcode; u8 byteLength; s16 h2; s16 h4; s16 h6; } I;
+#include "script_vm.h"
 extern void ScriptOp_Add(void);
 extern void ScriptOp_Sub(void);
 extern void ScriptOp_Mul(void);
@@ -24,8 +8,6 @@ extern void ScriptOp_BitAnd(void);
 extern void ScriptOp_BitXor(void);
 extern void ScriptOp_Shl(void);
 extern void ScriptOp_Shr(void);
-extern void ScriptVm_ApplyPower(void);
-extern void ScriptVm_ApplyModulo(void);
 extern void ScriptOp_Eq(void);
 extern void ScriptOp_Ge(void);
 extern void ScriptOp_Gt(void);
@@ -34,11 +16,6 @@ extern void ScriptOp_Lt(void);
 extern void ScriptOp_Ne(void);
 extern void ScriptOp_LogicalAnd(void);
 extern void ScriptOp_LogicalOr(void);
-extern void ScriptVm_PopOperand(void *, S *);
-extern void ScriptVm_ApplyBinaryOp(S *, void *, void *, void *);
-extern void ScriptVm_ApplyLogicalNot(u8 **, void *, S *);
-extern void ScriptVm_ApplyAssignment(u8 **, void *, void *, S *);
-extern s32 ScriptVm_DecodeOperand(S *, s32 *, void *);
 extern s32 _ffix(s32);
 extern s32 _fflt(s32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -51,26 +28,26 @@ extern void MI_CpuCopy8(void *, void *, u32);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-s32 ScriptVm_Run(S *vm) {
+s32 ScriptVm_Run(ScriptVm *vm) {
     u8 *instruction;
     s32 decodedValue;
-    W operandB;
-    W operandA;
+    ScriptVmOperand operandB;
+    ScriptVmOperand operandA;
     volatile u16 nativeFunctionId;
     s32 r;
-    E *resultOperand;
+    ScriptVmOperand *resultOperand;
     u8 *program;
     s32 instructionOffset;
 
 top:
-    program = vm->program;
+    program = (u8 *)vm->program;
     instructionOffset = vm->instructionOffset;
     instruction = program + instructionOffset;
     switch (*(s8 *)instruction) {
     case -1:
         break;
     case 0: case 1: case 2: case 3: case 4: case 5:
-        vm->operands[vm->operandDepth++] = *(E *)instruction;
+        vm->operands[vm->operandDepth++] = *(ScriptVmOperand *)instruction;
         break;
     case 6:
         BIN(ScriptOp_Add)
@@ -120,7 +97,7 @@ top:
         vm->operandDepth = 0;
         break;
     case 28:
-        vm->valueStackTop += ((I *)instruction)->h2;
+        vm->valueStackTop += ((ScriptVmInstruction *)instruction)->immediate;
         break;
     case 29:
         vm->frameBase = vm->valueStackTop;
@@ -133,18 +110,18 @@ top:
         ScriptVm_DecodeOperand(vm, &decodedValue, &operandB);
         vm->operandDepth = 0;
         if (decodedValue != 0) break;
-        vm->instructionOffset += ((I *)instruction)->h2;
+        vm->instructionOffset += ((ScriptVmInstruction *)instruction)->immediate;
         goto top;
     case 32:
         ScriptVm_PopOperand(&operandB, vm);
         ScriptVm_DecodeOperand(vm, &decodedValue, &operandB);
         vm->operandDepth = 0;
         if (decodedValue == 0) break;
-        vm->instructionOffset += ((I *)instruction)->h2;
+        vm->instructionOffset += ((ScriptVmInstruction *)instruction)->immediate;
         goto top;
     case 33:
         vm->operandDepth = 0;
-        vm->instructionOffset += ((I *)instruction)->h2;
+        vm->instructionOffset += ((ScriptVmInstruction *)instruction)->immediate;
         goto top;
     case 34: {
         ScriptVm_PopOperand(&operandB, vm);
@@ -154,7 +131,7 @@ top:
             u8 *switchInstruction = instruction;
             s32 j = 0;
             for (;;) {
-                if (j >= ((volatile I *)switchInstruction)->h2) break;
+                if (j >= ((volatile ScriptVmInstruction *)switchInstruction)->immediate) break;
                 if (switchValue == *(s32 *)(switchInstruction + 4 + j * 8)) {
                     vm->instructionOffset += *(s32 *)(switchInstruction + 8 + j * 8);
                     goto top;
@@ -177,7 +154,7 @@ top:
         vm->loopCounter--;
         vm->operandDepth = 0;
         if (vm->loopCounter == 0) break;
-        vm->instructionOffset += ((I *)instruction)->h2;
+        vm->instructionOffset += ((ScriptVmInstruction *)instruction)->immediate;
         goto top;
     case 37:
         vm->valueStack[vm->valueStackTop++] = vm->loopCounter;
@@ -195,13 +172,13 @@ top:
         break;
     }
     case 40: {
-        s16 k;
-        k = vm->valueStackTop - 1;
-        vm->valueStackTop = k;
-        vm->operandDepth = vm->valueStack[k];
-        k = vm->valueStackTop - 1;
-        vm->valueStackTop = k;
-        vm->frameBase = vm->valueStack[k];
+        s16 stackIndex;
+        stackIndex = vm->valueStackTop - 1;
+        vm->valueStackTop = stackIndex;
+        vm->operandDepth = vm->valueStack[stackIndex];
+        stackIndex = vm->valueStackTop - 1;
+        vm->valueStackTop = stackIndex;
+        vm->frameBase = vm->valueStack[stackIndex];
         vm->valueStackTop = vm->valueStackTop - ((u32)(vm->operandDepth << 3) >> 2);
         MI_CpuCopy8(&vm->valueStack[vm->valueStackTop], vm, vm->operandDepth << 3);
         break;
@@ -235,12 +212,12 @@ top:
         resultOperand->value = vm->floatResultBits;
         break;
     case 45: {
-        s32 k;
+        s32 returnOffset;
         vm->valueStackTop--;
-        k = vm->valueStack[vm->valueStackTop];
-        if (k == 0) return vm->intResult;
-        vm->instructionOffset = k;
-        instruction = vm->program + k;
+        returnOffset = vm->valueStack[vm->valueStackTop];
+        if (returnOffset == 0) return vm->intResult;
+        vm->instructionOffset = returnOffset;
+        instruction = (u8 *)vm->program + returnOffset;
         break;
     }
     case 46:
@@ -271,14 +248,14 @@ top:
         goto top;
     case 49: {
         if (vm->nativeCallback == 0) break;
-        nativeFunctionId = ((I *)instruction)->h2;
+        nativeFunctionId = ((ScriptVmInstruction *)instruction)->immediate;
         r = vm->nativeCallback(vm, nativeFunctionId);
         if (r == 1) {
             s32 instructionLength;
-            if (((I *)instruction)->opcode != 0x22) {
-                instructionLength = ((I *)instruction)->byteLength;
+            if (((ScriptVmInstruction *)instruction)->opcode != 0x22) {
+                instructionLength = ((ScriptVmInstruction *)instruction)->byteLength;
             } else {
-                instructionLength = (((I *)instruction)->h2 - 1) * 8 + 12;
+                instructionLength = (((ScriptVmInstruction *)instruction)->immediate - 1) * 8 + 12;
             }
             vm->instructionOffset += instructionLength;
             return 1;
@@ -289,13 +266,13 @@ top:
     case 50:
         ScriptVm_PopOperand(&operandB, vm);
         ScriptVm_DecodeOperand(vm, &decodedValue, &operandB);
-        vm->valueStack[vm->valueStackTop + ((I *)instruction)->h2] = decodedValue;
+        vm->valueStack[vm->valueStackTop + ((ScriptVmInstruction *)instruction)->immediate] = decodedValue;
         break;
     case 51:
-        r = (s32)&vm->valueStack[vm->frameBase + ((I *)instruction)->h4];
+        r = (s32)&vm->valueStack[vm->frameBase + ((ScriptVmInstruction *)instruction)->variableIndex];
         resultOperand = &vm->operands[vm->operandDepth++];
         resultOperand->value = r;
-        switch (((I *)instruction)->h6) {
+        switch (((ScriptVmInstruction *)instruction)->variableType) {
         case 1: case 3: case 4:
             resultOperand->kind = 0x36;
             break;
@@ -305,10 +282,10 @@ top:
         }
         break;
     case 52:
-        r = (s32)&vm->globals[((I *)instruction)->h4];
+        r = (s32)&vm->globals[((ScriptVmInstruction *)instruction)->variableIndex];
         resultOperand = &vm->operands[vm->operandDepth++];
         resultOperand->value = r;
-        switch (((I *)instruction)->h6) {
+        switch (((ScriptVmInstruction *)instruction)->variableType) {
         case 1: case 3: case 4:
             resultOperand->kind = 0x36;
             break;
@@ -327,10 +304,10 @@ top:
     }
     {
         s32 instructionLength;
-        if (((I *)instruction)->opcode != 0x22) {
-            instructionLength = ((I *)instruction)->byteLength;
+        if (((ScriptVmInstruction *)instruction)->opcode != 0x22) {
+            instructionLength = ((ScriptVmInstruction *)instruction)->byteLength;
         } else {
-            instructionLength = (((I *)instruction)->h2 - 1) * 8 + 12;
+            instructionLength = (((ScriptVmInstruction *)instruction)->immediate - 1) * 8 + 12;
         }
         vm->instructionOffset += instructionLength;
     }

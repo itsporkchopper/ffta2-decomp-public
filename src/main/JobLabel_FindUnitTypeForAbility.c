@@ -1,9 +1,8 @@
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *JobLabel_GetUnitTypes(s32 a);
-extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
-extern s32 AbilityGroup_FindEntryIndex(s32 a, s32 b);
+extern s32 UnitData_GetProperty(s32 templateIndex, s32 unitTypeIndex, s32 propertyId);
+extern s32 AbilityGroup_FindEntryIndex(s32 abilityGroupId, s32 abilityId);
 
 s32 JobLabel_FindUnitTypeForAbility(s32 abilityId, s32 jobLabelId)
 {
@@ -14,7 +13,7 @@ s32 JobLabel_FindUnitTypeForAbility(s32 abilityId, s32 jobLabelId)
     u8 unitType;
     s32 r;
 
-    labelTypeData = (volatile u8 *)JobLabel_GetUnitTypes(jobLabelId);
+    labelTypeData = (volatile u8 *)JobLabel_GetUnitTypes(jobLabelId)->unitTypes;
     labelUnitTypes[0] = labelTypeData[0];
     labelUnitTypes[1] = labelTypeData[1];
     labelUnitTypes[2] = labelTypeData[2];

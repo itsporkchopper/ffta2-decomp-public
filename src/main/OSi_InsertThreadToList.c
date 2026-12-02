@@ -7,25 +7,25 @@ typedef struct T {
     u32 prio;
 } T;
 
-extern struct { u8 pad[0x2c]; T *head; } gOsThreadState;
+extern struct { u8 pad[0x2c]; T *threadList; } gOsThreadState;
 
-void OSi_InsertThreadToList(T *t)
+void OSi_InsertThreadToList(T *thread)
 {
     T *c;
     T *prev;
-    T *h;
+    T *threadList;
 
     prev = 0;
-    h = gOsThreadState.head;
-    c = h;
-    for (; c != 0 && c->prio < t->prio; c = c->next) {
+    threadList = gOsThreadState.threadList;
+    c = threadList;
+    for (; c != 0 && c->prio < thread->prio; c = c->next) {
         prev = c;
     }
     if (prev == 0) {
-        t->next = h;
-        gOsThreadState.head = t;
+        thread->next = threadList;
+        gOsThreadState.threadList = thread;
     } else {
-        t->next = prev->next;
-        prev->next = t;
+        thread->next = prev->next;
+        prev->next = thread;
     }
 }

@@ -1,20 +1,20 @@
 #include "types.h"
-typedef struct { u8 id; u8 p[0xb]; } E;
-typedef struct { u8 p0[0x3e]; u8 n; u8 p1[0x3d]; E *e; } Q;
-E *Scene3D_FindEnvironmentBoundsGroup(Q *q, u32 id)
+typedef struct { u8 id; u8 p[0xb]; } EnvironmentBoundsGroup;
+typedef struct { u8 p0[0x3e]; u8 boundsGroupCount; u8 p1[0x3d]; EnvironmentBoundsGroup *boundsGroups; } EnvironmentContextView;
+EnvironmentBoundsGroup *Scene3D_FindEnvironmentBoundsGroup(EnvironmentContextView *environmentContext, u32 boundsGroupId)
 {
     s32 i;
-    E *e;
+    EnvironmentBoundsGroup *boundsGroup;
     i = 0;
-    e = q->e;
+    boundsGroup = environmentContext->boundsGroups;
     goto c;
 b:
-    if (e->id == id) {
-        return e;
+    if (boundsGroup->id == boundsGroupId) {
+        return boundsGroup;
     }
     i++;
-    e++;
+    boundsGroup++;
 c:
-    if (i < ((volatile Q *)q)->n) goto b;
+    if (i < ((volatile EnvironmentContextView *)environmentContext)->boundsGroupCount) goto b;
     return 0;
 }

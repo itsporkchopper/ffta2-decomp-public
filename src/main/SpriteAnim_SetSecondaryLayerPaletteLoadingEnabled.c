@@ -1,9 +1,9 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-void SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(u8 *animation, s32 enabled)
+void SpriteAnim_SetSecondaryLayerPaletteLoadingEnabled(SpriteAnimation *animation, s32 enabled)
 {
-    *(u32 *)(animation + 0x144) &= ~0x10000;
+    animation->flags &= ~SPRITE_ANIMATION_FLAG_LAYER_PALETTES;
     if (enabled != 0) {
-        *(u32 *)(animation + 0x144) |= 0x10000;
+        animation->flags |= SPRITE_ANIMATION_FLAG_LAYER_PALETTES;
     }
 }

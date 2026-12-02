@@ -1,28 +1,26 @@
-#include "event_script_opcode.h"
-typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
-extern s32 Unit_ResolveSelector(u32 a);
-extern s32 Unit_GetProperty(s32 o, s32 m);
-extern void UnitActor_QueueWeaponTileAnimationByUnit(s32 o, u32 b, u32 c);
-extern void UnitActor_QueueAnimationWaitByUnit(s32 o);
-extern s32 Unit_GetDirection(s32 o);
-extern void UnitActor_QueueWeaponAnimationInDirectionByUnit(s32 o, s32 b);
-extern void UnitActor_HasFirstLayerEvent9ByUnit(void);
-static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
+#include "event_script_context.h"
+extern s32 Unit_ResolveSelector(u32 selector);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern void UnitActor_QueueWeaponTileAnimationByUnit(s32 unit, u32 targetTileX, u32 targetTileY);
+extern void UnitActor_QueueAnimationWaitByUnit(s32 unit);
+extern s32 Unit_GetDirection(s32 unit);
+extern void UnitActor_QueueWeaponAnimationInDirectionByUnit(s32 unit, s32 direction);
+extern s32 UnitActor_HasFirstLayerEvent9ByUnit(s32 unit);
+static inline BOOL z(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 s32 EventScript_OpQueueWeaponAnimation(EventScriptContext *opcodeContext, u8 *command) {
-    S *scriptView = (S *)opcodeContext;
-    s32 o = Unit_ResolveSelector(command[2]);
-    u32 m = command[3];
-    if (z(o)) return 0x10;
-    if ((m & 1) == 0) {
-        UnitActor_QueueWeaponTileAnimationByUnit(o, command[4], command[5]);
-        UnitActor_QueueAnimationWaitByUnit(o);
+    s32 unit = Unit_ResolveSelector(command[2]);
+    u32 targetAndWaitMode = command[3];
+    if (z(unit)) return 0x10;
+    if ((targetAndWaitMode & 1) == 0) {
+        UnitActor_QueueWeaponTileAnimationByUnit(unit, command[4], command[5]);
+        UnitActor_QueueAnimationWaitByUnit(unit);
     } else {
-        u32 r = command[4];
-        if (r == 0x1f) r = Unit_GetDirection(o);
-        UnitActor_QueueWeaponAnimationInDirectionByUnit(o, r);
-        UnitActor_QueueAnimationWaitByUnit(o);
+        u32 direction = command[4];
+        if (direction == 0x1f) direction = Unit_GetDirection(unit);
+        UnitActor_QueueWeaponAnimationInDirectionByUnit(unit, direction);
+        UnitActor_QueueAnimationWaitByUnit(unit);
     }
-    scriptView->f8 = o;
-    if (m >= 2) { scriptView->f1c = UnitActor_HasFirstLayerEvent9ByUnit; return 0x17; }
+    opcodeContext->waitValue = unit;
+    if (targetAndWaitMode >= 2) { opcodeContext->waitPredicate = UnitActor_HasFirstLayerEvent9ByUnit; return 0x17; }
     return 0x1c;
 }

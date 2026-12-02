@@ -1,12 +1,7 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Curve_InitAttachedPositionState(void *p, s32 a);
-extern void EfxTransform_UpdateAttachedPath(void *self, s32 a);
-
-typedef struct { u8 pad[0xf4]; u16 key; } S;
-
-void EfxTransform_InitAttachedPath(S *transform)
+s32 EfxTransform_InitAttachedPath(EfxTransformAttachmentState *transform)
 {
-    Curve_InitAttachedPositionState((u8 *)transform + 0xfc, transform->key);
-    EfxTransform_UpdateAttachedPath(transform, 0);
+    Curve_InitAttachedPositionState(&transform->firstAttachment, transform->key);
+    return EfxTransform_UpdateAttachedPath(transform, 0);
 }

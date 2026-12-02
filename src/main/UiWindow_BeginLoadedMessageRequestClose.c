@@ -1,16 +1,13 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
-    u8 p0[0x78];
-    u32 f78_0 : 7;
-    u32 f78_7 : 1;
-    u32 f78_r : 24;
+    UiObj base;
     u8 p1[0x27];
-    u8 fa3;
+    u8 requestLifecycleState;
     s32 fa4;
     u32 fa8_0 : 4;
-    s32 fa8_4 : 1;
-    u32 fa8_5 : 1;
+    s32 closeImmediately : 1;
+    u32 openingStatePollingEnabled : 1;
     u32 fa8_6 : 1;
     s32 fa8_7 : 1;
     u32 fa8_r : 24;
@@ -20,27 +17,27 @@ typedef struct {
     u8 pb6[2];
     u8 fb8[0xc];
     u8 fc4[0x18];
-    s32 fdc;
+    s32 messageWindowId;
     void *fe0;
-} O;
+} UiLoadedMessageRequestWindowView;
 
-extern void UiObj_HideTree(O *o);
-extern void UiWindow_SetLoadedRequestMessageId(O *o, u32 v);
-extern void Obj_RequestCloseIfNeeded(s32 h);
-extern void UiWindow_FinalizeLoadedMessageRequest(O *o);
+extern void UiObj_HideTree(UiLoadedMessageRequestWindowView *treeCursor);
+extern void UiWindow_SetLoadedRequestMessageId(UiLoadedMessageRequestWindowView *requestWindow, u32 messageId);
+extern void Obj_RequestCloseIfNeeded(s32 windowId);
+extern void UiWindow_FinalizeLoadedMessageRequest(UiLoadedMessageRequestWindowView *requestWindow);
 
-void UiWindow_BeginLoadedMessageRequestClose(O *o)
+void UiWindow_BeginLoadedMessageRequestClose(UiLoadedMessageRequestWindowView *requestWindow)
 {
-    if (o == 0) {
+    if (requestWindow == 0) {
         return;
     }
-    UiObj_HideTree(o);
-    UiWindow_SetLoadedRequestMessageId(o, 0xffff);
-    if (o->fa8_4) {
-        Obj_RequestCloseIfNeeded(o->fdc);
-        UiWindow_FinalizeLoadedMessageRequest(o);
-        o->fa8_4 = 0;
+    UiObj_HideTree(requestWindow);
+    UiWindow_SetLoadedRequestMessageId(requestWindow, 0xffff);
+    if (requestWindow->closeImmediately) {
+        Obj_RequestCloseIfNeeded(requestWindow->messageWindowId);
+        UiWindow_FinalizeLoadedMessageRequest(requestWindow);
+        requestWindow->closeImmediately = 0;
     }
-    o->fa8_5 = 0;
-    o->fa3 = 3;
+    requestWindow->openingStatePollingEnabled = 0;
+    requestWindow->requestLifecycleState = 3;
 }

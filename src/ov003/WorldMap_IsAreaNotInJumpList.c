@@ -1,17 +1,17 @@
-#include "types.h"
-extern u8 *gWorldMap;
+#include "world_map_state.h"
+extern WorldMapState *gWorldMap;
 #pragma opt_loop_invariants off
-u32 WorldMap_IsAreaNotInJumpList(s32 v)
+u32 WorldMap_IsAreaNotInJumpList(s32 areaId)
 {
     s32 i = 0;
-    u8 *s = gWorldMap;
+    WorldMapState *worldMap = gWorldMap;
     goto cond;
 body:
-    if (v == *(s8 *)(s + i + 0x8474)) {
+    if (areaId == worldMap->areaSelectionList[i]) {
         return 0;
     }
     i++;
 cond:
-    if (i < *(s32 *)(s + 0x8874)) goto body;
+    if (i < worldMap->areaSelectionCount) goto body;
     return 1;
 }

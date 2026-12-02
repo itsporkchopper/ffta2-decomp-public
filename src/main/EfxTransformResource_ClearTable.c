@@ -1,9 +1,6 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Mem_FreeAny(void *p);
-
-typedef struct { void **resources; } G;
-extern G *gEfxCurrentTransformResourceTableSlot;
+extern void Mem_FreeAny(void *ptr);
 
 void EfxTransformResource_ClearTable(void)
 {
@@ -18,5 +15,5 @@ body:
     }
     i++;
 cond:
-    if (i < 0x20) goto body;
+    if (i < EFX_TRANSFORM_RESOURCE_COUNT) goto body;
 }

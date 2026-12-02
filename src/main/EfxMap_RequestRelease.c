@@ -2,42 +2,44 @@
 
 typedef struct {
     u32 handle;
-    u32 f4;
-    u32 f8;
-    u32 fc;
-    u32 f10;
-    u32 f14;
+    u32 resourceId;
+    u32 resourceGroup;
+    u32 instance;
+    u32 loadRequest;
+    u32 resourceFileSize;
     u32 f18;
-} Slot;
+} EfxMapEntryView;
 
-extern Slot gEfxMapHandleEntries[8];
-extern s32 EfxMap_TryReleaseEntry(Slot *);
+extern EfxMapEntryView gEfxMapHandleEntries[8];
+extern s32 EfxMap_TryReleaseEntry(EfxMapEntryView *);
 
 #pragma opt_strength_reduction off
 s32 EfxMap_RequestRelease(u32 handle)
 {
-    s32 i;
-    Slot *entry;
-    Slot *d;
+    s32 handleEntryIndex;
+    s32 destinationIndex;
+    EfxMapEntryView *entry;
+    EfxMapEntryView *d;
 
     if (handle == 0) return 0;
-    i = 0;
+    handleEntryIndex = 0;
     goto c;
 b:
-    entry = &gEfxMapHandleEntries[i];
+    entry = &gEfxMapHandleEntries[handleEntryIndex];
     if (entry->handle == 0) return 0;
     if (entry->handle == handle) goto e;
-    i++;
+    handleEntryIndex++;
 c:
-    if (i < 8) goto b;
+    if (handleEntryIndex < 8) goto b;
 e:
-    if (i == 8) return 0;
+    if (handleEntryIndex == 8) return 0;
     if (EfxMap_TryReleaseEntry(entry) == 1) {
         goto c2;
     b2:
-        gEfxMapHandleEntries[i++] = gEfxMapHandleEntries[i];
+        destinationIndex = handleEntryIndex++;
+        gEfxMapHandleEntries[destinationIndex] = gEfxMapHandleEntries[handleEntryIndex];
     c2:
-        if (i < 7) goto b2;
+        if (handleEntryIndex < 7) goto b2;
         gEfxMapHandleEntries[7].handle = 0;
     }
     return 1;

@@ -1,19 +1,17 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct N { struct N *next; } N;
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
 
-extern N *Battle_GetCurrentAiActionList(void *);
-
-N *Battle_GetAiActionCandidateByIndex(void *a, s32 idx)
+AiActionCandidate *Battle_GetAiActionCandidateByIndex(UnitAiRuntime *aiContext, s32 candidateIndex)
 {
-    N *n = Battle_GetCurrentAiActionList(a)->next;
+    AiActionCandidate *actionCandidate = Battle_GetCurrentAiActionList(aiContext)->head;
     s32 i = 0;
     goto cond;
 body:
-    if (i == idx) return n;
-    n = n->next;
+    if (i == candidateIndex) return actionCandidate;
+    actionCandidate = actionCandidate->next;
     i++;
 cond:
-    if (n != 0) goto body;
+    if (actionCandidate != 0) goto body;
     return 0;
 }

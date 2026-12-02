@@ -2,10 +2,10 @@
 
 typedef struct {
     u8 pad[0x18];
-    u32 f18;
-} T;
+    u32 locked;
+} PowerManagementState;
 
-extern T gPowerManagementState;
+extern PowerManagementState gPowerManagementState;
 extern u32 gPowerWorkLock;
 extern s32 OS_GetCpsrIrq(void);
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
@@ -13,7 +13,7 @@ extern void PXIi_HandlerRecvFifoNotEmpty(void);
 void PMi_WaitBusy(void)
 {
     u32 *q = &gPowerWorkLock;
-    if (gPowerManagementState.f18 == 0) {
+    if (gPowerManagementState.locked == 0) {
         return;
     }
     do {

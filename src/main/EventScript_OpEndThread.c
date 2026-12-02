@@ -1,5 +1,4 @@
-#include "event_script_opcode.h"
-extern void EventScript_DetachThread(u32 p);
+#include "event_script_task.h"
+#include "event_script_context.h"
 s32 EventScript_OpEndThread(EventScriptContext *opcodeContext, u8 *command) {
-    u32 *scriptView = (u32 *)opcodeContext;
-    EventScript_DetachThread(scriptView[1]); return 0x2d; }
+    EventScript_DetachThread(opcodeContext->task); return 0x2d; }

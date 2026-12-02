@@ -1,4 +1,5 @@
-#include "types.h"
+#include "menu_graphics_unit_strip_storage.h"
+#include "sub_oam.h"
 #pragma opt_propagation off
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
@@ -11,9 +12,8 @@ extern void MenuGraphics_DestroySubDisplayMessageTextIfValid(void *);
 extern void MenuGraphics_QueueSubBg1TilePairUpdate(void);
 extern void ResourceHeap_Free(s32, s32);
 extern void SubOam_ClearRange(s32, s32);
-extern u32 SubOam_GetBuffer(void);
-extern void DC_FlushRange(u32, u32);
-extern void GXS_LoadOAM(u32, u32, u32);
+extern void DC_FlushRange(void *, u32);
+extern void GXS_LoadOAM(void *, u32, u32);
 extern s32 MenuGraphics_RequestSharedSubDisplayRelease(void);
 extern void MenuGraphics_ReleaseCachedResourceCopies(void);
 extern void MenuGraphics_ClearUnitStripTextObjects(void);
@@ -23,8 +23,6 @@ typedef struct { u32 pad[18]; s32 shutdownFadeCheckPending; } MenuGraphicsShutdo
 extern MenuGraphicsShutdownTextControlPrefixView gMenuGraphicsLowerSubDisplayTextObjectId;
 extern char gMenuGraphicsUpperLabelTextObjectId[];
 extern char gMenuGraphicsMessageLineTextObjectId[];
-typedef struct { u8 pad[0x1b0]; u32 stripState; } MenuGraphicsShutdownUnitStripPrefixView;
-extern MenuGraphicsShutdownUnitStripPrefixView gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 
 s32 MenuGraphics_PollShutdownAfterFade(void)
 {
@@ -60,7 +58,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     MenuGraphics_ClearUnitStripTextObjects();
     {
     MenuGraphicsShutdownSubDisplayPrefixView *subDisplayState;
-    MenuGraphicsShutdownUnitStripPrefixView *unitStripState;
+    MenuGraphicsUnitStripStorage *unitStripState;
     MenuGraphicsShutdownTextControlPrefixView *shutdownControl;
     s32 z;
     s32 one;
@@ -70,7 +68,7 @@ s32 MenuGraphics_PollShutdownAfterFade(void)
     shutdownControl = &gMenuGraphicsLowerSubDisplayTextObjectId;
     one = 1;
     subDisplayState->subDisplayState = z;
-    unitStripState->stripState = z;
+    unitStripState->motion.stripState = z;
     shutdownControl->shutdownFadeCheckPending = one;
     return one;
     }

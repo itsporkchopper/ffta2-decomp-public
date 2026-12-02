@@ -1,21 +1,22 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "save_data.h"
+extern BattleContext *Battle_GetContext(void);
 extern void *BattleMapObject_GetEntryListHead(void *);
-extern s32 BattleMapObject_GetTileData(void *);
+extern SaveMapObjectTileData *BattleMapObject_GetTileData(void *);
 extern void *BattleMapObject_GetNextEntry(void *);
 extern void BattleMapObject_UnlinkEntry(void *, void *);
-void BattleMapObject_UnlinkByTileData(s32 a)
+void BattleMapObject_UnlinkByTileData(SaveMapObjectTileData *targetTileData)
 {
-    s32 t;
-    void *p = BattleMapObject_GetEntryListHead(Battle_GetContext() + 0x328 + 0xc400);
+    SaveMapObjectTileData *tileData;
+    void *entry = BattleMapObject_GetEntryListHead(Battle_GetContext()->mapObjectManager);
     goto cond;
 body:
-    t = BattleMapObject_GetTileData(p);
-    if (t == a) {
-        BattleMapObject_UnlinkEntry(Battle_GetContext() + 0x328 + 0xc400, p);
+    tileData = BattleMapObject_GetTileData(entry);
+    if (tileData == targetTileData) {
+        BattleMapObject_UnlinkEntry(Battle_GetContext()->mapObjectManager, entry);
         return;
     }
-    p = BattleMapObject_GetNextEntry(p);
+    entry = BattleMapObject_GetNextEntry(entry);
 cond:
-    if (p != 0) goto body;
+    if (entry != 0) goto body;
 }

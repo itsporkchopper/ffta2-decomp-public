@@ -1,8 +1,8 @@
 #include "types.h"
 
-void NNS_SndPlayerSetInitialVolume(u8 **p, u32 v)
+void NNS_SndPlayerSetInitialVolume(u8 **handle, u32 initialVolume)
 {
-    if (((void *volatile *)p)[0] != 0) {
-        p[0][0x40] = v;
+    if (((void *volatile *)handle)[0] != 0) {
+        handle[0][0x40] = initialVolume;
     }
 }

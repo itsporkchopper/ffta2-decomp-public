@@ -5,6 +5,7 @@
     .global Task_ReturnToSchedulerForRestart
     .global Task_SwitchResumeContext
     .global Task_ResumeTrampoline
+    .global Task_ResumeTrampolineReturn
     .global Task_SaveContextAndYieldToScheduler
     .global Thread_CallOnStackWithArgumentArray
     .arm
@@ -21,6 +22,7 @@ Task_ResumeTrampoline:
     ldr lr, [pc, #0x88]
     mov r0, r5
     mov pc, r4
+Task_ResumeTrampolineReturn:
     ldr r12, [pc, #0x80]
     mov r0, #0x0
     b .L_0201dea8

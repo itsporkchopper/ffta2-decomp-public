@@ -1,31 +1,31 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u32 x, y; } P;
-void Array_InterpolateWordPairs(P *a, P *b, P *out, s32 n, s32 t) {
+typedef struct { u32 x, y; } WordPair;
+void Array_InterpolateWordPairs(WordPair *firstPairs, WordPair *secondPairs, WordPair *out, s32 pairCount, s32 firstWeight) {
     s32 i;
-    u32 u;
-    u32 bx, by;
-    u32 ax, ay;
-    s32 x, y;
+    u32 secondWeight;
+    u32 secondX, secondY;
+    u32 firstX, firstY;
+    s32 blendedX, blendedY;
     i = 0;
-    u = 0x1000 - t;
+    secondWeight = 0x1000 - firstWeight;
     goto cond;
 body:
-    bx = b->x;
-    ax = a->x;
-    x = ax * t;
-    x = bx * u + x;
-    ay = a->y;
-    by = b->y;
-    y = ay * t;
-    y = by * u + y;
-    out->x = x >> 12;
-    out->y = y >> 12;
+    secondX = secondPairs->x;
+    firstX = firstPairs->x;
+    blendedX = firstX * firstWeight;
+    blendedX = secondX * secondWeight + blendedX;
+    firstY = firstPairs->y;
+    secondY = secondPairs->y;
+    blendedY = firstY * firstWeight;
+    blendedY = secondY * secondWeight + blendedY;
+    out->x = blendedX >> 12;
+    out->y = blendedY >> 12;
     i++;
-    a++;
-    b++;
+    firstPairs++;
+    secondPairs++;
     out++;
 cond:
-    if (i < n) goto body;
+    if (i < pairCount) goto body;
 }
 

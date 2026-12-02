@@ -1,57 +1,56 @@
-#include "types.h"
-typedef struct { u8 pad[0x5a]; u8 f5a; } H;
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinFadeOutAndRemoveUnitArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern H *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void UnitActor_SetAlpha(void *p, s32 a);
-extern s32 UiWindow_GetSharedMessageWindowUnit(s32 a);
-extern s32 UiWindow_GetSharedMessageWindowState(s32 a);
-extern void Battle_SetUnitWindowSelection(s32 a, s32 b, s32 c, s32 d);
-extern void UnitActor_Release(u8 *p, void *h);
-extern void Unit_RemoveFromBattle(s32 a);
-s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *self, u32 functionId)
+extern BattleContext *Battle_GetContext(void);
+extern UnitActor *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void UnitActor_SetAlpha(void *actor, s32 alpha);
+extern s32 UiWindow_GetSharedMessageWindowUnit(s32 windowId);
+extern s32 UiWindow_GetSharedMessageWindowState(s32 windowId);
+extern void Battle_SetUnitWindowSelection(s32 unit, s32 requestUnitSelection, s32 windowIndex, s32 selectionDescriptor);
+extern void UnitActor_Release(u8 *actorManager, void *actor);
+extern void Unit_RemoveFromBattle(s32 unit);
+s32 ScriptBuiltin_FadeOutAndRemoveUnit(void *vm, u32 functionId)
 {
-    s32 a, b;
-    H *h;
-    s32 v, i, t, z;
-    s32 r;
-    ScriptVm_ReadArguments(self, gScriptBuiltinFadeOutAndRemoveUnitArgumentFormat, &a, &b);
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    v = h->f5a;
-    if (h != 0) {
+    s32 unit, alphaStep;
+    UnitActor *unitActor;
+    s32 v, windowIndex, t, z;
+    s32 windowUnit;
+    ScriptVm_ReadArguments(vm, gScriptBuiltinFadeOutAndRemoveUnitArgumentFormat, &unit, &alphaStep);
+    unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    v = unitActor->alpha;
+    if (unitActor != 0) {
         t = 1;
     w:
-        v -= b;
+        v -= alphaStep;
         if (v > 0) {
-            UnitActor_SetAlpha(h, (u8)v);
-            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            UnitActor_SetAlpha(unitActor, (u8)v);
+            Battle_GetContext()->task->yield(t);
             goto w;
         }
-        i = 0;
+        windowIndex = 0;
         t = 1;
         z = 0;
         v = 1;
         goto cond;
     body:
-        r = UiWindow_GetSharedMessageWindowUnit(i);
-        if (r != 0 && r == a) {
-            if (UiWindow_GetSharedMessageWindowState(i) != 6 && UiWindow_GetSharedMessageWindowState(i) != 0) {
-                Battle_SetUnitWindowSelection(z, z, i, z);
-                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(v);
+        windowUnit = UiWindow_GetSharedMessageWindowUnit(windowIndex);
+        if (windowUnit != 0 && windowUnit == unit) {
+            if (UiWindow_GetSharedMessageWindowState(windowIndex) != 6 && UiWindow_GetSharedMessageWindowState(windowIndex) != 0) {
+                Battle_SetUnitWindowSelection(z, z, windowIndex, z);
+                Battle_GetContext()->task->yield(v);
             }
         w2:
-            if (UiWindow_GetSharedMessageWindowState(i) != 6 && UiWindow_GetSharedMessageWindowState(i) != 0) {
-                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            if (UiWindow_GetSharedMessageWindowState(windowIndex) != 6 && UiWindow_GetSharedMessageWindowState(windowIndex) != 0) {
+                Battle_GetContext()->task->yield(t);
                 goto w2;
             }
         }
-        i++;
+        windowIndex++;
     cond:
-        if (i < 2) goto body;
-        UnitActor_Release(Battle_GetContext() + 0x1b8 + 0x9c00, h);
-        Unit_RemoveFromBattle(a);
+        if (windowIndex < 2) goto body;
+        UnitActor_Release((u8 *)&Battle_GetContext()->actorManager, unitActor);
+        Unit_RemoveFromBattle(unit);
     }
     return 2;
 }

@@ -2,37 +2,37 @@
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-    u16 h4e;
-    u16 h50;
-} Q;
+    u16 equippedItemIds[5];
+    u16 equippedRAbilityId;
+    u16 equippedPAbilityId;
+} PartyMenuEntryUnitView;
 
 typedef struct {
-    Q *q;
+    PartyMenuEntryUnitView *unit;
     u8 pad4[0x5c - 4];
-    u16 h5c[5];
-    u16 h66;
-    u16 h68;
-    u16 h6a;
-} P;
+    u16 snapshotEquippedItemIds[5];
+    u16 changedSlotMask;
+    u16 snapshotEquippedRAbilityId;
+    u16 snapshotEquippedPAbilityId;
+} PartyMenuEntryAccess;
 
-extern void PartyMenu_ReleaseChangedEquipmentItem(P *, s32, s32);
+extern void PartyMenu_ReleaseChangedEquipmentItem(PartyMenuEntryAccess *, s32, s32);
 
-void PartyMenu_RestoreEntryEquipmentSnapshot(P *p, s32 flag) {
-    Q *q = p->q;
+void PartyMenu_RestoreEntryEquipmentSnapshot(PartyMenuEntryAccess *entry, s32 flag) {
+    PartyMenuEntryUnitView *unit = entry->unit;
     s32 i;
-    if (q == 0) {
+    if (unit == 0) {
         return;
     }
     i = 0;
     goto c;
 b:
-    PartyMenu_ReleaseChangedEquipmentItem(p, (u8)i, flag);
-    q->h44[i] = p->h5c[i];
+    PartyMenu_ReleaseChangedEquipmentItem(entry, (u8)i, flag);
+    unit->equippedItemIds[i] = entry->snapshotEquippedItemIds[i];
     i++;
 c:
     if (i < 5) goto b;
-    p->h66 = 0;
-    q->h4e = p->h68;
-    q->h50 = p->h6a;
+    entry->changedSlotMask = 0;
+    unit->equippedRAbilityId = entry->snapshotEquippedRAbilityId;
+    unit->equippedPAbilityId = entry->snapshotEquippedPAbilityId;
 }

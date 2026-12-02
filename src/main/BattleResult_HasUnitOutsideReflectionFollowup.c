@@ -1,17 +1,16 @@
-#include "types.h"
-typedef struct { u8 pad[0x10]; u32 f10; u8 pad2[7]; u8 pad3 : 6; u8 f : 1; } N;
-extern N *Battle_GetPrimaryActionUnitList(u32 a);
-extern N *Battle_GetNextActionUnitEntry(u32 a, N *n);
-s32 BattleResult_HasUnitOutsideReflectionFollowup(u32 a, u32 b)
+#include "battle_action.h"
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(u32 actionResultNode);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(u32 actionResultNode, BattleUnitResult *n);
+s32 BattleResult_HasUnitOutsideReflectionFollowup(u32 actionResultNode, u32 unit)
 {
-    s32 f = 0;
-    N *n = Battle_GetPrimaryActionUnitList(a);
+    s32 previousEntryReflected = 0;
+    BattleUnitResult *unitResult = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto cond;
 body:
-    if (f == 0 && n->f10 == b) return 1;
-    if (n->f) f = 1; else f = 0;
-    n = Battle_GetNextActionUnitEntry(a, n);
+    if (previousEntryReflected == 0 && unitResult->unit == unit) return 1;
+    if (unitResult->reflectionRequested) previousEntryReflected = 1; else previousEntryReflected = 0;
+    unitResult = Battle_GetNextActionUnitEntry(actionResultNode, unitResult);
 cond:
-    if (n != 0) goto body;
+    if (unitResult != 0) goto body;
     return 0;
 }

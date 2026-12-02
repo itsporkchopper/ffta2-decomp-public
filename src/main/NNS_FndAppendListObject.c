@@ -14,18 +14,18 @@ typedef struct {
 
 extern void FndList_SetFirstObject(List *l, u8 *obj);
 
-void NNS_FndAppendListObject(List *l, u8 *obj)
+void NNS_FndAppendListObject(List *list, u8 *obj)
 {
     Link *k;
 
-    if (l->head == 0) {
-        FndList_SetFirstObject(l, obj);
+    if (list->head == 0) {
+        FndList_SetFirstObject(list, obj);
         return;
     }
-    k = (Link *)(obj + l->offset);
-    k->prev = l->tail;
+    k = (Link *)(obj + list->offset);
+    k->prev = list->tail;
     k->next = 0;
-    ((Link *)(l->tail + l->offset))->next = obj;
-    l->tail = obj;
-    l->count++;
+    ((Link *)(list->tail + list->offset))->next = obj;
+    list->tail = obj;
+    list->count++;
 }

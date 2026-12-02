@@ -1,26 +1,26 @@
-#include "types.h"
+#include "unit_data.h"
+#include "battle_context.h"
 
-typedef struct O {
+typedef struct UnitOrderRecord {
     u32 id;
-    s16 h4;
-    u8 b6, b7, b8, b9, ba;
-} O;
+    s16 readiness;
+    u8 flag16Counter, flag17Counter, flag18Counter, flag4Set, isCurrentUnit;
+} UnitOrderRecord;
 
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Unit_TestFlag(s32 a, s32 b);
-extern u8 *Battle_GetContext(void);
-extern u8 *SystemData_GetUnitFlagRecord(s32 a);
-extern s32 Unit_GetFlagCounterIfSet(s32 a, s32 b, s32 c);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Unit_TestFlag(s32 unit, s32 flagIndex);
+extern BattleContext *Battle_GetContext(void);
+extern s32 Unit_GetFlagCounterIfSet(s32 unit, s32 flagIndex, s32 counterIndex);
 
-void Battle_InitializeUnitOrderRecord(O *o, s32 id)
+void Battle_InitializeUnitOrderRecord(UnitOrderRecord *orderRecord, s32 unit)
 {
-    s32 t;
-    o->id = id;
-    o->h4 = Unit_GetBattleSlotProperty(id, 0x32);
-    o->b9 = Unit_TestFlag(id, 4);
-    t = *(s32 *)(Battle_GetContext() + 0xc918);
-    o->ba = (t == id);
-    o->b6 = Unit_GetFlagCounterIfSet(id, 0x16, SystemData_GetUnitFlagRecord(0x16)[7]);
-    o->b7 = Unit_GetFlagCounterIfSet(id, 0x17, SystemData_GetUnitFlagRecord(0x17)[7]);
-    o->b8 = Unit_GetFlagCounterIfSet(id, 0x18, SystemData_GetUnitFlagRecord(0x18)[7]);
+    s32 currentUnit;
+    orderRecord->id = unit;
+    orderRecord->readiness = Unit_GetBattleSlotProperty(unit, 0x32);
+    orderRecord->flag4Set = Unit_TestFlag(unit, 4);
+    currentUnit = Battle_GetContext()->currentUnit;
+    orderRecord->isCurrentUnit = (currentUnit == unit);
+    orderRecord->flag16Counter = Unit_GetFlagCounterIfSet(unit, 0x16, SystemData_GetUnitFlagRecord(0x16)->counterIndex);
+    orderRecord->flag17Counter = Unit_GetFlagCounterIfSet(unit, 0x17, SystemData_GetUnitFlagRecord(0x17)->counterIndex);
+    orderRecord->flag18Counter = Unit_GetFlagCounterIfSet(unit, 0x18, SystemData_GetUnitFlagRecord(0x18)->counterIndex);
 }

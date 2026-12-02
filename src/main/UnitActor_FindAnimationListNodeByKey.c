@@ -1,15 +1,14 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-typedef struct { u8 pad[0xc]; u32 fc; } I;
-typedef struct N { struct N *next; u8 pad[0xc]; I *p10; } N;
-
-N *UnitActor_FindAnimationListNodeByKey(N *n, u32 v)
+UnitActorAnimationCacheEntry *UnitActor_FindAnimationListNodeByKey(UnitActorAnimationCacheEntry *entry, u32 key)
 {
     goto cond;
 body:
-    if (n->p10 != 0 && n->p10->fc == v) return n;
-    n = n->next;
+    if (entry->animation != 0 && entry->animation->cacheKey == key) return entry;
+    entry = entry->next;
 cond:
-    if (n != 0) goto body;
+    if (entry != 0) goto body;
     return 0;
 }

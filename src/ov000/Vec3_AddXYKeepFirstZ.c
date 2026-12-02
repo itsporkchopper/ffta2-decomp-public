@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } V3;
 
-void Vec3_AddXYKeepFirstZ(V3 *o, V3 *a, V3 *b)
+void Vec3_AddXYKeepFirstZ(V3 *vectorOut, V3 *firstVector, V3 *xyOffsetVector)
 {
-    o->x = a->x + b->x;
-    o->y = a->y + b->y;
-    o->z = a->z;
+    vectorOut->x = firstVector->x + xyOffsetVector->x;
+    vectorOut->y = firstVector->y + xyOffsetVector->y;
+    vectorOut->z = firstVector->z;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 MenuWidget_IsClosed(void *a);
-extern void UiObj_Destroy(void *a);
+extern s32 MenuWidget_IsClosed(void *widget);
+extern void UiObj_Destroy(void *object);
 
 void *MenuWidget_PollClosedObject(void *object)
 {

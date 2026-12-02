@@ -1,7 +1,7 @@
-#include "types.h"
-extern void UiObj_SetHitTestEnabled(u32 a);
-void MenuWidget_SetListHitTestEnabled(u8 *a)
+#include "menu_widget_kinds.h"
+extern void UiObj_SetHitTestEnabled(struct UiList *object, u8 enabled);
+void MenuWidget_SetListHitTestEnabled(MenuWidgetContentLists *contentLists, u8 enabled)
 {
-    if (a == 0) return;
-    UiObj_SetHitTestEnabled(*(u32 *)(a + 0x3f0));
+    if (contentLists == 0) return;
+    UiObj_SetHitTestEnabled(contentLists->previewList, enabled);
 }

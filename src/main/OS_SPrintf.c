@@ -1,4 +1,5 @@
 #include "types.h"
+#include "os_printf.h"
 
 extern int OS_VSPrintf(char *buf, const char *fmt, char *va);
 

@@ -1,10 +1,9 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u8 *auxGraphics; } G;
-extern G gAuction;
-typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f : 1; } F;
-typedef struct { u8 pad[0xc]; void (*yieldCallback)(int); } C;
-extern F *Auction_GetSavedState(void);
+extern AuctionControl gAuction;
+#include "save_data.h"
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(int); } AuctionResourceLoaderTaskPrefixView;
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern int MenuGraphics_FinishSpriteLoad(void *);
 extern int MenuGraphics_FinishResourceLoad(void *);
 extern void MenuGraphics_QueueSubObjTextures(void *);
@@ -12,22 +11,22 @@ extern void MenuGraphics_QueueSubObjPalette(void *);
 extern int MenuGraphics_PollSpriteTextureTransfer(void *);
 extern int MenuGraphics_PollPaletteTransfer(void *);
 
-void Auction_FinishAuxGraphicsLoad(C *task)
+void Auction_FinishAuxGraphicsLoad(AuctionResourceLoaderTaskPrefixView *task)
 {
-    if (Auction_GetSavedState()->f) return;
+    if (((u32)Auction_GetSavedState()->flagBytes[5] << 27) >> 31) return;
     {
         int one = 1;
         for (;;) {
-            if (MenuGraphics_FinishSpriteLoad(gAuction.auxGraphics) && MenuGraphics_FinishResourceLoad(gAuction.auxGraphics + 0x28)) break;
+            if (MenuGraphics_FinishSpriteLoad(&gAuction.auxGraphics->sprites) && MenuGraphics_FinishResourceLoad(&gAuction.auxGraphics->palette)) break;
             task->yieldCallback(one);
         }
     }
-    MenuGraphics_QueueSubObjTextures(gAuction.auxGraphics);
-    MenuGraphics_QueueSubObjPalette(gAuction.auxGraphics + 0x28);
+    MenuGraphics_QueueSubObjTextures(&gAuction.auxGraphics->sprites);
+    MenuGraphics_QueueSubObjPalette(&gAuction.auxGraphics->palette);
     {
         int one = 1;
         for (;;) {
-            if (MenuGraphics_PollSpriteTextureTransfer(gAuction.auxGraphics) && MenuGraphics_PollPaletteTransfer(gAuction.auxGraphics + 0x28)) break;
+            if (MenuGraphics_PollSpriteTextureTransfer(&gAuction.auxGraphics->sprites) && MenuGraphics_PollPaletteTransfer(&gAuction.auxGraphics->palette)) break;
             task->yieldCallback(one);
         }
     }

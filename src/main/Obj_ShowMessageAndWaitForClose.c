@@ -3,14 +3,14 @@
 typedef struct MessageWindowTaskCallbackView { u8 pad[0xc]; void (*yieldCallback)(u32); } MessageWindowTaskCallbackView;
 typedef struct MessageWindowCreationParameters {
     u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle; u16 xPlacementOperand; u16 yPlacementOperand; u32 f14; u32 titleSelector; u32 revealDelayMode;
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 b4 : 1; u32 nonChoicePageAdvanceEnabled : 1; u32 backgroundQuadEnabled : 1; u32 rest : 25;
+    u32 openSoundSuppressed : 1; u32 closeSoundSuppressed : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 b4 : 1; u32 nonChoicePageAdvanceEnabled : 1; u32 backgroundQuadEnabled : 1; u32 rest : 25;
 } MessageWindowCreationParameters;
 typedef struct CopiedMessageRecordView { u32 messageRecordWords[4]; } CopiedMessageRecordView;
 
 extern void Msg_CopyRecord(u16 messageId, CopiedMessageRecordView *recordOut);
 extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
 extern u32 Obj_CreateMessageWindow(MessageWindowCreationParameters *parameters, CopiedMessageRecordView *messageRecord);
-extern void Obj_RequestOpenById(void);
+extern void Obj_RequestOpenById(s32 objectId);
 extern u32 Obj_GetStateById(u32 windowId);
 extern void Obj_RequestCloseById(u32 windowId);
 
@@ -39,8 +39,8 @@ void Obj_ShowMessageAndWaitForClose(MessageWindowTaskCallbackView *task, u32 mes
     windowParameters.verticalAnchorMode = 0;
     windowParameters.xPlacementOperand = 0x7fff;
     windowParameters.textAdvanceInputSuppressed = 1;
-    windowParameters.b0 = 0;
-    windowParameters.b1 = 0;
+    windowParameters.openSoundSuppressed = 0;
+    windowParameters.closeSoundSuppressed = 0;
     windowParameters.backgroundQuadEnabled = backgroundQuadEnabled;
     windowParameters.sizeMode = 1;
     windowParameters.transitionMode = 1;
@@ -52,7 +52,7 @@ void Obj_ShowMessageAndWaitForClose(MessageWindowTaskCallbackView *task, u32 mes
     }
     if (titleSelector != 0) windowParameters.titleSelector = titleSelector;
     windowId = Obj_CreateMessageWindow(&windowParameters, &messageRecord);
-    Obj_RequestOpenById();
+    Obj_RequestOpenById(windowId);
     if (textControllerAdvanceRequested == 0) {
         for (;;) {
             if (Obj_GetStateById(windowId) == 2) break;

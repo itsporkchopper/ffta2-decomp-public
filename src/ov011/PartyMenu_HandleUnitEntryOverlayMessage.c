@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 gPartyMenuEntryTextureName[];
+extern char gPartyMenuEntryTextureName[];
 extern void *UiTexture_FindByName(void *);
 extern u8 *UiTexture_GetRect(void *, s32);
 extern void Map_GetViewPosition(void *, void *);
@@ -63,3 +63,5 @@ cond:
     }
     return 0;
 }
+
+char gPartyMenuEntryTextureName[12] = "Hensei_4bit";

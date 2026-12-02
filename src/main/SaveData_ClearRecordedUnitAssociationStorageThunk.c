@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 SaveData_ClearRecordedUnitAssociationStorage(u32 a);
-u32 SaveData_ClearRecordedUnitAssociationStorageThunk(u32 a)
+extern void SaveData_ClearRecordedUnitAssociationStorage(void);
+void SaveData_ClearRecordedUnitAssociationStorageThunk(void)
 {
-    return SaveData_ClearRecordedUnitAssociationStorage(a);
+    SaveData_ClearRecordedUnitAssociationStorage();
 }

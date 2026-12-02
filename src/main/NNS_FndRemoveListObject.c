@@ -12,25 +12,25 @@ typedef struct {
     u8 *next;
 } Link;
 
-void NNS_FndRemoveListObject(List *l, u8 *obj)
+void NNS_FndRemoveListObject(List *list, u8 *obj)
 {
-    u32 off = l->offset;
+    u32 off = list->offset;
     Link *k = (Link *)(obj + off);
-    u8 *p = k->prev;
+    u8 *prev = k->prev;
     u8 *n;
 
-    if (p == 0) {
-        l->head = k->next;
+    if (prev == 0) {
+        list->head = k->next;
     } else {
-        ((Link *)(p + off))->next = k->next;
+        ((Link *)(prev + off))->next = k->next;
     }
     n = k->next;
     if (n == 0) {
-        l->tail = k->prev;
+        list->tail = k->prev;
     } else {
-        ((Link *)(n + l->offset))->prev = k->prev;
+        ((Link *)(n + list->offset))->prev = k->prev;
     }
     k->prev = 0;
     k->next = 0;
-    l->count--;
+    list->count--;
 }

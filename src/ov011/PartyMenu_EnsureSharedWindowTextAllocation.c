@@ -1,15 +1,10 @@
-#include "types.h"
+#include "party_menu.h"
 
-typedef struct {
-    u8 pad0[0x5e4];
-    s32 w5e4;
-} Self;
+extern u32 Heap_AllocById(s32 heapIndex, u32 sizeBytes);
+extern void UiWindow_SetSharedTextAllocation(s32 sharedTextAllocation);
 
-extern s32 Heap_AllocById(s32, s32);
-extern void UiWindow_SetSharedTextAllocation(void);
-
-void PartyMenu_EnsureSharedWindowTextAllocation(Self *self) {
-    if (self->w5e4 != -1) return;
-    self->w5e4 = Heap_AllocById(1, 0x800);
-    UiWindow_SetSharedTextAllocation();
+void PartyMenu_EnsureSharedWindowTextAllocation(PartyMenuContext *self) {
+    if (self->sharedWindowTextAllocation != -1) return;
+    self->sharedWindowTextAllocation = (s32)Heap_AllocById(1, 0x800);
+    UiWindow_SetSharedTextAllocation(self->sharedWindowTextAllocation);
 }

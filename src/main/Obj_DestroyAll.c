@@ -1,46 +1,43 @@
-#include "types.h"
-typedef struct Obj Obj;
-struct Obj { s32 pad0; Obj *next; s32 id; s32 type; };
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern void Obj_ReleaseMessageWindowResources(Obj *o);
-extern void Obj_ReleaseFramedWindowResources(Obj *o);
-extern void Obj_ReleaseListResources(Obj *o);
-extern void Obj_FreeSubBgCharacterTiles(Obj *o, s32 f);
-extern void DList_RemoveAndFree(Obj *o, List *l);
-extern void DList_Remove(Obj *o, List *l);
-extern void ResourceHeap_Free(s32 a, Obj *o);
+#include "obj_window.h"
+
+extern ObjWindowManager gObjManager;
+extern void Obj_ReleaseMessageWindowResources(ObjWindow *window);
+extern void Obj_ReleaseFramedWindowResources(ObjWindow *window);
+extern void Obj_ReleaseListResources(ObjWindow *listWindow);
+extern void Obj_FreeSubBgCharacterTiles(ObjWindow *tileTextObject, s32 flag);
+extern void DList_RemoveAndFree(ObjWindow *n, ObjWindowList *l);
+extern void DList_Remove(ObjWindow *n, ObjWindowList *l);
+extern void ResourceHeap_Free(s32 heapId, ObjWindow *address);
 void Obj_DestroyAll(void)
 {
-    Obj *o;
-    Obj *next;
-    if (gObjManager.list == 0) return;
-    o = gObjManager.list->head;
+    ObjWindow *object;
+    ObjWindow *nextObject;
+    if (gObjManager.objectList == 0) return;
+    object = gObjManager.objectList->head;
     goto cond;
 body:
-    next = o->next;
-    switch (o->type) {
+    nextObject = object->next;
+    switch (object->kind) {
     case 0:
-        Obj_ReleaseMessageWindowResources(o);
-        DList_RemoveAndFree(o, gObjManager.list);
+        Obj_ReleaseMessageWindowResources(object);
+        DList_RemoveAndFree(object, gObjManager.objectList);
         break;
     case 1:
-        Obj_ReleaseFramedWindowResources(o);
-        DList_RemoveAndFree(o, gObjManager.list);
+        Obj_ReleaseFramedWindowResources(object);
+        DList_RemoveAndFree(object, gObjManager.objectList);
         break;
     case 2:
-        Obj_ReleaseListResources(o);
-        DList_RemoveAndFree(o, gObjManager.list);
+        Obj_ReleaseListResources(object);
+        DList_RemoveAndFree(object, gObjManager.objectList);
         break;
     case 3:
-        Obj_FreeSubBgCharacterTiles(o, 0);
-        DList_Remove(o, gObjManager.list);
-        ResourceHeap_Free(4, o);
+        Obj_FreeSubBgCharacterTiles(object, 0);
+        DList_Remove(object, gObjManager.objectList);
+        ResourceHeap_Free(4, object);
         break;
     }
-    o = next;
-    gObjManager.list->n--;
+    object = nextObject;
+    gObjManager.objectList->objectCount--;
 cond:
-    if (o != 0) goto body;
+    if (object != 0) goto body;
 }

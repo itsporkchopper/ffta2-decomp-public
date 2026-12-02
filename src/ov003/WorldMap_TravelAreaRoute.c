@@ -2,28 +2,19 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #include "pad.h"
+#include "world_map_state.h"
 
 typedef struct WorldMapRouteSegmentAccess { s16 endpointA, endpointB, firstPointIndex, lastPointIndex; } WorldMapRouteSegmentAccess;
 typedef struct WorldMapPointAccess { s16 x, y; } WorldMapPointAccess;
-typedef struct WorldMapAreaNodeTravelAccess { u8 pad[0x14]; s32 kind; u8 pad2[0x24 - 0x18]; s32 travelDrawDepth; u8 pad3[0x30 - 0x28]; } WorldMapAreaNodeTravelAccess;
 typedef struct WorldMapNodeTravelDepthStrideView { s32 travelDrawDepth; u8 pad[0x2c]; } WorldMapNodeTravelDepthStrideView;
-typedef struct WorldMapAreaTravelSlotAccess { u32 w0; s32 x; s32 y; u8 pad[0x48 - 0xc]; s32 drawDepth; } WorldMapAreaTravelSlotAccess;
-typedef struct WorldMapAreaTravelAccess {
-    u8 p0[0x106]; s16 cursorNodeIndex; s16 infoNodeIndex; s16 cachedInfoNodeIndex; s16 s10c;
-    u8 p1[0x1c4 - 0x10e]; WorldMapAreaTravelSlotAccess *areaTravelSlot;
-    u8 p2[0x244 - 0x1c8]; s8 b244[0x2d8 - 0x244]; s32 requestedMarkerSequence;
-    u8 p3[0x7df0 - 0x2dc]; s32 selectedRouteEdgeCount; u8 p4[4]; u8 selectedAndSearchRouteEdgeIndices[0x7e38 - 0x7df8];
-    s16 splinePointXCoordinates[32]; s16 splinePointYCoordinates[32]; u8 splineSolveWorkspace[0x7f3c - 0x7eb8]; u8 xSplineCoefficients[0x814c - 0x7f3c];
-    u8 ySplineCoefficients[0x835c - 0x814c]; s32 splinePointCount; WorldMapAreaNodeTravelAccess *nodeEntries;
-} WorldMapAreaTravelAccess;
-extern WorldMapAreaTravelAccess *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern void WorldMap_ProcessPendingActions(u32 *taskContext, u32 querySelector, u32 queryResult);
 extern void WorldMap_ComputeCubicSpline(void *pointCoordinates, s32 pointCount, void *solveWorkspace, void *coefficients);
 extern float WorldMap_EvalCubicSpline(float splineParameter, s32 pointCount, void *coefficients);
 extern s32 WorldMap_GetDirectionSequence(float targetX, float targetY, float originX, float originY);
 extern void WorldMap_ResetNodeEntryPositions(s32 selectedNodeIndex);
 extern void WorldMap_PlaySound(u32 encodedSoundId);
-extern void WorldMap_SetNodeSaveFlag4E0(u32 globalNodeIndex, u32 b);
+extern void WorldMap_SetNodeSaveFlag4E0(s32 globalNodeIndex, u32 flagValue);
 extern u32 WorldMap_ProcessNodeEventActions(u32 *taskContext, s32 nodeIndex, s32 allowActionSound);
 extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
 extern float _fsqrt(float value);
@@ -49,19 +40,19 @@ ibody:
         s32 splineSegmentCount;
         s32 sourcePointIndex;
         WorldMapRouteSegmentAccess *routeSegment;
-        WorldMapAreaTravelAccess *worldMap;
+        WorldMapState *worldMap;
         float previousSampleX, previousSampleY, accumulatedDistance;
         s32 nodeEffectKind;
         s32 globalNodeIndex;
         WorldMap_ProcessPendingActions(taskContext, 7, 0);
-        routeSegment = &routeSegments[gWorldMap->selectedAndSearchRouteEdgeIndices[routeStepIndex]];
+        routeSegment = &routeSegments[gWorldMap->selectedRouteEdges[routeStepIndex]];
         j = 0;
         gWorldMap->splinePointCount = 0;
         if (routeSegment->endpointA == currentNodeIndex) {
             sourcePointIndex = routeSegment->firstPointIndex;
             for (;;) {
-                gWorldMap->splinePointXCoordinates[j] = routePoints[sourcePointIndex].x;
-                gWorldMap->splinePointYCoordinates[j] = routePoints[sourcePointIndex].y;
+                gWorldMap->splinePointX[j] = routePoints[sourcePointIndex].x;
+                gWorldMap->splinePointY[j] = routePoints[sourcePointIndex].y;
                 if (sourcePointIndex == routeSegment->lastPointIndex) break;
                 j++;
                 sourcePointIndex++;
@@ -71,8 +62,8 @@ ibody:
         } else if (routeSegment->endpointB == currentNodeIndex) {
             sourcePointIndex = routeSegment->lastPointIndex;
             for (;;) {
-                gWorldMap->splinePointXCoordinates[j] = routePoints[sourcePointIndex].x;
-                gWorldMap->splinePointYCoordinates[j] = routePoints[sourcePointIndex].y;
+                gWorldMap->splinePointX[j] = routePoints[sourcePointIndex].x;
+                gWorldMap->splinePointY[j] = routePoints[sourcePointIndex].y;
                 if (sourcePointIndex == routeSegment->firstPointIndex) break;
                 j++;
                 sourcePointIndex--;
@@ -80,17 +71,17 @@ ibody:
             gWorldMap->splinePointCount = j + 1;
             currentNodeIndex = routeSegment->endpointA;
         }
-        WorldMap_ComputeCubicSpline(gWorldMap->splinePointXCoordinates, gWorldMap->splinePointCount, gWorldMap->splineSolveWorkspace, gWorldMap->xSplineCoefficients);
-        WorldMap_ComputeCubicSpline(gWorldMap->splinePointYCoordinates, gWorldMap->splinePointCount, gWorldMap->splineSolveWorkspace, gWorldMap->ySplineCoefficients);
+        WorldMap_ComputeCubicSpline(gWorldMap->splinePointX, gWorldMap->splinePointCount, gWorldMap->splineSolveWorkspace, gWorldMap->xSplineCoefficients);
+        WorldMap_ComputeCubicSpline(gWorldMap->splinePointY, gWorldMap->splinePointCount, gWorldMap->splineSolveWorkspace, gWorldMap->ySplineCoefficients);
         worldMap = gWorldMap;
         accumulatedDistance = 0;
         lastUpdateDistance = 0;
         splineSegmentCount = worldMap->splinePointCount - 1;
-        previousSampleX = 4096.0f * (float)worldMap->splinePointXCoordinates[0];
+        previousSampleX = 4096.0f * (float)worldMap->splinePointX[0];
         lastUpdateX = previousSampleX;
-        previousSampleY = 4096.0f * (float)worldMap->splinePointYCoordinates[0];
+        previousSampleY = 4096.0f * (float)worldMap->splinePointY[0];
         lastUpdateY = previousSampleY;
-        { WorldMapAreaTravelSlotAccess *areaTravelSlot = worldMap->areaTravelSlot; WorldMapNodeTravelDepthStrideView *nodeDrawDepthView = &((WorldMapNodeTravelDepthStrideView *)((s32)worldMap->nodeEntries + 0x24))[currentNodeIndex]; s32 previousDrawDepth = areaTravelSlot->drawDepth; s32 targetNodeDrawDepth = nodeDrawDepthView->travelDrawDepth; if (previousDrawDepth < targetNodeDrawDepth) areaTravelSlot->drawDepth = targetNodeDrawDepth; }
+        { WorldMapEffectSlot *areaTravelSlot = worldMap->areaEffectSlots[0]; WorldMapNodeTravelDepthStrideView *nodeDrawDepthView = &((WorldMapNodeTravelDepthStrideView *)((s32)worldMap->nodeEntries + 0x24))[currentNodeIndex]; s32 previousDrawDepth = areaTravelSlot->depth; s32 targetNodeDrawDepth = nodeDrawDepthView->travelDrawDepth; if (previousDrawDepth < targetNodeDrawDepth) areaTravelSlot->depth = targetNodeDrawDepth; }
         j = 1;
         goto jcond;
 jbody:
@@ -104,15 +95,15 @@ jbody:
             previousSampleX = samplePositionX;
             previousSampleY = samplePositionY;
             if (!(accumulatedDistance - lastUpdateDistance < 4096.0f)) {
-                WorldMapAreaTravelSlotAccess *areaTravelSlot;
+                WorldMapEffectSlot *areaTravelSlot;
                 s32 pressedButtons;
                 lastUpdateDistance = accumulatedDistance;
                 gWorldMap->requestedMarkerSequence = WorldMap_GetDirectionSequence(samplePositionX, samplePositionY, lastUpdateX, lastUpdateY);
                 lastUpdateX = samplePositionX;
                 lastUpdateY = samplePositionY;
-                areaTravelSlot = gWorldMap->areaTravelSlot;
-                areaTravelSlot->x = (s32)samplePositionX;
-                areaTravelSlot->y = (s32)samplePositionY;
+                areaTravelSlot = gWorldMap->areaEffectSlots[0];
+                areaTravelSlot->positionX = (s32)samplePositionX;
+                areaTravelSlot->positionY = (s32)samplePositionY;
                 pressedButtons = Pad_GetPressed();
                 if ((Touch_GetFlags() & 2) != 0) pressedButtons = 2;
                 if ((pressedButtons & 2) != 0) {
@@ -126,18 +117,18 @@ jbody:
 jcond:
         if (j < splineSegmentCount * 0xf0) goto jbody;
         globalNodeIndex = currentNodeIndex + nodeIndexOffset;
-        gWorldMap->areaTravelSlot->drawDepth = gWorldMap->nodeEntries[currentNodeIndex].travelDrawDepth;
+        gWorldMap->areaEffectSlots[0]->depth = gWorldMap->nodeEntries[currentNodeIndex].depth;
         gWorldMap->cursorNodeIndex = currentNodeIndex;
         SaveData_SetByteVariable(0x15, globalNodeIndex & 0xff);
         WorldMap_ResetNodeEntryPositions(gWorldMap->cursorNodeIndex);
-        nodeEffectKind = gWorldMap->b244[currentNodeIndex];
-        if (nodeEffectKind == 0) nodeEffectKind = gWorldMap->nodeEntries[currentNodeIndex].kind;
+        nodeEffectKind = gWorldMap->cachedNodeStates[currentNodeIndex];
+        if (nodeEffectKind == 0) nodeEffectKind = gWorldMap->nodeEntries[currentNodeIndex].effectChoice;
         if (nodeEffectKind != 0xa && nodeEffectKind != 0xb) WorldMap_SetNodeSaveFlag4E0(globalNodeIndex, 1);
         if ((WorldMap_ProcessNodeEventActions(taskContext, currentNodeIndex, 0) & 1) != 0) {
             return WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
         }
         if (stopRequested != 0) {
-            gWorldMap->s10c = gWorldMap->cursorNodeIndex;
+            gWorldMap->hoveredNodeIndex = gWorldMap->cursorNodeIndex;
             gWorldMap->infoNodeIndex = gWorldMap->cursorNodeIndex;
             gWorldMap->cachedInfoNodeIndex = -1;
             return 0;

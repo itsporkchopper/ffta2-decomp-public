@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void Obj_SetCurrentById(s32 v);
-extern void Obj_ClearCurrentById(s32 v);
+extern void Obj_SetCurrentById(s32 objectId);
+extern void Obj_ClearCurrentById(s32 objectId);
 
 void UiWindow_SetRequestObjectCurrent(u8 *o, s32 flag)
 {

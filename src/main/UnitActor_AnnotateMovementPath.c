@@ -1,35 +1,31 @@
-#include "types.h"
+#include "battle_context.h"
+#include "unit_actor.h"
 #pragma opt_lifetimes off
 
 extern u32 Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
-extern void *UnitActor_GetUnit();
+extern u32 UnitActor_GetUnit(UnitActor *actor);
 extern void Map_GetTileInfo(void *tileInfoOut, u32 tileX, u32 tileY);
 extern s32 Map_GetTileHeightForMovementProfile(void *movementProfile, void *tileInfo);
 extern u32 Unit_GetDataProperty(void *unit, u32 propertyId);
 extern s32 abs(s32 value);
-extern void *Battle_GetContext(void);
-extern u32 UnitActorManager_FindActorCoveringTile(void *actorManager, u32 tileX, u32 tileY);
+extern BattleContext *Battle_GetContext(void);
+extern void *UnitActorManager_FindActorCoveringTile(UnitActorManager *manager, u32 tileX, u32 tileY);
 extern u32 Unit_GetProperty(void *unit, u32 propertyId);
-extern s32 Unit_TestStateFlagOne(void *unit);
-extern s32 Unit_HaveDifferentUnitFlagsBit0(void *firstUnit, void *secondUnit);
+extern s32 Unit_TestKoStatus(void *unit);
+extern s32 Unit_AreOnOpposingSides(void *firstUnit, void *secondUnit);
 extern s32 Map_AreWorldPositionsSurfaceConnected(s16 sourceWorldX, s16 sourceWorldZ, s16 destinationWorldX, s16 destinationWorldZ, void *movementProfile);
-extern void UnitActor_ConvertPathToAirborneCommands(void *s, void *movementCommands);
+extern void UnitActor_ConvertPathToAirborneCommands(void *unused, void *movementCommands);
 
 typedef struct {
     u32 a, tileFlags, c;
 } MovementPathTileInfoWords;
-
-typedef struct {
-    u8 pad[0xc];
-    u32 unit;
-} MovementPathActorUnitPrefixView;
 
 static inline BOOL bit20(void *unit)
 {
     return (Unit_GetProperty(unit, 8) & 0x20) != 0;
 }
 
-void UnitActor_AnnotateMovementPath(MovementPathActorUnitPrefixView *actor, u8 *movementCommands, s32 currentTileX, s32 currentTileY, s32 useUnitDataMovementMode)
+void UnitActor_AnnotateMovementPath(UnitActor *actor, u8 *movementCommands, s32 currentTileX, s32 currentTileY, s32 useUnitDataMovementMode)
 {
     u8 *movementCommand;
     s32 deltaTileX, deltaTileY;
@@ -42,13 +38,13 @@ void UnitActor_AnnotateMovementPath(MovementPathActorUnitPrefixView *actor, u8 *
     u8 destinationTileX, destinationTileY;
 
     movementProfile = (u8 *)Unit_GetBattleSlotProperty(actor->unit, 0x45);
-    lastDirection = (u8)Unit_GetBattleSlotProperty((u32)UnitActor_GetUnit(actor), 0x30);
+    lastDirection = (u8)Unit_GetBattleSlotProperty(UnitActor_GetUnit(actor), 0x30);
     Map_GetTileInfo(&currentTileInfo, currentTileX, currentTileY);
     currentMovementHeight = Map_GetTileHeightForMovementProfile(movementProfile, &currentTileInfo);
     convertToAirborneCommands = 0;
     movementMode = movementProfile[0];
     if (useUnitDataMovementMode != 0) {
-        movementMode = Unit_GetDataProperty(UnitActor_GetUnit(actor), 0x5b);
+        movementMode = Unit_GetDataProperty((void *)UnitActor_GetUnit(actor), 0x5b);
     }
     movementCommand = movementCommands;
     goto cond;
@@ -81,9 +77,10 @@ body:
     switch (movementMode) {
     case 2:
         if (convertToAirborneCommands == 0) {
-            if (UnitActorManager_FindActorCoveringTile((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, currentTileX, currentTileY) != 0) {
-                void *coveringUnit = UnitActor_GetUnit();
-                if (bit20(coveringUnit) || (Unit_TestStateFlagOne(coveringUnit) == 0 && Unit_HaveDifferentUnitFlagsBit0(UnitActor_GetUnit(actor), coveringUnit) != 0)) {
+            UnitActor *coveringActor = UnitActorManager_FindActorCoveringTile(&Battle_GetContext()->actorManager, currentTileX, currentTileY);
+            if (coveringActor != 0) {
+                void *coveringUnit = (void *)UnitActor_GetUnit(coveringActor);
+                if (bit20(coveringUnit) || (Unit_TestKoStatus(coveringUnit) == 0 && Unit_AreOnOpposingSides((void *)UnitActor_GetUnit(actor), coveringUnit) != 0)) {
                     movementCommand[1] = 2;
                     convertToAirborneCommands = 1;
                 }

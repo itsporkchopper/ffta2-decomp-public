@@ -1,11 +1,9 @@
-#include "types.h"
+#include "auction_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *Auction_GetActionChoiceData(s32 idx)
+AuctionActionChoiceData *Auction_GetActionChoiceData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(31);
-    if (t == 0) {
+    AuctionActionChoiceData *actionChoiceRecords = SystemData_GetTable(SYSTEM_DATA_AUCTION_ACTION_CHOICE);
+    if (actionChoiceRecords == 0) {
         return 0;
     }
     if (idx < 0) {
@@ -13,5 +11,5 @@ u8 *Auction_GetActionChoiceData(s32 idx)
     } else if (idx > 5) {
         idx = 5;
     }
-    return t + (idx) * 4;
+    return &actionChoiceRecords[idx];
 }

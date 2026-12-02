@@ -1,36 +1,34 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct N { struct N *n0; } N;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a0]; N *f5a0; } W;
+extern BOOL UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(UnitActorManager *);
+extern UnitActorAnimationCacheEntry *UnitActorManager_FindFreeAnimationCacheEntry(UnitActorManager *);
+extern UnitActorAnimationCacheEntry *UnitActor_RecycleAnimationCacheEntry(UnitActorManager *, UnitActor *);
 
-extern BOOL UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(W *);
-extern N *UnitActorManager_FindFreeAnimationCacheEntry(W *);
-extern N *UnitActor_RecycleAnimationCacheEntry(W *, N *);
-
-N *UnitActorManager_AcquireAnimationCacheEntry(W *w, N *a)
+UnitActorAnimationCacheEntry *UnitActorManager_AcquireAnimationCacheEntry(UnitActorManager *actorManager, UnitActor *actor)
 {
-    N *r = 0;
-    N *p;
-    if (!UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(w) || a == 0) {
-        r = UnitActorManager_FindFreeAnimationCacheEntry(w);
+    UnitActorAnimationCacheEntry *entry = 0;
+    UnitActor *recycleActor;
+    if (!UnitActorManager_ShouldPreferRecycledAnimationCacheEntry(actorManager) || actor == 0) {
+        entry = UnitActorManager_FindFreeAnimationCacheEntry(actorManager);
     }
-    if (a == 0) return r;
-    if (r == 0) {
-        r = UnitActor_RecycleAnimationCacheEntry(w, a);
-        if (r == 0) {
-            p = w->f5a0;
+    if (actor == 0) return entry;
+    if (entry == 0) {
+        entry = UnitActor_RecycleAnimationCacheEntry(actorManager, actor);
+        if (entry == 0) {
+            recycleActor = actorManager->activeActorHead;
             goto cond;
         body:
-            if (p != a) {
-                r = UnitActor_RecycleAnimationCacheEntry(w, p);
-                if (r != 0) goto out;
+            if (recycleActor != actor) {
+                entry = UnitActor_RecycleAnimationCacheEntry(actorManager, recycleActor);
+                if (entry != 0) goto out;
             }
-            p = p->n0;
+            recycleActor = recycleActor->next;
         cond:
-            if (p != 0) goto body;
+            if (recycleActor != 0) goto body;
         out:
-            if (r == 0) r = UnitActorManager_FindFreeAnimationCacheEntry(w);
+            if (entry == 0) entry = UnitActorManager_FindFreeAnimationCacheEntry(actorManager);
         }
     }
-    return r;
+    return entry;
 }

@@ -1,35 +1,31 @@
-#include "types.h"
-typedef struct Node Node;
-struct Node { Node *next; u32 pad4; u32 inUse; u32 animationId; u8 *animation; };
-typedef struct { u8 pad[0x10]; u32 flags; u16 animationId; u16 direction; } Cmd;
-typedef struct { u8 pad[0x38]; u16 resourceId; u16 f3a; u8 key[0x54]; Node *commands; Node *cachedSprites; Node *currentSpriteEntry; } Ctx;
-extern Node *Auction_FindOrRecycleSpriteCacheEntry(u8 *a, Ctx *c);
-extern Node *List_FindByKey(Node *l, u32 k);
-extern Node *List_Remove(Node *l, void *k);
-extern Node *List_Prepend(Node *l, void *k);
-extern void SpriteAnim_SetDirection(u8 *o, u32 v);
-extern void SpriteAnim_SetFrame(u8 *o, u32 v);
-extern void SpriteAnim_SetPaused(u8 *o, u32 v);
-extern BOOL SpriteAnim_AreResourcesReady(u8 *o);
+#include "auction_state.h"
+extern AuctionSpriteCacheEntry *Auction_FindOrRecycleSpriteCacheEntry(AuctionSpriteSystem *spriteSystem, AuctionSpriteContext *context);
+extern void *List_FindByKey(void *node, u32 k);
+extern void *List_Remove(void *l, void *k);
+extern void *List_Prepend(void *l, void *k);
+extern void SpriteAnim_SetDirection(SpriteAnimation *animation, u32 direction);
+extern void SpriteAnim_SetFrame(SpriteAnimation *animation, s32 commandIndex);
+extern void SpriteAnim_SetPaused(SpriteAnimation *animation, s32 paused);
+extern BOOL SpriteAnim_AreResourcesReady(SpriteAnimation *animation);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 *SpriteAnim_Create(u8 *a, u32 b, u32 c, u32 d, u32 e);
-extern void SpriteAnim_AddToActiveList(u8 *a, u8 *o);
-extern void SpriteAnim_TransferRenderState(u8 *a, u8 *o1, u8 *o2);
+extern SpriteAnimation *SpriteAnim_Create(SpriteAnimManager *manager, u32 resourceId, u32 animationId, u32 preloadFrameGraphics, u32 useAuxiliaryGraphicsBuffer);
+extern void SpriteAnim_AddToActiveList(SpriteAnimManager *manager, SpriteAnimation *animation);
+extern void SpriteAnim_TransferRenderState(SpriteAnimManager *manager, SpriteAnimation *destinationAnimation, SpriteAnimation *sourceAnimation);
 static inline BOOL bit2(u32 x) { return (x & 2) != 0; }
-BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *command) {
-    Node *cacheEntry;
+BOOL Auction_ProcessSpriteAnimationCommand(AuctionSpriteSystem *spriteSystem, AuctionSpriteContext *context, AuctionSpriteCommand *command) {
+    AuctionSpriteCacheEntry *cacheEntry;
     if (context->currentSpriteEntry != 0) {
-        context->currentSpriteEntry->animation[0x5b] = context->f3a;
+        context->currentSpriteEntry->animation->layers[0].paletteIndexOffset = context->paletteIndexOffset;
         if (context->currentSpriteEntry->animationId == command->animationId) {
-            if (context->currentSpriteEntry->animation[0x142] != command->direction) {
+            if (context->currentSpriteEntry->animation->displayDirection != command->direction) {
                 SpriteAnim_SetDirection(context->currentSpriteEntry->animation, command->direction & 0xff);
                 return 0;
             }
             SpriteAnim_SetFrame(context->currentSpriteEntry->animation, 0);
             SpriteAnim_SetPaused(context->currentSpriteEntry->animation, (command->flags & 1) ? 1 : 0);
-            *(u32 *)(context->currentSpriteEntry->animation + 0x144) &= ~0x400;
+            context->currentSpriteEntry->animation->flags &= ~SPRITE_ANIMATION_FLAG_LOOPING;
             if (((command->flags & 2) ? 1 : 0) != 0) {
-                *(u32 *)(context->currentSpriteEntry->animation + 0x144) |= 0x400;
+                context->currentSpriteEntry->animation->flags |= SPRITE_ANIMATION_FLAG_LOOPING;
             }
             return SpriteAnim_AreResourcesReady(context->currentSpriteEntry->animation);
             return 0;
@@ -42,23 +38,23 @@ BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *
         cacheEntry->inUse = cacheEntry->inUse + 1;
         context->cachedSprites = List_Prepend(context->cachedSprites, cacheEntry);
         cacheEntry->animationId = command->animationId;
-        cacheEntry->animation = SpriteAnim_Create(spriteSystem + 0x1ec + 0x3c00, context->resourceId, command->animationId, 1, 0);
+        cacheEntry->animation = SpriteAnim_Create(&spriteSystem->spriteAnimManager, context->resourceId, command->animationId, 1, 0);
         SpriteAnim_SetDirection(cacheEntry->animation, command->direction & 0xff);
-        cacheEntry->animation[0x142] = command->direction;
-        SpriteAnim_AddToActiveList(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation);
+        cacheEntry->animation->displayDirection = command->direction;
+        SpriteAnim_AddToActiveList(&spriteSystem->spriteAnimManager, cacheEntry->animation);
     }
-    cacheEntry->animation[0x5b] = context->f3a;
+    cacheEntry->animation->layers[0].paletteIndexOffset = context->paletteIndexOffset;
     if (context->currentSpriteEntry != 0) {
-        *(u32 *)(context->currentSpriteEntry->animation + 0x144) &= ~1;
-        SpriteAnim_TransferRenderState(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation, context->currentSpriteEntry->animation);
+        context->currentSpriteEntry->animation->flags &= ~SPRITE_ANIMATION_FLAG_ENABLED;
+        SpriteAnim_TransferRenderState(&spriteSystem->spriteAnimManager, cacheEntry->animation, context->currentSpriteEntry->animation);
     }
     context->currentSpriteEntry = cacheEntry;
-    *(u32 *)(cacheEntry->animation + 0x144) |= 1;
+    cacheEntry->animation->flags |= SPRITE_ANIMATION_FLAG_ENABLED;
     SpriteAnim_SetDirection(context->currentSpriteEntry->animation, command->direction & 0xff);
     context->cachedSprites = List_Remove(context->cachedSprites, context->currentSpriteEntry);
     context->cachedSprites = List_Prepend(context->cachedSprites, context->currentSpriteEntry);
-    if (List_FindByKey(*(Node **)(context->currentSpriteEntry->animation + 0x150), (u32)context->key) == 0) {
-        *(Node **)(context->currentSpriteEntry->animation + 0x150) = List_Prepend(*(Node **)(context->currentSpriteEntry->animation + 0x150), context->key);
+    if (List_FindByKey(context->currentSpriteEntry->animation->instances, (u32)&context->instance) == 0) {
+        context->currentSpriteEntry->animation->instances = List_Prepend(context->currentSpriteEntry->animation->instances, &context->instance);
     }
     return 0;
 }

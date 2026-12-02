@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct O { u8 pad[0x1c]; u32 f1c; } O;
+typedef struct EfxBg3ResourceView { u8 pad[0x1c]; u32 screenDataByteCount; } EfxBg3ResourceView;
 extern s32 MenuGraphics_GetSceneTaskIndex(void);
-extern void TransferQueue_Push(s32 a, s32 b, s32 c, u32 d);
-extern void *Mem_AllocByCategory(u32 a, s32 b);
-extern void MI_CpuFill8(void *p, s32 a, u32 b);
+extern void TransferQueue_Push(s32 transferKind, s32 destination, s32 sourceBuffer, u32 byteCount);
+extern void *Mem_AllocByCategory(u32 signedSize, s32 category);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
 extern void DC_FlushRange(void *p, u32 a);
-extern void GX_LoadBG3Scr(void *p, s32 a, u32 b);
-extern void Mem_FreeAny(void *p);
-extern void Efx_ReleaseBg3PayloadBuffers(void *o);
+extern void GX_LoadBG3Scr(void *source, s32 offset, u32 byteCount);
+extern void Mem_FreeAny(void *ptr);
+extern void Efx_ReleaseBg3PayloadBuffers(void *bg3Resource);
 
-void Efx_ClearBg3Resource(O *o)
+void Efx_ClearBg3Resource(EfxBg3ResourceView *bg3Resource)
 {
-    void *h;
-    if (o->f1c != 0) {
+    void *zeroedScreenBuffer;
+    if (bg3Resource->screenDataByteCount != 0) {
         if (MenuGraphics_GetSceneTaskIndex() != 0x13) {
-            TransferQueue_Push(0xd, 0, 0, o->f1c);
+            TransferQueue_Push(0xd, 0, 0, bg3Resource->screenDataByteCount);
         } else {
-            h = Mem_AllocByCategory(o->f1c, 2);
-            MI_CpuFill8(h, 0, o->f1c);
-            DC_FlushRange(h, o->f1c);
-            GX_LoadBG3Scr(h, 0, o->f1c);
-            Mem_FreeAny(h);
+            zeroedScreenBuffer = Mem_AllocByCategory(bg3Resource->screenDataByteCount, 2);
+            MI_CpuFill8(zeroedScreenBuffer, 0, bg3Resource->screenDataByteCount);
+            DC_FlushRange(zeroedScreenBuffer, bg3Resource->screenDataByteCount);
+            GX_LoadBG3Scr(zeroedScreenBuffer, 0, bg3Resource->screenDataByteCount);
+            Mem_FreeAny(zeroedScreenBuffer);
         }
     }
-    Efx_ReleaseBg3PayloadBuffers(o);
+    Efx_ReleaseBg3PayloadBuffers(bg3Resource);
 }

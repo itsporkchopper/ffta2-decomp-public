@@ -1,12 +1,12 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u16 textureX, textureY, width, height; } R;
-typedef struct { u8 p0[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthCode; u8 textureHeightCode; u8 p12[0x26]; u32 textureAddress; } T;
+typedef struct { u16 textureX, textureY, width, height; } UiTextureRect;
+typedef struct { u8 p0[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthCode; u8 textureHeightCode; u8 p12[0x26]; u32 textureAddress; } UiTextureInfo;
 typedef struct { s32 x, y, z; } VecFx32;
 extern const u8 gSwordCursorTextureName[];
-extern T *UiTexture_FindByName(const void *p);
-extern R *UiTexture_GetRect(T *t, s32 i);
-extern u32 UiTexture_GetPaletteAddress(T *t, s32 z);
+extern UiTextureInfo *UiTexture_FindByName(const void *k);
+extern UiTextureRect *UiTexture_GetRect(UiTextureInfo *t, s32 i);
+extern u32 UiTexture_GetPaletteAddress(UiTextureInfo *t, s32 z);
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
 { REG(0x40004a8) = (addr >> 3) | (fmt << 26) | (gen << 30) | (s << 20) | (t << 23) | (rep << 16) | (flip << 18) | (pl0 << 29); }
@@ -23,8 +23,8 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
 static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
 void MapCursor_DrawTexture(VecFx32 *position) {
-    T *texture;
-    R *rect;
+    UiTextureInfo *texture;
+    UiTextureRect *rect;
     u32 textureX, textureY, width, height;
     texture = UiTexture_FindByName(gSwordCursorTextureName);
     rect = UiTexture_GetRect(texture, 0);

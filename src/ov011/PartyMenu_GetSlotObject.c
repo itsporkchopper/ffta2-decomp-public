@@ -1,18 +1,13 @@
-#include "types.h"
+#include "party_menu.h"
 
-typedef struct {
-    u8 pad0[0x88];
-    void *slotObjects[16];
-} PartyMenuSlotContextAccess;
-
-void *PartyMenu_GetSlotObject(PartyMenuSlotContextAccess *self, s32 i) {
-    if (i < 0) {
-        i = 0;
-    } else if (i > 15) {
-        i = 15;
+void *PartyMenu_GetSlotObject(PartyMenuContext *self, s32 slotIndex) {
+    if (slotIndex < 0) {
+        slotIndex = 0;
+    } else if (slotIndex > 15) {
+        slotIndex = 15;
     }
-    if (self->slotObjects[i] == 0) {
+    if (self->slotWindows[slotIndex] == 0) {
         return 0;
     }
-    return self->slotObjects[i];
+    return self->slotWindows[slotIndex];
 }

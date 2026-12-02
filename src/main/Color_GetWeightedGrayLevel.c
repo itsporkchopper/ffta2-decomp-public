@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
+extern void Color_Bgr555ToFx32(u32 color, s32 *redOut, s32 *greenOut, s32 *blueOut);
 #define fxm(a,b) ((s32)(((s64)(a)*(b)+0x800LL)>>12))
 u32 Color_GetWeightedGrayLevel(u32 color)
 {

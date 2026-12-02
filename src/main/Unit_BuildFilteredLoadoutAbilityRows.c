@@ -1,4 +1,4 @@
-#include "types.h"
+#include "ability_data.h"
 
 typedef struct {
     u32 abilityGroupId : 8;
@@ -12,18 +12,9 @@ typedef struct {
     u32 w4;
 } AbilityListRowView;
 
-typedef struct {
-    u8 pad[0x20];
-    u32 pad0 : 5;
-    u32 b5 : 1;
-    u32 pad1 : 2;
-    u32 b8 : 1;
-} AbilityRecordView;
-
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 Unit_GetProperty(void *w, s32 k);
-extern u16 Unit_BuildLoadoutAbilityRows(s32 n, void *out, void *w, AbilityListQueryView *f);
-extern AbilityRecordView *AbilityData_GetRecord(s32 id);
+extern u32 Unit_GetProperty(void *unit, s32 k);
+extern u16 Unit_BuildLoadoutAbilityRows(s32 n, void *out, void *unit, AbilityListQueryView *query);
 
 static inline BOOL isz(void *unit)
 {
@@ -43,7 +34,7 @@ s32 Unit_BuildFilteredLoadoutAbilityRows(s32 rowCapacity, AbilityListRowView *ou
     s32 i;
     s32 total;
     s32 cnt;
-    AbilityRecordView *abilityRecord;
+    AbilityDataRecord *abilityRecord;
     s32 half;
 
     scratchRows = 0;
@@ -65,7 +56,7 @@ s32 Unit_BuildFilteredLoadoutAbilityRows(s32 rowCapacity, AbilityListRowView *ou
 ibody:
     abilityRecord = AbilityData_GetRecord(scratchRows[(u32)i].abilityId);
     if (query->mid == 1) {
-        if (!abilityRecord->b8) goto next;
+        if (!abilityRecord->flags.bits.flag08) goto next;
         found = 0;
         j = 0;
         goto jcond;
@@ -80,7 +71,7 @@ ibody:
     jdone:
         if (found != 0) goto next;
     } else if (query->mid == 0) {
-        if (!abilityRecord->b5) goto next;
+        if (!abilityRecord->flags.bits.flag05) goto next;
     }
     if (cnt == half) goto done;
     if (out != 0) {

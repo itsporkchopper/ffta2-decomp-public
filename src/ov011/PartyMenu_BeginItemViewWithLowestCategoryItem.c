@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
-extern s32 Inventory_CountOwnedCategorySevenEntries(void);
+extern s32 Inventory_CountOwnedConsumableEntries(void);
 extern u16 *Inventory_GetOwnedEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u16);
 extern void ItemInfo_BeginItemViewTransition(u32);
@@ -12,7 +12,7 @@ void PartyMenu_BeginItemViewWithLowestCategoryItem(void) {
     s32 min;
     u32 best;
     min = 0x400;
-    n = Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedCategorySevenEntries();
+    n = Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedConsumableEntries();
     best = 0x19c;
     i = 0;
     goto cond;

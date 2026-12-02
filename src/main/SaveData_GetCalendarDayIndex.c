@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetMetadata(void);
+#include "save_data.h"
+extern SaveMetadata *SaveData_GetMetadata(void);
 u8 SaveData_GetCalendarDayIndex(void)
 {
-    return SaveData_GetMetadata()[0x40];
+    return SaveData_GetMetadata()->calendarDayIndex;
 }

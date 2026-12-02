@@ -1,9 +1,11 @@
 #include "script_vm_native.h"
+
 extern const ScriptVmNativeEntry gBattleScriptBuiltinDispatchTable[];
-extern void BattleScript_DispatchNative(s32, s32);
-void BattleScript_DispatchBuiltinOrNative(s32 vm, s32 functionId)
+extern ScriptVmNativeFunction BattleScript_DispatchNative;
+
+s32 BattleScript_DispatchBuiltinOrNative(void *vmContext, u32 functionId)
 {
-    if (ScriptVm_DispatchNativeFunction((void *)(u32)vm, functionId, gBattleScriptBuiltinDispatchTable, 0x8a) < 0) {
-        BattleScript_DispatchNative(vm, functionId);
-    }
+    s32 status = ScriptVm_DispatchNativeFunction(vmContext, functionId, gBattleScriptBuiltinDispatchTable, 0x8a);
+    if (status >= 0) return status;
+    return BattleScript_DispatchNative(vmContext, functionId);
 }

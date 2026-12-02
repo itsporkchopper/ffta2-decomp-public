@@ -9,18 +9,18 @@ extern void Task_Kill(S *);
 extern void Scene_SetMenuTaskHandle(s32);
 extern void PartyMenu_ProcessTask(S *);
 
-void PartyMenu_RunTask(S *s) {
-    switch (s->st) {
+void PartyMenu_RunTask(S *task) {
+    switch (task->st) {
     case 0:
-        s->st = 3;
+        task->st = 3;
         break;
     case 2:
-        s->st = 1;
-        Task_Kill(s);
+        task->st = 1;
+        Task_Kill(task);
         Scene_SetMenuTaskHandle(0);
         break;
     default:
-        PartyMenu_ProcessTask(s);
+        PartyMenu_ProcessTask(task);
         break;
     }
 }

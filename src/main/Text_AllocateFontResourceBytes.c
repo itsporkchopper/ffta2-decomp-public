@@ -1,14 +1,14 @@
 #include "types.h"
-extern struct { u8 pad[0x20]; u8 *buf; u32 used; } gTextFontPaletteBlockCount;
-void *Text_AllocateFontResourceBytes(u32 n)
+extern struct { u8 pad[0x20]; u8 *resourceBuffer; u32 usedBytes; } gTextFontPaletteBlockCount;
+void *Text_AllocateFontResourceBytes(u32 byteCount)
 {
-    u8 *b;
-    u32 u;
-    n = (n + 3) & ~3;
-    b = gTextFontPaletteBlockCount.buf;
-    if (b == 0 || (u = gTextFontPaletteBlockCount.used, u + n > 0x2400)) {
+    u8 *bufferBase;
+    u32 allocOffset;
+    byteCount = (byteCount + 3) & ~3;
+    bufferBase = gTextFontPaletteBlockCount.resourceBuffer;
+    if (bufferBase == 0 || (allocOffset = gTextFontPaletteBlockCount.usedBytes, allocOffset + byteCount > 0x2400)) {
         return 0;
     }
-    gTextFontPaletteBlockCount.used = u + n;
-    return b + u;
+    gTextFontPaletteBlockCount.usedBytes = allocOffset + byteCount;
+    return bufferBase + allocOffset;
 }

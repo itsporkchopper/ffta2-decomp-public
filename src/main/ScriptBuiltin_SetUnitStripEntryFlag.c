@@ -1,6 +1,6 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSetUnitStripEntryFlagArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MenuGraphics_SetUnitStripEntryFlag(s32, s32);
 s32 ScriptBuiltin_SetUnitStripEntryFlag(void *vm, u32 functionId)
 {

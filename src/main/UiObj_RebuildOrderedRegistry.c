@@ -1,39 +1,26 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
-    u8 pad0[4];
-    u32 parentAddress;
-    u8 pad1[0x60];
-    s16 drawPriority;
-} UiObjectPriorityAccess;
-
-typedef struct {
-    UiObjectPriorityAccess *object;
+    UiObj *object;
     s16 drawPriority;
     s16 insertionIndex;
 } UiPrioritySortEntry;
 
-typedef struct {
-    UiObjectPriorityAccess *registeredObjects[28];
-    UiObjectPriorityAccess *orderedObjects[28];
-    u32 n;
-} UiObjectRegistryAccess;
-
-extern UiObjectRegistryAccess gUiObjectRegistry;
+extern UiObjRegistry gUiObjectRegistry;
 extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
 extern s32 UiObj_ComparePriorityEntries();
 extern void Array_SortRecordsWithWorkspace(void *workspace, void *records, u32 recordSize, u32 recordCount, void *compare);
 
 void UiObj_RebuildOrderedRegistry(void)
 {
-    UiObjectRegistryAccess *registry;
+    UiObjRegistry *registry;
     s32 i;
     u8 sortWorkspace[0x68];
     s32 parentlessCount;
     UiPrioritySortEntry sortEntries[28];
-    UiObjectPriorityAccess *object;
+    UiObj *object;
     s32 entryCount;
     registry = &gUiObjectRegistry;
 
@@ -43,7 +30,7 @@ void UiObj_RebuildOrderedRegistry(void)
     goto c1;
 b1:
     object = registry->registeredObjects[i];
-    if (object != 0 && object->parentAddress == 0) {
+    if (object != 0 && object->parent == 0) {
         sortEntries[entryCount].object = object;
         *(s16 *)((u8 *)sortEntries + 6 + entryCount * 8) = entryCount;
         *(s16 *)((u8 *)sortEntries + 4 + entryCount * 8) = object->drawPriority;
@@ -57,7 +44,7 @@ c1:
     goto c2;
 b2:
     object = registry->registeredObjects[i];
-    if (object != 0 && object->parentAddress != 0) {
+    if (object != 0 && object->parent != 0) {
         sortEntries[entryCount].object = object;
         *(s16 *)((u8 *)sortEntries + 6 + entryCount * 8) = entryCount;
         *(s16 *)((u8 *)sortEntries + 4 + entryCount * 8) = object->drawPriority;
@@ -75,7 +62,7 @@ c2:
     goto c3;
 b3:
     {
-        UiObjectPriorityAccess *entryObject = sortEntries[i].object;
+        UiObj *entryObject = sortEntries[i].object;
         i++;
         if (entryObject != 0) {
             registry->orderedObjects[entryCount] = entryObject;

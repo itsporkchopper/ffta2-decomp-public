@@ -1,23 +1,15 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern void SpriteAnim_Release(void *manager, void *animation);
+extern void SpriteAnim_Release(SpriteAnimManager *manager, SpriteAnimation *animation);
 extern void Mem_Free(void *allocation);
 extern void PaletteHeap_FreeAll(void);
 extern void TextureHeap_FreeAll(void);
 
-typedef struct {
-    u8 pad[0x5fa0];
-    u32 resourceCacheAddress;
-    void *activeAnimations;
-    u32 fa8;
-    u32 texturePool;
-    u32 palettePool;
-} SpriteAnimManagerTeardownPrefixView;
 
-u32 SpriteAnim_FreeManager(SpriteAnimManagerTeardownPrefixView *manager)
+u32 SpriteAnim_FreeManager(SpriteAnimManager *manager)
 {
-    u32 resourceCacheAddress = manager->resourceCacheAddress;
-    void *animation;
+    u32 resourceCacheAddress = manager->resourceCache;
+    SpriteAnimation *animation;
     goto c;
 b:
     SpriteAnim_Release(manager, animation);
@@ -32,7 +24,7 @@ c:
     }
     manager->texturePool = 0;
     manager->palettePool = 0;
-    if ((manager->fa8 & 4) == 0) {
+    if ((manager->managerFlags & 4) == 0) {
         PaletteHeap_FreeAll();
         TextureHeap_FreeAll();
     }

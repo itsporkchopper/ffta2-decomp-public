@@ -5,44 +5,44 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    u8 b0;
-    u8 b1;
-    volatile u16 cnt;
-    u16 h4;
-    u16 idx;
-    u8 *arr;
-} S;
-extern s32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c);
+    u8 presetCode;
+    u8 selectionOffset;
+    volatile u16 valueCount;
+    u16 visibleColumnBaseIndex;
+    u16 selectedValueIndex;
+    u8 *values;
+} MenuWidgetPresetListSelectionRecord;
+extern s32 MenuWidget_GetByteContentSortKey(u32 contentId, u32 presetCode, u32 sortMode);
 
-void MenuWidget_SortByteContentList(S *s, u32 mode, u16 key)
+void MenuWidget_SortByteContentList(MenuWidgetPresetListSelectionRecord *selectionRecord, u32 sortMode, u16 selectedValue)
 {
-    s32 r;
-    s32 z;
+    s32 sortKey;
+    s32 zero;
     s32 n;
     s32 j;
-    u8 *a;
-    if (s == 0) {
+    u8 *values;
+    if (selectionRecord == 0) {
         return;
     }
-    if (mode >= 7) {
+    if (sortMode >= 7) {
         return;
     }
-    if (mode == 0) {
+    if (sortMode == 0) {
         return;
     }
-    a = s->arr;
-    z = 0;
-    n = s->cnt - 1;
+    values = selectionRecord->values;
+    zero = 0;
+    n = selectionRecord->valueCount - 1;
     goto ocond;
 obody:
-    j = z;
+    j = zero;
     goto icond;
 ibody:
-    r = MenuWidget_GetByteContentSortKey(a[j], s->b0, mode);
-    if (r > MenuWidget_GetByteContentSortKey((a + 1)[j], s->b0, mode)) {
-        u8 t = a[j];
-        a[j] = (a + 1)[j];
-        (a + 1)[j] = t;
+    sortKey = MenuWidget_GetByteContentSortKey(values[j], selectionRecord->presetCode, sortMode);
+    if (sortKey > MenuWidget_GetByteContentSortKey((values + 1)[j], selectionRecord->presetCode, sortMode)) {
+        u8 t = values[j];
+        values[j] = (values + 1)[j];
+        (values + 1)[j] = t;
     }
     j++;
 icond:
@@ -51,17 +51,17 @@ icond:
 ocond:
     if (n >= 0) goto obody;
     n = 0;
-    s->idx = n;
-    if (key == 0xffff) {
+    selectionRecord->selectedValueIndex = n;
+    if (selectedValue == 0xffff) {
         return;
     }
     goto fcond;
 fbody:
-    if ((u8)key == a[n]) {
-        s->idx = (u8)n;
+    if ((u8)selectedValue == values[n]) {
+        selectionRecord->selectedValueIndex = (u8)n;
         return;
     }
     n++;
 fcond:
-    if (n < s->cnt) goto fbody;
+    if (n < selectionRecord->valueCount) goto fbody;
 }

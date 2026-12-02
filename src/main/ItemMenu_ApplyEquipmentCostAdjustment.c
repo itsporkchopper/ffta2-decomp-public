@@ -14,16 +14,16 @@ typedef struct {
     u32 pad1c;
     u32 f20;
     u32 f24;
-    u32 f28;
-} G;
+    u32 equipmentCostTotal;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
-extern u32 ItemMenu_AdjustEquipmentCostTotal(u32 a);
+extern u32 ItemMenu_AdjustEquipmentCostTotal(u32 costDelta);
 extern void UiWindow_AddNumericWindowValue(s32 a, u32 b, u32 c);
 
-void ItemMenu_ApplyEquipmentCostAdjustment(u32 a)
+void ItemMenu_ApplyEquipmentCostAdjustment(u32 costDelta)
 {
-    u32 r = ItemMenu_AdjustEquipmentCostTotal(a);
-    UiWindow_AddNumericWindowValue(3, gItemMenuControlStateStorage.f28 - r, r);
+    u32 previousTotal = ItemMenu_AdjustEquipmentCostTotal(costDelta);
+    UiWindow_AddNumericWindowValue(3, gItemMenuControlStateStorage.equipmentCostTotal - previousTotal, previousTotal);
 }

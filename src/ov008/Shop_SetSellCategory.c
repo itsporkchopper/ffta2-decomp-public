@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u8 pad[4];
@@ -15,13 +16,13 @@ typedef struct {
     u8 pad[0x80];
     u32 f80;
     u8 pad1[4];
-    u8 *f88;
+    UiList *f88;
 } O;
 extern G gShop;
 extern u32 Shop_CollectSellCategoryItems(void *out, s32 sel);
 extern void ItemMenu_SortItemIds(void *a, u32 b);
-extern void UiList_ConfigureGrid(u8 *o, s32 a, u32 b, u32 c);
-extern void UiList_SetScrollAndSelection(u8 *o, u32 a, u32 b, u32 c);
+extern void UiList_ConfigureGrid(UiList *list, s32 columnCount, u32 itemCount, u32 skipViewRefresh);
+extern void UiList_SetScrollAndSelection(UiList *listWidget, u32 firstVisibleIndex, u32 selectedIndex, u32 sendSelectionEvent);
 extern void Shop_RequestSellItemHelpRefresh(u32 a);
 
 void Shop_SetSellCategory(O *o, s32 sel)
@@ -36,7 +37,7 @@ void Shop_SetSellCategory(O *o, s32 sel)
         gShop.p->f1a0[sel] = gShop.p->f19d;
     }
     v = gShop.p->f1a8[sel];
-    UiList_ConfigureGrid(o->f88, *(s16 *)(o->f88 + 0x9e), gShop.p->f19c, 0);
+    UiList_ConfigureGrid(o->f88, o->f88->columnCount, gShop.p->f19c, 0);
     UiList_SetScrollAndSelection(o->f88, v, gShop.p->f19d, 0);
     Shop_RequestSellItemHelpRefresh(o->f80);
 }

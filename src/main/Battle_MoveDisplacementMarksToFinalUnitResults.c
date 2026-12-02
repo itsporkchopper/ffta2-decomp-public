@@ -1,15 +1,15 @@
 #include "types.h"
-typedef struct N N;
-extern N *Battle_GetPrimaryActionUnitList(u32 a);
-extern N *Battle_GetNextActionUnitEntry(u32 a, N *n);
-extern void Battle_MoveUnitDisplacementMarkToFinalStep(N *n);
-void Battle_MoveDisplacementMarksToFinalUnitResults(u32 a)
+typedef struct UnitResultNodeView UnitResultNodeView;
+extern UnitResultNodeView *Battle_GetPrimaryActionUnitList(u32 actionResultNode);
+extern UnitResultNodeView *Battle_GetNextActionUnitEntry(u32 actionResultNode, UnitResultNodeView *unitResultNode);
+extern void Battle_MoveUnitDisplacementMarkToFinalStep(UnitResultNodeView *unitResultNode);
+void Battle_MoveDisplacementMarksToFinalUnitResults(u32 actionResultNode)
 {
-    N *n = Battle_GetPrimaryActionUnitList(a);
+    UnitResultNodeView *unitResultNode = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto cond;
 body:
-    Battle_MoveUnitDisplacementMarkToFinalStep(n);
-    n = Battle_GetNextActionUnitEntry(a, n);
+    Battle_MoveUnitDisplacementMarkToFinalStep(unitResultNode);
+    unitResultNode = Battle_GetNextActionUnitEntry(actionResultNode, unitResultNode);
 cond:
-    if (n != 0) goto body;
+    if (unitResultNode != 0) goto body;
 }

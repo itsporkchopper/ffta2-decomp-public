@@ -1,19 +1,5 @@
 #include "pad.h"
-
-typedef struct {
-    s32 b0 : 1;
-    s32 viewRequestPending : 1;
-    s32 unitMessageRefreshPending : 1;
-    s32 b3 : 1;
-    s32 cancelInputEnabled : 1;
-    s32 b5 : 1;
-    s32 b6 : 1;
-    s32 skipMapViewMoveWait : 1;
-    s32 b8 : 1;
-    s32 b9 : 1;
-    s32 b10 : 1;
-    s32 rest : 21;
-} PartyMenuContextFlags;
+#include "party_menu.h"
 
 typedef struct {
     void *unit;
@@ -24,70 +10,36 @@ typedef struct {
 
 typedef struct {
     u8 pad0[8];
-    void *entryRecords[25];
-    PartyMenuEntryAccess *selectedEntryRecord;
-    u8 pad70[0xc8 - 0x70];
-    s32 listHitTestResumeWindowAddress;
-    s32 menuObjectId;
-    s32 messageWindowId;
-    u8 padd4[0x5ec - 0xd4];
-    u16 viewCode;
-    u16 requestedViewCode;
-    u16 messageId;
-    u8 pad5f2[2];
-    s32 viewArgument0;
-    s32 viewArgument1;
-    s32 viewArgument2;
-    u16 returnViewCode;
-    u8 resumeTaskState;
-    u8 savedTaskState;
-    u8 mapViewLayoutMode;
-    u8 pad605[4];
-    s8 selectedEntryIndex;
-    u8 pad60a[3];
-    u8 requestedUnitType;
-    s8 transitionDelayCounter;
-    u8 pad60f[3];
-    u8 messageWindowFlags;
-    u8 pad613[9];
-    s32 auxiliaryTask;
-    PartyMenuContextFlags fl;
-} PartyMenuTaskContextAccess;
-
-typedef struct {
-    u8 pad0[8];
     s32 state;
 } PartyMenuTaskStateAccess;
-
-extern PartyMenuTaskContextAccess *gPartyMenu;
 
 extern s32 ItemInfo_GetSharedTexturePaletteSource(void);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
-extern PartyMenuTaskContextAccess *PartyMenu_CreateContext(PartyMenuTaskStateAccess *);
-extern void PartyMenu_ImportUnitListState(void);
-extern void PartyMenu_EnsureSharedWindowTextAllocation(PartyMenuTaskContextAccess *);
-extern void PartyMenu_BeginUiResourceLoads(PartyMenuTaskContextAccess *);
+extern PartyMenuContext *PartyMenu_CreateContext(u32 *);
+extern void PartyMenu_ImportUnitListState(PartyMenuContext *);
+extern void PartyMenu_EnsureSharedWindowTextAllocation(PartyMenuContext *);
+extern void PartyMenu_BeginUiResourceLoads(PartyMenuContext *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
-extern void PartyMenu_CreateChildWindows(PartyMenuTaskContextAccess *);
-extern void PartyMenu_MoveMapViewForLayout(PartyMenuTaskContextAccess *, s32);
+extern void PartyMenu_CreateChildWindows(PartyMenuContext *);
+extern void PartyMenu_MoveMapViewForLayout(PartyMenuContext *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
-extern void PartyMenu_UpdateChoiceAvailability(PartyMenuTaskContextAccess *);
-extern void PartyMenu_TryResumeListHitTesting(s32);
+extern void PartyMenu_UpdateChoiceAvailability(PartyMenuContext *);
+extern void PartyMenu_TryResumeListHitTesting(struct PartyMenuListWindow *);
 extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetMode(s32);
 extern s32 PartyMenu_GetEntryMode(void);
 extern s32 MenuUnitList_GetEntryNoticeTrigger(void);
-extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
-extern void PartyMenu_LoadViewMessageGroups(PartyMenuTaskContextAccess *);
-extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuTaskContextAccess *);
-extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
+extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuContext *);
+extern void PartyMenu_LoadViewMessageGroups(PartyMenuContext *);
+extern s32 PartyMenu_AreStoredMessageGroupsLoaded(PartyMenuContext *);
+extern s32 PartyMenu_ProcessViewRequest(PartyMenuContext *);
 extern s32 PartyMenu_TryShowUnitMessageWindow(void *);
-extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
-extern void PartyMenu_ShowMessagePanel(PartyMenuTaskContextAccess *, s32);
+extern void PartyMenu_UpdateTextPanel(PartyMenuContext *);
+extern void PartyMenu_ShowMessagePanel(PartyMenuContext *, s32);
 extern void ItemMenu_SetEquipmentCostTotal(s32);
 extern void UiWindow_ShowComparisonNumber(s32, s32);
 extern void UiWindow_GetOrCreateNumericWindowWithDefaults(s32);
@@ -96,31 +48,31 @@ extern void Graphics_RequestScreenFadeFromFlags(s32, s32, s32);
 extern void UiWindow_HideSharedMessageWindow(s32);
 extern s32 Graphics_IsLastRequestedScreenFadeComplete(void);
 extern s32 Graphics_GetLastRequestedFadeMode(void);
-extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuTaskContextAccess *);
-extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuTaskContextAccess *);
-extern s32 PartyMenu_PollChoiceTaskState(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuContext *);
+extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuContext *);
+extern s32 PartyMenu_PollChoiceTaskState(PartyMenuContext *);
 extern s32 PartyMenu_CreateMessageWindow(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void Sound_PlayMenuEffect(s32);
-extern void PartyMenu_ProcessHelpWindowRequest(PartyMenuTaskContextAccess *, s32, s32, s32, s32);
+extern s32 PartyMenu_ProcessHelpWindowRequest(PartyMenuContext *, s32, u32, s32, s32);
 extern s32 HelpWindow_IsReady(void);
-extern void PartyMenu_SelectUnitEntry(PartyMenuTaskContextAccess *, void *);
+extern void PartyMenu_SelectUnitEntry(PartyMenuContext *, struct PartyMenuUnitEntry *);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
 extern s32 MenuTransition_IsIdle(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void PartyMenu_SetEntryMode(s32);
-extern s32 PartyMenu_PollSelectedUnitWindowSetup(PartyMenuTaskContextAccess *, s32, s32, s32);
+extern s32 PartyMenu_PollSelectedUnitWindowSetup(PartyMenuContext *, s32, u8, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
-extern void PartyMenu_TeardownWindowSlots(PartyMenuTaskContextAccess *);
-extern s32 PartyMenu_PollWindowSlotsAbsent(PartyMenuTaskContextAccess *);
-extern void PartyMenu_ReleaseSharedWindowTextAllocation(PartyMenuTaskContextAccess *);
-extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuTaskContextAccess *);
+extern void PartyMenu_TeardownWindowSlots(PartyMenuContext *);
+extern s32 PartyMenu_PollWindowSlotsAbsent(PartyMenuContext *);
+extern void PartyMenu_ReleaseSharedWindowTextAllocation(PartyMenuContext *);
+extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuContext *);
 extern void PartyMenu_FreeContext(void);
 
 
@@ -134,22 +86,22 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 ItemMenu_GetEquipmentCostTotal(void);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern void UiWindow_RequestComparisonNumberClose(void);
-extern void PartyMenu_RestoreAllEntryEquipmentSnapshots(PartyMenuTaskContextAccess *);
+extern void PartyMenu_RestoreAllEntryEquipmentSnapshots(PartyMenuContext *);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
-extern s32 PartyMenu_HandleUnitCycleInput(PartyMenuTaskContextAccess *, u32, s32);
-extern void MenuUnitSprite_DisableAnimationTwentyFiveLooping(PartyMenuEntryAccess *);
+extern s32 PartyMenu_HandleUnitCycleInput(PartyMenuContext *, u32, s32);
+extern void MenuUnitSprite_DisableAnimationTwentyFiveLooping(struct PartyMenuUnitEntry *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
-extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
+extern struct PartyMenuUnitEntry *PartyMenu_FindEntryAtTile(PartyMenuContext *, u32, u32);
 extern s32 Unit_GetProperty(void *, s32);
 extern void EfxPool_RequestSharedMagicResource(void);
-extern void MenuUnitSprite_CreateAnimationFromEntry(PartyMenuEntryAccess *, s32);
+extern void MenuUnitSprite_CreateAnimationFromEntry(struct PartyMenuUnitEntry *, s32);
 extern s32 EfxPool_IsSharedHandleReady(void);
 extern s32 PartyMenu_IsSpriteResourceQueueEmpty(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
-extern void MenuSpritePalette_PollTintTask(void);
-extern void PartyMenu_CommitUnitTypeChangeAndRefreshSprite(void);
-extern void EfxPool_CreateTileInstanceFromSharedHandle(s32, s32, void *, PartyMenuTaskContextAccess *);
+extern void MenuSpritePalette_PollTintTask(void *);
+extern s32 PartyMenu_CommitUnitTypeChangeAndRefreshSprite(PartyMenuContext *);
+extern void EfxPool_CreateTileInstanceFromSharedHandle(s32, s32, void *, PartyMenuContext *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern s32 EfxPool_PollSharedHandleRelease(void);
 extern void ItemInfo_RequestRefresh(void);
@@ -157,7 +109,7 @@ extern s32 Scene_SwitchSharedWindowTextureResources(s32);
 extern void GraphicsHeap_IsSharedTextureHeapEmpty(void);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
 extern void ItemMenu_AnimateEquipmentCostAdjustment(s32);
-extern void PartyMenu_ReconcileEquipmentCounts(PartyMenuTaskContextAccess *);
+extern void PartyMenu_ReconcileEquipmentCounts(PartyMenuContext *);
 extern s32 UiWindow_IsDefaultNumberAnimationComplete(void);
 extern s32 ItemMenu_PollEquipmentCostAnimation(void);
 
@@ -177,13 +129,13 @@ static inline s32 flag_set(s32 value, s32 mask) {
 }
 
 void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
-    PartyMenuTaskContextAccess *context = gPartyMenu;
+    PartyMenuContext *context = gPartyMenu;
     u16 repeatInputBits;
     u32 pressedInputBits;
     u32 touchFlags;
     s16 cursorTileX, cursorTileY, cursorScreenX, cursorScreenY;
     u8 touchX, touchY;
-    void *tileEntry;
+    struct PartyMenuUnitEntry *tileEntry;
     s32 x;
 
     switch (task->state) {
@@ -191,8 +143,8 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (ItemInfo_GetSharedTexturePaletteSource() == 0) return;
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
-        context = PartyMenu_CreateContext(task);
-        PartyMenu_ImportUnitListState();
+        context = PartyMenu_CreateContext((u32 *)task);
+        PartyMenu_ImportUnitListState(context);
         PartyMenu_EnsureSharedWindowTextAllocation(context);
         PartyMenu_BeginUiResourceLoads(context);
         task->state = 6;
@@ -203,7 +155,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         FileEntry_SetReadChunkSize(0x800);
         PartyMenu_CreateChildWindows(context);
         context->mapViewLayoutMode = 2;
-        context->fl.b10 = 1;
+        context->flags.initialMapViewMovePending = 1;
         context->resumeTaskState = 0x20;
         task->state = 7;
         return;
@@ -213,16 +165,16 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 8:
         if (EventScript_IsMapViewMoveDone() == 0) {
-            if (context->fl.skipMapViewMoveWait == 0) return;
+            if (context->flags.skipMapViewMoveWait == 0) return;
         }
-        context->fl.skipMapViewMoveWait = 0;
+        context->flags.skipMapViewMoveWait = 0;
         if (context->menuObjectId != -1) {
             Obj_SetCurrentById(context->menuObjectId);
             PartyMenu_UpdateChoiceAvailability(context);
         }
-        if (context->listHitTestResumeWindowAddress != 0) {
-            PartyMenu_TryResumeListHitTesting(context->listHitTestResumeWindowAddress);
-            context->listHitTestResumeWindowAddress = 0;
+        if (context->hitTestResumeWindow != 0) {
+            PartyMenu_TryResumeListHitTesting(context->hitTestResumeWindow);
+            context->hitTestResumeWindow = 0;
         }
         task->state = context->resumeTaskState;
         return;
@@ -256,7 +208,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = PartyMenu_ProcessViewRequest(context);
         return;
     case 28:
-        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->unit) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(((PartyMenuEntryAccess *)context->selectedEntry)->unit) == 0) return;
         if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
             PartyMenu_UpdateTextPanel(context);
             PartyMenu_ShowMessagePanel(context, 1);
@@ -331,21 +283,21 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 15:
         context->viewCode = context->requestedViewCode;
-        context->fl.viewRequestPending = 1;
+        context->flags.viewRequestPending = 1;
         context->returnViewCode = 1;
         context->savedTaskState = task->state;
         task->state = 9;
         return;
     case 16:
-        if (context->fl.viewRequestPending != 0) return;
+        if (context->flags.viewRequestPending != 0) return;
         PartyMenu_UpdateChoiceAvailability(context);
         switch (context->requestedViewCode) {
         case 0xa:
             task->state = 0x1f;
             return;
         case 0xc:
-            PartyMenu_SelectUnitEntry(context, context->entryRecords[0]);
-            MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
+            PartyMenu_SelectUnitEntry(context, context->entries[0]);
+            MapCursor_SetTilePosition(((PartyMenuEntryAccess *)context->selectedEntry)->tileX, ((PartyMenuEntryAccess *)context->selectedEntry)->tileY);
             Obj_DestroyById(&context->menuObjectId);
             task->state = 0x24;
             return;
@@ -357,7 +309,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 return;
             }
             HelpWindow_RequestClose();
-            context->fl.b0 = 0;
+            context->flags.helpWindowShown = 0;
             task->state = 0x33;
             return;
         case 0x15:
@@ -410,9 +362,9 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 36:
         if (context->menuObjectId != -1) return;
-        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->unit) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(((PartyMenuEntryAccess *)context->selectedEntry)->unit) == 0) return;
         PartyMenu_SetEntryMode(2);
-        *(u32 *)&context->fl |= 0x60;
+        context->flagsWord |= PARTY_MENU_FLAG_COMMANDS_CLOSE_AND_CYCLE_ENABLED;
         context->resumeTaskState = 0x35;
         context->mapViewLayoutMode = 2;
         context->viewCode = 1;
@@ -446,7 +398,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 55:
         if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
-            context->fl.unitMessageRefreshPending = 1;
+            context->flags.unitMessageRefreshPending = 1;
             PartyMenu_UpdateTextPanel(context);
             PartyMenu_ShowMessagePanel(context, 1);
         }
@@ -488,15 +440,15 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         }
         if (pressedInputBits & 0x400) {
             if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
-                if (context->fl.b8 != 0) {
+                if (context->flags.inventoryEmpty != 0) {
                     Sound_PlayMenuEffect(0xa);
                     return;
                 }
                 Sound_PlayMenuEffect(1);
                 context->requestedViewCode = 0x13;
-                context->viewArgument0 = -1;
-                context->viewArgument1 = -1;
-                context->viewArgument2 = -1;
+                context->viewArguments[0] = -1;
+                context->viewArguments[1] = -1;
+                context->viewArguments[2] = -1;
                 UiWindow_HideSharedMessageWindow(0);
                 UiTextPanel_HideById(0x23);
                 UiTextPanel_HideById(0x26);
@@ -507,7 +459,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
             }
         }
         if (pressedInputBits & 2) {
-            if (context->fl.cancelInputEnabled == 0) {
+            if (context->flags.unitSelectCancelEnabled == 0) {
                 Sound_PlayMenuEffect(0xa);
                 return;
             }
@@ -531,39 +483,39 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (pressedInputBits & 1) {
             x = UiWindow_GetSharedMessageWindowState(0);
             if (x == 0 || (u32)(x - 3) <= 1) {
-                context->fl.unitMessageRefreshPending = 0;
-                if (x == 0) context->fl.unitMessageRefreshPending = 1;
+                context->flags.unitMessageRefreshPending = 0;
+                if (x == 0) context->flags.unitMessageRefreshPending = 1;
                 MapCursor_SetMode(4);
-                PartyMenu_SelectUnitEntry(context, context->entryRecords[context->selectedEntryIndex]);
-                MenuUnitSprite_DisableAnimationTwentyFiveLooping(context->selectedEntryRecord);
+                PartyMenu_SelectUnitEntry(context, context->entries[context->selectedEntryIndex]);
+                MenuUnitSprite_DisableAnimationTwentyFiveLooping(context->selectedEntry);
                 task->state = 0x36;
                 return;
             }
         } else {
             if (PartyMenu_HandleUnitCycleInput(context, repeatInputBits, 0) == 0x11) {
-                MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
-                context->fl.unitMessageRefreshPending = 1;
+                MapCursor_SetTilePosition(((PartyMenuEntryAccess *)context->selectedEntry)->tileX, ((PartyMenuEntryAccess *)context->selectedEntry)->tileY);
+                context->flags.unitMessageRefreshPending = 1;
             }
         }
         MapCursor_GetTilePosition(&cursorTileX, 0, &cursorTileY);
         tileEntry = PartyMenu_FindEntryAtTile(context, (u8)cursorTileX, (u8)cursorTileY);
-        if (tileEntry != context->selectedEntryRecord) context->fl.unitMessageRefreshPending = 1;
-        if (tileEntry != 0 && context->fl.unitMessageRefreshPending != 0) {
+        if (tileEntry != context->selectedEntry) context->flags.unitMessageRefreshPending = 1;
+        if (tileEntry != 0 && context->flags.unitMessageRefreshPending != 0) {
             if (PartyMenu_TryShowUnitMessageWindow(*(void **)tileEntry) != 0) {
                 PartyMenu_SelectUnitEntry(context, tileEntry);
-                context->fl.unitMessageRefreshPending = 0;
+                context->flags.unitMessageRefreshPending = 0;
             }
         }
         if (tileEntry != 0) return;
         UiWindow_HideSharedMessageWindow(0);
         return;
     case 54:
-        if (context->fl.unitMessageRefreshPending != 0) {
-            if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->unit) != 0) context->fl.unitMessageRefreshPending = 0;
+        if (context->flags.unitMessageRefreshPending != 0) {
+            if (PartyMenu_TryShowUnitMessageWindow(((PartyMenuEntryAccess *)context->selectedEntry)->unit) != 0) context->flags.unitMessageRefreshPending = 0;
         }
-        if (context->fl.unitMessageRefreshPending != 0) return;
-        MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
-        if (PartyMenu_GetEntryMode() == 5 && flag_set(Unit_GetProperty(context->selectedEntryRecord->unit, 8), 0x200)) {
+        if (context->flags.unitMessageRefreshPending != 0) return;
+        MapCursor_SetTilePosition(((PartyMenuEntryAccess *)context->selectedEntry)->tileX, ((PartyMenuEntryAccess *)context->selectedEntry)->tileY);
+        if (PartyMenu_GetEntryMode() == 5 && flag_set(Unit_GetProperty(((PartyMenuEntryAccess *)context->selectedEntry)->unit, 8), 0x200)) {
             Sound_PlayMenuEffect(0xb);
             context->messageWindowFlags = 1;
             context->messageWindowId = PartyMenu_CreateMessageWindow(0xcb75, 0, 0, context->messageWindowFlags, 0);
@@ -573,7 +525,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         }
         context->viewCode = 1;
         context->mapViewLayoutMode = 1;
-        context->fl.skipMapViewMoveWait = 1;
+        context->flags.skipMapViewMoveWait = 1;
         task->state = 0x38;
         UiTextPanel_HideById(0x26);
         return;
@@ -606,7 +558,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 40:
         EfxPool_RequestSharedMagicResource();
-        MenuUnitSprite_CreateAnimationFromEntry(context->selectedEntryRecord, context->requestedUnitType);
+        MenuUnitSprite_CreateAnimationFromEntry(context->selectedEntry, context->requestedUnitType);
         task->state = 0x29;
         return;
     case 41:
@@ -614,7 +566,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (PartyMenu_IsSpriteResourceQueueEmpty() == 0) return;
         if (MenuSpritePalette_CopyBuffer() == 0) return;
         context->auxiliaryTask = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
-        EfxPool_CreateTileInstanceFromSharedHandle(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, PartyMenu_CommitUnitTypeChangeAndRefreshSprite, context);
+        EfxPool_CreateTileInstanceFromSharedHandle(((PartyMenuEntryAccess *)context->selectedEntry)->tileX, ((PartyMenuEntryAccess *)context->selectedEntry)->tileY, PartyMenu_CommitUnitTypeChangeAndRefreshSprite, context);
         Sound_PlayMenuHenseiEffect(4);
         task->state = 0x2a;
         return;
@@ -638,7 +590,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x2e;
         return;
     case 46:
-        if (PartyMenu_TryShowUnitMessageWindow(context->selectedEntryRecord->unit) == 0) return;
+        if (PartyMenu_TryShowUnitMessageWindow(((PartyMenuEntryAccess *)context->selectedEntry)->unit) == 0) return;
         context->requestedViewCode = 6;
         MapCursor_SetSuspended(0);
         MapCursor_SetMode(4);

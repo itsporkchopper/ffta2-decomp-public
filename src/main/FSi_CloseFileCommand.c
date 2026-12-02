@@ -1,2 +1,2 @@
-#include "types.h"
-u32 FSi_CloseFileCommand(void) { return 0; }
+#include "fs_default_commands.h"
+s32 FSi_CloseFileCommand(FSFile *request) { return 0; }

@@ -1,3 +1,4 @@
+#include "efx_resource_node.h"
 #include "types.h"
 
 typedef struct {
@@ -27,7 +28,6 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *EfxAux_ReadColorCurve(void *, u8 *);
 extern u8 *EfxAux_ReadVectorCurve(void *, u8 *);
 extern u8 *EfxAux_ReadScalarTrack(void *, u8 *);
-extern u32 Efx_FindResourceNodeByKeyParts(u32, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -95,12 +95,12 @@ EfxAuxParsedPlaybackResourceState *EfxAux_ParseResource(u8 *serializedCursor, u3
         playbackState->resourceCodes[entryIndex] = *serializedCursor++;
         if (useTilePlaybackResources != 0) {
             if (playbackState->resourceCodes[entryIndex] == 1) {
-                playbackState->spriteResources[entryIndex] = Efx_FindResourceNodeByKeyParts(0, 0x50, 5);
+                playbackState->spriteResources[entryIndex] = (u32)Efx_FindResourceNodeByKeyParts(0, 0x50, 5);
             } else if (playbackState->resourceCodes[entryIndex] == 3) {
-                playbackState->spriteResources[entryIndex] = Efx_FindResourceNodeByKeyParts(0, 0x50, 1);
+                playbackState->spriteResources[entryIndex] = (u32)Efx_FindResourceNodeByKeyParts(0, 0x50, 1);
             }
         } else {
-            playbackState->spriteResources[entryIndex] = Efx_FindResourceNodeByKeyParts(0, 0x50, 6);
+            playbackState->spriteResources[entryIndex] = (u32)Efx_FindResourceNodeByKeyParts(0, 0x50, 6);
         }
         entryIndex++;
     c3:

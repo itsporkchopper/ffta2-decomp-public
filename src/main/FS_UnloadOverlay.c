@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct { u32 f[11]; } OI;
+typedef struct { u32 f[11]; } FsOverlayInfo;
 
-extern BOOL FS_LoadOverlayInfo(OI *, u32, u32);
-extern BOOL FS_StopOverlay(OI *);
+extern BOOL FS_LoadOverlayInfo(FsOverlayInfo *, u32, u32);
+extern BOOL FS_StopOverlay(FsOverlayInfo *);
 
-BOOL FS_UnloadOverlay(u32 a, u32 b)
+BOOL FS_UnloadOverlay(u32 isArm7, u32 overlayId)
 {
-    OI oi;
-    if (FS_LoadOverlayInfo(&oi, a, b)) {
-        if (FS_StopOverlay(&oi)) {
+    FsOverlayInfo overlayInfo;
+    if (FS_LoadOverlayInfo(&overlayInfo, isArm7, overlayId)) {
+        if (FS_StopOverlay(&overlayInfo)) {
             goto ok;
         }
     }

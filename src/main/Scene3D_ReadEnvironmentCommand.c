@@ -1,10 +1,10 @@
-#include "types.h"
-typedef struct { u8 *buf; u32 pos; } Q;
+#include "scene3d_environment_command.h"
+
 extern void MI_CpuCopy8(void *, void *, u32);
-u32 Scene3D_ReadEnvironmentCommand(Q *q, void *r1)
+u32 Scene3D_ReadEnvironmentCommand(Scene3DCommandReader *commandReader, Scene3DEnvironmentCommandCarrier *destination)
 {
-    u8 *buf = q->buf;
-    u32 pos = q->pos;
+    u8 *buf = (u8 *)commandReader->commandDataAddress;
+    u32 pos = commandReader->readOffset;
     u32 n;
     if (pos == ((u32 *)buf)[1]) {
         return 1;
@@ -29,7 +29,7 @@ u32 Scene3D_ReadEnvironmentCommand(Q *q, void *r1)
     case 16: n = 8; break;
     case 17: n = 4; break;
     }
-    MI_CpuCopy8(buf + pos, r1, n);
-    q->pos += n;
+    MI_CpuCopy8(buf + pos, destination, n);
+    commandReader->readOffset += n;
     return 0;
 }

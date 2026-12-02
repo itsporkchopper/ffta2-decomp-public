@@ -1,7 +1,7 @@
 #include "types.h"
 
-typedef void (*F2)(s32, s32);
-typedef void (*F3)(s32, s32, s32);
+typedef void (*TileCoordinateFlagFunction)(s32, s32);
+typedef void (*TileValueFlagFunction)(s32, s32, s32);
 extern void SaveData_SetTileFlagHighBit(s32, s32);
 extern void SaveData_ClearTileFlagHighBit(s32, s32);
 extern void SaveData_SetTileLowFlagBits(s32, s32, s32);
@@ -12,13 +12,13 @@ extern void Map_ApplySavedTileHighBitState(void);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-void SaveData_UpdateTileFlagRectangle(s32 a, s32 b, s32 c, u32 x0, u32 y0, u32 x1, u32 y1)
+void SaveData_UpdateTileFlagRectangle(s32 tileFlagField, s32 setNotClear, s32 flagValue, u32 x0, u32 y0, u32 x1, u32 y1)
 {
     u32 x;
     u32 y;
-    F2 f2 = 0;
-    F3 f3 = 0;
-    s32 flag = 0;
+    TileCoordinateFlagFunction coordinateFlagFunction = 0;
+    TileValueFlagFunction valueFlagFunction = 0;
+    s32 applyHighBitState = 0;
     if (x0 > x1) {
         x = x0;
         x0 = x1;
@@ -29,28 +29,28 @@ void SaveData_UpdateTileFlagRectangle(s32 a, s32 b, s32 c, u32 x0, u32 y0, u32 x
         y0 = y1;
         y1 = y;
     }
-    switch (a) {
+    switch (tileFlagField) {
     case 0:
-        if (b != 0) {
-            f2 = SaveData_SetTileFlagHighBit;
-            flag = 1;
+        if (setNotClear != 0) {
+            coordinateFlagFunction = SaveData_SetTileFlagHighBit;
+            applyHighBitState = 1;
         } else {
-            flag = 1;
-            f2 = SaveData_ClearTileFlagHighBit;
+            applyHighBitState = 1;
+            coordinateFlagFunction = SaveData_ClearTileFlagHighBit;
         }
         break;
     case 1:
-        if (b != 0) {
-            f3 = SaveData_SetTileLowFlagBits;
+        if (setNotClear != 0) {
+            valueFlagFunction = SaveData_SetTileLowFlagBits;
         } else {
-            f2 = SaveData_ClearTileLowFlagBits;
+            coordinateFlagFunction = SaveData_ClearTileLowFlagBits;
         }
         break;
     case 2:
-        if (b != 0) {
-            f3 = SaveData_SetTileFlagCode;
+        if (setNotClear != 0) {
+            valueFlagFunction = SaveData_SetTileFlagCode;
         } else {
-            f2 = SaveData_ClearTileFlagCode;
+            coordinateFlagFunction = SaveData_ClearTileFlagCode;
         }
         break;
     }
@@ -60,11 +60,11 @@ by:
     x = x0;
     goto cx;
 bx:
-    if (f2 != 0) {
-        f2(x, y);
+    if (coordinateFlagFunction != 0) {
+        coordinateFlagFunction(x, y);
     }
-    if (f3 != 0) {
-        f3(c, x, y);
+    if (valueFlagFunction != 0) {
+        valueFlagFunction(flagValue, x, y);
     }
     x = (x + 1) & 0xff;
 cx:
@@ -72,7 +72,7 @@ cx:
     y = (y + 1) & 0xff;
 cy:
     if (y <= y1) goto by;
-    if (flag != 0) {
+    if (applyHighBitState != 0) {
         Map_ApplySavedTileHighBitState();
     }
 }

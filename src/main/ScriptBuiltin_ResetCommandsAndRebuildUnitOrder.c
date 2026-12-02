@@ -1,14 +1,14 @@
-#include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern u8 *Battle_GetContext(void);
-extern void Battle_ResetActionCommands(u8 *p);
-extern void UnitActorManager_SetUnitOrderReadinessCost(u8 *p, s32 a);
-extern s32 Battle_RebuildUnitOrderList(u8 *p, s32 a);
+#include "battle_context.h"
+#include "script_vm.h"
+extern BattleContext *Battle_GetContext(void);
+extern void Battle_ResetActionCommands(u8 *self);
+extern void UnitActorManager_SetUnitOrderReadinessCost(u8 *actorManager, s32 unitOrderReadinessCost);
+extern s32 Battle_RebuildUnitOrderList(u8 *unitActorManager, s32 flag);
 s32 ScriptBuiltin_ResetCommandsAndRebuildUnitOrder(void *vmContext, u32 functionId)
 {
-    S *self = vmContext;
-    Battle_ResetActionCommands(Battle_GetContext());
-    UnitActorManager_SetUnitOrderReadinessCost(Battle_GetContext() + 0x1b8 + 0x9c00, 0x32);
-    self->f208 = Battle_RebuildUnitOrderList(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
+    ScriptVm *self = vmContext;
+    Battle_ResetActionCommands((u8 *)Battle_GetContext());
+    UnitActorManager_SetUnitOrderReadinessCost((u8 *)&Battle_GetContext()->actorManager, 0x32);
+    self->intResult = Battle_RebuildUnitOrderList((u8 *)&Battle_GetContext()->actorManager, 1);
     return 2;
 }

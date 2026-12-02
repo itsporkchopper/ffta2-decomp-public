@@ -1,24 +1,24 @@
 #include "types.h"
 
-typedef struct { s32 x, y, z; } V3;
-extern void VEC_Distance(V3 *, V3 *);
+typedef struct { s32 x, y, z; } VecFx32;
+extern s32 VEC_Distance(VecFx32 *firstVector, VecFx32 *secondVector);
 
-void Vec3_CalculateDistance(V3 *a, V3 *b)
+s32 Vec3_CalculateDistance(VecFx32 *firstPoint, VecFx32 *secondPoint)
 {
-    V3 x;
-    V3 y;
-    s32 p, q, r;
-    p = a->x;
-    r = a->z;
-    q = a->y;
-    x.x = p;
-    x.y = q;
-    x.z = r;
-    p = b->x;
-    r = b->z;
-    q = b->y;
-    y.x = p;
-    y.y = q;
-    y.z = r;
-    VEC_Distance(&x, &y);
+    VecFx32 firstCopy;
+    VecFx32 secondCopy;
+    s32 x, y, z;
+    x = firstPoint->x;
+    z = firstPoint->z;
+    y = firstPoint->y;
+    firstCopy.x = x;
+    firstCopy.y = y;
+    firstCopy.z = z;
+    x = secondPoint->x;
+    z = secondPoint->z;
+    y = secondPoint->y;
+    secondCopy.x = x;
+    secondCopy.y = y;
+    secondCopy.z = z;
+    return VEC_Distance(&firstCopy, &secondCopy);
 }

@@ -1,16 +1,13 @@
-#include "types.h"
-typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
-typedef struct { u8 pad[0xc90c]; Vt *vt; u8 pad2[0x30]; u8 *f940; } G;
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern G *Battle_GetContext(void);
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_context.h"
+#include "script_vm.h"
+extern BattleContext *Battle_GetContext(void);
 extern const char gScriptBuiltinGetWorkingEntrySlotArgumentFormat[];
 s32 ScriptBuiltin_GetWorkingEntrySlot(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    s32 a;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetWorkingEntrySlotArgumentFormat, &a);
-    vmView->f208 = 0;
-    if (a < 6) vmView->f208 = ((s32 *)Battle_GetContext()->f940)[a];
+    ScriptVm *vmView = vmContext;
+    s32 slotIndex;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinGetWorkingEntrySlotArgumentFormat, &slotIndex);
+    vmView->intResult = 0;
+    if (slotIndex < 6) vmView->intResult = ((s32 *)(*(u8 * *)&Battle_GetContext()->entrySlotWorkBuffer))[slotIndex];
     return 2;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 Battle_CompareDisplacementSortKeys(s32 *a, s32 *b)
+s32 Battle_CompareDisplacementSortKeys(s32 *leftEntry, s32 *rightEntry)
 {
-    if (a[1] < b[1]) return -1;
-    if (a[1] > b[1]) return 1;
+    if (leftEntry[1] < rightEntry[1]) return -1;
+    if (leftEntry[1] > rightEntry[1]) return 1;
     return 0;
 }

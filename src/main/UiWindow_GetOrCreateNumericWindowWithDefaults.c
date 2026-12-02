@@ -1,6 +1,6 @@
 #include "types.h"
-extern void *UiWindow_GetOrCreateNumericWindow(void *a, s32 b);
-void *UiWindow_GetOrCreateNumericWindowWithDefaults(void *a)
+extern void *UiWindow_GetOrCreateNumericWindow(void *a, s32 configuration);
+void *UiWindow_GetOrCreateNumericWindowWithDefaults(void *displayType)
 {
-    return UiWindow_GetOrCreateNumericWindow(a, 0);
+    return UiWindow_GetOrCreateNumericWindow(displayType, 0);
 }

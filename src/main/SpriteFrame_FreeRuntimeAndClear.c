@@ -1,10 +1,11 @@
 #include "types.h"
-extern void SpriteFrame_FreeRuntime(void);
-void SpriteFrame_FreeRuntimeAndClear(s32 *p)
+extern void SpriteFrame_FreeRuntime(s32 *frameRuntime);
+void SpriteFrame_FreeRuntimeAndClear(s32 **frameRuntimeStorage)
 {
-    if (*p == 0) {
+    s32 *frameRuntime = *frameRuntimeStorage;
+    if (frameRuntime == 0) {
         return;
     }
-    SpriteFrame_FreeRuntime();
-    *p = 0;
+    SpriteFrame_FreeRuntime(frameRuntime);
+    *frameRuntimeStorage = 0;
 }

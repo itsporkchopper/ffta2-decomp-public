@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern BOOL FS_LoadOverlayInfo(void *o, u32 a, u32 b);
+extern BOOL FS_LoadOverlayInfo(void *overlayInfo, u32 flag, u32 n);
 extern BOOL Overlay_ReadImageInChunks(void *o);
-extern void FS_StartOverlay(void *o);
+extern void FS_StartOverlay(void *overlayInfo);
 
 BOOL Overlay_LoadAndStartImage(u32 a, u32 b)
 {

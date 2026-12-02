@@ -1,18 +1,14 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct O { u8 pad[0x74]; N *f74; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
+extern void UnitActorManager_SetAnimationGroupLooping(UnitActorManager *, u32);
+extern void UnitActor_SetAnimationLooping(UnitActor *, u32);
 
-extern void UnitActorManager_SetAnimationGroupLooping(W *, u32);
-extern void UnitActor_SetAnimationLooping(O *, u32);
-
-void UnitActorManager_SetAnimationLooping(W *w, O *o, u32 v)
+void UnitActorManager_SetAnimationLooping(UnitActorManager *actorManager, UnitActor *actor, u32 looping)
 {
-    if (w->f5a8 == o) {
-        UnitActorManager_SetAnimationGroupLooping(w, v);
+    if (actorManager->projectionActor == actor) {
+        UnitActorManager_SetAnimationGroupLooping(actorManager, looping);
     } else {
-        UnitActor_SetAnimationLooping(o, v);
+        UnitActor_SetAnimationLooping(actor, looping);
     }
 }

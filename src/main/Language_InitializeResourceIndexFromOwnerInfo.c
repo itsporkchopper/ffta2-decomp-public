@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void OS_GetOwnerInfo(void *p);
-extern void Language_SetResourceIndex(s32 v);
+extern void OS_GetOwnerInfo(void *dst);
+extern void Language_SetResourceIndex(s32 resourceLanguageIndex);
 
 s32 Language_InitializeResourceIndexFromOwnerInfo(void)
 {

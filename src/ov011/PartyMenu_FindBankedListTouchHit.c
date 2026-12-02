@@ -8,11 +8,11 @@ extern s32 HitRects_FindAt(void *, u32, u32, u32);
 s16 PartyMenu_FindBankedListTouchHit(Obj *o, u32 flags)
 {
     u8 *st = o->st;
-    u8 a;
-    u8 b;
+    u8 touchX;
+    u8 touchY;
     if (flags & 5) {
-        if (Touch_GetPos(&a, &b) != 0) {
-            s32 r = HitRects_FindAt(st + 0x40, a, b, 4);
+        if (Touch_GetPos(&touchX, &touchY) != 0) {
+            s32 r = HitRects_FindAt(st + 0x40, touchX, touchY, 4);
             if (r != -1) {
                 return r;
             }

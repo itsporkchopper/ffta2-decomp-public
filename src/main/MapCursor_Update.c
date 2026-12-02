@@ -4,8 +4,8 @@
 
 extern s32 Touch_GetFlags(void);
 extern s32 Map_IsInitialized(void);
-extern void MapCursor_PanView(u8 *self, s32 a);
-extern void MapCursor_HandleTileInput(u8 *self, s32 a, s32 b, s32 c);
+extern void MapCursor_PanView(u8 *self, s32 keys);
+extern void MapCursor_HandleTileInput(u8 *self, s32 repeatKeys, s32 pressedKeys, s32 touchFlags);
 extern void MapCursor_ScrollViewIntoRange(u8 *self);
 void MapCursor_Update(u8 *cursor) {
     s32 heldKeys = Pad_GetHeld();

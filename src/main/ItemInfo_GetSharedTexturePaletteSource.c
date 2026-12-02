@@ -1,11 +1,11 @@
-#include "types.h"
+#include "menu_graphics_resource.h"
 
-extern struct { u8 pad[0x14]; u8 *f14; } gItemInfoSharedObjPaletteLoad;
+extern MenuGraphicsPaletteResource gItemInfoSharedObjPaletteLoad;
 
 u8 *ItemInfo_GetSharedTexturePaletteSource(void)
 {
-    if (gItemInfoSharedObjPaletteLoad.f14 != 0) {
-        return gItemInfoSharedObjPaletteLoad.f14 + 0xe;
+    if (gItemInfoSharedObjPaletteLoad.paletteData != 0) {
+        return gItemInfoSharedObjPaletteLoad.paletteData + 0xe;
     }
     return (u8 *)0x050006e0;
 }

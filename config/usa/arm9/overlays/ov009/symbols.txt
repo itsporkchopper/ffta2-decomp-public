@@ -28,4 +28,4 @@ gSaveMenuReturnSceneIdUnreferencedStorage kind:bss addr:0x02134e61
 gSaveMenuBackupLockId kind:bss addr:0x02134e62
 gSaveMenuRewriteSourceBuffer kind:bss addr:0x02134e64
 gSaveMenuSlotIoBuffer kind:bss addr:0x02134e68
-gSaveMenu kind:bss addr:0x02134e6c
+gSaveMenu kind:bss(size=0x4) addr:0x02134e6c

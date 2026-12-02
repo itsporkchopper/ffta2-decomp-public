@@ -1,4 +1,4 @@
-#include "types.h"
+#include "map_projection.h"
 void Map_ProjectWorldPosition(s16 *screenXOut, s16 *screenYOut, s16 *depthOut, s16 worldX, s16 worldHeight, s16 worldZ)
 {
     if (screenXOut != 0) {

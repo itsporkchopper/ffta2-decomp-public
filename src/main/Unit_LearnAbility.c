@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Unit_SetAbilityLearned(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void Unit_SetAbilityLearned(s32 unit, s32 b, s32 abilityId, s32 kind, s32 learned);
 
-void Unit_LearnAbility(s32 unit, s32 b, s32 abilityId, s32 d)
+void Unit_LearnAbility(s32 unit, s32 k, s32 abilityId, s32 kind)
 {
-    Unit_SetAbilityLearned(unit, b, abilityId, d, 1);
+    Unit_SetAbilityLearned(unit, k, abilityId, kind, 1);
 }

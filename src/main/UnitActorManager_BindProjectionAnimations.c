@@ -1,33 +1,23 @@
 #include "types.h"
-
-typedef struct { u8 pad[0x144]; u32 animationFlags; } SpriteAnimationFlagsAccess;
-typedef struct AnimationCacheEntryAccess { struct AnimationCacheEntryAccess *next; u8 pad[0xc]; SpriteAnimationFlagsAccess *animation; } AnimationCacheEntryAccess;
-typedef struct {
-    u8 pad[0x2000];
-    u8 pad2[0x5a4];
-    u32 spriteManager;
-    u8 pad3[0x8];
-    AnimationCacheEntryAccess **projectionAnimationEntries;
-    AnimationCacheEntryAccess *projectionCacheHeads[5];
-} ActorProjectionManagerAccess;
-
-extern const u16 gUnitActorProjectionSpriteResourceIds[];
+#include "sprite_resource.h"
+#include "unit_actor.h"
+#include "unit_projection_footprint_tables.h"
 extern u32 UnitActorManager_ResolveProjectionAnimationId(u32, u32);
-extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
-extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
-extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
-extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationFlagsAccess *, SpriteAnimationFlagsAccess *);
-extern void UnitActor_ApplyAnimationDirection(void *, AnimationCacheEntryAccess *, u32, u32);
-extern void SpriteAnim_SetLayerPaletteUploadsSuppressed(SpriteAnimationFlagsAccess *, u32, u32);
+extern UnitActorAnimationCacheEntry *List_FindByKey(UnitActorAnimationCacheEntry *, u32);
+extern UnitActorAnimationCacheEntry *List_Remove(UnitActorAnimationCacheEntry *, UnitActorAnimationCacheEntry *);
+extern UnitActorAnimationCacheEntry *List_Prepend(UnitActorAnimationCacheEntry *, UnitActorAnimationCacheEntry *);
+extern void SpriteAnim_TransferRenderState(u32, SpriteAnimation *, SpriteAnimation *);
+extern void UnitActor_ApplyAnimationDirection(UnitActor *, UnitActorAnimationCacheEntry *, u32, u32);
+extern void SpriteAnim_SetLayerPaletteUploadsSuppressed(SpriteAnimation *, u32, u32);
 
 #pragma opt_lifetimes off
-void UnitActorManager_BindProjectionAnimations(ActorProjectionManagerAccess *manager, void *actor, u32 resourceId, u32 animationId)
+void UnitActorManager_BindProjectionAnimations(UnitActorManager *manager, UnitActor *actor, u32 resourceId, u32 animationId)
 {
     s32 i;
     s32 firstLayerIndex;
     u32 animationId16;
-    AnimationCacheEntryAccess *entry;
-    const u16 *projectionResourceIds = gUnitActorProjectionSpriteResourceIds;
+    UnitActorAnimationCacheEntry *entry;
+    const u16 *projectionResourceIds = gUnitActorProjectionSpriteResourceIds.projectionSpriteResourceIds;
     if (resourceId != 0x91) return;
     animationId16 = animationId;
     animationId16 <<= 16;
@@ -40,11 +30,11 @@ body:
     manager->projectionCacheHeads[i] = List_Remove(manager->projectionCacheHeads[i], entry);
     manager->projectionCacheHeads[i] = List_Prepend(manager->projectionCacheHeads[i], entry);
     if (manager->projectionAnimationEntries[i] != 0) {
-        manager->projectionAnimationEntries[i]->animation->animationFlags &= ~1;
-        SpriteAnim_TransferRenderState(manager->spriteManager, entry->animation, manager->projectionAnimationEntries[i]->animation);
+        manager->projectionAnimationEntries[i]->animation->flags &= ~SPRITE_ANIMATION_FLAG_ENABLED;
+        SpriteAnim_TransferRenderState(manager->spriteAnimManager, entry->animation, manager->projectionAnimationEntries[i]->animation);
     }
-    entry->animation->animationFlags |= 1;
-    entry->animation->animationFlags &= ~0x80;
+    entry->animation->flags |= SPRITE_ANIMATION_FLAG_ENABLED;
+    entry->animation->flags &= ~SPRITE_ANIMATION_FLAG_FINISHED;
     UnitActor_ApplyAnimationDirection(actor, entry, 0, 0);
     SpriteAnim_SetLayerPaletteUploadsSuppressed(entry->animation, firstLayerIndex, 1);
     manager->projectionAnimationEntries[i] = entry;

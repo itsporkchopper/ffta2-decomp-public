@@ -1,16 +1,13 @@
-#include "types.h"
-typedef struct G { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; } G;
-extern G gGxTextureLoadState;
-typedef struct T { u16 v; u16 x; u16 y; } T;
-extern const T gGxTextureFirstBankPageBaseView[];
-extern const T gGxTextureSecondBankPageBaseView[];
-extern const T gGxTextureFirstBlockPageCountView[];
+#include "gx_texture_load_page_layout.h"
+#include "gx_vram_load_state.h"
 extern u32 GX_ResetBankForTex(void);
 void GX_BeginLoadTex(void)
 {
-    u32 i = GX_ResetBankForTex();
-    gGxTextureLoadState.f14 = i;
-    gGxTextureLoadState.f4 = gGxTextureFirstBankPageBaseView[i].v << 12;
-    gGxTextureLoadState.f18 = gGxTextureSecondBankPageBaseView[i].v << 12;
-    gGxTextureLoadState.f1c = gGxTextureFirstBlockPageCountView[i].v << 12;
+    u32 bank = GX_ResetBankForTex();
+    gGxTextureLoadState.textureBank = bank;
+    gGxTextureLoadState.firstBankBase = gGxTextureFirstBankPageBaseView[bank].firstBankPage << 12;
+    gGxTextureLoadState.secondBankBase = gGxTextureFirstBankPageBaseView[bank].secondBankPage << 12;
+    gGxTextureLoadState.firstBlockByteCount = gGxTextureFirstBankPageBaseView[bank].firstBlockPageCount << 12;
 }
+
+GxTextureLoadState gGxTextureLoadState;

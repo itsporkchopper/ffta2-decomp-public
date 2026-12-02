@@ -1,0 +1,1 @@
+char gFsArchivePathSeparatorStorage[4] = ":/";

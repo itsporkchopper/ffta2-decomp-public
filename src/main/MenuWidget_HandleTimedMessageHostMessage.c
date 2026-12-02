@@ -1,5 +1,5 @@
 #include "pad.h"
-typedef struct { u16 messageId, timeoutUpdateCount, inputDelayUpdateCount, advanceButtonMask; } MenuWidgetTimedMessagePageCondition;
+#include "menu_widget_timed_message_preset.h"
 typedef struct {
     u8 pad0[0x7c];
     u8 state;
@@ -18,7 +18,7 @@ typedef struct {
     u8 pad9a[2];
     void *loadedMessageRequest;
 } MenuWidgetTimedMessageHostView;
-typedef struct { u16 initialMessageIdOverride; u16 pad; s32 b0 : 1; s32 b1 : 1; } MenuWidgetTimedMessageHostOptions;
+typedef struct { u16 initialMessageIdOverride; u16 pad; s32 openSoundSuppressed : 1; s32 closeSoundSuppressed : 1; } MenuWidgetTimedMessageHostOptions;
 typedef struct { u8 presetIndex; u8 pad[3]; MenuWidgetTimedMessageHostOptions *options; } MenuWidgetTimedMessageHostInitArgs;
 typedef struct { s32 type; MenuWidgetTimedMessageHostInitArgs *initializationArgs; } MenuWidgetTimedMessageHostEvent;
 typedef struct {
@@ -30,8 +30,8 @@ typedef struct {
     u8 requestedWidthPixels;
     u8 pad11[3];
     u32 textAdvanceInputSuppressed : 1;
-    u32 fl1 : 1;
-    u32 fl2 : 1;
+    u32 openSoundSuppressed : 1;
+    u32 closeSoundSuppressed : 1;
     u32 pad14b : 29;
     u32 borrowedTextAddress;
     u32 borrowedTextMessageGroup;
@@ -41,7 +41,7 @@ typedef struct {
     void *faceTextureLoadParameters;
     MenuWidgetTimedMessageHostView *requestOwner;
 } MenuWidgetTimedMessageRequestParameters;
-typedef struct { u8 unitReferenceKind; u8 b; u8 pad[2]; s32 unit; } MenuWidgetTimedMessageFaceLoadParameters;
+typedef struct { u8 unitReferenceKind; u8 flipX; u8 pad[2]; s32 unit; } MenuWidgetTimedMessageFaceLoadParameters;
 extern void MenuWidget_SetTimedMessageHostPreset(MenuWidgetTimedMessageHostView *, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Battle_FindUnitByTemplate(s32);
@@ -81,13 +81,13 @@ s32 MenuWidget_HandleTimedMessageHostMessage(MenuWidgetTimedMessageHostView *hos
         requestParameters.textRevealDelayMode = 1;
         requestParameters.requestedWidthPixels = 0xf8;
         if (initializationArgs->options != 0) {
-            if (initializationArgs->options->b0) requestParameters.fl1 = 1;
-            if (initializationArgs->options->b1) requestParameters.fl2 = 1;
+            if (initializationArgs->options->openSoundSuppressed) requestParameters.openSoundSuppressed = 1;
+            if (initializationArgs->options->closeSoundSuppressed) requestParameters.closeSoundSuppressed = 1;
         }
         requestParameters.messageId = host->pageConditions[0].messageId;
         requestParameters.requestOwner = host;
         faceLoadParameters.unitReferenceKind = 1;
-        faceLoadParameters.b = 1;
+        faceLoadParameters.flipX = 1;
         faceLoadParameters.unit = Battle_FindUnitByTemplate(0x19);
         requestParameters.faceTextureLoadParameters = &faceLoadParameters;
         host->loadedMessageRequest = UiWindow_CreateLoadedMessageRequest(&requestParameters);

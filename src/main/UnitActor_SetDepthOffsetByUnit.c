@@ -1,11 +1,12 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "unit_actor.h"
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
 
-void UnitActor_SetDepthOffsetByUnit(u32 a, u16 b)
+void UnitActor_SetDepthOffsetByUnit(u32 unit, u16 depthOffset)
 {
-    u8 *r = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a);
-    if (r != 0) {
-        *(u16 *)(r + 0x5c) = b;
+    UnitActor *unitActor = (UnitActor *)UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor != 0) {
+        unitActor->depthOffset = depthOffset;
     }
 }

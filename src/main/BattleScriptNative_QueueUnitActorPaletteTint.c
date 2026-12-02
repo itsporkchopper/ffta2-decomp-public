@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeQueueUnitActorPaletteTintArgumentFormatStorage[];
 extern void UnitActor_QueuePaletteTintByUnit(s32, s32, u32, u32);
 s32 BattleScriptNative_QueueUnitActorPaletteTint(void *vm, u32 functionId)

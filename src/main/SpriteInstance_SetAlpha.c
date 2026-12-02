@@ -1,9 +1,10 @@
 #include "types.h"
+#include "sprite_instance.h"
 
-void SpriteInstance_SetAlpha(u8 *instance, u32 alpha)
+void SpriteInstance_SetAlpha(SpriteInstance *instance, u32 alpha)
 {
     if (alpha > 0x1f) {
         alpha = 0x1f;
     }
-    instance[0x3e] = alpha;
+    instance->alpha = alpha;
 }

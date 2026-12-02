@@ -3,68 +3,68 @@
 #include "types.h"
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    s8 st;
+    u32 handle;
+    u32 resourceId;
+    u32 resourceGroup;
+    u32 instance;
+    u32 loadRequest;
+    u32 resourceFileSize;
+    s8 state;
     u8 pad[3];
-} E;
+} EfxMapEntryView;
 
 typedef struct {
-    E t[8];
+    EfxMapEntryView entries[8];
     u8 pad[4];
-    u8 f;
-} G;
+    u8 loadInProgress;
+} EfxMapHandleEntriesView;
 
-extern G gEfxMapHandleEntries;
-extern void EfxMap_BeginResourceLoad(E *);
+extern EfxMapHandleEntriesView gEfxMapHandleEntries;
+extern void EfxMap_BeginResourceLoad(EfxMapEntryView *);
 extern s32 Efx_PollLoadRequest(u32);
-extern void EfxMap_ImportLoadedResource(E *);
-extern s32 EfxMap_TryFinishLoadRelease(E *);
+extern void EfxMap_ImportLoadedResource(EfxMapEntryView *);
+extern s32 EfxMap_TryFinishLoadRelease(EfxMapEntryView *);
 
 #pragma opt_strength_reduction off
 void EfxMap_UpdateLoads(void)
 {
     s32 i;
-    E *e;
+    EfxMapEntryView *entry;
     s32 j;
     s32 k;
 
     i = 0;
     goto cond;
 body:
-    if (gEfxMapHandleEntries.t[i].a == 0) {
+    if (gEfxMapHandleEntries.entries[i].handle == 0) {
         return;
     }
-    e = &gEfxMapHandleEntries.t[i];
-    switch (e->st) {
+    entry = &gEfxMapHandleEntries.entries[i];
+    switch (entry->state) {
     case 1:
-        if (gEfxMapHandleEntries.f == 0) {
-            EfxMap_BeginResourceLoad(e);
+        if (gEfxMapHandleEntries.loadInProgress == 0) {
+            EfxMap_BeginResourceLoad(entry);
         }
         break;
     case 2:
-        if (Efx_PollLoadRequest(e->e) != 0) {
-            e->st = 3;
+        if (Efx_PollLoadRequest(entry->loadRequest) != 0) {
+            entry->state = 3;
         }
         break;
     case 3:
-        EfxMap_ImportLoadedResource(e);
+        EfxMap_ImportLoadedResource(entry);
         break;
     case 4:
-        if (EfxMap_TryFinishLoadRelease(e) == 1) {
+        if (EfxMap_TryFinishLoadRelease(entry) == 1) {
             j = i;
             goto cond2;
         body2:
             k = j;
             j++;
-            gEfxMapHandleEntries.t[k] = gEfxMapHandleEntries.t[j];
+            gEfxMapHandleEntries.entries[k] = gEfxMapHandleEntries.entries[j];
         cond2:
             if (j < 7) goto body2;
-            gEfxMapHandleEntries.t[7].a = 0;
+            gEfxMapHandleEntries.entries[7].handle = 0;
             i--;
         }
         break;

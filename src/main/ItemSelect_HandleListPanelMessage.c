@@ -1,12 +1,12 @@
-#include "types.h"
+#include "ui_object.h"
+#include "ui_list.h"
 
 typedef struct { u16 a, b; } ItemListPanelTransitionHalfwordPair;
 
 typedef struct { ItemListPanelTransitionHalfwordPair transitionHalfwordPairs[4]; } ItemListPanelTransitionPairStorage;
 
 typedef struct {
-    u8 pad[0x24];
-    u8 f24[0x58];
+    UiObj base;
     u8 itemSelectObjectKind;
     u8 pad7d[3];
     u32 ready : 1;
@@ -16,20 +16,11 @@ typedef struct {
     s32 destroyOnClose : 1;
     u8 b84;
     u8 pad85[0x98 - 0x85];
-    u8 f98[0x14c];
+    u8 hitRectStorage[0x14c];
     void *itemIconPixelBuffer;
-    struct ItemListWidgetPrefixView *listWidget;
+    UiList *listWidget;
     struct ItemListParentPrefixView *parentObject;
 } ItemListPanelStateView;
-
-typedef struct ItemListWidgetPrefixView {
-    u8 pad[0x7c];
-    s32 rowRenderObjectAddress;
-    u8 pad80[0xb9 - 0x80];
-    s8 confirmSoundId;
-    u8 pad_ba[5];
-    u8 cancelTouchPanelId;
-} ItemListWidgetPrefixView;
 
 typedef struct ItemListParentPrefixView {
     u8 pad[0x408];
@@ -50,31 +41,15 @@ typedef struct {
     u32 resourceLoaderAddress;
 } ItemListPanelCreationArgs;
 
-typedef struct {
-    u8 pad[4];
-    s16 layoutOriginX;
-    s16 layoutOriginY;
-    u16 layoutWidth;
-    u16 layoutHeight;
-} ItemListLayoutHeaderPrefixView;
-
-typedef struct {
-    u8 pad[8];
-    u32 flagsAndWeights;
-    u32 fc;
-    u32 f10;
-    void *runtimeData;
-} ItemListElementPrefixView;
-
 extern const ItemListPanelTransitionPairStorage gItemSelectListPanelTransitionPreset;
 extern s32 ItemSelect_DrawItemListRow();
-
-extern ItemListLayoutHeaderPrefixView *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, void *parentObject);
-extern ItemListElementPrefixView *UiElement_FindById(void *elementStorage, u32 elementId);
+struct UiObjectMessageHandlerPrefixView;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *elementStorage, void *layoutResource, s32 layoutId, void *parentObject);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
 extern void UiList_SetItemDrawCallback(void *listWidget, void *drawCallback);
 extern s32 ResourceLoad_GetItemIconTexture(u32 resourceLoaderAddress);
 extern void UiImage_SetTexture(void *imageElement, s32 textureResourceAddress);
-extern void *Mem_AllocFromHeap(s32 heapId, s32 sizeBytes, s32 c, s32 fromFront);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 sizeBytes, s32 unusedParameter, s32 fromFront);
 extern void Mem_Free(void *allocation);
 extern void ItemSelect_SetListContents(void *listPanel, s32 contentsAddress);
 extern void UiList_InitHitRects(void *listWidget, void *hitRectManager, s32 elementId, s32 skipHitRectPopulation);
@@ -85,7 +60,7 @@ extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
 extern void UiObj_ShowTree(void *object);
 extern void UiObj_Destroy(void *object);
 extern void UiObj_HideTree(void *object);
-extern u32 UiObj_CallHandler(void *object);
+extern s32 UiObj_CallHandler(struct UiObjectMessageHandlerPrefixView *object, void *message);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 ItemSelect_HandleListPanelMessage(ItemListPanelStateView *listPanel, ItemListPanelMessagePrefixView *message)
@@ -93,7 +68,7 @@ u32 ItemSelect_HandleListPanelMessage(ItemListPanelStateView *listPanel, ItemLis
     switch (message->messageId) {
     case 1: {
         ItemListPanelCreationArgs *creationArgs;
-        ItemListLayoutHeaderPrefixView *layoutHeader;
+        UiLayoutHeader *layoutHeader;
         ItemListPanelTransitionPairStorage transitionPair;
         s32 itemIconTextureAddress;
         void *layoutResource;
@@ -106,30 +81,30 @@ u32 ItemSelect_HandleListPanelMessage(ItemListPanelStateView *listPanel, ItemLis
         if (listPanel == 0) {
             layoutHeader = 0;
         } else {
-            layoutHeader = UiElements_BuildFromLayout(listPanel->f24, layoutResource, 0xd, listPanel);
+            layoutHeader = UiElements_BuildFromLayout(&listPanel->base.elementStorage, layoutResource, 0xd, listPanel);
         }
-        listPanel->listWidget = UiElement_FindById(listPanel->f24, 0x2b)->runtimeData;
+        listPanel->listWidget = ((UiChildListElement *)UiElement_FindById(&listPanel->base.elementStorage, 0x2b))->childList;
         UiList_SetItemDrawCallback(listPanel->listWidget, ItemSelect_DrawItemListRow);
         if (listPanel->listWidget != 0) listPanel->listWidget->confirmSoundId = -1;
         parentObject = creationArgs->parentObject;
         listPanel->parentObject = parentObject;
         cancelTouchPanelId = parentObject->cancelTouchPanelId;
-        if (listPanel->listWidget != 0) listPanel->listWidget->cancelTouchPanelId = cancelTouchPanelId;
+        if (listPanel->listWidget != 0) listPanel->listWidget->cancelTextPanelId = cancelTouchPanelId;
         *(u32 *)((u8 *)listPanel + 0x80) = 0;
-        UiElement_FindById(listPanel->f24, 0x2a)->flagsAndWeights &= ~0x400000;
+        UiElement_FindById(&listPanel->base.elementStorage, 0x2a)->flagsWord &= ~UI_ELEMENT_FLAG_VISIBLE;
         itemIconTextureAddress = ResourceLoad_GetItemIconTexture(creationArgs->resourceLoaderAddress);
-        UiImage_SetTexture(UiElement_FindById((u8 *)(listPanel->listWidget ? listPanel->listWidget->rowRenderObjectAddress : 0) + 0x24, 0x10), itemIconTextureAddress);
+        UiImage_SetTexture(UiElement_FindById(&(listPanel->listWidget ? listPanel->listWidget->renderObject : 0)->elementStorage, 0x10), itemIconTextureAddress);
         listPanel->itemIconPixelBuffer = Mem_AllocFromHeap(5, 0x400, 5, 0);
-        UiObj_SetRect(listPanel, layoutHeader->layoutOriginX, layoutHeader->layoutOriginY, layoutHeader->layoutWidth, layoutHeader->layoutHeight);
+        UiObj_SetRect(listPanel, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
         ItemSelect_SetListContents(listPanel, creationArgs->listContentsAddress);
-        UiList_InitHitRects(listPanel->listWidget, listPanel->f98, 0xffff, 0);
+        UiList_InitHitRects(listPanel->listWidget, listPanel->hitRectStorage, 0xffff, 0);
         transitionPair = gItemSelectListPanelTransitionPreset;
         UiObj_ConfigureTransitions(listPanel, &transitionPair);
         UiObj_ShowTree(listPanel);
         break;
     }
     case 5:
-        HitRects_Register(listPanel->f98);
+        HitRects_Register(listPanel->hitRectStorage);
         listPanel->ready = 1;
         break;
     case 8:
@@ -139,9 +114,9 @@ u32 ItemSelect_HandleListPanelMessage(ItemListPanelStateView *listPanel, ItemLis
         }
         break;
     case 13:
-        return UiObj_CallHandler(listPanel->parentObject);
+        return UiObj_CallHandler((struct UiObjectMessageHandlerPrefixView *)listPanel->parentObject, message);
     case 4:
-        HitRects_Unregister(listPanel->f98);
+        HitRects_Unregister(listPanel->hitRectStorage);
         break;
     case 6:
         listPanel->closed = 1;
@@ -160,3 +135,5 @@ u32 ItemSelect_HandleListPanelMessage(ItemListPanelStateView *listPanel, ItemLis
     }
     return 0;
 }
+
+const ItemListPanelTransitionPairStorage gItemSelectListPanelTransitionPreset = { { { 10, 0 }, { 192, 0 }, { 15, 0 }, { 192, 0 } } };

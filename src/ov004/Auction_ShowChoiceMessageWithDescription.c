@@ -1,24 +1,24 @@
 #include "pad.h"
 
 typedef struct {
-    u32 w0, w1, w2, w3;
-    u16 h4, h5;
-    u8 b6, b7;
+    u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle;
+    u16 xPlacementOperand, yPlacementOperand;
+    u8 widthOperandPixels, heightPixels;
     u16 pad;
-    u32 w6, w7;
-    u32 fl;
-} C;
-typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
-typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
+    u32 titleSelector, revealDelayMode;
+    u32 creationControlBits;
+} MessageWindowCreationParameters;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } MessageWindowTaskCallbackView;
+#include "save_data.h"
 
 extern const u16 gAuctionChoiceDescriptionMessageIds[2];
 
 extern int Touch_GetFlags(void);
 extern int Touch_GetPos(u8 *, u8 *);
-extern Q *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
-extern int Obj_CreateMessageWindow(C *, void *);
+extern int Obj_CreateMessageWindow(MessageWindowCreationParameters *, void *);
 extern void Obj_RequestOpenById(int);
 extern int Obj_GetWindowChoiceIndexById(int);
 extern int Obj_GetChoiceIndexById(int);
@@ -29,10 +29,10 @@ extern void Obj_ClearWindowTextById(int);
 extern void Obj_SetWindowTextById(int, void *);
 extern void Obj_DestroyById(int *);
 
-int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
+int Auction_ShowChoiceMessageWithDescription(MessageWindowTaskCallbackView *task, u32 messageId, int yPlacementOperand)
 {
     u8 messageRecord[16];
-    C windowConfig;
+    MessageWindowCreationParameters windowParameters;
     int choiceWindowId;
     int descriptionWindowId;
     u16 descriptionMessageIds[2];
@@ -40,7 +40,7 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
     int result;
     int retry;
     int pressedMask, markedChoiceIndex, previousChoiceIndex, currentChoiceIndex, windowState;
-    Q *q;
+    SaveAuctionState *savedState;
 
     choiceWindowId = -1;
     descriptionWindowId = -1;
@@ -56,46 +56,46 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
         task->yieldCallback(1);
     }
     retry = 0;
-    q = Auction_GetSavedState();
-    Msg_CopyRecord(id, messageRecord);
-    MI_CpuFill8(&windowConfig, 0, 0x24);
-    windowConfig.fl |= 8;
-    windowConfig.fl &= ~1;
-    windowConfig.fl &= ~2;
-    windowConfig.fl &= ~0x40;
-    windowConfig.w7 = 1;
-    windowConfig.h4 = 0x7fff;
-    windowConfig.w3 = 0;
-    windowConfig.w1 = 0;
-    windowConfig.w6 = 0;
-    windowConfig.h5 = val;
-    windowConfig.w0 = 1;
-    windowConfig.w2 = 1;
-    choiceWindowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
+    savedState = Auction_GetSavedState();
+    Msg_CopyRecord(messageId, messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.creationControlBits |= 8;
+    windowParameters.creationControlBits &= ~1;
+    windowParameters.creationControlBits &= ~2;
+    windowParameters.creationControlBits &= ~0x40;
+    windowParameters.revealDelayMode = 1;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.frameStyle = 0;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.yPlacementOperand = yPlacementOperand;
+    windowParameters.sizeMode = 1;
+    windowParameters.transitionMode = 1;
+    choiceWindowId = Obj_CreateMessageWindow(&windowParameters, messageRecord);
     Obj_RequestOpenById(choiceWindowId);
     markedChoiceIndex = Obj_GetWindowChoiceIndexById(choiceWindowId);
     previousChoiceIndex = Obj_GetChoiceIndexById(choiceWindowId);
-    if (!q->f4) {
+    if (!(((u32)savedState->flagBytes[5] << 27) >> 31)) {
         Obj_SetChoiceDisabledWithTextColorById(choiceWindowId, (markedChoiceIndex ^ 1) & 0xff, 1);
     }
     Msg_CopyRecord(descriptionMessageIds[Obj_GetWindowChoiceIndexById(choiceWindowId)], messageRecord);
-    MI_CpuFill8(&windowConfig, 0, 0x24);
-    windowConfig.w7 = 1;
-    windowConfig.w2 = 1;
-    windowConfig.h4 = 0x7fff;
-    windowConfig.w3 = 0;
-    windowConfig.w6 = 0;
-    windowConfig.w1 = 0;
-    windowConfig.w0 = 0;
-    windowConfig.fl |= 8;
-    windowConfig.h5 = val + 0x54;
-    windowConfig.fl &= ~1;
-    windowConfig.fl |= 3;
-    windowConfig.fl &= ~0x40;
-    windowConfig.fl |= 0x400;
-    windowConfig.b6 = 0xfc;
-    windowConfig.b7 = 0x38;
-    descriptionWindowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.revealDelayMode = 1;
+    windowParameters.transitionMode = 1;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.frameStyle = 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.sizeMode = 0;
+    windowParameters.creationControlBits |= 8;
+    windowParameters.yPlacementOperand = yPlacementOperand + 0x54;
+    windowParameters.creationControlBits &= ~1;
+    windowParameters.creationControlBits |= 3;
+    windowParameters.creationControlBits &= ~0x40;
+    windowParameters.creationControlBits |= 0x400;
+    windowParameters.widthOperandPixels = 0xfc;
+    windowParameters.heightPixels = 0x38;
+    descriptionWindowId = Obj_CreateMessageWindow(&windowParameters, messageRecord);
     Obj_RequestOpenById(descriptionWindowId);
     result = 1;
     for (;;) {
@@ -131,3 +131,5 @@ int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
     } while (retry != 0);
     return result;
 }
+
+const u16 gAuctionChoiceDescriptionMessageIds[2] = {44100, 44101};

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void SaveMenu_WriteBackupBlocking(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern s32 SaveMenu_WriteBackupBlocking(u32 task, u32 backupLockIdAddress, u32 buf, u32 byteCount, u32 backupOffset);
 
-void SaveMenu_WriteEncodedMainPayload(u32 a, u32 idx, u32 c, u32 d)
+s32 SaveMenu_WriteEncodedMainPayload(u32 task, u32 payloadIndex, u32 encodedPayload, u32 backupLockIdAddress)
 {
-    SaveMenu_WriteBackupBlocking(a, d, c, 0x3408, idx * 0x3408 + 0x1b8);
+    return SaveMenu_WriteBackupBlocking(task, backupLockIdAddress, encodedPayload, 0x3408, payloadIndex * 0x3408 + 0x1b8);
 }

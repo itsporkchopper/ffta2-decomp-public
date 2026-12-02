@@ -1,8 +1,8 @@
 #include "types.h"
 
 #pragma opt_strength_reduction off
-s32 BattleVisual_ShouldPresentMotionPhaseFirst(u8 *a, s32 n) {
-    u8 *e = a + 4;
+s32 BattleVisual_ShouldPresentMotionPhaseFirst(u8 *steps, s32 n) {
+    u8 *e = steps + 4;
     s32 i = 0;
     goto cond;
 body:

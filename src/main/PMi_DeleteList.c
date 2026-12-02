@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct N {
+typedef struct PowerListNode {
     u32 f0;
     u32 f4;
-    struct N *f8;
-} N;
+    struct PowerListNode *next;
+} PowerListNode;
 
-void PMi_DeleteList(N **h, N *n)
+void PMi_DeleteList(PowerListNode **listHead, PowerListNode *node)
 {
-    N *cur;
-    N *prev;
-    if (h == 0 || (prev = cur = *h) == 0) {
+    PowerListNode *cur;
+    PowerListNode *prev;
+    if (listHead == 0 || (prev = cur = *listHead) == 0) {
         return;
     }
     do {
-        if (cur == n) {
+        if (cur == node) {
             if (cur == prev) {
-                *h = cur->f8;
+                *listHead = cur->next;
             } else {
-                prev->f8 = cur->f8;
+                prev->next = cur->next;
             }
             return;
         }
         prev = cur;
-        cur = cur->f8;
+        cur = cur->next;
     } while (cur != 0);
 }

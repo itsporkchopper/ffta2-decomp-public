@@ -1,17 +1,17 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
+extern void *UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
 extern void MenuWidget_HandleTextRowMessage(void);
 
-typedef struct { u32 x; void *p; u32 y; } T;
+typedef struct { u32 x; void *initArgs; u32 y; } MenuWidgetTextRowCreateMessage;
 
-void MenuWidget_CreateTextRow(u8 a, u16 b, u32 c)
+MenuWidgetTextRow *MenuWidget_CreateTextRow(u8 rowIndex, u16 messageId, u32 childVisible)
 {
-    T t;
-    struct { u8 a; u16 b; u32 c; } args;
-    args.c = c;
-    args.a = a;
-    args.b = b;
-    t.p = &args;
-    UiObj_Create(0, 0x1cc, MenuWidget_HandleTextRowMessage, &t);
+    MenuWidgetTextRowCreateMessage createMessage;
+    struct { u8 rowIndex; u16 messageId; u32 childVisible; } args;
+    args.childVisible = childVisible;
+    args.rowIndex = rowIndex;
+    args.messageId = messageId;
+    createMessage.initArgs = &args;
+    return UiObj_Create(0, sizeof(MenuWidgetTextRow), MenuWidget_HandleTextRowMessage, &createMessage);
 }

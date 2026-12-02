@@ -1,24 +1,21 @@
-#include "types.h"
+#include "efx_sequence_state.h"
 
-extern void EfxSequence_NoopCommandCleanup(void *);
 extern void EfxCommand_NoopCleanup(void *);
 extern void Mem_FreeAny(void *);
 
-void EfxSequence_ClearCommands(void **o)
+void EfxSequence_ClearCommands(EfxSequenceContext *sequence)
 {
     s32 i;
-    void *q;
-    s32 z;
-    EfxSequence_NoopCommandCleanup(o);
+    EfxCommandContext *command;
+    EfxSequence_NoopCommandCleanup();
     i = 0;
-    z = i;
     goto cond;
 body:
-    q = o[i];
-    if (q != 0) {
-        EfxCommand_NoopCleanup(q);
-        Mem_FreeAny(q);
-        o[i] = (void *)z;
+    command = sequence->commandSlots[i];
+    if (command != 0) {
+        EfxCommand_NoopCleanup(command);
+        Mem_FreeAny(command);
+        sequence->commandSlots[i] = 0;
     }
     i++;
 cond:

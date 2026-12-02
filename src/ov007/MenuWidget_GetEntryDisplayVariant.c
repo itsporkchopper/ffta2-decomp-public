@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 MenuWidget_GetSavedEntryState(u32 a);
-extern u32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 a);
+extern u32 MenuWidget_GetSavedEntryState(u32 entryId);
+extern u32 MenuWidget_GroupHasEntryInStatesSevenEightOrTwelve(u32 entryId);
 u32 MenuWidget_GetEntryDisplayVariant(u32 entryId)
 {
     if (entryId == 0xffff) return 0;

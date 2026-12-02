@@ -1,7 +1,6 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "map_projection.h"
+#include "script_vm.h"
 extern const char gBattleScriptNativeProjectWorldPositionAndDiscardArgumentFormatStorage[];
-extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 s32 BattleScriptNative_ProjectWorldPositionAndDiscard(void *vm, u32 functionId)
 {
     s32 a, b, c;

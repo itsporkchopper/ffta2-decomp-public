@@ -1,0 +1,39 @@
+# A victory line-up: every way to dress a sprite, side by side.
+#   kit_compose ROM parade.kit out.png 0 2 120 2 set=8 anim=1
+# set and anim pick the unit sprite and its animation.
+theme field
+ground 0 0 640 360
+rays 320 150 300 #fff2c0 count=14 period=900 strength=40
+particles 0 0 640 360 confetti count=70 seed=2
+gradient 0 250 640 110 #00000000 #00000090
+
+# plain, with only its shadow
+actor 70 240 ${set|8} ${anim|1} scale=512
+say 30 262 80 16 "Plain" role=title align=center
+
+# outlined, bobbing as if afloat
+actor 170 240 ${set|8} ${anim|1} palette=1 scale=512 outline=#ffffff lift=$(8 + wave(tick, 90, 6))
+glow 170 250 26 #a0c8ff strength=$(90 + wave(tick, 90, 40))
+say 130 262 80 16 "Afloat" role=title align=center
+
+# hopping on the spot with a landing squash
+actor 270 240 ${set|8} ${anim|1} sx=$(512 + if(loop(tick, 40) < 8, 60 - loop(tick, 40) * 8, 0)) sy=$(512 - if(loop(tick, 40) < 8, 60 - loop(tick, 40) * 8, 0)) lift=$(hop(tick, 40, 26)) direction=2
+particles 258 244 24 6 dust tick=$(loop(tick, 40))
+say 230 262 80 16 "Hopping" role=title align=center
+
+# struck again and again
+actor $(370 + shake(loop(tick, 50), 12, 4)) 240 ${set|8} ${anim|1} palette=1 scale=512 flash=$(lerp(256, 0, loop(tick, 50), 12)) flashcolor=#ff5040
+popup 370 190 $(40 + rand(step(tick, 50), 60)) tick=$(loop(tick, 50))
+say 330 262 80 16 "Struck" role=title align=center
+
+# dashing, with afterimages
+actor $(470 + wave(tick, 70, 22)) 240 ${set|8} ${anim|1} scale=512 trail=5 tdx=$(wave(tick + 17, 70, 9)) tticks=2 direction=$(if(wave(tick + 17, 70, 9) < 0, 2, 0))
+say 430 262 80 16 "Dashing" role=title align=center
+
+# turned to stone and crumbling, over and over
+actor 570 240 ${set|8} ${anim|1} palette=1 scale=512 direction=2 gray=$(lerp(0, 256, loop(tick, 160), 40)) dissolve=$(lerp(0, 256, loop(tick, 160) - 70, 70))
+say 530 262 80 16 "Stone" role=title align=center
+
+bloom 0 0 640 250 threshold=200 radius=4 strength=90
+hints 0 340 640 20
+  hint A "Cheer"

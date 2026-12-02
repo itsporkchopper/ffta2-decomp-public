@@ -1,8 +1,8 @@
-#include "types.h"
-extern u8 MenuWidget_GetContentStringColumnBaseIndex(u32 a);
-void MenuWidget_CopyCompositePageSelection(u8 *a, u8 *b)
+#include "menu_widget_kinds.h"
+extern u8 MenuWidget_GetContentStringColumnBaseIndex(MenuWidgetContentLists *contentLists);
+void MenuWidget_CopyCompositePageSelection(MenuWidgetCompositeMenu *compositeMenu, u8 *pageSelection)
 {
-    if (a == 0 || b == 0) return;
-    b[0] = a[0x88];
-    b[1] = MenuWidget_GetContentStringColumnBaseIndex(*(u32 *)(a + 0xec));
+    if (compositeMenu == 0 || pageSelection == 0) return;
+    pageSelection[0] = compositeMenu->pageIndex;
+    pageSelection[1] = MenuWidget_GetContentStringColumnBaseIndex(compositeMenu->contentLists);
 }

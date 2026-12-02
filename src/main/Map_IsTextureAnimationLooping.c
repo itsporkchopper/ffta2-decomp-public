@@ -1,10 +1,9 @@
 #include "types.h"
-typedef struct { u32 pad[3]; u32 f0c; } S;
-typedef struct { S *s; } H;
-extern H *Map_FindTextureAnimationById();
-BOOL Map_IsTextureAnimationLooping(u32 a)
+#include "map_texture_animation.h"
+
+BOOL Map_IsTextureAnimationLooping(u32 animationId)
 {
-    H *h = Map_FindTextureAnimationById(a);
-    if (h == 0) return 0;
-    return (h->s->f0c & 2) != 0;
+    MapTextureAnimation *animationState = Map_FindTextureAnimationById(animationId);
+    if (animationState == 0) return 0;
+    return (animationState->definition->flags & MAP_TEXTURE_ANIMATION_FLAG_LOOP) != 0;
 }

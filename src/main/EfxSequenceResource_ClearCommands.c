@@ -1,18 +1,16 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-extern void EfxCommandResource_ClearEntries(void *);
 extern void Mem_FreeAny(void *);
 
-void EfxSequenceResource_ClearCommands(void **descriptorWords)
+void EfxSequenceResource_ClearCommands(EfxSequenceResourceDescriptor *descriptor)
 {
     s32 i = 0;
-    s32 z = i;
     goto cond;
 body:
-    if (descriptorWords[i + 11] != 0) {
-        EfxCommandResource_ClearEntries(descriptorWords[i + 11]);
-        Mem_FreeAny(descriptorWords[i + 11]);
-        descriptorWords[i + 11] = (void *)z;
+    if (descriptor->commandResources[i] != 0) {
+        EfxCommandResource_ClearEntries(descriptor->commandResources[i]);
+        Mem_FreeAny(descriptor->commandResources[i]);
+        descriptor->commandResources[i] = 0;
     }
     i++;
 cond:

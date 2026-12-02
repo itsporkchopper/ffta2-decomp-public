@@ -1,4 +1,5 @@
 #include "event_script_scene_state.h"
+#include "entry_data.h"
 
 extern s32 EventScript_GetSceneTransitionState(void);
 extern void EventScript_SetSceneTransitionState(s32);
@@ -11,16 +12,10 @@ extern void FileEntry_SetReadChunkSize(s32);
 extern void EventScript_BeginMapUnload(void);
 extern s32 Map_IsUnloadedOrUninitialized(void);
 extern s32 EventScript_GetTransitionResourceEntryId(void);
-extern s32 SystemData_GetTable(s32);
-extern void SystemData_LoadTable(s32, s32);
-extern s32 SystemData_PollLoads(void);
 extern void MenuWidget_StartEntryGroupDayCountdownThunk(s32, s32);
-extern s32 SystemData_GetEntryResourceRecord(s32);
-extern s32 SystemData_GetMenuEntryDefinition(s32);
 extern void EventScript_ResetAndSelectSceneResources(s32, s32, s32);
-extern void EventScript_GetTransitionQueuedScriptId(void);
-extern void EventScript_Enqueue(void);
-extern void SystemData_FreeTable(s32);
+extern u8 EventScript_GetTransitionQueuedScriptId(void);
+extern void EventScript_Enqueue(s16 scriptId);
 extern s32 Battle_IsRuntimeIdleOrSpriteRequestsPending(void);
 extern void Scene_PauseBattleRuntimeTasks(void);
 extern void Battle_DestroyContext(void);
@@ -33,7 +28,7 @@ extern s32 Sound_FinishCommonBankLoads(s32);
 
 s32 EventScript_ProcessSceneTransition(void)
 {
-    s32 a, b, h;
+    s32 entryResourceRecord, menuEntryDefinition, transitionResourceEntryId;
     switch (EventScript_GetSceneTransitionState()) {
     case 1:
         if (Map_IsInitialized() != 0) {
@@ -64,12 +59,12 @@ s32 EventScript_ProcessSceneTransition(void)
         break;
     case 7:
         if (EventScript_GetTransitionResourceEntryId() != 0) {
-            if (SystemData_GetTable(10) == 0) {
-                SystemData_LoadTable(10, 10 - 0xb);
+            if (SystemData_GetTable(SYSTEM_DATA_ENTRY_RESOURCE) == 0) {
+                SystemData_LoadTable(SYSTEM_DATA_ENTRY_RESOURCE, 10 - 0xb);
                 gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition = 1;
             }
-            if (SystemData_GetTable(11) == 0) {
-                SystemData_LoadTable(11, 11 - 0xc);
+            if (SystemData_GetTable(SYSTEM_DATA_MENU_ENTRY) == 0) {
+                SystemData_LoadTable(SYSTEM_DATA_MENU_ENTRY, 11 - 0xc);
                 gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition = 1;
             }
             EventScript_SetSceneTransitionState(8);
@@ -79,19 +74,18 @@ s32 EventScript_ProcessSceneTransition(void)
         break;
     case 8:
         if (SystemData_PollLoads() != 0) {
-            h = EventScript_GetTransitionResourceEntryId();
-            MenuWidget_StartEntryGroupDayCountdownThunk(h, 1);
-            a = SystemData_GetEntryResourceRecord(h);
-            b = SystemData_GetMenuEntryDefinition(h);
-            EventScript_ResetAndSelectSceneResources(h, a, b);
-            EventScript_GetTransitionQueuedScriptId();
-            EventScript_Enqueue();
+            transitionResourceEntryId = EventScript_GetTransitionResourceEntryId();
+            MenuWidget_StartEntryGroupDayCountdownThunk(transitionResourceEntryId, 1);
+            entryResourceRecord = (s32)SystemData_GetEntryResourceRecord(transitionResourceEntryId);
+            menuEntryDefinition = (s32)SystemData_GetMenuEntryDefinition(transitionResourceEntryId);
+            EventScript_ResetAndSelectSceneResources(transitionResourceEntryId, entryResourceRecord, menuEntryDefinition);
+            EventScript_Enqueue(EventScript_GetTransitionQueuedScriptId());
             if (gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition != 0) {
-                SystemData_FreeTable(10);
+                SystemData_FreeTable(SYSTEM_DATA_ENTRY_RESOURCE);
                 gEventScriptSceneTransitionAndResourceStateStorage.table10LoadedForTransition = 0;
             }
             if (gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition != 0) {
-                SystemData_FreeTable(11);
+                SystemData_FreeTable(SYSTEM_DATA_MENU_ENTRY);
                 gEventScriptSceneTransitionAndResourceStateStorage.table11LoadedForTransition = 0;
             }
             EventScript_SetSceneTransitionState(6);

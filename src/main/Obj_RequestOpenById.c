@@ -1,18 +1,14 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-extern void Obj_SetUpdateEnabled(Obj *o, s32 a);
-extern void Obj_SetDrawEnabled(Obj *o, s32 a);
-extern void Obj_RequestOpen(Obj *o);
-void Obj_RequestOpenById(s32 id)
+extern void Obj_SetUpdateEnabled(ObjWindow *object, s32 updateEnabled);
+extern void Obj_SetDrawEnabled(ObjWindow *object, s32 drawEnabled);
+extern void Obj_RequestOpen(ObjWindow *object);
+void Obj_RequestOpenById(s32 objectId)
 {
-    Obj *o = Obj_FindById(id);
-    if (o == 0) return;
-    Obj_SetUpdateEnabled(o, 1);
-    Obj_SetDrawEnabled(o, 1);
-    Obj_RequestOpen(o);
+    ObjWindow *object = Obj_FindById(objectId);
+    if (object == 0) return;
+    Obj_SetUpdateEnabled(object, 1);
+    Obj_SetDrawEnabled(object, 1);
+    Obj_RequestOpen(object);
 }

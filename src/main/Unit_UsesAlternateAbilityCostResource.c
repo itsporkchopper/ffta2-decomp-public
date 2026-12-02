@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 Unit_GetProperty(void *r, s32 id);
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
 
 BOOL Unit_UsesAlternateAbilityCostResource(void *r)
 {

@@ -1,32 +1,31 @@
-#include "types.h"
-typedef struct { u8 p[0x44]; u16 h44[5]; } G;
-typedef struct { u16 h0; s8 b2, b3; } R;
-extern u32 Unit_CheckEquipment(G *, u16 *, u32, u32);
-u32 Unit_CheckInventoryEquipmentCandidate(G *g, R *r, u16 *buf, u32 d)
+#include "unit.h"
+#include "save_data.h"
+extern u32 Unit_CheckEquipment(Unit *, u16 *, u32, u32);
+u32 Unit_CheckInventoryEquipmentCandidate(Unit *unit, SaveInventoryEntry *candidate, u16 *equipmentItems, u32 equipmentSlot)
 {
-    u32 n = 0;
-    u32 mask = 0;
-    u32 f = 0x400;
+    u32 matchingSlotCount = 0;
+    u32 matchingSlotMask = 0;
+    u32 resultFlags = 0x400;
     s32 i;
-    if (r == 0) return 1;
-    if (r->h0 >= 1 && r->h0 <= 0x19b) {
-        buf[d] = r->h0;
-        f = Unit_CheckEquipment(g, buf, 0, d);
-        if (r->b2 >= r->b3) f |= 0x20;
+    if (candidate == 0) return 1;
+    if (candidate->itemId >= 1 && candidate->itemId <= 0x19b) {
+        equipmentItems[equipmentSlot] = candidate->itemId;
+        resultFlags = Unit_CheckEquipment(unit, equipmentItems, 0, equipmentSlot);
+        if (candidate->equippedCount >= candidate->ownedCount) resultFlags |= 0x20;
         i = 0;
         goto cond;
 body:
-        if (((volatile R *)r)->h0 == g->h44[i]) {
-            mask |= 1 << i;
-            f |= 0x10;
-            n++;
+        if (((volatile SaveInventoryEntry *)candidate)->itemId == unit->equippedItemIds[i]) {
+            matchingSlotMask |= 1 << i;
+            resultFlags |= 0x10;
+            matchingSlotCount++;
         }
         i++;
 cond:
         if (i < 5) goto body;
-        if (n == 1) {
-            if ((1 << d) != mask) f |= 0x40;
+        if (matchingSlotCount == 1) {
+            if ((1 << equipmentSlot) != matchingSlotMask) resultFlags |= 0x40;
         }
     }
-    return f;
+    return resultFlags;
 }

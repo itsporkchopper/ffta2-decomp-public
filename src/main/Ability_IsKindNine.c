@@ -1,6 +1,5 @@
-#include "types.h"
-typedef struct { u8 p0[0xf]; u8 b; } S;
-extern S *AbilityData_GetRecord(void);
-BOOL Ability_IsKindNine(void) {
-    return AbilityData_GetRecord()->b == 9;
+#include "ability_data.h"
+
+BOOL Ability_IsKindNine(s32 abilityId) {
+    return AbilityData_GetRecord(abilityId)->unk_0f == ABILITY_MENU_09;
 }

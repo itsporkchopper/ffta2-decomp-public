@@ -1,27 +1,15 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-extern s32 EfxElement_InitializeCommonState();
-extern void EfxElement_UpdatePositionHistoryAndChannels(void *);
+#include "efx_element.h"
+extern void EfxElement_UpdatePositionHistoryAndChannels(EfxRibbonElement *);
 extern s32 Rand_NextBelow(u32);
-typedef struct {
-    u8 p0[0x10];
-    u8 *resourceParameters;
-    u8 p14[0x218 - 0x14];
-    struct { s32 textureUOffset, textureVOffset; } componentTextureOffsets[2];
-    u8 p228[0x228 - 0x228];
-    s16 positionHistoryX[0x80];
-    s16 positionHistoryY[0x80];
-    s16 ribbonPointX[0x20];
-    s16 ribbonPointY[0x20];
-} EfxRibbonInitializationAccessView;
-typedef struct { u8 p[0xac]; u32 textureUOffsetRandomBound; u32 textureVOffsetRandomBound; } EfxRibbonComponentRandomOffsetPrefixView;
-u32 EfxElement_InitializeRibbonSegments(EfxRibbonInitializationAccessView *element)
+s32 EfxElement_InitializeRibbonSegments(EfxRibbonElement *element, struct EfxNode *node, s32 emissionInputFx12)
 {
-    u8 *resourceParameters;
+    EfxRibbonElementResource *resourceParameters;
     s32 i;
-    if (EfxElement_InitializeCommonState() == 0) return 0;
-    resourceParameters = element->resourceParameters;
+    if (EfxElement_InitializeCommonState(&element->base, node, emissionInputFx12) == 0) return 0;
+    resourceParameters = (EfxRibbonElementResource *)element->base.elementResource;
     EfxElement_UpdatePositionHistoryAndChannels(element);
     i = 1;
     goto c1;
@@ -34,17 +22,17 @@ c1: if (i < 0x80) goto b1;
 b2: element->ribbonPointX[i] = element->ribbonPointX[0];
     element->ribbonPointY[i] = element->ribbonPointY[0];
     i++;
-c2: if (i < resourceParameters[0x2b8]) goto b2;
+c2: if (i < resourceParameters->pointCount) goto b2;
     i = 0;
     goto c3;
 b3: {
-        EfxRibbonComponentRandomOffsetPrefixView *componentResource = (EfxRibbonComponentRandomOffsetPrefixView *)(resourceParameters + 0x108 + i * 0xd8);
-        if (componentResource->textureUOffsetRandomBound == 0) element->componentTextureOffsets[i].textureUOffset = 0;
-        else element->componentTextureOffsets[i].textureUOffset = Rand_NextBelow(componentResource->textureUOffsetRandomBound);
-        if (componentResource->textureVOffsetRandomBound == 0) element->componentTextureOffsets[i].textureVOffset = 0;
-        else element->componentTextureOffsets[i].textureVOffset = Rand_NextBelow(componentResource->textureVOffsetRandomBound);
+        EfxElementComponentResource *componentResource = &resourceParameters->components[i];
+        if (componentResource->randomUOffsetBound == 0) element->componentTextureOffsets[i].u = 0;
+        else element->componentTextureOffsets[i].u = Rand_NextBelow(componentResource->randomUOffsetBound);
+        if (componentResource->randomVOffsetBound == 0) element->componentTextureOffsets[i].v = 0;
+        else element->componentTextureOffsets[i].v = Rand_NextBelow(componentResource->randomVOffsetBound);
     }
     i++;
-c3: if (i < 2) goto b3;
+c3: if (i < EFX_RIBBON_ELEMENT_COMPONENT_COUNT) goto b3;
     return 1;
 }

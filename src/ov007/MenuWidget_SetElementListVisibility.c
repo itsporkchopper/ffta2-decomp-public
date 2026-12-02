@@ -1,20 +1,14 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct {
-    u32 f0, f4;
-    u32 pad : 22;
-    u32 visible : 1;
-    u32 pad2 : 9;
-} MenuWidgetElementVisibilityAccess;
-extern MenuWidgetElementVisibilityAccess *UiElement_FindById(u8 *a, u32 id);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
 
-void MenuWidget_SetElementListVisibility(u8 *window, u16 *elementIds, s32 elementCount, u32 visibilityBit)
+void MenuWidget_SetElementListVisibility(u8 *window, const u16 *elementIds, s32 elementCount, u32 visibilityBit)
 {
     s32 elementIndex = 0;
     goto cond;
 body:
     {
-        MenuWidgetElementVisibilityAccess *element = UiElement_FindById(window + 0x24, elementIds[elementIndex]);
+        UiElement *element = UiElement_FindById(&((UiObj *)window)->elementStorage, elementIds[elementIndex]);
         if (elementIds[elementIndex] == 0x3c) {
             element->visible = 0;
         } else {

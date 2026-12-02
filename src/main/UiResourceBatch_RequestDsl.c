@@ -8,8 +8,8 @@ typedef struct S {
     u8 pendingCount;
 } S;
 
-extern void UiResourceBatch_NotifyComplete(S *s);
-extern S *UiDsl_RequestLoad(S *s, s32 a, s32 b);
+extern void UiResourceBatch_NotifyComplete(S *batch);
+extern S *UiDsl_RequestLoad(S *context, s32 resourceName, s32 b);
 
 S *UiResourceBatch_RequestDsl(S *batch, s32 resourceName, s32 b)
 {

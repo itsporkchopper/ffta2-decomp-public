@@ -18,7 +18,7 @@ s32 Battle_CheckPreviewReactionAbility(ReactionPreviewEffectResultView *previewR
 {
     u32 outcomeFlags;
     s32 reactingUnitArgument;
-    ReactionPreviewEffectResultView *ep;
+    ReactionPreviewEffectResultView *currentPreviewResult;
     u32 outcomeClassBits;
     u32 previewUnitFlagBits[3];
     s32 reactingUnitForChecks;
@@ -30,7 +30,7 @@ s32 Battle_CheckPreviewReactionAbility(ReactionPreviewEffectResultView *previewR
     s32 actingUnitArgument;
     s8 reactionTargetTileY;
     s8 reactionTargetTileX;
-    s32 v;
+    s32 reactionAbilityOffset;
     reactionTargetTileX = targetTileX;
     reactionTargetTileY = targetTileY;
     actingUnitForChecks = actingUnit;
@@ -43,7 +43,7 @@ s32 Battle_CheckPreviewReactionAbility(ReactionPreviewEffectResultView *previewR
         MI_CpuCopy8(Unit_GetProperty(reactingUnitForChecks, 0x27), previewUnitFlagBits, 12);
         previewResultIndex = 0;
         goto c1;
-b1:     ep = &previewResults[previewResultIndex];
+b1:     currentPreviewResult = &previewResults[previewResultIndex];
         flagWordIndex = 0;
         goto c2;
 b2:     currentFlagWord = previewUnitFlagBits[flagWordIndex];
@@ -57,11 +57,11 @@ c1:     if (previewResultIndex < previewResultCount) goto b1;
         reactionEligible = Battle_CheckReactionAbilityWithFlagSet(actingUnitArgument, reactingUnitArgument, sourceTileX, sourceTileY, reactionTargetTileX, reactionTargetTileY, abilityId, reactionAbilityIdOut, previewUnitFlagBits);
     }
     if (reactionEligible != 0) {
-        v = *reactionAbilityIdOut;
+        reactionAbilityOffset = *reactionAbilityIdOut;
         outcomeClassBits = outcomeFlags & 7;
-        v -= 0x36;
-        v -= 0x300;
-        switch (v) {
+        reactionAbilityOffset -= 0x36;
+        reactionAbilityOffset -= 0x300;
+        switch (reactionAbilityOffset) {
         case 12:
             if (!((outcomeFlags & 0x100) && outcomeClassBits == 1)) {
                 reactionEligible = 0;

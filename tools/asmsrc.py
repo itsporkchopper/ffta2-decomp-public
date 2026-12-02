@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Assembly sources for the functions that are hand-written assembly in the
 original (tools/asm_functions.txt). They cannot come from C, so they are
-built from mwasmarm sources, src/MODULE/FUNC.s (the build's mwasm rule).
+built from mwasmarm sources, src/<module>/<func>.s (the build's mwasm rule).
 
     asmsrc.py gen FUNC... | --all [--force] [--prune] [--keep]
-                                  write src/MODULE/FUNC.s from the ROM's code
+                                  write src/<module>/<func>.s from the ROM's code
     asmsrc.py check FUNC... | --all
                                   assemble the .s and compare with the ROM
                                   (match.py's comparison): MATCH or the diff
@@ -47,7 +47,7 @@ check validates the entire .text envelope as well as the function bytes.
 --keep retains an otherwise matching source whose envelope fails that safety
 check; add always refuses it.
 
-check and add always use src/MODULE/FUNC.s. match.py's source_path prefers a
+check and add always use src/<module>/<func>.s. match.py's source_path prefers a
 registered .s over a stale C draft; an unregistered .s is selected only when
 there is no C source.
 """

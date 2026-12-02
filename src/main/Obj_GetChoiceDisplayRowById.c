@@ -1,26 +1,21 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x31a - 0x10]; u8 f31a; u8 p2[0x68d - 0x31b]; u8 f68d; u8 f68e; u8 f68f; };
-u32 Obj_GetChoiceDisplayRowById(s32 id, s32 v)
+u32 Obj_GetChoiceDisplayRowById(s32 objectId, s32 choiceIndex)
 {
-    Obj *o = Obj_FindById(id);
-    if (o != 0) {
-        switch (o->type) {
-        case 0: return o->f31a;
-        case 1: return o->f31a;
+    ObjWindow *window = Obj_FindById(objectId);
+    if (window != 0) {
+        switch (window->kind) {
+        case 0: return ((ObjTextWindow *)window)->text.choices.selectedChoiceIndex;
+        case 1: return ((ObjTextWindow *)window)->text.choices.selectedChoiceIndex;
         case 2: {
-            s32 a = o->f68e;
-            s32 b = o->f68f;
-            s32 c = o->f68d;
-            s32 t = b + (v - a);
-            if (t < 0) t = 0;
-            else if (t >= c) t = c - 1;
-            return (u8)t;
+            s32 selectedChoice = ((ObjListWindow *)window)->selectedChoice;
+            s32 selectionRow = ((ObjListWindow *)window)->selectionRowWithinView;
+            s32 visibleRowCount = ((ObjListWindow *)window)->visibleChoiceRowCount;
+            s32 displayRow = selectionRow + (choiceIndex - selectedChoice);
+            if (displayRow < 0) displayRow = 0;
+            else if (displayRow >= visibleRowCount) displayRow = visibleRowCount - 1;
+            return (u8)displayRow;
         }
         }
     }

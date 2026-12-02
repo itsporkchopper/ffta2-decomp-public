@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 WorldMap_IsAreaEntryEnabled(u32 a);
+extern s32 WorldMap_IsAreaEntryEnabled(u32 n);
 extern s32 Auction_GetAssignedBidder(u32 a);
-extern void WorldMap_TryAddBidder(s32 a);
+extern void WorldMap_TryAddBidder(s32 bidderId);
 
 void WorldMap_TryAddAssignedBidder(u32 assignmentSlot)
 {

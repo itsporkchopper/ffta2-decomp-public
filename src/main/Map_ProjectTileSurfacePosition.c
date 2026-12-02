@@ -1,20 +1,22 @@
-#include "types.h"
+#include "map_projection.h"
 
-typedef struct { s16 a, b, c; } V3;
 
-extern void Map_GetTileSurfaceWorldPosition(s16 *, s16 *, s16 *, s32, s32);
-extern void Map_ProjectWorldPosition(s32, s32, s16 *, s32, s32, s32);
-extern s32 Map_GetWorldPositionDepthOffsetThunk(V3 *);
-
-void Map_ProjectTileSurfacePosition(s32 a, s32 b, s16 *c, s32 d, u8 e)
+void Map_ProjectTileSurfacePosition(s16 *screenXOut, s16 *screenYOut, s16 *depthOut,
+    s32 tileX, u32 tileY)
 {
     s16 x, y, z;
-    V3 v;
-    Map_GetTileSurfaceWorldPosition(&x, &y, &z, d, e);
-    v.a = x;
-    v.b = y;
-    v.c = z;
-    Map_ProjectWorldPosition(a, b, c, x, y, z);
-    if (c == 0) return;
-    *c += Map_GetWorldPositionDepthOffsetThunk(&v);
+    s16 worldPosition[3];
+#ifdef __MWERKS__
+    /* ARM9 reads the low byte of the incoming Y word. */
+    u8 tileYByte = *(const u8 *)&tileY;
+#else
+    u8 tileYByte = (u8)tileY;
+#endif
+    Map_GetTileSurfaceWorldPosition(&x, &y, &z, tileX, tileYByte);
+    worldPosition[0] = x;
+    worldPosition[1] = y;
+    worldPosition[2] = z;
+    Map_ProjectWorldPosition(screenXOut, screenYOut, depthOut, x, y, z);
+    if (depthOut == 0) return;
+    *depthOut += Map_GetWorldPositionDepthOffsetThunk(worldPosition);
 }

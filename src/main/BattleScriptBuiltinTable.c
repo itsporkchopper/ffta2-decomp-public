@@ -13,7 +13,7 @@ extern ScriptVmNativeFunction ScriptBuiltin_QueueStateAnimationAndWait;
 extern ScriptVmNativeFunction ScriptBuiltin_EnsureUnitTileSearchRequest;
 extern ScriptVmNativeFunction ScriptBuiltin_RefreshUnitStripAndResumeAnimations;
 extern ScriptVmNativeFunction ScriptBuiltin_ReleaseUnitTileSearchRequest;
-extern ScriptVmNativeFunction ScriptBuiltin_Op10AReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op10ANoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_ClearTileHighlights;
 extern ScriptVmNativeFunction ScriptBuiltin_MoveUnitAlongTileSearchPath;
 extern ScriptVmNativeFunction ScriptBuiltin_IsUnitTileSearchDestinationAllowed;
@@ -45,11 +45,11 @@ extern ScriptVmNativeFunction ScriptBuiltin_FadeOutAndRemoveUnit;
 extern ScriptVmNativeFunction ScriptBuiltin_HasUnitActor;
 extern ScriptVmNativeFunction ScriptBuiltin_SelectUnitWindow;
 extern ScriptVmNativeFunction ScriptBuiltin_RequestUnitStripSelection;
-extern ScriptVmNativeFunction ScriptBuiltin_Op133ReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op133NoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_Op134SetResultZero;
-extern ScriptVmNativeFunction ScriptBuiltin_Op135ReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op135NoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_Op136SetResultZero;
-extern ScriptVmNativeFunction ScriptBuiltin_Op137ReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op137NoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_HasRecordedNonzeroBattleScriptReturn;
 extern ScriptVmNativeFunction ScriptBuiltin_RunUnitPresentationAndWait;
 extern ScriptVmNativeFunction ScriptBuiltin_GetEntryUnitPlacementLimit;
@@ -95,11 +95,11 @@ extern ScriptVmNativeFunction ScriptBuiltin_SetCursorHeightWindowEnabled;
 extern ScriptVmNativeFunction ScriptBuiltin_GetUiActivityMask;
 extern ScriptVmNativeFunction ScriptBuiltin_CallSpCalcEntry;
 extern ScriptVmNativeFunction ScriptBuiltin_Op16BSetResultZero;
-extern ScriptVmNativeFunction ScriptBuiltin_Op16CReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op16CNoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_TryShowUnitMessageAndWait;
 extern ScriptVmNativeFunction ScriptBuiltin_SetMapCursorModeReturningPrevious;
 extern ScriptVmNativeFunction ScriptBuiltin_IsSceneModeTwelve;
-extern ScriptVmNativeFunction ScriptBuiltin_Op170ReturnTwo;
+extern ScriptVmNativeFunction ScriptBuiltin_Op170NoOp;
 extern ScriptVmNativeFunction ScriptBuiltin_SelectUnitAboveOrderLeaderWhenNonzero;
 extern ScriptVmNativeFunction ScriptBuiltin_RunSceneMenu;
 extern ScriptVmNativeFunction ScriptBuiltin_WaitForTextPanelInactive;
@@ -153,7 +153,7 @@ const ScriptVmNativeEntry gBattleScriptBuiltinDispatchTable[] = {
     { 0x108, ScriptBuiltin_EnsureUnitTileSearchRequest },
     { 0x14b, ScriptBuiltin_RefreshUnitStripAndResumeAnimations },
     { 0x109, ScriptBuiltin_ReleaseUnitTileSearchRequest },
-    { 0x10a, ScriptBuiltin_Op10AReturnTwo },
+    { 0x10a, ScriptBuiltin_Op10ANoOp },
     { 0x10b, ScriptBuiltin_ClearTileHighlights },
     { 0x10c, ScriptBuiltin_MoveUnitAlongTileSearchPath },
     { 0x10d, ScriptBuiltin_IsUnitTileSearchDestinationAllowed },
@@ -185,11 +185,11 @@ const ScriptVmNativeEntry gBattleScriptBuiltinDispatchTable[] = {
     { 0x130, ScriptBuiltin_HasUnitActor },
     { 0x131, ScriptBuiltin_SelectUnitWindow },
     { 0x132, ScriptBuiltin_RequestUnitStripSelection },
-    { 0x133, ScriptBuiltin_Op133ReturnTwo },
+    { 0x133, ScriptBuiltin_Op133NoOp },
     { 0x134, ScriptBuiltin_Op134SetResultZero },
-    { 0x135, ScriptBuiltin_Op135ReturnTwo },
+    { 0x135, ScriptBuiltin_Op135NoOp },
     { 0x136, ScriptBuiltin_Op136SetResultZero },
-    { 0x137, ScriptBuiltin_Op137ReturnTwo },
+    { 0x137, ScriptBuiltin_Op137NoOp },
     { 0x138, ScriptBuiltin_HasRecordedNonzeroBattleScriptReturn },
     { 0x159, ScriptBuiltin_RunUnitPresentationAndWait },
     { 0x13a, ScriptBuiltin_GetEntryUnitPlacementLimit },
@@ -235,11 +235,11 @@ const ScriptVmNativeEntry gBattleScriptBuiltinDispatchTable[] = {
     { 0x169, ScriptBuiltin_GetUiActivityMask },
     { 0x16a, ScriptBuiltin_CallSpCalcEntry },
     { 0x16b, ScriptBuiltin_Op16BSetResultZero },
-    { 0x16c, ScriptBuiltin_Op16CReturnTwo },
+    { 0x16c, ScriptBuiltin_Op16CNoOp },
     { 0x16d, ScriptBuiltin_TryShowUnitMessageAndWait },
     { 0x16e, ScriptBuiltin_SetMapCursorModeReturningPrevious },
     { 0x16f, ScriptBuiltin_IsSceneModeTwelve },
-    { 0x170, ScriptBuiltin_Op170ReturnTwo },
+    { 0x170, ScriptBuiltin_Op170NoOp },
     { 0x171, ScriptBuiltin_SelectUnitAboveOrderLeaderWhenNonzero },
     { 0x172, ScriptBuiltin_RunSceneMenu },
     { 0x173, ScriptBuiltin_WaitForTextPanelInactive },

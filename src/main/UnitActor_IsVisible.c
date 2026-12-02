@@ -1,3 +1,3 @@
 #include "types.h"
-typedef struct { u8 p[0x2c]; u32 f2c; } A;
-BOOL UnitActor_IsVisible(A *a) { return (a->f2c & 1) != 0; }
+#include "unit_actor.h"
+BOOL UnitActor_IsVisible(UnitActor *actor) { return (actor->instanceFlags & 1) != 0; }

@@ -1,22 +1,22 @@
-#include "types.h"
-extern u8 *gGraphicsTransferState;
+#include "graphics_transfer_queue.h"
+
 #pragma opt_loop_invariants off
-BOOL GraphicsTransferQueue_IsWithinByteBudget(u32 add)
+BOOL GraphicsTransferQueue_IsWithinByteBudget(u32 additionalByteCount)
 {
-    u8 *p = gGraphicsTransferState;
+    GraphicsTransferState *graphicsTransferState = gGraphicsTransferState.state;
     s32 i;
-    u32 sum;
-    s32 idx;
-    sum = 0;
-    if (p == 0) return 1;
-    i = sum;
-    idx = p[0x100d];
+    u32 pendingByteCount;
+    s32 entryIndex;
+    pendingByteCount = 0;
+    if (graphicsTransferState == 0) return 1;
+    i = pendingByteCount;
+    entryIndex = graphicsTransferState->priorityRing.readIndex;
     goto cond;
 body:
-    sum += *(u32 *)(p + idx * 16 + 0x810);
-    idx = (u8)((idx + 1) % p[0x100c]);
+    pendingByteCount += graphicsTransferState->priorityRing.entries[entryIndex].byteCount;
+    entryIndex = (u8)((entryIndex + 1) % graphicsTransferState->priorityRing.capacity);
     i++;
 cond:
-    if (i < p[0x100f]) goto body;
-    return sum + add <= 0xbc98;
+    if (i < graphicsTransferState->priorityRing.entryCount) goto body;
+    return pendingByteCount + additionalByteCount <= 0xbc98;
 }

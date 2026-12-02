@@ -1,7 +1,9 @@
-#include "types.h"
-extern void Curve_RelocateVectorTables(u8 *a, u32 b);
-u8 *Curve_RelocateAttachedPosition(u8 *descriptor, u32 relocationBase)
+#include "efx_transform_attachment.h"
+
+extern EfxCurveVector *Curve_RelocateVectorTables(EfxCurveVector *curve, s32 relocationDelta);
+
+u8 *Curve_RelocateAttachedPosition(CurveAttachmentDescriptor *descriptor, s32 relocationDelta)
 {
-    Curve_RelocateVectorTables(descriptor, relocationBase);
-    return descriptor + 0x84;
+    Curve_RelocateVectorTables(&descriptor->offset, relocationDelta);
+    return (u8 *)(descriptor + 1);
 }

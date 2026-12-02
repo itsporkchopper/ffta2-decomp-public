@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 Text_CountExpandedUnits(u8 *p);
+extern u32 Text_CountExpandedUnits(u8 *text);
 extern u8 *Mem_AllocSigned(s32 n, s32 size);
-extern s32 Text_IsControlCode(s32 c);
-extern s32 Text_ControlCodeEquals(s32 c, s32 k);
-extern u8 *Text_GetControlArgument(u8 *p);
-extern u8 *Text_ResolveSubstitution(u8 *p, s32 v);
-extern u32 Text_GetLineLength(void);
+extern s32 Text_IsControlCode(s32 encodedByte);
+extern s32 Text_ControlCodeEquals(s32 encodedByte, s32 k);
+extern u8 *Text_GetControlArgument(u8 *encodedControl);
+extern u8 *Text_ResolveSubstitution(u8 *substitutionId, s32 arg);
+extern u32 Text_GetLineLength(u8 *encodedText);
 extern s32 Text_GetGlyphTable(void);
-extern void Text_CopyEncodedGlyph(s32 c, u8 *dst, s32 n, s32 h);
+extern void Text_CopyEncodedGlyph(s32 idx, u8 *dst, s32 n, s32 tab);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void GraphicsTransfer_SetImmediateMode(s32 v);
+extern void GraphicsTransfer_SetImmediateMode(s32 mode);
 extern void TransferQueue_Push(s32 a, void *b, void *c, s32 d);
-extern void Mem_FreeThunk(void *p);
-extern void GraphicsTransfer_QueueBuffer(void *a, void *b, s32 n, s32 f);
+extern void Mem_FreeThunk(void *ptr);
+extern void GraphicsTransfer_QueueBuffer(void *source, void *destination, s32 n, s32 freeSource);
 
 u8 *Text_BuildGlyphUpload(void *destination, u8 *text, s32 unused, s32 immediateUpload)
 {
@@ -40,7 +40,7 @@ body:
     if (Text_IsControlCode(encodedByte) != 0) {
         if (Text_ControlCodeEquals(encodedByte, 10) != 0) {
             resolvedText = Text_ResolveSubstitution(Text_GetControlArgument(text + i), 0);
-            resolvedByteLength = Text_GetLineLength();
+            resolvedByteLength = Text_GetLineLength(resolvedText);
             glyphTable = Text_GetGlyphTable();
             j = 0;
             goto jc;

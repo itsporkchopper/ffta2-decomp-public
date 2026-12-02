@@ -1,43 +1,43 @@
 #include "event_script_opcode.h"
+#include "efx_pool_shared_state.h"
 extern s32 EventScript_GetSelectionCount(void);
 extern s32 EventScript_IsEffectLoadRequestAccepted(void);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 EventScript_GetSelectionValue(u32 i);
-extern s32 Unit_ResolveSelector(u32 a);
-extern s32 Unit_GetProperty(s32 o, s32 m);
-extern void Efx_CreateRequestedCurrentOrTrackedInstance(void *p);
-extern void EventScript_SetSelectionCount(u32 a);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern s32 EventScript_GetSelectionValue(u32 selectionIndex);
+extern s32 Unit_ResolveSelector(u32 selector);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern void EventScript_SetSelectionCount(u32 selectionCount);
 extern void EventScript_ClearSelectionValues(void);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 EventScript_OpCreateTrackedEfxInstance(EventScriptContext *scriptContext, u8 *command) {
-    u8 buf[0x12];
-    s32 n = EventScript_GetSelectionCount();
+    EfxInstanceCreationRequest efxRequest;
+    s32 selectionCount = EventScript_GetSelectionCount();
     s32 k; u8 i;
     if (EventScript_IsEffectLoadRequestAccepted() == 0) return 0x10;
-    MI_CpuFill8(buf, 0, 0x12);
-    buf[0] = command[3];
-    buf[2] = 1;
-    buf[3] = 1;
-    buf[4] = command[2];
-    if (buf[0] == 1) {
+    MI_CpuFill8(&efxRequest, 0, sizeof(efxRequest));
+    efxRequest.creationMode = command[3];
+    efxRequest.skipCompletionWait = 1;
+    efxRequest.useTrackedSlot = 1;
+    efxRequest.trackingKey = command[2];
+    if (efxRequest.creationMode == 1) {
         i = 0;
-        buf[5] = n - 1;
-        buf[1] = Unit_GetProperty(Unit_ResolveSelector(EventScript_GetSelectionValue(i)), 2);
+        efxRequest.countOrTileX = selectionCount - 1;
+        efxRequest.primaryBattleSlot = Unit_GetProperty(Unit_ResolveSelector(EventScript_GetSelectionValue(i)), 2);
         i++;
         k = 0;
         goto cond;
     body:
-        (buf + 6)[k] = Unit_GetProperty(Unit_ResolveSelector(EventScript_GetSelectionValue(i)), 2);
+        efxRequest.payload[k] = Unit_GetProperty(Unit_ResolveSelector(EventScript_GetSelectionValue(i)), 2);
         i++;
         k++;
     cond:
-        if (k < buf[5]) goto body;
+        if (k < efxRequest.countOrTileX) goto body;
     } else {
-        buf[5] = EventScript_GetSelectionValue(0);
-        buf[6] = EventScript_GetSelectionValue(1);
+        efxRequest.countOrTileX = EventScript_GetSelectionValue(0);
+        efxRequest.payload[0] = EventScript_GetSelectionValue(1);
     }
-    Efx_CreateRequestedCurrentOrTrackedInstance(buf);
+    Efx_CreateRequestedCurrentOrTrackedInstance(&efxRequest);
     EventScript_SetSelectionCount(0);
     EventScript_ClearSelectionValues();
     return 0x10;

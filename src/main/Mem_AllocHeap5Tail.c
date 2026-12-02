@@ -23,10 +23,10 @@ extern S gSndPlayers[];
 
 extern s32 Mem_AllocFromHeap(u32, s32, u32, u32);
 
-s32 Mem_AllocHeap5Tail(s32 size)
+s32 Mem_AllocHeap5Tail(s32 sizeBytes)
 {
-    if (size < 0) {
-        size = -size;
+    if (sizeBytes < 0) {
+        sizeBytes = -sizeBytes;
     }
-    return Mem_AllocFromHeap(5, size, 4, 0);
+    return Mem_AllocFromHeap(5, sizeBytes, 4, 0);
 }

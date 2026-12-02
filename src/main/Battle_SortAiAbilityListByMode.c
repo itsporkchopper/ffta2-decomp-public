@@ -1,30 +1,29 @@
-#include "types.h"
-typedef struct { u32 head; } H;
-extern H *Battle_GetCurrentAiAbilityList(u32 o);
-extern void List_RemoveAndUpdateHead(H *h, u32 n);
-extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
-extern u32 List_Prepend(u32 a, u32 b);
-extern u32 gBattleAiRandomSortComparator[];
-void Battle_SortAiAbilityListByMode(u32 o, s32 k)
+#include "battle_action.h"
+#include "battle_ai_random_comparator.h"
+extern UnitAiAbilityList *Battle_GetCurrentAiAbilityList(UnitAiRuntime *aiContext);
+extern void List_RemoveAndUpdateHead(UnitAiAbilityList *h, UnitAiAbilityRecord *node);
+extern void Array_SortRecordsWithWorkspace(void *workspace, void *base, s32 recordSize, s32 recordCount, u32 compare);
+extern UnitAiAbilityRecord *List_Prepend(UnitAiAbilityRecord *head, UnitAiAbilityRecord *node);
+void Battle_SortAiAbilityListByMode(UnitAiRuntime *aiContext, s32 sortMode)
 {
-    u32 buf[32];
-    u8 tmp[0x64];
-    H *h = Battle_GetCurrentAiAbilityList(o);
+    UnitAiAbilityRecord *abilityNodes[32];
+    u8 sortWorkspace[0x64];
+    UnitAiAbilityList *abilityList = Battle_GetCurrentAiAbilityList(aiContext);
     s32 n = 0;
-    u32 cmp;
+    u32 comparator;
     goto c1;
 b1:
-    buf[n] = h->head;
-    List_RemoveAndUpdateHead(h, h->head);
+    abilityNodes[n] = abilityList->head;
+    List_RemoveAndUpdateHead(abilityList, abilityList->head);
     n++;
 c1:
-    if (h->head != 0) goto b1;
-    cmp = gBattleAiRandomSortComparator[k];
-    Array_SortRecordsWithWorkspace(tmp, buf, 4, n, cmp);
+    if (abilityList->head != 0) goto b1;
+    comparator = (u32)gBattleAiRandomSortComparator[sortMode];
+    Array_SortRecordsWithWorkspace(sortWorkspace, abilityNodes, 4, n, comparator);
     n--;
     goto c2;
 b2:
-    h->head = List_Prepend(h->head, buf[n]);
+    abilityList->head = List_Prepend(abilityList->head, abilityNodes[n]);
     n--;
 c2:
     if (n >= 0) goto b2;

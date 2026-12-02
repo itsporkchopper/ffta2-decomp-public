@@ -10,9 +10,9 @@ typedef struct {
 typedef struct {
     u8 requestSlotIndex;
     void *createRequestCallback;
-    u32 f8;
+    u32 inlineCreationParameterWord;
     u16 drawPriorityOffset;
-    u8 be;
+    u8 displayControlByte;
     u8 bf;
     UiGameOverDisplayRequestParametersView *requestParameters;
 } UiGameOverCreateRequestCommandView;
@@ -49,9 +49,9 @@ void UiWindow_BuildGameOverSequence(UiGameOverSequencePrefixView *sequenceWindow
     createRequestCommand = &sequenceWindow->createRequestCommand;
     createRequestCommand->requestSlotIndex = 0;
     createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenResourceRequestDisplay;
-    createRequestCommand->f8 = 0;
+    createRequestCommand->inlineCreationParameterWord = 0;
     createRequestCommand->drawPriorityOffset = 0;
-    createRequestCommand->be = 0x20;
+    createRequestCommand->displayControlByte = 0x20;
     createRequestCommand->bf = 0;
     createRequestCommand->requestParameters = displayRequestParameters;
     UiSequence_SetCommandBuffer(sequenceWindow, (u8 *)sequenceWindow + 0xb0, 0x18);

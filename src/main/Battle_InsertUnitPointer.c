@@ -5,18 +5,18 @@ extern s32 *Battle_GetUnitTable(void);
 void Battle_InsertUnitPointer(s32 unit)
 {
     s32 *battleUnits = Battle_GetUnitTable();
-    s32 i;
+    s32 battleUnitIndex;
     if (unit == 0) {
         return;
     }
-    i = 0;
+    battleUnitIndex = 0;
     goto cond;
 body:
-    if (battleUnits[i] == 0) {
-            battleUnits[i] = unit;
+    if (battleUnits[battleUnitIndex] == 0) {
+            battleUnits[battleUnitIndex] = unit;
             return;
         }
-    i++;
+    battleUnitIndex++;
 cond:
-    if (i < 18) goto body;
+    if (battleUnitIndex < 18) goto body;
 }

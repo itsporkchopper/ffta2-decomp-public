@@ -1,0 +1,60 @@
+# Appended to the party fixture (stock equipment script) at frame 4100: the
+# roster, the first unit selected, before the script's own R at 4500.
+# Click the second unit on the rail (R steers there), click it again (A: unit menu).
+4100 dumpref 02143ca0 609 1 expect:00
+4110 pointer 80 78
+4112 pointer -
+4200 dumpref 02143ca0 609 1 expect:01
+4210 pointer 80 78
+4212 pointer -
+4400 dumpref 02143ca0 cc 4 expect:14000000
+# Click the job-change row in the unit menu (two Downs, then A), then the cancel button.
+4410 pointer 480 72
+4412 pointer -
+4700 dumpref 02143ca0 5ec 2 expect:0600
+4710 pointer 620 352
+4712 pointer -
+4900 dumpref 02143ca0 5ec 2 expect:0100
+# The equipment-change row, then the body slot (Down), then again (A: candidates).
+4910 pointer 480 40
+4912 pointer -
+5200 dumpref 02143ca0 5ec 2 expect:0300
+5210 pointer 500 81
+5212 pointer -
+5300 pointer 500 81
+5302 pointer -
+5600 dumpref 02143ca0 5ec 2 expect:0e00
+# Cancel back to the slots, then the remove-equipment button (X) on the body slot.
+5610 pointer 620 352
+5612 pointer -
+5800 dumpref 02143ca0 5ec 2 expect:0300
+5810 pointer 420 352
+5812 pointer -
+6000 dumpref 02132648 44 10 expect:80000000000000000000
+# The empty body slot again (A: candidates, every bank: FFTA2's slots take
+# any item), the armor tab, then the now-spare robe twice: equip.
+6010 pointer 500 81
+6012 pointer -
+6300 dumpref 02143ca0 5ec 2 expect:0e00
+6310 pointer 496 44
+6312 pointer -
+6400 pointer 500 84
+6402 pointer -
+6500 pointer 500 84
+6502 pointer -
+6700 dumpref 02132648 44 10 expect:80006701000000000000
+# Cancel to the unit menu, the job-change row, a job twice, Yes in the job
+# warning (TS 24): the unit changes job (CTX +0x60d, the new job's unit type
+# 0x18).
+6710 pointer 620 352
+6712 pointer -
+6900 dumpref 02143ca0 5ec 2 expect:0100
+6910 pointer 480 72
+6912 pointer -
+7100 pointer 480 65
+7102 pointer -
+7200 pointer 480 65
+7202 pointer -
+7400 pointer 223 188
+7402 pointer -
+7700 dumpref 02143ca0 60d 1 expect:18

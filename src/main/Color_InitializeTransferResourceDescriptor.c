@@ -1,29 +1,29 @@
-#include "types.h"
+#include "efx_resource_node.h"
 
-typedef struct {
+typedef struct TransferResourceInitializationView {
     u32 f0, f4, f8;
-    s16 fc;
-    s8 fe, ff;
+    s16 resourceKeyId;
+    s8 resourceKind, resourceId;
     u16 f10;
     u8 f12;
-    u32 f14;
-    u32 f18;
+    u32 payloadByteCount;
+    u32 payloadBuffer;
     s32 f1c;
     u32 f20;
-} S;
+} TransferResourceDescriptor;
 
-extern void Color_ReleaseTransferResourcePayload(S *s);
+extern void Color_ReleaseTransferResourcePayload(TransferResourceDescriptor *descriptor);
 
-void Color_InitializeTransferResourceDescriptor(S *s, S *src)
+void Color_InitializeTransferResourceDescriptor(TransferResourceDescriptor *descriptor, EfxResourceKey *resourceKey)
 {
-    s->f0 = 0;
-    s->f4 = 0;
-    s->f8 = 0;
-    s->fc = *(s16 *)src;
-    s->fe = ((s8 *)src)[2];
-    s->ff = ((s8 *)src)[3];
-    s->f18 = 0;
-    s->f1c = -1;
-    s->f20 = 0;
-    Color_ReleaseTransferResourcePayload(s);
+    descriptor->f0 = 0;
+    descriptor->f4 = 0;
+    descriptor->f8 = 0;
+    descriptor->resourceKeyId = resourceKey->resourceKeyId;
+    descriptor->resourceKind = resourceKey->resourceKind;
+    descriptor->resourceId = resourceKey->resourceId;
+    descriptor->payloadBuffer = 0;
+    descriptor->f1c = -1;
+    descriptor->f20 = 0;
+    Color_ReleaseTransferResourcePayload(descriptor);
 }

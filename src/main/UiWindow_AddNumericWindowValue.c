@@ -3,18 +3,18 @@ typedef struct {
     u8 pad[0x84];
     s32 f84;
     s32 f88;
-} O;
-extern O *UiWindow_FindNumericWindowByKind(s32 a);
-extern void SaveData_AdjustBoundedIntCounter(s32 a);
-void UiWindow_AddNumericWindowValue(s32 a, s32 d)
+} UiNumericWindowPrefixView;
+extern UiNumericWindowPrefixView *UiWindow_FindNumericWindowByKind(s32 windowKind);
+extern void SaveData_AdjustBoundedIntCounter(s32 counterDelta);
+void UiWindow_AddNumericWindowValue(s32 windowKind, s32 counterDelta)
 {
-    O *o = UiWindow_FindNumericWindowByKind(a);
-    if (o == 0) {
+    UiNumericWindowPrefixView *numericWindow = UiWindow_FindNumericWindowByKind(windowKind);
+    if (numericWindow == 0) {
         return;
     }
-    if (o->f84 == 0) {
-        SaveData_AdjustBoundedIntCounter(d);
+    if (numericWindow->f84 == 0) {
+        SaveData_AdjustBoundedIntCounter(counterDelta);
     } else {
-        o->f88 += d;
+        numericWindow->f88 += counterDelta;
     }
 }

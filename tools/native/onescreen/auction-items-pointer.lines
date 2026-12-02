@@ -1,0 +1,19 @@
+# fixture: auction-items
+# Appended to the auction-items fixture at frame 17780 (the prizes list,
+# opened by the game after the prize-unlocking award). Click the fourth row (the
+# cursor steers there: the list's selected row, the UiList of the window
+# at 0x021e8200 in this run, +0xa4), click off the sheet (B: the list
+# closes, RT+0x8ef0 back to 1), click the Prizes hint (X: it reopens,
+# RT+0x8ef0 0), click its Cancel hint (B).
+17780 pointer 300 140
+17782 pointer -
+17830 dumpref 021e827c a4 2 expect:0300
+17840 pointer 40 200
+17842 pointer -
+17870 dumpref 0213e0d0 8ef0 1 expect:01
+17880 pointer 625 352
+17882 pointer -
+17910 dumpref 0213e0d0 8ef0 1 expect:00
+17920 pointer 625 352
+17922 pointer -
+17950 dumpref 0213e0d0 8ef0 1 expect:01

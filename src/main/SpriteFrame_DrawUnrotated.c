@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 SpriteFrame_DrawUnscaled(s32 a, s32 b, s32 c, s32 d, s16 e, s32 f, s8 g, s32 h, u8 i, s32 j, s32 k, s32 l, s32 m);
-s32 SpriteFrame_DrawUnrotated(s32 a, s32 b, s32 c, s32 d, s16 e, s32 f, s8 g, s32 h, u8 i, s32 j, s32 k)
+extern s32 SpriteFrame_DrawUnscaled(s32 frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 flags, s8 g, s32 polygonId, u8 i, s32 j, s32 k, s32 rotation, s32 verticalOffset);
+s32 SpriteFrame_DrawUnrotated(s32 frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 flags, s8 g, s32 polygonId, u8 alpha, s32 usePieceDepth, s32 pieceDepths)
 {
-    return SpriteFrame_DrawUnscaled(a, b, c, d, e, f, g, h, i, j, k, 0, 8);
+    return SpriteFrame_DrawUnscaled(frameSet, frameId, drawX, drawY, drawZ, flags, g, polygonId, alpha, usePieceDepth, pieceDepths, 0, 8);
 }

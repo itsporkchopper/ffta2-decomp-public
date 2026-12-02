@@ -1,44 +1,31 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct UiObjectOrderAccess {
-    u8 pad0[4];
-    u32 parent;
-    u8 pad8[0x10];
-    u8 childCount;
-    u8 pad19[0x52];
-    u8 processingSelector;
-    u8 pad6c[0xc];
-    u32 g0 : 2;
-    u32 visible : 1;
-    u32 orderDirty : 1;
-    u32 childOrderDirty : 1;
-} UiObjectOrderAccess;
 
-typedef struct { UiObjectOrderAccess *registeredObjects[0x1c]; UiObjectOrderAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
-extern UiObjectRegistryAccess gUiObjectRegistry;
-extern void UiObj_SortChildrenByPriority(UiObjectOrderAccess *parentNode);
+
+extern UiObjRegistry gUiObjectRegistry;
+extern void UiObj_SortChildrenByPriority(UiObj *parentNode);
 extern void UiObj_RebuildOrderedRegistry(u32 a);
-extern s32 UiObj_CompleteHideTransition(UiObjectOrderAccess *object);
-extern UiObjectOrderAccess *UiObj_StepPreorderCursor(UiObjectOrderAccess *cursor, UiObjectOrderAccess **visitedObjectOut);
+extern s32 UiObj_CompleteHideTransition(UiObj *object);
+extern UiObj *UiObj_StepPreorderCursor(UiObj *cursor, UiObj **visitedObjectOut);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void UiObj_UpdateOrderingAndVisibility(u32 processingSelector)
 {
-    UiObjectOrderAccess *visitedObject;
-    UiObjectRegistryAccess *registry = &gUiObjectRegistry;
+    UiObj *visitedObject;
+    UiObjRegistry *registry = &gUiObjectRegistry;
     s32 registryOrderDirty = 0;
     s32 registryIndex;
-    UiObjectOrderAccess *object;
+    UiObj *object;
     registryIndex = registryOrderDirty;
     goto c1;
 b1:
     object = registry->registeredObjects[registryIndex];
     if (object == 0) goto x1;
-    if (object->processingSelector != processingSelector) goto x1;
-    if (object->orderDirty != 0) {
-        object->orderDirty = 0;
+    if (object->treeSelector != processingSelector) goto x1;
+    if (object->registryOrderDirty != 0) {
+        object->registryOrderDirty = 0;
         registryOrderDirty = 1;
     }
     if (object->childOrderDirty == 0) goto x1;
@@ -58,7 +45,7 @@ b2:
     if (object == 0) goto x2;
     if (object->parent != 0) return;
     if (object->visible == 0) goto x2;
-    if (object->processingSelector != processingSelector) goto x2;
+    if (object->treeSelector != processingSelector) goto x2;
     if (UiObj_CompleteHideTransition(object) != 0) goto x2;
     if (object->childCount == 0) goto x2;
     for (;;) {
@@ -66,7 +53,7 @@ b2:
         if (object == 0) break;
         if (visitedObject == 0) continue;
         if (visitedObject->visible == 0) continue;
-        if (visitedObject->processingSelector != processingSelector) continue;
+        if (visitedObject->treeSelector != processingSelector) continue;
         UiObj_CompleteHideTransition(visitedObject);
     }
 x2:

@@ -1,25 +1,25 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct FsFileState {
     u8 pad0[8];
-    u32 f8;
-    u32 fc;
+    u32 archive;
+    u32 flags;
     u8 pad10[0x20];
-    u32 f30, f34, f38;
-} O;
+    u32 requestedTop, requestedBottom, requestedFileId;
+} FsFileState;
 
-extern u32 FSi_SendCommand(O *, u32);
+extern u32 FSi_SendCommand(FsFileState *, u32);
 
-BOOL FS_OpenFileDirect(O *o, u32 a, u32 b, u32 c, u32 d)
+BOOL FS_OpenFileDirect(FsFileState *file, u32 archive, u32 top, u32 bottom, u32 fileId)
 {
-    o->f8 = a;
-    o->f38 = d;
-    o->f30 = b;
-    o->f34 = c;
-    if (FSi_SendCommand(o, 7) == 0) {
+    file->archive = archive;
+    file->requestedFileId = fileId;
+    file->requestedTop = top;
+    file->requestedBottom = bottom;
+    if (FSi_SendCommand(file, 7) == 0) {
         return 0;
     }
-    o->fc |= 0x10;
-    o->fc &= ~0x20;
+    file->flags |= 0x10;
+    file->flags &= ~0x20;
     return 1;
 }

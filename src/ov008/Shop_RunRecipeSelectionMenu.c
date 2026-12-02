@@ -58,7 +58,7 @@ extern ShopRecipeRuntimeAccess *gShop;
 #define G ((u8 *)gShop)
 #define ENT(i) ((ShopRecipeGroupRecordAccess *)(G + 0x334))[i]
 
-extern s32 Msg_LoadGroup(u32 heapId, s32 messageGroupId, u32 c);
+extern s32 Msg_LoadGroup(u32 heapId, s32 messageGroupId, u32 fromFront);
 extern u32 MsgGroup_PollAllPendingLoads(void);
 extern u32 Sound_HasCommonBank(u32 bankMask);
 extern void Sound_RequestCommonBanks(u32 bankMask);
@@ -74,7 +74,7 @@ extern void MenuText_ShowModalMessage(ShopRecipeTaskAccess *yieldTask, u32 paren
 extern void UiObj_SetHitTestEnabled(u32 widget, u32 enabled);
 extern u32 UiObj_TestRegistryAbsence(void *targetAddress);
 extern void UiObj_RequestDestroy(void *widget);
-extern void Shop_BeginSubDisplayPreviewTransition(u32 a);
+extern void Shop_BeginSubDisplayPreviewTransition(u32 mode);
 extern u32 Shop_IsPreviewScrollStopped(void);
 extern void Shop_BuildRecipeIngredientChoices(void);
 extern void ItemSelect_SetSelectionConfirmationSuppressed(u32 suppressionValue);
@@ -105,7 +105,7 @@ extern void ItemMenu_SetEquipmentRowIndicatorFlag(u32 itemId, u32 enabled);
 extern void Shop_RequestSelectedIngredientDecrements(void);
 extern u32 Text_LoadInlineItemIcon(u32 itemId, u32 iconSlot);
 extern void Text_SetPrimaryArgument(u32 argumentValue);
-extern void Sound_PlayMenuExtEffect(u32 a);
+extern void Sound_PlayMenuExtEffect(u32 effectId);
 extern void Obj_TranslateById(u32 objectId, u32 deltaX, u32 deltaY);
 extern void Obj_SetTextAdvanceInputSuppressedById(u32 objectId, u32 suppressionBitValue);
 extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
@@ -116,7 +116,7 @@ extern void Text_ReleaseInlineItemIconResources(u32 iconSlot);
 extern u32 Touch_GetFlags(void);
 
 extern u32 UiTextPanel_GetTouchStateById(u32 panelId);
-extern void Sound_PlayMenuEffect(u32 a);
+extern void Sound_PlayMenuEffect(u32 effectId);
 extern void MsgGroup_Unload(u32 messageGroupId);
 extern void Sound_UnloadCommonBanks(u32 bankMask);
 extern void Shop_RunRecipeMenuExitSequence(ShopRecipeTaskAccess *yieldTask);

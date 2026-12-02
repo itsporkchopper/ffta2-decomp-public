@@ -3,8 +3,8 @@
 extern void FX_DivAsync(s32, s32);
 extern s32 FX_GetDivResult(void);
 
-s32 FX_Div(s32 a, s32 b)
+s32 FX_Div(s32 numerator, s32 denominator)
 {
-    FX_DivAsync(a, b);
+    FX_DivAsync(numerator, denominator);
     return FX_GetDivResult();
 }

@@ -1,30 +1,30 @@
-#include "types.h"
+#include "auction_state.h"
 
 typedef struct {
     u8 pad0[0x12];
-    u8 b12;
+    u8 settledCount;
     u8 pad13;
-    u8 arr14[4];
+    u8 slotDisabledFlags[4];
     struct {
-        u8 a;
+        u8 active;
         u8 pad[3];
-        s32 b;
-        s32 c;
-        s32 d;
-    } e[16];
-} Ent;
+        s32 xFixed;
+        s32 velocityFixed;
+        s32 delay;
+    } motionNodes[16];
+} AuctionBidderTransferStateView;
 
-extern u8 gAuction[];
+extern AuctionControl gAuction;
 
-void Auction_ResetBidderCountTransferState(int idx)
+void Auction_ResetBidderCountTransferState(int bidderIndex)
 {
-    Ent *p = (Ent *)(*(u8 **)(gAuction + 8) + 0x114 + idx * 0x118);
+    AuctionBidderTransferStateView *bidderEntry = (AuctionBidderTransferStateView *)((u8 *)&gAuction.runtime->bidders[bidderIndex]);
     int i;
-    p->b12 = 0;
+    bidderEntry->settledCount = 0;
     i = 0;
     goto c1;
 b1:
-    p->arr14[i] = 0;
+    bidderEntry->slotDisabledFlags[i] = 0;
     i++;
 c1:
     if (i < 4) goto b1;
@@ -32,10 +32,10 @@ c1:
     goto c2;
 b2:
     {
-        p->e[i].a = 0;
-        p->e[i].b = 0;
-        p->e[i].c = 0;
-        p->e[i].d = 0;
+        bidderEntry->motionNodes[i].active = 0;
+        bidderEntry->motionNodes[i].xFixed = 0;
+        bidderEntry->motionNodes[i].velocityFixed = 0;
+        bidderEntry->motionNodes[i].delay = 0;
     }
     i++;
 c2:

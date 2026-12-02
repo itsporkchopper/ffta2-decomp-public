@@ -4,46 +4,46 @@
 #pragma opt_propagation off
 
 
-void Auction_BlendPackedColors(u16 *a, u16 *b, u16 *dst, u32 w, int n)
+void Auction_BlendPackedColors(u16 *firstColors, u16 *secondColors, u16 *dst, u32 secondColorWeightQ8, int byteCount)
 {
     int i;
-    u16 pa, pb;
-    u32 c;
-    u32 hi;
-    u32 iw;
+    u16 firstColor, secondColor;
+    u32 blendedChannel;
+    u32 blendedColor;
+    u32 firstColorWeightQ8;
     int m;
-    iw = 0x100 - w;
+    firstColorWeightQ8 = 0x100 - secondColorWeightQ8;
     i = 0;
-    m = n;
+    m = byteCount;
     goto test;
 body:
-    pb = *b++;
-    pa = *a++;
+    secondColor = *secondColors++;
+    firstColor = *firstColors++;
     i++;
     {
-        u32 x = pa & 0x1f;
-        u32 y = pb & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = firstColor & 0x1f;
+        u32 secondChannel = secondColor & 0x1f;
+        blendedChannel = (firstChannel * firstColorWeightQ8 + secondChannel * secondColorWeightQ8) >> 8;
     }
-    hi = pb & 0x8000;
-    if (c > 0x1f) c = 0x1f;
-    pa >>= 5;
-    pb >>= 5;
-    hi |= c;
+    blendedColor = secondColor & 0x8000;
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    firstColor >>= 5;
+    secondColor >>= 5;
+    blendedColor |= blendedChannel;
     {
-        u32 x = pa & 0x1f;
-        u32 y = pb & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = firstColor & 0x1f;
+        u32 secondChannel = secondColor & 0x1f;
+        blendedChannel = (firstChannel * firstColorWeightQ8 + secondChannel * secondColorWeightQ8) >> 8;
     }
-    if (c > 0x1f) c = 0x1f;
-    hi |= c << 5;
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    blendedColor |= blendedChannel << 5;
     {
-        u32 x = ((u32)pa >> 5) & 0x1f;
-        u32 y = ((u32)pb >> 5) & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = ((u32)firstColor >> 5) & 0x1f;
+        u32 secondChannel = ((u32)secondColor >> 5) & 0x1f;
+        blendedChannel = (firstChannel * firstColorWeightQ8 + secondChannel * secondColorWeightQ8) >> 8;
     }
-    if (c > 0x1f) c = 0x1f;
-    *dst++ = hi | (c << 10);
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    *dst++ = blendedColor | (blendedChannel << 10);
 test:
     if (i < m / 2) goto body;
 }

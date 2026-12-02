@@ -1,7 +1,4 @@
-#include "types.h"
-
-extern u32 gTaskListHead;
-extern u32 gCurrentTask;
+#include "task_scheduler.h"
 
 void Task_ResetListPointers(void)
 {

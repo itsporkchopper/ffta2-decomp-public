@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeRefreshUnitResourceAndStatusIconsArgumentFormatStorage[];
 extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(s32);
 s32 BattleScriptNative_RefreshUnitResourceAndStatusIcons(void *vm, u32 functionId)

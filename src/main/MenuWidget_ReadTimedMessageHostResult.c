@@ -3,16 +3,16 @@ typedef struct {
     u8 pad0[0x7c];
     u8 state;
     u8 pad7d[8];
-    u8 f85;
-} O;
-extern u32 MenuWidget_GetTimedMessageHostResultCode(O *);
-s32 MenuWidget_ReadTimedMessageHostResult(O *o, u8 *out)
+    u8 advanceReasonCode;
+} MenuWidgetTimedMessageHostView;
+extern u32 MenuWidget_GetTimedMessageHostResultCode(MenuWidgetTimedMessageHostView *);
+s32 MenuWidget_ReadTimedMessageHostResult(MenuWidgetTimedMessageHostView *host, u8 *resultOut)
 {
-    if (o->state != 0) return 0;
-    if (o->f85 != 0) {
-        if (out != 0) {
-            out[0] = o->f85;
-            out[1] = MenuWidget_GetTimedMessageHostResultCode(o);
+    if (host->state != 0) return 0;
+    if (host->advanceReasonCode != 0) {
+        if (resultOut != 0) {
+            resultOut[0] = host->advanceReasonCode;
+            resultOut[1] = MenuWidget_GetTimedMessageHostResultCode(host);
         }
         return 1;
     }

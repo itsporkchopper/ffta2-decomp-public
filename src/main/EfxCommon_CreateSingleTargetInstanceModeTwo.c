@@ -1,6 +1,4 @@
-#include "types.h"
-
-extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
+#include "efx_common.h"
 
 u32 EfxCommon_CreateSingleTargetInstanceModeTwo(u32 a, ...)
 {

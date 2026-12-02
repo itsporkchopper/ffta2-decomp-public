@@ -10,15 +10,15 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x84];
-    void *in;
+    void *context;
     u8 pad88[0x218 - 0x88];
-    Ent *tab;
-} Self;
+    Ent *rowStorage;
+} PartyMenuWindowPrefixView;
 
 extern s32 PartyMenu_ProcessHelpWindowRequest(void *, s32, u16, s32, s32);
 
-s32 PartyMenu_UpdateItemLearningHelp(Self *self, u32 *msg) {
-    Ent *e = (Ent *)((u8 *)self->tab + 0x6a0) + (msg[2] + 1);
-    s32 fl; fl = msg[1] == 0x8000 ? 0 : (e = e, 1);
-    return PartyMenu_ProcessHelpWindowRequest(self->in, 0xd, e->h4, fl, 0);
+s32 PartyMenu_UpdateItemLearningHelp(PartyMenuWindowPrefixView *self, u32 *msg) {
+    Ent *rowEntry = (Ent *)((u8 *)self->rowStorage + 0x6a0) + (msg[2] + 1);
+    s32 requestHelp; requestHelp = msg[1] == 0x8000 ? 0 : (rowEntry = rowEntry, 1);
+    return PartyMenu_ProcessHelpWindowRequest(self->context, 0xd, rowEntry->h4, requestHelp, 0);
 }

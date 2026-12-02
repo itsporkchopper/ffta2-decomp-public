@@ -1,6 +1,7 @@
 #include "types.h"
-extern void MenuWidget_CreatePresetContentLists(void);
-void ClanPub_CreatePresetContentLists(void)
+struct MenuWidgetContentLists;
+extern struct MenuWidgetContentLists *MenuWidget_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex);
+struct MenuWidgetContentLists *ClanPub_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex)
 {
-    MenuWidget_CreatePresetContentLists();
+    return MenuWidget_CreatePresetContentLists(contentId, initialPreviewIndex);
 }

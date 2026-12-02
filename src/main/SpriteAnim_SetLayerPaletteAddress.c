@@ -1,14 +1,10 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-typedef void (*SpriteAnimPaletteRangeFreeCallback)(u32);
-
-void SpriteAnim_SetLayerPaletteAddress(u8 *manager, u8 *animation, s32 layerIndex, u32 paletteAddress)
+void SpriteAnim_SetLayerPaletteAddress(SpriteAnimManager *manager, SpriteAnimation *animation, s32 layerIndex, u32 paletteAddress)
 {
-    s32 layerByteOffset = layerIndex * 0x44;
-    u8 *paletteSourceBase = animation + 0x50;
-    if (*(u32 *)(paletteSourceBase + layerByteOffset) != 0) {
-        *(u32 *)(paletteSourceBase + layerByteOffset) = 0;
-        (*(SpriteAnimPaletteRangeFreeCallback *)(manager + 0x5fc4))(*(u32 *)(animation + layerByteOffset + 0x4c));
+    if (animation->layers[layerIndex].paletteSource != 0) {
+        animation->layers[layerIndex].paletteSource = 0;
+        manager->freePalette((void *)animation->layers[layerIndex].paletteAddress);
     }
-    *(u32 *)(animation + layerByteOffset + 0x4c) = paletteAddress;
+    animation->layers[layerIndex].paletteAddress = paletteAddress;
 }

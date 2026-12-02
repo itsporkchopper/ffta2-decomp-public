@@ -1,4 +1,4 @@
-#include "types.h"
+#include "party_menu.h"
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
@@ -10,24 +10,6 @@ typedef struct {
     u8 tileX;
     u8 tileY;
 } PartyMenuGroupedUnitEntryView;
-
-typedef struct {
-    u8 pad0[4];
-    PartyMenuGroupedUnitEntryView *entryStorage;
-    PartyMenuGroupedUnitEntryView *entryPointers[0x19];
-    PartyMenuGroupedUnitEntryView *selectedEntry;
-    PartyMenuGroupedUnitEntryView *initialSelectedEntry;
-    PartyMenuGroupedUnitEntryView *extraEntry;
-    u8 pad78[0x607 - 0x78];
-    s8 entryRecordCount;
-    s8 entryCount;
-    s8 selectedEntryIndex;
-    u8 pad60a[0x620 - 0x60a];
-    u32 pad_0 : 4;
-    u32 f4 : 1;
-    u32 f5 : 1;
-    u32 f6 : 1;
-} PartyMenuGroupedUnitContextView;
 
 extern u32 PartyMenu_GetInitialSelectedUnit(void);
 extern u32 UnitList_CollectUnits(u32, u32, u32 *, u32);
@@ -67,86 +49,86 @@ static inline BOOL chk(u32 unit, s32 propertyId, u32 propertyMask) {
     L##c: \
     if (unitIndex < n) goto L##b;
 
-void PartyMenu_BuildGroupedUnitEntries(PartyMenuGroupedUnitContextView *context) {
-    struct { u32 sortWorkspace[25]; struct { u32 A[12]; u32 B[12]; u32 C[12]; } groupedUnits; u32 unitList[24]; } work;
+void PartyMenu_BuildGroupedUnitEntries(PartyMenuContext *context) {
+    struct { u32 sortWorkspace[25]; struct { u32 flags0x1And0x4And0x20ClearUnits[12]; u32 enemySideUnits[12]; u32 flag0x4Units[12]; } groupedUnits; u32 unitList[24]; } work;
     u32 initialSelectedUnit;
-    s32 orderedUnitCount, unitIndex, a, c, b;
-    s32 flag;
+    s32 orderedUnitCount, unitIndex, flags0x1And0x4And0x20ClearCount, flag0x4Count, enemySideCount;
+    s32 initialUnitIsEnemySide;
     PartyMenuGroupedUnitEntryView *entryCursor;
 
     initialSelectedUnit = PartyMenu_GetInitialSelectedUnit();
-    context->f4 = 1;
-    context->f5 = 1;
-    context->f6 = 1;
+    context->flags.unitSelectCancelEnabled = 1;
+    context->flags.unitCommandsCloseEnabled = 1;
+    context->flags.unitCycleEnabled = 1;
     context->entryRecordCount = UnitList_CollectUnits(5, 0, work.unitList, 0x18);
     context->entryCount = context->entryRecordCount;
     context->entryStorage = alloc(0x70 * context->entryRecordCount);
     MI_CpuFill8(context->entryStorage, 0, (s8)context->entryRecordCount * 0x70);
     MI_CpuFill8(&work.groupedUnits, 0, 0x90);
-    unitIndex = b = c = a = 0;
+    unitIndex = enemySideCount = flag0x4Count = flags0x1And0x4And0x20ClearCount = 0;
     goto cond;
 body:
     {
         u32 candidateUnit = work.unitList[unitIndex];
-        s32 x = 0;
-        s32 y = 0;
-        if (chk(candidateUnit, 8, 1) ? 1 : y) {
+        s32 unitFlagsBits0And2And5Clear = 0;
+        s32 unitFlagsBits0And2Clear = 0;
+        if (chk(candidateUnit, 8, 1) ? 1 : unitFlagsBits0And2Clear) {
         } else if (!chk(candidateUnit, 8, 4)) {
-            y = 1;
+            unitFlagsBits0And2Clear = 1;
         }
-        if (y) {
+        if (unitFlagsBits0And2Clear) {
             if (!chk(candidateUnit, 8, 0x20)) {
-                x = 1;
+                unitFlagsBits0And2And5Clear = 1;
             }
         }
-        if (x) {
-            work.groupedUnits.A[a] = work.unitList[unitIndex];
-            a++;
+        if (unitFlagsBits0And2And5Clear) {
+            work.groupedUnits.flags0x1And0x4And0x20ClearUnits[flags0x1And0x4And0x20ClearCount] = work.unitList[unitIndex];
+            flags0x1And0x4And0x20ClearCount++;
         } else if (chk(work.unitList[unitIndex], 8, 1)) {
-            work.groupedUnits.B[b] = work.unitList[unitIndex];
-            b++;
+            work.groupedUnits.enemySideUnits[enemySideCount] = work.unitList[unitIndex];
+            enemySideCount++;
         } else if (chk(work.unitList[unitIndex], 8, 4)) {
-            work.groupedUnits.C[c] = work.unitList[unitIndex];
-            c++;
+            work.groupedUnits.flag0x4Units[flag0x4Count] = work.unitList[unitIndex];
+            flag0x4Count++;
         }
     }
     unitIndex++;
 cond:
     if (unitIndex < context->entryRecordCount) goto body;
-    if (a > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.A, 4, a, UnitSort_CompareAssignedNumbers);
-    if (b > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.B, 4, b, UnitSort_CompareAssignedNumbers);
-    if (c > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.C, 4, c, UnitSort_CompareAssignedNumbers);
+    if (flags0x1And0x4And0x20ClearCount > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.flags0x1And0x4And0x20ClearUnits, 4, flags0x1And0x4And0x20ClearCount, UnitSort_CompareAssignedNumbers);
+    if (enemySideCount > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.enemySideUnits, 4, enemySideCount, UnitSort_CompareAssignedNumbers);
+    if (flag0x4Count > 1) Array_SortRecordsWithWorkspace(work.sortWorkspace, work.groupedUnits.flag0x4Units, 4, flag0x4Count, UnitSort_CompareAssignedNumbers);
     MI_CpuFill8(work.unitList, 0, 0x60);
     orderedUnitCount = 0;
-    flag = chk(initialSelectedUnit, 8, 1);
-    if (flag) {
+    initialUnitIsEnemySide = chk(initialSelectedUnit, 8, 1);
+    if (initialUnitIsEnemySide) {
         unitIndex = 0;
-        FIRSTCOPY(l1, work.groupedUnits.B, b)
-        COPY(l2, work.groupedUnits.A, a)
-        COPY(l3, work.groupedUnits.C, c)
+        FIRSTCOPY(l1, work.groupedUnits.enemySideUnits, enemySideCount)
+        COPY(l2, work.groupedUnits.flags0x1And0x4And0x20ClearUnits, flags0x1And0x4And0x20ClearCount)
+        COPY(l3, work.groupedUnits.flag0x4Units, flag0x4Count)
     } else if (chk(initialSelectedUnit, 8, 4)) {
         unitIndex = 0;
-        FIRSTCOPY(l4, work.groupedUnits.C, c)
-        COPY(l5, work.groupedUnits.A, a)
-        COPY(l6, work.groupedUnits.B, b)
+        FIRSTCOPY(l4, work.groupedUnits.flag0x4Units, flag0x4Count)
+        COPY(l5, work.groupedUnits.flags0x1And0x4And0x20ClearUnits, flags0x1And0x4And0x20ClearCount)
+        COPY(l6, work.groupedUnits.enemySideUnits, enemySideCount)
     } else {
         unitIndex = 0;
-        FIRSTCOPY(l7, work.groupedUnits.A, a)
-        COPY(l8, work.groupedUnits.C, c)
-        COPY(l9, work.groupedUnits.B, b)
+        FIRSTCOPY(l7, work.groupedUnits.flags0x1And0x4And0x20ClearUnits, flags0x1And0x4And0x20ClearCount)
+        COPY(l8, work.groupedUnits.flag0x4Units, flag0x4Count)
+        COPY(l9, work.groupedUnits.enemySideUnits, enemySideCount)
     }
-    entryCursor = context->entryStorage;
+    entryCursor = (PartyMenuGroupedUnitEntryView *)context->entryStorage;
     unitIndex = 0;
     goto final_cond;
 final_body:
     {
-        context->entryPointers[unitIndex] = entryCursor;
+        context->entries[unitIndex] = (struct PartyMenuUnitEntry *)entryCursor;
         entryCursor->unit = work.unitList[unitIndex];
         entryCursor->tileX = Unit_GetBattleSlotProperty(entryCursor->unit, 0x2e);
         entryCursor->tileY = Unit_GetBattleSlotProperty(entryCursor->unit, 0x2f);
         if (initialSelectedUnit == work.unitList[unitIndex]) {
-            context->initialSelectedEntry = entryCursor;
-            context->selectedEntry = entryCursor;
+            context->initialSelectedEntry = (struct PartyMenuUnitEntry *)entryCursor;
+            context->selectedEntry = (struct PartyMenuUnitEntry *)entryCursor;
             context->selectedEntryIndex = unitIndex;
         }
     }
@@ -154,5 +136,5 @@ final_body:
     entryCursor++;
 final_cond:
     if (unitIndex < context->entryRecordCount) goto final_body;
-    *(PartyMenuGroupedUnitEntryView * volatile *)&context->extraEntry = 0;
+    *(struct PartyMenuUnitEntry * volatile *)&context->extraEntry = 0;
 }

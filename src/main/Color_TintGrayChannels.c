@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 Color_GetGrayLevel(u16 v);
+extern s32 Color_GetGrayLevel(u16 color);
 extern u16 Color_ClampChannel(s32 v);
 void Color_TintGrayChannels(s32 tintRed, s32 tintGreen, s32 tintBlue, s32 *r, s32 *g, s32 *bl)
 {

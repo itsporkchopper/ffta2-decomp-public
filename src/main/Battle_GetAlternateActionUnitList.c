@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetAlternateActionUnitList(u8 *a) { return *(u32 *)(a + 0x44); }
+BattleUnitResult *Battle_GetAlternateActionUnitList(BattleActionResult *actionResultNode) { return actionResultNode->reactionUnitResults; }

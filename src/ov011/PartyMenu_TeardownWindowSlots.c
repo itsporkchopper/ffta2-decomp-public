@@ -1,22 +1,17 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x88];
-    void *p88[16];
-} Self;
+#include "party_menu.h"
 
 extern void UiObj_RequestDestroy(void *);
 extern void UiObj_Destroy(void *);
 
-void PartyMenu_TeardownWindowSlots(Self *self) {
+void PartyMenu_TeardownWindowSlots(PartyMenuContext *self) {
     s32 i = 0;
     goto cond;
 body:
-    if (self->p88[i] != 0) {
+    if (self->slotWindows[i] != 0) {
         if (i == 15) {
-            UiObj_RequestDestroy(self->p88[i]);
+            UiObj_RequestDestroy(self->slotWindows[i]);
         } else {
-            UiObj_Destroy(self->p88[i]);
+            UiObj_Destroy(self->slotWindows[i]);
         }
     }
     i++;

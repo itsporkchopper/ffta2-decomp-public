@@ -8,7 +8,7 @@ typedef struct {
 } List;
 
 typedef struct Node {
-    u32 f0;
+    u32 signature;
     u32 prev;
     u32 next;
     List childList;
@@ -17,7 +17,7 @@ typedef struct Node {
     u32 flags;
 } Node;
 
-extern Node *NNS_FndGetNextListObject(List *l, Node *n);
+extern Node *NNS_FndGetNextListObject(List *list, Node *n);
 
 Node *FndHeap_FindDeepestContainingHeap(List *heapList, u32 addr)
 {

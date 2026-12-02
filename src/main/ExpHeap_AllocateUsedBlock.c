@@ -33,7 +33,7 @@ typedef struct {
 typedef struct {
     u8 pad[8];
     L2 used;
-    u16 grp;
+    u16 groupId;
 } Heap;
 
 extern void ExpHeap_GetAllocationRegion(Range *r, void *blk);
@@ -42,49 +42,49 @@ extern Blk *ExpHeap_InitBlock(Range *r, u16 magic);
 extern void *ExpHeap_InsertBlockAfter(L2 *l, void *n, void *after);
 extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
-u32 ExpHeap_AllocateUsedBlock(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
+u32 ExpHeap_AllocateUsedBlock(Heap *heap, void *blk, u32 addr, u32 size, u16 flag)
 {
     Range lo;
     Range hi;
     Range mid;
-    void *p;
-    Blk *b;
+    void *afterBlock;
+    Blk *usedBlock;
     u32 gap;
     u32 e;
-    u32 g;
-    u32 r5;
+    u32 groupId;
+    u32 headerStart;
 
     ExpHeap_GetAllocationRegion(&lo, blk);
-    r5 = addr - 0x10;
+    headerStart = addr - 0x10;
     hi.end = lo.end;
-    lo.end = r5;
+    lo.end = headerStart;
     hi.start = size + addr;
-    p = ExpHeap_RemoveBlock((L2 *)h, blk);
+    afterBlock = ExpHeap_RemoveBlock((L2 *)heap, blk);
     if (lo.end - lo.start >= 0x14) {
-        p = ExpHeap_InsertBlockAfter((L2 *)h, ExpHeap_InitBlock(&lo, 0x4652), p);
+        afterBlock = ExpHeap_InsertBlockAfter((L2 *)heap, ExpHeap_InitBlock(&lo, 0x4652), afterBlock);
     } else {
         lo.end = lo.start;
     }
     if (hi.end - hi.start >= 0x14) {
-        ExpHeap_InsertBlockAfter((L2 *)h, ExpHeap_InitBlock(&hi, 0x4652), p);
+        ExpHeap_InsertBlockAfter((L2 *)heap, ExpHeap_InitBlock(&hi, 0x4652), afterBlock);
     } else {
         hi.start = hi.end;
     }
     gap = hi.start - lo.end;
-    if ((u8)*(u32 *)((u8 *)h - 4) & 1) {
+    if ((u8)*(u32 *)((u8 *)heap - 4) & 1) {
         MIi_CpuClear32(0, lo.end, gap);
     }
-    mid.start = r5;
+    mid.start = headerStart;
     mid.end = hi.start;
-    b = ExpHeap_InitBlock(&mid, 0x5544);
-    b->attr &= ~0x8000;
-    b->attr |= (flag & 1) << 15;
+    usedBlock = ExpHeap_InitBlock(&mid, 0x5544);
+    usedBlock->attr &= ~0x8000;
+    usedBlock->attr |= (flag & 1) << 15;
     e = lo.end;
-    b->attr &= ~0x7f00;
-    b->attr |= (((u16)((u32)b - e)) & 0x7f) << 8;
-    g = h->grp & 0xff;
-    b->attr &= ~0xff;
-    b->attr |= g;
-    ExpHeap_InsertBlockAfter((L2 *)((u8 *)h + 8), b, *(void **)((u8 *)h + 0xc));
+    usedBlock->attr &= ~0x7f00;
+    usedBlock->attr |= (((u16)((u32)usedBlock - e)) & 0x7f) << 8;
+    groupId = heap->groupId & 0xff;
+    usedBlock->attr &= ~0xff;
+    usedBlock->attr |= groupId;
+    ExpHeap_InsertBlockAfter((L2 *)((u8 *)heap + 8), usedBlock, *(void **)((u8 *)heap + 0xc));
     return addr;
 }

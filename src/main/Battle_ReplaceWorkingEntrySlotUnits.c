@@ -1,7 +1,5 @@
-#include "types.h"
-typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
-typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0xc000 + 0x90c - 0x9db8]; Vt *vt; u8 pad3[0x30]; s32 *f940; } G;
-extern G *Battle_GetContext(void);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
@@ -23,69 +21,69 @@ extern void Battle_ApplyWorkingEntryAnimations(s32, s32);
 #pragma opt_common_subs off
 void Battle_ReplaceWorkingEntrySlotUnits(void)
 {
-    u32 fl[6];
-    u8 b2[6];
-    u8 pr[2];
+    u32 slotUnitReplaced[6];
+    u8 slotEvaluationCodes[6];
+    u8 formationTile[2];
     s32 i;
-    s32 *g;
-    s32 x1;
+    s32 *slotUnits;
+    s32 currentSlotUnit;
     s32 x3;
-    s32 x4;
-    s32 r;
-    MI_CpuFill8(fl, 0, 0x18);
-    ClanPub_CopySlotEvaluationCodes(Battle_GetContext()->f940 + 6, b2, 6);
-    g = Battle_GetContext()->f940;
+    s32 unitActor;
+    s32 actorQueuesEmpty;
+    MI_CpuFill8(slotUnitReplaced, 0, 0x18);
+    ClanPub_CopySlotEvaluationCodes(Battle_GetContext()->entrySlotWorkBuffer + 6, slotEvaluationCodes, 6);
+    slotUnits = Battle_GetContext()->entrySlotWorkBuffer;
     i = 0;
     goto c1;
-b1: x1 = g[i];
-    if (x1 != 0 && x1 != *(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18)) {
-        UnitActor_QueueFadeByUnit(x1, 16, 1);
-        MenuGraphics_SetUnitStripEntryFlag(g[i], 0);
-        fl[i] = 1;
+b1: currentSlotUnit = slotUnits[i];
+    if (currentSlotUnit != 0 && currentSlotUnit != *(s32 *)((u8 *)Battle_GetContext()->entrySlotWorkBuffer + i * 4 + 0x18)) {
+        UnitActor_QueueFadeByUnit(currentSlotUnit, 16, 1);
+        MenuGraphics_SetUnitStripEntryFlag(slotUnits[i], 0);
+        slotUnitReplaced[i] = 1;
     }
     i++;
 c1: if ((u32)i < 6) goto b1;
     goto c2;
-b2: Battle_GetContext()->vt->f(1);
-c2: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext()->f9db8);
-    if (r == 0) goto b2;
-    g = Battle_GetContext()->f940;
+b2: Battle_GetContext()->task->yield(1);
+c2: if (Battle_GetContext() == 0) actorQueuesEmpty = 1; else actorQueuesEmpty = UnitActor_AreAllQueuesEmpty((u8 *)&Battle_GetContext()->actorManager);
+    if (actorQueuesEmpty == 0) goto b2;
+    slotUnits = Battle_GetContext()->entrySlotWorkBuffer;
     i = 0;
     goto c3;
-b3: x3 = g[i];
-    if (x3 != 0 && fl[i] != 0) {
-        x3 = UnitActor_FindByUnit(Battle_GetContext()->f9db8, x3);
-        UnitActor_Release(Battle_GetContext()->f9db8, x3);
-        Unit_RemoveFromBattle(g[i]);
+b3: x3 = slotUnits[i];
+    if (x3 != 0 && slotUnitReplaced[i] != 0) {
+        x3 = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, x3);
+        UnitActor_Release((u8 *)&Battle_GetContext()->actorManager, x3);
+        Unit_RemoveFromBattle(slotUnits[i]);
     }
     i++;
 c3: if ((u32)i < 6) goto b3;
-    g = Battle_GetContext()->f940 + 6;
+    slotUnits = Battle_GetContext()->entrySlotWorkBuffer + 6;
     i = 0;
     goto c4;
-b4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {
-        Battle_GetEntrySlotFormationPosition(i, &pr[1], &pr[0]);
-        Unit_PlaceInBattle(g[i], pr[1], pr[0], 0);
-        x4 = UnitActor_GetOrCreateDefault(Battle_GetContext()->f9db8, g[i]);
-        UnitActor_SetVisible(x4, 1);
-        UnitActor_SetAlpha(x4, 0);
-        UnitActor_ConfigureWorkingEntryAnimationByUnit(g[i], b2[i], i == 0, 1);
+b4: if (slotUnits[i] != 0 && (slotUnitReplaced[i] != 0 || slotUnits[i] != Battle_GetContext()->entrySlotWorkBuffer[i])) {
+        Battle_GetEntrySlotFormationPosition(i, &formationTile[1], &formationTile[0]);
+        Unit_PlaceInBattle(slotUnits[i], formationTile[1], formationTile[0], 0);
+        unitActor = UnitActor_GetOrCreateDefault((u8 *)&Battle_GetContext()->actorManager, slotUnits[i]);
+        UnitActor_SetVisible(unitActor, 1);
+        UnitActor_SetAlpha(unitActor, 0);
+        UnitActor_ConfigureWorkingEntryAnimationByUnit(slotUnits[i], slotEvaluationCodes[i], i == 0, 1);
     }
     i++;
 c4: if ((u32)i < 6) goto b4;
     Battle_ApplyWorkingEntryAnimations(1, 1);
     i = 0;
     goto c5;
-b5: UnitActor_QueueFadeByUnit(*(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18), 16, 0);
+b5: UnitActor_QueueFadeByUnit(*(s32 *)((u8 *)Battle_GetContext()->entrySlotWorkBuffer + i * 4 + 0x18), 16, 0);
     i++;
 c5: if ((u32)i < 6) goto b5;
     goto c6;
-b6: Battle_GetContext()->vt->f(1);
-c6: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext()->f9db8);
-    if (r == 0) goto b6;
+b6: Battle_GetContext()->task->yield(1);
+c6: if (Battle_GetContext() == 0) actorQueuesEmpty = 1; else actorQueuesEmpty = UnitActor_AreAllQueuesEmpty((u8 *)&Battle_GetContext()->actorManager);
+    if (actorQueuesEmpty == 0) goto b6;
     {
-        G *a = Battle_GetContext();
-        G *b = Battle_GetContext();
-        MI_CpuCopy8(a->f940 + 6, b->f940, 0x18);
+        BattleContext *sourceBattleContext = Battle_GetContext();
+        BattleContext *destinationBattleContext = Battle_GetContext();
+        MI_CpuCopy8(sourceBattleContext->entrySlotWorkBuffer + 6, destinationBattleContext->entrySlotWorkBuffer, 0x18);
     }
 }

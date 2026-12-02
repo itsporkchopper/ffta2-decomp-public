@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetMainBlock();
+#include "save_data.h"
+extern SaveMainBlock *SaveData_GetMainBlock(void);
 u8 *Inventory_GetEntryArray(void)
 {
-    return SaveData_GetMainBlock() + 0x3c + 0x1c00;
+    return (u8 *)SaveData_GetMainBlock()->inventory;
 }

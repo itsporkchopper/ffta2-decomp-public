@@ -1,0 +1,3 @@
+# tools/native/abi_repairs.py; see its docstring
+site	AuctionSub_RunFollowupChoiceSequence	AuctionSub_RunPendingOutcomeSequence	1	regs:entry=0,entry=1,entry=2,entry=3
+site	MenuGraphics_AcquireUnitResourceSlot	MenuGraphics_FindOrEvictUnitResourceSlot	1	const:2624,1312

@@ -1,16 +1,23 @@
 #include "types.h"
 
-extern struct { u8 pad[0x38]; s32 waveCount; } gNnsWaveArchiveHeaderScratch;
+typedef struct {
+    u8 headerPrefix[0x38];
+    s32 waveCount;
+} NnsWaveArchiveHeader;
+
+typedef char NnsWaveArchiveHeaderSizeCheck[(sizeof(NnsWaveArchiveHeader) == 0x3c) ? 1 : -1];
+
+NnsWaveArchiveHeader gNnsWaveArchiveHeaderScratch;
 extern u8 gNnsCurrentSoundArchive[];
 
-extern u32 NNS_SndArcGetFileAddress(u32 a);
-extern u32 NNS_SndArcReadFile(u32 a, void *b, u32 c, u32 d);
+extern u32 NNS_SndArcGetFileAddress(u32 idx);
+extern u32 NNS_SndArcReadFile(u32 idx, void *buf, u32 count, u32 off);
 extern u32 NNS_SndArcGetCurrent(void);
-extern u32 NNS_SndHeapAlloc(u32 a, u32 b, void *c, u32 d, u32 e);
+extern u32 NNS_SndHeapAlloc(u32 heap, u32 sizeBytes, void *callback, u32 data1, u32 data2);
 extern void MI_CpuCopy8(void *a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern void DC_StoreRange(void *a, u32 b);
-extern void NNS_SndArcSetFileAddress(u32 a, void *b);
+extern void NNS_SndArcSetFileAddress(u32 idx, void *fileAddress);
 extern void NnsSndArc_DisposeWaveArchiveTable(void);
 
 typedef struct { u8 pad[0x38]; s32 waveCount; u32 waveTable[1]; } B;

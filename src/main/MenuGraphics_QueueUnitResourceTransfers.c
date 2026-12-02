@@ -1,19 +1,18 @@
-#include "types.h"
-extern u8 *gMenuGraphicsUnitResourceState;
-typedef struct { u8 pad[0x14]; s32 f14; } H;
-extern H gMenuGraphicsSubDisplayTransitionOffsetX;
-typedef struct { u32 f0; void *k; u32 f8; u32 fc; } S;
-extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *k);
-extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
-extern s32 GraphicsTransferQueue_ContainsTransfer(void *a, u32 b);
+#include "menu_graphics_unit_resource.h"
+typedef struct { u8 pad[0x14]; s32 subDisplayState; } MenuGraphicsSubDisplayStatePrefixView;
+extern MenuGraphicsSubDisplayStatePrefixView gMenuGraphicsSubDisplayTransitionOffsetX;
+extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *unit);
+extern void TransferQueue_Push(s32 transferKind, u32 destination, void *sourceBuffer, u32 byteCount);
 
-void MenuGraphics_QueueUnitResourceTransfers(S *s)
+void MenuGraphics_QueueUnitResourceTransfers(MenuGraphicsUnitTransferSlot *transferSlot)
 {
-    u32 off = MenuGraphics_FindUnitResourceBufferIndex(s->k) * 0x2f4;
-    u8 *g = gMenuGraphicsUnitResourceState;
-    u8 *p = g + 0x330;
-    u8 *q = g + 0x90;
-    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10) return;
-    TransferQueue_Push(0x23, s->f8, q + off, 0x280);
-    TransferQueue_Push(0x1e, s->fc, p + off, 0x20);
+    u32 entryByteOffset = MenuGraphics_FindUnitResourceBufferIndex(transferSlot->unitKey) * sizeof(MenuGraphicsUnitResourceEntry);
+    u8 *menuGraphicsUnitResourceState = (u8 *)gMenuGraphicsUnitResourceState;
+    u8 *stagedPaletteBase = menuGraphicsUnitResourceState + (
+        sizeof(MenuGraphicsUnitTransferSlot[MENU_GRAPHICS_UNIT_TRANSFER_SLOT_COUNT]) +
+        MENU_GRAPHICS_UNIT_RESOURCE_IMAGE_BYTES + MENU_GRAPHICS_UNIT_RESOURCE_PALETTE_BYTES);
+    u8 *baseImageBase = menuGraphicsUnitResourceState + sizeof(MenuGraphicsUnitTransferSlot[MENU_GRAPHICS_UNIT_TRANSFER_SLOT_COUNT]);
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState == 10) return;
+    TransferQueue_Push(0x23, transferSlot->imageTransferByteOffset, baseImageBase + entryByteOffset, MENU_GRAPHICS_UNIT_RESOURCE_IMAGE_BYTES);
+    TransferQueue_Push(0x1e, transferSlot->paletteTransferByteOffset, stagedPaletteBase + entryByteOffset, MENU_GRAPHICS_UNIT_RESOURCE_PALETTE_BYTES);
 }

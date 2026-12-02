@@ -13,12 +13,12 @@ typedef struct {
     u32 pad18;
     u32 pad1c;
     u32 f20;
-    u32 f24;
+    u32 equipmentStateResetFlag;
 } G;
 
 extern G gItemMenuControlStateStorage;
 
 u32 ItemMenu_GetEquipmentStateResetFlag(void)
 {
-    return gItemMenuControlStateStorage.f24;
+    return gItemMenuControlStateStorage.equipmentStateResetFlag;
 }

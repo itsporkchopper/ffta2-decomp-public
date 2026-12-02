@@ -1,4 +1,5 @@
 #include "types.h"
+#include "unit.h"
 
 typedef struct {
     u32 a : 8;
@@ -9,20 +10,20 @@ typedef struct {
     u32 rest : 6;
 } AbilityListQueryView;
 
-extern u32 Unit_GetProperty(s32 o, s32 n);
+extern u32 Unit_GetProperty(s32 unit, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_BuildFilteredLoadoutAbilityRows(s16 n, void *p, s32 o, AbilityListQueryView *w);
-extern s32 Unit_FilterUsableAbilityRows(s16 n, void *p, void *b, s32 o, s32 d, AbilityListQueryView *w);
+extern s32 Unit_BuildFilteredLoadoutAbilityRows(s16 n, void *out, s32 unit, AbilityListQueryView *query);
+extern s32 Unit_FilterUsableAbilityRows(s16 n, void *inputRows, void *out, s32 unit, s32 resourceBudget, AbilityListQueryView *unused);
 
-static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & 1) != 0; }
-static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & 4) != 0; }
+static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
+static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0; }
 
 s32 Unit_BuildUsableFilteredLoadoutAbilityRows(s32 rowCapacity, void *abilityRows, s32 unit, s32 resourceBudget)
 {
     void *scratchRows = 0;
     s32 ok = 1;
     AbilityListQueryView query;
-    s32 r;
+    s32 usableRowCount;
     s32 halfCapacity;
 
     if (!t1(unit)) {
@@ -43,9 +44,9 @@ s32 Unit_BuildUsableFilteredLoadoutAbilityRows(s32 rowCapacity, void *abilityRow
     query.b = 3;
     query.c = 1;
     halfCapacity = rowCapacity / 2;
-    r = Unit_FilterUsableAbilityRows(Unit_BuildFilteredLoadoutAbilityRows(halfCapacity, scratchRows, unit, &query), scratchRows, abilityRows, unit, resourceBudget, &query);
+    usableRowCount = Unit_FilterUsableAbilityRows(Unit_BuildFilteredLoadoutAbilityRows(halfCapacity, scratchRows, unit, &query), scratchRows, abilityRows, unit, resourceBudget, &query);
     if (scratchRows != 0) {
         MI_CpuFill8(scratchRows, 0, halfCapacity * 8);
     }
-    return r;
+    return usableRowCount;
 }

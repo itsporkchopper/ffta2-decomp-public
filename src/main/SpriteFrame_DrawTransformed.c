@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { s16 x, y, w, h; } Ent;
-typedef struct { s32 quadCount; u16 textureOffsetBlocks16; u16 pad; Ent e[1]; } Rec;
-typedef struct { u16 frameId; u16 layoutOffset; } Te;
-typedef struct { u16 textureKind; u16 frameCount; u8 *textureAddress; s32 paletteAddress; Te frames[1]; } Pk;
+typedef struct { s16 x, y, w, h; } SpriteFrameQuad;
+typedef struct { s32 quadCount; u16 textureOffsetBlocks16; u16 pad; SpriteFrameQuad e[1]; } SpriteFrameLayout;
+typedef struct { u16 frameId; u16 layoutOffset; } SpriteFrameTableEntry;
+typedef struct { u16 textureKind; u16 frameCount; u8 *textureAddress; s32 paletteAddress; SpriteFrameTableEntry frames[1]; } SpriteFrameSet;
 typedef struct {
     s32 f64; u8 alpha; u8 p68[3]; s32 f6c;
     s32 textureFormat;
@@ -16,16 +16,16 @@ typedef struct {
     s32 textureAddress;
     s32 f90;
     s32 paletteAddress;
-} D;
-extern void Sprite_ApplyDrawTransform(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang);
+} SpriteDrawParams;
+extern void Sprite_ApplyDrawTransform(s32 transformOut, s32 screenX, s32 screenY, s32 drawZ, s32 scaleX, s32 scaleY, u32 flags, u16 ang);
 extern s32 Texture_GetWidthCode(s32 a);
-extern s32 Texture_GetHeightCode(s32 a);
-extern void Graphics_QueueTexturedQuadWithMatrix43(void *d, s32 a, void *pts, void *col, void *v, s32 h);
-void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 scaleX, s32 scaleY, u32 flags, s8 g, s32 polygonId, u8 alpha, s32 usePieceDepth, s16 *pieceDepths, u16 rotation, s16 verticalOffset, u16 color, s32 depthOffset)
+extern s32 Texture_GetHeightCode(s32 height);
+extern void Graphics_QueueTexturedQuadWithMatrix43(void *material, s32 transformMatrix43, void *pts, void *col, void *textureCoordinatesFx12, s32 polygonId);
+void SpriteFrame_DrawTransformed(SpriteFrameSet *frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 scaleX, s32 scaleY, u32 flags, s8 i, s32 polygonId, u8 alpha, s32 usePieceDepth, s16 *pieceDepths, u16 rotation, s16 verticalOffset, u16 color, s32 depthOffset)
 {
     s32 textureByteOffset;
     s32 vertexZ;
-    D drawParams;
+    SpriteDrawParams drawParams;
     s32 texCoords[4][3];
     s16 vertices[12];
     u16 vertexColors[4];
@@ -34,23 +34,23 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
     s32 left;
     s32 top;
     s32 frameCount;
-    s32 zz;
+    s32 vertexZS16;
     s16 right;
     s32 textureHeightFx12;
     vu32 *gx;
-    Rec *frame;
+    SpriteFrameLayout *frame;
     s32 idx;
     s32 textureWidthFx12;
-    s32 w;
+    s32 quadWidth;
     s16 bottom;
-    Ent *quad;
+    SpriteFrameQuad *quad;
     s32 pieceDepthIndex;
     if ((flags & 1) == 0 || alpha == 0) return;
     frameCount = frameSet->frameCount;
     idx = 0;
     for (;;) {
         if (idx >= frameCount) return;
-        if (frameId == ((Te *)((u8 *)frameSet + 0xc))[idx].frameId) break;
+        if (frameId == ((SpriteFrameTableEntry *)((u8 *)frameSet + 0xc))[idx].frameId) break;
         idx++;
     }
     gx = (vu32 *)0x4000444;
@@ -85,22 +85,22 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
     drawParams.f84 = textureByteOffset;
     drawParams.f6c = t;
     drawParams.paletteAddress = frameSet->paletteAddress;
-    frame = (Rec *)((u8 *)frameSet + 0xc + ((Te *)((u8 *)frameSet + 0xc))[idx].layoutOffset);
+    frame = (SpriteFrameLayout *)((u8 *)frameSet + 0xc + ((SpriteFrameTableEntry *)((u8 *)frameSet + 0xc))[idx].layoutOffset);
     textureBase = frameSet->textureAddress + (frame->textureOffsetBlocks16 << 4);
     idx = textureByteOffset;
     vertexZ = *(volatile s16 *)&drawZ;
     if (frame->quadCount > 0) {
-        quad = (Ent *)((u8 *)frame + 8);
+        quad = (SpriteFrameQuad *)((u8 *)frame + 8);
         do {
             drawParams.textureAddress = (s32)(textureBase + textureByteOffset);
             textureByteOffset = (s32)((u32)textureByteOffset + (u32)(quad->w * quad->h));
             drawParams.textureWidthCode = Texture_GetWidthCode(quad->w);
             drawParams.textureHeightCode = Texture_GetHeightCode(quad->h);
-            w = quad->w;
-            textureWidthFx12 = (s32)((u32)w << 12);
+            quadWidth = quad->w;
+            textureWidthFx12 = (s32)((u32)quadWidth << 12);
             textureHeightFx12 = (s32)((u32)(s32)quad->h << 12);
             if (flags & 2) {
-                left = 1 - (quad->x + w);
+                left = 1 - (quad->x + quadWidth);
                 texCoords[0][0] = textureWidthFx12 - 0x1000;
                 texCoords[1][0] = textureWidthFx12 - 0x1000;
                 texCoords[2][0] = -0x1000;
@@ -148,16 +148,16 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
             vertices[11] = vertexZ;
             vertices[6] = right;
             vertices[9] = right;
-            zz = vertices[11];
+            vertexZS16 = vertices[11];
             vertices[0] = (s16)left;
             vertices[3] = (s16)left;
             vertices[1] = (s16)top;
             vertices[10] = (s16)top;
             vertices[4] = bottom;
             vertices[7] = bottom;
-            vertices[8] = zz;
-            vertices[5] = zz;
-            vertices[2] = zz;
+            vertices[8] = vertexZS16;
+            vertices[5] = vertexZS16;
+            vertices[2] = vertexZS16;
             Graphics_QueueTexturedQuadWithMatrix43(&drawParams, 0, vertices, vertexColors, texCoords, polygonId);
             idx++;
             quad++;

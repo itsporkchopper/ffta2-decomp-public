@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 List_Prepend(u32);
-void BattleVisual_PrependActiveDisplay(u8 *p)
+extern u32 List_Prepend(u32 head, u32 node);
+void BattleVisual_PrependActiveDisplay(u8 *displayContext, u32 node)
 {
-    *(u32 *)(p + 0x6ac) = List_Prepend(*(u32 *)(p + 0x6ac));
+    *(u32 *)(displayContext + 0x6ac) = List_Prepend(*(u32 *)(displayContext + 0x6ac), node);
 }

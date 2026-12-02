@@ -1,12 +1,11 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_context.h"
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat[];
-extern u8 *Battle_GetContext(void);
-typedef struct G { u8 pad[0xc458]; u8 b0 : 1; } G;
-s32 BattleScriptNative_SetUnitActionOrTransitionFlag(void *vm, u32 functionId)
+extern BattleContext *Battle_GetContext(void);
+s32 BattleScriptNative_SetUnitActionOrTransitionFlag(void *vmContext, u32 functionId)
 {
-    s32 a;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat, &a);
-    ((G *)Battle_GetContext())->b0 = a;
+    s32 flagValue;
+    ScriptVm_ReadArguments(vmContext, gBattleScriptNativeSetUnitActionOrTransitionFlagArgumentFormat, &flagValue);
+    Battle_GetContext()->actorManager.frameSequenceState.unitActionOrTransitionFlag = flagValue;
     return 2;
 }

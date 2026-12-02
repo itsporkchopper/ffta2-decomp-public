@@ -1,18 +1,18 @@
+#include "auction_sub_window_presets.h"
 #include "pad.h"
+#include "ui_object.h"
+#include "auction_sub_state.h"
+#include "ui_list.h"
 
-typedef struct { u16 h[8]; } T16;
-typedef struct { s32 a, b, c, d; } R16;
+typedef struct { s32 x0, y0, x1, y1; } RectBoundsView;
 typedef struct {
-    u8 pad[0x24]; u8 sub24[0x58]; u8 *f7c; u8 sub80[0x50]; R16 r0; u32 padx; R16 r1;
-} Obj;
-typedef struct { u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; } P;
-
-extern u8 *gAuctionSub;
-extern T16 gAuctionSubActionChoiceTransitionStorage;
+    UiObj base; UiList *listWidget; u8 hitRectStorage[0x50]; RectBoundsView r0; u32 padx; RectBoundsView r1;
+} AuctionActionChoiceWindowView;
+extern AuctionSubState *gAuctionSub;
 
 extern void UiElements_SetTextBufferSlotBlockCount(void *, u32);
-extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
-extern u32 *UiElement_FindById(void *, u32);
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *, u32, u32, void *);
+extern UiElement *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiList_ConfigureGrid(void *, s32, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
@@ -34,10 +34,10 @@ extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 AuctionSub_DrawActionChoiceRow(void);
 
-s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
+s32 AuctionSub_HandleActionChoiceListMessage(AuctionActionChoiceWindowView *object, s32 *msg)
 {
-    s32 ra[4];
-    T16 t;
+    s32 rectCopy[4];
+    UiTransitionPreset transitions;
     if (msg[0] <= 5) {
         if (msg[0] < 1) goto L_def;
         if (msg[0] == 1) goto L_1;
@@ -53,56 +53,56 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
     }
     {
     L_1: {
-        P *p;
-        if (o != 0) {
-            UiElements_SetTextBufferSlotBlockCount(&o->pad[0x24], 0x28);
+        UiLayoutHeader *layoutHeader;
+        if (object != 0) {
+            UiElements_SetTextBufferSlotBlockCount(&object->base.elementStorage, 0x28);
         }
         {
-            u32 x = *(u32 *)(gAuctionSub + 0x38);
-            if (o != 0) {
-                p = UiElements_BuildFromLayout(&o->pad[0x24], x, 0, o);
+            u32 layoutResource = gAuctionSub->layoutResource;
+            if (object != 0) {
+                layoutHeader = UiElements_BuildFromLayout(&object->base.elementStorage, layoutResource, 0, object);
             } else {
-                p = 0;
+                layoutHeader = 0;
             }
         }
-        o->f7c = (u8 *)UiElement_FindById(&o->pad[0x24], 0x18)[5];
-        UiList_SetItemDrawCallback(o->f7c, AuctionSub_DrawActionChoiceRow);
-        UiList_ConfigureGrid(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
-        UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
-        UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
-        UiList_SetScrollAndSelection(o->f7c, 0, 4, 1);
-        t = gAuctionSubActionChoiceTransitionStorage;
-        UiObj_ConfigureTransitions(o, &t);
-        UiList_InitHitRects(o->f7c, o->sub80, 0xffff, 0);
-        *(R16 *)ra = o->r0;
-        ra[1] += 0x10;
-        ra[3] += 0x10;
-        o->r0 = *(R16 *)ra;
-        *(R16 *)ra = o->r1;
-        ra[1] += 0x10;
-        ra[3] += 0x10;
-        o->r1 = *(R16 *)ra;
-        if (o->f7c != 0) {
-            *(u8 *)(o->f7c + 0xbf) = 1;
+        object->listWidget = ((UiChildListElement *)UiElement_FindById(&object->base.elementStorage, 0x18))->childList;
+        UiList_SetItemDrawCallback(object->listWidget, AuctionSub_DrawActionChoiceRow);
+        UiList_ConfigureGrid(object->listWidget, object->listWidget->columnCount, 6, 0);
+        UiObj_SetRect(object, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        UiText_SetMessage(UiElement_FindById(&object->base.elementStorage, 0x19), 0x3e89, 0);
+        UiList_SetScrollAndSelection(object->listWidget, 0, 4, 1);
+        transitions = gAuctionSubActionChoiceTransitionStorage;
+        UiObj_ConfigureTransitions(object, &transitions);
+        UiList_InitHitRects(object->listWidget, object->hitRectStorage, 0xffff, 0);
+        *(RectBoundsView *)rectCopy = object->r0;
+        rectCopy[1] += 0x10;
+        rectCopy[3] += 0x10;
+        object->r0 = *(RectBoundsView *)rectCopy;
+        *(RectBoundsView *)rectCopy = object->r1;
+        rectCopy[1] += 0x10;
+        rectCopy[3] += 0x10;
+        object->r1 = *(RectBoundsView *)rectCopy;
+        if (object->listWidget != 0) {
+            object->listWidget->cancelTextPanelId = 1;
         }
-        UiObj_ShowTree(o);
+        UiObj_ShowTree(object);
         UiTextPanel_SetGroupOffset(2, 0, 0x9d);
         UiTextPanel_Show(1, 1, 0x23de, 0);
         goto L_ret;
     }
     L_5:
-        HitRects_Register(o->sub80);
+        HitRects_Register(object->hitRectStorage);
         goto L_ret;
     L_4:
         UiTextPanel_HideById(1);
-        HitRects_Unregister(o->sub80);
+        HitRects_Unregister(object->hitRectStorage);
         goto L_ret;
     L_c: {
-        u8 *s = o->f7c;
-        u32 a = Pad_GetPressed();
-        u32 b = Pad_GetRepeat();
-        u32 c = Pad_GetHeld();
-        UiList_HandleInput(s, a, b, c, Touch_GetFlags());
+        UiList *listWidget = object->listWidget;
+        u32 pressedKeys = Pad_GetPressed();
+        u32 repeatKeys = Pad_GetRepeat();
+        u32 heldKeys = Pad_GetHeld();
+        UiList_HandleInput(listWidget, pressedKeys, repeatKeys, heldKeys, Touch_GetFlags());
         goto L_ret;
     }
     L_d:
@@ -110,34 +110,34 @@ s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
         case 0x8000:
             break;
         case 0x8001: {
-            u8 *s = o->f7c;
-            s32 idx;
-            if (s == 0) {
-                idx = 0;
+            UiList *listWidget = object->listWidget;
+            s32 selectedItemIndex;
+            if (listWidget == 0) {
+                selectedItemIndex = 0;
             } else {
-                idx = *(s16 *)(s + 0x9e) * (*(s16 *)(s + 0xa6) + *(s16 *)(s + 0xa4))
-                      + (*(s16 *)(s + 0xa8) + *(s16 *)(s + 0xa2));
+                selectedItemIndex = listWidget->columnCount * (listWidget->scrollRow + listWidget->cursorRow)
+                      + (listWidget->scrollColumn + listWidget->cursorColumn);
             }
-            switch (idx) {
+            switch (selectedItemIndex) {
             case 0: case 1: case 2: case 3:
-                *(s8 *)(gAuctionSub + 0x3ef) = idx;
+                gAuctionSub->selectedActionChoice = selectedItemIndex;
                 break;
             case 4:
-                *(s8 *)(gAuctionSub + 0x3ef) = 4;
+                gAuctionSub->selectedActionChoice = 4;
                 break;
             case 5:
-                *(s8 *)(gAuctionSub + 0x3ef) = 5;
+                gAuctionSub->selectedActionChoice = 5;
                 break;
             }
             break;
         }
         case 0x8002:
-            UiList_SetScrollAndSelection(o->f7c, 0, 4, 1);
+            UiList_SetScrollAndSelection(object->listWidget, 0, 4, 1);
             break;
         }
         goto L_ret;
     L_def:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
 L_ret:
     return 0;

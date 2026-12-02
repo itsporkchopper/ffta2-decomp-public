@@ -1,6 +1,6 @@
 #include "types.h"
 
-void AuctionSub_DeactivateSpriteEntry(u8 *p)
+void AuctionSub_DeactivateSpriteEntry(u8 *spriteEntry)
 {
-    *p = 0;
+    *spriteEntry = 0;
 }

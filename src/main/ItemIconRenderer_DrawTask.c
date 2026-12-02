@@ -2,9 +2,9 @@
 typedef struct N { struct N *next; u8 pad[8]; u32 iconKey; } N;
 typedef struct { u8 pad[0x104]; void *loadedResources; N *instances; } S;
 typedef struct { u8 pad[8]; S *renderer; } O;
-extern void *List_FindByKey(void *t, u32 id);
+extern void *List_FindByKey(void *node, u32 key);
 extern void ItemIconInstance_UpdateProjectedPosition(N *n);
-extern void ItemIconRenderer_DrawInstance(void *a, N *n);
+extern void ItemIconRenderer_DrawInstance(void *resource, N *n);
 #pragma opt_propagation off
 void ItemIconRenderer_DrawTask(O *task)
 {

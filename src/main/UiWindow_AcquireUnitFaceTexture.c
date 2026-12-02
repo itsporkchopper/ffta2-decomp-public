@@ -1,53 +1,53 @@
+#include "ui_texture_cache.h"
 #include "types.h"
 
 typedef struct {
-    u32 f0;
-    u8 b4;
+    u32 faceTextureHandle;
+    u8 refCount;
     u8 pad5[3];
-    u32 flag : 1;
+    u32 pending : 1;
     u32 rest : 31;
-} E;
+} UnitFaceTextureSlot;
 
 typedef struct {
     u8 pad[0x7c];
-    E e[2];
-} S;
+    UnitFaceTextureSlot slots[2];
+} UnitFaceTextureSlotTable;
 
 typedef struct {
     u8 pad[0x24];
-    S *f24;
-} G;
+    UnitFaceTextureSlotTable *faceTextureSlotTable;
+} UiWindowsFaceTextureView;
 
-extern G gUiWindows;
+extern UiWindowsFaceTextureView gUiWindows;
 
-extern u32 UiTexture_FindFaceForUnit(u32 id);
-extern u32 Unit_GetFaceTextureId(u32 id);
-extern u32 UiTexture_RequestFaceById(u32 a, s32 b);
+extern u32 UiTexture_FindFaceForUnit(u32 unitAddress);
+extern u32 Unit_GetFaceTextureId(u32 unitAddress);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-u32 UiWindow_AcquireUnitFaceTexture(u32 id, u32 *out)
+u32 UiWindow_AcquireUnitFaceTexture(u32 unitAddress, u32 *requestSucceededOut)
 {
-    u32 h;
+    u32 faceTextureHandle;
     s32 i;
-    E *e;
+    UnitFaceTextureSlot *slot;
 
-    if (out != 0) {
-        *out = 1;
+    if (requestSucceededOut != 0) {
+        *requestSucceededOut = 1;
     }
-    if (gUiWindows.f24 == 0) {
+    if (gUiWindows.faceTextureSlotTable == 0) {
         return 0;
     }
-    h = UiTexture_FindFaceForUnit(id);
-    if (h != 0) {
+    faceTextureHandle = UiTexture_FindFaceForUnit(unitAddress);
+    if (faceTextureHandle != 0) {
         i = 0;
         goto c1;
     b1:
-        e = &gUiWindows.f24->e[i];
-        if (h == e->f0) {
-            e->b4++;
-            return h;
+        slot = &gUiWindows.faceTextureSlotTable->slots[i];
+        if (faceTextureHandle == slot->faceTextureHandle) {
+            slot->refCount++;
+            return faceTextureHandle;
         }
         i++;
     c1:
@@ -56,8 +56,8 @@ u32 UiWindow_AcquireUnitFaceTexture(u32 id, u32 *out)
     i = 0;
     goto c2;
 b2:
-    e = &gUiWindows.f24->e[i];
-    if (e->f0 == 0) goto d2;
+    slot = &gUiWindows.faceTextureSlotTable->slots[i];
+    if (slot->faceTextureHandle == 0) goto d2;
     i++;
 c2:
     if (i < 2) goto b2;
@@ -65,16 +65,16 @@ d2:
     if (i == 2) {
         return 0;
     }
-    e->f0 = UiTexture_RequestFaceById(Unit_GetFaceTextureId(id), 1);
-    e->b4 = 0;
-    e->flag = 0;
-    if (e->f0 == 0) {
-        if (out != 0) {
-            *out = 0;
+    slot->faceTextureHandle = (u32)UiTexture_RequestFaceById(Unit_GetFaceTextureId(unitAddress), 1);
+    slot->refCount = 0;
+    slot->pending = 0;
+    if (slot->faceTextureHandle == 0) {
+        if (requestSucceededOut != 0) {
+            *requestSucceededOut = 0;
         }
     } else {
-        e->b4 = 1;
-        e->flag = 1;
+        slot->refCount = 1;
+        slot->pending = 1;
     }
-    return e->f0;
+    return slot->faceTextureHandle;
 }

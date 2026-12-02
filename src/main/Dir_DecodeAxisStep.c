@@ -21,24 +21,24 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-void Dir_DecodeAxisStep(u32 v, s8 *dx, s8 *dy)
+void Dir_DecodeAxisStep(u32 axisCode, s8 *stepXOut, s8 *stepYOut)
 {
-    *dx = 0;
-    *dy = 0;
-    switch (v) {
+    *stepXOut = 0;
+    *stepYOut = 0;
+    switch (axisCode) {
     case 0:
         break;
     case 1:
-        *dx = -1;
+        *stepXOut = -1;
         break;
     case 2:
-        *dx = 1;
+        *stepXOut = 1;
         break;
     case 3:
-        *dy = -1;
+        *stepYOut = -1;
         break;
     case 4:
-        *dy = 1;
+        *stepYOut = 1;
         break;
     }
 }

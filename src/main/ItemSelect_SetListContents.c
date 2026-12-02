@@ -1,8 +1,9 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u8 pad[0x1e8];
-    u8 *listWidget;
+    UiList *listWidget;
 } ItemSelectListContentsPanelAccess;
 
 typedef struct {
@@ -23,7 +24,7 @@ void ItemSelect_SetListContents(ItemSelectListContentsPanelAccess *listPanel, It
     s32 visibleRowCount;
     u32 selectedIndex;
 
-    UiList_ConfigureGrid(listPanel->listWidget, *(s16 *)(listPanel->listWidget + 0x9e), (s16)contents->itemCount, 0);
+    UiList_ConfigureGrid(listPanel->listWidget, listPanel->listWidget->columnCount, (s16)contents->itemCount, 0);
     if (contents->itemCount != 0) {
         visibleRowCount = UiList_GetVisibleRowCount(listPanel->listWidget);
         if (contents->itemCount <= visibleRowCount) {

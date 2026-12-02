@@ -1,16 +1,15 @@
-#include "types.h"
+#include "gx_vram_load_state.h"
 
 extern s32 GXi_DmaId;
-extern struct { u32 mode; u32 p4; u32 p8; u32 pc; u32 addr; } gGxTextureLoadState;
 extern void MI_DmaCopy32Async(s32, u32, u32, u32, u32, u32);
 extern void MIi_CpuCopy32(u32, u32, u32);
 
-void GX_LoadClearImageColor(u32 a, u32 b)
+void GX_LoadClearImageColor(u32 source, u32 byteCount)
 {
-    u32 x = gGxTextureLoadState.addr;
+    u32 clearImageBase = gGxTextureLoadState.clearImageBase;
     if (GXi_DmaId != -1) {
-        MI_DmaCopy32Async(GXi_DmaId, a, x, b, 0, 0);
+        MI_DmaCopy32Async(GXi_DmaId, source, clearImageBase, byteCount, 0, 0);
     } else {
-        MIi_CpuCopy32(a, x, b);
+        MIi_CpuCopy32(source, clearImageBase, byteCount);
     }
 }

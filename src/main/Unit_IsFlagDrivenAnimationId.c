@@ -1,6 +1,4 @@
-#include "types.h"
-typedef struct { u8 p[4]; u16 a; } S;
-extern S *SystemData_GetUnitFlagRecord(s32 i);
+#include "unit_data.h"
 #pragma opt_propagation off
 BOOL Unit_IsFlagDrivenAnimationId(u32 v)
 {
@@ -11,11 +9,11 @@ BOOL Unit_IsFlagDrivenAnimationId(u32 v)
     goto cond;
 body:
     {
-        S *s = SystemData_GetUnitFlagRecord(i);
+        UnitFlagRecord *unitFlags = SystemData_GetUnitFlagRecord(i);
         u32 t;
         u32 ok;
-        if (s == 0) goto end;
-        t = s->a;
+        if (unitFlags == 0) goto end;
+        t = unitFlags->animationId;
         ok = (t < 0xff) ? one : zero;
         if (ok) {
             if (t == v) return 1;

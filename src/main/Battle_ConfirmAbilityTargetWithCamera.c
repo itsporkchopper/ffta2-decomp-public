@@ -1,57 +1,56 @@
-#include "types.h"
+#include "battle_context.h"
 
-extern void Map_GetViewPosition(s16 *a, s16 *b);
-extern u32 Unit_GetNthWeapon(u32 a, u32 b);
-extern void Battle_CalculateAbilityTargetCameraPosition(s16 *o, u32 a, u32 b, u32 c, u32 d, u8 e, u8 f);
-extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
-extern u32 Battle_RunAbilityTargetConfirmation(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u32 j, u32 k);
-extern u32 Ability_PrefersTilePairTargetCamera(u32 a);
-extern u32 Ability_UsesMapObjectPlacementTargeting(u32 a);
-extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern void Map_CalculateTilePairViewOffset(s16 *o, u32 a, u32 b, u32 c, u8 d);
-extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
+extern void Map_GetViewPosition(s16 *viewXOut, s16 *viewYOut);
+extern u32 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
+extern void Battle_CalculateAbilityTargetCameraPosition(s16 *cameraPositionOut, u32 actingUnit, u32 weaponId, u32 abilityId, u32 footprintTargetMode, u8 targetTileX, u8 targetTileY);
+extern void Battle_StartFourPointCameraMove(s32 destinationViewX, s32 destinationViewY, s32 stepCount);
+extern u32 Battle_RunAbilityTargetConfirmation(u32 targetSelectionOutput, u32 battleContext, u32 actingUnit, u32 actingActor, u32 *abilitySelection, u8 targetTileX, u8 targetTileY, u32 selectCursorUnitOnCancel, u32 forceBasicDirectionSelection, u32 footprintTargetMode, u32 inputPolicyUnit);
+extern u32 Ability_PrefersTilePairTargetCamera(u32 abilityId);
+extern u32 Ability_UsesMapObjectPlacementTargeting(u32 abilityId);
+extern void Unit_GetTilePosition(u32 unit, u8 *tileXOut, u8 *tileYOut);
+extern void Map_CalculateTilePairViewOffset(s16 *viewOffsetOut, u32 sourceTileX, u32 sourceTileY, u32 destinationTileX, u8 destinationTileY);
+extern void UnitActor_GetRenderPositionByUnit(u32 unit, s16 *renderPositionOut);
 extern u32 MapCursor_GetMode(void);
-extern void MapCursor_SetModeForAbility(u32 a, u32 b, u32 c);
+extern void MapCursor_SetModeForAbility(u32 inputPolicyUnit, u32 abilityId, u32 requestedMode);
 extern s32 Battle_GetCameraMoveState(void);
 
-typedef struct { u8 pad[0x90c]; struct { u32 p[3]; void (*f)(u32); } *t; } W;
 
-u32 Battle_ConfirmAbilityTargetWithCamera(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k)
+u32 Battle_ConfirmAbilityTargetWithCamera(u32 targetSelectionOut, BattleContext *battleContext, u32 actingUnit, u32 unitActor, u32 *abilitySelection, u8 targetTileX, u8 targetTileY, u32 restoreHoveredUnitWindowGate, u32 forceBasicDirectionSelection, u16 footprintTargetMode, u32 inputPolicyUnit)
 {
-    s16 y;
-    s16 x;
-    s16 pos[3];
-    u8 q1;
-    u8 q2;
-    u32 r;
-    u32 tk;
+    s16 savedViewX;
+    s16 savedViewY;
+    s16 cameraPosition[3];
+    u8 tileX;
+    u8 tileY;
+    u32 confirmationResult;
+    u32 savedCursorMode;
 
-    Map_GetViewPosition(&y, &x);
-    if (i == 0) {
-        u32 t = Unit_GetNthWeapon(c, 0);
-        Battle_CalculateAbilityTargetCameraPosition(pos, c, t, (u16)*e, j, f, g);
-        Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);
+    Map_GetViewPosition(&savedViewX, &savedViewY);
+    if (forceBasicDirectionSelection == 0) {
+        u32 weaponId = Unit_GetNthWeapon(actingUnit, 0);
+        Battle_CalculateAbilityTargetCameraPosition(cameraPosition, actingUnit, weaponId, (u16)*abilitySelection, footprintTargetMode, targetTileX, targetTileY);
+        Battle_StartFourPointCameraMove(cameraPosition[0], cameraPosition[1], 0x10);
     }
-    r = Battle_RunAbilityTargetConfirmation(a, (u32)b, c, d, e, f, g, h, i, j, k);
-    if (i == 0) {
-        if (r == 0) {
-            Battle_StartFourPointCameraMove(y, x, 0x10);
-        } else if (Ability_PrefersTilePairTargetCamera((u16)*e) != 0 && Ability_UsesMapObjectPlacementTargeting((u16)*e) == 0) {
-            Unit_GetTilePosition(c, &q1, &q2);
-            Map_CalculateTilePairViewOffset(pos, q1, q2, f, g);
-            Battle_StartFourPointCameraMove(pos[0], pos[1], 0x10);
+    confirmationResult = Battle_RunAbilityTargetConfirmation(targetSelectionOut, (u32)battleContext, actingUnit, unitActor, abilitySelection, targetTileX, targetTileY, restoreHoveredUnitWindowGate, forceBasicDirectionSelection, footprintTargetMode, inputPolicyUnit);
+    if (forceBasicDirectionSelection == 0) {
+        if (confirmationResult == 0) {
+            Battle_StartFourPointCameraMove(savedViewX, savedViewY, 0x10);
+        } else if (Ability_PrefersTilePairTargetCamera((u16)*abilitySelection) != 0 && Ability_UsesMapObjectPlacementTargeting((u16)*abilitySelection) == 0) {
+            Unit_GetTilePosition(actingUnit, &tileX, &tileY);
+            Map_CalculateTilePairViewOffset(cameraPosition, tileX, tileY, targetTileX, targetTileY);
+            Battle_StartFourPointCameraMove(cameraPosition[0], cameraPosition[1], 0x10);
         } else {
-            UnitActor_GetRenderPositionByUnit(c, pos);
-            Battle_StartFourPointCameraMove(pos[0] - 0x80, pos[1] - 0x78, 0x10);
+            UnitActor_GetRenderPositionByUnit(actingUnit, cameraPosition);
+            Battle_StartFourPointCameraMove(cameraPosition[0] - 0x80, cameraPosition[1] - 0x78, 0x10);
         }
-        tk = MapCursor_GetMode();
-        MapCursor_SetModeForAbility(k, (u16)*e, 0);
+        savedCursorMode = MapCursor_GetMode();
+        MapCursor_SetModeForAbility(inputPolicyUnit, (u16)*abilitySelection, 0);
         goto cond;
 body:
-        ((W *)(b + 0xc000))->t->f(1);
+        battleContext->task->yield(1);
 cond:
         if (Battle_GetCameraMoveState() != 0) goto body;
-        MapCursor_SetModeForAbility(k, (u16)*e, tk);
+        MapCursor_SetModeForAbility(inputPolicyUnit, (u16)*abilitySelection, savedCursorMode);
     }
-    return r;
+    return confirmationResult;
 }

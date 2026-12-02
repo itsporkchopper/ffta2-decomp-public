@@ -22,45 +22,45 @@ typedef struct {
 extern S gSndPlayers[];
 
 typedef struct {
-    u8 b0;
+    u8 tileInfoValid;
     u8 b1;
     u8 b2;
     u8 b3;
-    u32 fl;
+    u32 tileFlags;
     u32 c;
 } P;
 
 extern s32 Map_GetTileInfo(void *, u32, u32);
 
-s32 Map_IsTileAllowedForMovementProfile(P *a, s32 x, s32 y)
+s32 Map_IsTileAllowedForMovementProfile(P *movementProfile, s32 x, s32 y)
 {
-    P q;
-    u32 f;
+    P tileInfo;
+    u32 tileFlags;
     if (x < 0 || y < 0) {
         return 0;
     }
-    if (Map_GetTileInfo(&q, (u8)x, (u8)y) == 0) {
+    if (Map_GetTileInfo(&tileInfo, (u8)x, (u8)y) == 0) {
         return 0;
     }
-    f = q.fl;
-    if (f & 0x2000000d) {
+    tileFlags = tileInfo.tileFlags;
+    if (tileFlags & 0x2000000d) {
         return 0;
     }
-    switch (a->b1) {
+    switch (movementProfile->b1) {
     case 3:
-        if (f & 0x200) {
+        if (tileFlags & 0x200) {
             return 0;
         }
         break;
     case 2:
-        if (f & 0x210) {
+        if (tileFlags & 0x210) {
             return 0;
         }
         break;
     case 4:
         break;
     default:
-        if (f & 0x212) {
+        if (tileFlags & 0x212) {
             return 0;
         }
         break;

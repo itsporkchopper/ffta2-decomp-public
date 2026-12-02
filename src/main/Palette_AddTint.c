@@ -1,6 +1,6 @@
 #include "types.h"
-extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
-extern void Color_BlendFx32Channels(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t);
+extern void Color_Bgr555ToFx32(u32 color, s32 *redOut, s32 *greenOut, s32 *blueOut);
+extern void Color_BlendFx32Channels(s32 *redOut, s32 *greenOut, s32 *blueOut, s32 startRedFx12, s32 startGreenFx12, s32 startBlueFx12, s32 endRedFx12, s32 endGreenFx12, s32 endBlueFx12, s32 strengthFx12);
 void Palette_AddTint(u16 *dst, u16 *src, u32 tint, s32 strength, unsigned long colorCount)
 {
     s32 strengthFx12;

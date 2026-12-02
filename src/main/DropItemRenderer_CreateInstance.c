@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[8]; s32 referenceCount; s32 key; u8 pad2[0x2c]; } E;
 typedef struct { u8 pad[0xe8]; void *instances; s32 keyCounter; } O;
-extern E *DropItemRenderer_FindFreeInstance(O *o);
+extern E *DropItemRenderer_FindFreeInstance(O *instances);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void *List_Prepend(void *list, void *e);
+extern void *List_Prepend(void *list, void *node);
 E *DropItemRenderer_CreateInstance(O *renderer)
 {
     E *instance = DropItemRenderer_FindFreeInstance(renderer);

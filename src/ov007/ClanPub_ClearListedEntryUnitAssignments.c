@@ -1,46 +1,20 @@
-#include "types.h"
+#include "clan_pub.h"
 
-typedef struct E {
-    u16 id;
-    u8 pad2[2];
-    u8 n;
-    u8 f5;
-    u8 pad6[2];
-    u32 ptr[6];
-    u8 padx[0x7c - 0x20];
-} E;
-typedef struct Sx {
-    u8 pad0[0x82];
-    u8 count;
-    u8 idx;
-    u8 pad1[0x8c - 0x84];
-    u16 ids[10];
-    u8 pad5[0xa8 - 0xa0];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    s32 b4 : 1;
-    s32 b5 : 1;
-    u8 pad3[0xcc - 0xac];
-    E ents[1];
-} Sx;
-
-extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 id);
+extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 entryId);
 
 #pragma opt_strength_reduction off
-void ClanPub_ClearListedEntryUnitAssignments(Sx *a)
+void ClanPub_ClearListedEntryUnitAssignments(ClanPubWindow *clanPubWindow)
 {
-    E *e;
+    ClanPubEntry *entry;
     s32 i = 0;
     goto cond;
 body:
-    e = &a->ents[i];
-    if (e->n != 0) {
-        MenuWidget_ClearEntryUnitAssignmentsThunk(e->id);
+    entry = &clanPubWindow->entries[i];
+    if (entry->prefix.nonzeroSlotCount != 0) {
+        MenuWidget_ClearEntryUnitAssignmentsThunk(entry->prefix.entryId);
     }
     i++;
 cond:
-    if (i < a->count) goto body;
+    if (i < clanPubWindow->entryCount) goto body;
 }
 #pragma opt_strength_reduction reset

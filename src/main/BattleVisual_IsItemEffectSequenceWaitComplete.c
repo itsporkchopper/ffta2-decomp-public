@@ -4,7 +4,7 @@
 typedef struct { void *effectHandle; u32 b; u32 c; } ItemEffectSequenceEntryAccess;
 typedef struct { s32 entryCount; ItemEffectSequenceEntryAccess entries[1]; } ItemEffectSequenceTableAccess;
 
-extern s32 Efx_IsHandleSequenceActive(void *p, u32 k);
+extern s32 Efx_IsHandleSequenceActive(void *handle, u32 k);
 
 s32 BattleVisual_IsItemEffectSequenceWaitComplete(ItemEffectSequenceTableAccess *resourceTable)
 {

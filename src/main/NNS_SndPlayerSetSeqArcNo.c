@@ -8,12 +8,12 @@ typedef struct {
     u16 f3a;
 } V;
 
-void NNS_SndPlayerSetSeqArcNo(V **p, u32 a, u32 b)
+void NNS_SndPlayerSetSeqArcNo(V **handle, u32 a, u32 b)
 {
-    if (((void *volatile *)p)[0] == 0) {
+    if (((void *volatile *)handle)[0] == 0) {
         return;
     }
-    p[0]->f34 = 2;
-    p[0]->f38 = a;
-    p[0]->f3a = b;
+    handle[0]->f34 = 2;
+    handle[0]->f38 = a;
+    handle[0]->f3a = b;
 }

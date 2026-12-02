@@ -1,36 +1,29 @@
-#include "types.h"
-typedef struct { u32 id : 8; u32 p1 : 11; u32 kind : 3; u32 b22 : 1; u32 p2 : 4; u32 b27 : 1; } UiElementKindAccessBits;
-typedef struct { u16 elementId; u16 parentId; u8 elementIndex; } UiAssociatedDescriptorAccess;
-typedef struct UiAssociatedElementAccess { UiAssociatedDescriptorAccess *descriptor; u32 pad; UiElementKindAccessBits fl; } UiAssociatedElementAccess;
-typedef struct { u32 pad; UiAssociatedElementAccess **elements; } UiElementArrayAccess;
-typedef struct { UiAssociatedDescriptorAccess *descriptor; UiElementArrayAccess *owner; UiElementKindAccessBits fl; u8 pad[0x11]; u8 associatedMatchCount; } UiAssociatedSpanAccess;
-extern s32 UiElement_GetAssociatedRecordSpan(UiAssociatedElementAccess *);
+#include "ui_element.h"
 
-s32 UiElement_GetAssociatedRecordSpan(UiAssociatedElementAccess *element)
+s32 UiElement_GetAssociatedRecordSpan(UiCallbackElement *element)
 {
-    UiAssociatedSpanAccess *spanElement = (UiAssociatedSpanAccess *)element;
-    UiAssociatedDescriptorAccess *descriptor;
-    UiElementArrayAccess *storage;
+    UiElementDescriptor *descriptor;
+    UiElementStorage *storage;
     s32 requiredMatchCount;
     s32 matchedRecords;
     s32 firstFollowingIndex;
     u32 elementId;
     s32 scanIndex;
-    descriptor = spanElement->descriptor;
-    requiredMatchCount = spanElement->associatedMatchCount;
+    descriptor = element->header.descriptor;
+    requiredMatchCount = element->associatedMatchCount;
     elementId = descriptor->elementId;
-    storage = spanElement->owner;
+    storage = element->header.storage;
     firstFollowingIndex = descriptor->elementIndex + 1;
     scanIndex = firstFollowingIndex;
     matchedRecords = 0;
     goto c;
 b:
     {
-        UiAssociatedElementAccess *followingElement = storage->elements[scanIndex];
+        UiElement *followingElement = storage->elements[scanIndex];
         if (elementId == followingElement->descriptor->parentId) {
             matchedRecords++;
-            if (followingElement->fl.kind == 1) {
-                scanIndex += UiElement_GetAssociatedRecordSpan(followingElement);
+            if (followingElement->kind == UI_ELEMENT_KIND_CALLBACK) {
+                scanIndex += UiElement_GetAssociatedRecordSpan((UiCallbackElement *)followingElement);
             }
         }
     }

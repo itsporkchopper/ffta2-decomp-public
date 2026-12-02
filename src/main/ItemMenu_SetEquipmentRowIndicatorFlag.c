@@ -1,14 +1,14 @@
 #include "types.h"
-extern u8 SaveData_GetByteVariable(u32 a);
-extern void SaveData_SetByteVariable(u32 a, u32 b);
-void ItemMenu_SetEquipmentRowIndicatorFlag(s32 a, s32 on)
+extern u8 SaveData_GetByteVariable(u32 variableIndex);
+extern void SaveData_SetByteVariable(u32 variableIndex, u32 value);
+void ItemMenu_SetEquipmentRowIndicatorFlag(s32 itemId, s32 enabled)
 {
-    u16 idx = (a >> 3) + 1 + 0x200;
-    u8 r = SaveData_GetByteVariable(idx);
-    s32 ok;
-    if (a != 0 && (u32)a < 0x19c) ok = 1; else ok = 0;
-    if (ok == 0) return;
-    if (on != 0) r |= 1 << (a & 7);
-    else r &= ~(1 << (a & 7));
-    SaveData_SetByteVariable(idx, r);
+    u16 flagByteIndex = (itemId >> 3) + 1 + 0x200;
+    u8 flagByte = SaveData_GetByteVariable(flagByteIndex);
+    s32 itemIdInRange;
+    if (itemId != 0 && (u32)itemId < 0x19c) itemIdInRange = 1; else itemIdInRange = 0;
+    if (itemIdInRange == 0) return;
+    if (enabled != 0) flagByte |= 1 << (itemId & 7);
+    else flagByte &= ~(1 << (itemId & 7));
+    SaveData_SetByteVariable(flagByteIndex, flagByte);
 }

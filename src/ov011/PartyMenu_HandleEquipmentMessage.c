@@ -28,10 +28,10 @@ typedef struct {
     PartyMenuEquipmentContextAccess *context;
     s32 messageWindowId;
     u32 choiceMode;
-    u32 w88;
+    u32 selectedCategoryOffset;
     u32 selectedItemId : 16;
     u32 hi : 16;
-    u32 w90;
+    u32 equipmentSlotIndex;
     u8 pad94[4];
     u8 windowResult;
     u8 phase;
@@ -39,7 +39,7 @@ typedef struct {
     u8 pad9b;
     s32 f0 : 1;
     s32 f1 : 1;
-    s32 f2 : 1;
+    s32 closeRequested : 1;
 } PartyMenuEquipmentWindowAccess;
 
 extern s32 ItemInfo_GetDetailView(void);
@@ -87,14 +87,14 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
         self->context->requestedViewCode = 0x14;
         self->phase = 1;
         self->selectedItemId = 0;
-        self->w88 = 9;
+        self->selectedCategoryOffset = 9;
         self->f0 = 0;
-        self->f2 = 0;
+        self->closeRequested = 0;
         self->messageWindowId = -1;
         ItemMenu_SetEquipmentListInputEnabled(0);
-        ItemMenu_RequestEquipmentList(unit, self->w90);
+        ItemMenu_RequestEquipmentList(unit, self->equipmentSlotIndex);
         self->f1 = self->context->b11;
-        ItemMenu_ReadEquipmentListResult(&self->w88);
+        ItemMenu_ReadEquipmentListResult(&self->selectedCategoryOffset);
         if (detailView != 2) {
             ItemInfo_ShowItemComparison(self->selectedItemId);
         }
@@ -128,17 +128,17 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
     case 8:
         switch (self->phase) {
         case 1:
-            switch (ItemMenu_ReadEquipmentListResult(&self->w88)) {
+            switch (ItemMenu_ReadEquipmentListResult(&self->selectedCategoryOffset)) {
             case 2:
                 ItemMenu_SetEquipmentListInputEnabled(1);
                 break;
             case 6:
                 ItemMenu_SetEquipmentListInputEnabled(0);
                 self->phase = 2;
-                self->f2 = 1;
+                self->closeRequested = 1;
                 break;
             case 7:
-                if (Unit_GetEquipmentSlotAbilityLossMask(self->context->selectedEntryRecord->unit, self->w90) != 0) {
+                if (Unit_GetEquipmentSlotAbilityLossMask(self->context->selectedEntryRecord->unit, self->equipmentSlotIndex) != 0) {
                     self->messageWindowId = PartyMenu_CreateMessageWindow(0xcb2a, &self->choiceMode, 1, 1, 0);
                     Sound_PlayMenuEffect(0xb);
                     ItemMenu_SetEquipmentListInputEnabled(0);
@@ -171,7 +171,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
             break;
         case 2:
             if (MenuTransition_IsIdle() != 0) {
-                if (self->f2) {
+                if (self->closeRequested) {
                     self->phase = 0;
                     UiObj_HideTree(self);
                 } else {
@@ -217,7 +217,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
     case 13:
         switch (msg[1]) {
         case 0x8005:
-            ItemInfo_ShowEquipment((s8)(u8)self->w90);
+            ItemInfo_ShowEquipment((s8)(u8)self->equipmentSlotIndex);
             Sound_PlayMenuEffect(8);
             self->context->viewArgument1 = self->selectedItemId;
             self->context->viewArgument2 = self->context->viewCode;
@@ -233,7 +233,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                     self->f0 = 1;
                 }
             } else {
-                ItemMenu_ReadEquipmentListResult(&self->w88);
+                ItemMenu_ReadEquipmentListResult(&self->selectedCategoryOffset);
                 if (ItemInfo_RequestItemTransition(self->selectedItemId, 0, 0) != 0) {
                     self->f1 = 1;
                     self->f0 = 1;

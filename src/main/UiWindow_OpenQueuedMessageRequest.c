@@ -1,41 +1,40 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
-    u8 p0[0x78];
-    u32 f78_0 : 7;
-    u32 f78_7 : 1;
-    u32 f78_r : 24;
+    UiObj base;
     u8 p1[0x27];
-    u8 fa3;
-    s32 fa4;
+    u8 requestState;
+    s32 commandElapsedSteps;
     u32 fa8_0 : 6;
     u32 fa8_6 : 1;
     u32 fa8_r : 25;
-    u16 fac;
+    u16 messageId;
     u8 pae[0xa];
-    u8 fb8[0x24];
-    s32 fdc;
-} O;
+    u8 framedWindowParameters[0x24];
+    s32 messageWindowId;
+} QueuedMessageRequestView;
 
-extern void Msg_CopyRecord(u16 id, void *buf);
-extern s32 Obj_CreateMessageWindow(void *a, void *b);
-extern void Obj_RequestOpenById(void);
-extern void UiObj_ShowTree(void *o);
+extern void Msg_CopyRecord(u16 messageId, void *buf);
+extern s32 Obj_CreateMessageWindow(void *windowParameters, void *textInput);
+extern void Obj_RequestOpenById(s32 objectId);
+extern void UiObj_ShowTree(void *treeCursor);
 
-void UiWindow_OpenQueuedMessageRequest(O *o)
+void UiWindow_OpenQueuedMessageRequest(QueuedMessageRequestView *requestWindow)
 {
-    u8 buf[16];
-    if (o->fac == 0xffff) {
+    u8 messageTextRecord[16];
+    s32 windowId;
+    if (requestWindow->messageId == 0xffff) {
         return;
     }
-    Msg_CopyRecord(o->fac, buf);
-    o->fdc = Obj_CreateMessageWindow(o->fb8, buf);
-    Obj_RequestOpenById();
-    o->fa3 = 1;
-    o->fa4 = 0;
-    o->fa8_6 = 0;
-    if (o != 0) {
-        o->f78_7 = 0;
+    Msg_CopyRecord(requestWindow->messageId, messageTextRecord);
+    windowId = Obj_CreateMessageWindow(requestWindow->framedWindowParameters, messageTextRecord);
+    requestWindow->messageWindowId = windowId;
+    Obj_RequestOpenById(windowId);
+    requestWindow->requestState = 1;
+    requestWindow->commandElapsedSteps = 0;
+    requestWindow->fa8_6 = 0;
+    if (requestWindow != 0) {
+        requestWindow->base.dispatchSuppressed = 0;
     }
-    UiObj_ShowTree(o);
+    UiObj_ShowTree(requestWindow);
 }

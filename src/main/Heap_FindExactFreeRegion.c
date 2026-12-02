@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
-typedef struct L { u32 f0; u32 f4; N *freeRegions; } L;
+typedef struct L { u32 baseAddress; u32 f4; N *freeRegions; } L;
 
 N *Heap_FindExactFreeRegion(L *heap, u32 sizeBytes)
 {

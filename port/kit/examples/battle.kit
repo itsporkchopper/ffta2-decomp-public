@@ -1,0 +1,45 @@
+# Sprites and effects in motion: a 300-tick loop.
+#   kit_compose ROM battle.kit out.png 0 2 150 2      (an animated PNG)
+#   kit_preview ROM battle.kit                        (live)
+# t is the moment in the loop; the strike lands at 100, the heal at 190.
+theme dusk
+ground 0 0 640 360
+image 0 0 area 1 w=640 h=360 mode=cover alpha=170
+vignette 0 0 640 360 inner=110 strength=190
+particles 0 0 640 360 motes count=40 seed=7
+particles 0 0 640 360 rain count=${rain|0} seed=3
+
+# a turning light behind the target, and the heal's glow
+rays 430 214 120 #ffe9a8 count=10 period=600 strength=$(if(loop(tick, 300) >= 190, ease(0, 70, loop(tick, 300) - 190, 20) - ease(0, 70, loop(tick, 300) - 250, 30), 0))
+glow 430 210 $(60 + ping(tick, 60, 8)) #78ffa0 strength=$(if(loop(tick, 300) >= 190, ease(0, 120, loop(tick, 300) - 190, 20) - ease(0, 120, loop(tick, 300) - 250, 30), 0))
+
+# the target: recoils and flashes when struck, floats while healed
+actor $(430 + if(loop(tick, 300) >= 100, shake(loop(tick, 300) - 100, 14, 5), 0)) 230 8 1 palette=1 direction=2 scale=512 outline=#101020 flash=$(if(loop(tick, 300) >= 100, lerp(256, 0, loop(tick, 300) - 100, 14), 0)) flashcolor=#ffffff lift=$(if(loop(tick, 300) >= 190, ping(loop(tick, 300) - 190, 110, 10), 0))
+
+# the attacker: hops in from the left, lunges with afterimages, hops back
+actor $(ease(150, 360, loop(tick, 300) - 60, 34) - ease(0, 210, loop(tick, 300) - 130, 50)) 230 8 1 scale=512 outline=#101020 lift=$(if(loop(tick, 300) < 60, 0, if(loop(tick, 300) < 94, hop(loop(tick, 300) - 60, 34, 26), if(loop(tick, 300) >= 130, if(loop(tick, 300) < 180, hop(loop(tick, 300) - 130, 25, 14), 0), 0)))) trail=$(if(loop(tick, 300) >= 60, if(loop(tick, 300) < 100, 4, 0), 0)) tdx=10 tticks=2
+
+# a bystander turned to stone at 140 who crumbles away by 280
+actor 540 250 8 1 palette=1 direction=2 scale=512 gray=$(lerp(0, 256, loop(tick, 300) - 140, 30)) dissolve=$(lerp(0, 256, loop(tick, 300) - 230, 50))
+bolt 540 0 540 210 #a8c8ff seed=$(step(tick, 3)) strength=$(if(loop(tick, 300) >= 136, lerp(256, 0, loop(tick, 300) - 136, 16), 0))
+
+# the strike: the blade's arc, a ring, sparks, dust at the feet and the number
+slash 400 205 44 #fffae0 from=700 sweep=520 tick=$(loop(tick, 300) - 94) duration=14
+shockwave 430 205 90 #fff0c0 tick=$(loop(tick, 300) - 100) duration=26
+particles 410 185 40 40 burst tick=$(loop(tick, 300) - 100) count=48 seed=11
+particles 420 232 20 8 dust tick=$(loop(tick, 300) - 100)
+popup 430 180 128 kind=critical tick=$(loop(tick, 300) - 102)
+
+# the heal
+particles 404 150 52 84 heal tick=$(loop(tick, 300)) count=$(if(loop(tick, 300) >= 190, if(loop(tick, 300) < 270, 16, 1), 1)) seed=5 speed=$(if(loop(tick, 300) >= 190, if(loop(tick, 300) < 270, 256, 16), 16))
+popup 430 180 64 kind=heal tick=$(loop(tick, 300) - 200)
+particles 380 140 100 100 sparkle count=$(if(loop(tick, 300) >= 190, if(loop(tick, 300) < 270, 18, 1), 1)) seed=9
+
+# the camera: lines rush in before the blow, then a punch-in and a jolt as it lands
+speedlines 0 0 640 290 #ffffff cx=430 cy=205 inner=90 count=36 strength=$(if(loop(tick, 300) >= 84, if(loop(tick, 300) < 100, 110, 0), 0))
+zoom 0 0 640 290 $(if(loop(tick, 300) >= 100, lerp(300, 256, loop(tick, 300) - 100, 12), 256)) cx=430 cy=205
+aberration 0 0 640 290 $(if(loop(tick, 300) >= 100, lerp(5, 0, loop(tick, 300) - 100, 12), 0))
+bloom 0 0 640 290 threshold=190 radius=5 strength=150
+scanlines 0 0 640 360 strength=14
+window 16 292 200 52 "Battle"
+say 28 318 176 16 "$(if(loop(tick, 300) < 100, 0, if(loop(tick, 300) < 190, 128, 64)))" role=value align=right

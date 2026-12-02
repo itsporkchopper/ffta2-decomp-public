@@ -1,23 +1,24 @@
 #include "types.h"
 
-typedef struct E {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    u16 h4;
-    u16 h6;
-    u16 h8;
-} E;
+typedef struct SpriteEntryView {
+    u8 active;
+    u8 priority;
+    u16 x;
+    u16 y;
+    u16 metadataIndex;
+    u16 groupId;
+} SpriteEntryView;
 
-extern E *WorldMapMini_FindFreeSpriteEntry(void);
+extern SpriteEntryView *WorldMapMini_FindFreeSpriteEntry(void);
 
-void WorldMapMini_CreateSpriteEntry(u16 a, u16 b, u16 c, u8 d, u32 e)
+SpriteEntryView *WorldMapMini_CreateSpriteEntry(s32 metadataIndex, s32 x, s32 y, s32 priority, u32 groupId)
 {
-    E *p = WorldMapMini_FindFreeSpriteEntry();
-    p->b0 = 1;
-    p->h2 = b;
-    p->h4 = c;
-    p->h6 = a;
-    p->b1 = d;
-    p->h8 = e;
+    SpriteEntryView *spriteEntry = WorldMapMini_FindFreeSpriteEntry();
+    spriteEntry->active = 1;
+    spriteEntry->x = x;
+    spriteEntry->y = y;
+    spriteEntry->metadataIndex = metadataIndex;
+    spriteEntry->priority = priority;
+    spriteEntry->groupId = groupId;
+    return spriteEntry;
 }

@@ -12,18 +12,18 @@ typedef struct {
     u8 pad[0x84];
     u8 f : 1;
     u8 pad2[3];
-    u32 o88;
-    u32 o8c;
-    u32 o90;
+    u32 firstSegmentElement;
+    u32 secondSegmentElement;
+    u32 thirdSegmentElement;
 } O;
 extern G gShop;
-extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern void UiText_SetString(u32 a, u32 b, u32 c);
-extern u32 Text_GetNextSegment(u32 a);
+extern u32 Msg_GetString(u32 messageId, u32 textAddressOut, u32 out2);
+extern void UiText_SetString(u32 textElement, u32 text, u32 textAux);
+extern u32 Text_GetNextSegment(u32 encodedText);
 
 void Shop_UpdateSellItemHelpText(O *o)
 {
-    u32 r;
+    u32 textSegment;
     P *p;
     u16 *q;
     u32 fl;
@@ -37,17 +37,17 @@ void Shop_UpdateSellItemHelpText(O *o)
     fl = p->f19c;
     x = *q;
     if (fl != 0) {
-        r = Msg_GetString((u16)(x + 0x9858), 0, 0);
+        textSegment = Msg_GetString((u16)(x + 0x9858), 0, 0);
     } else {
-        r = Msg_GetString(0x9858, 0, 0);
+        textSegment = Msg_GetString(0x9858, 0, 0);
     }
-    UiText_SetString(o->o88, r, 0);
-    if (r != 0) {
-        r = Text_GetNextSegment(r);
+    UiText_SetString(o->firstSegmentElement, textSegment, 0);
+    if (textSegment != 0) {
+        textSegment = Text_GetNextSegment(textSegment);
     }
-    UiText_SetString(o->o8c, r, 0);
-    if (r != 0) {
-        r = Text_GetNextSegment(r);
+    UiText_SetString(o->secondSegmentElement, textSegment, 0);
+    if (textSegment != 0) {
+        textSegment = Text_GetNextSegment(textSegment);
     }
-    UiText_SetString(o->o90, r, 0);
+    UiText_SetString(o->thirdSegmentElement, textSegment, 0);
 }

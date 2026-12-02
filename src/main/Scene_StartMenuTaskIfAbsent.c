@@ -1,13 +1,11 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
+#include "task.h"
 
-typedef struct { u8 pad[0x48]; s32 f48; } G;
-extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
-extern s32 Task_Create(s32, void *, s32, s32);
-extern void Scene_RunMenuTaskThunk(void);
+extern void Scene_RunMenuTaskThunk(void *task);
 
 void Scene_StartMenuTaskIfAbsent(void)
 {
-    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
-    if (g->f48 != 0) return;
-    g->f48 = Task_Create(5, Scene_RunMenuTaskThunk, 0x2000, 0xb0);
+    SceneRuntimeTaskControl *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
+    if (g->taskHandles[SCENE_TASK_MENU_OR_SAVE_WRITE] != 0) return;
+    g->taskHandles[SCENE_TASK_MENU_OR_SAVE_WRITE] = Task_Create(5, (u32)Scene_RunMenuTaskThunk, 0x2000, 0xb0);
 }

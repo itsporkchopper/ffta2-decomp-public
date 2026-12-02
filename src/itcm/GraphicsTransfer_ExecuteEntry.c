@@ -1,12 +1,11 @@
-#include "types.h"
+#include "graphics_transfer_operation.h"
+
 typedef struct {
     u32 argument0;
     u32 argument1;
     u32 byteCount;
     u8 dispatchIndex : 6;
 } GraphicsTransferEntryView;
-typedef void (*GraphicsTransferOperation)(u32, u32, u32);
-extern GraphicsTransferOperation gGraphicsTransferOperations[];
 extern void DC_FlushRange(u32 a, u32 b);
 void GraphicsTransfer_ExecuteEntry(GraphicsTransferEntryView *entry)
 {

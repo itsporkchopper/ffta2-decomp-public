@@ -1,12 +1,12 @@
-#include "types.h"
-typedef struct { u16 a; } S;
-extern S *ItemData_GetRecord(void);
-BOOL ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(void)
+#include "item_data.h"
+
+BOOL ItemData_IsTypeFifteenToSeventeenNineteenTwentyOrTwentyFour(s32 itemId)
 {
-    switch (ItemData_GetRecord()->a) {
-    case 0xf: case 0x10: case 0x11: case 0x13: case 0x14: case 0x18:
+    switch (ItemData_GetRecord(itemId)->type) {
+    case ITEM_TYPE_0F: case ITEM_TYPE_10: case ITEM_TYPE_11:
+    case ITEM_TYPE_13: case ITEM_TYPE_14: case ITEM_TYPE_18:
         return 1;
-    case 0x12: case 0x15: case 0x16: case 0x17:
+    case ITEM_TYPE_12: case ITEM_TYPE_15: case ITEM_TYPE_16: case ITEM_TYPE_17:
     default:
         return 0;
     }

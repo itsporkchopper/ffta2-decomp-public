@@ -1,0 +1,191 @@
+# One-screen UI fixtures (docs/native/onescreen-fixtures.md). Columns:
+# name, save and script under build/native/onescreen/fixtures/, last frame,
+# check frames (comma separated: DS shots, RAM dumps and view captures),
+# expected view per check frame (view name, or "-" for no designed view:
+# the stock layout or the pass-through, port/ui/view_scene.c),
+# options (onescreen_goldens.sh). battle: the quest movie from boot (no save)
+# on the game's frame counter with the main checkout's card gates
+# (build/native/quest.cardgates, as onescreen_check.sh), first battle:
+# pre-battle story, the objective banner (drawn by the view), the law
+# card, a party unit's root list closing, moving, the root list, between
+# tutorial lines, the action list, a spell list, aiming a spell, its
+# forecast, the spell landing, after acting (Cancel panel up), a unit's line,
+# an AI unit's forecast, the hero's root list; after the battle the clear
+# banner (drawn by the view), the EXP cards and the loot list appearing.
+# Second battle (frames from agent/onescreen-battle's reader checks): 58200,
+# the party pick (59700, 60200, 60336, 60450), the clan privilege list
+# (60700), 62100 and the judge's notice (64500). Main RAM 0x021f6838-0x021fb7c0 (GX command
+# words) differed between --screens ds and wide after the first battle
+# until the widened culling was limited to battles.
+# port/tests/read_battle_test.c reads the ds run's dumps.
+shop-details	redesign/shop/details.sav	redesign/shop/details.script	4910	4000,4380,4650,4900	shop,shop,shop,shop
+# Sell Loot (lobby choice 5): details.script up to the lobby, then four
+# Downs and A (4050-4180), Down (4500), Right to Metals (4600), A on Mythril
+# (4700: the bazaar warning, two choices), Up (4800) to Sell, B (4900).
+shop-loot	redesign/shop/details.sav	redesign/shop/sell-loot.script	5000	4400,4560,4660,4760	shop,shop,shop,shop
+shop-error	redesign/shop/error.sav	redesign/shop/error.script	5610	5300,5600	shop,shop
+battle	-	redesign/quest/movie.script	64600	17250,17900,18260,19745,19780,19950,20150,21870,21905,22040,22110,22400,22600,22850,24150,25660,37520,37700,37850,37900,58200,59700,60200,60336,60450,60700,62100,64500	story,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle,battle	counter,gates=replay:quest.cardgates
+# Party (redesign stock-party scripts; party/abilities.* are made by
+# port/tests/party_test.sh: equipment.script to 5008, then Down, A, five A
+# through the ability-edit tutorial, Down). The redesign's final-party,
+# native-party, release-party and equipment-check saves are byte-identical
+# to stock-party's and have no scripts of their own. Frames 3720 (loading)
+# and 5005 (opening the unit menu) are transitions; 7300 / 8000 are the sheet's permission page and the item
+# ability preview, which the party view leaves to the pass-through.
+party	redesign/stock-party/equipment.sav	redesign/stock-party/equipment.script	7110	3720,4000,4600,5005,5200,5800,6500,7100	-,party,party,-,party,party,party,party
+party-jobs	redesign/stock-party/jobs.sav	redesign/stock-party/jobs.script	6510	5600,6000,6500	party,party,party
+party-permissions	redesign/stock-party/permissions.sav	redesign/stock-party/permissions.script	8560	7300,8000,8550	party,party,party
+party-abilities	party/abilities.sav	party/abilities.script	7910	6500,7400,7900	party,party,party
+# Shell: the quest movie from an empty 64 KiB save (shell/empty.sav,
+# `head -c 65536 /dev/zero`) through
+# boot, logos, title, difficulty and name entry; the shop details replay for
+# the title with Load available and the load menu, its prompt and result;
+# credits are synthetic: the quest movie to frame 1216, where the title has
+# requested scene 7, then gRequestedSceneId = 0x800a (scene 10) and
+# gStaffRollReturnToTitleStorage = 1 (shell/credits.script:
+# `awk '$1 < 1216' redesign/quest/movie.script`, then the lines
+# `1216 write 0212615e 0a80` and `1216 write 02132fa4 01000000`).
+# shell-title is the shell run cut short, for its pointer test.
+shell	shell/empty.sav	redesign/quest/movie.script	2150	20,700,960,1100,1950,2050,2140	title,title,title,title,name,name,story
+shell-load	redesign/shop/details.sav	redesign/shop/details.script	2150	1090,1200,1300,1700,1900	title,save,save,save,save
+shell-credits	shell/empty.sav	shell/credits.script	2000	1300,1700,1950	credits,credits,credits
+shell-title	shell/empty.sav	redesign/quest/movie.script	1200	1040,1150	title,title
+# travel, travel-popover: synthetic (the scripts poke the area flags and
+# location at 2290 and the story state at 4250; the pointer replay pokes
+# the story state before opening the clan row). 4600: the clan menu being
+# made (view_pub's clan hold frame).
+travel	redesign/stock-map-quests/clan-menu.sav	redesign/stock-map-quests/clan-menu.script	5200	3000,3400,3720,4200,4400,4600,5150	travel,travel,travel,travel,travel,pub,clan
+travel-popover	redesign/stock-map-quests/map-popover.sav	redesign/stock-map-quests/map-popover.script	5100	4450,4700,5050	travel,travel,travel
+# Bazaar: the redesign's bazaar receipt replay (Camoa, synthetic loot and
+# story pokes at 2290): the group list, the loot picker on each slot, the
+# trade prompt, the receipt over Item Info (item page, job grid), back to
+# the list.
+bazaar	redesign/bazaar/receipt.sav	redesign/bazaar/receipt.script	6310	4460,4560,4700,4900,5100,5200,5400,5520,5650,6100,6300	bazaar,bazaar,bazaar,bazaar,bazaar,bazaar,bazaar,bazaar,bazaar,bazaar,bazaar
+# Auction: the redesign's release-auction replay (Camoa, synthetic pokes at
+# 2290; redesign/dialogue/auction.sav is the same save): the hall's host
+# lines and choice with the board, the lot choice, the round banner and
+# tutorial, bidding (the replay presses A, the 3-token chip, every 120
+# frames to 8128), the clock running out and the round's result. Stops
+# before the result is dismissed (A there faulted in native Heap_FreeById
+# at frame 10647 in both --screens ds and wide until commit 42442313e;
+# auction-rounds goes on).
+auction	redesign/release-auction/fixture.sav	redesign/release-auction/replay.script	10600	4300,4700,5500,6140,6280,6420,6840,7120,7540,7820,8100,9500,10300,10550	auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction
+# auction-rounds: the auction row's replay with A every 120 frames from
+# 10620 to 18780 (none at 17580) and one synthetic poke at 2290 (the saved
+# Bonuses counter at 19: docs/native/onescreen-fixtures.md): round 2 (Targ
+# Wood) banner, bids, bidding and the player's win, round 3's lot choice,
+# bidding and result, the records screen counting, the Bonuses award, the
+# records waiting, and the hall after with its fee and balance.
+auction-rounds	redesign/release-auction/fixture.sav	auction/rounds.script	18770	10980,11640,12000,13380,13620,15600,17150,17450,17650,17750,18100,18720,18760	auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction,auction
+# auction-items: the auction row's replay with four more synthetic pokes
+# at 2290 (docs/native/onescreen-fixtures.md): the hall's house (group 1)
+# made an item auction (groupFlags[1] bit 0, the state
+# WorldMap_ResetAuctionPhaseFlags leaves after a won house), its three lots
+# and grand prize (re-rolled by the game before the hall:
+# docs/native/onescreen-fixtures.md), and the saved 1st counter at 4 (its
+# milestone 5 unlocks a prize). A every 120 frames from 10620 except 17580,
+# B at 17880: the item lot's choice, round 1's result naming the item, the
+# prize-unlock award, the prizes list (opened by the game), the records
+# waiting with the prizes button, the hall's results beside the prize
+# window, the won lot's item award, the host after.
+auction-items	redesign/release-auction/fixture.sav	auction/items.script	19000	6140,10550,17600,17780,17920,18300,18450,18700	auction,auction,auction,auction,auction,auction,auction,auction
+# auction-exits: the auction row's replay to round 1's result, then A
+# (10620, 10740), round 2's lot skipped (Down, A, Up, A: 10800-10988), A
+# every 120 frames from 11400 to 13000 (round 3 taken part in), Start at
+# 13130 and Retire (Up, A: 13200-13258): the lot choice, the skip question,
+# the clans bidding alone, the skipped round's result, the retire question,
+# the retired wait, the retired round's result. No synthetic pokes beyond
+# the auction row's.
+auction-exits	redesign/release-auction/fixture.sav	auction/exits.script	13680	10775,10950,11100,11400,13160,13310,13650	auction,auction,auction,auction,auction,auction,auction
+# story: the quest movie from boot on the game's frame counter, without
+# card gates: the prologue's pictures (scene 7: narration over black, the
+# summer-vacation journal, a thought bubble), scene 2 black before the
+# classroom's map loads, and the classroom (its wallpaper repeated across
+# the wide picture, which the view captures do not show; the ds/wide
+# parity covers it).
+story	-	redesign/quest/movie.script	5030	1500,2400,2600,2870,3380,5020	story,story,story,story,story,story	counter
+# scion: the redesign's Belias replay (scion/belias.script is
+# redesign/scion/replay.script without its "shot" lines, whose directory
+# no longer exists) from boot on the game's frame counter with the main
+# checkout's quest card gates: the battle fading out before the summon
+# (the dual-screen effect starting), then Belias across the 256x384 picture.
+# Then (22480) the battle fading out in the battle's own picture, and after
+# the effect (23081) the screens white while the battle is rebuilt and
+# (23140) the battle fading in from white.
+scion	-	scion/belias.script	23150	22400,22480,22700,22900,23081,23140	scion,scion,scion,scion,scion,scion	counter,gates=replay:quest.cardgates
+# pub: the quest movie from boot on the game's frame counter (as battle),
+# cut at count 47170, the quest's sheet just open, with page turns, the
+# accept question and backs appended (pub/pages.script: `awk '$1 < 47170 &&
+# $2 != "shot"'` of the main checkout's build/native/quest.counter.script,
+# then keys 16 (Right) at 47200, 47260 and 47320, 1 (A) at 47380, 2 (B) at
+# 47440 and 47500, each held 4 counts, and that script's vblank and sndstatus
+# lines from 47170 to 47700). Physical frames: the quest result over the
+# map, an event in the pub, the greeting and pub menu, the list, the sheet's
+# pages 2-4, the accept question, page 4 again, the list.
+pub	-	pub/pages.script	51800	40000,50200,51320,51360,51440,51500,51560,51620,51680,51740	travel,pub,pub,pub,pub,pub,pub,pub,pub,pub	counter,gates=replay:quest.cardgates
+# clan-subs, clan-territory: the clan-menu fixture's script up to the clan
+# menu (frame 5150), then: clan/subs.script Down x4 and A at 5160-5244 (Loot),
+# Right at 5400 (its second tab), B at 5480, Down and A at 5600-5624 (Clan
+# Privileges), Down at 5740, B at 5800, Down and A at 5880-5904 (Laws), each
+# held 4 frames; clan/territory.script (synthetic: story state 0x17c written
+# at 4250 instead of 0x172, so Clan Territory is enabled) Down x2 and A at
+# 5160-5198 (Territory), Up held 5500-5530 and Right 5560-5600.
+clan-subs	redesign/stock-map-quests/clan-menu.sav	clan/subs.script	6000	5300,5450,5560,5700,5780,5980	clan,clan,clan,clan,clan,clan
+clan-territory	redesign/stock-map-quests/clan-menu.sav	clan/territory.script	5700	5150,5450,5620	clan,clan,clan
+# camoa: the bazaar receipt replay's pokes (Camoa, story 0x172, at 2290)
+# into Camoa's pub (A on the place's pub row at 3700), then (clan/camoa.script,
+# each key held 4 frames): A x8 from 4300 through the clan-trial tutorial
+# into the trials list and a trial's sheet, B B, Down and A (Rumors), A (a
+# rumor's sheet; reading it adds it to the clan report), A, B B, Up x3 and A
+# (Quest Roster), A (A Paw Full of Feathers), A, Up, A (accept: 100 gil),
+# A (the fee line), B (the pub menu), B and A (leave), X, Down and A on the
+# map (Clan Info): A (Quest List,
+# now enabled), A (its sheet), Right, B B, Down x3 and A (Clan Primer, now
+# enabled), Right (Rumors), A (its sheet), B B. Physical frames: the room
+# loading, the tutorial's lines, a line over the trials list, the list, the
+# sheet being made, the trial's sheet, the rumor list, its sheet, its
+# clan-report line, the accept question, the fee line, leaving, the room
+# gone, the map being built, the area, the clan menu being made, the menu,
+# the Quest List, its requirements page, Clan Primer's empty notices, its
+# rumors, a rumor's sheet. To rebuild clan/camoa.script: the lines of
+# redesign/bazaar/receipt.script before frame 3359 without its "dump"
+# lines, then "3700 keys 1", "3708 keys 0", then "F keys K" / "F+4 keys 0"
+# for each F:K of 4300:1
+# 4400:1 4500:1 4600:1 4700:1 4800:1 4900:1 5000:1 5100:2 5200:2 5300:128
+# 5400:1 5500:1 5750:1 5850:2 5950:2 6050:64 6110:64 6170:64 6270:1 6400:1
+# 6500:1 6600:64 6660:1 6800:1 6950:2 7100:2 7250:1 7550:1024 7650:128
+# 7710:1 8150:1 8300:1 8400:16 8500:2 8600:2 8700:128 8760:128 8820:128
+# 8920:1 9050:16 9150:1 9300:2 9400:2.
+camoa	redesign/bazaar/receipt.sav	clan/camoa.script	9300	3750,4100,4750,4950,5012,5050,5450,5650,5850,6450,6750,7150,7300,7310,7400,7800,8050,8250,8450,8950,9150,9250	pub,pub,pub,pub,pub,pub,pub,pub,pub,pub,pub,pub,pub,travel,travel,pub,clan,pub,pub,pub,pub,pub
+# dispatch: the camoa route (clan/camoa.script before frame 6400) with one
+# more write at 2290, the talents (save +0x2664 = 99 x4, 0x0212d704) so
+# the dispatch quest's requirements are met; then in the Quest Roster Down
+# x6 (6400-6550) to Komodo Departure (quest 481, dispatchable), A (its
+# sheet), A (the question), Up (Dispatch) and A, A x10 from 7050 through
+# the dispatch tutorial (the destination list at 7500, the formation from
+# about 8100), A (8150: the lead's tile), A (8200: Hiero, the lead), A
+# (8260: the next tile), A (8300: Dakote), X (8400: confirm the party), A
+# (8550: a tutorial line), A (8650: Dispatch, "Dispatch this party?"), Up
+# (8800: Yes), A (8900), A (9000: "Dispatching party..."), A (9150: the
+# pub master's line); each key held 4 frames. Physical frames: the
+# dispatch line over the quest sheet (pub), tutorial lines over the
+# destination list, the list, a tutorial line, the formation, the unit
+# pick, the lead placed, the confirm line, the list with the party and
+# the Dispatch row, the question, Yes, the dispatching line, the window
+# gone (pub hold), the pub master's line.
+dispatch	redesign/bazaar/receipt.sav	clan/dispatch.script	9300	7000,7200,7300,7500,7700,8100,8170,8280,8500,8600,8700,8850,8950,9050,9200	pub,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,dispatch,pub,pub
+# clan-report: the clan-menu fixture's script up to the clan menu (frame
+# 5150), then (clan/report.script) Down and A (5160, 5200: Quest Report,
+# row 1), Y (5300: Help), A (5400: close it), Right (5500: an empty cell),
+# Left (5600), A (5700: the quest's sheet), Right (5850: its next page), B
+# (5950: the grid), B (6050: the clan menu); each key held 4 frames.
+# Physical frames: the grid being made, the grid, the Help line, an empty
+# cell, the sheet, its second page, the grid again.
+clan-report	redesign/stock-map-quests/clan-menu.sav	clan/report.script	6100	5205,5250,5350,5550,5720,5900,6000	clan,clan,clan,clan,pub,pub,clan
+# between: the quest movie from boot (physical frames, as onescreen_check.sh
+# runs it) at the moments between scenes: the character's name entry
+# loading (1999, DS black), scene 4 before its map exists (39763), the map
+# tutorial's script over Targ Wood (40200, and 40260 with its message), the
+# save menu before its window exists (40640) and after it is hidden for the
+# exit (41044), the clan's name entry loading over the pub (45260).
+between	-	redesign/quest/movie.script	45270	1999,39763,40200,40260,40640,41044,45260	name,title,story,story,save,save,name	counter,gates=replay:quest.cardgates

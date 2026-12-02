@@ -1,15 +1,13 @@
-#include "types.h"
+#include "event_script_context.h"
+#include "event_script_task.h"
+#include "unit.h"
 
 typedef struct { u8 pad[0x10]; u16 messageIndex; u8 placementMode, faceTextureEnabled, textAdvanceInputSuppressed; } EventChoiceWindowStatePrefixView;
-typedef struct { u32 f0; u32 f4; EventChoiceWindowStatePrefixView *context; } EventChoiceWindowTaskPrefixView;
-typedef struct { u8 pad[0xa]; u16 fa; } EventChoiceUnitFlagPrefixView;
-typedef struct { u8 pad[4]; s16 **f4; } EventChoiceParentContextPrefixView;
 
-extern EventChoiceWindowTaskPrefixView *EventScript_CreateTask(s32, s32, s32, void *);
-extern void EventScript_UpdateChoiceWindowTask(void);
+extern void EventScript_UpdateChoiceWindowTask(TaskRecord *task);
 extern s32 UnitData_GetProperty(u8, u8, s32);
 extern void EventScript_EnsureChoiceFaceTexture(s32, s32);
-extern EventChoiceUnitFlagPrefixView *Unit_ResolveSelector(u8);
+extern Unit *Unit_ResolveSelector(u8);
 extern s32 Unit_GetProperty(void *, s32);
 extern void UnitRoster_ClearSelectionPreferenceMarks(void);
 extern s32 Unit_GetDirection(void *);
@@ -25,11 +23,11 @@ static inline BOOL bit8(void *unit, s32 propertyMask)
     return (Unit_GetProperty(unit, 8) & propertyMask) != 0;
 }
 
-EventChoiceWindowTaskPrefixView *EventScript_CreateChoiceWindowTask(EventChoiceParentContextPrefixView *parentContext, u8 *command, s32 useTemplateUnitData)
+TaskRecord *EventScript_CreateChoiceWindowTask(struct EventScriptContext *eventContext, u8 *command, s32 useTemplateUnitData)
 {
-    EventChoiceWindowTaskPrefixView *task;
+    TaskRecord *task;
     EventChoiceWindowStatePrefixView *choiceWindowContext;
-    task = EventScript_CreateTask(0x18, (s32)EventScript_UpdateChoiceWindowTask, **(s16 **)((u8 *)parentContext + 4), parentContext);
+    task = EventScript_CreateTask(0x18, EventScript_UpdateChoiceWindowTask, eventContext->task->id, eventContext);
     choiceWindowContext = task->context;
     choiceWindowContext->messageIndex = command[2] | (command[3] << 8);
     if (useTemplateUnitData != 0) {
@@ -44,7 +42,7 @@ EventChoiceWindowTaskPrefixView *EventScript_CreateChoiceWindowTask(EventChoiceP
             EventScript_EnsureChoiceFaceTexture(faceResourceId, (choiceWindowContext->placementMode & 1) != 0);
         }
     } else {
-        EventChoiceUnitFlagPrefixView *resolvedUnit;
+        Unit *resolvedUnit;
         u8 faceResourceVariantIndex;
         choiceWindowContext->placementMode = command[5] & 0xf;
         choiceWindowContext->faceTextureEnabled = (command[5] >> 4) & 1;
@@ -52,17 +50,17 @@ EventChoiceWindowTaskPrefixView *EventScript_CreateChoiceWindowTask(EventChoiceP
         resolvedUnit = Unit_ResolveSelector(command[4]);
         faceResourceVariantIndex = bit8(resolvedUnit, 1);
         if (command[4] >= 0xf8) {
-            s32 r7 = 0;
-            s32 r8 = 0;
+            s32 unitFlagsBits0And2And5Clear = 0;
+            s32 unitFlagsBits0And2Clear = 0;
             if (!bit8(resolvedUnit, 1)) {
-                if (!bit8(resolvedUnit, 4)) r8 = 1;
+                if (!bit8(resolvedUnit, 4)) unitFlagsBits0And2Clear = 1;
             }
-            if (r8 != 0) {
-                if (!bit8(resolvedUnit, 0x20)) r7 = 1;
+            if (unitFlagsBits0And2Clear != 0) {
+                if (!bit8(resolvedUnit, 0x20)) unitFlagsBits0And2And5Clear = 1;
             }
-            if (r7 != 0) {
+            if (unitFlagsBits0And2And5Clear != 0) {
                 UnitRoster_ClearSelectionPreferenceMarks();
-                resolvedUnit->fa |= 2;
+                resolvedUnit->flags |= 2;
             }
         }
         if ((command[5] >> 7) & 1) faceResourceVariantIndex = (command[5] >> 6) & 1;

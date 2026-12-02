@@ -1,5 +1,4 @@
-#include "types.h"
-extern struct { u8 pad[0x14]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
+#include "menu_graphics_sub_display_transition.h"
 s32 MenuGraphics_IsSubDisplayStateSeven(void) {
-    return gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 7;
+    return MENU_GRAPHICS_SUB_DISPLAY_TRANSITION_CONTROL.subDisplayState == 7;
 }

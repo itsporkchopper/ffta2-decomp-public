@@ -1,13 +1,13 @@
-#include "types.h"
+#include "save_data.h"
 
-extern u8 *SaveData_GetMetadata(void);
+extern SaveMetadata *SaveData_GetMetadata(void);
 extern u8 *Text_GetPrimaryArgument(void);
 extern u8 *Text_GetSecondaryArgument(void);
 extern u8 *Text_ResolveUnitName(s32 a);
-extern u8 *Text_FormatValueToScratch(u8 *a);
-extern u8 *Msg_GetString(u32 a, s32 b, s32 c);
-extern void Text_FormatValueToBuffer(void *a, void *b);
-extern void Text_ExpandSubstitutions(void *a, void *b);
+extern u8 *Text_FormatValueToScratch(u8 *value);
+extern u8 *Msg_GetString(u32 messageId, s32 textAddressOut, s32 out2);
+extern void Text_FormatValueToBuffer(void *valueAddress, void *destinationAddress);
+extern void Text_ExpandSubstitutions(void *destination, void *source);
 extern u8 gTextSubstitutionToken18MessageId[], gTextSubstitutionToken4MessageId[], gTextSubstitutionToken6MessageId[], gTextSubstitutionToken8MessageId[], gTextSubstitutionToken10MessageId[];
 extern u8 gTextSubstitutionToken41MessageId[], gTextSubstitutionToken43MessageId[], gTextSubstitutionToken17MessageId[], gTextSubstitutionToken36MessageId[];
 extern u8 gTextSubstitutionToken13MessageId[], gTextSubstitutionToken15MessageId[];
@@ -15,15 +15,15 @@ extern u8 gTextSubstitutionToken5Value[], gTextSubstitutionToken7Value[], gTextS
 extern u8 gTextSubstitutionToken44Value[], gTextEntryDetailSubstitutionValue[], gTextSubstitutionToken37Value[], gAuctionChargeAmountArgument[], gTextSubstitutionToken16Value[], gAuctionTextToken27Value[];
 extern u8 gAuctionTextToken28Value[], gTextSubstitutionToken28OutputBuffer[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], gTextSubstitutionOutputBuffer[];
 
-u8 *Text_ResolveSubstitution(u32 id, s32 arg)
+u8 *Text_ResolveSubstitution(u32 substitutionId, s32 arg)
 {
-    switch (id) {
+    switch (substitutionId) {
     default:
-        return SaveData_GetMetadata() + 0x2c;
+        return SaveData_GetMetadata()->nameEntryModeZeroText;
     case 0:
-        return SaveData_GetMetadata() + 0x2c;
+        return SaveData_GetMetadata()->nameEntryModeZeroText;
     case 1:
-        return SaveData_GetMetadata() + 0x18;
+        return SaveData_GetMetadata()->nameEntryModeOneText;
     case 2:
         return Text_ResolveUnitName(1);
     case 3:

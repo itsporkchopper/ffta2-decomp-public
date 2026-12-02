@@ -3,7 +3,7 @@
 
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 
-void *UnitList_FindAtTileExcept(void **arr, s32 n, s32 a, s32 b, void *skip)
+void *UnitList_FindAtTileExcept(void **units, s32 unitCount, s32 tileX, s32 tileY, void *skip)
 {
     void *s;
     s32 i;
@@ -12,15 +12,15 @@ void *UnitList_FindAtTileExcept(void **arr, s32 n, s32 a, s32 b, void *skip)
     i = 0;
     goto cond;
 body:
-    if (arr[i] != (s = skip)) {
-        x = Unit_GetBattleSlotProperty(arr[i], 0x2e);
-        y = Unit_GetBattleSlotProperty(arr[i], 0x2f);
-        if (a == x && b == y) {
-            return arr[i];
+    if (units[i] != (s = skip)) {
+        x = Unit_GetBattleSlotProperty(units[i], 0x2e);
+        y = Unit_GetBattleSlotProperty(units[i], 0x2f);
+        if (tileX == x && tileY == y) {
+            return units[i];
         }
     }
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < unitCount) goto body;
     return 0;
 }

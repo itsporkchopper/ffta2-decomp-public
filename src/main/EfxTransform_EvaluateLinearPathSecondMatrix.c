@@ -1,10 +1,8 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern s32 Curve_EvaluateAttachedMatrix(void *a, void *b, void *c, s32 d);
-
-typedef struct { u8 pad[0xe0]; u8 *resource; } S;
-
-s32 EfxTransform_EvaluateLinearPathSecondMatrix(S *transform, s32 matrixOut)
+s32 EfxTransform_EvaluateLinearPathSecondMatrix(EfxTransformAttachmentState *transform, EfxElementMatrix *matrixOut)
 {
-    return Curve_EvaluateAttachedMatrix(transform->resource + 0x140, transform, (u8 *)transform + 0x148, matrixOut);
+    EfxLinearPathResourcePrefix *resource = (EfxLinearPathResourcePrefix *)transform->resource;
+
+    return Curve_EvaluateAttachedMatrix(&resource->secondAttachment, transform, &((EfxTwoAttachmentTransformState *)transform)->secondAttachment.matrix, matrixOut);
 }

@@ -1,17 +1,16 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct S { u8 pad[0x34]; void *p; } S;
-extern S *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 extern void Obj_ClearWindowTextById(void *);
 extern void Msg_CopyRecord(u16, void *);
 extern void Obj_ExchangeMessageTextModeById(void *, s32);
 extern void Obj_SetWindowTextById(void *, void *);
 
-void AuctionSub_SetWindowText(u32 a, s32 b)
+void AuctionSub_SetWindowText(u32 messageId, s32 revealDelayMode)
 {
-    u8 buf[16];
-    Obj_ClearWindowTextById(gAuctionSub->p);
-    Msg_CopyRecord(a, buf);
-    Obj_ExchangeMessageTextModeById(gAuctionSub->p, b != 0 ? 1 : 0);
-    Obj_SetWindowTextById(gAuctionSub->p, buf);
+    u8 messageRecord[16];
+    Obj_ClearWindowTextById(gAuctionSub->messageWindowId);
+    Msg_CopyRecord(messageId, messageRecord);
+    Obj_ExchangeMessageTextModeById(gAuctionSub->messageWindowId, revealDelayMode != 0 ? 1 : 0);
+    Obj_SetWindowTextById(gAuctionSub->messageWindowId, messageRecord);
 }

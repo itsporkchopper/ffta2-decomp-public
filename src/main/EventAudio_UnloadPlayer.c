@@ -1,19 +1,20 @@
-#include "types.h"
+#include "snd_player.h"
 
-extern s32 EventAudio_GetPlayer(s32);
-extern void SndPlayer_UnloadArchive(void);
-extern void EventAudio_SetPlayer(s32, s32);
-extern void SndPlayer_ReleaseArchiveView(void);
+extern u32 EventAudio_GetPlayer(u32 playerIndex);
+extern void EventAudio_SetPlayer(u32 playerIndex, u32 playerAddress);
+extern void SndPlayer_ReleaseArchiveView(SndPlayer *player);
 
-void EventAudio_UnloadPlayer(s32 a)
+void EventAudio_UnloadPlayer(s32 playerIndex)
 {
-    if (EventAudio_GetPlayer(a) != 0) {
-        SndPlayer_UnloadArchive();
-        EventAudio_SetPlayer(a, 0);
+    SndPlayer *player = (SndPlayer *)EventAudio_GetPlayer(playerIndex);
+    if (player != 0) {
+        SndPlayer_UnloadArchive(player);
+        EventAudio_SetPlayer(playerIndex, 0);
     }
-    if (a == 1) {
-        if (EventAudio_GetPlayer(2) != 0) {
-            SndPlayer_ReleaseArchiveView();
+    if (playerIndex == 1) {
+        player = (SndPlayer *)EventAudio_GetPlayer(2);
+        if (player != 0) {
+            SndPlayer_ReleaseArchiveView(player);
             EventAudio_SetPlayer(2, 0);
         }
     }

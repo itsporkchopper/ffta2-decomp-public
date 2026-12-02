@@ -1,11 +1,10 @@
-#include "types.h"
-extern void Efx_ParseResourceCommand(void *p, s32 q);
-typedef struct { u16 chunkClass; u16 pad; u32 relocationBase; } M;
-extern u32 gEfxResourceRelocationBaseScratch;
-void Efx_ParseResourceChunk(M *chunk, s32 chunkBytes)
+#include "efx_packed_resource.h"
+#include "efx_resource_relocation_scratch.h"
+
+void Efx_ParseResourceChunk(EfxResourceChunkHeader *chunk, s32 chunkBytes)
 {
     u32 relocationBase = chunk->relocationBase;
-    u32 *relocationBaseScratch = &gEfxResourceRelocationBaseScratch;
+    u32 *relocationBaseScratch = &gEfxResourceRelocationBaseScratch.relocationBase;
     *relocationBaseScratch = relocationBase;
     switch (chunk->chunkClass) {
     case 0x100:

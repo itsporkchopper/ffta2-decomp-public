@@ -3,24 +3,24 @@
 extern u32 WmGetSharedDataAddress(void *a, u32 v, u32 base, u32 n);
 
 #pragma opt_propagation off
-u32 WM_GetSharedDataAddress(void *a, u16 *p, u32 n)
+u32 WM_GetSharedDataAddress(void *dataSharingInfo, u16 *dataSet, u32 bitIndex)
 {
-    u32 v0 = p[0];
-    u32 v1 = p[1];
+    u32 firstBitmap = dataSet[0];
+    u32 secondBitmap = dataSet[1];
     u32 one = 1;
 
-    if (a == 0) {
+    if (dataSharingInfo == 0) {
         return 0;
     }
-    if (p == 0) {
+    if (dataSet == 0) {
         return 0;
     }
-    if (!(v0 & (one << n))) {
+    if (!(firstBitmap & (one << bitIndex))) {
         return 0;
     }
-    if (!(v1 & (one << n))) {
+    if (!(secondBitmap & (one << bitIndex))) {
         return 0;
     }
-    return WmGetSharedDataAddress(a, v0, (u32)p + 4, n);
+    return WmGetSharedDataAddress(dataSharingInfo, firstBitmap, (u32)dataSet + 4, bitIndex);
 }
 #pragma opt_propagation reset

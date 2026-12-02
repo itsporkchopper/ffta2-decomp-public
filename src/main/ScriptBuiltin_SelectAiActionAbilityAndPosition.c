@@ -1,32 +1,31 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "script_vm.h"
 extern const char gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat[];
-extern S *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 Battle_SelectAiActionAbilityAndPosition(void *, s32, s32, s32, u16 *, u8 *, u8 *);
+#include "battle_action.h"
+extern s32 Battle_SelectAiActionAbilityAndPosition(UnitAiRuntime *, s32, s32, s32, u16 *, u8 *, u8 *);
 s32 ScriptBuiltin_SelectAiActionAbilityAndPosition(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    s32 a, b, c;
-    s32 *p0, *p1, *p2, *p3, *p4;
-    u8 *r4, *r5;
-    u16 v;
-    u8 arr1[2];
-    u8 arr2[2];
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat, &a, &b, &c, &p0, &p1, &p2, &p3, &p4);
-    r4 = 0;
-    r5 = r4;
-    if (p1 != 0 && p2 != 0) r4 = arr1;
-    if (p3 != 0 && p4 != 0) r5 = arr2;
-    vmView->f208 = Battle_SelectAiActionAbilityAndPosition(gBattleCurrentUnitAiRuntime, a, b, c, &v, r4, r5);
-    if (r4 != 0) {
-        *p1 = r4[0];
-        *p2 = r4[1];
+    ScriptVm *vmView = vmContext;
+    s32 primarySortMode, secondarySortMode, candidateLimit;
+    s32 *abilityIdOut, *targetTileXOut, *targetTileYOut, *originOrFallbackTileXOut, *originOrFallbackTileYOut;
+    u8 *targetTileOut, *originOrFallbackTileOut;
+    u16 abilityId;
+    u8 targetTile[2];
+    u8 originOrFallbackTile[2];
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiActionAbilityAndPositionArgumentFormat, &primarySortMode, &secondarySortMode, &candidateLimit, &abilityIdOut, &targetTileXOut, &targetTileYOut, &originOrFallbackTileXOut, &originOrFallbackTileYOut);
+    targetTileOut = 0;
+    originOrFallbackTileOut = targetTileOut;
+    if (targetTileXOut != 0 && targetTileYOut != 0) targetTileOut = targetTile;
+    if (originOrFallbackTileXOut != 0 && originOrFallbackTileYOut != 0) originOrFallbackTileOut = originOrFallbackTile;
+    vmView->intResult = Battle_SelectAiActionAbilityAndPosition(gBattleCurrentUnitAiRuntime[0], primarySortMode, secondarySortMode, candidateLimit, &abilityId, targetTileOut, originOrFallbackTileOut);
+    if (targetTileOut != 0) {
+        *targetTileXOut = targetTileOut[0];
+        *targetTileYOut = targetTileOut[1];
     }
-    if (r5 != 0) {
-        *p3 = r5[0];
-        *p4 = r5[1];
+    if (originOrFallbackTileOut != 0) {
+        *originOrFallbackTileXOut = originOrFallbackTileOut[0];
+        *originOrFallbackTileYOut = originOrFallbackTileOut[1];
     }
-    if (p0 != 0) *p0 = v;
+    if (abilityIdOut != 0) *abilityIdOut = abilityId;
     return 2;
 }

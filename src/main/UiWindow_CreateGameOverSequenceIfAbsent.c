@@ -2,7 +2,7 @@
 
 extern s32 gUiWindows[];
 extern void UiWindow_HandleGameOverSequenceMessage(void);
-extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
+extern void UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
 
 void UiWindow_CreateGameOverSequenceIfAbsent(void)
 {

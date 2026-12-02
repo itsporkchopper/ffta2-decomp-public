@@ -1,9 +1,11 @@
 """rebind.py: scoped renames and the proofs that reject a bad one."""
 import os
+import struct
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import rebind  # noqa: E402
@@ -200,6 +202,221 @@ class RebindTest(unittest.TestCase):
         self.assertIn("became", rebind.token_check("a = b + 1;", "a = b + 2;", {("a", "x")}))
         self.assertEqual(rebind.token_check("a = b; /* a */", "x = b; /* a */", {("a", "x")}), "")
         self.assertIn("count", rebind.token_check("a = b;", "a = b; ", set()))
+
+    def process_profile(self, source, old, new, scope="param", native=False):
+        match = rebind.match
+        relative = Path("src/main/Sample_Run.c")
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(source)
+        symbol = match.Sym("Sample_Run", "main", 0x02000000, 8, "function", "arm")
+        image = struct.pack("<II", 0xe2800001, 0xe12fff1e)
+        row = rebind.Row(symbol.name, scope, old, new, 0)
+        with patch.object(match, "load_symbols", return_value={symbol.name: symbol}), \
+                patch.object(match, "source_path", return_value=match.ROOT / relative), \
+                patch.object(match, "grouped_c_sources", return_value={}), \
+                patch.object(match, "module_image", return_value=(symbol.addr, image)), \
+                patch.object(match, "load_relocs", return_value={}), \
+                patch.object(match, "compile_src", wraps=match.compile_src) as compiler, \
+                patch.dict(os.environ, {"REBIND_TMP": str(self.root / "out")}):
+            (_, proposal, errors, count), = rebind.process([row], self.root, native)
+        return proposal, errors, count, compiler.call_count
+
+    def test_dual_profile_renames_same_binding_and_preserves_guarded_shadow(self):
+        source = """\
+unsigned Sample_Run(unsigned p, unsigned n)
+{
+#ifdef BUGFIX
+    unsigned sum = p;
+    { unsigned p = n + 1; sum += p; }
+    return sum + p;
+#else
+    return p + n;
+#endif
+}
+"""
+        proposed, errors, count, _ = self.process_profile(source, "p", "record")
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 4)
+        self.assertIn("unsigned sum = record;", proposed)
+        self.assertIn("{ unsigned p = n + 1; sum += p; }", proposed)
+        self.assertIn("return sum + record;", proposed)
+        self.assertIn("return record + n;", proposed)
+
+    def test_dual_profile_leaves_a_distinct_alternate_local_alone(self):
+        source = """\
+unsigned Sample_Run(unsigned v)
+{
+#ifdef BUGFIX
+    unsigned n = v + 2;
+    return n;
+#else
+    unsigned n = v + 1;
+    return n;
+#endif
+}
+"""
+        proposed, errors, count, _ = self.process_profile(source, "n", "count", "local")
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 2)
+        self.assertIn("unsigned n = v + 2;\n    return n;", proposed)
+        self.assertIn("unsigned count = v + 1;\n    return count;", proposed)
+
+    def test_dual_profile_catches_capture_in_the_guarded_ast(self):
+        source = """\
+unsigned Sample_Run(unsigned p)
+{
+#ifdef BUGFIX
+    unsigned sum = p;
+    { unsigned record = 2; return p + record + sum; }
+#else
+    return p + 1;
+#endif
+}
+"""
+        _, errors, _, _ = self.process_profile(source, "p", "record")
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("BUGFIX", errors[0])
+        self.assertIn("AST differs", errors[0])
+
+    def test_dual_profile_refuses_a_shared_macro_token_for_distinct_bindings(self):
+        source = """\
+#define READ() (p)
+unsigned Sample_Run(unsigned p)
+{
+#ifdef BUGFIX
+    { unsigned p = 2; return READ(); }
+#else
+    return READ();
+#endif
+}
+"""
+        proposed, errors, _, _ = self.process_profile(source, "p", "record")
+        self.assertIsNone(proposed)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("BUGFIX", errors[0])
+        self.assertIn("also refers to another binding", errors[0])
+
+    def test_dual_profile_distinguishes_distinct_macro_declaration_expansions(self):
+        source = """\
+#define DECLARE() unsigned p = n + 1
+unsigned Sample_Run(unsigned n)
+{
+#ifdef BUGFIX
+    { DECLARE(); return p + 1; }
+#else
+    { DECLARE(); return p; }
+#endif
+}
+"""
+        proposed, errors, _, _ = self.process_profile(source, "p", "record", "local")
+        self.assertIsNone(proposed)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("BUGFIX", errors[0])
+        self.assertIn("also refers to another binding", errors[0])
+
+    def test_dual_profile_sees_guard_from_project_header(self):
+        (self.root / "include/select.h").write_text(
+            "#ifdef BUGFIX\n#define PICK(a, b) b\n#else\n#define PICK(a, b) a\n#endif\n"
+        )
+        source = '#include "select.h"\nunsigned Sample_Run(unsigned p) { return PICK(p, p); }\n'
+        proposed, errors, count, _ = self.process_profile(source, "p", "record")
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 3)
+        self.assertIn("return PICK(record, record);", proposed)
+
+    def test_unused_guarded_header_keeps_one_ast_profile(self):
+        (self.root / "include/unused.h").write_text("#ifdef BUGFIX\n#define UNUSED 1\n#endif\n")
+        source = "unsigned Sample_Run(unsigned p) { return p + 1; }\n"
+        with patch.object(rebind, "clang_ast", wraps=rebind.clang_ast) as clang:
+            _, errors, _, _ = self.process_profile(source, "p", "record")
+        self.assertEqual(errors, [])
+        self.assertEqual(clang.call_count, 2)
+
+    def test_rename_cannot_introduce_the_build_macro_name(self):
+        source = "unsigned Sample_Run(unsigned p) { return p + 1; }\n"
+        proposed, errors, _, _ = self.process_profile(source, "p", "BUGFIX")
+        self.assertIsNone(proposed)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("BUGFIX build macro", errors[0])
+
+    def test_dual_profile_sees_line_spliced_guard(self):
+        source = ("unsigned Sample_Run(unsigned p) {\n#ifdef BU"
+                  + "\\" + "\nGFIX\n    return p + 2;\n#else\n    return p + 1;\n#endif\n}\n")
+        proposed, errors, count, _ = self.process_profile(source, "p", "record")
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 3)
+        self.assertIn("return record + 2;", proposed)
+
+    @unittest.skipUnless((rebind.match.TOOLS / "wibo").exists() and
+                         (rebind.match.TOOLS / "mwccarm" / rebind.match.MWCC_DEFAULT /
+                          "mwccarm.exe").exists(), "needs the native compiler")
+    def test_dual_profile_verifies_native_original_and_guarded_objects(self):
+        source = """\
+unsigned Sample_Run(unsigned p)
+{
+#ifdef BUGFIX
+    return p + 2;
+#else
+    return p + 1;
+#endif
+}
+"""
+        proposed, errors, count, native_calls = self.process_profile(source, "p", "record", native=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(count, 3)
+        self.assertIn("return record + 2;", proposed)
+        self.assertEqual(native_calls, 3)
+
+    def test_guarded_linked_content_ignores_debug_and_checks_relocation_referents(self):
+        section = dict(name=".data", type=1, flags=3, align=4, size=4, off=0)
+        debug = dict(name=".debug_info", type=1, flags=0, align=1, size=5, off=4)
+        target = dict(name="privateOld", bind=0, shndx=1, value=0)
+        source = self.root / "source.o"
+        proposed = self.root / "proposed.o"
+
+        def image(debug_bytes, referent):
+            return bytes(4) + debug_bytes, [{"flags": 0}, section, debug], [], {1: [(0, 2, referent, None)]}
+
+        with patch.object(rebind.match, "read_elf", side_effect=[
+                image(b"first", target), image(b"other", dict(target, name="privateNew")),
+                image(b"other", dict(target, value=4))]):
+            original = rebind.linked_content(source)
+            self.assertEqual(original, rebind.linked_content(proposed))
+            self.assertNotEqual(original, rebind.linked_content(proposed))
+
+
+    @unittest.skipUnless((rebind.match.TOOLS / "wibo").exists() and
+                         (rebind.match.TOOLS / "mwccarm" / rebind.match.MWCC_DEFAULT /
+                          "mwccarm.exe").exists(), "needs the native compiler")
+    def test_group_checks_unchanged_sibling_from_one_compile(self):
+        match = rebind.match
+        relative_source = Path("src/main/Sample_Group.c")
+        grouped_source = self.root / relative_source
+        grouped_source.parent.mkdir(parents=True)
+        grouped_source.write_text(
+            "unsigned Sample_First(unsigned a) { return a + 1; }\n"
+            "unsigned Sample_Second(unsigned a) { return a + 2; }\n")
+        base = 0x02000000
+        symbols = {
+            "Sample_First": match.Sym("Sample_First", "main", base, 8, "function", "arm"),
+            "Sample_Second": match.Sym("Sample_Second", "main", base + 8, 8, "function", "arm"),
+        }
+        # ARM ADD and BX for +1 and +3. The sibling is deliberately a mismatch.
+        image = struct.pack("<4I", 0xe2800001, 0xe12fff1e, 0xe2800003, 0xe12fff1e)
+        rows = [rebind.Row("Sample_First", "param", "a", "value", 0)]
+        with patch.object(match, "load_symbols", return_value=symbols), \
+                patch.object(match, "source_path", return_value=match.ROOT / relative_source), \
+                patch.object(match, "grouped_c_sources", return_value={relative_source.as_posix(): list(symbols)}), \
+                patch.object(match, "module_image", return_value=(base, image)), \
+                patch.object(match, "load_relocs", return_value={}), \
+                patch.object(match, "compiler_for", return_value=match.MWCC_DEFAULT), \
+                patch.object(match, "compile_src", wraps=match.compile_src) as compile_src, \
+                patch.dict(os.environ, {"REBIND_TMP": str(self.root / "out")}):
+            (_, _, errors, _), = rebind.process(rows, self.root, True)
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("NO MATCH Sample_Second", errors[0])
+        self.assertEqual(compile_src.call_count, 1)
 
 
 if __name__ == "__main__":

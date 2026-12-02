@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct N { struct N *next; } N;
-extern void UnitActor_QueueStateAnimationTransition(u8 *, N *, u32, u32);
-void UnitActorManager_QueueStateAnimationTransitions(u8 *a, u32 b, u32 c)
+#include "unit_actor.h"
+extern void UnitActor_QueueStateAnimationTransition(UnitActorManager *, UnitActor *, u32, u32);
+void UnitActorManager_QueueStateAnimationTransitions(UnitActorManager *actorManager, u32 pauseAtFirstFrame, u32 useCurrentAnimationId)
 {
-    N *p = *(N **)(a + 0x25a0);
+    UnitActor *unitActor = actorManager->activeActorHead;
     goto cond;
 body:
-    UnitActor_QueueStateAnimationTransition(a, p, b, c);
-    p = p->next;
+    UnitActor_QueueStateAnimationTransition(actorManager, unitActor, pauseAtFirstFrame, useCurrentAnimationId);
+    unitActor = unitActor->next;
 cond:
-    if (p != 0) goto body;
+    if (unitActor != 0) goto body;
 }

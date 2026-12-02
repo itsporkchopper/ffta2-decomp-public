@@ -1,29 +1,24 @@
-#include "types.h"
+#include "unit.h"
 #pragma opt_lifetimes off
 
-typedef struct {
-    u8 p0[9];
-    u8 assignedNumber;
-} UnitNumberView;
-
-extern u32 Unit_GetProperty(void *u, u32 n);
-extern u8 *BattleSlot_GetProperty(void *p, u32 n);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
+extern Unit *BattleSlot_GetProperty(void *battleSlot, u32 propertyId);
 extern u8 *BattleSlot_GetArray(void);
-extern u8 *UnitRoster_GetArray(void);
+extern Unit *UnitRoster_GetArray(void);
 
 static inline BOOL z6(void *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-static inline BOOL tm(void *unit, u32 m)
+static inline BOOL tm(void *unit, u32 flagMask)
 {
-    return (Unit_GetProperty(unit, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
-void Unit_AssignNumber(UnitNumberView *unit)
+void Unit_AssignNumber(Unit *unit)
 {
-    u8 *otherUnit;
+    Unit *otherUnit;
     s32 id;
     s32 i;
     u32 D;
@@ -43,7 +38,7 @@ void Unit_AssignNumber(UnitNumberView *unit)
         otherUnit = BattleSlot_GetProperty((u8 *)D, 0x4a);
         if (!z6(otherUnit)) {
             if (tm(otherUnit, 1)) {
-                if (otherUnit[9] == id) {
+                if (otherUnit->assignedNumber == id) {
                     found = 1;
                     goto e2;
                 }
@@ -77,13 +72,13 @@ void Unit_AssignNumber(UnitNumberView *unit)
         goto c4;
     b4:
         if (!z6(otherUnit)) {
-            if (otherUnit[9] == D) {
+            if (otherUnit->assignedNumber == D) {
                 found = 1;
                 goto e4;
             }
         }
         id++;
-        otherUnit += 0x11c;
+        otherUnit++;
     c4:
         if (id < 0x18) goto b4;
     e4:

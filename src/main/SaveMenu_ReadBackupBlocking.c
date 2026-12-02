@@ -3,42 +3,42 @@
 
 typedef struct {
     u8 pad[0xc];
-    void (*cb)(s32);
+    void (*yield)(s32);
 } O;
 
-extern void Sleep_SetEnabled(s32 a);
+extern void Sleep_SetEnabled(s32 enabled);
 extern void CARD_LockBackup(u32 a);
 extern void CARD_UnlockBackup(u32 a);
-extern void CARDi_RequestStreamCommand(void *a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+extern void CARDi_RequestStreamCommand(void *sourceAddress, void *destinationAddress, s32 byteCount, s32 completionCallbackAddress, s32 callbackArgument, s32 asynchronous, s32 commandId, s32 requestAttemptLimit, s32 i);
 extern s32 CARD_TryWaitBackupAsync(void);
-extern void CallbackQueue_WaitForVBlanks(s32 a);
+extern void CallbackQueue_WaitForVBlanks(s32 requestedVBlankCount);
 extern s32 CARD_GetResultCode(void);
 
-s32 SaveMenu_ReadBackupBlocking(O *o, u16 *h, void *a, void *b, void *c)
+s32 SaveMenu_ReadBackupBlocking(O *task, u16 *backupLockIdAddress, void *buf, void *byteCount, void *backupOffset)
 {
-    s32 r;
+    s32 failed;
     void *cc;
     Sleep_SetEnabled(0);
-    CARD_LockBackup(*h);
-    cc = c;
-    CARDi_RequestStreamCommand(cc, a, (s32)b, 0, 0, 1, 6, 1, 0);
+    CARD_LockBackup(*backupLockIdAddress);
+    cc = backupOffset;
+    CARDi_RequestStreamCommand(cc, buf, (s32)byteCount, 0, 0, 1, 6, 1, 0);
     for (;;) {
         if (CARD_TryWaitBackupAsync() == 1) break;
-        if (o == 0) CallbackQueue_WaitForVBlanks(1);
-        else o->cb(1);
+        if (task == 0) CallbackQueue_WaitForVBlanks(1);
+        else task->yield(1);
     }
     if (CARD_GetResultCode() != 0) {
-        r = 1;
+        failed = 1;
     } else {
-        CARDi_RequestStreamCommand(a, cc, (s32)b, 0, 0, 1, 9, 1, 1);
+        CARDi_RequestStreamCommand(buf, cc, (s32)byteCount, 0, 0, 1, 9, 1, 1);
         for (;;) {
             if (CARD_TryWaitBackupAsync() == 1) break;
-            if (o == 0) CallbackQueue_WaitForVBlanks(1);
-            else o->cb(1);
+            if (task == 0) CallbackQueue_WaitForVBlanks(1);
+            else task->yield(1);
         }
-        if (CARD_GetResultCode() != 0) r = 1; else r = 0;
+        if (CARD_GetResultCode() != 0) failed = 1; else failed = 0;
     }
-    CARD_UnlockBackup(*h);
+    CARD_UnlockBackup(*backupLockIdAddress);
     Sleep_SetEnabled(1);
-    return r;
+    return failed;
 }

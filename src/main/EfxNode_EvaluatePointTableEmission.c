@@ -1,34 +1,17 @@
 #include "types.h"
+#include "efx_node.h"
 
-typedef struct { s32 x, y, z, w; } V16;
-typedef struct { s32 x, y, z; } V12;
-typedef struct { u32 m[16]; } EfxEmissionTransformMatrix4x4;
-
-typedef struct { u8 pad0[0x14]; u16 pointCount; u8 pad16[0x20 - 0x16]; V16 *points; } EfxEmissionPointTableView;
-typedef struct { u8 pad0[0x4a]; u8 f4a0 : 2; } H;
-
-typedef struct {
-    u8 pad0[0x251];
-    u8 rotationOrder;
-    u8 pad252[0x264 - 0x252];
-    u8 a0 : 2;
-    u8 emissionRotationMode : 2;
-    u8 pointSelectionMode : 2;
-    u8 pointTableBasisMode : 2;
-    u8 b0 : 5;
-    u8 normalizeEmissionVectorBeforeScaling : 1;
-} EfxPointTableEmissionResourceView;
+typedef struct { u8 pad0[0x14]; u16 pointCount; u8 pad16[0x20 - 0x16]; EfxElementVec4 *points; } EfxEmissionPointTableView;
 
 typedef struct {
     u8 pad[0x1f2];
     u16 p : 11;
-    u16 f : 1;
-} G;
+    u16 addInstanceEmissionRotation : 1;
+} EfxInstanceRotationFlagView;
 
-extern G *gEfxCurrentInstance;
+extern EfxInstanceRotationFlagView *gEfxCurrentInstance;
 
-extern V16 Curve_EvaluateVector(void *, u32);
-extern s32 Curve_EvaluateChannel(void *, s32);
+extern s32 Curve_EvaluateChannel(EfxCurve *curve, s32 time);
 extern s32 Curve_EvaluateLinearIntegerChannel(void *, s32);
 extern s32 Rand_NextBelowForEffects(s32);
 extern void Mtx_BuildBasisFromYDirection(void *, void *, void *);
@@ -42,7 +25,7 @@ extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void Vec3_NormalizeWithZeroW(void *);
 extern void Vec3_MultiplyFx32InPlace(void *, s32);
-extern void EfxNodeResource_ApplyAttachmentTransform(void *);
+extern void EfxNodeResource_ApplyAttachmentTransform(EfxNode *);
 
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MTX_Identity44_(void *);
@@ -50,72 +33,72 @@ extern u32 rand(void);
 extern u32 FX_ModS32(u32, u32);
 
 #pragma opt_propagation off
-void EfxNode_EvaluatePointTableEmission(u8 *node, s32 evaluationInputFx12, s32 w)
+void EfxNode_EvaluatePointTableEmission(EfxNode *node, s32 evaluationInputFx12)
 {
-    V16 pointTableRotationAngles;
-    V16 emissionRotationAngles;
-    V16 s;
-    V16 adjacentPoint;
-    V16 pointTableScale;
-    V16 emissionOffset;
-    EfxEmissionTransformMatrix4x4 m2;
-    EfxEmissionTransformMatrix4x4 m1;
+    EfxElementVec4 pointTableRotationAngles;
+    EfxElementVec4 emissionRotationAngles;
+    EfxElementVec4 vectorWorkspace;
+    EfxElementVec4 adjacentPoint;
+    EfxElementVec4 pointTableScale;
+    EfxElementVec4 emissionOffset;
+    EfxElementMatrix emissionTransformMatrix;
+    EfxElementMatrix compositionMatrix;
     /*S*/
     s32 pointTableIndex;
-    H *h;
+    EfxElementResource *elementResource;
     s32 emissionVectorScaleFx12;
-    EfxPointTableEmissionResourceView *nodeResource;
-    EfxEmissionPointTableView *p1;
+    EfxPointTableNodeResource *nodeResource;
+    EfxEmissionPointTableView *basePointTable;
     EfxEmissionPointTableView *pointTable;
     u32 pointIndex;
     EfxEmissionPointTableView *interpolationPointTable;
     EfxEmissionPointTableView *adjacentPointTable;
-    s32 evaluationInputWhole;
+    s32 evaluationInputWhole, tableSelector;
     /*E*/
 
-    nodeResource = *(EfxPointTableEmissionResourceView **)(node + 0xec);
+    nodeResource = (EfxPointTableNodeResource *)node->nodeResource;
     evaluationInputWhole = evaluationInputFx12 >> 12;
 
-    emissionRotationAngles = Curve_EvaluateVector((u8 *)nodeResource + 0xa4, evaluationInputWhole);
-    pointTableRotationAngles = Curve_EvaluateVector((u8 *)nodeResource + 0x27c, evaluationInputWhole);
-    if (gEfxCurrentInstance->f) {
+    emissionRotationAngles = Curve_EvaluateVector(&nodeResource->base.emissionRotation, evaluationInputWhole);
+    pointTableRotationAngles = Curve_EvaluateVector(&nodeResource->rotation, evaluationInputWhole);
+    if (gEfxCurrentInstance->addInstanceEmissionRotation) {
         Vec3_AddTo(&emissionRotationAngles, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
-    pointTableScale = Curve_EvaluateVector((u8 *)nodeResource + 0x2b0, evaluationInputWhole);
-    emissionVectorScaleFx12 = Curve_EvaluateChannel((u8 *)nodeResource + 0x60, evaluationInputWhole);
-    Mtx_BuildFromRotation(&pointTableRotationAngles, &m2, nodeResource->rotationOrder);
-    MTX_ScaleApply44(&m2, &m2, pointTableScale.x, pointTableScale.y, pointTableScale.z);
-    switch (nodeResource->pointTableBasisMode) {
+    pointTableScale = Curve_EvaluateVector(&nodeResource->scale, evaluationInputWhole);
+    emissionVectorScaleFx12 = Curve_EvaluateChannel(&nodeResource->base.emissionSpeed, evaluationInputWhole);
+    Mtx_BuildFromRotation(&pointTableRotationAngles, &emissionTransformMatrix, nodeResource->base.rotationOrder);
+    MTX_ScaleApply44(&emissionTransformMatrix, &emissionTransformMatrix, pointTableScale.x, pointTableScale.y, pointTableScale.z);
+    switch (nodeResource->base.basisMode) {
     case 1:
     case 2:
         break;
     case 3:
-        Mtx_BuildBasisFromYDirection(&m1, node + 0x11c, node + 0x12c);
-        MTX_Concat44(&m2, &m1, &m2);
+        Mtx_BuildBasisFromYDirection(&compositionMatrix, &node->emissionDirection, &node->basisReference);
+        MTX_Concat44(&emissionTransformMatrix, &compositionMatrix, &emissionTransformMatrix);
     }
-    Mtx_SetCurrent(&m2);
+    Mtx_SetCurrent(&emissionTransformMatrix);
     pointTableIndex = 0;
     interpolationPointTable = 0;
-    h = *(H **)(node + 0xf0);
-    w = Curve_EvaluateChannel((u8 *)nodeResource + 0x2e4, evaluationInputWhole);
-    if (w != 0) {
-        p1 = ((EfxEmissionPointTableView **)((u8 *)nodeResource + 0x324))[w];
-        pointTableIndex = w;
-        if (p1 != 0) {
-            adjacentPointTable = ((EfxEmissionPointTableView **)((u8 *)nodeResource + 0x324))[w + 1];
+    elementResource = node->elementResource;
+    tableSelector = Curve_EvaluateChannel(&nodeResource->tableSelector, evaluationInputWhole);
+    if (tableSelector != 0) {
+        basePointTable = (EfxEmissionPointTableView *)nodeResource->pointTables[tableSelector];
+        pointTableIndex = tableSelector;
+        if (basePointTable != 0) {
+            adjacentPointTable = (EfxEmissionPointTableView *)nodeResource->pointTables[tableSelector + 1];
             if (adjacentPointTable != 0) {
-                w = w - pointTableIndex;
-                if (p1->pointCount <= adjacentPointTable->pointCount) interpolationPointTable = adjacentPointTable;
+                tableSelector = tableSelector - pointTableIndex;
+                if (basePointTable->pointCount <= adjacentPointTable->pointCount) interpolationPointTable = adjacentPointTable;
             }
         }
     }
-    pointTable = ((EfxEmissionPointTableView **)((u8 *)nodeResource + 0x324))[pointTableIndex];
+    pointTable = (EfxEmissionPointTableView *)nodeResource->pointTables[pointTableIndex];
     if (pointTable == 0) {
-        s.x = 0;
-        s.y = 0;
-        s.z = 0;
+        vectorWorkspace.x = 0;
+        vectorWorkspace.y = 0;
+        vectorWorkspace.z = 0;
     } else {
-        switch (nodeResource->pointSelectionMode) {
+        switch (nodeResource->base.samplingMode) {
         case 0:
         case 1:
             return;
@@ -124,58 +107,58 @@ void EfxNode_EvaluatePointTableEmission(u8 *node, s32 evaluationInputFx12, s32 w
             pointIndex = FX_ModS32(rand(), pointTable->pointCount);
             break;
         case 3:
-            pointIndex = *(u16 *)(node + 0x16);
-            *(u16 *)(node + 0x16) = pointIndex + 1;
-            if (*(u16 *)(node + 0x16) >= pointTable->pointCount) *(u16 *)(node + 0x16) = 0;
+            pointIndex = node->sequentialSampleIndex;
+            node->sequentialSampleIndex = pointIndex + 1;
+            if (node->sequentialSampleIndex >= pointTable->pointCount) node->sequentialSampleIndex = 0;
             break;
         }
         if (interpolationPointTable != 0) {
-            s = pointTable->points[pointIndex];
+            vectorWorkspace = pointTable->points[pointIndex];
             adjacentPoint = interpolationPointTable->points[pointIndex];
-            Vec3_MultiplyFx32InPlace(&s, 0x1000 - w);
-            Vec3_MultiplyFx32InPlace(&adjacentPoint, w);
-            Vec3_AddTo(&s, &adjacentPoint);
+            Vec3_MultiplyFx32InPlace(&vectorWorkspace, 0x1000 - tableSelector);
+            Vec3_MultiplyFx32InPlace(&adjacentPoint, tableSelector);
+            Vec3_AddTo(&vectorWorkspace, &adjacentPoint);
         } else {
-            s = pointTable->points[pointIndex];
+            vectorWorkspace = pointTable->points[pointIndex];
         }
     }
-    if (h->f4a0 != 0) {
-        MI_CpuCopy8(&s, node + 0x6c, 0);
-        MTX_Identity44_(&m2);
+    if (elementResource->skipPointTableTransform != 0) {
+        MI_CpuCopy8(&vectorWorkspace, &node->emissionPosition, 0);
+        MTX_Identity44_(&emissionTransformMatrix);
     } else {
-        Mtx_TransformPoint(&s, node + 0x6c);
+        Mtx_TransformPoint(&vectorWorkspace, &node->emissionPosition);
     }
-    emissionOffset = Curve_EvaluateVector((u8 *)nodeResource + 0x70, evaluationInputWhole);
-    Vec3_AddTo(node + 0x6c, &emissionOffset);
-    switch (nodeResource->emissionRotationMode) {
+    emissionOffset = Curve_EvaluateVector(&nodeResource->base.emissionPosition, evaluationInputWhole);
+    Vec3_AddTo(&node->emissionPosition, &emissionOffset);
+    switch (nodeResource->base.rotationMode) {
     case 0:
-        Mtx_BuildFromRotation(&emissionRotationAngles, &m2, nodeResource->rotationOrder);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &emissionTransformMatrix, nodeResource->base.rotationOrder);
         break;
     case 1:
-        Mtx_BuildFromRotation(&emissionRotationAngles, &m1, nodeResource->rotationOrder);
-        MTX_Concat44(&m1, &m2, &m2);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &compositionMatrix, nodeResource->base.rotationOrder);
+        MTX_Concat44(&compositionMatrix, &emissionTransformMatrix, &emissionTransformMatrix);
         break;
     case 2:
-        Vec3_NormalizeWithZeroW(node + 0x11c);
-        Mtx_BuildBasisFromXDirection(&m1, node + 0x11c, node + 0x12c);
-        Mtx_BuildFromRotation(&emissionRotationAngles, &m2, (*(EfxPointTableEmissionResourceView **)(node + 0xec))->rotationOrder);
-        MTX_Concat44(&m2, &m1, &m2);
+        Vec3_NormalizeWithZeroW(&node->emissionDirection);
+        Mtx_BuildBasisFromXDirection(&compositionMatrix, &node->emissionDirection, &node->basisReference);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &emissionTransformMatrix, node->nodeResource->rotationOrder);
+        MTX_Concat44(&emissionTransformMatrix, &compositionMatrix, &emissionTransformMatrix);
         break;
     }
-    MI_CpuCopy8(&m2, node + 0x2c, 0x40);
+    MI_CpuCopy8(&emissionTransformMatrix, &node->emissionMatrix, 0x40);
     EfxNodeResource_ApplyAttachmentTransform(node);
-    Mtx_SetCurrent(node + 0x2c);
-    if (nodeResource->normalizeEmissionVectorBeforeScaling) {
-        s.x = 0x1000;
-        s.y = 0;
-        s.z = 0;
-        Mtx_TransformPoint(&s, node + 0x7c);
-        Vec3_NormalizeWithZeroW(node + 0x7c);
-        Vec3_MultiplyFx32InPlace(node + 0x7c, emissionVectorScaleFx12);
+    Mtx_SetCurrent(&node->emissionMatrix);
+    if (nodeResource->base.normalizeEmissionVector) {
+        vectorWorkspace.x = 0x1000;
+        vectorWorkspace.y = 0;
+        vectorWorkspace.z = 0;
+        Mtx_TransformPoint(&vectorWorkspace, &node->positionDelta);
+        Vec3_NormalizeWithZeroW(&node->positionDelta);
+        Vec3_MultiplyFx32InPlace(&node->positionDelta, emissionVectorScaleFx12);
     } else {
-        s.x = emissionVectorScaleFx12;
-        s.y = 0;
-        s.z = 0;
-        Mtx_TransformPoint(&s, node + 0x7c);
+        vectorWorkspace.x = emissionVectorScaleFx12;
+        vectorWorkspace.y = 0;
+        vectorWorkspace.z = 0;
+        Mtx_TransformPoint(&vectorWorkspace, &node->positionDelta);
     }
 }

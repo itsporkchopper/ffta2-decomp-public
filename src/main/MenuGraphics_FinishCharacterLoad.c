@@ -1,32 +1,31 @@
-#include "types.h"
-typedef struct { u32 fileHandle; u8 *readBuffer; u32 f8, fc, f10, characterByteCount; u32 characterData; s32 characterOffset; u32 a:1; u32 b:1; } O;
-extern s32 FileEntry_IsDone(void);
-extern void FileEntry_Close(u32 h);
+#include "menu_graphics_resource.h"
+#include "file_entry_slot.h"
+extern u32 FileEntry_IsDone(FileEntrySlot *entry);
+extern void FileEntry_Close(FileEntrySlot *slot);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 Mem_AllocByCategory(u32 a, u32 b);
-extern u32 MenuGraphics_AcquireCharacterStagingBuffer(u32 a);
-extern u32 Mem_AllocSigned(u32 a, u32 n);
-extern void Mem_FreeAny(void *p);
-s32 MenuGraphics_FinishCharacterLoad(O *characters)
+extern s32 Mem_AllocByCategory(s32 signedSize, s32 category);
+extern u32 MenuGraphics_AcquireCharacterStagingBuffer(u32 size);
+extern s32 Mem_AllocSigned(s32 heapId, s32 signedSize);
+extern void Mem_FreeAny(void *ptr);
+s32 MenuGraphics_FinishCharacterLoad(MenuGraphicsCharacterResource *characters)
 {
-    if (characters->fileHandle == 0) {
-        return 1;
-    }
-    if (FileEntry_IsDone() != 0) {
-        FileEntry_Close(characters->fileHandle);
+    FileEntrySlot *fileEntry = (FileEntrySlot *)characters->fileHandle;
+    if (fileEntry == 0) return 1;
+    if (FileEntry_IsDone(fileEntry) != 0) {
+        FileEntry_Close((FileEntrySlot *)characters->fileHandle);
         characters->fileHandle = 0;
-        MI_CpuCopy8(characters->readBuffer, &characters->f8, 4);
-        MI_CpuCopy8(characters->readBuffer + 4, &characters->fc, 4);
-        MI_CpuCopy8(characters->readBuffer + 8, &characters->f10, 4);
+        MI_CpuCopy8(characters->readBuffer, &characters->unk_08, 4);
+        MI_CpuCopy8(characters->readBuffer + 4, &characters->unk_0c, 4);
+        MI_CpuCopy8(characters->readBuffer + 8, &characters->unk_10, 4);
         MI_CpuCopy8(characters->readBuffer + 12, &characters->characterByteCount, 4);
-        if (characters->a == 1) {
-            characters->characterData = Mem_AllocByCategory(characters->characterByteCount, 0);
-        } else if (characters->b == 1) {
-            characters->characterData = MenuGraphics_AcquireCharacterStagingBuffer(characters->characterByteCount);
+        if (characters->allocByCategory == 1) {
+            characters->characterData = (u8 *)Mem_AllocByCategory(characters->characterByteCount, 0);
+        } else if (characters->allocStagingBuffer == 1) {
+            characters->characterData = (u8 *)MenuGraphics_AcquireCharacterStagingBuffer(characters->characterByteCount);
         } else {
-            characters->characterData = Mem_AllocSigned(5, characters->characterByteCount);
+            characters->characterData = (u8 *)Mem_AllocSigned(5, characters->characterByteCount);
         }
-        MI_CpuCopy8(characters->readBuffer + 16, (void *)characters->characterData, characters->characterByteCount);
+        MI_CpuCopy8(characters->readBuffer + 16, characters->characterData, characters->characterByteCount);
         characters->characterOffset = -1;
         Mem_FreeAny(characters->readBuffer);
         characters->readBuffer = 0;

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
     u8 pad0[0x21c];
@@ -14,9 +14,9 @@ s32 PartyMenu_ClearAbilityListLabel(PartyMenuAbilityLabelAccess *self) {
     if (self->f21) {
         void *labelElement;
         if (self->f20) {
-            labelElement = UiElement_FindById((u8 *)self + 0x24, 0x15);
+            labelElement = UiElement_FindById(&((UiObj *)self)->elementStorage, 0x15);
         } else {
-            labelElement = UiElement_FindById((u8 *)self + 0x24, 0x10);
+            labelElement = UiElement_FindById(&((UiObj *)self)->elementStorage, 0x10);
         }
         UiText_Clear(labelElement);
     }

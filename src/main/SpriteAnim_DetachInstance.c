@@ -1,8 +1,9 @@
-#include "types.h"
+#include "sprite_resource.h"
+typedef struct N ListNode;
+extern ListNode *List_Remove(ListNode *listHead, ListNode *node);
 
-extern void *List_Remove(void *listHead);
-
-void SpriteAnim_DetachInstance(u8 *animation)
+void SpriteAnim_DetachInstance(SpriteAnimation *animation, struct SpriteInstance *instance)
 {
-    *(void **)(animation + 0x150) = List_Remove(*(void **)(animation + 0x150));
+    animation->instances = (struct SpriteInstance *)List_Remove(
+        (ListNode *)animation->instances, (ListNode *)instance);
 }

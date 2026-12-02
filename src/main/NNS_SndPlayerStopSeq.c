@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 NNSi_SndPlayerStopSeq(u32 a, u32 b);
+extern u32 NNSi_SndPlayerStopSeq(u32 seqPlayer, u32 flag);
 
-u32 NNS_SndPlayerStopSeq(u32 *p, u32 b)
+u32 NNS_SndPlayerStopSeq(u32 *handle, u32 stopFlag)
 {
-    return NNSi_SndPlayerStopSeq(p[0], b);
+    return NNSi_SndPlayerStopSeq(handle[0], stopFlag);
 }

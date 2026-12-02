@@ -3,7 +3,7 @@
 typedef struct {
     u32 f0;
     u32 f4;
-    u32 *f8;
+    u32 *listState;
     u32 fc;
     u8 f10;
     u8 f11;
@@ -15,14 +15,14 @@ typedef struct {
     u32 f20;
     u32 f24;
     u32 f28;
-} G;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
 BOOL ItemMenu_IsQuantitySelectionActive(void)
 {
-    u32 v = gItemMenuControlStateStorage.f8[0];
-    if (v != 2 && v != 3 && v != 4) goto no;
+    u32 interactionState = gItemMenuControlStateStorage.listState[0];
+    if (interactionState != 2 && interactionState != 3 && interactionState != 4) goto no;
     return 1;
 no:
     return 0;

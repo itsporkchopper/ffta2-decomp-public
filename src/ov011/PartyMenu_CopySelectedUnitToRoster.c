@@ -1,13 +1,4 @@
-#include "types.h"
-
-typedef struct {
-    u32 w0;
-} P;
-
-typedef struct {
-    u8 pad0[0x6c];
-    P *p6c;
-} Self;
+#include "party_menu.h"
 
 extern s32 SaveData_GetFlag(s32);
 extern s32 UnitRoster_CountUnits(void);
@@ -17,7 +8,7 @@ extern void Inventory_RegisterUnitEquipment(s32, s32);
 extern void Unit_AssignNumber(s32);
 extern void EventScript_SetPartyMenuRosterCopyComplete(s32);
 
-s32 PartyMenu_CopySelectedUnitToRoster(Self *self) {
+s32 PartyMenu_CopySelectedUnitToRoster(PartyMenuContext *self) {
     s32 t;
     s32 r4;
     s32 r5;
@@ -31,7 +22,7 @@ s32 PartyMenu_CopySelectedUnitToRoster(Self *self) {
         return r5;
     }
     t = Unit_FindFreeRecord(0);
-    MI_CpuCopy8(self->p6c->w0, t, 0x11c);
+    MI_CpuCopy8(*(u32 *)self->selectedEntry, t, 0x11c);
     Inventory_RegisterUnitEquipment(t, 1);
     Unit_AssignNumber(t);
     EventScript_SetPartyMenuRosterCopyComplete(1);

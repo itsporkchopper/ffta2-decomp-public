@@ -1,6 +1,6 @@
 #include "types.h"
 
-void UnitActorManager_SetPaletteTintMode(u8 *o, u8 v)
+void UnitActorManager_SetPaletteTintMode(u8 *actorManager, u8 paletteTintMode)
 {
-    *(u8 *)(o + 0x26ac) = v;
+    *(u8 *)(actorManager + 0x26ac) = paletteTintMode;
 }

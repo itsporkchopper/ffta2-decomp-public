@@ -1,10 +1,8 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct { u32 p0 : 14; s32 f14 : 1; } F;
-
-extern F *SaveData_GetSecondaryBlockThunk(void);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 
 u8 UnitList_GetSavedSceneFilterMask(void)
 {
-    return SaveData_GetSecondaryBlockThunk()->f14 ? 7 : 3;
+    return SaveData_GetSecondaryBlockThunk()->controlFlags.bit14 ? 7 : 3;
 }

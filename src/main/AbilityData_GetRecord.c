@@ -1,11 +1,15 @@
-#include "types.h"
-typedef struct { u8 b[52]; } E;
-extern E *SystemData_GetTable(s32 n);
-E *AbilityData_GetRecord(s32 i)
+#include "ability_data.h"
+
+AbilityDataRecord *AbilityData_GetRecord(s32 idx)
 {
-    E *t = SystemData_GetTable(4);
-    if (t == 0) return 0;
-    if (i < 0) i = 0;
-    else if (i > 0x335) i = 0x335;
-    return &t[i];
+    AbilityDataRecord *t = SystemData_GetTable(SYSTEM_DATA_ABILITY);
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 0) {
+        idx = 0;
+    } else if (idx > 821) {
+        idx = 821;
+    }
+    return &t[idx];
 }

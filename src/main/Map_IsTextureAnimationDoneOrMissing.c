@@ -1,9 +1,8 @@
 #include "types.h"
-typedef struct { u8 p[8]; u16 f8; } H;
-extern H *Map_FindTextureAnimationById();
-BOOL Map_IsTextureAnimationDoneOrMissing(s32 a)
+#include "map_texture_animation.h"
+BOOL Map_IsTextureAnimationDoneOrMissing(s32 animationId)
 {
-    H *h = Map_FindTextureAnimationById(a);
+    MapTextureAnimation *h = Map_FindTextureAnimationById(animationId);
     if (h == 0) return 1;
-    return h->f8 == 0;
+    return h->frameTicksRemaining == 0;
 }

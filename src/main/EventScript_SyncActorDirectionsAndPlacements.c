@@ -1,30 +1,30 @@
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot();
-static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
-static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline BOOL m8(u32 unit, u32 flagMask) { return (Unit_GetProperty(unit, 8) & flagMask) != 0; }
 void EventScript_SyncActorDirectionsAndPlacements(void)
 {
-    u8 *p;
-    u32 h;
+    BattleSlot *battleSlot;
+    u32 unit;
     s32 i;
-    s32 n;
-    p = BattleSlot_GetArray();
+    s32 unitFlagsBits5And7Set;
+    battleSlot = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:
-    h = BattleSlot_GetProperty(p, 0x4a);
-    if (!z6(h)) {
-        n = 0;
-        if (m8(h, 0x20)) {
-            if (m8(h, 0x80)) n = 1;
+    unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (!z6(unit)) {
+        unitFlagsBits5And7Set = 0;
+        if (m8(unit, 0x20)) {
+            if (m8(unit, 0x80)) unitFlagsBits5And7Set = 1;
         }
-        if (!n) UnitActor_CopyDirectionAndPlacementToBattleSlot(h);
+        if (!unitFlagsBits5And7Set) UnitActor_CopyDirectionAndPlacementToBattleSlot(unit);
     }
     i++;
-    p += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 }

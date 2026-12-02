@@ -1,22 +1,23 @@
-#include "types.h"
-typedef struct { u8 pad[0x4c8c]; u32 f4c8c; u8 f4c90; u8 pad2[0x520 - 0x5]; } Blk;
-extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } gMenuGraphicsSubDisplayTransitionOffsetX;
-extern struct { u8 pad[0x56d8]; u32 f56d8; } *gMenuGraphicsUnitResourceState;
-extern struct { u32 f0; u8 pad[0xbc]; u32 fc0; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
-extern s32 MenuGraphics_FindUnitTransferSlot(u32);
-extern void MenuGraphics_QueueUnitResourceTransfers(void);
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_unit_resource.h"
+extern struct { u8 pad[0xc]; s32 sharedSubResourcesEnabled; u8 pad2[4]; s32 subDisplayState; } gMenuGraphicsSubDisplayTransitionOffsetX;
+extern MenuGraphicsUnitTransferSlot *MenuGraphics_FindUnitTransferSlot(void *unitKey);
+extern void MenuGraphics_QueueUnitResourceTransfers(MenuGraphicsUnitTransferSlot *transferSlot);
 void MenuGraphics_ResetUnitAnimationAndRefreshStripTransfers(void) {
     u8 i;
-    if (gMenuGraphicsSubDisplayTransitionOffsetX.fc == 0 || gMenuGraphicsUnitResourceState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 6) return;
-    gMenuGraphicsUnitResourceState->f56d8 = 0;
+    MenuGraphicsUnitTransferSlot *transferSlot;
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.sharedSubResourcesEnabled == 0 || gMenuGraphicsUnitResourceState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState == 0 || gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState == 6) return;
+    gMenuGraphicsUnitResourceState->animationAdvanceEnabled = 0;
     i = 0;
     goto cond;
 body:
-    *(u32 *)((u8 *)gMenuGraphicsUnitResourceState + i * 0x520 + 0x4c8c) = 0;
-    *(u8 *)((u8 *)gMenuGraphicsUnitResourceState + i * 0x520 + 0x4c90) = 0;
+    gMenuGraphicsUnitResourceState->animationSlots[i].animationStepCounter = 0;
+    gMenuGraphicsUnitResourceState->animationSlots[i].animationStepIndex = 0;
     i++;
 cond:
-    if (i < 3) goto body;
-    if (MenuGraphics_FindUnitTransferSlot(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f0) != 0) MenuGraphics_QueueUnitResourceTransfers();
-    if (MenuGraphics_FindUnitTransferSlot(gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.fc0) != 0) MenuGraphics_QueueUnitResourceTransfers();
+    if (i < MENU_GRAPHICS_UNIT_ANIMATION_SLOT_COUNT) goto body;
+    transferSlot = MenuGraphics_FindUnitTransferSlot((void *)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.slots[0].unit);
+    if (transferSlot != 0) MenuGraphics_QueueUnitResourceTransfers(transferSlot);
+    transferSlot = MenuGraphics_FindUnitTransferSlot((void *)gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.slots[MENU_GRAPHICS_UNIT_STRIP_CENTER_SLOT].unit);
+    if (transferSlot != 0) MenuGraphics_QueueUnitResourceTransfers(transferSlot);
 }

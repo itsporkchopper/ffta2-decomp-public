@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetMapCursorModeFromBooleanArgumentFormat[];
 extern void MapCursor_SetMode(u32);
 extern void Map_SetCursorTileDrawEnabled(s32);

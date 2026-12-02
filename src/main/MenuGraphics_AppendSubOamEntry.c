@@ -1,13 +1,12 @@
-#include "types.h"
-typedef struct { u32 a, b; } P8;
-extern P8 *SubOam_GetBuffer(void);
+#include "sub_oam.h"
+
 extern s32 MenuGraphics_GetSubOamCursor(void);
 extern void MenuGraphics_AdvanceSubOamCursor(void);
-void MenuGraphics_AppendSubOamEntry(P8 *s)
+void MenuGraphics_AppendSubOamEntry(SubOamEntry *oamEntry)
 {
-    P8 *t = SubOam_GetBuffer();
-    s32 n = MenuGraphics_GetSubOamCursor();
-    P8 q = *s;
-    t[n] = q;
+    SubOamEntry *subOamBuffer = SubOam_GetBuffer();
+    s32 oamIndex = MenuGraphics_GetSubOamCursor();
+    SubOamEntry entryCopy = *oamEntry;
+    subOamBuffer[oamIndex] = entryCopy;
     MenuGraphics_AdvanceSubOamCursor();
 }

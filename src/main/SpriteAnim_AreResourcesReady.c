@@ -1,6 +1,6 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-s32 SpriteAnim_AreResourcesReady(u8 *a)
+s32 SpriteAnim_AreResourcesReady(SpriteAnimation *animation)
 {
-    return (*(u32 *)(a + 0x144) & 0x1000) != 0;
+    return (animation->flags & SPRITE_ANIMATION_FLAG_RESOURCES_READY) != 0;
 }

@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { u8 pad[8]; u8 a; u8 b; } D;
-typedef struct { u8 pad[0xc]; D **p; u8 pad2[0x20]; s16 x; u16 pad3; s16 y; } S;
-extern void UnitActor_SyncTilePlacement(S *s);
-void UnitActor_SyncTilePlacementFromWorldPosition(S *s)
+#include "unit_actor.h"
+typedef struct { u8 pad[8]; u8 tileX; u8 tileY; } BattleSlotTilePosition;
+extern void UnitActor_SyncTilePlacement(UnitActor *actor);
+void UnitActor_SyncTilePlacementFromWorldPosition(UnitActor *actor)
 {
-    D *d = *s->p;
-    d->a = s->x / 32;
-    d->b = s->y / 32;
-    UnitActor_SyncTilePlacement(s);
+    BattleSlotTilePosition *battleSlot = *(BattleSlotTilePosition **)actor->unit;
+    battleSlot->tileX = actor->worldX / 32;
+    battleSlot->tileY = actor->worldZ / 32;
+    UnitActor_SyncTilePlacement(actor);
 }

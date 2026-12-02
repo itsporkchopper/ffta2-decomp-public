@@ -1,11 +1,11 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Curve_RelocateChannelTables(void *p, u32 b);
+extern EfxCurve *Curve_RelocateChannelTables(EfxCurve *curve, s32 relocationDelta);
 
-u8 *EfxTransformResource_RelocateControlPointCurves(u8 *controlPointCurves, u32 relocationBase)
+u8 *EfxTransformResource_RelocateControlPointCurves(EfxPathControlPointResource *controlPoint, s32 relocationDelta)
 {
-    Curve_RelocateChannelTables(controlPointCurves, relocationBase);
-    Curve_RelocateChannelTables(controlPointCurves + 0x10, relocationBase);
-    Curve_RelocateChannelTables(controlPointCurves + 0x20, relocationBase);
-    return controlPointCurves + 0x80;
+    Curve_RelocateChannelTables(&controlPoint->positionAlongPath, relocationDelta);
+    Curve_RelocateChannelTables(&controlPoint->radius, relocationDelta);
+    Curve_RelocateChannelTables(&controlPoint->angle, relocationDelta);
+    return (u8 *)(controlPoint + 1);
 }

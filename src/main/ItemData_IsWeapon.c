@@ -1,8 +1,9 @@
-#include "types.h"
-extern u16 *ItemData_GetRecord();
-BOOL ItemData_IsWeapon(void)
+#include "item_data.h"
+
+/* Types 1-25: ITEM_TYPE_01 through ITEM_TYPE_19. */
+BOOL ItemData_IsWeapon(s32 itemId)
 {
-    switch (*ItemData_GetRecord()) {
+    switch (ItemData_GetRecord(itemId)->type) {
     case 1:
     case 2:
     case 3:

@@ -1,34 +1,27 @@
 #include "types.h"
+#include "map_projection.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 typedef struct { u8 pad[0xa]; s16 layerOffsetX; s16 layerOffsetY; } GroundEffectSpriteCommandPrefix;
-typedef struct { u8 pad[0x38]; GroundEffectSpriteCommandPrefix *baseLayerCommand; u8 pad2[0x24]; s8 baseLayerFrameIndex; u8 pad3[0xe1]; u8 direction; u8 pad4; u32 animationFlags; u16 resourceId; u16 animationId; } GroundEffectAnimationView;
-typedef struct { u8 pad[0x10]; GroundEffectAnimationView *animation; } GroundEffectAnimationEntryPrefix;
-typedef struct {
-    u8 pad0[0x2c]; u32 instanceDrawFlags; s16 worldX; s16 worldHeight; s16 worldZ; u8 pad1[0x16];
-    u32 scaleXFx12; u8 pad2[0x0a]; u8 alpha; u8 pad3; s16 depthOffset; u8 pad4[2]; u16 color; u8 pad5[2]; u32 polygonId;
-    u8 pad6[0xc]; GroundEffectAnimationEntryPrefix *animationEntry; u8 pad7[0x50]; s16 groundProjectedX; s16 groundProjectedY; s16 groundProjectedDepth; s16 firstPieceDepth; u8 pad8[0xa];
-    u16 actorFlags; u8 pad9[0x13]; u8 alphaFactor; u8 padA[4]; u8 ff4;
-} GroundEffectActorView;
 extern const u16 gUnitActorGroundEffectFrames3To5[];
 extern const u16 gUnitActorGroundEffectFrames6To8[];
 extern const u16 gUnitActorGroundEffectFrames9To11[];
 extern const u16 gUnitActorDefaultGroundEffectFrames[];
-extern u32 UnitActor_GetUnit(GroundEffectActorView *);
+extern u32 UnitActor_GetUnit(UnitActor *);
 extern BOOL UnitActor_ShouldSkipGroundEffectsForUnit(u32);
 extern BOOL Map_GetTileInfo(u8 *, u32, u32);
-extern s32 Map_GetSurfaceHeightAtWorldPosition(s32, s32);
-extern void UnitActor_UpdateProjectedPositionAndDepth(GroundEffectActorView *, s32, s32, s32, u32, s16 *);
 extern BOOL UnitActor_IsBaseOrFlagAnimationId(u32);
-extern s32 Unit_ResolveSpriteResource(u32, u32);
-extern BOOL UnitActor_IsFogEnabled(GroundEffectActorView *);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern BOOL UnitActor_IsFogEnabled(UnitActor *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
 extern s32 SpriteFrame_DrawUnrotated(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL SpriteAnim_ResourceDisablesDirectionFlips(u32);
 extern u8 Unit_GetFootprintAndRenderVariant(u32);
 typedef struct { u8 pad[4]; u32 tileFlags; u8 firstSlopeCode, secondSlopeCode; u8 pad2[2]; } GroundEffectTileInfoView;
-void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
+void UnitActor_DrawGroundEffects(UnitActorManager *actorManager, UnitActor *actor)
 {
     GroundEffectTileInfoView surfaceTileInfo;
     s16 x;
@@ -49,9 +42,9 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
     r6 = Map_GetSurfaceHeightAtWorldPosition(x, worldZ);
     worldHeight = actor->worldHeight;
     if (surfaceTileInfo.tileFlags & 4) return;
-    actorFlags = actor->actorFlags;
+    actorFlags = actor->flags;
     if (!(actorFlags & 0x4000)) {
-        if (!(actor->instanceDrawFlags & 1)) return;
+        if (!(actor->instanceFlags & 1)) return;
     }
     if (actorFlags & 4) {
         const u16 *groundEffectFrames;
@@ -63,9 +56,9 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
         if (actor->animationEntry) {
             if (UnitActor_IsBaseOrFlagAnimationId(actor->animationEntry->animation->animationId)) r5 = 0;
         }
-        updatedActorFlags = actor->actorFlags;
+        updatedActorFlags = actor->flags;
         if (updatedActorFlags & 0x400) r5 = 0;
-        if (actor->ff4 & 0x80) r5 = 0;
+        if (actor->unk_f4 & 0x80) r5 = 0;
         if (r5) return;
         r5 = (updatedActorFlags & 0x100) != 0;
         switch (Unit_ResolveSpriteResource(UnitActor_GetUnit(actor), r5)) {
@@ -79,7 +72,7 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
             groundEffectFrames = gUnitActorDefaultGroundEffectFrames; frameCycleLength = 4; break;
         }
         {
-            r6 = actor->animationEntry->animation->baseLayerFrameIndex;
+            r6 = actor->animationEntry->animation->layers[0].nextCommandIndex;
         lp:
             if ((u32)r6 >= frameCycleLength) {
                 r6 = (u16)(r6 - frameCycleLength);
@@ -87,8 +80,8 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
             }
             drawFlags = 1;
             if (UnitActor_IsFogEnabled(actor)) drawFlags |= 0x40000;
-            if (actor->animationEntry->animation->direction == 2 || actor->animationEntry->animation->direction == 3) drawFlags |= 2;
-            SpriteFrame_DrawTransformed(*(void **)(actorManager + 0x269c), groundEffectFrames[r6], actor->groundProjectedX, actor->groundProjectedY, actor->groundProjectedDepth, actor->scaleXFx12, 0x1000, drawFlags, 0, 0x15, actor->alpha, 0, 0, 0, 8, actor->color, (s16)(actor->polygonId - 5 + actor->depthOffset));
+            if (actor->animationEntry->animation->displayDirection == 2 || actor->animationEntry->animation->displayDirection == 3) drawFlags |= 2;
+            SpriteFrame_DrawTransformed(actorManager->frameSequenceState.frameRuntime, groundEffectFrames[r6], actor->groundEffectProjectedPosition.x, actor->groundEffectProjectedPosition.y, actor->groundEffectProjectedPosition.z, actor->scale0, 0x1000, drawFlags, 0, 0x15, actor->alpha, 0, 0, 0, 8, actor->color, (s16)(actor->polygonId - 5 + actor->depthOffset));
         }
         return;
     } else {
@@ -103,10 +96,10 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
         groundOffsetX = 0;
         drawFlags = 1;
         if (worldHeight < r6) r6 = worldHeight;
-        UnitActor_UpdateProjectedPositionAndDepth(actor, x, r6, worldZ, 0, &actor->firstPieceDepth);
+        UnitActor_UpdateProjectedPositionAndDepth(actor, x, r6, worldZ, 0, actor->groundEffectCornerDepths);
         r5 = Unit_GetFootprintAndRenderVariant(UnitActor_GetUnit(actor));
         if (r5 <= 1) {
-            frameSet = *(u32 *)(actorManager + 0x26a4);
+            frameSet = (u32)actorManager->unk_26a4;
             usePieceDepth = 0;
             Map_GetTileInfo((u8 *)&groundTileInfo, (u8)tileX, (u8)tileY);
             if (r5 == 0) {
@@ -123,17 +116,17 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
                 }
             }
         } else {
-            frameSet = *(u32 *)(actorManager + 0x26a8);
+            frameSet = (u32)actorManager->unk_26a8;
             usePieceDepth = 1;
             groundEffectFrameId = 0;
-            if (actor->animationEntry && actor->animationEntry->animation->baseLayerCommand) {
+            if (actor->animationEntry && actor->animationEntry->animation->layers[0].currentCommand) {
                 u32 combinedDrawFlags;
-                GroundEffectAnimationView *animation = actor->animationEntry->animation;
-                combinedDrawFlags = animation->animationFlags;
-                if (animation->direction > 1) combinedDrawFlags ^= 2;
-                combinedDrawFlags ^= actor->instanceDrawFlags & 0xe00006;
-                x = actor->animationEntry->animation->baseLayerCommand->layerOffsetX;
-                layerOffsetY = actor->animationEntry->animation->baseLayerCommand->layerOffsetY;
+                SpriteAnimation *animation = actor->animationEntry->animation;
+                combinedDrawFlags = animation->flags;
+                if (animation->displayDirection > 1) combinedDrawFlags ^= 2;
+                combinedDrawFlags ^= actor->instanceFlags & 0xe00006;
+                x = ((GroundEffectSpriteCommandPrefix *)actor->animationEntry->animation->layers[0].currentCommand)->layerOffsetX;
+                layerOffsetY = ((GroundEffectSpriteCommandPrefix *)actor->animationEntry->animation->layers[0].currentCommand)->layerOffsetY;
                 if (SpriteAnim_ResourceDisablesDirectionFlips(actor->animationEntry->animation->resourceId)) combinedDrawFlags &= ~6;
                 if (combinedDrawFlags & 2) x *= -1;
                 if (combinedDrawFlags & 4) layerOffsetY *= -1;
@@ -144,11 +137,11 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
             }
             if (!SpriteAnim_ResourceDisablesDirectionFlips(Unit_ResolveSpriteResource(UnitActor_GetUnit(actor), 1))) {
                 if (actor->animationEntry) {
-                    if (actor->animationEntry->animation->direction >= 2) drawFlags |= 2;
+                    if (actor->animationEntry->animation->displayDirection >= 2) drawFlags |= 2;
                 }
             }
         }
-        r5 = actor->actorFlags;
+        r5 = actor->flags;
         if (r5 & 0x4000) groundEffectAlpha = actor->alphaFactor;
         else if (r5 & 0x40) groundEffectAlpha = actor->alphaFactor;
         else groundEffectAlpha = (actor->alphaFactor * actor->alpha) / 31;
@@ -158,7 +151,7 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
             u8 drawAlphaByte;
             s8 zz = 0;
             s32 polygonId;
-            s32 groundProjectedDepth = actor->groundProjectedDepth;
+            s32 groundProjectedDepth = actor->groundEffectProjectedPosition.z;
             r6 = actor->depthOffset;
             switch (r5 & 2) {
             default:
@@ -170,7 +163,12 @@ void UnitActor_DrawGroundEffects(u8 *actorManager, GroundEffectActorView *actor)
             }
             drawAlphaByte = groundEffectAlpha;
             if (r6 >= 0) r6 = 0;
-            SpriteFrame_DrawUnrotated(frameSet, groundEffectFrameId, (s16)(actor->groundProjectedX + groundOffsetX), actor->groundProjectedY, (s16)(groundProjectedDepth + r6), drawFlags, zz, polygonId, drawAlphaByte, usePieceDepth, (u32)&actor->firstPieceDepth);
+            SpriteFrame_DrawUnrotated(frameSet, groundEffectFrameId, (s16)(actor->groundEffectProjectedPosition.x + groundOffsetX), actor->groundEffectProjectedPosition.y, (s16)(groundProjectedDepth + r6), drawFlags, zz, polygonId, drawAlphaByte, usePieceDepth, (u32)actor->groundEffectCornerDepths);
         }
     }
 }
+
+const u16 gUnitActorDefaultGroundEffectFrames[4] = { 0, 1, 0, 2 };
+const u16 gUnitActorGroundEffectFrames3To5[4] = { 3, 4, 3, 5 };
+const u16 gUnitActorGroundEffectFrames6To8[4] = { 6, 7, 6, 8 };
+const u16 gUnitActorGroundEffectFrames9To11[4] = { 9, 10, 9, 11 };

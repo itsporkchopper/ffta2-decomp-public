@@ -1,25 +1,25 @@
 #include "types.h"
-typedef struct { u32 a, b; } E;
-typedef struct { E e[5]; u8 pad[0x10]; u32 f38; u8 pad2[0xa]; s8 f46; } Q;
-extern void ScriptVm_Destroy(void);
-extern void FileEntry_Close(u32 a);
-extern void Mem_Free(u32 a);
-extern void BattleScript_ReleaseRuntime(void *a);
+#include "script_vm.h"
+typedef struct { u32 fileHandle, dataAddress; } E;
+typedef struct { E e[5]; u8 pad[0x10]; ScriptVm *vm; u8 pad2[0xa]; s8 referenceCount; } BattleCalcRuntime;
+extern void FileEntry_Close(u32 slot);
+extern void Mem_Free(u32 ptr);
+extern void BattleScript_ReleaseRuntime(void *scriptRuntime);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-void BattleCalc_Release(Q *q)
+void BattleCalc_Release(BattleCalcRuntime *calcRuntime)
 {
     s32 i;
-    q->f46 = q->f46 - 1;
-    if (q->f46 != 0) return;
-    if (q->f38 != 0) ScriptVm_Destroy();
+    calcRuntime->referenceCount = calcRuntime->referenceCount - 1;
+    if (calcRuntime->referenceCount != 0) return;
+    if (calcRuntime->vm != 0) ScriptVm_Destroy(calcRuntime->vm);
     i = 0;
     goto cond;
 body:
-    if (q->e[i].a != 0) FileEntry_Close(q->e[i].a);
-    if (q->e[i].b != 0) Mem_Free(q->e[i].b);
+    if (calcRuntime->e[i].fileHandle != 0) FileEntry_Close(calcRuntime->e[i].fileHandle);
+    if (calcRuntime->e[i].dataAddress != 0) Mem_Free(calcRuntime->e[i].dataAddress);
     i++;
 cond:
     if (i < 5) goto body;
-    BattleScript_ReleaseRuntime((u8 *)q + 0x28);
-    MI_CpuFill8(q, 0, 0x88);
+    BattleScript_ReleaseRuntime((u8 *)calcRuntime + 0x28);
+    MI_CpuFill8(calcRuntime, 0, 0x88);
 }

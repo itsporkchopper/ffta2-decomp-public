@@ -1,20 +1,20 @@
-#include "types.h"
-typedef struct { void *f0; u32 f4; void *f8; } O;
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "script_vm.h"
+typedef struct { void *vm; u32 f4; void *loadTask; } BattleScriptRuntimeView;
+extern BattleContext *Battle_GetContext(void);
 extern void Task_Kill(void *);
-extern void *ScriptVm_Destroy(void *);
 extern void Mem_Free(void *);
-void BattleScript_ReleaseRuntime(O *o)
+void BattleScript_ReleaseRuntime(BattleScriptRuntimeView *scriptRuntime)
 {
-    u8 *s;
+    BattleContext *battleContext;
     void *t;
-    s32 v;
-    if (o->f8 != 0) Task_Kill(o->f8);
-    if (o->f0 != 0) {
-        t = ScriptVm_Destroy(o->f0);
+    s32 activityCount;
+    if (scriptRuntime->loadTask != 0) Task_Kill(scriptRuntime->loadTask);
+    if (scriptRuntime->vm != 0) {
+        t = ScriptVm_Destroy(scriptRuntime->vm);
         if (t != 0) Mem_Free(t);
     }
-    s = Battle_GetContext();
-    v = *(s8 *)(s + 0xc93c);
-    *(u8 *)(s + 0xc93c) = v - 1;
+    battleContext = Battle_GetContext();
+    activityCount = battleContext->runtimeActivityCount;
+    battleContext->runtimeActivityCount = activityCount - 1;
 }

@@ -17,6 +17,7 @@ extern void Efx_ReleaseInstance(s32);
 void EfxCommon_ReleaseHandle(s32 handle)
 {
     s32 entryIndex;
+    s32 destinationIndex;
     EfxCommonHandleEntryView *entry;
 
     entryIndex = 0;
@@ -30,7 +31,8 @@ body:
         Efx_ReleaseInstance(entry->instance);
         goto cond2;
     body2:
-        gEfxCommonFirstHandleKey.entries[entryIndex++] = gEfxCommonFirstHandleKey.entries[entryIndex];
+        destinationIndex = entryIndex++;
+        gEfxCommonFirstHandleKey.entries[destinationIndex] = gEfxCommonFirstHandleKey.entries[entryIndex];
     cond2:
         if (entryIndex < 31) goto body2;
         gEfxCommonFirstHandleKey.entries[31].handle = 0;

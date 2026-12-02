@@ -1,9 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern s32 UnitActor_CreateForClonedUnit(void *, s32, s32, s32, s32);
-extern s32 UnitActor_GetUnit(void);
-s32 Battle_CloneUnitWithActor(s32 a, s32 b, s32 c, s32 d)
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u32 UnitActor_CreateForClonedUnit(u32 actorManager, u32 sourceUnit, u32 initialAnimationId, u32 initialFacing, u32 animationControlFlags);
+extern u32 UnitActor_GetUnit(UnitActor *actor);
+s32 Battle_CloneUnitWithActor(s32 sourceUnit, s32 initialAnimationId, s32 initialFacing, s32 animationControlFlags)
 {
-    if (UnitActor_CreateForClonedUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, b, c, d) == 0) return 0;
-    return UnitActor_GetUnit();
+    UnitActor *actor = (UnitActor *)UnitActor_CreateForClonedUnit(
+        (u32)&Battle_GetContext()->actorManager, sourceUnit, initialAnimationId, initialFacing, animationControlFlags);
+    if (actor == 0) return 0;
+    return UnitActor_GetUnit(actor);
 }

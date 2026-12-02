@@ -1,18 +1,19 @@
 #include "types.h"
-extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
+#include "unit_actor.h"
+extern s32 Unit_FootprintContainsTile(u32 unit, u32 originX, u32 originY, u32 tileX, u32 tileY);
 extern u32 UnitActor_GetUnit(void *n);
-void *UnitActorManager_FindActorCoveringTile(u8 *o, u32 x, u32 y)
+void *UnitActorManager_FindActorCoveringTile(UnitActorManager *actorManager, u32 x, u32 y)
 {
-    void **n = *(void ***)(o + 0x25a0);
+    UnitActor *n = actorManager->activeActorHead;
     goto cond;
 body:
     {
-        u32 a = (u8)(*(s16 *)((u8 *)n + 0x30) / 32);
-        u32 b = (u8)(*(s16 *)((u8 *)n + 0x34) / 32);
-        if (a == x && b == y) return n;
-        if (Unit_FootprintContainsTile(UnitActor_GetUnit(n), a, b, x, y)) return n;
+        u32 actorTileX = (u8)(n->worldX / 32);
+        u32 actorTileY = (u8)(n->worldZ / 32);
+        if (actorTileX == x && actorTileY == y) return n;
+        if (Unit_FootprintContainsTile(UnitActor_GetUnit(n), actorTileX, actorTileY, x, y)) return n;
     }
-    n = (void **)*n;
+    n = n->next;
 cond:
     if (n != 0) goto body;
     return 0;

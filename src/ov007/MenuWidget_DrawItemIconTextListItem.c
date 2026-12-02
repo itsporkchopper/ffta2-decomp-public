@@ -1,49 +1,46 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct Dst { u16 a; u16 b; u8 c; u8 d; } Dst;
-typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
+extern UiElement *UiElement_FindById(u8 *elementStorage, u32 elementId);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *textureDestination, u32 itemId);
+extern void UiImage_QueueTextureUpload(UiElement *image, u32 uploadIndex, u8 *sourceAddress, u32 byteCount);
+extern void UiImage_SetPaletteIndex(UiElement *imageElement, u32 paletteIndex);
+extern void UiText_SetMessage(UiElement *textElement, u32 messageId, u32 b);
 
-extern Ent *UiElement_FindById(u8 *p, u32 n);
-extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *a, u32 b);
-extern void UiImage_QueueTextureUpload(Ent *e, u32 a, u8 *b, u32 c);
-extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
-extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
-
-BOOL MenuWidget_DrawItemIconTextListItem(u8 *p, u8 *base, u32 unused, s32 idx)
+BOOL MenuWidget_DrawItemIconTextListItem(MenuWidgetItemIconTextList *window, u8 *elementStorage, u32 unused, s32 itemIndex)
 {
-    Dst *q;
-    Ent *e;
-    u32 on;
+    MenuWidgetItemIconTextRow *row;
+    UiElement *iconElement;
+    u32 iconVisible;
 
-    if (*(u16 *)(p + 0x84) == 0xffff) {
+    if (window->entryId == MENU_WIDGET_ITEM_ICON_TEXT_LIST_NO_ENTRY) {
         return 0;
     }
-    q = (Dst *)(p + 0x88) + idx;
-    switch (q->c) {
+    row = &window->rows[itemIndex];
+    switch (row->iconMode) {
     case 0:
-        on = 0;
+        iconVisible = 0;
         break;
     case 1:
-        on = 1;
+        iconVisible = 1;
         break;
     }
-    e = UiElement_FindById(base, 3);
-    e->f = on;
-    if (on) {
-        u8 *o = *(u8 **)(p + 0xac);
-        s32 k;
-        u8 *d;
-        u32 t;
-        if (o == 0) {
-            k = 0;
+    iconElement = UiElement_FindById(elementStorage, 3);
+    iconElement->visible = iconVisible;
+    if (iconVisible) {
+        UiList *rowList = window->rowList;
+        s32 iconSlotBaseIndex;
+        u8 *iconTextureSlot;
+        u32 paletteIndex;
+        if (rowList == 0) {
+            iconSlotBaseIndex = 0;
         } else {
-            k = *(s16 *)(o + 0xa8) + *(s16 *)(o + 0xa2) + *(s16 *)(o + 0x9e) * *(s16 *)(o + 0xa6);
+            iconSlotBaseIndex = rowList->scrollColumn + rowList->cursorColumn + rowList->columnCount * rowList->scrollRow;
         }
-        d = *(u8 **)(p + 0xa8) + (idx - k) * 0x80;
-        t = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(d, q->b);
-        UiImage_QueueTextureUpload(e, 0, d, 0x80);
-        UiImage_SetPaletteIndex(e, t);
+        iconTextureSlot = window->iconTextureBuffer + (itemIndex - iconSlotBaseIndex) * MENU_WIDGET_ITEM_ICON_TEXTURE_SLOT_SIZE;
+        paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTextureSlot, row->itemId);
+        UiImage_QueueTextureUpload(iconElement, 0, iconTextureSlot, MENU_WIDGET_ITEM_ICON_TEXTURE_SLOT_SIZE);
+        UiImage_SetPaletteIndex(iconElement, paletteIndex);
     }
-    UiText_SetMessage(UiElement_FindById(base, 4), q->a, 0);
+    UiText_SetMessage(UiElement_FindById(elementStorage, 4), row->messageId, 0);
     return 1;
 }

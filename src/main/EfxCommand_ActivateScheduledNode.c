@@ -1,36 +1,27 @@
-#include "types.h"
+#include "efx_node.h"
+#include "efx_sequence_state.h"
 
-typedef struct {
-    u8 commandEntryId;
-    u8 pad1;
-    u8 nodeLifetimeMode;
-    u8 pad3;
-    u8 pad4[4];
-    s32 startTick;
-    s32 endTick;
-    u16 nodeResourceId;
-    u16 elementResourceId;
-    u8 useEntryTransformKey : 1;
-} EfxScheduledNodeActivationEntryView;
-typedef struct { u8 pad[4]; s16 commandSerial; u8 pad2[2]; s32 playbackTimeFx12; } EfxScheduledNodePlaybackContextPrefix;
-extern struct { u32 **resourcePointers; } *gEfxCurrentNodeResourceTableSlot;
-extern void EfxCommand_EnsureNodeTransformTree(void *, u32, s32);
-extern void EfxNode_ActivateFromResources(u32, u32, s32, s32, s32, s32, s32);
 
-void EfxCommand_ActivateScheduledNode(EfxScheduledNodeActivationEntryView *commandEntry, EfxScheduledNodePlaybackContextPrefix *command)
+void EfxCommand_ActivateScheduledNode(EfxScheduledNodeEntryPrefix *commandEntry, EfxCommandContext *command)
 {
     s32 nodeCompoundKey;
     if (commandEntry->nodeResourceId == 0) return;
-    if (commandEntry->startTick > (command->playbackTimeFx12 >> 12)) return;
+    if (commandEntry->schedule.startTick > (command->playbackTimeFx12 >> 12)) return;
     if (commandEntry->useEntryTransformKey == 0) {
-        nodeCompoundKey = command->commandSerial;
+        nodeCompoundKey = command->serial;
     } else {
-        nodeCompoundKey = command->commandSerial | (commandEntry->commandEntryId << 8);
-        EfxCommand_EnsureNodeTransformTree(command, (*(u32 **)gEfxCurrentNodeResourceTableSlot)[commandEntry->nodeResourceId], commandEntry->commandEntryId);
+        nodeCompoundKey = command->serial | (commandEntry->schedule.prefix.entryIndex << 8);
+        EfxCommand_EnsureNodeTransformTree(command,
+            gEfxCurrentNodeResourceTableSlot->resources[commandEntry->nodeResourceId], commandEntry->schedule.prefix.entryIndex);
     }
-    if (commandEntry->nodeLifetimeMode == 0) {
-        EfxNode_ActivateFromResources(commandEntry->nodeResourceId, commandEntry->elementResourceId, commandEntry->endTick - commandEntry->startTick, command->playbackTimeFx12 - (commandEntry->startTick << 12), nodeCompoundKey, commandEntry->commandEntryId, 0);
+    if (commandEntry->schedule.nodeLifetimeMode == 0) {
+        EfxNode_ActivateFromResources(commandEntry->nodeResourceId, commandEntry->elementResourceId,
+            (s32)((u32)commandEntry->schedule.endTick - (u32)commandEntry->schedule.startTick),
+            (s32)((u32)command->playbackTimeFx12 - ((u32)commandEntry->schedule.startTick << 12)),
+            nodeCompoundKey, commandEntry->schedule.prefix.entryIndex, 0);
     } else {
-        EfxNode_ActivateFromResources(commandEntry->nodeResourceId, commandEntry->elementResourceId, 0, command->playbackTimeFx12 - (commandEntry->startTick << 12), nodeCompoundKey, commandEntry->commandEntryId, 0);
+        EfxNode_ActivateFromResources(commandEntry->nodeResourceId, commandEntry->elementResourceId, 0,
+            (s32)((u32)command->playbackTimeFx12 - ((u32)commandEntry->schedule.startTick << 12)),
+            nodeCompoundKey, commandEntry->schedule.prefix.entryIndex, 0);
     }
 }

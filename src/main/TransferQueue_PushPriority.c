@@ -1,9 +1,8 @@
-#include "types.h"
-extern u8 *gGraphicsTransferState;
-extern s32 GraphicsTransferQueue_Submit(u8 *, u32, u32, u32, u32, u32);
-s32 TransferQueue_PushPriority(u32 a, u32 b, u32 c, u32 d)
+#include "graphics_transfer_queue.h"
+
+s32 TransferQueue_PushPriority(u32 transferKind, u32 destination, u32 sourceBuffer, u32 byteCount)
 {
-    u8 *p = gGraphicsTransferState;
-    if (p == 0) return 0;
-    return GraphicsTransferQueue_Submit(p + 8 + 0x800, a, b, c, d, 0);
+    GraphicsTransferState *graphicsTransferState = gGraphicsTransferState.state;
+    if (graphicsTransferState == 0) return 0;
+    return GraphicsTransferQueue_Submit(&graphicsTransferState->priorityRing, transferKind, destination, sourceBuffer, byteCount, 0);
 }

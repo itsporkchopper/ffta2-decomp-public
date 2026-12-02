@@ -1,0 +1,17 @@
+# Appended to the shell-title fixture (quest movie, empty save) at frame
+# 980: the title menu, the first row selected. gTitle +0xec menu cursor, +0xf0
+# difficulty cursor.
+980 dumpref 021357a0 ec 4 expect:00000000
+# Click the second row (unavailable): the view steps the cursor down twice and
+# presses A, which the game refuses.
+985 pointer 462 227
+987 pointer -
+1015 dumpref 021357a0 ec 4 expect:02000000
+# Click the first row: up twice, A: the difficulty choice opens.
+1020 pointer 462 197
+1022 pointer -
+1050 dumpref 021357a0 ec 4 expect:00000000
+# Click the second difficulty choice: down, A (its notice follows).
+1060 pointer 456 244
+1062 pointer -
+1090 dumpref 021357a0 f0 4 expect:01000000

@@ -1,18 +1,15 @@
-#include "types.h"
-typedef struct { u8 p0[6]; u16 n6; u8 sz; u8 p9[7]; u16 off; } H;
-typedef struct { H *h; u8 b4; } S;
-extern void Map_ApplyTextureAnimationCoordinates(void *, u32, void *);
-void Map_ApplyTextureAnimationFrame(S *s, u32 i, void *m)
+#include "map_texture_animation.h"
+void Map_ApplyTextureAnimationFrame(MapTextureAnimation *animationState, u32 frameIndex, MapLayerQuadSection *quadSection)
 {
-    s32 k = 0;
-    u8 *p = (u8 *)s->h + s->h->off;
+    s32 recordIndex = 0;
+    MapTextureAnimationRecord *animationRecord = (MapTextureAnimationRecord *)((u8 *)animationState->definition + animationState->definition->recordsOffset);
     goto cond;
 body:
-    Map_ApplyTextureAnimationCoordinates(p, i, m);
-    s = s;
-    k++;
-    p += s->h->sz;
+    Map_ApplyTextureAnimationCoordinates(animationRecord, frameIndex, quadSection);
+    animationState = animationState;
+    recordIndex++;
+    animationRecord = (MapTextureAnimationRecord *)((u8 *)animationRecord + animationState->definition->recordStride);
 cond:
-    if (k < s->h->n6) goto body;
-    s->b4 = i;
+    if (recordIndex < animationState->definition->recordCount) goto body;
+    animationState->currentFrameIndex = frameIndex;
 }

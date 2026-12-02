@@ -1,0 +1,28 @@
+# A command window run by the game's own menu rules, for kit_preview:
+#   kit_preview ROM command.kit menu_items=5 menu_disabled=0x10
+# Arrows move (hold to repeat; the ends wrap only on a fresh press), X
+# confirms (refused on the greyed item), Z closes the window, X opens it
+# again. kit_preview runs the menu (kit_ui.h) and gives the scene its
+# state; with kit_compose the defaults below draw it at rest.
+theme dusk
+ground 0 0 640 360
+particles 0 0 640 360 motes count=30 seed=4
+actor 470 250 8 1 scale=768 outline=#101020 lift=$(wave(tick, 120, 3) + 3)
+
+# the window: drawn while it is opening, open or closing, at its scale
+# (a piece that should not show is placed off the canvas)
+frame $(if(${menu_shown|1}, 60, -2000)) 70 240 136 style=framed title=2 scale=$(max(${menu_scale|4096}, 1))
+# its content only while it is open
+list $(if(${menu_open|1}, 68, -2000)) 96 224 104 style=plain selected=${menu_selected|0} first=${menu_first|0} noscroll
+  row "Fight" "A"
+  row "Magick" "12"
+  row "Items" "9"
+  row "Wait"
+  row "Flee" disabled
+
+window 60 230 240 70 "State"
+say 72 256 216 16 "Selected $(${menu_selected|0} + 1), confirmed $(${menu_confirmed|-1} + 1)" role=body
+say 72 274 216 16 "Refused: ${menu_refused|0}" role=muted
+hints 0 340 640 20 device=keyboard
+  hint A "Confirm"
+  hint B "Close"

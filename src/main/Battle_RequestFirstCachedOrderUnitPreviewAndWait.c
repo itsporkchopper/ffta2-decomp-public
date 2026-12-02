@@ -1,9 +1,9 @@
 #include "types.h"
-extern void UnitSelection_WaitUntilIdle(void *a);
+extern void UnitSelection_WaitUntilIdle(void *self);
 extern void Battle_RequestFirstCachedOrderUnitPreview(void);
-void Battle_RequestFirstCachedOrderUnitPreviewAndWait(void *a)
+void Battle_RequestFirstCachedOrderUnitPreviewAndWait(void *self)
 {
-    UnitSelection_WaitUntilIdle(a);
+    UnitSelection_WaitUntilIdle(self);
     Battle_RequestFirstCachedOrderUnitPreview();
-    UnitSelection_WaitUntilIdle(a);
+    UnitSelection_WaitUntilIdle(self);
 }

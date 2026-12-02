@@ -1,58 +1,56 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[8]; u8 w; u8 h; } S;
-typedef struct { u8 x, y; } Pr;
-typedef struct { u8 pad[0x20]; u32 f20; } O;
+typedef struct { u8 x, y; } TileCoordinateBytePair;
 
-extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern O *Battle_FindAiAbilityUnitRecord(S *s, u32 a, u32 b);
-extern s32 Battle_ClassifyAiAbilityTargetEligibility(S *s, u32 a, u32 b);
-extern s32 Array_ReadSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y);
-extern s32 abs(s32 v);
-extern void Array_WriteSignedByteGridCell(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
+extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern AiActionCandidate *Battle_FindAiAbilityUnitRecord(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Battle_ClassifyAiAbilityTargetEligibility(UnitAiRuntime *aiContext, u32 targetUnit, u32 abilityId);
+extern s8 Array_ReadSignedByteGridCell(UnitAiRuntime *aiContext, s8 *gridBytes, u32 x, u32 y);
+extern s32 abs(s32 x);
+extern void Array_WriteSignedByteGridCell(UnitAiRuntime *aiContext, s8 *gridBytes, u32 x, u32 y, s32 value, u32 add);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void Battle_ApplyAiTargetEligibilityToPositionGrid(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
+void Battle_ApplyAiTargetEligibilityToPositionGrid(UnitAiRuntime *aiContext, s8 *eligibilityGrid, u32 targetUnit, u32 abilityId, TileCoordinateBytePair *tilePairs, s32 tileCount)
 {
     s32 n;
-    s32 m1;
-    u32 cx;
+    s32 ineligibleCellValue;
+    u32 targetTileX;
     s32 k;
-    s32 t;
-    O *o;
-    u32 flag;
-    u32 cy;
-    cx = Unit_GetBattleSlotProperty(c, 0x2e) & 0xff;
-    cy = Unit_GetBattleSlotProperty(c, 0x2f) & 0xff;
-    o = Battle_FindAiAbilityUnitRecord(s, d, c);
-    t = Battle_ClassifyAiAbilityTargetEligibility(s, c, d);
-    if (t == -2) {
+    s32 targetEligibility;
+    AiActionCandidate *abilityUnitRecord;
+    u32 tileEligible;
+    u32 targetTileY;
+    targetTileX = Unit_GetBattleSlotProperty(targetUnit, 0x2e) & 0xff;
+    targetTileY = Unit_GetBattleSlotProperty(targetUnit, 0x2f) & 0xff;
+    abilityUnitRecord = Battle_FindAiAbilityUnitRecord(aiContext, abilityId, targetUnit);
+    targetEligibility = Battle_ClassifyAiAbilityTargetEligibility(aiContext, targetUnit, abilityId);
+    if (targetEligibility == -2) {
         return;
     }
-    m1 = -1;
-    n = count;
+    ineligibleCellValue = -1;
+    n = tileCount;
     k = 0;
     goto cond;
 body:
-    if (list[k].x >= s->w) goto next;
-    if (list[k].y >= s->h) goto next;
-    if (Array_ReadSignedByteGridCell(s, buf, list[k].x, list[k].y) < 0) goto next;
+    if (tilePairs[k].x >= aiContext->gridWidthTiles) goto next;
+    if (tilePairs[k].y >= aiContext->gridHeightTiles) goto next;
+    if (Array_ReadSignedByteGridCell(aiContext, eligibilityGrid, tilePairs[k].x, tilePairs[k].y) < 0) goto next;
     {
-        flag = 1;
-        if (o->f20 & 0x10) {
-            s32 dx = abs(cx - list[k].x);
-            s32 dy = abs(cy - list[k].y);
+        tileEligible = 1;
+        if (abilityUnitRecord->candidateFlags & 0x10) {
+            s32 dx = abs(targetTileX - tilePairs[k].x);
+            s32 dy = abs(targetTileY - tilePairs[k].y);
             if (dx + dy <= 2) {
                 if (dx == 0 || dy == 0) {
-                    flag = 0;
+                    tileEligible = 0;
                 }
             }
         }
-        if (flag != 0 && t > 0) {
-            Array_WriteSignedByteGridCell(s, buf, list[k].x, list[k].y, 2, 1);
+        if (tileEligible != 0 && targetEligibility > 0) {
+            Array_WriteSignedByteGridCell(aiContext, eligibilityGrid, tilePairs[k].x, tilePairs[k].y, 2, 1);
         } else {
-            Array_WriteSignedByteGridCell(s, buf, list[k].x, list[k].y, m1, 0);
+            Array_WriteSignedByteGridCell(aiContext, eligibilityGrid, tilePairs[k].x, tilePairs[k].y, ineligibleCellValue, 0);
         }
     }
 next:

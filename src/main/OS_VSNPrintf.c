@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void StdFormat_FormatVaList();
+extern s32 StdFormat_FormatVaList(s8 *dst, u32 len, const s8 *fmt, s8 *ap);
 
-void OS_VSNPrintf()
+s32 OS_VSNPrintf(s8 *dst, u32 len, const s8 *fmt, s8 *ap)
 {
-    StdFormat_FormatVaList();
+    return StdFormat_FormatVaList(dst, len, fmt, ap);
 }

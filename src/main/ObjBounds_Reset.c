@@ -1,9 +1,9 @@
-#include "types.h"
-extern u8 gObjManager;
-extern u8 gObjBoundsRectangles[];
+#include "obj_window.h"
+#include "obj_bounds_storage.h"
+extern ObjWindowManager gObjManager;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void ObjBounds_Reset(void)
 {
-    gObjManager = 0;
-    MI_CpuFill8(gObjBoundsRectangles, 0, 0x18);
+    gObjManager.boundsCount = 0;
+    MI_CpuFill8(gObjBoundsRectangles, 0, sizeof(gObjBoundsRectangles));
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void UiObj_Destroy(u8 *o);
+extern void UiObj_Destroy(u8 *object);
 
-void UiWindow_DestroyRequest(u8 *o)
+void UiWindow_DestroyRequest(u8 *requestAddress)
 {
-    if (o == 0) return;
-    UiObj_Destroy(o);
+    if (requestAddress == 0) return;
+    UiObj_Destroy(requestAddress);
 }

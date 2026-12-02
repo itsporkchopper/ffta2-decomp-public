@@ -1,6 +1,6 @@
 #include "types.h"
-extern void SpriteFrame_AllocTextureForResource(void *a, void *b);
-void SpriteFrame_AllocateTextureStorage(void *a, void *b)
+extern void SpriteFrame_AllocTextureForResource(void *resource, void *out);
+void SpriteFrame_AllocateTextureStorage(void *resource, void *textureAddressOut)
 {
-    SpriteFrame_AllocTextureForResource(a, b);
+    SpriteFrame_AllocTextureForResource(resource, textureAddressOut);
 }

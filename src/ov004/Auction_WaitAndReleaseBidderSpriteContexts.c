@@ -1,33 +1,24 @@
-#include "types.h"
+#include "auction_state.h"
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct { u32 pad[3]; void (*yieldCallback)(int); } A;
-typedef struct {
-    u16 currentAnimationId;
-    u16 requestedAnimationId;
-    u8 c;
-    u8 d;
-    u16 pad;
-    s32 contextHandle;
-} E;
+extern AuctionControl gAuction;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } AuctionTaskCallbackView;
 
 extern int Auction_GetBidderListCount(void);
-extern int Auction_IsSpriteCommandQueueEmpty(s32);
-extern void Auction_ReleaseSpriteContext(s32);
+extern int Auction_IsSpriteCommandQueueEmpty(AuctionSpriteContext *);
+extern void Auction_ReleaseSpriteContext(AuctionSpriteContext *);
 
 #pragma opt_strength_reduction off
-void Auction_WaitAndReleaseBidderSpriteContexts(A *task)
+void Auction_WaitAndReleaseBidderSpriteContexts(AuctionTaskCallbackView *task)
 {
 /*D*/
-    u8 *contextHandleFields;
-    u8 *releaseHandleFields;
+    AuctionSpriteContext **contextHandleFields;
+    AuctionSpriteContext **releaseHandleFields;
     int done;
     int off;
     int liveContextCount;
-    E *spriteStates = (E *)(gAuction.p + 0xa10);
+    AuctionBidderSpriteState *spriteStates = gAuction.runtime->spriteStates;
     int i;
 /*E*/
 
@@ -38,14 +29,14 @@ b1:
     i++;
 c1:
     if (i < Auction_GetBidderListCount()) goto b1;
-    contextHandleFields = (u8 *)spriteStates + 8;
+    contextHandleFields = &spriteStates->contextHandle;
     for (;;) {
         done = 0;
         i = 0;
         goto c2;
 b2:
-        if (*(s32 *)(contextHandleFields + i * 12) != 0) {
-            if (Auction_IsSpriteCommandQueueEmpty(*(s32 *)(contextHandleFields + i * 12)) == 1) done++;
+        if (*(AuctionSpriteContext **)((u8 *)contextHandleFields + i * 12) != 0) {
+            if (Auction_IsSpriteCommandQueueEmpty(*(AuctionSpriteContext **)((u8 *)contextHandleFields + i * 12)) == 1) done++;
         }
         i++;
 c2:
@@ -54,12 +45,12 @@ c2:
         task->yieldCallback(1);
     }
     i = 0;
-    releaseHandleFields = (u8 *)spriteStates + 8;
+    releaseHandleFields = &spriteStates->contextHandle;
     goto c3;
 b3:
     off = i * 12;
-    if (*(s32 *)(releaseHandleFields + off) != 0) Auction_ReleaseSpriteContext(*(s32 *)(releaseHandleFields + off));
-    *(s32 *)(releaseHandleFields + off) = 0;
+    if (*(AuctionSpriteContext **)((u8 *)releaseHandleFields + off) != 0) Auction_ReleaseSpriteContext(*(AuctionSpriteContext **)((u8 *)releaseHandleFields + off));
+    *(AuctionSpriteContext **)((u8 *)releaseHandleFields + off) = 0;
     i++;
 c3:
     if (i < Auction_GetBidderListCount()) goto b3;

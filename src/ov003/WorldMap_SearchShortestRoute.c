@@ -1,26 +1,23 @@
 #pragma opt_rotateloops off
 #pragma opt_lifetimes off
-#include "types.h"
+#include "world_map_state.h"
 typedef enum { K_MIN=(-2147483647-1), K_MAX=2147483647 } K;
-typedef struct WorldMapRouteSearchNode { s16 edgeIndex; u8 firstStepPointId; u8 destinationReached; struct WorldMapRouteSearchNode *children[8]; struct WorldMapRouteSearchNode *parent; } WorldMapRouteSearchNode;
-typedef struct { s16 endpointA; s16 endpointB; s32 pad; } WorldMapSearchEdgeView;
-typedef struct { WorldMapRouteSearchNode nodes[0x200]; WorldMapRouteSearchNode *root; s32 allocatedNodeCount; WorldMapSearchEdgeView *edges; s32 edgeCount; } WorldMapRouteSearchPoolView;
-extern u8 *gWorldMap;
-extern u32 WorldMap_TestWorldRoutePointFlag(s32 worldRoutePointIndex);
+extern WorldMapState *gWorldMap;
+extern s32 WorldMap_TestWorldRoutePointFlag(s32 worldRoutePointIndex);
 extern u32 WorldMap_TestAreaRouteNodeFlag(s32 areaRouteNodeIndex);
 extern u32 WorldMap_IsRouteEdgePassable(s32 fromPointIndex, s32 toPointIndex, s32 routeMode, s32 destinationPointIndex);
 extern s32 WorldMap_BuildRouteTree(s32 currentPointIndex, s32 endPointIndex, WorldMapRouteSearchNode *parentNode, s32 routeMode, s32 areaNodeIndexOffset, s32 passabilityDestinationPointIndex);
 extern void WorldMap_SelectShortestRoute(WorldMapRouteSearchNode *searchNode, s32 arg);
 
 void WorldMap_SearchShortestRoute(s32 startPointIndex, s32 destinationPointIndex, s32 routeMode, s32 areaNodeIndexOffset) {
-    WorldMapRouteSearchPoolView *searchPool;
-    WorldMapSearchEdgeView *routeEdges;
+    WorldMapRouteSearchPool *searchPool;
+    WorldMapRouteEdge *routeEdges;
     K childSlotIndex;
     s32 endpointsEnabled;
     signed long edgeIndex;
     s32 edgeCount;
     WorldMapRouteSearchNode *newSearchNode;
-    searchPool = (WorldMapRouteSearchPoolView *)(gWorldMap + 0x2de0);
+    searchPool = &gWorldMap->routeSearch;
     routeEdges = searchPool->edges;
     edgeCount = searchPool->edgeCount;
     searchPool->root = &searchPool->nodes[0];
@@ -121,8 +118,8 @@ f1:
     goto g1;
 g0:
     if (searchPool->nodes[0].children[childSlotIndex] != 0) {
-        *(volatile s32 *)(gWorldMap + 0x7df4) = 1;
-        gWorldMap[0x7e18] = searchPool->nodes[0].children[childSlotIndex]->edgeIndex;
+        *(volatile s32 *)&gWorldMap->routeSearchDepth = 1;
+        gWorldMap->searchRouteEdges[0] = searchPool->nodes[0].children[childSlotIndex]->edgeIndex;
         WorldMap_SelectShortestRoute(searchPool->nodes[0].children[childSlotIndex], destinationPointIndex);
     }
     childSlotIndex++;

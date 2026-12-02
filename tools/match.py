@@ -11,8 +11,10 @@
                                   aligning both listings (0 = MATCH); use it
                                   to rank variants in order/permutation searches
     match.py add FUNC...          register each FUNC's source as a complete delinks file
-    match.py add-unit SRC [FUNC...] [--data-range SECTION START_SYMBOL END_SYMBOL]
+    match.py add-unit SRC [FUNC...] [--data-range SECTION START END]
                                   verify and register contiguous functions and/or data
+    match.py type-data SRC SYMBOL KIND
+                                  verify and record a fixed-size DSD data kind
     match.py args FUNC [SRC]      per call: registers the ROM sets up, what the
                                   callee reads, and the draft's argument counts
     match.py diff FUNC [SRC]      kind of difference left: size, pool, registers,
@@ -83,6 +85,19 @@ def module_dirs():
 
 
 SYM_RE = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
+DATA_TYPE_RE = re.compile(r"(byte|short|word)(?:\[(0x[0-9a-fA-F]+|[0-9]+)\])?")
+DATA_WIDTHS = {"byte": 1, "short": 2, "word": 4}
+
+
+def data_kind_size(kind: str) -> int | None:
+    """Return the DSD primitive size, including zero, or None for an unknown size."""
+    found = DATA_TYPE_RE.fullmatch(kind)
+    if found is None:
+        return None
+    element, length = found.groups()
+    count = int(length, 16 if length.startswith("0x") else 10) if length else 1
+    size = DATA_WIDTHS[element] * count
+    return size if size <= 0xffffffff else None
 
 
 _SYMS: dict[str, Sym] | None = None
@@ -103,13 +118,14 @@ def _load_symbols() -> dict[str, Sym]:
             if not m:
                 continue
             name, kind, opts, addr = m.group(1), m.group(2), m.group(3) or "", int(m.group(4), 16)
-            size = 0
+            size = (data_kind_size(opts) or 0) if kind == "data" else 0
             mode = ""
-            for o in opts.split(","):
-                if o.startswith("size="):
-                    size = int(o[5:], 16)
-                elif o in ("arm", "thumb"):
-                    mode = o
+            if kind != "data":
+                for o in opts.split(","):
+                    if o.startswith("size="):
+                        size = int(o[5:], 16)
+                    elif o in ("arm", "thumb"):
+                        mode = o
             out.setdefault(name, Sym(name, mod, addr, size, kind, mode))
     return out
 
@@ -123,6 +139,14 @@ def load_relocs(module: str) -> dict[int, tuple[str, int]]:
         if m:
             out[int(m.group(1), 16)] = (m.group(2), int(m.group(3), 16))
     return out
+
+
+@functools.lru_cache(maxsize=None)
+def load_linker_constants(module: str) -> dict[int, str]:
+    path = dict(module_dirs())[module] / "relocs.txt"
+    return {int(address, 16): name for address, name in re.findall(
+        r"^from:0x([0-9a-f]+) kind:link_time_const\(([A-Za-z_][A-Za-z0-9_]*)\)$",
+        path.read_text(), re.M)}
 
 
 @functools.lru_cache(maxsize=None)
@@ -335,6 +359,7 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
     base, image = module_image(sym.module)
     orig = image[sym.addr - base:sym.addr - base + sym.size]
     orig_relocs = load_relocs(sym.module)
+    linker_constants = load_linker_constants(sym.module)
 
     if obj is not None:
         data, sections, osyms, relocs = read_elf(obj)
@@ -431,6 +456,23 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
                 bad_offsets.add(off)
     for off in range(0, n, step):
         addr = sym.addr + off
+        linker_name = linker_constants.get(addr)
+        if linker_name is not None:
+            relocation = our_rel.get(off)
+            if relocation is None or relocation[0] != 2 or relocation[1]["shndx"] != 0 \
+                    or relocation[1]["name"] != linker_name or off + 4 > n:
+                problems.append(f"{addr:#x}: expected an absolute relocation to linker symbol {linker_name}")
+                bad_offsets.add(off)
+            else:
+                addend = relocation[2]
+                if addend is None:
+                    addend, = struct.unpack_from("<I", ours, off)
+                if addend != 0:
+                    problems.append(f"{addr:#x}: unexpected addend for linker symbol {linker_name}")
+                    bad_offsets.add(off)
+            continue
+        if sym.mode == "thumb" and addr - 2 in linker_constants:
+            continue
         if sym.mode == "thumb" and off - 2 in our_rel and our_rel[off - 2][0] in THUMB_BRANCH_RELOCS:
             continue  # the branch check above includes both halfwords
         if off in our_rel:
@@ -621,7 +663,8 @@ def grouped_c_sources() -> dict[str, list[str]]:
 def matched_functions() -> set[str]:
     """Functions with a registered source: the file's own name, plus every
     function inside the .text range of a file that holds more than one
-    (src/main/func_020aa33c.c holds func_020aa2b8 too)."""
+    (src/main/MenuGraphics_UpdateSubDisplayTransitionState.c
+    holds MenuGraphics_UploadSubObjPaletteWithConditionalRelease too)."""
     done = set()
     wide = []
     syms = load_symbols()
@@ -829,6 +872,9 @@ def main(argv):
     elif op == "add-unit":
         import matchunit
         return matchunit.main(argv[1:])
+    elif op == "type-data":
+        import matchunit
+        return matchunit.type_data_main(argv[1:])
     elif op == "remove":
         remove(argv[1])
     elif op == "diff":

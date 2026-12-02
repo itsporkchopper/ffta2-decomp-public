@@ -1,17 +1,15 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *JobLabel_GetUnitTypes(s32 idx)
+JobLabelUnitTypes *JobLabel_GetUnitTypes(s32 jobLabelId)
 {
-    u8 *t = SystemData_GetTable(36);
-    if (t == 0) {
+    JobLabelUnitTypes *jobLabelTable = SystemData_GetTable(SYSTEM_DATA_JOB_LABEL);
+    if (jobLabelTable == 0) {
         return 0;
     }
-    if (idx < 0) {
-        idx = 0;
-    } else if (idx > 57) {
-        idx = 57;
+    if (jobLabelId < 0) {
+        jobLabelId = 0;
+    } else if (jobLabelId > 57) {
+        jobLabelId = 57;
     }
-    return t + (idx) * 4;
+    return &jobLabelTable[jobLabelId];
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void UiWindow_IsDefaultNumberAnimationComplete(void);
+extern BOOL UiWindow_IsDefaultNumberAnimationComplete(void);
 
-void EventScript_PollDefaultNumberAnimation(void)
+BOOL EventScript_PollDefaultNumberAnimation(void)
 {
-    UiWindow_IsDefaultNumberAnimationComplete();
+    return UiWindow_IsDefaultNumberAnimationComplete();
 }

@@ -1,0 +1,73 @@
+# Every scene command once.
+gradient 0 0 640 360 #283a5c #10121e smooth
+fill 0 0 640 18 #100e14d0
+text 6 1 400 16 "UI kit primitives" ink=14 shadow
+outline 4 22 632 316 #ffffff30 t=1
+line 4 180 636 180 #ffffff20
+
+origin 8 26
+frame 0 0 100 60 style=framed title=2
+frame 106 0 100 60 style=full color=#3fa8e0 alpha=19
+frame 212 0 100 60 style=list
+frame 318 0 100 60 style=plain palette=0
+frame 424 0 100 60 style=mirror
+frame 530 0 90 60 style=framed scale=0xa00
+message 0 66 200
+message 210 66 200 right
+textbox 420 70 200 40 "A {color:9}text box{color:0} with {A}" center
+text 10 76 170 48 "Wrapped message text in block 8." ink=8 wrap valign=top
+more 100 116
+
+origin 8 164
+piece 0 0 com_signal 12
+piece 30 0 com_signal 12 flip=x alpha=128
+piece 60 0 com_signal 12 tint=#ff8080 w=40 h=40
+slice 110 0 120 12 Hensei_4bit 24 8 8
+face 240 -30 64 80 3
+face 310 -30 64 80 3 flip center
+item 380 0 1
+itemrow 400 0 160 16 2 ink=9
+unit 570 -10 4
+status 0 26 0
+status 18 26 5
+button 40 26 A
+button 58 26 START device=keyboard
+button 100 26 X device=playstation
+number 130 28 large 1234
+number 180 28 medium 56 digits=4 zero
+number 230 28 small 789
+number 270 28 party 42
+number 300 26 battle 99
+number 340 26 save 7
+gauge 0 50 100 5 40 100 #5adc78 #000000a0
+gaugeart 110 48 0 65
+forecast 200 44 70
+vgauge 280 44 50
+scrollbar 310 44 70 4 16 6
+cursor 340 70
+cursor 360 70 grid
+indicator 380 56 selected
+indicator 396 56 disabled
+arrow 420 56
+arrow 436 56 down
+pagearrow 460 56
+pagearrow 490 56 left
+tabs 0 96 300 16 1 "First" "Second" "{msg:9131}"
+label 420 76 200 16 "Label" "Value" valueink=9
+dim 420 96 200 20 alpha=10
+brightness 420 120 200 20 6
+
+origin 0 0
+list 8 290 150 48 selected=0 visible=2 noscroll
+  row "Alpha" "1"
+  row "Beta" "2" disabled
+layout shop_menu 3 170 270 origin
+  set 63 items=12 select=1
+clip 500 200 100 40
+fill 0 0 640 360 #ffffff18
+clip off
+hints 0 344 640 16 device=ds left
+  hint A "Confirm"
+  hint B "Back"
+  hint L "Prev"
+  hint R "Next"

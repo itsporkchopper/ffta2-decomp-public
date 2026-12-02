@@ -1,9 +1,9 @@
-#include "types.h"
-extern u8 *ItemData_GetRecord(void);
-s32 ItemData_IsCategoryOneTypeTwentySix(u32 id)
+#include "item_data.h"
+
+s32 ItemData_IsCategoryOneTypeTwentySix(u32 itemId)
 {
-    u8 *p;
-    if (id < 1 || id > 0x19b) return 0;
-    p = ItemData_GetRecord();
-    return p[6] == 1 && *(u16 *)p == 0x1a;
+    ItemDataRecord *itemData;
+    if (itemId < 1 || itemId > 0x19b) return 0;
+    itemData = ItemData_GetRecord(itemId);
+    return itemData->equipLocation == ITEM_LOCATION_01 && itemData->type == ITEM_TYPE_1A;
 }

@@ -1,19 +1,12 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct T {
-    u8 pad[0x10];
-    u8 f10;
-    u8 f11;
-    u16 f12;
-    u8 f14;
-} T;
+extern UnitActorCommand *UnitActor_EnqueueCommand(void *, void *);
 
-extern T *UnitActor_EnqueueCommand(void *, void *);
-
-void UnitActor_QueuePaletteUpdatesEnabled(void *a, void *b, u8 c)
+void UnitActor_QueuePaletteUpdatesEnabled(void *manager, void *actor, u8 enabled)
 {
-    T *t = UnitActor_EnqueueCommand(a, b);
-    t->f10 = 0xb;
-    t->f12 = 1;
-    t->f14 = c;
+    UnitActorCommand *command = UnitActor_EnqueueCommand(manager, actor);
+    command->kind = UNIT_ACTOR_COMMAND_KIND_PALETTE_UPDATES_ENABLED;
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
+    command->paletteUpdates.enabled = enabled;
 }

@@ -2,21 +2,21 @@
 
 typedef struct {
     u8 pad0[0x1c];
-    s32 f1c, f20, f24, f28, f2c, f30;
-    u16 f34;
-} T;
+    s32 xOrigin, xDotSize, xDotSizeReciprocal, yOrigin, yDotSize, yDotSizeReciprocal;
+    u16 calibrationEnabled;
+} TouchPanelSdkState;
 
-typedef struct { s16 a, b, c, d; } P;
+typedef struct { s16 xOrigin, yOrigin, xDotSize, yDotSize; } TPCalibrateParam;
 
-extern T gTouchPanelSdkState;
+extern TouchPanelSdkState gTouchPanelSdkState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 
-static inline void setdiv(u32 n, u32 d)
+static inline void setdiv(u32 numerator, u32 denominator)
 {
     *(vu16 *)0x4000280 = 0;
-    *(vu32 *)0x4000290 = n;
-    *(volatile u64 *)0x4000298 = d;
+    *(vu32 *)0x4000290 = numerator;
+    *(volatile u64 *)0x4000298 = denominator;
 }
 static inline void waitdiv(void)
 {
@@ -28,34 +28,34 @@ static inline s32 divres(void)
     waitdiv();
     return *(volatile s32 *)0x40002a0;
 }
-void TP_SetCalibrateParam(P *p)
+void TP_SetCalibrateParam(TPCalibrateParam *calibrationParameters)
 {
-    u32 s;
-    if (p == 0) {
-        gTouchPanelSdkState.f34 = 0;
+    u32 savedInterruptState;
+    if (calibrationParameters == 0) {
+        gTouchPanelSdkState.calibrationEnabled = 0;
         return;
     }
-    s = OS_DisableInterrupts();
-    if (p->c != 0) {
-        setdiv(0x10000000, (u32)p->c);
-        gTouchPanelSdkState.f1c = p->a;
-        gTouchPanelSdkState.f20 = p->c;
-        gTouchPanelSdkState.f24 = divres();
+    savedInterruptState = OS_DisableInterrupts();
+    if (calibrationParameters->xDotSize != 0) {
+        setdiv(0x10000000, (u32)calibrationParameters->xDotSize);
+        gTouchPanelSdkState.xOrigin = calibrationParameters->xOrigin;
+        gTouchPanelSdkState.xDotSize = calibrationParameters->xDotSize;
+        gTouchPanelSdkState.xDotSizeReciprocal = divres();
     } else {
-        gTouchPanelSdkState.f1c = 0;
-        gTouchPanelSdkState.f20 = 0;
-        gTouchPanelSdkState.f24 = 0;
+        gTouchPanelSdkState.xOrigin = 0;
+        gTouchPanelSdkState.xDotSize = 0;
+        gTouchPanelSdkState.xDotSizeReciprocal = 0;
     }
-    if (p->d != 0) {
-        setdiv(0x10000000, (u32)p->d);
-        gTouchPanelSdkState.f28 = p->b;
-        gTouchPanelSdkState.f2c = p->d;
-        gTouchPanelSdkState.f30 = divres();
+    if (calibrationParameters->yDotSize != 0) {
+        setdiv(0x10000000, (u32)calibrationParameters->yDotSize);
+        gTouchPanelSdkState.yOrigin = calibrationParameters->yOrigin;
+        gTouchPanelSdkState.yDotSize = calibrationParameters->yDotSize;
+        gTouchPanelSdkState.yDotSizeReciprocal = divres();
     } else {
-        gTouchPanelSdkState.f28 = 0;
-        gTouchPanelSdkState.f2c = 0;
-        gTouchPanelSdkState.f30 = 0;
+        gTouchPanelSdkState.yOrigin = 0;
+        gTouchPanelSdkState.yDotSize = 0;
+        gTouchPanelSdkState.yDotSizeReciprocal = 0;
     }
-    OS_RestoreInterrupts(s);
-    gTouchPanelSdkState.f34 = 1;
+    OS_RestoreInterrupts(savedInterruptState);
+    gTouchPanelSdkState.calibrationEnabled = 1;
 }

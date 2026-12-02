@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 Unit_UsesThreeByThreeFootprint(s32 unit);
-extern s32 Battle_CollectFilteredDiamondTiles(u8 *tilePairsOut, s32 unit, s32 radiusTiles, s32 heightDifferenceLimit, s32 centerTileX, s32 centerTileY, s32 p, s32 q);
+extern s32 Battle_CollectFilteredDiamondTiles(u8 *tilePairsOut, s32 unit, s32 radiusTiles, s32 heightDifferenceLimit, s32 centerTileX, s32 centerTileY, s32 includeFootprintTiles, s32 mapObjectPlacementTargeting);
 extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
 extern s32 Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
 extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);

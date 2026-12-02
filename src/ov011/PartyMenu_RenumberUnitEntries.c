@@ -1,33 +1,26 @@
-#include "types.h"
+#include "party_menu.h"
 
 typedef struct {
     u8 pad0[9];
-    u8 b9;
-} Q;
+    u8 entryNumber;
+} PartyMenuUnitRecordView;
 
 typedef struct {
-    Q *q;
-} P;
+    PartyMenuUnitRecordView *record;
+} PartyMenuUnitEntryView;
 
-typedef struct {
-    u8 pad0[8];
-    P *arr[1];
-    u8 pad0c[0x608 - 0xc];
-    s8 cnt;
-} Self;
+extern void ItemInfo_RequestRefresh(PartyMenuContext *);
 
-extern void ItemInfo_RequestRefresh(Self *);
-
-void PartyMenu_RenumberUnitEntries(Self *self) {
+void PartyMenu_RenumberUnitEntries(PartyMenuContext *self) {
     s32 i = 0;
     goto c;
 b:
     {
-        P *p = self->arr[i];
+        PartyMenuUnitEntryView *unitEntry = (PartyMenuUnitEntryView *)self->entries[i];
         i++;
-        p->q->b9 = i;
+        unitEntry->record->entryNumber = i;
     }
 c:
-    if (i < self->cnt) goto b;
+    if (i < self->entryCount) goto b;
     ItemInfo_RequestRefresh(self);
 }

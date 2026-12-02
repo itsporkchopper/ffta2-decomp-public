@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 UiWindow_QueryRequestLifecycleCode(void *p);
+extern s32 UiWindow_QueryRequestLifecycleCode(void *requestWindow);
 
-s32 UiWindow_CanReopenTextRequest(void *p)
+s32 UiWindow_CanReopenTextRequest(void *requestWindow)
 {
-    if (p == 0) return 0;
-    switch (UiWindow_QueryRequestLifecycleCode(p)) {
+    if (requestWindow == 0) return 0;
+    switch (UiWindow_QueryRequestLifecycleCode(requestWindow)) {
     case 0:
     case 1:
     case 6:

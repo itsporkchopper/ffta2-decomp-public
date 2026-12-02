@@ -19,7 +19,7 @@ typedef struct {
 
 extern G gItemMenuControlStateStorage;
 
-extern void UiWindow_RequestNumericWindowCloseByKind(s32 a);
+extern void UiWindow_RequestNumericWindowCloseByKind(s32 displayType);
 
 void UiWindow_RequestComparisonNumberClose(void)
 {

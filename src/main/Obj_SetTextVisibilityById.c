@@ -1,14 +1,10 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-extern void Obj_SetTextVisibility(Obj *o, s32 a);
-void Obj_SetTextVisibilityById(s32 id, s32 a)
+extern void Obj_SetTextVisibility(ObjWindow *window, s32 visible);
+void Obj_SetTextVisibilityById(s32 objectId, s32 visible)
 {
-    Obj *o = Obj_FindById(id);
-    if (o == 0) return;
-    Obj_SetTextVisibility(o, a);
+    ObjWindow *object = Obj_FindById(objectId);
+    if (object == 0) return;
+    Obj_SetTextVisibility(object, visible);
 }

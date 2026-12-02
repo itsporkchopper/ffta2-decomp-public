@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { s32 f0; s32 chan; } G;
+typedef struct { s32 f0; s32 chan; } GxDisplayState;
 
-extern G gGxDisplayState;
+extern GxDisplayState gGxDisplayState;
 extern u16 gGxSavedDisplayMode[];
 extern void GX_InitGXState(void);
 extern s32 OS_GetLockID(void);
@@ -12,7 +12,7 @@ extern void MIi_CpuClear32(u32, u32, u32);
 
 void GX_Init(void)
 {
-    s32 r;
+    s32 lockId;
 
     *(volatile u16 *)0x04000304 |= 0x8000;
     *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0xe | 0x200;
@@ -20,11 +20,11 @@ void GX_Init(void)
     GX_InitGXState();
     if (gGxSavedDisplayMode[1] == 0) {
         do {
-            r = OS_GetLockID();
-            if (r == -3) {
+            lockId = OS_GetLockID();
+            if (lockId == -3) {
                 OS_Terminate();
             }
-            gGxSavedDisplayMode[1] = r;
+            gGxSavedDisplayMode[1] = lockId;
         } while (gGxSavedDisplayMode[1] == 0);
     }
     *(volatile u16 *)0x04000004 = 0;

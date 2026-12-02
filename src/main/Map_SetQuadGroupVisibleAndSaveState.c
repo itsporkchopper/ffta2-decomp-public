@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct { u32 p0 : 16; u32 f16 : 2; u32 p18 : 1; u32 f19 : 1; u32 f20 : 1; } F;
+typedef struct { u32 p0 : 16; u32 animationCommand : 2; u32 p18 : 1; u32 quadGroupVisible : 1; u32 isSaved : 1; } SavedAnimationStateView;
 
-extern void Map_SetQuadGroupVisible(s32);
-extern F *Map_GetSavedAnimationStateByIndex(s32);
+extern void Map_SetQuadGroupVisible(s32, s32 visible);
+extern SavedAnimationStateView *Map_GetSavedAnimationStateByIndex(s32);
 
-void Map_SetQuadGroupVisibleAndSaveState(s32 a, s32 b)
+void Map_SetQuadGroupVisibleAndSaveState(s32 quadGroupIndex, s32 visible)
 {
-    F *p;
-    Map_SetQuadGroupVisible(a);
-    p = Map_GetSavedAnimationStateByIndex(a);
-    p->f19 = (b != 0);
-    p->f16 = 2;
-    p->f20 = 1;
+    SavedAnimationStateView *savedState;
+    Map_SetQuadGroupVisible(quadGroupIndex, visible);
+    savedState = Map_GetSavedAnimationStateByIndex(quadGroupIndex);
+    savedState->quadGroupVisible = (visible != 0);
+    savedState->animationCommand = 2;
+    savedState->isSaved = 1;
 }

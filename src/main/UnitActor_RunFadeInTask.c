@@ -1,37 +1,26 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct Q {
-    u8 pad[0x12];
-    u16 flags;
-} Q;
-
-typedef struct O {
-    u8 pad[0x5a];
-    u8 alpha;
-    u8 pad2[0xc4 - 0x5b];
-    Q *commandHead;
-} O;
-
-typedef struct X {
-    O *actor;
+typedef struct FadeContext {
+    UnitActor *actor;
     u32 stepCount;
-} X;
+} FadeContext;
 
-typedef struct S {
+typedef struct TaskYieldAccess {
     u8 pad[8];
-    X *context;
+    FadeContext *context;
     void (*yield)(s32);
-} S;
+} TaskYieldAccess;
 
-extern void UnitActor_SetVisible(O *, s32);
-extern void UnitActor_SetAnimationPaused(O *, s32);
-extern void UnitActor_SetAlpha(O *, u8);
+extern void UnitActor_SetVisible(UnitActor *, s32);
+extern void UnitActor_SetAnimationPaused(UnitActor *, s32);
+extern void UnitActor_SetAlpha(UnitActor *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
-void UnitActor_RunFadeInTask(S *task)
+void UnitActor_RunFadeInTask(TaskYieldAccess *task)
 {
-    X *fadeContext = task->context;
+    FadeContext *fadeContext = task->context;
     s32 alphaFx12 = fadeContext->actor->alpha << 12;
     s32 alphaStepFx12;
     u32 i;

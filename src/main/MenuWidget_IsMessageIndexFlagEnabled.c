@@ -1,20 +1,18 @@
-#include "types.h"
+#include "entry_data.h"
 
-typedef struct { u16 f0; u16 f2; } R;
-extern R *SystemData_GetMessageIndexRecord(void);
 extern s32 SaveData_GetFlag(u32);
 
-s32 MenuWidget_IsMessageIndexFlagEnabled(s32 a)
+s32 MenuWidget_IsMessageIndexFlagEnabled(s32 messageIndex)
 {
-    u32 h;
-    s32 f;
-    if (a == 0) return 0;
-    h = SystemData_GetMessageIndexRecord()->f2;
-    f = 0;
-    if (h != 0) {
-        if (SaveData_GetFlag(h) == 0) return 0;
-        f = 1;
+    u32 requiredSaveFlagId;
+    s32 requiredFlagSet;
+    if (messageIndex == 0) return 0;
+    requiredSaveFlagId = SystemData_GetMessageIndexRecord(messageIndex)->requiredSaveFlagId;
+    requiredFlagSet = 0;
+    if (requiredSaveFlagId != 0) {
+        if (SaveData_GetFlag(requiredSaveFlagId) == 0) return 0;
+        requiredFlagSet = 1;
     }
-    if (f == 0) return 0;
+    if (requiredFlagSet == 0) return 0;
     return 1;
 }

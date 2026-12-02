@@ -1,10 +1,9 @@
-#include "types.h"
-typedef struct { u32 polygonMode; u8 alpha; u8 p5[7]; u32 textureFormat, f10, textureWidthCode, textureHeightCode, f1c, f20, f24, textureAddress, paletteFormat, paletteAddress; } MapCursorTileMaterialView;
+#include "graphics_quad_material.h"
 typedef struct { u16 b0 : 1; u16 r : 15; } W;
 typedef struct { s16 baseDepth; u16 largerDepthBias : 1; } MapCursorTileMergeCellView;
 typedef struct { s16 x, y; u16 textureU, textureV, vertexColor; u8 fa, bandCount; u32 textureUFlipControl; MapCursorTileMergeCellView mergeCells[4][2]; } MapCursorTileMergeBlockView;
 typedef struct { u8 rightEdgeMask : 4; u8 largerDepthBiasMask : 4; } MapCursorTileNibbleView;
-extern s32 Map_ConfigureCursorTileTexture(MapCursorTileMaterialView *);
+extern s32 Map_ConfigureCursorTileTexture(GraphicsQuadMaterial *);
 extern s32 Map_GetTileHeight(s32, s32);
 extern void Map_TileToWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern void *Map_GetCell(void *, s32, s32);
@@ -15,7 +14,7 @@ extern void Map_EmitMergedTileQuads(s32, MapCursorTileMergeBlockView *, s32);
 #pragma opt_loop_invariants off
 void Map_DrawTileGeometry(u8 *tileCoordinates, void *tileDataSection)
 {
-    MapCursorTileMaterialView tileMaterial;
+    GraphicsQuadMaterial tileMaterial;
     MapCursorTileMergeBlockView mergeBlock;
     s16 worldX;
     s16 worldHeight;
@@ -26,9 +25,9 @@ void Map_DrawTileGeometry(u8 *tileCoordinates, void *tileDataSection)
     u8 bandIndex;
     s32 tileY;
     if (Map_ConfigureCursorTileTexture(&tileMaterial) == 0) return;
-    *(vu32 *)0x40004a8 = (tileMaterial.textureAddress >> 3) | (tileMaterial.textureFormat << 26) | (tileMaterial.f10 << 30) | (tileMaterial.textureWidthCode << 20) | (tileMaterial.textureHeightCode << 23) | (tileMaterial.f1c << 16) | (tileMaterial.f20 << 18) | (tileMaterial.f24 << 29);
-    *(vu32 *)0x40004ac = tileMaterial.paletteAddress >> (4 - (tileMaterial.paletteFormat == 2));
-    *(vu32 *)0x40004a4 = (tileMaterial.alpha << 16) | ((tileMaterial.polygonMode << 4) | 0xc0);
+    *(vu32 *)0x40004a8 = (tileMaterial.textureBaseByteOffset >> 3) | (tileMaterial.textureFormat << 26) | (tileMaterial.textureCoordinateGenerationMode << 30) | (tileMaterial.textureWidthCode << 20) | (tileMaterial.textureHeightCode << 23) | (tileMaterial.textureRepeatMode << 16) | (tileMaterial.textureFlipMode << 18) | (tileMaterial.transparentPaletteZero << 29);
+    *(vu32 *)0x40004ac = tileMaterial.paletteBaseByteOffset >> (4 - (tileMaterial.paletteAddressFormat == 2));
+    *(vu32 *)0x40004a4 = (tileMaterial.polygonAlpha << 16) | ((tileMaterial.polygonMode << 4) | 0xc0);
     *(vu32 *)0x4000480 = 0x7fff;
     tileY = tileCoordinates[1];
     res = Map_GetTileHeight(tileCoordinates[0], tileY);

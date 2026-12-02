@@ -1,24 +1,23 @@
-#include "types.h"
-typedef struct { u8 a, b, c, d; } E;
-void UnitActor_ConvertPathToAirborneCommands(void *unused, u8 *b)
+#include "unit_actor_movement.h"
+void UnitActor_ConvertPathToAirborneCommands(void *unused, u8 *movementCommands)
 {
-    E *p;
+    UnitActorMovementCommand *command;
     s32 i;
-    b[1] = 0x10;
-    p = (E *)(b + 4);
+    movementCommands[1] = 0x10;
+    command = (UnitActorMovementCommand *)(movementCommands + 4);
     i = 0;
     goto cond;
 body:
-    p->b = 0x11;
-    p++;
+    command->opcode = 0x11;
+    command++;
     i++;
 cond:
-    if (p->b != 0xff) goto body;
+    if (command->opcode != 0xff) goto body;
     if (i > 1) {
-        ((u8 *)p)[-3] = 0x12;
+        command[-1].opcode = 0x12;
         return;
     }
-    p[1] = p[0];
-    p->b = 0x12;
-    p[1].b = 0xff;
+    command[1] = command[0];
+    command->opcode = 0x12;
+    command[1].opcode = 0xff;
 }

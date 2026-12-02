@@ -8,7 +8,7 @@ void Array_SortRecordsWithWorkspace(s32 *workspace, u8 *base, s32 recordSize, s3
 {
     s32 lo = 0;
     s32 hi;
-    s32 top = 0;
+    s32 stackDepth = 0;
     s32 *upperBounds = workspace + 12;
     s32 i, j, k, pivotOffset, upperSpan, lowerSpan;
     u8 *pa, *pb;
@@ -16,10 +16,10 @@ void Array_SortRecordsWithWorkspace(s32 *workspace, u8 *base, s32 recordSize, s3
     hi = recordCount - 1;
 loop:
     if (hi - lo <= 10) {
-        if (top == 0) goto done;
-        top--;
-        lo = workspace[top];
-        hi = upperBounds[top];
+        if (stackDepth == 0) goto done;
+        stackDepth--;
+        lo = workspace[stackDepth];
+        hi = upperBounds[stackDepth];
     }
     i = lo;
     pivotOffset = recordSize * ((lo + hi) / 2);
@@ -55,16 +55,16 @@ part:
     lowerSpan = i - lo;
     if (lowerSpan > upperSpan) {
         if (lowerSpan > 10) {
-            workspace[top] = lo;
-            upperBounds[top] = i - 1;
-            top++;
+            workspace[stackDepth] = lo;
+            upperBounds[stackDepth] = i - 1;
+            stackDepth++;
         }
         lo = j + 1;
     } else {
         if (upperSpan > 10) {
-            workspace[top] = j + 1;
-            upperBounds[top] = hi;
-            top++;
+            workspace[stackDepth] = j + 1;
+            upperBounds[stackDepth] = hi;
+            stackDepth++;
         }
         hi = i - 1;
     }

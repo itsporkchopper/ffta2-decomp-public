@@ -4,16 +4,16 @@ typedef struct {
     u8 pad0[4];
     u8 *f4;
     u8 pad8[0x14];
-    u8 f1c[0x10];
-    u8 f2c;
-    u8 f2d;
+    u8 fader[0x10];
+    u8 state;
+    u8 commandFinished;
     u8 f2e;
-    u8 f2f;
-    u32 f30;
+    u8 startPending;
+    u32 commandTag;
     u8 pad34[8];
-    u8 f3c;
+    u8 playerNo;
     u8 f3d;
-    s16 f3e;
+    s16 appliedVolume;
     u8 f40;
     u8 f41;
 } Ch;
@@ -22,64 +22,64 @@ extern u8 gNnsSequencePriorityList[];
 extern const s16 SNDi_DecibelTable[];
 extern u32 SND_GetPlayerStatus(void);
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
-extern u32 SND_IsFinishedCommandTag(u32 a);
-extern void NnsSeqPlayer_ReleaseState(Ch *c);
-extern void NNSi_SndFaderUpdate(void *p);
-extern s32 NNSi_SndFaderGet(void *p);
-extern void SND_SetPlayerVolume(u32 a, s32 b);
-extern u32 NNSi_SndFaderIsFinished(void *p);
+extern u32 SND_IsFinishedCommandTag(u32 n);
+extern void NnsSeqPlayer_ReleaseState(Ch *state);
+extern void NNSi_SndFaderUpdate(void *fader);
+extern s32 NNSi_SndFaderGet(void *fader);
+extern void SND_SetPlayerVolume(u32 playerId, s32 volume);
+extern u32 NNSi_SndFaderIsFinished(void *fader);
 extern void NnsSeqPlayer_ForceStopSequence(Ch *c);
-extern void SND_StartPreparedSeq(u32 a);
+extern void SND_StartPreparedSeq(u32 playerNo);
 
 void NNSi_SndPlayerMain(void)
 {
-    u32 mask;
-    Ch *c;
-    Ch *next;
-    s32 v;
-    s32 lim = -0x8000;
+    u32 playerStatusMask;
+    Ch *seqPlayer;
+    Ch *nextSeqPlayer;
+    s32 volume;
+    s32 minVolume = -0x8000;
 
-    mask = SND_GetPlayerStatus();
-    c = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
-    if (c == 0) {
+    playerStatusMask = SND_GetPlayerStatus();
+    seqPlayer = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
+    if (seqPlayer == 0) {
         return;
     }
     do {
-        next = NNS_FndGetNextListObject(gNnsSequencePriorityList, c);
-        if (c->f2d == 0) {
-            if (SND_IsFinishedCommandTag(c->f30) != 0) {
-                c->f2d = 1;
+        nextSeqPlayer = NNS_FndGetNextListObject(gNnsSequencePriorityList, seqPlayer);
+        if (seqPlayer->commandFinished == 0) {
+            if (SND_IsFinishedCommandTag(seqPlayer->commandTag) != 0) {
+                seqPlayer->commandFinished = 1;
             }
         }
-        if (c->f2d != 0 && !(mask & (1 << c->f3c))) {
-            NnsSeqPlayer_ReleaseState(c);
+        if (seqPlayer->commandFinished != 0 && !(playerStatusMask & (1 << seqPlayer->playerNo))) {
+            NnsSeqPlayer_ReleaseState(seqPlayer);
         } else {
-            s32 b, d, a, e;
-            NNSi_SndFaderUpdate(c->f1c);
-            b = SNDi_DecibelTable[c->f41];
-            d = SNDi_DecibelTable[c->f40];
-            a = SNDi_DecibelTable[c->f4[0x20]];
-            e = NNSi_SndFaderGet(c->f1c);
-            v = SNDi_DecibelTable[e >> 8] + (a + (d + b));
-            if (v < lim) {
-                v = lim;
-            } else if (v > 0x7fff) {
-                v = 0x7fff;
+            s32 b, d, a, faderValue;
+            NNSi_SndFaderUpdate(seqPlayer->fader);
+            b = SNDi_DecibelTable[seqPlayer->f41];
+            d = SNDi_DecibelTable[seqPlayer->f40];
+            a = SNDi_DecibelTable[seqPlayer->f4[0x20]];
+            faderValue = NNSi_SndFaderGet(seqPlayer->fader);
+            volume = SNDi_DecibelTable[faderValue >> 8] + (a + (d + b));
+            if (volume < minVolume) {
+                volume = minVolume;
+            } else if (volume > 0x7fff) {
+                volume = 0x7fff;
             }
-            if (v != c->f3e) {
-                SND_SetPlayerVolume(c->f3c, v);
-                c->f3e = v;
+            if (volume != seqPlayer->appliedVolume) {
+                SND_SetPlayerVolume(seqPlayer->playerNo, volume);
+                seqPlayer->appliedVolume = volume;
             }
-            if (c->f2c == 2) {
-                if (NNSi_SndFaderIsFinished(c->f1c) != 0) {
-                    NnsSeqPlayer_ForceStopSequence(c);
+            if (seqPlayer->state == 2) {
+                if (NNSi_SndFaderIsFinished(seqPlayer->fader) != 0) {
+                    NnsSeqPlayer_ForceStopSequence(seqPlayer);
                 }
             }
-            if (c->f2f != 0) {
-                SND_StartPreparedSeq(c->f3c);
-                c->f2f = 0;
+            if (seqPlayer->startPending != 0) {
+                SND_StartPreparedSeq(seqPlayer->playerNo);
+                seqPlayer->startPending = 0;
             }
         }
-        c = next;
-    } while (next != 0);
+        seqPlayer = nextSeqPlayer;
+    } while (nextSeqPlayer != 0);
 }

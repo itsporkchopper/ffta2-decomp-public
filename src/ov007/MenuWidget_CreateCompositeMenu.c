@@ -1,23 +1,23 @@
-#include "types.h"
-typedef struct { s32 b0 : 1; s32 b1 : 1; } MenuWidgetCompositeInputFlags;
-typedef struct { u32 b0 : 1; u32 b1 : 1; } MenuWidgetCompositeInitFlags;
-typedef struct { u8 a; u8 pad; u16 b; MenuWidgetCompositeInitFlags flags; } MenuWidgetCompositeInitStorage;
-typedef struct { u32 x; MenuWidgetCompositeInitStorage *initArgs; u32 c; } MenuWidgetCompositeCreateMessage;
+#include "menu_widget_kinds.h"
+typedef struct { s32 hitRegionEnabled : 1; s32 contentPanelOnly : 1; } MenuWidgetCompositeInputFlags;
+typedef struct { u32 hitRegionEnabled : 1; u32 contentPanelOnly : 1; } MenuWidgetCompositeInitFlags;
+typedef struct { u8 menuKind; u8 pad; u16 contentId; MenuWidgetCompositeInitFlags flags; } MenuWidgetCompositeInitStorage;
+typedef struct { u32 x; MenuWidgetCompositeInitStorage *initArgs; u32 initialPageSelection; } MenuWidgetCompositeCreateMessage;
 extern void MenuWidget_HandleCompositeMenuMessage(void);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-void MenuWidget_CreateCompositeMenu(u8 a, u16 b, MenuWidgetCompositeInputFlags *inputFlags, u32 c)
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
+MenuWidgetCompositeMenu *MenuWidget_CreateCompositeMenu(u8 menuKind, u16 contentId, MenuWidgetCompositeInputFlags *inputFlags, u32 initialPageSelection)
 {
     MenuWidgetCompositeInitStorage initStorage;
     MenuWidgetCompositeCreateMessage createMessage;
     MI_CpuFill8(&initStorage, 0, 8);
-    initStorage.a = a;
-    initStorage.b = b;
+    initStorage.menuKind = menuKind;
+    initStorage.contentId = contentId;
     if (inputFlags != 0) {
-        initStorage.flags.b0 = inputFlags->b0;
-        initStorage.flags.b1 = inputFlags->b1;
+        initStorage.flags.hitRegionEnabled = inputFlags->hitRegionEnabled;
+        initStorage.flags.contentPanelOnly = inputFlags->contentPanelOnly;
     }
     createMessage.initArgs = &initStorage;
-    createMessage.c = c;
-    UiObj_Create(0, 0x104, MenuWidget_HandleCompositeMenuMessage, &createMessage);
+    createMessage.initialPageSelection = initialPageSelection;
+    return UiObj_Create(0, sizeof(MenuWidgetCompositeMenu), MenuWidget_HandleCompositeMenuMessage, &createMessage);
 }

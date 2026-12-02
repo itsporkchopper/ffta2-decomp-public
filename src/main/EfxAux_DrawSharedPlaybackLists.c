@@ -1,39 +1,50 @@
 #include "types.h"
 
-typedef struct Node {
+typedef struct EfxAuxPlaybackNodeView {
     u32 f0;
-    struct Node *next;
-    u32 f8;
-} Node;
+    struct EfxAuxPlaybackNodeView *next;
+    u32 playbackSelector;
+} EfxAuxPlaybackNodeView;
 
 typedef struct {
     u8 pad[0x40];
-    u8 f40_0 : 1;
-} Obj;
+    u8 playbackBuffersSuspended : 1;
+} EfxAuxPlaybackBufferGateView;
 
-extern struct { Node *p0; void *p4; Node *p8; Obj *pc; } gEfxAuxSharedPlaybackHeadAndResource;
-extern const s8 gEfxAuxTilePlaybackIndexBySelectorPrefix[];
-extern void EfxAux_DrawPlaybackNode(void *, Node *, s32, s32);
+extern struct { EfxAuxPlaybackNodeView *p0; void *p4; EfxAuxPlaybackNodeView *p8; EfxAuxPlaybackBufferGateView *pc; } gEfxAuxSharedPlaybackHeadAndResource;
+typedef struct {
+    s8 playbackIndices[5];
+    u8 unreferencedStorage[3];
+} EfxAuxPlaybackIndices;
+
+extern EfxAuxPlaybackIndices gEfxAuxTilePlaybackIndexBySelectorPrefix;
+extern void EfxAux_DrawPlaybackNode(void *, EfxAuxPlaybackNodeView *, s32, s32);
 
 #pragma opt_lifetimes off
 void EfxAux_DrawSharedPlaybackLists(void)
 {
-    Node *n;
+    EfxAuxPlaybackNodeView *node;
 
     if (gEfxAuxSharedPlaybackHeadAndResource.pc == 0) return;
-    if (gEfxAuxSharedPlaybackHeadAndResource.pc->f40_0 == 1) return;
-    n = gEfxAuxSharedPlaybackHeadAndResource.p8;
+    if (gEfxAuxSharedPlaybackHeadAndResource.pc->playbackBuffersSuspended == 1) return;
+    node = gEfxAuxSharedPlaybackHeadAndResource.p8;
     goto c1;
 b1:
-    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.pc, n, gEfxAuxTilePlaybackIndexBySelectorPrefix[n->f8], 1);
-    n = n->next;
+    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.pc, node, gEfxAuxTilePlaybackIndexBySelectorPrefix.playbackIndices[node->playbackSelector], 1);
+    node = node->next;
 c1:
-    if (n != 0) goto b1;
-    n = gEfxAuxSharedPlaybackHeadAndResource.p0;
+    if (node != 0) goto b1;
+    node = gEfxAuxSharedPlaybackHeadAndResource.p0;
     goto c2;
 b2:
-    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.p4, n, 0, 0);
-    n = n->next;
+    EfxAux_DrawPlaybackNode(gEfxAuxSharedPlaybackHeadAndResource.p4, node, 0, 0);
+    node = node->next;
 c2:
-    if (n != 0) goto b2;
+    if (node != 0) goto b2;
 }
+
+// linker-alias: gEfxAuxTilePlaybackIndexBySelectorPrefixUnreferencedStorage gEfxAuxTilePlaybackIndexBySelectorPrefix 5 .data
+EfxAuxPlaybackIndices gEfxAuxTilePlaybackIndexBySelectorPrefix = {
+    {0, 2, 0, 3, 4},
+    {0, 0, 0},
+};

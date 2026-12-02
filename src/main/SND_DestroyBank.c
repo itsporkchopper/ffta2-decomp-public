@@ -1,39 +1,39 @@
 #include "types.h"
-typedef struct S S;
-typedef struct N N;
-struct N { u8 pad[0x18]; S *f18; };
-struct S { N *a; S *b; };
-typedef struct { u8 pad[0x18]; S s[4]; } O;
+typedef struct SndWaveArcSlot SndWaveArcSlot;
+typedef struct SndWaveArcView SndWaveArcView;
+struct SndWaveArcView { u8 pad[0x18]; SndWaveArcSlot *slotListHead; };
+struct SndWaveArcSlot { SndWaveArcView *waveArc; SndWaveArcSlot *nextSlot; };
+typedef struct { u8 pad[0x18]; SndWaveArcSlot waveArcSlots[4]; } SndBankView;
 extern void SNDi_LockMutex(void);
 extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, u32);
-void SND_DestroyBank(O *o) {
-    S *m;
+void SND_DestroyBank(SndBankView *bank) {
+    SndWaveArcSlot *slot;
     s32 i;
     SNDi_LockMutex();
-    m = o->s;
+    slot = bank->waveArcSlots;
     i = 0;
     do {
-        N *n = o->s[i].a;
-        if (n != 0) {
-            S *p = n->f18;
-            if (m == p) {
-                n->f18 = o->s[i].b;
-                DC_StoreRange(n, 0x3c);
+        SndWaveArcView *waveArc = bank->waveArcSlots[i].waveArc;
+        if (waveArc != 0) {
+            SndWaveArcSlot *listEntry = waveArc->slotListHead;
+            if (slot == listEntry) {
+                waveArc->slotListHead = bank->waveArcSlots[i].nextSlot;
+                DC_StoreRange(waveArc, 0x3c);
             } else {
-                if (p != 0) {
+                if (listEntry != 0) {
                     do {
-                        S *q = p->b;
-                        if (m == q) break;
-                        p = q;
-                    } while (p != 0);
+                        SndWaveArcSlot *nextEntry = listEntry->nextSlot;
+                        if (slot == nextEntry) break;
+                        listEntry = nextEntry;
+                    } while (listEntry != 0);
                 }
-                p->b = o->s[i].b;
-                DC_StoreRange(p, 8);
+                listEntry->nextSlot = bank->waveArcSlots[i].nextSlot;
+                DC_StoreRange(listEntry, 8);
             }
         }
         i++;
-        m++;
+        slot++;
     } while (i < 4);
     SNDi_UnlockMutex();
 }

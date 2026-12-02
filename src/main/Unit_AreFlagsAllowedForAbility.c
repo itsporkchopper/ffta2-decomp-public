@@ -1,10 +1,9 @@
-#include "types.h"
+#include "ability_data.h"
 #pragma opt_strength_reduction off
-extern u32 SystemData_GetReactionAbilityFlagConstraints(u32 k);
 extern s32 BitArray_Test(u32 a, s32 k);
 BOOL Unit_AreFlagsAllowedForAbility(u32 a, u32 b)
 {
-    u32 c = SystemData_GetReactionAbilityFlagConstraints(b);
+    u32 c = (u32)SystemData_GetReactionAbilityFlagConstraints(b);
     s32 i;
     s32 x;
     i = 0;

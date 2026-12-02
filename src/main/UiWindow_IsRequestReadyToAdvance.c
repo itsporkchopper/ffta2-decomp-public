@@ -1,7 +1,7 @@
 #include "types.h"
 
-BOOL UiWindow_IsRequestReadyToAdvance(u8 *o)
+BOOL UiWindow_IsRequestReadyToAdvance(u8 *requestAddress)
 {
-    if (o == 0) return 0;
-    return o[0xa3] == 2;
+    if (requestAddress == 0) return 0;
+    return requestAddress[0xa3] == 2;
 }

@@ -1,17 +1,15 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u32 *SystemData_GetEntryGridCellRecord(s32 idx)
+EntryGridCellRecord *SystemData_GetEntryGridCellRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(15);
+    EntryGridCellRecord *t = SystemData_GetTable(SYSTEM_DATA_ENTRY_GRID_CELL);
     if (t == 0) {
         return 0;
     }
     if (idx < 0) {
         idx = 0;
-    } else if (idx > 0x1ff) {
-        idx = 0x1ff;
+    } else if (idx > 511) {
+        idx = 511;
     }
-    return (u32 *)t + idx;
+    return &t[idx];
 }

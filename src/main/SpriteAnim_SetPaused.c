@@ -1,11 +1,9 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-typedef struct { u8 pad[0x144]; u32 flags; } SpriteAnimPauseAnimationPrefixView;
-
-void SpriteAnim_SetPaused(SpriteAnimPauseAnimationPrefixView *animation, s32 paused)
+void SpriteAnim_SetPaused(SpriteAnimation *animation, s32 paused)
 {
-    animation->flags = animation->flags & ~0x200;
+    animation->flags = animation->flags & ~SPRITE_ANIMATION_FLAG_PAUSED;
     if (paused != 0) {
-        animation->flags = animation->flags | 0x200;
+        animation->flags = animation->flags | SPRITE_ANIMATION_FLAG_PAUSED;
     }
 }

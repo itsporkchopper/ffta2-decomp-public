@@ -1,36 +1,36 @@
-#include "types.h"
-typedef struct { u8 pad[0x81]; u8 b81; u8 b82; u8 b83; u8 b84; u8 b85; } O;
+#include "ui_object.h"
+typedef struct { u8 pad[0x81]; u8 baseElementYByte; u8 phaseIndex; u8 phaseFrame; u8 textureRectCycleIndex; u8 textureRectFrameCounter; } ItemRewardIndicatorView;
 extern const u8 gUiWindowItemRewardIndicatorPhaseDurationsStorage[];
-extern s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern s32 _s32_div_f(s32 a, s32 b);
-extern u8 *UiElement_FindById(void *a, s32 b);
-extern void UiImage_SetTextureRectIndex(void *a, u8 b);
-void UiWindow_AnimateItemRewardIndicator(O *o)
+extern UiElement *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiImage_SetTextureRectIndex(void *imageElement, u8 textureRectIndex);
+void UiWindow_AnimateItemRewardIndicator(ItemRewardIndicatorView *indicator)
 {
-    u32 n;
-    u32 r;
-    s32 sn;
-    if (o->b82 == 4) return;
-    n = gUiWindowItemRewardIndicatorPhaseDurationsStorage[o->b82];
-    switch (o->b82) {
+    u32 phaseDuration;
+    u32 phaseAngle;
+    s32 sineValue;
+    if (indicator->phaseIndex == 4) return;
+    phaseDuration = gUiWindowItemRewardIndicatorPhaseDurationsStorage[indicator->phaseIndex];
+    switch (indicator->phaseIndex) {
     case 0:
-        r = (u16)_s32_div_f(o->b83 << 14, n);
+        phaseAngle = (u16)_s32_div_f(indicator->phaseFrame << 14, phaseDuration);
         break;
     case 1:
-        r = (u16)_s32_div_f((n - o->b83) << 14, n);
+        phaseAngle = (u16)_s32_div_f((phaseDuration - indicator->phaseFrame) << 14, phaseDuration);
         break;
     case 2:
-        r = 0;
+        phaseAngle = 0;
         break;
     }
-    sn = gFxSinCosFirstQuadrantView[((s32)r >> 4) * 2];
-    *(s16 *)(UiElement_FindById((u8 *)o + 0x24, 0xd) + 0xe) = o->b81 - (sn * 4) / 0x1000;
-    if (++o->b83 >= n) {
-        o->b83 = 0;
-        if (++o->b82 == 3) o->b82 = 0;
+    sineValue = ((const volatile s16 *)gFxSinCosTable)[((s32)phaseAngle >> 4) * 2];
+    UiElement_FindById(&((UiObj *)indicator)->elementStorage, 0xd)->y = indicator->baseElementYByte - (sineValue * 4) / 0x1000;
+    if (++indicator->phaseFrame >= phaseDuration) {
+        indicator->phaseFrame = 0;
+        if (++indicator->phaseIndex == 3) indicator->phaseIndex = 0;
     }
-    if (++o->b85 < 0x10) return;
-    o->b85 = 0;
-    if (++o->b84 >= 4) o->b84 = 0;
-    UiImage_SetTextureRectIndex(UiElement_FindById((u8 *)o + 0x24, 0xe), o->b84 + 0x43);
+    if (++indicator->textureRectFrameCounter < 0x10) return;
+    indicator->textureRectFrameCounter = 0;
+    if (++indicator->textureRectCycleIndex >= 4) indicator->textureRectCycleIndex = 0;
+    UiImage_SetTextureRectIndex(UiElement_FindById(&((UiObj *)indicator)->elementStorage, 0xe), indicator->textureRectCycleIndex + 0x43);
 }

@@ -6,24 +6,24 @@ extern void Map_ClearSavedTileHighBit(s32, s32);
 
 void Map_ApplySavedTileHighBitState(void)
 {
-    u8 y = 0;
+    u8 tileY = 0;
     u8 x0 = 0;
     goto cy;
 by:
     {
-        u8 x = x0;
+        u8 tileX = x0;
         goto cx;
     bx:
-        if (SaveData_GetTileFlagsAtPosition(x, y) & 0x80) {
-            Map_SetSavedTileHighBit(x, y);
+        if (SaveData_GetTileFlagsAtPosition(tileX, tileY) & 0x80) {
+            Map_SetSavedTileHighBit(tileX, tileY);
         } else {
-            Map_ClearSavedTileHighBit(x, y);
+            Map_ClearSavedTileHighBit(tileX, tileY);
         }
-        x++;
+        tileX++;
     cx:
-        if (x < 0x10) goto bx;
+        if (tileX < 0x10) goto bx;
     }
-    y++;
+    tileY++;
 cy:
-    if (y < 0x10) goto by;
+    if (tileY < 0x10) goto by;
 }

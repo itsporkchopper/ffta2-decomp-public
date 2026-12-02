@@ -1,62 +1,34 @@
 #include "pad.h"
-
-typedef struct { u8 pad[0x94]; s16 cellWidth; s16 cellHeight; } NameEntryKeyboardListCellGeometryPrefixView;
-typedef struct {
-    u8 pad[0x87];
-    u8 visibleRowCount;
-    u8 visibleColumnCount;
-    u8 pad2[0x98 - 0x89];
-    u32 f98;
-    NameEntryKeyboardListCellGeometryPrefixView *keyboardList;
-    u8 pad3[0xa4 - 0xa0];
-    s32 listOriginX;
-    s32 listOriginY;
-    s32 listEndX;
-    s32 listEndY;
-} NameEntryInputKeyboardWindowPrefixView;
-typedef struct {
-    u8 pad[0x84];
-    u8 lifecycleState;
-    u8 pad2[3];
-    u8 inputFocusGroup;
-    u8 pad3[0x98 - 0x89];
-    u8 f98[0x1e4 - 0x98];
-    NameEntryInputKeyboardWindowPrefixView *keyboard;
-    u32 pad4;
-    void *layoutSelector;
-    void *actions;
-    void *textSlots;
-} NameEntryInputWindowPrefixView;
-
+#include "name_entry.h"
 
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern s32 HitRects_HasOtherHitAt(void *, u32, u32);
 extern void Touch_SuppressRelease(void);
-extern void UiObj_SendControlEvent(NameEntryInputKeyboardWindowPrefixView *, u32, s32);
-extern void NameEntry_HandleLayoutSelectionRequest(NameEntryInputWindowPrefixView *, u32, u32);
-extern void NameEntry_DispatchInputCommand(NameEntryInputWindowPrefixView *, u32);
-extern void NameEntry_UpdateTextSlotSelection(void *, s32);
-extern void NameEntry_SetInputFocus(NameEntryInputWindowPrefixView *, u32, s32);
-extern void NameEntry_ProcessKeyboardInput(void *);
-extern void NameEntry_ProcessLayoutSelectorPadInput(void *);
-extern void NameEntry_ProcessActionPadInput(void *);
+extern void UiObj_SendControlEvent(NameEntryKeyboardWindow *, u32, s32);
+extern void NameEntry_HandleLayoutSelectionRequest(NameEntryWindow *, u32, u32);
+extern void NameEntry_DispatchInputCommand(NameEntryWindow *, u32);
+extern void NameEntry_UpdateTextSlotSelection(NameEntryTextSlotsWindow *, s32);
+extern void NameEntry_SetInputFocus(NameEntryWindow *, u32, s32);
+extern void NameEntry_ProcessKeyboardInput(NameEntryKeyboardWindow *);
+extern void NameEntry_ProcessLayoutSelectorPadInput(NameEntryLayoutSelectorWindow *);
+extern void NameEntry_ProcessActionPadInput(NameEntryActionWindow *);
 
-void NameEntry_ProcessInput(NameEntryInputWindowPrefixView *window)
+void NameEntry_ProcessInput(NameEntryWindow *window)
 {
-    NameEntryInputKeyboardWindowPrefixView *keyboard = window->keyboard;
+    NameEntryKeyboardWindow *keyboard = window->keyboard;
     u32 keys;
     s32 keyboardRowIndex;
     u8 touchX, touchY;
     s32 r4, otherHitFound;
 
-    if (window->lifecycleState != 2) return;
+    if (window->lifecycleState != NAME_ENTRY_STATE_INPUT) return;
     keys = Pad_GetPressed();
     if (Touch_GetFlags() & 4) {
         if (Touch_GetPos(&touchX, &touchY) != 0) {
-            r4 = HitRects_FindAt(window->f98, touchX, touchY, 4);
-            otherHitFound = HitRects_HasOtherHitAt(window->f98, touchX, touchY);
+            r4 = HitRects_FindAt(window->hitRects, touchX, touchY, 4);
+            otherHitFound = HitRects_HasOtherHitAt(window->hitRects, touchX, touchY);
             if (r4 != -1 && otherHitFound == 0) {
                 switch (r4) {
                 case 0:
@@ -88,14 +60,14 @@ void NameEntry_ProcessInput(NameEntryInputWindowPrefixView *window)
                 else if (touchYForGrid < keyboard->listOriginY || touchYForGrid > keyboard->listEndY) touchInsideKeyboard = 0;
                 else touchInsideKeyboard = 1;
                 if (touchInsideKeyboard != 0) {
-                    NameEntryKeyboardListCellGeometryPrefixView *keyboardList = keyboard->keyboardList;
+                    UiList *keyboardList = keyboard->keyboardList;
                     keyboardRowIndex = (touchYForGrid - keyboard->listOriginY) / keyboardList->cellHeight;
                     r4 = (touchXForGrid - keyboardLeft) / keyboardList->cellWidth;
                     if (keyboardRowIndex > keyboard->visibleRowCount - 1) keyboardRowIndex = keyboard->visibleRowCount - 1;
-                    fl = keyboard->f98 | 4;
+                    fl = keyboard->inputFlagsWord | 4;
                     maximumKeyboardColumn = keyboard->visibleColumnCount - 1;
                     if (r4 > maximumKeyboardColumn) r4 = maximumKeyboardColumn;
-                    keyboard->f98 = fl;
+                    keyboard->inputFlagsWord = fl;
                     UiObj_SendControlEvent(keyboard, 0x8000, keyboardRowIndex * keyboard->visibleColumnCount + r4);
                     UiObj_SendControlEvent(keyboard, 0x8001, keyboardRowIndex * keyboard->visibleColumnCount + r4);
                     NameEntry_SetInputFocus(window, 0, (u32)keyboardRowIndex | ((u32)r4 << 16));

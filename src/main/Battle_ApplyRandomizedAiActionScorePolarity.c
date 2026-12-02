@@ -1,28 +1,27 @@
-#include "types.h"
-extern void Rand_GenerateScaledSignedOffsetPair(void *s, s32 *x, s32 *y);
-extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 a, void *s);
-typedef struct { u8 p[0x14]; s32 f14; u8 p18[8]; u32 f20; } S;
+#include "battle_action.h"
+extern void Rand_GenerateScaledSignedOffsetPair(AiActionCandidate *candidate, s32 *primaryValueRollOut, s32 *secondaryValueRollOut);
+extern s32 Battle_CalculateAiActionSignedScoreComponent(UnitAiRuntime *aiContext, AiActionCandidate *actionCandidate);
 
-void Battle_ApplyRandomizedAiActionScorePolarity(u32 a, S *s)
+void Battle_ApplyRandomizedAiActionScorePolarity(UnitAiRuntime *aiContext, AiActionCandidate *candidate)
 {
-    s32 x, y, d, t;
-    Rand_GenerateScaledSignedOffsetPair(s, &x, &y);
-    d = Battle_CalculateAiActionSignedScoreComponent(a, s);
-    if ((d > 0 && x < 0) || (d > 0 && y < 0) || (d < 0 && x > 0) || (d < 0 && y > 0)) {
-        s->f20 |= 8;
-        s->f14 *= -1;
+    s32 primaryValueRoll, secondaryValueRoll, signedScoreComponent, scoreSum;
+    Rand_GenerateScaledSignedOffsetPair(candidate, &primaryValueRoll, &secondaryValueRoll);
+    signedScoreComponent = Battle_CalculateAiActionSignedScoreComponent(aiContext, candidate);
+    if ((signedScoreComponent > 0 && primaryValueRoll < 0) || (signedScoreComponent > 0 && secondaryValueRoll < 0) || (signedScoreComponent < 0 && primaryValueRoll > 0) || (signedScoreComponent < 0 && secondaryValueRoll > 0)) {
+        candidate->candidateFlags |= 8;
+        candidate->score *= -1;
         return;
     }
-    t = x + (d + y);
-    if (t == 0) {
-        s->f14 = -1;
+    scoreSum = primaryValueRoll + (signedScoreComponent + secondaryValueRoll);
+    if (scoreSum == 0) {
+        candidate->score = -1;
         return;
     }
-    if (s->f20 & 1) {
-        if (t >= 0) return;
-        s->f14 *= -1;
+    if (candidate->candidateFlags & 1) {
+        if (scoreSum >= 0) return;
+        candidate->score *= -1;
     } else {
-        if (t <= 0) return;
-        s->f14 *= -1;
+        if (scoreSum <= 0) return;
+        candidate->score *= -1;
     }
 }

@@ -1,19 +1,13 @@
 #include "types.h"
+#include "unit_actor.h"
 
-extern void Mem_Free(u32 a);
+extern void Mem_Free(u32 ptr);
 
-typedef struct {
-    u8 pad[0xe4];
-    u32 e4;
-    u8 pad2[0xee - 0xe8];
-    u8 ee;
-} O;
-
-void UnitActor_ReleasePaletteBuffer(O *o)
+void UnitActor_ReleasePaletteBuffer(UnitActor *actor)
 {
-    if (o->e4 != 0) {
-        Mem_Free(o->e4);
-        o->e4 = 0;
+    if (actor->paletteBuffer != 0) {
+        Mem_Free(actor->paletteBuffer);
+        actor->paletteBuffer = 0;
     }
-    o->ee = 0;
+    actor->unk_ee = 0;
 }

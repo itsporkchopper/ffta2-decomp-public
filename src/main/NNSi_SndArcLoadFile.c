@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 NNS_SndArcGetFileSize(u32 a);
-extern u32 NNS_SndHeapAlloc(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 NNS_SndArcReadFile(u32 a, u32 b, u32 c, u32 d);
+extern u32 NNS_SndArcGetFileSize(u32 idx);
+extern u32 NNS_SndHeapAlloc(u32 heap, u32 sizeBytes, u32 callback, u32 data1, u32 data2);
+extern u32 NNS_SndArcReadFile(u32 idx, u32 buf, u32 count, u32 off);
 extern void DC_StoreRange(u32 a, u32 b);
 
 u32 NNSi_SndArcLoadFile(u32 fileId, u32 callback, u32 data1, u32 data2, u32 heap)

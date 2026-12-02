@@ -3,8 +3,8 @@
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 a);
 extern u32 NNS_SndArcSetCurrent(u32 a);
-extern u32 NNS_SndArcGetFileAddress(u32 a);
-extern void NNS_SndArcSetFileAddress(u32 a, u32 b);
+extern u32 NNS_SndArcGetFileAddress(u32 idx);
+extern void NNS_SndArcSetFileAddress(u32 idx, u32 fileAddress);
 
 #pragma opt_lifetimes off
 void NnsSndArc_ClearDisposedFileAddress(u32 mem, u32 ownerArchive, u32 fileId)

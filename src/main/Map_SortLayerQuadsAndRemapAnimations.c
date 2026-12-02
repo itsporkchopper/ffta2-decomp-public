@@ -1,21 +1,7 @@
+#include "map_texture_animation.h"
 #include "types.h"
 #pragma opt_propagation off
 #pragma opt_common_subs off
-typedef struct {
-    s16 vertex0X, vertex0Y, baseVertexZ;
-    u8 p6[0x2d];
-    u8 paletteIndex;
-    u8 alpha;
-    u8 vertexZMode;
-    u8 visibilityBitIndex;
-    u8 translationZ;
-    u16 useIndividualDrawing : 1;
-    u16 f38r : 15;
-    u16 vertexZ;
-} MapSortableLayerQuadView;
-typedef struct { u8 p0[8]; u16 quadCount; u8 p[2]; MapSortableLayerQuadView quads[1]; } MapSortableQuadSectionView;
-typedef struct { u8 p0[8]; u8 animationCount; u8 p9[3]; u32 animationOffsets[1]; } MapAnimationSectionOffsetTableView;
-typedef struct { u8 p0[6]; u16 recordCount; u8 recordStrideBytes; u8 p9[7]; u16 recordsOffset; } MapQuadAnimationDefinitionPrefixView;
 typedef struct {
     u8 p0[0x16];
     u16 batchedQuadCount;
@@ -27,9 +13,9 @@ typedef struct {
     u8 p2d;
     u16 individualQuadsPerPaletteGroup[8];
     u8 p3e[0x92];
-    MapSortableQuadSectionView *quadSection;
+    MapLayerQuadSection *quadSection;
     u8 pd4[0xc];
-    u8 *animationSection;
+    MapTextureAnimationSection *animationSection;
 } MapLayerQuadSortContextView;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
@@ -44,17 +30,18 @@ void Map_SortLayerQuadsAndRemapAnimations(MapLayerQuadSortContextView *map)
     u32 rightOriginalQuadIndex;
     u32 t;
     u16 *groupQuadCounts;
-    MapSortableLayerQuadView *destinationQuad;
+    MapLayerQuad *destinationQuad;
     u32 quadCount;
-    MapSortableLayerQuadView *quadCopies;
+    MapLayerQuad *quadCopies;
     s32 scanIndex;
     u8 translationGroupKeys[8];
     u8 paletteGroupKeys[8];
     u16 *originalQuadIndices;
     u32 passIndex;
-    MapQuadAnimationDefinitionPrefixView *animationDefinition;
+    MapTextureAnimationDefinition *animationDefinition;
     s32 groupCount;
     u16 *quadIndexCursor;
+    MapTextureAnimationRecord *animationRecord;
     s32 scratchByteCount;
     s32 quadCopyByteCount;
     quadCount = map->quadSection->quadCount;
@@ -99,7 +86,7 @@ bC:
     leftOriginalQuadIndex = originalQuadIndices[t];
     quadIndexCursor = &originalQuadIndices[t];
     rightOriginalQuadIndex = quadIndexCursor[1];
-    { MapSortableLayerQuadView *leftBatchedQuad = &quadCopies[leftOriginalQuadIndex]; MapSortableLayerQuadView *rightBatchedQuad = &quadCopies[rightOriginalQuadIndex]; if (leftBatchedQuad->translationZ > rightBatchedQuad->translationZ) {
+    { MapLayerQuad *leftBatchedQuad = &quadCopies[leftOriginalQuadIndex]; MapLayerQuad *rightBatchedQuad = &quadCopies[rightOriginalQuadIndex]; if (leftBatchedQuad->translationZ > rightBatchedQuad->translationZ) {
         quadIndexCursor[1] = leftOriginalQuadIndex;
         originalQuadIndices[t] = rightOriginalQuadIndex;
     } }
@@ -127,7 +114,7 @@ bE:
     leftOriginalQuadIndex = originalQuadIndices[t];
     quadIndexCursor = &originalQuadIndices[t];
     rightOriginalQuadIndex = quadIndexCursor[1];
-    { MapSortableLayerQuadView *leftIndividualQuad = &quadCopies[leftOriginalQuadIndex]; MapSortableLayerQuadView *rightIndividualQuad = &quadCopies[rightOriginalQuadIndex]; if (leftIndividualQuad->paletteIndex > rightIndividualQuad->paletteIndex) {
+    { MapLayerQuad *leftIndividualQuad = &quadCopies[leftOriginalQuadIndex]; MapLayerQuad *rightIndividualQuad = &quadCopies[rightOriginalQuadIndex]; if (leftIndividualQuad->paletteIndex > rightIndividualQuad->paletteIndex) {
         quadIndexCursor[1] = leftOriginalQuadIndex;
         originalQuadIndices[t] = rightOriginalQuadIndex;
     } }
@@ -196,41 +183,41 @@ cH:
         passIndex = 0;
         goto cI;
 bI:
-        animationDefinition = (MapQuadAnimationDefinitionPrefixView *)(map->animationSection + ((MapAnimationSectionOffsetTableView *)map->animationSection)->animationOffsets[passIndex]);
-        quadIndexCursor = (u16 *)((u8 *)animationDefinition + animationDefinition->recordsOffset);
+        animationDefinition = (MapTextureAnimationDefinition *)((u8 *)map->animationSection + map->animationSection->definitionOffsets[passIndex]);
+        animationRecord = (MapTextureAnimationRecord *)((u8 *)animationDefinition + animationDefinition->recordsOffset);
         scanIndex = 0;
         goto cI2;
 bI2:
         t = 0;
         goto cI3;
 bI3:
-        if (*quadIndexCursor == originalQuadIndices[t]) {
-            *quadIndexCursor = t;
+        if (animationRecord->quadIndex == originalQuadIndices[t]) {
+            animationRecord->quadIndex = t;
             goto dI;
         }
         t++;
 cI3:
         if (t < quadCount) goto bI3;
 dI:
-        quadIndexCursor = (u16 *)((u8 *)quadIndexCursor + animationDefinition->recordStrideBytes);
+        animationRecord = (MapTextureAnimationRecord *)((u8 *)animationRecord + animationDefinition->recordStride);
         scanIndex++;
 cI2:
         if (scanIndex < animationDefinition->recordCount) goto bI2;
         passIndex++;
 cI:
-        if ((s32)passIndex < ((MapAnimationSectionOffsetTableView *)map->animationSection)->animationCount) goto bI;
+        if ((s32)passIndex < map->animationSection->animationCount) goto bI;
     }
     if (quadCopies != 0) Mem_Free(quadCopies);
     {
-        MapSortableLayerQuadView *quadCursor = map->quadSection->quads;
+        MapLayerQuad *quadCursor = map->quadSection->quads;
         passIndex = 0;
         goto cJ;
 bJ:
         switch (quadCursor->vertexZMode) {
-        case 0: quadCursor->vertexZ = quadCursor->baseVertexZ + 0x68; break;
-        case 1: quadCursor->vertexZ = quadCursor->baseVertexZ + 0x48; break;
-        case 2: quadCursor->vertexZ = 0x890; break;
-        case 3: quadCursor->vertexZ = 0x20; break;
+        case 0: quadCursor->cachedVertexZ = quadCursor->vertices[0].z + 0x68; break;
+        case 1: quadCursor->cachedVertexZ = quadCursor->vertices[0].z + 0x48; break;
+        case 2: quadCursor->cachedVertexZ = 0x890; break;
+        case 3: quadCursor->cachedVertexZ = 0x20; break;
         }
         passIndex++;
         quadCursor++;

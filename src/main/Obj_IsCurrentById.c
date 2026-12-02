@@ -1,9 +1,5 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-struct Obj { u8 pad[0x270]; u32 : 4; u32 b4 : 1; };
-u32 Obj_IsCurrentById(s32 id){ Obj *o = Obj_FindById(id); if (o != 0) { return o->b4; } else { return 0; } }
+
+u32 Obj_IsCurrentById(s32 objectId){ ObjWindow *object = Obj_FindById(objectId); if (object != 0) { return object->isCurrent; } else { return 0; } }

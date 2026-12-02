@@ -1,9 +1,8 @@
-#include "types.h"
-typedef struct { u32 f0; u8 *f4; u32 f8, fc, paletteByteCount; u8 *paletteData; s32 paletteOffset; u32 f1c, f20; } O;
+#include "menu_graphics_resource.h"
 extern void DC_FlushRange(u8 *a, u32 b);
-extern void GXS_LoadBGPltt(u8 *a, s32 b, u32 c);
-extern void Mem_FreeThunk(u8 *a);
-void MenuGraphics_UploadSubBgPalette(O *palette)
+extern void GXS_LoadBGPltt(u8 *src, s32 dst, u32 size);
+extern void Mem_FreeThunk(u8 *ptr);
+void MenuGraphics_UploadSubBgPalette(MenuGraphicsPaletteResource *palette)
 {
     if (palette->paletteOffset != -1) {
         return;
@@ -11,7 +10,7 @@ void MenuGraphics_UploadSubBgPalette(O *palette)
     palette->paletteOffset = 0;
     DC_FlushRange(palette->paletteData, palette->paletteByteCount);
     GXS_LoadBGPltt(palette->paletteData, palette->paletteOffset, palette->paletteByteCount);
-    if (palette->f20 & 1) {
+    if (palette->flags & 1) {
         return;
     }
     Mem_FreeThunk(palette->paletteData);

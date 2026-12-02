@@ -1,9 +1,8 @@
-#include "types.h"
-typedef struct { u32 idx : 8; } S;
-extern S *SaveData_GetSecondaryBlockThunk(void);
-extern u8 *BattleSlot_GetArray(void);
-extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern u32 BattleSlot_GetProperty(BattleSlot *battleSlot, u32 propertyId);
 u32 SaveData_GetUnitFromSavedBattleSlotIndex(void) {
-    S *a = SaveData_GetSecondaryBlockThunk();
-    return BattleSlot_GetProperty(BattleSlot_GetArray() + a->idx * 0x48, 0x4a);
+    SaveSecondaryBlock *secondarySaveBlock = SaveData_GetSecondaryBlockThunk();
+    return BattleSlot_GetProperty(BattleSlot_GetArray() + secondarySaveBlock->controlFlags.savedBattleSlotIndex, 0x4a);
 }

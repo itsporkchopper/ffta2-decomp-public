@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; u32 iconKey; } N;
 typedef struct { u8 pad[0x104]; N *loadedResources; u32 pad2; s32 paletteAddress; void *drawTask; void *loadTask; } S;
-extern void ItemIconRenderer_ReleaseResource(S *s, u32 id);
-extern void Task_Kill(void *p);
-extern void PaletteHeap_Free(s32 h);
+extern void ItemIconRenderer_ReleaseResource(S *renderer, u32 iconKey);
+extern void Task_Kill(void *task);
+extern void PaletteHeap_Free(s32 address);
 void ItemIconRenderer_Destroy(S *renderer)
 {
     goto cond;

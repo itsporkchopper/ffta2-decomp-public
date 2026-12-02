@@ -1,80 +1,80 @@
 #include "types.h"
 
 typedef struct {
-    u16 *p;
+    u16 *inventoryEntry;
     u32 w4;
-    u32 w8;
-    u32 f0 : 1;
-} Item;
+    u32 equipmentCheckFlags;
+    u32 candidateAllowed : 1;
+} PartyMenuBankedRowAccess;
 
 typedef struct {
-    Item item[0x90];
-    u8 idx[0x90];
+    PartyMenuBankedRowAccess rows[0x90];
+    u8 rowOrder[0x90];
     s16 cnt;
-    s16 h992;
-    s16 h994;
-    s16 h996;
-} Ent;
+    s16 reorderSourceEntryIndex;
+    s16 firstVisibleIndex;
+    s16 selectedIndex;
+} PartyMenuBankedItemBank;
 
 typedef struct {
-    s8 cur;
+    s8 activeBankIndex;
     s8 n;
-    u8 b2;
+    u8 equipmentSlotIndex;
     u8 b3;
     u16 h4;
     s16 h6;
-    Ent e[8];
-} Tab;
+    PartyMenuBankedItemBank banks[8];
+} PartyMenuBankedItemStateAccess;
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-} Obj;
+    u16 equippedItemIds[5];
+} PartyMenuUnitEquipmentPrefixView;
 
 typedef struct {
     u8 pad0[0x218];
-    Tab *tab;
+    PartyMenuBankedItemStateAccess *bankedItemState;
     s32 pad21c_lo : 17;
     s32 f17 : 1;
-} Self;
+} PartyMenuBankedListWindowAccess;
 
 typedef struct {
     u32 w0;
     u32 w4;
-    s32 w8;
-} Msg;
+    s32 rowIndex;
+} PartyMenuBankedSelectionEvent;
 
-extern Obj *PartyMenu_GetSelectedEntry(Self *);
+extern PartyMenuUnitEquipmentPrefixView *PartyMenu_GetSelectedEntry(PartyMenuBankedListWindowAccess *);
 extern void Unit_ClearEquipmentForReplacement(void *, u32, u32, s32);
 extern u32 Unit_CheckEquipmentCandidate(void *, void *, u32, u32 *);
 extern void Unit_SetEquipmentSlot(void *, u32, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void PartyMenu_BeginLinkedWindowHide(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedListWindowAccess *);
 
 #pragma opt_lifetimes off
-void PartyMenu_EquipSelectedBankedItem(Self *self, Msg *m) {
-    Ent *e;
-    Tab *t;
-    u8 ix;
-    Item *it;
-    Obj *o;
-    u32 w;
-    u32 flag;
+void PartyMenu_EquipSelectedBankedItem(PartyMenuBankedListWindowAccess *self, PartyMenuBankedSelectionEvent *selectionEvent) {
+    PartyMenuBankedItemBank *activeBank;
+    PartyMenuBankedItemStateAccess *bankedItemState;
+    u8 rowEntryIndex;
+    PartyMenuBankedRowAccess *selectedRow;
+    PartyMenuUnitEquipmentPrefixView *unit;
+    u32 equipmentCheckFlags;
+    u32 candidateAllowed;
     s32 i;
-    t = self->tab;
-    e = &t->e[t->cur];
-    ix = e->idx[m->w8];
-    it = &e->item[ix];
-    o = PartyMenu_GetSelectedEntry(self);
-    Unit_ClearEquipmentForReplacement(o, t->b2, *e->item[ix].p, 1);
-    w = Unit_CheckEquipmentCandidate(o, e->item[ix].p, t->b2, &flag);
-    if ((w & 0x20) && flag != 0) {
+    bankedItemState = self->bankedItemState;
+    activeBank = &bankedItemState->banks[bankedItemState->activeBankIndex];
+    rowEntryIndex = activeBank->rowOrder[selectionEvent->rowIndex];
+    selectedRow = &activeBank->rows[rowEntryIndex];
+    unit = PartyMenu_GetSelectedEntry(self);
+    Unit_ClearEquipmentForReplacement(unit, bankedItemState->equipmentSlotIndex, *activeBank->rows[rowEntryIndex].inventoryEntry, 1);
+    equipmentCheckFlags = Unit_CheckEquipmentCandidate(unit, activeBank->rows[rowEntryIndex].inventoryEntry, bankedItemState->equipmentSlotIndex, &candidateAllowed);
+    if ((equipmentCheckFlags & 0x20) && candidateAllowed != 0) {
         i = 0;
         goto cond;
 body:
-        if (*it->p == o->h44[i]) {
-            Unit_ClearEquipmentForReplacement(o, (u8)i, *it->p, 1);
+        if (*selectedRow->inventoryEntry == unit->equippedItemIds[i]) {
+            Unit_ClearEquipmentForReplacement(unit, (u8)i, *selectedRow->inventoryEntry, 1);
             goto done;
         }
         i++;
@@ -82,9 +82,9 @@ cond:
         if (i < 5) goto body;
     }
 done:
-    Unit_SetEquipmentSlot(o, t->b2, *it->p, 1);
-    it->w8 = w;
-    it->f0 = flag;
+    Unit_SetEquipmentSlot(unit, bankedItemState->equipmentSlotIndex, *selectedRow->inventoryEntry, 1);
+    selectedRow->equipmentCheckFlags = equipmentCheckFlags;
+    selectedRow->candidateAllowed = candidateAllowed;
     ItemInfo_RequestRefresh();
     Sound_PlayMenuHenseiEffect(0);
     self->f17 = 0;

@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { s32 a, b, c, d; } R;
-typedef struct { s16 x, y; } P;
-void BattleVisual_MakeDisplayOverlapRect(R *r, P *p)
+typedef struct { s32 left, right, top, bottom; } DisplayOverlapRect;
+typedef struct { s16 positionX, positionY; } DisplayPosition;
+void BattleVisual_MakeDisplayOverlapRect(DisplayOverlapRect *overlapRect, DisplayPosition *position)
 {
-    r->a = p->x - 4;
-    r->b = r->a + 8;
-    r->c = p->y - 4;
-    r->d = r->c + 8;
+    overlapRect->left = position->positionX - 4;
+    overlapRect->right = overlapRect->left + 8;
+    overlapRect->top = position->positionY - 4;
+    overlapRect->bottom = overlapRect->top + 8;
 }

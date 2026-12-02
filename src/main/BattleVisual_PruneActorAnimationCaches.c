@@ -1,18 +1,19 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern s32 UnitActor_GetAnimationIdOrNone(u8 *a);
-extern void UnitActor_PruneAnimationCaches(u8 *a, u8 *b, s32 c);
+#include "battle_context.h"
+#include "unit_actor.h"
+extern BattleContext *Battle_GetContext(void);
+extern s32 UnitActor_GetAnimationIdOrNone(u8 *actor);
+extern void UnitActor_PruneAnimationCaches(u8 *manager, u8 *actor, s32 animationId);
 
 void BattleVisual_PruneActorAnimationCaches(void)
 {
-    u8 *p = *(u8 **)(Battle_GetContext() + 0xc000 + 0x358);
+    UnitActor *actor = Battle_GetContext()->actorManager.activeActorHead;
     goto cond;
 body:
     {
-        s32 v = UnitActor_GetAnimationIdOrNone(p);
-        UnitActor_PruneAnimationCaches(Battle_GetContext() + 0x1b8 + 0x9c00, p, v);
-        p = *(u8 **)p;
+        s32 animationId = UnitActor_GetAnimationIdOrNone((u8 *)actor);
+        UnitActor_PruneAnimationCaches((u8 *)&Battle_GetContext()->actorManager, (u8 *)actor, animationId);
+        actor = actor->next;
     }
 cond:
-    if (p != 0) goto body;
+    if (actor != 0) goto body;
 }

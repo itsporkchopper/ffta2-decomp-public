@@ -1,50 +1,40 @@
 #pragma opt_lifetimes off
-#include "types.h"
-typedef struct N {
-    struct N *f0;
-    struct N *f4;
-    u8 pad8[8];
-    u32 f10;
-    u32 f14;
-    u8 pad18[2];
-    u8 pad1a : 4;
-    u8 flag : 1;
-} N;
-extern s32 Battle_FindPositionOverrideOriginalUnit(u32 a, u32 b);
-extern u32 Battle_FindPositionOverrideReplacementUnit(u32 a, u32 b);
-u32 Battle_ResolveResultNodeIterationUnit(N *a, N *b, u32 c)
+#include "battle_action.h"
+extern s32 Battle_FindPositionOverrideOriginalUnit(u32 positionOverrideWorkspace, u32 replacementUnit);
+extern u32 Battle_FindPositionOverrideReplacementUnit(u32 positionOverrideWorkspace, u32 originalUnit);
+u32 Battle_ResolveResultNodeIterationUnit(BattleUnitResult *scanNode, BattleUnitResult *unitResultNode, u32 positionOverrideWorkspace)
 {
-    u32 v;
-    u32 r;
-    if (b->flag) return 0;
+    u32 unit;
+    u32 replacementUnit;
+    if (unitResultNode->deferredGroupStart) return 0;
     goto cond;
 body:
-    if (a->flag) return 0;
-    a = a->f4;
+    if (scanNode->deferredGroupStart) return 0;
+    scanNode = scanNode->prev;
 cond:
-    if (a != 0) goto body;
-    v = b->f10;
-    if (Battle_FindPositionOverrideOriginalUnit(c, v) != 0) return v;
-    if (b->f14 != 0) {
-        if (Battle_FindPositionOverrideReplacementUnit(c, b->f14) != 0) return 0;
-        return b->f14;
+    if (scanNode != 0) goto body;
+    unit = unitResultNode->unit;
+    if (Battle_FindPositionOverrideOriginalUnit(positionOverrideWorkspace, unit) != 0) return unit;
+    if (unitResultNode->positionOverrideOriginalUnit != 0) {
+        if (Battle_FindPositionOverrideReplacementUnit(positionOverrideWorkspace, unitResultNode->positionOverrideOriginalUnit) != 0) return 0;
+        return unitResultNode->positionOverrideOriginalUnit;
     }
-    if ((r = Battle_FindPositionOverrideReplacementUnit(c, v)) != 0) {
-        a = b->f0;
+    if ((replacementUnit = Battle_FindPositionOverrideReplacementUnit(positionOverrideWorkspace, unit)) != 0) {
+        scanNode = unitResultNode->next;
         goto c1;
     l1:
-        if (a->f10 == r) return 0;
-        a = a->f0;
+        if (scanNode->unit == replacementUnit) return 0;
+        scanNode = scanNode->next;
     c1:
-        if (a != 0) goto l1;
-        a = b->f4;
+        if (scanNode != 0) goto l1;
+        scanNode = unitResultNode->prev;
         goto c2;
     l2:
-        if (a->f10 == r) return 0;
-        a = a->f4;
+        if (scanNode->unit == replacementUnit) return 0;
+        scanNode = scanNode->prev;
     c2:
-        if (a != 0) goto l2;
-        return r;
+        if (scanNode != 0) goto l2;
+        return replacementUnit;
     }
-    return b->f10;
+    return unitResultNode->unit;
 }

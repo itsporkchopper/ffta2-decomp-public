@@ -1,66 +1,64 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-typedef struct N { struct N *n0; struct N *n4; u32 p8; u32 pc; u32 p10; } N;
-typedef struct { u8 pad[0x74]; N *f74; N *f78; N *f7c; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; } W;
+extern BOOL SpriteAnim_AreResourcesReady(SpriteAnimation *);
+extern UnitActorAnimationCacheEntry *List_Remove(UnitActorAnimationCacheEntry *, UnitActorAnimationCacheEntry *);
+extern void SpriteAnim_Release(u32, SpriteAnimation *);
 
-extern BOOL SpriteAnim_AreResourcesReady(u32);
-extern N *List_Remove(N *, N *);
-extern void SpriteAnim_Release(u32, u32);
-
-N *UnitActor_RecycleAnimationCacheEntry(W *w, O *o)
+UnitActorAnimationCacheEntry *UnitActor_RecycleAnimationCacheEntry(UnitActorManager *actorManager, UnitActor *actor)
 {
-    N *p = o->f7c;
-    N *r = 0;
-    N *n;
-    if (p != 0) {
-        if (p->n0 == 0 && o->f74 == p) {
+    UnitActorAnimationCacheEntry *listHead = actor->animationCacheList1;
+    UnitActorAnimationCacheEntry *entry = 0;
+    UnitActorAnimationCacheEntry *nextEntry;
+    if (listHead != 0) {
+        if (listHead->next == 0 && actor->animationEntry == listHead) {
         } else {
-            r = p;
+            entry = listHead;
             goto cf7c;
         bf7c:
-            r = n;
+            entry = nextEntry;
         cf7c:
-            n = r->n0;
-            if (n != 0) goto bf7c;
+            nextEntry = entry->next;
+            if (nextEntry != 0) goto bf7c;
             goto tf7c;
         lf7c:
-            if (r != o->f74 && SpriteAnim_AreResourcesReady(r->p10)) {
-                o->f7c = List_Remove(o->f7c, r);
+            if (entry != actor->animationEntry && SpriteAnim_AreResourcesReady(entry->animation)) {
+                actor->animationCacheList1 = List_Remove(actor->animationCacheList1, entry);
                 goto df7c;
             }
-            r = r->n4;
+            entry = entry->prev;
         tf7c:
-            if (r != 0) goto lf7c;
+            if (entry != 0) goto lf7c;
         df7c:;
         }
     }
-    if (r == 0) {
-        p = o->f78;
-        if (p == 0) return 0;
-        if (p->n0 != 0) {
-            r = p;
+    if (entry == 0) {
+        listHead = actor->animationCacheList0;
+        if (listHead == 0) return 0;
+        if (listHead->next != 0) {
+            entry = listHead;
             goto cf78;
         bf78:
-            r = n;
+            entry = nextEntry;
         cf78:
-            n = r->n0;
-            if (n != 0) goto bf78;
+            nextEntry = entry->next;
+            if (nextEntry != 0) goto bf78;
             goto tf78;
         lf78:
-            if (r != o->f74 && SpriteAnim_AreResourcesReady(r->p10)) {
-                o->f78 = List_Remove(o->f78, r);
+            if (entry != actor->animationEntry && SpriteAnim_AreResourcesReady(entry->animation)) {
+                actor->animationCacheList0 = List_Remove(actor->animationCacheList0, entry);
                 goto df78;
             }
-            r = r->n4;
+            entry = entry->prev;
         tf78:
-            if (r != 0) goto lf78;
+            if (entry != 0) goto lf78;
         df78:;
         }
     }
-    if (r == 0) return 0;
-    SpriteAnim_Release(w->f5a4, r->p10);
-    r->p10 = 0;
-    r->pc = 0;
-    return r;
+    if (entry == 0) return 0;
+    SpriteAnim_Release(actorManager->spriteAnimManager, entry->animation);
+    entry->animation = 0;
+    entry->cacheKey = 0;
+    return entry;
 }

@@ -2,7 +2,7 @@
 
 extern s32 gUiWindowSharedUnitFaceTextWindowsStorage[2][2];
 extern void UiTexture_EnsureSharedPixelPool(s32 n);
-extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
+extern s32 UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
 extern void UiWindow_HandleSharedTextureHostMessage(void);
 extern void UiWindow_HandleUnitFaceTextMessage(void);
 extern void UiWindow_HandlePercentAndValueMessage(void);

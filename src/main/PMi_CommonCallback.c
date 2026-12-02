@@ -2,55 +2,55 @@
 
 typedef struct {
     u8 pad0[4];
-    u32 f4;
+    u32 sleepAckReceived;
     u32 f8;
     u8 pad[0x18];
     u32 *f24;
-} T;
+} PowerManagementState;
 
 typedef struct {
-    u16 *p;
+    u16 *valueOut;
     u32 pad;
-} E;
+} PowerRegisterOutputSlot;
 
 typedef struct {
-    u16 a;
+    u16 received;
     u8 pad[6];
-} F;
+} PowerRegisterResultSlot;
 
-extern T gPowerManagementState;
-extern E gPowerRegisterOutputBufferView[];
-extern F gPowerRegisterResults[];
+extern PowerManagementState gPowerManagementState;
+extern PowerRegisterOutputSlot gPowerRegisterOutputBufferView[];
+extern PowerRegisterResultSlot gPowerRegisterResults[];
 extern void PMi_CallCallbackAndUnlock(u32);
 
-void PMi_CommonCallback(u32 a, u32 b, u32 c)
+void PMi_CommonCallback(u32 a, u32 data, u32 c)
 {
-    u32 t;
-    u16 v;
-    u8 w;
+    u32 command;
+    u16 value;
+    u8 registerByte;
     if (c != 0) {
         PMi_CallCallbackAndUnlock(2);
         return;
     }
-    t = (u16)((b & 0x7f00) >> 8);
-    v = (u16)(b & 0xff);
-    if (t >= 0x70 && t <= 0x74) {
-        t -= 0x70;
-        w = v;
-        if (gPowerRegisterOutputBufferView[t].p != 0) {
-            *gPowerRegisterOutputBufferView[t].p = w;
+    command = (u16)((data & 0x7f00) >> 8);
+    value = (u16)(data & 0xff);
+    if (command >= 0x70 && command <= 0x74) {
+        command -= 0x70;
+        registerByte = value;
+        if (gPowerRegisterOutputBufferView[command].valueOut != 0) {
+            *gPowerRegisterOutputBufferView[command].valueOut = registerByte;
         }
-        gPowerRegisterResults[t].a = 1;
-        v = 0;
-    } else if (t == 0x60) {
-        gPowerManagementState.f4 = 1;
-    } else if (t == 0x62) {
+        gPowerRegisterResults[command].received = 1;
+        value = 0;
+    } else if (command == 0x60) {
+        gPowerManagementState.sleepAckReceived = 1;
+    } else if (command == 0x62) {
         gPowerManagementState.f8 = 1;
-    } else if (t == 0x67) {
+    } else if (command == 0x67) {
         if (gPowerManagementState.f24 != 0) {
-            *gPowerManagementState.f24 = v;
+            *gPowerManagementState.f24 = value;
         }
-        v = 0;
+        value = 0;
     }
-    PMi_CallCallbackAndUnlock(v);
+    PMi_CallCallbackAndUnlock(value);
 }

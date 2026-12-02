@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 EfxPool_StartSequence(u32 h, u32 b);
-extern u32 EfxCommon_StartSequence(u32 h, u32 b);
-extern u32 EfxMap_StartSequence(u32 h, u32 b);
+extern u32 EfxPool_StartSequence(u32 handle, u32 sequenceSelector);
+extern u32 EfxCommon_StartSequence(u32 key, u32 n);
+extern u32 EfxMap_StartSequence(u32 handle, u32 sequenceSelector);
 
 u32 Efx_StartHandleSequence(u32 handle, u32 selector)
 {

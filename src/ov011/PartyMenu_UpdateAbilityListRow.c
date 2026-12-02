@@ -1,33 +1,26 @@
-#include "types.h"
+#include "ui_element.h"
 
 typedef struct {
-    u32 w0;
+    u32 labelText;
     u16 h4;
     u16 h6;
-    u32 lo : 8;
-    u32 mid : 8;
-    s32 f16 : 1;
-    s32 f17 : 1;
-    s32 f18 : 1;
-} Ent;
+    u32 progressDivisor : 8;
+    u32 progressPercent : 8;
+    s32 progressHighBitSet : 1;
+    s32 disabled : 1;
+    s32 learningProgressEnabled : 1;
+} PartyMenuAbilityEntryAccess;
 
-typedef struct {
-    u8 pad0[8];
-    u32 pad : 22;
-    u32 b22 : 1;
-    u32 pad23 : 4;
-    u32 b27 : 1;
-} Obj;
 
 typedef struct {
     u8 pad0[0x7c];
-    void *rec;
+    void *listChild;
     u8 pad80[0x218 - 0x80];
-    u8 *tab;
-} Self;
+    u8 *rowStorage;
+} PartyMenuAbilityWindowAccess;
 
 extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
-extern Obj *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern u32 AbilityProgress_GetDisplayValue(u32);
@@ -35,32 +28,32 @@ extern void UiNumber_SetValue(void *, s32, u32);
 extern void UiElement_SetDimmedWithChildren(void *, u8);
 extern void UiElement_SetAssociatedImageWidthPercent(void *, u32);
 
-s32 PartyMenu_UpdateAbilityListRow(Self *self, void *a, s32 b, s32 c) {
-    Ent *e = (Ent *)(self->tab + 0x84 + c * 12);
-    s32 t;
-    Obj *o;
-    t = e->f18;
-    if (e->f16) {
-        t = 0;
+s32 PartyMenu_UpdateAbilityListRow(PartyMenuAbilityWindowAccess *self, void *rowElementStorage, s32 unused, s32 rowIndex) {
+    PartyMenuAbilityEntryAccess *abilityEntry = (PartyMenuAbilityEntryAccess *)(self->rowStorage + 0x84 + rowIndex * 12);
+    s32 progressVisible;
+    UiElement *element;
+    progressVisible = abilityEntry->learningProgressEnabled;
+    if (abilityEntry->progressHighBitSet) {
+        progressVisible = 0;
     }
-    UiList_UpdateSelectedRowMarker(self->rec, b, c);
-    o = UiElement_FindById(a, 0xe);
-    UiText_SetString(o, e->w0, 0);
-    o->b27 = e->f17;
-    o = UiElement_FindById(a, 0xf);
-    UiElement_SetVisibleWithChildren(o, t);
-    if (t != 0) {
-        UiNumber_SetValue(o, 0, AbilityProgress_GetDisplayValue(e->lo));
-        UiElement_SetDimmedWithChildren(o, e->f17);
+    UiList_UpdateSelectedRowMarker(self->listChild, unused, rowIndex);
+    element = UiElement_FindById(rowElementStorage, 0xe);
+    UiText_SetString(element, abilityEntry->labelText, 0);
+    element->dimmed = abilityEntry->disabled;
+    element = UiElement_FindById(rowElementStorage, 0xf);
+    UiElement_SetVisibleWithChildren(element, progressVisible);
+    if (progressVisible != 0) {
+        UiNumber_SetValue(element, 0, AbilityProgress_GetDisplayValue(abilityEntry->progressDivisor));
+        UiElement_SetDimmedWithChildren(element, abilityEntry->disabled);
     }
-    o = UiElement_FindById(a, 6);
-    UiElement_SetVisibleWithChildren(o, t);
-    if (t != 0) {
-        UiElement_SetAssociatedImageWidthPercent(o, e->mid);
-        UiElement_SetDimmedWithChildren(o, e->f17);
+    element = UiElement_FindById(rowElementStorage, 6);
+    UiElement_SetVisibleWithChildren(element, progressVisible);
+    if (progressVisible != 0) {
+        UiElement_SetAssociatedImageWidthPercent(element, abilityEntry->progressPercent);
+        UiElement_SetDimmedWithChildren(element, abilityEntry->disabled);
     }
-    o = UiElement_FindById(a, 0x19);
-    o->b22 = e->f16;
-    o->b27 = 0;
+    element = UiElement_FindById(rowElementStorage, 0x19);
+    element->visible = abilityEntry->progressHighBitSet;
+    element->dimmed = 0;
     return 1;
 }

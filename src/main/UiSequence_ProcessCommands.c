@@ -1,4 +1,5 @@
 #include "pad.h"
+#include "ui_sequence_request.h"
 
 typedef struct UiSequenceCommand { u8 commandType; u8 pad[3]; u32 operand; } UiSequenceCommand;
 typedef struct UiSequenceObjectPrefix {
@@ -21,45 +22,44 @@ typedef struct UiSequenceObjectPrefix {
 
 typedef struct UiSequenceCreateRequestCommand {
     u8 requestSlotIndex; u8 pad1[3];
-    u32 createRequestCallback;
-    u32 w8;
+    UiSequenceRequestConstructor createRequestCallback;
+    u32 inlineCreationParameterWord;
     s16 drawPriorityOffset; s16 pade;
     u32 requestCreationData;
 } UiSequenceCreateRequestCommand;
-typedef struct UiSequenceCreationArguments { u32 inlineCreationParameters; u32 requestCreationData; UiSequenceObjectPrefix *sequenceOwner; } UiSequenceCreationArguments;
 typedef struct UiSequenceDisplayTransitionCommand { u8 transitionSelector; u8 pad1; u16 transitionArgument; } UiSequenceDisplayTransitionCommand;
 typedef struct UiSequenceSoundFadeCommand { u32 soundPlayer; u16 targetVolumePercent; u16 fadeStepCount; } UiSequenceSoundFadeCommand;
 
-extern u32 UiSequence_StepPositionAndOpacity(UiSequenceObjectPrefix *o, u32 p);
-extern u32 UiSequence_StepOpacityFadeIn(UiSequenceObjectPrefix *o, u32 p);
-extern u32 UiSequence_StepOpacityFadeOut(UiSequenceObjectPrefix *o, u32 p);
+extern u32 UiSequence_StepPositionAndOpacity(UiSequenceObjectPrefix *sequenceObject, u32 positionOpacityParameters);
+extern u32 UiSequence_StepOpacityFadeIn(UiSequenceObjectPrefix *o, u32 n);
+extern u32 UiSequence_StepOpacityFadeOut(UiSequenceObjectPrefix *o, u32 n);
 
 extern u32 Touch_GetFlags();
-extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern void UiObj_HideTree(UiSequenceObjectPrefix *o);
-extern void UiObj_RequestDestroy(UiSequenceObjectPrefix *o);
-extern void UiObj_SetDrawPriority(u32 h, s32 v);
-extern void UiSequence_RequestAdvance(u32 h);
-extern BOOL UiWindow_IsRequestComplete(u32 h);
-extern void UiWindow_DestroyRequest(u32 h);
-extern u32 UiWindow_QueryRequestLifecycleCode(u32 h);
+extern u32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern void UiObj_HideTree(UiSequenceObjectPrefix *treeCursor);
+extern void UiObj_RequestDestroy(UiSequenceObjectPrefix *object);
+extern void UiObj_SetDrawPriority(u32 object, s32 drawPriority);
+extern void UiSequence_RequestAdvance(u32 requestAddress);
+extern BOOL UiWindow_IsRequestComplete(u32 requestAddress);
+extern void UiWindow_DestroyRequest(u32 requestAddress);
+extern u32 UiWindow_QueryRequestLifecycleCode(u32 requestWindow);
 extern u32 MenuGraphics_GetSubDisplayMessageTransitionState();
-extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 v);
+extern u32 MenuGraphics_StartSubDisplayMessageTransition(u32 messageId);
 extern u32 MenuGraphics_GetUpperSubDisplayTextTransitionState();
 extern void MenuGraphics_StartUpperSubDisplayTextTransition(u32 v);
 extern u32 MenuGraphics_PollLowerSubDisplayTextTransition();
-extern void MenuGraphics_StartLowerSubDisplayTextTransition(u32 v);
-extern void UiWindow_SetResourceRequestPaused(u32 h, u32 v);
-extern void UiWindow_SetResourceRequestLoopRange(u32 h, void *p);
-extern void SndPlayer_Start(void *p, u32 v);
-extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
+extern void MenuGraphics_StartLowerSubDisplayTextTransition(u32 messageId);
+extern void UiWindow_SetResourceRequestPaused(u32 resourceRequestDisplay, u32 paused);
+extern void UiWindow_SetResourceRequestLoopRange(u32 requestWindow, void *loopRange);
+extern void SndPlayer_Start(void *player, u32 sequenceId);
+extern void SndPlayer_FadeVolume(u32 player, u32 fadeStepCount, u32 volumePercent);
 extern const u32 gUiSequenceCommonSoundBankMasks[];
-extern u32 Sound_HasCommonBank(u32 v);
-extern void Sound_PlayMenuEffect(u32 v);
-extern void Sound_PlayBattleEffect(u32 v);
-extern void Sound_PlayMenuExtEffect(u32 v);
-extern void Sound_PlayMenuHenseiEffect(u32 v);
-extern void Graphics_RequestScreenFade(u32 a, u32 b, s32 c, u32 d);
+extern u32 Sound_HasCommonBank(u32 bankMask);
+extern void Sound_PlayMenuEffect(u32 effectId);
+extern void Sound_PlayBattleEffect(u32 soundId);
+extern void Sound_PlayMenuExtEffect(u32 effectId);
+extern void Sound_PlayMenuHenseiEffect(u32 effectId);
+extern void Graphics_RequestScreenFade(u32 fadeFlags, u32 defaultScreenSelection, s32 fadeDuration, u32 unusedParameter);
 
 u32 UiSequence_ProcessCommands(UiSequenceObjectPrefix *sequenceObject)
 {
@@ -163,7 +163,7 @@ top:
             creationArguments.inlineCreationParameters = (u32)createRequestCommand + 8;
             creationArguments.requestCreationData = createRequestCommand->requestCreationData;
             creationArguments.sequenceOwner = sequenceObject;
-            sequenceObject->requestSlots[createRequestCommand->requestSlotIndex] = ((u32 (*)(UiSequenceCreationArguments *))createRequestCommand->createRequestCallback)(&creationArguments);
+            sequenceObject->requestSlots[createRequestCommand->requestSlotIndex] = createRequestCommand->createRequestCallback(&creationArguments);
             if (sequenceObject->requestSlots[createRequestCommand->requestSlotIndex] != 0 && createRequestCommand->drawPriorityOffset != 0)
                 UiObj_SetDrawPriority(sequenceObject->requestSlots[createRequestCommand->requestSlotIndex], (s16)(createRequestCommand->drawPriorityOffset + 100));
         }
@@ -271,8 +271,8 @@ top:
     case 24: {
         s32 screenFadeOperand = command->operand;
         u32 fadeDurationBits = (u16)(screenFadeOperand >> 16);
-        u32 t2 = (u16)fadeDurationBits;
-        Graphics_RequestScreenFade(screenFadeOperand & 0xff, (screenFadeOperand >> 8) & 0xff, (s16)t2, 0);
+        u32 fadeDuration = (u16)fadeDurationBits;
+        Graphics_RequestScreenFade(screenFadeOperand & 0xff, (screenFadeOperand >> 8) & 0xff, (s16)fadeDuration, 0);
         commandComplete = 1;
         break;
     }
@@ -290,3 +290,5 @@ top:
     }
     return 0;
 }
+
+const u32 gUiSequenceCommonSoundBankMasks[4] = { 1, 2, 4, 8 };

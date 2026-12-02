@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[8];
-    void *f8;
+    void *heap;
     void *fc;
 } N;
 
@@ -14,18 +14,18 @@ typedef struct {
 extern E gNnsPlayers[];
 extern N *NNS_FndGetNextListObject(void *list, void *prev);
 extern void NNS_FndRemoveListObject(void *list, void *n);
-extern void NNS_SndHeapClear(void *p);
+extern void NNS_SndHeapClear(void *heap);
 
-void *NNSi_SndPlayerAllocHeap(u32 idx, N *dst)
+void *NNSi_SndPlayerAllocHeap(u32 playerIndex, N *handle)
 {
-    E *e = &gNnsPlayers[idx];
-    N *n = NNS_FndGetNextListObject(e->list, 0);
-    if (n == 0) {
+    E *player = &gNnsPlayers[playerIndex];
+    N *heapNode = NNS_FndGetNextListObject(player->list, 0);
+    if (heapNode == 0) {
         return 0;
     }
-    NNS_FndRemoveListObject(e->list, n);
-    n->fc = dst;
-    *(N **)((u8 *)dst + 8) = n;
-    NNS_SndHeapClear(n->f8);
-    return n->f8;
+    NNS_FndRemoveListObject(player->list, heapNode);
+    heapNode->fc = handle;
+    *(N **)((u8 *)handle + 8) = heapNode;
+    NNS_SndHeapClear(heapNode->heap);
+    return heapNode->heap;
 }

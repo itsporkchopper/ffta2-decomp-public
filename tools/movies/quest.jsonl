@@ -1,0 +1,478 @@
+# Quest movie: continues smoke.jsonl (frame 37590, after the first save) to the
+# first pub quest's battle, then tests the law program. Pure input from power-on
+# except one memory write, marked below. Frame numbers are after each section.
+{"cmd": "include", "movie": "smoke"}
+# Leave the save menu and the System Menu for free control on the area map.
+{"cmd": "press", "pad": "B", "frames": 2, "release": 30}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 60}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 30}
+{"cmd": "step", "frames": 30}
+{"cmd": "press", "pad": "X", "frames": 2, "release": 30}
+{"cmd": "step", "frames": 20}
+{"cmd": "press", "pad": "B", "frames": 4, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 4, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 4, "release": 40}
+{"cmd": "step", "frames": 30}
+# Move the map cursor onto Wood Village (inputs as played; the first two do nothing).
+{"cmd": "press", "pad": "RIGHT", "frames": 4, "release": 40}
+{"cmd": "step", "frames": 30}
+{"cmd": "touch", "x": 150, "y": 45, "frames": 4}
+{"cmd": "step", "frames": 60}
+{"cmd": "step", "frames": 30, "pad": "RIGHT"}
+{"cmd": "step", "frames": 60}
+{"cmd": "step", "frames": 18, "pad": "LEFT"}
+{"cmd": "step", "frames": 20}
+# Enter the village: pub scene, clan naming.
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 120}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+# Name entry: the A presses typed four extra letters; delete them, Done, Yes.
+{"cmd": "press", "pad": "B", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "X", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "UP", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "checkpoint", "name": "clan_named", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState"]}
+# Pub tutorial dialogue up to the quest list.
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "checkpoint", "name": "quest_list", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState"]}
+# Accept the first quest (Yes), pay the fee.
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "UP", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+# Leave the pub (the A presses reopen the pub menu once; B backs out).
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "step", "frames": 120}
+# Area map: cursor onto the quest node, travel, TO BATTLE.
+{"cmd": "step", "frames": 11, "pad": "LEFT"}
+{"cmd": "step", "frames": 20}
+{"cmd": "step", "frames": 7, "pad": "DOWN"}
+{"cmd": "step", "frames": 20}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "step", "frames": 120}
+{"cmd": "step", "frames": 180}
+{"cmd": "step", "frames": 240}
+{"cmd": "checkpoint", "name": "quest_battle_intro", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState", "gMainSaveBlock+0x2906:1"]}
+# Battle intro; the battle-start text handler writes law 1 (byte var 0x172).
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "checkpoint", "name": "law_shown", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState", "gMainSaveBlock+0x2906:1"]}
+# Law tutorial dialogue, then party selection: X, place, back, X, Yes.
+{"cmd": "step", "frames": 60}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 120}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "step", "frames": 600}
+{"cmd": "press", "pad": "X", "frames": 2, "release": 60}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "B", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "X", "frames": 2, "release": 60}
+{"cmd": "press", "pad": "UP", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 240}
+# Clan privilege: first entry, Yes. The privilege is byte var 0x171.
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 120}
+{"cmd": "press", "pad": "UP", "frames": 2, "release": 15}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 60}
+{"cmd": "step", "frames": 300}
+{"cmd": "checkpoint", "name": "battle_begun", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState", "gMainSaveBlock+0x2906:1", "gMainSaveBlock+0x2905:1"]}
+# Law test (not reachable by input here): write law 24 into byte var 0x172.
+# Law 24 is broken by ability 799; the guest's AI Attack breaks it, the battle
+# context flags at 0x022f3f50 get 0x8, the violation presentation plays, then
+# 0x02129aa1 bit 0 is set and the privilege byte is cleared (docs/mechanics/law.md Q1).
+{"cmd": "write", "addr": "0212d9a6", "hex": "18"}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "press", "pad": "A", "frames": 2, "release": 40}
+{"cmd": "step", "frames": 240}
+{"cmd": "step", "frames": 600}
+{"cmd": "step", "frames": 300}
+{"cmd": "step", "frames": 240}
+{"cmd": "checkpoint", "name": "law_violated", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState", "gMainSaveBlock+0x2906:1", "022f3f50:4"]}
+{"cmd": "step", "frames": 360}
+{"cmd": "step", "frames": 600}
+{"cmd": "checkpoint", "name": "privilege_lost", "peek": ["gFrameCounter", "gCurrentSceneId", "gSceneSubmode", "gPreviousSceneState", "gMainSaveBlock+0x2906:1", "gMainSaveBlock+0x2905:1", "02129aa1:1"]}

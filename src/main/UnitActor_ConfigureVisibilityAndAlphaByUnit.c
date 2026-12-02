@@ -1,15 +1,15 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void UnitActor_SetHideMark(u8 *a, s32 b);
-extern void UnitActor_SetVisible(u8 *a, s32 b);
-extern void UnitActor_SetAlpha(u8 *a, s32 b);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void UnitActor_SetHideMark(u8 *unitActor, s32 hideMarked);
+extern void UnitActor_SetVisible(u8 *actor, s32 visible);
+extern void UnitActor_SetAlpha(u8 *actor, s32 alpha);
 
-void UnitActor_ConfigureVisibilityAndAlphaByUnit(s32 a, s32 b)
+void UnitActor_ConfigureVisibilityAndAlphaByUnit(s32 unit, s32 hideMarked)
 {
-    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h == 0) return;
-    UnitActor_SetHideMark(h, b);
-    UnitActor_SetVisible(h, b == 0);
-    UnitActor_SetAlpha(h, 0x1f);
+    u8 *unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return;
+    UnitActor_SetHideMark(unitActor, hideMarked);
+    UnitActor_SetVisible(unitActor, hideMarked == 0);
+    UnitActor_SetAlpha(unitActor, 0x1f);
 }

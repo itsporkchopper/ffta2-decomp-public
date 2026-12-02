@@ -1,4 +1,4 @@
-#include "types.h"
+#include "battle_action.h"
 
 typedef struct QueuedSelfEffectCalculationInput {
     u32 battleContext;
@@ -14,33 +14,9 @@ typedef struct QueuedSelfEffectCalculationInput {
     u32 previewMode : 1;
     u32 f1 : 1;
     u32 selfEffectPass : 1;
-    u32 f3 : 1;
-    u32 f4 : 1;
+    u32 retryEligibilityWithClearedUnitFlags : 1;
+    u32 initialEligibilityAndHitChanceOverride : 1;
 } QueuedSelfEffectCalculationInput;
-
-typedef struct QueuedSelfEffectPresentationStepStorage {
-    u8 pad[0x38];
-} QueuedSelfEffectPresentationStepStorage;
-
-typedef struct QueuedSelfEffectUnitResultPrefixView {
-    u8 pad0[0x10];
-    s32 unit;
-    u8 pad14[4];
-    u16 postStepAnimationId;
-    u8 presentationCount : 4;
-    u8 hi1a : 4;
-    u8 animationFacing : 4;
-    u8 hi1b : 4;
-    u8 pad1c[0x44];
-    QueuedSelfEffectPresentationStepStorage presentations[1];
-} QueuedSelfEffectUnitResultPrefixView;
-
-typedef struct T {
-    u8 pad0[0x1c];
-    u32 abilityId;
-    u32 abilityEntryIndex;
-    u8 pad24[0x30];
-} T;
 
 typedef struct QueuedSelfEffectUnitEntryPrefixView {
     struct QueuedSelfEffectUnitEntryPrefixView *next;
@@ -54,9 +30,9 @@ typedef struct QueuedSelfEffectWorkContextPrefixView {
 } QueuedSelfEffectWorkContextPrefixView;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *Battle_AppendActionResultNode(void *);
+extern BattleActionResult *Battle_AppendActionResultNode(BattleActionList *);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
-extern QueuedSelfEffectUnitResultPrefixView *Battle_AppendUnitResultNode(void *, s32, s32);
+extern BattleUnitResult *Battle_AppendUnitResultNode(BattleActionResult *, s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Battle_CalculateAbilityEffectResults(void *, void *);
 extern u32 Unit_GetStateAnimationId(s32);
@@ -64,12 +40,12 @@ extern u32 Unit_GetAbilityResultAnimationId(s32, u32);
 extern u32 Unit_GetAbilityEmptyResultAnimationId(s32, u32);
 extern void BattleResult_BuildUnitPresentation(void *, void *, void *, s32, u32, u32, u32, u32, u32, s32, u32, u32, u32, void *, u32);
 
-void Battle_ResolveQueuedUnitSelfEffects(void *resultListOwner, void *battleContext, QueuedSelfEffectWorkContextPrefixView *resultWorkContext)
+void Battle_ResolveQueuedUnitSelfEffects(BattleActionList *resultListOwner, void *battleContext, QueuedSelfEffectWorkContextPrefixView *resultWorkContext)
 {
     QueuedSelfEffectUnitEntryPrefixView *queuedEntry;
     QueuedSelfEffectUnitEntryPrefixView *nextQueuedEntry;
-    T *actionResultNode;
-    QueuedSelfEffectUnitResultPrefixView *unitResultNode;
+    BattleActionResult *actionResultNode;
+    BattleUnitResult *unitResultNode;
     s32 effectResultCount;
     u32 resultAnimationId;
     u32 emptyResultAnimationId;
@@ -85,10 +61,10 @@ void Battle_ResolveQueuedUnitSelfEffects(void *resultListOwner, void *battleCont
 body:
     nextQueuedEntry = queuedEntry->next;
     MI_CpuFill8(effectResults, 0, 0xb0);
-    actionResultNode = (T *)Battle_AppendActionResultNode(resultListOwner);
-    ((u8 *)actionResultNode)[0x35] = 3;
-    actionResultNode->abilityId = 0x3b;
-    actionResultNode->abilityEntryIndex = (u16)UnitType_FindAbilityEntryIndex(0x3b, 3);
+    actionResultNode = Battle_AppendActionResultNode(resultListOwner);
+    actionResultNode->actionPresentationMode = 3;
+    actionResultNode->descriptor.abilityId = 0x3b;
+    actionResultNode->descriptor.abilityArgument = (u16)UnitType_FindAbilityEntryIndex(0x3b, 3);
     unitResultNode = Battle_AppendUnitResultNode(actionResultNode, 0, 0);
     unitResultNode->unit = queuedEntry->unit;
     targetTileY = Unit_GetBattleSlotProperty(unitResultNode->unit, 0x2f);
@@ -96,7 +72,7 @@ body:
     sourceTileY = Unit_GetBattleSlotProperty(unitResultNode->unit, 0x2f);
     sourceTileX = Unit_GetBattleSlotProperty(unitResultNode->unit, 0x2e);
     selfEffectUnit = unitResultNode->unit;
-    abilityId = (u16)actionResultNode->abilityId;
+    abilityId = (u16)actionResultNode->descriptor.abilityId;
     MI_CpuFill8(&calculationInput, 0, 0x1c);
     calculationInput.targetTileX = targetTileX;
     calculationInput.sourceTileX = sourceTileX;
@@ -110,18 +86,18 @@ body:
     calculationInput.previewMode = 0;
     calculationInput.f1 = 0;
     calculationInput.selfEffectPass = 0;
-    calculationInput.f3 = 0;
-    calculationInput.f4 = 1;
+    calculationInput.retryEligibilityWithClearedUnitFlags = 0;
+    calculationInput.initialEligibilityAndHitChanceOverride = 1;
     calculationInput.reactionCheckAbilityId = abilityId;
     effectResultCount = Battle_CalculateAbilityEffectResults(effectResults, &calculationInput);
-    unitResultNode->animationFacing = (u8)Unit_GetBattleSlotProperty(unitResultNode->unit, 0x30);
-    unitResultNode->postStepAnimationId = Unit_GetStateAnimationId(unitResultNode->unit);
-    resultAnimationId = Unit_GetAbilityResultAnimationId(unitResultNode->unit, (u16)actionResultNode->abilityId);
-    emptyResultAnimationId = Unit_GetAbilityEmptyResultAnimationId(unitResultNode->unit, (u16)actionResultNode->abilityEntryIndex);
+    unitResultNode->facingDirection = (u8)Unit_GetBattleSlotProperty(unitResultNode->unit, 0x30);
+    unitResultNode->stateAnimationId = Unit_GetStateAnimationId(unitResultNode->unit);
+    resultAnimationId = Unit_GetAbilityResultAnimationId(unitResultNode->unit, (u16)actionResultNode->descriptor.abilityId);
+    emptyResultAnimationId = Unit_GetAbilityEmptyResultAnimationId(unitResultNode->unit, (u16)actionResultNode->descriptor.abilityArgument);
     {
         u32 presentationIndex = unitResultNode->presentationCount;
         unitResultNode->presentationCount = (u8)(presentationIndex + 1);
-        BattleResult_BuildUnitPresentation(battleContext, &unitResultNode->presentations[presentationIndex], effectResults, effectResultCount, resultAnimationId, emptyResultAnimationId, 0, 0, 0, unitResultNode->unit, 0, 0, 0, resultWorkContext, 1);
+        BattleResult_BuildUnitPresentation(battleContext, &unitResultNode->steps[presentationIndex], effectResults, effectResultCount, resultAnimationId, emptyResultAnimationId, 0, 0, 0, unitResultNode->unit, 0, 0, 0, resultWorkContext, 1);
     }
     queuedEntry = nextQueuedEntry;
 cond:

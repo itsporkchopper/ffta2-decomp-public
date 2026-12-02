@@ -1,22 +1,22 @@
 #include "types.h"
-typedef struct N N;
-struct N { N *a; N *b; };
-typedef struct { u8 pad[0x18]; N *f18; } O;
+typedef struct SndWaveArcSlot SndWaveArcSlot;
+struct SndWaveArcSlot { SndWaveArcSlot *waveArc; SndWaveArcSlot *nextSlot; };
+typedef struct { u8 pad[0x18]; SndWaveArcSlot *slotListHead; } SndWaveArcView;
 extern void SNDi_LockMutex(void);
 extern void SNDi_UnlockMutex(void);
 extern void DC_StoreRange(void *, u32);
-void SND_DestroyWaveArc(O *o) {
-    N *p;
+void SND_DestroyWaveArc(SndWaveArcView *waveArc) {
+    SndWaveArcSlot *slot;
     SNDi_LockMutex();
-    p = o->f18;
-    if (p != 0) {
+    slot = waveArc->slotListHead;
+    if (slot != 0) {
         do {
-            N *n = p->b;
-            p->a = 0;
-            p->b = 0;
-            DC_StoreRange(p, 8);
-            p = n;
-        } while (p != 0);
+            SndWaveArcSlot *nextSlot = slot->nextSlot;
+            slot->waveArc = 0;
+            slot->nextSlot = 0;
+            DC_StoreRange(slot, 8);
+            slot = nextSlot;
+        } while (slot != 0);
     }
     SNDi_UnlockMutex();
 }

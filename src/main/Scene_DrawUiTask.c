@@ -1,8 +1,8 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u32 a, b, c; } V3;
-extern V3 gSceneUiCameraTarget;
-extern V3 gSceneUiCameraUpVector;
+typedef struct { s32 x, y, z; } SceneUiVector;
+const SceneUiVector gSceneUiCameraTarget = {0x0, 0x0, -0x1000};
+const SceneUiVector gSceneUiCameraUpVector = {0x0, 0x1000, 0x0};
 extern u32 Graphics_GetProjectionMatrixStorage(void);
 extern void G3i_OrthoW_();
 extern void G3i_LookAt_();
@@ -17,19 +17,19 @@ extern void MenuGraphics_DrawSharedSubDisplay(void);
 extern void UnitActor_DrawStatusIcons(void);
 void Scene_DrawUiTask(void)
 {
-    u8 d[0x30];
-    V3 c;
-    V3 b;
-    V3 a;
-    V3 *q;
+    u8 viewMatrix[0x30];
+    SceneUiVector eyePosition;
+    SceneUiVector targetPosition;
+    SceneUiVector upVector;
+    SceneUiVector *eyePositionPtr;
     G3i_OrthoW_(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, Graphics_GetProjectionMatrixStorage());
-    q = &c;
-    b = gSceneUiCameraTarget;
-    q->a = 0;
-    q->b = 0;
-    q->c = 0;
-    a = gSceneUiCameraUpVector;
-    G3i_LookAt_(q, &a, &b, 1, d);
+    eyePositionPtr = &eyePosition;
+    targetPosition = gSceneUiCameraTarget;
+    eyePositionPtr->x = 0;
+    eyePositionPtr->y = 0;
+    eyePositionPtr->z = 0;
+    upVector = gSceneUiCameraUpVector;
+    G3i_LookAt_(eyePositionPtr, &upVector, &targetPosition, 1, viewMatrix);
     Graphics_DrawFullscreenOverlay();
     switch (Scene_GetCurrentId()) {
     default:
@@ -38,13 +38,13 @@ void Scene_DrawUiTask(void)
         TextObject_DrawListWithInlineGraphics();
         break;
     case 3:
-        Graphics_DrawFadeOverlay(d);
+        Graphics_DrawFadeOverlay(viewMatrix);
         UiObj_RenderMatchingRootTrees(0);
         Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
         break;
     case 2:
-        Graphics_DrawFadeOverlay(d);
+        Graphics_DrawFadeOverlay(viewMatrix);
         UiObj_RenderMatchingRootTrees(0);
         Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();
@@ -63,7 +63,7 @@ void Scene_DrawUiTask(void)
         TextObject_DrawListWithInlineGraphics();
         break;
     case 9:
-        Graphics_DrawFadeOverlay(d);
+        Graphics_DrawFadeOverlay(viewMatrix);
         UiObj_RenderMatchingRootTrees(0);
         Obj_DrawAll();
         TextObject_DrawListWithInlineGraphics();

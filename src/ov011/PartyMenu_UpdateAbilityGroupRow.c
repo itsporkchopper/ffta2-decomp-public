@@ -1,71 +1,62 @@
-#include "types.h"
+#include "ui_element.h"
 
 typedef struct {
-    u32 w0;
+    u32 labelText;
     u16 h4;
     u16 h6;
     u32 id : 16;
-    u32 pct : 8;
-    s32 f24 : 1;
-    s32 f25 : 1;
-    s32 f26 : 1;
+    u32 learningPercent : 8;
+    s32 learningComplete : 1;
+    s32 selectable : 1;
+    s32 learningProgressEnabled : 1;
     s32 f27 : 1;
     u32 rest : 4;
-} Item;
+} PartyMenuAbilityGroupRowAccess;
 
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 pad0 : 22;
-    u32 f22 : 1;
-    u32 pad1 : 3;
-    u32 f26 : 1;
-    u32 f27 : 1;
-} Sub;
 
 typedef struct {
     u8 pad0[0x7c];
-    void *o;
+    void *listChild;
     u8 pad80[0x218 - 0x80];
-    Item *p218;
-} Self;
+    PartyMenuAbilityGroupRowAccess *rows;
+} PartyMenuAbilityGroupWindowAccess;
 
 extern void UiList_UpdateSelectedRowMarker(void *, s32, s32);
-extern Sub *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 UiColor_Get(s32);
 extern void UiText_SetColor(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void UiElement_SetAssociatedImageWidthPercent(void *, s32);
 
-s32 PartyMenu_UpdateAbilityGroupRow(Self *self, void *cont, s32 a, s32 idx) {
-    Item *it = &self->p218[idx];
-    Sub *p;
-    s32 flag;
-    flag = it->f26;
-    if (it->f24) {
-        flag = 0;
+s32 PartyMenu_UpdateAbilityGroupRow(PartyMenuAbilityGroupWindowAccess *self, void *rowElementStorage, s32 unused, s32 rowIndex) {
+    PartyMenuAbilityGroupRowAccess *groupRow = &self->rows[rowIndex];
+    UiElement *element;
+    s32 progressVisible;
+    progressVisible = groupRow->learningProgressEnabled;
+    if (groupRow->learningComplete) {
+        progressVisible = 0;
     }
-    UiList_UpdateSelectedRowMarker(self->o, a, idx);
-    p = UiElement_FindById(cont, 5);
-    UiText_SetString(p, it->w0, 0);
-    if (!it->f25 && !it->f27) {
-        p->f27 = 1;
+    UiList_UpdateSelectedRowMarker(self->listChild, unused, rowIndex);
+    element = UiElement_FindById(rowElementStorage, 5);
+    UiText_SetString(element, groupRow->labelText, 0);
+    if (!groupRow->selectable && !groupRow->f27) {
+        element->dimmed = 1;
     } else {
-        p->f27 = 0;
+        element->dimmed = 0;
     }
-    if (!it->f25 && it->f27) {
-        UiText_SetColor(p, UiColor_Get(0x2a));
+    if (!groupRow->selectable && groupRow->f27) {
+        UiText_SetColor(element, UiColor_Get(0x2a));
     } else {
-        UiText_SetColor(p, UiColor_Get(0));
+        UiText_SetColor(element, UiColor_Get(0));
     }
-    p = UiElement_FindById(cont, 8);
-    UiElement_SetVisibleWithChildren(p, (u8)flag);
-    if (flag != 0) {
-        UiElement_SetAssociatedImageWidthPercent(p, it->pct);
+    element = UiElement_FindById(rowElementStorage, 8);
+    UiElement_SetVisibleWithChildren(element, (u8)progressVisible);
+    if (progressVisible != 0) {
+        UiElement_SetAssociatedImageWidthPercent(element, groupRow->learningPercent);
     }
-    p = UiElement_FindById(cont, 0xd);
-    p->f22 = it->f24;
-    UiElement_SetVisibleWithChildren(UiElement_FindById(cont, 0xe), 0);
+    element = UiElement_FindById(rowElementStorage, 0xd);
+    element->visible = groupRow->learningComplete;
+    UiElement_SetVisibleWithChildren(UiElement_FindById(rowElementStorage, 0xe), 0);
     return 1;
 }

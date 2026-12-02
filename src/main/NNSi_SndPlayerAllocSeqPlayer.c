@@ -4,14 +4,14 @@ typedef struct {
     u8 pad0[4];
     void *f4;
     u8 pad8[0x35];
-    u8 f3d;
+    u8 priority;
 } Ch;
 
 typedef struct {
     u8 pad0[8];
-    u16 f8;
+    u16 sequenceCount;
     u8 padA[0xe];
-    u32 f18;
+    u32 sequenceLimit;
     u8 pad1c[8];
 } E;
 
@@ -19,32 +19,32 @@ extern E gNnsPlayers[];
 extern void NNS_SndHandleReleaseSeq(void *p);
 extern Ch *NNS_FndGetNextListObject(void *list, void *prev);
 extern void NnsSeqPlayer_ForceStopSequence(Ch *c);
-extern Ch *NnsSeqPlayer_AllocateByPriority(u32 a);
+extern Ch *NnsSeqPlayer_AllocateByPriority(u32 pri);
 extern void NnsSeqPlayer_InsertPlayerList(void *list, Ch *c);
 
-Ch *NNSi_SndPlayerAllocSeqPlayer(Ch **p, u32 idx, s32 prio)
+Ch *NNSi_SndPlayerAllocSeqPlayer(Ch **handle, u32 playerIndex, s32 prio)
 {
-    E *e = &gNnsPlayers[idx];
-    Ch *c;
-    if (*p != 0) {
-        NNS_SndHandleReleaseSeq(p);
+    E *player = &gNnsPlayers[playerIndex];
+    Ch *seqPlayer;
+    if (*handle != 0) {
+        NNS_SndHandleReleaseSeq(handle);
     }
-    if (e->f8 >= e->f18) {
-        c = NNS_FndGetNextListObject(e, 0);
-        if (c == 0) {
+    if (player->sequenceCount >= player->sequenceLimit) {
+        seqPlayer = NNS_FndGetNextListObject(player, 0);
+        if (seqPlayer == 0) {
             return 0;
         }
-        if (prio < c->f3d) {
+        if (prio < seqPlayer->priority) {
             return 0;
         }
-        NnsSeqPlayer_ForceStopSequence(c);
+        NnsSeqPlayer_ForceStopSequence(seqPlayer);
     }
-    c = NnsSeqPlayer_AllocateByPriority(prio);
-    if (c == 0) {
+    seqPlayer = NnsSeqPlayer_AllocateByPriority(prio);
+    if (seqPlayer == 0) {
         return 0;
     }
-    NnsSeqPlayer_InsertPlayerList(e, c);
-    *(Ch **)c = (Ch *)p;
-    *p = c;
-    return c;
+    NnsSeqPlayer_InsertPlayerList(player, seqPlayer);
+    *(Ch **)seqPlayer = (Ch *)handle;
+    *handle = seqPlayer;
+    return seqPlayer;
 }

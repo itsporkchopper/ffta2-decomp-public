@@ -1,8 +1,9 @@
-#include "types.h"
+#include "sprite_resource.h"
+typedef struct N ListNode;
+extern ListNode *List_Append(ListNode *listHead, ListNode *node);
 
-extern void *List_Append(void *listHead);
-
-void SpriteAnim_AttachInstance(u8 *animation)
+void SpriteAnim_AttachInstance(SpriteAnimation *animation, struct SpriteInstance *instance)
 {
-    *(void **)(animation + 0x150) = List_Append(*(void **)(animation + 0x150));
+    animation->instances = (struct SpriteInstance *)List_Append(
+        (ListNode *)animation->instances, (ListNode *)instance);
 }

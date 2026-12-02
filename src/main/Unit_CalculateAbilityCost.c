@@ -1,19 +1,18 @@
-#include "types.h"
+#include "ability_data.h"
+#include "unit.h"
 
-typedef struct { u8 pad[3]; u8 baseCost; } AbilityCostView;
 
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern AbilityCostView *AbilityData_GetRecord(s32 id);
+extern s32 Unit_GetProperty(s32 unit, s32 n);
 extern s32 SaveData_GetByteVariable(s32 x);
 
-static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & 1) != 0; }
-static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & 4) != 0; }
+static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
+static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0; }
 static inline BOOL t8(s32 unit) { return (Unit_GetProperty(unit, 8) & 8) != 0; }
 static inline BOOL t20(s32 unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
 
 s32 Unit_CalculateAbilityCost(s32 unit, s32 abilityId)
 {
-    AbilityCostView *abilityRecord;
+    AbilityDataRecord *abilityRecord;
     u32 equippedAbilityId;
     s32 cost;
     s32 baseCost;

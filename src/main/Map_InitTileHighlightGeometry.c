@@ -7,43 +7,43 @@ extern u16 *UiTexture_GetRect(u16 *, s32);
 
 typedef struct {
     u8 pad0[4];
-    u16 f4, f6, f8;
-    u8 fa, fb;
+    u16 textureU, textureV, vertexColorBgr555;
+    u8 fa, bandCount;
     u32 flag : 1;
-} O;
+} MapHighlightMergeBlockView;
 
-typedef struct { u8 pad[4]; u32 f4; } I;
+typedef struct { u8 pad[4]; u32 f4; } MapTileCellView;
 
-s32 Map_InitTileHighlightGeometry(O *o, I *in)
+s32 Map_InitTileHighlightGeometry(MapHighlightMergeBlockView *mergeBlock, MapTileCellView *tileCell)
 {
-    s32 b, a;
+    s32 b, rectIndex;
     u16 *r;
-    MI_CpuFill8(o, 0, 0x30);
-    o->f8 = 0x7fff;
-    o->fa = 0x1f;
-    if (in->f4 & 0x40) {
-        if (in->f4 & 0x100) {
-            o->fb = 4;
-            a = 0x14;
+    MI_CpuFill8(mergeBlock, 0, 0x30);
+    mergeBlock->vertexColorBgr555 = 0x7fff;
+    mergeBlock->fa = 0x1f;
+    if (tileCell->f4 & 0x40) {
+        if (tileCell->f4 & 0x100) {
+            mergeBlock->bandCount = 4;
+            rectIndex = 0x14;
             b = 2;
         } else {
-            o->fb = 3;
-            a = 0x13;
+            mergeBlock->bandCount = 3;
+            rectIndex = 0x13;
             b = 1;
         }
-        if (in->f4 & 0x80) {
-            o->flag = 1;
+        if (tileCell->f4 & 0x80) {
+            mergeBlock->flag = 1;
         }
     } else {
-        o->fb = 2;
-        a = 0x12;
+        mergeBlock->bandCount = 2;
+        rectIndex = 0x12;
         b = 0;
     }
     r = UiTexture_FindByName(gMapTileHighlightGeometryTextureNameStorage);
     if (r == 0) return 7;
-    r = UiTexture_GetRect(r, a);
+    r = UiTexture_GetRect(r, rectIndex);
     if (r == 0) return 7;
-    o->f4 = r ? r[0] : 0;
-    o->f6 = r ? r[1] : 0;
+    mergeBlock->textureU = r ? r[0] : 0;
+    mergeBlock->textureV = r ? r[1] : 0;
     return b;
 }

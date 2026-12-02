@@ -1,72 +1,70 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
-extern B *UiElement_FindById(void *p, u32 i);
-extern void UiImage_SetTextureRectIndex(B *b, u32 v);
-extern void MenuWidget_ApplyListRowVisibilityPreset(void *l, u32 i);
-extern u32 MenuWidget_GetListContentKind(u32 a);
-extern u32 MenuWidget_DrawEntryValueListItem(void *p, void *l, u32 a, u32 b);
-extern u32 MenuWidget_DrawIndexedMessageRow(void *p, void *l, u32 a, u32 b);
-extern u32 MenuWidget_DrawIndexedMessageImageRow(void *p, void *l, u32 a, u32 b);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiImage_SetTextureRectIndex(UiElement *imageElement, u32 textureRectIndex);
+extern void MenuWidget_ApplyListRowVisibilityPreset(void *elements, u32 presetIndex);
+extern u32 MenuWidget_GetListContentKind(u32 presetIndex);
+extern u32 MenuWidget_DrawEntryValueListItem(MenuWidgetList *listWindow, void *rowElements, u32 unused, u32 rowIndex);
+extern u32 MenuWidget_DrawIndexedMessageRow(MenuWidgetList *window, void *rowElements, u32 unused, u32 rowIndex);
+extern u32 MenuWidget_DrawIndexedMessageImageRow(MenuWidgetList *window, void *rowElements, u32 unused, u32 rowIndex);
 
-typedef struct { u8 pad[0x9e]; s16 a9e; u8 pad2[2]; s16 aa2; s16 aa4; s16 aa6; s16 aa8; } T;
 
-u32 MenuWidget_DrawListRow(u8 *p, void *l, u32 a2, u32 idx)
+u32 MenuWidget_DrawListRow(MenuWidgetList *window, void *rowElements, u32 unused, u32 rowIndex)
 {
-    u32 flag = 0;
-    B *b;
-    u32 cur;
-    T *t;
-    if (p == 0) {
+    u32 isSelectedRow = 0;
+    UiElement *rowElement;
+    u32 selectedIndex;
+    UiList *listState;
+    if (window == 0) {
         return 0;
     }
-    MenuWidget_ApplyListRowVisibilityPreset(l, p[0x88]);
-    b = UiElement_FindById(l, 4);
-    b->f = 0;
-    b = UiElement_FindById(l, 0x17);
-    b->f = 0;
-    b = UiElement_FindById(l, 0x16);
-    b->f = 0;
-    b = UiElement_FindById(l, 0x15);
-    b->f = 0;
-    b = UiElement_FindById(l, 0x18);
-    b->f = 0;
-    b = UiElement_FindById(l, 0x13);
-    b->f = 0;
-    switch (MenuWidget_GetListContentKind(p[0x88])) {
+    MenuWidget_ApplyListRowVisibilityPreset(rowElements, window->record.contentSelector);
+    rowElement = UiElement_FindById(rowElements, 4);
+    rowElement->visible = 0;
+    rowElement = UiElement_FindById(rowElements, 0x17);
+    rowElement->visible = 0;
+    rowElement = UiElement_FindById(rowElements, 0x16);
+    rowElement->visible = 0;
+    rowElement = UiElement_FindById(rowElements, 0x15);
+    rowElement->visible = 0;
+    rowElement = UiElement_FindById(rowElements, 0x18);
+    rowElement->visible = 0;
+    rowElement = UiElement_FindById(rowElements, 0x13);
+    rowElement->visible = 0;
+    switch (MenuWidget_GetListContentKind(window->record.contentSelector)) {
     case 0:
-        if (MenuWidget_DrawEntryValueListItem(p, l, a2, idx) == 0) {
-            return flag;
+        if (MenuWidget_DrawEntryValueListItem(window, rowElements, unused, rowIndex) == 0) {
+            return isSelectedRow;
         }
         break;
     case 1:
-        if (MenuWidget_DrawIndexedMessageRow(p, l, a2, idx) == 0) {
-            return flag;
+        if (MenuWidget_DrawIndexedMessageRow(window, rowElements, unused, rowIndex) == 0) {
+            return isSelectedRow;
         }
         break;
     case 2:
-        if (MenuWidget_DrawIndexedMessageImageRow(p, l, a2, idx) == 0) {
-            return flag;
+        if (MenuWidget_DrawIndexedMessageImageRow(window, rowElements, unused, rowIndex) == 0) {
+            return isSelectedRow;
         }
         break;
     }
-    t = *(T **)(p + 0x1d8);
-    if (t == 0) {
-        cur = 0;
+    listState = window->listState;
+    if (listState == 0) {
+        selectedIndex = 0;
     } else {
-        cur = t->a9e * (t->aa6 + t->aa4) + (t->aa8 + t->aa2);
+        selectedIndex = listState->columnCount * (listState->scrollRow + listState->cursorRow) + (listState->scrollColumn + listState->cursorColumn);
     }
-    if (idx == cur) {
-        flag = 1;
+    if (rowIndex == selectedIndex) {
+        isSelectedRow = 1;
     }
-    b = UiElement_FindById(l, 0x14);
-    UiImage_SetTextureRectIndex(b, (u8)(flag ? 0x25 : 0x24));
-    b = UiElement_FindById(l, 1);
-    b->f = flag;
-    b = UiElement_FindById(l, 2);
-    b->f = flag;
-    b = UiElement_FindById(l, 3);
-    b->f = flag;
+    rowElement = UiElement_FindById(rowElements, 0x14);
+    UiImage_SetTextureRectIndex(rowElement, (u8)(isSelectedRow ? 0x25 : 0x24));
+    rowElement = UiElement_FindById(rowElements, 1);
+    rowElement->visible = isSelectedRow;
+    rowElement = UiElement_FindById(rowElements, 2);
+    rowElement->visible = isSelectedRow;
+    rowElement = UiElement_FindById(rowElements, 3);
+    rowElement->visible = isSelectedRow;
     return 1;
 }

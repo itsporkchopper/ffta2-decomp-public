@@ -1,40 +1,40 @@
 #include "types.h"
 
-typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
-    s8 st;
+typedef struct EfxMapEntryView {
+    u32 handle;
+    u32 resourceId;
+    u32 resourceGroup;
+    u32 instance;
+    u32 loadRequest;
+    u32 resourceFileSize;
+    s8 state;
     u8 pad[3];
-} E;
+} EfxMapEntryView;
 
-extern E gEfxMapHandleEntries[8];
+extern EfxMapEntryView gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
-u32 EfxMap_FindSharedResourceGroup(u32 key, E *self)
+u32 EfxMap_FindSharedResourceGroup(u32 resourceId, EfxMapEntryView *excludedEntry)
 {
-    s32 i = 0;
-    E *p;
+    s32 handleEntryIndex = 0;
+    EfxMapEntryView *entry;
 
     goto cond;
 body:
-    p = &gEfxMapHandleEntries[i];
-    if (p->a == 0) {
+    entry = &gEfxMapHandleEntries[handleEntryIndex];
+    if (entry->handle == 0) {
         goto fail;
     }
-    if (p != self && p->b == key) {
-        switch (p->st) {
+    if (entry != excludedEntry && entry->resourceId == resourceId) {
+        switch (entry->state) {
         case 5:
         case 6:
-            return p->c;
+            return entry->resourceGroup;
         }
     }
-    i++;
+    handleEntryIndex++;
 cond:
-    if (i < 8) goto body;
+    if (handleEntryIndex < 8) goto body;
 fail:
     return 0;
 }

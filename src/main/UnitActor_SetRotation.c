@@ -1,19 +1,15 @@
 #include "types.h"
+#include "unit_actor.h"
 
-extern void *UnitActor_GetUnit(void *o);
-extern u32 Unit_UsesThreeByThreeFootprint(void *a);
-extern u32 Unit_UsesThreeByTwoFootprint(void *a);
+extern void *UnitActor_GetUnit(void *actor);
+extern u32 Unit_UsesThreeByThreeFootprint(void *unit);
+extern u32 Unit_UsesThreeByTwoFootprint(void *unit);
 
-typedef struct {
-    u8 pad[0x58];
-    u16 f58;
-} O;
-
-void UnitActor_SetRotation(O *o, u32 x)
+void UnitActor_SetRotation(UnitActor *actor, u32 rotation)
 {
-    void *t = UnitActor_GetUnit(o);
-    if (Unit_UsesThreeByThreeFootprint(t) != 0) return;
-    if (Unit_UsesThreeByTwoFootprint(t) == 0) {
-        o->f58 = x;
+    void *unit = UnitActor_GetUnit(actor);
+    if (Unit_UsesThreeByThreeFootprint(unit) != 0) return;
+    if (Unit_UsesThreeByTwoFootprint(unit) == 0) {
+        actor->rotation = rotation;
     }
 }

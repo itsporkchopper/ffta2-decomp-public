@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u32 f0; u16 arr[8]; s32 b0 : 1; s32 fl : 1; u32 f18; } L;
-extern s32 MenuWidget_BuildEntryGroupSummary(void *, L *);
+typedef struct { u32 f0; u16 entryIds[8]; s32 b0 : 1; s32 fl : 1; u32 f18; } EntryGroupSummaryView;
+extern s32 MenuWidget_BuildEntryGroupSummary(void *, EntryGroupSummaryView *);
 extern u32 MenuWidget_GetLastResultEntryId(void);
 extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 #pragma opt_strength_reduction off
@@ -8,26 +8,26 @@ extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 #pragma opt_lifetimes off
 u32 UiWindow_SelectGroupedResultEntry(void *a)
 {
-    L l;
+    EntryGroupSummaryView groupSummary;
     u8 buf[0x18];
-    s32 n;
+    s32 entryCount;
     s32 i;
-    n = MenuWidget_BuildEntryGroupSummary(a, &l);
-    if (l.fl == 0) return 0xffff;
+    entryCount = MenuWidget_BuildEntryGroupSummary(a, &groupSummary);
+    if (groupSummary.fl == 0) return 0xffff;
     {
-        u32 k = MenuWidget_GetLastResultEntryId();
+        u32 lastResultEntryId = MenuWidget_GetLastResultEntryId();
         i = 0;
         goto c1;
 b1:
-        if (k == *(u16 *)((u8 *)l.arr + (i << 1))) return k;
+        if (lastResultEntryId == *(u16 *)((u8 *)groupSummary.entryIds + (i << 1))) return lastResultEntryId;
         i++;
 c1:
-        if (i < n) goto b1;
+        if (i < entryCount) goto b1;
     }
-    i = n - 1;
+    i = entryCount - 1;
     goto c2;
 b2:
-    if (UnitList_CollectUnits(1, *(u16 *)((u8 *)l.arr + (i << 1)), buf, 6) > 0) return *(u16 *)((u8 *)l.arr + (i << 1));
+    if (UnitList_CollectUnits(1, *(u16 *)((u8 *)groupSummary.entryIds + (i << 1)), buf, 6) > 0) return *(u16 *)((u8 *)groupSummary.entryIds + (i << 1));
     i--;
 c2:
     if (i >= 0) goto b2;

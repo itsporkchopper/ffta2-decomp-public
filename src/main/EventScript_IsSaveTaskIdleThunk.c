@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void EventScript_IsSaveTaskIdle(void);
+extern s32 EventScript_IsSaveTaskIdle(void);
 
-void EventScript_IsSaveTaskIdleThunk(void)
+s32 EventScript_IsSaveTaskIdleThunk(void)
 {
-    EventScript_IsSaveTaskIdle();
+    return EventScript_IsSaveTaskIdle();
 }

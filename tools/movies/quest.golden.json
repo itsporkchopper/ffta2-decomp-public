@@ -1,0 +1,92 @@
+{
+ "checkpoints": {
+  "battle_begun": {
+   "frame": 57208,
+   "line": 451,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "e5dc0000",
+    "gMainSaveBlock+0x2905:1": "01",
+    "gMainSaveBlock+0x2906:1": "01",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "6efae5d06bb803fe8079245974cc19edc53a425f"
+  },
+  "clan_named": {
+   "frame": 44169,
+   "line": 168,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "b4aa0000",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "d07b6d0ab72d77d6d32eca257f4f60c8cc6b6c9a"
+  },
+  "law_shown": {
+   "frame": 54438,
+   "line": 412,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "13d20000",
+    "gMainSaveBlock+0x2906:1": "01",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "d57a90322c1fd6cad04c6322b873c8404cf19e32"
+  },
+  "law_violated": {
+   "frame": 59176,
+   "line": 475,
+   "ram": {
+    "022f3f50:4": "08000000",
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "85e40000",
+    "gMainSaveBlock+0x2906:1": "18",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "984e4ae338a01224390234ff26a48335f462abe2"
+  },
+  "privilege_lost": {
+   "frame": 60136,
+   "line": 478,
+   "ram": {
+    "02129aa1:1": "39",
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "41e80000",
+    "gMainSaveBlock+0x2905:1": "00",
+    "gMainSaveBlock+0x2906:1": "18",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "aeb06b00fe274af10c8b2d2ed42ea511d4236921"
+  },
+  "quest_battle_intro": {
+   "frame": 51498,
+   "line": 340,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "99c60000",
+    "gMainSaveBlock+0x2906:1": "00",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "9c5aaa520bd1b831db21c912959dc030f93b3dad"
+  },
+  "quest_list": {
+   "frame": 48411,
+   "line": 271,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "07bb0000",
+    "gPreviousSceneState": "040004000000",
+    "gSceneSubmode": "0400"
+   },
+   "screens": "2e79a4f63fdd84912339cc27e6f436b8c0549b87"
+  }
+ },
+ "frames": 60136,
+ "save": "791327817470a57635a74cf0da615bda81361af5"
+}

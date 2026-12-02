@@ -3,13 +3,13 @@
 typedef struct { u32 fileId : 24; u32 flags : 8; } W;
 typedef struct { u32 fileId; u16 waveArcNo[4]; } R;
 
-extern R *NNS_SndArcGetBankInfo(u32 a);
-extern W *NNS_SndArcGetWaveArcInfo(u32 a);
-extern u32 NNS_SndArcGetFileAddress(u32 a);
-extern u32 NnsSndArc_LoadBankFile(u32 a, u32 b, u32 c);
-extern u32 NNSi_SndArcLoadWaveArc(u32 a, u32 flags, u32 b, u32 c, u32 *out);
-extern u32 NnsSndArc_LoadInstrumentWaves(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void SND_AssignWaveArc(u32 a, u32 b, u32 c);
+extern R *NNS_SndArcGetBankInfo(u32 idx);
+extern W *NNS_SndArcGetWaveArcInfo(u32 idx);
+extern u32 NNS_SndArcGetFileAddress(u32 idx);
+extern u32 NnsSndArc_LoadBankFile(u32 fileId, u32 heap, u32 setAddress);
+extern u32 NNSi_SndArcLoadWaveArc(u32 waveArcNo, u32 flags, u32 heap, u32 setAddress, u32 *out);
+extern u32 NnsSndArc_LoadInstrumentWaves(u32 a, u32 bankData, u32 c, u32 d, u32 e);
+extern void SND_AssignWaveArc(u32 bank, u32 i, u32 n);
 
 u32 NNSi_SndArcLoadBank(u32 bankNo, u32 loadFlag, u32 heap, u32 setAddress, u32 *bankOut)
 {

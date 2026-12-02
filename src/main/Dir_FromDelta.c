@@ -1,11 +1,11 @@
 #include "types.h"
-extern s32 abs(s32 a);
-s32 Dir_FromDelta(s32 a, s32 b)
+extern s32 abs(s32 x);
+s32 Dir_FromDelta(s32 deltaX, s32 deltaY)
 {
-    if (abs(a) > abs(b)) {
-        if (a < 0) return 1;
+    if (abs(deltaX) > abs(deltaY)) {
+        if (deltaX < 0) return 1;
         return 2;
     }
-    if (b < 0) return 3;
+    if (deltaY < 0) return 3;
     return 0;
 }

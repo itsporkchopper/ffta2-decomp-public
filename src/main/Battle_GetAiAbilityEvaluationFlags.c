@@ -1,5 +1,5 @@
-#include "types.h"
-u32 Battle_GetAiAbilityEvaluationFlags(u8 *o)
+#include "battle_action.h"
+u32 Battle_GetAiAbilityEvaluationFlags(UnitAiRuntime *aiContext)
 {
-    return *(u16 *)(o + 0x78);
+    return aiContext->abilityEvaluationFlags;
 }

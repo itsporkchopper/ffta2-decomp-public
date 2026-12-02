@@ -1,7 +1,6 @@
-#include "types.h"
-extern u32 gGxExtendedPaletteLoadState;
+#include "gx_vram_load_state.h"
 extern u32 GX_ResetBankForSubBGExtPltt(void);
 void GXS_BeginLoadBGExtPltt(void)
 {
-    gGxExtendedPaletteLoadState = GX_ResetBankForSubBGExtPltt();
+    gGxExtendedPaletteLoadState.subBgExtPaletteBank = GX_ResetBankForSubBGExtPltt();
 }

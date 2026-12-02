@@ -1,5 +1,8 @@
 #include "types.h"
-extern u8 gBattleUnitTable[];
-u8 *Battle_GetUnitTable(void) {
-    return gBattleUnitTable;
+
+u32 gBattleUnitTable[18];
+
+u8 *Battle_GetUnitTable(void)
+{
+    return (u8 *)gBattleUnitTable;
 }

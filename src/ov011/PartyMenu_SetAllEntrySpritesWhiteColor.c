@@ -1,20 +1,13 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[8];
-    void *arr[1];
-    u8 pad0c[0x608 - 0xc];
-    s8 cnt;
-} Self;
+#include "party_menu.h"
 
 extern void PartyMenu_SetEntrySpriteWhiteColor(void *);
 
-void PartyMenu_SetAllEntrySpritesWhiteColor(Self *self) {
+void PartyMenu_SetAllEntrySpritesWhiteColor(PartyMenuContext *self) {
     s32 i = 0;
     goto c;
 b:
-    PartyMenu_SetEntrySpriteWhiteColor(self->arr[i]);
+    PartyMenu_SetEntrySpriteWhiteColor(self->entries[i]);
     i++;
 c:
-    if (i < self->cnt) goto b;
+    if (i < self->entryCount) goto b;
 }

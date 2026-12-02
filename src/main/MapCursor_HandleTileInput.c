@@ -1,20 +1,20 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-typedef struct { u32 b0 : 1; } BF;
-extern BF *SaveData_GetMenuOptionFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 HitRects_HasOtherHitAt(s32 a, u32 b, u32 c);
+#include "save_data.h"
+extern SaveMenuOptionFlags *SaveData_GetMenuOptionFlags(void);
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern s32 HitRects_HasOtherHitAt(s32 self, u32 x, u32 y);
 extern void MapCursor_GetScreenPosition(s16 *x, s16 *y);
 extern s32 MapCursor_IsTileSelectable(u32 x, u32 y);
 extern void Touch_SuppressRelease(void);
-extern void Sound_PlayMenuEffect(s32 a);
-extern void Map_SetCursorTile(u32 a, u32 b);
+extern void Sound_PlayMenuEffect(s32 effectId);
+extern void Map_SetCursorTile(u32 tileX, u32 tileY);
 static inline s32 inrect(s32 px, s32 py, s32 ry, s32 rx, s32 rw, s32 rh) {
-    s32 r = rx + rw;
-    s32 b = ry + rh;
-    if (px < rx || px > r) return 0;
-    if (py < ry || py > b) return 0;
+    s32 right = rx + rw;
+    s32 bottom = ry + rh;
+    if (px < rx || px > right) return 0;
+    if (py < ry || py > bottom) return 0;
     return 1;
 }
 void MapCursor_HandleTileInput(u8 *cursor, u16 repeatKeys, u16 pressedKeys, s32 touchFlags) {
@@ -37,19 +37,19 @@ void MapCursor_HandleTileInput(u8 *cursor, u16 repeatKeys, u16 pressedKeys, s32 
     s16 cursorScreenY;
     u8 touchPosition[2];
     s32 (*moveCallback)(void);
-    u32 bit;
+    u32 alternateKeyMapping;
     s32 scanLimit;
     cursorBytes = cursor;
 
     fromTouch = 0;
-    bit = SaveData_GetMenuOptionFlags()->b0;
+    alternateKeyMapping = SaveData_GetMenuOptionFlags()->alternateDirectionKeyMapping;
     tileX = (s8)cursorBytes[6];
     tileY = (s8)cursorBytes[8];
     minx = cursorBytes[0x12];
     maxTileX = cursorBytes[0x14];
     maxTileY = cursorBytes[0x15];
     minTileY = cursorBytes[0x13];
-    switch (bit) {
+    switch (alternateKeyMapping) {
     case 0:
         positiveXKey = 0x10; positiveYKey = 0x80; negativeXKey = 0x20; negativeYKey = 0x40;
         break;

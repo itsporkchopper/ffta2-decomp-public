@@ -1,24 +1,24 @@
-#include "types.h"
-typedef struct N { struct N *next; } N;
-extern u8 *Battle_GetContext(void);
-extern void *UnitActor_GetUnit(N *n);
-extern u32 Unit_GetProperty(void *e, s32 i);
-extern s32 Unit_TestFlagSafe(void *e, s32 i);
-extern s32 Unit_TestFlag(void *e, s32 i);
+#include "battle_context.h"
+#include "unit_actor.h"
+extern BattleContext *Battle_GetContext(void);
+extern void *UnitActor_GetUnit(UnitActor *n);
+extern u32 Unit_GetProperty(void *unit, s32 i);
+extern s32 Unit_TestFlagSafe(void *unit, s32 i);
+extern s32 Unit_TestFlag(void *unit, s32 i);
 
-static inline BOOL fl(void *e, u32 m)
+static inline BOOL fl(void *unit, u32 flagMask)
 {
-    return (Unit_GetProperty(e, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
 #pragma opt_loop_invariants off
 s32 BattleScript_CollectFilteredUnits(void **unitListOut, u32 filterMask)
 {
     void *unit;
-    N *actor;
+    UnitActor *actor;
     s32 count;
     count = 0;
-    actor = *(N **)(Battle_GetContext() + 0xc358);
+    actor = Battle_GetContext()->actorManager.activeActorHead;
     goto c;
 b:
     unit = UnitActor_GetUnit(actor);

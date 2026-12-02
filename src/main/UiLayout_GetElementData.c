@@ -1,5 +1,6 @@
-#include "types.h"
-u8 *UiLayout_GetElementData(u8 *layout)
+#include "ui_element.h"
+
+UiElementDescriptor *UiLayout_GetElementData(UiLayoutHeader *layout)
 {
-    return layout + 0xc;
+    return (UiElementDescriptor *)(layout + 1);
 }

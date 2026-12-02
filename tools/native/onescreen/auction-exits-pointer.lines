@@ -1,0 +1,11 @@
+# fixture: auction-exits
+# Appended to the auction-exits fixture at frame 10810 (round 2's lot
+# choice up). Click Skip in the lot choice (the view steers Down and
+# confirms), then Skip in the question that follows (its cursor starts on
+# Back): the round is skipped and the clans bid alone (RT+0x9f0 = 1,
+# Auction_RunRecordChoiceLoop.c:111).
+10810 pointer 103 126
+10812 pointer -
+10930 pointer 133 96
+10932 pointer -
+11150 dumpref 0213e0d0 9f0 4 expect:01000000

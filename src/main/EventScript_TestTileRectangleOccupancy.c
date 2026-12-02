@@ -4,18 +4,18 @@ extern s32 Unit_GetProperty(s32, s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 Battle_FindUnitAtTile(u32, u32);
 
-static inline BOOL z6(s32 o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL z6(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 
 #pragma opt_lifetimes off
-s32 EventScript_TestTileRectangleOccupancy(s32 a, u32 x0, u32 y0, u32 x1, u32 y1)
+s32 EventScript_TestTileRectangleOccupancy(s32 unit, u32 x0, u32 y0, u32 x1, u32 y1)
 {
-    u8 pr[2];
+    u8 unitTile[2];
     u32 x, y;
-    s32 fl = 0;
-    if (z6(a)) {
-        fl = 1;
+    s32 matchAnyUnit = 0;
+    if (z6(unit)) {
+        matchAnyUnit = 1;
     } else {
-        Unit_GetTilePosition(a, &pr[1], &pr[0]);
+        Unit_GetTilePosition(unit, &unitTile[1], &unitTile[0]);
     }
     if (x0 > x1) {
         x = x0;
@@ -33,10 +33,10 @@ by:
     x = x0;
     goto cx;
 bx:
-    if (fl != 0) {
+    if (matchAnyUnit != 0) {
         if (Battle_FindUnitAtTile(x, y) != 0) return 1;
     } else {
-        if (x == pr[1] && y == pr[0]) return 1;
+        if (x == unitTile[1] && y == unitTile[0]) return 1;
     }
     x = (x + 1) & 0xff;
 cx:

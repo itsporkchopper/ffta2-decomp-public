@@ -1,17 +1,16 @@
-#include "types.h"
-typedef struct { u8 pad[4]; s32 f4; } W;
-typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
-extern struct { u32 f0; u32 f4; } gBattleScriptCounterTaskState;
-extern void Task_Resume(void);
-extern u32 Task_Create(s32, void *, s32, s32);
-extern void BattleScriptNative_RunCounterTask(void);
+#include "script_vm.h"
+#include "task.h"
+typedef struct { u8 pad[4]; TaskRecord *parentTask; } BattleScriptCounterContextPrefix;
+extern struct { TaskRecord *task; u32 counter; } gBattleScriptCounterTaskState;
+extern void BattleScriptNative_RunCounterTask(TaskRecord *task);
 s32 BattleScriptNative_StartCounterTask(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    if (vmView->f2d0->f4 != 0) {
-        Task_Resume();
-        gBattleScriptCounterTaskState.f4 = 0;
-        gBattleScriptCounterTaskState.f0 = Task_Create(6, (void *)BattleScriptNative_RunCounterTask, 0, 0xa9);
+    ScriptVm *vmView = vmContext;
+    TaskRecord *parentTask = ((BattleScriptCounterContextPrefix *)vmView->clientContext)->parentTask;
+    if (parentTask != 0) {
+        Task_Resume(parentTask);
+        gBattleScriptCounterTaskState.counter = 0;
+        gBattleScriptCounterTaskState.task = Task_Create(6, (u32)BattleScriptNative_RunCounterTask, 0, 0xa9);
     }
     return 2;
 }

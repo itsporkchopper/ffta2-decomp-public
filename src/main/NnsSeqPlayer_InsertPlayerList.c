@@ -2,23 +2,23 @@
 
 typedef struct {
     u8 pad0[4];
-    void *f4;
+    void *playerList;
     u8 pad8[0x35];
-    u8 f3d;
-} Ch;
+    u8 priority;
+} NnsSeqPlayerState;
 
-extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
-extern void NNS_FndInsertListObject(void *list, Ch *at, Ch *n);
+extern NnsSeqPlayerState *NNS_FndGetNextListObject(void *list, NnsSeqPlayerState *prev);
+extern void NNS_FndInsertListObject(void *list, NnsSeqPlayerState *target, NnsSeqPlayerState *n);
 
-void NnsSeqPlayer_InsertPlayerList(void *list, Ch *c)
+void NnsSeqPlayer_InsertPlayerList(void *list, NnsSeqPlayerState *state)
 {
-    Ch *p = NNS_FndGetNextListObject(list, 0);
-    while (p != 0) {
-        if (c->f3d < p->f3d) {
+    NnsSeqPlayerState *cursor = NNS_FndGetNextListObject(list, 0);
+    while (cursor != 0) {
+        if (state->priority < cursor->priority) {
             break;
         }
-        p = NNS_FndGetNextListObject(list, p);
+        cursor = NNS_FndGetNextListObject(list, cursor);
     }
-    NNS_FndInsertListObject(list, p, c);
-    c->f4 = list;
+    NNS_FndInsertListObject(list, cursor, state);
+    state->playerList = list;
 }

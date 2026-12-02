@@ -2,7 +2,7 @@
 
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x112]; u32 f11c; } N;
 extern N *gTextObjectLists;
-extern s32 Text_GetLineWidth(u32 a, s32 b);
+extern s32 Text_GetLineWidth(u32 encodedText, s32 unused);
 
 s32 TextObject_GetLineWidth(s32 id)
 {

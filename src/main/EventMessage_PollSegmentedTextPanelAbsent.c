@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { u8 pad[0x18]; u32 f18; } O;
-extern s32 UiObj_TestRegistryAbsence(u32 a);
-BOOL EventMessage_PollSegmentedTextPanelAbsent(O *o)
+typedef struct { u8 pad[0x18]; u32 panelObject; } SegmentedTextPanelContext;
+extern s32 UiObj_TestRegistryAbsence(u32 targetAddress);
+BOOL EventMessage_PollSegmentedTextPanelAbsent(SegmentedTextPanelContext *panelContext)
 {
-    if (o->f18 != 0) {
-        if (UiObj_TestRegistryAbsence(o->f18) == 0) return 0;
-        o->f18 = 0;
+    if (panelContext->panelObject != 0) {
+        if (UiObj_TestRegistryAbsence(panelContext->panelObject) == 0) return 0;
+        panelContext->panelObject = 0;
     }
     return 1;
 }

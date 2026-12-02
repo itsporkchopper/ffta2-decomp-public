@@ -2,7 +2,7 @@
 extern s32 _s32_div_f(s32, s32);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-u8 BattleResult_CalculateAverageHitChance(u8 *e, s32 n)
+u8 BattleResult_CalculateAverageHitChance(u8 *effectResults, s32 n)
 {
     s32 v;
     s32 off;
@@ -16,8 +16,8 @@ u8 BattleResult_CalculateAverageHitChance(u8 *e, s32 n)
 body:
     off = i * 0x2c;
     i++;
-    if (*(s32 *)(e + 4 + off) != 0) cnt++;
-    sum += *(s32 *)(e + 4 + off);
+    if (*(s32 *)(effectResults + 4 + off) != 0) cnt++;
+    sum += *(s32 *)(effectResults + 4 + off);
 cond:
     if (i < n) goto body;
     if (cnt != 0) {

@@ -1,56 +1,35 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u8 pad0[0x1c];
-    u32 f1c_0 : 1;
-    u32 f1c_1 : 1;
-} E;
+extern void Heap_FreeById(s32 heapIndex, s32 *address);
+extern u32 Text_CountExpandedUnits(s32 text);
+extern s32 Heap_AllocById(s32 heapIndex, u32 sizeBytes);
+extern s32 UiText_TestUploadMark(UiTextElement *textElement);
+extern void *UiText_GetBufferAddress(UiTextElement *textElement);
+extern void Text_BuildGlyphUpload(void *destination, s32 text, s32 unused, s32 immediateUpload);
+extern void UiText_MarkUpload(UiTextElement *textElement);
 
-typedef struct {
-    u32 f0;
-    E *e;
-    u8 pad8[0xc];
-    u16 h14;
-    u16 h16;
-    s32 f18;
-    s32 f1c;
-    s32 f20;
-    u16 h24;
-    u8 b26;
-    u8 b27;
-} O;
-
-extern void Msg_GetString(u32 a, s32 *b, s32 *c);
-extern void Heap_FreeById(s32 a, s32 *b);
-extern u32 Text_CountExpandedUnits(s32 a);
-extern s32 Heap_AllocById(s32 a, u32 b);
-extern s32 UiText_TestUploadMark(O *o);
-extern void *UiText_GetBufferAddress(O *o);
-extern void Text_BuildGlyphUpload(void *a, s32 b, s32 c, s32 d);
-extern void UiText_MarkUpload(O *o);
-
-void UiText_SetString(O *o, s32 a, s32 b)
+void UiText_SetString(UiTextElement *textElement, s32 text, s32 textAux)
 {
-    if (a == 0) {
-        o->f20 = 0;
-        o->f1c = 0;
+    if (text == 0) {
+        textElement->text = 0;
+        textElement->unk_1c = 0;
         return;
     }
-    o->f20 = a;
-    o->f1c = b;
-    if (o->e->f1c_1 == 0) {
-        if ((o->b27 & 1) == 0) {
-            if (o->f18 != -1) {
-                Heap_FreeById(1, &o->f18);
-                o->f18 = -1;
+    textElement->text = text;
+    textElement->unk_1c = textAux;
+    if (textElement->header.storage->perCellTextBuffers == 0) {
+        if ((textElement->textFlags & UI_TEXT_FLAG_BUFFER_NOT_OWNED) == 0) {
+            if (textElement->bufferAddress != -1) {
+                Heap_FreeById(1, &textElement->bufferAddress);
+                textElement->bufferAddress = -1;
             }
-            o->f18 = Heap_AllocById(1, Text_CountExpandedUnits(o->f20) << 6);
+            textElement->bufferAddress = Heap_AllocById(1, Text_CountExpandedUnits(textElement->text) << 6);
         }
-        o->h14 = 0;
+        textElement->uploadMark = 0;
     }
-    if (UiText_TestUploadMark(o) != 0) {
+    if (UiText_TestUploadMark(textElement) != 0) {
         return;
     }
-    Text_BuildGlyphUpload(UiText_GetBufferAddress(o), o->f20, o->f1c, 0);
-    UiText_MarkUpload(o);
+    Text_BuildGlyphUpload(UiText_GetBufferAddress(textElement), textElement->text, textElement->unk_1c, 0);
+    UiText_MarkUpload(textElement);
 }

@@ -1,13 +1,8 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "unit.h"
 
 typedef struct {
-    u8 pad0[0x44];
-    u16 equipmentSlots[5];
-} PartyMenuEquipmentUnitAccess;
-
-typedef struct {
-    PartyMenuEquipmentUnitAccess *unit;
+    Unit *unit;
     u8 pad4[0x66 - 4];
     u16 changedSlotMask;
 } PartyMenuEquipmentEntryAccess;
@@ -33,16 +28,16 @@ typedef struct {
 } PartyMenuEquipmentReplacementAccess;
 
 extern void PartyMenu_ReleaseChangedEquipmentItem(void *, u8, s32);
-extern void *Unit_GetProperty(PartyMenuEquipmentUnitAccess *, s32);
+extern void *Unit_GetProperty(Unit *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern u32 Unit_ClearEquipmentForReplacement(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
-extern void Unit_SetEquipmentSlot(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
+extern u32 Unit_ClearEquipmentForReplacement(Unit *, u8, u16, s32);
+extern void Unit_SetEquipmentSlot(Unit *, u8, u16, s32);
 extern void PartyMenu_RetainReplacementEquipmentItem(void *, u16);
 extern void ItemMenu_SetEquipmentListInputEnabled(s32);
-extern void ItemInfo_RequestUnitTransition(PartyMenuEquipmentUnitAccess *, s32);
+extern void ItemInfo_RequestUnitTransition(Unit *, s32);
 
 void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *self) {
-    PartyMenuEquipmentUnitAccess *unit;
+    Unit *unit;
     s32 i;
     u32 changedSlotMask;
     u16 equipmentItemId;
@@ -57,10 +52,10 @@ void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *se
         goto cond;
 body:
         if (i != self->equipmentSlotIndex && (changedSlotMask & (1 << i))) {
-            equipmentItemId = unit->equipmentSlots[i];
-            unit->equipmentSlots[i] = previousEquipmentSlots[i];
+            equipmentItemId = unit->equippedItemIds[i];
+            unit->equippedItemIds[i] = previousEquipmentSlots[i];
             PartyMenu_ReleaseChangedEquipmentItem(self->context->selectedEntry, (u8)i, 1);
-            unit->equipmentSlots[i] = equipmentItemId;
+            unit->equippedItemIds[i] = equipmentItemId;
         }
         i++;
 cond:

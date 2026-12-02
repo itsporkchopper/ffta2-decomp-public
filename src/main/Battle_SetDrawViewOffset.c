@@ -1,8 +1,8 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-void Battle_SetDrawViewOffset(u32 a, u32 b)
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+void Battle_SetDrawViewOffset(u32 offsetX, u32 offsetY)
 {
     if (Battle_GetContext() == 0) return;
-    *(u32 *)(Battle_GetContext() + 0xc584) = a;
-    *(u32 *)(Battle_GetContext() + 0xc588) = b;
+    Battle_GetContext()->drawViewOffsetX = offsetX;
+    Battle_GetContext()->drawViewOffsetY = offsetY;
 }

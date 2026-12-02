@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 VEC_Distance(void *a, void *b);
-extern s32 FX_Div(s32 a, s32 b);
+extern s32 VEC_Distance(void *firstVector, void *secondVector);
+extern s32 FX_Div(s32 numerator, s32 denominator);
 typedef struct { s32 x, y, z; } FxVector3;
 s32 Vector_GetRemainingDistancePhaseXZ(s32 totalDistance, FxVector3 *startPosition, FxVector3 *currentPosition)
 {

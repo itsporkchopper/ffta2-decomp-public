@@ -1,16 +1,14 @@
 #include "types.h"
-typedef struct { s32 x, y, z, w; } EfxMotionAlignmentVectorCarrier;
-typedef struct { EfxMotionAlignmentVectorCarrier rows[4]; } EfxMotionAlignmentMatrix4x4;
-typedef struct { u8 pad0[4]; u8 *emittingNode; u8 pad1[0x24 - 8]; s32 wholeEvaluationAccumulator; u8 pad2[0x110 - 0x28]; EfxMotionAlignmentVectorCarrier motionDirection; EfxMotionAlignmentVectorCarrier basisReferenceVector; } EfxMotionAlignmentElementView;
-extern void Vec3_SubtractInPlace(EfxMotionAlignmentVectorCarrier *destinationVector, EfxMotionAlignmentVectorCarrier *subtrahend);
-extern s32 Vec3_CalculateMagnitude(EfxMotionAlignmentVectorCarrier *vector);
+#include "efx_node.h"
+extern void Vec3_SubtractInPlace(EfxElementVec4 *destinationVector, EfxElementVec4 *subtrahend);
+extern s32 Vec3_CalculateMagnitude(EfxElementVec4 *vector);
 extern void Mtx_SetCurrent(void *sourceMatrix);
-extern void Mtx_TransformPoint(EfxMotionAlignmentVectorCarrier *sourcePoint, EfxMotionAlignmentVectorCarrier *pointOut);
-extern void Mtx_BuildBasisFromYDirection(EfxMotionAlignmentMatrix4x4 *out, EfxMotionAlignmentVectorCarrier *direction, EfxMotionAlignmentVectorCarrier *referenceVectorInOut);
-EfxMotionAlignmentMatrix4x4 EfxElement_BuildMotionAlignmentMatrixFromPositions(EfxMotionAlignmentElementView *element, EfxMotionAlignmentVectorCarrier *previousPosition, EfxMotionAlignmentVectorCarrier *currentPosition)
+extern void Mtx_TransformPoint(EfxElementVec4 *sourcePoint, EfxElementVec4 *pointOut);
+extern void Mtx_BuildBasisFromYDirection(EfxElementMatrix *out, EfxElementVec4 *direction, EfxElementVec4 *referenceVectorInOut);
+EfxElementMatrix EfxElement_BuildMotionAlignmentMatrixFromPositions(EfxElement *element, EfxElementVec4 *previousPosition, EfxElementVec4 *currentPosition)
 {
-    EfxMotionAlignmentVectorCarrier positionDifference;
-    EfxMotionAlignmentMatrix4x4 alignmentMatrix;
+    EfxElementVec4 positionDifference;
+    EfxElementMatrix alignmentMatrix;
     if (element->wholeEvaluationAccumulator != 0) {
         positionDifference = *currentPosition;
         Vec3_SubtractInPlace(&positionDifference, previousPosition);
@@ -20,12 +18,12 @@ EfxMotionAlignmentMatrix4x4 EfxElement_BuildMotionAlignmentMatrixFromPositions(E
     } else {
         element->motionDirection.x = 0;
         element->motionDirection.y = 0;
-        element->basisReferenceVector.x = 0;
-        element->basisReferenceVector.y = 0x1000;
-        element->basisReferenceVector.z = 0;
-        Mtx_SetCurrent(element->emittingNode + 0x2c);
-        Mtx_TransformPoint(&element->basisReferenceVector, &element->basisReferenceVector);
+        element->basisReference.x = 0;
+        element->basisReference.y = 0x1000;
+        element->basisReference.z = 0;
+        Mtx_SetCurrent(&element->node->emissionMatrix);
+        Mtx_TransformPoint(&element->basisReference, &element->basisReference);
     }
-    Mtx_BuildBasisFromYDirection(&alignmentMatrix, &element->motionDirection, &element->basisReferenceVector);
+    Mtx_BuildBasisFromYDirection(&alignmentMatrix, &element->motionDirection, &element->basisReference);
     return alignmentMatrix;
 }

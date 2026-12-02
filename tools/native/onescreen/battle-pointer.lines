@@ -1,0 +1,26 @@
+# fixture: battle
+# The quest movie's first battle, cut at game count 20815: the second party
+# unit has just chosen the action row (the movie's A at 20812), the action
+# list opens with the attack row selected. Click row 1 (the view steps the
+# cursor down, then A), click a disabled spell row (stepped to, A refused),
+# then the cancel button twice in the hint bar back to the root list. dumpref 021310fc 7e1 = the command
+# host's list type | 0x80 while it takes input; 021299f0 68e = the current
+# list window's cursor.
+20815 keys 0
+20840 dumpref 021310fc 7e1 1 expect:81
+20841 dumpref 021299f0 68e 1 expect:00
+20850 pointer 540 274
+20852 pointer -
+20950 dumpref 021310fc 7e1 1 expect:82
+20951 dumpref 021299f0 68e 1 expect:00
+20960 pointer 540 258
+20962 pointer -
+21030 dumpref 021310fc 7e1 1 expect:82
+21031 dumpref 021299f0 68e 1 expect:01
+21040 pointer 548 352
+21042 pointer -
+21110 dumpref 021310fc 7e1 1 expect:81
+21111 dumpref 021299f0 68e 1 expect:01
+21120 pointer 548 352
+21122 pointer -
+21190 dumpref 021310fc 7e1 1 expect:80

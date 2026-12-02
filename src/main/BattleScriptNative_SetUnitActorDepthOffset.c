@@ -1,14 +1,15 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetUnitActorDepthOffsetArgumentFormat[];
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, s32);
-s32 BattleScriptNative_SetUnitActorDepthOffset(void *vm, u32 functionId)
+s32 BattleScriptNative_SetUnitActorDepthOffset(void *vmContext, u32 functionId)
 {
-    s32 a, b;
-    u8 *e;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeSetUnitActorDepthOffsetArgumentFormat, &a, &b);
-    e = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (e != 0) *(u16 *)(e + 0x5c) = b;
+    s32 unitKey, depthOffset;
+    UnitActor *actor;
+    ScriptVm_ReadArguments(vmContext, gBattleScriptNativeSetUnitActorDepthOffsetArgumentFormat, &unitKey, &depthOffset);
+    actor = (UnitActor *)UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unitKey);
+    if (actor != 0) actor->depthOffset = depthOffset;
     return 2;
 }

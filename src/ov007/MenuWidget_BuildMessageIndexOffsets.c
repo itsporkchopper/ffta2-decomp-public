@@ -1,18 +1,18 @@
 #include "types.h"
 
-extern u32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(u32 a, u32 b);
-extern u32 MenuWidget_CollectFlaggedMessageIndices(u32 a, u32 b);
+extern u32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(u8 *messageIndices, u32 maxCountArg);
+extern u32 MenuWidget_CollectFlaggedMessageIndices(u32 messageIndicesOut, u32 maxCount);
 
-u32 MenuWidget_BuildMessageIndexOffsets(u32 sel, u32 a, u32 b)
+u32 MenuWidget_BuildMessageIndexOffsets(u32 variant, u32 indexOffsetsOut, u32 maximumIndexCount)
 {
-    u32 r = 0;
-    switch (sel) {
+    u32 indexCount = 0;
+    switch (variant) {
     case 0:
-        r = MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(a, b);
+        indexCount = MenuWidget_CollectFlagEnabledMessageIndicesOrDefault((u8 *)indexOffsetsOut, maximumIndexCount);
         break;
     case 1:
-        r = MenuWidget_CollectFlaggedMessageIndices(a, b);
+        indexCount = MenuWidget_CollectFlaggedMessageIndices(indexOffsetsOut, maximumIndexCount);
         break;
     }
-    return r;
+    return indexCount;
 }

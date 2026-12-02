@@ -1,41 +1,41 @@
-#include "types.h"
+#include "battle_context.h"
 
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 UnitActor_FindUnitAtTile(u8 *, u32, u32);
 
-s32 Battle_CollectContiguousUnitsAlongTileStep(u8 *a, s32 key, s32 *arr, s32 unused, s32 pdx, s32 pdy)
+s32 Battle_CollectContiguousUnitsAlongTileStep(BattleContext *battleContext, s32 originUnit, s32 *unitsOut, s32 unused, s32 dx, s32 dy)
 {
-    s8 x = Unit_GetBattleSlotProperty(key, 0x2e) + *(s8 *)&pdx;
-    s8 y = Unit_GetBattleSlotProperty(key, 0x2f) + *(s8 *)&pdy;
-    s32 n = 0;
-    s32 r;
+    s8 x = Unit_GetBattleSlotProperty(originUnit, 0x2e) + *(s8 *)&dx;
+    s8 y = Unit_GetBattleSlotProperty(originUnit, 0x2f) + *(s8 *)&dy;
+    s32 collectedUnitCount = 0;
+    s32 tileUnit;
     s32 i;
-    s32 add;
-    s32 t;
+    s32 isNewUnit;
+    s32 collectedUnit;
     for (;;) {
-        r = UnitActor_FindUnitAtTile(a + 0x1b8 + 0x9c00, (u8)x, (u8)y);
-        if (r == 0) break;
-        if (r != key) {
-            add = 1;
+        tileUnit = UnitActor_FindUnitAtTile((u8 *)&battleContext->actorManager, (u8)x, (u8)y);
+        if (tileUnit == 0) break;
+        if (tileUnit != originUnit) {
+            isNewUnit = 1;
             i = 0;
             goto cond;
         body:
-            t = arr[i];
-            if (t == r) {
-                add = 0;
+            collectedUnit = unitsOut[i];
+            if (collectedUnit == tileUnit) {
+                isNewUnit = 0;
                 goto done;
             }
             i++;
         cond:
-            if (i < n) goto body;
+            if (i < collectedUnitCount) goto body;
         done:
-            if (add) {
-                arr[n] = r;
-                n++;
+            if (isNewUnit) {
+                unitsOut[collectedUnitCount] = tileUnit;
+                collectedUnitCount++;
             }
         }
-        x += *(s8 *)&pdx;
-        y += *(s8 *)&pdy;
+        x += *(s8 *)&dx;
+        y += *(s8 *)&dy;
     }
-    return n;
+    return collectedUnitCount;
 }

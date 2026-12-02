@@ -1,55 +1,46 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void *EfxTransform_Find(void *h, u32 id);
-extern void EfxTransform_EvaluateFirstAttachmentPosition(void *a, void *out);
-extern void EfxTransform_EvaluateSecondAttachmentPosition(void *a, void *out);
 extern void Vec3_AddTo(void *a, void *b);
-extern void Mtx_SetCurrent(void *a);
-extern void Mtx_TransformPoint(void *a, void *b);
+extern void Mtx_SetCurrent(void *source);
+extern void Mtx_TransformPoint(void *src, void *out);
 
-typedef struct { u8 pad0[0x223]; u8 f223; u8 pad1[2]; u16 f226; } Q;
+#include "efx_node.h"
 
-typedef struct {
-    u8 pad0[0x10]; void *h10;
-    u8 pad1[0x58]; u8 f6c[0x80];
-    Q *q;
-} O;
-
-void EfxNodeResource_ApplyAttachmentTransform(O *o)
+void EfxNodeResource_ApplyAttachmentTransform(EfxNode *node)
 {
-    u8 buf[16];
-    Q *q = o->q;
-    void *r;
-    if (q->f226 == 0) return;
-    switch (q->f223) {
+    EfxElementVec4 attachmentPosition[1]; /* Keep the native stack protector for this scratch buffer. */
+    EfxNodeResource *nodeResource = node->nodeResource;
+    EfxTransformAttachmentState *transform;
+    if (nodeResource->transformResourceId == 0) return;
+    switch (nodeResource->transformBindingMode) {
     case 3:
-        r = EfxTransform_Find(o->h10, q->f226);
-        if (r == 0) return;
-        EfxTransform_EvaluateFirstAttachmentPosition(r, buf);
-        Vec3_AddTo(o->f6c, buf);
+        transform = EfxTransform_Find(node->compoundKey, nodeResource->transformResourceId);
+        if (transform == 0) return;
+        EfxTransform_EvaluateFirstAttachmentPosition(transform, attachmentPosition);
+        Vec3_AddTo(&node->emissionPosition, attachmentPosition);
         break;
     case 4:
-        r = EfxTransform_Find(o->h10, q->f226);
-        if (r == 0) return;
-        EfxTransform_EvaluateSecondAttachmentPosition(r, buf);
-        Vec3_AddTo(o->f6c, buf);
+        transform = EfxTransform_Find(node->compoundKey, nodeResource->transformResourceId);
+        if (transform == 0) return;
+        EfxTransform_EvaluateSecondAttachmentPosition(transform, attachmentPosition);
+        Vec3_AddTo(&node->emissionPosition, attachmentPosition);
         break;
     case 5:
-        r = EfxTransform_Find(o->h10, q->f226);
-        if (r == 0) return;
-        Vec3_AddTo(o->f6c, (u8 *)r + 0x30);
+        transform = EfxTransform_Find(node->compoundKey, nodeResource->transformResourceId);
+        if (transform == 0) return;
+        Vec3_AddTo(&node->emissionPosition, &transform->scaledMatrix.rows[3]);
         break;
     case 8:
-        r = EfxTransform_Find(o->h10, q->f226);
-        if (r == 0) return;
-        Mtx_SetCurrent(r);
-        Mtx_TransformPoint(o->f6c, o->f6c);
+        transform = EfxTransform_Find(node->compoundKey, nodeResource->transformResourceId);
+        if (transform == 0) return;
+        Mtx_SetCurrent(&transform->scaledMatrix);
+        Mtx_TransformPoint(&node->emissionPosition, &node->emissionPosition);
         break;
     case 11:
-        r = EfxTransform_Find(o->h10, q->f226);
-        if (r == 0) return;
-        Mtx_SetCurrent(r);
-        Mtx_TransformPoint(o->f6c, o->f6c);
+        transform = EfxTransform_Find(node->compoundKey, nodeResource->transformResourceId);
+        if (transform == 0) return;
+        Mtx_SetCurrent(&transform->scaledMatrix);
+        Mtx_TransformPoint(&node->emissionPosition, &node->emissionPosition);
         break;
     }
 }

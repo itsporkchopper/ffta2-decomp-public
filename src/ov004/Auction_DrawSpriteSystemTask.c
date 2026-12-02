@@ -1,5 +1,5 @@
-#include "types.h"
-extern void Auction_DrawSpriteAnimations(u8 *a);
+#include "auction_state.h"
+extern void Auction_DrawSpriteAnimations(SpriteAnimManager *animationManager);
 void Auction_DrawSpriteSystemTask(u8 *task) {
-    Auction_DrawSpriteAnimations(*(u8 **)(task + 8) + 0x1ec + 0x3c00);
+    Auction_DrawSpriteAnimations(&(*(AuctionSpriteSystem **)(task + 8))->spriteAnimManager);
 }

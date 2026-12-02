@@ -1,66 +1,64 @@
-#include "types.h"
+#include "world_map_state.h"
 
-typedef struct { s16 x; s16 y; s16 w; s16 h; s8 d[1]; } Img;
-typedef struct { u8 pad[0x10]; Img *img; } H;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } Obj;
-typedef struct { u8 pad[0x12]; u8 f; u8 pad2[5]; } Ent;
-typedef struct { u8 pad[0x140]; Ent *t; } G;
-extern G *gWorldMap;
+typedef struct { s16 x; s16 y; s16 width; s16 height; s8 pixels[1]; } KakusiNodeImage;
+typedef struct { u8 pad[0x10]; KakusiNodeImage *readBuffer; } FileReadBufferAccess;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } YieldCallbackAccess;
+extern WorldMapState *gWorldMap;
 extern const char gWorldMapKakusiNodePathFmt[];
 extern s32 SaveData_GetFlag(u16 a);
 extern void sprintf(void *buf, const char *fmt, s32 a);
-extern H *FileEntry_OpenAndRead(void *buf, s32 a);
-extern s32 FileEntry_IsDone(H *h);
-extern void FileEntry_Close(H *h);
-extern void Mem_Free(void *p);
+extern FileReadBufferAccess *FileEntry_OpenAndRead(void *buf, s32 heapId);
+extern s32 FileEntry_IsDone(FileReadBufferAccess *entry);
+extern void FileEntry_Close(FileReadBufferAccess *slot);
+extern void Mem_Free(void *ptr);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
-void WorldMap_BlitNodeImages(Obj *obj, s8 *dst, s32 w, s32 start, s32 end, void *buf)
+void WorldMap_BlitNodeImages(YieldCallbackAccess *yieldContext, s8 *pixelBuffer, s32 textureWidthPixels, s32 nodeId, s32 lastNodeId, void *pathBuffer)
 {
     goto test;
 body:
-    if (gWorldMap->t[start].f != 0 && SaveData_GetFlag(start + 0x6a) != 0) {
-        H *h;
-        Img *im;
-        s32 half;
+    if (gWorldMap->nodeDefinitions[nodeId].hiddenNode != 0 && SaveData_GetFlag(nodeId + 0x6a) != 0) {
+        FileReadBufferAccess *nodeImageFile;
+        KakusiNodeImage *nodeImage;
+        s32 rowStride;
         s32 x;
         s8 *src;
         s32 y;
-        sprintf(buf, gWorldMapKakusiNodePathFmt, start);
-        h = FileEntry_OpenAndRead(buf, 6);
-        im = h->img;
+        sprintf(pathBuffer, gWorldMapKakusiNodePathFmt, nodeId);
+        nodeImageFile = FileEntry_OpenAndRead(pathBuffer, 6);
+        nodeImage = nodeImageFile->readBuffer;
         for (;;) {
-            if (FileEntry_IsDone(h) != 0) {
+            if (FileEntry_IsDone(nodeImageFile) != 0) {
                 break;
             }
-            obj->cb(1);
+            yieldContext->yieldCallback(1);
         }
-        FileEntry_Close(h);
-        half = w / 2;
+        FileEntry_Close(nodeImageFile);
+        rowStride = textureWidthPixels / 2;
         y = 0;
-        src = im->d;
+        src = nodeImage->pixels;
         goto ytest;
 ybody:
         {
-            s32 base;
+            s32 rowStart;
             x = 0;
-            base = half * (y + im->y) + im->x;
+            rowStart = rowStride * (y + nodeImage->y) + nodeImage->x;
             goto xtest;
 xbody:
-            dst[base + x] = *src++;
+            pixelBuffer[rowStart + x] = *src++;
             x++;
 xtest:
-            if (x < im->w) goto xbody;
+            if (x < nodeImage->width) goto xbody;
         }
         y++;
 ytest:
-        if (y < im->h) goto ybody;
-        Mem_Free(im);
+        if (y < nodeImage->height) goto ybody;
+        Mem_Free(nodeImage);
     }
-    start++;
+    nodeId++;
 test:
-    if (start <= end) goto body;
+    if (nodeId <= lastNodeId) goto body;
 }

@@ -1,11 +1,10 @@
-#include "types.h"
+#include "obj_window.h"
 typedef struct { u8 textLineCount; u8 pad[3]; u8 *primaryTextLines[1]; } AutoSizedTextLineListPrefixView;
-typedef struct { u8 pad[8]; s32 id; u8 pad1[0x384 - 0xc]; s32 showTextOnOpenMode; } AutoSizedFramedWindowPrefixView;
 
-extern AutoSizedFramedWindowPrefixView *Obj_CreateFramedWindow(void *windowParameters, s32 contentWidthPixels, s32 contentLineCount);
+extern ObjFramedWindow *Obj_CreateFramedWindow(void *windowParameters, s32 contentWidthPixels, s32 contentLineCount);
 extern s32 EventMessage_GetTokenAdvance(u8 *encodedToken, s32 z);
 extern s32 Text_IsControlCode(s32 encodedValue);
-extern void Obj_SetFramedWindowTextLines(AutoSizedFramedWindowPrefixView *window, AutoSizedTextLineListPrefixView *textLines);
+extern void Obj_SetFramedWindowTextLines(ObjFramedWindow *window, AutoSizedTextLineListPrefixView *textLines);
 
 s32 Obj_CreateAutoSizedTextWindow(void *windowParameters, AutoSizedTextLineListPrefixView *textLines)
 {
@@ -14,7 +13,7 @@ s32 Obj_CreateAutoSizedTextWindow(void *windowParameters, AutoSizedTextLineListP
     u32 z = 0;
     u32 lineWidthPixels, encodedByteIndex;
     u8 *encodedTextLine;
-    AutoSizedFramedWindowPrefixView *window;
+    ObjFramedWindow *window;
     goto cond;
 body:
     lineWidthPixels = 0;
@@ -34,5 +33,5 @@ cond:
     window = Obj_CreateFramedWindow(windowParameters, maximumLineWidthPixels, textLines->textLineCount);
     window->showTextOnOpenMode = 1;
     Obj_SetFramedWindowTextLines(window, textLines);
-    return window->id;
+    return window->base.id;
 }

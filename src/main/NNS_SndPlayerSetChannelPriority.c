@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void SND_SetPlayerChannelPriority(u32 a, u32 b);
+extern void SND_SetPlayerChannelPriority(u32 playerId, u32 channelPriority);
 
-void NNS_SndPlayerSetChannelPriority(u8 **p, u32 b)
+void NNS_SndPlayerSetChannelPriority(u8 **handle, u32 channelPriority)
 {
-    if (((void *volatile *)p)[0] == 0) {
+    if (((void *volatile *)handle)[0] == 0) {
         return;
     }
-    SND_SetPlayerChannelPriority(p[0][0x3c], b);
+    SND_SetPlayerChannelPriority(handle[0][0x3c], channelPriority);
 }

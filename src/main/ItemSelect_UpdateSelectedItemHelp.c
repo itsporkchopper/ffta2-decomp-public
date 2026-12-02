@@ -6,8 +6,8 @@ typedef struct {
     void *helpPanel;
 } O;
 
-extern u32 ItemSelect_GetSelectedItem(void *p);
-extern void ItemSelect_SetItemHelp(void *p, u32 v);
+extern u32 ItemSelect_GetSelectedItem(void *listPanel);
+extern void ItemSelect_SetItemHelp(void *helpPanel, u32 itemId);
 
 void ItemSelect_UpdateSelectedItemHelp(O *selector)
 {

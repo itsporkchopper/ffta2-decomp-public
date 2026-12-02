@@ -2,24 +2,24 @@
 
 typedef struct {
     u8 pad[0x18];
-    u32 f18;
-    void (*f1c)(u32, u32);
-    u32 f20;
-} T;
+    u32 locked;
+    void (*completionCallback)(u32, u32);
+    u32 callbackArg;
+} PowerManagementState;
 
-extern T gPowerManagementState;
+extern PowerManagementState gPowerManagementState;
 
-void PMi_CallCallbackAndUnlock(u32 a)
+void PMi_CallCallbackAndUnlock(u32 result)
 {
-    void (*cb)(u32, u32) = gPowerManagementState.f1c;
-    u32 x = gPowerManagementState.f18;
-    u32 y = gPowerManagementState.f20;
-    if (x != 0) {
-        gPowerManagementState.f18 = 0;
+    void (*completionCallback)(u32, u32) = gPowerManagementState.completionCallback;
+    u32 wasLocked = gPowerManagementState.locked;
+    u32 callbackArg = gPowerManagementState.callbackArg;
+    if (wasLocked != 0) {
+        gPowerManagementState.locked = 0;
     }
-    if (cb == 0) {
+    if (completionCallback == 0) {
         return;
     }
-    gPowerManagementState.f1c = 0;
-    cb(a, y);
+    gPowerManagementState.completionCallback = 0;
+    completionCallback(result, callbackArg);
 }

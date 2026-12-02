@@ -1,2 +1,3 @@
 #include "types.h"
-void UnitActor_SetPositionSource(u8 *actor, u32 positionSource) { *(u32 *)(actor + 0x70) = positionSource; }
+#include "unit_actor.h"
+void UnitActor_SetPositionSource(UnitActor *actor, u32 positionSource) { actor->positionSource = (void *)positionSource; }

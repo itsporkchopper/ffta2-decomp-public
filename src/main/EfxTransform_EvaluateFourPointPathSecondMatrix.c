@@ -1,6 +1,8 @@
-#include "types.h"
-extern void Curve_EvaluateAttachedMatrix(u8 *a, u8 *b, u8 *c, u32 d);
-void EfxTransform_EvaluateFourPointPathSecondMatrix(u8 *transform, u32 matrixOut)
+#include "efx_transform_attachment.h"
+
+void EfxTransform_EvaluateFourPointPathSecondMatrix(EfxTransformAttachmentState *transform, EfxElementMatrix *matrixOut)
 {
-    Curve_EvaluateAttachedMatrix(*(u8 **)(transform + 0xe0) + 0x130, transform, transform + 0x148, matrixOut);
+    EfxMultiPointPathResourcePrefix *resource = (EfxMultiPointPathResourcePrefix *)transform->resource;
+
+    Curve_EvaluateAttachedMatrix(&resource->secondAttachment, transform, &((EfxTwoAttachmentTransformState *)transform)->secondAttachment.matrix, matrixOut);
 }

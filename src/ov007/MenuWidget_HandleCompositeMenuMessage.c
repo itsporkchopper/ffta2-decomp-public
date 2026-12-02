@@ -1,4 +1,4 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 typedef struct MenuWidgetCompositeEvent { u32 type; u32 argument; u32 auxArgument; } MenuWidgetCompositeEvent;
 typedef struct MenuWidgetCompositeInitPrefix {
@@ -17,45 +17,8 @@ typedef struct MenuWidgetContentUpdateStorage {
     u32 f10, iconSourceData, secondaryIconSourceData, previewResourceLoadGroup;
 } MenuWidgetContentUpdateStorage;
 
-typedef struct MenuWidgetCompositeAccess {
-    u8 pad0[0x78];
-    u32 uiObjectFlags;
-    u8 widgetKind;
-    u8 pad7d[3];
-    s32 childrenReady : 1;
-    s32 closeRequested : 1;
-    s32 f80_2 : 1;
-    s32 closed : 1;
-    s32 destroyWhenClosed : 1;
-    u32 f80_rest : 27;
-    u8 menuKind;
-    u8 resultCode;
-    u16 contentId;
-    u8 pageIndex;
-    u8 pageCount;
-    u8 pad8a[0xd0 - 0x8a];
-    u8 entryGroupResultCode;
-    u8 deferredAction;
-    s16 choiceResult;
-    u16 actionDelayCounter;
-    u8 padd6[0xe8 - 0xd6];
-    void *contentPanel;
-    void *contentLists;
-    void *numberRow;
-    void *hitRegion;
-    void *choiceWindow;
-    s32 childrenClosePending : 1;
-    s32 contentRefreshPending : 1;
-    s32 inputEnabled : 1;
-    s32 hitRegionEnabled : 1;
-    s32 contentPanelOnly : 1;
-    s32 fc_5 : 1;
-    s32 fc_6 : 1;
-    u32 fc_rest : 25;
-    void *resourceLoadGroup;
-} MenuWidgetCompositeAccess;
 
-extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } gMenuWidgetResourceSource;
+extern struct { u8 f0; u8 f1; u8 pad[10]; void *compositeMenu; } gMenuWidgetResourceSource;
 
 extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
 extern u32 MenuWidget_ConfigureCompositeMenu(void *compositeMenu, u32 menuKind, u32 contentId, u32 initialPageSelection);
@@ -83,14 +46,14 @@ extern void UiObj_Destroy(void *object);
 extern void ResourceLoad_RequestDestroy(void *loadGroup);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, MenuWidgetCompositeEvent *message)
+u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeMenu *window, MenuWidgetCompositeEvent *message)
 {
     switch (message->type) {
     case 1: {
         MenuWidgetCompositeInitPrefix *initArgs = (MenuWidgetCompositeInitPrefix *)message->argument;
-        gMenuWidgetResourceSource.fc = window;
-        window->widgetKind = 4;
-        *(u32 *)((u8 *)window + 0x80) = 0;
+        gMenuWidgetResourceSource.compositeMenu = window;
+        window->widget.kind = MENU_WIDGET_KIND_COMPOSITE_MENU;
+        window->widget.lifecycleWord = 0;
         window->resultCode = 0;
         window->contentPanel = 0;
         window->contentLists = 0;
@@ -98,14 +61,14 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         window->hitRegion = 0;
         window->choiceWindow = 0;
         window->resourceLoadGroup = 0;
-        window->childrenClosePending = 0;
-        window->contentRefreshPending = 0;
-        window->inputEnabled = 1;
-        window->hitRegionEnabled = initArgs->hitRegionEnabled;
-        window->contentPanelOnly = initArgs->contentPanelOnly;
-        window->actionDelayCounter = 0;
-        window->fc_5 = 0;
-        window->fc_6 = 0;
+        window->flags.childrenClosePending = 0;
+        window->flags.contentRefreshPending = 0;
+        window->flags.inputEnabled = 1;
+        window->flags.hitRegionEnabled = initArgs->hitRegionEnabled;
+        window->flags.contentPanelOnly = initArgs->contentPanelOnly;
+        window->choiceDelayCounter = 0;
+        window->flags.unk_fc_5 = 0;
+        window->flags.unk_fc_6 = 0;
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
         if (MenuWidget_ConfigureCompositeMenu(window, initArgs->menuKind, initArgs->contentId, message->auxArgument) == 0) {
             UiObj_ShowTree(window);
@@ -114,7 +77,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
     }
     case 7: {
         MenuWidgetContentUpdateStorage contentUpdate;
-        if (window->contentRefreshPending) {
+        if (window->flags.contentRefreshPending) {
         MI_CpuFill8(&contentUpdate, 0, 0x20);
         if (window->pageIndex >= window->pageCount) {
             window->pageIndex = window->pageCount - 1;
@@ -125,10 +88,10 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         contentUpdate.contentId = window->contentId;
         MenuWidget_GetCompositeStringTable(window, &contentUpdate.stringTable, &contentUpdate.fc);
         contentUpdate.secondaryIconSourceData = 0;
-        if (window->entryGroupResultCode != 9) {
-            contentUpdate.secondaryIconSourceData = (u32)window + 0xb0;
+        if (window->entryDeficitCode != 9) {
+            contentUpdate.secondaryIconSourceData = (u32)&window->entryGroupDisplayData;
         }
-        contentUpdate.iconSourceData = (u32)window + 0x92;
+        contentUpdate.iconSourceData = (u32)&window->entryResultValues;
         contentUpdate.previewResourceLoadGroup = (u32)window->resourceLoadGroup;
         MenuWidget_CopyContentListsParameters(window->contentLists, &contentUpdate);
         MenuWidget_RefreshContentLists(window->contentLists);
@@ -136,7 +99,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             MenuWidget_SetNumberRowValue(window->numberRow, window->pageCount);
             MenuWidget_UpdateNumberRowImage(window->numberRow, window->pageIndex);
         }
-        window->contentRefreshPending = 0;
+        window->flags.contentRefreshPending = 0;
         } else {
             UiObj_ShowTree(window);
         }
@@ -153,22 +116,22 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             MenuWidget_Dismiss(window->contentPanel);
         }
         window->contentPanel = MenuWidget_CreateContentPanel(window->menuKind, window->contentId);
-        if (!window->contentPanelOnly) {
+        if (!window->flags.contentPanelOnly) {
             if (window->contentLists != 0) {
                 MenuWidget_Dismiss(window->contentLists);
             }
             MenuWidget_GetCompositeStringTable(window, &stringTableAddress, &e);
-            if (window->entryGroupResultCode != 9) {
-                secondarySourceData = (u32)window + 0xb0;
+            if (window->entryDeficitCode != 9) {
+                secondarySourceData = (u32)&window->entryGroupDisplayData;
             }
-            window->contentLists = MenuWidget_CreateContentLists(window->menuKind, pageView, window->contentId, stringTableAddress, e, *((u8 *)window + 0x91), (u32)window + 0x92, secondarySourceData, (u32)window->resourceLoadGroup);
+            window->contentLists = MenuWidget_CreateContentLists(window->menuKind, pageView, window->contentId, stringTableAddress, e, window->initialPageSelection[1], (u32)&window->entryResultValues, secondarySourceData, (u32)window->resourceLoadGroup);
             if (window->pageCount > 1) {
                 if (window->numberRow != 0) {
                     MenuWidget_Dismiss(window->numberRow);
                 }
                 window->numberRow = MenuWidget_CreateNumberRow(window->pageCount, window->pageIndex);
             }
-            if (window->hitRegionEnabled) {
+            if (window->flags.hitRegionEnabled) {
                 if (window->hitRegion != 0) {
                     MenuWidget_Dismiss(window->hitRegion);
                 }
@@ -176,48 +139,48 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             }
         }
         if (window != 0) {
-            window->uiObjectFlags &= ~0x80;
+            window->widget.object.flagsWord &= ~0x80;
         }
         break;
     }
     case 8:
-        if (!window->contentRefreshPending) {
-            if (!window->childrenReady) {
+        if (!window->flags.contentRefreshPending) {
+            if (!window->widget.lifecycleFlags.ready) {
                 u32 allReady = 1;
                 if (window->contentPanel != 0 && MenuWidget_IsReady(window->contentPanel) == 0) allReady = 0;
                 if (window->contentLists != 0 && MenuWidget_IsReady(window->contentLists) == 0) allReady = 0;
                 if (window->numberRow != 0 && MenuWidget_IsReady(window->numberRow) == 0) allReady = 0;
                 if (window->hitRegion != 0 && MenuWidget_IsReady(window->hitRegion) == 0) allReady = 0;
-                window->childrenReady = allReady;
+                window->widget.lifecycleFlags.ready = allReady;
             }
-            if (window->actionDelayCounter != 0) {
-                window->actionDelayCounter--;
-                if (window->actionDelayCounter == 0) {
-                    MenuWidget_CreateCompositeChoiceWindow(window, window->deferredAction);
+            if (window->choiceDelayCounter != 0) {
+                window->choiceDelayCounter--;
+                if (window->choiceDelayCounter == 0) {
+                    MenuWidget_CreateCompositeChoiceWindow(window, window->choiceKind);
                 }
             } else if (window->choiceWindow != 0) {
                 MenuWidget_ProcessCompositeChoiceResult(window);
-            } else if (window->closeRequested) {
+            } else if (window->widget.lifecycleFlags.closeRequested) {
                 if (window->contentPanel != 0) MenuWidget_CloseTree(window->contentPanel);
                 if (window->contentLists != 0) MenuWidget_CloseTree(window->contentLists);
                 if (window->numberRow != 0) MenuWidget_CloseTree(window->numberRow);
                 if (window->hitRegion != 0) MenuWidget_CloseTree(window->hitRegion);
-                window->closeRequested = 0;
-                window->childrenClosePending = 1;
-            } else if (window->childrenClosePending) {
+                window->widget.lifecycleFlags.closeRequested = 0;
+                window->flags.childrenClosePending = 1;
+            } else if (window->flags.childrenClosePending) {
                 if (window->contentPanel != 0) window->contentPanel = MenuWidget_PollClosedObject(window->contentPanel);
                 if (window->contentLists != 0) window->contentLists = MenuWidget_PollClosedObject(window->contentLists);
                 if (window->numberRow != 0) window->numberRow = MenuWidget_PollClosedObject(window->numberRow);
                 if (window->hitRegion != 0) window->hitRegion = MenuWidget_PollClosedObject(window->hitRegion);
                 if (window->contentPanel == 0 && window->contentLists == 0 && window->numberRow == 0 && window->hitRegion == 0) {
-                    window->childrenClosePending = 0;
+                    window->flags.childrenClosePending = 0;
                     UiObj_HideTree(window);
                 }
             }
         }
         break;
     case 12:
-        if (window->inputEnabled && !window->contentRefreshPending && !window->contentPanelOnly && window->actionDelayCounter == 0) {
+        if (window->flags.inputEnabled && !window->flags.contentRefreshPending && !window->flags.contentPanelOnly && window->choiceDelayCounter == 0) {
             MenuWidget_HandleCompositeMenuInput(window);
         }
         break;
@@ -229,18 +192,18 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         break;
     case 4:
         if (window != 0) {
-            window->uiObjectFlags |= 0x80;
+            window->widget.object.flagsWord |= 0x80;
         }
         break;
     case 6:
-        window->closed = 1;
-        if (window->destroyWhenClosed) {
+        window->widget.lifecycleFlags.closed = 1;
+        if (window->widget.lifecycleFlags.destroyWhenClosed) {
             UiObj_Destroy(window);
-            window->destroyWhenClosed = 0;
+            window->widget.lifecycleFlags.destroyWhenClosed = 0;
         }
         break;
     case 2:
-        gMenuWidgetResourceSource.fc = 0;
+        gMenuWidgetResourceSource.compositeMenu = 0;
         if (window->contentPanel != 0) {
             UiObj_Destroy(window->contentPanel);
             window->contentPanel = 0;

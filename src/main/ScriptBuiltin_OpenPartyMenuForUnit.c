@@ -1,6 +1,5 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern s32 Battle_GetContext(void);
 extern const char gScriptBuiltinOpenPartyMenuForUnitArgumentFormat[];
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
@@ -11,10 +10,9 @@ extern void MapCursor_SetMode(s32);
 extern void PartyMenu_StartOverlayTaskIfAbsent(s32, s32);
 s32 ScriptBuiltin_OpenPartyMenuForUnit(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
     s32 a;
     u8 b1, b0;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmContext, gScriptBuiltinOpenPartyMenuForUnitArgumentFormat, &a);
     Unit_GetTilePosition(a, &b1, &b0);
     Map_GetCursorTile(&b1, &b0);
     UiWindow_HideSharedMessageWindow(0);

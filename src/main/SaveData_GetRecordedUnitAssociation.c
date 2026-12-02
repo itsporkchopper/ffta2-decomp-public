@@ -1,9 +1,9 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
-u8 SaveData_GetRecordedUnitAssociation(u32 i)
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+u8 SaveData_GetRecordedUnitAssociation(u32 associationIndex)
 {
-    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x1ec;
-    u8 *q = p + 0x1400;
-    if (i >= 0x12) i = 0x11;
-    return q[i];
+    u8 *associations = SaveData_GetSecondaryBlockThunk()->recordedUnitAssociations;
+
+    if (associationIndex >= 0x12) associationIndex = 0x11;
+    return associations[associationIndex];
 }

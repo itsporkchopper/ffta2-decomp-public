@@ -6,7 +6,9 @@ file and keeps it to the present: sessions keep their own state in
 finished passes are in `docs/history.md` (grep it). Live numbers:
 `python3 tools/status.py`.
 
-Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
+Remote: `origin` = https://github.com/itsporkchopper/ffta2-decomp (private).
+Public mirror: https://github.com/itsporkchopper/ffta2-decomp-public (main
+with `blobs/` and `.github/` removed from history; synced by hand).
 
 ## Where things stand
 
@@ -31,7 +33,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
   `gUnitFallbackAbilityProgressBytePadding`. Docs keep
   old names: `python3 tools/rename.py which NAME` resolves either way.
 - One source holds two functions and defines data:
-  `src/main/func_020aa33c.c` (with func_020aa2b8; .data
+  `src/main/MenuGraphics_UpdateSubDisplayTransitionState.c`
+  (with MenuGraphics_UploadSubObjPaletteWithConditionalRelease; .data
   0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
   and two bounding symbols were written by hand; `match.py add` and
   `remove` refuse to touch it. The user has seen this exception and has
@@ -58,6 +61,38 @@ listed by `names.py status --bindings`. Landing remains SHA-1 gated,
 without pushing. Ledger: `docs/sessions/naming.md`; evidence:
 `docs/research/names/` (verdict tables, `final_*_2026-11-28.tsv`).
 Assembly coverage remains 100%. Other paused sessions remain paused.
+`codex-source-quality` groups sources into inferred units and moves
+their BSS/data into C (`match.py add-unit`, `tools/bss_size.py`; each
+`config:` size commit carries its replay line).
+
+### Data, scripts and assets (2026-11-28)
+
+Formats are in `docs/formats/` (index `README.md`), each field cited to
+the matched reader.
+- Files: `tools/ffta2fs.py` (pc.idx/pc.bin, idx/pak, LZ), `ffta2text.py`
+  (messages, 0 unknown codes), `ffta2audio.py` (strm IMA-ADPCM, checked
+  against the matched decoder), `extract_assets.py ROM [OUT]` (the
+  user-supplies-their-ROM pipeline; SHA-1 checked, writes `build/assets`).
+- Graphics and maps: `tools/ffta2sprite.py` (unit sprites, menu images,
+  faces, nc.pak, icon_anim curves, dst UI textures), `ffta2font.py`,
+  `ffta2efx.py` (.efx effect resources), `ffta2map.py` (battle maps;
+  `effect`: `master/effect_file.bin`, unread after boot), PNGs via
+  `ffta2png.py`.
+- Tables: `include/system_data.h` plus per-domain record headers (38 of
+  46 SystemData tables typed, size-asserted);
+  `docs/formats/system-data.md`. Object types: one size-asserted header per object in `include/`
+  (`unit.h`, `battle_context.h`, `save_data.h`, `script_vm.h`, `ui_object.h`,
+  ...; `ls include`). Unit property ids: `tools/unitprops.py`.
+- Scripts: one stack VM with 9 clients (`tools/scriptvm.py`, `pseudo`
+  for expressions), the event opcode VM (`tools/eventscript.py`), and the
+  Scene3D weather/backdrop streams (`tools/scene3denv.py`); each `check`
+  covers every program in the ROM. Findings: `docs/research/spcalc.md`
+  (hit and damage formulas), `battle-ai-scripts.md`,
+  `laws-quests-judges.md` and `docs/mechanics/law.md` (laws are
+  `battle/low/low000.sbn`; `tools/laws.py` maps quest to law).
+- Doc citations: `tools/citecheck.py` (selftest, land.sh), `--strict` for
+  drift. `sh tools/checkall.sh` runs every whole-ROM data check (~1 min).
+- Listings, extracts and text stay under `build/`, never in git.
 
 ### Naming tools (2026-11-25)
 
@@ -73,50 +108,18 @@ It replaces the per-group generate/verify scripts; `rebind.py decls
 FUNC` lists a file's bindings in map spelling. `namegraph.py` is the
 reference graph both use.
 
-Measured signals (2026-11-26, `namesignal.py`; `names.py backtest` prints
-the current numbers): `brief` adds a predicted module prefix (right for
-about 6 in 7 of the functions named the next day at margin 1 and up,
-`namesignal.py holdout OLDROOT` repeats that check), the inferred source
-file (functions sharing private data: named pairs agree on the prefix 90%
-against 67% for functions ten apart), body shape, where the address is
-passed with the named functions in the same role, and what callers pass.
-`next --by body|unlock|confidence [--fresh]` gives other orders, `pack
---units` never splits an inferred source file, `stale` lists packs that
-landings have overtaken, and `lint` warns when a source names an overlay
-symbol through a relocation that also reaches another overlay.
-`namefacts.py` caches the clang facts these read. Leads, not names.
-
-### Assembly source workflow
-
-`python3 tools/asmsrc.py gen --all`, `check --all`, and `add --all` generate,
-verify and register the assembly list using current config names. Generation
-preserves handwritten sources without `--force`; check validates symbol
-exports, instruction mode, relocations and the whole `.text` envelope.
-Short Thumb functions keep original alignment halfwords outside their label
-and `.size`; their word-aligned registration must not consume other symbols,
-relocations or registered sources. A registered `.s` takes precedence over
-an adjacent stale C draft. `rename.py` updates assembly labels/references too.
-
 ### Next steps, in order
 
 1. Scoped naming: rename weak parameters, locals and fields with
    `rebind.py` maps; replace `UnreferencedStorage` names where later
    work finds the code that reaches a span.
-2. Native target and the rest of the plan (Tasks 5-6 of
+2. Task 5 continues: type the unit/battle/actor state that copies the
+   SystemData records, and the formats still unopened (the Obj_/UiObj_
+   loaders, the effect VM record internals). Record family names stay
+   ours (system-data.md "Names").
+3. Native target (Task 6 of
    `docs/superpowers/plans/2026-10-12-ffta2-decomp.md`): not started;
    ask the user before starting.
-
-### Tools written on 2026-11-23
-
-Each has a docstring that says what is exact and what is approximate.
-`sweep.py` (compiler versions and pragma changes for a draft),
-`spill.py` (block loop weights, spill costs, picks, cost what-ifs),
-`blockmodel.py` (first-schedule picks, 100-pcode cuts, post-allocation
-replay with the ROM's registers; no what-if mode yet), `alias.py`
-(memory aliases, overlap queries, section-base scan), `renumber.py`
-(vreg renumberings that give the ROM's registers), `rename.py`.
-`match.py asm` rebuilds the full ROM disassembly (`build/asm_ref`) when
-it is missing; delete it after any rename.
 
 ### Cautions
 
@@ -161,19 +164,20 @@ tools/ghidra_export.py`; setup and limits in
   line. `land.sh` reuses one tree (`../ffta2-decomp-landing`), so ninja
   rebuilds only what the merge changed; compiles also go through
   `tools/cc_cache.py` (the main checkout's `build/cc-cache`). A landing is
-  then mostly the link (40-80 s, longer under heavy load); a cold build is
-  about 10 minutes. Never run two at once (`land.sh` holds a lock). A run
+  then mostly the link (40-80 s, more under load); a cold build is
+  about 10 minutes. Never run two at once (`land.sh` locks). A run
   can fail once when it catches an agent mid-write.
 - `Undefined : "_fxxx"` at link: the compiler called a runtime helper the
   ROM still names `func_XXXXXXXX`; `python3 tools/fix_undefined.py`
-  renames it. Named so far: see `tools/renames.txt`. Still unnamed:
-  func_02017f20.
+  renames it. Named so far: see `tools/renames.txt` (all of them now;
+  func_02017f20 is `_dfix`).
 - SHA-1 breaks after a landing: on the branch, `match.py remove FUNC` the
   new registrations one at a time until it returns.
 - `dsd` sometimes splits a function's epilogue into its own symbol:
   `python3 tools/find_fragments.py` lists them, `--merge` folds them back
   (21 merged; 7647 -> 7626 functions). Rerun it if symbols are added.
-- `-nodead` in the link flags is required (ov015 is unreferenced).
+- `-nodead` in the link flags is required. ov015 is not unreferenced:
+  scene 10 loads it (`docs/research/cut-and-debug.md`).
   `tools/fix_header.py` fills the secure-area CRC and header CRC.
 - Permuter: `python3 tools/permute.py sweep SECONDS JOBS FUNC...` runs
   decomp-permuter time-boxed per function from `build/permuter/FUNC/`; a
@@ -189,6 +193,7 @@ python3 tools/play.py step 60 A
 python3 tools/play.py shot build/shots/x.png both 2
 python3 tools/play.py load build/st_battle1.state
 python3 tools/play.py peek main_loop_frames
+python3 tools/play.py watch NAME [LEN] [--lr FUNC]; play.py hits
 python3 tools/play.py stop
 ```
 
@@ -196,8 +201,13 @@ Needs `extern/melonDS` (melonDS 1.1) built with `cmake -S tools/headless
 -B build/headless -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C
 build/headless ffta2-play`. Savestates in `build/` (local only):
 `st_named`, `st_class`, `st_portal`, `st_forest`, `st_battle1`. RTC fixed
-to 2008-06-24 12:00, JIT off: runs are deterministic. RAM addresses:
-`docs/ram-map.md`, `tools/ram_map.json`.
+to 2008-06-24 12:00, JIT off: runs are deterministic. `play.py peek
+NAME` reads any named global (`tools/ram_map.py` regenerates the map;
+`docs/ram-map.md`); `FFTA2_PLAY_SOCK` gives a session its own.
+Regression: `python3 tools/smoke.py run` replays `tools/movies/`: `smoke`
+(to the first save, ~4 min), `quest` (on to a law violation) vs golden;
+`sh tools/ci.sh` (also `.github/workflows/ci.yml`) is build, selftest and
+smoke. `tools/rng.py` predicts the RNG (`docs/research/rng.md`).
 
 ## Spec
 

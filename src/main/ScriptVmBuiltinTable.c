@@ -5,7 +5,7 @@ extern ScriptVmNativeFunction ScriptBuiltin_GetSquareRoot;
 extern ScriptVmNativeFunction ScriptBuiltin_WaitFrames;
 extern ScriptVmNativeFunction ScriptBuiltin_GetRandomU16;
 extern ScriptVmNativeFunction ScriptBuiltin_DiscardArgument;
-extern ScriptVmNativeFunction ScriptBuiltin_DiscardTwoArguments;
+extern ScriptVmNativeFunction ScriptBuiltin_DiscardDebugPrintf;
 extern ScriptVmNativeFunction ScriptBuiltin_ReadPadState;
 extern ScriptVmNativeFunction ScriptBuiltin_TestAButton;
 extern ScriptVmNativeFunction ScriptBuiltin_TestBButton;
@@ -32,7 +32,7 @@ const ScriptVmNativeEntry gScriptBuiltinTable[] = {
     { 0x3, ScriptBuiltin_WaitFrames },
     { 0x4, ScriptBuiltin_GetRandomU16 },
     { 0x5, ScriptBuiltin_DiscardArgument },
-    { 0x6, ScriptBuiltin_DiscardTwoArguments },
+    { 0x6, ScriptBuiltin_DiscardDebugPrintf },
     { 0x7, ScriptBuiltin_ReadPadState },
     { 0x8, ScriptBuiltin_ReadPadState },
     { 0x9, ScriptBuiltin_ReadPadState },

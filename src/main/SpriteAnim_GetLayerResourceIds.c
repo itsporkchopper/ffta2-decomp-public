@@ -1,16 +1,15 @@
-#include "types.h"
+#include "sprite_resource.h"
 #pragma opt_propagation off
-typedef struct { u16 resourceId, animationId; u8 pad[0x40]; } E;
 
-void SpriteAnim_GetLayerResourceIds(u8 *anim, s32 layerIndex, u16 *resourceIdOut, u16 *animationIdOut)
+void SpriteAnim_GetLayerResourceIds(SpriteAnimation *animation, s32 layerIndex, u16 *resourceIdOut, u16 *animationIdOut)
 {
-    E *layerOverrides = (E *)(anim + 0x5c);
-    u16 resourceId = layerOverrides[layerIndex].resourceId;
+    u16 *overrideResourceIds = &animation->layers[0].overrideResourceId;
+    u16 resourceId = *(u16 *)((u8 *)overrideResourceIds + layerIndex * sizeof(SpriteAnimationLayer));
     if (resourceId == 0xffff) {
-        *resourceIdOut = *(u16 *)(anim + 0x148);
-        *animationIdOut = *(u16 *)(anim + 0x14a);
+        *resourceIdOut = animation->resourceId;
+        *animationIdOut = animation->animationId;
         return;
     }
     *resourceIdOut = resourceId;
-    *animationIdOut = ((E *)(anim + 0x5c))[layerIndex].animationId;
+    *animationIdOut = animation->layers[layerIndex].overrideAnimationId;
 }

@@ -1,5 +1,6 @@
 #include "types.h"
-void UnitActor_SetPositionCallback(u8 *o, u32 v)
+#include "unit_actor.h"
+void UnitActor_SetPositionCallback(UnitActor *actor, u32 positionCallback)
 {
-    *(u32 *)(o + 0x68) = v;
+    actor->positionCallback = (void *)positionCallback;
 }

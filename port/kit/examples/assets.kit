@@ -1,0 +1,39 @@
+# Pictures from every asset source, unit sprites and display instances.
+gradient 0 0 640 360 #1c2030 #2c3448
+text 8 4 300 16 "Asset sources" ink=9
+
+# world map area filling a panel, a node graphic and a .tex file
+frame 8 24 200 150 style=framed title=2
+image 16 44 area 1 w=184 h=122 mode=cover
+image 20 48 node 3
+text 8 178 200 16 "world map area, node graphic" ink=0
+
+# a sub-screen scene as the DS shows it, whole multiples only
+frame 220 24 200 150 style=list
+image 228 32 scene 3 screen w=184 h=134 mode=contain
+text 220 178 200 16 "sub-screen scene (screen)" ink=0
+
+# a layout on a DS screen fitted into a panel
+frame 432 24 200 150 style=full
+layout shop_menu 3 440 32 fit=contain w=184 h=134
+  set 63 items=6 select=1
+text 432 178 200 16 "layout, fit=contain" ink=0
+
+# small pieces: texture, glyph, job label, sub-screen sprite, sprite frame
+fill 8 200 300 60 #00000060
+image 16 208 texture win_misk 1
+image 40 208 glyph 0x41 9
+image 64 208 job 1
+image 140 208 ncsprite 0x10 0
+image 190 204 frame 8 0
+sprite 250 250 8 1 direction=2
+sprite 280 250 8 1 palette=1
+text 8 264 300 16 "texture, glyph, job label, sprites" ink=0
+
+# a banner as the game shows it (1:1) and run across a 16:9 strip
+fill 320 200 312 60 #00000060
+display 320 200 Law_Ihan fit=contain w=100 h=60 tick=30
+display 430 200 Battle_Start_1 fit=cover w=202 h=60 tick=40
+text 320 264 312 16 "display instances, fitted" ink=0
+
+display 0 284 GameOver fit=cover w=640 h=76 tick=200

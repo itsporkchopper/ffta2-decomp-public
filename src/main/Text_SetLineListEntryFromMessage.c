@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern void Msg_GetString(s32 a, s32 *b, s32 *c);
-extern s32 Msg_MeasureMaxLineWidth(s32 a, s32 b);
-extern void Text_SetLineListEntry(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
+extern void Msg_GetString(s32 messageId, s32 *textAddressOut, s32 *out2);
+extern s32 Msg_MeasureMaxLineWidth(s32 messageId, s32 arg);
+extern void Text_SetLineListEntry(void *displayInstance, void *displayNode, s32 encodedTextAddress, s32 glyphBuildArgument, s32 glyphPaletteIndex, s32 lineWidth);
 
-void Text_SetLineListEntryFromMessage(void *a, void *b, s32 c, s32 d)
+void Text_SetLineListEntryFromMessage(void *displayInstance, void *displayNode, s32 messageId, s32 glyphPaletteIndex)
 {
-    s32 x;
-    s32 y;
-    s32 z;
-    Msg_GetString(c, &x, &y);
-    z = Msg_MeasureMaxLineWidth(c, y);
-    Text_SetLineListEntry(a, b, x, y, d, z);
+    s32 encodedTextAddress;
+    s32 glyphBuildArgument;
+    s32 lineWidth;
+    Msg_GetString(messageId, &encodedTextAddress, &glyphBuildArgument);
+    lineWidth = Msg_MeasureMaxLineWidth(messageId, glyphBuildArgument);
+    Text_SetLineListEntry(displayInstance, displayNode, encodedTextAddress, glyphBuildArgument, glyphPaletteIndex, lineWidth);
 }

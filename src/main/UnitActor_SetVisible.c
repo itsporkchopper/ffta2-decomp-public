@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u8 p[0x2c]; u32 f2c; } A;
-void UnitActor_SetVisible(A *a, s32 f)
+#include "unit_actor.h"
+void UnitActor_SetVisible(UnitActor *actor, s32 visible)
 {
-    if (f) a->f2c |= 1; else a->f2c &= ~1;
+    if (visible) actor->instanceFlags |= 1; else actor->instanceFlags &= ~1;
 }

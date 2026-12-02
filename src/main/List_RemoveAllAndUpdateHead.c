@@ -1,12 +1,15 @@
 #include "types.h"
 
-extern void List_RemoveAndUpdateHead(void **);
+typedef struct N ListNode;
+extern void List_RemoveAndUpdateHead(ListNode **head, ListNode *node);
 
-int List_RemoveAllAndUpdateHead(void **p)
+void List_RemoveAllAndUpdateHead(ListNode **head)
 {
+    ListNode *node;
     goto cond;
 body:
-    List_RemoveAndUpdateHead(p);
+    List_RemoveAndUpdateHead(head, node);
 cond:
-    if (*p != 0) goto body;
+    node = *head;
+    if (node != 0) goto body;
 }

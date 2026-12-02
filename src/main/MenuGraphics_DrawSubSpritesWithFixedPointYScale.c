@@ -1,52 +1,48 @@
-#include "types.h"
-typedef struct { s16 x; s16 y; u8 f4; u8 f5; u8 f6; u8 f7; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 fd; u16 fe; } Ent;
-typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
-typedef struct { u32 w; u16 h; u16 pad; } Out;
-typedef struct { u8 p[0x1b8]; s32 f1b8; } G;
-extern G gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_resource.h"
+#include "sub_oam.h"
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
-extern s32 ObjShapeSize_GetWidth(u32 v);
-extern s32 ObjShapeSize_GetHeight(u32 v);
-extern void MenuGraphics_AppendSubOamEntry(Out *o);
+extern s32 ObjShapeSize_GetWidth(u32 shapeAndSize);
+extern s32 ObjShapeSize_GetHeight(u32 shapeAndSize);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-void MenuGraphics_DrawSubSpritesWithFixedPointYScale(Grp *g, s32 x, s32 y, s32 fl)
+void MenuGraphics_DrawSubSpritesWithFixedPointYScale(MenuGraphicsSpriteList *spriteGroup, s32 x, s32 y, s32 affineIndex)
 {
     u32 i;
-    Ent *e;
-    u32 v6;
-    s32 r7;
-    s32 w;
-    s32 q;
-    s32 Y;
-    s32 a;
-    s32 b;
-    s32 nw;
-    s32 gg;
-    Out o;
+    OamSpritePart *sprite;
+    u32 shapeAndSize;
+    s32 spriteWidth;
+    s32 spriteHeight;
+    s32 scaledAnchorY;
+    s32 oamY;
+    s32 scaledSpriteY;
+    s32 scaledSpriteHeight;
+    s32 negatedSpriteHeight;
+    s32 spriteScaleFx12;
+    SubOamEntry oamEntry;
     i = 0;
     goto cond;
 body:
-    e = &g->tab[i];
-    v6 = Oam_PackShapeAndSize(e->fb, e->fc);
-    r7 = ObjShapeSize_GetWidth(v6);
-    w = ObjShapeSize_GetHeight(v6);
-    gg = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f1b8;
-    nw = -w;
-    a = e->y * gg;
-    b = w * gg;
-    q = a + b / 2;
-    Y = (s16)(y + (nw + q / 4096));
-    if (i == 0 && gg != 0x2000) Y = (s16)(Y + 1);
-    if (Y <= 0x100) {
-        u32 fd = e->fd;
-        u32 B = 0x400 | e->fe;
-        u32 C = (x + (e->x - (r7 >> 1))) << 23;
-        o.w = v6 | ((Y & 0xff) | (fl << 25)) | (C >> 7) | 0x300;
-        o.h = B | (fd << 12);
-        MenuGraphics_AppendSubOamEntry(&o);
+    sprite = &spriteGroup->sprites[i];
+    shapeAndSize = Oam_PackShapeAndSize(sprite->shape, sprite->size);
+    spriteWidth = ObjShapeSize_GetWidth(shapeAndSize);
+    spriteHeight = ObjShapeSize_GetHeight(shapeAndSize);
+    spriteScaleFx12 = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.motion.primaryScaleFx12;
+    negatedSpriteHeight = -spriteHeight;
+    scaledSpriteY = sprite->y * spriteScaleFx12;
+    scaledSpriteHeight = spriteHeight * spriteScaleFx12;
+    scaledAnchorY = scaledSpriteY + scaledSpriteHeight / 2;
+    oamY = (s16)(y + (negatedSpriteHeight + scaledAnchorY / 4096));
+    if (i == 0 && spriteScaleFx12 != 0x2000) oamY = (s16)(oamY + 1);
+    if (oamY <= 0x100) {
+        u32 paletteIndex = sprite->paletteIndex;
+        u32 attribute2 = 0x400 | sprite->baseAttribute2;
+        u32 shiftedXBits = (x + (sprite->x - (spriteWidth >> 1))) << 23;
+        oamEntry.packedAttributes01 = shapeAndSize | ((oamY & 0xff) | (affineIndex << 25)) | (shiftedXBits >> 7) | 0x300;
+        oamEntry.attribute2 = attribute2 | (paletteIndex << 12);
+        MenuGraphics_AppendSubOamEntry(&oamEntry);
     }
     i++;
 cond:
-    if (i < g->n) goto body;
+    if (i < spriteGroup->spriteCount) goto body;
 }

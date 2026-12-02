@@ -1,6 +1,6 @@
-#include "types.h"
+#include "world_map_state.h"
 
-extern u8 *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern s32 SaveData_GetByteVariable(u32 a);
 
 #pragma opt_strength_reduction off
@@ -13,7 +13,7 @@ void WorldMap_CountAssignmentsByBidder(void)
     i = 0;
     goto c1;
 b1:
-    *(gWorldMap + i + 0x888a) = 0;
+    gWorldMap->bidderAssignmentCounts[i] = 0;
     i++;
 c1:
     if (i <= 0x20) goto b1;
@@ -25,7 +25,7 @@ b2:
 b3:
     assignedBidderId = SaveData_GetByteVariable((u16)assignmentVariable);
     if (assignedBidderId == i) {
-        u8 *assignmentCounts = gWorldMap + 0x888a;
+        u8 *assignmentCounts = gWorldMap->bidderAssignmentCounts;
         (*(u8 (*)[1])(assignmentCounts + i))[0]++;
     }
     assignmentVariable++;

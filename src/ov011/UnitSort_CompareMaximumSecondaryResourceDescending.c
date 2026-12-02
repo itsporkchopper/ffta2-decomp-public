@@ -1,14 +1,15 @@
-#include "types.h"
+#include "party_menu_unit_sort.h"
 
 extern s32 Unit_GetProperty(s32, s32);
-extern s32 UnitSort_CompareAssignedNumbers(s32 *, s32 *);
 
-s32 UnitSort_CompareMaximumSecondaryResourceDescending(s32 *a, s32 *b) {
-    s32 x = *b;
-    s32 y = *a;
-    s32 d = Unit_GetProperty(x, 0x20) - Unit_GetProperty(y, 0x20);
-    if (d != 0) {
-        return d;
+s32 UnitSort_CompareMaximumSecondaryResourceDescending(void *firstEntry, void *secondEntry) {
+    s32 *firstEntryWords = (s32 *)firstEntry;
+    s32 *secondEntryWords = (s32 *)secondEntry;
+    s32 secondUnit = *secondEntryWords;
+    s32 firstUnit = *firstEntryWords;
+    s32 valueDifference = Unit_GetProperty(secondUnit, 0x20) - Unit_GetProperty(firstUnit, 0x20);
+    if (valueDifference != 0) {
+        return valueDifference;
     }
-    return UnitSort_CompareAssignedNumbers(a, b);
+    return UnitSort_CompareAssignedNumbers(firstEntryWords, secondEntryWords);
 }

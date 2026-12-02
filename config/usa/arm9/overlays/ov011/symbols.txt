@@ -240,15 +240,15 @@ gPartyMenuNegativeXTransitionPreset kind:data(any) addr:0x02143bc0
 gPartyMenuNegativeYTransitionPreset kind:data(any) addr:0x02143bd0
 gPartyMenuBankedListTransitionPreset kind:data(any) addr:0x02143be0
 gPartyMenuBankedPanelPositiveYTransitionPreset kind:data(any) addr:0x02143bf0
-gUnitSortComparators kind:data(any) addr:0x02143c00
+gUnitSortComparators kind:data(word[15]) addr:0x02143c00
 gPartyMenuEntryTextureName kind:data(any) addr:0x02143c40
-gPartyMenuWindowTransitionPresets kind:data(any) addr:0x02143c4c
+gPartyMenuWindowTransitionPresets kind:data(word[5]) addr:0x02143c4c
 gMenuSpritesDslName kind:data(any) addr:0x02143c60
 gMenuItemIconTextureCacheName kind:data(any) addr:0x02143c68
 gMenuSpritesSupplementalDslName kind:data(any) addr:0x02143c78
 gBtStatusDslResourceName kind:data(any) addr:0x02143c84
 gHelpDslResourceName kind:data(any) addr:0x02143c90
-gPartyMenu kind:bss addr:0x02143ca0
+gPartyMenu kind:bss(size=0x4) addr:0x02143ca0
 gMenuUnitListRuntimeHeader kind:bss addr:0x02143ca8
 gMenuConstructedUnit kind:bss addr:0x02143ccc
 gMenuUnitListEntryNoticeTrigger kind:bss addr:0x02143de8
@@ -257,7 +257,7 @@ gMenuUnitListEntryCount kind:bss addr:0x02143ded
 gMenuUnitListSpriteCreationCursor kind:bss addr:0x02143dee
 gMenuUnitListSpriteCreationBatchSpan kind:bss addr:0x02143def
 gMenuSpritePaletteTintCounter kind:bss addr:0x02143df0
-gMenuSpritePaletteTintCounterUnreferencedStorage kind:bss addr:0x02143df1
+gMenuUnitListRuntimeResetTail kind:bss(size=0x3) addr:0x02143df1
 gMenuSpritesContext kind:bss addr:0x02143df8
 gMenuSpritesHeapId kind:bss addr:0x02143dfc
 gMenuSpritesHeapIdUnreferencedStorage kind:bss addr:0x02143e00

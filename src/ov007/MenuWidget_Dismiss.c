@@ -1,14 +1,15 @@
-#include "types.h"
-extern s32 MenuWidget_IsClosed(u8 *o);
-extern void MenuWidget_Destroy(u8 *o);
-extern void MenuWidget_CloseTree(u8 *o);
-void MenuWidget_Dismiss(u8 *o)
+#include "menu_widget_kinds.h"
+
+extern s32 MenuWidget_IsClosed(MenuWidgetObject *widget);
+extern void MenuWidget_Destroy(MenuWidgetObject *widget);
+extern void MenuWidget_CloseTree(MenuWidgetObject *widget);
+void MenuWidget_Dismiss(MenuWidgetObject *widget)
 {
-    if (o == 0) return;
-    if (MenuWidget_IsClosed(o) != 0) {
-        MenuWidget_Destroy(o);
+    if (widget == 0) return;
+    if (MenuWidget_IsClosed(widget) != 0) {
+        MenuWidget_Destroy(widget);
         return;
     }
-    MenuWidget_CloseTree(o);
-    *(u32 *)(o + 0x80) |= 0x10;
+    MenuWidget_CloseTree(widget);
+    widget->lifecycleFlags.destroyWhenClosed = 1;
 }

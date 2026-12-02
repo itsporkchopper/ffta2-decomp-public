@@ -1,5 +1,5 @@
-#include "types.h"
-extern u32 SaveData_GetMetadata(void);
+#include "save_data.h"
+extern SaveMetadata *SaveData_GetMetadata(void);
 u32 SaveData_GetMenuOptionFlags(void) {
-    return SaveData_GetMetadata() + 4;
+    return (u32)&SaveData_GetMetadata()->menuOptionFlags;
 }

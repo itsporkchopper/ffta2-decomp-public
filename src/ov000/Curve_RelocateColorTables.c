@@ -1,11 +1,11 @@
 #include "types.h"
+#include "efx_node.h"
+extern EfxCurve *Curve_RelocateLinearChannelTables(EfxCurve *, s32);
 
-extern void Curve_RelocateLinearChannelTables(void *, s32);
-
-u8 *Curve_RelocateColorTables(u8 *self, s32 a) {
-    Curve_RelocateLinearChannelTables(self, a);
-    Curve_RelocateLinearChannelTables(self + 0x10, a);
-    Curve_RelocateLinearChannelTables(self + 0x20, a);
-    Curve_RelocateLinearChannelTables(self + 0x30, a);
-    return self + 0x44;
+EfxCurveColor *Curve_RelocateColorTables(EfxCurveColor *colorCurveGroup, s32 relocationDelta) {
+    Curve_RelocateLinearChannelTables(&colorCurveGroup->channels[0], relocationDelta);
+    Curve_RelocateLinearChannelTables(&colorCurveGroup->channels[1], relocationDelta);
+    Curve_RelocateLinearChannelTables(&colorCurveGroup->channels[2], relocationDelta);
+    Curve_RelocateLinearChannelTables(&colorCurveGroup->channels[3], relocationDelta);
+    return colorCurveGroup + 1;
 }

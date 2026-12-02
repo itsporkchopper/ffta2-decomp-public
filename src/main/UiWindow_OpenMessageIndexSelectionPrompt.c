@@ -1,49 +1,50 @@
 #include "types.h"
 
 typedef struct {
-    s32 f0; s32 f4; s32 f8; s32 fc; s16 h10; s16 h12; u8 pad14[4];
-    s32 f18; s32 f1c;
+    s32 sizeMode; s32 verticalAnchorMode; s32 transitionMode; s32 frameStyle; s16 xPlacementOperand; s16 yPlacementOperand; u8 pad14[4];
+    s32 titleSelector; s32 revealDelayMode;
     u32 a0 : 1; u32 a1 : 2; u32 a3 : 1; u32 arest : 28;
-    u16 h24; u8 pad26[2];
+    u16 messageId; u8 pad26[2];
     u16 pad28a; u16 h2a;
-    u16 h2c; u16 pad2e;
-    u32 b0 : 1; u32 brest : 31;
-} L;
-typedef struct { u8 pad[0xd0]; s32 fd0; } O;
+    u16 advanceButtonMask; u16 pad2e;
+    u32 choiceCallbacksEnabled : 1; u32 brest : 31;
+} UiMessageRequestParametersView;
+typedef struct { u8 pad[0xd0]; s32 confirmationRequest; } UiMessageIndexSelectionWindowView;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Text_SetPrimaryArgument(s32);
-extern s32 UiWindow_CreateMessageRequest(L *);
-extern void UiWindow_OpenRequest(void);
+extern void *UiWindow_CreateMessageRequest(u32 requestCreationData);
+struct UiRequestOpenStatePrefixView;
+extern void UiWindow_OpenRequest(struct UiRequestOpenStatePrefixView *request);
 extern void Sound_PlayMenuEffect(s32);
 extern void UiWindow_SetChildChoiceRequestCurrentSuppressed(s32);
 
-void UiWindow_OpenMessageIndexSelectionPrompt(O *o, s32 a, s32 flag)
+void UiWindow_OpenMessageIndexSelectionPrompt(UiMessageIndexSelectionWindowView *window, s32 selectedMessageIndex, s32 showSelectionConfirmation)
 {
-    L l;
-    MI_CpuFill8(&l, 0, 0x34);
-    *(O **)((u8 *)&l + 0x28) = o;
-    if (flag != 0) {
-        Text_SetPrimaryArgument(a + 0x2ee0);
-        l.h24 = 0x90d0;
-        l.b0 = 1;
+    UiMessageRequestParametersView requestParameters;
+    MI_CpuFill8(&requestParameters, 0, 0x34);
+    *(UiMessageIndexSelectionWindowView **)((u8 *)&requestParameters + 0x28) = window;
+    if (showSelectionConfirmation != 0) {
+        Text_SetPrimaryArgument(selectedMessageIndex + 0x2ee0);
+        requestParameters.messageId = 0x90d0;
+        requestParameters.choiceCallbacksEnabled = 1;
     } else {
-        l.h24 = 0xa839;
-        l.h2c = 3;
+        requestParameters.messageId = 0xa839;
+        requestParameters.advanceButtonMask = 3;
     }
-    MI_CpuFill8(&l, 0, 0x24);
-    l.f0 = 1;
-    l.fc = 0;
-    l.f18 = 0;
-    l.f1c = 1;
-    l.h10 = 0x7fff;
-    l.h12 = 0x7fff;
-    l.f4 = 0;
-    l.f8 = 1;
-    l.f0 = 1;
-    l.a3 = 1;
-    l.a0 = 1;
-    o->fd0 = UiWindow_CreateMessageRequest(&l);
-    UiWindow_OpenRequest();
+    MI_CpuFill8(&requestParameters, 0, 0x24);
+    requestParameters.sizeMode = 1;
+    requestParameters.frameStyle = 0;
+    requestParameters.titleSelector = 0;
+    requestParameters.revealDelayMode = 1;
+    requestParameters.xPlacementOperand = 0x7fff;
+    requestParameters.yPlacementOperand = 0x7fff;
+    requestParameters.verticalAnchorMode = 0;
+    requestParameters.transitionMode = 1;
+    requestParameters.sizeMode = 1;
+    requestParameters.a3 = 1;
+    requestParameters.a0 = 1;
+    window->confirmationRequest = (s32)UiWindow_CreateMessageRequest((u32)&requestParameters);
+    UiWindow_OpenRequest((struct UiRequestOpenStatePrefixView *)window->confirmationRequest);
     Sound_PlayMenuEffect(1);
     UiWindow_SetChildChoiceRequestCurrentSuppressed(1);
 }

@@ -1,10 +1,10 @@
 #include "types.h"
-extern s32 MenuWidget_IsClosed(void *o);
-extern void MenuWidget_Destroy(void *o);
-void *MenuWidget_DestroyIfClosed(void *o)
+extern s32 MenuWidget_IsClosed(void *widget);
+extern void MenuWidget_Destroy(void *widget);
+void *MenuWidget_DestroyIfClosed(void *widget)
 {
-    if (o == 0) return 0;
-    if (MenuWidget_IsClosed(o) == 0) return o;
-    MenuWidget_Destroy(o);
+    if (widget == 0) return 0;
+    if (MenuWidget_IsClosed(widget) == 0) return widget;
+    MenuWidget_Destroy(widget);
     return 0;
 }

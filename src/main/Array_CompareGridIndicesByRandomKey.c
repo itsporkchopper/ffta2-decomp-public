@@ -1,13 +1,12 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_propagation off
-typedef struct { u8 a, b, c, d; } E;
-typedef struct { u8 pad[0x1100c]; E e[1]; } G;
-extern G *gBattleCurrentUnitAiRuntime;
-s32 Array_CompareGridIndicesByRandomKey(u16 *a, u16 *b)
+s32 Array_CompareGridIndicesByRandomKey(void *left, void *right)
 {
-    E *pa = &gBattleCurrentUnitAiRuntime->e[*a];
-    E *pb = &gBattleCurrentUnitAiRuntime->e[*b];
-    if (pa->d < pb->d) return -1;
-    if (pa->d > pb->d) return 1;
+    u16 *leftIndexPtr = left;
+    u16 *rightIndexPtr = right;
+    UnitAiGridCell *leftRecord = &gBattleCurrentUnitAiRuntime[0]->gridCells[*leftIndexPtr];
+    UnitAiGridCell *rightRecord = &gBattleCurrentUnitAiRuntime[0]->gridCells[*rightIndexPtr];
+    if (leftRecord->randomKey < rightRecord->randomKey) return -1;
+    if (leftRecord->randomKey > rightRecord->randomKey) return 1;
     return 0;
 }

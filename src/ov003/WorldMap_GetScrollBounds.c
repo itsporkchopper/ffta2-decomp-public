@@ -1,17 +1,15 @@
-#include "types.h"
+#include "world_map_state.h"
 #pragma opt_strength_reduction off
 
 
-typedef struct { s16 x, y, w, h; } R;
-typedef struct { u8 pad[0xf4]; s32 maxScrollX; s32 maxScrollY; u8 pad2[0x83a0 - 0xfc]; R rectangles[21]; } G;
-extern G *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern u32 WorldMap_IsAreaEntryEnabled(u32 i);
 
 void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *maxYOut)
 {
     u32 rectangleIndex;
     s32 minX, maxX, minY, maxY;
-    G *worldMap;
+    WorldMapState *worldMap;
     s32 maxScrollX, maxScrollY;
 
     s32 zero = 0;
@@ -28,15 +26,15 @@ void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *max
 body:
     {
         if (WorldMap_IsAreaEntryEnabled(rectangleIndex) == 1) {
-            R *rectangle = &gWorldMap->rectangles[rectangleIndex];
+            WorldMapAreaRect *rectangle = &gWorldMap->areaRects[rectangleIndex];
             s32 x = rectangle->x;
-            s32 endX = x + rectangle->w;
+            s32 endX = x + rectangle->width;
             s32 y;
             s32 endY;
             if (maxX < endX) maxX = endX;
             if (minX > x) minX = x;
             y = rectangle->y;
-            endY = y + rectangle->h;
+            endY = y + rectangle->height;
             if (maxY < endY) maxY = endY;
             if (minY > y) minY = y;
         }

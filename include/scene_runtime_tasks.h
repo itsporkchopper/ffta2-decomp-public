@@ -1,0 +1,38 @@
+#ifndef SCENE_RUNTIME_TASKS_H
+#define SCENE_RUNTIME_TASKS_H
+
+#include "types.h"
+
+enum SceneRuntimeTaskSlot {
+    SCENE_TASK_BATTLE_UPDATE,
+    SCENE_TASK_BATTLE_SCRIPT,
+    SCENE_TASK_BATTLE_DRAW,
+    SCENE_TASK_BATTLE_BACKGROUND_WORKERS,
+    SCENE_TASK_MAP_UPDATE,
+    SCENE_TASK_MAP_PROJECTION,
+    SCENE_TASK_SUBMIT_FRAME_COMMANDS,
+    SCENE_TASK_MAP_DRAW,
+    SCENE_TASK_MAP_DRAW_SCREEN_LAYERS,
+    SCENE_TASK_UPDATE_UI,
+    SCENE_TASK_DRAW_UI,
+    SCENE_TASK_FREE_DEFERRED_GRAPHICS_SOURCES,
+    SCENE_TASK_UPDATE_EFFECTS,
+    SCENE_TASK_SETUP_3D_PROJECTION,
+    SCENE_TASK_MODE_OVERLAY,
+    SCENE_TASK_UPDATE_MAP_CURSOR,
+    SCENE_TASK_DRAW_MAP_CURSOR,
+    SCENE_TASK_MENU_HANDLE,
+    SCENE_TASK_MENU_OR_SAVE_WRITE,
+    SCENE_RUNTIME_TASK_COUNT = 24,
+};
+
+typedef struct SceneRuntimeTaskControl {
+    void *taskHandles[SCENE_RUNTIME_TASK_COUNT];
+    s32 sharedWindowTexturesAllocated;
+} SceneRuntimeTaskControl;
+
+extern SceneRuntimeTaskControl gSceneRuntimeTaskAndSharedTextureControlStorage;
+
+SceneRuntimeTaskControl *Scene_GetRuntimeTaskTable(void);
+
+#endif

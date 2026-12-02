@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u16 h0; u16 h2; } P;
-s32 Battle_CompareAiAbilityShuffleKeys(P *a, P *b)
+typedef struct { u16 abilityId; u16 shuffleKey; } AiPlacementAbilityShuffleRecord;
+s32 Battle_CompareAiAbilityShuffleKeys(AiPlacementAbilityShuffleRecord *leftRecord, AiPlacementAbilityShuffleRecord *rightRecord)
 {
-    u32 y = b->h2;
-    u32 x = a->h2;
-    if (x < y) return -1;
-    if (x > y) return 1;
+    u32 rightShuffleKey = rightRecord->shuffleKey;
+    u32 leftShuffleKey = leftRecord->shuffleKey;
+    if (leftShuffleKey < rightShuffleKey) return -1;
+    if (leftShuffleKey > rightShuffleKey) return 1;
     return 0;
 }

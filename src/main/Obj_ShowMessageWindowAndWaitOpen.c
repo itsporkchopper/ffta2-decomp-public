@@ -1,42 +1,42 @@
 #include "types.h"
 
-typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
-typedef struct S {
-    u32 f0; u32 f4; u32 f8; u32 fc; u16 h10; u16 h12; u32 f14; u32 f18; u32 f1c;
-    u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 rest : 28;
-} S;
-typedef struct T2 { u32 w[4]; } T2;
+typedef struct MessageWindowTaskCallbackView { u8 pad[0xc]; void (*yieldCallback)(u32); } MessageWindowTaskCallbackView;
+typedef struct MessageWindowCreationParameters {
+    u32 sizeMode; u32 verticalAnchorMode; u32 transitionMode; u32 frameStyle; u16 xPlacementOperand; u16 yPlacementOperand; u32 f14; u32 titleSelector; u32 revealDelayMode;
+    u32 openSoundSuppressed : 1; u32 closeSoundSuppressed : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 rest : 28;
+} MessageWindowCreationParameters;
+typedef struct CopiedMessageRecordView { u32 w[4]; } CopiedMessageRecordView;
 
-extern void Msg_CopyRecord(u16 a, T2 *o);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 Obj_CreateMessageWindow(S *s, T2 *t);
-extern void Obj_RequestOpenById(void);
-extern u32 Obj_GetStateById(u32 h);
+extern void Msg_CopyRecord(u16 messageId, CopiedMessageRecordView *recordOut);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u32 Obj_CreateMessageWindow(MessageWindowCreationParameters *windowParameters, CopiedMessageRecordView *textInput);
+extern void Obj_RequestOpenById(s32 objectId);
+extern u32 Obj_GetStateById(u32 windowId);
 
-u32 Obj_ShowMessageWindowAndWaitOpen(T *t, u32 a, u32 b)
+u32 Obj_ShowMessageWindowAndWaitOpen(MessageWindowTaskCallbackView *task, u32 messageId, u32 yPlacementOperand)
 {
-    T2 t2;
-    S s;
-    u32 h;
-    t->f0c(8);
-    Msg_CopyRecord(a, &t2);
-    MI_CpuFill8(&s, 0, 0x24);
-    s.b3 = 1;
-    s.b0 = 0;
-    s.b1 = 0;
-    s.fc = 0;
-    s.f1c = 1;
-    s.f4 = 0;
-    s.f18 = 0;
-    s.h12 = b;
-    s.h10 = 0x7fff;
-    s.f0 = 1;
-    s.f8 = 1;
-    h = Obj_CreateMessageWindow(&s, &t2);
-    Obj_RequestOpenById();
+    CopiedMessageRecordView messageRecord;
+    MessageWindowCreationParameters windowParameters;
+    u32 messageWindow;
+    task->yieldCallback(8);
+    Msg_CopyRecord(messageId, &messageRecord);
+    MI_CpuFill8(&windowParameters, 0, 0x24);
+    windowParameters.textAdvanceInputSuppressed = 1;
+    windowParameters.openSoundSuppressed = 0;
+    windowParameters.closeSoundSuppressed = 0;
+    windowParameters.frameStyle = 0;
+    windowParameters.revealDelayMode = 1;
+    windowParameters.verticalAnchorMode = 0;
+    windowParameters.titleSelector = 0;
+    windowParameters.yPlacementOperand = yPlacementOperand;
+    windowParameters.xPlacementOperand = 0x7fff;
+    windowParameters.sizeMode = 1;
+    windowParameters.transitionMode = 1;
+    messageWindow = Obj_CreateMessageWindow(&windowParameters, &messageRecord);
+    Obj_RequestOpenById(messageWindow);
     for (;;) {
-        if (Obj_GetStateById(h) == 2) break;
-        t->f0c(1);
+        if (Obj_GetStateById(messageWindow) == 2) break;
+        task->yieldCallback(1);
     }
-    return h;
+    return messageWindow;
 }

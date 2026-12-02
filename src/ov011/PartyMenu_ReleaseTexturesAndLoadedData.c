@@ -1,21 +1,13 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x78];
-    void *w78;
-    void *w7c;
-    void *w80;
-    void *w84;
-} Self;
+#include "party_menu.h"
 
 extern void UiTexture_Release(void *);
 extern void UiResource_FreeLoadedData(void *);
 
-void PartyMenu_ReleaseTexturesAndLoadedData(Self *self) {
-    UiTexture_Release(self->w80);
-    UiTexture_Release(self->w84);
-    UiResource_FreeLoadedData(self->w78);
-    self->w78 = 0;
-    UiResource_FreeLoadedData(self->w7c);
-    self->w7c = 0;
+void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuContext *self) {
+    UiTexture_Release((void *)self->itemIconTextureStrip);
+    UiTexture_Release((void *)self->jobLabelTextureCacheEntry);
+    UiResource_FreeLoadedData((void *)self->listLayoutResourceAddress);
+    self->listLayoutResourceAddress = 0;
+    UiResource_FreeLoadedData((void *)self->bankedLayoutResourceAddress);
+    self->bankedLayoutResourceAddress = 0;
 }

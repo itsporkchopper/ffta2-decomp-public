@@ -1,13 +1,12 @@
-#include "types.h"
+#include "battle_slot.h"
 
-typedef struct { u8 pad[4]; u16 h4; } T;
-extern T *Unit_GetProperty(void *, s32);
+extern BattleSlot *Unit_GetProperty(void *, s32);
 extern void SaveData_SetFlag(u32, s32);
 
-void Unit_CommitPendingSaveFlag(void *a)
+void Unit_CommitPendingSaveFlag(void *unit)
 {
-    T *t = Unit_GetProperty(a, 1);
-    if (t == 0 || t->h4 == 0) return;
-    SaveData_SetFlag(t->h4, 1);
-    t->h4 = 0;
+    BattleSlot *battleSlot = Unit_GetProperty(unit, 1);
+    if (battleSlot == 0 || battleSlot->unk_04 == 0) return;
+    SaveData_SetFlag(battleSlot->unk_04, 1);
+    battleSlot->unk_04 = 0;
 }

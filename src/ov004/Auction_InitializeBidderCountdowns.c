@@ -1,53 +1,44 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct {
-    u16 a;
-    u16 b;
-    s8 c;
-    s8 d;
-    u16 pad;
-    s32 e;
-} E;
+extern AuctionControl gAuction;
 
-typedef struct { u8 pad[0x2e]; u8 f; u8 pad2[1]; } T;
+typedef struct { u8 pad[0x2e]; u8 chancePercent; u8 pad2[1]; } BidderTableRecord;
 extern int Auction_GetBidderListCount(void);
 extern u32 Rand_NextU32(int);
 
 #pragma opt_strength_reduction off
 void Auction_InitializeBidderCountdowns(void)
 {
-    int d;
-    u32 r;
-    u8 v;
-    int q;
+    int thresholdSpan;
+    u32 randomValue;
+    u8 chancePercent;
+    int maxExtraCountdown;
     int i;
-    T *tbl;
-    int k;
+    BidderTableRecord *bidderTable;
+    int thresholdIndex;
 
-    tbl = *(T **)(gAuction.p + 0x958);
-    if (*(s8 *)(gAuction.p + 0x96d) >= *(s32 *)(gAuction.p + 0xcc)) return;
-    ((E *)(gAuction.p + 0xa10))[0].b = 0;
-    k = *(s8 *)(gAuction.p + 0x96d);
-    d = *(s32 *)(gAuction.p + (k + 1) * 4 + 0xf0) - *(s32 *)(gAuction.p + k * 4 + 0xf0);
-    q = d * 3 / 4 - 30;
-    if (q < 0) q = 0;
+    bidderTable = ((BidderTableRecord *)gAuction.runtime->bidderData);
+    if (gAuction.runtime->progressThresholdIndex >= gAuction.runtime->progressThresholdCount) return;
+    (gAuction.runtime->spriteStates)[0].requestedAnimationId = 0;
+    thresholdIndex = gAuction.runtime->progressThresholdIndex;
+    thresholdSpan = *(s32 *)(((u8 *)gAuction.runtime) + (thresholdIndex + 1) * 4 + 0xf0) - gAuction.runtime->roundTickThresholds[thresholdIndex];
+    maxExtraCountdown = thresholdSpan * 3 / 4 - 30;
+    if (maxExtraCountdown < 0) maxExtraCountdown = 0;
     i = 1;
     goto cond;
 body:
-    v = tbl[*(s8 *)(gAuction.p + i * 0x118 + 0x127)].f;
-    *(u8 *)(gAuction.p + i + 0x92) = v;
-    *(s32 *)(gAuction.p + i * 4 + 0x98) = 0x1e;
-    r = Rand_NextU32(0);
-    if (r % 100 < v) {
-        ((s32 *)(gAuction.p + 0x98))[i] += q * v / 100;
+    chancePercent = bidderTable[*(s8 *)(((u8 *)gAuction.runtime) + i * 0x118 + 0x127)].chancePercent;
+    gAuction.runtime->bidderChancePercent[i] = chancePercent;
+    gAuction.runtime->countdownReload[i] = 0x1e;
+    randomValue = Rand_NextU32(0);
+    if (randomValue % 100 < chancePercent) {
+        ((s32 *)(gAuction.runtime->countdownReload))[i] += maxExtraCountdown * chancePercent / 100;
     }
-    *(u8 *)(gAuction.p + i + 0x80) = 4;
-    *(s8 *)(gAuction.p + i + 0x86) = -1;
-    *(u8 *)(gAuction.p + i + 0x8c) = 0;
-    ((E *)(gAuction.p + 0xa10))[i].b = 0;
-    *(s32 *)(gAuction.p + i * 4 + 0xb0) = *(s32 *)(gAuction.p + i * 4 + 0x98);
+    gAuction.runtime->bidderState[i] = 4;
+    gAuction.runtime->queuedBidderState[i] = -1;
+    gAuction.runtime->rankEffectPending[i] = 0;
+    (gAuction.runtime->spriteStates)[i].requestedAnimationId = 0;
+    gAuction.runtime->countdown[i] = gAuction.runtime->countdownReload[i];
     i++;
 cond:
     if (i < Auction_GetBidderListCount()) goto body;

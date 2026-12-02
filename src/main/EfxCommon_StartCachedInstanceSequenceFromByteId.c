@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 EfxCommon_StartCachedInstanceSequence(u32, u32);
-u32 EfxCommon_StartCachedInstanceSequenceFromByteId(u32 a, u32 b)
+u32 EfxCommon_StartCachedInstanceSequenceFromByteId(u32 instanceHandle, u32 sequenceId)
 {
-    return EfxCommon_StartCachedInstanceSequence(a, b & 0xff);
+    return EfxCommon_StartCachedInstanceSequence(instanceHandle, sequenceId & 0xff);
 }

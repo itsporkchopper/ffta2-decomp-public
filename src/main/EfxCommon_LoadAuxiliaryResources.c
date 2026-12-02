@@ -13,20 +13,20 @@ extern void Mem_FreeAny(void *);
 
 void EfxCommon_LoadAuxiliaryResources(void)
 {
-    void *h, *b;
-    u32 sz;
-    h = FileEntry_Open(gCommonCTrapPath);
-    sz = FileEntry_GetSize(h);
-    b = Mem_AllocByCategory(sz, 2);
-    FileEntry_ReadBlocking(h, b, sz);
-    FileEntry_Close(h);
-    gEfxAuxSharedPlaybackHeadAndResource.pc = EfxAux_ParseResource(b, 1);
-    Mem_FreeAny(b);
-    h = FileEntry_Open(gCommonCKirariPath);
-    sz = FileEntry_GetSize(h);
-    b = Mem_AllocByCategory(sz, 2);
-    FileEntry_ReadBlocking(h, b, sz);
-    FileEntry_Close(h);
-    gEfxAuxSharedPlaybackHeadAndResource.p4 = EfxAux_ParseResource(b, 0);
-    Mem_FreeAny(b);
+    void *fileEntry, *fileBuffer;
+    u32 fileSize;
+    fileEntry = FileEntry_Open(gCommonCTrapPath);
+    fileSize = FileEntry_GetSize(fileEntry);
+    fileBuffer = Mem_AllocByCategory(fileSize, 2);
+    FileEntry_ReadBlocking(fileEntry, fileBuffer, fileSize);
+    FileEntry_Close(fileEntry);
+    gEfxAuxSharedPlaybackHeadAndResource.pc = EfxAux_ParseResource(fileBuffer, 1);
+    Mem_FreeAny(fileBuffer);
+    fileEntry = FileEntry_Open(gCommonCKirariPath);
+    fileSize = FileEntry_GetSize(fileEntry);
+    fileBuffer = Mem_AllocByCategory(fileSize, 2);
+    FileEntry_ReadBlocking(fileEntry, fileBuffer, fileSize);
+    FileEntry_Close(fileEntry);
+    gEfxAuxSharedPlaybackHeadAndResource.p4 = EfxAux_ParseResource(fileBuffer, 0);
+    Mem_FreeAny(fileBuffer);
 }

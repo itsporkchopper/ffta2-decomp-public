@@ -1,4 +1,4 @@
-#include "types.h"
+#include "ability_data.h"
 
 typedef struct {
     u32 pad0 : 28;
@@ -15,15 +15,9 @@ typedef struct {
     u8 pad6[2];
 } AbilityListRowView;
 
-typedef struct {
-    u8 pad[1];
-    u8 progressIndex;
-} AbilityProgressRecordView;
-
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 Unit_GetProperty(void *w, s32 k);
-extern AbilityProgressRecordView *SystemData_GetPAbilityEntry(u32 id);
-extern s32 Unit_TestAbilityLearningFilter(void *w, s32 id, s32 a, AbilityListQueryView *f, s32 *out);
+extern u32 Unit_GetProperty(void *unit, s32 k);
+extern s32 Unit_TestAbilityLearningFilter(void *unit, s32 abilityId, s32 abilityEntryIndex, AbilityListQueryView *query, s32 *out);
 
 u32 Unit_BuildPAbilityRows(u32 clearRowCount, AbilityListRowView *out, void *unit, AbilityListQueryView *query)
 {

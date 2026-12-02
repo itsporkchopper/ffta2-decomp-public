@@ -1,11 +1,13 @@
 #include "types.h"
 
+extern void (*ARM9_CTOR_START[])(void);
+
 void __call_static_initializers(void)
 {
-    void (**p)(void) = (void (**)(void))0x0211b970;
+    void (**constructorCursor)(void) = ARM9_CTOR_START;
 
-    while (p != 0 && *p != 0) {
-        (*p)();
-        p++;
+    while (constructorCursor != 0 && *constructorCursor != 0) {
+        (*constructorCursor)();
+        constructorCursor++;
     }
 }

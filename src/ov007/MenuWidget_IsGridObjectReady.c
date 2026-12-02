@@ -1,9 +1,7 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-typedef struct S { u8 pad[0x80]; s32 f : 1; } S;
-
-s32 MenuWidget_IsGridObjectReady(S *s)
+s32 MenuWidget_IsGridObjectReady(MenuWidgetObject *object)
 {
-    if (s != 0) return s->f;
+    if (object != 0) return object->lifecycleFlags.ready;
     return 1;
 }

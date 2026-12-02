@@ -1,17 +1,17 @@
-#include "types.h"
+#include "save_data.h"
 extern u8 *SaveData_GetUnitRosterBase(void);
-s32 SaveData_AdjustBoundedIntCounter(s32 d)
+s32 SaveData_AdjustBoundedIntCounter(s32 counterDelta)
 {
-    u8 *b = SaveData_GetUnitRosterBase();
-    s32 v = *(s32 *)(b + 0x25dc) + d;
-    s32 over = 0;
-    if (v > 99999999) {
-        over = v - 99999999;
-        v = 99999999;
-    } else if (v < 0) {
-        over = v;
-        v = 0;
+    u8 *unitRosterBase = SaveData_GetUnitRosterBase();
+    s32 newGil = (s32)SAVE_MAIN_BLOCK_FROM_ROSTER(unitRosterBase)->gil + counterDelta;
+    s32 overflowAmount = 0;
+    if (newGil > 99999999) {
+        overflowAmount = newGil - 99999999;
+        newGil = 99999999;
+    } else if (newGil < 0) {
+        overflowAmount = newGil;
+        newGil = 0;
     }
-    *(s32 *)(b + 0x25dc) = v;
-    return over;
+    SAVE_MAIN_BLOCK_FROM_ROSTER(unitRosterBase)->gil = newGil;
+    return overflowAmount;
 }

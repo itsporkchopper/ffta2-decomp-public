@@ -1,15 +1,11 @@
-#include "types.h"
-
-typedef struct { u32 count; u32 descriptors[128]; } T;
-extern T *gEfxCurrentSequenceResourceTable;
+#include "efx_sequence_resource.h"
 
 void EfxSequenceResource_InitTable(void)
 {
     s32 i = 0;
-    s32 z = i;
     goto cond;
 body:
-    gEfxCurrentSequenceResourceTable->descriptors[i] = z;
+    gEfxCurrentSequenceResourceTable->descriptors[i] = 0;
     i++;
 cond:
     if (i < 0x80) goto body;

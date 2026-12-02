@@ -1,44 +1,36 @@
-#include "types.h"
+#include "battle_context.h"
+#include "unit.h"
+#include "battle_action.h"
 
-typedef struct N {
-    struct N *next;
+typedef struct StateChangeRecordView {
+    struct StateChangeRecordView *next;
     u8 pad4[0xc];
-    s32 f10;
-    u16 h14;
-    u16 b0 : 1;
+    s32 unit;
+    u16 stateChangeKind;
+    u16 sameUnitSelfEffectRequested : 1;
     u16 b1 : 1;
-    u16 b2 : 1;
-    u16 b3 : 1;
-} N;
+    u16 fromSelfAbilityEffect : 1;
+    u16 dropQueryOverrideRequested : 1;
+} StateChangeRecordView;
 
-typedef struct E {
+typedef struct ItemNotificationView {
     u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[4];
-    u16 h18;
-    u8 b1a;
-    u8 b1b;
-    u16 h1c;
-} E;
-
-typedef struct Z {
-    u8 pad0[0x10];
-    u16 h10;
+    u16 itemId;
     u8 pad12[10];
-    u8 b1c;
-} Z;
+    u8 notificationKind;
+} ItemNotificationView;
 
-typedef struct C {
+typedef struct StateChangeWorkContextView {
     u8 pad0[0xc];
-    N *l0c;
-    u32 l10;
-} C;
+    StateChangeRecordView *stateChangeRecordHead;
+    void *queuedSelfEffects;
+} StateChangeWorkContextView;
 
-extern u8 *Battle_AppendActionResultNode(void *);
-extern N *List_Remove(N *, N *);
-extern u32 List_Append(u32, void *);
+extern BattleActionResult *Battle_AppendActionResultNode(BattleActionList *);
+extern StateChangeRecordView *List_Remove(StateChangeRecordView *, StateChangeRecordView *);
+extern void *List_Append(void *, void *);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern E *Battle_AppendUnitResultNode(void *, s32, s32);
+extern BattleUnitResult *Battle_AppendUnitResultNode(BattleActionResult *, s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern u16 BattleCalc_CallFunction(void *, s32, s32, void *, s32);
@@ -47,29 +39,29 @@ extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 gBattleQueuedStateChangeDropQueryArgumentFormatStorage[];
 
-static inline BOOL chk400(E *e) { return (Unit_GetProperty(e->f10, 8) & 0x400) != 0; }
-static inline BOOL chk1(E *e) { return (Unit_GetProperty(e->f10, 8) & 1) != 0; }
+static inline BOOL chk400(BattleUnitResult *unitResultNode) { return (Unit_GetProperty(unitResultNode->unit, 8) & 0x400) != 0; }
+static inline BOOL chk1(BattleUnitResult *unitResultNode) { return (Unit_GetProperty(unitResultNode->unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-void Battle_ResolveQueuedStateChangeResultsAndDrops(u8 *a, u8 *b, C *c)
+void Battle_ResolveQueuedStateChangeResultsAndDrops(BattleContext *battleContext, BattleActionList *resultListOwner, StateChangeWorkContextView *resultWorkContext)
 {
-    u8 *g;
-    N *n;
-    N *m;
-    E *e;
-    u8 *t;
-    if (c->l0c == 0) return;
-    t = Battle_AppendActionResultNode(b);
-    t[0x35] = 2;
-    n = c->l0c;
+    u8 *calculationContextBase;
+    StateChangeRecordView *n;
+    StateChangeRecordView *m;
+    BattleUnitResult *unitResultNode;
+    BattleActionResult *actionResultNode;
+    if (resultWorkContext->stateChangeRecordHead == 0) return;
+    actionResultNode = Battle_AppendActionResultNode(resultListOwner);
+    actionResultNode->actionPresentationMode = 2;
+    n = resultWorkContext->stateChangeRecordHead;
     goto c1;
 b1:
-    if (n->h14 == 2) {
-        m = c->l0c;
+    if (n->stateChangeKind == 2) {
+        m = resultWorkContext->stateChangeRecordHead;
         goto c2;
     b2:
-        if (m != n && n->f10 == m->f10) m->h14 = 3;
+        if (m != n && n->unit == m->unit) m->stateChangeKind = 3;
         m = m->next;
     c2:
         if (m != 0) goto b2;
@@ -77,38 +69,38 @@ b1:
     n = n->next;
 c1:
     if (n != 0) goto b1;
-    n = c->l0c;
+    n = resultWorkContext->stateChangeRecordHead;
     goto c3;
 b3:
     m = n->next;
-    c->l0c = List_Remove(c->l0c, n);
-    if (n->h14 == 3) goto next;
-    if (n->h14 == 0 && Unit_TestFlagSafe(n->f10, 1) == 0) goto next;
-    e = Battle_AppendUnitResultNode(t, 0, 0);
-    e->f10 = n->f10;
-    e->h18 = (u8)(n->h14 | ((n->b0 || n->b2) ? 0x80 : 0));
-    e->h1c = 0;
-    if (n->b0) {
-        e->b1b |= 0x80;
-        Unit_SetFlag(e->f10, 5, 0);
-        c->l10 = List_Append(c->l10, n);
+    resultWorkContext->stateChangeRecordHead = List_Remove(resultWorkContext->stateChangeRecordHead, n);
+    if (n->stateChangeKind == 3) goto next;
+    if (n->stateChangeKind == 0 && Unit_TestFlagSafe(n->unit, 1) == 0) goto next;
+    unitResultNode = Battle_AppendUnitResultNode(actionResultNode, 0, 0);
+    unitResultNode->unit = n->unit;
+    unitResultNode->stateAnimationId = (u8)(n->stateChangeKind | ((n->sameUnitSelfEffectRequested || n->fromSelfAbilityEffect) ? 0x80 : 0));
+    unitResultNode->dropItemId = 0;
+    if (n->sameUnitSelfEffectRequested) {
+        unitResultNode->sameUnitSelfEffectRequested = 1;
+        Unit_SetFlag(unitResultNode->unit, 5, 0);
+        resultWorkContext->queuedSelfEffects = List_Append(resultWorkContext->queuedSelfEffects, n);
         goto next;
     }
-    if ((e->h18 & 0x7f) == 0 && !chk400(e) && chk1(e) && !n->b2) goto work;
-    if (!n->b3) goto next;
+    if ((unitResultNode->stateAnimationId & 0x7f) == 0 && !chk400(unitResultNode) && chk1(unitResultNode) && !n->fromSelfAbilityEffect) goto work;
+    if (!n->dropQueryOverrideRequested) goto next;
 work:
-    e->h1c = BattleCalc_CallFunction(g + 0xc400, 4, 0x4007, gBattleQueuedStateChangeDropQueryArgumentFormatStorage, e->f10);
-    if (e->h1c != 0) {
-        Inventory_AdjustQuantity(e->h1c, 1);
+    unitResultNode->dropItemId = BattleCalc_CallFunction(calculationContextBase + 0xc400, 4, 0x4007, gBattleQueuedStateChangeDropQueryArgumentFormatStorage, unitResultNode->unit);
+    if (unitResultNode->dropItemId != 0) {
+        Inventory_AdjustQuantity(unitResultNode->dropItemId, 1);
         n = Mem_AllocHeap5Tail(0x20);
         MI_CpuFill8(n, 0, 0x20);
-        ((Z *)n)->h10 = e->h1c;
-        ((Z *)n)->b1c = 0;
-        *(u32 *)(b + 0x18) = List_Append(*(u32 *)(b + 0x18), n);
+        ((ItemNotificationView *)n)->itemId = unitResultNode->dropItemId;
+        ((ItemNotificationView *)n)->notificationKind = 0;
+        resultListOwner->notifications = List_Append(resultListOwner->notifications, n);
     }
 next:
     n = m;
 c3:
-    g = a + 0x6c;
+    calculationContextBase = &battleContext->spriteResourceCache.unk_0000[0x6c];
     if (n != 0) goto b3;
 }

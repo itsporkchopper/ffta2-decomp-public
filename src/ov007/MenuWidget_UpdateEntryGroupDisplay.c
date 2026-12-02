@@ -1,104 +1,98 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct O {
-    u32 pad[2];
-    u32 lo : 22;
-    u32 f : 1;
-    u32 hi : 9;
-} O;
-extern O *UiElement_FindById(void *a, u32 b);
-extern void UiText_SetMessage(O *o, u32 a, u32 b);
-extern void UiText_Clear(O *o);
-extern void UiImage_QueueTextureUpload(O *o, u32 a, u32 b, u32 c);
-extern void UiImage_SetPaletteIndex(O *o, u32 a);
-extern void UiImage_SetTextureRectIndex(O *o, u32 a);
-extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
-extern void UiNumber_SetValue(O *o, u32 a, u32 b);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiText_SetMessage(UiElement *textElement, u32 messageId, u32 b);
+extern void UiText_Clear(UiElement *textElement);
+extern void UiImage_QueueTextureUpload(UiElement *image, u32 uploadIndex, u32 sourceAddress, u32 byteCount);
+extern void UiImage_SetPaletteIndex(UiElement *imageElement, u32 paletteIndex);
+extern void UiImage_SetTextureRectIndex(UiElement *imageElement, u32 textureRectIndex);
+extern void UiElement_SetVisibleWithChildren(UiElement *element, u8 visible);
+extern void UiNumber_SetValue(UiElement *numberElement, u32 formatFlags, u32 value);
 
-#define G(id) UiElement_FindById(a + 0x24, id)
+#define WINDOW_ELEMENT(id) UiElement_FindById(&window->widget.object.elementStorage, id)
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void MenuWidget_UpdateEntryGroupDisplay(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
+void MenuWidget_UpdateEntryGroupDisplay(MenuWidgetContentLists *window, s32 mode, u8 *displayLayout, u8 *displayStorage, s32 flag)
 {
-    u8 *list;
-    O *o;
-    O *o4;
-    O *ob;
-    O *oc;
-    u16 text;
-    u8 pal;
-    s32 r5;
+    u8 *rowDescriptors;
+    UiElement *o;
+    UiElement *iconElement;
+    UiElement *textElement;
+    UiElement *numberElement;
+    u16 messageId;
+    u8 paletteIndex;
+    s32 visible;
     s32 i;
-    s32 off;
+    s32 rowOffset;
 
-    o = G(*(u16 *)e);
+    o = WINDOW_ELEMENT(*(u16 *)displayLayout);
     if (flag != 0) {
-        UiText_SetMessage(o, *(u16 *)(e + 2), 0);
+        UiText_SetMessage(o, *(u16 *)(displayLayout + 2), 0);
     } else {
         UiText_Clear(o);
     }
     i = 0;
     goto cond;
 body:
-    list = e + 8;
-    off = i * 10;
-    if (*(u16 *)(list + off) == 0xffff) return;
-    o4 = G(*(u16 *)(list + off));
-    ob = G(*(u16 *)(e + off + 0xa));
-    oc = G(*(u16 *)(e + off + 0xc));
-    r5 = 1;
-    if (i < tbl[0]) {
+    rowDescriptors = displayLayout + 8;
+    rowOffset = i * 10;
+    if (*(u16 *)(rowDescriptors + rowOffset) == 0xffff) return;
+    iconElement = WINDOW_ELEMENT(*(u16 *)(rowDescriptors + rowOffset));
+    textElement = WINDOW_ELEMENT(*(u16 *)(displayLayout + rowOffset + 0xa));
+    numberElement = WINDOW_ELEMENT(*(u16 *)(displayLayout + rowOffset + 0xc));
+    visible = 1;
+    if (i < displayStorage[0]) {
         switch (mode) {
         case 0:
-            pal = (a + i)[0x2e4];
-            UiImage_QueueTextureUpload(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
-            UiImage_SetPaletteIndex(o4, pal);
-            UiImage_SetTextureRectIndex(o4, (u8)i);
-            text = (u16)(*(u16 *)(e + 4) + *(u16 *)(tbl + i * 4 + 2));
+            paletteIndex = window->entryGroupIconPaletteIndices[i];
+            UiImage_QueueTextureUpload(iconElement, (u8)i, (u32)window->iconTextureBuffer + (i + 4) * 0x80, 0x80);
+            UiImage_SetPaletteIndex(iconElement, paletteIndex);
+            UiImage_SetTextureRectIndex(iconElement, (u8)i);
+            messageId = (u16)(*(u16 *)(displayLayout + 4) + *(u16 *)(displayStorage + i * 4 + 2));
             break;
         case 1:
-            text = 0xffff;
-            o = G(*(u16 *)(e + off + 0xe));
-            o4->f = (flag != 0) ? r5 : 0;
+            messageId = 0xffff;
+            o = WINDOW_ELEMENT(*(u16 *)(displayLayout + rowOffset + 0xe));
+            iconElement->visible = (flag != 0) ? visible : 0;
             if (flag != 0) {
-                pal = 8;
-                if ((tbl + i * 4)[4] != 0) {
-                    pal = 0xb;
+                paletteIndex = 8;
+                if ((displayStorage + i * 4)[4] != 0) {
+                    paletteIndex = 0xb;
                 }
-                UiImage_SetPaletteIndex(o, pal);
+                UiImage_SetPaletteIndex(o, paletteIndex);
             }
-            o = G(*(u16 *)(e + off + 0x10));
-            UiElement_SetVisibleWithChildren(o, ((tbl + i * 4)[4] != 0 && flag != 0) ? 1 : 0);
+            o = WINDOW_ELEMENT(*(u16 *)(displayLayout + rowOffset + 0x10));
+            UiElement_SetVisibleWithChildren(o, ((displayStorage + i * 4)[4] != 0 && flag != 0) ? 1 : 0);
             break;
         case 2:
-            r5 = 0;
-            text = (u16)(*(u16 *)(e + 4) + *(u16 *)(tbl + i * 4 + 2));
+            visible = 0;
+            messageId = (u16)(*(u16 *)(displayLayout + 4) + *(u16 *)(displayStorage + i * 4 + 2));
             break;
         }
     } else {
-        r5 = 0;
-        text = 0x4281;
+        visible = 0;
+        messageId = 0x4281;
     }
-    o4->f = r5;
-    if (flag != 0 && text != 0xffff) {
-        UiText_SetMessage(ob, text, 0);
+    iconElement->visible = visible;
+    if (flag != 0 && messageId != 0xffff) {
+        UiText_SetMessage(textElement, messageId, 0);
     } else {
-        UiText_Clear(ob);
+        UiText_Clear(textElement);
     }
-    r5 = 1;
-    if ((tbl + i * 4)[4] == 0) {
-        r5 = 0;
-    } else if ((tbl + i * 4)[4] == 0xff) {
-        r5 = 0;
+    visible = 1;
+    if ((displayStorage + i * 4)[4] == 0) {
+        visible = 0;
+    } else if ((displayStorage + i * 4)[4] == 0xff) {
+        visible = 0;
     }
-    UiElement_SetVisibleWithChildren(oc, r5);
-    if (r5 != 0) {
-        UiNumber_SetValue(oc, 0, (tbl + i * 4)[4]);
+    UiElement_SetVisibleWithChildren(numberElement, visible);
+    if (visible != 0) {
+        UiNumber_SetValue(numberElement, 0, (displayStorage + i * 4)[4]);
     }
     i++;
 cond:
-    if (i < e[6]) goto body;
+    if (i < displayLayout[6]) goto body;
 }

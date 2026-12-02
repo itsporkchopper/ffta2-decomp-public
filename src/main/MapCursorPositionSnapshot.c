@@ -1,16 +1,16 @@
 #include "types.h"
 
 extern u8 gMapCursorSnapshotTileX, gMapCursorPreviousTileXStorage, gMapCursorSnapshotTileY, gMapCursorPreviousTileY;
-extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
+extern void MapCursor_GetTilePosition(s16 *tileXOut, s16 *tileHeightOut, s16 *tileYOut);
 void MapCursor_UpdatePositionSnapshot(void) {
-    s16 a, b, c;
+    s16 tileX, b, tileY;
     u8 x = gMapCursorSnapshotTileX;
     u8 y = gMapCursorSnapshotTileY;
     gMapCursorPreviousTileXStorage = x;
     gMapCursorPreviousTileY = y;
-    MapCursor_GetTilePosition(&a, &b, &c);
-    gMapCursorSnapshotTileX = a;
-    gMapCursorSnapshotTileY = c;
+    MapCursor_GetTilePosition(&tileX, &b, &tileY);
+    gMapCursorSnapshotTileX = tileX;
+    gMapCursorSnapshotTileY = tileY;
 }
 
 BOOL MapCursor_HasPositionSnapshotChanged(void) {
@@ -20,7 +20,7 @@ BOOL MapCursor_HasPositionSnapshotChanged(void) {
 
 extern u8 gMapCursorSnapshotTileX;
 extern u8 gMapCursorSnapshotTileY;
-void MapCursor_GetPositionSnapshot(u8 *a, u8 *b) {
-    *a = gMapCursorSnapshotTileX;
-    *b = gMapCursorSnapshotTileY;
+void MapCursor_GetPositionSnapshot(u8 *outTileX, u8 *outTileY) {
+    *outTileX = gMapCursorSnapshotTileX;
+    *outTileY = gMapCursorSnapshotTileY;
 }

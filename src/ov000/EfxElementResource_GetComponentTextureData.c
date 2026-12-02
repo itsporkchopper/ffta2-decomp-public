@@ -13,37 +13,18 @@ typedef struct {
     u8 padc2[2];
     s32 textureFormat;
 } U;
-typedef struct {
-    s32 textureByteOffset, paletteByteOffset;
-    u8 textureFormat, textureWidthExponent, textureHeightExponent;
-} EfxComponentTextureDescriptor;
-typedef struct {
-    u8 pad0[0x88];
-    u8 componentKind;
-    u8 pad89[9];
-    u16 lo:6;
-    u16 loopPlayback:1;
-    u16 pad92:9;
-    u8 pad94[4];
-    U *meshResource;
-    U *textureResource;
-    u8 pad_a0[4];
-    void *spriteResource;
-    void *spriteSequenceResource;
-} EfxComponentTextureSelectionView;
-typedef struct { s32 textureUOffsetFx12, textureVOffsetFx12, textureUSpanFx12; } EfxComponentUvMappingPrefix;
+#include "efx_element_resource.h"
 typedef struct { u8 pad[0xa]; s16 frameIndex; } EfxComponentSequenceFrameIndexView;
 
 extern EfxComponentSequenceFrameIndexView *Efx_GetSpriteSequenceEntryAtTime(void *, s32, s32);
 extern EfxComponentSpriteFrameUvAccessView *Efx_GetSpriteFrameByIndex(void *, s32, s32);
-extern void Efx_GetSpriteFrameTextureInfo(void *, EfxComponentSpriteFrameUvAccessView *, void *);
 
-void *EfxElementResource_GetComponentTextureData(EfxComponentTextureSelectionView *componentResource, EfxComponentTextureDescriptor *textureDescriptorOut, EfxComponentUvMappingPrefix *uvMappingOut, s32 playbackPosition) {
-    switch (componentResource->componentKind) {
+void *EfxElementResource_GetComponentTextureData(EfxElementComponentResource *componentResource, EfxComponentTextureDescriptor *textureDescriptorOut, EfxComponentUvMapping *uvMappingOut, s32 playbackPosition) {
+    switch (componentResource->kind) {
     case 0:
         return 0;
     case 1: {
-        U *u = componentResource->meshResource;
+        U *u = (U *)componentResource->meshResource;
         if (u == 0) return 0;
         u = *(U **)((u8 *)u + 0x184);
         if (u == 0) return 0;
@@ -57,7 +38,7 @@ void *EfxElementResource_GetComponentTextureData(EfxComponentTextureSelectionVie
         return u;
     }
     case 2: {
-        U *textureResource = componentResource->textureResource;
+        U *textureResource = (U *)componentResource->textureResource;
         if (textureResource == 0) return 0;
         textureDescriptorOut->textureByteOffset = textureResource->textureByteOffset;
         textureDescriptorOut->paletteByteOffset = textureResource->paletteByteOffset;
@@ -70,11 +51,11 @@ void *EfxElementResource_GetComponentTextureData(EfxComponentTextureSelectionVie
         EfxComponentSpriteFrameUvAccessView *spriteFrame;
         if (componentResource->spriteResource == 0) return 0;
         if (componentResource->spriteSequenceResource != 0) {
-            EfxComponentSequenceFrameIndexView *sequenceEntry = Efx_GetSpriteSequenceEntryAtTime(componentResource->spriteSequenceResource, playbackPosition, componentResource->loopPlayback);
+            EfxComponentSequenceFrameIndexView *sequenceEntry = Efx_GetSpriteSequenceEntryAtTime(componentResource->spriteSequenceResource, playbackPosition, componentResource->loopSprite);
             if (sequenceEntry == 0) return 0;
             playbackPosition = sequenceEntry->frameIndex;
         }
-        spriteFrame = Efx_GetSpriteFrameByIndex(componentResource->spriteResource, playbackPosition, componentResource->loopPlayback);
+        spriteFrame = Efx_GetSpriteFrameByIndex(componentResource->spriteResource, playbackPosition, componentResource->loopSprite);
         if (spriteFrame == 0) return 0;
         Efx_GetSpriteFrameTextureInfo(componentResource->spriteResource, spriteFrame, textureDescriptorOut);
         uvMappingOut->textureUOffsetFx12 = spriteFrame->firstVertexTextureUFx12;

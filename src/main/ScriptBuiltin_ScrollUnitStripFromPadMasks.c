@@ -1,7 +1,7 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinScrollUnitStripFromPadMasksArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void MenuGraphics_RequestUnitStripScroll(s32 a);
+extern void MenuGraphics_RequestUnitStripScroll(s32 scrollMode);
 s32 ScriptBuiltin_ScrollUnitStripFromPadMasks(void *self, u32 functionId)
 {
     s32 a, b;

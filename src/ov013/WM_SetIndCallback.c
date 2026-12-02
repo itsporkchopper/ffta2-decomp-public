@@ -2,23 +2,23 @@
 
 typedef struct {
     u8 pad[0xc8];
-    void *fc8;
-} P;
+    void *indicationCallback;
+} WmSystemWorkView;
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern s32 WMi_CheckInitialized(void);
-extern P *WMi_GetSystemWork(void);
+extern WmSystemWorkView *WMi_GetSystemWork(void);
 
-s32 WM_SetIndCallback(void *f)
+s32 WM_SetIndCallback(void *indicationCallback)
 {
-    u32 s = OS_DisableInterrupts();
-    s32 r = WMi_CheckInitialized();
-    if (r != 0) {
-        OS_RestoreInterrupts(s);
-        return r;
+    u32 irq = OS_DisableInterrupts();
+    s32 result = WMi_CheckInitialized();
+    if (result != 0) {
+        OS_RestoreInterrupts(irq);
+        return result;
     }
-    WMi_GetSystemWork()->fc8 = f;
-    OS_RestoreInterrupts(s);
+    WMi_GetSystemWork()->indicationCallback = indicationCallback;
+    OS_RestoreInterrupts(irq);
     return 0;
 }

@@ -1,23 +1,22 @@
-#include "types.h"
+#include "efx_resource_node.h"
 
-typedef struct { s16 id; s8 a; s8 b; } K;
-typedef struct {
-    u32 f0, f4, f8;
-    s16 id; s8 a; s8 b;
+typedef struct EfxSpriteSequenceDescriptorInitializationView {
+    u32 nextResourceAddress, previousResourceAddress, f8;
+    s16 resourceKeyId; s8 resourceKind; s8 resourceId;
     u16 n10, n12, n14;
-    u16 fl : 1;
-    u32 p18;
-} N;
-extern void Efx_ClearSpriteSequenceResourcePayload(N *);
+    u16 borrowsPayloadData : 1;
+    u32 entries;
+} EfxSpriteSequenceResource;
+extern void Efx_ClearSpriteSequenceResourcePayload(EfxSpriteSequenceResource *);
 
-void Efx_InitializeSpriteSequenceResourceDescriptor(N *n, K *k) {
-    n->f0 = 0;
-    n->f4 = 0;
-    n->f8 = 0;
-    n->id = k->id;
-    n->a = k->a;
-    n->b = k->b;
-    n->p18 = 0;
-    n->fl = 0;
-    Efx_ClearSpriteSequenceResourcePayload(n);
+void Efx_InitializeSpriteSequenceResourceDescriptor(EfxSpriteSequenceResource *sequenceResource, EfxResourceKey *resourceKey) {
+    sequenceResource->nextResourceAddress = 0;
+    sequenceResource->previousResourceAddress = 0;
+    sequenceResource->f8 = 0;
+    sequenceResource->resourceKeyId = resourceKey->resourceKeyId;
+    sequenceResource->resourceKind = resourceKey->resourceKind;
+    sequenceResource->resourceId = resourceKey->resourceId;
+    sequenceResource->entries = 0;
+    sequenceResource->borrowsPayloadData = 0;
+    Efx_ClearSpriteSequenceResourcePayload(sequenceResource);
 }

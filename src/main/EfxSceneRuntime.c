@@ -1,4 +1,44 @@
-#include "types.h"
+#include "efx_scene_transitions.h"
+#include "battle_context.h"
+#include "unit_actor.h"
+
+
+#define EFX_TRANSITION_OFFSET(type, field) ((u32)&((type *)0)->field)
+typedef char EfxActorAlphaTransitionSize[(sizeof(EfxActorAlphaTransition) == 0x38) ? 1 : -1];
+typedef char EfxActorColorTransitionSize[(sizeof(EfxActorColorTransition) == 0x20) ? 1 : -1];
+typedef char EfxActorPaletteTransitionSize[(sizeof(EfxActorPaletteTransition) == 0x14) ? 1 : -1];
+typedef char EfxScenePaletteTransitionSize[(sizeof(EfxScenePaletteTransition) == 0x424) ? 1 : -1];
+typedef char EfxScenePaletteRecordsOffset[(EFX_TRANSITION_OFFSET(EfxScenePaletteTransition, actorPalettes) == 0x244) ? 1 : -1];
+typedef char EfxSceneLayerTransitionsOffset[(EFX_TRANSITION_OFFSET(EfxScenePaletteTransition, layers) == 0x3ac) ? 1 : -1];
+
+
+// linker-alias: gEfxFirstActorRedTransitionStep gEfxScenePaletteTransitionControlStorage 0x4 .bss
+// linker-alias: gEfxFirstActorRedTransitionValue gEfxScenePaletteTransitionControlStorage 0x8 .bss
+// linker-alias: gEfxFirstActorGreenTransitionStep gEfxScenePaletteTransitionControlStorage 0xc .bss
+// linker-alias: gEfxFirstActorGreenTransitionValue gEfxScenePaletteTransitionControlStorage 0x10 .bss
+// linker-alias: gEfxFirstActorBlueTransitionStep gEfxScenePaletteTransitionControlStorage 0x14 .bss
+// linker-alias: gEfxFirstActorBlueTransitionValue gEfxScenePaletteTransitionControlStorage 0x18 .bss
+// linker-alias: gEfxFirstActorAlphaTransitionStep gEfxScenePaletteTransitionControlStorage 0x1c .bss
+// linker-alias: gEfxFirstActorAlphaTransitionValue gEfxScenePaletteTransitionControlStorage 0x20 .bss
+// linker-alias: gEfxActorColorAlphaTransitionsAfterFirst gEfxScenePaletteTransitionControlStorage 0x24 .bss
+// linker-alias: gEfxFirstActorPaletteTransitionByteCount gEfxScenePaletteTransitionControlStorage 0x244 .bss
+// linker-alias: gEfxFirstActorPaletteTransitionSteps gEfxScenePaletteTransitionControlStorage 0x248 .bss
+// linker-alias: gEfxFirstActorPaletteTransitionValues gEfxScenePaletteTransitionControlStorage 0x24c .bss
+// linker-alias: gEfxFirstActorPaletteTransitionBuffer gEfxScenePaletteTransitionControlStorage 0x250 .bss
+// linker-alias: gEfxFirstActorPaletteTransitionState gEfxScenePaletteTransitionControlStorage 0x254 .bss
+// linker-alias: gEfxFirstActorPaletteTransitionRecordResetTail gEfxScenePaletteTransitionControlStorage 0x255 .bss
+// linker-alias: gEfxLaterActorPaletteTransitionRecordsStorage gEfxScenePaletteTransitionControlStorage 0x258 .bss
+// linker-alias: gEfxMapLayerRedTransitionPairsFx12 gEfxScenePaletteTransitionControlStorage 0x3ac .bss
+// linker-alias: gEfxMapLayerRedTransitionResetGap gEfxScenePaletteTransitionControlStorage 0x3c4 .bss
+// linker-alias: gEfxMapLayerGreenTransitionPairsFx12 gEfxScenePaletteTransitionControlStorage 0x3cc .bss
+// linker-alias: gEfxMapLayerGreenTransitionResetGap gEfxScenePaletteTransitionControlStorage 0x3e4 .bss
+// linker-alias: gEfxMapLayerBlueTransitionPairsFx12 gEfxScenePaletteTransitionControlStorage 0x3ec .bss
+// linker-alias: gEfxMapLayerBlueTransitionResetGap gEfxScenePaletteTransitionControlStorage 0x404 .bss
+// linker-alias: gEfxEnvironmentLayerAlphaTransitionPairFx12 gEfxScenePaletteTransitionControlStorage 0x41c .bss
+EfxScenePaletteTransition gEfxScenePaletteTransitionControlStorage;
+
+// linker-alias: gEfxSceneActorAlphaExclusionsAndValueStorage gEfxSceneActorAlphaTransitionPhaseStorage 0x4 .bss
+EfxActorAlphaTransition gEfxSceneActorAlphaTransitionPhaseStorage;
 
 struct {
     u32 state;
@@ -9,11 +49,6 @@ extern struct {
     u8 b0;
     u8 b1;
 } gEfxSceneRuntimeInitClearedBytePair;
-extern struct {
-    u8 actorAlphaTransitionPhase;
-    u8 pad[0x33];
-    s8 sceneActorAlphaFactor;
-} gEfxSceneActorAlphaTransitionPhaseStorage;
 extern void Efx_InitInstanceAndResourceState(void);
 extern void Efx_ResetDrawControlCodeAndValueThunk(void);
 extern void EfxPool_InitializeEntries(void);
@@ -28,7 +63,7 @@ extern void Efx_ResetTextureResourceHeapSelection(void);
 
 void Efx_InitializeSceneRuntime(void)
 {
-    vu16 *d;
+    vu16 *renderControlRegister;
 
     Efx_InitInstanceAndResourceState();
     Efx_ResetDrawControlCodeAndValueThunk();
@@ -43,10 +78,10 @@ void Efx_InitializeSceneRuntime(void)
     Efx_SetNewSpriteTextureXFlipEnabled(0);
     EfxElement_SetSceneOffsetScale(0x1000);
     gEfxSceneRuntimeControl.state = 0;
-    d = (vu16 *)0x4000060;
-    *d = (*d & ~0x3000) | 4;
+    renderControlRegister = (vu16 *)0x4000060;
+    *renderControlRegister = (*renderControlRegister & ~0x3000) | 4;
     *(vu16 *)0x4000340 = 0;
-    *d = (*d & ~0x3000) | 8;
+    *renderControlRegister = (*renderControlRegister & ~0x3000) | 8;
     Mem_ResetAllocMode();
     Efx_ResetTextureResourceHeapSelection();
 }
@@ -56,18 +91,10 @@ void Efx_InitializeSceneRuntime(void)
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-typedef struct { s32 redFx12, greenFx12, blueFx12; } EfxPaletteRgbFx12;
 typedef struct { u8 pad[0x14]; } Pad14;
 
 extern u32 gEfxSceneRuntimeLoadsUpdatedFlag;
 extern u32 gEfxSceneActorAlphaExclusionsAndValueStorage[];
-extern struct {
-    s16 remainingTransitionAmount;
-    u8 paletteTransitionActive : 1;
-    u8 actorPaletteTransfersEnabled : 1;
-    u8 pad[0x3a9];
-    s32 w[30];
-} gEfxScenePaletteTransitionControlStorage;
 extern const s32 gEfxSceneColorTransitionStep;
 typedef struct { u32 paletteByteCount; u32 p[4]; } EfxPaletteByteCountStrideView;
 typedef struct { EfxPaletteRgbFx12 *colorVectorsFx12; u32 p[4]; } EfxPaletteVectorPointerStrideView;
@@ -89,7 +116,7 @@ extern void EfxAux_UpdateSharedPlaybackCurves(void);
 extern void UnitActor_LockAlphaFactorByUnit(u32);
 extern void UnitActor_UnlockAlphaFactorByUnit(u32);
 extern void Battle_SetActorManagerAlphaFactor(s32);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *, u32);
 extern void UnitActor_SetAlpha(void *, u32);
 extern u32 UnitActor_GetPaletteData(void *, void *, void *);
@@ -116,10 +143,10 @@ void Efx_UpdateSceneRuntime(void)
     u32 excludedUnit;
     u8 excludedUnitIndex;
     u8 actorTransitionIndex;
-    u32 *restoreActor;
-    u32 *transitionActor;
+    UnitActor *restoreActor;
+    UnitActor *transitionActor;
     u32 actorPaletteSourceAddress;
-    u8 *battleContext;
+    BattleContext *battleContext;
     u32 transferByteCount;
     s32 alphaValueFx12;
 
@@ -196,17 +223,17 @@ void Efx_UpdateSceneRuntime(void)
         gEfxScenePaletteTransitionControlStorage.remainingTransitionAmount = gEfxScenePaletteTransitionControlStorage.remainingTransitionAmount - *(s32 *)&gEfxSceneColorTransitionStep;
         if (gEfxScenePaletteTransitionControlStorage.remainingTransitionAmount <= 0) {
             battleContext = Battle_GetContext();
-            restoreActor = *(u32 **)(battleContext + 0xc358);
+            restoreActor = battleContext->actorManager.activeActorHead;
             goto lc;
         lb:
             UnitActor_SetColor(restoreActor, 0x7fff);
             UnitActor_SetAlpha(restoreActor, 0x1f);
             if (gEfxScenePaletteTransitionControlStorage.actorPaletteTransfersEnabled == 1) {
-                u32 restorePaletteByteCount = UnitActor_GetPaletteData(battleContext + 0x1b8 + 0x9c00, restoreActor, &actorPaletteSourceAddress);
+                u32 restorePaletteByteCount = UnitActor_GetPaletteData((u8 *)&battleContext->actorManager, restoreActor, &actorPaletteSourceAddress);
                 TransferQueue_Push(1, UnitActor_GetPaletteAddress(restoreActor), actorPaletteSourceAddress, restorePaletteByteCount);
                 UnitActor_SetPaletteUpdatesEnabled(restoreActor, 1);
             }
-            restoreActor = (u32 *)*restoreActor;
+            restoreActor = restoreActor->next;
         lc:
             if (restoreActor != 0) goto lb;
             Map_SetLayerColor(0, 0x7fff);
@@ -244,7 +271,7 @@ void Efx_UpdateSceneRuntime(void)
             EfxAudio_RequestArchiveReleaseAll();
         } else {
             actorTransitionIndex = 0;
-            transitionActor = *(u32 **)(Battle_GetContext() + 0xc358);
+            transitionActor = Battle_GetContext()->actorManager.activeActorHead;
             goto ec;
         eb:
             {
@@ -321,42 +348,42 @@ void Efx_UpdateSceneRuntime(void)
                     }
                 }
             }
-            transitionActor = (u32 *)*transitionActor;
+            transitionActor = transitionActor->next;
             actorTransitionIndex++;
         ec:
             if (transitionActor != 0) goto eb;
             {
                 s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[0] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[1];
-                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[8] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[9];
-                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[16] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[17];
-                gEfxScenePaletteTransitionControlStorage.w[1] = layerRedFx12;
-                gEfxScenePaletteTransitionControlStorage.w[9] = layerGreenFx12;
-                gEfxScenePaletteTransitionControlStorage.w[17] = layerBlueFx12;
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[0] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[1];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[8] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[9];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[16] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[17];
+                gEfxScenePaletteTransitionControlStorage.layers.words[1] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[9] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[17] = layerBlueFx12;
                 Map_SetLayerColor(0, (u16)((layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10)));
             }
             {
                 s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[2] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[3];
-                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[10] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[11];
-                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[18] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[19];
-                gEfxScenePaletteTransitionControlStorage.w[3] = layerRedFx12;
-                gEfxScenePaletteTransitionControlStorage.w[11] = layerGreenFx12;
-                gEfxScenePaletteTransitionControlStorage.w[19] = layerBlueFx12;
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[2] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[3];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[10] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[11];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[18] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[19];
+                gEfxScenePaletteTransitionControlStorage.layers.words[3] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[11] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[19] = layerBlueFx12;
                 Map_SetLayerColor(2, (u16)((layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10)));
             }
             {
                 s32 transitionStep = *(s32 *)&gEfxSceneColorTransitionStep;
-                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.w[4] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[5];
-                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.w[12] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[13];
-                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.w[20] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[21];
+                s32 layerRedFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[4] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[5];
+                s32 layerGreenFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[12] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[13];
+                s32 layerBlueFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[20] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[21];
                 u16 environmentLayerColor;
-                gEfxScenePaletteTransitionControlStorage.w[5] = layerRedFx12;
-                gEfxScenePaletteTransitionControlStorage.w[13] = layerGreenFx12;
-                gEfxScenePaletteTransitionControlStorage.w[21] = layerBlueFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[5] = layerRedFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[13] = layerGreenFx12;
+                gEfxScenePaletteTransitionControlStorage.layers.words[21] = layerBlueFx12;
                 environmentLayerColor = (layerRedFx12 >> 12 & 0x1f) | ((layerGreenFx12 >> 12 & 0x1f) << 5) | ((layerBlueFx12 >> 12 & 0x1f) << 10);
-                alphaValueFx12 = gEfxScenePaletteTransitionControlStorage.w[28] * transitionStep + gEfxScenePaletteTransitionControlStorage.w[29];
-                gEfxScenePaletteTransitionControlStorage.w[29] = alphaValueFx12;
+                alphaValueFx12 = gEfxScenePaletteTransitionControlStorage.layers.words[28] * transitionStep + gEfxScenePaletteTransitionControlStorage.layers.words[29];
+                gEfxScenePaletteTransitionControlStorage.layers.words[29] = alphaValueFx12;
                 Map_SetLayerColor(1, environmentLayerColor);
                 Map_SetEnvironmentLayerAlpha(1, (alphaValueFx12 >> 12) & 0xff);
             }
@@ -418,9 +445,9 @@ void Efx_ReleaseSceneRuntimeResources(void)
 }
 
 
-void Efx_SetNewSpriteTextureXFlipEnabled(u32 v)
+void Efx_SetNewSpriteTextureXFlipEnabled(u32 newSpriteTextureXFlipEnabled)
 {
-    gEfxSceneRuntimeControl.newSpriteTextureXFlipEnabled = v;
+    gEfxSceneRuntimeControl.newSpriteTextureXFlipEnabled = newSpriteTextureXFlipEnabled;
 }
 
 

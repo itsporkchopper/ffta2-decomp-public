@@ -1,41 +1,39 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_common_subs off
-typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8; u8 p2[0x1b]; u8 b24, b25; } G;
-extern G *gBattleCurrentUnitAiRuntime;
-extern s32 abs(s32 v);
-s32 Array_CompareGridIndicesByManhattanDistance(u16 *a, u16 *b)
+extern s32 abs(s32 x);
+s32 Array_CompareGridIndicesByManhattanDistance(u16 *leftIndexPtr, u16 *rightIndexPtr)
 {
-    G *g;
-    s32 y;
-    s32 d2;
+    UnitAiRuntime *aiRuntime;
+    s32 rightIndex;
+    s32 rightDistance;
     s32 cx;
     s32 cy;
     s32 bx;
-    s32 n;
+    s32 gridWidth;
     s32 by;
-    s32 d1;
-    s8 ax;
-    s32 x;
-    s8 ay;
-    x = *a;
-    y = *b;
-    g = gBattleCurrentUnitAiRuntime;
-    n = g->b8;
-    ax = x % n;
-    ay = x / n;
-    bx = (y % n) << 24;
-    by = (y / n) << 24;
-    if (ax == (bx >> 24) && ay == (by >> 24)) return 0;
-    cy = g->b25;
-    cx = g->b24;
-    d1 = abs(cx - ax) + abs(cy - ay);
-    d2 = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
-    if (d1 < d2) return -1;
-    if (d1 > d2) return 1;
-    cy = g->b5;
-    cx = g->b4;
-    d1 = abs(cx - ax) + abs(cy - ay);
-    d2 = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
-    if (d1 < d2) return -1;
-    return d1 > d2;
+    s32 leftDistance;
+    s8 leftColumn;
+    s32 leftIndex;
+    s8 leftRow;
+    leftIndex = *leftIndexPtr;
+    rightIndex = *rightIndexPtr;
+    aiRuntime = gBattleCurrentUnitAiRuntime[0];
+    gridWidth = aiRuntime->gridWidthTiles;
+    leftColumn = leftIndex % gridWidth;
+    leftRow = leftIndex / gridWidth;
+    bx = (rightIndex % gridWidth) << 24;
+    by = (rightIndex / gridWidth) << 24;
+    if (leftColumn == (bx >> 24) && leftRow == (by >> 24)) return 0;
+    cy = aiRuntime->distanceOriginTileY;
+    cx = aiRuntime->distanceOriginTileX;
+    leftDistance = abs(cx - leftColumn) + abs(cy - leftRow);
+    rightDistance = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
+    if (leftDistance < rightDistance) return -1;
+    if (leftDistance > rightDistance) return 1;
+    cy = aiRuntime->sourceTileY;
+    cx = aiRuntime->sourceTileX;
+    leftDistance = abs(cx - leftColumn) + abs(cy - leftRow);
+    rightDistance = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
+    if (leftDistance < rightDistance) return -1;
+    return leftDistance > rightDistance;
 }

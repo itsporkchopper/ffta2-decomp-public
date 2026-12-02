@@ -15,7 +15,7 @@ extern void MslDecimal_IncrementDigits(decimal *, s32);
 
 void MslDecimal_RoundToDigits(decimal *d, s32 digits)
 {
-    s32 r;
+    s32 roundingDirection;
 
     if (digits <= 0) {
         return;
@@ -23,9 +23,9 @@ void MslDecimal_RoundToDigits(decimal *d, s32 digits)
     if (digits >= d->sig.length) {
         return;
     }
-    r = MslDecimal_GetRoundingDirection(d, digits);
+    roundingDirection = MslDecimal_GetRoundingDirection(d, digits);
     d->sig.length = digits;
-    if (r >= 0) {
+    if (roundingDirection >= 0) {
         MslDecimal_IncrementDigits(d, digits);
     }
 }

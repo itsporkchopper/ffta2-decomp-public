@@ -1,28 +1,28 @@
 #include "types.h"
 
-extern u32 ClanPub_ClassifyUnitEvaluationGroupMatch(u32 a, u32 id);
+extern u32 ClanPub_ClassifyUnitEvaluationGroupMatch(u32 unit, u32 entryId);
 
-u32 ClanPub_GetEvaluationGroupMultiplier(u32 a, u32 id, s32 flag)
+float ClanPub_GetEvaluationGroupMultiplier(u32 unit, u32 entryId, s32 flag)
 {
-    u32 r = 0;
-    switch (ClanPub_ClassifyUnitEvaluationGroupMatch(a, id)) {
+    float multiplier = 0.0f;
+    switch (ClanPub_ClassifyUnitEvaluationGroupMatch(unit, entryId)) {
     case 0:
-        r = 0x3f800000;
+        multiplier = 1.0f;
         break;
     case 1:
         if (flag != 0) {
-            r = 0x3f99999a;
+            multiplier = 1.2f;
         } else {
-            r = 0x3f8ccccd;
+            multiplier = 1.1f;
         }
         break;
     case 2:
         if (flag != 0) {
-            r = 0x3f4ccccd;
+            multiplier = 0.8f;
         } else {
-            r = 0x3f666666;
+            multiplier = 0.9f;
         }
         break;
     }
-    return r;
+    return multiplier;
 }

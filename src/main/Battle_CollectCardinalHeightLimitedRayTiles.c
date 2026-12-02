@@ -1,24 +1,31 @@
 #include "types.h"
-typedef struct { s8 x, y; } P;
-typedef struct { P p[4]; } T;
-extern T gBattleCardinalHeightRayDirections;
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern s32 Battle_CollectHeightLimitedRayTiles(void *out, s32 h, s32 b, s32 c, s32 x, s32 y, s32 e, s32 f);
+typedef struct { s8 x, y; } RayDirectionOffset;
+typedef struct { RayDirectionOffset p[4]; } CardinalRayDirections;
+const CardinalRayDirections gBattleCardinalHeightRayDirections = {{
+    {-1, 0},
+    {0, 1},
+    {1, 0},
+    {0, -1},
+}};
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern s32 Battle_CollectHeightLimitedRayTiles(void *tilePairsOut, s32 movementProfile, s32 sourceTileX, s32 sourceTileY, s32 dx, s32 dy, s32 range, s32 flag);
 #pragma opt_strength_reduction off
-s32 Battle_CollectCardinalHeightLimitedRayTiles(u16 *out, s32 a, s32 b, s32 c, s32 e, s32 f) {
+/* Keep separate indexed loads for the two axes. */
+#pragma opt_loop_invariants off
+s32 Battle_CollectCardinalHeightLimitedRayTiles(u16 *tilePairsOut, s32 unit, s32 sourceTileX, s32 sourceTileY, s32 range, s32 f) {
     u32 i;
-    s32 n = 0;
-    T t = gBattleCardinalHeightRayDirections;
-    s32 h;
-    u32 k;
-    h = Unit_GetBattleSlotProperty(a, 0x45);
+    s32 tileCount = 0;
+    CardinalRayDirections rayDirections = gBattleCardinalHeightRayDirections;
+    s32 movementProfile;
+    movementProfile = Unit_GetBattleSlotProperty(unit, 0x45);
     i = 0;
     goto cond;
 body:
-    k = i * 2;
-    n += Battle_CollectHeightLimitedRayTiles(out == 0 ? 0 : out + n, h, b, c, ((s8 *)&t)[k], ((s8 *)(&t.p[0].y))[k], e, f);
+    tileCount += Battle_CollectHeightLimitedRayTiles(
+        tilePairsOut == 0 ? 0 : tilePairsOut + tileCount, movementProfile,
+        sourceTileX, sourceTileY, rayDirections.p[i].x, rayDirections.p[i].y, range, f);
     i++;
 cond:
     if (i < 4) goto body;
-    return n;
+    return tileCount;
 }

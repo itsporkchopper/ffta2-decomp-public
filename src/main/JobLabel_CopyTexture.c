@@ -1,7 +1,7 @@
 #include "types.h"
-extern s32 JobLabel_GetAtlasIndex(s32 a);
+extern s32 JobLabel_GetAtlasIndex(s32 jobLabelId);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
-extern void MI_CpuCopy8(void *dst, void *src, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 #pragma opt_strength_reduction off
 void JobLabel_CopyTexture(s32 destinationTextureAddress, s32 jobLabelId)
 {

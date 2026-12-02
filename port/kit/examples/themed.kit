@@ -1,0 +1,34 @@
+# The same screen in any theme: kit_compose ... themed.kit out.png 0 1 1 2 theme=dusk
+# Themed commands (ground, window, say, bar) follow the theme; effects
+# dress what is behind and under the windows.
+theme ${theme|glass}
+ground 0 0 640 360
+image 0 0 area 1 w=640 h=360 mode=cover alpha=150
+desaturate 0 0 640 360 amount=90
+vignette 0 0 640 360 inner=120 strength=170
+
+# a glass panel: blur what is behind it, shadow under it, then the window
+shadow 40 40 250 180 blur=6 alpha=110
+blur 40 40 250 180 radius=5 passes=3
+window 40 40 250 180 "Clan Roster"
+say 52 68 150 16 "Adelle the Unbreakable, Heritor of the Northern Reach" role=selected fit=marquee
+say 206 68 72 16 "Lv. 42" role=value align=right
+bar 52 88 226 6 72 100
+say 52 100 226 16 "A very long description that cannot fit this box and is cut" role=body
+say 52 116 226 16 "Disabled entry" role=muted
+say 52 150 226 16 "$(lerp(0, 18400, tick, 90)) Gil" role=value align=right
+
+shadow 330 60 270 120 blur=6 alpha=110
+blur 330 60 270 120 radius=5 passes=3
+window 330 60 270 120 "Orders"
+list 338 86 254 88 themed selected=$(loop(step(tick, 30), 3)) noscroll
+  row "Deploy" "4"
+  row "Dismiss"
+  row "Rename"
+
+sprite 470 300 8 1 direction=2
+sprite 500 310 8 1 palette=1
+scanlines 0 0 640 360 strength=18
+hints 0 340 640 20 device=playstation
+  hint A "Select"
+  hint B "Back"

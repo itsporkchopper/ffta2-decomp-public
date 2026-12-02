@@ -1,58 +1,55 @@
-#include "types.h"
+#include "ability_data.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x18]; u32 f18; u32 f1c; u32 f20; } R;
-typedef struct { u8 pad[0xb]; u8 b; u8 pad2[0x14]; u32 b0 : 1; u32 b1 : 1; } T;
+extern AiActionCandidate *Battle_FindAiAbilityUnitRecord(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Battle_BuildAiAbilityCandidateAtCurrentTile(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Battle_BuildAiPlacementPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Ability_UsesSelfCenteredTargeting(u32 abilityId);
+extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 abilityId);
+extern s32 Battle_BuildAiSelfTargetPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, s32 searchNodeValueLimitOverride);
+extern s32 Battle_BuildAiAbilityPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit, u32 searchNodeValueLimitOverride);
+extern s32 Battle_BuildAiAbilityCandidatesForUnitTarget(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit, u32 searchCostLimitOverride);
 
-extern R *Battle_FindAiAbilityUnitRecord(u32 *a, u32 b, u32 c);
-extern T *AbilityData_GetRecord(u32 b);
-extern s32 Battle_BuildAiAbilityCandidateAtCurrentTile(u32 *a, u32 b, u32 c);
-extern s32 Battle_BuildAiPlacementPositionCandidates(u32 *a, u32 b, u32 c);
-extern s32 Ability_UsesSelfCenteredTargeting(u32 b);
-extern s32 Ability_UsesDiamondTargetingExceptAdjacentCase(u32 b);
-extern s32 Battle_BuildAiSelfTargetPositionCandidates(u32 *a, u32 b, s32 c);
-extern s32 Battle_BuildAiAbilityPositionCandidates(u32 *a, u32 b, u32 c, u32 d);
-extern s32 Battle_BuildAiAbilityCandidatesForUnitTarget(u32 *a, u32 b, u32 c, u32 d);
-
-s32 Battle_BuildAiAbilityTargetPositionCandidates(u32 *a, u32 b, u32 c, u32 d)
+s32 Battle_BuildAiAbilityTargetPositionCandidates(UnitAiRuntime *aiRuntime, u32 abilityId, u32 targetUnit, u32 movementSearchLimit)
 {
-    R *r;
-    T *t;
-    u32 v;
-    r = Battle_FindAiAbilityUnitRecord(a, b, c);
-    t = AbilityData_GetRecord(b);
-    if (!t->b1) {
-        if (*a == c) {
+    AiActionCandidate *abilityUnitRecord;
+    AbilityDataRecord *abilityData;
+    u32 outcomeFlags;
+    abilityUnitRecord = Battle_FindAiAbilityUnitRecord(aiRuntime, abilityId, targetUnit);
+    abilityData = AbilityData_GetRecord(abilityId);
+    if (!abilityData->flags.bits.flag01) {
+        if (aiRuntime->actingUnit == targetUnit) {
             return 0;
         }
-    } else if (*a == c && r != 0) {
-        if (r->f20 & 8) {
+    } else if (aiRuntime->actingUnit == targetUnit && abilityUnitRecord != 0) {
+        if (abilityUnitRecord->candidateFlags & 8) {
             return 0;
         }
-        v = r->f18;
-        if ((v & 7) == 1 || (v & 0x40)) {
+        outcomeFlags = abilityUnitRecord->evaluatedOutcomeFlags;
+        if ((outcomeFlags & 7) == 1 || (outcomeFlags & 0x40)) {
             return 0;
         }
     }
-    if (r != 0 && (r->f20 & 0x100)) {
+    if (abilityUnitRecord != 0 && (abilityUnitRecord->candidateFlags & 0x100)) {
         return 0;
     }
-    if (t->b == 0xb) {
-        return Battle_BuildAiAbilityCandidateAtCurrentTile(a, b, c);
+    if (abilityData->areaKind == ABILITY_AREA_0B) {
+        return Battle_BuildAiAbilityCandidateAtCurrentTile(aiRuntime, abilityId, targetUnit);
     }
-    if (t->b == 5) {
-        return Battle_BuildAiPlacementPositionCandidates(a, b, c);
+    if (abilityData->areaKind == ABILITY_AREA_05) {
+        return Battle_BuildAiPlacementPositionCandidates(aiRuntime, abilityId, targetUnit);
     }
-    if (Ability_UsesSelfCenteredTargeting(b) != 0) {
-        if (*a == c) {
-            return Battle_BuildAiSelfTargetPositionCandidates(a, b, -1);
+    if (Ability_UsesSelfCenteredTargeting(abilityId) != 0) {
+        if (aiRuntime->actingUnit == targetUnit) {
+            return Battle_BuildAiSelfTargetPositionCandidates(aiRuntime, abilityId, -1);
         }
-        return Battle_BuildAiAbilityPositionCandidates(a, b, c, d);
+        return Battle_BuildAiAbilityPositionCandidates(aiRuntime, abilityId, targetUnit, movementSearchLimit);
     }
-    if (Ability_UsesDiamondTargetingExceptAdjacentCase(b) == 0) {
-        return Battle_BuildAiAbilityCandidatesForUnitTarget(a, b, c, d);
+    if (Ability_UsesDiamondTargetingExceptAdjacentCase(abilityId) == 0) {
+        return Battle_BuildAiAbilityCandidatesForUnitTarget(aiRuntime, abilityId, targetUnit, movementSearchLimit);
     }
-    if (*a == c) {
-        return Battle_BuildAiSelfTargetPositionCandidates(a, b, -1);
+    if (aiRuntime->actingUnit == targetUnit) {
+        return Battle_BuildAiSelfTargetPositionCandidates(aiRuntime, abilityId, -1);
     }
-    return Battle_BuildAiAbilityPositionCandidates(a, b, c, d);
+    return Battle_BuildAiAbilityPositionCandidates(aiRuntime, abilityId, targetUnit, movementSearchLimit);
 }

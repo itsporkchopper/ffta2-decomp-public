@@ -1,8 +1,8 @@
 #include "event_script_opcode.h"
-extern void Unit_ResolveSelector(s32 a);
-extern void Unit_ResetTypeAndBaseProperties(void);
+#include "unit.h"
+extern u32 Unit_ResolveSelector(u32 selector);
+extern Unit *Unit_ResetTypeAndBaseProperties(Unit *unit);
 s32 EventScript_OpResetUnitTypeAndBaseProperties(EventScriptContext *self, u8 *cmd) {
-    Unit_ResolveSelector(cmd[2]);
-    Unit_ResetTypeAndBaseProperties();
+    Unit_ResetTypeAndBaseProperties((Unit *)Unit_ResolveSelector(cmd[2]));
     return 0x10;
 }

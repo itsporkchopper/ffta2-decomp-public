@@ -1,17 +1,17 @@
-#include "types.h"
-extern void MenuWidget_ConfigureCompositeMenu(u8 *a, u32 b, u32 c);
-extern void MenuWidget_SetContentPanelVariant(u32 a, u32 b, u32 c);
-extern void MenuWidget_RefreshEntryContentPanel(u32 a);
-u32 MenuWidget_ReconfigureCompositeMenu(u8 *a, u32 b, u32 c, u8 *d)
+#include "menu_widget_kinds.h"
+extern void MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeMenu *compositeMenu, u32 menuKind, u32 contentId, void *initialPageSelection);
+extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanel *contentPanel, u32 menuKind, u32 contentId);
+extern void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanel *contentPanel);
+u32 MenuWidget_ReconfigureCompositeMenu(MenuWidgetCompositeMenu *compositeMenu, u32 menuKind, u32 contentId, u8 *pageSelection)
 {
-    if (a == 0) return 0;
-    if (a[0x7c] != 4) return 0;
-    if (d != 0) d[1] = 0;
-    MenuWidget_ConfigureCompositeMenu(a, b, c);
-    if (*(u32 *)(a + 0xe8) != 0) {
-        MenuWidget_SetContentPanelVariant(*(u32 *)(a + 0xe8), b, c);
-        MenuWidget_RefreshEntryContentPanel(*(u32 *)(a + 0xe8));
+    if (compositeMenu == 0) return 0;
+    if (compositeMenu->widget.kind != MENU_WIDGET_KIND_COMPOSITE_MENU) return 0;
+    if (pageSelection != 0) pageSelection[1] = 0;
+    MenuWidget_ConfigureCompositeMenu(compositeMenu, menuKind, contentId, pageSelection);
+    if (compositeMenu->contentPanel != 0) {
+        MenuWidget_SetContentPanelVariant(compositeMenu->contentPanel, menuKind, contentId);
+        MenuWidget_RefreshEntryContentPanel(compositeMenu->contentPanel);
     }
-    *(u32 *)(a + 0xfc) |= 2;
+    compositeMenu->flagsWord |= 2;
     return 1;
 }

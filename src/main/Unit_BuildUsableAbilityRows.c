@@ -10,9 +10,9 @@ typedef struct {
 } AbilityListQueryView;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 Unit_GetProperty(void *w, s32 k);
-extern u16 Unit_BuildLoadoutAbilityRows(s32 n, void *out, void *w, AbilityListQueryView *f);
-extern s32 Unit_FilterUsableAbilityRows(s32 n, void *tmp, void *out, void *w, u32 a, AbilityListQueryView *f);
+extern u32 Unit_GetProperty(void *unit, s32 k);
+extern u16 Unit_BuildLoadoutAbilityRows(s32 n, void *out, void *unit, AbilityListQueryView *query);
+extern s32 Unit_FilterUsableAbilityRows(s32 n, void *tmp, void *out, void *unit, u32 resourceBudget, AbilityListQueryView *unused);
 
 s32 Unit_BuildUsableAbilityRows(s32 rowCapacity, u8 *out, void *unit)
 {

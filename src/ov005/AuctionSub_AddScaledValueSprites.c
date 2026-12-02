@@ -1,6 +1,6 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern void AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
+extern AuctionSubSpriteEntry *AuctionSub_QueueSprite(s32 metadataIndex, s32 x, s32 y, s32 priority, s32 spriteGroupId);
 
 void AuctionSub_AddScaledValueSprites(s32 cnt, s32 row, u8 *arr, s32 kind)
 {

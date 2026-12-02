@@ -37,8 +37,8 @@ void Pad_Init(void)
 void Pad_Update(void)
 {
     PadState *pad = &gPad;
-    u16 keys = ((*(vu16 *)0x04000130 | *(vu16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
-    u16 prev;
+    u16 sampledKeys = ((*(vu16 *)0x04000130 | *(vu16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
+    u16 previousHeldKeys;
     if (pad->resetPollsRemaining > 0 || (pad->disableFlags & 1)) {
         pad->heldKeys = 0;
         pad->repeatPhaseFlags &= ~3;
@@ -50,18 +50,18 @@ void Pad_Update(void)
         if (pad->resetPollsRemaining > 0) pad->resetPollsRemaining--;
         return;
     }
-    if ((keys & 0x30) == 0x30) {
-        keys &= ~0x10;
+    if ((sampledKeys & 0x30) == 0x30) {
+        sampledKeys &= ~0x10;
     }
-    if ((keys & 0xc0) == 0xc0) {
-        keys &= ~0x80;
+    if ((sampledKeys & 0xc0) == 0xc0) {
+        sampledKeys &= ~0x80;
     }
-    prev = pad->heldKeys;
-    pad->pressedKeys = keys & (keys ^ prev);
+    previousHeldKeys = pad->heldKeys;
+    pad->pressedKeys = sampledKeys & (sampledKeys ^ previousHeldKeys);
     pad->repeatKeys = pad->pressedKeys;
-    pad->releasedKeys = ~keys & prev;
-    pad->heldKeys = keys;
-    if (keys != 0 && pad->repeatTrackedKeys == keys) {
+    pad->releasedKeys = ~sampledKeys & previousHeldKeys;
+    pad->heldKeys = sampledKeys;
+    if (sampledKeys != 0 && pad->repeatTrackedKeys == sampledKeys) {
         if ((pad->repeatPhaseFlags & 3) == 0) {
             pad->repeatCountdown = pad->repeatStartDelay;
             pad->repeatPhaseFlags |= 1;
@@ -71,12 +71,12 @@ void Pad_Update(void)
                 pad->repeatPhaseFlags &= ~1;
                 pad->repeatPhaseFlags |= 2;
                 pad->repeatCountdown = pad->repeatInterval;
-                pad->repeatKeys |= keys & pad->repeatMask;
+                pad->repeatKeys |= sampledKeys & pad->repeatMask;
             }
         } else if (pad->repeatPhaseFlags & 2) {
             if (pad->repeatCountdown > 0) pad->repeatCountdown--;
             if (pad->repeatCountdown == 0) {
-                pad->repeatKeys |= keys & pad->repeatMask;
+                pad->repeatKeys |= sampledKeys & pad->repeatMask;
                 pad->repeatCountdown = pad->repeatInterval;
             }
         }
@@ -84,7 +84,7 @@ void Pad_Update(void)
         pad->repeatPhaseFlags &= ~3;
         pad->repeatCountdown = 0;
     }
-    pad->repeatTrackedKeys = keys;
+    pad->repeatTrackedKeys = sampledKeys;
 }
 
 void Pad_Reset(void)

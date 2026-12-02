@@ -1,23 +1,16 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct K { u8 pad[0x9e]; u8 kind; } K;
-typedef struct O { u8 pad[0xe0]; K *resource; } O;
-extern u32 EfxTransform_InitAttachedPath(O *o);
-extern u32 EfxTransform_InitLinearPath(O *o);
-extern u32 EfxTransform_InitThreePointPath(O *o);
-extern u32 EfxTransform_InitFourPointPath(O *o);
-
-u32 EfxTransform_InitPath(O *transform)
+u32 EfxTransform_InitPath(EfxTransformAttachmentState *transform)
 {
-    switch (transform->resource->kind) {
+    switch (transform->resource->pathKind) {
     case 0:
         return EfxTransform_InitAttachedPath(transform);
     case 1:
-        return EfxTransform_InitLinearPath(transform);
+        return EfxTransform_InitLinearPath((EfxTwoAttachmentTransformState *)transform);
     case 2:
-        return EfxTransform_InitThreePointPath(transform);
+        return EfxTransform_InitThreePointPath((EfxThreePointPathTransformState *)transform);
     case 3:
-        return EfxTransform_InitFourPointPath(transform);
+        return EfxTransform_InitFourPointPath((EfxFourPointPathTransformState *)transform);
     default:
         return 0;
     }

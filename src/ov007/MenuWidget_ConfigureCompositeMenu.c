@@ -1,22 +1,5 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct {
-    u8 pad0[0x84];
-    u8 menuKind;
-    u8 pad85;
-    u16 contentId;
-    u8 pageIndex;
-    u8 pageCount;
-    u8 pad8a[2];
-    u32 stringTableResourceKey;
-    u8 f90[2];
-    u8 pad92[0xd0 - 0x92];
-    u8 entryGroupResultCode;
-    u8 padd1[0xfc - 0xd1];
-    u32 ffc_pad : 4;
-    s32 contentPanelOnly : 1;
-    void *resourceLoadGroup;
-} MenuWidgetCompositeSetupView;
 
 typedef struct {
     u8 descriptorType;
@@ -36,22 +19,22 @@ extern void ResourceLoad_RequestDestroy(void *);
 extern u32 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern void *ResourceLoad_Start(void *, u32, void *);
 
-u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeSetupView *compositeMenu, u32 menuKind, u32 contentId, void *src)
+u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeMenu *compositeMenu, u32 menuKind, u32 contentId, void *initialPageSelection)
 {
     struct { u8 previewLoadPayloadBytes[0x20]; MenuWidgetCompositeResourceLoadDescriptor contentLoadDescriptor; u8 previewLoadDescriptorBytes[0x20]; } loadStorage;
     u8 descriptorCount = 0;
     u32 stringTableResourceKey;
     u32 stringTableSourceKind;
-    if (src != 0) {
-        MI_CpuCopy8(src, compositeMenu->f90, 2);
+    if (initialPageSelection != 0) {
+        MI_CpuCopy8(initialPageSelection, compositeMenu->initialPageSelection, 2);
     } else {
-        MI_CpuFill8(compositeMenu->f90, descriptorCount, 2);
+        MI_CpuFill8(compositeMenu->initialPageSelection, descriptorCount, 2);
     }
     compositeMenu->menuKind = menuKind;
     compositeMenu->contentId = contentId;
     compositeMenu->pageCount = MenuWidget_GetCompositePageCount(compositeMenu->menuKind);
-    compositeMenu->pageIndex = compositeMenu->f90[0];
-    compositeMenu->entryGroupResultCode = 9;
+    compositeMenu->pageIndex = compositeMenu->initialPageSelection[0];
+    compositeMenu->entryDeficitCode = 9;
     switch (compositeMenu->menuKind) {
     case 1:
     case 2:
@@ -61,8 +44,8 @@ u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeSetupView *compositeMen
     case 6:
     case 8:
     case 9:
-        MenuWidget_GetEntryResultValues(compositeMenu->contentId, (u8 *)compositeMenu + 0x92, 0);
-        compositeMenu->entryGroupResultCode = MenuWidget_BuildEntryGroupDisplayData(compositeMenu->contentId, (u8 *)compositeMenu + 0xb0, 0);
+        MenuWidget_GetEntryResultValues(compositeMenu->contentId, &compositeMenu->entryResultValues, 0);
+        compositeMenu->entryDeficitCode = MenuWidget_BuildEntryGroupDisplayData(compositeMenu->contentId, &compositeMenu->entryGroupDisplayData, 0);
         stringTableSourceKind = 3;
         break;
     case 0:
@@ -77,7 +60,7 @@ u32 MenuWidget_ConfigureCompositeMenu(MenuWidgetCompositeSetupView *compositeMen
         ResourceLoad_RequestDestroy(compositeMenu->resourceLoadGroup);
         compositeMenu->resourceLoadGroup = 0;
     }
-    if (compositeMenu->contentPanelOnly) {
+    if (compositeMenu->flags.contentPanelOnly) {
         return 0;
     }
     stringTableResourceKey = stringTableSourceKind | (compositeMenu->contentId << 16);

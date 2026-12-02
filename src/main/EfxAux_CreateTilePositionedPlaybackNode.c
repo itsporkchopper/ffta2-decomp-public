@@ -1,4 +1,4 @@
-#include "types.h"
+#include "map_projection.h"
 
 typedef struct {
     u8 pad0[0xc];
@@ -7,20 +7,15 @@ typedef struct {
     s32 translationZ;
 } EfxAuxTilePlaybackTranslationNodeView;
 
-typedef struct { s16 worldX, worldHeight, worldZ; } EfxAuxTileWorldPosition;
-
 extern EfxAuxTilePlaybackTranslationNodeView *EfxAux_CreateKeyedPlaybackNode(u8);
 extern s32 Map_IsLoaded(void);
-extern void Map_GetTileSurfaceWorldPosition(s16 *, s16 *, s16 *, u32, u32);
-extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
-extern s32 Map_GetWorldPositionDepthOffsetThunk(EfxAuxTileWorldPosition *);
 extern double _dflt(s32);
 extern s32 _dfix(double);
 
 s32 EfxAux_CreateTilePositionedPlaybackNode(u8 key, u32 tileX, u32 tileY, s32 worldXOffset, s8 worldHeightOffset, s8 worldZOffset)
 {
     EfxAuxTilePlaybackTranslationNodeView *playbackNode;
-    EfxAuxTileWorldPosition worldPosition;
+    s16 worldPosition[3];
     s16 screenX, screenY, drawDepth;
     s16 worldX, worldHeight, worldZ;
 
@@ -30,14 +25,14 @@ s32 EfxAux_CreateTilePositionedPlaybackNode(u8 key, u32 tileX, u32 tileY, s32 wo
         Map_GetTileSurfaceWorldPosition(&worldX, &worldHeight, &worldZ, tileX, tileY);
         worldX = worldX + worldXOffset;
         worldHeight = worldHeight + worldHeightOffset;
-        worldPosition.worldX = worldX;
-        worldPosition.worldHeight = worldHeight;
+        worldPosition[0] = worldX;
+        worldPosition[1] = worldHeight;
         worldZ = worldZ + worldZOffset;
-        worldPosition.worldZ = worldZ;
+        worldPosition[2] = worldZ;
         Map_ProjectWorldPosition(&screenX, &screenY, &drawDepth, worldX, worldHeight, worldZ);
-        playbackNode->translationX = (screenX << 12) / 100;
-        playbackNode->translationY = (-screenY << 12) / 100;
-        drawDepth = drawDepth + Map_GetWorldPositionDepthOffsetThunk(&worldPosition);
+        playbackNode->translationX = (screenX * 0x1000) / 100;
+        playbackNode->translationY = (-screenY * 0x1000) / 100;
+        drawDepth = drawDepth + Map_GetWorldPositionDepthOffsetThunk(worldPosition);
         playbackNode->translationZ = _dfix(128.0 * (0.2 * _dflt(drawDepth)));
     }
     return 1;

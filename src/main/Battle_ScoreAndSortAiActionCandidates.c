@@ -1,34 +1,29 @@
 #include "types.h"
-typedef struct ScoredAiActionCandidateView {
-    struct ScoredAiActionCandidateView *next; u8 pad4[0xc]; u32 targetUnit; s32 score; u32 evaluatedOutcomeFlags; u32 baselineOutcomeFlags; u32 candidateFlags;
-    u16 abilityId; s16 averageHitChance; s16 targetPrimaryValueEstimate; s16 targetSecondaryValueEstimate; s16 selfPrimaryValueEstimate; s16 selfSecondaryValueEstimate; u8 pad30[0x18];
-} ScoredAiActionCandidateView;
-typedef struct { ScoredAiActionCandidateView *candidateHead; } AiActionListHeadView;
-typedef struct { u8 p[4]; u8 sourceTileX; u8 sourceTileY; } AiSourceTileView;
-extern AiSourceTileView *gBattleCurrentUnitAiRuntime;
-extern u32 Unit_TestFlag(u32 o, u32 n);
-extern AiActionListHeadView *Battle_GetCurrentAiActionList(u32 *a);
-extern s32 Ability_IsKindTen(u32 id);
+#include "unit.h"
+#include "battle_action.h"
+extern u32 Unit_TestFlag(u32 unit, u32 flagIndex);
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
+extern s32 Ability_IsKindTen(u32 abilityId);
 extern s32 Rand_NextU16(void);
-extern void Battle_ApplyRandomizedAiActionScorePolarity(void *a, ScoredAiActionCandidateView *e);
-extern s32 Battle_CalculateAiActionSignedScoreComponent(u32 *a, ScoredAiActionCandidateView *e);
-extern void Rand_GenerateScaledSignedOffsetPair(ScoredAiActionCandidateView *e, s32 *x, s32 *y);
-extern u32 Unit_GetProperty(u32 o, u32 n);
-extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
-extern s32 abs(s32 v);
-extern s32 Battle_RollScaledAiActionScore(u32 *a, s32 n);
-extern ScoredAiActionCandidateView *List_Remove(ScoredAiActionCandidateView *h, ScoredAiActionCandidateView *e);
-extern ScoredAiActionCandidateView *List_Prepend(ScoredAiActionCandidateView *h, ScoredAiActionCandidateView *e);
-extern void Array_SortRecordsWithWorkspace(void *buf, void *base, u32 sz, u32 n, void *cmp);
+extern void Battle_ApplyRandomizedAiActionScorePolarity(UnitAiRuntime *aiContext, AiActionCandidate *candidate);
+extern s32 Battle_CalculateAiActionSignedScoreComponent(UnitAiRuntime *aiContext, AiActionCandidate *actionCandidate);
+extern void Rand_GenerateScaledSignedOffsetPair(AiActionCandidate *candidate, s32 *primaryValueRollOut, s32 *secondaryValueRollOut);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern s32 abs(s32 x);
+extern s32 Battle_RollScaledAiActionScore(UnitAiRuntime *aiContext, s32 n);
+extern AiActionCandidate *List_Remove(AiActionCandidate *head, AiActionCandidate *node);
+extern AiActionCandidate *List_Prepend(AiActionCandidate *head, AiActionCandidate *node);
+extern void Array_SortRecordsWithWorkspace(void *workspace, void *base, u32 recordSize, u32 recordCount, void *compare);
 extern void Battle_CompareAiActionScoresDescending(void);
 #pragma opt_loop_invariants off
-static inline BOOL fl4(ScoredAiActionCandidateView *e) { return (Unit_GetProperty(e->targetUnit, 8) & 4) != 0; }
+static inline BOOL fl4(AiActionCandidate *candidate) { return (Unit_GetProperty(candidate->targetUnit, 8) & UNIT_FLAG_GUEST) != 0; }
 
-void Battle_ScoreAndSortAiActionCandidates(u32 *aiContext, u32 scoreModeAndFlags)
+void Battle_ScoreAndSortAiActionCandidates(UnitAiRuntime *aiContext, u32 scoreModeAndFlags)
 {
-    ScoredAiActionCandidateView *candidatePointers[384];
-    u32 fa;
-    ScoredAiActionCandidateView *candidate;
+    AiActionCandidate *candidatePointers[384];
+    u32 actingUnitFlag0x10Set;
+    AiActionCandidate *candidate;
     u32 maximumSecondaryResource;
     u32 sortWorkspace[25];
     u32 currentSecondaryResource;
@@ -43,17 +38,17 @@ void Battle_ScoreAndSortAiActionCandidates(u32 *aiContext, u32 scoreModeAndFlags
     s32 candidateCount;
     u32 currentPrimaryResource;
     s32 targetTileX;
-    AiActionListHeadView *actionList;
-    AiSourceTileView *sourceAiContext;
+    AiActionList *actionList;
+    UnitAiRuntime *sourceAiContext;
     s32 ratioSecondaryValueRoll;
     u32 scoreModeByte;
     u32 maximumPrimaryResource;
 
-    fa = Unit_TestFlag(aiContext[0], 0x10);
+    actingUnitFlag0x10Set = Unit_TestFlag(aiContext->actingUnit, 0x10);
     candidateCount = 0;
     scoreModeByte = (u8)scoreModeAndFlags;
     actionList = Battle_GetCurrentAiActionList(aiContext);
-    candidate = actionList->candidateHead;
+    candidate = actionList->head;
     goto cond;
 body:
     {
@@ -127,7 +122,7 @@ body:
             }
             break;
         case 5:
-            sourceAiContext = gBattleCurrentUnitAiRuntime;
+            sourceAiContext = gBattleCurrentUnitAiRuntime[0];
             targetTileX = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2e);
             distanceTargetTileY = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2f);
             candidate->score = (s16)(abs(targetTileX - sourceAiContext->sourceTileX) + abs(distanceTargetTileY - sourceAiContext->sourceTileY));
@@ -137,7 +132,7 @@ body:
             }
             break;
         case 6:
-            sourceAiContext = gBattleCurrentUnitAiRuntime;
+            sourceAiContext = gBattleCurrentUnitAiRuntime[0];
             targetTileX = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2e);
             inverseDistanceTargetTileY = (u8)Unit_GetBattleSlotProperty(candidate->targetUnit, 0x2f);
             candidate->score = (s16)(0x400 - (abs(targetTileX - sourceAiContext->sourceTileX) + abs(inverseDistanceTargetTileY - sourceAiContext->sourceTileY)));
@@ -194,7 +189,7 @@ body:
         if (candidate->candidateFlags & 0x80) {
             if (candidate->score > 0) candidate->score = candidate->score * 2 + 0x1388;
         }
-        if (fa != 0) {
+        if (actingUnitFlag0x10Set != 0) {
             if (candidate->abilityId == 0x31f) {
                 if (candidate->score > 0) candidate->score = 0x3a98;
             }
@@ -202,8 +197,8 @@ body:
     push:
         candidatePointers[candidateCount] = candidate;
         candidateCount++;
-        actionList->candidateHead = List_Remove(actionList->candidateHead, candidate);
-        candidate = actionList->candidateHead;
+        actionList->head = List_Remove(actionList->head, candidate);
+        candidate = actionList->head;
     }
 cond:
     if (candidate != 0) goto body;
@@ -214,7 +209,7 @@ cond:
         rebuildIndex = candidateCount - 1;
         goto jc;
     jb:
-        actionList->candidateHead = List_Prepend(actionList->candidateHead, candidatePointers[rebuildIndex]);
+        actionList->head = List_Prepend(actionList->head, candidatePointers[rebuildIndex]);
         rebuildIndex--;
     jc:
         if (rebuildIndex >= 0) goto jb;

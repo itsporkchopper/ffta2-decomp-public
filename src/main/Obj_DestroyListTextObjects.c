@@ -1,42 +1,33 @@
-#include "types.h"
+#include "obj_window.h"
 
-extern void TextObject_DestroyThunk(void *p);
-extern void TextObject_DestroyById(s32 v);
+extern void TextObject_DestroyThunk(void *textObject);
+extern void TextObject_DestroyById(s32 textObjectId);
 
-typedef struct {
-    u8 pad0[0x274];
-    void *a[0x80];
-    void *b[0x80];
-    u8 pad1[0x674 - 0x674];
-    s16 f674;
-    u8 pad2[0x16];
-    u8 f68c;
-} S;
 
 #pragma opt_lifetimes off
-void Obj_DestroyListTextObjects(S *a)
+void Obj_DestroyListTextObjects(ObjListWindow *listWindow)
 {
     s32 i = 0;
-    S *s = a;
+    ObjListWindow *s = listWindow;
     s32 z = i;
     goto c1;
 b1:
-    if (s->a[i] == 0) goto e1;
-    TextObject_DestroyThunk(s->a[i]);
-    s->a[i] = (void *)z;
+    if (s->primaryRowTextObjects[i] == 0) goto e1;
+    TextObject_DestroyThunk(s->primaryRowTextObjects[i]);
+    s->primaryRowTextObjects[i] = (void *)z;
     i++;
 c1:
-    if (i < s->f68c) goto b1;
+    if (i < s->choiceCount) goto b1;
 e1:
     i = 0;
     z = i;
     goto c2;
 b2:
-    TextObject_DestroyThunk(s->b[i]);
-    s->b[i] = (void *)z;
+    TextObject_DestroyThunk(s->secondaryRowTextObjects[i]);
+    s->secondaryRowTextObjects[i] = (void *)z;
     i++;
 c2:
-    if (i < s->f68c) goto b2;
-    TextObject_DestroyById(s->f674);
-    s->f674 = -1;
+    if (i < s->choiceCount) goto b2;
+    TextObject_DestroyById(s->extraTextObjectId);
+    s->extraTextObjectId = -1;
 }

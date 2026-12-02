@@ -1,39 +1,36 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
-typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
-
-extern u32 MenuWidget_GetHostListView(u32 a);
-extern u32 MenuWidget_GetCompositeListView(u32 a);
-extern void MenuWidget_BuildPresetListSelectionRecords(G *g, u32 m);
-extern void MenuWidget_SortHalfwordContentList(E *e, u32 a, u32 b);
-extern void MenuWidget_SortByteContentList(E *e, u32 a, u32 b);
+extern u32 MenuWidget_GetHostListView(u32 choiceKey);
+extern u32 MenuWidget_GetCompositeListView(u32 listSelector);
+extern void MenuWidget_BuildPresetListSelectionRecords(MenuWidgetListSelectionWorkspace *workspace, u32 presetIndex);
+extern void MenuWidget_SortHalfwordContentList(MenuWidgetListSelectionRecord *selectionRecord, u32 mode, u32 key);
+extern void MenuWidget_SortByteContentList(MenuWidgetListSelectionRecord *selectionRecord, u32 mode, u32 key);
 extern u8 gMenuWidgetResourceSource[];
 
-void MenuWidget_RebuildAndSortContentLists(u8 *p, u16 *arr)
+void MenuWidget_RebuildAndSortContentLists(MenuWidgetListSelectionHost *window, u16 *preferredValues)
 {
-    u32 r;
+    u32 listView;
     s32 i;
-    u32 m;
-    m = p[0x84];
+    u32 presetIndex;
+    presetIndex = window->presetIndex;
     if (gMenuWidgetResourceSource[0] == 0) {
-        r = MenuWidget_GetHostListView(m);
+        listView = MenuWidget_GetHostListView(presetIndex);
     } else {
-        r = MenuWidget_GetCompositeListView(m);
+        listView = MenuWidget_GetCompositeListView(presetIndex);
     }
-    MenuWidget_BuildPresetListSelectionRecords(*(G **)(p + 0xa8), p[0x84]);
-    switch (p[0x84]) {
+    MenuWidget_BuildPresetListSelectionRecords(window->selectionWorkspace, window->presetIndex);
+    switch (window->presetIndex) {
     case 1:
     case 2:
         i = 0;
         goto c1;
 b1:
-        MenuWidget_SortHalfwordContentList(&(*(G **)(p + 0xa8))->e[i], r, arr ? arr[i] : 0xffff);
+        MenuWidget_SortHalfwordContentList(&window->selectionWorkspace->records[i], listView, preferredValues ? preferredValues[i] : 0xffff);
         i++;
 c1:
-        if (i < (*(G **)(p + 0xa8))->n) goto b1;
+        if (i < window->selectionWorkspace->recordCount) goto b1;
         break;
     case 0:
     case 4:
@@ -41,10 +38,10 @@ c1:
         i = 0;
         goto c2;
 b2:
-        MenuWidget_SortByteContentList(&(*(G **)(p + 0xa8))->e[i], r, arr ? arr[i] : 0xffff);
+        MenuWidget_SortByteContentList(&window->selectionWorkspace->records[i], listView, preferredValues ? preferredValues[i] : 0xffff);
         i++;
 c2:
-        if (i < (*(G **)(p + 0xa8))->n) goto b2;
+        if (i < window->selectionWorkspace->recordCount) goto b2;
         break;
     case 3:
         break;

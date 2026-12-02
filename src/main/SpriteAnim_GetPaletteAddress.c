@@ -1,6 +1,6 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-u32 SpriteAnim_GetPaletteAddress(u8 *animation)
+u32 SpriteAnim_GetPaletteAddress(SpriteAnimation *animation)
 {
-    return *(u32 *)(animation + 0x4c);
+    return animation->layers[0].paletteAddress;
 }

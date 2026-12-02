@@ -1,15 +1,13 @@
-#include "script_vm_native.h"
-typedef struct { u8 pad[0x208]; s32 result; } AiScriptVmResultView;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 
 extern const ScriptVmNativeEntry gBattleAiVmNativeDispatchTable[];
-extern void *gBattleCurrentUnitAiRuntime;
-extern void Battle_PushAiTileListLevel(void *);
-extern void Battle_PopAiTileListLevel(void *);
-extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(void *);
-extern s32 Battle_GetAiAbilityEvaluationFlags(void *);
-extern s32 ScriptBuiltin_DispatchGameDataOperations(AiScriptVmResultView *, u32);
-s32 Battle_DispatchAiVmNative(AiScriptVmResultView *vm, u32 functionId)
+#include "battle_action.h"
+extern void Battle_PushAiTileListLevel(UnitAiRuntime *);
+extern void Battle_PopAiTileListLevel(UnitAiRuntime *);
+extern s32 Battle_GetDirectionTowardFilteredUnitOrRandom(UnitAiRuntime *);
+extern s32 Battle_GetAiAbilityEvaluationFlags(UnitAiRuntime *);
+extern s32 ScriptBuiltin_DispatchGameDataOperations(void *, u32);
+s32 Battle_DispatchAiVmNative(ScriptVm *vm, u32 functionId)
 {
     s32 status = ScriptVm_DispatchNativeFunction(vm, functionId, gBattleAiVmNativeDispatchTable, 0x2c);
     if (status >= 0) return status;
@@ -18,16 +16,16 @@ s32 Battle_DispatchAiVmNative(AiScriptVmResultView *vm, u32 functionId)
     case 6:
         return 2;
     case 0x545:
-        Battle_PushAiTileListLevel(gBattleCurrentUnitAiRuntime);
+        Battle_PushAiTileListLevel(gBattleCurrentUnitAiRuntime[0]);
         return 2;
     case 0x546:
-        Battle_PopAiTileListLevel(gBattleCurrentUnitAiRuntime);
+        Battle_PopAiTileListLevel(gBattleCurrentUnitAiRuntime[0]);
         return 2;
     case 0x571:
-        vm->result = Battle_GetDirectionTowardFilteredUnitOrRandom(gBattleCurrentUnitAiRuntime);
+        vm->intResult = Battle_GetDirectionTowardFilteredUnitOrRandom(gBattleCurrentUnitAiRuntime[0]);
         return 2;
     case 0x563:
-        vm->result = Battle_GetAiAbilityEvaluationFlags(gBattleCurrentUnitAiRuntime);
+        vm->intResult = Battle_GetAiAbilityEvaluationFlags(gBattleCurrentUnitAiRuntime[0]);
         return 2;
     }
     return ScriptBuiltin_DispatchGameDataOperations(vm, functionId);

@@ -1,21 +1,13 @@
-#include "types.h"
+#include "ui_element.h"
 
 typedef struct {
     u8 pad0[0x12];
     u16 paletteStride;
 } UiTexturePaletteAccess;
 
-typedef struct {
-    u8 pad[0x14];
-    UiTexturePaletteAccess *texture;
-    u8 pad18[4];
-    u8 paletteIndex;
-    u8 paletteBank;
-} UiImagePaletteAccess;
+extern void *UiTexture_GetPaletteAddress(UiTexturePaletteAccess *a, u32 i);
 
-extern void *UiTexture_GetPaletteAddress(UiTexturePaletteAccess *a, u32 b);
-
-void *UiImage_GetPaletteAddress(UiImagePaletteAccess *image)
+void *UiImage_GetPaletteAddress(UiImageElement *image)
 {
     UiTexturePaletteAccess *texture = image->texture;
     void *paletteAddress = UiTexture_GetPaletteAddress(texture, image->paletteBank);

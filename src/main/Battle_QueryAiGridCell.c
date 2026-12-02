@@ -1,18 +1,18 @@
-#include "types.h"
-extern u8 *Battle_GetAiGridCellRecord(u32 o, u32 x, u32 y);
-u32 Battle_QueryAiGridCell(u32 o, u32 k, u32 x, u32 y)
+#include "battle_action.h"
+extern UnitAiGridCell *Battle_GetAiGridCellRecord(UnitAiRuntime *runtime, s32 x, s32 y);
+u32 Battle_QueryAiGridCell(UnitAiRuntime *aiContext, u32 queryKind, u32 x, u32 y)
 {
-    u8 *a;
-    switch (k) {
+    UnitAiGridCell *gridCellRecord;
+    switch (queryKind) {
     case 0:
-        return Battle_GetAiGridCellRecord(o, x, y)[0];
+        return Battle_GetAiGridCellRecord(aiContext, x, y)->primaryInfluence;
     case 1:
-        return Battle_GetAiGridCellRecord(o, x, y)[1];
+        return Battle_GetAiGridCellRecord(aiContext, x, y)->secondaryInfluence;
     case 2:
-        a = Battle_GetAiGridCellRecord(o, x, y);
-        return a[1] - Battle_GetAiGridCellRecord(o, x, y)[0];
+        gridCellRecord = Battle_GetAiGridCellRecord(aiContext, x, y);
+        return gridCellRecord->secondaryInfluence - Battle_GetAiGridCellRecord(aiContext, x, y)->primaryInfluence;
     case 3:
-        return Battle_GetAiGridCellRecord(o, x, y)[2];
+        return Battle_GetAiGridCellRecord(aiContext, x, y)->targetTileScore;
     }
     return 0;
 }

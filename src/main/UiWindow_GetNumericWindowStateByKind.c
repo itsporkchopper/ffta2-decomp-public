@@ -3,7 +3,7 @@ typedef struct {
     u8 pad[0x80];
     s32 f80;
 } O;
-extern O *UiWindow_FindNumericWindowByKind(s32 a);
+extern O *UiWindow_FindNumericWindowByKind(s32 windowKind);
 s32 UiWindow_GetNumericWindowStateByKind(s32 a)
 {
     O *o = UiWindow_FindNumericWindowByKind(a);

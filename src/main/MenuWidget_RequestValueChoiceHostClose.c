@@ -1,28 +1,22 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
 typedef struct {
-    u8 pad[0x7c];
-    u8 f7c;
-    u8 pad2[3];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    u8 pad3[0xc - 4];
-    s32 f8c;
-} O;
+    MenuWidgetObject widget;
+    u8 pad84[8];
+    s32 choiceRequest;
+} MenuWidgetValueChoiceHostView;
 
 extern void UiSequence_RequestAdvance(s32);
 
-void MenuWidget_RequestValueChoiceHostClose(O *o)
+void MenuWidget_RequestValueChoiceHostClose(MenuWidgetValueChoiceHostView *host)
 {
-    if (o == 0) return;
-    if (o->b2) return;
-    if (o->b3) return;
-    if (o->f7c == 1) {
-        UiSequence_RequestAdvance(o->f8c);
+    if (host == 0) return;
+    if (host->widget.lifecycleFlags.closing) return;
+    if (host->widget.lifecycleFlags.closed) return;
+    if (host->widget.kind == 1) {
+        UiSequence_RequestAdvance(host->choiceRequest);
     }
-    o->b0 = 0;
-    o->b1 = 1;
-    o->b2 = 1;
+    host->widget.lifecycleFlags.ready = 0;
+    host->widget.lifecycleFlags.closeRequested = 1;
+    host->widget.lifecycleFlags.closing = 1;
 }

@@ -1,10 +1,8 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetUnitFlagRecord(s32 idx)
+UnitFlagRecord *SystemData_GetUnitFlagRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(21);
+    UnitFlagRecord *t = SystemData_GetTable(SYSTEM_DATA_UNIT_FLAG);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetUnitFlagRecord(s32 idx)
     } else if (idx > 72) {
         idx = 72;
     }
-    return t + (idx) * 8;
+    return &t[idx];
 }

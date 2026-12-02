@@ -6,9 +6,9 @@ How mwccarm 2.0/sp1p5 assigns registers, from its own binary, and the
 ## Sources
 
 - `doldecomp/mweppc` and `rayanht/mwcc`: matching decompilations of the
-  CodeWarrior PPC compiler (GameCube). Their `src/backend/Coloring.c`,
-  `InterferenceGraph.c`, `RegisterInfo.c` and `SpillCode.c` name the
-  structures. Read-only clones in `extern/ref/` (gitignored).
+  CodeWarrior PPC compiler (GameCube). Their `Coloring.c`,
+  `InterferenceGraph.c`, `RegisterInfo.c` and `SpillCode.c` (under
+  `src/backend/`) name the structures. Read-only clones in `extern/ref/` (gitignored).
 - mwccarm.exe (sp1p5) itself: it carries the same backend modules (its
   assert strings name `Coloring.c`, `InterferenceGraph.c`, `LiveRegisters.c`,
   `Scheduler.c`). Ghidra pseudocode of the whole exe:

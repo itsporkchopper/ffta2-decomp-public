@@ -1,19 +1,13 @@
 #include "types.h"
-
-typedef struct ActorAnimationSwitchAccess {
-    u8 pad[0xda];
-    u16 actorFlags;
-    u8 pad3[0xf4 - 0xdc];
-    u8 ff4;
-} ActorAnimationSwitchAccess;
+#include "unit_actor.h"
 
 typedef struct AnimationSwitchContext {
     void *manager;
-    ActorAnimationSwitchAccess *actor;
+    UnitActor *actor;
     u8 pad[4];
     s32 scaleRestoreReady;
     s32 switchTaskComplete;
-    s32 f14;
+    s32 shrinking;
     s32 fadeOutReady;
     s32 fadeInComplete;
 } AnimationSwitchContext;
@@ -29,16 +23,16 @@ typedef struct TaskDataAccess {
     AnimationSwitchContext *context;
 } TaskDataAccess;
 
-extern void UnitActor_SetPivot(ActorAnimationSwitchAccess *, s32, s32);
+extern void UnitActor_SetPivot(UnitActor *, s32, s32);
 extern TaskDataAccess *Task_Create(s32, void *, s32, s32);
 extern void UnitActor_RunAnimationSwitchFadeTask(void);
-extern void UnitActor_ApplyPaletteWhiteTint(ActorAnimationSwitchAccess *, s32);
-extern u8 UnitActor_GetDirection(ActorAnimationSwitchAccess *);
-extern void UnitActor_SetTextureUploadOnReuseSuppressed(ActorAnimationSwitchAccess *, s32);
-extern s32 UnitActor_SwitchAnimation(void *, ActorAnimationSwitchAccess *, s32, u8, s32, s32, s32);
-extern void UnitActor_ApplyAnimationControlFlags(void *, ActorAnimationSwitchAccess *, s32);
-extern void UnitActor_PreparePaletteBuffer(void *, ActorAnimationSwitchAccess *);
-extern s32 UnitActor_PreparePaletteSource(void *, ActorAnimationSwitchAccess *, s32);
+extern void UnitActor_ApplyPaletteWhiteTint(UnitActor *, s32);
+extern u8 UnitActor_GetDirection(UnitActor *);
+extern void UnitActor_SetTextureUploadOnReuseSuppressed(UnitActor *, s32);
+extern s32 UnitActor_SwitchAnimation(void *, UnitActor *, s32, u8, s32, s32, s32);
+extern void UnitActor_ApplyAnimationControlFlags(void *, UnitActor *, s32);
+extern void UnitActor_PreparePaletteBuffer(void *, UnitActor *);
+extern s32 UnitActor_PreparePaletteSource(void *, UnitActor *, s32);
 
 #pragma opt_lifetimes off
 void UnitActor_RunTintedAnimationSwitchTask(TaskYieldAccess *self)
@@ -49,10 +43,10 @@ void UnitActor_RunTintedAnimationSwitchTask(TaskYieldAccess *self)
     u8 facing;
     context = self->context;
     hasFadeCompanion = 0;
-    if (context->actor->actorFlags & 4) {
+    if (context->actor->flags & 4) {
         UnitActor_SetPivot(context->actor, 0, -16);
         hasFadeCompanion = 1;
-        context->actor->ff4 |= 0x20;
+        context->actor->unk_f4 |= 0x20;
     }
     if (hasFadeCompanion != 0) {
         TaskDataAccess *fadeTask = Task_Create(5, UnitActor_RunAnimationSwitchFadeTask, 0x1000, 0xa9);
@@ -71,14 +65,14 @@ void UnitActor_RunTintedAnimationSwitchTask(TaskYieldAccess *self)
     c1:
         if (context->fadeOutReady == 0) goto b1;
     }
-    context->actor->ff4 &= ~0x40;
-    context->actor->actorFlags &= ~0x100;
-    if (context->f14 != 0) {
-        context->actor->actorFlags |= 0x100;
+    context->actor->unk_f4 &= ~0x40;
+    context->actor->flags &= ~0x100;
+    if (context->shrinking != 0) {
+        context->actor->flags |= 0x100;
     }
     facing = UnitActor_GetDirection(context->actor);
     UnitActor_SetTextureUploadOnReuseSuppressed(context->actor, 0);
-    context->actor->actorFlags &= ~0x400;
+    context->actor->flags &= ~0x400;
 w1:
     if (UnitActor_SwitchAnimation(context->manager, context->actor, 1, facing, 0, 1, 0) == 0) {
         self->yield(1);
@@ -87,7 +81,7 @@ w1:
     UnitActor_ApplyAnimationControlFlags(context->manager, context->actor, 2);
 w2:
     UnitActor_PreparePaletteBuffer(context->manager, context->actor);
-    if ((context->actor->ff4 & 0x40) == 0) {
+    if ((context->actor->unk_f4 & 0x40) == 0) {
         self->yield(1);
         goto w2;
     }
@@ -110,9 +104,9 @@ c3:
     c4:
         if (context->fadeInComplete == 0) goto b4;
     }
-    context->actor->ff4 &= ~0x40;
-    context->actor->ff4 &= ~0x20;
-    context->actor->ff4 &= ~8;
+    context->actor->unk_f4 &= ~0x40;
+    context->actor->unk_f4 &= ~0x20;
+    context->actor->unk_f4 &= ~8;
     UnitActor_SetPivot(context->actor, 0, 0);
     context->switchTaskComplete = 1;
 }

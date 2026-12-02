@@ -1,6 +1,5 @@
-#include "types.h"
-extern s32 Map_GetWorldPositionDepthOffset();
-s32 Map_GetWorldPositionDepthOffsetThunk()
+#include "map_projection.h"
+s32 Map_GetWorldPositionDepthOffsetThunk(s16 worldPosition[3])
 {
-    return Map_GetWorldPositionDepthOffset();
+    return Map_GetWorldPositionDepthOffset(worldPosition);
 }

@@ -1,26 +1,26 @@
 #include "types.h"
-u32 RTC_ConvertBcdToBinary(u32 v) {
+u32 RTC_ConvertBcdToBinary(u32 bcdValue) {
     s32 i;
-    s32 sh;
-    u32 sum;
-    u32 mul;
-    s32 sh2;
+    s32 validationShift;
+    u32 binaryValue;
+    u32 placeValue;
+    s32 conversionShift;
     s32 j;
 
-    sh = i = sum = 0;
+    validationShift = i = binaryValue = 0;
     do {
-        if (((v >> sh) & 0xf) >= 10) return 0;
+        if (((bcdValue >> validationShift) & 0xf) >= 10) return 0;
         i++;
-        sh += 4;
+        validationShift += 4;
     } while (i < 8);
 
-    sh2 = j = 0;
-    mul = 1;
+    conversionShift = j = 0;
+    placeValue = 1;
     do {
-        sum += mul * ((v >> sh2) & 0xf);
-        mul = mul * 10;
+        binaryValue += placeValue * ((bcdValue >> conversionShift) & 0xf);
+        placeValue = placeValue * 10;
         j++;
-        sh2 += 4;
+        conversionShift += 4;
     } while (j < 8);
-    return sum;
+    return binaryValue;
 }

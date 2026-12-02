@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void NnsSeqPlayer_ReleaseState(u32 a);
+extern void NnsSeqPlayer_ReleaseState(u32 state);
 
-void NNSi_SndPlayerFreeSeqPlayer(u32 a)
+void NNSi_SndPlayerFreeSeqPlayer(u32 seqPlayer)
 {
-    NnsSeqPlayer_ReleaseState(a);
+    NnsSeqPlayer_ReleaseState(seqPlayer);
 }

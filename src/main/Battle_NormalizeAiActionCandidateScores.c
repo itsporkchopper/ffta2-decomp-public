@@ -1,20 +1,18 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct N { struct N *next; u8 pad[0x10]; s32 f14; } N;
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
 
-extern N *Battle_GetCurrentAiActionList(void *);
-
-void Battle_NormalizeAiActionCandidateScores(void *a)
+void Battle_NormalizeAiActionCandidateScores(UnitAiRuntime *aiContext)
 {
-    N *n = Battle_GetCurrentAiActionList(a)->next;
+    AiActionCandidate *actionCandidate = Battle_GetCurrentAiActionList(aiContext)->head;
     goto cond;
 body:
-    if (n->f14 < 0) {
-        n->f14 = -1;
-    } else if (n->f14 > 0) {
-        n->f14 = 1;
+    if (actionCandidate->score < 0) {
+        actionCandidate->score = -1;
+    } else if (actionCandidate->score > 0) {
+        actionCandidate->score = 1;
     }
-    n = n->next;
+    actionCandidate = actionCandidate->next;
 cond:
-    if (n != 0) goto body;
+    if (actionCandidate != 0) goto body;
 }

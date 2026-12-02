@@ -1,13 +1,13 @@
-#include "types.h"
+#include "battle_slot.h"
 
-extern u8 *BattleSlot_GetArray(void);
+extern BattleSlot *BattleSlot_GetArray(void);
 
-u8 *BattleSlot_GetByOneBasedIndex(s32 slotNumber)
+BattleSlot *BattleSlot_GetByOneBasedIndex(s32 slotNumber)
 {
-    s32 i = slotNumber - 1;
+    s32 slotIndex = slotNumber - 1;
 
-    if (i < 0 || i > 0x11) {
+    if (slotIndex < 0 || slotIndex > 0x11) {
         return BattleSlot_GetArray();
     }
-    return BattleSlot_GetArray() + (slotNumber - 1) * 0x48;
+    return BattleSlot_GetArray() + (slotNumber - 1);
 }

@@ -1,37 +1,32 @@
 #include "types.h"
-typedef struct {
-    u8 pad[0xe];
-    u16 lo : 4;
-    u16 mode : 4;
-    u16 rest : 8;
-} Obj;
+#include "efx_node.h"
 extern s32 Rand_NextBelowForEffects(s32);
 
-s32 Curve_ApplyIntegerSampledVariation(Obj *o, s32 base, s32 limit, s32 k)
+s32 Curve_ApplyIntegerSampledVariation(EfxCurve *channel, s32 base, s32 limit, s32 variationSample)
 {
-    s32 d;
+    s32 limitDelta;
     if (limit != 0) {
-        switch (o->mode) {
+        switch (channel->variationMode) {
         case 0:
             return base;
         case 1:
-            return base + k;
+            return base + variationSample;
         case 2:
-            return base - k;
+            return base - variationSample;
         case 3:
-            return base + k * 2 - limit;
+            return base + variationSample * 2 - limit;
         case 4:
-            return base * (k + 1);
+            return base * (variationSample + 1);
         case 5:
         L5:
-            d = limit - base;
-            if (d == 0) {
+            limitDelta = limit - base;
+            if (limitDelta == 0) {
                 return base;
             }
-            return base + Rand_NextBelowForEffects(d);
+            return base + Rand_NextBelowForEffects(limitDelta);
         }
     } else {
-        switch (o->mode) {
+        switch (channel->variationMode) {
         case 4:
             return base;
         case 5:

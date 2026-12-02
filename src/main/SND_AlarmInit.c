@@ -1,11 +1,11 @@
-#include "types.h"
-typedef struct { u32 a; u32 b; u8 c; u8 pad[3]; } E;
-extern E gSndAlarmCallbacks[];
+#include "snd_alarm_callbacks.h"
+
+SndAlarmCallback gSndAlarmCallbacks[SND_ALARM_CALLBACK_COUNT];
 void SND_AlarmInit(void) {
-    s32 i;
-    for (i = 0; i < 8; i++) {
-        gSndAlarmCallbacks[i].a = 0;
-        gSndAlarmCallbacks[i].b = 0;
-        gSndAlarmCallbacks[i].c = 0;
+    s32 alarmIndex;
+    for (alarmIndex = 0; alarmIndex < SND_ALARM_CALLBACK_COUNT; alarmIndex++) {
+        gSndAlarmCallbacks[alarmIndex].handler = 0;
+        gSndAlarmCallbacks[alarmIndex].handlerArgument = 0;
+        gSndAlarmCallbacks[alarmIndex].alarmId = 0;
     }
 }

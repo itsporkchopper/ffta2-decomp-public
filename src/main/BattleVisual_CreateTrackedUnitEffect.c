@@ -3,11 +3,11 @@
 typedef struct TrackedUnitEffectNodeAccess { struct TrackedUnitEffectNodeAccess *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
 typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
-extern s32 BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(u32 a);
-extern void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *l, TrackedUnitEffectNodeAccess *n);
+extern s32 BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(u32 effectHandle);
+extern void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *visualState, TrackedUnitEffectNodeAccess *n);
 extern TrackedUnitEffectNodeAccess *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 Unit_GetProperty(u32 a, u32 k);
+extern u32 Unit_GetProperty(u32 unit, u32 k);
 extern u32 EfxCommon_CreateSingleTargetInstanceModeTwo(u32 a);
 extern TrackedUnitEffectNodeAccess *List_Append(TrackedUnitEffectNodeAccess *head, TrackedUnitEffectNodeAccess *n);
 

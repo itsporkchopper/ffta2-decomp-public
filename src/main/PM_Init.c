@@ -1,20 +1,20 @@
 #include "types.h"
 
 typedef struct {
-    u16 f0;
+    u16 isInitialized;
     u8 pad2[0xe];
     u32 f10;
     u8 pad14[4];
     u32 f18;
     u32 f1c;
-} T;
+} PowerManagementState;
 
 typedef struct {
     u16 a;
     u8 pad[6];
 } E;
 
-extern T gPowerManagementState;
+extern PowerManagementState gPowerManagementState;
 extern E gPowerRegisterResults[];
 extern u32 gPowerMutex;
 extern void PXI_Init(void);
@@ -26,10 +26,10 @@ extern void PMi_CommonCallback(void);
 void PM_Init(void)
 {
     s32 i;
-    if (gPowerManagementState.f0 != 0) {
+    if (gPowerManagementState.isInitialized != 0) {
         return;
     }
-    gPowerManagementState.f0 = 1;
+    gPowerManagementState.isInitialized = 1;
     gPowerManagementState.f18 = 0;
     gPowerManagementState.f1c = 0;
     PXI_Init();

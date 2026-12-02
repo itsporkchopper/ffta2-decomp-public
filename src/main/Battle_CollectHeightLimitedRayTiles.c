@@ -1,64 +1,64 @@
 #include "types.h"
-typedef struct { u8 x, y; } P;
+#include "map_projection.h"
+typedef struct { u8 x, y; } TileCoordinateBytePair;
 extern s32 Map_GetTileInfo(void *out, u8 x, u8 y);
-extern void Map_GetTileDimensions(u8 *w, u8 *h);
-extern s32 Map_GetTileHeightForMovementProfile(void *p, void *buf);
-extern s32 Map_GetSurfaceHeightAtWorldPosition(s16 x, s16 y);
+extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
+extern s32 Map_GetTileHeightForMovementProfile(void *movementProfile, void *tileInfo);
 extern s32 abs(s32 x);
-extern BOOL Battle_IsTileInfoAllowedForCollection(void *p);
+extern BOOL Battle_IsTileInfoAllowedForCollection(void *tileInfo);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-s32 Battle_CollectHeightLimitedRayTiles(P *out, void *handle, u8 x, u8 y, s8 dx, s8 dy, s32 range, s32 flag) {
-    struct { u8 hh, ww; u8 pad[2]; u8 buf[12]; } L;
+s32 Battle_CollectHeightLimitedRayTiles(TileCoordinateBytePair *tilePairsOut, void *movementProfile, u8 sourceTileX, u8 sourceTileY, s8 dx, s8 dy, s32 range, s32 flag) {
+    struct { u8 mapHeightTiles, mapWidthTiles; u8 pad[2]; u8 tileInfo[12]; } mapTileWorkspace;
     s32 ok;
-    s32 res;
+    s32 surfaceHeight;
     s32 fl;
-    s32 cnt;
+    s32 tileCount;
     s32 i;
     s32 ddy;
-    s32 ar;
-    s32 v;
-    s32 x2;
+    s32 absSurfaceHeight;
+    s32 sourceHeight;
+    s32 tileX;
     s32 ddx;
-    s32 y2;
-    if (Map_GetTileInfo(L.buf, x, y) == 0) return 0;
-    Map_GetTileDimensions(&L.ww, &L.hh);
-    v = Map_GetTileHeightForMovementProfile(handle, L.buf);
+    s32 tileY;
+    if (Map_GetTileInfo(mapTileWorkspace.tileInfo, sourceTileX, sourceTileY) == 0) return 0;
+    Map_GetTileDimensions(&mapTileWorkspace.mapWidthTiles, &mapTileWorkspace.mapHeightTiles);
+    sourceHeight = Map_GetTileHeightForMovementProfile(movementProfile, mapTileWorkspace.tileInfo);
     ddx = dx;
     ddy = dy;
-    cnt = 0;
+    tileCount = 0;
     i = 1;
     fl = flag;
     goto cond;
 body:
-    x2 = x + ddx * i;
-    y2 = ddy * i + y;
-    if (x2 < 0 || y2 < 0 || x2 >= L.ww || y2 >= L.hh) goto done;
-    if (Map_GetTileInfo(L.buf, x2, y2) == 0) goto next;
+    tileX = sourceTileX + ddx * i;
+    tileY = ddy * i + sourceTileY;
+    if (tileX < 0 || tileY < 0 || tileX >= mapTileWorkspace.mapWidthTiles || tileY >= mapTileWorkspace.mapHeightTiles) goto done;
+    if (Map_GetTileInfo(mapTileWorkspace.tileInfo, tileX, tileY) == 0) goto next;
     if (fl != 0) {
-        res = Map_GetSurfaceHeightAtWorldPosition(x2 * 32 + 16, y2 * 32 + 16);
-        ok = res <= v;
+        surfaceHeight = Map_GetSurfaceHeightAtWorldPosition((s16)(tileX * 32 + 16), (s16)(tileY * 32 + 16));
+        ok = surfaceHeight <= sourceHeight;
     } else {
-        res = Map_GetSurfaceHeightAtWorldPosition(x2 * 32 + 16, y2 * 32 + 16);
-        ok = res >= v;
+        surfaceHeight = Map_GetSurfaceHeightAtWorldPosition((s16)(tileX * 32 + 16), (s16)(tileY * 32 + 16));
+        ok = surfaceHeight >= sourceHeight;
     }
-    ar = abs(res);
+    absSurfaceHeight = abs(surfaceHeight);
     if (ok) {
-        if (abs(ar - v) > ((range - i + 2) << 4)) goto done;
+        if (abs(absSurfaceHeight - sourceHeight) > ((range - i + 2) << 4)) goto done;
     } else {
-        if (abs(v - ar) > ((range - i + 3) << 4)) goto next;
+        if (abs(sourceHeight - absSurfaceHeight) > ((range - i + 3) << 4)) goto next;
     }
-    if (Battle_IsTileInfoAllowedForCollection(L.buf)) {
-        if (out != 0) {
-            out[cnt].x = x2;
-            out[cnt].y = y2;
+    if (Battle_IsTileInfoAllowedForCollection(mapTileWorkspace.tileInfo)) {
+        if (tilePairsOut != 0) {
+            tilePairsOut[tileCount].x = tileX;
+            tilePairsOut[tileCount].y = tileY;
         }
-        cnt++;
+        tileCount++;
     }
 next:
     i++;
 cond:
     if (i <= range) goto body;
 done:
-    return cnt;
+    return tileCount;
 }

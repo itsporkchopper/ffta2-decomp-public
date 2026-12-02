@@ -1,14 +1,14 @@
 #include "types.h"
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
     s32 b;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 extern struct {
-    E e[32];
+    EfxCommonHandleEntryView e[32];
     s32 n;
 } gEfxCommonFirstHandleKey;
 extern u32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
@@ -17,28 +17,28 @@ extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
 extern u32 Efx_StartInstanceSequence(u32, s32);
 
-u32 EfxCommon_StartSequence(s32 key, s32 n)
+u32 EfxCommon_StartSequence(s32 handle, s32 sequenceSelector)
 {
     s32 i;
-    u32 x;
+    u32 instance;
     u32 r;
 
-    if (n <= 0) {
+    if (sequenceSelector <= 0) {
         return 0;
     }
-    if (n >= 11) {
+    if (sequenceSelector >= 11) {
         return 0;
     }
     i = 0;
     goto cond;
 body:
-    if (key == gEfxCommonFirstHandleKey.e[i].a) {
-        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
-        if (x == 0) {
+    if (handle == gEfxCommonFirstHandleKey.e[i].handle) {
+        instance = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
+        if (instance == 0) {
             return 0;
         }
         Mem_SetAllocMode(6);
-        r = Efx_StartInstanceSequence(x, n);
+        r = Efx_StartInstanceSequence(instance, sequenceSelector);
         Mem_ResetAllocMode();
         return r;
     }

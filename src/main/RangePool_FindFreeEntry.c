@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u8 p0[8]; u32 entryCount; } S;
+typedef struct { u8 p0[8]; u32 entryCount; } RangePool;
 #pragma opt_strength_reduction off
-void *RangePool_FindFreeEntry(S *pool)
+void *RangePool_FindFreeEntry(RangePool *pool)
 {
     s32 i = 0;
     goto cond;
@@ -13,7 +13,7 @@ body:
         i++;
     }
 cond:
-    if (((volatile S *)pool)->entryCount != 0) goto body;
+    if (((volatile RangePool *)pool)->entryCount != 0) goto body;
     return 0;
 }
 #pragma opt_strength_reduction reset

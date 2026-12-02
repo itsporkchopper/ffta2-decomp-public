@@ -1,10 +1,9 @@
-#include "types.h"
+#include "save_data.h"
 typedef struct { u8 pad[0x18]; u32 f18; } BattleUnitPresentationInstancePrefixView;
 typedef struct { u32 f0, f4; u32 f8; } Tbl;
 typedef struct { BattleUnitPresentationInstancePrefixView *displayInstance; u32 completionSoundStartRequested, soundTaskComplete, fc, f10, f14, f18; } BattleUnitPresentationSharedStateWords;
 typedef struct { u8 pad[8]; u32 f8; void (*yieldCallback)(s32); } BattleUnitPresentationYieldContextView;
 typedef struct { u8 pad[8]; void *presentationContext; } BattleUnitPresentationChildTaskPrefixView;
-typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern const char gBattleVisualUnitPresentationNodeResourcePathFormatStorage[], gBattleVisualUnitPresentationImageResourcePathFormatStorage[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
@@ -27,7 +26,7 @@ extern void Efx_ForwardHandleReadyWait(u32, BattleUnitPresentationYieldContextVi
 extern void EfxPool_CreateInstanceAndStartSequence(u32);
 extern u32 EventAudio_GetLoadedSoundEffectPlayer(void);
 extern void SndPlayer_Start(u32, u32);
-extern B *SaveData_GetSecondaryBlockThunk(void);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 extern void MenuGraphics_StartUnitPreviewPresentation(void);
 extern s32 MenuGraphics_IsUnitPreviewPresentationInactive(void);
 extern void Task_Kill(void *);
@@ -93,7 +92,7 @@ c0:
     Efx_ForwardHandleReadyWait(effectHandle, self);
     EfxPool_CreateInstanceAndStartSequence(effectHandle);
     SndPlayer_Start(EventAudio_GetLoadedSoundEffectPlayer(), 0);
-    useUnitPreviewPresentation = SaveData_GetSecondaryBlockThunk()->f == 0;
+    useUnitPreviewPresentation = SaveData_GetSecondaryBlockThunk()->controlFlags.unitPresentationRecorded == 0;
     if (useUnitPreviewPresentation) {
         MenuGraphics_StartUnitPreviewPresentation();
         do {

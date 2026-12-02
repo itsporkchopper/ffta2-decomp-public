@@ -1,18 +1,18 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 extern void *UiElement_FindById(void *, int);
 extern void UiElement_SetVisibleWithChildren(void *, int);
 
-void MenuWidget_HideContentElements(u8 *a)
+void MenuWidget_HideContentElements(MenuWidgetContentLists *contentLists)
 {
-    if (a == 0) {
+    if (contentLists == 0) {
         return;
     }
-    *(u32 *)(a + 0x2ec) |= 0x40;
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 0), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 10), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 0x14), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 0x17), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 0x41), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById(a + 0x24, 0x6d), 0);
+    contentLists->viewFlagsWord |= MENU_WIDGET_CONTENT_FLAG_ELEMENTS_HIDDEN;
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 0), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 10), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 0x14), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 0x17), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 0x41), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&contentLists->object.elementStorage, 0x6d), 0);
 }

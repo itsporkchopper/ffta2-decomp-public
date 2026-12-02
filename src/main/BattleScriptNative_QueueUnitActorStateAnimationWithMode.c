@@ -1,12 +1,12 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "script_vm.h"
+extern BattleContext *Battle_GetContext(void);
 extern const char gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat[];
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
-s32 BattleScriptNative_QueueUnitActorStateAnimationWithMode(void *vm, u32 functionId)
+s32 BattleScriptNative_QueueUnitActorStateAnimationWithMode(void *vmContext, u32 functionId)
 {
-    s32 unitKey, b;
-    ScriptVm_ReadArguments(vm, gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat, &unitKey, &b);
-    UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unitKey, b);
+    s32 unitKey, mode;
+    ScriptVm_ReadArguments(vmContext, gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat, &unitKey, &mode);
+    UnitActor_QueueStateAnimationByUnit(&Battle_GetContext()->actorManager, unitKey, mode);
     return 2;
 }

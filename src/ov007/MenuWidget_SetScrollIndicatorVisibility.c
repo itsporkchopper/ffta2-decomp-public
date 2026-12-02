@@ -1,20 +1,19 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
-extern Ent *UiElement_FindById(u8 *p, u32 n);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
 
-void MenuWidget_SetScrollIndicatorVisibility(u8 *p, u32 k, u32 v)
+void MenuWidget_SetScrollIndicatorVisibility(u8 *scrollIndicator, u32 indicatorIndex, u32 visible)
 {
-    u32 n;
-    if (p == 0) {
+    u32 elementId;
+    if (scrollIndicator == 0) {
         return;
     }
-    switch (k) {
-    case 0: n = 0; break;
-    case 1: n = 1; break;
-    case 2: n = 2; break;
-    case 3: n = 3; break;
+    switch (indicatorIndex) {
+    case 0: elementId = 0; break;
+    case 1: elementId = 1; break;
+    case 2: elementId = 2; break;
+    case 3: elementId = 3; break;
     default: return;
     }
-    UiElement_FindById(p + 0x24, n)->f = v;
+    UiElement_FindById(&((UiObj *)scrollIndicator)->elementStorage, elementId)->visible = visible;
 }

@@ -18,7 +18,7 @@ typedef struct {
     u16 f36;
 } Heap;
 
-extern u32 ExpHeap_AllocateUsedBlock(void *h, Blk *b, u32 addr, u32 size, u32 flag);
+extern u32 ExpHeap_AllocateUsedBlock(void *heap, Blk *blk, u32 addr, u32 size, u32 flag);
 
 u32 ExpHeap_AllocateTail(Heap *h, u32 size, u32 align)
 {

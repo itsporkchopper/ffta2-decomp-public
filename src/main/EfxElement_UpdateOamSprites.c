@@ -1,14 +1,14 @@
 #include "types.h"
+#include "efx_element.h"
 
-extern u32 EfxElement_UpdateCommonState(void);
-extern void EfxElement_UpdateOamSpriteCurves(void *s);
+extern void EfxElement_UpdateOamSpriteCurves(EfxOamSpriteElement *element);
 
-u32 EfxElement_UpdateOamSprites(void *s)
+s32 EfxElement_UpdateOamSprites(EfxOamSpriteElement *element, struct EfxNode *node, s32 evaluationIncrementFx12)
 {
-    u32 r = EfxElement_UpdateCommonState();
-    if (r == 0) {
-        return r;
+    s32 commonStateResult = EfxElement_UpdateCommonState(&element->base, node, evaluationIncrementFx12);
+    if (commonStateResult == 0) {
+        return commonStateResult;
     }
-    EfxElement_UpdateOamSpriteCurves(s);
-    return r;
+    EfxElement_UpdateOamSpriteCurves(element);
+    return commonStateResult;
 }

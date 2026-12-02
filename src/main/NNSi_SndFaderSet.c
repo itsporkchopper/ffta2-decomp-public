@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 NNSi_SndFaderGet(s32 *p);
+extern s32 NNSi_SndFaderGet(s32 *fader);
 
-void NNSi_SndFaderSet(s32 *p, s32 a, s32 b)
+void NNSi_SndFaderSet(s32 *fader, s32 targetValue, s32 durationFrames)
 {
-    p[0] = NNSi_SndFaderGet(p);
-    p[1] = a;
-    p[3] = b;
-    p[2] = 0;
+    fader[0] = NNSi_SndFaderGet(fader);
+    fader[1] = targetValue;
+    fader[3] = durationFrames;
+    fader[2] = 0;
 }

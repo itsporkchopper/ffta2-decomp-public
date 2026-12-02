@@ -1,5 +1,5 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "save_data.h"
 
 typedef struct {
     u16 id;
@@ -23,7 +23,7 @@ typedef struct {
 
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 *SaveData_GetUnitRosterBase(void);
-extern s32 Inventory_GetOwnedMinusEquippedCount(u32 a);
+extern s32 Inventory_GetOwnedMinusEquippedCount(u32 itemId);
 
 #pragma opt_strength_reduction off
 u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryRequirementsAccess *requirements)
@@ -39,9 +39,9 @@ u32 MenuWidget_ClassifyEntryGroupDeficits(MenuWidgetEntryRequirementsAccess *req
     deficitCodes[4] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b8];
     deficitCodes[5] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b9];
     if (requirements->mode == 1) {
-        i = *(u16 *)(SaveData_GetUnitRosterBase() + 0x25e0);
+        i = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->chargeAmount;
     } else {
-        i = *(s32 *)(SaveData_GetUnitRosterBase() + 0x25dc);
+        i = (s32)SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->gil;
     }
     if (i < requirements->valueThreshold) {
         return 1;
@@ -59,10 +59,10 @@ c1:
     if (unmetCount != 0) {
         return deficitCodes[unmetCount - 1];
     }
-    savedValues[0] = SaveData_GetUnitRosterBase()[0x25e4];
-    savedValues[1] = SaveData_GetUnitRosterBase()[0x25e5];
-    savedValues[2] = SaveData_GetUnitRosterBase()[0x25e6];
-    savedValues[3] = SaveData_GetUnitRosterBase()[0x25e7];
+    savedValues[0] = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[0];
+    savedValues[1] = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[1];
+    savedValues[2] = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[2];
+    savedValues[3] = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[3];
     unmetCount = 0;
     i = requirements->valueRequirementCount - 1;
     goto c2;

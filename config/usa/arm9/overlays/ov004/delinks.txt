@@ -4,14 +4,6 @@
     .data       start:0x0213de00 end:0x0213e0c0 kind:data align:32
     .bss        start:0x0213e0c0 end:0x0213e0e0 kind:bss align:32
 
-src/ov004/Auction_ScaleProgressThresholdPercentage.c:
-    complete
-    .text       start:0x021365fc end:0x02136634
-
-src/ov004/Auction_UpdateScriptAndBlinkSprites.c:
-    complete
-    .text       start:0x0213659c end:0x021365fc
-
 src/ov004/Auction_ReleaseAuxGraphics.c:
     complete
     .text       start:0x021342a0 end:0x021342f0
@@ -31,10 +23,6 @@ src/ov004/Auction_RunBidderSequenceWithSpriteContexts.c:
 src/ov004/Auction_QueueMainTilemaps.c:
     complete
     .text       start:0x02139164 end:0x02139198
-
-src/ov004/Auction_ReleaseRuntimeResources.c:
-    complete
-    .text       start:0x021377fc end:0x02137980
 
 src/ov004/Auction_SetPresentBidderFlags.c:
     complete
@@ -72,25 +60,9 @@ src/ov004/Auction_StoreRecordResultBidder.c:
     complete
     .text       start:0x02139824 end:0x02139840
 
-src/ov004/Auction_BeginBidderSlotCountTransfer.c:
-    complete
-    .text       start:0x02137980 end:0x02137a78
-
-src/ov004/Auction_CountRecordProgressThresholds.c:
-    complete
-    .text       start:0x021368bc end:0x02136940
-
-src/ov004/Auction_CountRemainingProgressThresholds.c:
-    complete
-    .text       start:0x02136940 end:0x021369a4
-
 src/ov004/Auction_DrawProgressDetailListItem.c:
     complete
     .text       start:0x0213b090 end:0x0213b1cc
-
-src/ov004/Auction_ProcessBidderSlotSelections.c:
-    complete
-    .text       start:0x02137a78 end:0x02137b98
 
 src/ov004/Auction_GetBidderSlotValue.c:
     complete
@@ -140,10 +112,6 @@ src/ov004/Auction_FindCurrentBidderIndex.c:
     complete
     .text       start:0x02134750 end:0x02134798
 
-src/ov004/Auction_ApplyBidderSlotCountTransfer.c:
-    complete
-    .text       start:0x02137b98 end:0x02137c34
-
 src/ov004/Auction_FindLastActiveBidderSlot.c:
     complete
     .text       start:0x021347d8 end:0x02134814
@@ -176,14 +144,6 @@ src/ov004/Auction_DrawSpriteSystemTask.c:
     complete
     .text       start:0x021334f0 end:0x02133508
 
-src/ov004/Auction_IsSpriteSystemReady.c:
-    complete
-    .text       start:0x0213364c end:0x02133668
-
-src/ov004/Auction_CreateSpriteSystem.c:
-    complete
-    .text       start:0x021335fc end:0x0213364c
-
 src/ov004/Auction_WriteSelectionStateGlyph.c:
     complete
     .text       start:0x0213cfc4 end:0x0213d01c
@@ -200,10 +160,6 @@ src/ov004/Auction_CreateAndStartEffect.c:
     complete
     .text       start:0x0213a650 end:0x0213a670
 
-src/ov004/Auction_InitSpriteSystemTask.c:
-    complete
-    .text       start:0x02133508 end:0x021335fc
-
 src/ov004/Auction_HandleBidderSlotInput.c:
     complete
     .text       start:0x0213d128 end:0x0213d1d0
@@ -212,61 +168,13 @@ src/ov004/Auction_UnregisterInputHitRects.c:
     complete
     .text       start:0x0213d264 end:0x0213d284
 
-src/ov004/Auction_RegisterInputHitRects.c:
-    complete
-    .text       start:0x0213d1d0 end:0x0213d264
-
 src/ov004/Auction_ShowRoundOpeningMessage.c:
     complete
     .text       start:0x02139de4 end:0x02139eac
 
-src/ov004/Auction_DestroySpriteSystem.c:
-    complete
-    .text       start:0x02133668 end:0x02133704
-
-src/ov004/Auction_FindFreeSpriteContext.c:
-    complete
-    .text       start:0x02133704 end:0x0213374c
-
-src/ov004/Auction_CreateSpriteContext.c:
-    complete
-    .text       start:0x0213374c end:0x021337f0
-
-src/ov004/Auction_ReleaseSpriteContext.c:
-    complete
-    .text       start:0x021337f0 end:0x021338a4
-
 src/ov004/Auction_HandleRecordChoiceLayout0Message.c:
     complete
     .text       start:0x021381f0 end:0x02138288
-
-src/ov004/Auction_FindFreeSpriteCommand.c:
-    complete
-    .text       start:0x021338a4 end:0x021338ec
-
-src/ov004/Auction_QueueSpriteAnimationCommand.c:
-    complete
-    .text       start:0x021338ec end:0x02133978
-
-src/ov004/Auction_IsSpriteCommandQueueEmpty.c:
-    complete
-    .text       start:0x02133978 end:0x0213398c
-
-src/ov004/Auction_SetSpriteProjectedPosition.c:
-    complete
-    .text       start:0x0213398c end:0x0213399c
-
-src/ov004/Auction_SetSpritePolygonId.c:
-    complete
-    .text       start:0x0213399c end:0x021339a4
-
-src/ov004/Auction_SetSpriteUpdatesPaused.c:
-    complete
-    .text       start:0x021339a4 end:0x021339e0
-
-src/ov004/Auction_HaveBidderSlotValuesChanged.c:
-    complete
-    .text       start:0x02136c70 end:0x02136d24
 
 src/ov004/Auction_RunBlinkSpriteMessageSequence.c:
     complete
@@ -376,21 +284,9 @@ src/ov004/Auction_DrawSpriteAnimations.c:
     complete
     .text       start:0x021334a0 end:0x021334f0
 
-src/ov004/Auction_SnapshotBidderSlotValues.c:
-    complete
-    .text       start:0x02136bf0 end:0x02136c70
-
 src/ov004/Auction_ShowChoiceMessage.c:
     complete
     .text       start:0x02138ad0 end:0x02138bbc
-
-src/ov004/Auction_WriteFourTileGlyph.c:
-    complete
-    .text       start:0x02136d24 end:0x02136d70
-
-src/ov004/Auction_ShowChoiceMessageWithDescription.c:
-    complete
-    .text       start:0x021387ac end:0x02138ad0
 
 src/ov004/Auction_LoadItemIconAndGetBankIndex.c:
     complete
@@ -399,10 +295,6 @@ src/ov004/Auction_LoadItemIconAndGetBankIndex.c:
 src/ov004/Auction_AllocateSpriteWorkBuffer.c:
     complete
     .text       start:0x02132fe0 end:0x02133008
-
-src/ov004/Auction_StartResourceRead.c:
-    complete
-    .text       start:0x021369a4 end:0x02136a60
 
 src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c:
     complete
@@ -448,10 +340,6 @@ src/ov004/Auction_UpdateSelectedRecordText.c:
     complete
     .text       start:0x02138514 end:0x0213864c
 
-src/ov004/Auction_HandleBlinkIndicatorMessage.c:
-    complete
-    .text       start:0x02136420 end:0x0213659c
-
 src/ov004/Auction_HandleProgressDetailListMessage.c:
     complete
     .text       start:0x0213b380 end:0x0213b554
@@ -488,10 +376,6 @@ src/ov004/Auction_DrawProgressThresholdRectPair.c:
     complete
     .text       start:0x02138430 end:0x02138514
 
-src/ov004/Auction_InitializeBidderSlots.c:
-    complete
-    .text       start:0x02136ad8 end:0x02136bf0
-
 src/ov004/Auction_ProcessBidderStateAndCountdownTask.c:
     complete
     .text       start:0x0213abc8 end:0x0213acc4
@@ -516,10 +400,6 @@ src/ov004/Auction_RunBidderStateIndicatorTask.c:
     complete
     .text       start:0x0213a350 end:0x0213a468
 
-src/ov004/Auction_CreateTextureFromMemory.c:
-    complete
-    .text       start:0x02136a60 end:0x02136ad8
-
 src/ov004/Auction_BeginMainGraphicsLoad.c:
     complete
     .text       start:0x021339e0 end:0x02133b4c
@@ -535,10 +415,6 @@ src/ov004/Auction_RunProgressCounterResults.c:
 src/ov004/Auction_HandleRoundExitChoiceInput.c:
     complete
     .text       start:0x0213cb64 end:0x0213cd34
-
-src/ov004/Auction_LoadRecordProgressThresholds.c:
-    complete
-    .text       start:0x02136634 end:0x021368bc
 
 src/ov004/Auction_DrawSlotAtlasCell.c:
     complete
@@ -602,14 +478,6 @@ src/ov004/Auction_ProcessProgressThresholdEvents.c:
     complete
     .text       start:0x0213bf1c end:0x0213c4cc
 
-src/ov004/Auction_InitializeRuntimeResources.c:
-    complete
-    .text       start:0x02136d70 end:0x021377fc
-
-src/ov004/Auction_HandleScriptCommand.c:
-    complete
-    .text       start:0x02134948 end:0x021355c8
-
 src/ov004/Auction_NoOpSpritePositionUpdate.c:
     complete
     .text       start:0x02133090 end:0x02133094
@@ -618,10 +486,6 @@ src/ov004/Auction_RunBidderSlotEffectTask.c:
     complete
     .text       start:0x0213a670 end:0x0213a7ac
 
-src/ov004/Auction_HandleBidderDisplayMessage.c:
-    complete
-    .text       start:0x02135ca4 end:0x02136420
-
 src/ov004/Auction_BlendPackedColors.c:
     complete
     .text       start:0x02135a80 end:0x02135b34
@@ -629,3 +493,33 @@ src/ov004/Auction_BlendPackedColors.c:
 src/ov004/Auction_DrawProgressGauge.c:
     complete
     .text       start:0x02135b34 end:0x02135ca4
+
+src/ov004/AuctionSpriteRuntime.c:
+    complete
+    .text       start:0x02133508 end:0x021339e0
+    .bss        start:0x0213e0c0 end:0x0213e0c4
+
+src/ov004/Auction_RegisterInputHitRects.c:
+    complete
+    .text       start:0x0213d1d0 end:0x0213d264
+    .rodata     start:0x0213dd8c end:0x0213ddec
+
+src/ov004/Auction_ShowChoiceMessageWithDescription.c:
+    complete
+    .text       start:0x021387ac end:0x02138ad0
+    .rodata     start:0x0213dd88 end:0x0213dd8c
+
+src/ov004/Auction_HandleScriptCommand.c:
+    complete
+    .text       start:0x02134948 end:0x021355c8
+    .data       start:0x0213de00 end:0x0213de18
+
+src/ov004/AuctionBidderRuntime.c:
+    complete
+    .text       start:0x02135ca4 end:0x02137c34
+    .rodata     start:0x0213dd80 end:0x0213dd88
+    .data       start:0x0213de18 end:0x0213e0c0
+
+src/ov004/AuctionControlState.c:
+    complete
+    .bss        start:0x0213e0c8 end:0x0213e0d4

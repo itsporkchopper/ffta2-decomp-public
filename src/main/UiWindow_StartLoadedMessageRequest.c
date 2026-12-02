@@ -1,45 +1,44 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct {
-    u8 p0[0x78];
-    u32 f78_0 : 7;
-    u32 f78_7 : 1;
-    u32 f78_r : 24;
+    UiObj base;
     u8 p1[0x27];
-    u8 fa3;
-    s32 fa4;
+    u8 requestLifecycleState;
+    s32 commandElapsedSteps;
     u32 fa8_0 : 4;
     s32 fa8_4 : 1;
     u32 fa8_5 : 1;
     u32 fa8_6 : 1;
     s32 fa8_7 : 1;
     u32 fa8_r : 24;
-    void *fac;
-    u32 fb0;
-    u16 fb4;
+    void *borrowedTextAddress;
+    u32 borrowedTextMessageGroup;
+    u16 messageId;
     u8 pb6[2];
     u8 fb8[0xc];
-    u8 fc4[0x18];
-    s32 fdc;
+    u8 messageWindowParameters[0x18];
+    s32 messageWindowId;
     void *fe0;
-} O;
+} UiLoadedMessageRequestWindowView;
 
-extern void EventMessage_InitBorrowedTextRecord(void *a, u32 b, void *c);
-extern void Msg_CopyRecord(u16 id, void *buf);
-extern s32 Obj_CreateSideSlidingMessageWindow(void *a, void *b);
-extern void Obj_RequestOpenById(void);
+extern void EventMessage_InitBorrowedTextRecord(void *encodedText, u32 groupNumber, void *recordOut);
+extern void Msg_CopyRecord(u16 messageId, void *buf);
+extern s32 Obj_CreateSideSlidingMessageWindow(void *inputWindowParams, void *inputMessageRecord);
+extern void Obj_RequestOpenById(s32 objectId);
 
-void UiWindow_StartLoadedMessageRequest(O *o)
+void UiWindow_StartLoadedMessageRequest(UiLoadedMessageRequestWindowView *requestWindow)
 {
-    u8 buf[16];
-    if (o->fac != 0) {
-        EventMessage_InitBorrowedTextRecord(o->fac, o->fb0, buf);
+    u8 messageRecord[16];
+    s32 windowId;
+    if (requestWindow->borrowedTextAddress != 0) {
+        EventMessage_InitBorrowedTextRecord(requestWindow->borrowedTextAddress, requestWindow->borrowedTextMessageGroup, messageRecord);
     } else {
-        Msg_CopyRecord(o->fb4, buf);
+        Msg_CopyRecord(requestWindow->messageId, messageRecord);
     }
-    o->fdc = Obj_CreateSideSlidingMessageWindow(o->fc4, buf);
-    Obj_RequestOpenById();
-    o->fa3 = 1;
-    o->fa4 = 0;
-    o->fa8_6 = 0;
+    windowId = Obj_CreateSideSlidingMessageWindow(requestWindow->messageWindowParameters, messageRecord);
+    requestWindow->messageWindowId = windowId;
+    Obj_RequestOpenById(windowId);
+    requestWindow->requestLifecycleState = 1;
+    requestWindow->commandElapsedSteps = 0;
+    requestWindow->fa8_6 = 0;
 }

@@ -1,0 +1,17 @@
+# fixture: camoa
+# Appended to the camoa fixture at frame 8650 (the clan menu again, cursor
+# on Quest List). Click Clan Primer (Down x3), click it again (A: its list,
+# flow state 7), click the Rumors tab (Right: MODEL+0xc+1, the selected
+# record), click the rumor (A: its sheet).
+8650 dumpref 02132400 7c 1 expect:04
+8660 pointer 60 88
+8662 pointer -
+8760 pointer 60 88
+8762 pointer -
+8900 dumpref 02132400 7c 1 expect:07
+8910 pointer 82 38
+8912 pointer -
+8960 dumpref 02132408 d 1 expect:01
+8970 pointer 100 92
+8972 pointer -
+9100 dumpref 02132400 7c 1 expect:0a

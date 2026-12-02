@@ -2,11 +2,11 @@
 extern u8 gUnitCgRomIndexPath[];
 extern u8 gUnitSstRomIndexPath[];
 extern struct { u32 a, b, c; } gSpriteResourceArchiveIndexLookupBase;
-extern u32 FileEntry_Open(void *p);
-extern s32 FileEntry_GetSize(u32 h);
-extern u32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void FileEntry_ReadBlocking(u32 h, u32 p, s32 n);
-extern void FileEntry_Close(u32 h);
+extern u32 FileEntry_Open(void *pathAddress);
+extern s32 FileEntry_GetSize(u32 entry);
+extern u32 Mem_AllocFromHeap(s32 heapId, s32 size, s32 unusedParameter, s32 fromFront);
+extern void FileEntry_ReadBlocking(u32 entry, u32 destinationAddress, s32 n);
+extern void FileEntry_Close(u32 slot);
 void SpriteResource_LoadArchiveIndexes(void)
 {
     u32 h;

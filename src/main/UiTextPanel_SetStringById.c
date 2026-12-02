@@ -1,12 +1,15 @@
-#include "types.h"
-typedef struct { u8 pad[0x24]; u8 sub[0x5e]; u16 h82; } P;
-extern P *UiTextPanel_FindById(s32);
+#include "ui_object.h"
+typedef struct {
+    UiObj base;
+    u8 unk_7c[0x6]; u16 messageId;
+} UiTextPanelMessageView;
+extern UiTextPanelMessageView *UiTextPanel_FindById(s32);
 extern void *UiElement_FindById(void *, u32);
 extern void UiText_SetString(void *, u32, u32);
-void UiTextPanel_SetStringById(s32 a, u32 b)
+void UiTextPanel_SetStringById(s32 panelId, u32 encodedText)
 {
-    P *p = UiTextPanel_FindById(a);
-    if (p == 0) return;
-    p->h82 = 0xffff;
-    UiText_SetString(UiElement_FindById(p->sub, 2), b, 0);
+    UiTextPanelMessageView *panel = UiTextPanel_FindById(panelId);
+    if (panel == 0) return;
+    panel->messageId = 0xffff;
+    UiText_SetString(UiElement_FindById(&panel->base.elementStorage, 2), encodedText, 0);
 }

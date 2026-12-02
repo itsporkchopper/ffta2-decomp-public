@@ -2,17 +2,17 @@
 typedef struct {
     u32 b0 : 5;
     u32 f5 : 1;
-    u32 f6 : 1;
-} Fl;
+    u32 weatherDrawingEnabled : 1;
+} EnvironmentFlags;
 typedef struct {
     u8 p0[0x40];
-    Fl f40;
-} G;
-extern G *gScene3DEnvironmentContextPointerStorage;
-void Scene3D_SetWeatherDrawingEnabled(u8 v)
+    EnvironmentFlags environmentFlags;
+} EnvironmentContextView;
+extern EnvironmentContextView *gScene3DEnvironmentContextPointerStorage;
+void Scene3D_SetWeatherDrawingEnabled(u8 enabled)
 {
     if (gScene3DEnvironmentContextPointerStorage == 0) {
         return;
     }
-    gScene3DEnvironmentContextPointerStorage->f40.f6 = v;
+    gScene3DEnvironmentContextPointerStorage->environmentFlags.weatherDrawingEnabled = enabled;
 }

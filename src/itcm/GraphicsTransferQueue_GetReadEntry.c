@@ -1,9 +1,6 @@
-#include "types.h"
-typedef struct {
-    u8 pad[0x805];
-    u8 f805;
-} R;
-R *GraphicsTransferQueue_GetReadEntry(R *r)
+#include "graphics_transfer_queue.h"
+
+GraphicsTransferEntry *GraphicsTransferQueue_GetReadEntry(GraphicsTransferRing *ring)
 {
-    return (R *)((u8 *)r + (r->f805 << 4));
+    return &ring->entries[ring->readIndex];
 }

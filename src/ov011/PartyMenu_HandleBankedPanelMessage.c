@@ -14,7 +14,7 @@ typedef struct {
 extern void PartyMenu_InitConfiguredWindow(void *, void *);
 extern s32 PartyMenu_FreeWindowStorage(void *);
 extern void UiObj_SetDrawPriority(void *, s32);
-extern void Stub_ReturnZero(void *, s32);
+extern s32 Stub_ReturnZero(void *object, s32 value);
 extern void HitRects_SetEnabled(void *, s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
@@ -52,8 +52,7 @@ s32 PartyMenu_HandleBankedPanelMessage(PartyMenuBankedPanelAccess *self, s32 *ms
         PartyMenu_FreeWindowStorage(self);
         break;
     default:
-        Stub_ReturnZero(self, 0);
-        return;
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

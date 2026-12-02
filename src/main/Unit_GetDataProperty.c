@@ -1,23 +1,23 @@
-#include "types.h"
+#include "unit.h"
 
-extern BOOL Unit_HasResettableType(void *r);
-extern s32 UnitData_GetProperty(u32 a, u32 b, s32 c);
+extern BOOL Unit_HasResettableType(void *unit);
+extern s32 UnitData_GetProperty(u32 templateIndex, u32 unitTypeIndex, s32 propertyId);
 
-s32 Unit_GetDataProperty(u8 *r, s32 id)
+s32 Unit_GetDataProperty(Unit *unit, s32 propertyId)
 {
-    u32 v;
+    u32 templateId;
 
-    if (r == 0) {
+    if (unit == 0) {
         return 0;
     }
-    v = r[5];
-    if (Unit_HasResettableType(r) != 0) {
-        switch (id) {
+    templateId = unit->templateId;
+    if (Unit_HasResettableType(unit) != 0) {
+        switch (propertyId) {
         case 0x53: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58:
         case 0xb3: case 0xb4:
-            v = 0;
+            templateId = 0;
             break;
         }
     }
-    return UnitData_GetProperty(v, r[6], id);
+    return UnitData_GetProperty(templateId, unit->unitType, propertyId);
 }

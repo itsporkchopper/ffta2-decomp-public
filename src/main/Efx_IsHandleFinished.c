@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 Efx_GetHandleStatus(void);
+extern s32 Efx_GetHandleStatus(u32 handle);
 
-BOOL Efx_IsHandleFinished(void)
+BOOL Efx_IsHandleFinished(u32 handle)
 {
-    if (Efx_GetHandleStatus() == 5) {
+    if (Efx_GetHandleStatus(handle) == 5) {
         return 1;
     }
     return 0;

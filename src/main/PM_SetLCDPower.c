@@ -2,10 +2,10 @@
 
 extern u32 PMi_SetLCDPower(u32, u32, u32, u32);
 
-u32 PM_SetLCDPower(u32 a)
+u32 PM_SetLCDPower(u32 lcdPower)
 {
-    if (a != 1) {
-        a = 0;
+    if (lcdPower != 1) {
+        lcdPower = 0;
     }
-    return PMi_SetLCDPower(a, 0, 0, 1);
+    return PMi_SetLCDPower(lcdPower, 0, 0, 1);
 }

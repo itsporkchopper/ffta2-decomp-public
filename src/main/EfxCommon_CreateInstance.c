@@ -1,4 +1,5 @@
-#include "types.h"
+#include "efx_common.h"
+#include "efx_resource_group.h"
 
 typedef struct {
     u8 typeIndex;
@@ -15,7 +16,7 @@ typedef struct {
     u8 colorModulationBlue;
     u8 colorModulationAlpha;
     u8 pad1c8[8];
-    u32 resourceGroup;
+    EfxResourceGroup *resourceGroup;
     u8 pad1d4[0x1ec - 0x1d4];
     u8 releaseOnSequenceCompletion : 1;
     u8 pad1ec : 7;
@@ -29,14 +30,6 @@ typedef struct {
     u8 sequenceResourceIndex;
 } EfxCommonEntryAccess;
 
-typedef struct {
-    u8 typeIndex;
-    u8 pad1;
-    u16 pad2;
-    u16 resourceId;
-    u8 pad6[0x24c - 6];
-} EfxResourceGroupQueryAccess;
-
 extern struct {
     u8 handleEntryStorage[0x200];
     s32 handleCounter;
@@ -46,18 +39,18 @@ extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u32 Efx_FindResourceGroup(void *);
 extern EfxInstanceAccess *Efx_CreateInstance(void *);
 extern void Efx_ReleaseInstance(void *);
 extern EfxCommonEntryAccess *EfxCommon_AcquireHandleEntry(u32);
 
-u32 EfxCommon_CreateInstance(u8 primaryAttachmentSlotCode, void *initialData, u32 initialDataByteCount, u8 sequenceResourceIndex)
+u32 EfxCommon_CreateInstance(u8 primaryAttachmentSlotCode, void *initialData,
+    u32 initialDataByteCount, u32 sequenceResourceIndex)
 {
     EfxInstanceAccess *instance;
     EfxCommonEntryAccess *entry;
-    u32 resourceGroup;
+    EfxResourceGroup *resourceGroup;
     EfxInstanceAccess prototype;
-    EfxResourceGroupQueryAccess groupQuery;
+    EfxResourceGroup groupQuery;
 
     Mem_SetAllocMode(6);
     MI_CpuFill8(&prototype, 0, 0x22c);

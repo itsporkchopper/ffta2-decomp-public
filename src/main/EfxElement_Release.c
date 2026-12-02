@@ -1,75 +1,57 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
+#include "efx_node.h"
+#include "efx_sequence_state.h"
 
-typedef struct { u8 pad[0x4b]; u8 pad4b0 : 3; u8 releaseTransformKey : 1; } Info;
-typedef struct Q {
-    u8 kind;
-    u8 pad1[3];
-    u16 h4;
-    u8 pad6[0xa];
-    Info *info;
-    struct Q *previousElement;
-    struct Q *nextElement;
-} Q;
-typedef struct {
-    u8 pad[0xf8];
-    Q *activeHead;
-    Q *freeHead;
-    Q *activeTail;
-} R;
-typedef struct { u8 pad[0xc]; s8 contextIndex; } C;
-
-extern C *gEfxCurrentCommandContext;
-extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void EfxElement_ReleaseHBlankEffect();
-extern void BattleEffect_RestoreActorsAndReleasePaletteBuffers(Q *);
-extern void EfxElement_RestoreSceneColorAndTransforms(Q *);
-extern void Fog_CleanupEffectState(Q *);
-extern void EfxElement_ReleaseOamHBlankState(Q *);
-extern void EfxElement_QueueMainBg3TilemapClear(Q *);
-extern void EfxElement_Reset3DRenderState(Q *);
+extern void BattleEffect_RestoreActorsAndReleasePaletteBuffers(EfxActorPaletteElement *);
+extern void EfxElement_RestoreSceneColorAndTransforms(EfxSceneColorElement *);
+extern void Fog_CleanupEffectState(EfxFogElement *);
+extern void EfxElement_ReleaseOamHBlankState(EfxOamSpriteElement *);
+extern void EfxElement_QueueMainBg3TilemapClear(EfxBg3Element *);
+extern void EfxElement_Reset3DRenderState(EfxDualScreen3DElement *);
 
-void EfxElement_Release(Q *element, R *node)
+void EfxElement_Release(EfxElement *element, EfxNode *node)
 {
-    if (element->info->releaseTransformKey) {
-        EfxTransform_ReleaseByKeyAndContext((u16)(u32)element, gEfxCurrentCommandContext->contextIndex);
+    if (element->elementResource->createKeyedTransform) {
+        EfxTransform_ReleaseByKeyAndContext((u16)(u32)element, gEfxCurrentCommandContext->attachmentContextIndex);
     }
     switch (element->kind) {
     case 0xd2:
         EfxElement_ReleaseHBlankEffect();
         break;
     case 0xd4:
-        BattleEffect_RestoreActorsAndReleasePaletteBuffers(element);
+        BattleEffect_RestoreActorsAndReleasePaletteBuffers((EfxActorPaletteElement *)element);
         break;
     case 0xd5:
-        EfxElement_RestoreSceneColorAndTransforms(element);
+        EfxElement_RestoreSceneColorAndTransforms((EfxSceneColorElement *)element);
         break;
     case 0xd6:
-        Fog_CleanupEffectState(element);
+        Fog_CleanupEffectState((EfxFogElement *)element);
         break;
     case 0xd:
-        EfxElement_ReleaseOamHBlankState(element);
+        EfxElement_ReleaseOamHBlankState((EfxOamSpriteElement *)element);
         break;
     case 0xe:
-        EfxElement_QueueMainBg3TilemapClear(element);
+        EfxElement_QueueMainBg3TilemapClear((EfxBg3Element *)element);
         break;
     case 0x10:
-        EfxElement_Reset3DRenderState(element);
+        EfxElement_Reset3DRenderState((EfxDualScreen3DElement *)element);
         break;
     }
     if (node->freeHead != 0) {
-        node->freeHead->previousElement = element;
+        node->freeHead->prev = element;
     }
-    if (element->previousElement != 0) {
-        element->previousElement->nextElement = element->nextElement;
+    if (element->prev != 0) {
+        element->prev->next = element->next;
     } else {
-        node->activeHead = element->nextElement;
+        node->activeHead = element->next;
     }
-    if (element->nextElement != 0) {
-        element->nextElement->previousElement = element->previousElement;
+    if (element->next != 0) {
+        element->next->prev = element->prev;
     } else {
-        node->activeTail = element->previousElement;
+        node->activeTail = element->prev;
     }
-    element->previousElement = 0;
-    element->nextElement = node->freeHead;
+    element->prev = 0;
+    element->next = node->freeHead;
     node->freeHead = element;
 }

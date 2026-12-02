@@ -1,12 +1,12 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void UiObj_Create(u32 objectStorage, u32 byteCount, void *messageHandler, void *initMessage);
-extern s32 MenuWidget_HandleScrollIndicatorMessage(u8 *indicator, u32 *message);
+extern void *UiObj_Create(u32 objectStorage, u32 byteCount, void *messageHandler, void *initMessage);
+extern s32 MenuWidget_HandleScrollIndicatorMessage(MenuWidgetScrollIndicator *indicator, u32 *message);
 
-void MenuWidget_CreateScrollIndicator(u32 layoutResource)
+MenuWidgetScrollIndicator *MenuWidget_CreateScrollIndicator(u32 layoutResource)
 {
-    struct { u32 layoutResource; u32 b; u32 *initArguments; u32 d; } s;
-    s.layoutResource = layoutResource;
-    s.initArguments = &s.layoutResource;
-    UiObj_Create(0, 0x84, MenuWidget_HandleScrollIndicatorMessage, &s.b);
+    struct { u32 layoutResource; u32 b; u32 *initArguments; u32 d; } createStorage;
+    createStorage.layoutResource = layoutResource;
+    createStorage.initArguments = &createStorage.layoutResource;
+    return UiObj_Create(0, sizeof(MenuWidgetScrollIndicator), MenuWidget_HandleScrollIndicatorMessage, &createStorage.b);
 }

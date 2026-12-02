@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void UiWindow_QueueTextMessageId(u8 *o, u32 v);
-extern void Obj_ClearFramedWindowTextById(s32 h);
+extern void UiWindow_QueueTextMessageId(u8 *requestWindow, u32 messageId);
+extern void Obj_ClearFramedWindowTextById(s32 objectId);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void Msg_GetString(u32 a, void *b, void *c);
-extern void Obj_SetFramedWindowTextLinesById(s32 h, void *p);
+extern void Msg_GetString(u32 messageId, void *textAddressOut, void *out2);
+extern void Obj_SetFramedWindowTextLinesById(s32 objectId, void *textLines);
 
 void UiWindow_ReplaceTextRequestMessage(u8 *o, u16 v)
 {

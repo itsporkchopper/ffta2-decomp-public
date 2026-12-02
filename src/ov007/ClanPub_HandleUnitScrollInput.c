@@ -1,23 +1,12 @@
 #include "pad.h"
+#include "clan_pub.h"
 
-typedef struct ClanPubScrollInputAccess {
-    u8 pad0[0xa8];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    s32 b4 : 1;
-    s32 scrollInputBlocked : 1;
-} ClanPubScrollInputAccess;
+extern void MenuGraphics_RequestUnitStripScroll(u32 scrollMode);
 
-
-
-extern void MenuGraphics_RequestUnitStripScroll(u32 a);
-
-void ClanPub_HandleUnitScrollInput(ClanPubScrollInputAccess *window)
+void ClanPub_HandleUnitScrollInput(ClanPubWindow *window)
 {
     u32 pressedKeys, repeatedKeys, scrollCommand;
-    if (window->scrollInputBlocked != 0) {
+    if (window->flags.noRosterUnits != 0) {
         return;
     }
     pressedKeys = Pad_GetPressed();
@@ -33,6 +22,6 @@ void ClanPub_HandleUnitScrollInput(ClanPubScrollInputAccess *window)
     } else {
         return;
     }
-    window->b3 = 0;
+    window->flags.unitSelectionRetryPending = 0;
     MenuGraphics_RequestUnitStripScroll(scrollCommand);
 }

@@ -1,14 +1,15 @@
-#include "types.h"
-typedef struct { u8 pad[0x2c]; u32 fatOffset; u32 fatSize; } P;
-typedef struct { P *archive; u32 pos; } X;
-typedef struct { u32 top; u32 bottom; } B;
-typedef struct { u8 pad0[8]; P *archive; u8 pad[0x24]; u32 requestedTop; u32 w34; u32 requestedFileId; } F;
-extern s32 FSi_ReadTable(X *, void *, u32);
-extern s32 FSi_TranslateCommand(F *, u32);
-s32 FSi_OpenFileFastCommand(F *file) {
-    B fatEntry;
-    X tableCursor;
-    P *archive = file->archive;
+#include "fs_default_commands.h"
+typedef struct { u8 pad[0x2c]; u32 fatOffset; u32 fatSize; } FsArchiveState;
+typedef struct { FsArchiveState *archive; u32 pos; } FsTableCursor;
+typedef struct { u32 top; u32 bottom; } FsFatEntry;
+typedef struct { u8 pad0[8]; FsArchiveState *archive; u8 pad[0x24]; u32 requestedTop; u32 w34; u32 requestedFileId; } FsFileState;
+extern s32 FSi_ReadTable(FsTableCursor *, void *, u32);
+extern s32 FSi_TranslateCommand(FsFileState *, u32);
+s32 FSi_OpenFileFastCommand(FSFile *request) {
+    FsFileState *file = (FsFileState *)request;
+    FsFatEntry fatEntry;
+    FsTableCursor tableCursor;
+    FsArchiveState *archive = file->archive;
     u32 fileId = file->w34;
     s32 result;
     u32 fatEntryOffset = fileId << 3;

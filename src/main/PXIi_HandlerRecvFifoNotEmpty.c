@@ -1,5 +1,4 @@
-#include "types.h"
-extern void (*FifoRecvCallbackTable[])(u32, u32, u32);
+#include "pxi_fifo_callbacks.h"
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 typedef struct { u32 tag : 5; u32 error : 1; u32 data : 26; } W;

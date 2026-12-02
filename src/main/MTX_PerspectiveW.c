@@ -4,12 +4,12 @@ extern s32 FX_Div(s32, s32);
 extern s64 FX_GetDivResultFx64c(void);
 extern s32 FX_GetDivResult(void);
 
-void MTX_PerspectiveW(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 *out)
+void MTX_PerspectiveW(s32 denominator, s32 numerator, s32 c, s32 d, s32 e, s32 f, s32 *out)
 {
     s32 t;
     s64 v;
     s32 w;
-    t = FX_Div(b, a);
+    t = FX_Div(numerator, denominator);
     *(volatile u64 *)0x04000290 = (u64)0x1000 << 32;
     *(volatile u64 *)0x04000298 = (u64)(u32)(d - e);
     if (f != 0x1000) {

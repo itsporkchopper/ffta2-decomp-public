@@ -5,43 +5,44 @@ typedef struct {
     u32 a : 6;
     u32 id : 22;
     u32 type : 4;
-    u32 f4;
-    u32 f8;
+    u32 resourceId;
+    u32 resourceGroup;
     u8 pad_c[0xc];
-    u8 f18;
-} Slot;
+    u8 state;
+} EfxMapEntryView;
 
-extern struct { Slot slots[8]; u32 e0; u8 e4; } gEfxMapHandleEntries;
-extern Slot *EfxMap_FindFreeHandleEntry(void);
-extern u32 EfxMap_FindSharedResourceGroup(u32);
-extern s32 EfxMap_BeginResourceLoad(Slot *);
+extern struct { EfxMapEntryView slots[8]; u32 handleCounter; u8 e4; } gEfxMapHandleEntries;
+extern EfxMapEntryView *EfxMap_FindFreeHandleEntry(void);
+struct EfxMapEntryView;
+extern u32 EfxMap_FindSharedResourceGroup(u32 resourceId, struct EfxMapEntryView *excludedEntry);
+extern s32 EfxMap_BeginResourceLoad(EfxMapEntryView *);
 
-u32 EfxMap_CreateLoadRequest(u32 arg)
+u32 EfxMap_CreateLoadRequest(u32 resourceId)
 {
-    Slot *s;
+    EfxMapEntryView *entry;
     u32 z;
 
-    s = EfxMap_FindFreeHandleEntry();
-    if (s == 0) goto ret0;
+    entry = EfxMap_FindFreeHandleEntry();
+    if (entry == 0) goto ret0;
     z = 0;
-    gEfxMapHandleEntries.e0++;
-    s->type = 3;
-    s->id = (u16)gEfxMapHandleEntries.e0;
-    s->a = 0;
-    s->f4 = arg;
-    s->f8 = z;
-    s->f18 = z;
-    s->f8 = EfxMap_FindSharedResourceGroup(arg);
-    if (s->f8 != 0) {
-        s->f18 = 5;
+    gEfxMapHandleEntries.handleCounter++;
+    entry->type = 3;
+    entry->id = (u16)gEfxMapHandleEntries.handleCounter;
+    entry->a = 0;
+    entry->resourceId = resourceId;
+    entry->resourceGroup = z;
+    entry->state = z;
+    entry->resourceGroup = EfxMap_FindSharedResourceGroup(resourceId, 0);
+    if (entry->resourceGroup != 0) {
+        entry->state = 5;
     } else {
-        if (EfxMap_BeginResourceLoad(s) == 0) {
-            *(u32 *)s = 0;
-            s->f18 = 0;
+        if (EfxMap_BeginResourceLoad(entry) == 0) {
+            *(u32 *)entry = 0;
+            entry->state = 0;
             goto ret0;
         }
     }
-    return *(u32 *)s;
+    return *(u32 *)entry;
 ret0:
     return 0;
 }

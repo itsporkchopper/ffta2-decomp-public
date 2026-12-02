@@ -1,32 +1,36 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 
 extern const char gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat[];
-extern void *gBattleCurrentUnitAiRuntime;
-extern s32 Battle_SelectAiActionForTargetUnit(void *, s32, s32, s32, u8 *, u8 *, s32, s32);
+#include "battle_action.h"
+extern s32 Battle_SelectAiActionForTargetUnit(UnitAiRuntime *, s32, s32, s32, u8 *, u8 *, s32, s32);
 s32 ScriptBuiltin_SelectAiActionForTargetUnit(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    s32 A, B;
-    s32 *D, *E, *F, *G;
+    ScriptVm *vmView = vmContext;
+    s32 targetUnit, secondarySortMode;
+    s32 *targetTileXOut, *targetTileYOut, *originTileXOut, *originTileYOut;
     s32 C, H, I;
-    u8 a0[2];
-    u8 a1[2];
-    u8 *r4, *r5;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat, &A, &B, &C, &D, &E, &F, &G, &H, &I);
-    r5 = 0;
-    r4 = r5;
-    if (D != 0 && E != 0) r4 = a0;
-    if (F != 0 && G != 0) r5 = a1;
-    vmView->f208 = Battle_SelectAiActionForTargetUnit(gBattleCurrentUnitAiRuntime, A, B, C, r4, r5, H, I);
-    if (r4 != 0) {
-        *D = r4[0];
-        *E = r4[1];
+    u8 targetTile[2];
+    u8 originTile[2];
+    u8 *targetTileOut, *originTileOut;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiActionForTargetUnitArgumentFormat, &targetUnit, &secondarySortMode, &C, &targetTileXOut, &targetTileYOut, &originTileXOut, &originTileYOut, &H, &I);
+    originTileOut = 0;
+    targetTileOut = originTileOut;
+    if (targetTileXOut != 0 && targetTileYOut != 0) targetTileOut = targetTile;
+    if (originTileXOut != 0 && originTileYOut != 0) originTileOut = originTile;
+    vmView->intResult = Battle_SelectAiActionForTargetUnit(gBattleCurrentUnitAiRuntime[0], targetUnit, secondarySortMode, C, targetTileOut, originTileOut, H, I);
+    if (targetTileOut != 0) {
+        *targetTileXOut = targetTileOut[0];
+        *targetTileYOut = targetTileOut[1];
     }
-    if (r4 != 0) {
-        *F = r5[0];
-        *G = r5[1];
+#ifdef BUGFIX
+    if (originTileOut != 0) {
+#else
+    //! @bug Guards the origin copy with targetTileOut, so null origin outputs are written through and given ones are skipped when the target outputs are null.
+    if (targetTileOut != 0) {
+#endif
+        *originTileXOut = originTileOut[0];
+        *originTileYOut = originTileOut[1];
     }
     return 2;
 }

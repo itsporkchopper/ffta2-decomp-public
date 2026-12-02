@@ -1,4 +1,4 @@
-#include "types.h"
+#include "obj_window.h"
 #pragma optimization_level 2
 #define R(a) (*(vu32 *)(a))
 #define REG(a) (*(vu32 *)(a))
@@ -19,19 +19,9 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | 
 
 
 extern void MI_CpuFill8(void *p, int v, int n);
-extern void Graphics_DrawQuadWithVertexColors(void *p);
+extern void Graphics_DrawQuadWithVertexColors(void *quad);
 extern u8 Graphics_AdvancePolygonId(void);
 
-typedef struct { u32 b0 : 1; u32 b1 : 1; u32 drawEnabled : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 backgroundQuadEnabled : 1; } WindowFrameControlView;
-
-typedef struct {
-    u8 p0[0xc]; s32 objectKind; s16 windowOriginX; s16 windowOriginY; u16 windowWidthPixels; u8 windowHeightPixels; u8 pad17;
-    u8 framePieceStorage[0x168];
-    s32 frameTextureFormat; s32 frameTextureWidthSizeCode; s32 frameTextureHeightSizeCode; u32 frameTextureAddress; u32 framePaletteAddress; u8 p194[2]; u8 frameAlpha; u8 backgroundQuadAlpha;
-    u8 p198[0xc]; s32 windowStatusCode; s32 frameScaleFx12; s16 frameColor; u8 p1ae[2]; s32 primaryTitleSelector; u8 p1b4[0x58]; s32 secondaryTitleSelector;
-    u8 p210[0x60]; WindowFrameControlView windowControlBits;
-    u8 p274[0x10c]; s32 framedWindowTransitionMode; u8 p384[0x2fc]; s32 listWindowTransitionMode;
-} WindowFrameRenderView;
 
 static inline u32 PK(u32 hi, u32 lo)
 {
@@ -39,9 +29,9 @@ static inline u32 PK(u32 hi, u32 lo)
     s16 l = lo >> 8;
     return (u16)l | ((u16)h << 16);
 }
-void Obj_DrawWindowFrame(WindowFrameRenderView *window, s32 depthOffset)
+void Obj_DrawWindowFrame(ObjWindow *window, s32 depthOffset)
 {
-    s32 f = 0;
+    s32 drawTitleQuads = 0;
     u8 *framePiece;
     s32 framePieceIndex;
     u8 k;
@@ -54,10 +44,10 @@ void Obj_DrawWindowFrame(WindowFrameRenderView *window, s32 depthOffset)
     s32 frameOriginX, frameOriginY;
     s32 frameScaleComplementFx12;
 
-    if (window->windowControlBits.drawEnabled == 0) return;
+    if (window->drawEnabled == 0) return;
     R(0x4000440) = 1;
-    R(0x4000444) = f;
-    if (window->windowControlBits.backgroundQuadEnabled == 1) {
+    R(0x4000444) = drawTitleQuads;
+    if (window->screenOverlayEnabled == 1) {
         MI_CpuFill8(backgroundQuadParameters, 0, 0x54);
         *(s32 *)(backgroundQuadParameters + 0x20) = 0;
         *(s32 *)(backgroundQuadParameters + 4) = 0xfa;
@@ -67,32 +57,32 @@ void Obj_DrawWindowFrame(WindowFrameRenderView *window, s32 depthOffset)
         *(s16 *)(backgroundQuadParameters + 0x18) = 0;
         *(s16 *)(backgroundQuadParameters + 0x1a) = 0;
         *(s32 *)(backgroundQuadParameters + 0x10) = 0xc0000;
-        backgroundQuadParameters[0x1c] = window->backgroundQuadAlpha;
+        backgroundQuadParameters[0x1c] = window->screenOverlayAlpha;
         backgroundQuadParameters[0x1d] = Graphics_AdvancePolygonId();
         Graphics_DrawQuadWithVertexColors(backgroundQuadParameters);
     }
     frameScaleFx12 = window->frameScaleFx12;
     frameScaleComplementFx12 = 0x1000u - frameScaleFx12;
-    frameOriginY = ((u32)window->windowOriginY << 12) + ((window->windowHeightPixels >> 1) * frameScaleComplementFx12);
-    frameOriginX = ((u32)window->windowOriginX << 12) + ((window->windowWidthPixels >> 1) * frameScaleComplementFx12);
+    frameOriginY = ((u32)window->y << 12) + ((window->height >> 1) * frameScaleComplementFx12);
+    frameOriginX = ((u32)window->x << 12) + ((window->width >> 1) * frameScaleComplementFx12);
     frameOriginX >>= 12;
     frameOriginY >>= 12;
     R(0x4000470) = frameOriginX;
     R(0x4000470) = frameOriginY;
     R(0x4000470) = 0;
-    switch (window->objectKind) {
+    switch (window->kind) {
     case 1:
-        if (window->framedWindowTransitionMode != 1 || window->windowStatusCode == 3 || window->windowStatusCode >= 7) f = 1;
+        if (((ObjFramedWindow *)window)->transitionMode != 1 || window->statusCode == 3 || window->statusCode >= 7) drawTitleQuads = 1;
         break;
     case 2:
-        if (window->listWindowTransitionMode != 3 || window->windowStatusCode == 3 || window->windowStatusCode >= 7) f = 1;
+        if (((ObjListWindow *)window)->visibilityTransitionMode != 3 || window->statusCode == 3 || window->statusCode >= 7) drawTitleQuads = 1;
         break;
     default:
-        f = 1;
+        drawTitleQuads = 1;
         break;
     }
-    if (f != 0 && window->primaryTitleSelector > 1) Graphics_DrawQuadWithVertexColors((u8 *)window + 0x1b4);
-    if (f != 0 && window->secondaryTitleSelector > 1) Graphics_DrawQuadWithVertexColors((u8 *)window + 0x210);
+    if (drawTitleQuads != 0 && window->titles[0].titleSelector > 1) Graphics_DrawQuadWithVertexColors((u8 *)window + 0x1b4);
+    if (drawTitleQuads != 0 && window->titles[1].titleSelector > 1) Graphics_DrawQuadWithVertexColors((u8 *)window + 0x210);
     R(0x4000470) = 0;
     R(0x4000470) = 0;
     R(0x4000470) = 0u - depthOffset;
@@ -102,7 +92,7 @@ void Obj_DrawWindowFrame(WindowFrameRenderView *window, s32 depthOffset)
     R(0x4000480) = (u16)window->frameColor;
     R(0x4000500) = 1;
     for (framePieceIndex = 0; framePieceIndex < 9; framePieceIndex++) {
-        framePiece = window->framePieceStorage + framePieceIndex * 0x28;
+        framePiece = (u8 *)window->framePieces + framePieceIndex * 0x28;
         if (framePiece[0] == 0) break;
         k = 0;
         R(0x4000444) = k;
@@ -123,8 +113,8 @@ void Obj_DrawWindowFrame(WindowFrameRenderView *window, s32 depthOffset)
         } else {
             scaledPieceWidths[framePieceIndex] = (s32)(framePiece[5] * (u32)frameScaleFx12) >> 12;
             scaledPieceHeights[framePieceIndex] = (s32)(framePiece[6] * (u32)frameScaleFx12) >> 12;
-            lr = *((u8 *)window + 0x19);
-            r6 = *((u8 *)window + 0x1a);
+            lr = window->framePieces[0].xOffsetPixels;
+            r6 = window->framePieces[0].yOffsetPixels;
             if (framePieceIndex < 3) {
                 for (k = 0; k < framePieceIndex; k++) lr += scaledPieceWidths[k];
             } else if (framePieceIndex < 6) {

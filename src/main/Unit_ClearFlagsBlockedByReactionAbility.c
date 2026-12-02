@@ -1,5 +1,4 @@
-#include "types.h"
-extern u32 SystemData_GetReactionAbilityFlagConstraints(u32);
+#include "ability_data.h"
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 BitArray_Test(u32, u32);
 extern void BitArray_Set(u32, u32, u32);
@@ -8,7 +7,7 @@ void Unit_ClearFlagsBlockedByReactionAbility(u32 a, u32 b)
 {
     u32 r5, r6;
     s32 i;
-    r6 = SystemData_GetReactionAbilityFlagConstraints(b);
+    r6 = (u32)SystemData_GetReactionAbilityFlagConstraints(b);
     r5 = Unit_GetProperty(a, 0x27);
     i = 0;
     goto cond;

@@ -1,39 +1,25 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-extern void *List_FindByKey(void *a, u32 k);
+extern UnitActorAnimationCacheEntry *List_FindByKey(void *node, u32 key);
 
-typedef struct {
-    u16 w;
-    u8 pad[0x42];
-} E;
-
-typedef struct {
-    u8 pad[0x10];
-    u8 *rec;
-} P;
-
-typedef struct {
-    u8 pad[0x78];
-    void *f78;
-    void *f7c;
-} S;
-
-void UnitActor_SetCachedAnimationLayerVisible(S *s, u16 a, u32 b, u32 idx, u32 flag)
+void UnitActor_SetCachedAnimationLayerVisible(UnitActor *actor, u16 resourceId, u32 animationId, u32 layerIndex, u32 visible)
 {
-    u32 key = b | (a << 16);
-    P *p = List_FindByKey(s->f7c, key);
-    if (p != 0) {
-        if (flag != 0) {
-            ((E *)(p->rec + 0x66))[idx].w &= ~4;
+    u32 cacheKey = animationId | (resourceId << 16);
+    UnitActorAnimationCacheEntry *entry = List_FindByKey(actor->animationCacheList1, cacheKey);
+    if (entry != 0) {
+        if (visible != 0) {
+            entry->animation->layers[layerIndex].layerFlags &= ~SPRITE_ANIMATION_LAYER_FLAG_HIDDEN;
         } else {
-            ((E *)(p->rec + 0x66))[idx].w |= 4;
+            entry->animation->layers[layerIndex].layerFlags |= SPRITE_ANIMATION_LAYER_FLAG_HIDDEN;
         }
     }
-    p = List_FindByKey(s->f78, key);
-    if (p == 0) return;
-    if (flag != 0) {
-        ((E *)(p->rec + 0x66))[idx].w &= ~4;
+    entry = List_FindByKey(actor->animationCacheList0, cacheKey);
+    if (entry == 0) return;
+    if (visible != 0) {
+        entry->animation->layers[layerIndex].layerFlags &= ~SPRITE_ANIMATION_LAYER_FLAG_HIDDEN;
     } else {
-        ((E *)(p->rec + 0x66))[idx].w |= 4;
+        entry->animation->layers[layerIndex].layerFlags |= SPRITE_ANIMATION_LAYER_FLAG_HIDDEN;
     }
 }

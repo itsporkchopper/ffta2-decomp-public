@@ -1,16 +1,18 @@
-#include "types.h"
+#include "ui_transition_preset.h"
+#include "ui_object.h"
+
+const UiTransitionPreset gShopSellCategoryPanelTransitions = {{
+    {15, 0, -32, 0, 0},
+    {6, 0, -32, 0, 0},
+}};
+
 
 typedef struct { u32 p0; u32 p4; u32 lo : 22; u32 enabled : 1; u32 hi : 9; s16 xPosition; s16 yPosition; u16 width; u16 height; } ShopSellCategoryElementAccessView;
-typedef struct { u16 v[8]; } ShopSellCategoryTransitionPresetCopy;
-typedef struct { u8 pad[4]; s16 originX; s16 originY; u16 width; u16 height; } ShopSellCategoryLayoutBoundsView;
 typedef struct { s32 bounds[4]; } ShopSellCategoryHitRect;
 
 typedef struct {
-    u8 pad0[0x1c];
-    s16 x;
-    s16 y;
-    u8 pad1[4];
-    u8 sub24[0x88 - 0x24];
+    UiObj base;
+    u8 unk_7c[0xc];
     ShopSellCategoryElementAccessView *selectedCategoryElements[8];
     ShopSellCategoryElementAccessView *unselectedCategoryElements[8];
     ShopSellCategoryElementAccessView *f_c8;
@@ -20,11 +22,10 @@ typedef struct {
     u32 hitRectPopulationPending;
 } ShopSellCategoryPanelAccessView;
 
-extern const u16 gShopSellCategoryPanelTransitions[8];
 extern u8 *gShop[];
 
 extern u32 ItemMenu_GetSharedLayoutResource(void);
-extern ShopSellCategoryLayoutBoundsView *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, u32 layoutId, void *parentObject);
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *elementStorage, u32 layoutResource, u32 layoutId, void *parentObject);
 extern void UiObj_SetRect(void *object, s32 xPosition, s32 yPosition, u32 width, u32 height);
 extern void *UiElement_FindById(void *elementStorage, u32 elementId);
 extern void HitRects_Init(void *hitRects);
@@ -44,8 +45,8 @@ u32 Shop_HandleSellCategoryPanelMessage(ShopSellCategoryPanelAccessView *panel, 
 {
     switch (*message) {
     case 1: {
-        ShopSellCategoryLayoutBoundsView *layoutBounds;
-        ShopSellCategoryTransitionPresetCopy transitionPreset;
+        UiLayoutHeader *layoutBounds;
+        UiTransitionPreset transitionPreset;
         u32 layoutResource = ItemMenu_GetSharedLayoutResource();
         if (panel == 0) {
             layoutBounds = 0;
@@ -74,7 +75,7 @@ u32 Shop_HandleSellCategoryPanelMessage(ShopSellCategoryPanelAccessView *panel, 
         panel->categoryNameElement = UiElement_FindById(SUB(panel), 0x26);
         HitRects_Init(panel->hitRects);
         panel->hitRectPopulationPending = 1;
-        transitionPreset = *(const ShopSellCategoryTransitionPresetCopy *)gShopSellCategoryPanelTransitions;
+        transitionPreset = gShopSellCategoryPanelTransitions;
         UiObj_ConfigureTransitions(panel, &transitionPreset);
         UiObj_ShowTree(panel);
         break;
@@ -123,8 +124,8 @@ b2:
                     selectableCategoryCount = (u8)(selectableCategoryCount + 1);
                     if (panel->hitRectPopulationPending != 0) {
                         ShopSellCategoryElementAccessView *hitElement = panel->selectedCategoryElements[categoryIndex];
-                        hitRect.bounds[0] = panel->x + hitElement->xPosition;
-                        hitRect.bounds[1] = panel->y + hitElement->yPosition;
+                        hitRect.bounds[0] = panel->base.x + hitElement->xPosition;
+                        hitRect.bounds[1] = panel->base.y + hitElement->yPosition;
                         hitRect.bounds[2] = hitRect.bounds[0] + hitElement->width;
                         hitRect.bounds[3] = hitRect.bounds[1] + hitElement->height;
                         HitRects_Add(panel->hitRects, &hitRect, 4);

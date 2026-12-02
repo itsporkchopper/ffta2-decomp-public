@@ -5,21 +5,21 @@ extern u32 SaveData_GetByteVariable(u32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 EventScript_TestTileRectangleOccupancy(s32, u32, u32, u32, u32);
 
-static inline BOOL nz(s32 h) { return Unit_GetProperty(h, 6) == 0; }
+static inline BOOL nz(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 
-s32 EventScript_QueryUnitInTileRectangle(u32 a, s32 b, s32 c)
+s32 EventScript_QueryUnitInTileRectangle(u32 selector, s32 packedCorner0, s32 packedCorner1)
 {
-    s32 h = 0;
-    u32 p, q, r, s;
-    if (a != 0) h = Unit_ResolveSelector(a & 0xff);
-    p = (b >> 8) & 0xff;
-    q = b & 0xff;
-    r = (c >> 8) & 0xff;
-    s = c & 0xff;
-    if (p >= 0xc4) p = SaveData_GetByteVariable(p);
-    if (q >= 0xc4) q = SaveData_GetByteVariable(q);
-    if (r >= 0xc4) r = SaveData_GetByteVariable(r);
-    if (s >= 0xc4) s = SaveData_GetByteVariable(s);
-    if (nz(h)) return 0;
-    return EventScript_TestTileRectangleOccupancy(h, p, q, r, s);
+    s32 unit = 0;
+    u32 x0, y0, x1, y1;
+    if (selector != 0) unit = Unit_ResolveSelector(selector & 0xff);
+    x0 = (packedCorner0 >> 8) & 0xff;
+    y0 = packedCorner0 & 0xff;
+    x1 = (packedCorner1 >> 8) & 0xff;
+    y1 = packedCorner1 & 0xff;
+    if (x0 >= 0xc4) x0 = SaveData_GetByteVariable(x0);
+    if (y0 >= 0xc4) y0 = SaveData_GetByteVariable(y0);
+    if (x1 >= 0xc4) x1 = SaveData_GetByteVariable(x1);
+    if (y1 >= 0xc4) y1 = SaveData_GetByteVariable(y1);
+    if (nz(unit)) return 0;
+    return EventScript_TestTileRectangleOccupancy(unit, x0, y0, x1, y1);
 }

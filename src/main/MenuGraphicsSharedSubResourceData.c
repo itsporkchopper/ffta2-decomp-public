@@ -1,0 +1,14 @@
+#include "menu_graphics_shared_sub_resources.h"
+
+// linker-alias: gMenuGraphicsSharedSubObjResource8LoadTail gMenuGraphicsSharedSubObjResource8LoadPrefix 0x1c .bss
+// linker-alias: gMenuGraphicsSharedSubObjResource5LoadPrefix gMenuGraphicsSharedSubObjResource8LoadPrefix 0x28 .bss
+// linker-alias: gMenuGraphicsSharedSubObjResource5LoadTail gMenuGraphicsSharedSubObjResource8LoadPrefix 0x44 .bss
+// linker-alias: gMenuGraphicsSharedSubObjPaletteResource7 gMenuGraphicsSharedSubObjResource8LoadPrefix 0x50 .bss
+// linker-alias: gMenuGraphicsUnitStripObjPaletteResource gMenuGraphicsSharedSubObjResource8LoadPrefix 0x74 .bss
+// linker-alias: gMenuGraphicsSubDigitCharacterResource gMenuGraphicsSharedSubObjResource8LoadPrefix 0x98 .bss
+// linker-alias: gMenuGraphicsSharedSubBg0TilemapResource6 gMenuGraphicsSharedSubObjResource8LoadPrefix 0xbc .bss
+// linker-alias: gMenuGraphicsTilemapTemplateLoadState gMenuGraphicsSharedSubObjResource8LoadPrefix 0xe4 .bss
+// linker-alias: gMenuGraphicsSharedSubBg0TilemapResource gMenuGraphicsSharedSubObjResource8LoadPrefix 0x10c .bss
+// linker-alias: gMenuGraphicsSharedSubBg0CharacterResource gMenuGraphicsSharedSubObjResource8LoadPrefix 0x134 .bss
+// linker-alias: gMenuGraphicsSharedSubBgPaletteResource gMenuGraphicsSharedSubObjResource8LoadPrefix 0x158 .bss
+MenuGraphicsSharedSubResourceStorage gMenuGraphicsSharedSubObjResource8LoadPrefix;

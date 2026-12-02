@@ -12,7 +12,7 @@ extern void OS_RestoreInterrupts(u32);
 u32 OS_InitAlloc(u32 idx, A *a, u32 hi, s32 count)
 {
     u32 s;
-    s32 i;
+    s32 heapIndex;
     s32 bytes;
 
     s = OS_DisableInterrupts();
@@ -20,8 +20,8 @@ u32 OS_InitAlloc(u32 idx, A *a, u32 hi, s32 count)
     a->heaps = (H *)((u8 *)a + 0x14);
     bytes = count * 12;
     a->count = count;
-    for (i = 0; i < a->count; i++) {
-        H *h = &a->heaps[i];
+    for (heapIndex = 0; heapIndex < a->count; heapIndex++) {
+        H *h = &a->heaps[heapIndex];
         h->size = -1;
         h->used = 0;
         h->free = 0;

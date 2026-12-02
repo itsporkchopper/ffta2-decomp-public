@@ -1,10 +1,9 @@
-#include "types.h"
-typedef struct { u8 a; u8 pad[7]; } E;
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
-E *EfxAux_GetSavedPlaybackRecordByIndex(s32 i) {
-    E *e = (E *)(SaveData_GetSecondaryBlockThunk() + 0x133c);
-    if (i < 0) i = 0;
-    else if (i > 9) i = 9;
-    if (e[i].a != 0) return &e[i];
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+SaveEfxPlaybackRecord *EfxAux_GetSavedPlaybackRecordByIndex(s32 recordIndex) {
+    SaveEfxPlaybackRecord *playbackRecords = SaveData_GetSecondaryBlockThunk()->efxPlaybackRecords;
+    if (recordIndex < 0) recordIndex = 0;
+    else if (recordIndex > 9) recordIndex = 9;
+    if (playbackRecords[recordIndex].key != 0) return &playbackRecords[recordIndex];
     return 0;
 }

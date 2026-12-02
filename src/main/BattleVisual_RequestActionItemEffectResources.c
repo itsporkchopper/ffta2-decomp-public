@@ -1,46 +1,37 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_strength_reduction off
 
-typedef struct { void *p; u16 h4; u16 h6; u16 h8; u16 ha; } E;
-typedef struct { s32 n; E e[1]; } L;
-typedef struct { u16 h0; u16 h2; u8 pad[0x34]; } Ent;
-typedef struct {
-    u8 pad0[0x1a];
-    u8 cnt : 4;
-    u8 pad1 : 4;
-    u8 pad2[0x64 - 0x1b];
-    Ent ent[1];
-} Q;
-typedef struct { u8 pad[0x35]; u8 b35; } S;
+typedef struct { void *effectHandle; u16 h4; u16 hitEffectId; u16 hitSoundId; u16 ha; } ItemEffectResourceEntry;
+typedef struct { s32 entryCount; ItemEffectResourceEntry entries[1]; } ItemEffectResourceList;
 
 extern void Color_RequestZeroAddressAllocationFallback(void);
-extern Q *Battle_GetPrimaryActionUnitList(S *s);
-extern Q *Battle_GetNextActionUnitEntry(S *s, Q *q);
-extern void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l);
-extern s32 BattleVisual_RequestItemEffectResource(u32 id, E *e);
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(BattleActionResult *actionResultNode);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(BattleActionResult *actionResultNode, BattleUnitResult *unitResultNode);
+extern void *BattleVisual_FindItemEffectResourceEntry(u32 id, ItemEffectResourceList *resourceTable);
+extern s32 BattleVisual_RequestItemEffectResource(u32 itemId, ItemEffectResourceEntry *resourceEntry);
 
 #pragma opt_propagation off
-void BattleVisual_RequestActionItemEffectResources(S *s, L *l)
+void BattleVisual_RequestActionItemEffectResources(BattleActionResult *actionContext, ItemEffectResourceList *itemEffectResources)
 {
     s32 i;
-    Q *q;
-    u32 t = s->b35;
+    BattleUnitResult *unitEntry;
+    u32 t = actionContext->actionPresentationMode;
     if (t != 1 && t != 8 && t != 9) goto go;
     Color_RequestZeroAddressAllocationFallback();
 go:
-    q = Battle_GetPrimaryActionUnitList(s);
+    unitEntry = Battle_GetPrimaryActionUnitList(actionContext);
     goto qcond;
 qbody:
     i = 0;
     goto icond;
 ibody:
-    if (BattleVisual_FindItemEffectResourceEntry(*(u16 *)((u8 *)q + 0x66 + i * 0x38), l) == 0) {
-        if (BattleVisual_RequestItemEffectResource(*(u16 *)((u8 *)q + 0x66 + i * 0x38), &l->e[l->n]) != 0) l->n++;
+    if (BattleVisual_FindItemEffectResourceEntry(*(u16 *)((u8 *)&unitEntry->steps[0].weaponId + i * 0x38), itemEffectResources) == 0) {
+        if (BattleVisual_RequestItemEffectResource(*(u16 *)((u8 *)&unitEntry->steps[0].weaponId + i * 0x38), &itemEffectResources->entries[itemEffectResources->entryCount]) != 0) itemEffectResources->entryCount++;
     }
     i++;
 icond:
-    if (i < q->cnt) goto ibody;
-    q = Battle_GetNextActionUnitEntry(s, q);
+    if (i < unitEntry->presentationCount) goto ibody;
+    unitEntry = Battle_GetNextActionUnitEntry(actionContext, unitEntry);
 qcond:
-    if (q != 0) goto qbody;
+    if (unitEntry != 0) goto qbody;
 }

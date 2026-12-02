@@ -1,21 +1,10 @@
-#include "types.h"
-
-extern void EfxTransform_Update(void *n, void *a);
-
-typedef struct Node {
-    u8 pad0[0xe8];
-    struct Node *next;
-    u8 pad1[0xd];
-    u8 curvesUpdated : 1;
-} Node;
-typedef struct { Node *head; } G;
-extern G *gEfxCurrentTransformList;
+#include "efx_transform_attachment.h"
 
 #pragma opt_lifetimes off
-void EfxTransform_UpdateAll(void *delta)
+void EfxTransform_UpdateAll(s32 deltaFx12)
 {
-    Node *transform;
-    Node *nextTransform;
+    EfxTransformAttachmentState *transform;
+    EfxTransformAttachmentState *nextTransform;
     transform = gEfxCurrentTransformList->head;
     goto c1;
 b1:
@@ -28,7 +17,7 @@ c1:
     goto c2;
 b2:
     nextTransform = transform->next;
-    if (transform->curvesUpdated == 0) EfxTransform_Update(transform, delta);
+    if (transform->curvesUpdated == 0) EfxTransform_Update(transform, deltaFx12);
     transform = nextTransform;
 c2:
     if (transform != 0) goto b2;

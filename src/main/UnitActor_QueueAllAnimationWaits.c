@@ -1,13 +1,12 @@
 #include "types.h"
-extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
-typedef struct N { struct N *next; } N;
-typedef struct { u8 p[0x2000]; u8 q[0x5a0]; N *actors; } A;
-void UnitActor_QueueAllAnimationWaits(A *manager)
+#include "unit_actor.h"
+extern void UnitActor_QueueAnimationWait(void *manager, void *n, s32 prepend);
+void UnitActor_QueueAllAnimationWaits(UnitActorManager *actorManager)
 {
-    N *actor = manager->actors;
+    UnitActor *actor = actorManager->activeActorHead;
     goto cond;
 body:
-    UnitActor_QueueAnimationWait(manager, actor, 0);
+    UnitActor_QueueAnimationWait(actorManager, actor, 0);
     actor = actor->next;
 cond:
     if (actor != 0) goto body;

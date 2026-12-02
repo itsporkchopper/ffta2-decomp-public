@@ -1,54 +1,54 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0;
+    u32 faceTextureHandle;
     u8 b4;
     u8 pad5[3];
-    s32 flag : 1;
+    s32 pending : 1;
     s32 rest : 31;
-} E;
+} UnitFaceTextureSlot;
 
 typedef struct {
     u8 pad[0x7c];
-    E e[2];
-} S;
+    UnitFaceTextureSlot slots[2];
+} UnitFaceTextureSlotTable;
 
 typedef struct {
     u8 pad[0x24];
-    S *f24;
-} G;
+    UnitFaceTextureSlotTable *faceTextureSlotTable;
+} UiWindowsFaceTextureView;
 
-extern G gUiWindows;
+extern UiWindowsFaceTextureView gUiWindows;
 
 #pragma opt_strength_reduction off
 u32 UiWindow_CountSharedFaceTextureSlotsByMode(u32 mode)
 {
     s32 i;
-    u8 n = 0;
-    E *e;
+    u8 matchingSlotCount = 0;
+    UnitFaceTextureSlot *slot;
 
-    if (gUiWindows.f24 == 0) {
+    if (gUiWindows.faceTextureSlotTable == 0) {
         return 0;
     }
     i = 0;
     goto c;
 b:
-    e = &gUiWindows.f24->e[i];
+    slot = &gUiWindows.faceTextureSlotTable->slots[i];
     switch (mode) {
     case 0:
-        if (e->f0 == 0) {
-            n++;
+        if (slot->faceTextureHandle == 0) {
+            matchingSlotCount++;
         }
         break;
     case 1:
-        if (e->flag != 0) {
-            n++;
+        if (slot->pending != 0) {
+            matchingSlotCount++;
         }
         break;
     case 2:
-        if (e->f0 != 0) {
-            if (e->flag == 0) {
-                n++;
+        if (slot->faceTextureHandle != 0) {
+            if (slot->pending == 0) {
+                matchingSlotCount++;
             }
         }
         break;
@@ -56,5 +56,5 @@ b:
     i++;
 c:
     if (i < 2) goto b;
-    return n;
+    return matchingSlotCount;
 }

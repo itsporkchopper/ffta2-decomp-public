@@ -1,38 +1,36 @@
-#include "types.h"
+#include "entry_data.h"
+#include "entry_state.h"
+#include "menu_widget_kinds.h"
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-typedef struct { u8 st : 4; u8 m : 4; } R;
-typedef struct { u8 type; u8 p1[0xf]; u8 b10; u8 p2[0x47]; u16 h58; } T;
-typedef struct { u16 h0, h2; u16 l[8]; s32 pad : 1; s32 f : 1; u32 x; } W;
-extern R *MenuWidget_GetSavedEntryRecord(u32 id);
-extern T *SystemData_GetMenuEntryDefinition(u32 id);
-extern void SaveData_SetFlag(u32 a, u32 b);
-extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 id, W *w);
-extern void MenuWidget_InitializeEntryGroupMemberDayCountdown(u32 id, u32 v, s32 c);
-void MenuWidget_StartEntryGroupDayCountdown(u32 id, s32 flag)
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+extern void SaveData_SetFlag(u32 flagIndex, u32 flagValue);
+extern s32 MenuWidget_BuildEntryGroupSummaryFromRecords(u32 entryId, MenuWidgetEntryGroupSummary *summary);
+extern void MenuWidget_InitializeEntryGroupMemberDayCountdown(u32 entryId, u32 countdownDays, s32 mapLocationNode);
+void MenuWidget_StartEntryGroupDayCountdown(u32 entryId, s32 skipStateCheck)
 {
-    W w;
-    R *r; T *t; s32 n, k;
-    r = MenuWidget_GetSavedEntryRecord(id);
-    t = SystemData_GetMenuEntryDefinition(id);
-    if (r->st == 3) return;
-    if (flag == 0) {
-        if (r->st != 1 && r->st != 2) return;
+    MenuWidgetEntryGroupSummary summary;
+    MenuWidgetSavedEntryRecord *savedEntryRecord; MenuEntryDefinition *entryDefinition; s32 entryCount, k;
+    savedEntryRecord = MenuWidget_GetSavedEntryRecord(entryId);
+    entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    if (savedEntryRecord->state == 3) return;
+    if (skipStateCheck == 0) {
+        if (savedEntryRecord->state != 1 && savedEntryRecord->state != 2) return;
     }
-    if (t->type == 5) return;
-    if (t->h58 != 0) SaveData_SetFlag(t->h58, 0);
-    n = MenuWidget_BuildEntryGroupSummaryFromRecords(id, &w);
+    if (entryDefinition->entryKind == 5) return;
+    if (entryDefinition->resultSaveFlagId != 0) SaveData_SetFlag(entryDefinition->resultSaveFlagId, 0);
+    entryCount = MenuWidget_BuildEntryGroupSummaryFromRecords(entryId, &summary);
     k = 0;
     goto c0;
 b0:
     {
-        s32 fl = 1;
-        if (w.f != 0) {
-            if (w.h2 != w.l[k]) fl = 0;
+        s32 mapLocationNode = 1;
+        if (summary.flags.additionalFlag != 0) {
+            if (summary.representativeEntryId != summary.entryIds[k]) mapLocationNode = 0;
         }
-        MenuWidget_InitializeEntryGroupMemberDayCountdown(w.l[k], t->b10, fl);
+        MenuWidget_InitializeEntryGroupMemberDayCountdown(summary.entryIds[k], entryDefinition->durationDays, mapLocationNode);
         k++;
     }
 c0:
-    if (k < n) goto b0;
+    if (k < entryCount) goto b0;
 }

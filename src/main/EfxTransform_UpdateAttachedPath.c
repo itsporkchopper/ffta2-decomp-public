@@ -1,17 +1,13 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern s32 EfxTransform_UpdateCurves(void *self);
-extern s32 Curve_EvaluateAttachedPosition(void *a, void *b, void *c, void *d);
-extern void EfxTransform_BuildMatrices(void *self, void *v);
 
-typedef struct { u8 pad[0xe0]; u8 *resource; } S;
 
-s32 EfxTransform_UpdateAttachedPath(S *transform, s32 delta)
+s32 EfxTransform_UpdateAttachedPath(EfxTransformAttachmentState *transform, s32 delta)
 {
-    u32 position[4];
-    u8 *resource = transform->resource;
-    if (EfxTransform_UpdateCurves(transform) == 0) return 1;
-    if (Curve_EvaluateAttachedPosition(resource + 0xac, transform, (u8 *)transform + 0xfc, position) == 0) return 0;
+    EfxElementVec4 position[1]; /* Keep the native stack protector for this scratch buffer. */
+    EfxAttachedPathResource *resource = (EfxAttachedPathResource *)transform->resource;
+    if (EfxTransform_UpdateCurves(transform, delta) == 0) return 1;
+    if (Curve_EvaluateAttachedPosition(&resource->attachment, transform, &transform->firstAttachment, position) == 0) return 0;
     EfxTransform_BuildMatrices(transform, position);
     return 1;
 }

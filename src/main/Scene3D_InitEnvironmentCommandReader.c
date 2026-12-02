@@ -1,7 +1,7 @@
-#include "types.h"
-typedef struct { u32 *a; u32 b; } Q;
-void Scene3D_InitEnvironmentCommandReader(Q *q, u32 *p)
+#include "scene3d_environment_command.h"
+
+void Scene3D_InitEnvironmentCommandReader(Scene3DCommandReader *commandReader, u32 commandDataAddress)
 {
-    q->a = p;
-    q->b = *p;
+    commandReader->commandDataAddress = commandDataAddress;
+    commandReader->readOffset = *(u32 *)commandDataAddress;
 }

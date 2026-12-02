@@ -1,31 +1,29 @@
 #include "types.h"
-typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[2]; s16 e0; u8 e0pad[0x14]; u8 f26, f27, f28, f29; } O;
-typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern s32 EventScript_GetUnitAppearanceValue(u32 a, u32 b);
-extern void EventScript_SetUnitAppearance(u32 a, u32 b, u32 c);
-extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void LineStepper_Step(void *p);
-extern s32 LineStepper_IsDone(void *p);
-extern void EventScript_FinalizeTaskContext(S *s);
-void EventScript_UpdateUnitAppearanceTask(S *s)
+#include "event_script_task.h"
+extern s32 EventScript_GetUnitAppearanceValue(u32 unit, u32 appearanceKind);
+extern void EventScript_SetUnitAppearance(u32 unit, u32 appearanceKind, u32 appearanceValue);
+extern void LineStepper_Init(void *stepper, s32 startX, s32 startY, s32 endX, s32 endY);
+extern void LineStepper_Step(void *stepper);
+extern s32 LineStepper_IsDone(void *stepper);
+void EventScript_UpdateUnitAppearanceTask(TaskRecord *task)
 {
-    O *o = s->o;
-    if (o == 0) return;
-    switch (o->fd) {
+    EventScriptTaskContext *appearanceContext = task->context;
+    if (appearanceContext == 0) return;
+    switch (appearanceContext->state) {
     case 0: {
-        s32 v = o->f27;
-        if (v == 0xff) v = EventScript_GetUnitAppearanceValue(o->f8, o->f26);
-        LineStepper_Init(&o->e0, v, 0, o->f28, o->f29);
-        o->fd = 1;
+        s32 startValue = appearanceContext->unitAppearance.requestedStartValue;
+        if (startValue == 0xff) startValue = EventScript_GetUnitAppearanceValue(appearanceContext->unit, appearanceContext->unitAppearance.appearanceKind);
+        LineStepper_Init(&appearanceContext->unitAppearance.appearanceStepper, startValue, 0, appearanceContext->unitAppearance.endValue, appearanceContext->unitAppearance.stepCount);
+        appearanceContext->state = 1;
         break;
     }
     case 1:
-        LineStepper_Step(&o->e0);
-        EventScript_SetUnitAppearance(o->f8, o->f26, o->e0 & 0xff);
-        if (LineStepper_IsDone(&o->e0) != 0) o->fd = 2;
+        LineStepper_Step(&appearanceContext->unitAppearance.appearanceStepper);
+        EventScript_SetUnitAppearance(appearanceContext->unit, appearanceContext->unitAppearance.appearanceKind, appearanceContext->unitAppearance.appearanceStepper.currentX & 0xff);
+        if (LineStepper_IsDone(&appearanceContext->unitAppearance.appearanceStepper) != 0) appearanceContext->state = 2;
         break;
     case 2:
-        EventScript_FinalizeTaskContext(s);
+        EventScript_FinalizeTaskContext(task);
         break;
     }
 }

@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 NNS_FndCreateFrmHeapEx(u32 a, u32 b, u32 c);
+extern u32 NNS_FndCreateFrmHeapEx(u32 startAddress, u32 sizeBytes, u32 options);
 extern u32 NnsSoundHeap_Init(u32 a, u32 b);
 extern void NNS_FndDestroyFrmHeap(u32 a);
 u32 NNS_SndHeapCreate(u32 startAddress, u32 sizeBytes)

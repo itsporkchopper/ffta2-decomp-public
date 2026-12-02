@@ -16,7 +16,7 @@ typedef struct {
     void *choiceRequest;
     void *timedMessageHost;
 } MenuWidgetPackedChoiceHostView;
-typedef struct { s32 type; s32 f4; s32 f8; } MenuWidgetPackedChoiceHostEvent;
+typedef struct { s32 type; s32 argument; s32 outputAddress; } MenuWidgetPackedChoiceHostEvent;
 typedef struct { u8 initialChoiceType; u8 pad[3]; MenuWidgetPackedChoiceStrideView *choiceTable; void *timedMessageHost; } MenuWidgetPackedChoiceHostInitArguments;
 typedef struct {
     u32 listLayoutMode;
@@ -33,9 +33,9 @@ typedef struct {
     u32 primaryTitleSelector;
     u32 secondaryTitleSelector;
     u8 pad28[0x10];
-    u8 f38;
+    u8 minimumWidthPixels;
     u8 pad39[0xf];
-    u32 f48;
+    u32 listWindowFlags;
     u16 choiceCount;
     u16 pad4e;
     MenuWidgetPackedChoiceHostView *callbackHost;
@@ -62,10 +62,10 @@ s32 MenuWidget_HandlePackedChoiceHostMessage(MenuWidgetPackedChoiceHostView *hos
     MenuWidgetPackedChoiceRequestParameters choiceRequestParameters;
     switch (message->type) {
     case 1: {
-        MenuWidgetPackedChoiceHostInitArguments *initArguments = (MenuWidgetPackedChoiceHostInitArguments *)message->f4;
+        MenuWidgetPackedChoiceHostInitArguments *initArguments = (MenuWidgetPackedChoiceHostInitArguments *)message->argument;
         MenuWidgetPackedChoiceStrideView *choiceTable;
         s32 initialChoiceIndex;
-        s32 z;
+        s32 zero;
         s32 b;
         host->state = 1;
         *(u32 *)((u8 *)host + 0x80) = 0;
@@ -75,20 +75,20 @@ s32 MenuWidget_HandlePackedChoiceHostMessage(MenuWidgetPackedChoiceHostView *hos
         choiceRequestParameters.choiceCount = *(u8 *)choiceTable;
         choiceRequestParameters.callbackHost = host;
         MI_CpuFill8(&choiceRequestParameters, 0, 0x4c);
-        z = 0;
-        choiceRequestParameters.primaryTitleSelector = z;
-        choiceRequestParameters.secondaryTitleSelector = z;
+        zero = 0;
+        choiceRequestParameters.primaryTitleSelector = zero;
+        choiceRequestParameters.secondaryTitleSelector = zero;
         choiceRequestParameters.widthCalculationMode = 1;
         choiceRequestParameters.visibilityTransitionMode = 2;
-        choiceRequestParameters.f38 = 0x48;
-        choiceRequestParameters.frameStyleSelector = z;
+        choiceRequestParameters.minimumWidthPixels = 0x48;
+        choiceRequestParameters.frameStyleSelector = zero;
         choiceRequestParameters.placementAnchorMode = 2;
-        choiceRequestParameters.windowXOffset = z;
+        choiceRequestParameters.windowXOffset = zero;
         choiceRequestParameters.windowYOffset = -6;
         choiceRequestParameters.visibleChoiceRowCount = *(u8 *)host->choiceTable;
-        choiceRequestParameters.initialChoiceIndex = z;
+        choiceRequestParameters.initialChoiceIndex = zero;
         choiceRequestParameters.primaryTitleSelector = 8;
-        if (SaveData_GetFlag(0x39) != 0 ? 1 : z) choiceRequestParameters.f48 |= 8;
+        if (SaveData_GetFlag(0x39) != 0 ? 1 : zero) choiceRequestParameters.listWindowFlags |= 8;
         initialChoiceIndex = MenuWidget_FindPackedChoiceIndexByType(host->choiceTable, initArguments->initialChoiceType);
         if (initialChoiceIndex == -1) initialChoiceIndex = 0;
         choiceRequestParameters.initialChoiceIndex = initialChoiceIndex;
@@ -122,13 +122,13 @@ s32 MenuWidget_HandlePackedChoiceHostMessage(MenuWidgetPackedChoiceHostView *hos
         }
         break;
     case 14:
-        *(u16 *)message->f8 = host->choiceTable[message->f4].choiceTypeAndLabelOffset + 0x4269;
+        *(u16 *)message->outputAddress = host->choiceTable[message->argument].choiceTypeAndLabelOffset + 0x4269;
         break;
     case 15:
-        MenuWidget_SetTimedMessageHostMessageId(host->timedMessageHost, host->choiceTable[message->f4].timedMessageId);
+        MenuWidget_SetTimedMessageHostMessageId(host->timedMessageHost, host->choiceTable[message->argument].timedMessageId);
         break;
     case 16:
-        if (host->choiceTable[message->f4].choiceEnabled) host->resultCode = 1;
+        if (host->choiceTable[message->argument].choiceEnabled) host->resultCode = 1;
         break;
     case 17:
         if (!chk39()) {

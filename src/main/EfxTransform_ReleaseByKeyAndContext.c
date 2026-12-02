@@ -1,22 +1,11 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Mem_FreeAny(void *p);
-
-typedef struct Node {
-    u8 pad0[0xe4];
-    struct Node *prev;
-    struct Node *next;
-    u8 pad1[8];
-    u16 key;
-    s8 contextIndex;
-} Node;
-typedef struct { Node *head; Node *tail; } G;
-extern G *gEfxCurrentTransformList;
+extern void Mem_FreeAny(void *ptr);
 
 void EfxTransform_ReleaseByKeyAndContext(u32 key, s32 contextIndex)
 {
-    Node *transform = gEfxCurrentTransformList->head;
-    Node *nextTransform;
+    EfxTransformAttachmentState *transform = gEfxCurrentTransformList->head;
+    EfxTransformAttachmentState *nextTransform;
     goto cond;
 body:
     nextTransform = transform->next;

@@ -15,9 +15,9 @@ typedef struct {
     u32 f20;
     u32 f24;
     u32 f28;
-} G;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
 extern s32 UiWindow_GetNumericWindowStateByKind(s32 a);
 

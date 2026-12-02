@@ -1,15 +1,16 @@
-#include "types.h"
-extern u8 *Mem_AllocSigned(u32, u32);
+#include "graphics_transfer_queue.h"
+
+GraphicsTransferControl gGraphicsTransferState;
+
+extern s32 Mem_AllocSigned(s32 heapId, s32 signedSize);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void GraphicsTransferQueue_Reset(void *);
-extern u8 *gGraphicsTransferState;
 void GraphicsTransferQueue_InitializeState(void)
 {
-    gGraphicsTransferState = Mem_AllocSigned(3, 0x122c);
-    MI_CpuFill8(gGraphicsTransferState, 0, 0x122c);
-    gGraphicsTransferState[0x804] = 0x80;
-    GraphicsTransferQueue_Reset(gGraphicsTransferState);
-    gGraphicsTransferState[0x100c] = 0x80;
-    GraphicsTransferQueue_Reset(gGraphicsTransferState + 0x808);
-    *(u16 *)(gGraphicsTransferState + 0x1210) = 0;
+    gGraphicsTransferState.state = (GraphicsTransferState *)Mem_AllocSigned(3, sizeof(GraphicsTransferState));
+    MI_CpuFill8(gGraphicsTransferState.state, 0, sizeof(GraphicsTransferState));
+    gGraphicsTransferState.state->normalRing.capacity = 0x80;
+    GraphicsTransferQueue_Reset(&gGraphicsTransferState.state->normalRing);
+    gGraphicsTransferState.state->priorityRing.capacity = 0x80;
+    GraphicsTransferQueue_Reset(&gGraphicsTransferState.state->priorityRing);
+    gGraphicsTransferState.state->deferredFreeCount = 0;
 }

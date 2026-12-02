@@ -1,11 +1,9 @@
-#include "types.h"
+#include "auction_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *Auction_GetGroupRecord(s32 idx)
+AuctionGroupRecord *Auction_GetGroupRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(27);
-    if (t == 0) {
+    AuctionGroupRecord *groupRecords = SystemData_GetTable(SYSTEM_DATA_AUCTION_GROUP);
+    if (groupRecords == 0) {
         return 0;
     }
     if (idx < 0) {
@@ -13,5 +11,5 @@ u8 *Auction_GetGroupRecord(s32 idx)
     } else if (idx > 31) {
         idx = 31;
     }
-    return t + (idx) * 28;
+    return &groupRecords[idx];
 }

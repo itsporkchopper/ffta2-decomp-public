@@ -3,7 +3,7 @@
 typedef struct { void *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
 typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
-extern void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *l, TrackedUnitEffectNodeAccess *n);
+extern void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *visualState, TrackedUnitEffectNodeAccess *n);
 
 void BattleVisual_ClearTrackedUnitEffects(TrackedUnitEffectsAccess *visualState)
 {

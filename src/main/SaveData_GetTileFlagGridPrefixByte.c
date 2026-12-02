@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetTileFlagGridState(void);
-u32 SaveData_GetTileFlagGridPrefixByte(u32 a) {
-    u8 *p = SaveData_GetTileFlagGridState();
-    return p[a & 7];
+#include "save_data.h"
+extern SaveTileFlagGrid *SaveData_GetTileFlagGridState(void);
+u32 SaveData_GetTileFlagGridPrefixByte(u32 prefixIndex) {
+    SaveTileFlagGrid *tileFlagGridState = SaveData_GetTileFlagGridState();
+    return tileFlagGridState->prefixBytes[prefixIndex & 7];
 }

@@ -1,42 +1,34 @@
-#include "types.h"
-typedef struct {
-    u8 pad0[0x7c];
-    u8 type; u8 pad1[0x85-0x7d]; u8 value;
-    u8 pad2[0x2ec-0x86];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    u8 pad3[0x309-0x2f0]; u8 result;
-} O;
-extern u32 MenuWidget_TryGetListSelectionResult(u8 *a, u8 *b);
-extern u32 MenuWidget_TryGetCompositeMenuResult(u8 *a, u8 *b);
-extern u32 MenuWidget_GetContentPreviewSelectedIndex(u8 *a);
-u32 MenuWidget_TryReadContentSelectionResult(O *a, u8 *b)
+#include "menu_widget_kinds.h"
+extern u32 MenuWidget_TryGetListSelectionResult(MenuWidgetListSelectionHost *window, u8 *resultOut);
+extern u32 MenuWidget_TryGetCompositeMenuResult(MenuWidgetCompositeMenu *window, u8 *resultOut);
+extern u32 MenuWidget_GetContentPreviewSelectedIndex(MenuWidgetContentLists *window);
+u32 MenuWidget_TryReadContentSelectionResult(MenuWidgetObject *menu, u8 *resultOut)
 {
-    u8 v;
-    if (a == 0) return 0;
-    switch (a->type) {
-    case 1:
-    case 2:
-    case 3:
-    case 5:
+    MenuWidgetContentLists *contentLists = (MenuWidgetContentLists *)menu;
+    u8 resultCode;
+    if (menu == 0) return 0;
+    switch (menu->kind) {
+    case MENU_WIDGET_KIND_TEXT_CHOICE:
+    case MENU_WIDGET_KIND_LIST:
+    case MENU_WIDGET_KIND_INDEXED_TEXT_PANEL:
+    case MENU_WIDGET_KIND_CONTENT_PANEL:
         break;
-    case 0:
-        return MenuWidget_TryGetListSelectionResult((u8 *)a, b);
-    case 4:
-        return MenuWidget_TryGetCompositeMenuResult((u8 *)a, b);
-    case 6:
-        v = a->value;
-        if (b != 0) {
-            if (((O *)a)->b2 != 0) {
-                *(u16 *)(b + 2) = a->result;
+    case MENU_WIDGET_KIND_LIST_SELECTION_HOST:
+        return MenuWidget_TryGetListSelectionResult((MenuWidgetListSelectionHost *)menu, resultOut);
+    case MENU_WIDGET_KIND_COMPOSITE_MENU:
+        return MenuWidget_TryGetCompositeMenuResult((MenuWidgetCompositeMenu *)menu, resultOut);
+    case MENU_WIDGET_KIND_CONTENT_LISTS:
+        resultCode = contentLists->resultCode;
+        if (resultOut != 0) {
+            if (contentLists->viewFlags.textRowVisibilityRequest != 0) {
+                *(u16 *)(resultOut + 2) = contentLists->previewCount;
             } else {
-                *(u16 *)(b + 2) = MenuWidget_GetContentPreviewSelectedIndex((u8 *)a);
+                *(u16 *)(resultOut + 2) = MenuWidget_GetContentPreviewSelectedIndex(contentLists);
             }
-            b[0] = v;
+            resultOut[0] = resultCode;
         }
-        a->value = 0;
-        if (v != 0) return 1;
+        contentLists->resultCode = 0;
+        if (resultCode != 0) return 1;
         break;
     }
     return 0;

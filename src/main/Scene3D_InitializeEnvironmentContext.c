@@ -1,8 +1,6 @@
-#include "types.h"
+#include "scene3d_environment_selection.h"
 
-typedef struct { u8 paletteVariantSelector, b, c, d, e, f, g, h; } Scene3DEnvironmentSelectionRecordView;
-typedef struct { u32 f0; u8 pad[4]; u8 entryCount; u8 p9[3]; Scene3DEnvironmentSelectionRecordView entries[1]; } Scene3DEnvironmentSelectionTableView;
-typedef struct { u8 paletteVariantSelector, b, c; } Scene3DEnvironmentSelectionKey;
+typedef struct { u8 paletteVariantSelector, requestKey, areaKey; } Scene3DEnvironmentSelectionKey;
 
 typedef struct {
     u8 p0[6];
@@ -13,7 +11,7 @@ typedef struct {
 } Scene3DEnvironmentLayerControlView;
 
 typedef struct {
-    u8 p0[4];
+    Scene3DEnvironmentSelectionTable *selectionTable;
     s16 defaultMinimumX, defaultMinimumY, defaultMaximumX, defaultMaximumY;
     u8 pc[4];
     s16 minimumX, minimumY, maximumX, maximumY;
@@ -21,7 +19,9 @@ typedef struct {
     u8 weatherTextureResourceId;
     u8 p39[7];
     u32 flags;
-    u8 p44[3];
+    u8 environmentState;
+    u8 selectionRecordIndex;
+    u8 pad46;
     u8 elementVertexOriginMode;
 } Scene3DEnvironmentInitializationPrefixView;
 
@@ -38,20 +38,20 @@ extern s32 Map_GetViewBounds(void *);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-BOOL Scene3D_InitializeEnvironmentContext(void *environmentContext, Scene3DEnvironmentSelectionTableView *selectionTable, Scene3DEnvironmentSelectionKey *selectionKey)
+BOOL Scene3D_InitializeEnvironmentContext(void *environmentContext, Scene3DEnvironmentSelectionTable *selectionTable, Scene3DEnvironmentSelectionKey *selectionKey)
 {
     s32 i;
     u32 defaultLayerColorMode;
     Scene3DEnvironmentLayerControlView *layer;
-    Scene3DEnvironmentSelectionRecordView *selectionRecord;
+    Scene3DEnvironmentSelectionRecord *selectionRecord;
     s32 selectionRecordCount;
 
     gScene3DEnvironmentContextPointerStorage = environmentContext;
     MI_CpuFill8(environmentContext, 0, 0x98);
     i = 0;
     defaultLayerColorMode = 0;
-    *(Scene3DEnvironmentSelectionTableView **)gScene3DEnvironmentContextPointerStorage = selectionTable;
-    ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x44] = 0;
+    gScene3DEnvironmentContextPointerStorage->selectionTable = selectionTable;
+    gScene3DEnvironmentContextPointerStorage->environmentState = 0;
     goto c0;
 b0:
     layer = &gScene3DEnvironmentContextPointerStorage->layers[i];
@@ -84,10 +84,10 @@ c0:
     selectionRecord = selectionTable->entries;
     goto c1;
 b1:
-    if (selectionKey->c == 0xff && selectionRecord->g != 0xff) goto nx;
-    if (selectionRecord->g != 0xff && selectionRecord->g != selectionKey->c) goto nx;
-    if (selectionRecord->paletteVariantSelector == selectionKey->paletteVariantSelector && selectionRecord->b == selectionKey->b) {
-        ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x45] = i;
+    if (selectionKey->areaKey == 0xff && selectionRecord->areaKey != 0xff) goto nx;
+    if (selectionRecord->areaKey != 0xff && selectionRecord->areaKey != selectionKey->areaKey) goto nx;
+    if (selectionRecord->paletteVariantSelector == selectionKey->paletteVariantSelector && selectionRecord->requestKey == selectionKey->requestKey) {
+        gScene3DEnvironmentContextPointerStorage->selectionRecordIndex = i;
         goto done;
     }
 nx:
@@ -97,7 +97,7 @@ c1:
     if (i < selectionRecordCount) goto b1;
 done:
     if (i >= selectionTable->entryCount) goto out;
-    ((u8 *)gScene3DEnvironmentContextPointerStorage)[0x44] = 1;
+    gScene3DEnvironmentContextPointerStorage->environmentState = 1;
     return 1;
 out:
     return 0;

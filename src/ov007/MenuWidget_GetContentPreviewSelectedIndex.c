@@ -1,18 +1,18 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-u32 MenuWidget_GetContentPreviewSelectedIndex(u8 *a)
+u32 MenuWidget_GetContentPreviewSelectedIndex(MenuWidgetContentLists *window)
 {
-    s16 *p;
-    u32 r;
-    if (a == 0) {
+    UiList *previewListState;
+    u32 selectedIndex;
+    if (window == 0) {
         return 0;
     }
-    p = *(s16 **)(a + 0x3f0);
-    if (p == 0) {
+    previewListState = window->previewList;
+    if (previewListState == 0) {
         return 0;
     }
-    if (p != 0) {
-        r = p[0x9e / 2] * (p[0xa6 / 2] + p[0xa4 / 2]) + (p[0xa8 / 2] + p[0xa2 / 2]);
+    if (previewListState != 0) {
+        selectedIndex = previewListState->columnCount * (previewListState->scrollRow + previewListState->cursorRow) + (previewListState->scrollColumn + previewListState->cursorColumn);
     }
-    return (u8)r;
+    return (u8)selectedIndex;
 }

@@ -1,7 +1,6 @@
-#include "types.h"
-typedef struct { u32 sizeBytes, b, c, d; } E;
-extern E gEfxFirstLoadRequestSize[];
+#include "efx_load_request.h"
+
 u32 Efx_GetLoadSize(u32 requestIndex)
 {
-    return gEfxFirstLoadRequestSize[requestIndex].sizeBytes;
+    return gEfxFirstLoadRequestInUse[requestIndex].sizeBytes;
 }

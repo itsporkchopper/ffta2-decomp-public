@@ -1,23 +1,14 @@
-#include "types.h"
-typedef struct UiCallbackElementAccess {
-    u8 pad[0xc];
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-    u32 callbackData;
-    void (*drawCallback)(u32, s32, s32, u32, struct UiCallbackElementAccess *, u32);
-    u8 callbackFlags;
-} UiCallbackElementAccess;
-void UiElement_InvokeDrawCallback(UiCallbackElementAccess *element, u32 renderContext)
+#include "ui_element.h"
+
+void UiElement_InvokeDrawCallback(UiCallbackElement *element, void *renderContext)
 {
-    s32 x = element->x;
-    s32 y = element->y;
+    s32 x = element->header.x;
+    s32 y = element->header.y;
     if (element->callbackFlags & 1) {
-        x = (s16)(x + element->width);
+        x = (s16)(x + element->header.width);
     }
     if (element->callbackFlags & 2) {
-        y = (s16)(y + element->height);
+        y = (s16)(y + element->header.height);
     }
     element->drawCallback(element->callbackData, x, y, 0, element, renderContext);
 }

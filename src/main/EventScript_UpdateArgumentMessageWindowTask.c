@@ -7,8 +7,7 @@ typedef struct {
     u32 titleSelector, revealDelayMode;
     u32 openSoundSuppressed : 1; u32 closeSoundSuppressed : 1; u32 b2 : 1; u32 textAdvanceInputSuppressed : 1; u32 choiceCancellationDisabled : 1; u32 pageAdvanceEnabled : 1;
 } EventArgumentMessageWindowParameters;
-typedef struct { u32 pad; u32 pad2; u32 windowId; u8 pad3[1]; u8 taskState; u8 pad4[2]; u16 argumentMessageMode; u16 primaryArgument; u8 secondaryArgument; u8 pad5; u16 customEventMessageIndex; } EventArgumentMessageTaskContextView;
-typedef struct { u32 pad; u32 pad2; EventArgumentMessageTaskContextView *context; } EventArgumentMessageTaskPrefixView;
+#include "event_script_task.h"
 extern void Text_SetPrimaryArgument(u32 argument);
 extern void Text_SetSecondaryArgument(u32 argument);
 extern u32 EventScript_GetResult();
@@ -17,28 +16,27 @@ extern void Text_ReleaseInlineItemIconResources(u32 iconSlotIndex);
 extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern u32 EventScript_GetMessageData(void);
 extern u32 EventScript_GetSecondaryResourceSection(void);
-extern void EventMessage_ReadRecord(u32 messageData, u32 b, u32 messageIndex, void *recordOut);
+extern void EventMessage_ReadRecord(u32 messageData, u32 unused, u32 messageIndex, void *recordOut);
 extern void Msg_CopyRecord(u32 messageId, void *recordOut);
 extern u32 Obj_CreateMessageWindow(void *windowParameters, void *messageRecord);
 extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(u32 windowId);
 extern void Obj_DestroyById(void *windowIdAddress);
-extern void EventScript_FinalizeTaskContext(EventArgumentMessageTaskPrefixView *task);
-void EventScript_UpdateArgumentMessageWindowTask(EventArgumentMessageTaskPrefixView *task)
+void EventScript_UpdateArgumentMessageWindowTask(TaskRecord *task)
 {
-    EventArgumentMessageTaskContextView *messageContext = task->context;
+    EventScriptTaskContext *messageContext = task->context;
     if (messageContext == 0) return;
-    switch (messageContext->taskState) {
+    switch (messageContext->state) {
     case 0:
-        if (messageContext->argumentMessageMode == 0 || messageContext->argumentMessageMode == 1 || messageContext->argumentMessageMode == 0x400) {
-            if (messageContext->primaryArgument == 0xffff) messageContext->primaryArgument = EventScript_GetResult();
-            messageContext->taskState = 3;
+        if (messageContext->argumentMessageWindow.argumentMessageMode == 0 || messageContext->argumentMessageWindow.argumentMessageMode == 1 || messageContext->argumentMessageWindow.argumentMessageMode == 0x400) {
+            if (messageContext->argumentMessageWindow.primaryArgument == 0xffff) messageContext->argumentMessageWindow.primaryArgument = EventScript_GetResult();
+            messageContext->state = 3;
             break;
         }
-        messageContext->taskState = 1;
+        messageContext->state = 1;
         break;
     case 3:
-        if (Text_LoadInlineItemIcon(messageContext->primaryArgument, 0) != 0) messageContext->taskState = 1;
+        if (Text_LoadInlineItemIcon(messageContext->argumentMessageWindow.primaryArgument, 0) != 0) messageContext->state = 1;
         break;
     case 1: {
         EventArgumentMessageWindowParameters windowParameters;
@@ -46,37 +44,37 @@ void EventScript_UpdateArgumentMessageWindowTask(EventArgumentMessageTaskPrefixV
         u32 one;
         u32 messageSelector = 0x909b;
         u16 argumentMessageMode;
-        argumentMessageMode = messageContext->argumentMessageMode;
+        argumentMessageMode = messageContext->argumentMessageWindow.argumentMessageMode;
         switch (argumentMessageMode) {
         case 0:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
-            Text_SetSecondaryArgument(messageContext->secondaryArgument);
-            if (messageContext->secondaryArgument != 1) messageSelector += 1;
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
+            Text_SetSecondaryArgument(messageContext->argumentMessageWindow.secondaryArgument);
+            if (messageContext->argumentMessageWindow.secondaryArgument != 1) messageSelector += 1;
             break;
         case 1:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
-            Text_SetSecondaryArgument(messageContext->secondaryArgument);
-            if (messageContext->secondaryArgument == 1) messageSelector += 2; else messageSelector += 3;
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
+            Text_SetSecondaryArgument(messageContext->argumentMessageWindow.secondaryArgument);
+            if (messageContext->argumentMessageWindow.secondaryArgument == 1) messageSelector += 2; else messageSelector += 3;
             break;
         case 2:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
             messageSelector += 5;
             break;
         case 3:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
             messageSelector += 6;
             break;
         case 4:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
             messageSelector += 4;
             break;
         case 0x400:
-            Text_SetPrimaryArgument(messageContext->primaryArgument);
-            Text_SetSecondaryArgument(messageContext->secondaryArgument);
-            messageSelector = messageContext->customEventMessageIndex;
+            Text_SetPrimaryArgument(messageContext->argumentMessageWindow.primaryArgument);
+            Text_SetSecondaryArgument(messageContext->argumentMessageWindow.secondaryArgument);
+            messageSelector = messageContext->argumentMessageWindow.customEventMessageIndex;
             break;
         }
-        if (messageContext->argumentMessageMode == 0x400) {
+        if (messageContext->argumentMessageWindow.argumentMessageMode == 0x400) {
             EventMessage_ReadRecord(EventScript_GetMessageData(), EventScript_GetSecondaryResourceSection(), messageSelector, messageRecordWords);
         } else {
             Msg_CopyRecord(messageSelector, messageRecordWords);
@@ -97,13 +95,13 @@ void EventScript_UpdateArgumentMessageWindowTask(EventArgumentMessageTaskPrefixV
         { u32 windowId = Obj_CreateMessageWindow(&windowParameters, messageRecordWords);
         messageContext->windowId = windowId;
         Obj_RequestOpenById(windowId); }
-        messageContext->taskState = 2;
+        messageContext->state = 2;
         break;
     }
     case 2:
         switch (Obj_GetStateById(messageContext->windowId)) {
         case 5: Obj_DestroyById(&messageContext->windowId); break;
-        case 6: messageContext->taskState = 4; break;
+        case 6: messageContext->state = 4; break;
         }
         break;
     case 4:

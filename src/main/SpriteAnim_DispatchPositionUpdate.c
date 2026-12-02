@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void SpriteAnim_UpdateInstancePositions(void *a, s32 b);
+extern void SpriteAnim_UpdateInstancePositions(void *animation, s32 b);
 
-s32 SpriteAnim_DispatchPositionUpdate(void *animation, void (*positionCallback)(void *, s32), s32 c)
+s32 SpriteAnim_DispatchPositionUpdate(void *animation, void (*positionCallback)(void *, s32), s32 positionUpdateArgument)
 {
     if (positionCallback == 0) {
-        SpriteAnim_UpdateInstancePositions(animation, c);
+        SpriteAnim_UpdateInstancePositions(animation, positionUpdateArgument);
     } else {
-        positionCallback(animation, c);
+        positionCallback(animation, positionUpdateArgument);
     }
     return 1;
 }

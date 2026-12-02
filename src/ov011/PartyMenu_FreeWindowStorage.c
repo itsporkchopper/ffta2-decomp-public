@@ -1,11 +1,11 @@
-#include "types.h"
+#include "party_menu.h"
 
 extern void Mem_Free(void *);
 
-s32 PartyMenu_FreeWindowStorage(u8 *self) {
-    if (*(void **)(self + 0x218) != 0) {
-        Mem_Free(*(void **)(self + 0x218));
-        *(void **)(self + 0x218) = 0;
+s32 PartyMenu_FreeWindowStorage(PartyMenuListWindow *self) {
+    if (self->rowStorage != 0) {
+        Mem_Free(self->rowStorage);
+        self->rowStorage = 0;
     }
     return 0;
 }

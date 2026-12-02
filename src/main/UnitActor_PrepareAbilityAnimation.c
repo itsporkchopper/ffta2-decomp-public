@@ -1,36 +1,35 @@
-#include "types.h"
-typedef struct { u8 pad[2]; u16 h2; } K;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
-extern K *AbilityEntry_GetData(s32 k);
-extern u32 UnitActor_ResolveActionAnimation(u8 *o, s32 op, u32 id, s32 mode, u16 *a, u16 *b);
-extern u8 *UnitActor_GetUnit(u8 *o);
-extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
-extern void UnitActor_PreloadAnimation(u32 a, u8 *o, u32 r, s32 z);
-extern void UnitActor_RequestCachedAnimationLayerChangeDefault(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
-extern void UnitActor_SetCachedAnimationLayerItemPaletteOffset(u8 *o, u32 r, u32 id, s32 i, BOOL f);
-u32 UnitActor_PrepareAbilityAnimation(u32 a, u8 *o, u32 id, s32 k, s32 unused, s32 *out, V *v)
+#include "ability_data.h"
+#include "unit_actor.h"
+typedef struct { u8 pad[0xc]; void (*yield)(s32); } TaskYieldPrefixView;
+extern u32 UnitActor_ResolveActionAnimation(u8 *actor, s32 animationSelector, u32 itemId, s32 mode, u16 *layerResourceIdOut, u16 *layerAnimationIdOut);
+extern u8 *UnitActor_GetUnit(u8 *actor);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern void UnitActor_PreloadAnimation(u32 manager, u8 *actor, u32 animationId, s32 z);
+extern void UnitActor_RequestCachedAnimationLayerChangeDefault(u32 manager, u8 *actor, s32 layerIndex, u32 cachedAnimationId, u32 replacementResourceId, u32 replacementAnimationId, s32 z);
+extern void UnitActor_SetCachedAnimationLayerItemPaletteOffset(u8 *actor, u32 animationId, u32 itemId, s32 i, BOOL f);
+u32 UnitActor_PrepareAbilityAnimation(u32 actorManager, u8 *unitActor, u32 itemId, s32 abilityId, s32 unused, s32 *animationLayerChangeIssuedOut, TaskYieldPrefixView *yieldTask)
 {
-    u16 he;
-    u16 hc;
-    u32 r = 0;
-    K *kk;
-    *out = 0;
-    if (k == 0) return 0xff;
-    kk = AbilityEntry_GetData(k);
-    if (kk == 0) return 0xff;
-    r = UnitActor_ResolveActionAnimation(o, kk->h2, id, 1, &he, &hc);
-    if (r == 0xff) return 0xff;
-    if ((u16)(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
-        if (r == 0x36) r = 7;
+    u16 layerResourceId;
+    u16 layerAnimationId;
+    u32 animationId = 0;
+    AbilityEntryData *abilityEntry;
+    *animationLayerChangeIssuedOut = 0;
+    if (abilityId == 0) return 0xff;
+    abilityEntry = AbilityEntry_GetData(abilityId);
+    if (abilityEntry == 0) return 0xff;
+    animationId = UnitActor_ResolveActionAnimation(unitActor, abilityEntry->castAnimationId, itemId, 1, &layerResourceId, &layerAnimationId);
+    if (animationId == 0xff) return 0xff;
+    if ((u16)(Unit_ResolveSpriteResource((u32)UnitActor_GetUnit(unitActor), 0) + 0xff86) <= 1) {
+        if (animationId == 0x36) animationId = 7;
     }
-    UnitActor_PreloadAnimation(a, o, r, 0);
-    if (he != 0) {
-        UnitActor_RequestCachedAnimationLayerChangeDefault(a, o, 1, r, (u32)he, (u32)hc, 0);
-        *out = 1;
-        v->cb(1);
+    UnitActor_PreloadAnimation(actorManager, unitActor, animationId, 0);
+    if (layerResourceId != 0) {
+        UnitActor_RequestCachedAnimationLayerChangeDefault(actorManager, unitActor, 1, animationId, (u32)layerResourceId, (u32)layerAnimationId, 0);
+        *animationLayerChangeIssuedOut = 1;
+        yieldTask->yield(1);
     }
-    if (id != 0 && he != 0) {
-        UnitActor_SetCachedAnimationLayerItemPaletteOffset(o, r, id, 1, (*(u16 *)(o + 0xda) & 4) != 0);
+    if (itemId != 0 && layerResourceId != 0) {
+        UnitActor_SetCachedAnimationLayerItemPaletteOffset(unitActor, animationId, itemId, 1, (((UnitActor *)unitActor)->flags & 4) != 0);
     }
-    return r;
+    return animationId;
 }

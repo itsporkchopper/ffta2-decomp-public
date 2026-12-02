@@ -10,39 +10,39 @@ typedef struct {
 typedef struct {
     Item item[0x90];
     u8 idx[0x90];
-    s16 cnt;
+    s16 rowCount;
     s16 h992;
     s16 h994;
     s16 h996;
-} Ent;
+} PartyMenuBankedItemBankView;
 
 typedef struct {
     s8 cur;
-    s8 n;
+    s8 bankCount;
     u8 b2;
     u8 b3;
     u16 h4;
     u16 h6;
-    Ent e[1];
-} Tab;
+    PartyMenuBankedItemBankView banks[1];
+} PartyMenuBankedItemStateView;
 
 typedef struct {
     u8 pad0[0x218];
-    Tab *tab;
-} Self;
+    PartyMenuBankedItemStateView *bankedItemState;
+} PartyMenuBankedListWindowAccess;
 
 #pragma opt_strength_reduction off
-s32 PartyMenu_CountNonemptyBanks(Self *self) {
-    Tab *t = self->tab;
-    s32 r = 0;
+s32 PartyMenu_CountNonemptyBanks(PartyMenuBankedListWindowAccess *self) {
+    PartyMenuBankedItemStateView *bankedItemState = self->bankedItemState;
+    s32 nonemptyBankCount = 0;
     s32 i = 0;
     goto cond;
 body:
-    if (t->e[i].cnt > 0) {
-        r++;
+    if (bankedItemState->banks[i].rowCount > 0) {
+        nonemptyBankCount++;
     }
     i++;
 cond:
-    if (i < ((volatile Tab *)t)->n) goto body;
-    return r;
+    if (i < ((volatile PartyMenuBankedItemStateView *)bankedItemState)->bankCount) goto body;
+    return nonemptyBankCount;
 }

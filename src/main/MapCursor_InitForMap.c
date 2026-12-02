@@ -1,7 +1,7 @@
 #include "types.h"
 extern void Map_GetTileBounds(u8 *out);
 extern void Map_GetViewBounds(s16 *out);
-extern s32 MapCursor_IsTileSelectable(u32 a, u32 b);
+extern s32 MapCursor_IsTileSelectable(u32 rawTileX, u32 rawTileY);
 void MapCursor_InitForMap(u8 *cursor) {
     u8 tileBounds[4];
     s16 viewBounds[4];

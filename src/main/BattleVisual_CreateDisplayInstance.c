@@ -4,7 +4,7 @@ extern BattleDisplayInstanceSlotPrefixView *BattleVisual_FindUnusedDisplayInstan
 extern s32 Graphics_CalculateDisplayPaletteBufferSize(u32, u32);
 extern s32 Heap_AllocById(s32, s32);
 extern u32 Graphics_CalculateDisplayInstanceStorageSize(u32, u32);
-extern void *Mem_AllocHeap5Tail(void);
+extern void *Mem_AllocHeap5Tail(s32 size);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Graphics_BuildDisplayInstanceNodes(void *, s32);
 extern void BattleVisual_PrependActiveDisplay(void *, BattleDisplayInstanceSlotPrefixView *);
@@ -29,7 +29,7 @@ BattleDisplayInstanceSlotPrefixView *BattleVisual_CreateDisplayInstance(u8 *disp
     displaySlot->animationTimeBits = 0;
     displaySlot->animationTimeStep = 0.016666668f;
     instanceStorageByteCount = Graphics_CalculateDisplayInstanceStorageSize(animationResourceAddress, displayResourceAddress);
-    displaySlot->displayInstance = Mem_AllocHeap5Tail();
+    displaySlot->displayInstance = Mem_AllocHeap5Tail(instanceStorageByteCount);
     MI_CpuFill8(displaySlot->displayInstance, 0, instanceStorageByteCount);
     displaySlot->displayInstance->f4 = animationResourceAddress;
     displaySlot->displayInstance->f0 = displayResourceAddress;

@@ -1,5 +1,7 @@
-extern void Efx_ClearSpriteSequenceResourcePayload(void);
+struct EfxSpriteSequenceReleaseView;
+extern void Efx_ClearSpriteSequenceResourcePayload(struct EfxSpriteSequenceReleaseView *sequenceResource);
 
-void Efx_ReleaseSpriteSequenceResourcePayloadThunk(void) {
-    Efx_ClearSpriteSequenceResourcePayload();
+void Efx_ReleaseSpriteSequenceResourcePayloadThunk(struct EfxSpriteSequenceReleaseView *sequenceResource)
+{
+    Efx_ClearSpriteSequenceResourcePayload(sequenceResource);
 }

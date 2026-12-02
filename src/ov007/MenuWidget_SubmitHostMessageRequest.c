@@ -1,44 +1,45 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 typedef struct {
-    u32 f0, f4, f8, fc;
-    s16 f10, f12;
-    u32 f14, f18, f1c;
+    u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle;
+    s16 xPlacementOperand, yPlacementOperand;
+    u32 f14, titleSelector, revealDelayMode;
     u32 a : 3;
-    u32 b : 1;
+    u32 textAdvanceInputSuppressed : 1;
     u32 x : 1;
-    u32 c : 1;
+    u32 pageAdvanceEnabled : 1;
     u32 c2 : 1;
     u32 pad : 25;
-    s16 f24, f26;
-    u32 f28, f2c;
+    s16 messageId, f26;
+    u32 host, f2c;
     u32 d : 2;
     u32 e : 1;
     u32 pad2 : 29;
-} S;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 UiWindow_CreateMessageRequest(void *p);
-extern void UiWindow_OpenRequest(void);
-void MenuWidget_SubmitHostMessageRequest(u8 *a, u16 b)
+} MenuWidgetHostMessageRequestStorage;
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void *UiWindow_CreateMessageRequest(u32 requestCreationData);
+struct UiRequestOpenStatePrefixView;
+extern void UiWindow_OpenRequest(struct UiRequestOpenStatePrefixView *request);
+void MenuWidget_SubmitHostMessageRequest(MenuWidgetMessageRequestHost *host, u16 messageId)
 {
-    S s;
-    MI_CpuFill8(&s, 0, 0x34);
-    s.f28 = (u32)a;
-    s.f24 = b;
-    s.e = 1;
-    MI_CpuFill8(&s, 0, 0x24);
-    s.f0 = 1;
-    s.f4 = 0;
-    s.fc = 0;
-    s.f1c = 1;
-    s.f10 = 0x7fff;
-    s.f12 = 0x7fff;
-    s.f8 = 1;
-    s.f0 = 1;
-    s.b = 1;
-    s.b = 0;
-    s.c = 1;
-    s.c2 = 1;
-    s.f18 = 0;
-    *(u32 *)(a + 0x88) = UiWindow_CreateMessageRequest(&s);
-    UiWindow_OpenRequest();
+    MenuWidgetHostMessageRequestStorage requestStorage;
+    MI_CpuFill8(&requestStorage, 0, 0x34);
+    requestStorage.host = (u32)host;
+    requestStorage.messageId = messageId;
+    requestStorage.e = 1;
+    MI_CpuFill8(&requestStorage, 0, 0x24);
+    requestStorage.sizeMode = 1;
+    requestStorage.verticalAnchorMode = 0;
+    requestStorage.frameStyle = 0;
+    requestStorage.revealDelayMode = 1;
+    requestStorage.xPlacementOperand = 0x7fff;
+    requestStorage.yPlacementOperand = 0x7fff;
+    requestStorage.transitionMode = 1;
+    requestStorage.sizeMode = 1;
+    requestStorage.textAdvanceInputSuppressed = 1;
+    requestStorage.textAdvanceInputSuppressed = 0;
+    requestStorage.pageAdvanceEnabled = 1;
+    requestStorage.c2 = 1;
+    requestStorage.titleSelector = 0;
+    host->messageRequest = (u32)UiWindow_CreateMessageRequest((u32)&requestStorage);
+    UiWindow_OpenRequest((struct UiRequestOpenStatePrefixView *)host->messageRequest);
 }

@@ -3,15 +3,15 @@
 typedef struct { u32 f0; u16 f4; u16 f6; u32 f8; u32 fc; } T;
 
 extern void MIi_CpuClear32(s32 v, void *dst, u32 n);
-extern s32 WMi_StartMP(s32 a, u32 b, s32 c, u32 d, u16 e, void *f);
+extern s32 WMi_StartMP(s32 callbackAddress, u32 receiveBuffer, s32 receiveBufferSize, u32 sendBuffer, u16 sendBufferSize, void *source);
 
-s32 WM_StartMP(s32 a, u32 b, s32 c, u32 d, u16 e, u16 f)
+s32 WM_StartMP(s32 callbackAddress, u32 receiveBuffer, s32 receiveBufferSize, u32 sendBuffer, u16 sendBufferSize, u16 f)
 {
-    T t;
+    T mpParameters;
 
-    MIi_CpuClear32(0, &t, 0x10);
-    t.f0 = 3;
-    t.f4 = f;
-    t.f6 = f;
-    return WMi_StartMP(a, b, c, d, e, &t);
+    MIi_CpuClear32(0, &mpParameters, 0x10);
+    mpParameters.f0 = 3;
+    mpParameters.f4 = f;
+    mpParameters.f6 = f;
+    return WMi_StartMP(callbackAddress, receiveBuffer, receiveBufferSize, sendBuffer, sendBufferSize, &mpParameters);
 }

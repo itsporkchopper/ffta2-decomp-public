@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void MenuGraphics_IsSubDisplaySetupTaskComplete(void);
+extern s32 MenuGraphics_IsSubDisplaySetupTaskComplete(void);
 
-void EventScript_IsSubDisplaySetupComplete(void)
+s32 EventScript_IsSubDisplaySetupComplete(void)
 {
-    MenuGraphics_IsSubDisplaySetupTaskComplete();
+    return MenuGraphics_IsSubDisplaySetupTaskComplete();
 }

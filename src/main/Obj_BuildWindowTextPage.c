@@ -1,4 +1,4 @@
-#include "types.h"
+#include "save_data.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -16,7 +16,7 @@ typedef struct WindowTextControlEntry { s32 kind; s16 argument; u8 rowIndex; u8 
 typedef struct WindowPageBuildStateView {
     u8 *window; s16 remainingBufferByteCount; u8 pad6[2]; void *remainingTextBuffer; void *nextPageCursor; s32 pageAdvanceMode; u8 pad14[8]; s32 revealDelayMode; u8 controlEntryCount;
     u8 pad21[3]; WindowTextControlEntry controlEntries[16];
-    u8 pada4[8]; s16 ac[24];
+    u8 pada4[8]; s16 choiceTextObjectIds[24];
     u32 ownsRemainingTextBuffer : 1;
 } WindowPageBuildStateView;
 
@@ -28,16 +28,16 @@ extern u8 *Text_ResolveSubstitution(u32 substitutionId, s32 *out);
 extern u32 Text_GetLineLength(u8 *encodedText);
 extern s32 HitRects_InitIndexedStorage(s32 storageIndex);
 extern s32 FX_ModS32(s32 dividend, s32 divisor);
-extern u32 *SaveData_GetMenuOptionFlags(void);
+extern SaveMenuOptionFlags *SaveData_GetMenuOptionFlags(void);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 extern void MI_CpuCopy8(void *source, void *destination, s32 byteCount);
 extern void *Mem_AllocSigned(s32 heap, s32 signedSize);
 extern void Mem_FreeThunk(void *allocation);
-extern s32 Text_GetLineWidth(void *encodedText, s32 v);
+extern s32 Text_GetLineWidth(void *encodedText, s32 unused);
 extern void Text_Copy(void *destination, void *source);
 extern s32 TextObject_CreateWithGlyphUpload(void *textParameters);
 extern s32 TextObject_CreateWithLinearGlyphUpload(void *textParameters);
-extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 id, s32 paletteOffset);
+extern void TextObject_SetAllGlyphPaletteOffsetsById(s32 textObjectId, s32 paletteOffset);
 extern void TextObject_OffsetGlyphXPositionsById(s32 id, s32 firstGlyphIndex, s32 offsetPixels);
 extern void TextObject_SetIdArrayPosition(void *ids, s32 textObjectCount, s32 positionX, s32 positionY);
 extern void TextObject_TranslateIdArray(void *ids, s32 textObjectCount, s32 deltaX, s32 deltaY);
@@ -146,7 +146,7 @@ inner_body:
             rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
             switch (pageState->revealDelayMode) {
             case 0:
-                if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+                if (SaveData_GetMenuOptionFlags()->textRevealDelay == 1) rowRevealDelays[rowByteCount] = 2;
                 else rowRevealDelays[rowByteCount] = 0;
                 break;
             case 1:
@@ -212,7 +212,7 @@ plain:
     rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
     switch (pageState->revealDelayMode) {
     case 0:
-        if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+        if (SaveData_GetMenuOptionFlags()->textRevealDelay == 1) rowRevealDelays[rowByteCount] = 2;
         else rowRevealDelays[rowByteCount] = 0;
         break;
     case 1:
@@ -225,7 +225,7 @@ plain:
         rowPaletteOffsets[rowByteCount] = currentPaletteOffset;
         switch (pageState->revealDelayMode) {
         case 0:
-            if ((((*SaveData_GetMenuOptionFlags()) << 30) >> 31) == 1) rowRevealDelays[rowByteCount] = 2;
+            if (SaveData_GetMenuOptionFlags()->textRevealDelay == 1) rowRevealDelays[rowByteCount] = 2;
             else rowRevealDelays[rowByteCount] = 0;
             break;
         case 1:
@@ -356,7 +356,7 @@ inner_exit:
     ent_cond:
         if (j < pageState->controlEntryCount) goto ent_body;
         if (choiceBlockActive == 1) {
-            pageState->ac[(u8)(U8(pageState, 0xa4) - remainingChoiceRows - 1)] = textObjectId;
+            pageState->choiceTextObjectIds[(u8)(U8(pageState, 0xa4) - remainingChoiceRows - 1)] = textObjectId;
             if (((U32(window, 0x270) << 24) >> 31) == 1) {
                 if (choiceAlignedX == 0) {
                     choiceAlignedX = rowParameters.positionX;

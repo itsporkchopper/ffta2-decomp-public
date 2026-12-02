@@ -1,4 +1,4 @@
-#include "types.h"
+#include "ui_object.h"
 
 typedef struct UiRenderContextAccess {
     u8 m[0x38];
@@ -13,25 +13,14 @@ typedef struct UiAncestorRenderEntry {
     UiRenderContextAccess context;
 } UiAncestorRenderEntry;
 
-typedef struct UiObjectRenderTreeAccess {
-    u8 pad0[4];
-    struct UiObjectRenderTreeAccess *parent;
-    u8 pad8[0x10];
-    u8 childCount;
-    u8 pad19[0x52];
-    u8 treeSelector;
-    u8 pad6c[0xc];
-    u32 g0 : 2;
-    u32 visible : 1;
-} UiObjectRenderTreeAccess;
 
-typedef struct { UiObjectRenderTreeAccess *registeredObjects[0x1c]; UiObjectRenderTreeAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
-extern UiObjectRegistryAccess (gUiObjectRegistry);
+
+extern UiObjRegistry (gUiObjectRegistry);
 extern void MTX_Identity43_(UiRenderContextAccess *matrix);
 extern void MI_Copy48B(UiRenderContextAccess *source, UiRenderContextAccess *destination);
-extern UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderTreeAccess *object, UiRenderContextAccess *parentContext);
-extern UiObjectRenderTreeAccess *UiObj_StepPreorderCursor(UiObjectRenderTreeAccess *cursor, UiObjectRenderTreeAccess **visitedObjectOut);
+extern UiRenderContextAccess *UiObj_RenderWithContext(UiObj *object, UiRenderContextAccess *parentContext);
+extern UiObj *UiObj_StepPreorderCursor(UiObj *cursor, UiObj **visitedObjectOut);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -39,16 +28,16 @@ extern UiObjectRenderTreeAccess *UiObj_StepPreorderCursor(UiObjectRenderTreeAcce
 void UiObj_RenderMatchingRootTrees(u32 selector)
 {
     UiAncestorRenderEntry ancestorContexts[4];
-    UiObjectRenderTreeAccess *visitedObject;
+    UiObj *visitedObject;
     s32 registryIndex;
-    UiObjectRenderTreeAccess *object;
+    UiObj *object;
     s32 ancestorContextIndex;
     s32 cursorChanged;
     signed long contextCount;
     UiRenderContextAccess *rootContext;
     s32 parentContextIndex;
     UiRenderContextAccess *renderedRootContext;
-    UiObjectRenderTreeAccess *cursor;
+    UiObj *cursor;
     UiRenderContextAccess *savedRootContext;
     UiRenderContextAccess *renderedContext;
     ancestorContexts[0].ownerObject = (void *)0;

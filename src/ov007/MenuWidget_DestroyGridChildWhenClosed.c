@@ -1,16 +1,16 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern BOOL MenuWidget_GetGridObjectCloseFlag(u32 a);
-extern void UiObj_Destroy(u32 a);
+extern BOOL MenuWidget_GetGridObjectCloseFlag(MenuWidgetObject *gridObject);
+extern void UiObj_Destroy(MenuWidgetObject *object);
 
-u32 MenuWidget_DestroyGridChildWhenClosed(u32 a)
+MenuWidgetObject *MenuWidget_DestroyGridChildWhenClosed(MenuWidgetObject *childObject)
 {
-    if (a == 0) {
+    if (childObject == 0) {
         return 0;
     }
-    if (MenuWidget_GetGridObjectCloseFlag(a) == 0) {
-        return a;
+    if (MenuWidget_GetGridObjectCloseFlag(childObject) == 0) {
+        return childObject;
     }
-    UiObj_Destroy(a);
+    UiObj_Destroy(childObject);
     return 0;
 }

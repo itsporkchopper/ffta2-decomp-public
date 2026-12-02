@@ -1,13 +1,13 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern s32 MenuWidget_FindEntryGridCellIndex(void *s, u32 id);
-extern void MenuWidget_SetIconGridSelectionIndex(void *o, s32 i);
-extern u32 MenuWidget_SelectGridCell(void *s, s32 i, u32 f);
+extern s32 MenuWidget_FindEntryGridCellIndex(MenuWidgetEntryGrid *grid, u32 entryId);
+extern void MenuWidget_SetIconGridSelectionIndex(MenuWidgetMaskedIconList *iconGrid, s32 cellIndex);
+extern u32 MenuWidget_SelectGridCell(MenuWidgetEntryGrid *grid, s32 cellIndex, u32 f);
 
-u32 MenuWidget_SelectGridEntryById(u8 *s, u32 id)
+u32 MenuWidget_SelectGridEntryById(MenuWidgetEntryGrid *grid, u32 entryId)
 {
-    s32 i = MenuWidget_FindEntryGridCellIndex(s, id);
-    if (i == -1) return 0;
-    MenuWidget_SetIconGridSelectionIndex(*(void **)(s + 0x720), i);
-    return MenuWidget_SelectGridCell(s, i, 1);
+    s32 cellIndex = MenuWidget_FindEntryGridCellIndex(grid, entryId);
+    if (cellIndex == -1) return 0;
+    MenuWidget_SetIconGridSelectionIndex(grid->maskedIconList, cellIndex);
+    return MenuWidget_SelectGridCell(grid, cellIndex, 1);
 }

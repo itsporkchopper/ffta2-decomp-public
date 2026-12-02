@@ -1,27 +1,26 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
-typedef struct S { u8 pad[0x158]; s32 v; } S;
-extern S *gAuctionSub;
+typedef struct AuctionSubTaskView { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionSubTaskView;
+extern AuctionSubState *gAuctionSub;
 extern void Sound_PlayMenuEffect(s32);
 
-void AuctionSub_ApplyDisplayedValueDeduction(C *c, s32 a, s32 b)
+void AuctionSub_ApplyDisplayedValueDeduction(AuctionSubTaskView *task, s32 remainingDeduction, s32 deductionPerStep)
 {
 w:
-    if (a != 0) {
-        s32 d = a - b;
-        if (d >= 0) {
-            gAuctionSub->v -= b;
-            a = d;
-            c->cb(1);
+    if (remainingDeduction != 0) {
+        s32 remainingAfterStep = remainingDeduction - deductionPerStep;
+        if (remainingAfterStep >= 0) {
+            gAuctionSub->availableBalance -= deductionPerStep;
+            remainingDeduction = remainingAfterStep;
+            task->yieldCallback(1);
             goto w;
         } else {
-            gAuctionSub->v -= a;
-            c->cb(1);
-            a = 0;
+            gAuctionSub->availableBalance -= remainingDeduction;
+            task->yieldCallback(1);
+            remainingDeduction = 0;
             goto w;
         }
     }
     Sound_PlayMenuEffect(0x15);
-    c->cb(8);
+    task->yieldCallback(8);
 }

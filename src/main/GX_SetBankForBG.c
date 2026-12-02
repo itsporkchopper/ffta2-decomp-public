@@ -5,11 +5,11 @@ extern void GX_VRAMCNT_SetLCDC_(u32);
 
 #define R(a) (*(volatile u8 *)(a))
 
-void GX_SetBankForBG(s32 m)
+void GX_SetBankForBG(s32 bankMask)
 {
-    gGXState[0] = ~m & (gGXState[0] | gGXState[1]);
-    gGXState[1] = m;
-    switch (m) {
+    gGXState[0] = ~bankMask & (gGXState[0] | gGXState[1]);
+    gGXState[1] = bankMask;
+    switch (bankMask) {
     case 8:
         R(0x4000243) = 0x81;
         break;

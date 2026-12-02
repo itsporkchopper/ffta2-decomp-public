@@ -1,7 +1,6 @@
-#include "types.h"
-typedef struct { u32 f0; u8 *f4; u32 f8, fc, paletteByteCount; u8 *paletteData; s32 paletteOffset; u32 f1c, f20; } O;
-extern void TransferQueue_Push(u32 a, u32 b, u8 *c, u32 d);
-void MenuGraphics_QueueSubObjPalette(O *palette)
+#include "menu_graphics_resource.h"
+extern void TransferQueue_Push(u32 transferKind, u32 destination, u8 *sourceBuffer, u32 byteCount);
+void MenuGraphics_QueueSubObjPalette(MenuGraphicsPaletteResource *palette)
 {
     if (palette->paletteOffset != -1) {
         return;

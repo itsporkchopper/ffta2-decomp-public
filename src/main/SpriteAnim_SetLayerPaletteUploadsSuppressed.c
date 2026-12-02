@@ -1,12 +1,10 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-typedef struct { u8 b[0x44]; } E;
-
-void SpriteAnim_SetLayerPaletteUploadsSuppressed(u8 *animation, s32 layerIndex, s32 suppressed)
+void SpriteAnim_SetLayerPaletteUploadsSuppressed(SpriteAnimation *animation, s32 layerIndex, s32 suppressed)
 {
     if (suppressed != 0) {
-        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) |= 0x20;
+        animation->layers[layerIndex].layerFlags |= SPRITE_ANIMATION_LAYER_FLAG_NO_PALETTE_UPLOADS;
     } else {
-        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) &= ~0x20;
+        animation->layers[layerIndex].layerFlags &= ~SPRITE_ANIMATION_LAYER_FLAG_NO_PALETTE_UPLOADS;
     }
 }

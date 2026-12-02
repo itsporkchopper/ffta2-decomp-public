@@ -1,20 +1,23 @@
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#include "types.h"
-typedef struct { u8 pad[0x24]; u8 sub[0x5a]; s16 f7e; } P;
-typedef struct { u32 pad[6]; P *f18; } G;
-extern G gUiWindows;
+#include "ui_object.h"
+typedef struct {
+    UiObj base;
+    u8 unk_7c[0x2]; s16 fixedPointValue;
+} UiFixedPointValueWindowPrefixView;
+typedef struct { u32 pad[6]; UiFixedPointValueWindowPrefixView *fixedPointValueWindow; } UiWindowsRegistryPrefixView;
+extern UiWindowsRegistryPrefixView gUiWindows;
 extern void *UiElement_FindById(void *, u32);
 extern void UiNumber_UpdateDigitImages(void *, u32, u32, u32, s32);
-void UiWindow_SetFixedPointValue(s32 a)
+void UiWindow_SetFixedPointValue(s32 fixedPointValue)
 {
-    s32 r5;
-    if (gUiWindows.f18 == 0) return;
-    gUiWindows.f18->f7e = a;
-    if (a < 0) a = 0;
-    r5 = a / 16;
-    if (r5 > 99) r5 = 99;
-    UiNumber_UpdateDigitImages(UiElement_FindById(gUiWindows.f18->sub, 2), 3, 2, 0, r5);
-    r5 = (a % 16 * 10) / 16;
-    UiNumber_UpdateDigitImages(UiElement_FindById(gUiWindows.f18->sub, 5), 3, 1, 0, r5);
+    s32 displayedNumber;
+    if (gUiWindows.fixedPointValueWindow == 0) return;
+    gUiWindows.fixedPointValueWindow->fixedPointValue = fixedPointValue;
+    if (fixedPointValue < 0) fixedPointValue = 0;
+    displayedNumber = fixedPointValue / 16;
+    if (displayedNumber > 99) displayedNumber = 99;
+    UiNumber_UpdateDigitImages(UiElement_FindById(&gUiWindows.fixedPointValueWindow->base.elementStorage, 2), 3, 2, 0, displayedNumber);
+    displayedNumber = (fixedPointValue % 16 * 10) / 16;
+    UiNumber_UpdateDigitImages(UiElement_FindById(&gUiWindows.fixedPointValueWindow->base.elementStorage, 5), 3, 1, 0, displayedNumber);
 }

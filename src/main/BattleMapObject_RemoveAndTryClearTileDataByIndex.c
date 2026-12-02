@@ -1,16 +1,16 @@
-#include "types.h"
+#include "save_data.h"
 
-extern s32 BattleMapObject_GetActiveTileDataByIndex();
-extern void BattleMapObject_UnlinkByTileData(void);
-extern void BattleMapObject_TryClearTileData(s32 a);
+extern SaveMapObjectTileData *BattleMapObject_GetActiveTileDataByIndex(s32 recordIndex);
+extern void BattleMapObject_UnlinkByTileData(SaveMapObjectTileData *tileData);
+extern void BattleMapObject_TryClearTileData(void *tileData);
 
-void BattleMapObject_RemoveAndTryClearTileDataByIndex(void)
+void BattleMapObject_RemoveAndTryClearTileDataByIndex(s32 recordIndex)
 {
-    s32 r = BattleMapObject_GetActiveTileDataByIndex();
+    SaveMapObjectTileData *tileData = BattleMapObject_GetActiveTileDataByIndex(recordIndex);
 
-    if (r == 0) {
+    if (tileData == 0) {
         return;
     }
-    BattleMapObject_UnlinkByTileData();
-    BattleMapObject_TryClearTileData(r);
+    BattleMapObject_UnlinkByTileData(tileData);
+    BattleMapObject_TryClearTileData(tileData);
 }

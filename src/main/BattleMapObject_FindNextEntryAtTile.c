@@ -1,18 +1,17 @@
-#include "types.h"
-typedef struct { u32 a : 4; u32 b : 4; } W;
+#include "save_data.h"
 extern void *BattleMapObject_GetNextEntry(void *);
-extern W *BattleMapObject_GetTileData(void *);
-void *BattleMapObject_FindNextEntryAtTile(void *o, u32 a, u32 b)
+extern SaveMapObjectTileData *BattleMapObject_GetTileData(void *);
+void *BattleMapObject_FindNextEntryAtTile(void *mapObjectEntry, u32 tileX, u32 tileY)
 {
-    void *p = BattleMapObject_GetNextEntry(o);
+    void *candidateEntry = BattleMapObject_GetNextEntry(mapObjectEntry);
     goto cond;
 body:
     {
-        W *w = BattleMapObject_GetTileData(p);
-        if (a == w->a && b == w->b) return p;
+        SaveMapObjectTileData *tileData = BattleMapObject_GetTileData(candidateEntry);
+        if (tileX == tileData->tileX && tileY == tileData->tileY) return candidateEntry;
     }
-    p = BattleMapObject_GetNextEntry(p);
+    candidateEntry = BattleMapObject_GetNextEntry(candidateEntry);
 cond:
-    if (p != 0) goto body;
+    if (candidateEntry != 0) goto body;
     return 0;
 }

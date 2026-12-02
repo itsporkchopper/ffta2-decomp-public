@@ -2,33 +2,33 @@
 
 extern u32 PM_SendUtilityCommandAsync(u32, u32, u32);
 
-u32 PM_SetBackLightAsync(u32 a, u32 b, u32 c, u32 d)
+u32 PM_SetBackLightAsync(u32 lightIndex, u32 enable, u32 callback, u32 callbackArg)
 {
-    u32 v = 0;
-    if (a == 0) {
-        if (b == 1) {
-            v = 6;
+    u32 command = 0;
+    if (lightIndex == 0) {
+        if (enable == 1) {
+            command = 6;
         }
-        if (b == 0) {
-            v = 7;
+        if (enable == 0) {
+            command = 7;
         }
-    } else if (a == 1) {
-        if (b == 1) {
-            v = 4;
+    } else if (lightIndex == 1) {
+        if (enable == 1) {
+            command = 4;
         }
-        if (b == 0) {
-            v = 5;
+        if (enable == 0) {
+            command = 5;
         }
-    } else if (a == 2) {
-        if (b == 1) {
-            v = 8;
+    } else if (lightIndex == 2) {
+        if (enable == 1) {
+            command = 8;
         }
-        if (b == 0) {
-            v = 9;
+        if (enable == 0) {
+            command = 9;
         }
     }
-    if (v == 0) {
+    if (command == 0) {
         return 0xffff;
     }
-    return PM_SendUtilityCommandAsync(v, c, d);
+    return PM_SendUtilityCommandAsync(command, callback, callbackArg);
 }

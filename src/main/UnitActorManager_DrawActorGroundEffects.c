@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct N { struct N *next; } N;
-extern void UnitActor_DrawGroundEffects(u8 *, N *);
-void UnitActorManager_DrawActorGroundEffects(u8 *a)
+#include "unit_actor.h"
+extern void UnitActor_DrawGroundEffects(UnitActorManager *, UnitActor *);
+void UnitActorManager_DrawActorGroundEffects(UnitActorManager *manager)
 {
-    N *p = *(N **)(a + 0x25a0);
+    UnitActor *unitActor = manager->activeActorHead;
     goto cond;
 body:
-    UnitActor_DrawGroundEffects(a, p);
-    p = p->next;
+    UnitActor_DrawGroundEffects(manager, unitActor);
+    unitActor = unitActor->next;
 cond:
-    if (p != 0) goto body;
+    if (unitActor != 0) goto body;
 }

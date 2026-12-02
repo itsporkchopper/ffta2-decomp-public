@@ -1,30 +1,30 @@
 #include "types.h"
 
-typedef struct E {
-    struct E *next;
+typedef struct StateChangeRecordView {
+    struct StateChangeRecordView *next;
     u8 pad4[0xc];
-    s32 f10;
-    u16 f14;
-    u16 on : 1;
-    u16 act : 1;
-} E;
+    s32 unit;
+    u16 stateChangeKind;
+    u16 sameUnitSelfEffectRequested : 1;
+    u16 equipmentRecoveryUseRecorded : 1;
+} StateChangeRecordView;
 
 extern void Unit_ResetEquipmentRecoveryUse(s32);
 
-void Battle_CancelQueuedUnitStateChanges(u8 *a, s32 key)
+void Battle_CancelQueuedUnitStateChanges(u8 *stateChangeAndFollowupContext, s32 unit)
 {
-    E *e = *(E **)(a + 0xc);
-    E *n;
+    StateChangeRecordView *stateChangeRecord = *(StateChangeRecordView **)(stateChangeAndFollowupContext + 0xc);
+    StateChangeRecordView *nextRecord;
     goto cond;
 body:
-    n = e->next;
-    if (e->f10 == key && e->on) {
-        if (e->act) Unit_ResetEquipmentRecoveryUse(e->f10);
-        e->act = 0;
-        e->on = 0;
-        e->f14 = 0;
+    nextRecord = stateChangeRecord->next;
+    if (stateChangeRecord->unit == unit && stateChangeRecord->sameUnitSelfEffectRequested) {
+        if (stateChangeRecord->equipmentRecoveryUseRecorded) Unit_ResetEquipmentRecoveryUse(stateChangeRecord->unit);
+        stateChangeRecord->equipmentRecoveryUseRecorded = 0;
+        stateChangeRecord->sameUnitSelfEffectRequested = 0;
+        stateChangeRecord->stateChangeKind = 0;
     }
-    e = n;
+    stateChangeRecord = nextRecord;
 cond:
-    if (e != 0) goto body;
+    if (stateChangeRecord != 0) goto body;
 }

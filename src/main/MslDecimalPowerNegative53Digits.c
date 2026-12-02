@@ -1,0 +1,1 @@
+char gMslDecimalTwoToNegative53DigitsStorage[39] = "11102230246251565404236316680908203125";

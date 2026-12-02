@@ -1,11 +1,12 @@
-#include "types.h"
+#include "os_alarm.h"
 
-typedef struct { u8 pad[0xb0]; u32 alarmForSleep; } T;
+typedef struct { u8 pad[0xb0]; OsAlarm *alarmForSleep; } T;
 
 extern void OS_WakeupThreadDirect(T *);
 
-void OSi_SleepAlarmCallback(T **threadPtr)
+void OSi_SleepAlarmCallback(void *argument)
 {
+    T **threadPtr = argument;
     T *thread = *threadPtr;
 
     *threadPtr = 0;

@@ -1,9 +1,7 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-extern void EfxCommand_GetEntryBody(void *);
-
-u8 *EfxCommand_GetKindOneEntryBody(u8 *p)
+u32 EfxCommand_GetKindOneEntryBody(EfxCommandEntryPrefix *entry, u32 unusedRelocationAddress)
 {
-    EfxCommand_GetEntryBody(p);
-    return p + 0x20;
+    EfxCommand_GetEntryBody(entry, unusedRelocationAddress);
+    return (u32)entry + 0x20;
 }

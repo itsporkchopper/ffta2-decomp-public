@@ -1,58 +1,44 @@
-#include "types.h"
+#include "efx_load_request.h"
+#include "efx_packed_resource.h"
+#include "efx_resource_group.h"
 
 typedef struct {
     u32 handle;
     u32 resourceId;
-    u32 resourceGroupAddress;
+    EfxResourceGroup *resourceGroup;
     u32 instanceAddress;
     u32 loadRequestIndex;
     u32 resourceByteCount;
     s8 entryState;
     u8 pad[3];
 } EfxMapImportEntryView;
-
-struct P {
-    u8 pad[0x16];
-    u8 lo : 4;
-    u8 hi : 4;
-};
-
-typedef struct {
-    u8 pad0[2];
-    u8 lo : 4;
-    u8 hi : 4;
-    u8 pad3[0x1d];
-    struct P *sequenceResources[0x80];
-} EfxMapImportResourceGroupPrefixView;
+SYSTEM_DATA_ASSERT_SIZE(EfxMapImportEntryView, 0x1c);
 
 extern u8 gEfxMapHandleEntries[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern EfxMapImportResourceGroupPrefixView *Efx_CreateResourceGroup(void *);
-extern u32 Efx_GetLoadBuffer(u32);
-extern void Efx_ParseResource(u32, u32);
-extern void Efx_ResetLoadRequest(u32);
 
 void EfxMap_ImportLoadedResource(EfxMapImportEntryView *entry)
 {
-    u8 resourceGroupPrototypeBytes[0x24c];
-    EfxMapImportResourceGroupPrefixView *resourceGroup;
+    EfxResourceGroup resourceGroupPrototype;
+    EfxResourceGroup *resourceGroup;
     s32 sequenceResourceIndex;
 
-    MI_CpuFill8(resourceGroupPrototypeBytes, 0, 0x24c);
-    resourceGroupPrototypeBytes[0] = 3;
-    *(u16 *)(resourceGroupPrototypeBytes + 4) = entry->resourceId;
-    resourceGroup = Efx_CreateResourceGroup(resourceGroupPrototypeBytes);
+    MI_CpuFill8(&resourceGroupPrototype, 0, sizeof(resourceGroupPrototype));
+    resourceGroupPrototype.typeIndex = 3;
+    resourceGroupPrototype.resourceId = (u16)entry->resourceId;
+    resourceGroup = Efx_CreateResourceGroup(&resourceGroupPrototype);
     if (resourceGroup == 0) {
         return;
     }
-    entry->resourceGroupAddress = (u32)resourceGroup;
-    Efx_ParseResource(Efx_GetLoadBuffer(entry->loadRequestIndex), entry->resourceByteCount);
+    entry->resourceGroup = resourceGroup;
+    Efx_ParseResource(Efx_GetLoadBuffer(entry->loadRequestIndex), (s32)entry->resourceByteCount);
     Efx_ResetLoadRequest(entry->loadRequestIndex);
     sequenceResourceIndex = 0;
     goto cond;
 body:
-    if (resourceGroup->sequenceResources[sequenceResourceIndex] != 0) {
-        resourceGroup->hi = resourceGroup->sequenceResources[sequenceResourceIndex]->hi;
+    if (resourceGroup->sequenceTable.descriptors[sequenceResourceIndex] != 0) {
+        resourceGroup->firstDescriptorLastSelector =
+            resourceGroup->sequenceTable.descriptors[sequenceResourceIndex]->header.lastSelector;
         goto done;
     }
     sequenceResourceIndex++;

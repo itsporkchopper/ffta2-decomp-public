@@ -1,23 +1,15 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-#include "types.h"
-typedef struct {
-    u8 p0[0x12];
-    u8 b12;
-    u8 p13[8];
-    u8 firstLabelId, secondLabelId, thirdLabelId;
-    u16 firstAbilityId, secondAbilityId, thirdAbilityId;
-} ItemAbilityFieldsView;
+#include "item_data.h"
 extern void MI_CpuFill8(void *, u32, u32);
-extern ItemAbilityFieldsView *ItemData_GetRecord(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 JobLabel_FindUnitTypeForAbility(u32, u32);
 extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern u8 *Unit_GetAbilityProgressPointer(u32, u32, u32, u32, s32 *, s32 *, u32);
 u32 ItemAbility_BuildLearningRows(u32 unit, u32 itemId, u32 clearRowCount, u8 *rows)
 {
-    ItemAbilityFieldsView *itemData;
+    ItemDataRecord *itemData;
     u32 x10;
     u8 *firstRowProgressLimit;
     s32 i;
@@ -39,12 +31,12 @@ u32 ItemAbility_BuildLearningRows(u32 unit, u32 itemId, u32 clearRowCount, u8 *r
     MI_CpuFill8(rows, 0, clearRowCount * 12);
     if (itemId < 1 || itemId > 0x19b) return 0;
     itemData = ItemData_GetRecord(itemId);
-    abilityIds[0] = itemData->firstAbilityId;
-    abilityIds[1] = itemData->secondAbilityId;
-    abilityIds[2] = itemData->thirdAbilityId;
-    labelIds[0] = itemData->firstLabelId;
-    labelIds[1] = itemData->secondLabelId;
-    labelIds[2] = itemData->thirdLabelId;
+    abilityIds[0] = itemData->abilityIds[0];
+    abilityIds[1] = itemData->abilityIds[1];
+    abilityIds[2] = itemData->abilityIds[2];
+    labelIds[0] = itemData->jobLabelIds[0];
+    labelIds[1] = itemData->jobLabelIds[1];
+    labelIds[2] = itemData->jobLabelIds[2];
     i = cnt;
     goto cond;
 body:
@@ -52,7 +44,7 @@ body:
     abilityId = abilityIds[i];
     if (abilityId == 0 || rows == 0) goto next;
     f = 0;
-    if (itemData->b12 >= 0x45 && itemData->b12 <= 0x51) {
+    if (itemData->unk_12 >= 0x45 && itemData->unk_12 <= 0x51) {
         abilityProgress = 0;
         progressLimit = 0;
         v30 = 0;

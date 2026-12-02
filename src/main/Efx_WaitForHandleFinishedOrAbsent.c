@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u8 p[0xc]; void (*f)(u32); } O;
-extern BOOL Efx_IsHandleFinishedOrAbsent(u32 a);
-void Efx_WaitForHandleFinishedOrAbsent(u32 a, O *o)
+typedef struct { u8 p[0xc]; void (*yieldCallback)(u32); } EfxTaskYieldView;
+extern BOOL Efx_IsHandleFinishedOrAbsent(u32 handle);
+void Efx_WaitForHandleFinishedOrAbsent(u32 effectHandle, EfxTaskYieldView *yieldTask)
 {
-    do { o->f(1); } while (Efx_IsHandleFinishedOrAbsent(a) == 0);
+    do { yieldTask->yieldCallback(1); } while (Efx_IsHandleFinishedOrAbsent(effectHandle) == 0);
 }

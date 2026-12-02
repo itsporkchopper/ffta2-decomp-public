@@ -1,22 +1,22 @@
 #include "types.h"
-typedef struct { u16 id; u8 pad; s8 n; } E;
-extern E *Inventory_GetEntryArray(void);
-E *Inventory_GetOwnedEntryByOrdinal(s32 k)
+#include "save_data.h"
+extern SaveInventoryEntry *Inventory_GetEntryArray(void);
+SaveInventoryEntry *Inventory_GetOwnedEntryByOrdinal(s32 ordinal)
 {
-    E *p = Inventory_GetEntryArray();
+    SaveInventoryEntry *entry = Inventory_GetEntryArray();
     s32 i;
-    s32 c;
-    i = c = 0;
+    s32 ownedEntryIndex;
+    i = ownedEntryIndex = 0;
     goto cond;
 body:
-    if (p->id != 0) {
-        if (p->n > 0) {
-            if (k == c) return p;
-            c++;
+    if (entry->itemId != 0) {
+        if (entry->ownedCount > 0) {
+            if (ordinal == ownedEntryIndex) return entry;
+            ownedEntryIndex++;
         }
     }
     i++;
-    p++;
+    entry++;
 cond:
     if (i < 0x27b) goto body;
     return 0;

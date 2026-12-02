@@ -1,19 +1,19 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern void UiList_SetScrollAndSelection(u32 a, u32 b, s32 c, u32 d);
+extern void UiList_SetScrollAndSelection(void *listWidget, u32 firstVisibleIndex, s32 selectedIndex, u32 sendSelectionEvent);
 
-void MenuWidget_SetIconGridSelectionIndex(u8 *o, s32 c)
+void MenuWidget_SetIconGridSelectionIndex(MenuWidgetMaskedIconList *iconGrid, s32 selectedIndex)
 {
-    u32 p;
-    if (o == 0) {
+    void *listWidget;
+    if (iconGrid == 0) {
         return;
     }
-    p = *(u32 *)(o + 0x88);
-    if (p == 0) {
+    listWidget = iconGrid->list;
+    if (listWidget == 0) {
         return;
     }
-    if (c < 0 || c >= 0x190) {
+    if (selectedIndex < 0 || selectedIndex >= MENU_WIDGET_ENTRY_GRID_CELL_COUNT) {
         return;
     }
-    UiList_SetScrollAndSelection(p, 0, c, 0);
+    UiList_SetScrollAndSelection(listWidget, 0, selectedIndex, 0);
 }

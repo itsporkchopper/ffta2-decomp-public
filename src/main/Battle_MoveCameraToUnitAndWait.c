@@ -1,45 +1,39 @@
-#include "types.h"
+#include "map_projection.h"
+#include "unit_actor.h"
 
-typedef struct P {
-    u8 p0[0x74];
-    void *f74;
-} P;
-
-typedef struct C {
+typedef struct CameraMoveTaskYieldView {
     u8 p0[0xc];
-    void (*fn)(s32 a);
-} C;
+    void (*yield)(s32 a);
+} CameraMoveTaskYieldView;
 
-extern P *UnitActor_FindByUnit(s32 a);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern void Map_WorldToTilePositionVector(u8 *out, u8 *in);
-extern void Map_ProjectTileSurfacePositionUnadjustedDepth(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
-extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
+extern u32 UnitActor_FindByUnit(u8 *actorManager, u32 unit);
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern void Battle_StartFourPointCameraMove(s32 destinationViewX, s32 destinationViewY, s32 stepCount);
 extern s32 Battle_GetCameraMoveState(void);
 
-void Battle_MoveCameraToUnitAndWait(s32 a, s32 id, s32 unused, C *c)
+void Battle_MoveCameraToUnitAndWait(s32 actorManager, s32 unit, s32 unused, CameraMoveTaskYieldView *taskContext)
 {
-    u8 buf[4];
-    s16 o1, o2, o3;
-    P *p;
+    u8 tilePosition[4];
+    s16 screenX, screenY, depth;
+    UnitActor *unitActor;
     s32 x, y;
 
-    p = UnitActor_FindByUnit(a);
-    if (p == 0) return;
-    if (p->f74 == 0) {
-        x = (u8)Unit_GetBattleSlotProperty(id, 0x2e);
-        y = (u8)Unit_GetBattleSlotProperty(id, 0x2f);
+    unitActor = (UnitActor *)UnitActor_FindByUnit((u8 *)actorManager, unit);
+    if (unitActor == 0) return;
+    if (unitActor->animationEntry == 0) {
+        x = (u8)Unit_GetBattleSlotProperty(unit, 0x2e);
+        y = (u8)Unit_GetBattleSlotProperty(unit, 0x2f);
     } else {
-        Map_WorldToTilePositionVector(buf, (u8 *)p + 0x30);
-        x = buf[0];
-        y = buf[2];
+        Map_WorldToTilePositionVector(tilePosition, unitActor->instance.worldPosition.components);
+        x = tilePosition[0];
+        y = tilePosition[2];
     }
-    Map_ProjectTileSurfacePositionUnadjustedDepth(&o1, &o2, &o3, x, y);
-    Battle_StartFourPointCameraMove(o1 - 0x80, o2 - 0x78, 0x1e);
+    Map_ProjectTileSurfacePositionUnadjustedDepth(&screenX, &screenY, &depth, x, y);
+    Battle_StartFourPointCameraMove(screenX - 0x80, screenY - 0x78, 0x1e);
     x = 1;
 w:
     if (Battle_GetCameraMoveState() != 0) {
-        c->fn(x);
+        taskContext->yield(x);
         goto w;
     }
 }

@@ -1,18 +1,18 @@
 #include "types.h"
 extern u8 *gUiWindowNumericWindows[];
-u8 *UiWindow_FindNumericWindowByKind(s32 a) {
-    s32 i = 0;
+u8 *UiWindow_FindNumericWindowByKind(s32 windowKind) {
+    s32 numericWindowIndex = 0;
     goto cond;
 body:
     {
-        u8 *p = gUiWindowNumericWindows[i];
-        if (p != 0) {
-            if (a == 6) return p;
-            if (*(s32 *)(p + 0x7c) == a) return p;
+        u8 *numericWindow = gUiWindowNumericWindows[numericWindowIndex];
+        if (numericWindow != 0) {
+            if (windowKind == 6) return numericWindow;
+            if (*(s32 *)(numericWindow + 0x7c) == windowKind) return numericWindow;
         }
     }
-    i++;
+    numericWindowIndex++;
 cond:
-    if (i < 2) goto body;
+    if (numericWindowIndex < 2) goto body;
     return 0;
 }

@@ -1,65 +1,65 @@
 #include "types.h"
 
-typedef struct { u16 f0; u16 f2; u32 f4; u32 f8; u32 fc; u32 f10; u8 f14[0x1c]; u8 f30[0x10]; } T;
-typedef struct { u8 p0[4]; u8 *f4; } S;
+typedef struct { u16 commandId; u16 f2; u32 receiveBuffer; u32 f8; u32 sendBuffer; u32 sendBufferSize; u8 f14[0x1c]; u8 mpParameters[0x10]; } WmStartMpCommand;
+typedef struct { u8 p0[4]; u8 *f4; } WmSystemWorkView;
 
-extern S *WMi_GetSystemWork(void);
+extern WmSystemWorkView *WMi_GetSystemWork(void);
 extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern s32 WM_GetMPReceiveBufferSize(void);
 extern s32 WM_GetMPSendBufferSize(void);
-extern void WMi_SetCallbackTable(s32 a, s32 b);
+extern void WMi_SetCallbackTable(s32 commandId, s32 callbackTable);
 extern void MIi_CpuClear32(s32 v, void *dst, u32 n);
 extern void MIi_CpuCopy32(void *src, void *dst, u32 n);
-extern s32 WMi_SendCommandDirect(T *t, s32 n);
+extern s32 WMi_SendCommandDirect(WmStartMpCommand *commandData, s32 n);
 
-s32 WMi_StartMP(s32 a, u32 b, s32 c, u32 d, u16 e, void *f)
+s32 WMi_StartMP(s32 callbackAddress, u32 receiveBuffer, s32 receiveBufferSize, u32 sendBuffer, u16 sendBufferSize, void *mpParameters)
 {
-    T t;
-    u8 *s;
-    s32 r;
+    WmStartMpCommand command;
+    u8 *systemWorkBuffer;
+    s32 status;
 
-    s = WMi_GetSystemWork()->f4;
-    r = WMi_CheckStateEx(2, 7, 8);
-    if (r != 0) {
-        return r;
+    systemWorkBuffer = WMi_GetSystemWork()->f4;
+    status = WMi_CheckStateEx(2, 7, 8);
+    if (status != 0) {
+        return status;
     }
-    DC_InvalidateRange(s + 0x188, 2);
-    DC_InvalidateRange(s + 0xc6, 2);
-    if (*(u16 *)(s + 0x188) != 0 && *(u16 *)(s + 0xc6) != 1) {
+    DC_InvalidateRange(systemWorkBuffer + 0x188, 2);
+    DC_InvalidateRange(systemWorkBuffer + 0xc6, 2);
+    if (*(u16 *)(systemWorkBuffer + 0x188) != 0 && *(u16 *)(systemWorkBuffer + 0xc6) != 1) {
         return 3;
     }
-    DC_InvalidateRange(s + 0xc, 4);
-    if (*(u32 *)(s + 0xc) == 1) {
+    DC_InvalidateRange(systemWorkBuffer + 0xc, 4);
+    if (*(u32 *)(systemWorkBuffer + 0xc) == 1) {
         return 3;
     }
-    if (c & 0x3f) {
+    if (receiveBufferSize & 0x3f) {
         return 6;
     }
-    if (e & 0x1f) {
+    if (sendBufferSize & 0x1f) {
         return 6;
     }
-    DC_InvalidateRange(s + 0x9c, 2);
-    if (*(u16 *)(s + 0x9c) == 0) {
-        if (c < WM_GetMPReceiveBufferSize()) {
+    DC_InvalidateRange(systemWorkBuffer + 0x9c, 2);
+    if (*(u16 *)(systemWorkBuffer + 0x9c) == 0) {
+        if (receiveBufferSize < WM_GetMPReceiveBufferSize()) {
             return 6;
         }
-        if (e < WM_GetMPSendBufferSize()) {
+        if (sendBufferSize < WM_GetMPSendBufferSize()) {
             return 6;
         }
     }
-    WMi_SetCallbackTable(0xe, a);
-    MIi_CpuClear32(0, &t, 0x40);
-    t.f0 = 0xe;
-    t.f4 = b;
-    t.f8 = (u32)c >> 1;
-    t.fc = d;
-    t.f10 = e;
-    MIi_CpuClear32(0, t.f14, 0x1c);
-    MIi_CpuCopy32(f, t.f30, 0x10);
-    r = WMi_SendCommandDirect(&t, 0x40);
-    if (r == 0) {
-        r = 2;
+    WMi_SetCallbackTable(0xe, callbackAddress);
+    MIi_CpuClear32(0, &command, 0x40);
+    command.commandId = 0xe;
+    command.receiveBuffer = receiveBuffer;
+    command.f8 = (u32)receiveBufferSize >> 1;
+    command.sendBuffer = sendBuffer;
+    command.sendBufferSize = sendBufferSize;
+    MIi_CpuClear32(0, command.f14, 0x1c);
+    MIi_CpuCopy32(mpParameters, command.mpParameters, 0x10);
+    status = WMi_SendCommandDirect(&command, 0x40);
+    if (status == 0) {
+        status = 2;
     }
-    return r;
+    return status;
 }

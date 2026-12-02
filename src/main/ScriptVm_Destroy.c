@@ -1,18 +1,17 @@
-#include "types.h"
-typedef struct N { struct N *next; u32 pad[3]; s32 task; } N;
-extern void Task_Kill(s32);
+#include "script_vm.h"
+extern void Task_Kill(void *);
 extern void Mem_Free(void *);
-s32 ScriptVm_Destroy(u8 *vm) {
-    N *functionTaskRecord;
-    s32 program;
-    program = *(s32 *)(vm + 0x2c4);
-    functionTaskRecord = *(N **)(vm + 0x220);
+ScriptVmProgram *ScriptVm_Destroy(ScriptVm *vm) {
+    ScriptVmFunctionTask *functionTask;
+    ScriptVmProgram *program;
+    program = vm->program;
+    functionTask = vm->functionTaskList;
     goto cond;
 body:
-    Task_Kill(functionTaskRecord->task);
-    functionTaskRecord = functionTaskRecord->next;
+    Task_Kill(functionTask->task);
+    functionTask = functionTask->next;
 cond:
-    if (functionTaskRecord != 0) goto body;
+    if (functionTask != 0) goto body;
     Mem_Free(vm);
     return program;
 }

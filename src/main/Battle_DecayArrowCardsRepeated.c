@@ -1,12 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern void BattleVisual_DecayArrowCardInstances(u8 *);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 void Battle_DecayArrowCardsRepeated(s32 n)
 {
     s32 i = 0;
     goto cond;
 body:
-    BattleVisual_DecayArrowCardInstances(Battle_GetContext() + 0xc5e0);
+    BattleVisual_DecayArrowCardInstances(&Battle_GetContext()->arrowCards);
     i++;
 cond:
     if (i < n) goto body;

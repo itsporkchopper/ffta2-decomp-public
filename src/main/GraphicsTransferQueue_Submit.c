@@ -1,38 +1,33 @@
-#include "types.h"
-typedef struct { u32 a, b, c; u8 id : 6; u8 fl : 1; u8 hi : 1; } En;
-typedef struct { u8 pad[0x800]; s32 f800; } Buf;
-extern struct { u32 p; u32 f4; } gGraphicsTransferState;
-extern void GraphicsTransfer_ExecuteEntry(En *);
-extern s32 GraphicsTransferQueue_IsFull(Buf *);
-extern En *GraphicsTransferQueue_GetWriteEntry(Buf *);
-extern void GraphicsTransferQueue_CommitWrite(Buf *);
+#include "graphics_transfer_queue.h"
+
+extern GraphicsTransferEntry *GraphicsTransferQueue_GetWriteEntry(GraphicsTransferRing *);
 extern void Mem_FreeAny(u32);
-BOOL GraphicsTransferQueue_Submit(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
+BOOL GraphicsTransferQueue_Submit(GraphicsTransferRing *ring, u32 transferKind, u32 destination, u32 sourceBuffer, u32 byteCount, u32 freeSourceBuffer)
 {
-    if (e == 0) return 0;
-    if (gGraphicsTransferState.f4 != 0) {
-        En l;
-        l.a = d;
-        l.b = c;
-        l.c = e;
-        l.id = (u8)id;
-        GraphicsTransfer_ExecuteEntry(&l);
-        if (f != 0) Mem_FreeAny(d);
+    if (byteCount == 0) return 0;
+    if (gGraphicsTransferState.immediateMode != 0) {
+        GraphicsTransferEntry immediateEntry;
+        immediateEntry.sourceAddress = sourceBuffer;
+        immediateEntry.destination = destination;
+        immediateEntry.byteCount = byteCount;
+        immediateEntry.dispatchIndex = (u8)transferKind;
+        GraphicsTransfer_ExecuteEntry(&immediateEntry);
+        if (freeSourceBuffer != 0) Mem_FreeAny(sourceBuffer);
         return 1;
     } else {
-        En *t;
-        if (GraphicsTransferQueue_IsFull(buf) == 0) {
-            t = GraphicsTransferQueue_GetWriteEntry(buf);
-            t->id = (u8)id;
-            t->a = d;
-            t->b = c;
-            t->c = e;
-            t->fl = (f != 0);
-            GraphicsTransferQueue_CommitWrite(buf);
-            buf->f800 = buf->f800 + t->c;
+        GraphicsTransferEntry *entry;
+        if (GraphicsTransferQueue_IsFull(ring) == 0) {
+            entry = GraphicsTransferQueue_GetWriteEntry(ring);
+            entry->dispatchIndex = (u8)transferKind;
+            entry->sourceAddress = sourceBuffer;
+            entry->destination = destination;
+            entry->byteCount = byteCount;
+            entry->freeSource = (freeSourceBuffer != 0);
+            GraphicsTransferQueue_CommitWrite(ring);
+            ring->pendingByteCount = ring->pendingByteCount + entry->byteCount;
             return 1;
         }
-        if (f != 0) Mem_FreeAny(d);
+        if (freeSourceBuffer != 0) Mem_FreeAny(sourceBuffer);
         return 0;
     }
 }

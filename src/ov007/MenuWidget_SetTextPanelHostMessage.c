@@ -1,9 +1,9 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void UiTextPanel_SetMessageById(u32 a);
+extern void UiTextPanel_SetMessageById(s32 panelId, u32 messageId);
 
-void MenuWidget_SetTextPanelHostMessage(u8 *p, s16 v)
+void MenuWidget_SetTextPanelHostMessage(MenuWidgetTextPanelHost *host, s16 messageId)
 {
-    *(s16 *)(p + 0x84) = v;
-    UiTextPanel_SetMessageById(0x70);
+    host->messageId = messageId;
+    UiTextPanel_SetMessageById(0x70, messageId);
 }

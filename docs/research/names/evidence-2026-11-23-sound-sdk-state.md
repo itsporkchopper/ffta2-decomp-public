@@ -124,7 +124,7 @@ References: `src/main/func_020d9e64.c:12`, `src/main/func_020280a0.c:39`, `src/m
 
 Zeros current/previous volume and fade countdown and tail-calls handle stop withr1=0; ROM disassembly confirms immediate stop argument.
 
-References: `src/ov010/Title_Main.c:423`, `src/main/func_02042588.c:26`, `src/main/func_020423a0.c:39`, `src/main/EventAudio_StopPlayer.c:9`, `src/ov004/func_ov004_0213bf1c.c:187`.
+References: `src/ov010/TitleOverlayRuntime.c:1232`, `src/main/func_02042588.c:26`, `src/main/func_020423a0.c:39`, `src/main/EventAudio_StopPlayer.c:9`, `src/ov004/func_ov004_0213bf1c.c:187`.
 
 ### func_020425a8 → SndPlayer_FadeOutAndStop
 
@@ -310,13 +310,13 @@ References: `src/ov015/StaffRoll_StateStep.c:69`, `src/ov008/func_ov008_02134fe0
 
 For selected common-bank mask bits, unloads corresponding player archive and clears that pointer in four-entry table.
 
-References: `src/ov015/StaffRoll_StateStep.c:43`, `src/ov008/func_ov008_02134fe0.c:493`, `src/ov011/func_ov011_02143350.c:212`, `src/main/func_020e3eec.c:78`, `src/main/func_020f8c7c.c:9`, `src/main/func_02088b58.c:109`, `src/main/func_020a2a64.c:4`, `src/main/func_0208891c.c:13`, `src/main/func_020ec878.c:17`, `src/main/EventScript_OpLoadMidi.c:18`, `src/main/func_020e40bc.c:288`, `src/main/EventScript_OpLoadSoundEffects.c:14`, `src/ov004/func_ov004_021377fc.c:47`, `src/ov002/Setup_SequenceStep.c:93`.
+References: `src/ov015/StaffRoll_StateStep.c:43`, `src/ov008/func_ov008_02134fe0.c:493`, `src/ov011/func_ov011_02143350.c:212`, `src/main/func_020e3eec.c:78`, `src/main/func_020f8c7c.c:9`, `src/main/func_02088b58.c:109`, `src/main/func_020a2a64.c:4`, `src/main/func_0208891c.c:13`, `src/main/func_020ec878.c:17`, `src/main/EventScript_OpLoadMidi.c:21`, `src/main/func_020e40bc.c:288`, `src/main/EventScript_OpLoadSoundEffects.c:14`, `src/ov004/func_ov004_021377fc.c:47`, `src/ov002/Setup_SequenceStep.c:93`.
 
 ### func_020a2b30 → Sound_PlayMenuExtEffect
 
 Starts supplied sequence entry on common-bank table[2], loaded by020a2918 from literal menu_ext into same slot+0x28.
 
-References: `src/ov008/func_ov008_02137bdc.c:146`, `src/ov008/func_ov008_02136ec0.c:331`, `src/ov008/func_ov008_02134fe0.c:412`, `src/ov010/Title_Main.c:297`, `src/main/func_02108e84.c:717`, `src/main/func_020dbac8.c:230`, `src/main/func_020fd1ec.c:60`, `src/main/func_020e55f8.c:259`, `src/main/func_020a2b30.c:4`, `src/main/func_020fce0c.c:68`, `src/ov004/Auction_PlaySound.c:10`, `src/ov003/WorldMap_PlaySound.c:7`, `src/ov005/func_ov005_021330dc.c:10`.
+References: `src/ov008/func_ov008_02137bdc.c:146`, `src/ov008/func_ov008_02136ec0.c:331`, `src/ov008/func_ov008_02134fe0.c:412`, `src/ov010/TitleOverlayRuntime.c:1106`, `src/main/func_02108e84.c:717`, `src/main/func_020dbac8.c:230`, `src/main/func_020fd1ec.c:60`, `src/main/func_020e55f8.c:259`, `src/main/func_020a2b30.c:4`, `src/main/func_020fce0c.c:68`, `src/ov004/Auction_PlaySound.c:10`, `src/ov003/WorldMap_PlaySound.c:7`, `src/ov005/func_ov005_021330dc.c:10`.
 
 ### func_020a2b54 → Sound_PlayMenuHenseiEffect
 

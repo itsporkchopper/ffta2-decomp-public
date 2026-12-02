@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct Ent {
-    s32 id;
-    s32 key;
-} Ent;
+typedef struct DisplacementSortEntry {
+    s32 unit;
+    s32 sortKey;
+} DisplacementSortEntry;
 
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 abs(s32);
@@ -13,23 +13,23 @@ extern s32 Battle_CompareDisplacementSortKeys(void *, void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-s32 Battle_CompactAndSortDisplacementUnits(s32 *arr, s32 n, s32 id, s32 mode)
+s32 Battle_CompactAndSortDisplacementUnits(s32 *units, s32 n, s32 actingUnit, s32 direction)
 {
-    u32 x0 = (u8)(s8)Unit_GetBattleSlotProperty(id, 0x2e);
-    u32 y0 = (u8)(s8)Unit_GetBattleSlotProperty(id, 0x2f);
+    u32 actingUnitTileX = (u8)(s8)Unit_GetBattleSlotProperty(actingUnit, 0x2e);
+    u32 actingUnitTileY = (u8)(s8)Unit_GetBattleSlotProperty(actingUnit, 0x2f);
     s32 i;
     s32 j;
-    s32 m;
-    Ent ent[12];
+    s32 uniqueUnitCount;
+    DisplacementSortEntry sortEntries[12];
     i = 0;
     goto c1;
 b1:
-    if (arr[i] != 0) {
+    if (units[i] != 0) {
         j = 0;
         goto c2;
     b2:
-        if (arr[j] != 0 && i != j) {
-            if (arr[i] == arr[j]) arr[j] = 0;
+        if (units[j] != 0 && i != j) {
+            if (units[i] == units[j]) units[j] = 0;
         }
         j++;
     c2:
@@ -38,43 +38,43 @@ b1:
     i++;
 c1:
     if (i < n) goto b1;
-    m = 0;
+    uniqueUnitCount = 0;
     i = 0;
     goto c3;
 b3:
-    if (arr[i] != 0) {
-        u32 ex, ey;
-        ent[m].id = arr[i];
-        ex = (u8)(s8)Unit_GetBattleSlotProperty(arr[i], 0x2e);
-        ey = (u8)(s8)Unit_GetBattleSlotProperty(arr[i], 0x2f);
-        switch (mode) {
+    if (units[i] != 0) {
+        u32 unitTileX, unitTileY;
+        sortEntries[uniqueUnitCount].unit = units[i];
+        unitTileX = (u8)(s8)Unit_GetBattleSlotProperty(units[i], 0x2e);
+        unitTileY = (u8)(s8)Unit_GetBattleSlotProperty(units[i], 0x2f);
+        switch (direction) {
         case 0:
         case 2: {
-            s32 a = abs(ey - y0);
-            s32 b = abs(x0 - 1 - ex);
-            ent[m].key = b + (a << 8);
+            s32 majorDistance = abs(unitTileY - actingUnitTileY);
+            s32 minorDistance = abs(actingUnitTileX - 1 - unitTileX);
+            sortEntries[uniqueUnitCount].sortKey = minorDistance + (majorDistance << 8);
             break;
         }
         case 1:
         case 3: {
-            s32 a = abs(ex - x0);
-            s32 b = abs(-1);
-            ent[m].key = b + (a << 8);
+            s32 majorDistance = abs(unitTileX - actingUnitTileX);
+            s32 minorDistance = abs(-1);
+            sortEntries[uniqueUnitCount].sortKey = minorDistance + (majorDistance << 8);
             break;
         }
         }
-        m++;
+        uniqueUnitCount++;
     }
     i++;
 c3:
     if (i < n) goto b3;
-    MATH_QSort(ent, m, 8, Battle_CompareDisplacementSortKeys, 0);
+    MATH_QSort(sortEntries, uniqueUnitCount, 8, Battle_CompareDisplacementSortKeys, 0);
     i = 0;
     goto c4;
 b4:
-    arr[i] = ent[i].id;
+    units[i] = sortEntries[i].unit;
     i++;
 c4:
-    if (i < m) goto b4;
-    return m;
+    if (i < uniqueUnitCount) goto b4;
+    return uniqueUnitCount;
 }

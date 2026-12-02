@@ -1,6 +1,8 @@
-#include "types.h"
-extern void Curve_EvaluateAttachedPosition(u8 *a, u8 *b, u8 *c, u32 d);
-void EfxTransform_EvaluateFourPointPathSecondPosition(u8 *transform, u32 positionOut)
+#include "efx_transform_attachment.h"
+
+void EfxTransform_EvaluateFourPointPathSecondPosition(EfxTransformAttachmentState *transform, EfxElementVec4 *positionOut)
 {
-    Curve_EvaluateAttachedPosition(*(u8 **)(transform + 0xe0) + 0x130, transform, transform + 0x148, positionOut);
+    EfxMultiPointPathResourcePrefix *resource = (EfxMultiPointPathResourcePrefix *)transform->resource;
+
+    Curve_EvaluateAttachedPosition(&resource->secondAttachment, transform, &((EfxTwoAttachmentTransformState *)transform)->secondAttachment, positionOut);
 }

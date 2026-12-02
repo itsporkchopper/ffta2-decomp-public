@@ -1,16 +1,16 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32, u32);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot();
-static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
-static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
-void EventScript_SyncUnitActorDirectionAndPlacement(u32 a)
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline BOOL m8(u32 unit, u32 flagMask) { return (Unit_GetProperty(unit, 8) & flagMask) != 0; }
+void EventScript_SyncUnitActorDirectionAndPlacement(u32 unit)
 {
-    s32 n;
-    if (z6(a)) return;
-    n = 0;
-    if (m8(a, 0x20)) {
-        if (m8(a, 0x80)) n = 1;
+    s32 unitFlagsBits5And7Set;
+    if (z6(unit)) return;
+    unitFlagsBits5And7Set = 0;
+    if (m8(unit, 0x20)) {
+        if (m8(unit, 0x80)) unitFlagsBits5And7Set = 1;
     }
-    if (n) return;
-    UnitActor_CopyDirectionAndPlacementToBattleSlot(a);
+    if (unitFlagsBits5And7Set) return;
+    UnitActor_CopyDirectionAndPlacementToBattleSlot(unit);
 }

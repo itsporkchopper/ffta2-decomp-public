@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 Unit_SetPrimaryAbilityLearning(s32 a, s32 b, s32 c);
+extern s32 Unit_SetPrimaryAbilityLearning(s32 unit, s32 b, s32 learned);
 
-s32 Unit_LearnPrimaryAbilities(s32 unit, s32 b)
+s32 Unit_LearnPrimaryAbilities(s32 unit, s32 k)
 {
-    return Unit_SetPrimaryAbilityLearning(unit, b, 1);
+    return Unit_SetPrimaryAbilityLearning(unit, k, 1);
 }

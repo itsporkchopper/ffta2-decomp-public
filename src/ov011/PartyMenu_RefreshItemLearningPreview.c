@@ -1,12 +1,9 @@
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#include "types.h"
+#include "ui_object.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad0[0x8];
-    u32 elementFlags;
-} PartyMenuLearningElementFlagsPrefixView;
 
 typedef struct {
     u32 textAddress;
@@ -33,10 +30,6 @@ typedef struct {
     u8 pad81[0x88 - 0x81];
 } PartyMenuLearningIconStorageView;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 columnCount;
-} PartyMenuLearningListColumnCountView;
 
 typedef struct {
     u8 pad0[0x80];
@@ -49,28 +42,23 @@ typedef struct {
 } PartyMenuLearningContextPrefixView;
 
 typedef struct {
-    u8 pad0[0x1c];
-    s16 xPosition;
-    u16 h1e;
-    u16 width;
-    u16 height;
-    u8 elementStorage[0x7c - 0x24];
-    PartyMenuLearningListColumnCountView *listChild;
+    UiObj base;
+    UiList *listChild;
     u8 pad80[4];
     PartyMenuLearningContextPrefixView *context;
-    u8 x88[0x204 - 0x88];
+    u8 hitRects[0x204 - 0x88];
     u32 requestArgument0;
     u32 itemId;
     s32 requestArgument2;
     u8 pad210[0x218 - 0x210];
     u8 *rowStorage;
-    u32 fl;
+    u32 windowFlags;
 } PartyMenuItemLearningWindowView;
 
 extern s32 PartyMenu_GetEntryMode(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void PartyMenu_EnsureAndClearWindowStorage(PartyMenuItemLearningWindowView *, s32);
-extern PartyMenuLearningElementFlagsPrefixView *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void PartyMenu_ShowSharedMessagePanelIfNeeded(PartyMenuItemLearningWindowView *);
 extern void UiTextPanel_SetPaletteFlashEnabledById(s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
@@ -106,7 +94,7 @@ s32 PartyMenu_RefreshItemLearningPreview(PartyMenuItemLearningWindowView *previe
     }
     PartyMenu_EnsureAndClearWindowStorage(previewWindow, 0x6f4);
     if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
-        UiElement_FindById(previewWindow->elementStorage, 0x22)->elementFlags |= 0x40000000;
+        UiElement_FindById(&previewWindow->base.elementStorage, 0x22)->flagsWord |= UI_ELEMENT_FLAG_BOUNDS_COLLECTION;
     }
     if (previewWindow->requestArgument2 != -1) {
         previewWindow->context->viewArgument0 = previewWindow->requestArgument0;
@@ -117,7 +105,7 @@ s32 PartyMenu_RefreshItemLearningPreview(PartyMenuItemLearningWindowView *previe
     } else {
         previewWindow->context->nextViewCode = 2;
     }
-    previewWindow->fl &= ~0x400;
+    previewWindow->windowFlags &= ~0x400;
     rowStorage = previewWindow->rowStorage;
     displayRow = (PartyMenuLearningDisplayRowView *)(rowStorage + 0x6a0);
     displayRow->itemOrAbilityId = previewWindow->itemId;
@@ -165,14 +153,14 @@ body: {
 cond:
     if (learningRowIndex < learningRowCount) goto body;
     UiList_ConfigureGrid(previewWindow->listChild, previewWindow->listChild->columnCount, learningRowCount, 0);
-    itemIconElement = UiElement_FindById(previewWindow->elementStorage, 0x13);
+    itemIconElement = UiElement_FindById(&previewWindow->base.elementStorage, 0x13);
     UiImage_SetTexture(itemIconElement, previewWindow->context->itemIconTexture);
     UiImage_QueueTextureUpload(itemIconElement, 0, rowStorage, 0x80);
     UiImage_SetPaletteIndex(itemIconElement, ((PartyMenuLearningIconStorageView *)rowStorage)->itemIconPaletteIndex);
-    UiText_SetString(UiElement_FindById(previewWindow->elementStorage, 0x14), *(u32 *)(rowStorage + 0x6a0), 0);
-    windowHeight = previewWindow->height;
-    UiObj_SetRect(previewWindow, previewWindow->xPosition, UiTextPanel_GetMinimumGroupY(0) - windowHeight - 1, previewWindow->width, windowHeight);
-    UiList_RebuildHitRects(previewWindow->listChild, previewWindow->x88, 0xffff, 0);
+    UiText_SetString(UiElement_FindById(&previewWindow->base.elementStorage, 0x14), *(u32 *)(rowStorage + 0x6a0), 0);
+    windowHeight = previewWindow->base.heightBits;
+    UiObj_SetRect(previewWindow, previewWindow->base.x, UiTextPanel_GetMinimumGroupY(0) - windowHeight - 1, previewWindow->base.widthBits, windowHeight);
+    UiList_RebuildHitRects(previewWindow->listChild, previewWindow->hitRects, 0xffff, 0);
     return 0;
 }
 

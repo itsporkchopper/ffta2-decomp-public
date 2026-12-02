@@ -2,10 +2,10 @@
 
 typedef struct { u32 fileId : 24; u32 flags : 8; } W;
 
-extern W *NNS_SndArcGetWaveArcInfo(u32 a);
-extern u32 NNS_SndArcGetFileAddress(u32 a);
-extern u32 NnsSndArc_LoadWaveArchiveTable(u32 a, u32 b, u32 c);
-extern u32 NnsSndArc_LoadWaveArchiveFile(u32 a, u32 b, u32 c);
+extern W *NNS_SndArcGetWaveArcInfo(u32 idx);
+extern u32 NNS_SndArcGetFileAddress(u32 idx);
+extern u32 NnsSndArc_LoadWaveArchiveTable(u32 fileId, u32 heap, u32 setAddress);
+extern u32 NnsSndArc_LoadWaveArchiveFile(u32 fileId, u32 heap, u32 setAddress);
 
 u32 NNSi_SndArcLoadWaveArc(u32 waveArcNo, u32 loadFlag, u32 heap, u32 setAddress, u32 *waveArcOut)
 {

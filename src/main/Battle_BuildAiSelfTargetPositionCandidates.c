@@ -1,42 +1,40 @@
-#include "types.h"
+#include "battle_context.h"
 
 typedef struct { u8 tileX, tileY; } AiSelfTargetTilePair;
-typedef struct { u32 actingUnit; u8 pad4[4]; u8 gridWidthTiles; u8 gridHeightTiles; u8 pad[0x1084 - 0xa]; s32 positionCandidateCount; } AiSelfTargetPositionContextPrefixView;
-typedef struct { u8 pad[0x10]; u32 targetUnit; } AiSelfTargetActionCandidatePrefixView;
-typedef struct { u16 tileIndices[0x400]; u16 tileCount; } AiSelfTargetTileIndexList;
+#include "battle_action.h"
 
 extern void *__alloca(u32 byteCount);
 extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *actorContext, u32 unit);
 extern s32 Battle_IsTileAllowedForCollection(u8 tileX, u8 tileY);
-extern s32 Battle_FindFirstAiActionCandidateByAbility(AiSelfTargetPositionContextPrefixView *aiContext, u32 abilityId);
-extern AiSelfTargetActionCandidatePrefixView *Battle_GetAiActionCandidateByIndex(AiSelfTargetPositionContextPrefixView *aiContext, s32 candidateIndex);
-extern s32 Battle_FindNextAiActionCandidateByAbility(AiSelfTargetPositionContextPrefixView *aiContext, s32 previousCandidateIndex, u32 abilityId);
-extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(AiSelfTargetPositionContextPrefixView *aiContext, u8 *tilePairsOut, u32 tileCapacity, u32 footprintUnit, u32 abilityId, u32 anchorTileX, u32 anchorTileY);
-extern void Battle_ApplyAiTargetEligibilityToPositionGrid(AiSelfTargetPositionContextPrefixView *aiContext, s8 *eligibilityGrid, u32 targetUnit, u32 abilityId, u8 *tilePairs, s32 tileCount);
-extern AiSelfTargetTileIndexList *Battle_GetAiTargetTileIndexList(AiSelfTargetPositionContextPrefixView *aiContext);
-extern s32 _s32_div_f(s32 a, s32 b);
-extern u8 *Battle_GetAiGridCellRecord(AiSelfTargetPositionContextPrefixView *aiContext, u8 tileX, u8 tileY);
-extern s32 Array_ReadSignedByteGridCell(AiSelfTargetPositionContextPrefixView *aiContext, s8 *gridBytes, u8 tileX, u8 tileY);
-extern u32 Array_GetSortedGridCoordinates(AiSelfTargetPositionContextPrefixView *aiContext, s32 tileListIndex, u8 *tileXOut, u8 *tileYOut);
+extern s32 Battle_FindFirstAiActionCandidateByAbility(UnitAiRuntime *aiContext, u32 abilityId);
+extern AiActionCandidate *Battle_GetAiActionCandidateByIndex(UnitAiRuntime *aiContext, s32 candidateIndex);
+extern s32 Battle_FindNextAiActionCandidateByAbility(UnitAiRuntime *aiContext, s32 previousCandidateIndex, u32 abilityId);
+extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(UnitAiRuntime *aiContext, u8 *tilePairsOut, u32 tileCapacity, u32 footprintUnit, u32 abilityId, u32 anchorTileX, u32 anchorTileY);
+extern void Battle_ApplyAiTargetEligibilityToPositionGrid(UnitAiRuntime *aiContext, s8 *eligibilityGrid, u32 targetUnit, u32 abilityId, u8 *tilePairs, s32 tileCount);
+extern UnitAiTileIndexList *Battle_GetAiTargetTileIndexList(UnitAiRuntime *aiContext);
+extern s32 _s32_div_f(s32 dividend, s32 divisor);
+extern UnitAiGridCell *Battle_GetAiGridCellRecord(UnitAiRuntime *aiContext, u8 tileX, u8 tileY);
+extern s32 Array_ReadSignedByteGridCell(UnitAiRuntime *aiContext, s8 *gridBytes, u8 tileX, u8 tileY);
+extern u32 Array_GetSortedGridCoordinates(UnitAiRuntime *aiContext, s32 tileListIndex, u8 *tileXOut, u8 *tileYOut);
 extern s32 Battle_CheckAbilityPlacementTile(u32 unit, u32 abilityId, u32 tileX, u32 tileY);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *unitActor, s32 tileX, s32 tileY, u32 searchNodeValueLimit);
-extern s32 Battle_ScoreAiAbilityFootprint(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
-extern u8 *Battle_AllocateAiPositionCandidate(AiSelfTargetPositionContextPrefixView *aiContext);
+extern s32 Battle_ScoreAiAbilityFootprint(void *aiContext, u8 *affectedTilePairs, u32 affectedTileCount, u32 abilityId, u32 candidateTileX, u32 candidateTileY, u32 footprintReferenceUnit);
+extern UnitAiPositionCandidate *Battle_AllocateAiPositionCandidate(UnitAiRuntime *aiContext);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefixView *aiContext, u32 abilityId, s32 searchNodeValueLimitOverride, s32 gridTileX)
+s32 Battle_BuildAiSelfTargetPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, s32 searchNodeValueLimitOverride, s32 gridTileX)
 {
     s32 ij;
     s32 originTileCount;
     u8 targetEligibilityValue;
     u8 *tilePairsScratch;
     s32 gridCellCount;
-    AiSelfTargetTileIndexList *targetTileIndexList;
+    UnitAiTileIndexList *targetTileIndexList;
     u8 *actingUnitActor;
     s32 searchNodeValueLimit;
     u8 targetTileX;
@@ -50,7 +48,7 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
     } else {
         searchNodeValueLimit = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x34) & 0xff;
     }
-    actingUnitActor = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, aiContext->actingUnit);
+    actingUnitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, aiContext->actingUnit);
     gridCellCount = (s16)aiContext->gridWidthTiles * (s16)aiContext->gridHeightTiles;
     eligibilityGrid = (s8 *)__alloca(gridCellCount);
     {
@@ -75,9 +73,9 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
         if (gridTileY < aiContext->gridHeightTiles) goto yb;
     }
     *(volatile s32 *)&aiContext->positionCandidateCount = 0;
-    tilePairsScratch = (u8 *)aiContext + 8 + 0x10000;
+    tilePairsScratch = aiContext->tileWorkspace;
     {
-        AiSelfTargetActionCandidatePrefixView *actionCandidate;
+        AiActionCandidate *actionCandidate;
         s32 actionCandidateIndex;
         u32 targetUnit;
         s32 targetAnchorTileX;
@@ -100,7 +98,7 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
     }
     {
         s32 gridWidth;
-        u8 *eligibleGridCell;
+        UnitAiGridCell *eligibleGridCell;
         targetTileIndexList = Battle_GetAiTargetTileIndexList(aiContext);
         tileCountPointer = &targetTileIndexList->tileCount;
         ij = 0;
@@ -114,7 +112,7 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
             if (gridWidth > gridTileX && aiContext->gridHeightTiles > gridTileY) {
                 targetTileIndexList->tileIndices[targetTileIndexList->tileCount++] = ij;
                 eligibleGridCell = Battle_GetAiGridCellRecord(aiContext, gridTileX, gridTileY);
-                eligibleGridCell[2] = Array_ReadSignedByteGridCell(aiContext, eligibilityGrid, gridTileX, gridTileY);
+                eligibleGridCell->targetTileScore = Array_ReadSignedByteGridCell(aiContext, eligibilityGrid, gridTileX, gridTileY);
             }
         }
         ij++;
@@ -122,8 +120,8 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
         if (ij < gridCellCount) goto ib;
     }
     {
-        u8 *positionCandidate;
-        u8 *originGridCell;
+        UnitAiPositionCandidate *positionCandidate;
+        UnitAiGridCell *originGridCell;
         s32 originTileIndex;
         AiSelfTargetTilePair *originTile;
         ij = 0;
@@ -143,14 +141,14 @@ s32 Battle_BuildAiSelfTargetPositionCandidates(AiSelfTargetPositionContextPrefix
         if (positionCandidate == 0) {
             return aiContext->positionCandidateCount;
         }
-        { u8 a = originGridCell[0], b = originGridCell[1]; positionCandidate[4] = a; positionCandidate[5] = b; }
-        { u8 a = originGridCell[2], b = originGridCell[3]; positionCandidate[6] = a; positionCandidate[7] = b; }
-        positionCandidate[6] = targetEligibilityValue;
-        positionCandidate[7] = Rand_NextU32(0);
-        positionCandidate[2] = targetTileX;
-        positionCandidate[3] = targetTileY;
-        positionCandidate[0] = originTile->tileX;
-        positionCandidate[1] = originTile->tileY;
+        { u8 primaryInfluence = originGridCell->primaryInfluence, secondaryInfluence = originGridCell->secondaryInfluence; positionCandidate->primaryInfluence = primaryInfluence; positionCandidate->secondaryInfluence = secondaryInfluence; }
+        { u8 targetTileScore = originGridCell->targetTileScore, randomKey = originGridCell->randomKey; positionCandidate->score = targetTileScore; positionCandidate->randomKey = randomKey; }
+        positionCandidate->score = targetEligibilityValue;
+        positionCandidate->randomKey = Rand_NextU32(0);
+        positionCandidate->targetTileX = targetTileX;
+        positionCandidate->targetTileY = targetTileY;
+        positionCandidate->originTileX = originTile->tileX;
+        positionCandidate->originTileY = originTile->tileY;
     mnext:
         originTileIndex++;
     mc:

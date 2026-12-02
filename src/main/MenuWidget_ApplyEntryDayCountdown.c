@@ -1,28 +1,27 @@
-#include "types.h"
-typedef struct { u8 b0, b1; } R;
-extern R *MenuWidget_GetSavedEntryRecord(u32 id);
-extern void *SystemData_GetMenuEntryDefinition(u32 id);
-extern s32 MenuWidget_ResolveEntryDayCountdown(void *t, s32 f);
-extern void MenuWidget_ApplyEntryStateOneTransition(u32 id);
-extern void MenuWidget_TransitionEntryState(u32 id, u32 a, u32 b);
-extern void MenuWidget_ClearTypeThreeSavedEntryRecord(u32 id);
-void MenuWidget_ApplyEntryDayCountdown(u32 id, s32 flag)
+#include "entry_data.h"
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+extern s32 MenuWidget_ResolveEntryDayCountdown(MenuEntryDefinition *entryDefinition, s32 flag);
+extern void MenuWidget_ApplyEntryStateOneTransition(u32 entryId);
+extern void MenuWidget_TransitionEntryState(u32 entryId, u32 newState, u32 sceneEntryParameters);
+extern void MenuWidget_ClearTypeThreeSavedEntryRecord(u32 entryId);
+void MenuWidget_ApplyEntryDayCountdown(u32 entryId, s32 flag)
 {
-    R *r = MenuWidget_GetSavedEntryRecord(id);
-    s32 v = MenuWidget_ResolveEntryDayCountdown(SystemData_GetMenuEntryDefinition(id), flag);
-    r->b1 = 0;
-    if (v == 0) {
-        MenuWidget_ApplyEntryStateOneTransition(id);
+    MenuWidgetSavedEntryRecord *savedEntryRecord = MenuWidget_GetSavedEntryRecord(entryId);
+    s32 dayCountdown = MenuWidget_ResolveEntryDayCountdown(SystemData_GetMenuEntryDefinition(entryId), flag);
+    savedEntryRecord->countdown = 0;
+    if (dayCountdown == 0) {
+        MenuWidget_ApplyEntryStateOneTransition(entryId);
         return;
     }
-    if (v == -1) {
-        MenuWidget_TransitionEntryState(id, 0xd, 0);
+    if (dayCountdown == -1) {
+        MenuWidget_TransitionEntryState(entryId, 0xd, 0);
         return;
     }
-    if (v == -2) {
-        MenuWidget_ClearTypeThreeSavedEntryRecord(id);
+    if (dayCountdown == -2) {
+        MenuWidget_ClearTypeThreeSavedEntryRecord(entryId);
         return;
     }
-    MenuWidget_TransitionEntryState(id, 9, 0);
-    r->b1 = v;
+    MenuWidget_TransitionEntryState(entryId, 9, 0);
+    savedEntryRecord->countdown = dayCountdown;
 }

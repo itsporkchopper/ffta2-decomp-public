@@ -1,15 +1,15 @@
 #include "types.h"
-extern u32 UiObj_Create(s32 a, s32 b, void *c, void *d);
+extern void *UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
 extern void UiWindow_HandleEntryUnitGrowthResultsMessage(void);
-void UiWindow_CreateEntryUnitGrowthResultsWindow(u16 a, u16 b, u8 c, u8 d, u32 e, u32 f)
+void *UiWindow_CreateEntryUnitGrowthResultsWindow(u16 entryId, u16 optionalEntryResourceKey, u8 resultCode, u8 baseGrowthGain, u32 clearsEntryUnitAssignments, u32 layoutDataAddress)
 {
-    struct { u16 h0; u16 h2; u8 b4; u8 b5; u16 pad; u32 f8 : 1; u32 pad8 : 31; u32 fc; u32 f10; void *f14; u32 f18; } s;
-    s.h0 = a;
-    s.h2 = b;
-    s.b4 = c;
-    s.b5 = d;
-    s.f8 = e;
-    s.fc = f;
-    s.f14 = &s;
-    UiObj_Create(0, 0xb4, UiWindow_HandleEntryUnitGrowthResultsMessage, &s.f10);
+    struct { u16 entryId; u16 optionalEntryResourceKey; u8 resultCode; u8 baseGrowthGain; u16 pad; u32 clearsEntryUnitAssignments : 1; u32 pad8 : 31; u32 layoutDataAddress; u32 f10; void *initialization; u32 f18; } initRecord;
+    initRecord.entryId = entryId;
+    initRecord.optionalEntryResourceKey = optionalEntryResourceKey;
+    initRecord.resultCode = resultCode;
+    initRecord.baseGrowthGain = baseGrowthGain;
+    initRecord.clearsEntryUnitAssignments = clearsEntryUnitAssignments;
+    initRecord.layoutDataAddress = layoutDataAddress;
+    initRecord.initialization = &initRecord;
+    return UiObj_Create(0, 0xb4, UiWindow_HandleEntryUnitGrowthResultsMessage, &initRecord.f10);
 }

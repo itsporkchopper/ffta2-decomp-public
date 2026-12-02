@@ -1,8 +1,8 @@
 #include "types.h"
-typedef struct S { u8 pad[0x24]; s32 f24_0 : 1; } S;
-extern void NnsStream_ForceStop(S *s);
-void NNS_SndStrmStop(S *s)
+typedef struct SndStreamView { u8 pad[0x24]; s32 f24_0 : 1; } SndStreamView;
+extern void NnsStream_ForceStop(SndStreamView *s);
+void NNS_SndStrmStop(SndStreamView *stream)
 {
-    if (!s->f24_0) return;
-    NnsStream_ForceStop(s);
+    if (!stream->f24_0) return;
+    NnsStream_ForceStop(stream);
 }

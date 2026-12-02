@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const u8 gJobLabelIdsByAtlasIndexStorage[];
+extern u8 gJobLabelIdsByAtlasIndexStorage[];
 
 u32 JobLabel_GetAtlasIndex(u32 jobLabelId)
 {

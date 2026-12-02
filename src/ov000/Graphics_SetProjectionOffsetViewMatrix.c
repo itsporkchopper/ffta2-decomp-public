@@ -1,21 +1,18 @@
-#include "types.h"
-typedef struct { s32 x, y, z; } V3;
-extern V3 gGraphicsProjectionOffsetViewEyeTemplate;
-extern V3 gGraphicsProjectionOffsetViewUpTemplate;
-extern s16 gFxSinCosFirstQuadrantView[8192];
-extern void G3i_LookAt_(V3 *, V3 *, V3 *, s32, void *);
-void Graphics_SetProjectionOffsetViewMatrix(s32 x, s32 y, u32 ang, void *buf)
+#include "graphics_overlay_view_tables.h"
+extern const s16 gFxSinCosTable[8192];
+extern void G3i_LookAt_(GraphicsViewVector *, GraphicsViewVector *, GraphicsViewVector *, s32, void *);
+void Graphics_SetProjectionOffsetViewMatrix(s32 offsetX, s32 offsetY, u32 rollAngleIndex, void *viewMatrixOut)
 {
-    s32 i = ((s32)(u16)ang >> 4) * 2;
-    V3 a = gGraphicsProjectionOffsetViewEyeTemplate;
-    V3 z = {0, 0, 0};
-    V3 b;
-    b = gGraphicsProjectionOffsetViewUpTemplate;
-    a.x -= x << 5;
-    a.y -= y << 5;
-    z.x -= x << 5;
-    z.y -= y << 5;
-    b.x = gFxSinCosFirstQuadrantView[i];
-    b.y = -gFxSinCosFirstQuadrantView[i + 1];
-    G3i_LookAt_(&a, &b, &z, 1, buf);
+    s32 sinCosTableIndex = ((s32)(u16)rollAngleIndex >> 4) * 2;
+    GraphicsViewVector eyePosition = gGraphicsProjectionOffsetViewEyeTemplate;
+    GraphicsViewVector targetPosition = {0, 0, 0};
+    GraphicsViewVector upVector;
+    upVector = gGraphicsProjectionOffsetViewUpTemplate;
+    eyePosition.x -= offsetX << 5;
+    eyePosition.y -= offsetY << 5;
+    targetPosition.x -= offsetX << 5;
+    targetPosition.y -= offsetY << 5;
+    upVector.x = gFxSinCosTable[sinCosTableIndex];
+    upVector.y = -gFxSinCosTable[sinCosTableIndex + 1];
+    G3i_LookAt_(&eyePosition, &upVector, &targetPosition, 1, viewMatrixOut);
 }

@@ -1,24 +1,24 @@
-#include "types.h"
+#include "world_map_state.h"
 
 #pragma opt_strength_reduction off
-extern u8 *gWorldMap;
+extern WorldMapState *gWorldMap;
 
 u8 *WorldMap_AllocateEffectSlot(void)
 {
     u8 *slotPool;
     s32 slotIndex, slotOffset;
-    slotPool = gWorldMap + 0x2e0;
+    slotPool = (u8 *)gWorldMap->effectSlots;
     slotIndex = 0;
     goto cond;
 body:
     slotOffset = slotIndex * 0x58;
-    if (*(s16 *)(slotPool + slotOffset) == 0) {
-        *(s16 *)(slotPool + slotOffset) = 1;
-        *(s32 *)(gWorldMap + slotOffset + 0x32c) = 0x1f;
-        *(s32 *)(gWorldMap + slotOffset + 0x2ec) = 0;
-        *(s32 *)(gWorldMap + slotOffset + 0x330) = 1;
-        *(s32 *)(gWorldMap + slotOffset + 0x334) = 1;
-        return gWorldMap + 0x2e0 + slotOffset;
+    if (((WorldMapEffectSlot *)(slotPool + slotOffset))->active == 0) {
+        ((WorldMapEffectSlot *)(slotPool + slotOffset))->active = 1;
+        ((WorldMapEffectSlot *)((u8 *)gWorldMap->effectSlots + slotOffset))->spriteAlphaMultiplier = 0x1f;
+        ((WorldMapEffectSlot *)((u8 *)gWorldMap->effectSlots + slotOffset))->verticalOffset = 0;
+        ((WorldMapEffectSlot *)((u8 *)gWorldMap->effectSlots + slotOffset))->playbackAndDrawingEnabled = 1;
+        ((WorldMapEffectSlot *)((u8 *)gWorldMap->effectSlots + slotOffset))->horizontalScaleMultiplier = 1;
+        return (u8 *)gWorldMap->effectSlots + slotOffset;
     }
     slotIndex++;
 cond:

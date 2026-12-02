@@ -1,11 +1,10 @@
+#include "event_message_task.h"
 #include "types.h"
-extern struct { u32 pad[4]; u16 *p; } gEventMessageSegmentedTextPanelExitRequested;
-extern u16 *UiTexture_RequestFaceById(u32 a, u32 b);
-void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b)
+void EventScript_EnsureChoiceFaceTexture(u32 faceTextureId, u32 flipX)
 {
-    u16 *r;
-    if (gEventMessageSegmentedTextPanelExitRequested.p != 0) return;
-    r = UiTexture_RequestFaceById(a, 0);
-    gEventMessageSegmentedTextPanelExitRequested.p = r;
-    if (r != 0 && b != 0) r[6] |= 0x8000;
+    UiTextureCacheEntry *faceTexture;
+    if (gEventMessageTaskState.choiceFaceTexture != 0) return;
+    faceTexture = UiTexture_RequestFaceById(faceTextureId, 0);
+    gEventMessageTaskState.choiceFaceTexture = faceTexture;
+    if (faceTexture != 0 && flipX != 0) faceTexture->flags |= 0x8000;
 }

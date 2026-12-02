@@ -3,54 +3,56 @@
 
 typedef struct {
     u8 p0[0x78];
-    u32 f78;
+    u32 objectFlags;
     u8 p1[0x27];
-    u8 fa3;
+    u8 requestLifecycleState;
     s32 fa4;
-    u32 fa8;
-    u8 pac[0x24];
-    u8 fd0;
+    u32 requestFlags;
+    u8 framedWindowParameters[0x24];
+    u8 queuedMessageIdCount;
     u8 pd1;
-    u16 fd2[1];
+    u16 queuedMessageIds[1];
     u8 pd4[0x20];
-    s32 ff4;
-} O;
+    s32 framedWindowId;
+} UiTextRequestWindowView;
 
 typedef struct {
-    u8 n;
+    u8 textLineCount;
     u8 pad[3];
-    u32 a[0x100];
+    u32 primaryTextLines[0x100];
     u8 rest[0x10c];
-} Buf;
+} UiTextRequestLineListBuffer;
 
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void Msg_GetString(u16 a, u32 *b, void *c);
-extern s32 Obj_CreateAutoSizedTextWindow(void *a, void *b);
-extern void Obj_RequestOpenById(void);
-extern void UiObj_ShowTree(void *o);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void Msg_GetString(u16 messageId, u32 *textAddressOut, void *out2);
+extern s32 Obj_CreateAutoSizedTextWindow(void *windowParameters, void *textLines);
+extern void Obj_RequestOpenById(s32 objectId);
+extern void UiObj_ShowTree(void *treeCursor);
 
-void UiWindow_StartTextRequest(O *o)
+void UiWindow_StartTextRequest(UiTextRequestWindowView *requestWindow)
 {
-    Buf s;
+    UiTextRequestLineListBuffer textLines;
     s32 i;
-    MI_CpuFill8(&s, 0, 0x510);
-    s.n = o->fd0;
+    s32 windowId;
+    MI_CpuFill8(&textLines, 0, 0x510);
+    textLines.textLineCount = requestWindow->queuedMessageIdCount;
     i = 0;
     goto cond;
 body:
-    Msg_GetString(o->fd2[i], &s.a[i], s.rest);
+    Msg_GetString(requestWindow->queuedMessageIds[i], &textLines.primaryTextLines[i], textLines.rest);
     i++;
 cond:
-    if (i < o->fd0) {
+    if (i < requestWindow->queuedMessageIdCount) {
         goto body;
     }
-    o->ff4 = Obj_CreateAutoSizedTextWindow(o->pac, &s);
-    Obj_RequestOpenById();
-    o->fa3 = 1;
-    o->fa4 = 0;
-    o->fa8 &= ~0x40;
-    if (o != 0) {
-        o->f78 &= ~0x80;
+    windowId = Obj_CreateAutoSizedTextWindow(requestWindow->framedWindowParameters, &textLines);
+    requestWindow->framedWindowId = windowId;
+    Obj_RequestOpenById(windowId);
+    requestWindow->requestLifecycleState = 1;
+    requestWindow->fa4 = 0;
+    requestWindow->requestFlags &= ~0x40;
+    if (requestWindow != 0) {
+        requestWindow->objectFlags &= ~0x80;
     }
-    UiObj_ShowTree(o);
+    UiObj_ShowTree(requestWindow);
 }

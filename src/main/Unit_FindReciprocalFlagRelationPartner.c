@@ -1,8 +1,8 @@
 #include "types.h"
 extern u32 *Battle_GetUnitTable(void);
-extern u32 Unit_GetProperty(u32 o, u32 m);
-extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
-extern s32 Unit_TestFlag(u32 o, s32 k);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, s32 k);
+extern s32 Unit_TestFlag(u32 unit, s32 k);
 static inline BOOL has(u32 o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }

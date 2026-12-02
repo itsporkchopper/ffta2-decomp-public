@@ -1,29 +1,29 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
-    s32 b;
+    s32 instanceAddress;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 extern struct {
-    E e[32];
+    EfxCommonHandleEntryView e[32];
     s32 n;
 } gEfxCommonFirstHandleKey;
 extern u32 Efx_StartInstanceSequence(u32, u32);
-BOOL EfxCommon_StartCachedInstanceSequence(u32 a, u32 b)
+BOOL EfxCommon_StartCachedInstanceSequence(u32 handle, u32 sequenceSelector)
 {
     s32 i;
-    u32 h;
-    if (b == 0) return 0;
-    if (b >= 0xb) return 0;
+    u32 instanceAddress;
+    if (sequenceSelector == 0) return 0;
+    if (sequenceSelector >= 0xb) return 0;
     i = 0;
     goto cond;
 body:
-    if (a == gEfxCommonFirstHandleKey.e[i].a) {
-        h = gEfxCommonFirstHandleKey.e[i].b;
-        if (h == 0) return 0;
-        return Efx_StartInstanceSequence(h, b) != 0;
+    if (handle == gEfxCommonFirstHandleKey.e[i].handle) {
+        instanceAddress = gEfxCommonFirstHandleKey.e[i].instanceAddress;
+        if (instanceAddress == 0) return 0;
+        return Efx_StartInstanceSequence(instanceAddress, sequenceSelector) != 0;
     }
     i++;
 cond:

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "world_map_state.h"
 
 struct WorldMapNodeStateEffectSlotPrefixView;
 typedef struct {
@@ -32,15 +32,8 @@ typedef struct WorldMapNodeStateEffectSlotPrefixView {
     s32 spriteAlphaMultiplier;
 } WorldMapNodeStateEffectSlotPrefixView;
 
-typedef struct {
-    u8 pad0[0x204];
-    WorldMapNodeStateEffectSlotPrefixView *nodeStateEffectSlots[16];
-    s8 cachedNodeStates[16];
-    u8 pad1[0x8360 - 0x254];
-    WorldMapNodeStateEffectAccess *nodeEntries;
-} WorldMapNodeStateEffectContextPrefixView;
 
-extern WorldMapNodeStateEffectContextPrefixView *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern s32 SaveData_GetByteVariable(u16 variableIndex);
 extern s32 SaveData_GetFlag(u16 flagIndex);
 extern void SaveData_SetFlag(u16 flagIndex, s32 flagValue);
@@ -53,12 +46,12 @@ extern void WorldMap_ReleaseNodeStateEffect(s32 localNodeIndex);
 extern WorldMapNodeStateEffectSlotPrefixView *WorldMap_AllocateEffectSlot(void);
 
 #define EN(i) (gWorldMap->nodeEntries + (i))
-#define FLG8391 (*(s8 *)((u8 *)gWorldMap + 0x8391))
+#define FLG8391 (gWorldMap->unk_8391)
 
 void WorldMap_UpdateNodeStateEffect(s32 nodeIndex, s32 localNodeIndex, s32 nonzeroStateUpdatesEnabled, s32 *stateChangeSoundPlayed, s32 *pendingStateSoundPlayed)
 {
     s32 savedNodeState;
-    WorldMapNodeStateEffectAccess *nodeEntry = EN(localNodeIndex);
+    WorldMapNodeStateEffectAccess *nodeEntry = (WorldMapNodeStateEffectAccess *)EN(localNodeIndex);
     savedNodeState = SaveData_GetByteVariable(nodeIndex + 0xe4);
 
     switch (savedNodeState) {
@@ -148,7 +141,7 @@ void WorldMap_UpdateNodeStateEffect(s32 nodeIndex, s32 localNodeIndex, s32 nonze
         WorldMap_ReleaseNodeStateEffect(localNodeIndex);
         {
             WorldMapNodeStateEffectSlotPrefixView *newEffectSlot = WorldMap_AllocateEffectSlot();
-            gWorldMap->nodeStateEffectSlots[localNodeIndex] = newEffectSlot;
+            gWorldMap->nodeStateEffectSlots[localNodeIndex] = (WorldMapEffectSlot *)newEffectSlot;
             newEffectSlot->scale = 0x1000;
             newEffectSlot->transformMode = 1;
             newEffectSlot->positionX = nodeEntry->baseMapX << 12;

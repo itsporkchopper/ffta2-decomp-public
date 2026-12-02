@@ -1,10 +1,10 @@
 #include "types.h"
 extern const char gEfxCommonResourceReadFilePathStorage[], gEfxWorldMapCommonResourceReadPathFormatStorage[], gEfxAuctionCommonResourceReadPathFormatStorage[], gEfxTitleCommonResourceReadFilePathStorage[];
-extern void OS_SPrintf(char *d, const char *f, u32 a);
+extern void OS_SPrintf(char *buf, const char *fmt, u32 a);
 extern u32 Language_GetResourceCode(void);
-extern u32 FileEntry_Open(const char *s);
-extern void FileEntry_ReadBlocking(u32 a, u32 b, u32 c);
-extern void FileEntry_Close(u32 a);
+extern u32 FileEntry_Open(const char *pathAddress);
+extern void FileEntry_ReadBlocking(u32 entry, u32 destinationAddress, u32 byteCount);
+extern void FileEntry_Close(u32 slot);
 void Efx_ReadCommonResource(u32 resourceKind, u32 x, u32 sizeBytes, u32 buffer)
 {
     char path[64];

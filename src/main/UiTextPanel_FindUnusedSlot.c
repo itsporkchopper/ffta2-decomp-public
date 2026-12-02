@@ -2,7 +2,7 @@
 
 typedef struct UiTextPanelSelectorAccess {
     u8 pad0[0x86];
-    s8 f86;
+    s8 groupSelector;
 } UiTextPanelSelectorAccess;
 
 typedef struct UiPanelGlobalAccess {
@@ -11,9 +11,9 @@ typedef struct UiPanelGlobalAccess {
 } UiPanelGlobalAccess;
 
 extern UiPanelGlobalAccess gUiWindows;
-extern s32 UiTextPanel_IsInUse(UiTextPanelSelectorAccess *o);
+extern s32 UiTextPanel_IsInUse(UiTextPanelSelectorAccess *panel);
 
-UiTextPanelSelectorAccess *UiTextPanel_FindUnusedSlot(s32 a, u32 b)
+UiTextPanelSelectorAccess *UiTextPanel_FindUnusedSlot(s32 groupSelector, u32 messageId)
 {
     UiTextPanelSelectorAccess *panel;
     s32 i;
@@ -23,10 +23,10 @@ UiTextPanelSelectorAccess *UiTextPanel_FindUnusedSlot(s32 a, u32 b)
     goto cond;
 body:
     panel = ((UiTextPanelSelectorAccess **)(gUiWindows.panelContext + 0x8c))[i];
-    if ((u16)(b + 0x22 + 0xdc00) <= 1) {
+    if ((u16)(messageId + 0x22 + 0xdc00) <= 1) {
         if (i != 2) goto next;
     } else {
-        if (panel->f86 != a) goto next;
+        if (panel->groupSelector != groupSelector) goto next;
     }
     if (UiTextPanel_IsInUse(panel) == 0) return panel;
 next:

@@ -1,37 +1,37 @@
 #include "types.h"
 extern u32 *Battle_GetUnitTable(void);
-extern u32 Unit_GetProperty(u32 o, u32 m);
-extern s32 Unit_GetBattleSlotProperty(u32 o, s32 k);
-static inline BOOL has(u32 o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern s32 Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
+static inline BOOL has(u32 unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 Battle_CollectFilteredUnitPositions(u8 *out, u32 a, u8 x, u8 y, s32 flag) {
-    s32 fl;
+s32 Battle_CollectFilteredUnitPositions(u8 *tilePairsOut, u32 sourceUnit, u8 sourceTileX, u8 sourceTileY, s32 flag) {
+    s32 includeSourceUnit;
     s32 i;
     s32 n;
-    u32 o;
-    fl = flag;
+    u32 unit;
+    includeSourceUnit = flag;
     i = n = 0;
     goto cond;
 body:
-    o = Battle_GetUnitTable()[i];
-    if (o == 0) goto next;
-    if (!has(o, 8)) goto next;
-    if (has(o, 0x20)) goto next;
-    if (Unit_GetBattleSlotProperty(o, 0x2e) == 0xff) goto next;
-    if (Unit_GetBattleSlotProperty(o, 0x2f) == 0xff) goto next;
-    if (a == o && fl == 0) goto next;
-    if (out != 0) {
-        if (a == o) {
-            out[n * 2] = x;
-            out[n * 2 + 1] = y;
+    unit = Battle_GetUnitTable()[i];
+    if (unit == 0) goto next;
+    if (!has(unit, 8)) goto next;
+    if (has(unit, 0x20)) goto next;
+    if (Unit_GetBattleSlotProperty(unit, 0x2e) == 0xff) goto next;
+    if (Unit_GetBattleSlotProperty(unit, 0x2f) == 0xff) goto next;
+    if (sourceUnit == unit && includeSourceUnit == 0) goto next;
+    if (tilePairsOut != 0) {
+        if (sourceUnit == unit) {
+            tilePairsOut[n * 2] = sourceTileX;
+            tilePairsOut[n * 2 + 1] = sourceTileY;
         } else {
-            out[n * 2] = Unit_GetBattleSlotProperty(o, 0x2e);
-            out[n * 2 + 1] = Unit_GetBattleSlotProperty(o, 0x2f);
+            tilePairsOut[n * 2] = Unit_GetBattleSlotProperty(unit, 0x2e);
+            tilePairsOut[n * 2 + 1] = Unit_GetBattleSlotProperty(unit, 0x2f);
         }
     }
     n++;

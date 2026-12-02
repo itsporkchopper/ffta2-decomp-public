@@ -1,13 +1,9 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern void *List_Prepend(void *listHead);
+typedef struct N ListNode;
+extern ListNode *List_Prepend(ListNode *listHead, ListNode *node);
 
-typedef struct {
-    u8 pad[0x5fa4];
-    void *activeAnimations;
-} SpriteAnimActiveListManagerPrefixView;
-
-void SpriteAnim_AddToActiveList(SpriteAnimActiveListManagerPrefixView *manager)
+void SpriteAnim_AddToActiveList(SpriteAnimManager *manager, SpriteAnimation *animation)
 {
-    manager->activeAnimations = List_Prepend(manager->activeAnimations);
+    manager->activeAnimations = List_Prepend(manager->activeAnimations, (ListNode *)animation);
 }

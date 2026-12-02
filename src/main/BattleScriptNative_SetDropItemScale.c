@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptSetDropItemScaleArgumentFormat[];
 typedef struct { u8 pad[0x24]; s32 scaleX; s32 scaleY; } DropItemInstanceAccess;
 s32 BattleScriptNative_SetDropItemScale(void *vm, u32 functionId)

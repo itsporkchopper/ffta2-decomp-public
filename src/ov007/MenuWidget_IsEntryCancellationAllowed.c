@@ -1,11 +1,10 @@
-#include "types.h"
+#include "entry_data.h"
 
 extern u8 gMenuWidgetResourceSource[];
-extern u8 *SystemData_GetMenuEntryDefinition(u32 entryId);
 
 u32 MenuWidget_IsEntryCancellationAllowed(u32 entryId, u32 checkGlobalGate)
 {
-    u8 *entryDefinition;
+    MenuEntryDefinition *entryDefinition;
     if (checkGlobalGate != 0 && gMenuWidgetResourceSource[0] != 0) {
         return 0;
     }
@@ -13,5 +12,5 @@ u32 MenuWidget_IsEntryCancellationAllowed(u32 entryId, u32 checkGlobalGate)
     if (entryDefinition == 0) {
         return 0;
     }
-    return entryDefinition[0] != 1;
+    return entryDefinition->entryKind != 1;
 }

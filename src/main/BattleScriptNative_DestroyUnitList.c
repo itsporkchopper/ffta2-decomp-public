@@ -1,10 +1,10 @@
-#include "types.h"
+#include "script_vm.h"
 extern void Mem_Free(void *);
 typedef struct T { u8 pad[0x124]; void *units; } T;
 s32 BattleScriptNative_DestroyUnitList(void *vmContext, u32 functionId)
 {
-    u8 *vmView = vmContext;
-    T *context = *(T **)(vmView + 0x2d0);
+    ScriptVm *vmView = vmContext;
+    T *context = (T *)vmView->clientContext;
     if (context->units != 0) {
         Mem_Free(context->units);
         context->units = 0;

@@ -1,11 +1,10 @@
-#include "types.h"
+#include "battle_context.h"
 
 typedef struct { u8 tileX, tileY; } TileCoordinateBytePair;
-typedef struct { u32 actingUnit; u8 pad4[4]; u8 mapWidthTiles; u8 mapHeightTiles; u8 pad[0x1084 - 0xa]; s32 positionCandidateCount; } AiAbilityPositionContextPrefixView;
-typedef struct { u8 pad[0x20]; u32 candidateFlags; } AiAbilityPositionCandidateFlagsPrefixView;
+#include "battle_action.h"
 
 extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *actorManager, u32 unit);
 extern s32 Unit_GetFootprintTiles(u8 *tileCoordinatesOut, u32 unit, u32 anchorTileX, u32 anchorTileY);
 extern u32 Unit_GetNthWeapon(u32 unit, u32 weaponIndex);
@@ -13,16 +12,16 @@ extern s32 Battle_BuildAbilityTileList(u8 *tilePairsOut, u32 actingUnit, u32 wea
 extern s32 Battle_CheckAbilityPlacementTile(u32 unit, u32 abilityId, u32 tileX, u32 tileY);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(u8 *unitActor, u32 tileX, u32 tileY, u32 searchNodeValueLimit);
 extern s32 Unit_FootprintIntersectsTileList(u8 *tilePairs, s32 tileCount, u32 unit);
-extern AiAbilityPositionCandidateFlagsPrefixView *Battle_FindAiAbilityUnitRecord(AiAbilityPositionContextPrefixView *aiContext, u32 abilityId, u32 targetUnit);
-extern s32 Battle_IsAiAbilityTargetRecordAllowed(AiAbilityPositionContextPrefixView *aiContext, u32 abilityId, u32 targetUnit, AiAbilityPositionCandidateFlagsPrefixView *abilityUnitRecord);
+extern AiActionCandidate *Battle_FindAiAbilityUnitRecord(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Battle_IsAiAbilityTargetRecordAllowed(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit, AiActionCandidate *abilityUnitRecord);
 extern s32 Battle_ScoreAiAbilityFootprint(void *aiContext, u8 *affectedTilePairs, s32 affectedTileCount, u32 abilityId, u32 candidateTileX, u32 candidateTileY, u32 footprintReferenceUnit);
-extern u8 *Battle_GetAiGridCellRecord(AiAbilityPositionContextPrefixView *aiContext, u32 tileX, u32 tileY);
-extern u8 *Battle_AllocateAiPositionCandidate(AiAbilityPositionContextPrefixView *aiContext);
+extern UnitAiGridCell *Battle_GetAiGridCellRecord(UnitAiRuntime *aiContext, u32 tileX, u32 tileY);
+extern UnitAiPositionCandidate *Battle_AllocateAiPositionCandidate(UnitAiRuntime *aiContext);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 Battle_BuildAiAbilityPositionCandidates(AiAbilityPositionContextPrefixView *aiContext, u32 abilityId, u32 targetUnit, s32 searchNodeValueLimitOverride)
+s32 Battle_BuildAiAbilityPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit, s32 searchNodeValueLimitOverride)
 {
     u8 *workspaceBase;
     s32 targetFootprintIndex;
@@ -39,11 +38,11 @@ s32 Battle_BuildAiAbilityPositionCandidates(AiAbilityPositionContextPrefixView *
     s32 sourceFootprintScore;
     u8 *sourceTilePairs;
     u8 *targetTilePairs;
-    u8 *gridCellRecord;
+    UnitAiGridCell *gridCellRecord;
     TileCoordinateBytePair *candidateTargetTile;
     u32 weaponId;
-    u8 *positionCandidate;
-    AiAbilityPositionCandidateFlagsPrefixView *abilityUnitRecord;
+    UnitAiPositionCandidate *positionCandidate;
+    AiActionCandidate *abilityUnitRecord;
     s32 targetFootprintCount;
     u8 searchNodeValueLimit;
     s32 selfTargetRecordAllowed;
@@ -67,7 +66,7 @@ s32 Battle_BuildAiAbilityPositionCandidates(AiAbilityPositionContextPrefixView *
     } else {
         searchNodeValueLimit = Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x34) & 0xff;
     }
-    actingUnitActor = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, aiContext->actingUnit);
+    actingUnitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, aiContext->actingUnit);
     targetAnchorTileX = Unit_GetBattleSlotProperty(targetUnit, 0x2e);
     targetAnchorTileY = Unit_GetBattleSlotProperty(targetUnit, 0x2f);
     targetFootprintCount = Unit_GetFootprintTiles((u8 *)targetFootprintTiles, targetUnit, targetAnchorTileX & 0xff, targetAnchorTileY & 0xff);
@@ -115,14 +114,14 @@ ib:
     if (positionCandidate == 0) {
         return aiContext->positionCandidateCount;
     }
-    *(TileCoordinateBytePair *)(positionCandidate + 4) = *(TileCoordinateBytePair *)gridCellRecord;
-    *(TileCoordinateBytePair *)(positionCandidate + 6) = *(TileCoordinateBytePair *)(gridCellRecord + 2);
-    positionCandidate[6] = sourceFootprintScore;
-    positionCandidate[7] = Rand_NextU32(0);
-    positionCandidate[2] = candidateTargetTile->tileX;
-    positionCandidate[3] = candidateTargetTile->tileY;
-    positionCandidate[0] = candidateSourceTile->tileX;
-    positionCandidate[1] = candidateSourceTile->tileY;
+    *(TileCoordinateBytePair *)&positionCandidate->primaryInfluence = *(TileCoordinateBytePair *)&gridCellRecord->primaryInfluence;
+    *(TileCoordinateBytePair *)&positionCandidate->score = *(TileCoordinateBytePair *)&gridCellRecord->targetTileScore;
+    positionCandidate->score = sourceFootprintScore;
+    positionCandidate->randomKey = Rand_NextU32(0);
+    positionCandidate->targetTileX = candidateTargetTile->tileX;
+    positionCandidate->targetTileY = candidateTargetTile->tileY;
+    positionCandidate->originTileX = candidateSourceTile->tileX;
+    positionCandidate->originTileY = candidateSourceTile->tileY;
 inext:
     sourceTileIndex++;
 ic:

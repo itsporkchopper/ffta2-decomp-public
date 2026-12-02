@@ -87,4 +87,4 @@ gAuctionSubFoundation4BitTextureNameStorage kind:data(any) addr:0x02138d80
 gAuctionSubFoundationTextureNameStorage kind:data(any) addr:0x02138d94
 gAuctionSubUiDslResourceNameStorage kind:data(any) addr:0x02138da4
 gAuctionSubHelpLayoutNameStorage kind:data(any) addr:0x02138dac
-gAuctionSub kind:bss addr:0x02138dc0
+gAuctionSub kind:bss(size=0x4) addr:0x02138dc0

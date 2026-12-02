@@ -1,5 +1,6 @@
-#include "types.h"
-extern void EfxCommandResource_Reset(void *, s32);
-void EfxCommandResource_ClearEntries(void *resource) {
+#include "efx_sequence_resource.h"
+
+void EfxCommandResource_ClearEntries(EfxCommandResource *resource)
+{
     EfxCommandResource_Reset(resource, 0);
 }

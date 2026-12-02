@@ -1,74 +1,74 @@
 #include "types.h"
+#include "unit_actor.h"
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-typedef struct E { struct E *next; struct E *prev; u8 pad[8]; u8 kind; u8 val; u16 fl; u16 arg; } E;
 extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 Unit_ResolveSpriteResource(s32 a, s32 b);
-extern s32 SpriteAnim_ResourceDisablesDirectionFlips(s32 v);
-extern s32 UnitActor_GetDirection(u8 *a);
-extern u16 UnitActor_GetAnimationIdOrNone(u8 *a);
-extern s32 UnitActor_IsAnimationPaused(u8 *a);
-extern s32 UnitActor_IsAnimationLooping(u8 *a);
-extern E *UnitActor_EnqueueCommand(u8 *a, u8 *b);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern s32 SpriteAnim_ResourceDisablesDirectionFlips(s32 resourceId);
+extern s32 UnitActor_GetDirection(u8 *actor);
+extern u16 UnitActor_GetAnimationIdOrNone(u8 *actor);
+extern s32 UnitActor_IsAnimationPaused(u8 *actor);
+extern s32 UnitActor_IsAnimationLooping(u8 *actor);
+extern UnitActorCommand *UnitActor_EnqueueCommand(u8 *actorManager, u8 *actor);
 extern s32 Direction_FindCycleIndex(s32 a, s32 b, s32 c);
-extern s32 abs(s32 a);
-extern s32 Direction_WrapCycleIndex(s32 a);
-extern u8 gDirectionCycle[];
+extern s32 abs(s32 x);
+extern s32 Direction_WrapCycleIndex(s32 n);
+extern const u8 gDirectionCycle[];
 
-s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
+s32 UnitActor_QueueTurnByUnit(s32 unit, s32 facing, u16 delaySteps)
 {
-    u8 *h;
-    E *n;
-    u16 r6;
-    s32 r9;
-    s32 r10;
+    u8 *unitActor;
+    UnitActorCommand *command;
+    u16 animationId;
+    s32 animationPaused;
+    s32 animationLooping;
     s32 p;
     s32 last;
     s32 step;
     s32 q;
 
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h == 0) return 0;
-    if (SpriteAnim_ResourceDisablesDirectionFlips(Unit_ResolveSpriteResource(a, 0)) != 0) return 0;
-    if (b == UnitActor_GetDirection(h)) return 0;
-    r6 = UnitActor_GetAnimationIdOrNone(h);
-    n = *(E **)(h + 0xc4);
-    if (n == 0) {
-        r9 = UnitActor_IsAnimationPaused(h);
-        r10 = UnitActor_IsAnimationLooping(h);
+    unitActor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
+    if (unitActor == 0) return 0;
+    if (SpriteAnim_ResourceDisablesDirectionFlips(Unit_ResolveSpriteResource(unit, 0)) != 0) return 0;
+    if (facing == UnitActor_GetDirection(unitActor)) return 0;
+    animationId = UnitActor_GetAnimationIdOrNone(unitActor);
+    command = ((UnitActor *)unitActor)->commandHead;
+    if (command == 0) {
+        animationPaused = UnitActor_IsAnimationPaused(unitActor);
+        animationLooping = UnitActor_IsAnimationLooping(unitActor);
     } else {
         goto c1;
     b1:
-        n = n->next;
+        command = command->next;
     c1:
-        if (n->next != 0) goto b1;
+        if (command->next != 0) goto b1;
         for (;;) {
-            if (n == 0) {
-                r9 = UnitActor_IsAnimationPaused(h);
-                r10 = UnitActor_IsAnimationLooping(h);
+            if (command == 0) {
+                animationPaused = UnitActor_IsAnimationPaused(unitActor);
+                animationLooping = UnitActor_IsAnimationLooping(unitActor);
                 break;
             }
-            if (n->kind == 0 || n->kind == 4) {
-                u16 f = n->fl;
-                r6 = n->arg;
-                r9 = (f & 2) != 0;
-                r10 = (f & 4) != 0;
+            if (command->kind == UNIT_ACTOR_COMMAND_KIND_SWITCH_ANIMATION || command->kind == UNIT_ACTOR_COMMAND_KIND_PAUSE_AT_FIRST_FRAME) {
+                u16 commandFlags = command->flags;
+                animationId = command->animation.animationId;
+                animationPaused = (commandFlags & UNIT_ACTOR_COMMAND_FLAG_PAUSED) != 0;
+                animationLooping = (commandFlags & UNIT_ACTOR_COMMAND_FLAG_LOOPING) != 0;
                 break;
             }
-            n = n->prev;
+            command = command->prev;
         }
     }
-    if (c == 0) {
-        n = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, h);
-        n->kind = 0;
-        n->arg = r6;
-        n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
-        n->val = b;
+    if (delaySteps == 0) {
+        command = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, unitActor);
+        command->kind = UNIT_ACTOR_COMMAND_KIND_SWITCH_ANIMATION;
+        command->animation.animationId = animationId;
+        command->flags = (u8)((animationPaused ? UNIT_ACTOR_COMMAND_FLAG_PAUSED : 0) | UNIT_ACTOR_COMMAND_FLAG_IN_USE | (animationLooping ? UNIT_ACTOR_COMMAND_FLAG_LOOPING : 0));
+        command->facing = facing;
     } else {
-        p = Direction_FindCycleIndex(0, UnitActor_GetDirection(h), 1);
-        last = Direction_FindCycleIndex(p, b, 1);
-        q = Direction_FindCycleIndex(p, b, -1);
+        p = Direction_FindCycleIndex(0, UnitActor_GetDirection(unitActor), 1);
+        last = Direction_FindCycleIndex(p, facing, 1);
+        q = Direction_FindCycleIndex(p, facing, -1);
         step = abs(last - p);
         if (step < abs(q - p)) {
             step = 1;
@@ -78,16 +78,16 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
         }
         q = p + step;
         for (;;) {
-            n = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, h);
-            n->kind = 0;
-            n->arg = r6;
-            n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 == 0 ? 0 : 4));
-            n->val = gDirectionCycle[Direction_WrapCycleIndex(q)];
+            command = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, unitActor);
+            command->kind = UNIT_ACTOR_COMMAND_KIND_SWITCH_ANIMATION;
+            command->animation.animationId = animationId;
+            command->flags = (u8)((animationPaused ? UNIT_ACTOR_COMMAND_FLAG_PAUSED : 0) | UNIT_ACTOR_COMMAND_FLAG_IN_USE | (animationLooping == 0 ? 0 : UNIT_ACTOR_COMMAND_FLAG_LOOPING));
+            command->facing = gDirectionCycle[Direction_WrapCycleIndex(q)];
             if (q == last) break;
-            n = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, h);
-            n->kind = 5;
-            n->arg = c;
-            n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
+            command = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, unitActor);
+            command->kind = UNIT_ACTOR_COMMAND_KIND_DELAY;
+            command->delay.remainingSteps = delaySteps;
+            command->flags = (u8)((animationPaused ? UNIT_ACTOR_COMMAND_FLAG_PAUSED : 0) | UNIT_ACTOR_COMMAND_FLAG_IN_USE | (animationLooping ? UNIT_ACTOR_COMMAND_FLAG_LOOPING : 0));
             q += step;
         }
     }

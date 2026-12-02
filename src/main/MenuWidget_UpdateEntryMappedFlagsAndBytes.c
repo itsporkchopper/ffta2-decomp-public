@@ -1,67 +1,64 @@
-#include "types.h"
-typedef struct { u16 id; u8 v, f; } Ent;
-typedef struct { u8 p[3]; u8 n; Ent e[4]; } S;
-typedef struct { u8 p[3]; u8 b3; } R;
-typedef struct { u8 p[0x20]; u8 b20; } T;
+#include "entry_data.h"
+#include "entry_state.h"
+typedef struct { u16 id; u8 mappingSelector, setMapping; } PendingEntryMappingUpdate;
+typedef struct { u8 p[3]; u8 count; PendingEntryMappingUpdate updates[4]; } PendingEntryMappingQueue;
 extern u8 *SaveData_GetMainBlock(void);
-extern s32 SystemData_GetTable(u32 v);
-extern R *MenuWidget_GetSavedEntryRecord(u32 id);
-extern T *SystemData_GetMenuEntryDefinition(u32 id);
-extern u32 MenuWidget_ExpandEntryMappingSelector(u32 v, u16 *out);
-extern u32 MenuWidget_FindFirstEntryMappedToValue(u32 id, s32 f);
-extern void SaveData_SetByteVariable(u16 a, u32 b);
-extern void SaveData_SetFlag(u16 a, u32 b);
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+extern u32 MenuWidget_ExpandEntryMappingSelector(u32 mappingSelector, u16 *out);
+extern u32 MenuWidget_FindFirstEntryMappedToValue(u32 locationNodeId, s32 flag);
+extern void SaveData_SetByteVariable(u16 variableIndex, u32 value);
+extern void SaveData_SetFlag(u16 flagIndex, u32 flagValue);
 #pragma opt_loop_invariants off
-void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 id, u32 val, s32 flag)
+void MenuWidget_UpdateEntryMappedFlagsAndBytes(u32 entryId, u32 mappingSelector, s32 setMapping)
 {
-    S *s = (S *)(SaveData_GetMainBlock() + 0x3390);
-    R *r;
-    u32 x;
-    u16 a;
-    u16 buf[6];
-    u16 b;
-    u32 cnt;
-    u32 m;
+    PendingEntryMappingQueue *pendingQueue = (PendingEntryMappingQueue *)(SaveData_GetMainBlock() + 0x3390);
+    MenuWidgetSavedEntryRecord *savedEntryRecord;
+    u32 locationNodeId;
+    u16 byteVariableIndex;
+    u16 locationNodeIds[6];
+    u16 flagIndex;
+    u32 locationNodeCount;
+    u32 firstMappedEntryId;
     u32 k;
-    if (SystemData_GetTable(0xb) == 0) {
-        u32 n = s->n;
-        Ent *e;
-        if (n >= 4) return;
-        e = s->e;
-        *(u16 *)((u8 *)e + n * 4) = id;
-        e[n].v = val;
-        e[n].f = flag;
-        s->n++;
+    if (SystemData_GetTable(SYSTEM_DATA_MENU_ENTRY) == 0) {
+        u32 pendingCount = pendingQueue->count;
+        PendingEntryMappingUpdate *pendingUpdates;
+        if (pendingCount >= 4) return;
+        pendingUpdates = pendingQueue->updates;
+        *(u16 *)((u8 *)pendingUpdates + pendingCount * 4) = entryId;
+        pendingUpdates[pendingCount].mappingSelector = mappingSelector;
+        pendingUpdates[pendingCount].setMapping = setMapping;
+        pendingQueue->count++;
         return;
     }
-    r = MenuWidget_GetSavedEntryRecord(id);
-    if (flag != 0) {
-        if (r->b3 != 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(id, val, 0);
+    savedEntryRecord = MenuWidget_GetSavedEntryRecord(entryId);
+    if (setMapping != 0) {
+        if (savedEntryRecord->mappingSelector != 0) MenuWidget_UpdateEntryMappedFlagsAndBytes(entryId, mappingSelector, 0);
     } else {
-        r->b3 = 0;
+        savedEntryRecord->mappingSelector = 0;
     }
-    cnt = MenuWidget_ExpandEntryMappingSelector(val, buf);
+    locationNodeCount = MenuWidget_ExpandEntryMappingSelector(mappingSelector, locationNodeIds);
     k = 0;
     goto c0;
 b0:
-    x = buf[k];
-    a = x + 0xe4;
-    b = x + 0x58d;
-    m = MenuWidget_FindFirstEntryMappedToValue(x, 1);
-    if (flag != 0) {
-        if (id < m) {
-            SaveData_SetByteVariable(a, SystemData_GetMenuEntryDefinition(id)->b20);
-            SaveData_SetFlag(b, 1);
+    locationNodeId = locationNodeIds[k];
+    byteVariableIndex = locationNodeId + 0xe4;
+    flagIndex = locationNodeId + 0x58d;
+    firstMappedEntryId = MenuWidget_FindFirstEntryMappedToValue(locationNodeId, 1);
+    if (setMapping != 0) {
+        if (entryId < firstMappedEntryId) {
+            SaveData_SetByteVariable(byteVariableIndex, SystemData_GetMenuEntryDefinition(entryId)->mappedByteValue);
+            SaveData_SetFlag(flagIndex, 1);
         }
-    } else if (m == 0xffff) {
-        SaveData_SetByteVariable(a, 0);
-        SaveData_SetFlag(b, 0);
+    } else if (firstMappedEntryId == 0xffff) {
+        SaveData_SetByteVariable(byteVariableIndex, 0);
+        SaveData_SetFlag(flagIndex, 0);
     } else {
-        SaveData_SetByteVariable(a, SystemData_GetMenuEntryDefinition(m)->b20);
-        SaveData_SetFlag(b, 1);
+        SaveData_SetByteVariable(byteVariableIndex, SystemData_GetMenuEntryDefinition(firstMappedEntryId)->mappedByteValue);
+        SaveData_SetFlag(flagIndex, 1);
     }
     k++;
 c0:
-    if ((s32)k < (s32)cnt) goto b0;
-    if (flag != 0) r->b3 = val;
+    if ((s32)k < (s32)locationNodeCount) goto b0;
+    if (setMapping != 0) savedEntryRecord->mappingSelector = mappingSelector;
 }

@@ -1,20 +1,14 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x605];
-    u8 b605;
-    u8 b606;
-} Self;
+#include "party_menu.h"
 
 extern void MsgGroup_Unload(u8);
 
-void PartyMenu_UnloadStoredMessageGroups(Self *self) {
-    if (self->b605 != 0xff) {
-        MsgGroup_Unload(self->b605);
-        self->b605 = 0xff;
+void PartyMenu_UnloadStoredMessageGroups(PartyMenuContext *self) {
+    if (self->storedMessageGroupIds[0] != 0xff) {
+        MsgGroup_Unload(self->storedMessageGroupIds[0]);
+        self->storedMessageGroupIds[0] = 0xff;
     }
-    if (self->b606 != 0xff) {
-        MsgGroup_Unload(self->b606);
-        self->b606 = 0xff;
+    if (self->storedMessageGroupIds[1] != 0xff) {
+        MsgGroup_Unload(self->storedMessageGroupIds[1]);
+        self->storedMessageGroupIds[1] = 0xff;
     }
 }

@@ -7,23 +7,23 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x40];
-    u8 f40_0 : 1;
-} Obj2;
+    u8 playbackBuffersSuspended : 1;
+} EfxAuxPlaybackBufferGateView;
 
 extern struct { u8 pad[5]; u8 n5; } gEfxScenePlaybackGateAndAuxAlphaStorage;
-extern struct { u32 p0; Obj2 *p4; } gEfxAuxSharedPlaybackHeadAndResource;
-extern void EfxAux_FreePlaybackBuffers(Obj2 *);
+extern struct { u32 p0; EfxAuxPlaybackBufferGateView *p4; } gEfxAuxSharedPlaybackHeadAndResource;
+extern void EfxAux_FreePlaybackBuffers(EfxAuxPlaybackBufferGateView *);
 
-void EfxAux_RunSharedPlaybackBufferSuspensionTask(Obj *o)
+void EfxAux_RunSharedPlaybackBufferSuspensionTask(Obj *task)
 {
     gEfxScenePlaybackGateAndAuxAlphaStorage.n5 = 0x10;
     goto c;
 b:
-    o->fn(1);
+    task->fn(1);
 c:
     gEfxScenePlaybackGateAndAuxAlphaStorage.n5--;
     if (gEfxScenePlaybackGateAndAuxAlphaStorage.n5 != 0) goto b;
     EfxAux_FreePlaybackBuffers(gEfxAuxSharedPlaybackHeadAndResource.p4);
-    gEfxAuxSharedPlaybackHeadAndResource.p4->f40_0 = 1;
+    gEfxAuxSharedPlaybackHeadAndResource.p4->playbackBuffersSuspended = 1;
     gEfxScenePlaybackGateAndAuxAlphaStorage.n5 = 0x10;
 }

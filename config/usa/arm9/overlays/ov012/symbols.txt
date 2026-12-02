@@ -116,10 +116,10 @@ gNameEntryActionFocusKeyboardRowRangesAndDefaults kind:data(any) addr:0x0213753c
 gNameEntryLayoutFocusKeyboardColumns kind:data(any) addr:0x02137542
 gNameEntryTextSlotFocusKeyboardColumns kind:data(any) addr:0x02137545
 gNameEntryTextSlotFocusKeyboardColumnsUnreferencedStorage kind:data(any) addr:0x02137555
-gNameEntryResourceLoadDescriptors kind:data(any) addr:0x02137558
+gNameEntryResourceLoadDescriptors kind:data(byte[64]) addr:0x02137558
 gCharaMakeDslResourceName kind:data(any) addr:0x021375a0
 gNameEntryResourceLoadName kind:data(any) addr:0x021375ac
 gNameEntryResourceLookupName kind:data(any) addr:0x021375b4
 gCharaMakeState kind:bss addr:0x021375c0
 gCharaMakeStateUnreferencedStorage kind:bss addr:0x021375c4
-gNameEntryWindow kind:bss addr:0x021375c8
+gNameEntryWindow kind:bss(size=0x4) addr:0x021375c8

@@ -1,16 +1,8 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct UiTreeCursorAccess {
-    u8 pad0[4];
-    struct UiTreeCursorAccess *parent;
-    struct UiTreeCursorAccess *child[4];
-    u8 count;
-    u8 idx;
-} UiTreeCursorAccess;
-
-UiTreeCursorAccess *UiObj_StepPreorderCursor(UiTreeCursorAccess *cursor, UiTreeCursorAccess **outVisitedNode)
+UiObj *UiObj_StepPreorderCursor(UiObj *cursor, UiObj **outVisitedNode)
 {
-    UiTreeCursorAccess *childNode;
+    UiObj *childNode;
 
     if (cursor == 0 || outVisitedNode == 0) {
         return 0;
@@ -18,19 +10,19 @@ UiTreeCursorAccess *UiObj_StepPreorderCursor(UiTreeCursorAccess *cursor, UiTreeC
     *outVisitedNode = 0;
     goto cond;
 reset:
-    cursor->idx = 0;
+    cursor->traversalChildIndex = 0;
     cursor = cursor->parent;
     if (cursor == 0) {
         return 0;
     }
-    cursor->idx++;
+    cursor->traversalChildIndex++;
 cond:
-    if (cursor->idx >= cursor->count) goto reset;
-    childNode = cursor->child[cursor->idx];
+    if (cursor->traversalChildIndex >= cursor->childCount) goto reset;
+    childNode = cursor->children[cursor->traversalChildIndex];
     *outVisitedNode = childNode;
-    if (childNode != 0 && childNode->count != 0) {
+    if (childNode != 0 && childNode->childCount != 0) {
         return childNode;
     }
-    cursor->idx++;
+    cursor->traversalChildIndex++;
     return cursor;
 }

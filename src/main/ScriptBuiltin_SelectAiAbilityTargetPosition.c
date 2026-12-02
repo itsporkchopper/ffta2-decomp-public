@@ -1,70 +1,68 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-typedef struct { u8 pad0[4]; u8 f4, f5; u8 pad1[0x22]; s32 arr[18]; s16 f70; } G;
+#include "script_vm.h"
+#include "battle_action.h"
 extern const char gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat[];
-extern G *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(G *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(UnitAiRuntime *, u16, s32, s32, s32, u8 *, u8 *, u8 *, u8 *);
 s32 ScriptBuiltin_SelectAiAbilityTargetPosition(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    G *g = gBattleCurrentUnitAiRuntime;
-    s32 A, B, C, D;
-    s32 *E, *F, *G_, *H;
+    ScriptVm *vmView = vmContext;
+    UnitAiRuntime *battleCurrentUnitAiRuntime = gBattleCurrentUnitAiRuntime[0];
+    s32 abilityId, primarySortMode, secondarySortMode, targetUnitLimit;
+    s32 *targetTileXOut, *targetTileYOut, *originTileXOut, *originTileYOut;
     s32 flag;
-    u8 pd[2];
-    u8 pc[2];
-    u8 pb[2];
-    u8 pa[2];
-    s32 i, res;
-    u8 *r6;
-    u8 *r7;
-    u8 *r8;
-    pd[0] = g->f4;
-    pd[1] = g->f5;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat, &A, &B, &C, &D, &E, &F, &G_, &H);
-    r8 = 0;
-    r7 = r8;
-    r6 = r8;
-    if (E != 0 && F != 0) r7 = pb;
-    if (G_ != 0 && H != 0) {
-        r8 = pa;
-        r6 = pc;
+    u8 currentOriginTile[2];
+    u8 fallbackDestinationTile[2];
+    u8 targetTile[2];
+    u8 originTile[2];
+    s32 i, selectionResult;
+    u8 *fallbackDestinationTileOut;
+    u8 *targetTileOut;
+    u8 *originTileOut;
+    currentOriginTile[0] = battleCurrentUnitAiRuntime->sourceTileX;
+    currentOriginTile[1] = battleCurrentUnitAiRuntime->sourceTileY;
+    ScriptVm_ReadArguments(vmView, gScriptBuiltinSelectAiAbilityTargetPositionArgumentFormat, &abilityId, &primarySortMode, &secondarySortMode, &targetUnitLimit, &targetTileXOut, &targetTileYOut, &originTileXOut, &originTileYOut);
+    originTileOut = 0;
+    targetTileOut = originTileOut;
+    fallbackDestinationTileOut = originTileOut;
+    if (targetTileXOut != 0 && targetTileYOut != 0) targetTileOut = targetTile;
+    if (originTileXOut != 0 && originTileYOut != 0) {
+        originTileOut = originTile;
+        fallbackDestinationTileOut = fallbackDestinationTile;
     }
-    pc[1] = 0xff;
-    pc[0] = 0xff;
-    vmView->f208 = 0;
+    fallbackDestinationTile[1] = 0xff;
+    fallbackDestinationTile[0] = 0xff;
+    vmView->intResult = 0;
     flag = 1;
     i = 0;
     goto cond;
 body:
-    res = Battle_SelectAiAbilityTargetPositionAndMarkFailure(g, (u16)A, g->arr[i], B, C, r7, r8, pd, r6);
-    if (res < -1) goto after;
-    if (res == -1) goto next;
-    vmView->f208 = res;
-    if (res == 2) {
-        *E = r7[0];
+    selectionResult = Battle_SelectAiAbilityTargetPositionAndMarkFailure(battleCurrentUnitAiRuntime, (u16)abilityId, battleCurrentUnitAiRuntime->filteredUnits[i], primarySortMode, secondarySortMode, targetTileOut, originTileOut, currentOriginTile, fallbackDestinationTileOut);
+    if (selectionResult < -1) goto after;
+    if (selectionResult == -1) goto next;
+    vmView->intResult = selectionResult;
+    if (selectionResult == 2) {
+        *targetTileXOut = targetTileOut[0];
         flag = 0;
-        *F = r7[1];
+        *targetTileYOut = targetTileOut[1];
         goto after;
     }
-    if (res == 1) {
-        *E = r7[0];
+    if (selectionResult == 1) {
+        *targetTileXOut = targetTileOut[0];
         flag = 0;
-        *F = r7[1];
-        *G_ = r8[0];
-        *H = r8[1];
+        *targetTileYOut = targetTileOut[1];
+        *originTileXOut = originTileOut[0];
+        *originTileYOut = originTileOut[1];
         goto after;
     }
 next:
     i++;
 cond:
-    if (i < D && i < g->f70) goto body;
+    if (i < targetUnitLimit && i < battleCurrentUnitAiRuntime->filteredUnitCount) goto body;
 after:
-    if (flag != 0 && pc[0] != 0xff) {
-        *G_ = pc[0];
-        *H = pc[1];
-        vmView->f208 = 3;
+    if (flag != 0 && fallbackDestinationTile[0] != 0xff) {
+        *originTileXOut = fallbackDestinationTile[0];
+        *originTileYOut = fallbackDestinationTile[1];
+        vmView->intResult = 3;
     }
     return 2;
 }

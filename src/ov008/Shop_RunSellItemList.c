@@ -1,44 +1,41 @@
 #include "pad.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad[0x9e];
-    s16 s9e;
-    u8 pad1[2];
-    s16 sa2;
-    s16 sa4;
-    s16 sa6;
-    s16 sa8;
-} X;
 typedef struct {
     u8 pad[0x7c];
-    void *f7c;
-    void *f80;
+    void *previousWindow;
+    void *nextWindow;
     u8 pad1[4];
-    X *x88;
-} N;
+    UiList *itemListWidget;
+} ShopSellLinkedWindow;
 typedef struct {
     u32 mode;
-    u16 arr[0xcc];
-    u8 f19c;
-    u8 f19d;
-    u8 f19e;
-    u8 f19f;
+    u16 itemIds[0xcc];
+    u8 hasSelectedItem;
+    u8 selectedItemIndex;
+    u8 selectedCategory;
+    u8 sellQuantity;
     u8 pad[0x10];
-    u8 f1b0[8];
-    u8 bits[0x1d2 - 0x1b8];
-    u8 f1d2;
-    u8 f1d3;
-} Q;
+    u8 categoryEmptyFlags[8];
+    u8 confirmationItemBits[0x1d2 - 0x1b8];
+    u8 cancelRequested;
+    u8 confirmRequested;
+} ShopSellState;
+struct ShopRecipeRuntimeAccess;
+
 typedef struct {
-    u32 a;
-    Q *p;
-} G;
+    struct ShopRecipeRuntimeAccess *recipeState;
+    ShopSellState *sellState;
+    u32 previewStopRequested;
+    u32 previewReady;
+    u8 previewBlinkPhase;
+} ShopRuntime;
 typedef struct {
     u8 pad[0xc];
-    void (*cb)(u32);
-} C;
+    void (*yieldCallback)(u32);
+} ShopSellTaskAccess;
 
-extern G gShop;
+ShopRuntime gShop;
 
 extern void *ResourceHeap_Alloc(u32, u32);
 extern void ResourceHeap_Free(u32, void *);
@@ -54,7 +51,7 @@ extern u32 UiWindow_GetDefaultNumericWindowState(void);
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
-extern u32 Inventory_GetOwnedCount(u32);
+extern s32 Inventory_GetOwnedCount(u32 itemId);
 extern u32 ItemMenu_CanSellItem(u32);
 extern u32 ItemMenu_GetSellPrice(u32);
 extern void MenuText_ShowModalMessage(void *, void *, u32, u32, u32, u32);
@@ -74,7 +71,7 @@ extern u32 UiTextPanel_GetTouchStateById(u32);
 extern u32 ItemMenu_GetQuantityTouchRegion(void);
 extern void ItemMenu_RequestQuantitySelectorClose(void);
 extern void UiWindow_AdjustDefaultAnimatedNumber(s32);
-extern u32 UiWindow_IsDefaultNumberAnimationComplete(void);
+extern BOOL UiWindow_IsDefaultNumberAnimationComplete(void);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetQuantity(u32);
 extern void UiWindow_RequestDefaultNumericWindowClose(void);
@@ -83,159 +80,159 @@ extern void Shop_HandleSellCategoryPanelMessage(void);
 extern void Shop_HandleSellItemListMessage(void);
 extern void Shop_HandleSellItemHelpMessage(void);
 
-static inline s32 calc1(X *x)
+static inline s32 calc1(UiList *x)
 {
     if (x == 0) {
         return 0;
     }
-    return x->s9e * x->sa6 + (x->sa8 + x->sa2);
+    return x->columnCount * x->scrollRow + (x->scrollColumn + x->cursorColumn);
 }
 
-static inline s32 calc2(X *x)
+static inline s32 calc2(UiList *x)
 {
     if (x == 0) {
         return 0;
     }
-    return x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
+    return x->columnCount * (x->scrollRow + x->cursorRow) + (x->scrollColumn + x->cursorColumn);
 }
 
 #pragma opt_lifetimes off
-void Shop_RunSellItemList(C *o)
+void Shop_RunSellItemList(ShopSellTaskAccess *task)
 {
     u16 out[0xcc];
-    N *a;
-    N *b;
-    N *c;
+    ShopSellLinkedWindow *categoryPanel;
+    ShopSellLinkedWindow *itemListWindow;
+    ShopSellLinkedWindow *itemHelpWindow;
     s32 i;
     u32 k;
-    u32 v;
+    u32 itemId;
     u32 m;
     u32 n;
-    s32 t;
-    u32 w;
-    u32 h;
-    u8 x11;
-    u8 x10;
+    s32 touchedCategoryIndex;
+    u32 quantityTouchRegion;
+    u32 messageWindowId;
+    u8 touchX;
+    u8 touchY;
 
     m = 0;
-    gShop.p = ResourceHeap_Alloc(4, 0x1d4);
-    MI_CpuFill8(gShop.p, m, 0x1d4);
-    gShop.p->mode = 0;
-    a = UiObj_Create(0, 0x21c, Shop_HandleSellCategoryPanelMessage, 0);
-    b = UiObj_Create(0, 0x214, Shop_HandleSellItemListMessage, 0);
-    c = UiObj_Create(0, 0x98, Shop_HandleSellItemHelpMessage, 0);
-    a->f80 = b;
-    b->f7c = a;
-    b->f80 = c;
-    c->f7c = b;
+    gShop.sellState = ResourceHeap_Alloc(4, 0x1d4);
+    MI_CpuFill8(gShop.sellState, m, 0x1d4);
+    gShop.sellState->mode = 0;
+    categoryPanel = UiObj_Create(0, 0x21c, Shop_HandleSellCategoryPanelMessage, 0);
+    itemListWindow = UiObj_Create(0, 0x214, Shop_HandleSellItemListMessage, 0);
+    itemHelpWindow = UiObj_Create(0, 0x98, Shop_HandleSellItemHelpMessage, 0);
+    categoryPanel->nextWindow = itemListWindow;
+    itemListWindow->previousWindow = categoryPanel;
+    itemListWindow->nextWindow = itemHelpWindow;
+    itemHelpWindow->previousWindow = itemListWindow;
     i = 7;
     goto lc0;
 lb0:
     if (Shop_CollectSellCategoryItems(out, i) != 0) {
         m = (u8)i;
-        gShop.p->f1b0[i] = 0;
+        gShop.sellState->categoryEmptyFlags[i] = 0;
     } else {
-        gShop.p->f1b0[i] = 1;
+        gShop.sellState->categoryEmptyFlags[i] = 1;
     }
     i--;
 lc0:
     if (i >= 0) goto lb0;
-    Shop_SetSellCategory(b, m);
+    Shop_SetSellCategory(itemListWindow, m);
     Shop_MarkSellConfirmationItems();
     k = 1;
     goto lc1;
 lb1:
-    o->cb(k);
+    task->yieldCallback(k);
 lc1:
     if (UiWindow_GetDefaultNumericWindowState() != 4) goto lb1;
     for (;;) {
         m = Pad_GetPressed();
         n = Pad_GetRepeat();
         k = Touch_GetFlags();
-        if (gShop.p->f1d2 != 0) {
+        if (gShop.sellState->cancelRequested != 0) {
             m = 2;
-        } else if (gShop.p->f1d3 != 0) {
+        } else if (gShop.sellState->confirmRequested != 0) {
             m = 1;
         }
-        switch (gShop.p->mode) {
+        switch (gShop.sellState->mode) {
         case 0:
-            t = -1;
+            touchedCategoryIndex = -1;
             if (k & 5) {
-                if (Touch_GetPos(&x11, &x10) != 0) {
-                    t = HitRects_FindAt((u8 *)a + 0xd4, x11, x10, 4);
-                    if (t != -1) {
+                if (Touch_GetPos(&touchX, &touchY) != 0) {
+                    touchedCategoryIndex = HitRects_FindAt((u8 *)categoryPanel + 0xd4, touchX, touchY, 4);
+                    if (touchedCategoryIndex != -1) {
                         m = 0;
                         n = m;
                     }
                 }
             }
-            if ((m & 1) && gShop.p->f19c != 0) {
-                v = gShop.p->arr[gShop.p->f19d];
-                Inventory_GetOwnedCount(v);
-                if (ItemMenu_CanSellItem(v) == 0) {
-                    MenuText_ShowModalMessage(o, b->x88, 0xc35a, 1, 0xb, 0);
+            if ((m & 1) && gShop.sellState->hasSelectedItem != 0) {
+                itemId = gShop.sellState->itemIds[gShop.sellState->selectedItemIndex];
+                Inventory_GetOwnedCount(itemId);
+                if (ItemMenu_CanSellItem(itemId) == 0) {
+                    MenuText_ShowModalMessage(task, itemListWindow->itemListWidget, 0xc35a, 1, 0xb, 0);
                     break;
                 }
                 Sound_PlayMenuEffect(1);
                 {
-                    s32 q = v - 0x1af;
-                    if (gShop.p->bits[q >> 3] & (1 << (q & 7))) {
-                        void *r;
-                        UiObj_SetHitTestEnabled(b->x88, 0);
-                        h = MenuText_OpenMessageWindow(0xc367, 1, 0, 0);
-                        r = Shop_WaitForChoiceConfirmation(o, h);
+                    s32 confirmationBitIndex = itemId - 0x1af;
+                    if (gShop.sellState->confirmationItemBits[confirmationBitIndex >> 3] & (1 << (confirmationBitIndex & 7))) {
+                        void *confirmed;
+                        UiObj_SetHitTestEnabled(itemListWindow->itemListWidget, 0);
+                        messageWindowId = MenuText_OpenMessageWindow(0xc367, 1, 0, 0);
+                        confirmed = Shop_WaitForChoiceConfirmation(task, messageWindowId);
                         k = 1;
                         goto lc2;
                     lb2:
-                        o->cb(k);
+                        task->yieldCallback(k);
                     lc2:
-                        if (Obj_GetStateById(h) != 5) goto lb2;
-                        Obj_DestroyById(&h);
-                        UiObj_SetHitTestEnabled(b->x88, 1);
-                        if (r == 0) {
+                        if (Obj_GetStateById(messageWindowId) != 5) goto lb2;
+                        Obj_DestroyById(&messageWindowId);
+                        UiObj_SetHitTestEnabled(itemListWindow->itemListWidget, 1);
+                        if (confirmed == 0) {
                             break;
                         }
                     }
                 }
-                gShop.p->mode = 2;
-                UiObj_SetHitTestEnabled(b->x88, 0);
-                ItemMenu_OpenQuantitySelector(v, calc2(b->x88) - calc1(b->x88));
-                gShop.p->f19f = 1;
+                gShop.sellState->mode = 2;
+                UiObj_SetHitTestEnabled(itemListWindow->itemListWidget, 0);
+                ItemMenu_OpenQuantitySelector(itemId, calc2(itemListWindow->itemListWidget) - calc1(itemListWindow->itemListWidget));
+                gShop.sellState->sellQuantity = 1;
                 break;
             }
             if (m & 2) {
                 UiTextPanel_SetPaletteFlashEnabledById(0x4a, 1);
                 Sound_PlayMenuEffect(4);
-                ItemMenu_DismissPanels(0, 1, o, a, b, c, 0);
+                ItemMenu_DismissPanels(0, 1, task, categoryPanel, itemListWindow, itemHelpWindow, 0);
                 goto done;
             }
-            if (t != -1) {
-                Shop_SelectSellCategory(1, t);
-                Shop_SetSellCategory(b, gShop.p->f19e);
+            if (touchedCategoryIndex != -1) {
+                Shop_SelectSellCategory(1, touchedCategoryIndex);
+                Shop_SetSellCategory(itemListWindow, gShop.sellState->selectedCategory);
             } else if (n & 0x20) {
                 Shop_SelectSellCategory(1, -1);
-                Shop_SetSellCategory(b, gShop.p->f19e);
+                Shop_SetSellCategory(itemListWindow, gShop.sellState->selectedCategory);
             } else if (n & 0x10) {
                 Shop_SelectSellCategory(0, -1);
-                Shop_SetSellCategory(b, gShop.p->f19e);
+                Shop_SetSellCategory(itemListWindow, gShop.sellState->selectedCategory);
             }
             break;
         case 2:
             if (ItemMenu_PollQuantitySelectorOpen() != 0) {
-                gShop.p->mode = 1;
+                gShop.sellState->mode = 1;
             }
             break;
         case 3:
             if (ItemMenu_PollQuantitySelectorClosed() != 0) {
-                UiObj_SetHitTestEnabled(b->x88, 1);
-                gShop.p->mode = 0;
+                UiObj_SetHitTestEnabled(itemListWindow->itemListWidget, 1);
+                gShop.sellState->mode = 0;
             }
             break;
         case 1: {
             u32 cnt;
-            Q *q = ((volatile G *)&gShop)->p;
-            v = q->arr[q->f19d];
-            cnt = ItemMenu_GetSellPrice(v);
+            ShopSellState *sellState = ((volatile ShopRuntime *)&gShop)->sellState;
+            itemId = sellState->itemIds[sellState->selectedItemIndex];
+            cnt = ItemMenu_GetSellPrice(itemId);
             if (k & 2) {
                 if (UiTextPanel_GetTouchStateById(0x4a) == 3) {
                     m = 2;
@@ -243,14 +240,14 @@ lc1:
                     m = 1;
                 }
             } else if (k & 0xc) {
-                w = ItemMenu_GetQuantityTouchRegion();
-                if (w != 0 && w != -1) {
-                    if (w == 2) {
+                quantityTouchRegion = ItemMenu_GetQuantityTouchRegion();
+                if (quantityTouchRegion != 0 && quantityTouchRegion != -1) {
+                    if (quantityTouchRegion == 2) {
                         n = 0x80;
                         if (k & 4) {
                             m = n;
                         }
-                    } else if (w == 1) {
+                    } else if (quantityTouchRegion == 1) {
                         n = 0x40;
                         if (k & 4) {
                             m = n;
@@ -259,75 +256,75 @@ lc1:
                 }
             }
             if (m & 1) {
-                s32 d;
-                gShop.p->mode = 3;
+                s32 quantityDelta;
+                gShop.sellState->mode = 3;
                 ItemMenu_RequestQuantitySelectorClose();
-                d = -gShop.p->f19f;
+                quantityDelta = -gShop.sellState->sellQuantity;
                 Sound_PlayMenuEffect(1);
-                UiWindow_AdjustDefaultAnimatedNumber(cnt * -d);
+                UiWindow_AdjustDefaultAnimatedNumber(cnt * -quantityDelta);
                 m = 1;
                 goto lc3;
             lb3:
-                o->cb(m);
+                task->yieldCallback(m);
             lc3:
                 if (UiWindow_IsDefaultNumberAnimationComplete() == 0) goto lb3;
-                Inventory_AdjustQuantity(v, (s8)d);
-                Shop_SetSellCategory(b, gShop.p->f19e);
+                Inventory_AdjustQuantity(itemId, (s8)quantityDelta);
+                Shop_SetSellCategory(itemListWindow, gShop.sellState->selectedCategory);
             } else if (m & 2) {
                 ItemMenu_RequestQuantitySelectorClose();
-                gShop.p->mode = 3;
+                gShop.sellState->mode = 3;
                 Sound_PlayMenuEffect(4);
             } else {
-                u32 ch = 0;
-                u8 mx = Inventory_GetOwnedCount(v);
+                u32 quantityChanged = 0;
+                u8 ownedCount = Inventory_GetOwnedCount(itemId);
                 if (n & 0x40) {
-                    ch = 1;
-                    if (gShop.p->f19f < mx) {
-                        gShop.p->f19f = gShop.p->f19f + 1;
+                    quantityChanged = 1;
+                    if (gShop.sellState->sellQuantity < ownedCount) {
+                        gShop.sellState->sellQuantity = gShop.sellState->sellQuantity + 1;
                     } else if (m & 0x40) {
-                        gShop.p->f19f = 1;
+                        gShop.sellState->sellQuantity = 1;
                     } else {
-                        ch = 0;
+                        quantityChanged = 0;
                     }
                 } else if (n & 0x80) {
-                    ch = 1;
-                    if (gShop.p->f19f > 1) {
-                        gShop.p->f19f = gShop.p->f19f - 1;
+                    quantityChanged = 1;
+                    if (gShop.sellState->sellQuantity > 1) {
+                        gShop.sellState->sellQuantity = gShop.sellState->sellQuantity - 1;
                     } else if (m & 0x80) {
-                        gShop.p->f19f = mx;
+                        gShop.sellState->sellQuantity = ownedCount;
                     } else {
-                        ch = 0;
+                        quantityChanged = 0;
                     }
                 }
                 if (n & 0x10) {
-                    s32 g;
-                    ch = 1;
-                    g = gShop.p->f19f + 10;
-                    if (g <= mx) {
-                        gShop.p->f19f = g;
-                    } else if (gShop.p->f19f != mx) {
-                        gShop.p->f19f = mx;
+                    s32 steppedQuantity;
+                    quantityChanged = 1;
+                    steppedQuantity = gShop.sellState->sellQuantity + 10;
+                    if (steppedQuantity <= ownedCount) {
+                        gShop.sellState->sellQuantity = steppedQuantity;
+                    } else if (gShop.sellState->sellQuantity != ownedCount) {
+                        gShop.sellState->sellQuantity = ownedCount;
                     } else if (m & 0x10) {
-                        gShop.p->f19f = 1;
+                        gShop.sellState->sellQuantity = 1;
                     } else {
-                        ch = 0;
+                        quantityChanged = 0;
                     }
                 } else if (n & 0x20) {
-                    s32 g;
-                    ch = 1;
-                    g = gShop.p->f19f - 10;
-                    if (g >= 1) {
-                        gShop.p->f19f = g;
-                    } else if (gShop.p->f19f != 1) {
-                        gShop.p->f19f = 1;
+                    s32 steppedQuantity;
+                    quantityChanged = 1;
+                    steppedQuantity = gShop.sellState->sellQuantity - 10;
+                    if (steppedQuantity >= 1) {
+                        gShop.sellState->sellQuantity = steppedQuantity;
+                    } else if (gShop.sellState->sellQuantity != 1) {
+                        gShop.sellState->sellQuantity = 1;
                     } else if (m & 0x20) {
-                        gShop.p->f19f = mx;
+                        gShop.sellState->sellQuantity = ownedCount;
                     } else {
-                        ch = 0;
+                        quantityChanged = 0;
                     }
                 }
-                ItemMenu_SetQuantity(gShop.p->f19f);
-                if (ch != 0) {
+                ItemMenu_SetQuantity(gShop.sellState->sellQuantity);
+                if (quantityChanged != 0) {
                     Sound_PlayMenuExtEffect(1);
                 }
             }
@@ -336,24 +333,24 @@ lc1:
         default:
             break;
         }
-        o->cb(1);
+        task->yieldCallback(1);
     }
 done:
     UiWindow_RequestDefaultNumericWindowClose();
     k = 1;
     goto lc4;
 lb4:
-    o->cb(k);
+    task->yieldCallback(k);
 lc4:
     if (UiWindow_GetDefaultNumericWindowState() != 6) goto lb4;
     k = 1;
 lw5:
-    if (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0 || UiObj_TestRegistryAbsence(c) == 0) {
-        o->cb(k);
+    if (UiObj_TestRegistryAbsence(categoryPanel) == 0 || UiObj_TestRegistryAbsence(itemListWindow) == 0 || UiObj_TestRegistryAbsence(itemHelpWindow) == 0) {
+        task->yieldCallback(k);
         goto lw5;
     }
-    ResourceHeap_Free(4, gShop.p);
-    gShop.p = 0;
+    ResourceHeap_Free(4, gShop.sellState);
+    gShop.sellState = 0;
 }
 
 #pragma opt_lifetimes reset

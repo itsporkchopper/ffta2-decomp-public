@@ -1,21 +1,16 @@
-#include "types.h"
+#include "entry_data.h"
+#include "menu_widget_grid.h"
 
-typedef struct MenuWidgetEntryDefinitionGridPrefix { u8 kind; u8 p1; u8 p2; u8 gridCellPopulationEnabled : 1; } MenuWidgetEntryDefinitionGridPrefix;
-typedef struct MenuWidgetEntryGridPlacementPrefix { u8 col; u8 row; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } MenuWidgetEntryGridPlacementPrefix;
-typedef struct MenuWidgetEntryGridCell { u16 entryId; u8 neighborMask; u8 displayCode : 4; u8 b4 : 1; u8 b5 : 1; u8 hasAlternateGridMessage : 1; } MenuWidgetEntryGridCell;
-
-extern MenuWidgetEntryDefinitionGridPrefix *SystemData_GetMenuEntryDefinition(u32 entryId);
-extern MenuWidgetEntryGridPlacementPrefix *SystemData_GetEntryGridCellRecord(u32 entryId);
 extern u32 MenuWidget_HasNonzeroEntryResultCode(u32 entryId);
 extern u32 MenuWidget_IsEntryFlagSet(u32 entryId);
 extern u32 MenuWidget_HasAlternateEntryGridMessage(u32 entryId);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 entryId);
 extern u8 gMenuWidgetEntryDisplayVariantGridNibbleCodeBase[];
 
-void MenuWidget_PopulateEntryGridCell(u8 *entryGridState, u32 entryId)
+void MenuWidget_PopulateEntryGridCell(MenuWidgetEntryGrid *grid, u32 entryId)
 {
-    MenuWidgetEntryDefinitionGridPrefix *entryDefinition;
-    MenuWidgetEntryGridPlacementPrefix *entryGridPlacement;
+    MenuEntryDefinition *entryDefinition;
+    EntryGridCellRecord *entryGridPlacement;
     MenuWidgetEntryGridCell *gridCell;
     u32 displayVariant;
     s32 neighborBitIndex;
@@ -27,30 +22,30 @@ void MenuWidget_PopulateEntryGridCell(u8 *entryGridState, u32 entryId)
         return;
     }
     entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
-    if (entryDefinition->gridCellPopulationEnabled == 0) {
+    if (entryDefinition->gridFlags.shownOnGrid == 0) {
         return;
     }
     entryGridPlacement = SystemData_GetEntryGridCellRecord(entryId);
-    if (entryGridPlacement->col == 0xff || entryGridPlacement->row == 0xff) {
+    if (entryGridPlacement->column == 0xff || entryGridPlacement->row == 0xff) {
         return;
     }
-    cellIndex = entryGridPlacement->col;
+    cellIndex = entryGridPlacement->column;
     cellIndex += entryGridPlacement->row * 20;
-    gridCellBytes = entryGridState + 0x88;
+    gridCellBytes = (u8 *)grid->cells;
     *(u16 *)(gridCellBytes + cellIndex * 4) = entryId;
     gridCell = (MenuWidgetEntryGridCell *)(gridCellBytes + cellIndex * 4);
-    switch (entryDefinition->kind) {
+    switch (entryDefinition->entryKind) {
     case 1:
     case 2:
-        gridCell->b4 = (u8)MenuWidget_HasNonzeroEntryResultCode(gridCell->entryId);
-        if (gridCell->b4) {
-            gridCell->b5 = (u8)MenuWidget_IsEntryFlagSet(gridCell->entryId);
+        gridCell->keptOnGrid = (u8)MenuWidget_HasNonzeroEntryResultCode(gridCell->entryId);
+        if (gridCell->keptOnGrid) {
+            gridCell->entryFlagSet = (u8)MenuWidget_IsEntryFlagSet(gridCell->entryId);
         }
         break;
     case 3:
-        gridCell->b5 = (u8)MenuWidget_IsEntryFlagSet(gridCell->entryId);
-        if (gridCell->b5) {
-            gridCell->b4 = 1;
+        gridCell->entryFlagSet = (u8)MenuWidget_IsEntryFlagSet(gridCell->entryId);
+        if (gridCell->entryFlagSet) {
+            gridCell->keptOnGrid = 1;
         }
         break;
     }
@@ -60,14 +55,14 @@ void MenuWidget_PopulateEntryGridCell(u8 *entryGridState, u32 entryId)
     }
     gridCell->displayCode = gMenuWidgetEntryDisplayVariantGridNibbleCodeBase[displayVariant];
     gridCell->hasAlternateGridMessage = (u8)MenuWidget_HasAlternateEntryGridMessage(gridCell->entryId);
-    neighborBitValues[0] = entryGridPlacement->b0;
-    neighborBitValues[1] = entryGridPlacement->b1;
-    neighborBitValues[2] = entryGridPlacement->b2;
-    neighborBitValues[3] = entryGridPlacement->b3;
-    neighborBitValues[4] = entryGridPlacement->b4;
-    neighborBitValues[5] = entryGridPlacement->b5;
-    neighborBitValues[6] = entryGridPlacement->b6;
-    neighborBitValues[7] = entryGridPlacement->b7;
+    neighborBitValues[0] = entryGridPlacement->neighbors.n0;
+    neighborBitValues[1] = entryGridPlacement->neighbors.n1;
+    neighborBitValues[2] = entryGridPlacement->neighbors.n2;
+    neighborBitValues[3] = entryGridPlacement->neighbors.n3;
+    neighborBitValues[4] = entryGridPlacement->neighbors.n4;
+    neighborBitValues[5] = entryGridPlacement->neighbors.n5;
+    neighborBitValues[6] = entryGridPlacement->neighbors.n6;
+    neighborBitValues[7] = entryGridPlacement->neighbors.n7;
     neighborBitIndex = 0;
     goto cond;
 body:

@@ -212,10 +212,6 @@ src/ov005/AuctionSub_LoadItemPreviewGraphics.c:
     complete
     .text       start:0x02138b14 end:0x02138ccc
 
-src/ov005/AuctionSub_UpdateChoiceHelpState.c:
-    complete
-    .text       start:0x02133f18 end:0x0213402c
-
 src/ov005/AuctionSub_RunCounterAndFlagLists.c:
     complete
     .text       start:0x0213788c end:0x02137b14
@@ -296,6 +292,17 @@ src/ov005/AuctionSub_RebuildDetailDisplay.c:
     complete
     .text       start:0x02135004 end:0x021355c8
 
+src/ov005/AuctionSubWindowPresets.c:
+    complete
+    .rodata     start:0x02138ccc end:0x02138d2c
+
+src/ov005/AuctionSub_UpdateChoiceHelpState.c:
+    complete
+    .text       start:0x02133f18 end:0x0213402c
+    .data       start:0x02138d40 end:0x02138d48
+
 src/ov005/AuctionSub_Initialize.c:
     complete
     .text       start:0x0213563c end:0x021359dc
+    .data       start:0x02138d48 end:0x02138dc0
+    .bss        start:0x02138dc0 end:0x02138dc4

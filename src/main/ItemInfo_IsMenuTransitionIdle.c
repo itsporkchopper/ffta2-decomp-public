@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void MenuTransition_IsIdle();
+extern s32 MenuTransition_IsIdle(void);
 
-void ItemInfo_IsMenuTransitionIdle(void)
+s32 ItemInfo_IsMenuTransitionIdle(void)
 {
-    MenuTransition_IsIdle();
+    return MenuTransition_IsIdle();
 }

@@ -26,11 +26,11 @@ typedef struct {
     u16 entryIndex;
     u16 greaterChildIndex;
     u16 lesserChildIndex;
-} N;
+} PackedResourceNode;
 
-N *PackedResource_FindNode(N *nodes, u32 key)
+PackedResourceNode *PackedResource_FindNode(PackedResourceNode *nodes, u32 key)
 {
-    N *node = nodes;
+    PackedResourceNode *node = nodes;
     for (;;) {
         if (node->key == key) {
             return node;

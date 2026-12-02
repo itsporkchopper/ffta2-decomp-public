@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct { u8 pad[0x10]; u8 f10; u8 f11; } P;
-typedef struct { u8 pad[4]; u8 f4; u8 f5; } A;
-typedef struct { u8 pad[0xc0]; P *fc0; } B;
-extern u32 UnitActor_GetUnit(B *b);
-extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 Array_ContainsBytePair(u32 c, u32 d, u32 e, u32 f);
-extern s32 Battle_IsActorTileAllowedBySearchAndObjects(B *b, u32 j, u32 i, u16 n);
-s32 Battle_PassesAiSelfTargetFootprintGate(A *a, B *b, u32 c, u32 d)
+#include "unit_actor.h"
+typedef struct { u8 pad[0x10]; u8 widthTiles; u8 heightTiles; } TileSearchRequestPrefixView;
+#include "battle_action.h"
+extern u32 UnitActor_GetUnit(UnitActor *unitActor);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern s32 Array_ContainsBytePair(u32 tilePairs, u32 n, u32 tileX, u32 tileY);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(UnitActor *unitActor, u32 tileX, u32 tileY, u16 searchNodeValueLimit);
+s32 Battle_PassesAiSelfTargetFootprintGate(UnitAiRuntime *aiContext, UnitActor *unitActor, u32 affectedTilePairs, u32 affectedTileCount)
 {
-    u32 v = Unit_GetBattleSlotProperty(UnitActor_GetUnit(b), 0x34);
+    u32 searchNodeValueLimit = Unit_GetBattleSlotProperty(UnitActor_GetUnit(unitActor), 0x34);
     u8 j;
     u8 i;
-    if (b->fc0 == 0) {
-        return Array_ContainsBytePair(c, d, a->f4, a->f5) != 0 ? 1 : 0;
+    if (unitActor->tileSearchRequest == 0) {
+        return Array_ContainsBytePair(affectedTilePairs, affectedTileCount, aiContext->sourceTileX, aiContext->sourceTileY) != 0 ? 1 : 0;
     }
     i = 0;
     goto oc;
@@ -20,14 +20,14 @@ ob:
     j = 0;
     goto ic;
 ib:
-    if (Array_ContainsBytePair(c, d, j, i) == 0) {
-        if (Battle_IsActorTileAllowedBySearchAndObjects(b, j, i, v) != 0) return 1;
+    if (Array_ContainsBytePair(affectedTilePairs, affectedTileCount, j, i) == 0) {
+        if (Battle_IsActorTileAllowedBySearchAndObjects(unitActor, j, i, searchNodeValueLimit) != 0) return 1;
     }
     j++;
 ic:
-    if (j < b->fc0->f10) goto ib;
+    if (j < ((TileSearchRequestPrefixView *)unitActor->tileSearchRequest)->widthTiles) goto ib;
     i++;
 oc:
-    if (i < b->fc0->f11) goto ob;
+    if (i < ((TileSearchRequestPrefixView *)unitActor->tileSearchRequest)->heightTiles) goto ob;
     return 0;
 }

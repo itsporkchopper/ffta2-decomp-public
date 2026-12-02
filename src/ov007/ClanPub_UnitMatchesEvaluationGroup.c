@@ -2,44 +2,47 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 
-typedef struct Ent {
-    u32 key;
+typedef struct EvaluationGroupCompatibilityRecord {
+    u32 evaluationGroupId;
     u32 count;
-    u32 vals[6];
-} Ent;
+    u32 compatibleGroupIds[6];
+} EvaluationGroupCompatibilityRecord;
 
-extern Ent gClanPubEvaluationGroupCompatibilityRecords[];
-extern u32 Unit_GetProperty(u32 a, u32 b);
+const EvaluationGroupCompatibilityRecord gClanPubEvaluationGroupCompatibilityRecords[2] = {
+    { 52, 6, { 157, 158, 159, 160, 161, 162 } },
+    { 24, 6, { 25, 26, 27, 28, 29, 30 } },
+};
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 
 #pragma opt_strength_reduction off
-BOOL ClanPub_UnitMatchesEvaluationGroup(u32 a, u32 key)
+BOOL ClanPub_UnitMatchesEvaluationGroup(u32 unit, u32 evaluationGroupId)
 {
-    u32 v;
+    u32 unitEvaluationGroupId;
     u32 i;
     u32 z;
     u32 j;
-    Ent *p;
-    if (a == 0) {
+    const EvaluationGroupCompatibilityRecord *compatibilityRecord;
+    if (unit == 0) {
         return 0;
     }
-    v = Unit_GetProperty(a, 6);
-    if (v == key) {
+    unitEvaluationGroupId = Unit_GetProperty(unit, 6);
+    if (unitEvaluationGroupId == evaluationGroupId) {
         return 1;
     }
     i = z = 0;
     goto cond;
 body:
-    p = &gClanPubEvaluationGroupCompatibilityRecords[i];
-    if (key == p->key) {
+    compatibilityRecord = &gClanPubEvaluationGroupCompatibilityRecords[i];
+    if (evaluationGroupId == compatibilityRecord->evaluationGroupId) {
         j = z;
         goto c2;
 b2:
-        if (v == p->vals[j]) {
+        if (unitEvaluationGroupId == compatibilityRecord->compatibleGroupIds[j]) {
             return 1;
         }
         j++;
 c2:
-        if (j < p->count) goto b2;
+        if (j < compatibilityRecord->count) goto b2;
     }
     i++;
 cond:
@@ -50,3 +53,5 @@ cond:
 #pragma opt_lifetimes reset
 
 #pragma opt_loop_invariants reset
+
+const float gClanPubEvaluationGroupCompatibilityRecordsUnreferencedData[4] = { 1.3f, 0.9f, 0.6f, 0.0f };

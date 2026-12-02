@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct N { u8 pad0[4]; struct N *next; s16 id; s16 x; } N;
-extern N *gTextObjectLists;
+typedef struct TextObjectNode { u8 pad0[4]; struct TextObjectNode *next; s16 id; s16 x; } TextObjectNode;
+extern TextObjectNode *gTextObjectLists;
 
-s32 TextObject_GetXById(s32 id)
+s32 TextObject_GetXById(s32 textObjectId)
 {
-    N *n = gTextObjectLists;
+    TextObjectNode *textObject = gTextObjectLists;
     goto cond;
 body:
-    if (id == n->id) return n->x;
-    n = n->next;
+    if (textObjectId == textObject->id) return textObject->x;
+    textObject = textObject->next;
 cond:
-    if (n != 0) goto body;
+    if (textObject != 0) goto body;
     return 0;
 }

@@ -8,7 +8,7 @@ static inline s32 fxm(s32 a, s32 b)
 }
 
 #pragma opt_loop_invariants off
-void Vec3_WeightedSumXYZArrayFx32(V4 *o, V4 *a, V4 *b, s32 s, s32 t, s32 n)
+void Vec3_WeightedSumXYZArrayFx32(V4 *vectorsOut, V4 *firstVectors, V4 *secondVectors, s32 firstWeightFx12, s32 secondWeightFx12, s32 vectorCount)
 {
     unsigned long z;
     s32 i;
@@ -17,17 +17,17 @@ void Vec3_WeightedSumXYZArrayFx32(V4 *o, V4 *a, V4 *b, s32 s, s32 t, s32 n)
     i = 0;
     goto cond;
 body:
-    u = fxm(b[i].x, t);
-    v = fxm(a[i].x, s);
-    o[i].x = v + u;
-    u = fxm(b[i].y, t);
-    v = fxm(a[i].y, s);
-    o[i].y = v + u;
-    u = fxm(b[i].z, t);
-    z = fxm(a[i].z, s);
+    u = fxm(secondVectors[i].x, secondWeightFx12);
+    v = fxm(firstVectors[i].x, firstWeightFx12);
+    vectorsOut[i].x = v + u;
+    u = fxm(secondVectors[i].y, secondWeightFx12);
+    v = fxm(firstVectors[i].y, firstWeightFx12);
+    vectorsOut[i].y = v + u;
+    u = fxm(secondVectors[i].z, secondWeightFx12);
+    z = fxm(firstVectors[i].z, firstWeightFx12);
     u = z + u;
-    o[i].z = u;
+    vectorsOut[i].z = u;
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < vectorCount) goto body;
 }

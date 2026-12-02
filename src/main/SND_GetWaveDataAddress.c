@@ -1,15 +1,15 @@
 #include "types.h"
 extern void SNDi_LockMutex(void);
 extern void SNDi_UnlockMutex(void);
-u8 *SND_GetWaveDataAddress(u8 *o, u32 i) {
-    u32 v;
+u8 *SND_GetWaveDataAddress(u8 *waveArc, u32 waveIndex) {
+    u32 address;
     SNDi_LockMutex();
-    v = ((u32 *)(o + 0x3c))[i];
-    if (v != 0) {
-        if (v < 0x2000000) v = (u32)(o + v);
+    address = ((u32 *)(waveArc + 0x3c))[waveIndex];
+    if (address != 0) {
+        if (address < 0x2000000) address = (u32)(waveArc + address);
     } else {
-        v = 0;
+        address = 0;
     }
     SNDi_UnlockMutex();
-    return (u8 *)v;
+    return (u8 *)address;
 }

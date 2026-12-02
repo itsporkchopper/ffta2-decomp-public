@@ -8,32 +8,32 @@ extern void Mtx_BuildRotationXZY();
 extern void Mtx_BuildRotationYXZ();
 extern void Mtx_BuildRotationZYX();
 
-void Mtx_BuildFromRotation(u32 *a, void *b, u32 c)
+void Mtx_BuildFromRotation(u32 *rotationAngles, void *matrix, u32 rotationOrder)
 {
-    switch (c) {
+    switch (rotationOrder) {
     case 0:
-        Mtx_BuildRotationXYZ(a, b);
+        Mtx_BuildRotationXYZ(rotationAngles, matrix);
         break;
     case 1:
-        MTX_Identity44_(b);
-        Mtx_RotateY(b, a[1]);
-        Mtx_RotateZ(b, a[2]);
-        Mtx_RotateX(b, a[0]);
+        MTX_Identity44_(matrix);
+        Mtx_RotateY(matrix, rotationAngles[1]);
+        Mtx_RotateZ(matrix, rotationAngles[2]);
+        Mtx_RotateX(matrix, rotationAngles[0]);
         break;
     case 2:
-        MTX_Identity44_(b);
-        Mtx_RotateZ(b, a[2]);
-        Mtx_RotateX(b, a[0]);
-        Mtx_RotateY(b, a[1]);
+        MTX_Identity44_(matrix);
+        Mtx_RotateZ(matrix, rotationAngles[2]);
+        Mtx_RotateX(matrix, rotationAngles[0]);
+        Mtx_RotateY(matrix, rotationAngles[1]);
         break;
     case 3:
-        Mtx_BuildRotationXZY(a, b);
+        Mtx_BuildRotationXZY(rotationAngles, matrix);
         break;
     case 4:
-        Mtx_BuildRotationYXZ(a, b);
+        Mtx_BuildRotationYXZ(rotationAngles, matrix);
         break;
     case 5:
-        Mtx_BuildRotationZYX(a, b);
+        Mtx_BuildRotationZYX(rotationAngles, matrix);
         break;
     }
 }

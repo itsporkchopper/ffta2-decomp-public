@@ -1,11 +1,9 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad0[0x2c]; u16 h2c; u16 h2e; u16 h30; } S;
-
-s32 BattleVisual_UsesReactionAbilityPresentation(S *s)
+s32 BattleVisual_UsesReactionAbilityPresentation(BattleActionResult *actionContext)
 {
-    if (s->h2c & 1) {
-        switch (s->h30) {
+    if (actionContext->actionResultFlags & 1) {
+        switch (actionContext->reactionAbilityId) {
         case 0x336: case 0x337: case 0x338:
         case 0x341: case 0x343: case 0x344: case 0x346: case 0x348:
         case 0x34a: case 0x34b: case 0x34c:

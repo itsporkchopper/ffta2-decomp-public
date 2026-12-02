@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u32 NNS_SndArcGetFileAddress(u32 a);
+extern u32 NNS_SndArcGetFileAddress(u32 idx);
 extern u32 NNS_SndArcGetCurrent(void);
-extern u32 NNSi_SndArcLoadFile(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void NNS_SndArcSetFileAddress(u32 a, u32 b);
+extern u32 NNSi_SndArcLoadFile(u32 fileId, u32 callback, u32 data1, u32 data2, u32 heap);
+extern void NNS_SndArcSetFileAddress(u32 idx, u32 fileAddress);
 extern void NnsSndArc_DisposeBankFile(void);
 
 u32 NnsSndArc_LoadBankFile(u32 fileId, u32 heap, u32 setAddress)

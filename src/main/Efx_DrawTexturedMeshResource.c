@@ -1,10 +1,10 @@
-#include "types.h"
+#include "arm9_shift.h"
+#include "efx_element_resource.h"
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 typedef struct { s32 x, y, z, w; } EfxTexturedMeshVertexView;
-typedef struct { u32 textureByteOffset, paletteByteOffset; u8 textureFormat, textureUShift, textureVShift, pad; } EfxMeshTextureDescriptorView;
 typedef struct {
     u32 polygonMode; u8 polygonAlpha; u8 p5[3]; u32 f8, textureFormat, textureCoordinateGenerationMode;
     s32 textureWidthCode, textureHeightCode, textureRepeatMode, textureFlipMode, transparentPaletteZero, textureBaseByteOffset, paletteAddressFormat, paletteBaseByteOffset;
@@ -12,19 +12,20 @@ typedef struct {
 typedef struct {
     u8 p0[0x10]; u16 triangleCount, quadCount, vertexCount, directionCount, colorEntryCount, textureCoordinatePairCount, h1c, h1e;
     EfxTexturedMeshVertexView *vertices; u8 p1[0x170 - 0x24]; u16 *vertexIndices; u8 p2[0x188 - 0x174]; u8 *primitiveDataBytes;
-    s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
+    s32 hasIndexLists : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } EfxTexturedMeshResourceView;
 typedef struct {
     u32 transformMatrix[16];
-    u8 c40[8];
+    u8 elementColorModulationRgba[8];
     s32 componentTextureCoordinateParameters[4][2];
-    EfxMeshTextureDescriptorView e[12];
+    EfxComponentTextureDescriptor componentTextureDescriptors[4];
+    u8 pad98[0xf8 - 0x98];
     u8 componentDrawTypes[4];
     u8 componentDrawControlCodes[4];
     u32 componentColorMultipliers[4];
-    u32 componentUvTransformViews[4][4];
+    EfxComponentUvMappingSlot componentUvMappings[4];
     u8 p1[0x164 - 0x150];
-    s8 f164[4]; u8 useConstantComponentColors[4]; u8 textureCoordinateTransformModes[4];
+    s8 componentVertexColorModes[4]; u8 useConstantComponentColors[4]; u8 textureCoordinateTransformModes[4];
     u8 p2[0x178 - 0x170];
     u32 componentDrawControlValueWords[4][2];
     u8 p3[0x1a8 - 0x198];
@@ -36,8 +37,7 @@ typedef struct {
     u32 drawSortDepthBias;
     u8 advancePolygonIdPerComponent : 1; u8 useFixedMeshTranslationZ : 1; u8 f1b8_r : 6;
 } EfxTexturedMeshDrawParametersView;
-typedef struct { u32 textureRepeatSelector; u8 pad[0xd4]; } EfxTexturedMeshTextureRepeatRecordView;
-typedef struct { u8 p[0x204]; EfxTexturedMeshTextureRepeatRecordView componentTextureRepeatRecords[4]; } EfxTexturedMeshElementResourceView;
+#include "efx_element.h"
 typedef struct { u32 drawControlCode, pad, drawControlValueLowWord, drawControlValueHighWord; } EfxTexturedMeshDrawControlWordsView;
 typedef struct {
     u32 uniformUvScalePair[2];
@@ -67,14 +67,14 @@ static inline void setg(u32 drawCode, u32 valueHighWord, u32 valueLowWord) { gEf
 
 static inline s32 fxm(s32 leftOperandFx12, s32 rightOperandFx12) { s64 productFx24 = (s64)leftOperandFx12 * rightOperandFx12; return (s32)((productFx24 + 0x800) >> 12); }
 
-s32 Efx_DrawTexturedMeshResource(EfxTexturedMeshResourceView *meshResource, EfxTexturedMeshDrawParametersView *drawParameters, EfxTexturedMeshElementResourceView *elementResource) {
+s32 Efx_DrawTexturedMeshResource(EfxTexturedMeshResourceView *meshResource, EfxTexturedMeshDrawParametersView *drawParameters, EfxMeshElementResource *elementResource) {
     EfxTexturedMeshDrawWorkspace drawWorkspace;
     s32 loopIndex;
     s32 vertexReferenceIndex;
     s32 textureCoordinateWordIndex;
     s32 *textureCoordinateParameters;
     s32 *activeTextureCoordinates;
-    EfxMeshTextureDescriptorView *textureDescriptor;
+    EfxComponentTextureDescriptor *textureDescriptor;
     u8 (*baseVertexColors)[4];
     u32 *modulatedVertexColors;
     u8 (*activeVertexColors)[4];
@@ -88,13 +88,13 @@ s32 Efx_DrawTexturedMeshResource(EfxTexturedMeshResourceView *meshResource, EfxT
 
     if (!meshResource->c) return 0;
     if (drawParameters->interpolateMeshAttributes != 0) {
-        if (meshResource->a) {
+        if (meshResource->hasIndexLists) {
             if (Efx_PrepareInterpolatedMeshAttributes(meshResource, drawParameters) == 0) return 0;
         } else {
             return 0;
         }
     } else {
-        if (meshResource->a) {
+        if (meshResource->hasIndexLists) {
             if (Efx_PrepareUnblendedMeshAttributes(meshResource, drawParameters) == 0) return 0;
         } else {
             return 0;
@@ -110,24 +110,24 @@ s32 Efx_DrawTexturedMeshResource(EfxTexturedMeshResourceView *meshResource, EfxT
 body:
     polygonId = 0x20;
     if (drawParameters->advancePolygonIdPerComponent) polygonId = Graphics_AdvancePolygonId();
-    textureDescriptor = &drawParameters->e[componentIndex];
+    textureDescriptor = &drawParameters->componentTextureDescriptors[componentIndex];
     textureCoordinateParameters = drawParameters->componentTextureCoordinateParameters[componentIndex];
     setg(drawParameters->componentDrawControlCodes[componentIndex], drawParameters->componentDrawControlValueWords[componentIndex][1], drawParameters->componentDrawControlValueWords[componentIndex][0]);
     drawWorkspace.material.polygonMode = 0;
     drawWorkspace.material.polygonAlpha = 0x1f;
     drawWorkspace.material.textureFormat = textureDescriptor->textureFormat;
     drawWorkspace.material.textureCoordinateGenerationMode = 0;
-    drawWorkspace.material.textureWidthCode = textureDescriptor->textureUShift - 3;
-    drawWorkspace.material.textureHeightCode = textureDescriptor->textureVShift - 3;
-    { s32 componentRecordOffset = componentIndex * 0xd8; EfxTexturedMeshTextureRepeatRecordView *textureModeRecords = (EfxTexturedMeshTextureRepeatRecordView *)((u8 *)elementResource + 0x204); if (((EfxTexturedMeshTextureRepeatRecordView *)((u8 *)textureModeRecords + componentRecordOffset))->textureRepeatSelector == 0) drawWorkspace.material.textureRepeatMode = 3; else if (((EfxTexturedMeshTextureRepeatRecordView *)((u8 *)textureModeRecords + componentRecordOffset))->textureRepeatSelector == 1) drawWorkspace.material.textureRepeatMode = 2; else if (((EfxTexturedMeshTextureRepeatRecordView *)((u8 *)textureModeRecords + componentRecordOffset))->textureRepeatSelector == 4) drawWorkspace.material.textureRepeatMode = 1; else if (((EfxTexturedMeshTextureRepeatRecordView *)((u8 *)textureModeRecords + componentRecordOffset))->textureRepeatSelector == 5) drawWorkspace.material.textureRepeatMode = 0; }
+    drawWorkspace.material.textureWidthCode = textureDescriptor->textureWidthExponent - 3;
+    drawWorkspace.material.textureHeightCode = textureDescriptor->textureHeightExponent - 3;
+    { s32 componentRecordOffset = componentIndex * sizeof(EfxElementComponentResource); u8 *textureModeRecords = (u8 *)&elementResource->components[0].textureRepeatSelector; if (*(s32 *)(textureModeRecords + componentRecordOffset) == 0) drawWorkspace.material.textureRepeatMode = 3; else if (*(s32 *)(textureModeRecords + componentRecordOffset) == 1) drawWorkspace.material.textureRepeatMode = 2; else if (*(s32 *)(textureModeRecords + componentRecordOffset) == 4) drawWorkspace.material.textureRepeatMode = 1; else if (*(s32 *)(textureModeRecords + componentRecordOffset) == 5) drawWorkspace.material.textureRepeatMode = 0; }
     drawWorkspace.material.textureFlipMode = 0;
     drawWorkspace.material.transparentPaletteZero = 0;
     drawWorkspace.material.textureBaseByteOffset = textureDescriptor->textureByteOffset;
     drawWorkspace.material.paletteAddressFormat = textureDescriptor->textureFormat;
     drawWorkspace.material.paletteBaseByteOffset = textureDescriptor->paletteByteOffset;
-    if (drawParameters->f164[componentIndex] == 0) {
+    if (drawParameters->componentVertexColorModes[componentIndex] == 0) {
         if (drawParameters->useConstantComponentColors[componentIndex]) {
-            Color_ModulateRgbaArray(drawParameters->c40, &drawParameters->componentColorMultipliers[componentIndex], modulatedVertexColors, 1);
+            Color_ModulateRgbaArray(drawParameters->elementColorModulationRgba, &drawParameters->componentColorMultipliers[componentIndex], modulatedVertexColors, 1);
             loopIndex = 1;
             goto cc;
         bc: modulatedVertexColors[loopIndex] = modulatedVertexColors[0]; loopIndex++;
@@ -152,11 +152,11 @@ body:
         activeTextureCoordinates = transformedTextureCoordinates;
         break;
     case 2:
-        Efx_TransformScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, drawParameters->componentUvTransformViews[componentIndex], meshResource->textureCoordinatePairCount);
+        Efx_TransformScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, &drawParameters->componentUvMappings[componentIndex].mapping, meshResource->textureCoordinatePairCount);
         activeTextureCoordinates = transformedTextureCoordinates;
         break;
     case 3:
-        Efx_TransformAndSwapScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, drawParameters->componentUvTransformViews[componentIndex], meshResource->textureCoordinatePairCount);
+        Efx_TransformAndSwapScaledUTextureCoordinates(activeTextureCoordinates, transformedTextureCoordinates, &drawParameters->componentUvMappings[componentIndex].mapping, meshResource->textureCoordinatePairCount);
         activeTextureCoordinates = transformedTextureCoordinates;
         break;
     }
@@ -247,13 +247,24 @@ body:
             drawWorkspace.triangleVertexCoordinates[6] = meshResource->vertices[meshResource->vertexIndices[vertexReferenceIndex + 2]].x;
             drawWorkspace.triangleVertexCoordinates[7] = meshResource->vertices[meshResource->vertexIndices[vertexReferenceIndex + 2]].y;
             drawWorkspace.triangleVertexCoordinates[8] = meshResource->vertices[meshResource->vertexIndices[vertexReferenceIndex + 2]].z;
-            /* Counts may be >=32; mwcc emits ARM register LSL, zero for counts32..255. */
-            drawWorkspace.triangleTextureCoordinateTriples[0] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex]) << textureDescriptor->textureUShift;
-            drawWorkspace.triangleTextureCoordinateTriples[1] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 1]) << textureDescriptor->textureVShift;
-            drawWorkspace.triangleTextureCoordinateTriples[3] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 2]) << textureDescriptor->textureUShift;
-            drawWorkspace.triangleTextureCoordinateTriples[4] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 3]) << textureDescriptor->textureVShift;
-            drawWorkspace.triangleTextureCoordinateTriples[6] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 4]) << textureDescriptor->textureUShift;
-            drawWorkspace.triangleTextureCoordinateTriples[7] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 5]) << textureDescriptor->textureVShift;
+            drawWorkspace.triangleTextureCoordinateTriples[0] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.triangleTextureCoordinateTriples[1] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 1],
+                textureDescriptor->textureHeightExponent);
+            drawWorkspace.triangleTextureCoordinateTriples[3] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 2],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.triangleTextureCoordinateTriples[4] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 3],
+                textureDescriptor->textureHeightExponent);
+            drawWorkspace.triangleTextureCoordinateTriples[6] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 4],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.triangleTextureCoordinateTriples[7] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 5],
+                textureDescriptor->textureHeightExponent);
             drawWorkspace.triangleLinearTransform[0] = drawParameters->transformMatrix[0]; drawWorkspace.triangleLinearTransform[1] = drawParameters->transformMatrix[1]; drawWorkspace.triangleLinearTransform[2] = drawParameters->transformMatrix[2];
             drawWorkspace.triangleLinearTransform[3] = drawParameters->transformMatrix[4]; drawWorkspace.triangleLinearTransform[4] = drawParameters->transformMatrix[5]; drawWorkspace.triangleLinearTransform[5] = drawParameters->transformMatrix[6];
             drawWorkspace.triangleLinearTransform[6] = drawParameters->transformMatrix[8]; drawWorkspace.triangleLinearTransform[7] = drawParameters->transformMatrix[9]; drawWorkspace.triangleLinearTransform[8] = drawParameters->transformMatrix[10];
@@ -286,14 +297,30 @@ body:
             drawWorkspace.quadVertexCoordinates[9] = meshResource->vertices[meshResource->vertexIndices[fourthVertexReferenceIndex]].x;
             drawWorkspace.quadVertexCoordinates[10] = meshResource->vertices[meshResource->vertexIndices[fourthVertexReferenceIndex]].y;
             drawWorkspace.quadVertexCoordinates[11] = meshResource->vertices[meshResource->vertexIndices[fourthVertexReferenceIndex]].z; }
-            drawWorkspace.quadTextureCoordinateTriples[0] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex]) << textureDescriptor->textureUShift;
-            drawWorkspace.quadTextureCoordinateTriples[1] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 1]) << textureDescriptor->textureVShift;
-            drawWorkspace.quadTextureCoordinateTriples[3] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 2]) << textureDescriptor->textureUShift;
-            drawWorkspace.quadTextureCoordinateTriples[4] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 3]) << textureDescriptor->textureVShift;
-            drawWorkspace.quadTextureCoordinateTriples[6] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 4]) << textureDescriptor->textureUShift;
-            drawWorkspace.quadTextureCoordinateTriples[7] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 5]) << textureDescriptor->textureVShift;
-            drawWorkspace.quadTextureCoordinateTriples[9] = (textureCoordinateParameters[0] + activeTextureCoordinates[textureCoordinateWordIndex + 6]) << textureDescriptor->textureUShift;
-            drawWorkspace.quadTextureCoordinateTriples[10] = (textureCoordinateParameters[1] + activeTextureCoordinates[textureCoordinateWordIndex + 7]) << textureDescriptor->textureVShift;
+            drawWorkspace.quadTextureCoordinateTriples[0] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.quadTextureCoordinateTriples[1] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 1],
+                textureDescriptor->textureHeightExponent);
+            drawWorkspace.quadTextureCoordinateTriples[3] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 2],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.quadTextureCoordinateTriples[4] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 3],
+                textureDescriptor->textureHeightExponent);
+            drawWorkspace.quadTextureCoordinateTriples[6] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 4],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.quadTextureCoordinateTriples[7] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 5],
+                textureDescriptor->textureHeightExponent);
+            drawWorkspace.quadTextureCoordinateTriples[9] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[0] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 6],
+                textureDescriptor->textureWidthExponent);
+            drawWorkspace.quadTextureCoordinateTriples[10] = (s32)Arm9_Lsl(
+                (u32)textureCoordinateParameters[1] + (u32)activeTextureCoordinates[textureCoordinateWordIndex + 7],
+                textureDescriptor->textureHeightExponent);
             drawWorkspace.quadTransformMatrix[0] = drawParameters->transformMatrix[0];
             drawWorkspace.quadTransformMatrix[1] = drawParameters->transformMatrix[1];
             drawWorkspace.quadTransformMatrix[2] = drawParameters->transformMatrix[2];

@@ -1,10 +1,8 @@
-#include "types.h"
+#include "item_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *ItemRecipe_GetData(s32 idx)
+ItemRecipeData *ItemRecipe_GetData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(26);
+    ItemRecipeData *t = SystemData_GetTable(SYSTEM_DATA_ITEM_RECIPE);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *ItemRecipe_GetData(s32 idx)
     } else if (idx > 411) {
         idx = 411;
     }
-    return t + (idx) * 8;
+    return &t[idx];
 }

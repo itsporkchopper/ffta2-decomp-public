@@ -1,9 +1,9 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void UiObj_Create(u32 a, u32 b, void *fn, void *c);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
 extern void MenuWidget_HandleIndexedMessageHostMessage(void);
 
-void MenuWidget_CreateIndexedMessageHost(u8 mode)
+MenuWidgetIndexedMessageHost *MenuWidget_CreateIndexedMessageHost(u8 mode)
 {
     struct {
         u8 mode;
@@ -14,5 +14,5 @@ void MenuWidget_CreateIndexedMessageHost(u8 mode)
     } createStorage;
     createStorage.mode = mode;
     createStorage.initArgs = &createStorage.mode;
-    UiObj_Create(0, 0xe0, MenuWidget_HandleIndexedMessageHostMessage, &createStorage.f4);
+    return UiObj_Create(0, sizeof(MenuWidgetIndexedMessageHost), MenuWidget_HandleIndexedMessageHostMessage, &createStorage.f4);
 }

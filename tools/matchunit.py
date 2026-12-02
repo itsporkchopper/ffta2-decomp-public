@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 import match
-from lcf_abs import source_aliases
+from lcf_abs import BSS_RANGE, GAP_SECTIONS, gap_alignments, source_aliases
 
 DATA_SECTIONS = {".bss", ".data", ".rodata"}
 # The generated section selectors leave these compiler sections unmapped.
@@ -56,9 +56,9 @@ def verify_data(elf, placement, ranges, module, config_symbols, aliases=None):
         actual = exported.get(alias.base)
         if (name in exported or wanted is None or wanted.module != module or wanted.kind not in ("data", "bss")
                 or actual is None or sections[actual["shndx"]]["name"] != alias.section
-                or not 0 < alias.offset < actual["size"]
+                or not 0 <= alias.offset < actual["size"]
                 or placement[actual["shndx"]] + actual["value"] + alias.offset != wanted.addr):
-            raise ValueError(f"linker alias {name} does not match the configured interior data symbol")
+            raise ValueError(f"linker alias {name} does not match the configured data symbol")
     for name, (start, end) in ranges.items():
         if name == ".text":
             continue
@@ -136,20 +136,147 @@ def write_registration(path: Path, text: str) -> None:
             candidate.unlink(missing_ok=True)
 
 
-def register(src, names, data_ranges):
+def shrink_bss_range(block, ranges, previous_end, module, symbols):
+    old = section_ranges(block)
+    before = old.get(".bss")
+    after = ranges.get(".bss")
+    if before is None or after is None or before[1] != previous_end:
+        raise ValueError("previous BSS end does not match the registration")
+    if after[0] != before[0] or after[1] >= before[1] or ranges != {**old, ".bss": after}:
+        raise ValueError("a BSS shrink can change only the end of the existing BSS section")
+    for symbol in symbols.values():
+        if symbol.module == module and after[1] <= symbol.addr < before[1]:
+            raise ValueError(f"shrinking BSS would relinquish {symbol.name}")
+    literal = BSS_RANGE.search(block)
+    start, end = literal.span(2)
+    return block[:start] + f"{after[1]:#010x}" + block[end:]
+
+
+def type_data(src: Path, name: str, kind: str) -> None:
+    """Prove a C object or terminal linker alias and write its sized DSD data kind."""
+    size = match.data_kind_size(kind)
+    if not size:
+        raise ValueError("provide a sized DSD data kind (byte, short, word, or a fixed array)")
+    with (match.ROOT / "build" / ".delinks.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        _type_data(src, name, kind, size)
+
+
+def _type_data(src: Path, name: str, kind: str, size: int) -> None:
+    cfg = match._load_symbols()
+    symbol = cfg[name]
+    source = src.resolve()
+    relative = source.relative_to(match.ROOT)
+    if relative.parts[:2] != ("src", symbol.module) or src.suffix != ".c" or symbol.kind != "data":
+        raise ValueError("provide a C source and initialized data symbol in the same module")
+    for other in cfg.values():
+        if other.module != symbol.module:
+            continue
+        contains_later_symbol = symbol.addr < other.addr < symbol.addr + size
+        overlaps_earlier_data = other.kind == "data" and other.addr < symbol.addr < other.addr + other.size
+        if contains_later_symbol or overlaps_earlier_data:
+            raise ValueError(f"{name} extent overlaps {other.name}")
+
+    directory = dict(match.module_dirs())[symbol.module]
+    module_ranges = section_ranges((directory / "delinks.txt").read_text().split("\n\n", 1)[0])
+    aliases = source_aliases(source, source.read_text())
+    alias = aliases.get(name)
+    object_name = alias.base if alias else name
+    displacement = alias.offset if alias else 0
+    if alias:
+        base_symbol = cfg.get(object_name)
+        if (base_symbol is None or base_symbol.module != symbol.module or base_symbol.kind != "data"
+                or base_symbol.addr + displacement != symbol.addr):
+            raise ValueError(f"linker alias {name} does not match the configured data symbol")
+    stem = src.name.split(".")[0]
+    version = match.compiler_overrides().get(stem, match.MWCC_DEFAULT)
+    with tempfile.TemporaryDirectory() as tmp:
+        obj = Path(tmp) / "table.o"
+        ok, output = match.compile_src(source, obj, version, src.name.endswith(".thumb.c"))
+        if not ok:
+            raise ValueError(output)
+        elf = match.read_elf(obj)
+        objects = [item for item in elf[2] if item["name"] == object_name and item["bind"] == 1
+                   and item["type"] == 1 and 0 < item["shndx"] < len(elf[1])]
+        if len(objects) != 1:
+            raise ValueError(f"{src} must define one global data object named {object_name}")
+        item = objects[0]
+        available = item["size"] - displacement
+        if available != size:
+            raise ValueError(f"{name} compiled size {available:#x} differs from {size:#x}")
+        index = item["shndx"]
+        section = elf[1][index]
+        section_name = section["name"]
+        start = symbol.addr - item["value"] - displacement
+        end = start + section["size"]
+        bounds = module_ranges.get(section_name)
+        if (section_name not in (".data", ".rodata") or not bounds
+                or (alias and alias.section != section_name)
+                or not bounds[0] <= start <= symbol.addr < symbol.addr + size <= end <= bounds[1]
+                or start % (section["align"] or 1)):
+            raise ValueError(f"{name} must occupy its configured initialized data section")
+        section_aliases = {key: item for key, item in aliases.items() if item.section == section_name}
+        verify_data(elf, {index: start}, {section_name: (start, end)}, symbol.module, cfg, section_aliases)
+
+    path = directory / "symbols.txt"
+    row = re.compile(rf"^({re.escape(name)} kind:data\()([^)]*)(\) addr:{symbol.addr:#010x}\b)", re.M)
+    text = path.read_text()
+    existing = list(row.finditer(text))
+    if len(existing) != 1 or existing[0][2] not in ("any", kind):
+        raise ValueError(f"{name} must have one untyped or identical DSD data declaration")
+    if existing[0][2] == kind:
+        print(f"{name} already has kind:data({kind})")
+        return
+    start, end = existing[0].span(2)
+    with tempfile.NamedTemporaryFile(mode="w", dir=directory, delete=False) as scratch:
+        candidate = Path(scratch.name)
+        try:
+            scratch.write(text[:start] + kind + text[end:])
+            scratch.close()
+            candidate.chmod(stat.S_IMODE(path.stat().st_mode))
+            candidate.replace(path)
+        finally:
+            candidate.unlink(missing_ok=True)
+    match._SYMS = None
+    print(f"{name} kind:data({kind}) at {symbol.addr:#010x}")
+
+
+def type_data_main(argv):
+    parser = argparse.ArgumentParser(prog="match.py type-data", description=type_data.__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("symbol")
+    parser.add_argument("kind")
+    args = parser.parse_args(argv)
+    try:
+        type_data(args.source, args.symbol, args.kind)
+    except (KeyError, ValueError) as exc:
+        parser.error(str(exc))
+    return 0
+
+
+def register(src, names, data_ranges, replace_units=(), shrink_bss_from=None):
+    if shrink_bss_from is not None and replace_units:
+        raise ValueError("shrinking BSS cannot replace other units")
     cfg = match.load_symbols()
     if len(set(names)) != len(names) or (len(names) < 2 and not data_ranges):
         raise ValueError("provide distinct functions and at least two functions or a data range")
     funcs = sorted((cfg[name] for name in names), key=lambda sym: sym.addr)
-    module = funcs[0].module if funcs else cfg[data_ranges[0][1]].module
     rel = src.resolve().relative_to(match.ROOT)
+    module = funcs[0].module if funcs else rel.parts[1] if len(rel.parts) >= 3 else ""
     thumb = src.name.endswith(".thumb.c")
     mode = "thumb" if thumb else "arm"
     if rel.parts[:2] != ("src", module) or src.suffix != ".c":
         raise ValueError("source must be a C file in the owning module")
+    previous_units = set()
+    for source in replace_units:
+        previous = source.resolve().relative_to(match.ROOT)
+        if previous.parts[:2] != ("src", module) or previous.suffix != ".c":
+            raise ValueError("replaced units must be C sources in the owning module")
+        previous_units.add(f"{previous}:")
     overrides = match.compiler_overrides()
     version = overrides.get(src.name.split(".")[0], match.MWCC_DEFAULT)
     ranges = {}
+    explicit_ends = set()
     if funcs:
         start = end = funcs[0].addr
         for sym in funcs:
@@ -160,14 +287,18 @@ def register(src, names, data_ranges):
             end += sym.size
         ranges[".text"] = start, end
     for section, start_name, end_name in data_ranges:
-        start, end = cfg[start_name], cfg[end_name]
-        if section not in DATA_SECTIONS or section in ranges or start.module != module \
-                or end.module != module or start.addr >= end.addr:
+        start = None if start_name.startswith("0x") else cfg[start_name]
+        start_addr = int(start_name, 16) if start is None else start.addr
+        end = None if end_name.startswith("0x") else cfg[end_name]
+        end_addr = int(end_name, 16) if end is None else end.addr
+        if end is None:
+            explicit_ends.add(section)
+        if section not in DATA_SECTIONS or section in ranges or start_addr >= end_addr \
+                or (start is not None and start.module != module) or (end is not None and end.module != module):
             raise ValueError(f"invalid range for {section}")
-        # The generated ARM9 LCF uses ALIGNALL(4) between BSS inputs.
-        if module == "main" and section == ".bss" and (start.addr % 4 or end.addr % 4):
-            raise ValueError("main BSS ranges must begin and end on a linker word boundary")
-        ranges[section] = start.addr, end.addr
+        if module == "main" and section == ".bss" and start_addr % 4:
+            raise ValueError("main BSS ranges must begin on a linker word boundary")
+        ranges[section] = start_addr, end_addr
 
     with tempfile.TemporaryDirectory() as tmp:
         obj = Path(tmp) / "unit.o"
@@ -201,21 +332,47 @@ def register(src, names, data_ranges):
             bounds = module_ranges.get(name)
             if not bounds or not bounds[0] <= start < end <= bounds[1]:
                 raise ValueError(f"{name} is outside module {module}")
+            if name in explicit_ends and end != bounds[1]:
+                nearby = [sym for sym in cfg.values() if sym.module == module
+                          and sym.kind in ("bss", "data") and start <= sym.addr <= end]
+                if not any(sym.addr == end for sym in nearby):
+                    terminal = max(nearby, key=lambda sym: sym.addr, default=None)
+                    if terminal is None or terminal.addr + terminal.size != end:
+                        raise ValueError(f"{name} end {end:#x} needs a sized terminal symbol")
         replaced = set()
-        extending = False
+        owns_code = False
+        shrank_bss = False
         for block in blocks[1:]:
             old = section_ranges(block)
             heading = block.splitlines()[0]
             if heading == f"{rel}:" and old == ranges:
                 print(f"{rel} already registered")
                 return
+            if heading in previous_units:
+                if not old or any(kind not in ranges or not ranges[kind][0] <= lo < hi <= ranges[kind][1]
+                                  for kind, (lo, hi) in old.items()):
+                    raise ValueError(f"{rel} must retain all ranges from {heading}")
+                if ".text" in old:
+                    lo, hi = old[".text"]
+                    covered = {name: span for name, span in prior.items() if lo <= span[0] < span[1] <= hi}
+                    if not covered or min(span[0] for span in covered.values()) != lo \
+                            or max(span[1] for span in covered.values()) != hi:
+                        raise ValueError(f"{heading} must cover whole verified functions")
+                    replaced.update(covered)
+                previous_units.remove(heading)
+                continue
             if set(old) == {".text"} and prior.get(heading) == old[".text"]:
                 replaced.add(heading)
                 continue
             if heading == f"{rel}:":
+                if shrink_bss_from is not None:
+                    kept.append(shrink_bss_range(block, ranges, shrink_bss_from, module, cfg))
+                    shrank_bss = True
+                    owns_code = ".text" in old
+                    continue
                 if not old or any(ranges.get(kind) != span for kind, span in old.items()):
                     raise ValueError(f"{rel} is already registered with a different range")
-                extending = True
+                owns_code = ".text" in old
                 continue
             existing = Path(heading.removesuffix(":"))
             if existing.suffix in (".c", ".s") and \
@@ -225,11 +382,20 @@ def register(src, names, data_ranges):
                 if name in ranges and start < ranges[name][1] and ranges[name][0] < end:
                     raise ValueError(f"{name} overlaps {heading}")
             kept.append(block)
-        if extending and replaced:
+        if previous_units:
+            raise ValueError(f"no registration for {min(previous_units)}")
+        if owns_code and replaced:
             raise ValueError("an existing grouped unit cannot replace other function sources")
-        if not extending and replaced != prior.keys():
+        if not owns_code and replaced != prior.keys():
             raise ValueError("each old function must have its own registered C source")
-        write_registration(path, "\n".join(kept).rstrip("\n") + "\n\n" + record)
+        if shrink_bss_from is not None and not shrank_bss:
+            raise ValueError(f"no BSS range to shrink for {rel}")
+        proposed = "\n".join(kept).rstrip("\n")
+        proposed += "\n" if shrank_bss else "\n\n" + record
+        if module == "main":
+            for section in GAP_SECTIONS:
+                gap_alignments(proposed, section)
+        write_registration(path, proposed)
     print(f"registered {rel} with {len(funcs)} functions")
 
 
@@ -238,10 +404,15 @@ def main(argv):
     parser.add_argument("source", type=Path)
     parser.add_argument("functions", nargs="*")
     parser.add_argument("--data-range", nargs=3, action="append", default=[],
-                        metavar=("SECTION", "START_SYMBOL", "END_SYMBOL"))
+                        metavar=("SECTION", "START", "END"),
+                        help="own a data interval with symbol or hexadecimal bounds (END is exclusive)")
+    parser.add_argument("--replace-unit", type=Path, action="append", default=[],
+                        help="replace a registered C source whose verified ranges all fit in this unit")
+    parser.add_argument("--shrink-bss-from", type=lambda value: int(value, 0), metavar="OLD_END",
+                        help="shorten only the BSS tail of this registered source")
     args = parser.parse_args(argv)
     try:
-        register(args.source, args.functions, args.data_range)
+        register(args.source, args.functions, args.data_range, args.replace_unit, args.shrink_bss_from)
     except (KeyError, ValueError) as exc:
         parser.error(str(exc))
     return 0

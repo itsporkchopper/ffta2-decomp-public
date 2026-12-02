@@ -1,42 +1,39 @@
-#include "types.h"
-typedef struct { s32 state; u32 unitAddress; u32 spriteYFx12; u32 spriteYStepFx12; u32 fileHandle; u32 readByteCount; u32 readBufferAddress; u32 imageTransferByteOffset; u32 overlayYFx12; u8 pad[4]; } MenuGraphicsUnitPreviewStateView;
-typedef struct { u32 f0; u32 unitAddress; u32 imageDestinationAddress; u32 paletteDestinationAddress; } MenuGraphicsUnitResourceTransferView;
-extern MenuGraphicsUnitPreviewStateView gMenuGraphicsFirstUnitPreviewState[];
-extern struct { u8 pad[0x1c]; u32 f1c; } gMenuGraphicsSharedSubObjResource5LoadPrefix;
-extern struct { u8 pad[0x18]; u32 f18; } gMenuGraphicsUnitStripObjPaletteResource;
-extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
-extern s32 MenuGraphics_PollUnitResourceRead(u32 *, u32, s32, u32);
-extern void MenuGraphics_CopyUnitImageFromReadBuffer(u8 *, u32 *, s32, s32);
+#include "menu_graphics_unit_preview.h"
+#include "menu_graphics_unit_resource_io.h"
+#include "menu_graphics_unit_transfer_slot.h"
+#include "menu_graphics_shared_sub_resources.h"
+#include "unit.h"
+
 extern void Graphics_Flip4bppTileHorizontally(u8 *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 TransferQueue_Push(u32, u32, void *, u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
-extern void MenuGraphics_QueueUnitResourceTransfers(MenuGraphicsUnitResourceTransferView *);
+extern void MenuGraphics_QueueUnitResourceTransfers(MenuGraphicsUnitTransferSlot *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 s32 MenuGraphics_PollMirroredUnitPreviewLoads(u8 *imageScratchBuffer, u32 paletteScratchAddress) {
     u8 mirroredImageScratch[0x280];
-    MenuGraphicsUnitResourceTransferView nextPreviewTransfer;
-    s32 r;
+    MenuGraphicsUnitTransferSlot nextPreviewTransfer;
+    s32 allLoadsComplete;
     s32 previewIndex;
     s32 k;
-    MenuGraphicsUnitPreviewStateView *previewState;
+    MenuGraphicsUnitPreviewState *previewState;
     s32 j;
-    r = 1;
+    allLoadsComplete = 1;
     previewIndex = 0;
     goto cond;
 body:
     {
         previewState = &gMenuGraphicsFirstUnitPreviewState[previewIndex];
         if (previewState->state == 2) {
-            r = 0;
+            allLoadsComplete = 0;
             goto next;
         }
         if (previewState->state == 3) {
-            if (previewState->fileHandle == 0) {
-                previewState->readBufferAddress = MenuGraphics_BeginUnitResourceRead(previewState->unitAddress, &previewState->fileHandle, &previewState->readByteCount, 0);
-            } else if (MenuGraphics_PollUnitResourceRead(&previewState->fileHandle, paletteScratchAddress, 0, previewState->readBufferAddress) != 0) {
-                MenuGraphics_CopyUnitImageFromReadBuffer(imageScratchBuffer, &previewState->readBufferAddress, 3, 1);
+            if (previewState->fileEntry == 0) {
+                previewState->readBuffer = MenuGraphics_BeginUnitResourceRead(previewState->unit, &previewState->fileEntry, &previewState->readByteCount, 0);
+            } else if (MenuGraphics_PollUnitResourceRead(&previewState->fileEntry, (void *)paletteScratchAddress, 0, previewState->readBuffer) != 0) {
+                MenuGraphics_CopyUnitImageFromReadBuffer(imageScratchBuffer, &previewState->readBuffer, 3, 1);
                 k = 0;
                 goto c1;
             b1:
@@ -62,25 +59,28 @@ body:
                 TransferQueue_Push(0x1f, (previewIndex + 2) << 5, (void *)paletteScratchAddress, 0x20);
                 previewState->state = 4;
             }
-            r = 0;
+            allLoadsComplete = 0;
             goto next;
         }
         if (previewState->state == 4) {
             if (GraphicsTransferQueue_ContainsTransfer((u32)imageScratchBuffer, previewState->imageTransferByteOffset) != 0) goto next;
             if (GraphicsTransferQueue_ContainsTransfer(paletteScratchAddress, (previewIndex + 2) << 5) != 0) goto next;
             previewState->state = 5;
-            if (previewIndex >= 5) goto next;
+            if (previewIndex >= MENU_GRAPHICS_UNIT_PREVIEW_COUNT - 1) goto next;
             if (gMenuGraphicsFirstUnitPreviewState[(u32)(previewIndex + 1)].state != 1) goto next;
             gMenuGraphicsFirstUnitPreviewState[(u32)(previewIndex + 1)].state = 2;
-            nextPreviewTransfer.unitAddress = ((MenuGraphicsUnitPreviewStateView *)((u8 *)gMenuGraphicsFirstUnitPreviewState + 4))[(u32)(previewIndex + 1)].state;
-            nextPreviewTransfer.imageDestinationAddress = gMenuGraphicsSharedSubObjResource5LoadPrefix.f1c + 0x1680;
-            nextPreviewTransfer.paletteDestinationAddress = gMenuGraphicsUnitStripObjPaletteResource.f18 + 0xa0;
+            /* Base the load at the first preview's unit field to preserve its relocation. */
+            nextPreviewTransfer.unitKey = *(Unit **)((u8 *)gMenuGraphicsFirstUnitPreviewState
+                + sizeof(((MenuGraphicsUnitPreviewState *)0)->state)
+                + (u32)(previewIndex + 1) * sizeof(MenuGraphicsUnitPreviewState));
+            nextPreviewTransfer.imageTransferByteOffset = gMenuGraphicsSharedSubObjResource5LoadPrefix.textureOffset + 0x1680;
+            nextPreviewTransfer.paletteTransferByteOffset = gMenuGraphicsUnitStripObjPaletteResource.paletteOffset + 0xa0;
             MenuGraphics_QueueUnitResourceTransfers(&nextPreviewTransfer);
         }
     }
 next:
     previewIndex++;
 cond:
-    if (previewIndex < 6) goto body;
-    return r;
+    if (previewIndex < MENU_GRAPHICS_UNIT_PREVIEW_COUNT) goto body;
+    return allLoadsComplete;
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 
-void G3_RotZ(s32 a, s32 b)
+void G3_RotZ(s32 sineFx12, s32 cosineFx12)
 {
     vu32 *r = (vu32 *)0x4000468;
-    *r = b;
-    *r = a;
+    *r = cosineFx12;
+    *r = sineFx12;
     *r = 0;
-    *r = -a;
-    *r = b;
+    *r = -sineFx12;
+    *r = cosineFx12;
     *r = 0;
     *r = 0;
     *r = 0;

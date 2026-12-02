@@ -11,7 +11,7 @@ extern void System_NoopCoreStartupStep(void);
 extern void GX_Init(void);
 extern void GX_DispOff(void);
 extern void OS_EnableIrqMask(u32 a);
-extern void FS_Init(u32 a);
+extern void FS_Init(u32 defaultDmaNo);
 
 
 extern void GX_VBlankIntr(u32 a);

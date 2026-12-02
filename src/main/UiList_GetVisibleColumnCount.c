@@ -1,9 +1,9 @@
-#include "types.h"
+#include "ui_list.h"
 
-u32 UiList_GetVisibleColumnCount(u8 *list)
+u32 UiList_GetVisibleColumnCount(UiList *list)
 {
     if (list != 0) {
-        return *(u8 *)(*(u8 **)(list + 0x7c) + 0x35);
+        return list->renderObject->elementStorage.cellColumnCount;
     }
     return 0;
 }

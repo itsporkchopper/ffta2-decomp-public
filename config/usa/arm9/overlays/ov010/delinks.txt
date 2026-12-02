@@ -4,62 +4,12 @@
     .data       start:0x02135760 end:0x021357a0 kind:data align:32
     .bss        start:0x021357a0 end:0x021357c0 kind:bss align:32
 
-src/ov010/Title_HandleImageGroupWindowMessage.c:
+src/ov010/TitleMenuChoiceElementIds.c:
     complete
-    .text       start:0x02132fc0 end:0x02133088
+    .rodata     start:0x02135728 end:0x02135740
 
-src/ov010/Title_HandleImageControlWindowMessage.c:
+src/ov010/TitleOverlayRuntime.c:
     complete
-    .text       start:0x02133cb8 end:0x02133d8c
-
-src/ov010/Title_CheckSaveDirectoryAvailability.c:
-    complete
-    .text       start:0x02133d8c end:0x02133e1c
-
-src/ov010/Title_GetLanguageChoiceIndex.c:
-    complete
-    .text       start:0x02133f7c end:0x02133fc8
-
-src/ov010/Title_ApplyLanguageChoice.c:
-    complete
-    .text       start:0x02133fc8 end:0x0213400c
-
-src/ov010/Title_CheckLinkedSavePayloads.c:
-    complete
-    .text       start:0x02133e1c end:0x02133f08
-
-src/ov010/Title_ProbeSaveAvailability.c:
-    complete
-    .text       start:0x02133f08 end:0x02133f7c
-
-src/ov010/Title_HandleBinaryChoiceWindowMessage.c:
-    complete
-    .text       start:0x021336d8 end:0x0213395c
-
-src/ov010/Title_AdvanceTimeoutCounter.c:
-    complete
-    .text       start:0x02134a18 end:0x02134a4c
-
-src/ov010/Title_StartEffectSequenceAndWait.c:
-    complete
-    .text       start:0x02134954 end:0x02134a18
-
-src/ov010/Title_HandleLanguageChoiceWindowMessage.c:
-    complete
-    .text       start:0x0213395c end:0x02133cb8
-
-src/ov010/Title_Initialize.c:
-    complete
-    .text       start:0x0213400c end:0x02134704
-
-src/ov010/Title_Shutdown.c:
-    complete
-    .text       start:0x02134704 end:0x02134954
-
-src/ov010/Title_Main.c:
-    complete
-    .text       start:0x02134a4c end:0x02135728
-
-src/ov010/Title_HandleMenuWindowMessage.c:
-    complete
-    .text       start:0x02133088 end:0x021336d8
+    .text       start:0x02132fc0 end:0x02135728
+    .bss        start:0x021357a0 end:0x021357a4
+    .data       start:0x02135760 end:0x021357a0

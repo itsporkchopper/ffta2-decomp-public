@@ -1,7 +1,7 @@
 #include "types.h"
-s32 Texture_GetHeightCode(s32 v)
+s32 Texture_GetHeightCode(s32 height)
 {
-    switch (v) {
+    switch (height) {
     case 8: return 0;
     case 0x10: return 1;
     case 0x20: return 2;

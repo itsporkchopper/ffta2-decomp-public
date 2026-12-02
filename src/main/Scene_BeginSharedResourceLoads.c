@@ -1,6 +1,9 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
 
-extern u8 gSceneRuntimeTaskAndSharedTextureControlStorage[];
+typedef char SceneRuntimeTaskControlSize[(sizeof(SceneRuntimeTaskControl) == 0x64) ? 1 : -1];
+SceneRuntimeTaskControl gSceneRuntimeTaskAndSharedTextureControlStorage;
+
+
 extern const char gSceneSystemWindowOneTextureNameStorage[];
 extern const char gSceneSystemWindowTwoTextureNameStorage[];
 extern const char gSceneSystemWindowThreeTextureNameStorage[];
@@ -13,13 +16,13 @@ extern const char gSceneSharedFigureTextureNameStorage[];
 extern const char gSceneSharedSignalTextureNameStorage[];
 extern const char gSceneStatusIconTextureNameStorage[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void SystemData_LoadTable(s32 a, s32 b);
+extern void SystemData_LoadTable(s32 idx, s32 b);
 extern s32 Scene_GetSubmode(void);
-extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
+extern void UiTexture_GetOrLoad(s32 a, const char *name, s32 b, s32 c);
 
 void Scene_BeginSharedResourceLoads(s32 m)
 {
-    MI_CpuFill8(gSceneRuntimeTaskAndSharedTextureControlStorage, 0, 0x64);
+    MI_CpuFill8(&gSceneRuntimeTaskAndSharedTextureControlStorage, 0, sizeof(gSceneRuntimeTaskAndSharedTextureControlStorage));
     if (m == 10) {
         return;
     }

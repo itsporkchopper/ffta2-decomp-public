@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetItemIconRotationArgumentFormat[];
 typedef struct { u8 pad[0x2c]; u32 rotation; } T;
 s32 BattleScriptNative_SetItemIconRotation(void *vm, u32 functionId)

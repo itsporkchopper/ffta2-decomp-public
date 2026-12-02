@@ -1,9 +1,9 @@
 #include "types.h"
-extern u32 UnitActor_FindByUnit(u32);
+extern u32 UnitActor_FindByUnit(u8 *actorManager, u32 unit);
 extern void UnitActor_QueueStateAnimation(u32, u32, u32);
-void UnitActor_QueueStateAnimationByUnit(u32 a, u32 b, u32 c)
+void UnitActor_QueueStateAnimationByUnit(u32 actorManager, u32 unit, u32 pauseAtFirstFrame)
 {
-    u32 r = UnitActor_FindByUnit(a);
-    if (r == 0) return;
-    UnitActor_QueueStateAnimation(a, r, c);
+    u32 actor = UnitActor_FindByUnit((u8 *)actorManager, unit);
+    if (actor == 0) return;
+    UnitActor_QueueStateAnimation(actorManager, actor, pauseAtFirstFrame);
 }

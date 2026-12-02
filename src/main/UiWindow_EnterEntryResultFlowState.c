@@ -1,4 +1,4 @@
-#include "types.h"
+#include "entry_data.h"
 
 typedef struct {
     s32 b0 : 1;
@@ -17,7 +17,7 @@ typedef struct {
     u8 stateDelayCount;
     u8 entryIndex;
     u8 entryCount;
-    u16 arr[10];
+    u16 entryIds[10];
     s32 selectedResultUnitAddress;
     u16 resultGroupEntryId;
     u16 currentEntryId;
@@ -31,28 +31,19 @@ typedef struct {
     s32 resourceLoadRequest;
 } UiEntryResultFlowStateView;
 
-typedef struct {
-    u8 pad[0x2b];
-    u8 resultMessageOffset;
-    u8 pad2c[0x32];
-    u8 baseGrowthGain;
-} UiEntryResultDefinitionView;
-
 extern const u16 gUiWindowEntryResultInitialTextExcludedEntryIds[];
 extern const char gUiWindowInitialEntryResultsLayoutKeyStorage[];
 extern const char gUiWindowEntryResultGrowthLayoutKeyStorage[];
 extern const char gUiWindowFinalEntryResultsLayoutKeyStorage[];
 extern s32 UiWindow_BuildEntryResultGroupSelection(UiEntryResultFlowStateView *, s32);
 extern void MenuWidget_AdvanceEntryResultPresentationState(u16);
-extern s32 MenuWidget_GetSavedEntryResultCode(u16);
+extern u32 MenuWidget_GetSavedEntryResultCode(u32 entryId);
 extern s32 UiWindow_SelectGroupedResultEntry(u16);
 extern s32 UiWindow_SelectEntryResultUnit(u32, s32);
 extern s32 UiWindow_CreateSegmentedTextSequenceHost(s32, u16 *, s32);
 extern s32 ResourceLoad_GetFilePayloadByKey(s32, const char *);
 extern s32 UiWindow_CreateEntryResultsList(u16, s32, s32);
 extern void MenuWidget_ApplyEntryGroupStateSaveOperationsThunk(u16);
-extern UiEntryResultDefinitionView *SystemData_GetMenuEntryDefinition(u16);
-extern u16 *SystemData_GetEntryResourceRecord(u16);
 extern s32 UiWindow_CreateEntryUnitGrowthResultsWindow(u16, s32, s32, s32, s32, s32);
 extern s32 MenuWidget_CollectFilteredEntryIdsThunk(s32, u16 *, s32);
 extern void MenuWidget_ApplyEntryGroupResultCountdown(u16);
@@ -72,7 +63,7 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         groupEntryIndex = 0;
         goto c2;
     b2:
-        MenuWidget_AdvanceEntryResultPresentationState(self->arr[groupEntryIndex]);
+        MenuWidget_AdvanceEntryResultPresentationState(self->entryIds[groupEntryIndex]);
         groupEntryIndex++;
     c2:
         if (groupEntryIndex < self->entryCount) goto b2;
@@ -83,7 +74,7 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         s32 initialTextSequenceKind;
         u32 excludedEntryIndex;
         s32 presentationUnitAddress;
-        self->currentEntryId = self->arr[self->entryIndex];
+        self->currentEntryId = self->entryIds[self->entryIndex];
         self->savedEntryResultCode = MenuWidget_GetSavedEntryResultCode(self->currentEntryId);
         if (self->flowControlFlags.presentGroupAsOne != 0) {
             presentationEntryId = UiWindow_SelectGroupedResultEntry(self->resultGroupEntryId);
@@ -141,18 +132,18 @@ void UiWindow_EnterEntryResultFlowState(UiEntryResultFlowStateView *self, s32 re
         self->stateDelayCount = 10;
         break;
     case 9:
-        self->currentEntryId = self->arr[self->entryIndex];
+        self->currentEntryId = self->entryIds[self->entryIndex];
         self->savedEntryResultCode = MenuWidget_GetSavedEntryResultCode(self->currentEntryId);
         self->selectedResultUnitAddress = UiWindow_SelectEntryResultUnit(self->currentEntryId, 1);
         self->segmentedTextSequenceHost = UiWindow_CreateSegmentedTextSequenceHost(1, &self->resultGroupEntryId, self->selectedResultUnitAddress);
         break;
     case 10: {
-        u16 entryId = self->arr[self->entryIndex];
-        UiEntryResultDefinitionView *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
-        u16 *entryResourceRecord = SystemData_GetEntryResourceRecord(entryId);
+        u16 entryId = self->entryIds[self->entryIndex];
+        MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+        EntryResourceRecord *entryResourceRecord = SystemData_GetEntryResourceRecord(entryId);
         s32 baseGrowthGain = entryDefinition->baseGrowthGain;
         s32 layoutDataAddress = ResourceLoad_GetFilePayloadByKey(self->resourceLoadRequest, gUiWindowEntryResultGrowthLayoutKeyStorage);
-        self->unitGrowthResultsWindow = UiWindow_CreateEntryUnitGrowthResultsWindow(entryId, *entryResourceRecord, 0, baseGrowthGain, 1, layoutDataAddress);
+        self->unitGrowthResultsWindow = UiWindow_CreateEntryUnitGrowthResultsWindow(entryId, entryResourceRecord->resourceId, 0, baseGrowthGain, 1, layoutDataAddress);
         break;
     }
     case 12:

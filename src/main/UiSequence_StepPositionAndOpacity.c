@@ -2,68 +2,68 @@
 
 typedef struct {
     u8 p0[0x1c];
-    s16 f1c;
-    s16 f1e;
+    s16 x;
+    s16 y;
     u8 p1[0x4a];
-    u8 f6a;
+    u8 opacityFactor;
     u8 p2[0x19];
-    s16 f84;
-    s16 f86;
+    s16 baseX;
+    s16 baseY;
     u8 p3[0x1c];
-    s32 fa4;
-} O;
+    s32 commandElapsedSteps;
+} UiSequenceStepObjectView;
 
 typedef struct {
     u16 flags;
-    u16 n;
-    s16 x;
-    s16 y;
-} D;
+    u16 durationSteps;
+    s16 offsetX;
+    s16 offsetY;
+} UiSequencePositionOpacityParametersView;
 
-extern const s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern s32 _s32_div_f(s32 a, s32 b);
 
-BOOL UiSequence_StepPositionAndOpacity(O *o, D *d)
+BOOL UiSequence_StepPositionAndOpacity(UiSequenceStepObjectView *sequenceObject, UiSequencePositionOpacityParametersView *positionOpacityParameters)
 {
     s32 dx;
     s32 dy;
-    u16 a;
+    u16 progressAngle;
     s16 m;
-    if (o == 0 || d == 0) {
+    if (sequenceObject == 0 || positionOpacityParameters == 0) {
         return 1;
     }
-    if (o->fa4 >= d->n) {
+    if (sequenceObject->commandElapsedSteps >= positionOpacityParameters->durationSteps) {
         return 1;
     }
-    o->fa4++;
-    if (d->flags & 1) {
-        if (o->fa4 == d->n) {
+    sequenceObject->commandElapsedSteps++;
+    if (positionOpacityParameters->flags & 1) {
+        if (sequenceObject->commandElapsedSteps == positionOpacityParameters->durationSteps) {
             dx = 0;
             dy = 0;
         } else {
-            a = _s32_div_f(o->fa4 << 14, d->n);
-            dx = d->x - ((d->x * gFxSinCosFirstQuadrantView[(a >> 4) * 2]) / 4096);
-            dy = d->y - ((d->y * gFxSinCosFirstQuadrantView[(a >> 4) * 2]) / 4096);
+            progressAngle = _s32_div_f(sequenceObject->commandElapsedSteps << 14, positionOpacityParameters->durationSteps);
+            dx = positionOpacityParameters->offsetX - ((positionOpacityParameters->offsetX * gFxSinCosTable[(progressAngle >> 4) * 2]) / 4096);
+            dy = positionOpacityParameters->offsetY - ((positionOpacityParameters->offsetY * gFxSinCosTable[(progressAngle >> 4) * 2]) / 4096);
         }
-        o->f1c = o->f84 + dx;
-        o->f1e = o->f86 + dy;
-    } else if (d->flags & 2) {
-        if (o->fa4 == d->n) {
-            dx = d->x;
-            dy = d->y;
+        sequenceObject->x = sequenceObject->baseX + dx;
+        sequenceObject->y = sequenceObject->baseY + dy;
+    } else if (positionOpacityParameters->flags & 2) {
+        if (sequenceObject->commandElapsedSteps == positionOpacityParameters->durationSteps) {
+            dx = positionOpacityParameters->offsetX;
+            dy = positionOpacityParameters->offsetY;
         } else {
-            a = _s32_div_f(o->fa4 << 14, d->n);
-            m = 0x1000 - gFxSinCosFirstQuadrantView[(a >> 4) * 2 + 1];
-            dx = (d->x * m) / 4096;
-            dy = (d->y * m) / 4096;
+            progressAngle = _s32_div_f(sequenceObject->commandElapsedSteps << 14, positionOpacityParameters->durationSteps);
+            m = 0x1000 - gFxSinCosTable[(progressAngle >> 4) * 2 + 1];
+            dx = (positionOpacityParameters->offsetX * m) / 4096;
+            dy = (positionOpacityParameters->offsetY * m) / 4096;
         }
-        o->f1c = o->f84 + dx;
-        o->f1e = o->f86 + dy;
+        sequenceObject->x = sequenceObject->baseX + dx;
+        sequenceObject->y = sequenceObject->baseY + dy;
     }
-    if (d->flags & 4) {
-        o->f6a = _s32_div_f(o->fa4 << 7, d->n);
-    } else if (d->flags & 8) {
-        o->f6a = 0x80 - _s32_div_f(o->fa4 << 7, d->n);
+    if (positionOpacityParameters->flags & 4) {
+        sequenceObject->opacityFactor = _s32_div_f(sequenceObject->commandElapsedSteps << 7, positionOpacityParameters->durationSteps);
+    } else if (positionOpacityParameters->flags & 8) {
+        sequenceObject->opacityFactor = 0x80 - _s32_div_f(sequenceObject->commandElapsedSteps << 7, positionOpacityParameters->durationSteps);
     }
-    return o->fa4 >= d->n;
+    return sequenceObject->commandElapsedSteps >= positionOpacityParameters->durationSteps;
 }

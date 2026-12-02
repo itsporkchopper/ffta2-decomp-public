@@ -1,28 +1,18 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct UiElementIdLookupPrefixView {
-    u16 *descriptor;
-} UiElementIdLookupPrefixView;
-
-typedef struct UiElementIdLookupStorageView {
-    u32 f0;
-    UiElementIdLookupPrefixView **elements;
-    u32 elementCount;
-} UiElementIdLookupStorageView;
-
-UiElementIdLookupPrefixView *UiElement_FindById(UiElementIdLookupStorageView *elementStorage, u32 elementId)
+UiElement *UiElement_FindById(UiElementStorage *storage, u32 elementId)
 {
     u32 elementIndex = 0;
     goto cond;
 body:
     {
-        UiElementIdLookupPrefixView *element = elementStorage->elements[elementIndex];
-        if (*element->descriptor == elementId) {
+        UiElement *element = storage->elements[elementIndex];
+        if (element->descriptor->elementId == elementId) {
             return element;
         }
     }
     elementIndex++;
 cond:
-    if (elementIndex < ((volatile UiElementIdLookupStorageView *)elementStorage)->elementCount) goto body;
+    if (elementIndex < ((volatile UiElementStorage *)storage)->elementCount) goto body;
     return 0;
 }

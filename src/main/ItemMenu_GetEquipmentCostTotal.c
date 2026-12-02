@@ -14,12 +14,12 @@ typedef struct {
     u32 pad1c;
     u32 f20;
     u32 f24;
-    u32 f28;
-} G;
+    u32 equipmentCostTotal;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
 u32 ItemMenu_GetEquipmentCostTotal(void)
 {
-    return gItemMenuControlStateStorage.f28;
+    return gItemMenuControlStateStorage.equipmentCostTotal;
 }

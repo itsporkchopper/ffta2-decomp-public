@@ -1,4 +1,5 @@
 #include "types.h"
+#include "unit.h"
 
 typedef struct {
     u32 abilityGroupId : 8;
@@ -9,13 +10,13 @@ typedef struct {
     u32 rest : 6;
 } AbilityListQueryView;
 
-extern u32 Unit_GetProperty(s32 o, s32 n);
+extern u32 Unit_GetProperty(s32 unit, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_BuildAbilityRows(s16 n, void *p, s32 o, AbilityListQueryView *w);
-extern s32 Unit_FilterUsableAbilityRows(s16 n, void *p, void *b, s32 o, s32 d, AbilityListQueryView *w);
+extern s32 Unit_BuildAbilityRows(s16 n, void *outputRows, s32 unit, AbilityListQueryView *query);
+extern s32 Unit_FilterUsableAbilityRows(s16 n, void *inputRows, void *out, s32 unit, s32 resourceBudget, AbilityListQueryView *unused);
 
-static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & 1) != 0; }
-static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & 4) != 0; }
+static inline BOOL t1(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
+static inline BOOL t4(s32 unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0; }
 
 s32 Unit_BuildUsableItemAbilityRows(s32 rowCapacity, void *abilityRows, s32 unit)
 {

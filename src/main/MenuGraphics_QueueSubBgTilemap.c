@@ -1,7 +1,6 @@
-#include "types.h"
-typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10, tilemapByteCount; u8 *tilemapData; s32 screenOffset; u32 f20; u32 a:1; u32 b:1; u32 c:1; } O;
-extern void TransferQueue_Push(u32 a, u32 b, u8 *c, u32 d);
-void MenuGraphics_QueueSubBgTilemap(O *tilemap, u32 bgIndex)
+#include "menu_graphics_resource.h"
+extern void TransferQueue_Push(u32 transferKind, u32 destination, u8 *sourceBuffer, u32 byteCount);
+void MenuGraphics_QueueSubBgTilemap(MenuGraphicsTilemapResource *tilemap, u32 bgIndex)
 {
     if (tilemap->screenOffset != -1) {
         return;

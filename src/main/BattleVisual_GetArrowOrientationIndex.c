@@ -4,13 +4,13 @@ extern void VEC_Subtract(s32, s32, V *);
 extern s32 FX_Atan2Idx(s32, s32);
 extern s32 VEC_Mag(V *);
 #pragma opt_propagation off
-u8 BattleVisual_GetArrowOrientationIndex(s32 a, s32 b)
+u8 BattleVisual_GetArrowOrientationIndex(s32 startPointFx12, s32 endPointFx12)
 {
     V v, w;
     u32 r4;
     s32 m;
     u32 lim;
-    VEC_Subtract(b, a, &v);
+    VEC_Subtract(endPointFx12, startPointFx12, &v);
     w = v;
     w.y = 0;
     r4 = FX_Atan2Idx(v.z, v.x);

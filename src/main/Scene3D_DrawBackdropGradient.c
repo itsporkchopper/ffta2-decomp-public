@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { s32 weatherTextureReadPending : 1; s32 weatherTextureUploadPending : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Scene3DBackdropEnvironmentFlags;
+typedef struct { s32 weatherTextureReadPending : 1; s32 weatherTextureUploadPending : 1; s32 f2 : 1; s32 f3 : 1; s32 backdropLayerFogEnabled : 1; } Scene3DBackdropEnvironmentFlags;
 typedef struct { s16 viewOffsetX, viewOffsetY; u16 viewAngle; u8 alpha; u8 b7; u32 colorMode; } EnvironmentLayerPrefix;
 typedef struct { u8 red, green, blue; } LayerColorRgbPrefix;
 typedef struct {
@@ -57,13 +57,13 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
     s32 gradientStopCount;
     s32 segmentTopY;
     s32 segmentBottomY;
-    u32 ybl;
+    u32 bottomEdgeYBits;
     ColoredQuadWorkRecord gradientQuad;
-    s32 limx;
+    s32 viewCoverageWidth;
     u16 segmentTopColor;
     s32 viewCoverageHeight;
     u32 leftXBits;
-    u32 yal;
+    u32 topEdgeYBits;
     s16 leftX;
     u16 vertexColor;
     u32 rightXBits;
@@ -92,7 +92,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
             return;
         }
     }
-    limx = 0x100;
+    viewCoverageWidth = 0x100;
     viewCoverageHeight = 0xc0;
     adjustedViewScaleFx12 = Map_GetViewScale();
     if (adjustedViewScaleFx12 > 0 && adjustedViewScaleFx12 < 0x1000) {
@@ -108,8 +108,8 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
         scaledMapHeight = (adjustedViewScaleFx12 * (mapBounds[3] - mapBounds[1])) / 4096;
         a = 0x1000;
         if (scaledMapHeight < 0xc0) {
-            limx = (s32)((u32)scaledMapHeight << 12);
-            a = limx / 0xc0;
+            viewCoverageWidth = (s32)((u32)scaledMapHeight << 12);
+            a = viewCoverageWidth / 0xc0;
         }
         if (horizontalFitScaleFx12 < a) {
             a = (s32)((u32)adjustedViewScaleFx12 * (u32)horizontalFitScaleFx12);
@@ -117,7 +117,7 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
             a = (s32)((u32)adjustedViewScaleFx12 * (u32)a);
         }
         adjustedViewScaleFx12 = a / 4096;
-        limx = _s32_div_f(0x101000, adjustedViewScaleFx12);
+        viewCoverageWidth = _s32_div_f(0x101000, adjustedViewScaleFx12);
         viewCoverageHeight = _s32_div_f(0xc1000, adjustedViewScaleFx12);
     }
     Graphics_SetMapRelativeViewMatrix(backdropLayer->viewOffsetX, backdropLayer->viewOffsetY, backdropLayer->viewAngle, 0);
@@ -126,10 +126,10 @@ void Scene3D_DrawBackdropGradient(BackdropGradientContextPrefix *environmentCont
     W(0x4000440, 2);
     W(0x4000444, 0);
     W(0x40004a8, 0x20000000);
-    W(0x40004a4, ((environmentContext->environmentFlags.f4 ? 0x8000 : 0) | ((backdropLayer->colorMode * 16) | 0xc0)) | (alpha << 16));
+    W(0x40004a4, ((environmentContext->environmentFlags.backdropLayerFogEnabled ? 0x8000 : 0) | ((backdropLayer->colorMode * 16) | 0xc0)) | (alpha << 16));
     Map_GetViewPosition(&viewX, &viewY);
     leftX = viewX;
-    rightX = (s16)(leftX + limx);
+    rightX = (s16)(leftX + viewCoverageWidth);
     gradientHeight = environmentContext->maximumY - environmentContext->minimumY;
     layerColor = Scene3D_GetEnvironmentLayerColor(2);
     gradientSegmentIndex = 0;
@@ -145,38 +145,38 @@ ob:
     if (Map_HasActiveRectangleCutouts() == 0) {
         W(0x4000500, 1);
         vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
-        yal = (u32)(u16)(s16)segmentTopY << 16;
+        topEdgeYBits = (u32)(u16)(s16)segmentTopY << 16;
         leftXBits = (u16)leftX;
-        topLeftVertexXY = yal | leftXBits;
+        topLeftVertexXY = topEdgeYBits | leftXBits;
         W(0x4000480, vertexColor);
         W(0x400048c, topLeftVertexXY);
         W(0x400048c, 0);
         vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
         W(0x4000480, vertexColor);
-        ybl = (u32)(u16)(s16)segmentBottomY << 16;
-        bottomLeftVertexXY = ybl | leftXBits;
+        bottomEdgeYBits = (u32)(u16)(s16)segmentBottomY << 16;
+        bottomLeftVertexXY = bottomEdgeYBits | leftXBits;
         W(0x400048c, bottomLeftVertexXY);
         W(0x400048c, 0);
         vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex + 1]);
         W(0x4000480, vertexColor);
         rightXBits = (u16)rightX;
-        bottomRightVertexXY = ybl | rightXBits;
+        bottomRightVertexXY = bottomEdgeYBits | rightXBits;
         W(0x400048c, bottomRightVertexXY);
         W(0x400048c, 0);
         vertexColor = Color_ModulateBgr555WithRgba(layerColor, environmentContext->gradientStopColorsBgr555[gradientSegmentIndex]);
         W(0x4000480, vertexColor);
-        topRightVertexXY = yal | rightXBits;
+        topRightVertexXY = topEdgeYBits | rightXBits;
         W(0x400048c, topRightVertexXY);
         W(0x400048c, 0);
         if (gradientSegmentIndex == 0 && segmentTopY > viewY) {
-            yal = (u16)viewY;
-            W(0x400048c, (yal << 16) | (u16)leftX);
+            topEdgeYBits = (u16)viewY;
+            W(0x400048c, (topEdgeYBits << 16) | (u16)leftX);
             W(0x400048c, 0);
             W(0x400048c, topLeftVertexXY);
             W(0x400048c, 0);
             W(0x400048c, topRightVertexXY);
             W(0x400048c, 0);
-            W(0x400048c, (yal << 16) | (u16)rightX);
+            W(0x400048c, (topEdgeYBits << 16) | (u16)rightX);
             W(0x400048c, 0);
         }
         if (gradientSegmentIndex == environmentContext->gradientStopCount - 2 && segmentBottomY < viewY + viewCoverageHeight) {
@@ -184,10 +184,10 @@ ob:
             W(0x4000480, vertexColor);
             W(0x400048c, bottomLeftVertexXY);
             W(0x400048c, 0);
-            ybl = (u16)(s16)(viewY + viewCoverageHeight);
+            bottomEdgeYBits = (u16)(s16)(viewY + viewCoverageHeight);
             {
                 u32 bottomFillLeftXBits = (u16)leftX;
-                u32 bottomFillYBits = ybl << 16;
+                u32 bottomFillYBits = bottomEdgeYBits << 16;
                 W(0x400048c, bottomFillLeftXBits | bottomFillYBits);
                 W(0x400048c, 0);
                 W(0x400048c, (u16)rightX | bottomFillYBits);

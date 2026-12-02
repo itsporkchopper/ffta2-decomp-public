@@ -1,10 +1,8 @@
-#include "types.h"
+#include "item_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetShopItemEntry(s32 idx)
+ShopItemEntry *SystemData_GetShopItemEntry(s32 idx)
 {
-    u8 *t = SystemData_GetTable(17);
+    ShopItemEntry *t = SystemData_GetTable(SYSTEM_DATA_SHOP_ITEM);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetShopItemEntry(s32 idx)
     } else if (idx > 430) {
         idx = 430;
     }
-    return t + (idx - 412) * 8;
+    return &t[idx - 412];
 }

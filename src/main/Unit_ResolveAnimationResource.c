@@ -1,12 +1,11 @@
 #include "types.h"
-extern s32 UnitActor_IsBaseOrFlagAnimationId(s32 a);
-extern void Unit_ResolveSpriteResource(u32 o, s32 x);
-extern void Unit_ResolveSpriteResourceWithFlagOverride(u32 o);
-void Unit_ResolveAnimationResource(u32 unit, s32 animationId, s32 b, s32 c)
+extern u32 UnitActor_IsBaseOrFlagAnimationId(u32 animationId);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern u32 Unit_ResolveSpriteResourceWithFlagOverride(u32 unit);
+u32 Unit_ResolveAnimationResource(u32 unit, u32 animationId, s32 useAlternateResource, s32 overrideFlag11)
 {
-    if (b == 0 || UnitActor_IsBaseOrFlagAnimationId(animationId) != 0) {
-        Unit_ResolveSpriteResource(unit, c);
-        return;
+    if (useAlternateResource == 0 || UnitActor_IsBaseOrFlagAnimationId(animationId) != 0) {
+        return Unit_ResolveSpriteResource(unit, overrideFlag11);
     }
-    Unit_ResolveSpriteResourceWithFlagOverride(unit);
+    return Unit_ResolveSpriteResourceWithFlagOverride(unit);
 }

@@ -1,16 +1,16 @@
 #include "types.h"
-extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
-extern void MATH_QSort(u32 *base, s32 n, s32 size, void *cmp, s32 e);
-extern s32 Unit_IsEligibleForCommandLoopSelection(u32 a);
-extern s32 Battle_CompareCommandLoopUnitPriority(u32 *a, u32 *b);
+extern s32 UnitList_CollectUnits(s32 mode, s32 selectionArgument, u32 *unitsOut, s32 max);
+extern void MATH_QSort(u32 *base, s32 elementCount, s32 elementSize, void *comparator, s32 workBuffer);
+extern s32 Unit_IsEligibleForCommandLoopSelection(u32 unit);
+extern s32 Battle_CompareCommandLoopUnitPriority(u32 *leftUnitEntry, u32 *rightUnitEntry);
 u32 Battle_SelectHighestPriorityCommandLoopUnit(void)
 {
-    u32 list[12];
-    s32 n = UnitList_CollectUnits(5, 0, list, 12);
-    if (n == 0)
+    u32 collectedUnits[12];
+    s32 collectedUnitCount = UnitList_CollectUnits(5, 0, collectedUnits, 12);
+    if (collectedUnitCount == 0)
         return 0;
-    MATH_QSort(list, n, 4, Battle_CompareCommandLoopUnitPriority, 0);
-    if (Unit_IsEligibleForCommandLoopSelection(list[0]) != 0)
-        return list[0];
+    MATH_QSort(collectedUnits, collectedUnitCount, 4, Battle_CompareCommandLoopUnitPriority, 0);
+    if (Unit_IsEligibleForCommandLoopSelection(collectedUnits[0]) != 0)
+        return collectedUnits[0];
     return 0;
 }

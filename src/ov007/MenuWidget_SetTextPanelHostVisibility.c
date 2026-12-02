@@ -1,11 +1,10 @@
-#include "types.h"
-typedef struct Fl { u32 pad : 5; u32 f5 : 1; } Fl;
-extern void UiObj_SetVisible(u8 *p, u32 v);
-extern void UiTextPanel_SetContentVisibleById(u32 a, u32 v);
+#include "menu_widget_kinds.h"
+extern void UiObj_SetVisible(MenuWidgetTextPanelHost *object, u32 visibilityValue);
+extern void UiTextPanel_SetContentVisibleById(u32 panelId, u32 visible);
 
-void MenuWidget_SetTextPanelHostVisibility(u8 *p, u32 v)
+void MenuWidget_SetTextPanelHostVisibility(MenuWidgetTextPanelHost *textPanelHost, u32 visible)
 {
-    ((Fl *)(p + 0x80))->f5 = (v == 0);
-    UiObj_SetVisible(p, v ? 1 : 0);
-    UiTextPanel_SetContentVisibleById(0x70, v ? 1 : 0);
+    textPanelHost->flags.hidden = (visible == 0);
+    UiObj_SetVisible(textPanelHost, visible ? 1 : 0);
+    UiTextPanel_SetContentVisibleById(0x70, visible ? 1 : 0);
 }

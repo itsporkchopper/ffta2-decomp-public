@@ -1,6 +1,5 @@
-#include "event_script_opcode.h"
+#include "event_script_context.h"
 
-struct EventScriptContext { void *f0; u32 f4; u32 f8; u32 fc; u32 commandOffset; u8 *programBase; };
 s32 EventScript_RunUntilYield(EventScriptContext *context)
 {
     u32 opcode;

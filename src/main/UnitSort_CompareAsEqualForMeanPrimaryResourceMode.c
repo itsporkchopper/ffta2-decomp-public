@@ -1,17 +1,22 @@
-#include "types.h"
+#include "battle_unit_sort_comparators.h"
 
-typedef struct { u8 pad[0x24]; s32 f24; } G;
-extern G *gBattleCurrentUnitAiRuntime;
+#include "battle_action.h"
 extern s32 Unit_GetProperty(void *, s32);
 extern u32 abs(s32);
 
-s32 UnitSort_CompareAsEqualForMeanPrimaryResourceMode(void **a)
+s32 UnitSort_CompareAsEqualForMeanPrimaryResourceMode(void *firstRecord, void *secondRecord)
 {
-    G *g = gBattleCurrentUnitAiRuntime;
-    void *p = *a;
+    void **firstRecordWords = (void **)firstRecord;
+    UnitAiRuntime *battleCurrentUnitAiRuntime = gBattleCurrentUnitAiRuntime[0];
+    void *unit = *firstRecordWords;
     u32 x, y;
-    x = abs(g->f24 - Unit_GetProperty(p, 0x1d));
-    y = abs(g->f24 - Unit_GetProperty(p, 0x1d));
+    x = abs((s32)battleCurrentUnitAiRuntime->meanPrimaryResource - Unit_GetProperty(unit, 0x1d));
+#ifdef BUGFIX
+    y = abs((s32)battleCurrentUnitAiRuntime->meanPrimaryResource - Unit_GetProperty(*(void **)secondRecord, 0x1d));
+#else
+    //! @bug Both distances come from the first record, so every pair compares equal and sort mode 3 never orders units by distance from the mean primary resource.
+    y = abs((s32)battleCurrentUnitAiRuntime->meanPrimaryResource - Unit_GetProperty(unit, 0x1d));
+#endif
     if (x < y) return -1;
     if (x > y) return 1;
     return 0;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "map_projection.h"
 
 typedef struct {
     u8 pad0[0x94];
@@ -23,41 +24,40 @@ extern S gSndPlayers[];
 
 typedef struct {
     u8 b0;
-    u8 b1;
+    u8 derivedProperty49;
     u8 pad[2];
     u32 fl;
     u8 b8;
 } P;
 
-extern s16 Map_GetSurfaceHeightAtWorldPosition(void);
 extern s32 Map_GetTileInfo(void *, u32, u32);
 
-static inline s32 is2(P *p)
+static inline s32 is2(P *movementProfile)
 {
-    return ((volatile P *)p)->b1 == 2;
+    return ((volatile P *)movementProfile)->derivedProperty49 == 2;
 }
 
-s32 Map_GetMovementSurfaceHeight(s32 x, s32 y, P *p)
+s32 Map_GetMovementSurfaceHeight(s32 worldX, s32 worldZ, P *movementProfile)
 {
     struct {
         u32 a;
-        u32 fl;
+        u32 tileFlags;
         u32 c;
-    } buf;
-    s16 h = Map_GetSurfaceHeightAtWorldPosition();
-    if (p == 0) {
-        return h;
+    } tileInfo;
+    s16 surfaceHeight = Map_GetSurfaceHeightAtWorldPosition(worldX, worldZ);
+    if (movementProfile == 0) {
+        return surfaceHeight;
     }
-    if (is2(p) == 0) {
-        return h;
+    if (is2(movementProfile) == 0) {
+        return surfaceHeight;
     }
-    if (Map_GetTileInfo(&buf, (u8)(x / 32), (u8)(y / 32)) == 0) {
-        return h;
+    if (Map_GetTileInfo(&tileInfo, (u8)(worldX / 32), (u8)(worldZ / 32)) == 0) {
+        return surfaceHeight;
     }
-    if (buf.fl & 4) {
-        return h;
+    if (tileInfo.tileFlags & 4) {
+        return surfaceHeight;
     }
-    if (!(buf.fl & 2)) { return h; }
-    h -= 16;
-    return h;
+    if (!(tileInfo.tileFlags & 2)) { return surfaceHeight; }
+    surfaceHeight -= 16;
+    return surfaceHeight;
 }

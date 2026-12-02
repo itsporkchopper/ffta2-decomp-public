@@ -17,23 +17,23 @@ typedef struct {
 } UiFiveChoiceWindowStateView;
 
 typedef struct {
-    u32 f0, f4, f8, fc;
+    u32 sizeMode, verticalAnchorMode, transitionMode, frameStyle;
     s16 xPosition, yPosition;
     u8 widthParameterPixels, heightParameterPixels;
-    u32 f18_;
-    u32 f1c;
-    u32 f20;
+    u32 titleSelector;
+    u32 revealDelayMode;
+    u32 creationControlBits;
 } UiFiveChoiceTextWindowParameters;
 
 typedef struct {
-    u32 f0, f4, f8, fc, f10;
+    u32 f0, widthCalculationMode, transitionMode, fc, frameStyle;
     s16 h14;
     s16 yPosition;
     s16 widthParameterPixels;
     u8 visibleRowCount, initialChoiceIndex;
     u8 pad1c[4];
-    u32 f20;
-    u32 f24;
+    u32 primaryTitleSelector;
+    u32 secondaryTitleSelector;
     u8 pad28[0x48 - 0x28];
     u32 f48;
 } UiFiveChoiceListWindowParameters;
@@ -45,15 +45,15 @@ extern UiFiveChoiceRegistryView gUiWindows;
 extern UiFiveChoiceSharedResultView gUiWindowSharedTextChoiceAndSequenceStorage;
 extern const u8 gUiWindowFiveChoiceResourceLoadDescriptors[];
 
-extern void *ResourceLoad_Start(const void *a, s32 b, void *c);
-extern void ResourceLoad_RequestDestroy(void *p);
-extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
-extern void UiObj_ShowTree(void *o);
-extern void UiObj_RequestDestroy(void *o);
+extern void *ResourceLoad_Start(const void *descriptorAddress, s32 descriptorCount, void *receiver);
+extern void ResourceLoad_RequestDestroy(void *loadGroup);
+extern void UiObj_SetRect(void *object, u16 x, u16 y, s32 width, u16 height);
+extern void UiObj_ShowTree(void *treeCursor);
+extern void UiObj_RequestDestroy(void *object);
 extern u32 Stub_ReturnZero(void *o, s32 v);
-extern void UiWindow_CreateChildRequestSequenceHost(void *o, void *p);
-extern u32 UiWindow_CalculateConsecutiveMessageWidth(u16 a, s32 b);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void UiWindow_CreateChildRequestSequenceHost(void *callbackHost, void *sequenceSpec);
+extern u32 UiWindow_CalculateConsecutiveMessageWidth(u16 firstMessageId, s32 messageCount);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
 #pragma opt_propagation off
 u32 UiWindow_HandleFiveChoiceMessage(UiFiveChoiceWindowStateView *window, UiFiveChoiceWindowMessage *message)
@@ -64,7 +64,7 @@ u32 UiWindow_HandleFiveChoiceMessage(UiFiveChoiceWindowStateView *window, UiFive
         window->choiceGroupMessageOffset = window->choiceGroupIndex * 5;
         window->resourceLoadRequest = ResourceLoad_Start(gUiWindowFiveChoiceResourceLoadDescriptors, 2, window);
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
-        { s32 k = -1; UiFiveChoiceRegistryView *g = &gUiWindows; UiFiveChoiceSharedResultView *h = &gUiWindowSharedTextChoiceAndSequenceStorage; g->fiveChoiceWindow = window; h->fiveChoiceIndex = k; }
+        { s32 k = -1; UiFiveChoiceRegistryView *uiFiveChoiceRegistry = &gUiWindows; UiFiveChoiceSharedResultView *uiFiveChoiceSharedResult = &gUiWindowSharedTextChoiceAndSequenceStorage; uiFiveChoiceRegistry->fiveChoiceWindow = window; uiFiveChoiceSharedResult->fiveChoiceIndex = k; }
         break;
     case 7: {
         struct { u8 stepCount; UiFiveChoiceChildSequenceStep openSteps[3]; UiFiveChoiceChildSequenceStep closeSteps[3]; } sequenceSpec;
@@ -93,32 +93,32 @@ u32 UiWindow_HandleFiveChoiceMessage(UiFiveChoiceWindowStateView *window, UiFive
         case 0: {
             UiFiveChoiceTextWindowParameters *promptTextParameters = (UiFiveChoiceTextWindowParameters *)message->f8;
             MI_CpuFill8(promptTextParameters, 0, 0x24);
-            promptTextParameters->f0 = 1;
-            promptTextParameters->f4 = 0;
-            promptTextParameters->f8 = 0;
-            promptTextParameters->fc = 0;
-            promptTextParameters->f18_ = 0;
-            promptTextParameters->f1c = 1;
-            promptTextParameters->f20 |= 8;
+            promptTextParameters->sizeMode = 1;
+            promptTextParameters->verticalAnchorMode = 0;
+            promptTextParameters->transitionMode = 0;
+            promptTextParameters->frameStyle = 0;
+            promptTextParameters->titleSelector = 0;
+            promptTextParameters->revealDelayMode = 1;
+            promptTextParameters->creationControlBits |= 8;
             promptTextParameters->xPosition = 0x7fff;
             promptTextParameters->yPosition = 0x7fff;
-            promptTextParameters->f4 = 0;
-            promptTextParameters->f8 = 1;
-            promptTextParameters->f0 = 2;
+            promptTextParameters->verticalAnchorMode = 0;
+            promptTextParameters->transitionMode = 1;
+            promptTextParameters->sizeMode = 2;
             promptTextParameters->widthParameterPixels = 0xc8;
             promptTextParameters->heightParameterPixels = 0x18;
             promptTextParameters->yPosition = 8;
-            promptTextParameters->f20 |= 6;
+            promptTextParameters->creationControlBits |= 6;
             return 0xb00b;
         }
         case 1: {
             UiFiveChoiceListWindowParameters *choiceListParameters = (UiFiveChoiceListWindowParameters *)message->f8;
             MI_CpuFill8(choiceListParameters, 0, 0x4c);
-            choiceListParameters->f20 = 0;
-            choiceListParameters->f24 = 0;
-            choiceListParameters->f4 = 3;
-            choiceListParameters->f8 = 3;
-            choiceListParameters->f10 = 2;
+            choiceListParameters->primaryTitleSelector = 0;
+            choiceListParameters->secondaryTitleSelector = 0;
+            choiceListParameters->widthCalculationMode = 3;
+            choiceListParameters->transitionMode = 3;
+            choiceListParameters->frameStyle = 2;
             choiceListParameters->widthParameterPixels = 0x90;
             choiceListParameters->yPosition = 8;
             choiceListParameters->yPosition += 0x18;
@@ -132,23 +132,23 @@ u32 UiWindow_HandleFiveChoiceMessage(UiFiveChoiceWindowStateView *window, UiFive
             UiFiveChoiceTextWindowParameters *detailTextParameters = (UiFiveChoiceTextWindowParameters *)message->f8;
             u32 choiceLabelWidthPixels;
             MI_CpuFill8(detailTextParameters, 0, 0x24);
-            detailTextParameters->f0 = 1;
-            detailTextParameters->f4 = 0;
-            detailTextParameters->f8 = 0;
-            detailTextParameters->fc = 0;
-            detailTextParameters->f18_ = 0;
-            detailTextParameters->f1c = 1;
-            detailTextParameters->f20 |= 8;
+            detailTextParameters->sizeMode = 1;
+            detailTextParameters->verticalAnchorMode = 0;
+            detailTextParameters->transitionMode = 0;
+            detailTextParameters->frameStyle = 0;
+            detailTextParameters->titleSelector = 0;
+            detailTextParameters->revealDelayMode = 1;
+            detailTextParameters->creationControlBits |= 8;
             detailTextParameters->xPosition = 0x7fff;
             detailTextParameters->yPosition = 0x7fff;
-            detailTextParameters->f8 = 1;
-            detailTextParameters->f4 = 2;
-            detailTextParameters->f0 = 0;
+            detailTextParameters->transitionMode = 1;
+            detailTextParameters->verticalAnchorMode = 2;
+            detailTextParameters->sizeMode = 0;
             choiceLabelWidthPixels = UiWindow_CalculateConsecutiveMessageWidth((u16)(window->choiceGroupMessageOffset + 0x42bf), 5);
             { u32 choiceLabelWidthByte = choiceLabelWidthPixels & 0xff; detailTextParameters->widthParameterPixels = choiceLabelWidthPixels; if (choiceLabelWidthByte < 0xfc) detailTextParameters->widthParameterPixels = 0xfc; }
             detailTextParameters->heightParameterPixels = 0x38;
             detailTextParameters->yPosition = -8;
-            detailTextParameters->f20 |= 2;
+            detailTextParameters->creationControlBits |= 2;
             return window->choiceGroupMessageOffset + 0xb00c;
         }
         }

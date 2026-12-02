@@ -1,43 +1,34 @@
-#include "types.h"
-
-typedef struct ClanPubEntrySlotView {
-    u16 id;
-    u8 pad2[2];
-    u8 nonzeroSlotCount;
-    u8 f5;
-    u8 pad6[2];
-    u32 slotValues[6];
-} ClanPubEntrySlotView;
+#include "clan_pub.h"
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void ClanPub_AssociateSlotObjectsWithEntry(u32 id, u32 *p, u32 n);
-extern void ClanPub_UpdateEntryEvaluation(u8 *a, s32 idx);
+extern void ClanPub_AssociateSlotObjectsWithEntry(u32 entryId, u32 *slotObjects, u32 n);
+extern void ClanPub_UpdateEntryEvaluation(ClanPubWindow *window, s32 idx);
 
-void ClanPub_SetEntrySlots(u8 *window, s32 entryIndex, u32 *src, s32 requestedSlotCount, s32 flag)
+void ClanPub_SetEntrySlots(ClanPubWindow *window, s32 entryIndex, u32 *src, s32 requestedSlotCount, s32 updateEvaluation)
 {
-    ClanPubEntrySlotView *entry;
+    ClanPubEntryPrefix *entry;
     u32 v;
     s32 slotIndex;
     if (window == 0) {
         return;
     }
     if (entryIndex == -1) {
-        entry = (ClanPubEntrySlotView *)(window + 0xac);
+        entry = &window->workingEntry;
     } else {
-        entry = (ClanPubEntrySlotView *)(window + 0xcc + entryIndex * 0x7c);
+        entry = &window->entries[entryIndex].prefix;
     }
-    if (entry->id == 0) {
+    if (entry->entryId == 0) {
         return;
     }
     entry->nonzeroSlotCount = 0;
-    MI_CpuFill8(entry->slotValues, 0, 0x18);
+    MI_CpuFill8(entry->slotUnits, 0, sizeof(entry->slotUnits));
     slotIndex = 0;
     goto cond;
 body:
-    if (slotIndex >= 6) {
+    if (slotIndex >= CLAN_PUB_SLOT_COUNT) {
         goto end;
     }
-    entry->slotValues[slotIndex] = src[slotIndex];
+    entry->slotUnits[slotIndex] = src[slotIndex];
     if (src[slotIndex] != 0) {
         entry->nonzeroSlotCount++;
     }
@@ -46,9 +37,9 @@ cond:
     if (slotIndex < requestedSlotCount) goto body;
 end:
     if (entryIndex >= 0 && entry->nonzeroSlotCount != 0) {
-        ClanPub_AssociateSlotObjectsWithEntry(entry->id, entry->slotValues, 6);
+        ClanPub_AssociateSlotObjectsWithEntry(entry->entryId, entry->slotUnits, CLAN_PUB_SLOT_COUNT);
     }
-    if (flag == 0) {
+    if (updateEvaluation == 0) {
         return;
     }
     if (entryIndex < 0) {

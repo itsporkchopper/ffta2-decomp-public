@@ -1,11 +1,10 @@
-#include "types.h"
+#include "ability_data.h"
 
-extern u8 *AbilityGroup_GetData(s32);
 
 s32 PartyMenu_CompareAbilityGroupChoices(s32 *a, s32 *b) {
-    u8 *x = AbilityGroup_GetData(*a);
-    u8 *y = AbilityGroup_GetData(*b);
-    s32 d = x[10] - y[10];
+    AbilityGroupData *x = AbilityGroup_GetData(*a);
+    AbilityGroupData *y = AbilityGroup_GetData(*b);
+    s32 d = x->sortOrder - y->sortOrder;
     if (d == 0) {
         d = *a - *b;
     }

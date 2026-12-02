@@ -1,21 +1,21 @@
 #include "types.h"
 
-typedef struct N { u8 pad0[4]; struct N *next; s16 id; } N;
-extern N *gTextObjectLists;
-extern void TextObject_Destroy(N *n);
+typedef struct TextObjectNode { u8 pad0[4]; struct TextObjectNode *next; s16 id; } TextObjectNode;
+extern TextObjectNode *gTextObjectLists;
+extern void TextObject_Destroy(TextObjectNode *n);
 
-void TextObject_DestroyById(s32 id)
+void TextObject_DestroyById(s32 textObjectId)
 {
-    N *n;
-    if (id == -1) return;
-    n = gTextObjectLists;
+    TextObjectNode *textObject;
+    if (textObjectId == -1) return;
+    textObject = gTextObjectLists;
     goto cond;
 body:
-    if (id == n->id) {
-        TextObject_Destroy(n);
+    if (textObjectId == textObject->id) {
+        TextObject_Destroy(textObject);
         return;
     }
-    n = n->next;
+    textObject = textObject->next;
 cond:
-    if (n != 0) goto body;
+    if (textObject != 0) goto body;
 }

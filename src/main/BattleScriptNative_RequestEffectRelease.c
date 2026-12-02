@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptRequestEffectReleaseArgumentFormat[];
 extern void Efx_RequestHandleRelease(s32);
 s32 BattleScriptNative_RequestEffectRelease(void *vm, u32 functionId)

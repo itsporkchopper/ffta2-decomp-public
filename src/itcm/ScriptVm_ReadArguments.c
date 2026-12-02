@@ -1,12 +1,11 @@
-#include "types.h"
-typedef struct { u8 pad[0x200]; s16 valueStackTop; u8 pad1[0xc6]; s32 *globals; s32 *valueStack; } Ctx;
-extern char *strchr(char *, s32);
-void ScriptVm_ReadArguments(Ctx *vm, char *fmt, ...) {
+#include "script_vm.h"
+extern char *strchr(const char *, s32);
+void ScriptVm_ReadArguments(ScriptVm *vm, const char *fmt, ...) {
     s32 **outputArgumentCursor = (s32 **)(((u32)&fmt & ~3) + 4);
     s32 i = 1;
     s32 *outputValue;
     s32 v;
-    char *formatCursor = fmt;
+    const char *formatCursor = fmt;
     goto cond;
 body:
     formatCursor = strchr(formatCursor, '%');

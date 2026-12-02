@@ -12,10 +12,6 @@ src/ov011/PartyMenu_UpdateUnitFlagRow.c:
     complete
     .text       start:0x021367a4 end:0x021367e4
 
-src/ov011/PartyMenu_HandleUnitEntryOverlayMessage.c:
-    complete
-    .text       start:0x02132fc0 end:0x02133138
-
 src/ov011/PartyMenu_SetActionRequestCode.c:
     complete
     .text       start:0x02133138 end:0x02133140
@@ -536,41 +532,13 @@ src/ov011/Unit_CountEquippedItemCopies.c:
     complete
     .text       start:0x0214104c end:0x0214107c
 
-src/ov011/PartyMenu_BeginUiResourceLoads.c:
-    complete
-    .text       start:0x0213fc90 end:0x0213fd48
-
 src/ov011/PartyMenu_CreateViewChoiceWindow.c:
     complete
     .text       start:0x0213e178 end:0x0213e4cc
 
-src/ov011/MenuUnitList_GetSelectedIndex.c:
-    complete
-    .text       start:0x021427d4 end:0x021427e8
-
-src/ov011/MenuUnitList_GetCount.c:
-    complete
-    .text       start:0x021427e8 end:0x021427fc
-
-src/ov011/MenuUnitList_GetEntries.c:
-    complete
-    .text       start:0x021427fc end:0x0214280c
-
-src/ov011/MenuUnitList_GetExtraEntry.c:
-    complete
-    .text       start:0x0214280c end:0x0214281c
-
-src/ov011/MenuUnitList_GetEntryNoticeTrigger.c:
-    complete
-    .text       start:0x0214281c end:0x0214282c
-
 src/ov011/PartyMenu_ProcessViewRequest.c:
     complete
     .text       start:0x0213e4cc end:0x0213e7b4
-
-src/ov011/MenuUnitSprite_CreateProjectedAnimation.c:
-    complete
-    .text       start:0x0214282c end:0x021429cc
 
 src/ov011/PartyMenu_RefreshItemLearningPreview.c:
     complete
@@ -600,26 +568,6 @@ src/ov011/PartyMenu_SelectRankedEquipmentCandidate.c:
     complete
     .text       start:0x0214107c end:0x02141340
 
-src/ov011/MenuUnitSprite_DisableAnimationTwentyFiveLooping.c:
-    complete
-    .text       start:0x021429cc end:0x021429fc
-
-src/ov011/MenuUnitSprite_ReleaseEntryAnimation.c:
-    complete
-    .text       start:0x021429fc end:0x02142aa4
-
-src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c:
-    complete
-    .text       start:0x02142aa4 end:0x02142aec
-
-src/ov011/PartyMenu_IsSpriteResourceQueueEmpty.c:
-    complete
-    .text       start:0x02142aec end:0x02142af8
-
-src/ov011/PartyMenu_SetEntrySpriteAlpha.c:
-    complete
-    .text       start:0x02142b48 end:0x02142b58
-
 src/ov011/PartyMenu_RetreatUnitEntryIndex.c:
     complete
     .text       start:0x0213e8f8 end:0x0213e984
@@ -627,10 +575,6 @@ src/ov011/PartyMenu_RetreatUnitEntryIndex.c:
 src/ov011/PartyMenu_HandleUnitCycleInput.c:
     complete
     .text       start:0x0213e984 end:0x0213ea98
-
-src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c:
-    complete
-    .text       start:0x02142b58 end:0x02142c10
 
 src/ov011/PartyMenu_PollUnitCycleInput.c:
     complete
@@ -643,10 +587,6 @@ src/ov011/PartyMenu_EnsureSharedWindowTextAllocation.c:
 src/ov011/PartyMenu_ReleaseSharedWindowTextAllocation.c:
     complete
     .text       start:0x0213ead8 end:0x0213eb10
-
-src/ov011/MenuUnitSprite_TransferStagedAnimation.c:
-    complete
-    .text       start:0x02142c10 end:0x02142c84
 
 src/ov011/PartyMenu_SelectBank.c:
     complete
@@ -672,30 +612,6 @@ src/ov011/PartyMenu_CycleDisplayedAbilityGroup.c:
     complete
     .text       start:0x021378d8 end:0x02137a00
 
-src/ov011/MenuSpritePalette_PollTint.c:
-    complete
-    .text       start:0x02142d54 end:0x02142df8
-
-src/ov011/MenuUnitList_InitializeRuntime.c:
-    complete
-    .text       start:0x02142df8 end:0x02142e84
-
-src/ov011/Efx_InitializeSceneRuntimeThunk.c:
-    complete
-    .text       start:0x02142e84 end:0x02142e90
-
-src/ov011/MenuUnitList_ReleaseSharedUiResources.c:
-    complete
-    .text       start:0x02142e90 end:0x02142edc
-
-src/ov011/MenuUnitList_ReleaseSceneResources.c:
-    complete
-    .text       start:0x02142edc end:0x02142f60
-
-src/ov011/MenuUnitList_InitializeTemplateUnit.c:
-    complete
-    .text       start:0x02142f60 end:0x02142ffc
-
 src/ov011/PartyMenu_RemoveSelectedUnitEntryAndClearRecord.c:
     complete
     .text       start:0x02140548 end:0x02140660
@@ -704,10 +620,6 @@ src/ov011/PartyMenu_RestoreUnitGridAfterRecordAction.c:
     complete
     .text       start:0x02140660 end:0x02140700
 
-src/ov011/UnitSort_GetComparator.c:
-    complete
-    .text       start:0x02140778 end:0x02140788
-
 src/ov011/PartyMenu_CopySelectedUnitToRoster.c:
     complete
     .text       start:0x02140700 end:0x02140778
@@ -715,14 +627,6 @@ src/ov011/PartyMenu_CopySelectedUnitToRoster.c:
 src/ov011/PartyMenu_SortUnitGridEntries.c:
     complete
     .text       start:0x02140788 end:0x021408f8
-
-src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c:
-    complete
-    .text       start:0x02143230 end:0x021432ac
-
-src/ov011/PartyMenu_StartTaskIfAbsent.c:
-    complete
-    .text       start:0x02143318 end:0x02143350
 
 src/ov011/PartyMenu_ApplyBuiltEquipmentSet.c:
     complete
@@ -735,14 +639,6 @@ src/ov011/PartyMenu_AreItemInfoTextTransfersComplete.c:
 src/ov011/PartyMenu_RunTask.c:
     complete
     .text       start:0x0214278c end:0x021427d4
-
-src/ov011/MenuUnitList_ReleaseEntryStorage.c:
-    complete
-    .text       start:0x021432ac end:0x02143318
-
-src/ov011/PartyMenu_CreateContext.c:
-    complete
-    .text       start:0x0213f0b8 end:0x0213f154
 
 src/ov011/PartyMenu_IsMapViewMoveDone.c:
     complete
@@ -776,49 +672,9 @@ src/ov011/PartyMenu_StepSceneOverlay.c:
     complete
     .text       start:0x02143858 end:0x02143900
 
-src/ov011/MenuSprites_UpdateTask.c:
-    complete
-    .text       start:0x02143930 end:0x02143958
-
 src/ov011/PartyMenu_ReconcileEquipmentCounts.c:
     complete
     .text       start:0x02140d90 end:0x02140e7c
-
-src/ov011/MenuSprites_DrawTaskAnimations.c:
-    complete
-    .text       start:0x02143958 end:0x02143984
-
-src/ov011/MenuSprites_CreateContextTask.c:
-    complete
-    .text       start:0x02143984 end:0x02143a50
-
-src/ov011/MenuSprites_DestroyContextTask.c:
-    complete
-    .text       start:0x02143a50 end:0x02143ae0
-
-src/ov011/MenuSprites_StartContextCreationTask.c:
-    complete
-    .text       start:0x02143ae0 end:0x02143b14
-
-src/ov011/MenuSprites_HasContext.c:
-    complete
-    .text       start:0x02143b14 end:0x02143b30
-
-src/ov011/MenuSprites_IsContextMissing.c:
-    complete
-    .text       start:0x02143b30 end:0x02143b4c
-
-src/ov011/MenuSprites_StartContextDestructionTask.c:
-    complete
-    .text       start:0x02143b4c end:0x02143b74
-
-src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c:
-    complete
-    .text       start:0x02143b74 end:0x02143b98
-
-src/ov011/MenuSprites_GetAnimationManager.c:
-    complete
-    .text       start:0x02143b98 end:0x02143bb0
 
 src/ov011/PartyMenu_RestoreEntryEquipmentSnapshot.c:
     complete
@@ -843,14 +699,6 @@ src/ov011/PartyMenu_ProcessTask.c:
 src/ov011/PartyMenu_CreateChildWindows.c:
     complete
     .text       start:0x0213ca74 end:0x0213d238
-
-src/ov011/MenuSprites_AllocFromHeap.c:
-    complete
-    .text       start:0x02143900 end:0x02143930
-
-src/ov011/MenuSpritePalette_CopyBuffer.c:
-    complete
-    .text       start:0x02142c84 end:0x02142d54
 
 src/ov011/PartyMenu_StepItemMenuOverlay.c:
     complete
@@ -900,21 +748,9 @@ src/ov011/PartyMenu_HandleUnitTypeListMessage.c:
     complete
     .text       start:0x0213c79c end:0x0213ca74
 
-src/ov011/MenuUnitSprite_UpdateWorldPositionFromTile.c:
-    complete
-    .text       start:0x02142af8 end:0x02142b48
-
 src/ov011/PartyMenu_ProcessUnitGridReorderInput.c:
     complete
     .text       start:0x02140ab4 end:0x02140d24
-
-src/ov011/MenuUnitList_BuildEntries.c:
-    complete
-    .text       start:0x02142ffc end:0x02143230
-
-src/ov011/PartyMenu_StepSceneLifecycle.c:
-    complete
-    .text       start:0x02143350 end:0x02143858
 
 src/ov011/PartyMenu_BuildUnitTypeRows.c:
     complete
@@ -951,3 +787,42 @@ src/ov011/PartyMenu_BuildGroupedUnitEntries.c:
 src/ov011/PartyMenu_BuildAbilityGroupChoices.c:
     complete
     .text       start:0x021376b0 end:0x021378d8
+
+src/ov011/MenuSpritesRuntime.c:
+    complete
+    .text       start:0x02143900 end:0x02143bb0
+    .bss        start:0x02143df8 end:0x02143e00
+
+src/ov011/PartyMenuWindowTransitionSlots.c:
+    complete
+    .rodata     start:0x02143bb0 end:0x02143c00
+
+src/ov011/PartyMenuWindowTransitionPresets.c:
+    complete
+    .data       start:0x02143c4c end:0x02143c60
+
+src/ov011/UnitSort_GetComparator.c:
+    complete
+    .text       start:0x02140778 end:0x02140788
+    .rodata     start:0x02143c00 end:0x02143c3c
+
+src/ov011/PartyMenu_HandleUnitEntryOverlayMessage.c:
+    complete
+    .text       start:0x02132fc0 end:0x02133138
+    .data       start:0x02143c40 end:0x02143c4c
+
+src/ov011/PartyMenu_BeginUiResourceLoads.c:
+    complete
+    .text       start:0x0213fc90 end:0x0213fd48
+    .data       start:0x02143c60 end:0x02143c84
+
+src/ov011/MenuUnitListRuntime.c:
+    complete
+    .text       start:0x021427d4 end:0x02143858
+    .bss        start:0x02143ca8 end:0x02143df4
+    .data       start:0x02143c84 end:0x02143ca0
+
+src/ov011/PartyMenu_CreateContext.c:
+    complete
+    .text       start:0x0213f0b8 end:0x0213f154
+    .bss        start:0x02143ca0 end:0x02143ca4

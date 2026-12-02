@@ -8,37 +8,9 @@ src/ov006/WorldMapMini_HandleBaseWindowMessage.c:
     complete
     .text       start:0x02133038 end:0x021330c4
 
-src/ov006/WorldMapMini_WaitForSubBgGraphicsLoad.c:
-    complete
-    .text       start:0x02134cd0 end:0x02134d80
-
-src/ov006/WorldMapMini_ReleaseSubPalettesAndCharacters.c:
-    complete
-    .text       start:0x02135840 end:0x0213589c
-
-src/ov006/WorldMapMini_ReleaseSubBg0Tilemap.c:
-    complete
-    .text       start:0x0213589c end:0x021358c4
-
-src/ov006/WorldMapMini_ReleaseSubBgTilemaps.c:
-    complete
-    .text       start:0x021358c4 end:0x0213593c
-
-src/ov006/WorldMapMini_LoadDetailItemIconTiles.c:
-    complete
-    .text       start:0x02134d80 end:0x02134eac
-
 src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c:
     complete
     .text       start:0x02133470 end:0x02133534
-
-src/ov006/WorldMapMini_Run.c:
-    complete
-    .text       start:0x02136048 end:0x021360d0
-
-src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c:
-    complete
-    .text       start:0x02135ce8 end:0x02135db8
 
 src/ov006/WorldMapMini_CreateSpriteEntry.c:
     complete
@@ -48,106 +20,25 @@ src/ov006/WorldMapMini_DrawSprites.c:
     complete
     .text       start:0x021335b4 end:0x0213365c
 
-src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c:
-    complete
-    .text       start:0x02133e00 end:0x02133edc
-
-src/ov006/WorldMapMini_Cleanup.c:
-    complete
-    .text       start:0x0213593c end:0x02135c48
-
-src/ov006/WorldMapMini_DestroyDetailTextObjects.c:
-    complete
-    .text       start:0x02133f20 end:0x02133f64
-
-src/ov006/WorldMapMini_SetDetailRowPalette.c:
-    complete
-    .text       start:0x02133f64 end:0x02133fcc
-
-src/ov006/WorldMapMini_Initialize.c:
-    complete
-    .text       start:0x02134eac end:0x02135840
-
-src/ov006/WorldMapMini_AddScaledValueSprites.c:
-    complete
-    .text       start:0x02134074 end:0x02134234
-
-src/ov006/WorldMapMini_BuildDetailValueSprites.c:
-    complete
-    .text       start:0x02134234 end:0x0213433c
-
-src/ov006/WorldMapMini_DisableSpriteEntriesByKey.c:
-    complete
-    .text       start:0x02133edc end:0x02133f20
-
-src/ov006/WorldMapMini_Write2x3TilePattern.c:
-    complete
-    .text       start:0x0213444c end:0x021344fc
-
-src/ov006/WorldMapMini_Write2x2TilePattern.c:
-    complete
-    .text       start:0x02134690 end:0x021346dc
-
-src/ov006/WorldMapMini_FillDetailRowFromTemplateCell.c:
-    complete
-    .text       start:0x02134638 end:0x02134690
-
-src/ov006/WorldMapMini_UpdateAreaText.c:
-    complete
-    .text       start:0x0213399c end:0x02133be8
-
 src/ov006/WorldMapMini_AllocateEffectSlot.c:
     complete
     .text       start:0x02132fc0 end:0x02133038
-
-src/ov006/WorldMapMini_UpdateDetailRowPalettes.c:
-    complete
-    .text       start:0x02133fcc end:0x02134074
 
 src/ov006/WorldMapMini_FindFreeSpriteEntry.c:
     complete
     .text       start:0x02133534 end:0x02133578
 
-src/ov006/WorldMapMini_WriteTwoDigitTiles.c:
-    complete
-    .text       start:0x0213433c end:0x021343a8
-
-src/ov006/WorldMapMini_CreateTileText.c:
-    complete
-    .text       start:0x021343a8 end:0x0213444c
-
-src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c:
-    complete
-    .text       start:0x021344fc end:0x021345b8
-
 src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c:
     complete
     .text       start:0x021330c4 end:0x021332b4
 
-src/ov006/WorldMapMini_RebuildDetailContent.c:
+src/ov006/WorldMapMiniRuntime.c:
     complete
-    .text       start:0x021346dc end:0x02134cd0
-
-src/ov006/WorldMapMini_GetAreaAt.c:
-    complete
-    .text       start:0x02135c48 end:0x02135ce8
-
-src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c:
-    complete
-    .text       start:0x02133be8 end:0x02133e00
+    .text       start:0x0213365c end:0x021360d0
+    .data       start:0x02136100 end:0x02136200
+    .bss        start:0x02136200 end:0x02136204
 
 src/ov006/WorldMapMini_UpdateAreaElementVisuals.c:
     complete
     .text       start:0x021332b4 end:0x02133470
-
-src/ov006/WorldMapMini_HandleCursorInput.c:
-    complete
-    .text       start:0x02135db8 end:0x02136048
-
-src/ov006/WorldMapMini_CopyDetailRowTemplateTiles.c:
-    complete
-    .text       start:0x021345b8 end:0x02134638
-
-src/ov006/WorldMapMini_HandleAreaMapMessage.c:
-    complete
-    .text       start:0x0213365c end:0x0213399c
+    .rodata     start:0x021360d0 end:0x021360e0

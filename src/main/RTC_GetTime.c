@@ -1,12 +1,12 @@
 #include "types.h"
-typedef struct { u16 inited; u16 pad; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u32 f24; } G0200;
+typedef struct { u16 inited; u16 pad; u32 requestLock; u32 completionCallback; u32 primaryRequestBuffer; u32 secondaryRequestBufferAddress; u32 callbackArgument; u32 requestSequence; u32 requestStep; u32 interruptCallback; u32 commonResult; } G0200;
 extern G0200 gRtcInitializedFlag;
 extern u32 RTC_GetTimeAsync(u32, void *, u32);
 extern void RtcGetResultCallback(void);
 extern void RtcWaitBusy(void);
-u32 RTC_GetTime(u32 a) {
-    u32 r = RTC_GetTimeAsync(a, RtcGetResultCallback, 0);
-    gRtcInitializedFlag.f24 = r;
-    if (r == 0) RtcWaitBusy();
-    return gRtcInitializedFlag.f24;
+u32 RTC_GetTime(u32 timeOut) {
+    u32 asyncStatus = RTC_GetTimeAsync(timeOut, RtcGetResultCallback, 0);
+    gRtcInitializedFlag.commonResult = asyncStatus;
+    if (asyncStatus == 0) RtcWaitBusy();
+    return gRtcInitializedFlag.commonResult;
 }

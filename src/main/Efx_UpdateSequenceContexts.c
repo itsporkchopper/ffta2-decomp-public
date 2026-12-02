@@ -1,4 +1,4 @@
-#include "types.h"
+#include "efx_sequence_state.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
@@ -16,16 +16,10 @@ typedef struct {
     s32 f1f4;
     s32 releaseSerial;
 } EfxSequenceReleaseInstanceAccessView;
-typedef struct { void *sequences[16]; s32 wholeUpdateAccumulator; s32 updateAccumulatorFx12; } EfxSequenceSlotClockView;
 extern EfxSequenceReleaseInstanceAccessView *gEfxCurrentInstance;
-extern EfxSequenceSlotClockView *gEfxCurrentSequenceSlots;
-extern struct { u32 nodeUpdateTickCounter; u32 activeNodeHeadAddress; } *gEfxCurrentNodeContext;
-extern void EfxSequence_ReleaseCommandsExceptSerial(void *, s32);
-extern void EfxSequence_ReleaseCommandBySerial(void *, s32);
+#include "efx_node.h"
 extern s32 _s32_div_f(s32, s32);
 extern void EfxNode_UpdateAll(s32);
-extern s32 EfxSequence_Update(void *, s32);
-extern void EfxSequence_ClearCommands(void *);
 extern void Mem_FreeAny(void *);
 
 #define GP (*(EfxSequenceReleaseInstanceAccessView **)g)
@@ -94,6 +88,6 @@ b3:
 c3:
     if (sequenceSlotIndex < 16) goto b3;
     gEfxCurrentSequenceSlots->wholeUpdateAccumulator = gEfxCurrentSequenceSlots->updateAccumulatorFx12 >> 12;
-    if (gEfxCurrentNodeContext->activeNodeHeadAddress != 0) hasWork = 1;
+    if (gEfxCurrentNodeContext->head != 0) hasWork = 1;
     return hasWork != 0;
 }

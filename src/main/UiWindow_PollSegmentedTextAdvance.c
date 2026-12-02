@@ -1,48 +1,48 @@
 #include "pad.h"
-typedef struct { s32 b0 : 1; s32 b1 : 1; } Fl;
+typedef struct { s32 lastPageSoundEnabled : 1; s32 soundFadeOutStarted : 1; } UiSegmentedPageAdvanceControlBitsView;
 typedef struct {
     u8 pad0[0x84];
-    u16 h84;
+    u16 menuEntryIndex;
     u8 pad86[10];
-    u8 b90;
-    u8 b91;
-    u8 b92;
-    u8 b93;
-    u16 h94;
-    u16 h96;
-    u16 h98;
-    u16 h9a;
-    Fl f9c;
+    u8 pageCount;
+    u8 pageIndex;
+    u8 textSequenceKind;
+    u8 textVariantSelector;
+    u16 advancePollCount;
+    u16 automaticAdvancePollThreshold;
+    u16 minimumAdvancePollCount;
+    u16 advanceButtonMask;
+    UiSegmentedPageAdvanceControlBitsView sequenceControlFlags;
     u8 pada0[0x80];
-    u32 f120;
-    u32 f124;
-} O;
+    u32 textRequestAddress;
+    u32 resourceLoadObjectAddress;
+} UiSegmentedPageAdvanceHostPrefixView;
 
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
-extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
-s32 UiWindow_PollSegmentedTextAdvance(O *o)
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern void *ResourceLoad_GetSoundPlayerByKey(u32 group, u32 key);
+extern void SndPlayer_FadeVolume(void *player, u32 fadeStepCount, u32 targetVolumePercent);
+s32 UiWindow_PollSegmentedTextAdvance(UiSegmentedPageAdvanceHostPrefixView *pageHost)
 {
-    u8 pr[2];
-    u32 r5, r6;
-    if (o->h94 < 0xffff) o->h94++;
-    if (o->h96 != 0 && o->h94 >= o->h96) return 1;
-    if (o->f9c.b1 != 0) return 0;
-    if (o->h9a == 0) return 0;
-    if (o->h98 != 0 && o->h94 < o->h98) return 0;
-    r6 = Pad_GetPressed();
-    r5 = Touch_GetFlags();
-    if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
-        if (r5 & 2) r6 = o->h9a;
+    u8 touchPosition[2];
+    u32 touchFlags, advanceInputMask;
+    if (pageHost->advancePollCount < 0xffff) pageHost->advancePollCount++;
+    if (pageHost->automaticAdvancePollThreshold != 0 && pageHost->advancePollCount >= pageHost->automaticAdvancePollThreshold) return 1;
+    if (pageHost->sequenceControlFlags.soundFadeOutStarted != 0) return 0;
+    if (pageHost->advanceButtonMask == 0) return 0;
+    if (pageHost->minimumAdvancePollCount != 0 && pageHost->advancePollCount < pageHost->minimumAdvancePollCount) return 0;
+    advanceInputMask = Pad_GetPressed();
+    touchFlags = Touch_GetFlags();
+    if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) != 0) {
+        if (touchFlags & 2) advanceInputMask = pageHost->advanceButtonMask;
     }
-    if ((r6 & o->h9a) == 0) return 0;
-    if (o->b91 < o->b90 - 1) return 1;
-    if (o->f9c.b0 == 0) return 1;
-    if (o->h94 >= 0xf0) return 1;
-    SndPlayer_FadeVolume(ResourceLoad_GetSoundPlayerByKey(o->f124, 0x2e), 0x1e, 0);
-    o->h96 = 0x22;
-    o->h94 = 0;
-    *(u32 *)&o->f9c |= 2;
+    if ((advanceInputMask & pageHost->advanceButtonMask) == 0) return 0;
+    if (pageHost->pageIndex < pageHost->pageCount - 1) return 1;
+    if (pageHost->sequenceControlFlags.lastPageSoundEnabled == 0) return 1;
+    if (pageHost->advancePollCount >= 0xf0) return 1;
+    SndPlayer_FadeVolume(ResourceLoad_GetSoundPlayerByKey(pageHost->resourceLoadObjectAddress, 0x2e), 0x1e, 0);
+    pageHost->automaticAdvancePollThreshold = 0x22;
+    pageHost->advancePollCount = 0;
+    *(u32 *)&pageHost->sequenceControlFlags |= 2;
     return 0;
 }

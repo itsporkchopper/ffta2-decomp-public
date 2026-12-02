@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u16 *Unit_GetProperty(void *a, s32 b);
-extern s32 ItemData_UsesDelayedMovementTransitionEffect(s32 a);
+extern u16 *Unit_GetProperty(void *unit, s32 propertyId);
+extern s32 ItemData_UsesDelayedMovementTransitionEffect(s32 itemId);
 
 s32 Unit_UsesDelayedMovementTransitionEffect(void *a)
 {

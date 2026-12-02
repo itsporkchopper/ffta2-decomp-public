@@ -18,22 +18,22 @@ extern void OS_RestoreInterrupts(u32);
 
 void OS_WakeupThread(L *l)
 {
-    u32 s = OS_DisableInterrupts();
-    T *t;
+    u32 savedInterrupts = OS_DisableInterrupts();
+    T *thread;
 
     if (l->head != 0) {
         if (l->head != 0) {
             do {
-                t = OSi_RemoveLinkFromQueue(l);
-                t->state = 1;
-                t->f78 = 0;
-                t->f80 = 0;
-                t->f7c = 0;
+                thread = OSi_RemoveLinkFromQueue(l);
+                thread->state = 1;
+                thread->f78 = 0;
+                thread->f80 = 0;
+                thread->f7c = 0;
             } while (l->head != 0);
         }
         l->tail = 0;
         l->head = 0;
         OSi_RescheduleThread();
     }
-    OS_RestoreInterrupts(s);
+    OS_RestoreInterrupts(savedInterrupts);
 }

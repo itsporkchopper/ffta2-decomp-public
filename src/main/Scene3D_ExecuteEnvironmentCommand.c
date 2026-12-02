@@ -1,10 +1,10 @@
-#include "types.h"
+#include "scene3d_environment_command.h"
+#include "os_printf.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 
 typedef struct { u32 f0 : 1; u32 f1 : 1; s32 backdropBoundsOverrideActive : 1; } Fl;
-typedef struct { u8 opcode; u8 operandByte; union { s16 h[7]; u16 u[7]; }; } Scene3DEnvironmentCommandCarrier;
 typedef struct { u8 id; u8 pad[0xb]; } Ec_;
 
 typedef struct EnvironmentBoundsGroup {
@@ -30,7 +30,7 @@ typedef struct EnvironmentTextureElement {
 
 typedef struct EnvironmentTextureRectSizeView { u8 p[4]; u16 widthPixels, heightPixels; } EnvironmentTextureRectSizeView;
 
-typedef struct EnvironmentCommandContextPrefix {
+struct EnvironmentCommandContextPrefix {
     u8 p0[4];
     s16 defaultMinimumX, defaultMinimumY, defaultMaximumX, defaultMaximumY;
     u8 pc[4];
@@ -47,22 +47,20 @@ typedef struct EnvironmentCommandContextPrefix {
     EnvironmentTextureElement *elements;
     EnvironmentMotionState *motionStates;
     EnvironmentBoundsGroup *boundsGroups;
-} EnvironmentCommandContextPrefix;
+};
 
 extern const char gWeatherDstFileNameFmt[];
-extern u32 Scene3D_ReadEnvironmentCommand(void *commandReader, Scene3DEnvironmentCommandCarrier *commandOut);
 extern EnvironmentTextureElement *Scene3D_FindEnvironmentElement(EnvironmentCommandContextPrefix *environmentContext, u32 elementId);
 extern EnvironmentBoundsGroup *Scene3D_FindEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *environmentContext, u32 boundsGroupId);
 extern EnvironmentBoundsGroup *Scene3D_AllocateEnvironmentBoundsGroup(EnvironmentCommandContextPrefix *environmentContext, u8 boundsGroupId);
 extern EnvironmentMotionState *Scene3D_GetOrAllocateEnvironmentMotionState(EnvironmentCommandContextPrefix *environmentContext, EnvironmentTextureElement *element);
 extern EnvironmentMotionState *Map_QueueBackgroundReadByName(u8 *fileName);
-extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void LineStepper_Init(void *stepper, s16 startX, s16 startY, s16 endX, s16 endY);
 extern EnvironmentTextureRectSizeView *UiTexture_GetRect(void *, u32);
 
-u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environmentContext, void *commandReader)
+u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environmentContext, Scene3DCommandReader *commandReader)
 {
     Scene3DEnvironmentCommandCarrier command;
     u8 backgroundFileName[0x40];
@@ -103,7 +101,7 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         if (environmentContext->weatherTextureResourceId == 0xff) {
             u32 weatherResourceId = command.operandByte;
             environmentContext->weatherTextureResourceId = weatherResourceId;
-            OS_SPrintf(backgroundFileName, gWeatherDstFileNameFmt, weatherResourceId);
+            OS_SPrintf((char *)backgroundFileName, gWeatherDstFileNameFmt, weatherResourceId);
             environmentContext->weatherTextureDataBuffer = Map_QueueBackgroundReadByName(backgroundFileName);
             if (environmentContext->weatherTextureDataBuffer != 0) {
                 ((Fl *)&environmentContext->flags)->f0 = 1;
@@ -299,22 +297,22 @@ u32 Scene3D_ExecuteEnvironmentCommand(EnvironmentCommandContextPrefix *environme
         }
         {
             s32 leftBoundsExtent;
-            s32 b;
+            s32 rightBoundsExtent;
             s32 upperBoundsExtent;
-            s32 f;
+            s32 lowerBoundsExtent;
             boundsGroup->depth = command.h[0];
             leftBoundsExtent = 0x200 - environmentContext->defaultMinimumX;
-            b = environmentContext->defaultMaximumX - 0x200;
+            rightBoundsExtent = environmentContext->defaultMaximumX - 0x200;
             upperBoundsExtent = 0x100 - environmentContext->defaultMinimumY;
-            f = environmentContext->defaultMaximumY - 0x100;
+            lowerBoundsExtent = environmentContext->defaultMaximumY - 0x100;
             leftBoundsExtent = leftBoundsExtent + leftBoundsExtent * (100 - boundsGroup->depth) / 100;
-            b = b + b * (100 - boundsGroup->depth) / 100 + 0x200;
+            rightBoundsExtent = rightBoundsExtent + rightBoundsExtent * (100 - boundsGroup->depth) / 100 + 0x200;
             upperBoundsExtent = upperBoundsExtent + upperBoundsExtent * (100 - boundsGroup->depth) / 100;
-            f = f + f * (100 - boundsGroup->depth) / 100 + 0x100;
+            lowerBoundsExtent = lowerBoundsExtent + lowerBoundsExtent * (100 - boundsGroup->depth) / 100 + 0x100;
             boundsGroup->minimumX = 0x200 - leftBoundsExtent;
-            boundsGroup->maximumX = b;
+            boundsGroup->maximumX = rightBoundsExtent;
             boundsGroup->minimumY = 0x100 - upperBoundsExtent;
-            boundsGroup->maximumY = f;
+            boundsGroup->maximumY = lowerBoundsExtent;
         }
         break;
     case 15:

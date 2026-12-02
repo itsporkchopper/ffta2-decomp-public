@@ -1,6 +1,6 @@
-#include "types.h"
-extern u16 *ItemData_GetRecord();
-BOOL ItemData_IsTypeTwentyFour(void)
+#include "item_data.h"
+
+BOOL ItemData_IsTypeTwentyFour(s32 itemId)
 {
-    return *ItemData_GetRecord() == 0x18;
+    return ItemData_GetRecord(itemId)->type == ITEM_TYPE_18;
 }

@@ -49,8 +49,8 @@ u32 Sleep_IsAudioPauseComplete(void)
 }
 
 extern void Sleep_NoOpPreSleepCallback(void);
-extern void PM_AppendPreSleepCallback(void *a);
-extern void PM_AppendPostSleepCallback(void *a);
+extern void PM_AppendPreSleepCallback(void *callback);
+extern void PM_AppendPostSleepCallback(void *callback);
 extern char gSleepPreSleepCallbackRecord[];
 extern char gSleepPostSleepCallbackRecord[];
 void Sleep_InitializeCallbacks(void)
@@ -73,7 +73,7 @@ void Sleep_ProcessPendingRequest(void)
     PM_GoSleepMode(0xc, 0x8000, 0x100);
 }
 
-void Sleep_SetEnabled(u32 a)
+void Sleep_SetEnabled(u32 enabled)
 {
-    gSleepEnableAndPauseRequestState.enabled = a;
+    gSleepEnableAndPauseRequestState.enabled = enabled;
 }

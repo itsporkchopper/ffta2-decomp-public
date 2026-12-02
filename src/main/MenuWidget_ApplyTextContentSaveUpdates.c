@@ -1,24 +1,22 @@
-#include "types.h"
-typedef struct { u8 p[2]; u16 h2; u8 b4; } S;
+#include "entry_data.h"
 extern s32 SaveData_GetFlag(u32);
 extern void SaveData_SetFlag(u32, s32);
-extern S *SystemData_GetMenuTextContentRecord(u32);
 extern void SaveData_SetByteVariable(u32, u32);
-void MenuWidget_ApplyTextContentSaveUpdates(u32 x)
+void MenuWidget_ApplyTextContentSaveUpdates(u32 textContentId)
 {
-    u32 id;
-    S *s;
-    if (x >= 0x80) {
+    u32 flagIndex;
+    MenuTextContentRecord *textContent;
+    if (textContentId >= 0x80) {
         return;
     }
-    id = (u16)(x + 0x184);
-    if (SaveData_GetFlag(id) != 0) {
+    flagIndex = (u16)(textContentId + 0x184);
+    if (SaveData_GetFlag(flagIndex) != 0) {
         return;
     }
-    SaveData_SetFlag(id, 1);
-    s = SystemData_GetMenuTextContentRecord(x);
-    if (s->h2 == 0) {
+    SaveData_SetFlag(flagIndex, 1);
+    textContent = SystemData_GetMenuTextContentRecord(textContentId);
+    if (textContent->setByteVariableId == 0) {
         return;
     }
-    SaveData_SetByteVariable(s->h2, s->b4);
+    SaveData_SetByteVariable(textContent->setByteVariableId, textContent->setByteVariableValue);
 }

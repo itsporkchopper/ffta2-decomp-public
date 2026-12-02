@@ -1,11 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void UnitActor_QueuePaletteUpdatesEnabled(u8 *a0, u8 *a1, s32 a2);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void UnitActor_QueuePaletteUpdatesEnabled(u8 *manager, u8 *actor, s32 enabled);
 
-void UnitActor_QueueCommand0BByUnit(s32 a, s32 b)
+void UnitActor_QueueCommand0BByUnit(s32 unit, s32 enabled)
 {
-    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h == 0) return;
-    UnitActor_QueuePaletteUpdatesEnabled(Battle_GetContext() + 0x1b8 + 0x9c00, h, b);
+    u8 *unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return;
+    UnitActor_QueuePaletteUpdatesEnabled((u8 *)&Battle_GetContext()->actorManager, unitActor, enabled);
 }

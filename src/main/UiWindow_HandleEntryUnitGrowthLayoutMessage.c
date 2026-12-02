@@ -1,37 +1,36 @@
-#include "types.h"
-typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
-typedef struct { s32 type; u32 *p; u32 id; } M;
-typedef struct { u8 pad[0x7c]; u8 b7c; } O;
-typedef struct { u16 h[8]; } Tab;
-extern const u8 gUiWindowEntryUnitGrowthLayoutTransitions[];
-extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ConfigureTransitions(void *o, void *t);
-extern void UiObj_ShowTree(void *o);
+#include "ui_object.h"
+#include "ui_transition_preset.h"
+typedef struct { s32 type; u32 *resourceArgPtr; u32 id; } EntryUnitGrowthMessage;
+typedef struct { u8 pad[0x7c]; u8 lifecyclePhase; } EntryUnitGrowthWindowView;
+extern const UiTransitionPreset gUiWindowEntryUnitGrowthLayoutTransitions;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *storageArg, u32 resourceArg, s32 layoutId, void *parentObject);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
+extern void UiObj_ShowTree(void *treeCursor);
 extern s32 Stub_ReturnZero(void *o, s32 a);
-s32 UiWindow_HandleEntryUnitGrowthLayoutMessage(O *o, M *m)
+s32 UiWindow_HandleEntryUnitGrowthLayoutMessage(EntryUnitGrowthWindowView *object, EntryUnitGrowthMessage *message)
 {
-    Tab tab;
-    P *p;
-    u32 id;
-    switch (m->type) {
+    UiTransitionPreset transitionPreset;
+    UiLayoutHeader *layoutHeader;
+    u32 resourceArg;
+    switch (message->type) {
     case 1:
-        id = *m->p;
-        if (o == 0) p = 0;
-        else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 0, o);
-        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        tab = *(Tab *)gUiWindowEntryUnitGrowthLayoutTransitions;
-        UiObj_ConfigureTransitions(o, &tab);
-        UiObj_ShowTree(o);
+        resourceArg = *message->resourceArgPtr;
+        if (object == 0) layoutHeader = 0;
+        else layoutHeader = UiElements_BuildFromLayout(&((UiObj *)object)->elementStorage, resourceArg, 0, object);
+        UiObj_SetRect(object, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        transitionPreset = gUiWindowEntryUnitGrowthLayoutTransitions;
+        UiObj_ConfigureTransitions(object, &transitionPreset);
+        UiObj_ShowTree(object);
         break;
     case 5:
-        o->b7c = 4;
+        object->lifecyclePhase = 4;
         break;
     case 6:
-        o->b7c = 6;
+        object->lifecyclePhase = 6;
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }

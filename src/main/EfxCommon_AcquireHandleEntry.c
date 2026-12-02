@@ -19,6 +19,7 @@ EfxCommonHandleEntryView *EfxCommon_AcquireHandleEntry(u32 unused)
 {
     s32 entryIndex;
     s32 compactionIndex;
+    s32 destinationIndex;
 
     entryIndex = 0;
     goto cond;
@@ -37,7 +38,8 @@ done:
     compactionIndex = 0;
     goto cond2;
 body2:
-    gEfxCommonFirstHandleKey.handleEntries[compactionIndex++] = gEfxCommonFirstHandleKey.handleEntries[compactionIndex];
+    destinationIndex = compactionIndex++;
+    gEfxCommonFirstHandleKey.handleEntries[destinationIndex] = gEfxCommonFirstHandleKey.handleEntries[compactionIndex];
 cond2:
     if (compactionIndex < 31) goto body2;
     return &gEfxCommonLastHandleEntryStorage;

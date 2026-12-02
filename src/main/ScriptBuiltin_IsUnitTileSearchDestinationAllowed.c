@@ -1,22 +1,21 @@
-#include "types.h"
-typedef struct { u8 pad[0xc0]; void *f0c0; } H;
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern H *UnitActor_FindByUnit(u8 *a, s32 b);
+extern BattleContext *Battle_GetContext(void);
+extern UnitActor *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
 extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *, u32);
-extern s32 Battle_IsTileSearchDestinationAllowed(void *h, s32 a, s32 b, s32 c);
+extern s32 Battle_IsTileSearchDestinationAllowed(void *tileSearchRequest, s32 x, s32 y, s32 searchNodeValueLimit);
 s32 ScriptBuiltin_IsUnitTileSearchDestinationAllowed(void *vmContext, u32 functionId)
 {
-    S *self = vmContext;
-    s32 a, b, c;
-    H *h;
-    ScriptVm_ReadArguments(self, gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat, &a, &b, &c);
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h != 0) {
-        if (h->f0c0 == 0) ScriptBuiltin_EnsureUnitTileSearchRequest(self, 0x108);
-        self->f208 = Battle_IsTileSearchDestinationAllowed(h->f0c0, (u8)b, (u8)c, 0xff);
+    ScriptVm *self = vmContext;
+    s32 unit, tileX, tileY;
+    UnitActor *unitActor;
+    ScriptVm_ReadArguments(self, gScriptBuiltinIsUnitTileSearchDestinationAllowedArgumentFormat, &unit, &tileX, &tileY);
+    unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor != 0) {
+        if (unitActor->tileSearchRequest == 0) ScriptBuiltin_EnsureUnitTileSearchRequest(self, 0x108);
+        self->intResult = Battle_IsTileSearchDestinationAllowed(unitActor->tileSearchRequest, (u8)tileX, (u8)tileY, 0xff);
     }
     return 2;
 }

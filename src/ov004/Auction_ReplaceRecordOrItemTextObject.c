@@ -1,29 +1,29 @@
-#include "types.h"
-extern u8 *gAuction;
+#include "auction_state.h"
+#include "save_data.h"
+extern AuctionControl gAuction;
 extern void Obj_DestroyById(void *p);
-extern void SaveData_GetByteVariable(u32 a);
-extern u8 *Auction_GetAssignmentGroupIndex(void);
-extern u8 *Auction_GetSavedState(void);
-extern BOOL Auction_GetAssignmentGroupFlagMaskOne(u8 *p);
-extern u32 Auction_CreateTextObject(u32 a, u32 b, u32 c);
-void Auction_ReplaceRecordOrItemTextObject(s32 x) {
-    u8 *r5;
-    u8 *r4;
-    u32 a;
-    u32 b;
-    if (x == 0) return;
-    if (*(s32 *)(gAuction + 0xb0) != -1) {
-        Obj_DestroyById(gAuction + 0xb0);
+extern u8 SaveData_GetByteVariable(u32 variableId);
+extern u32 Auction_GetAssignmentGroupIndex(u32 areaId);
+extern SaveAuctionState *Auction_GetSavedState(void);
+extern u32 Auction_GetAssignmentGroupFlagMaskOne(s32 assignmentGroupIndex);
+extern u32 Auction_CreateTextObject(u32 messageSelector, u32 gridX, u32 gridY);
+void Auction_ReplaceRecordOrItemTextObject(s32 areaId) {
+    u32 assignmentGroupIndex;
+    SaveAuctionState *savedState;
+    u32 messageSelector;
+    u32 gridX;
+    if (areaId == 0) return;
+    if (gAuction.mainGraphics->recordTextObjectId != -1) {
+        Obj_DestroyById(&gAuction.mainGraphics->recordTextObjectId);
     }
-    SaveData_GetByteVariable(0x16);
-    r5 = Auction_GetAssignmentGroupIndex();
-    r4 = Auction_GetSavedState();
-    if (Auction_GetAssignmentGroupFlagMaskOne(r5) == 0) {
-        a = x + 0xfa0;
-        b = 1;
+    assignmentGroupIndex = Auction_GetAssignmentGroupIndex(SaveData_GetByteVariable(0x16));
+    savedState = Auction_GetSavedState();
+    if (Auction_GetAssignmentGroupFlagMaskOne(assignmentGroupIndex) == 0) {
+        messageSelector = areaId + 0xfa0;
+        gridX = 1;
     } else {
-        a = *(u16 *)(r4 + x * 2 + 0x2c) + 0x2f8 + 0x2800;
-        b = 3;
+        messageSelector = savedState->areaLotItemIds[areaId] + 0x2f8 + 0x2800;
+        gridX = 3;
     }
-    *(u32 *)(gAuction + 0xb0) = Auction_CreateTextObject(a, b, 3);
+    gAuction.mainGraphics->recordTextObjectId = Auction_CreateTextObject(messageSelector, gridX, 3);
 }

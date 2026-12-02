@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct { u16 a, b; } P;
-extern P *Scene3D_GetEnvironmentLayer(u32 k);
-BOOL Scene3D_SetEnvironmentLayerViewOffset(u32 k, u16 a, u16 b)
+typedef struct { u16 viewOffsetX, viewOffsetY; } EnvironmentLayerView;
+extern EnvironmentLayerView *Scene3D_GetEnvironmentLayer(u32 k);
+BOOL Scene3D_SetEnvironmentLayerViewOffset(u32 layerIndex, u16 viewOffsetX, u16 viewOffsetY)
 {
-    P *p = Scene3D_GetEnvironmentLayer(k);
-    if (p == 0) {
+    EnvironmentLayerView *layer = Scene3D_GetEnvironmentLayer(layerIndex);
+    if (layer == 0) {
         return 0;
     }
-    p->a = a;
-    p->b = b;
+    layer->viewOffsetX = viewOffsetX;
+    layer->viewOffsetY = viewOffsetY;
     return 1;
 }

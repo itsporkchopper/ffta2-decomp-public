@@ -1,2 +1,2 @@
-#include "types.h"
-void Obj_SetChoiceFlags(u8 *o, s32 i, u8 v) { (o + i)[0x79c] = v; }
+#include "obj_window.h"
+void Obj_SetChoiceFlags(ObjListWindow *listWindow, s32 choiceIndex, u8 choiceFlags) { listWindow->rowFlags[choiceIndex] = choiceFlags; }

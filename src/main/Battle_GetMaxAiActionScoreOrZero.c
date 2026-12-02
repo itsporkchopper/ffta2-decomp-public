@@ -1,21 +1,19 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct N { struct N *next; u8 pad[0x10]; s32 f14; } N;
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
 
-extern N *Battle_GetCurrentAiActionList(void *);
-
-s32 Battle_GetMaxAiActionScoreOrZero(void *a)
+s32 Battle_GetMaxAiActionScoreOrZero(UnitAiRuntime *aiContext)
 {
-    s32 m = 0;
-    N *n = Battle_GetCurrentAiActionList(a)->next;
+    s32 maxScore = 0;
+    AiActionCandidate *actionCandidate = Battle_GetCurrentAiActionList(aiContext)->head;
     goto cond;
 body:
     {
-        s32 v = n->f14;
-        n = n->next;
-        if (m < v) m = v;
+        s32 candidateScore = actionCandidate->score;
+        actionCandidate = actionCandidate->next;
+        if (maxScore < candidateScore) maxScore = candidateScore;
     }
 cond:
-    if (n != 0) goto body;
-    return m;
+    if (actionCandidate != 0) goto body;
+    return maxScore;
 }

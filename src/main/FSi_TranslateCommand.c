@@ -1,58 +1,68 @@
-#include "types.h"
-typedef struct P P;
-typedef struct O O;
-struct P { u8 pad0[0xc]; u8 q[0x10]; u32 f1c; u8 pad20[0x34]; s32 (*fn)(O *, u32); u32 mask; };
-struct O { u8 pad0[8]; P *p; u32 flags; u32 f10; s32 res; };
-extern s32 (*gFsDefaultCommandHandlers[])(O *);
+#include "fs_default_commands.h"
+typedef struct FsArchiveState FsArchiveState;
+typedef struct FsFileState FsFileState;
+struct FsArchiveState { u8 pad0[0xc]; u8 asyncEndQueue[0x10]; u32 flags; u8 pad20[0x34]; s32 (*archiveProc)(FsFileState *, u32); u32 procCommandMask; };
+struct FsFileState { u8 pad0[8]; FsArchiveState *archive; u32 flags; u32 command; s32 res; };
+const FsDefaultCommandHandler gFsDefaultCommandHandlers[9] = {
+    FSi_ReadFileCommand,
+    FSi_WriteFileCommand,
+    FSi_SeekDirCommand,
+    FSi_ReadDirCommand,
+    FSi_FindPathCommand,
+    FSi_GetPathCommand,
+    FSi_OpenFileFastCommand,
+    FSi_OpenFileDirectCommand,
+    FSi_CloseFileCommand,
+};
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
-extern void FSi_ReleaseCommand(O *, s32);
-static inline BOOL fa(O *o) { switch (o->flags & 4) { default: return 1; case 0: return 0; } }
-static inline BOOL fa2(O *o) { return (((volatile O *)o)->flags & 4) != 0; }
-static inline BOOL fb(P *p) { switch (p->f1c & 0x200) { default: return 1; case 0: return 0; } }
-s32 FSi_TranslateCommand(O *o, u32 i) {
-    s32 r;
-    P *p = o->p;
-    u32 m = 1 << i;
-    if (fa(o)) p->f1c |= 0x200;
-    else p->f1c |= 0x100;
-    if (p->mask & m) {
-        r = p->fn(o, i);
-        switch (r) {
+extern void FSi_ReleaseCommand(FsFileState *, s32);
+static inline BOOL fa(FsFileState *o) { switch (o->flags & 4) { default: return 1; case 0: return 0; } }
+static inline BOOL fa2(FsFileState *o) { return (((volatile FsFileState *)o)->flags & 4) != 0; }
+static inline BOOL fb(FsArchiveState *p) { switch (p->flags & 0x200) { default: return 1; case 0: return 0; } }
+s32 FSi_TranslateCommand(FsFileState *file, u32 command) {
+    s32 result;
+    FsArchiveState *archive = file->archive;
+    u32 commandBit = 1 << command;
+    if (fa(file)) archive->flags |= 0x200;
+    else archive->flags |= 0x100;
+    if (archive->procCommandMask & commandBit) {
+        result = archive->archiveProc(file, command);
+        switch (result) {
         case 0: case 1: case 4:
-            o->res = r;
+            file->res = result;
             break;
         case 8:
-            p->mask &= ~m;
-            r = 7;
+            archive->procCommandMask &= ~commandBit;
+            result = 7;
             break;
         default:
             break;
         }
     } else {
-        r = 7;
+        result = 7;
     }
-    if (r == 7) r = gFsDefaultCommandHandlers[i](o);
-    if (r == 6) {
-        if (fa(o)) {
+    if (result == 7) result = gFsDefaultCommandHandlers[command]((FSFile *)file);
+    if (result == 6) {
+        if (fa(file)) {
             u32 irq = OS_DisableInterrupts();
-            if (fb(p)) {
+            if (fb(archive)) {
                 do {
-                    OS_SleepThread(p->q);
-                } while (fb(p));
+                    OS_SleepThread(archive->asyncEndQueue);
+                } while (fb(archive));
             }
-            r = o->res;
+            result = file->res;
             OS_RestoreInterrupts(irq);
         }
     } else {
-        if (!fa2(o)) {
-            p->f1c &= ~0x100;
-            FSi_ReleaseCommand(o, r);
+        if (!fa2(file)) {
+            archive->flags &= ~0x100;
+            FSi_ReleaseCommand(file, result);
         } else {
-            p->f1c &= ~0x200;
-            o->res = r;
+            archive->flags &= ~0x200;
+            file->res = result;
         }
     }
-    return r;
+    return result;
 }

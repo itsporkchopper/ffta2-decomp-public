@@ -1,4 +1,4 @@
-#include "types.h"
+#include "unit.h"
 #pragma opt_lifetimes off
 
 typedef struct {
@@ -7,18 +7,18 @@ typedef struct {
     u8 pad[12];
 } UnitReinitConfigView;
 
-extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern s32 Unit_GetProperty(Unit *unit, s32 propertyId);
 extern void MI_CpuCopy8(s32 source, void *destination, s32 byteCount);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
-extern void Unit_ClearEquipmentSlots(s32 unit);
-extern void Unit_InitRecord(s32 unit, UnitReinitConfigView *config);
-extern void Unit_LearnPrimaryAbilities(s32 unit, s32 b);
-extern s32 Unit_HasFixedLoadoutAbilityGroup(s32 unit);
-extern s32 Unit_HasLearnedAbility(s32 unit, s32 abilityId);
-extern s32 Unit_CheckEquipment(s32 unit, void *equipmentItems, u32 mask, s8 checkSlotIndex);
-extern void Unit_SetEquipmentSlot(s32 unit, u8 slotIndex, u32 itemId, s32 updateEquippedCount);
+extern void Unit_ClearEquipmentSlots(Unit *unit);
+extern void Unit_InitRecord(Unit *unit, UnitReinitConfigView *config);
+extern void Unit_LearnPrimaryAbilities(Unit *unit, s32 k);
+extern s32 Unit_HasFixedLoadoutAbilityGroup(Unit *unit);
+extern s32 Unit_HasLearnedAbility(Unit *unit, s32 abilityId);
+extern s32 Unit_CheckEquipment(Unit *unit, void *equipmentItems, u32 mask, s8 checkSlotIndex);
+extern void Unit_SetEquipmentSlot(Unit *unit, u8 slotIndex, u32 itemId, s32 updateEquippedCount);
 
-void Unit_ChangeType(s32 unit, u8 newUnitType)
+void Unit_ChangeType(Unit *unit, u8 newUnitType)
 {
     UnitReinitConfigView config;
     u16 originalEquipment[5];
@@ -43,7 +43,7 @@ void Unit_ChangeType(s32 unit, u8 newUnitType)
     config.equippedRAbilityId = 0;
     config.equippedPAbilityId = 0;
     config.unitType = newUnitType;
-    originalNameMessageAndFlag = *(u16 *)(unit + 0xc);
+    originalNameMessageAndFlag = unit->nameMessageAndFlag;
     config.nameMessageId = Unit_GetProperty(unit, 9);
     config.labelMessageIdOverride = 0;
     config.helpContentKeyOverride = 0;
@@ -51,25 +51,25 @@ void Unit_ChangeType(s32 unit, u8 newUnitType)
     Unit_InitRecord(unit, &config);
     Unit_LearnPrimaryAbilities(unit, 0);
     if ((originalNameMessageAndFlag & 0x8000) == 0) {
-        *(u16 *)(unit + 0xc) &= ~0x8000;
+        unit->nameMessageAndFlag &= ~0x8000;
     }
     if (originalSecondaryAbilityGroupId != (u8)Unit_GetProperty(unit, 0xa)) {
         if (Unit_HasFixedLoadoutAbilityGroup(unit) != 0) {
             if (originalSecondaryAbilityGroupId != 0x56) {
-                *(u8 *)(unit + 0xf) = originalSecondaryAbilityGroupId;
+                unit->secondaryAbilityGroupId = originalSecondaryAbilityGroupId;
             }
         } else {
-            *(u8 *)(unit + 0xf) = originalSecondaryAbilityGroupId;
+            unit->secondaryAbilityGroupId = originalSecondaryAbilityGroupId;
         }
     }
     if (originalRAbilityId != 0) {
         if (Unit_HasLearnedAbility(unit, originalRAbilityId) != 0) {
-            *(u16 *)(unit + 0x4e) = originalRAbilityId;
+            unit->equippedRAbilityId = originalRAbilityId;
         }
     }
     if (originalPAbilityId != 0) {
         if (Unit_HasLearnedAbility(unit, originalPAbilityId) != 0) {
-            *(u16 *)(unit + 0x50) = originalPAbilityId;
+            unit->equippedPAbilityId = originalPAbilityId;
         }
     }
     if (Unit_CheckEquipment(unit, originalEquipment, 0, -1) != 0) {

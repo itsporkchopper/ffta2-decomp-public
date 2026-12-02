@@ -1,11 +1,11 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Curve_RelocateVectorTables(void *p, u32 b);
+extern EfxCurveVector *Curve_RelocateVectorTables(EfxCurveVector *curve, s32 relocationDelta);
 
-u8 *EfxTransformResource_RelocateVectorCurves(u8 *transformCurves, u32 relocationBase)
+u8 *EfxTransformResource_RelocateVectorCurves(EfxTransformResourcePrefix *resource, s32 relocationDelta)
 {
-    Curve_RelocateVectorTables(transformCurves, relocationBase);
-    Curve_RelocateVectorTables(transformCurves + 0x34, relocationBase);
-    Curve_RelocateVectorTables(transformCurves + 0x68, relocationBase);
-    return transformCurves + 0xac;
+    Curve_RelocateVectorTables(&resource->position, relocationDelta);
+    Curve_RelocateVectorTables(&resource->rotation, relocationDelta);
+    Curve_RelocateVectorTables(&resource->scale, relocationDelta);
+    return (u8 *)(resource + 1);
 }

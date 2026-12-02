@@ -1,4 +1,5 @@
 #include "types.h"
+#include "unit.h"
 
 typedef struct {
     s8 pad[2];
@@ -6,17 +7,17 @@ typedef struct {
     s8 ownedCount;
 } InventoryCountView;
 
-extern u32 Unit_GetProperty(void *w, s32 k);
-extern InventoryCountView *Inventory_FindEntry(s32 v);
+extern u32 Unit_GetProperty(void *unit, s32 k);
+extern InventoryCountView *Inventory_FindEntry(s32 itemId);
 
 static inline BOOL c1(void *unit)
 {
-    return (Unit_GetProperty(unit, 8) & 1) != 0;
+    return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0;
 }
 
 static inline BOOL c4(void *unit)
 {
-    return (Unit_GetProperty(unit, 8) & 4) != 0;
+    return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0;
 }
 
 u8 Unit_GetAvailableItemCount(void *unit, s32 itemId)

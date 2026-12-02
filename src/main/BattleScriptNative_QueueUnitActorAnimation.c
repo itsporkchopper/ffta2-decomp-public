@@ -1,7 +1,7 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptQueueUnitActorAnimationArgumentFormat[];
-extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void UnitActor_QueueAnimationByUnit(u32 unit, u32 animationId, u32 facing, u32 flags, u32 forceCacheCleanup);
 s32 BattleScriptNative_QueueUnitActorAnimation(void *vm, u32 functionId)
 {
     s32 unitKey, animationId, directionCode, d, e;

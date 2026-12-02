@@ -1,45 +1,43 @@
-#include "types.h"
-typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 fe[2]; u32 f10; u32 f14; u32 f18; u16 f1c; u8 pad[0x28 - 0x1e]; } S;
-extern struct { u32 pad[3]; u32 fc; } gMenuGraphicsLowerSubDisplayTextObjectId;
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_sub_display_text.h"
+#include "obj_tile_text.h"
 extern s32 gMenuGraphicsSubDisplayTransitionOffsetX[];
-extern struct { u8 pad[0x76d]; u8 f76d; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void Msg_GetString(u32 a, u32 *b, u32 *c);
-extern u32 Obj_CreateTileText(S *s);
-extern void EventScript_ReadSelectedMessageRecord(u32 *t);
-void MenuGraphics_CreateSubDisplayMessageText(u32 a, u32 b)
+extern void Msg_GetString(u32 messageId, u8 **encodedTextOut, u32 *out2);
+extern void EventScript_ReadSelectedMessageRecord(u32 *messageRecord);
+void MenuGraphics_CreateSubDisplayMessageText(u32 bgIndex, u32 messageId)
 {
-    S s;
-    u32 t[4];
-    s32 c;
-    MI_CpuFill8(&s, 0, 0x28);
-    s.f18 = 1;
-    s.f10 = 0;
-    MI_CpuFill8(t, 0, 0x10);
-    c = gMenuGraphicsSubDisplayTransitionOffsetX[10];
-    s.f0 = 0x20;
-    s.f2 = 0;
-    s.f4 = 0;
-    s.f6 = 0;
-    if (c != 0) {
-        Msg_GetString(b, &s.f8, &s.f14);
+    ObjTileTextCreateInfo textParameters;
+    u32 selectedMessageRecord[4];
+    s32 sharedSubDisplaySetupRequested;
+    MI_CpuFill8(&textParameters, 0, sizeof(textParameters));
+    textParameters.bgIndex = 1;
+    textParameters.fontPaletteEntryIndex = 0;
+    MI_CpuFill8(selectedMessageRecord, 0, 0x10);
+    sharedSubDisplaySetupRequested = gMenuGraphicsSubDisplayTransitionOffsetX[10];
+    textParameters.positionX = 0x20;
+    textParameters.positionY = 0;
+    textParameters.width = 0;
+    textParameters.height = 0;
+    if (sharedSubDisplaySetupRequested != 0) {
+        Msg_GetString(messageId, &textParameters.encodedText, &textParameters.textMetadata);
     } else {
-        t[1] = 0;
-        EventScript_ReadSelectedMessageRecord(t);
-        if (t[1] == 0) {
-            Msg_GetString(0xbb8, &s.f8, &s.f14);
+        selectedMessageRecord[1] = 0;
+        EventScript_ReadSelectedMessageRecord(selectedMessageRecord);
+        if (selectedMessageRecord[1] == 0) {
+            Msg_GetString(0xbb8, &textParameters.encodedText, &textParameters.textMetadata);
         } else {
-            s.f8 = t[1];
-            s.f14 = t[2];
+            textParameters.encodedText = (u8 *)selectedMessageRecord[1];
+            textParameters.textMetadata = selectedMessageRecord[2];
         }
     }
-    s.fc = 0;
-    s.fd = 0;
-    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76d == 1) {
-        s.f10 = 5;
+    textParameters.glyphAdvanceReduction = 0;
+    textParameters.unused_0d = 0;
+    if (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.archiveVariant == 1) {
+        textParameters.fontPaletteEntryIndex = 5;
     } else {
-        s.f10 = 1;
+        textParameters.fontPaletteEntryIndex = 1;
     }
-    s.f18 = a;
-    gMenuGraphicsLowerSubDisplayTextObjectId.fc = Obj_CreateTileText(&s);
+    textParameters.bgIndex = bgIndex;
+    gMenuGraphicsLowerSubDisplayTextObjectId.messageLineTextObjectId = Obj_CreateTileText(&textParameters);
 }

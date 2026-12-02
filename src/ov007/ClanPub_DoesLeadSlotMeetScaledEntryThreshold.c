@@ -1,18 +1,18 @@
-#include "types.h"
+#include "entry_data.h"
+#include "clan_pub.h"
 
-extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
-extern u32 ClanPub_GetEvaluationGroupMultiplier(u32 a, u32 id, s32 flag);
-extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u8 *b);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 unit, u32 entryId, s32 flag);
+extern float ClanPub_GetEvaluationGroupMultiplier(u32 unit, u32 entryId, s32 flag);
+extern u16 ClanPub_GetEntryEvaluationScale(MenuEntryDefinition *entryMetadata, u8 *scaleColumn);
 
-BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(u32 *a, u32 id)
+BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(ClanPubSlotEvaluation *leadSlotEvaluation, u32 entryId)
 {
-    u8 *p;
-    u32 x, y;
-    p = SystemData_GetMenuEntryDefinition(id);
-    x = ClanPub_CalculateAdjustedGrowthStage(a[0], id, 1);
-    y = Unit_GetProperty(a[0], 0x10);
-    ClanPub_GetEvaluationGroupMultiplier(a[0], id, 1);
-    return x + y >= (u32)((s32)p[2] * (s32)ClanPub_GetEntryEvaluationScale(p, (u8 *)1) / 100);
+    MenuEntryDefinition *entryDefinition;
+    u32 adjustedGrowthStage, y;
+    entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    adjustedGrowthStage = ClanPub_CalculateAdjustedGrowthStage(leadSlotEvaluation->unit, entryId, 1);
+    y = Unit_GetProperty(leadSlotEvaluation->unit, 0x10);
+    ClanPub_GetEvaluationGroupMultiplier(leadSlotEvaluation->unit, entryId, 1);
+    return adjustedGrowthStage + y >= (u32)((s32)entryDefinition->unk_02 * (s32)ClanPub_GetEntryEvaluationScale(entryDefinition, (u8 *)1) / 100);
 }

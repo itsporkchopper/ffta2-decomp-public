@@ -1,0 +1,8 @@
+# fixture: dispatch
+# Appended to the dispatch fixture at frame 8600 (the destination list
+# with the party, the Dispatch row focused). Click the Dispatch row (A:
+# "Dispatch this party?", window state 6).
+8600 dumpref 02142960 7c 1 expect:05
+8610 pointer 180 124
+8612 pointer -
+8700 dumpref 02142960 7c 1 expect:06

@@ -4,10 +4,10 @@ extern void BattleMenu_CopyChoiceResult(void *);
 
 s32 EventScript_QueryBattleChoiceSixParameter(void)
 {
-    s32 b[4];
-    s32 r;
-    BattleMenu_CopyChoiceResult(b);
-    r = b[1];
-    if (b[0] != 0x10000006) r = 0;
-    return r;
+    s32 choiceResult[4];
+    s32 choiceResultArgument;
+    BattleMenu_CopyChoiceResult(choiceResult);
+    choiceResultArgument = choiceResult[1];
+    if (choiceResult[0] != 0x10000006) choiceResultArgument = 0;
+    return choiceResultArgument;
 }

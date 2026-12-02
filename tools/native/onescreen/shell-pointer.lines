@@ -1,0 +1,21 @@
+# Appended to the shell fixture (quest movie, empty save) at frame 1920:
+# name entry is taking input with the default name in the slots, keyboard focused.
+# gNameEntryWindow +0x84: state, mode, layout, variant (+0x88 focus).
+1920 dumpref 021375c8 84 4 expect:02000000
+# Click the third layout tab: the view taps the game's tab rect; layout 2.
+1930 pointer 367 112
+1932 pointer -
+1960 dumpref 021375c8 84 4 expect:02000200
+# Click the first key (row 0, column 0) of that layout: a tap on the stock cell.
+1970 pointer 193 155
+1972 pointer -
+2000 dumpref 021375c8 88 1 expect:00
+# Click Done: the confirmation opens (state 3).
+2010 pointer 436 220
+2012 pointer -
+2040 dumpref 021375c8 84 1 expect:03
+# Click Yes in the modal: the view steps the cursor to it and confirms;
+# the window closes (state 4).
+2050 pointer 300 171
+2052 pointer -
+2070 dumpref 021375c8 84 1 expect:04

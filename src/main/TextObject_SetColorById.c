@@ -3,14 +3,14 @@
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x11a]; s16 f124; } N;
 extern N *gTextObjectLists;
 
-void TextObject_SetColorById(s32 id, s16 v)
+void TextObject_SetColorById(s32 textObjectId, s16 v)
 {
     N *n;
-    if (id == -1) return;
+    if (textObjectId == -1) return;
     n = gTextObjectLists;
     goto cond;
 body:
-    if (id == n->id) {
+    if (textObjectId == n->id) {
         n->f124 = v;
         return;
     }

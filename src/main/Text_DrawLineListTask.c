@@ -1,32 +1,32 @@
 #include "types.h"
 
-typedef struct N {
-    struct N *next;
+typedef struct TextLineNode {
+    struct TextLineNode *next;
     u8 pad[0xc];
-    u8 f10[0x1c];
-    u8 f2c;
-} N;
+    u8 drawParameters[0x1c];
+    u8 alpha;
+} TextLineNode;
 
 typedef struct {
-    N *head;
-} L;
+    TextLineNode *head;
+} TextLineListHead;
 
 typedef struct {
     u8 pad[8];
-    L *l;
-} O;
+    TextLineListHead *lineList;
+} TextLineDrawTask;
 
-extern void Text_DrawLine(void *p);
+extern void Text_DrawLine(void *drawParameters);
 
-void Text_DrawLineListTask(O *o)
+void Text_DrawLineListTask(TextLineDrawTask *task)
 {
-    N *n = o->l->head;
+    TextLineNode *node = task->lineList->head;
     goto cond;
 body:
-    if (n->f2c > 1) {
-        Text_DrawLine(n->f10);
+    if (node->alpha > 1) {
+        Text_DrawLine(node->drawParameters);
     }
-    n = n->next;
+    node = node->next;
 cond:
-    if (n != 0) goto body;
+    if (node != 0) goto body;
 }

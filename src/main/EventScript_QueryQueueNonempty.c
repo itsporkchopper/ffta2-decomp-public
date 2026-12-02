@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void EventScript_IsQueueCountNonzero(void);
+extern s32 EventScript_IsQueueCountNonzero(void);
 
-void EventScript_QueryQueueNonempty(void)
+s32 EventScript_QueryQueueNonempty(void)
 {
-    EventScript_IsQueueCountNonzero();
+    return EventScript_IsQueueCountNonzero();
 }

@@ -1,10 +1,8 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *CharaMake_GetChoiceResultData(s32 idx)
+CharaMakeChoiceResultData *CharaMake_GetChoiceResultData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(44);
+    CharaMakeChoiceResultData *t = SystemData_GetTable(SYSTEM_DATA_CHARA_MAKE_CHOICE_RESULT);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *CharaMake_GetChoiceResultData(s32 idx)
     } else if (idx > 26) {
         idx = 26;
     }
-    return t + (idx) * 16;
+    return &t[idx];
 }

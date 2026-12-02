@@ -47,6 +47,8 @@ class AssemblyRenameTest(unittest.TestCase):
         self.renames.write_text("func_02000010 OS_First\nOS_First OS_Final\n" + other_pairs)
         asm = self.root / "src/main/caller space.s"
         asm.write_bytes(b"    bl func_02000010\r\nfunc_02000010_local\r\n")
+        header = self.root / "include/shared.h"
+        header.write_bytes(b"void func_02000010(void);\n")
         comment = self.root / "src/main/comment.s"
         comment.write_bytes(b"; \xc3\xa9func_02000010\n")
         config = self.config / "symbols.txt"
@@ -55,6 +57,7 @@ class AssemblyRenameTest(unittest.TestCase):
             self.assertEqual(result.returncode, 17, result.stdout + result.stderr)
             self.assertEqual(asm.read_bytes(), b"    bl OS_Final\r\nfunc_02000010_local\r\n")
             self.assertEqual(comment.read_bytes(), b"; \xc3\xa9OS_Final\n")
+            self.assertEqual(header.read_bytes(), b"void OS_Final(void);\n")
             self.assertIn("OS_Final kind:function", config.read_text())
 
     def test_apply_renames_assembly_files_and_references(self):
@@ -70,6 +73,8 @@ class AssemblyRenameTest(unittest.TestCase):
         thumb.write_text("    EXPORT func_02000020\nfunc_02000020\n    bx lr\n")
         caller = self.root / "src/main/caller.s"
         caller.write_text("    IMPORT func_02000010\n    bl func_02000010\n")
+        header = self.root / "include/shared.h"
+        header.write_text("void func_02000010(void);\nextern u32 data_02100000;\n")
         delinks = self.config / "delinks.txt"
         delinks.write_text("src/main/func_02000010.s\nsrc/main/func_02000020.thumb.s\n")
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
@@ -91,6 +96,8 @@ class AssemblyRenameTest(unittest.TestCase):
         self.assertEqual((thumb.parent / "OS_Second.thumb.s").read_text(),
                          "    EXPORT OS_Second\nOS_Second\n    bx lr\n")
         self.assertEqual(caller.read_text(), "    IMPORT OS_First\n    bl OS_First\n")
+        # Removing include/ from the rewrite scan must leave this failing.
+        self.assertEqual(header.read_text(), "void OS_First(void);\nextern u32 gAssemblyData;\n")
         self.assertEqual(delinks.read_text(), "src/main/OS_First.s\nsrc/main/OS_Second.thumb.s\n")
         self.assertEqual(self.renames.read_text(),
                          "func_02000010 OS_First\nfunc_02000020 OS_Second\n"

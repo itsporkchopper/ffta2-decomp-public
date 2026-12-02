@@ -6,35 +6,35 @@ u32 gResourceLoadEntryDataPayloads[2];
 extern u8 gEntryDataRomIndexPath[];
 extern u8 gEntryDataPakPath[];
 extern void ResourceLoad_ReleaseEntryDataPair(void);
-extern u32 UiResource_LoadFileByMode(u8 *a, s32 b, s32 c);
-extern u32 *FileEntry_LoadPackedAllocatedByMode(u32 h, u8 *name, u32 idx, u32 d, s32 e, s32 f);
+extern u32 UiResource_LoadFileByMode(u8 *path, s32 heapId, s32 mode);
+extern u32 *FileEntry_LoadPackedAllocatedByMode(u32 packedIndexAddress, u8 *name, u32 idx, u32 heapId, s32 mode, s32 queuePartition);
 extern void Mem_Free(u32);
 
-void ResourceLoad_BeginEntryDataPairLoads(u32 a, u32 b)
+void ResourceLoad_BeginEntryDataPairLoads(u32 entryPairIndex, u32 heapId)
 {
-    u32 s = (u16)(a << 1);
-    u32 h;
+    u32 entryBaseIndex = (u16)(entryPairIndex << 1);
+    u32 packedIndexAddress;
     s32 i;
-    u8 *nm;
+    u8 *entryName;
 
     ResourceLoad_ReleaseEntryDataPair();
-    h = UiResource_LoadFileByMode(gEntryDataRomIndexPath, 7, 0);
+    packedIndexAddress = UiResource_LoadFileByMode(gEntryDataRomIndexPath, 7, 0);
     i = 0;
-    nm = gEntryDataPakPath;
+    entryName = gEntryDataPakPath;
     goto cond;
 body:
     {
-        u32 *p = FileEntry_LoadPackedAllocatedByMode(h, nm, i + s, b, 1, 1);
-        gResourceLoadEntryDataPayloads[i] = p[4];
-        gResourceLoadEntryDataFileHandles[i] = (u32)p;
+        u32 *loadedEntry = FileEntry_LoadPackedAllocatedByMode(packedIndexAddress, entryName, i + entryBaseIndex, heapId, 1, 1);
+        gResourceLoadEntryDataPayloads[i] = loadedEntry[4];
+        gResourceLoadEntryDataFileHandles[i] = (u32)loadedEntry;
         i++;
     }
 cond:
     if (i < 2) goto body;
-    if (h == 0) {
+    if (packedIndexAddress == 0) {
         return;
     }
-    Mem_Free(h);
+    Mem_Free(packedIndexAddress);
 }
 
 extern void FileEntry_Close(u32);
@@ -61,19 +61,19 @@ extern s32 FileEntry_IsDone(u32);
 
 s32 ResourceLoad_PollEntryDataPairLoads(void)
 {
-    s32 i = 0;
+    s32 fileHandleIndex = 0;
     goto cond;
 body:
-    if (gResourceLoadEntryDataFileHandles[i] != 0) {
-        if (FileEntry_IsDone(gResourceLoadEntryDataFileHandles[i]) == 0) {
+    if (gResourceLoadEntryDataFileHandles[fileHandleIndex] != 0) {
+        if (FileEntry_IsDone(gResourceLoadEntryDataFileHandles[fileHandleIndex]) == 0) {
             return 0;
         }
-        FileEntry_Close(gResourceLoadEntryDataFileHandles[i]);
-        gResourceLoadEntryDataFileHandles[i] = 0;
+        FileEntry_Close(gResourceLoadEntryDataFileHandles[fileHandleIndex]);
+        gResourceLoadEntryDataFileHandles[fileHandleIndex] = 0;
     }
-    i++;
+    fileHandleIndex++;
 cond:
-    if (i < 2) goto body;
+    if (fileHandleIndex < 2) goto body;
     return 1;
 }
 

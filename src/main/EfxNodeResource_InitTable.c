@@ -1,15 +1,13 @@
-#include "types.h"
+#include "efx_node.h"
 
-typedef struct G { void *buf; } G;
-extern G *gEfxCurrentNodeResourceTableSlot;
-extern void *Mem_AllocByCategory(s32 a, s32 b);
+extern void *Mem_AllocByCategory(s32 signedSize, s32 category);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 void EfxNodeResource_InitTable(void)
 {
-    G *tableState;
-    void *resourceTable = Mem_AllocByCategory(0x200, 0);
+    EfxNodeResourceTableView *tableState;
+    EfxNodeResource **resourceTable = Mem_AllocByCategory(0x200, 0);
     tableState = gEfxCurrentNodeResourceTableSlot;
-    tableState->buf = resourceTable;
-    MI_CpuFill8(gEfxCurrentNodeResourceTableSlot->buf, 0, 0x200);
+    tableState->resources = resourceTable;
+    MI_CpuFill8(gEfxCurrentNodeResourceTableSlot->resources, 0, 0x200);
 }

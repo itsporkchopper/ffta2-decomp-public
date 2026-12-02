@@ -2,7 +2,7 @@
 typedef struct { u8 pad[8]; void *renderer; } T;
 typedef struct { u8 pad[0x10c]; s32 paletteAddress; T *drawTask; T *loadTask; } S;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern T *Task_Create(s32 a, void *fn, s32 b, s32 c);
+extern T *Task_Create(s32 heapId, void *entryPoint, s32 stackByteCount, s32 taskId);
 extern void ItemIconRenderer_LoadTask(void *);
 extern void ItemIconRenderer_DrawTask(void *);
 void ItemIconRenderer_Init(S *renderer)

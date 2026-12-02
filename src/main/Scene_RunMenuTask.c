@@ -1,54 +1,53 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
+#include "save_data.h"
 
-typedef struct { u8 pad[0x11]; u8 f11; } Q;
-typedef struct { u8 pad[0x48]; s32 f48; } R;
-extern R *Scene_GetRuntimeTaskTable(void *);
+
 extern s32 Obj_RunSceneMenuChoiceList(void *, s32);
 extern void Scene_RunBattleStartTextSequenceAndWait(void *);
 extern s32 SaveMenu_RunSceneSaveSequence(void *);
-extern Q *SaveData_GetSceneLoadParameters(void);
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
 extern s32 Scene_RunQueuedActionConfirmation(void *);
 extern s32 Scene_RunActionFourteenConfirmation(void *);
 extern void System_RunOptionsMenu(void *);
 extern void Scene_RunPartyMenuAndWait(void *);
 
-void Scene_RunMenuTask(void *a)
+void Scene_RunMenuTask(void *task)
 {
-    R *r;
-    s32 go;
-    s32 v;
+    SceneRuntimeTaskControl *runtimeTaskTable;
+    s32 keepRunning;
+    s32 selectedChoice;
     s32 z1, z2, z3;
-    r = Scene_GetRuntimeTaskTable(a);
-    z1 = z2 = z3 = v = 0;
-    go = 1;
+    runtimeTaskTable = Scene_GetRuntimeTaskTable();
+    z1 = z2 = z3 = selectedChoice = 0;
+    keepRunning = 1;
     goto cond;
 body:
-    v = Obj_RunSceneMenuChoiceList(a, v);
-    switch (v) {
+    selectedChoice = Obj_RunSceneMenuChoiceList(task, selectedChoice);
+    switch (selectedChoice) {
     case -1:
-        go = z3;
+        keepRunning = z3;
         break;
     case 0:
-        Scene_RunBattleStartTextSequenceAndWait(a);
+        Scene_RunBattleStartTextSequenceAndWait(task);
         break;
     case 1:
-        if (SaveMenu_RunSceneSaveSequence(a) == 0) go = z2;
+        if (SaveMenu_RunSceneSaveSequence(task) == 0) keepRunning = z2;
         break;
     case 2:
-        if (SaveData_GetSceneLoadParameters()->f11 != 0) {
-            if (Scene_RunQueuedActionConfirmation(a) == 0) go = z1;
+        if (SaveData_GetSceneLoadParameters()->queuedActionMode != 0) {
+            if (Scene_RunQueuedActionConfirmation(task) == 0) keepRunning = z1;
         } else {
-            if (Scene_RunActionFourteenConfirmation(a) == 0) go = 0;
+            if (Scene_RunActionFourteenConfirmation(task) == 0) keepRunning = 0;
         }
         break;
     case 3:
-        System_RunOptionsMenu(a);
+        System_RunOptionsMenu(task);
         break;
     case 4:
-        Scene_RunPartyMenuAndWait(a);
+        Scene_RunPartyMenuAndWait(task);
         break;
     }
 cond:
-    if (go != 0) goto body;
-    r->f48 = 0;
+    if (keepRunning != 0) goto body;
+    runtimeTaskTable->taskHandles[SCENE_TASK_MENU_OR_SAVE_WRITE] = 0;
 }

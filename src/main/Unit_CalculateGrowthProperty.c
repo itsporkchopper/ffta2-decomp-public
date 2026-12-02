@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern u32 Rand_NextU32(s32 x);
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern s32 Unit_GetDataProperty(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 unit, s32 n);
+extern s32 Unit_GetDataProperty(s32 unit, s32 n);
 
-s32 Unit_CalculateGrowthProperty(s32 unit, s32 sel, s32 initialDataProperty, s32 growthDataProperty, s32 mn, s32 mx)
+s32 Unit_CalculateGrowthProperty(s32 unit, s32 sel, s32 initialDataProperty, s32 growthDataProperty, s32 minimumValue, s32 maximumValue)
 {
     s32 base;
     s32 scaledIncrement;
@@ -51,11 +51,11 @@ s32 Unit_CalculateGrowthProperty(s32 unit, s32 sel, s32 initialDataProperty, s32
         scaledIncrement += t;
         base += scaledIncrement / 10;
     }
-    if (base > mx) {
-        base = mx;
+    if (base > maximumValue) {
+        base = maximumValue;
     }
-    if (base < mn) {
-        base = mn;
+    if (base < minimumValue) {
+        base = minimumValue;
     }
     return base;
 }

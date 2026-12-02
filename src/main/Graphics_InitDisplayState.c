@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void Graphics_ConfigureDisplayLayout(u32 a);
+extern void Graphics_ConfigureDisplayLayout(u32 layoutMode);
 extern void G3X_Init(void);
 extern void G3X_SetFog(u32 a, u32 b, u32 c, u32 d);
-extern void G3X_SetClearColor(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void G3X_SetClearColor(u32 color, u32 alpha, u16 depth, u32 polygonId, u32 fogEnabled);
 extern u32 Graphics_GetProjectionMatrixStorage(void);
-extern void G3i_PerspectiveW_(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
+extern void G3i_PerspectiveW_(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 buf);
 
 void Graphics_InitDisplayState(void)
 {

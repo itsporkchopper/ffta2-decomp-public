@@ -1,62 +1,59 @@
-#include "types.h"
-typedef struct { u8 pad[4]; u16 h4; } A;
-typedef struct { u8 pad[0x20]; u32 lo : 21; u32 f : 1; } B;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } V;
-extern A *SystemData_GetAbilityVisualEntry(u32 h);
-extern B *AbilityData_GetRecord(u32 h);
-extern u32 UnitActor_ResolveActionAnimation(u8 *o, s32 op, u32 id, u8 mode, u16 *a, u16 *b);
-extern u8 *UnitActor_GetUnit(u8 *o);
-extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
-extern void UnitActor_PreloadAnimation(u32 a, u8 *o, u32 r, s32 z);
-extern s32 UnitActor_RequestCachedAnimationLayerChangeDefault(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
-extern s32 UnitActor_RequestCachedAnimationLayerChange(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z, s32 y, s32 x);
-extern void UnitActor_SetCachedAnimationLayerItemPaletteOffset(u8 *o, u32 r, u32 id, s32 i, BOOL f);
-u32 UnitActor_PrepareWeaponAnimationLayers(u32 a, u8 *o, u32 id, u16 k, u16 h, u8 mode, s32 flag, V *v)
+#include "ability_data.h"
+#include "unit_actor.h"
+typedef struct { u8 pad[0xc]; void (*yield)(s32); } TaskYieldPrefixView;
+extern u32 UnitActor_ResolveActionAnimation(u8 *actor, s32 animationSelector, u32 itemId, u8 mode, u16 *layerResourceIdOut, u16 *layerAnimationIdOut);
+extern u8 *UnitActor_GetUnit(u8 *actor);
+extern u32 Unit_ResolveSpriteResource(u32 unit, s32 overrideFlag11);
+extern void UnitActor_PreloadAnimation(u32 manager, u8 *actor, u32 animationId, s32 z);
+extern s32 UnitActor_RequestCachedAnimationLayerChangeDefault(u32 manager, u8 *actor, s32 layerIndex, u32 cachedAnimationId, u32 replacementResourceId, u32 replacementAnimationId, s32 z);
+extern s32 UnitActor_RequestCachedAnimationLayerChange(u32 self, u8 *actor, s32 layerIndex, u32 cachedAnimationId, u32 replacementResourceId, u32 replacementAnimationId, s32 z, s32 y, s32 x);
+extern void UnitActor_SetCachedAnimationLayerItemPaletteOffset(u8 *actor, u32 animationId, u32 itemId, s32 i, BOOL f);
+u32 UnitActor_PrepareWeaponAnimationLayers(u32 actorManager, u8 *unitActor, u32 primaryItemId, u16 secondaryWeaponId, u16 abilityId, u8 animationVariant, s32 useSecondaryWeaponLayers, TaskYieldPrefixView *yieldTask)
 {
-    u16 b1;
-    u16 b2;
-    u16 b3;
-    u16 b4;
-    u32 r;
-    s32 op;
-    op = SystemData_GetAbilityVisualEntry(h)->h4;
-    if (op == 0xffff) {
-        if (AbilityData_GetRecord(h)->f && flag != 0) op = 0xfffd;
+    u16 resolvedLayerResourceId;
+    u16 resolvedLayerAnimationId;
+    u16 primaryLayerResourceId;
+    u16 primaryLayerAnimationId;
+    u32 animationId;
+    s32 animationSelector;
+    animationSelector = SystemData_GetAbilityVisualEntry(abilityId)->weaponAnimationOperation;
+    if (animationSelector == 0xffff) {
+        if (AbilityData_GetRecord(abilityId)->flags.bits.flag21 && useSecondaryWeaponLayers != 0) animationSelector = 0xfffd;
     }
-    if (flag != 0) {
-        r = UnitActor_ResolveActionAnimation(o, op, k, mode, &b1, &b2);
+    if (useSecondaryWeaponLayers != 0) {
+        animationId = UnitActor_ResolveActionAnimation(unitActor, animationSelector, secondaryWeaponId, animationVariant, &resolvedLayerResourceId, &resolvedLayerAnimationId);
     } else {
-        r = UnitActor_ResolveActionAnimation(o, op, id, mode, &b1, &b2);
+        animationId = UnitActor_ResolveActionAnimation(unitActor, animationSelector, primaryItemId, animationVariant, &resolvedLayerResourceId, &resolvedLayerAnimationId);
     }
-    if ((u16)(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
-        if (r == 0x36) r = 7;
+    if ((u16)(Unit_ResolveSpriteResource((u32)UnitActor_GetUnit(unitActor), 0) + 0xff86) <= 1) {
+        if (animationId == 0x36) animationId = 7;
     }
-    if (r == 0xff) goto end;
-    UnitActor_PreloadAnimation(a, o, r, 0);
-    if (id == 0 || b1 == 0) goto end;
-    if (flag != 0) {
-        UnitActor_ResolveActionAnimation(o, op, id, mode, &b3, &b4);
+    if (animationId == 0xff) goto end;
+    UnitActor_PreloadAnimation(actorManager, unitActor, animationId, 0);
+    if (primaryItemId == 0 || resolvedLayerResourceId == 0) goto end;
+    if (useSecondaryWeaponLayers != 0) {
+        UnitActor_ResolveActionAnimation(unitActor, animationSelector, primaryItemId, animationVariant, &primaryLayerResourceId, &primaryLayerAnimationId);
 w1:
-        if (UnitActor_RequestCachedAnimationLayerChange(a, o, 1, r, b3, b4, 0, 1, 1) == 0) {
-            v->cb(1);
+        if (UnitActor_RequestCachedAnimationLayerChange(actorManager, unitActor, 1, animationId, primaryLayerResourceId, primaryLayerAnimationId, 0, 1, 1) == 0) {
+            yieldTask->yield(1);
             goto w1;
         }
-        UnitActor_SetCachedAnimationLayerItemPaletteOffset(o, r, id, 1, (*(u16 *)(o + 0xda) & 4) != 0);
-        if (b3 == b1) goto end;
+        UnitActor_SetCachedAnimationLayerItemPaletteOffset(unitActor, animationId, primaryItemId, 1, (((UnitActor *)unitActor)->flags & 4) != 0);
+        if (primaryLayerResourceId == resolvedLayerResourceId) goto end;
 w2:
-        if (UnitActor_RequestCachedAnimationLayerChange(a, o, 2, r, b1, b2, 0, 1, 1) == 0) {
-            v->cb(1);
+        if (UnitActor_RequestCachedAnimationLayerChange(actorManager, unitActor, 2, animationId, resolvedLayerResourceId, resolvedLayerAnimationId, 0, 1, 1) == 0) {
+            yieldTask->yield(1);
             goto w2;
         }
-        UnitActor_SetCachedAnimationLayerItemPaletteOffset(o, r, k, 2, (*(u16 *)(o + 0xda) & 4) != 0);
+        UnitActor_SetCachedAnimationLayerItemPaletteOffset(unitActor, animationId, secondaryWeaponId, 2, (((UnitActor *)unitActor)->flags & 4) != 0);
     } else {
 w3:
-        if (UnitActor_RequestCachedAnimationLayerChangeDefault(a, o, 1, r, b1, b2, 0) == 0) {
-            v->cb(1);
+        if (UnitActor_RequestCachedAnimationLayerChangeDefault(actorManager, unitActor, 1, animationId, resolvedLayerResourceId, resolvedLayerAnimationId, 0) == 0) {
+            yieldTask->yield(1);
             goto w3;
         }
-        UnitActor_SetCachedAnimationLayerItemPaletteOffset(o, r, id, 1, (*(u16 *)(o + 0xda) & 4) != 0);
+        UnitActor_SetCachedAnimationLayerItemPaletteOffset(unitActor, animationId, primaryItemId, 1, (((UnitActor *)unitActor)->flags & 4) != 0);
     }
 end:
-    return r;
+    return animationId;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct S {
+typedef struct NnsArcStreamPlayerView {
     u8 pad0[0xe8];
     u8 sub[0x28];
     s32 f0 : 1;
@@ -18,30 +18,30 @@ typedef struct S {
     s32 w158;
     s32 w15c;
     u8 pad160[8];
-    void (*fn168)(struct S *);
+    void (*shutdownCallback)(struct NnsArcStreamPlayerView *);
     u32 w16c;
-    void (*fn170)(struct S *);
-} S;
+    void (*fn170)(struct NnsArcStreamPlayerView *);
+} NnsArcStreamPlayerView;
 
 
 extern struct { u32 w0; u8 *p; } gNnsArchiveStreamPrepareThreadLookupBase;
 extern u8 gNnsArchiveStreamThreadCommandList[];
-extern void NnsArcStream_ReleaseChannels(S *o);
-extern void NnsArcStream_RemovePlayerCommands(void *a, S *o);
-extern void NnsArcStream_ReleasePlayer(S *o);
+extern void NnsArcStream_ReleaseChannels(NnsArcStreamPlayerView *o);
+extern void NnsArcStream_RemovePlayerCommands(void *a, NnsArcStreamPlayerView *o);
+extern void NnsArcStream_ReleasePlayer(NnsArcStreamPlayerView *o);
 
-void NnsArcStream_ShutdownPlayer(S *o)
+void NnsArcStream_ShutdownPlayer(NnsArcStreamPlayerView *player)
 {
-    u8 *g;
-    if (!o->f0) {
+    u8 *prepareThreadBase;
+    if (!player->f0) {
         return;
     }
-    NnsArcStream_ReleaseChannels(o);
-    o->fn168(o);
-    NnsArcStream_RemovePlayerCommands(gNnsArchiveStreamThreadCommandList, o);
-    g = gNnsArchiveStreamPrepareThreadLookupBase.p;
-    if (g != 0) {
-        NnsArcStream_RemovePlayerCommands(g + 0x4e0, o);
+    NnsArcStream_ReleaseChannels(player);
+    player->shutdownCallback(player);
+    NnsArcStream_RemovePlayerCommands(gNnsArchiveStreamThreadCommandList, player);
+    prepareThreadBase = gNnsArchiveStreamPrepareThreadLookupBase.p;
+    if (prepareThreadBase != 0) {
+        NnsArcStream_RemovePlayerCommands(prepareThreadBase + 0x4e0, player);
     }
-    NnsArcStream_ReleasePlayer(o);
+    NnsArcStream_ReleasePlayer(player);
 }

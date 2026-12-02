@@ -1,20 +1,15 @@
-#include "types.h"
+#include "unit.h"
 
-extern u32 ItemData_IsWeapon(u32 a);
+extern u32 ItemData_IsWeapon(u32 itemId);
 
-typedef struct {
-    u8 pad[0x44];
-    u16 tab[5];
-} O;
-
-void Unit_ClearEquippedWeapons(O *o)
+void Unit_ClearEquippedWeapons(Unit *unit)
 {
     u32 i;
     i = 0;
     goto cond;
 body:
-    if (ItemData_IsWeapon(o->tab[i]) != 0) {
-        o->tab[i] = 0;
+    if (ItemData_IsWeapon(unit->equippedItemIds[i]) != 0) {
+        unit->equippedItemIds[i] = 0;
     }
     i++;
 cond:

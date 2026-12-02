@@ -3,7 +3,7 @@
 typedef struct {
     u8 pad[0xc];
     u16 hc;
-} H;
+} PairedRectListView;
 
 typedef struct {
     u8 pad[0x85];
@@ -13,25 +13,25 @@ typedef struct {
     s32 f98_6 : 1;
     u32 f98_r : 25;
     u32 f9c;
-    H *fa0;
-} O;
+    PairedRectListView *pairedRectList;
+} UnitFaceTextureView;
 
-extern void UiTexture_DrawPairedRectList(H *h, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void UiTexture_DrawPairedRectList(PairedRectListView *h, u32 x, u32 y, u32 depthValue, u32 unused, u32 renderContextAddress);
 
-void UiWindow_DrawUnitFaceTexture(O *o, u32 a, u32 b, u32 c, u32 d, u32 e)
+void UiWindow_DrawUnitFaceTexture(UnitFaceTextureView *faceTexture, u32 x, u32 y, u32 depthValue, u32 unused, u32 renderContextAddress)
 {
-    H *h;
+    PairedRectListView *pairedRectList;
 
-    if (o == 0 || (h = o->fa0) == 0) {
+    if (faceTexture == 0 || (pairedRectList = faceTexture->pairedRectList) == 0) {
         return;
     }
-    if (o->f98_6 != 0) {
+    if (faceTexture->f98_6 != 0) {
         return;
     }
-    if (o->b85 == 0) {
-        h->hc &= ~0x8000;
+    if (faceTexture->b85 == 0) {
+        pairedRectList->hc &= ~0x8000;
     } else {
-        h->hc |= 0x8000;
+        pairedRectList->hc |= 0x8000;
     }
-    UiTexture_DrawPairedRectList(o->fa0, a, b, c, d, e);
+    UiTexture_DrawPairedRectList(faceTexture->pairedRectList, x, y, depthValue, unused, renderContextAddress);
 }

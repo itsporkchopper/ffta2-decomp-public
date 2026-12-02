@@ -1,6 +1,4 @@
-#include "types.h"
-
-extern void EfxNode_ReleaseAll(void);
+#include "efx_node.h"
 
 void Efx_ReleaseCurrentNodes(void)
 {

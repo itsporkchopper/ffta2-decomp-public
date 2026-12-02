@@ -1,7 +1,7 @@
-#include "types.h"
+#include "battle_context.h"
+#include "script_vm.h"
 typedef struct { u32 f0, f4, f8; void (*waitCallback)(u32); } BattleMapObjectWaitContextView;
-typedef struct { u32 unit, mapObjectEntry, queriedValue, operationOutcomeFlags; u16 displacementAnimationId, stateAnimationId; u8 b14, deferredHidePending; u8 pad16[2]; u8 unitFlagAdditionBits[12]; u8 unitFlagRemovalBits[12]; } BattleMapObjectInteractionRecord;
-typedef struct { u32 f0; } L;
+typedef struct { u32 unit, mapObjectEntry, queriedValue, operationOutcomeFlags; u16 displacementAnimationId, stateAnimationId; u8 reraiseStatusSet, deferredHidePending; u8 pad16[2]; u8 unitFlagAdditionBits[12]; u8 unitFlagRemovalBits[12]; } BattleMapObjectInteractionRecord;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 *Battle_GetUnitTable(void);
 extern u32 Unit_GetProperty(u32, u32);
@@ -10,10 +10,10 @@ extern u32 BattleMapObject_FindFirstEntryAtTile(u32, u32, u32);
 extern u32 BattleMapObject_FindNextEntryAtTile(u32, u32, u32);
 extern s32 BattleMapObject_PassesUnitInteractionFilter(u32);
 extern void UnitActor_RequestStatusIconFadeOut(void);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern void BattleCalc_AcquireRuntime(void *);
 extern s32 BattleCalc_IsRuntimeReady(void *);
-extern u32 Unit_IsFlagFiveSet(u32);
+extern u32 Unit_IsReraiseStatusSet(u32);
 extern u32 Unit_GetDisplacementAnimationId(u32);
 extern u32 BattleMapObject_GetTileData(u32);
 extern u32 BattleCalc_CallFunction(void *, s32, u32, const void *, ...);
@@ -24,7 +24,7 @@ extern void *BattleMapObject_UnlinkEntry(u32, u32);
 extern void BattleMapObject_TryClearTileData(void *);
 extern void BattleMapObject_ReindexGroupEntries(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
-extern s32 Unit_TestStateFlagOne(u32);
+extern s32 Unit_TestKoStatus(u32);
 extern s32 Unit_CanTriggerEquipmentRecovery(u32);
 extern void BattleCalc_Release(void *);
 extern void UnitActor_CopyDirectionAndPlacementToBattleSlot(u32);
@@ -40,20 +40,18 @@ extern void BattleVisual_RunMessageAndUnitSummaryList(u32, BattleMapObjectWaitCo
 extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
 extern void BattleVisual_EndPresentationContext(u8 *, BattleMapObjectWaitContextView *, s32, s32, s32);
-extern void ScriptVm_PushArguments(u32, const void *, ...);
-extern void ScriptVm_CallFunction(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_RequestStatusIconSelectionRebuild(void);
 extern void UnitActor_RequestStatusIconFadeIn(void);
 extern void *gBattleMapObjectTileInteractionQueryArgumentFormat;
-extern void *gBattleMapObjectTileInteractionProgramZeroArgumentFormat;
-extern void *gBattleMapObjectPostInteractionEmptyArgumentFormat;
-static inline s32 z6(u32 p) { return Unit_GetProperty(p, 6) == 0; }
-static inline s32 f20(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
-#define G(o) (*(u32 *)(Battle_GetContext() + 0xc000 + (o)))
-#define SYS (Battle_GetContext() + 0x6c + 0xc400)
-#define SYS2 (Battle_GetContext() + 0x1b8 + 0x9c00)
+extern void *gBattleMapObjectTileInteractionEffectCalcArgumentFormat;
+extern const char gBattleMapObjectPostInteractionEmptyArgumentFormat[];
+static inline s32 z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline s32 f20(u32 unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
+typedef struct { u32 f0; } L;
+#define SYS ((u8 *)&Battle_GetContext()->calcRuntime)
+#define SYS2 ((u8 *)&Battle_GetContext()->actorManager)
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -65,7 +63,7 @@ s32 BattleMapObject_ProcessUnitTileInteractions(u32 mapObjectContext, u32 reques
     u32 operationOutcomeFlags;
     u32 nextMapObjectEntry;
     s32 interactionsStarted;
-    s32 f38;
+    s32 anyReraiseStatusSet;
     u32 q;
     u32 currentUnit;
     s32 calculationRuntimeNeedsRelease;
@@ -102,7 +100,7 @@ fnx:
 fc:
     if (scanIndex < 12) goto fb;
 afterfill:
-    f38 = 0;
+    anyReraiseStatusSet = 0;
     unitIndex = 0;
     goto jc;
 jb:
@@ -130,13 +128,13 @@ qb:
         }
         interactionsStarted = 1;
     }
-    f38 = f38 | Unit_IsFlagFiveSet(currentUnit);
-    interactionRecords[interactionCount].b14 = f38;
+    anyReraiseStatusSet = anyReraiseStatusSet | Unit_IsReraiseStatusSet(currentUnit);
+    interactionRecords[interactionCount].reraiseStatusSet = anyReraiseStatusSet;
     interactionRecords[interactionCount].displacementAnimationId = Unit_GetDisplacementAnimationId(currentUnit);
     queriedValue = BattleCalc_CallFunction(SYS, 4, 0x4001, &gBattleMapObjectTileInteractionQueryArgumentFormat, currentUnit, BattleMapObject_GetTileData(q), 0);
-    operationOutcomeFlags = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionProgramZeroArgumentFormat, currentUnit, BattleMapObject_GetTileData(q), queriedValue, 0);
-    MI_CpuCopy8(Battle_GetContext() + 0x4c0 + 0xc000, interactionRecords[interactionCount].unitFlagAdditionBits, 0xc);
-    MI_CpuCopy8(Battle_GetContext() + 0xb4 + 0xc400, interactionRecords[interactionCount].unitFlagRemovalBits, 0xc);
+    operationOutcomeFlags = BattleCalc_CallFunction(SYS, 0, 0x4001, &gBattleMapObjectTileInteractionEffectCalcArgumentFormat, currentUnit, BattleMapObject_GetTileData(q), queriedValue, 0);
+    MI_CpuCopy8(Battle_GetContext()->calcRuntime.unitFlagAdditionBits, interactionRecords[interactionCount].unitFlagAdditionBits, 0xc);
+    MI_CpuCopy8(Battle_GetContext()->calcRuntime.unitFlagRemovalBits, interactionRecords[interactionCount].unitFlagRemovalBits, 0xc);
     interactionRecords[interactionCount].stateAnimationId = Unit_GetStateAnimationId(currentUnit);
     interactionRecords[interactionCount].unit = currentUnit;
     interactionRecords[interactionCount].mapObjectEntry = q;
@@ -159,7 +157,7 @@ jc:
     UnitActor_CopyDirectionAndPlacementToBattleSlot(currentUnit);
     Obj_RunDismissibleMessagePrompt(0x90e3, -1, waitContext);
     }
-    if (requestedUnit != 0 && interactionCount != 0) BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, waitContext);
+    if (requestedUnit != 0 && interactionCount != 0) BattleVisual_BeginPresentationContext((u8 *)Battle_GetContext(), 0, waitContext);
     fl = 0;
     scanIndex = 0;
     goto c3;
@@ -169,7 +167,7 @@ b3:
     BattleMapObject_ReindexGroupEntries(2);
     BattleMapObject_ReindexGroupEntries(1);
     if (Unit_TestFlagSafe(interactionRecords[scanIndex].unit, 2) != 0) goto set;
-    if (Unit_TestStateFlagOne(interactionRecords[scanIndex].unit) == 0) goto n3;
+    if (Unit_TestKoStatus(interactionRecords[scanIndex].unit) == 0) goto n3;
 set:
     fl = 1;
 n3:
@@ -187,7 +185,7 @@ c3:
         }
         deferredHidePending = BattleMapObject_RunUnitHideAndItemDrops(interactionRecords, interactionCount, 1, waitContext, &notificationHead);
     }
-    if (f38 != 0) goto l9a4;
+    if (anyReraiseStatusSet != 0) goto l9a4;
     if (Unit_CanTriggerEquipmentRecovery(requestedUnit) == 0) goto lad0;
 l9a4:
     if (calculationRuntimeNeedsRelease == 0) {
@@ -199,15 +197,15 @@ l9a4:
     scanIndex = 0;
     goto c4;
 b4:
-    if (Unit_TestStateFlagOne(interactionRecords[scanIndex].unit) == 0) goto n4;
-    if (interactionRecords[scanIndex].b14 != 0) goto do4;
+    if (Unit_TestKoStatus(interactionRecords[scanIndex].unit) == 0) goto n4;
+    if (interactionRecords[scanIndex].reraiseStatusSet != 0) goto do4;
     if (Unit_CanTriggerEquipmentRecovery(interactionRecords[scanIndex].unit) == 0) goto n4;
 do4:
     Battle_CreateAndResolveUnitAbilityActionList(interactionRecords[scanIndex].unit, 0x3b, (u16)UnitType_FindAbilityEntryIndex(0x3b, 3), 3);
-    BattleVisual_RunActionListPresentations(Battle_GetContext(), G(0x91c));
-    Battle_ReleaseActionList(G(0x91c));
-    G(0x91c) = 0;
-    if (interactionRecords[scanIndex].b14 == 0) Unit_RecordEquipmentRecoveryUse(interactionRecords[scanIndex].unit);
+    BattleVisual_RunActionListPresentations((u8 *)Battle_GetContext(), Battle_GetContext()->currentActionList);
+    Battle_ReleaseActionList(Battle_GetContext()->currentActionList);
+    Battle_GetContext()->currentActionList = 0;
+    if (interactionRecords[scanIndex].reraiseStatusSet == 0) Unit_RecordEquipmentRecoveryUse(interactionRecords[scanIndex].unit);
 n4:
     scanIndex++;
 c4:
@@ -228,13 +226,13 @@ lad0:
     }
     if (calculationRuntimeNeedsRelease != 0) BattleCalc_Release(SYS);
     if (requestedUnit != 0 && interactionCount != 0) {
-        BattleVisual_EndPresentationContext(Battle_GetContext(), waitContext, deferredHidePending, deferredHidePending, 0);
-        ScriptVm_PushArguments(G(0x910), &gBattleMapObjectPostInteractionEmptyArgumentFormat);
-        ScriptVm_CallFunction(G(0x910), 3, 1);
+        BattleVisual_EndPresentationContext((u8 *)Battle_GetContext(), waitContext, deferredHidePending, deferredHidePending, 0);
+        ScriptVm_PushArguments(Battle_GetContext()->battleScriptVm, gBattleMapObjectPostInteractionEmptyArgumentFormat);
+        ScriptVm_CallFunction(Battle_GetContext()->battleScriptVm, 3, 1);
         if (deferredHidePending != 0) {
-            BattleVisual_BeginPresentationContext(Battle_GetContext(), 0, waitContext);
+            BattleVisual_BeginPresentationContext((u8 *)Battle_GetContext(), 0, waitContext);
             BattleMapObject_RunUnitHideAndItemDrops(interactionRecords, interactionCount, 0, waitContext, &notificationHead);
-            BattleVisual_EndPresentationContext(Battle_GetContext(), waitContext, 0, 0, 1);
+            BattleVisual_EndPresentationContext((u8 *)Battle_GetContext(), waitContext, 0, 0, 1);
         }
         if (notificationHead != 0) {
             BattleVisual_RunMessageAndUnitSummaryList(notificationHead, waitContext);

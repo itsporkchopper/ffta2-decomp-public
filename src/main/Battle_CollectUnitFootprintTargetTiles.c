@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 abs(s32 a);
-extern s32 UnitList_CollectUnits(s32 listMode, s32 b, s32 *unitsOut, s32 capacity);
+extern s32 abs(s32 x);
+extern s32 UnitList_CollectUnits(s32 listMode, s32 selectionArgument, s32 *unitsOut, s32 capacity);
 extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
 extern s32 Unit_TestFlagSafe(s32 unit, s32 flagIndex);
-extern s32 Unit_HaveDifferentUnitFlagsBit0(s32 firstUnit, s32 secondUnit);
+extern s32 Unit_AreOnOpposingSides(s32 firstUnit, s32 secondUnit);
 extern s32 Unit_GetFootprintTiles(u8 *tilePairsOut, s32 unit, s32 originTileX, s32 originTileY);
 extern s32 Battle_AreTilesWithinOneStepAndHeightLimit(s32 movementSurfaceContext, s32 sourceTileX, s32 sourceTileY, s32 targetTileX, s32 targetTileY);
 extern s32 Dir_CompareDeltaDirections(s8 *firstDeltaPair, s8 *secondDeltaPair);
@@ -19,10 +19,10 @@ s32 Battle_CollectUnitFootprintTargetTiles(u8 *tilePairsOut, s32 sourceUnit, s32
     u8 *outputYByteBase;
     u8 swapDeltaXByte, swapDeltaYByte, firstDeltaXByte, firstDeltaYByte;
     s32 candidateTileX, candidateTileY;
-    s32 candidateUnitCount, targetTileCount, flag, candidateUnitIndex, matchingFootprintTileFound, r8, candidateUnit, footprintTileCount, footprintTileIndex, i, k;
+    s32 candidateUnitCount, targetTileCount, sourceTileIncluded, candidateUnitIndex, matchingFootprintTileFound, r8, candidateUnit, footprintTileCount, footprintTileIndex, i, k;
     u8 *tilePairCursor;
     candidateUnitCount = UnitList_CollectUnits(5, 0, candidateUnits, 12);
-    flag = targetTileCount = 0;
+    sourceTileIncluded = targetTileCount = 0;
     switch (footprintTargetMode) {
     case 5: case 6: case 7: case 8: case 9: case 10:
         if (tilePairsOut != 0) {
@@ -30,7 +30,7 @@ s32 Battle_CollectUnitFootprintTargetTiles(u8 *tilePairsOut, s32 sourceUnit, s32
             tilePairsOut[1] = sourceTileY;
         }
         targetTileCount++;
-        flag = 1;
+        sourceTileIncluded = 1;
     case 1: case 2: case 3: case 4:
         r8 = Unit_GetBattleSlotProperty(sourceUnit, 0x45);
         candidateUnitIndex = 0;
@@ -38,10 +38,10 @@ s32 Battle_CollectUnitFootprintTargetTiles(u8 *tilePairsOut, s32 sourceUnit, s32
     b1:
         candidateUnit = candidateUnits[candidateUnitIndex];
         if (Unit_TestFlagSafe(candidateUnit, 2) != 0) goto n1;
-        if (flag != 0) {
-            if (Unit_HaveDifferentUnitFlagsBit0(sourceUnit, candidateUnit) != 0) goto n1;
+        if (sourceTileIncluded != 0) {
+            if (Unit_AreOnOpposingSides(sourceUnit, candidateUnit) != 0) goto n1;
         } else {
-            if (Unit_HaveDifferentUnitFlagsBit0(sourceUnit, candidateUnit) == 0) goto n1;
+            if (Unit_AreOnOpposingSides(sourceUnit, candidateUnit) == 0) goto n1;
         }
         candidateTileX = Unit_GetBattleSlotProperty(candidateUnit, 0x2e) & 0xff;
         candidateTileY = Unit_GetBattleSlotProperty(candidateUnit, 0x2f) & 0xff;

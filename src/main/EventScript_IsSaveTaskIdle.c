@@ -1,8 +1,6 @@
-#include "types.h"
-
-extern struct { u8 pad[0x48]; s32 f48; } gSceneRuntimeTaskAndSharedTextureControlStorage;
+#include "scene_runtime_tasks.h"
 
 s32 EventScript_IsSaveTaskIdle(void)
 {
-    return gSceneRuntimeTaskAndSharedTextureControlStorage.f48 == 0;
+    return (s32)gSceneRuntimeTaskAndSharedTextureControlStorage.taskHandles[SCENE_TASK_MENU_OR_SAVE_WRITE] == 0;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
-extern s32 Battle_CollectRayTilesWithinHeightDifference(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 range, s32 thr, s32 ang, s32 ua, s32 ub);
-s32 Battle_CollectBidirectionalLineTiles(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 e, s32 f) {
-    s32 n;
-    n = Battle_CollectRayTilesWithinHeightDifference(out, a, (s8)x, (s8)y, dx, dy, e, f, -1, x, y);
-    return n + Battle_CollectRayTilesWithinHeightDifference(out == 0 ? 0 : out + n * 2, a, (s8)x, (s8)y, -dx, -dy, e, f, -1, x, y);
+extern s32 Battle_CollectRayTilesWithinHeightDifference(u8 *tileCoordinatesOut, s32 unit, s32 originTileX, s32 originTileY, s8 tileStepX, s8 tileStepY, s32 maximumRayStep, s32 maximumHeightDifference, s32 referenceHeight, s32 footprintOriginTileX, s32 footprintOriginTileY);
+s32 Battle_CollectBidirectionalLineTiles(u8 *tilePairsOut, s32 unit, s32 sourceTileX, s32 sourceTileY, s8 dx, s8 dy, s32 maximumRayStep, s32 maximumHeightDifference) {
+    s32 firstRayTileCount;
+    firstRayTileCount = Battle_CollectRayTilesWithinHeightDifference(tilePairsOut, unit, (s8)sourceTileX, (s8)sourceTileY, dx, dy, maximumRayStep, maximumHeightDifference, -1, sourceTileX, sourceTileY);
+    return firstRayTileCount + Battle_CollectRayTilesWithinHeightDifference(tilePairsOut == 0 ? 0 : tilePairsOut + firstRayTileCount * 2, unit, (s8)sourceTileX, (s8)sourceTileY, -dx, -dy, maximumRayStep, maximumHeightDifference, -1, sourceTileX, sourceTileY);
 }

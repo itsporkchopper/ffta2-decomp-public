@@ -1,24 +1,19 @@
 #pragma opt_lifetimes off
-#include "types.h"
-
-typedef struct SpriteAnimDrawListNodeView { struct SpriteAnimDrawListNodeView *next; } SpriteAnimDrawListNodeView;
-typedef struct {
-    u8 pad[0x5fa4]; SpriteAnimDrawListNodeView *activeAnimations; u32 managerFlags; u8 p1[8]; u32 positionUpdateCallback; u8 p2[0x10]; u32 depthOffset;
-} SpriteAnimManagerDrawPrefixView;
+#include "sprite_resource.h"
 
 extern void *__alloca(u32 byteCount);
 extern s32 EventScript_IsQueueActive(void);
-extern u32 SpriteAnim_Draw(SpriteAnimDrawListNodeView *animation, u32 polygonId, u32 positionUpdateArgument, u32 positionUpdateCallback, u32 useInstanceDepthTransform, u32 depthOffset, u32 updatePositions);
-extern s32 SpriteAnim_DispatchPositionUpdate(SpriteAnimDrawListNodeView *animation, u32 positionUpdateCallback, u32 positionUpdateArgument);
+extern u32 SpriteAnim_Draw(SpriteAnimation *animation, u32 polygonId, u32 positionUpdateArgument, u32 positionUpdateCallback, u32 useInstanceDepthTransform, u32 depthOffset, u32 updatePositions);
+extern s32 SpriteAnim_DispatchPositionUpdate(SpriteAnimation *animation, u32 positionUpdateCallback, u32 positionUpdateArgument);
 extern void MATH_QSort(void *base, u32 elementCount, u32 elementSize, void *compare, u32 z);
-extern s32 SpriteAnim_CompareProjectedDepth(void *firstAnimationSlot, void *secondAnimationSlot);
+extern s32 SpriteAnim_CompareProjectedDepth(SpriteAnimation **firstAnimationSlot, SpriteAnimation **secondAnimationSlot);
 
-void SpriteAnim_DrawAll(SpriteAnimManagerDrawPrefixView *manager)
+void SpriteAnim_DrawAll(SpriteAnimManager *manager)
 {
     u32 flags;
     s32 positionUpdateArgument;
     s32 updatePositionsWhileDrawing;
-    SpriteAnimDrawListNodeView *animation;
+    SpriteAnimation *animation;
     u32 nextPolygonId;
     nextPolygonId = 5;
     flags = manager->managerFlags;
@@ -36,26 +31,26 @@ b1:
 c1:
         if (animation != 0) goto b1;
     } else {
-        SpriteAnimDrawListNodeView **sortedAnimations = (SpriteAnimDrawListNodeView **)__alloca(0x120);
-        s32 cnt = 0;
+        SpriteAnimation **sortedAnimations = (SpriteAnimation **)__alloca(0x120);
+        s32 sortedCount = 0;
         animation = manager->activeAnimations;
         goto c2;
 b2:
         if (SpriteAnim_DispatchPositionUpdate(animation, manager->positionUpdateCallback, 1) != 0) {
-            sortedAnimations[cnt++] = animation;
+            sortedAnimations[sortedCount++] = animation;
         }
         animation = animation->next;
 c2:
         if (animation != 0) goto b2;
-        if (cnt != 0) {
-            MATH_QSort(sortedAnimations, cnt, 4, SpriteAnim_CompareProjectedDepth, 0);
+        if (sortedCount != 0) {
+            MATH_QSort(sortedAnimations, sortedCount, 4, SpriteAnim_CompareProjectedDepth, 0);
         }
-        cnt--;
+        sortedCount--;
         goto c3;
 b3:
-        nextPolygonId = SpriteAnim_Draw(sortedAnimations[cnt], nextPolygonId, positionUpdateArgument, manager->positionUpdateCallback, 1, manager->depthOffset, updatePositionsWhileDrawing);
-        cnt--;
+        nextPolygonId = SpriteAnim_Draw(sortedAnimations[sortedCount], nextPolygonId, positionUpdateArgument, manager->positionUpdateCallback, 1, manager->depthOffset, updatePositionsWhileDrawing);
+        sortedCount--;
 c3:
-        if (cnt >= 0) goto b3;
+        if (sortedCount >= 0) goto b3;
     }
 }

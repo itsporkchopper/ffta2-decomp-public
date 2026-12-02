@@ -1,21 +1,18 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad0[0x10]; void *f10; } Q;
-typedef struct { u8 pad0[0x64]; u16 h64; } R;
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(u32 actionResultNode);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(u32 actionResultNode, BattleUnitResult *unitResultNode);
+extern void BattleVisual_PlayAnimationAndUnitEffect(u32 unit, u32 animationId, u32 direction, u32 yieldTask);
 
-extern void *Battle_GetPrimaryActionUnitList(u32 s);
-extern void *Battle_GetNextActionUnitEntry(u32 s, void *q);
-extern void BattleVisual_PlayAnimationAndUnitEffect(void *p, u32 b, u32 c, u32 d);
-
-void BattleVisual_PlayFlaggedUnitEffects(u32 s, u32 d)
+void BattleVisual_PlayFlaggedUnitEffects(u32 actionContext, u32 yieldTask)
 {
-    R *q = Battle_GetPrimaryActionUnitList(s);
+    BattleUnitResult *unitEntry = Battle_GetPrimaryActionUnitList(actionContext);
     goto cond;
 body:
-    if ((q->h64 & 0x200) && ((Q *)q)->f10 != 0) {
-        BattleVisual_PlayAnimationAndUnitEffect(((Q *)q)->f10, 3, 0xff, d);
+    if ((unitEntry->steps[0].presentationFlags & 0x200) && unitEntry->unit != 0) {
+        BattleVisual_PlayAnimationAndUnitEffect(unitEntry->unit, 3, 0xff, yieldTask);
     }
-    q = Battle_GetNextActionUnitEntry(s, q);
+    unitEntry = Battle_GetNextActionUnitEntry(actionContext, unitEntry);
 cond:
-    if (q != 0) goto body;
+    if (unitEntry != 0) goto body;
 }

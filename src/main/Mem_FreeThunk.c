@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Mem_Free(void);
+extern void Mem_Free(u32 ptr);
 
-void Mem_FreeThunk(void)
+void Mem_FreeThunk(u32 ptr)
 {
-    Mem_Free();
+    Mem_Free(ptr);
 }

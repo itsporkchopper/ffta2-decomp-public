@@ -1,13 +1,12 @@
-#include "types.h"
+#include "os_alarm.h"
 
-typedef struct { u8 pad[0xb0]; u32 alarmForSleep; } T;
+typedef struct { u8 pad[0xb0]; OsAlarm *alarmForSleep; } ThreadAlarmView;
 
-extern void OS_CancelAlarm();
-
-void OSi_CancelThreadAlarmForSleep(T *thread)
+void OSi_CancelThreadAlarmForSleep(ThreadAlarmView *thread)
 {
-    if (thread->alarmForSleep == 0) {
+    OsAlarm *alarm = thread->alarmForSleep;
+    if (alarm == 0) {
         return;
     }
-    OS_CancelAlarm();
+    OS_CancelAlarm(alarm);
 }

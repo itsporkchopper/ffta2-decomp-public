@@ -1,30 +1,20 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-extern BOOL UnitActor_ArePaletteUpdatesEnabled(void *o);
-extern void SpriteAnim_SetPaletteUpdatesEnabled(void *a, u32 b);
+extern BOOL UnitActor_ArePaletteUpdatesEnabled(void *actor);
+extern void SpriteAnim_SetPaletteUpdatesEnabled(SpriteAnimation *animation, u32 enabled);
 
-typedef struct {
-    u8 pad[0x10];
-    void *f10;
-} Q;
-
-typedef struct {
-    u8 pad[0x74];
-    Q *f74;
-    u8 pad2[0xda - 0x78];
-    u16 da;
-} O;
-
-BOOL UnitActor_SetPaletteUpdatesEnabled(O *o, u32 v)
+BOOL UnitActor_SetPaletteUpdatesEnabled(UnitActor *actor, u32 enabled)
 {
-    BOOL old = UnitActor_ArePaletteUpdatesEnabled(o);
-    if (v != 0) {
-        o->da &= ~8;
+    BOOL wasEnabled = UnitActor_ArePaletteUpdatesEnabled(actor);
+    if (enabled != 0) {
+        actor->flags &= ~8;
     } else {
-        o->da |= 8;
+        actor->flags |= 8;
     }
-    if (o->f74 != 0) {
-        SpriteAnim_SetPaletteUpdatesEnabled(o->f74->f10, v);
+    if (actor->animationEntry != 0) {
+        SpriteAnim_SetPaletteUpdatesEnabled(actor->animationEntry->animation, enabled);
     }
-    return old;
+    return wasEnabled;
 }

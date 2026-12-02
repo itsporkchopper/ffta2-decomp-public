@@ -1,8 +1,6 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x74]; s32 n; } C;
-
-void Battle_PushAiTileListLevel(C *c)
+void Battle_PushAiTileListLevel(UnitAiRuntime *aiContext)
 {
-    c->n++;
+    aiContext->tileListLevel++;
 }

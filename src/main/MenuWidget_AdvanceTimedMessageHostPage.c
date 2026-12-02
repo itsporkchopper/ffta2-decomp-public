@@ -1,26 +1,26 @@
 #include "types.h"
-typedef struct { u16 a, b, c, d; } Q;
+typedef struct { u16 messageId, b, c, d; } MenuWidgetTimedMessagePageCondition;
 typedef struct {
     u8 pad0[0x7c];
     u8 state;
     u8 pad7d[8];
-    u8 f85;
-    u16 f86;
-    u8 f88;
-    u8 f89;
-    Q q[2];
+    u8 advanceReasonCode;
+    u16 elapsedUpdateCount;
+    u8 pageIndex;
+    u8 pageCount;
+    MenuWidgetTimedMessagePageCondition pageConditions[2];
     u8 pad9a[2];
-    void *f9c;
-} O;
+    void *loadedMessageRequest;
+} MenuWidgetTimedMessageHostView;
 extern void UiWindow_SetLoadedRequestMessageId(void *, u32);
-s32 MenuWidget_AdvanceTimedMessageHostPage(O *o)
+s32 MenuWidget_AdvanceTimedMessageHostPage(MenuWidgetTimedMessageHostView *host)
 {
-    if (o->state != 0) return 0;
-    if (o->f88 == o->f89) return 1;
-    o->f88++;
-    if (o->f88 == o->f89) return 1;
-    if (o->f9c != 0) UiWindow_SetLoadedRequestMessageId(o->f9c, o->q[o->f88].a);
-    o->f85 = 0;
-    o->f86 = 0;
+    if (host->state != 0) return 0;
+    if (host->pageIndex == host->pageCount) return 1;
+    host->pageIndex++;
+    if (host->pageIndex == host->pageCount) return 1;
+    if (host->loadedMessageRequest != 0) UiWindow_SetLoadedRequestMessageId(host->loadedMessageRequest, host->pageConditions[host->pageIndex].messageId);
+    host->advanceReasonCode = 0;
+    host->elapsedUpdateCount = 0;
     return 0;
 }

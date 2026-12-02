@@ -1,33 +1,4 @@
-#include "types.h"
-
-typedef struct EfxPoolHandleBits {
-    u32 slotIndex : 6;
-    u32 handleGeneration : 22;
-    u32 handleType : 4;
-} EfxPoolHandleBits;
-
-typedef struct EfxPoolEntryAccess {
-    u32 handle;
-    u32 resourceGroup;
-    struct EfxInstanceAccess *instance;
-    u32 pad[2];
-    u16 resourceId;
-    u8 state : 4;
-    u8 hi16 : 4;
-    u8 b17;
-    struct EfxPoolEntryAccess *next;
-    struct EfxPoolEntryAccess *prev;
-    u8 sequenceResourceIndex;
-    u8 pad21[3];
-    u32 resourceKind;
-} EfxPoolEntryAccess;
-
-typedef struct {
-    EfxPoolEntryAccess entries[16];
-    EfxPoolEntryAccess *activeHead;
-    EfxPoolEntryAccess *activeTail;
-    EfxPoolEntryAccess *freeHead;
-} EfxPoolAccess;
+#include "efx_pool_entries.h"
 
 typedef struct {
     u8 primaryBattleSlot;
@@ -91,8 +62,8 @@ typedef struct EfxInstanceAccess {
     u8 pad21e[6];
     u32 attachmentSignalMask;
     u32 collectAttachmentAlphaExclusions : 1;
-    u32 f1 : 1;
-    u32 f2 : 1;
+    u32 mirrorXRequested : 1;
+    u32 mirrorYRequested : 1;
     u32 f3 : 1;
     u32 f4 : 1;
     u32 mirrorDrawX : 1;
@@ -100,7 +71,6 @@ typedef struct EfxInstanceAccess {
     u32 rest : 25;
 } EfxInstanceAccess;
 
-extern EfxPoolAccess gEfxPoolEntryAndLoadStatePrefix;
 extern void DualScreen3D_StartEffectTask(void);
 extern void DualScreen3D_SetEffectRequest(EfxPoolInstanceRequest *);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -108,15 +78,15 @@ extern EfxInstanceAccess *Efx_CreateInstance(EfxInstancePrototype *);
 extern void MI_CpuCopy8(u32, void *, u32);
 extern void Efx_SetSceneRuntimeState(u32);
 
-static inline EfxPoolEntryAccess *find(u32 handle)
+static inline EfxPoolEntry *find(u32 handle)
 {
-    EfxPoolEntryAccess *entry;
+    EfxPoolEntry *entry;
     EfxPoolHandleBits *handleBits = (EfxPoolHandleBits *)&handle;
     if (handleBits->slotIndex >= 16) {
         entry = 0;
     } else {
         entry = &gEfxPoolEntryAndLoadStatePrefix.entries[handleBits->slotIndex];
-        if (entry->handle != handle) {
+        if (entry->handle.value != handle) {
             entry = 0;
         }
     }
@@ -125,7 +95,7 @@ static inline EfxPoolEntryAccess *find(u32 handle)
 
 u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
 {
-    EfxPoolEntryAccess *entry;
+    EfxPoolEntry *entry;
     EfxInstanceAccess *instance;
     EfxInstancePrototype prototype;
 
@@ -159,7 +129,7 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
     instance->greenModulation = 0x1f;
     instance->blueModulation = 0x1f;
     instance->alphaModulation = 0x1f;
-    instance->resourceGroup = entry->resourceGroup;
+    instance->resourceGroup = (u32)entry->resourceGroup;
     instance->playbackState = 2;
     instance->b1ee = 1;
     instance->requestReleaseAfterSequenceCompletion = 1;
@@ -179,20 +149,20 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
         instance->collectAttachmentAlphaExclusions = 0;
     }
     if (request->instanceCreationFlags & 2) {
-        instance->f1 = 1;
+        instance->mirrorXRequested = 1;
     } else {
-        instance->f1 = 0;
+        instance->mirrorXRequested = 0;
     }
     if (request->instanceCreationFlags & 4) {
-        instance->f2 = 1;
+        instance->mirrorYRequested = 1;
     } else {
-        instance->f2 = 0;
+        instance->mirrorYRequested = 0;
     }
-    if (entry->resourceId == 0xa7 && entry->sequenceResourceIndex == 1 && instance->f1 + instance->f2 == 1) {
+    if (entry->resourceId == 0xa7 && entry->sequenceResourceIndex == 1 && instance->mirrorXRequested + instance->mirrorYRequested == 1) {
         instance->mirrorDrawX = 1;
     } else if (entry->resourceId == 0x7a || entry->resourceId == 0x16e) {
-        instance->mirrorDrawX = instance->f1;
-        instance->mirrorDrawY = instance->f2;
+        instance->mirrorDrawX = instance->mirrorXRequested;
+        instance->mirrorDrawY = instance->mirrorYRequested;
     } else {
         instance->mirrorDrawX = 0;
     }
@@ -200,7 +170,7 @@ u32 EfxPool_CreateInstance(EfxPoolInstanceRequest *request)
         Efx_SetSceneRuntimeState(1);
     }
     instance->attachmentSignalMask = request->attachmentSignalMask;
-    return entry->handle;
+    return entry->handle.value;
     }
     return 0;
 }

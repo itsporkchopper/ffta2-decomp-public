@@ -1,11 +1,11 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-u32 MenuWidget_GetCurrentGridCellEntryId(u8 *s)
+u32 MenuWidget_GetCurrentGridCellEntryId(MenuWidgetEntryGrid *grid)
 {
-    s32 i;
-    if (s == 0) return 0xffff;
-    if (s[0x7c] != 10) return 0xffff;
-    i = *(s16 *)(s + 0x704);
-    if (i >= 400) return 0xffff;
-    return *(u16 *)(s + 0x88 + i * 4);
+    s32 selectedCellIndex;
+    if (grid == 0) return 0xffff;
+    if (grid->widget.kind != MENU_WIDGET_KIND_ENTRY_GRID) return 0xffff;
+    selectedCellIndex = grid->selectedCellIndex;
+    if (selectedCellIndex >= MENU_WIDGET_ENTRY_GRID_CELL_COUNT) return 0xffff;
+    return grid->cells[selectedCellIndex].entryId;
 }

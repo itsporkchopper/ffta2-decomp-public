@@ -1,10 +1,10 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-void MenuWidget_GetIconGridCellSize(u8 *p, s16 *o)
+void MenuWidget_GetIconGridCellSize(MenuWidgetMaskedIconList *iconGrid, s16 *sizeOut)
 {
-    if (p == 0 || o == 0) {
+    if (iconGrid == 0 || sizeOut == 0) {
         return;
     }
-    o[0] = *(s16 *)(p + 0x90);
-    o[1] = *(s16 *)(p + 0x92);
+    sizeOut[0] = iconGrid->cellWidth;
+    sizeOut[1] = iconGrid->cellHeight;
 }

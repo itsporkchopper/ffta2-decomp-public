@@ -1,8 +1,7 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct { u8 pad[0x9e]; s16 columnCount; u8 pad2[2]; s16 cursorColumn; s16 aa4; s16 scrollRow; s16 scrollColumn; } MenuWidgetListSelectionAccess;
 
-static inline s32 calc(MenuWidgetListSelectionAccess *listState)
+static inline s32 calc(UiList *listState)
 {
     if (listState == 0) {
         return 0;
@@ -10,13 +9,13 @@ static inline s32 calc(MenuWidgetListSelectionAccess *listState)
     return listState->columnCount * listState->scrollRow + (listState->scrollColumn + listState->cursorColumn);
 }
 
-s32 MenuWidget_GetListVisibleColumnBaseIndex(u8 *window)
+s32 MenuWidget_GetListVisibleColumnBaseIndex(MenuWidgetList *window)
 {
-    MenuWidgetListSelectionAccess *listState;
+    UiList *listState;
     if (window == 0) {
         return 0;
     }
-    listState = *(MenuWidgetListSelectionAccess **)(window + 0x1d8);
+    listState = window->listState;
     if (listState == 0) {
         return 0;
     }

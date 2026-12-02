@@ -1,4 +1,4 @@
-#include "types.h"
+#include "entry_data.h"
 typedef struct {
     u32 sizeMode;
     u32 verticalAnchorMode;
@@ -30,13 +30,12 @@ typedef struct {
     u8 pad9c[0x84];
     u32 textRequestAddress;
 } UiSegmentedSequenceMessageHostPrefixView;
-typedef struct { u8 pad[0x2b]; u8 resultMessageOffset; } UiSegmentedSequenceEntryDefinitionPrefixView;
 extern vu16 gTextSubstitutionToken17MessageId;
 extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern void Sound_PlayMenuExtEffect(s32 sequenceId);
-extern UiSegmentedSequenceEntryDefinitionPrefixView *SystemData_GetMenuEntryDefinition(u32 entryIndex);
-extern u32 UiWindow_CreateMessageRequest(UiSegmentedSequenceMessageParametersView *requestParameters);
-extern void UiWindow_OpenRequest(void);
+extern void *UiWindow_CreateMessageRequest(u32 requestCreationData);
+struct UiRequestOpenStatePrefixView;
+extern void UiWindow_OpenRequest(struct UiRequestOpenStatePrefixView *request);
 void UiWindow_OpenSegmentedSequenceMessage(UiSegmentedSequenceMessageHostPrefixView *sequenceHost)
 {
     UiSegmentedSequenceMessageParametersView requestParameters;
@@ -67,8 +66,8 @@ void UiWindow_OpenSegmentedSequenceMessage(UiSegmentedSequenceMessageHostPrefixV
         break;
     }
     gTextSubstitutionToken17MessageId = sequenceHost->menuEntryIndex + 0x1770;
-    sequenceHost->textRequestAddress = UiWindow_CreateMessageRequest(&requestParameters);
-    UiWindow_OpenRequest();
+    sequenceHost->textRequestAddress = (u32)UiWindow_CreateMessageRequest((u32)&requestParameters);
+    UiWindow_OpenRequest((struct UiRequestOpenStatePrefixView *)sequenceHost->textRequestAddress);
     sequenceHost->pageCount = 1;
     sequenceHost->pageIndex = 0;
     sequenceHost->advancePollCount = 0;

@@ -1,0 +1,94 @@
+{
+ "checkpoints": {
+  "area_map": {
+   "frame": 37068,
+   "line": 1268,
+   "ram": {
+    "gCurrentSceneId": "0400",
+    "gFrameCounter": "488f0000",
+    "gPreviousSceneState": "020000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "0c73c899d1fedf0f42fce17c629950798c370ff1"
+  },
+  "battle_start": {
+   "frame": 18884,
+   "line": 940,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "44490000",
+    "gPreviousSceneState": "070000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "e742fbcc5882b031566cddcf8a067dc176fd64f9"
+  },
+  "battle_won": {
+   "frame": 34632,
+   "line": 1154,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "e8850000",
+    "gPreviousSceneState": "070000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "8a0683be50726e09bce202626c25e2a5f8e4d113"
+  },
+  "boot": {
+   "frame": 240,
+   "line": 6,
+   "ram": {
+    "gCurrentSceneId": "0900",
+    "gFrameCounter": "9b000000",
+    "gPreviousSceneState": "010000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "ac09b980a22806adac137d92864cd264d2e31427"
+  },
+  "forest": {
+   "frame": 11856,
+   "line": 565,
+   "ram": {
+    "gCurrentSceneId": "0200",
+    "gFrameCounter": "d62d0000",
+    "gPreviousSceneState": "070000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "19947fd44d093f1cabfc3d1f4459ff9f3e50709d"
+  },
+  "named": {
+   "frame": 2252,
+   "line": 29,
+   "ram": {
+    "gCurrentSceneId": "0700",
+    "gFrameCounter": "6e080000",
+    "gPreviousSceneState": "090000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "5ea6085e04621c911a70260dbaf8e906cb53f5b2"
+  },
+  "save_done": {
+   "frame": 37560,
+   "line": 1279,
+   "ram": {
+    "gCurrentSceneId": "0800",
+    "gFrameCounter": "28910000",
+    "gPreviousSceneState": "040000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "61586df5ea7e58895ea51a86f4a350c1b90f4e08"
+  },
+  "title": {
+   "frame": 1070,
+   "line": 9,
+   "ram": {
+    "gCurrentSceneId": "0900",
+    "gFrameCounter": "d9030000",
+    "gPreviousSceneState": "010000000000",
+    "gSceneSubmode": "0000"
+   },
+   "screens": "b41f007a244efceeb4ef91b362ee6253b756e22c"
+  }
+ },
+ "frames": 37590,
+ "save": "791327817470a57635a74cf0da615bda81361af5"
+}

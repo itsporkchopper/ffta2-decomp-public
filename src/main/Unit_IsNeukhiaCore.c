@@ -1,0 +1,6 @@
+#include "types.h"
+extern u32 Unit_GetProperty(u32, u32);
+BOOL Unit_IsNeukhiaCore(u32 unit)
+{
+    return Unit_GetProperty(unit, 6) == 0x89;
+}

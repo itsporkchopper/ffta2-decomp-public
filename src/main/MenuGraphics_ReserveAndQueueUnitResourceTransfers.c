@@ -1,55 +1,53 @@
-#include "types.h"
+#include "menu_graphics_unit_resource.h"
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-typedef struct { u8 used; u8 p1[3]; void *key; u32 f8; u32 fc; } E16;
-extern E16 *gMenuGraphicsUnitResourceState;
-typedef struct { u8 pad[0x14]; s32 f14; } H;
-extern H gMenuGraphicsSubDisplayTransitionOffsetX;
-extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
+typedef struct { u8 pad[0x14]; s32 subDisplayState; } MenuGraphicsSubDisplayStatePrefixView;
+extern MenuGraphicsSubDisplayStatePrefixView gMenuGraphicsSubDisplayTransitionOffsetX;
+extern void TransferQueue_Push(s32 transferKind, u32 destination, void *sourceBuffer, u32 byteCount);
 void MenuGraphics_ReserveAndQueueUnitResourceTransfers(void *key)
 {
-    u8 *c;
-    u8 *b;
-    E16 *ent;
+    u8 *paletteBlock;
+    u8 *imageBlock;
+    MenuGraphicsUnitTransferSlot *transferSlot;
     s32 i;
-    ent = 0;
+    transferSlot = 0;
     if (key == 0) return;
     i = 0;
     goto c1;
 b1:
     {
-        E16 *e = &gMenuGraphicsUnitResourceState[i];
-        if (*((u8 *)gMenuGraphicsUnitResourceState + (i << 4)) == 0) {
-            e->used = 1;
-            ent = e;
-            e->key = key;
+        MenuGraphicsUnitTransferSlot *candidateSlot = &gMenuGraphicsUnitResourceState->resources.transferSlots[i];
+        if (candidateSlot->reserved == 0) {
+            candidateSlot->reserved = 1;
+            transferSlot = candidateSlot;
+            candidateSlot->unitKey = key;
             goto d1;
         }
     }
     i++;
 c1:
-    if (i < 9) goto b1;
+    if (i < MENU_GRAPHICS_UNIT_TRANSFER_SLOT_COUNT) goto b1;
 d1:
     {
     i = 0;
     goto c2;
 b2:
     {
-        u8 *p = (u8 *)gMenuGraphicsUnitResourceState + 0x90 + i * 0x2f4;
-        if (*(void **)(p + 0x2e0) == key) {
-            b = p;
-            c = p + 0x2a0;
+        MenuGraphicsUnitResourceEntry *resourceEntry = &gMenuGraphicsUnitResourceState->resources.unitResourceEntries[i];
+        if (resourceEntry->unitKey == key) {
+            imageBlock = resourceEntry->imageData;
+            paletteBlock = resourceEntry->stagedPalette;
             goto d2;
         }
     }
     i++;
 c2:
-    if (i < 0x18) goto b2;
+    if (i < MENU_GRAPHICS_UNIT_RESOURCE_ENTRY_COUNT) goto b2;
     }
 d2:
-    if (gMenuGraphicsSubDisplayTransitionOffsetX.f14 == 10 || ent == 0) return;
-    TransferQueue_Push(0x23, ent->f8, b, 0x280);
-    TransferQueue_Push(0x1e, ent->fc, c, 0x20);
+    if (gMenuGraphicsSubDisplayTransitionOffsetX.subDisplayState == 10 || transferSlot == 0) return;
+    TransferQueue_Push(0x23, transferSlot->imageTransferByteOffset, imageBlock, 0x280);
+    TransferQueue_Push(0x1e, transferSlot->paletteTransferByteOffset, paletteBlock, 0x20);
 }

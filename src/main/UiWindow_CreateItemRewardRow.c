@@ -1,13 +1,13 @@
 #include "types.h"
-extern u32 UiObj_Create(s32 a, s32 b, void *c, void *d);
+extern void *UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
 extern void UiWindow_HandleItemRewardRowMessage(void);
-void UiWindow_CreateItemRewardRow(u8 a, u16 b, u32 c, u32 d)
+void *UiWindow_CreateItemRewardRow(u8 rowIndex, u16 itemId, u32 itemIconTexture, u32 layoutResource)
 {
-    struct { u8 b0; u16 h2; u32 f4; u32 f8; u32 fc; void *f10; u32 f14; } s;
-    s.b0 = a;
-    s.h2 = b;
-    s.f4 = c;
-    s.f8 = d;
-    s.f10 = &s;
-    UiObj_Create(0, 0x110, UiWindow_HandleItemRewardRowMessage, &s.fc);
+    struct { u8 rowIndex; u16 itemId; u32 itemIconTexture; u32 layoutResource; u32 fc; void *parametersAddress; u32 f14; } rowParameters;
+    rowParameters.rowIndex = rowIndex;
+    rowParameters.itemId = itemId;
+    rowParameters.itemIconTexture = itemIconTexture;
+    rowParameters.layoutResource = layoutResource;
+    rowParameters.parametersAddress = &rowParameters;
+    return UiObj_Create(0, 0x110, UiWindow_HandleItemRewardRowMessage, &rowParameters.fc);
 }

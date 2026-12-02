@@ -1,7 +1,6 @@
-#include "types.h"
-extern struct { u32 a; u32 b; } *gSndSharedWork;
+#include "snd_command_state.h"
 extern void DC_InvalidateRange(void *, u32);
 u32 SND_GetPlayerStatus(void) {
-    DC_InvalidateRange(&gSndSharedWork->b, 4);
-    return gSndSharedWork->b;
+    DC_InvalidateRange(&gSndSharedWork->playerStatus, 4);
+    return gSndSharedWork->playerStatus;
 }

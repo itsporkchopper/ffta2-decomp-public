@@ -1,26 +1,24 @@
-#include "types.h"
+#include "auction_data.h"
+#include "auction_sub_state.h"
 
-typedef struct X { u8 a, b, c, d, p[4]; } X;
-typedef struct B { u8 pad[0x9f]; u8 x : 5; u8 f5 : 1; u8 f6 : 1; u8 f7 : 1; u8 f8 : 1; } B;
-typedef struct G { u8 pad[0x3e8]; s32 idx; } G;
-typedef struct E { u8 p[4]; u16 w4; } E;
-extern X gAuctionFirstBidderSlotValue0[];
-extern X gAuctionFirstBidderSlotValue1[];
-extern X gAuctionFirstBidderSlotValue2[];
-extern X gAuctionFirstBidderSlotValue3[];
+typedef struct FirstBidderSlotValueRow { u8 a, b, c, d, p[4]; } FirstBidderSlotValueRow;
+#include "save_data.h"
+extern FirstBidderSlotValueRow gAuctionFirstBidderSlotValue0[];
+extern FirstBidderSlotValueRow gAuctionFirstBidderSlotValue1[];
+extern FirstBidderSlotValueRow gAuctionFirstBidderSlotValue2[];
+extern FirstBidderSlotValueRow gAuctionFirstBidderSlotValue3[];
 extern u32 gAuctionChargeAmountArgument;
-extern G *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 extern s32 SaveData_GetByteVariable(s32);
 extern void AuctionSub_ComputeTypeByteTotals(s32, u8 *, u8 *, u8 *, u8 *);
-extern B *Auction_GetSavedState(void);
-extern E *Auction_GetAssignmentGroupData(s32);
+extern SaveAuctionState *Auction_GetSavedState(void);
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 void AuctionSub_InitializeTypeValueRows(void)
 {
-    u8 a, b, c, d;
-    B *p;
+    u8 typeByte3Total, typeByte2Total, typeByte1Total, typeByte0Total;
+    SaveAuctionState *savedState;
     s32 i;
     s32 z;
     i = 0;
@@ -35,21 +33,21 @@ b1:
 c1:
     if (i < 6) goto b1;
     i = SaveData_GetByteVariable(0x16);
-    AuctionSub_ComputeTypeByteTotals(i, &a, &b, &c, &d);
+    AuctionSub_ComputeTypeByteTotals(i, &typeByte3Total, &typeByte2Total, &typeByte1Total, &typeByte0Total);
     i = 0;
     goto c2;
 b2:
-    gAuctionFirstBidderSlotValue0[i].a = a;
-    gAuctionFirstBidderSlotValue1[i].a = b;
-    gAuctionFirstBidderSlotValue2[i].a = c;
-    gAuctionFirstBidderSlotValue3[i].a = d;
+    gAuctionFirstBidderSlotValue0[i].a = typeByte3Total;
+    gAuctionFirstBidderSlotValue1[i].a = typeByte2Total;
+    gAuctionFirstBidderSlotValue2[i].a = typeByte1Total;
+    gAuctionFirstBidderSlotValue3[i].a = typeByte0Total;
     i++;
 c2:
     if (i < 6) goto b2;
-    p = Auction_GetSavedState();
-    if (p->f5) gAuctionFirstBidderSlotValue0[0].a++;
-    if (p->f6) gAuctionFirstBidderSlotValue0[0].b++;
-    if (p->f7) gAuctionFirstBidderSlotValue0[0].c++;
-    if (p->f8) gAuctionFirstBidderSlotValue0[0].d++;
-    gAuctionChargeAmountArgument = Auction_GetAssignmentGroupData(gAuctionSub->idx)->w4;
+    savedState = Auction_GetSavedState();
+    if (((u32)savedState->flagBytes[3] << 26) >> 31) gAuctionFirstBidderSlotValue0[0].a++;
+    if (((u32)savedState->flagBytes[3] << 25) >> 31) gAuctionFirstBidderSlotValue0[0].b++;
+    if (((u32)savedState->flagBytes[3] << 24) >> 31) gAuctionFirstBidderSlotValue0[0].c++;
+    if ((u32)(savedState->flagBytes[4] << 31) >> 31) gAuctionFirstBidderSlotValue0[0].d++;
+    gAuctionChargeAmountArgument = Auction_GetAssignmentGroupData(gAuctionSub->assignmentGroupIndex)->chargeAmount;
 }

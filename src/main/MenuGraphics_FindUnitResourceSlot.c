@@ -1,19 +1,16 @@
-#include "types.h"
+#include "menu_graphics_unit_resource.h"
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-typedef struct { u32 f0; u32 f4; u8 pad[0x520 - 8]; } S;
-typedef struct { u8 pad[0x4774]; u32 cnt; S s[3]; } G;
-extern G *gMenuGraphicsUnitResourceState;
 void *MenuGraphics_FindUnitResourceSlot(u32 key)
 {
-    u32 w;
+    u32 slotUnitKey;
     s32 i = 0;
     goto cond;
 body:
-    w = gMenuGraphicsUnitResourceState->s[i].f4;
-    if (w == key) return &gMenuGraphicsUnitResourceState->s[i];
+    slotUnitKey = (u32)gMenuGraphicsUnitResourceState->animationSlots[i].unitKey;
+    if (slotUnitKey == key) return &gMenuGraphicsUnitResourceState->animationSlots[i];
     i++;
 cond:
-    if (i < 3) goto body;
+    if (i < MENU_GRAPHICS_UNIT_ANIMATION_SLOT_COUNT) goto body;
     return 0;
 }

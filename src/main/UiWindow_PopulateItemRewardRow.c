@@ -1,31 +1,34 @@
-#include "types.h"
-typedef struct { u8 pad[0x24]; u8 b24[0x5c]; u8 b80; u8 pad81; u16 h82; u8 pad84[0xc]; u8 b90[1]; } O;
+#include "ui_object.h"
+typedef struct {
+    UiObj base;
+    u8 unk_7c[0x4]; u8 rowIndex; u8 pad81; u16 itemId; u8 pad84[0xc]; u8 iconTextureBuffer[1];
+} ItemRewardRowView;
 extern const u16 gUiWindowItemRewardRowElementIds[];
-extern void *UiElement_FindById(void *a, s32 b);
-extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void UiImage_SetTexture(void *a, void *b);
-extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
-extern void UiImage_QueueTextureUpload(void *a, u32 b, void *c, s32 d);
-extern void UiImage_SetPaletteIndex(void *a, u32 b);
-extern void UiImage_SetTextureRectIndex(void *a, u32 b);
+extern void *UiElement_FindById(void *elementStorage, s32 elementId);
+extern void UiElement_SetVisibleWithChildren(void *element, u8 visible);
+extern void UiImage_SetTexture(void *imageElement, void *texture);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *dst, u32 itemId);
+extern void UiImage_QueueTextureUpload(void *image, u32 uploadIndex, void *sourceAddress, s32 byteCount);
+extern void UiImage_SetPaletteIndex(void *imageElement, u32 paletteIndex);
+extern void UiImage_SetTextureRectIndex(void *imageElement, u32 textureRectIndex);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
-void UiWindow_PopulateItemRewardRow(O *o, void *p)
+void UiWindow_PopulateItemRewardRow(ItemRewardRowView *rowWindow, void *itemIconTexture)
 {
     s32 i;
-    void *q;
-    u32 r;
+    void *iconImage;
+    u32 paletteIndex;
     i = 0;
     goto cond;
 body:
-    UiElement_SetVisibleWithChildren(UiElement_FindById(o->b24, gUiWindowItemRewardRowElementIds[i]), o->b80 == i);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&rowWindow->base.elementStorage, gUiWindowItemRewardRowElementIds[i]), rowWindow->rowIndex == i);
     i++;
 cond:
     if (i < 3) goto body;
-    q = UiElement_FindById(o->b24, 3);
-    UiImage_SetTexture(q, p);
-    r = ItemIcon_CopyTextureAndGetPaletteIndex(o->b90, o->h82) & 0xff;
-    UiImage_QueueTextureUpload(q, o->b80, o->b90, 0x80);
-    UiImage_SetPaletteIndex(q, r);
-    UiImage_SetTextureRectIndex(q, o->b80);
-    UiText_SetMessage(UiElement_FindById(o->b24, 4), (u16)(o->h82 + 0x2af8), 0);
+    iconImage = UiElement_FindById(&rowWindow->base.elementStorage, 3);
+    UiImage_SetTexture(iconImage, itemIconTexture);
+    paletteIndex = ItemIcon_CopyTextureAndGetPaletteIndex(rowWindow->iconTextureBuffer, rowWindow->itemId) & 0xff;
+    UiImage_QueueTextureUpload(iconImage, rowWindow->rowIndex, rowWindow->iconTextureBuffer, 0x80);
+    UiImage_SetPaletteIndex(iconImage, paletteIndex);
+    UiImage_SetTextureRectIndex(iconImage, rowWindow->rowIndex);
+    UiText_SetMessage(UiElement_FindById(&rowWindow->base.elementStorage, 4), (u16)(rowWindow->itemId + 0x2af8), 0);
 }

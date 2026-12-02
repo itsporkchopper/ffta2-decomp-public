@@ -1,0 +1,49 @@
+# The whole 16:9 canvas: a game-shaped screen placed on it, panels anchored
+# to its edges, art filling what the DS's 4:3 never had.
+backdrop 0 0 640 360 win_sys_3 mode=stretch
+dim 0 0 640 360 alpha=12
+gradient 0 0 640 360 #1c2c5080 #0c0e1ec0
+
+ds center
+outline -1 -1 258 194 #ffffff60
+fill 0 0 256 192 #00000060
+layout shop_menu 3 0 0
+  set 63 items=12 select=1
+text 0 174 256 16 "A DS screen, 256 x 192, placed at the centre" align=center ink=14
+
+anchor 180 120 topleft 6 6
+frame 0 0 180 120 style=framed title=2
+text 8 16 164 96 "Anchored to the top left. Nothing here is tied to the DS screen's size." wrap valign=top
+
+anchor 180 120 topright 6 6
+list 0 0 180 120 selected=2 visible=5
+  row "Left panel"
+  row "Centre screen"
+  row "Right panel"
+  row "Bottom bar"
+  row "Hints"
+  row "More"
+
+anchor 180 200 bottomleft 6 24
+frame 0 0 180 200 style=list
+face 58 20 64 96 9
+text 8 124 164 16 "Bottom left" align=center ink=9
+gaugeart 55 150 0 80
+
+anchor 180 200 bottomright 6 24
+frame 0 0 180 200 style=mirror
+unit 20 20 1
+unit 60 20 5
+unit 100 20 9
+unit 140 20 13
+number 90 80 large 16 align=center
+text 0 96 180 16 "by" align=center
+number 90 116 large 9 align=center
+
+origin 0 0
+messagebox 0 0 640 336 "A message window the full width of a 16:9 screen: the body stretches, the cap keeps its shape. {A}" placement=2 more
+hints 0 344 640 16 device=nintendo
+  hint A "Confirm"
+  hint B "Back"
+  hint X "Sort"
+  hint Y "Info"

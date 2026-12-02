@@ -12,8 +12,8 @@ typedef struct {
 
 void MslDecimal_ConvertUnsigned64(decimal *result, u64 val)
 {
-    u8 *p, *q;
-    u8 c;
+    u8 *firstDigit, *lastDigit;
+    u8 swapDigit;
 
     result->sign = 0;
     result->sig.length = 0;
@@ -23,12 +23,12 @@ void MslDecimal_ConvertUnsigned64(decimal *result, u64 val)
             val /= 10;
         } while (val != 0);
     }
-    p = result->sig.text;
-    q = p + result->sig.length - 1;
-    while (p < q) {
-        c = *p;
-        *p++ = *q;
-        *q-- = c;
+    firstDigit = result->sig.text;
+    lastDigit = firstDigit + result->sig.length - 1;
+    while (firstDigit < lastDigit) {
+        swapDigit = *firstDigit;
+        *firstDigit++ = *lastDigit;
+        *lastDigit-- = swapDigit;
     }
     result->exp = result->sig.length - 1;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void *BattleSlot_GetByOneBasedIndex(s32 id);
-extern u32 BattleSlot_GetProperty(void *r, s32 id);
+extern void *BattleSlot_GetByOneBasedIndex(s32 slotNumber);
+extern u32 BattleSlot_GetProperty(void *battleSlot, s32 propertyId);
 
-u32 Battle_GetUnitBySlotIndex(s32 id)
+u32 Battle_GetUnitBySlotIndex(s32 slotNumber)
 {
-    return BattleSlot_GetProperty(BattleSlot_GetByOneBasedIndex(id), 0x4a);
+    return BattleSlot_GetProperty(BattleSlot_GetByOneBasedIndex(slotNumber), 0x4a);
 }

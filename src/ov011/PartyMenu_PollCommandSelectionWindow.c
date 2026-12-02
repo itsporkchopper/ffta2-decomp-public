@@ -1,37 +1,8 @@
 #include "pad.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    u32 *selectedEntryRecord;
-    u8 pad70[0xcc - 0x70];
-    s32 menuObjectId;
-    u8 padd0[0x5ee - 0xd0];
-    u16 requestedViewCode;
-    u16 h5f0;
-    s32 viewArgument0;
-    s32 viewArgument1;
-    s32 viewArgument2;
-    u8 pad600[2];
-    u8 resumeTaskState;
-    u8 pad603;
-    u8 mapViewLayoutMode;
-    u8 firstStoredMessageGroupId;
-    u8 pad606[0x612 - 0x606];
-    u8 messageWindowFlags;
-    s8 actionMessageIndex;
-    u16 actionMessageIdsPrefix[2];
-    u8 pad618[0x620 - 0x618];
-    s32 f0 : 1;
-    s32 f1 : 4;
-    s32 f5 : 1;
-    s32 f6 : 2;
-    s32 f8 : 1;
-} PartyCommandSelectionContextView;
+#include "party_menu.h"
 
 extern s32 Obj_GetStateById(s32);
-
-
-extern s32 PartyMenu_PollUnitCycleInput(PartyCommandSelectionContextView *, u32);
+extern s32 PartyMenu_PollUnitCycleInput(PartyMenuContext *, u32);
 extern s32 PartyMenu_GetEntryMode(void);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
@@ -51,16 +22,16 @@ extern void SaveData_SetFlag(s32, s32);
 extern void MapCursor_SetMode(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Unit_GetProperty(u32, s32);
-extern void PartyMenu_UnloadStoredMessageGroups(PartyCommandSelectionContextView *);
+extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuContext *);
 extern void Msg_LoadGroup(s32, s32, s32);
-extern void PartyMenu_ShowMessagePanel(PartyCommandSelectionContextView *, s32);
+extern void PartyMenu_ShowMessagePanel(PartyMenuContext *, s32);
 extern u16 gTextSubstitutionToken17MessageId;
 
 static inline BOOL chk(u32 unit, s32 propertyId, u32 propertyMask) {
     return (Unit_GetProperty(unit, propertyId) & propertyMask) != 0;
 }
 
-s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self) {
+s32 PartyMenu_PollCommandSelectionWindow(PartyMenuContext *self) {
     s32 unitCycleTaskState;
     u32 pressedInputBits;
     s32 closeHelpForSelection;
@@ -78,14 +49,14 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
                         }
                     }
                     if (pressedInputBits & 0x400) {
-                        if (self->f8) {
+                        if (self->flags.inventoryEmpty) {
                             Sound_PlayMenuEffect(10);
                         } else {
                             Sound_PlayMenuEffect(1);
                             self->requestedViewCode = 0x12;
-                            self->viewArgument0 = -1;
-                            self->viewArgument1 = -1;
-                            self->viewArgument2 = -1;
+                            self->viewArguments[0] = -1;
+                            self->viewArguments[1] = -1;
+                            self->viewArguments[2] = -1;
                             HelpWindow_RequestClose();
                             UiWindow_HideSharedMessageWindow(0);
                             UiTextPanel_HideById(0x26);
@@ -108,7 +79,7 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
             case 5:
                 if (SaveData_GetFlag(0x46) == 0) {
                     self->messageWindowFlags = 4;
-                    self->h5f0 = 0xcb7f;
+                    self->messageId = 0xcb7f;
                     SaveData_SetFlag(0x46, 1);
                     self->resumeTaskState = 0x1b;
                     Sound_PlayMenuEffect(1);
@@ -120,15 +91,15 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
                 break;
             case 8:
             case 12:
-                self->actionMessageIndex = 0;
-                self->actionMessageIdsPrefix[self->actionMessageIndex] = 0xcb77;
-                if (chk(*self->selectedEntryRecord, 8, 0x200)) {
-                    self->actionMessageIndex = self->actionMessageIndex + 1;
-                    self->actionMessageIdsPrefix[self->actionMessageIndex] = 0xcb96;
-                    substitutionMessageId = Unit_GetProperty(*self->selectedEntryRecord, 0x12) + 0x1770;
+                self->messageStackTop = 0;
+                self->messageStack[self->messageStackTop] = 0xcb77;
+                if (chk(*(u32 *)self->selectedEntry, 8, 0x200)) {
+                    self->messageStackTop = self->messageStackTop + 1;
+                    self->messageStack[self->messageStackTop] = 0xcb96;
+                    substitutionMessageId = Unit_GetProperty(*(u32 *)self->selectedEntry, 0x12) + 0x1770;
                     gTextSubstitutionToken17MessageId = substitutionMessageId;
                     PartyMenu_UnloadStoredMessageGroups(self);
-                    Msg_LoadGroup(8, self->firstStoredMessageGroupId = 6, 1);
+                    Msg_LoadGroup(8, self->storedMessageGroupIds[0] = 6, 1);
                 }
                 break;
             }
@@ -145,9 +116,9 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
                 break;
             }
             if (closeHelpForSelection) {
-                self->f0 = 0;
+                self->flags.helpWindowShown = 0;
             }
-            if (!self->f0) {
+            if (!self->flags.helpWindowShown) {
                 HelpWindow_RequestClose();
             }
             UiTextPanel_HideById(0x26);
@@ -163,7 +134,7 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
             case 3:
             case 5:
             case 6:
-                if (chk(*self->selectedEntryRecord, 8, 0x200)) {
+                if (chk(*(u32 *)self->selectedEntry, 8, 0x200)) {
                     if (Obj_IsCurrentById(self->menuObjectId) != 0) {
                         Obj_ClearCurrentById(self->menuObjectId);
                     }
@@ -178,13 +149,13 @@ s32 PartyMenu_PollCommandSelectionWindow(PartyCommandSelectionContextView *self)
     case 9:
         if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {
             self->requestedViewCode = 0;
-            if (!self->f5) {
+            if (!self->flags.unitCommandsCloseEnabled) {
                 Sound_PlayMenuEffect(10);
             } else {
                 Sound_PlayMenuEffect(4);
                 Obj_RequestCloseById(self->menuObjectId);
                 HelpWindow_RequestClose();
-                self->f0 = 0;
+                self->flags.helpWindowShown = 0;
                 if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
                     PartyMenu_ShowMessagePanel(self, 1);
                 }

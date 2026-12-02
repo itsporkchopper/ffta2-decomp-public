@@ -1,3 +1,3 @@
 #include "event_script_opcode.h"
-extern void EventScript_CreateArgumentMessageWindowTask(void);
-s32 EventScript_OpCreateArgumentMessageWindowTask(EventScriptContext *context, u8 *command) { EventScript_CreateArgumentMessageWindowTask(); return 0x13; }
+#include "event_script_task.h"
+s32 EventScript_OpCreateArgumentMessageWindowTask(EventScriptContext *context, u8 *command) { EventScript_CreateArgumentMessageWindowTask(context, command); return 0x13; }

@@ -1,18 +1,17 @@
-#include "types.h"
+#include "auction_data.h"
+#include "auction_sub_state.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-typedef struct { u8 b[4]; } T4;
-typedef struct { u8 pad[0xc]; void (*cb)(u32); } Obj;
-typedef struct { u8 pad[0x7c]; void *f7c; } Win;
-typedef struct { u8 pad0; u8 b1; u16 h2; } Ent4;
+typedef struct { u8 values[4]; } SlotValueBytes;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(u32); } AuctionSubTaskView;
+typedef struct { u8 pad[0x7c]; void *listWidget; } AuctionActionChoiceWindowPrefixView;
 
-extern u8 *gAuctionSub;
-extern T4 gAuctionFirstBidderSlotValue0;
+extern AuctionSubState *gAuctionSub;
+extern SlotValueBytes gAuctionFirstBidderSlotValue0;
 
-extern Win *UiObj_Create(u32, u32, void *, u32);
+extern AuctionActionChoiceWindowPrefixView *UiObj_Create(u32, u32, void *, u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
-extern u8 *Auction_GetActionChoiceData(u32);
 extern void Obj_ShowMessageAndWaitForClose(void *, u32, u32, u32, u32, u32, u32);
 extern s32 Obj_RunMessagePromptAndCompareChoice(void *, u32, u32, u32, u32, u32);
 extern void AuctionSub_ApplyDisplayedValueDeduction(void *, u32, u32);
@@ -20,102 +19,102 @@ extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 AuctionSub_HandleActionChoiceListMessage(void);
 
-s32 AuctionSub_RunActionChoiceList(Obj *a)
+s32 AuctionSub_RunActionChoiceList(AuctionSubTaskView *task)
 {
-    Win *h;
-    u8 s0, s1, s2, s3;
+    AuctionActionChoiceWindowPrefixView *createdObject;
+    u8 initialSlotValue0, initialSlotValue1, initialSlotValue2, initialSlotValue3;
     s32 res;
     u32 one;
-    T4 t;
-    u8 x0, x1, x2, x3;
+    SlotValueBytes slotValues;
+    u8 currentSlotValue0, currentSlotValue1, currentSlotValue2, currentSlotValue3;
 
-    *(s8 *)(gAuctionSub + 0x3ef) = -1;
-    h = UiObj_Create(0, 0x1c4, AuctionSub_HandleActionChoiceListMessage, 0);
-    s0 = gAuctionFirstBidderSlotValue0.b[0];
-    s1 = gAuctionFirstBidderSlotValue0.b[1];
-    s2 = gAuctionFirstBidderSlotValue0.b[2];
-    s3 = gAuctionFirstBidderSlotValue0.b[3];
+    gAuctionSub->selectedActionChoice = -1;
+    createdObject = UiObj_Create(0, 0x1c4, AuctionSub_HandleActionChoiceListMessage, 0);
+    initialSlotValue0 = gAuctionFirstBidderSlotValue0.values[0];
+    initialSlotValue1 = gAuctionFirstBidderSlotValue0.values[1];
+    initialSlotValue2 = gAuctionFirstBidderSlotValue0.values[2];
+    initialSlotValue3 = gAuctionFirstBidderSlotValue0.values[3];
     for (;;) {
-        s32 sel = *(s8 *)(gAuctionSub + 0x3ef);
-        if (sel >= 0 && sel <= 3) {
-            u8 *g;
-            Ent4 *p;
-            s32 sel2;
+        s32 selectedChoice = gAuctionSub->selectedActionChoice;
+        if (selectedChoice >= 0 && selectedChoice <= 3) {
+            AuctionSubState *g;
+            AuctionActionChoiceData *choiceData;
+            s32 choiceIndex;
             u32 z;
-            UiObj_SetHitTestEnabled(h->f7c, 0);
+            UiObj_SetHitTestEnabled(createdObject->listWidget, 0);
             g = gAuctionSub;
-            sel2 = *(s8 *)(g + 0x3ef);
-            p = (Ent4 *)(Auction_GetActionChoiceData(0) + 4) + sel2;
+            choiceIndex = g->selectedActionChoice;
+            choiceData = Auction_GetActionChoiceData(0) + 1 + choiceIndex;
             z = 0;
-            if (p->h2 > *(s32 *)(g + 0x158)) {
-                Obj_ShowMessageAndWaitForClose(a, 0xac19, 0x40, z, 0, 0, 0);
+            if (choiceData->threshold > g->availableBalance) {
+                Obj_ShowMessageAndWaitForClose(task, 0xac19, 0x40, z, 0, 0, 0);
             } else {
-                x2 = gAuctionFirstBidderSlotValue0.b[2];
-                x0 = gAuctionFirstBidderSlotValue0.b[0];
-                x1 = gAuctionFirstBidderSlotValue0.b[1];
-                t.b[2] = x2;
-                x3 = gAuctionFirstBidderSlotValue0.b[3];
-                t.b[0] = x0;
-                ((volatile T4 *)&t)->b[1] = x1;
-                ((volatile T4 *)&t)->b[3] = x3;
-                if (t.b[sel2] >= p->b1) {
-                    Obj_ShowMessageAndWaitForClose(a, 0xac18, 0x40, z, 0, 0, 0);
-                } else if (Obj_RunMessagePromptAndCompareChoice(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
-                    s32 k;
-                    AuctionSub_ApplyDisplayedValueDeduction(a, p->h2, 0x64);
-                    k = *(s8 *)(gAuctionSub + 0x3ef);
-                    t.b[k] = t.b[k] + 1;
-                    gAuctionFirstBidderSlotValue0.b[0] = t.b[0];
-                    gAuctionFirstBidderSlotValue0.b[1] = t.b[1];
-                    gAuctionFirstBidderSlotValue0.b[2] = t.b[2];
-                    gAuctionFirstBidderSlotValue0.b[3] = t.b[3];
+                currentSlotValue2 = gAuctionFirstBidderSlotValue0.values[2];
+                currentSlotValue0 = gAuctionFirstBidderSlotValue0.values[0];
+                currentSlotValue1 = gAuctionFirstBidderSlotValue0.values[1];
+                slotValues.values[2] = currentSlotValue2;
+                currentSlotValue3 = gAuctionFirstBidderSlotValue0.values[3];
+                slotValues.values[0] = currentSlotValue0;
+                ((volatile SlotValueBytes *)&slotValues)->values[1] = currentSlotValue1;
+                ((volatile SlotValueBytes *)&slotValues)->values[3] = currentSlotValue3;
+                if (slotValues.values[choiceIndex] >= choiceData->bidderSlot) {
+                    Obj_ShowMessageAndWaitForClose(task, 0xac18, 0x40, z, 0, 0, 0);
+                } else if (Obj_RunMessagePromptAndCompareChoice(task, 0xac1c + choiceIndex, 0x40, z, 0, 0) == 0) {
+                    s32 choiceIndex;
+                    AuctionSub_ApplyDisplayedValueDeduction(task, choiceData->threshold, 0x64);
+                    choiceIndex = gAuctionSub->selectedActionChoice;
+                    slotValues.values[choiceIndex] = slotValues.values[choiceIndex] + 1;
+                    gAuctionFirstBidderSlotValue0.values[0] = slotValues.values[0];
+                    gAuctionFirstBidderSlotValue0.values[1] = slotValues.values[1];
+                    gAuctionFirstBidderSlotValue0.values[2] = slotValues.values[2];
+                    gAuctionFirstBidderSlotValue0.values[3] = slotValues.values[3];
                 }
             }
-            *(s8 *)(gAuctionSub + 0x3ef) = -1;
-            UiObj_SetHitTestEnabled(h->f7c, 1);
+            gAuctionSub->selectedActionChoice = -1;
+            UiObj_SetHitTestEnabled(createdObject->listWidget, 1);
         }
-        sel = *(s8 *)(gAuctionSub + 0x3ef);
-        if (sel == 4) {
+        selectedChoice = gAuctionSub->selectedActionChoice;
+        if (selectedChoice == 4) {
             res = 1;
             break;
         }
-        if (sel == 5) {
-            UiObj_SetHitTestEnabled(h->f7c, 0);
-            *(s8 *)(gAuctionSub + 0x3ef) = -1;
-            if (Obj_RunMessagePromptAndCompareChoice(a, 0xac1a, 0x40, 0, 0, 0) == 0) {
+        if (selectedChoice == 5) {
+            UiObj_SetHitTestEnabled(createdObject->listWidget, 0);
+            gAuctionSub->selectedActionChoice = -1;
+            if (Obj_RunMessagePromptAndCompareChoice(task, 0xac1a, 0x40, 0, 0, 0) == 0) {
                 res = 0;
-                Obj_ShowMessageAndWaitForClose(a, 0xac1b, 0x40, 0, 0, 0, 0);
-                UiObj_SetHitTestEnabled(h->f7c, 1);
-                gAuctionFirstBidderSlotValue0.b[0] = s0;
-                gAuctionFirstBidderSlotValue0.b[1] = s1;
-                gAuctionFirstBidderSlotValue0.b[2] = s2;
-                gAuctionFirstBidderSlotValue0.b[3] = s3;
+                Obj_ShowMessageAndWaitForClose(task, 0xac1b, 0x40, 0, 0, 0, 0);
+                UiObj_SetHitTestEnabled(createdObject->listWidget, 1);
+                gAuctionFirstBidderSlotValue0.values[0] = initialSlotValue0;
+                gAuctionFirstBidderSlotValue0.values[1] = initialSlotValue1;
+                gAuctionFirstBidderSlotValue0.values[2] = initialSlotValue2;
+                gAuctionFirstBidderSlotValue0.values[3] = initialSlotValue3;
                 break;
             }
-            UiObj_SetHitTestEnabled(h->f7c, 1);
+            UiObj_SetHitTestEnabled(createdObject->listWidget, 1);
         }
-        a->cb(1);
+        task->yieldCallback(1);
     }
-    UiObj_RequestDestroy(h);
+    UiObj_RequestDestroy(createdObject);
     if (res != 0) {
-        UiObj_RequestDestroy(*(void **)(gAuctionSub + 0x44));
+        UiObj_RequestDestroy(gAuctionSub->availableBalanceWindow);
     }
     one = 1;
 w1:
-    if (UiObj_TestRegistryAbsence(h) == 0) {
-        a->cb(one);
+    if (UiObj_TestRegistryAbsence(createdObject) == 0) {
+        task->yieldCallback(one);
         goto w1;
     }
     if (res != 0) {
         void *w;
         one = 1;
-        w = *(void **)(gAuctionSub + 0x44);
+        w = gAuctionSub->availableBalanceWindow;
 w2:
         if (UiObj_TestRegistryAbsence(w) == 0) {
-            a->cb(one);
+            task->yieldCallback(one);
             goto w2;
         }
-        *(u32 *)(gAuctionSub + 0x44) = 0;
+        gAuctionSub->availableBalanceWindow = 0;
     }
     return res;
 }

@@ -1,0 +1,3 @@
+#include "menu_graphics_sub_screen_menu_control.h"
+
+MenuGraphicsSubScreenMenuControl gMenuGraphicsSubScreenMenuControl;

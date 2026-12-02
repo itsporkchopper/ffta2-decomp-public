@@ -6,11 +6,11 @@ extern void PMi_WaitBusy(void);
 
 u32 PM_ForceToPowerOff(void)
 {
-    u32 r;
-    u32 s = PM_ForceToPowerOffAsync(PMi_DummyCallback, &r);
-    if (s != 0) {
-        return s;
+    u32 result;
+    u32 status = PM_ForceToPowerOffAsync(PMi_DummyCallback, &result);
+    if (status != 0) {
+        return status;
     }
     PMi_WaitBusy();
-    return r;
+    return result;
 }

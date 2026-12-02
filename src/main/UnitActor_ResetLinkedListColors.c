@@ -1,13 +1,13 @@
 #include "types.h"
-extern void UnitActor_SetColor(void *a, s32 b);
-typedef struct N { struct N *next; } N;
-void UnitActor_ResetLinkedListColors(u8 *g)
+#include "unit_actor.h"
+extern void UnitActor_SetColor(void *actor, s32 color);
+void UnitActor_ResetLinkedListColors(UnitActorManager *actorManager)
 {
-    N *p = *(N **)(g + 0x25a0);
+    UnitActor *actor = actorManager->activeActorHead;
     goto cond;
 body:
-    UnitActor_SetColor(p, 0x7fff);
-    p = p->next;
+    UnitActor_SetColor(actor, 0x7fff);
+    actor = actor->next;
 cond:
-    if (p != 0) goto body;
+    if (actor != 0) goto body;
 }

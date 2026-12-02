@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct N { struct N *next; u8 pad[0xc]; u32 f10, f14; } N;
-typedef struct { u8 pad[0xa8]; N *list; } S;
-u32 Battle_FindPositionOverrideOriginalUnit(S *s, u32 k)
+typedef struct TemporaryUnitPositionOverrideRecordView { struct TemporaryUnitPositionOverrideRecordView *next; u8 pad[0xc]; u32 originalUnit, replacementUnit; } TemporaryUnitPositionOverrideRecordView;
+typedef struct { u8 pad[0xa8]; TemporaryUnitPositionOverrideRecordView *activeRecordHead; } TemporaryUnitPositionOverrideWorkspace;
+u32 Battle_FindPositionOverrideOriginalUnit(TemporaryUnitPositionOverrideWorkspace *positionOverrideWorkspace, u32 replacementUnit)
 {
-    N *n = s->list;
+    TemporaryUnitPositionOverrideRecordView *overrideRecord = positionOverrideWorkspace->activeRecordHead;
     goto cond;
 body:
-    if (n->f14 == k) return n->f10;
-    n = n->next;
+    if (overrideRecord->replacementUnit == replacementUnit) return overrideRecord->originalUnit;
+    overrideRecord = overrideRecord->next;
 cond:
-    if (n != 0) goto body;
+    if (overrideRecord != 0) goto body;
     return 0;
 }

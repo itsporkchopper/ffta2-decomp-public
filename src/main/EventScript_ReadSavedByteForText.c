@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 SaveData_GetByteVariable(s32 a);
-extern void Text_SetPrimaryArgument(void);
-s32 EventScript_ReadSavedByteForText(s32 a)
+extern s32 SaveData_GetByteVariable(s32 variableIndex);
+extern void Text_SetPrimaryArgument(u32 primaryArgument);
+s32 EventScript_ReadSavedByteForText(s32 variableIndex)
 {
-    s32 r = SaveData_GetByteVariable(a);
-    Text_SetPrimaryArgument();
-    return r;
+    s32 savedByteValue = SaveData_GetByteVariable(variableIndex);
+    Text_SetPrimaryArgument(savedByteValue);
+    return savedByteValue;
 }

@@ -1,65 +1,63 @@
+#include "event_message_task.h"
+#include "event_script_task.h"
 #include "types.h"
-typedef struct { u8 pad[8]; u32 f8; u8 b0c; u8 st; u8 pad2[2]; u32 f10; u16 h14; u8 b16; u8 b17; } O;
-typedef struct { u8 pad[8]; O *o; } R;
-extern struct { u32 f0, f4, f8; R *fc; u32 f10, f14; } gEventMessageSegmentedTextPanelExitRequested;
-extern R *EventScript_CreateTask(s32 a, void *b, s32 c, s32 d);
-extern void EventMessage_UpdateGroup51UnitMessageTask(void);
-extern u32 Unit_GetProperty(u32 o, u32 m);
-extern s32 Unit_GetDataProperty(u32 o, u32 k);
-extern s32 Unit_GetDirection(u32 o);
-extern u32 Unit_GetFaceTextureId(u32 o);
-extern void EventScript_EnsureChoiceFaceTexture(u32 a, u32 b);
-static inline BOOL zero6(u32 o) {
-    return Unit_GetProperty(o, 6) == 0;
+extern void EventMessage_UpdateGroup51UnitMessageTask(TaskRecord *task);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern s32 Unit_GetDataProperty(u32 unit, u32 k);
+extern s32 Unit_GetDirection(u32 unit);
+extern u32 Unit_GetFaceTextureId(u32 unitAddress);
+extern void EventScript_EnsureChoiceFaceTexture(u32 faceTextureId, u32 flipX);
+static inline BOOL zero6(u32 unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL nz4(u32 o) {
-    return Unit_GetProperty(o, 4) != 0;
+static inline BOOL nz4(u32 unit) {
+    return Unit_GetProperty(unit, 4) != 0;
 }
 #pragma opt_lifetimes off
-void EventMessage_StartGroup51UnitMessageTask(u32 arg, u32 unused, s32 flag)
+void EventMessage_StartGroup51UnitMessageTask(u32 unit, u32 unused, s32 flag)
 {
-    R *r;
-    O *o;
-    u32 f;
-    u32 q;
-    u16 a;
-    if (gEventMessageSegmentedTextPanelExitRequested.fc != 0) return;
-    r = EventScript_CreateTask(0x18, EventMessage_UpdateGroup51UnitMessageTask, 0x84, 0);
-    gEventMessageSegmentedTextPanelExitRequested.fc = r;
-    o = r->o;
-    o->st = 0;
-    o->f8 = arg;
-    o->f10 = 0x33;
-    o->b17 = 1;
-    o->b16 = 1;
-    if (!zero6(arg)) {
-        switch (Unit_GetDirection(arg)) {
-        case 0: o->b16 = 1; break;
-        case 2: o->b16 = 0; break;
-        case 3: o->b16 = 2; break;
-        case 1: o->b16 = 3; break;
-        default: o->b16 = 1; break;
+    TaskRecord *task;
+    EventMessageUnitTaskContext *context;
+    u32 flipFace;
+    u32 faceTextureId;
+    u16 messageId;
+    if (gEventMessageTaskState.unitMessageTask != 0) return;
+    task = EventScript_CreateTask(sizeof(EventMessageUnitTaskContext), EventMessage_UpdateGroup51UnitMessageTask, 0x84, 0);
+    gEventMessageTaskState.unitMessageTask = task;
+    context = task->context;
+    context->state = 0;
+    context->unit = unit;
+    context->messageGroupNumber = 0x33;
+    context->showsFace = 1;
+    context->facingCode = 1;
+    if (!zero6(unit)) {
+        switch (Unit_GetDirection(unit)) {
+        case 0: context->facingCode = 1; break;
+        case 2: context->facingCode = 0; break;
+        case 3: context->facingCode = 2; break;
+        case 1: context->facingCode = 3; break;
+        default: context->facingCode = 1; break;
         }
     }
-    if (o->b17 != 0) {
-        if (Unit_GetDataProperty(arg, 0x4f) == 0) o->b17 = 0;
+    if (context->showsFace != 0) {
+        if (Unit_GetDataProperty(unit, 0x4f) == 0) context->showsFace = 0;
     }
-    if (o->b17 != 0) {
-        f = (o->b16 & 1) != 0;
-        q = Unit_GetFaceTextureId(arg);
-        EventScript_EnsureChoiceFaceTexture(q, f);
+    if (context->showsFace != 0) {
+        flipFace = (context->facingCode & 1) != 0;
+        faceTextureId = Unit_GetFaceTextureId(unit);
+        EventScript_EnsureChoiceFaceTexture(faceTextureId, flipFace);
     }
-    a = Unit_GetDataProperty(arg, 0xb5);
-    if (!nz4(arg)) {
-        a = a / 3;
-        a = a * 2;
-        if (flag == 0) a = a + 1;
-        a = a + 0xc739;
+    messageId = Unit_GetDataProperty(unit, 0xb5);
+    if (!nz4(unit)) {
+        messageId = messageId / 3;
+        messageId = messageId * 2;
+        if (flag == 0) messageId = messageId + 1;
+        messageId = messageId + 0xc739;
     } else {
-        a = a - 0x16;
-        a = a * 2;
-        if (flag == 0) a = a + 1;
-        a = a + 0xc747;
+        messageId = messageId - 0x16;
+        messageId = messageId * 2;
+        if (flag == 0) messageId = messageId + 1;
+        messageId = messageId + 0xc747;
     }
-    o->h14 = a;
+    context->messageId = messageId;
 }

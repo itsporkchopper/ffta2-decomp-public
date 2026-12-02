@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u32 w0;
@@ -17,29 +18,20 @@ typedef struct {
     u32 w8;
 } Msg;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-    u8 pad9f[0xa2 - 0xa0];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} Cur;
 
 typedef struct {
     u8 pad0[0x620];
     s32 f0 : 1;
-} Big;
+} PartyMenuContextView;
 
 typedef struct {
     u8 pad0[0x7c];
-    Cur *o;
+    UiList *listState;
     u8 pad80[4];
-    Big *p84;
+    PartyMenuContextView *context;
     u8 pad88[0x218 - 0x88];
-    Item *p218;
-} Self;
+    Item *rowStorage;
+} PartyMenuComparisonWindowView;
 
 typedef struct {
     u8 pad0[8];
@@ -52,33 +44,33 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern void ItemInfo_SetComparisonStats(void *);
 extern s32 HelpWindow_IsClosed(void);
-extern void PartyMenu_ProcessHelpWindowRequest(Big *, s32, void *, s32, s32);
+extern void PartyMenu_ProcessHelpWindowRequest(PartyMenuContextView *, s32, void *, s32, s32);
 
-void PartyMenu_UpdateComparisonStatsAndHelp(Self *self, Msg *msg) {
-    Cur *o = self->o;
-    Item *it;
-    s32 idx;
-    s32 five;
+void PartyMenu_UpdateComparisonStatsAndHelp(PartyMenuComparisonWindowView *self, Msg *msg) {
+    UiList *listState = self->listState;
+    Item *row;
+    s32 selectedIndex;
+    s32 requestHelp;
     Buf buf;
-    if (o == 0) {
-        idx = 0;
+    if (listState == 0) {
+        selectedIndex = 0;
     } else {
-        idx = o->h9e * (o->ha6 + o->ha4) + (o->ha8 + o->ha2);
+        selectedIndex = listState->columnCount * (listState->scrollRow + listState->cursorRow) + (listState->scrollColumn + listState->cursorColumn);
     }
-    it = self->p218 + idx;
-    five = 1;
+    row = self->rowStorage + selectedIndex;
+    requestHelp = 1;
     MI_CpuFill8(&buf, 0, 0x10);
-    buf.h8 = it->b8;
-    buf.ha = it->b9;
-    buf.hc = it->ba;
+    buf.h8 = row->b8;
+    buf.ha = row->b9;
+    buf.hc = row->ba;
     ItemInfo_SetComparisonStats(&buf);
     if (msg->w4 != 0x8003) {
-        five = 0;
+        requestHelp = 0;
     }
-    if (self->p84->f0) {
+    if (self->context->f0) {
         if (HelpWindow_IsClosed() != 0) {
-            five = 1;
+            requestHelp = 1;
         }
     }
-    PartyMenu_ProcessHelpWindowRequest(self->p84, 6, it, five, 0);
+    PartyMenu_ProcessHelpWindowRequest(self->context, 6, row, requestHelp, 0);
 }

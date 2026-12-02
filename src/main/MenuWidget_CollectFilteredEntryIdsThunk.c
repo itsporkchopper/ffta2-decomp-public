@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 MenuWidget_CollectFilteredEntryIds();
-s32 MenuWidget_CollectFilteredEntryIdsThunk()
+extern u32 MenuWidget_CollectFilteredEntryIds(u32 flags, u16 *list, u32 limit);
+s32 MenuWidget_CollectFilteredEntryIdsThunk(u32 flags, u16 *list, u32 limit)
 {
-    return MenuWidget_CollectFilteredEntryIds();
+    return MenuWidget_CollectFilteredEntryIds(flags, list, limit);
 }

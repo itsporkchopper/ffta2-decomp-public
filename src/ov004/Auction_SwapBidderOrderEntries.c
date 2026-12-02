@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { s8 bidderId; s32 value; } P;
+typedef struct { s8 bidderId; s32 value; } BidderOrderEntry;
 
-void Auction_SwapBidderOrderEntries(P *orderEntries, int firstIndex, int secondIndex)
+void Auction_SwapBidderOrderEntries(BidderOrderEntry *orderEntries, int firstIndex, int secondIndex)
 {
     s8 secondBidderId = orderEntries[secondIndex].bidderId;
     s8 firstBidderId = orderEntries[firstIndex].bidderId;

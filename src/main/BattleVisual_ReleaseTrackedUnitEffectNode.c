@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct { void *next; u8 pad[0xc]; u32 f10; } N;
-typedef struct { void *f0; N *f4; } L;
+typedef struct { void *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
+typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
-extern void EfxCommon_ReleaseHandle(u32 a);
-extern N *List_Remove(N *head, N *n);
-extern void Mem_Free(void *p);
+extern void EfxCommon_ReleaseHandle(u32 handle);
+extern TrackedUnitEffectNodeAccess *List_Remove(TrackedUnitEffectNodeAccess *head, TrackedUnitEffectNodeAccess *n);
+extern void Mem_Free(void *ptr);
 
-void BattleVisual_ReleaseTrackedUnitEffectNode(L *l, N *n)
+void BattleVisual_ReleaseTrackedUnitEffectNode(TrackedUnitEffectsAccess *visualState, TrackedUnitEffectNodeAccess *effectNode)
 {
-    EfxCommon_ReleaseHandle(n->f10);
-    l->f4 = List_Remove(l->f4, n);
-    Mem_Free(n);
+    EfxCommon_ReleaseHandle(effectNode->effectHandle);
+    visualState->trackedEffects = List_Remove(visualState->trackedEffects, effectNode);
+    Mem_Free(effectNode);
 }

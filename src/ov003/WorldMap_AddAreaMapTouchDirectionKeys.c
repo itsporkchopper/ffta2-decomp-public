@@ -1,47 +1,42 @@
-#include "types.h"
-typedef struct { u8 pad0[4]; s32 x; s32 y; } WorldMapCursorPositionAccess;
-typedef struct {
-    u8 pad0[0x118]; s32 areaOffsetX; s32 areaOffsetY;
-    u8 pad1[0x1bc - 0x120]; WorldMapCursorPositionAccess *cursor;
-} WorldMapAreaTouchAccess;
-extern WorldMapAreaTouchAccess *gWorldMap;
+#include "world_map_state.h"
+extern WorldMapState *gWorldMap;
 extern s32 Touch_GetPos(u8 *x, u8 *y);
-extern s32 HitRects_HasOtherHitAt(u32 a, u32 x, u32 y);
+extern s32 HitRects_HasOtherHitAt(u32 self, u32 x, u32 y);
 u16 WorldMap_AddAreaMapTouchDirectionKeys(u16 flags)
 {
     u8 x;
     u8 y;
-    WorldMapCursorPositionAccess *cursor = gWorldMap->cursor;
+    WorldMapEffectSlot *cursor = gWorldMap->cursorEffectSlot;
     if (Touch_GetPos(&x, &y) != 0) {
         if (HitRects_HasOtherHitAt(0, x, y) == 0) {
-            s32 ax = cursor->x + gWorldMap->areaOffsetX;
-            s32 ay = cursor->y + gWorldMap->areaOffsetY;
-            s32 cx = ax / 4096;
-            s32 cy = ay / 4096;
+            s32 cursorAreaX = cursor->positionX + gWorldMap->areaTranslationX;
+            s32 cursorAreaY = cursor->positionY + gWorldMap->areaTranslationY;
+            s32 cursorScreenX = cursorAreaX / 4096;
+            s32 cursorScreenY = cursorAreaY / 4096;
             s32 touchX = x;
             s32 touchY;
-            s32 l = cx - 8;
-            s32 t = cy - 8;
-            s32 boxRight = l + 16;
-            s32 boxBottom = t + 16;
+            s32 boxLeft = cursorScreenX - 8;
+            s32 boxTop = cursorScreenY - 8;
+            s32 boxRight = boxLeft + 16;
+            s32 boxBottom = boxTop + 16;
             s32 insideCursorBox;
             touchY = y;
-            if (touchX < l || touchX > boxRight) {
+            if (touchX < boxLeft || touchX > boxRight) {
                 insideCursorBox = 0;
-            } else if (touchY < t || touchY > boxBottom) {
+            } else if (touchY < boxTop || touchY > boxBottom) {
                 insideCursorBox = 0;
             } else {
                 insideCursorBox = 1;
             }
             if (!insideCursorBox) {
-                if (touchX > cx) {
+                if (touchX > cursorScreenX) {
                     flags |= 0x10;
-                } else if (touchX < cx) {
+                } else if (touchX < cursorScreenX) {
                     flags |= 0x20;
                 }
-                if (touchY > cy) {
+                if (touchY > cursorScreenY) {
                     flags |= 0x80;
-                } else if (touchY < cy) {
+                } else if (touchY < cursorScreenY) {
                     flags |= 0x40;
                 }
             }

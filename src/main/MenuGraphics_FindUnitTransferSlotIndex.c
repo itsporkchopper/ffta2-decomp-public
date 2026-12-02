@@ -1,18 +1,16 @@
-#include "types.h"
-typedef struct { void *f0; void *key; u32 f8; u32 fc; } E16;
-extern E16 *gMenuGraphicsUnitResourceState;
-s8 MenuGraphics_FindUnitTransferSlotIndex(void *k)
+#include "menu_graphics_unit_resource.h"
+s8 MenuGraphics_FindUnitTransferSlotIndex(void *unitKey)
 {
-    E16 *t;
+    MenuGraphicsUnitTransferSlot *transferSlots;
     u8 i;
-    if (k == 0) return 0;
+    if (unitKey == 0) return 0;
     i = 0;
-    t = gMenuGraphicsUnitResourceState;
+    transferSlots = gMenuGraphicsUnitResourceState->resources.transferSlots;
     goto cond;
 body:
-    if (t[i].key == k) return i;
+    if (transferSlots[i].unitKey == unitKey) return i;
     i++;
 cond:
-    if (i < 9) goto body;
+    if (i < MENU_GRAPHICS_UNIT_TRANSFER_SLOT_COUNT) goto body;
     return -1;
 }

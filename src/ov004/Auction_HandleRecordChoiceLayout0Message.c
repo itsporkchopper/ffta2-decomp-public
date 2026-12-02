@@ -1,8 +1,8 @@
-#include "types.h"
+#include "auction_state.h"
+#include "ui_object.h"
 
-typedef struct { u32 a; u32 b; u8 *runtime; } AuctionRecordChoiceGlobalPrefixView;
-extern AuctionRecordChoiceGlobalPrefixView gAuction;
-extern u8 *UiElements_BuildFromLayout(u8 *, u32, int, u8 *);
+extern AuctionControl gAuction;
+extern u8 *UiElements_BuildFromLayout(void *, u32, int, u8 *);
 extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
@@ -12,11 +12,11 @@ int Auction_HandleRecordChoiceLayout0Message(u8 *window, int *message)
 {
     if (*message == 1) {
         u8 *layoutHeader;
-        u32 layoutResource = *(u32 *)(gAuction.runtime + 0x28);
+        u32 layoutResource = gAuction.runtime->miniMapLayoutResource;
         if (window == 0) {
             layoutHeader = 0;
         } else {
-            layoutHeader = UiElements_BuildFromLayout(window + 0x24, layoutResource, 0, window);
+            layoutHeader = UiElements_BuildFromLayout(&((UiObj *)window)->elementStorage, layoutResource, 0, window);
         }
         UiObj_SetRect(window, *(s16 *)(layoutHeader + 4), *(s16 *)(layoutHeader + 6), *(u16 *)(layoutHeader + 8), *(u16 *)(layoutHeader + 10));
         UiObj_SetDrawPriority(window, 0x64);

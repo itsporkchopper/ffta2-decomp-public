@@ -3,19 +3,19 @@
 typedef struct { s32 x, y, z, w; } V4;
 extern void VEC_Normalize(V4 *, V4 *);
 
-void Vec3_NormalizeWithZeroW(V4 *p)
+void Vec3_NormalizeWithZeroW(V4 *vector)
 {
-    struct { s32 x, y, z; } t;
+    struct { s32 x, y, z; } xyz;
     s32 a, b, c;
-    a = p->x;
-    c = p->z;
-    b = p->y;
-    t.x = a;
-    t.y = b;
-    t.z = c;
-    VEC_Normalize((V4 *)&t, (V4 *)&t);
-    p->x = t.x;
-    p->y = t.y;
-    p->z = t.z;
-    p->w = 0;
+    a = vector->x;
+    c = vector->z;
+    b = vector->y;
+    xyz.x = a;
+    xyz.y = b;
+    xyz.z = c;
+    VEC_Normalize((V4 *)&xyz, (V4 *)&xyz);
+    vector->x = xyz.x;
+    vector->y = xyz.y;
+    vector->z = xyz.z;
+    vector->w = 0;
 }

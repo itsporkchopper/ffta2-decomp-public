@@ -1,27 +1,12 @@
-#include "types.h"
+#include "oam_sprite.h"
+#include "dual_screen_3d_state.h"
 
 u32 gEfxOamSpriteDrawingEnabled = 1;
 
 typedef struct {
-    s16 pixelOffsetX;
-    s16 pixelOffsetY;
-    u8 f4;
-    u8 pad5;
-    u8 f6;
-    u8 f7;
-    u8 f8;
-    u8 pad9;
-    u8 colorMode;
-    u8 shapeCode;
-    u8 sizeCode;
-    u8 paletteBank;
-    u16 attribute2Base;
-} EfxOamSpritePartView;
-
-typedef struct {
     u8 partCount;
     u8 pad1[3];
-    EfxOamSpritePartView *parts;
+    OamSpritePart *parts;
 } EfxOamSpriteFrameView;
 
 typedef struct {
@@ -29,41 +14,13 @@ typedef struct {
     EfxOamSpriteFrameView *frames;
 } EfxOamSpriteResourceView;
 
-typedef struct {
-    u8 pad[0x150];
-    u8 paletteResourceKey;
-    u8 oamSpriteResourceKey;
-    u8 pad2[6];
-    EfxOamSpriteResourceView *oamSpriteResource;
-} EfxOamElementResourceView;
-
-typedef struct {
-    u8 elementKind;
-    u8 pad1[7];
-    u32 transformMatrixAddress;
-    u8 pad2[4];
-    EfxOamElementResourceView *resourceParameters;
-    u8 pad3[0xf8 - 0x14];
-    u32 rotationZIndex;
-    u8 padfc[4];
-    s32 scaleXFx12;
-    s32 scaleYFx12;
-    u8 pad4[0x1f8 - 0x108];
-    s32 drawPositionXFx12;
-    s32 drawPositionYFx12;
-    u8 pad5[0x208 - 0x200];
-    EfxOamSpriteFrameView *spriteFrame;
-    u8 pad6[4];
-    s32 blendCoefficientA;
-    s32 blendCoefficientB;
-} EfxOamElementDrawView;
+#include "efx_element.h"
 
 typedef struct { u32 attributes01; u16 attribute2; } EfxOamAttributeEntryView;
 
-extern const s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 DualScreen3D_GetSwapParity(void);
-extern void DualScreen3D_SetHBlankLayerSplitMode(s32 splitMode);
 extern s32 Map_IsLoaded(void);
 extern void Map_GetViewPosition(s16 *viewXOut, s16 *viewYOut);
 extern void G2x_SetBlendAlpha_(u32 blendRegistersAddress, s32 firstTargetPlaneMask, s32 secondTargetPlaneMask, s32 blendCoefficientA, s32 blendCoefficientB);
@@ -75,34 +32,34 @@ extern s32 FX_Div(s32 numeratorFx12, s32 denominatorFx12);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-void EfxElement_DrawOamSprites(EfxOamElementDrawView *element)
+void EfxElement_DrawOamSprites(EfxOamSpriteElement *element)
 {
     s32 inverseScaleRotationMatrixFx12[4];
     EfxOamAttributeEntryView oam;
     s16 viewX, viewY;
-    EfxOamElementResourceView *resourceParameters;
+    EfxOamSpriteElementResource *resourceParameters;
     EfxOamSpriteResourceView *spriteResource;
     EfxOamSpriteFrameView *spriteFrame;
     s16 elementPixelOffsetX, elementPixelOffsetY;
     s16 viewPixelOffsetX, viewPixelOffsetY;
     s32 partIndex;
 
-    if (element->elementKind == 0) {
+    if (element->base.kind == 0) {
         return;
     }
-    resourceParameters = element->resourceParameters;
-    if (resourceParameters->paletteResourceKey == 0 || resourceParameters->oamSpriteResourceKey == 0) {
+    resourceParameters = (EfxOamSpriteElementResource *)element->base.elementResource;
+    if (resourceParameters->paletteNumber == 0 || resourceParameters->oamSpriteNumber == 0) {
         return;
     }
     if (gEfxOamSpriteDrawingEnabled == 0) {
         return;
     }
-    elementPixelOffsetX = (element->drawPositionXFx12 * 100) / 4096;
-    elementPixelOffsetY = (-element->drawPositionYFx12 * 100) / 4096;
+    elementPixelOffsetX = (element->drawPosition.x * 100) / 4096;
+    elementPixelOffsetY = (-element->drawPosition.y * 100) / 4096;
     viewPixelOffsetX = 0;
     viewPixelOffsetY = 0;
-    spriteResource = resourceParameters->oamSpriteResource;
-    if (element->transformMatrixAddress != 0) {
+    spriteResource = (EfxOamSpriteResourceView *)resourceParameters->oamSpriteResource;
+    if (element->base.transformMatrix != 0) {
         if (DualScreen3D_IsEnabled() == 0) {
             viewX = 0;
             viewY = 0;
@@ -117,7 +74,7 @@ void EfxElement_DrawOamSprites(EfxOamElementDrawView *element)
         }
     }
     G2x_SetBlendAlpha_(0x4000050, 0, 9, element->blendCoefficientA, element->blendCoefficientB);
-    spriteFrame = element->spriteFrame;
+    spriteFrame = (EfxOamSpriteFrameView *)element->spriteFrame;
     if (spriteFrame == 0) {
         spriteFrame = spriteResource->frames;
     }
@@ -125,39 +82,39 @@ void EfxElement_DrawOamSprites(EfxOamElementDrawView *element)
     goto cond;
 body:
     {
-        EfxOamSpritePartView *spritePart = &spriteFrame->parts[partIndex];
+        OamSpritePart *spritePart = &spriteFrame->parts[partIndex];
         u32 shapeAndSize;
         u32 transformFlags;
         s32 partScaleOffsetX;
         s32 partScaleOffsetY;
         s32 oamPixelX, oamPixelY;
-        shapeAndSize = Oam_PackShapeAndSize(spritePart->shapeCode, spritePart->sizeCode);
-        transformFlags = Oam_PackTransformFlags(spritePart->f4, spritePart->f6, spritePart->f7, spritePart->f8);
+        shapeAndSize = Oam_PackShapeAndSize(spritePart->shape, spritePart->size);
+        transformFlags = Oam_PackTransformFlags(spritePart->affineEnabled, spritePart->horizontalFlip, spritePart->verticalFlip, spritePart->doubleSizeOrDisable);
         partScaleOffsetX = 0;
         partScaleOffsetY = 0;
         if (spriteFrame->partCount == 4 && shapeAndSize == 0xc0000000) {
             s32 hx, hy;
             switch (partIndex) {
             case 0:
-                partScaleOffsetX = (s16)(((0x1000 - element->scaleXFx12) << 5) >> 12);
-                partScaleOffsetY = (s16)(((0x1000 - element->scaleYFx12) << 5) >> 12);
+                partScaleOffsetX = (s16)(((0x1000 - element->base.scale.x) << 5) >> 12);
+                partScaleOffsetY = (s16)(((0x1000 - element->base.scale.y) << 5) >> 12);
                 break;
             case 1:
-                partScaleOffsetX = (s16)((-((0x1000 - element->scaleXFx12) << 5)) >> 12);
-                partScaleOffsetY = (s16)(((0x1000 - element->scaleYFx12) << 5) >> 12);
+                partScaleOffsetX = (s16)((-((0x1000 - element->base.scale.x) << 5)) >> 12);
+                partScaleOffsetY = (s16)(((0x1000 - element->base.scale.y) << 5) >> 12);
                 break;
             case 2:
-                partScaleOffsetX = (s16)(((0x1000 - element->scaleXFx12) << 5) >> 12);
-                partScaleOffsetY = (s16)((-((0x1000 - element->scaleYFx12) << 5)) >> 12);
+                partScaleOffsetX = (s16)(((0x1000 - element->base.scale.x) << 5) >> 12);
+                partScaleOffsetY = (s16)((-((0x1000 - element->base.scale.y) << 5)) >> 12);
                 break;
             case 3:
-                partScaleOffsetX = (s16)((-((0x1000 - element->scaleXFx12) << 5)) >> 12);
-                partScaleOffsetY = (s16)((-((0x1000 - element->scaleYFx12) << 5)) >> 12);
+                partScaleOffsetX = (s16)((-((0x1000 - element->base.scale.x) << 5)) >> 12);
+                partScaleOffsetY = (s16)((-((0x1000 - element->base.scale.y) << 5)) >> 12);
                 break;
             }
         }
-        oamPixelX = viewPixelOffsetX + (partScaleOffsetX + (spritePart->pixelOffsetX + elementPixelOffsetX));
-        oamPixelY = viewPixelOffsetY + (partScaleOffsetY + (spritePart->pixelOffsetY + elementPixelOffsetY));
+        oamPixelX = viewPixelOffsetX + (partScaleOffsetX + (spritePart->x + elementPixelOffsetX));
+        oamPixelY = viewPixelOffsetY + (partScaleOffsetY + (spritePart->y + elementPixelOffsetY));
         if (DualScreen3D_IsEnabled() != 0) {
             if (oamPixelY >= 0xc0) {
                 goto next;
@@ -193,8 +150,8 @@ body:
             u32 colorMode, attribute2Base, paletteBank;
             s32 rotationSampleIndex;
             s32 sineFx12, cosineFx12;
-            paletteBank = spritePart->paletteBank;
-            attribute2Base = spritePart->attribute2Base;
+            paletteBank = spritePart->paletteIndex;
+            attribute2Base = spritePart->baseAttribute2;
             colorMode = spritePart->colorMode;
             switch (transformFlags) {
             case 0x100:
@@ -207,15 +164,15 @@ body:
             }
             oam.attribute2 = attribute2Base | (paletteBank << 12);
             Oam_AppendEffectEntry(&oam);
-            rotationZIndex = element->rotationZIndex;
+            rotationZIndex = element->base.rotation.z;
             rotationSampleIndex = ((u16)rotationZIndex) >> 4;
             sinCosHalfwordIndex = rotationSampleIndex * 2;
-            sineFx12 = *(s16 *)((u8 *)gFxSinCosFirstQuadrantView + sinCosHalfwordIndex * 2);
-            cosineFx12 = *(s16 *)((u8 *)gFxSinCosFirstQuadrantView + (sinCosHalfwordIndex + 1) * 2);
-            inverseScaleRotationMatrixFx12[0] = FX_Div(cosineFx12, element->scaleXFx12);
-            inverseScaleRotationMatrixFx12[1] = FX_Div(sineFx12, element->scaleXFx12);
-            inverseScaleRotationMatrixFx12[2] = FX_Div(-sineFx12, element->scaleYFx12);
-            inverseScaleRotationMatrixFx12[3] = FX_Div(cosineFx12, element->scaleYFx12);
+            sineFx12 = *(s16 *)((u8 *)gFxSinCosTable + sinCosHalfwordIndex * 2);
+            cosineFx12 = *(s16 *)((u8 *)gFxSinCosTable + (sinCosHalfwordIndex + 1) * 2);
+            inverseScaleRotationMatrixFx12[0] = FX_Div(cosineFx12, element->base.scale.x);
+            inverseScaleRotationMatrixFx12[1] = FX_Div(sineFx12, element->base.scale.x);
+            inverseScaleRotationMatrixFx12[2] = FX_Div(-sineFx12, element->base.scale.y);
+            inverseScaleRotationMatrixFx12[3] = FX_Div(cosineFx12, element->base.scale.y);
             Oam_SetEffectAffineParameters(inverseScaleRotationMatrixFx12);
         }
     }
@@ -228,7 +185,7 @@ cond:
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
 
-extern void Graphics_SetHBlankEffectsEnabled(s32 a);
+extern void Graphics_SetHBlankEffectsEnabled(s32 enabled);
 
 void EfxElement_ReleaseOamHBlankState(void)
 {
@@ -240,7 +197,7 @@ void EfxElement_ReleaseOamHBlankState(void)
 }
 
 
-void EfxElement_SetOamSpriteDrawingSuppressed(s32 a)
+void EfxElement_SetOamSpriteDrawingSuppressed(s32 suppressed)
 {
-    gEfxOamSpriteDrawingEnabled = (a == 0);
+    gEfxOamSpriteDrawingEnabled = (suppressed == 0);
 }

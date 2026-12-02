@@ -1,9 +1,8 @@
 #include "types.h"
-extern void ScriptVm_PushArguments(u32 a, void *b, u32 c);
-extern u32 ScriptVm_CallFunction(u32 a, u32 b, u32 c);
+#include "script_vm.h"
 extern u8 gBattleCalcSpCalcEntryArgumentFormat[];
-u32 BattleCalc_CallSpCalcEntry(u32 a, u32 b)
+u32 BattleCalc_CallSpCalcEntry(ScriptVm *scriptVm, u32 argument)
 {
-    ScriptVm_PushArguments(a, gBattleCalcSpCalcEntryArgumentFormat, b);
-    return ScriptVm_CallFunction(a, 0, 1);
+    ScriptVm_PushArguments(scriptVm, gBattleCalcSpCalcEntryArgumentFormat, argument);
+    return ScriptVm_CallFunction(scriptVm, 0, 1);
 }

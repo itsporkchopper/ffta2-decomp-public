@@ -4,9 +4,9 @@ extern void Battle_RemoveAllUnits();
 extern void Battle_ClearMapObjects();
 extern u32 Unit_ResolveSelector();
 extern void Unit_RemoveFromBattleWithActor();
-void EventScript_RemoveUnitsByMode(s32 a, u32 b)
+void EventScript_RemoveUnitsByMode(s32 filteredRemoval, u32 b)
 {
-    if (a != 0) {
+    if (filteredRemoval != 0) {
         EventScript_RemoveBattleUnitsByMode(b);
         return;
     }

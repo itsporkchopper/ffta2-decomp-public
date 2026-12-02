@@ -1,12 +1,9 @@
-#include "types.h"
+#include "task_scheduler.h"
 
-typedef struct T { s16 id; s8 st; s8 pad3; s8 pause; u8 pad5[7]; void (*f0c)(u32); } T;
-extern T *gCurrentTask;
-
-void Task_Pause(T *t)
+void Task_Pause(TaskRecord *task)
 {
-    t->pause = 1;
-    if (gCurrentTask == t) {
-        t->f0c(1);
+    task->pause = 1;
+    if (gCurrentTask == task) {
+        task->yieldCallback(1);
     }
 }

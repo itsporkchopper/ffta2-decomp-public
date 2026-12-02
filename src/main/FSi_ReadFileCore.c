@@ -1,44 +1,44 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct FsFileState {
     u8 pad0[0xc];
-    u32 fc;
+    u32 flags;
     u8 pad10[0x18];
-    s32 f28;
-    s32 f2c;
-    u32 f30;
-    s32 f34;
-    s32 f38;
-} O;
+    s32 fileBottom;
+    s32 filePosition;
+    u32 readDst;
+    s32 requestedLength;
+    s32 readLength;
+} FsFileState;
 
-extern u32 FSi_SendCommand(O *, u32);
-extern s32 FS_WaitAsync(O *);
+extern u32 FSi_SendCommand(FsFileState *, u32);
+extern s32 FS_WaitAsync(FsFileState *);
 
-s32 FSi_ReadFileCore(O *o, u32 a, s32 n, s32 z)
+s32 FSi_ReadFileCore(FsFileState *file, u32 destination, s32 length, s32 isAsync)
 {
-    s32 s = o->f2c;
-    s32 r = o->f28 - s;
-    s32 orig = n;
+    s32 startPosition = file->filePosition;
+    s32 remaining = file->fileBottom - startPosition;
+    s32 requestedLength = length;
 
-    o->f30 = a;
-    if (n > r) {
-        n = r;
+    file->readDst = destination;
+    if (length > remaining) {
+        length = remaining;
     }
-    if (n < 0) {
-        n = 0;
+    if (length < 0) {
+        length = 0;
     }
-    o->f34 = orig;
-    o->f38 = n;
-    if (z == 0) {
-        o->fc |= 4;
+    file->requestedLength = requestedLength;
+    file->readLength = length;
+    if (isAsync == 0) {
+        file->flags |= 4;
     }
-    FSi_SendCommand(o, 0);
-    if (z == 0) {
-        if (FS_WaitAsync(o) != 0) {
-            n = o->f2c - s;
+    FSi_SendCommand(file, 0);
+    if (isAsync == 0) {
+        if (FS_WaitAsync(file) != 0) {
+            length = file->filePosition - startPosition;
         } else {
-            n = -1;
+            length = -1;
         }
     }
-    return n;
+    return length;
 }

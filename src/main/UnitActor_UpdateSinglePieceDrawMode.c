@@ -1,19 +1,18 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 extern BOOL UnitActor_IsBaseOrFlagAnimationId(u32);
-typedef struct { u8 pad[0x10]; u8 *p; } Q;
-typedef struct { u8 pad[0x74]; Q *f74; } O;
-void UnitActor_UpdateSinglePieceDrawMode(u8 *self, u32 b)
+void UnitActor_UpdateSinglePieceDrawMode(UnitActor *self, u32 singlePieceRequested)
 {
-    O *o = (O *)self;
-    u8 *q;
-    if (o->f74 == 0) return;
-    if (b) {
-        if (UnitActor_IsBaseOrFlagAnimationId(*(u16 *)(o->f74->p + 0x14a)) || (*(u16 *)(self + 0xda) & 0x400) || (self[0xf4] & 0x80)) {
-            if (!(*(u16 *)(self + 0xda) & 0x100)) {
-                *(u32 *)(o->f74->p + 0x144) |= 0x40;
+    UnitActor *o = self;
+    if (o->animationEntry == 0) return;
+    if (singlePieceRequested) {
+        if (UnitActor_IsBaseOrFlagAnimationId(o->animationEntry->animation->animationId) || (self->flags & 0x400) || (self->unk_f4 & 0x80)) {
+            if (!(self->flags & 0x100)) {
+                o->animationEntry->animation->flags |= SPRITE_ANIMATION_FLAG_SINGLE_PIECE;
                 return;
             }
         }
     }
-    *(u32 *)(o->f74->p + 0x144) &= ~0x40;
+    o->animationEntry->animation->flags &= ~SPRITE_ANIMATION_FLAG_SINGLE_PIECE;
 }

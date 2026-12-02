@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u32 ClanPub_CalculateBaseSlotEvaluationValue(u32 a);
-extern u32 ClanPub_GetEvaluationGroupMultiplier(u32 a, u32 id, s32 flag);
-extern u32 _fmul(u32 a, u32 b);
-extern u32 _ffixu(u32 a);
+extern float ClanPub_CalculateBaseSlotEvaluationValue(u32 unit);
+extern float ClanPub_GetEvaluationGroupMultiplier(u32 unit, u32 entryId, s32 flag);
+extern float _fmul(float a, float b);
+extern u32 _ffixu(float a);
 
-u32 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id)
+u32 ClanPub_CalculateLeadSlotEvaluationValue(u32 unit, u32 entryId)
 {
-    u32 t;
-    if (a == 0) {
+    float baseEvaluation;
+    if (unit == 0) {
         return 0;
     }
-    if (id >= 0x200) {
+    if (entryId >= 0x200) {
         return 0;
     }
-    t = ClanPub_CalculateBaseSlotEvaluationValue(a);
-    return _ffixu(_fmul(t, ClanPub_GetEvaluationGroupMultiplier(a, id, 1)));
+    baseEvaluation = ClanPub_CalculateBaseSlotEvaluationValue(unit);
+    return _ffixu(_fmul(baseEvaluation, ClanPub_GetEvaluationGroupMultiplier(unit, entryId, 1)));
 }

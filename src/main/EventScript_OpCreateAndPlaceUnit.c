@@ -1,46 +1,46 @@
-#include "event_script_opcode.h"
+#include "event_script_context.h"
+#include "battle_context.h"
 typedef struct {
-    u8 b0, b1, b2, b3;
+    u8 templateId, unitType, b2, growthStage;
     u8 pad4[0xa];
-    u16 he;
+    u16 unitFlags;
     u8 pad10[0xc];
-    u8 b1c, b1d, b1e, b1f;
-    u8 b20;
+    u8 tileX, tileY, direction, creationMode;
+    u8 assignedSelector;
     u8 pad21[3];
-} L;
-extern void MI_CpuFill8(void *d, s32 v, u32 n);
-extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 a);
-extern u32 Unit_AdjustGeneratedGrowthStage(u32 a, u32 b);
-extern s32 Unit_FindOrCreateAndPlaceFromConfig(L *l);
-extern u8 *Battle_GetContext(void);
-extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
-extern void Battle_AreResourceAndActorQueuesEmpty(void);
+} UnitPlacementConfigRequestView;
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
+extern u32 UnitRoster_CalculateBiasedGrowthAverage(u32 flags);
+extern u32 Unit_AdjustGeneratedGrowthStage(u32 growthStage, u32 flags);
+extern s32 Unit_FindOrCreateAndPlaceFromConfig(UnitPlacementConfigRequestView *placementRequest);
+extern BattleContext *Battle_GetContext(void);
+extern void UnitActor_GetOrCreateDefault(u8 *actorManager, s32 unit);
+extern s32 Battle_AreResourceAndActorQueuesEmpty(void);
 s32 EventScript_OpCreateAndPlaceUnit(EventScriptContext *opcodeContext, u8 *command)
 {
-    u32 *scriptView = (u32 *)opcodeContext;
-    L l;
-    s32 r6;
-    u32 fl;
-    MI_CpuFill8(&l, 0, 0x24);
-    l.b0 = command[2];
-    l.b1 = command[5];
-    l.b1c = command[3] & 0xf;
-    l.b1d = (command[3] >> 4) & 0xf;
-    l.b1e = command[4] & 0xf;
-    l.b1f = (command[4] >> 4) & 7;
-    l.b20 = command[6];
-    fl = (command[4] >> 7) & 1;
-    switch (l.b1f) {
-    case 1: l.he |= 1; break;
-    case 2: l.he |= 4; break;
-    case 4: l.he |= 0x20; break;
+    UnitPlacementConfigRequestView placementRequest;
+    s32 unit;
+    u32 skipQueueWait;
+    MI_CpuFill8(&placementRequest, 0, 0x24);
+    placementRequest.templateId = command[2];
+    placementRequest.unitType = command[5];
+    placementRequest.tileX = command[3] & 0xf;
+    placementRequest.tileY = (command[3] >> 4) & 0xf;
+    placementRequest.direction = command[4] & 0xf;
+    placementRequest.creationMode = (command[4] >> 4) & 7;
+    placementRequest.assignedSelector = command[6];
+    skipQueueWait = (command[4] >> 7) & 1;
+    switch (placementRequest.creationMode) {
+    case 1: placementRequest.unitFlags |= 1; break;
+    case 2: placementRequest.unitFlags |= 4; break;
+    case 4: placementRequest.unitFlags |= 0x20; break;
     }
-    l.b3 = UnitRoster_CalculateBiasedGrowthAverage(l.he);
-    l.b3 = Unit_AdjustGeneratedGrowthStage(l.b3, l.he);
-    r6 = Unit_FindOrCreateAndPlaceFromConfig(&l);
-    if (r6 == 0) return 0x10;
-    UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, r6);
-    if (fl != 0) return 0x10;
-    scriptView[7] = (u32)Battle_AreResourceAndActorQueuesEmpty;
+    placementRequest.growthStage = UnitRoster_CalculateBiasedGrowthAverage(placementRequest.unitFlags);
+    placementRequest.growthStage = Unit_AdjustGeneratedGrowthStage(placementRequest.growthStage, placementRequest.unitFlags);
+    unit = Unit_FindOrCreateAndPlaceFromConfig(&placementRequest);
+    if (unit == 0) return 0x10;
+    UnitActor_GetOrCreateDefault((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (skipQueueWait != 0) return 0x10;
+    opcodeContext->waitPredicate = Battle_AreResourceAndActorQueuesEmpty;
     return 0x15;
 }

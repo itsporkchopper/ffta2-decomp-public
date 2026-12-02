@@ -1,8 +1,8 @@
 #include "types.h"
 
-void NNSi_SndFaderUpdate(s32 *p)
+void NNSi_SndFaderUpdate(s32 *fader)
 {
-    if (p[2] < p[3]) {
-        p[2] = p[2] + 1;
+    if (fader[2] < fader[3]) {
+        fader[2] = fader[2] + 1;
     }
 }

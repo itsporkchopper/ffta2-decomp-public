@@ -1,7 +1,7 @@
-#include "types.h"
-typedef struct { u8 pad[0x13c2]; u8 f; } S;
-extern S *SaveData_GetSecondaryBlockThunk();
-void MenuWidget_SetEntryResultBonusSelector(u8 v)
+#include "save_data.h"
+
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk();
+void MenuWidget_SetEntryResultBonusSelector(u8 entryResultBonusSelector)
 {
-    SaveData_GetSecondaryBlockThunk()->f = v;
+    SaveData_GetSecondaryBlockThunk()->sceneEntryParameters.entryResultBonusSelector = entryResultBonusSelector;
 }

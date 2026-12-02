@@ -25,14 +25,14 @@ extern s32 Mem_GetLargestAllocatableSize(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, u32, u32);
 extern void Mem_Free(u32);
 
-void Mem_AllocateAndFreeLargestBlock(u32 a)
+void Mem_AllocateAndFreeLargestBlock(u32 heapId)
 {
-    s32 n = Mem_GetLargestAllocatableSize(a);
-    if (n == 0) {
+    s32 largestSize = Mem_GetLargestAllocatableSize(heapId);
+    if (largestSize == 0) {
         return;
     }
-    if (n < 0) {
-        n = -n;
+    if (largestSize < 0) {
+        largestSize = -largestSize;
     }
-    Mem_Free(Mem_AllocFromHeap(a, n, 4, 0));
+    Mem_Free(Mem_AllocFromHeap(heapId, largestSize, 4, 0));
 }

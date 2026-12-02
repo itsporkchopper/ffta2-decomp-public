@@ -1,3 +1,3 @@
 #include "types.h"
-extern s32 EventMessage_IsUnitEligibleForGroup51Message();
-s32 EventMessage_IsUnitEligibleForGroup51MessageThunk() { return EventMessage_IsUnitEligibleForGroup51Message(); }
+extern BOOL EventMessage_IsUnitEligibleForGroup51Message(u32 unit);
+s32 EventMessage_IsUnitEligibleForGroup51MessageThunk(u32 o) { return EventMessage_IsUnitEligibleForGroup51Message(o); }

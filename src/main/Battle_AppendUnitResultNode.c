@@ -1,23 +1,23 @@
-#include "types.h"
+#include "battle_action.h"
 
 extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 List_Count(u32);
-extern u32 List_Append(u32, void *);
+extern u32 List_Count(void *);
+extern void *List_Append(void *, void *);
 
-void *Battle_AppendUnitResultNode(u8 *a, s32 b, s32 c)
+BattleUnitResult *Battle_AppendUnitResultNode(BattleActionResult *actionResultNode, s32 appendToSelfEffectList, s32 appendToReactionList)
 {
-    u32 *p = Mem_AllocHeap5Tail(0x17c);
-    MI_CpuFill8(p, 0, 0x17c);
-    if (b != 0) {
-        p[3] = List_Count(*(u32 *)(a + 0x40));
-        *(u32 *)(a + 0x40) = List_Append(*(u32 *)(a + 0x40), p);
-    } else if (c != 0) {
-        p[3] = List_Count(*(u32 *)(a + 0x44));
-        *(u32 *)(a + 0x44) = List_Append(*(u32 *)(a + 0x44), p);
+    BattleUnitResult *unitResultNode = Mem_AllocHeap5Tail(0x17c);
+    MI_CpuFill8(unitResultNode, 0, 0x17c);
+    if (appendToSelfEffectList != 0) {
+        unitResultNode->listIndex = List_Count(actionResultNode->selfEffectUnitResults);
+        actionResultNode->selfEffectUnitResults = List_Append(actionResultNode->selfEffectUnitResults, unitResultNode);
+    } else if (appendToReactionList != 0) {
+        unitResultNode->listIndex = List_Count(actionResultNode->reactionUnitResults);
+        actionResultNode->reactionUnitResults = List_Append(actionResultNode->reactionUnitResults, unitResultNode);
     } else {
-        p[3] = List_Count(*(u32 *)(a + 0x3c));
-        *(u32 *)(a + 0x3c) = List_Append(*(u32 *)(a + 0x3c), p);
+        unitResultNode->listIndex = List_Count(actionResultNode->primaryUnitResults);
+        actionResultNode->primaryUnitResults = List_Append(actionResultNode->primaryUnitResults, unitResultNode);
     }
-    return p;
+    return unitResultNode;
 }

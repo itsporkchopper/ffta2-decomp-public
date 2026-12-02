@@ -1,61 +1,58 @@
+#include "event_message_task.h"
+#include "event_script_task.h"
 #include "types.h"
-typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; u32 f10; u8 b14; u8 pad3; s16 h16; } O;
-typedef struct { u8 pad[8]; O *o; } R;
-extern struct { u32 f0, f4; R *f8; u32 fc, f10, f14; } gEventMessageSegmentedTextPanelExitRequested;
 extern const char gEventMessageSegmentedTextPanelLayoutNameStorage[];
 extern u32 EventMessage_IsSegmentedTextPanelExitRequested(void);
-extern void EfxPool_BeginSharedEfxLoad(s32 a);
-extern u32 UiLayout_Load(const char *a, s32 b);
+extern void EfxPool_BeginSharedEfxLoad(s32 resourceId);
+extern u32 UiLayout_Load(const char *resourceName, s32 allocationMode);
 extern s32 EfxPool_IsSharedEfxLoadReady(void);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void EventMessage_CreateSegmentedTextPanel(O *o);
+extern void EventMessage_CreateSegmentedTextPanel(EventMessageSegmentedPanelContext *panelContext);
 extern void EfxPool_CreateSharedEfxInstance(void);
-extern void EventMessage_RequestSegmentedTextPanelDestroy(O *o);
+extern void EventMessage_RequestSegmentedTextPanelDestroy(EventMessageSegmentedPanelContext *panelContext);
 extern void EfxPool_RequestSharedEfxFadeOut(void);
-extern s32 EventMessage_PollSegmentedTextPanelAbsent(O *o);
+extern s32 EventMessage_PollSegmentedTextPanelAbsent(EventMessageSegmentedPanelContext *panelContext);
 extern s32 EfxPool_PollSharedEfxFadeOut(void);
-extern void UiResource_FreeLoadedData(u32 a);
-extern void EventScript_FinalizeTaskContext(R *r);
-extern void Task_Kill(R *r);
-void EventMessage_UpdateSegmentedTextPanelTask(R *r)
+extern void UiResource_FreeLoadedData(u32 resourceData);
+void EventMessage_UpdateSegmentedTextPanelTask(TaskRecord *task)
 {
-    O *o = r->o;
-    if (o == 0) return;
-    switch (o->st) {
+    EventMessageSegmentedPanelContext *context = task->context;
+    if (context == 0) return;
+    switch (context->state) {
     case 0:
         if (EventMessage_IsSegmentedTextPanelExitRequested() != 0) {
-            o->st = 4;
+            context->state = 4;
             return;
         }
-        EfxPool_BeginSharedEfxLoad(o->b14 + 1);
-        o->f10 = UiLayout_Load(gEventMessageSegmentedTextPanelLayoutNameStorage, 2);
-        o->st = 1;
+        EfxPool_BeginSharedEfxLoad(context->effectSelector + 1);
+        context->layoutResource = UiLayout_Load(gEventMessageSegmentedTextPanelLayoutNameStorage, 2);
+        context->state = 1;
         return;
     case 1:
         if (EfxPool_IsSharedEfxLoadReady() == 0) return;
         if (UiResource_AreLoadsComplete() == 0) return;
-        EventMessage_CreateSegmentedTextPanel(o);
+        EventMessage_CreateSegmentedTextPanel(context);
         EfxPool_CreateSharedEfxInstance();
-        o->st = 2;
+        context->state = 2;
         return;
     case 2:
-        if (o->h16 < 0x1c0) {
-            o->h16++;
+        if (context->elapsedTicks < 0x1c0) {
+            context->elapsedTicks++;
             if (EventMessage_IsSegmentedTextPanelExitRequested() == 0) return;
         }
-        o->st = 3;
-        EventMessage_RequestSegmentedTextPanelDestroy(o);
+        context->state = 3;
+        EventMessage_RequestSegmentedTextPanelDestroy(context);
         EfxPool_RequestSharedEfxFadeOut();
         return;
     case 3:
-        if (EventMessage_PollSegmentedTextPanelAbsent(o) == 0) return;
-        if (EfxPool_PollSharedEfxFadeOut() != 0) o->st = 4;
+        if (EventMessage_PollSegmentedTextPanelAbsent(context) == 0) return;
+        if (EfxPool_PollSharedEfxFadeOut() != 0) context->state = 4;
         return;
     case 4:
-        UiResource_FreeLoadedData(o->f10);
-        EventScript_FinalizeTaskContext(r);
-        Task_Kill(r);
-        gEventMessageSegmentedTextPanelExitRequested.f8 = 0;
+        UiResource_FreeLoadedData(context->layoutResource);
+        EventScript_FinalizeTaskContext(task);
+        Task_Kill(task);
+        gEventMessageTaskState.segmentedPanelTask = 0;
         return;
     }
 }

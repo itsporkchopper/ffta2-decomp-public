@@ -1,24 +1,24 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u32 x, y; } P;
+typedef struct { u32 u, v; } EfxTextureCoordinatePair;
 
-void Efx_ScaleAndBiasTextureCoordinates(P *in, P *out, P *p, s32 n) {
+void Efx_ScaleAndBiasTextureCoordinates(EfxTextureCoordinatePair *sourceCoordinates, EfxTextureCoordinatePair *outputCoordinates, EfxTextureCoordinatePair *uvScaleFx12, s32 pairCount) {
     s32 i = 0;
     goto cond;
 body:
     {
-        u32 a = in->x;
-        u32 px = p->x;
-        u32 py = p->y;
-        u32 c = (a * px) >> 12;
-        u32 b = in->y;
-        u32 d = (b * py) >> 12;
-        out->x = c - 0x800;
-        out->y = d - 0x800;
+        u32 sourceU = sourceCoordinates->u;
+        u32 uScaleFx12 = uvScaleFx12->u;
+        u32 vScaleFx12 = uvScaleFx12->v;
+        u32 scaledU = (sourceU * uScaleFx12) >> 12;
+        u32 sourceV = sourceCoordinates->v;
+        u32 scaledV = (sourceV * vScaleFx12) >> 12;
+        outputCoordinates->u = scaledU - 0x800;
+        outputCoordinates->v = scaledV - 0x800;
     }
     i++;
-    in++;
-    out++;
+    sourceCoordinates++;
+    outputCoordinates++;
 cond:
-    if (i < n) goto body;
+    if (i < pairCount) goto body;
 }

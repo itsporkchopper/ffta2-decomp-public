@@ -1,11 +1,9 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x1a]; u8 f1a : 4; } S;
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(u8 *actionResultNode);
 
-extern S *Battle_GetPrimaryActionUnitList(void);
-
-s32 BattleVisual_FirstUnitResultHasMultiplePresentationSteps(void) {
-    S *s = Battle_GetPrimaryActionUnitList();
-    if (s == 0) return 0;
-    return s->f1a > 1;
+s32 BattleVisual_FirstUnitResultHasMultiplePresentationSteps(u8 *actionResultNode) {
+    BattleUnitResult *firstUnitResult = Battle_GetPrimaryActionUnitList(actionResultNode);
+    if (firstUnitResult == 0) return 0;
+    return firstUnitResult->presentationCount > 1;
 }

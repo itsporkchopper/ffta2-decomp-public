@@ -1,19 +1,15 @@
-#include "types.h"
+#include "sprite_resource.h"
 #pragma opt_loop_invariants off
 typedef struct T {
     u8 pad0[0xc]; u32 fc; u8 pad1[0xc]; void *f18; u8 pad2[0x2]; u16 arr[1];
 } T;
-typedef struct {
-    u8 pad[0x3dc0];
-    void *animationEntries; void *graphicsEntries; u8 pad2[8]; void *pendingLoads; u8 pad3[8]; void *(*allocAuxiliaryBuffer)(u32);
-} SpriteResourceCacheView;
 typedef struct { u8 pad[0x1c]; u16 animationIds[0x20]; s16 animationCount; u8 requestFlags; } SpriteResourceLoadRequestView;
-extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 j, s32 i);
-extern void *List_FindByKey(void *l, u32 k);
-extern void SpriteResource_RetainAnimation(void *r, void *c, u32 a);
-extern void *List_Append(void *l, void *n);
+extern BOOL SpriteResource_HasAnimationLayer(void *cache, u32 resourceId, u32 animationId, s32 directionBank, s32 layerIndex);
+extern void *List_FindByKey(void *node, u32 key);
+extern void SpriteResource_RetainAnimation(void *animationEntry, void *cache, u32 resourceId);
+extern void *List_Append(void *head, void *node);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-void SpriteResource_RequestAnimation(SpriteResourceCacheView *cache, u32 resourceId, u32 animationId, s32 flag, s32 g)
+void SpriteResource_RequestAnimation(SpriteResourceCache *cache, u32 resourceId, u32 animationId, s32 flag, s32 useAuxiliaryGraphicsBuffer)
 {
     s32 directionBank;
     s32 layerIndex;
@@ -44,7 +40,7 @@ ocond:
     if (retainedAnyLayer == 1) return;
     request = List_FindByKey(cache->pendingLoads, resourceId);
     if (request == 0) {
-        request = cache->allocAuxiliaryBuffer(0x78);
+        request = cache->allocFallbackBuffer(0x78);
         MI_CpuFill8(request, 0, 0x78);
         *(u32 *)((u8 *)request + 0xc) = resourceId;
         cache->pendingLoads = List_Append(cache->pendingLoads, request);
@@ -53,5 +49,5 @@ ocond:
     request->animationCount = requestIndex + 1;
     request->animationIds[requestIndex] = animationId;
     request->requestFlags = (flag != 0);
-    request->requestFlags = request->requestFlags | (u8)(g != 0 ? 2 : 0);
+    request->requestFlags = request->requestFlags | (u8)(useAuxiliaryGraphicsBuffer != 0 ? 2 : 0);
 }

@@ -1,15 +1,6 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct {
-    u16 a;
-    u16 requestedAnimationId;
-    s8 currentValue;
-    s8 previousValue;
-    u16 pad;
-    s32 e;
-} E;
+extern AuctionControl gAuction;
 
 extern int Auction_GetBidderListCount(void);
 
@@ -20,7 +11,7 @@ void Auction_UpdateBidderAnimationRequests(void)
     goto cond;
 body:
     {
-        E *spriteState = (E *)(gAuction.p + 0xa10) + i;
+        AuctionBidderSpriteState *spriteState = gAuction.runtime->spriteStates + i;
         spriteState->requestedAnimationId = 0;
         if (spriteState->currentValue == 0) {
             spriteState->requestedAnimationId = 0x19;

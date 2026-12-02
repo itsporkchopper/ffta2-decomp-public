@@ -1,56 +1,33 @@
-#include "types.h"
-
-typedef struct {
-    u32 pad0[0x204 / 4];
-    u32 requestArgument0;
-    u32 requestArgument1;
-    u32 requestArgument2;
-} PartyMenuViewWindowAccess;
-
-typedef struct {
-    u8 pad0[0xc8];
-    u32 wc8;
-    s32 menuObjectId;
-    u8 pad_d0[0x5ec - 0xd0];
-    u16 viewCode;
-    u16 requestedViewCode;
-    u8 pad5f0[4];
-    u32 viewArgument0;
-    u32 viewArgument1;
-    u32 viewArgument2;
-    u8 pad600[0x620 - 0x600];
-    s32 pad620_0 : 1;
-    s32 f1 : 1;
-} PartyMenuViewContextAccess;
+#include "party_menu.h"
 
 extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetSuspended(s32);
 extern s32 PartyMenu_GetEntryMode(void);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 PartyMenu_ProcessHelpWindowRequest(PartyMenuViewContextAccess *, s32, s32, s32, s32);
+extern s32 PartyMenu_ProcessHelpWindowRequest(PartyMenuContext *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_RequestOpenById(s32);
 extern void Obj_SetCurrentById(s32);
-extern void PartyMenu_UpdateTextPanel(PartyMenuViewContextAccess *);
+extern void PartyMenu_UpdateTextPanel(PartyMenuContext *);
 extern s32 UiWindow_GetSharedMessageWindowState(s32);
-extern s32 PartyMenu_CreateViewChoiceWindow(PartyMenuViewContextAccess *);
-extern void PartyMenu_UpdateChoiceAvailability(PartyMenuViewContextAccess *);
-extern void *PartyMenu_GetSlotObject(PartyMenuViewContextAccess *, s32);
+extern s32 PartyMenu_CreateViewChoiceWindow(PartyMenuContext *);
+extern void PartyMenu_UpdateChoiceAvailability(PartyMenuContext *);
+extern void *PartyMenu_GetSlotObject(PartyMenuContext *, s32);
 extern void PartyMenu_SetActionRequestCode(void *, u16);
 extern void UiObj_ShowTree(void *);
 extern void PartyMenu_SetEquipmentWindowParameters(void *, u32, u32);
-extern void PartyMenu_ShowWindowAndChildren(PartyMenuViewWindowAccess *);
+extern void PartyMenu_ShowWindowAndChildren(PartyMenuListWindow *);
 
-s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
-    PartyMenuViewWindowAccess *configuredWindow;
+s32 PartyMenu_ProcessViewRequest(PartyMenuContext *self) {
+    PartyMenuListWindow *configuredWindow;
     void *slotWindow;
     configuredWindow = 0;
-    self->wc8 = 0;
+    self->hitTestResumeWindow = 0;
     switch (self->viewCode) {
     case 1:
-        self->viewArgument0 = -1;
-        self->viewArgument1 = -1;
-        self->viewArgument2 = -1;
+        self->viewArguments[0] = -1;
+        self->viewArguments[1] = -1;
+        self->viewArguments[2] = -1;
         MapCursor_SetMode(4);
         MapCursor_SetSuspended(0);
         if (PartyMenu_GetEntryMode() == 5) {
@@ -130,20 +107,20 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
     case 21:
         slotWindow = PartyMenu_GetSlotObject(self, 0xe);
         if (slotWindow != 0) {
-            PartyMenu_SetEquipmentWindowParameters(slotWindow, self->viewArgument0, self->viewArgument1);
+            PartyMenu_SetEquipmentWindowParameters(slotWindow, self->viewArguments[0], self->viewArguments[1]);
             UiObj_ShowTree(slotWindow);
             return 0x10;
         }
         break;
     }
     if (configuredWindow != 0) {
-        { u32 argument2 = self->viewArgument2; u32 argument1 = self->viewArgument1; u32 argument0 = self->viewArgument0;
-        configuredWindow->requestArgument0 = argument0;
-        configuredWindow->requestArgument1 = argument1;
-        configuredWindow->requestArgument2 = argument2; }
+        { u32 argument2 = self->viewArguments[2]; u32 argument1 = self->viewArguments[1]; u32 argument0 = self->viewArguments[0];
+        configuredWindow->requestArguments[0] = argument0;
+        configuredWindow->requestArguments[1] = argument1;
+        configuredWindow->requestArguments[2] = argument2; }
         PartyMenu_ShowWindowAndChildren(configuredWindow);
         return 0x10;
     }
-    self->f1 = 0;
+    self->flags.viewRequestPending = 0;
     return 0x10;
 }

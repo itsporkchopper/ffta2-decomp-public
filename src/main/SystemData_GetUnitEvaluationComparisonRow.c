@@ -1,10 +1,8 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetUnitEvaluationComparisonRow(s32 idx)
+UnitEvaluationComparisonRow *SystemData_GetUnitEvaluationComparisonRow(s32 idx)
 {
-    u8 *t = SystemData_GetTable(37);
+    UnitEvaluationComparisonRow *t = SystemData_GetTable(SYSTEM_DATA_UNIT_EVALUATION_COMPARISON);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetUnitEvaluationComparisonRow(s32 idx)
     } else if (idx > 194) {
         idx = 194;
     }
-    return t + (idx) * 4;
+    return &t[idx];
 }

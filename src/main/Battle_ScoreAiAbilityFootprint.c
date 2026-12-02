@@ -1,14 +1,13 @@
-#include "types.h"
-typedef struct { u32 pad[8]; u32 candidateFlags; } AiFootprintCandidateFlagsPrefixView;
-typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } AiFootprintAbilityFlagsPrefixView;
-extern AiFootprintAbilityFlagsPrefixView *AbilityData_GetRecord(u32 abilityId);
-extern u32 Battle_GetContext(void);
+#include "ability_data.h"
+#include "battle_context.h"
+#include "battle_action.h"
+extern BattleContext *Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u32 actorManager, u32 unit);
 extern u32 Battle_FindFilteredUnitAtFootprintTile(u32 footprintReferenceUnit, u32 tileX, u32 tileY, u32 referenceTileX, u32 referenceTileY);
-extern AiFootprintCandidateFlagsPrefixView *Battle_FindAiAbilityUnitRecord(u32 *aiContext, u32 abilityId, u32 targetUnit);
-extern s32 Battle_IsAiAbilityTargetRecordAllowed(u32 *aiContext, u32 abilityId, u32 targetUnit, AiFootprintCandidateFlagsPrefixView *abilityUnitRecord);
-extern s32 Battle_PassesAiSelfTargetFootprintGate(u32 *aiContext, u32 unitActor, u8 *affectedTilePairs, u32 affectedTileCount);
-extern s32 Unit_HaveDifferentUnitFlagsBit0(u32 firstUnit, u32 secondUnit);
+extern AiActionCandidate *Battle_FindAiAbilityUnitRecord(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit);
+extern s32 Battle_IsAiAbilityTargetRecordAllowed(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit, AiActionCandidate *abilityUnitRecord);
+extern s32 Battle_PassesAiSelfTargetFootprintGate(UnitAiRuntime *aiContext, u32 unitActor, u8 *affectedTilePairs, u32 affectedTileCount);
+extern s32 Unit_AreOnOpposingSides(u32 firstUnit, u32 secondUnit);
 extern s32 Unit_PassesObserverHiddenStateFilter(u32 observerUnit, u32 observedUnit);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
 extern s32 Dir_FromDelta(s32 deltaX, s32 deltaY);
@@ -18,20 +17,20 @@ extern s32 abs(s32 value);
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 Battle_ScoreAiAbilityFootprint(u32 *aiContext, u8 *affectedTilePairs, s32 affectedTileCount, u16 abilityId, u8 candidateTileX, u8 candidateTileY, u32 footprintReferenceUnit)
+s32 Battle_ScoreAiAbilityFootprint(UnitAiRuntime *aiContext, u8 *affectedTilePairs, s32 affectedTileCount, u16 abilityId, u8 candidateTileX, u8 candidateTileY, u32 footprintReferenceUnit)
 {
     u32 footprintLookupUnit;
     u32 actingUnitActor;
     s32 footprintScore;
-    AiFootprintAbilityFlagsPrefixView *abilityRecord;
+    AbilityDataRecord *abilityRecord;
     u32 candidateX, candidateY;
     u32 affectedUnit;
-    AiFootprintCandidateFlagsPrefixView *abilityUnitRecord;
+    AiActionCandidate *abilityUnitRecord;
     s32 affectedTileIndex;
     s32 unitScoreBonus, targetRecordDisallowed;
     s8 dx, dy, unitDirectionDeltaX, unitDirectionDeltaY;
     abilityRecord = AbilityData_GetRecord(abilityId);
-    actingUnitActor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *aiContext);
+    actingUnitActor = UnitActor_FindByUnit((u32)&Battle_GetContext()->actorManager, aiContext->actingUnit);
     affectedTileIndex = footprintScore = 0;
     candidateX = candidateTileX;
     candidateY = candidateTileY;
@@ -45,17 +44,17 @@ body:
         if (abilityUnitRecord == 0) goto next;
         if (abilityUnitRecord->candidateFlags & 0x200) goto next;
         if (abilityUnitRecord->candidateFlags & 8) return 0;
-        if (abilityRecord->b1 == 0 && affectedUnit == *aiContext) return 0;
+        if (abilityRecord->flags.bits.flag01 == 0 && affectedUnit == aiContext->actingUnit) return 0;
         targetRecordDisallowed = Battle_IsAiAbilityTargetRecordAllowed(aiContext, abilityId, affectedUnit, abilityUnitRecord) == 0 ? 1 : 0;
-        if (affectedUnit == *aiContext && targetRecordDisallowed) {
+        if (affectedUnit == aiContext->actingUnit && targetRecordDisallowed) {
             if (Battle_PassesAiSelfTargetFootprintGate(aiContext, actingUnitActor, affectedTilePairs, affectedTileCount) == 0) return 0;
         }
         if (abilityUnitRecord->candidateFlags & 2) return 0;
         unitScoreBonus = 0;
         if (targetRecordDisallowed != 0) {
             if ((abilityUnitRecord->candidateFlags & 1) == 0 && (abilityUnitRecord->candidateFlags & 0x100) == 0) return 0;
-            if (Unit_HaveDifferentUnitFlagsBit0(affectedUnit, *aiContext) != 0) {
-                if (Unit_PassesObserverHiddenStateFilter(*aiContext, affectedUnit) == 0) goto next;
+            if (Unit_AreOnOpposingSides(affectedUnit, aiContext->actingUnit) != 0) {
+                if (Unit_PassesObserverHiddenStateFilter(aiContext->actingUnit, affectedUnit) == 0) goto next;
             }
             {
                 u8 unitDirection = Unit_GetBattleSlotProperty(affectedUnit, 0x30);
@@ -73,8 +72,8 @@ body:
             }
         } else {
             if (abilityUnitRecord->candidateFlags & 1) return 0;
-            if (Unit_HaveDifferentUnitFlagsBit0(affectedUnit, *aiContext) != 0) {
-                if (Unit_PassesObserverHiddenStateFilter(*aiContext, affectedUnit) != 0) return 0;
+            if (Unit_AreOnOpposingSides(affectedUnit, aiContext->actingUnit) != 0) {
+                if (Unit_PassesObserverHiddenStateFilter(aiContext->actingUnit, affectedUnit) != 0) return 0;
             }
             unitScoreBonus = 1;
         }

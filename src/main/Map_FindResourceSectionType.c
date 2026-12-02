@@ -1,6 +1,22 @@
 #include "types.h"
 
-extern s32 *gMapResourceSectionTags[];
+extern s32 gMapResourceLayerQuadSectionTagStorage;
+extern s32 gMapResourcePanelSectionTagStorage;
+extern s32 gMapResourceTextureSectionTagStorage;
+extern s32 gMapResourcePaletteSectionTagStorage;
+extern s32 gMapResourceAnimationSectionTagStorage;
+extern s32 gMapResourceBackSectionTagStorage;
+extern s32 gMapResourceClipSectionTagStorage;
+
+const s32 *gMapResourceSectionTags[7] = {
+    &gMapResourceLayerQuadSectionTagStorage,
+    &gMapResourcePanelSectionTagStorage,
+    &gMapResourceTextureSectionTagStorage,
+    &gMapResourcePaletteSectionTagStorage,
+    &gMapResourceAnimationSectionTagStorage,
+    &gMapResourceBackSectionTagStorage,
+    &gMapResourceClipSectionTagStorage,
+};
 
 s32 Map_FindResourceSectionType(s32 *p)
 {

@@ -1,9 +1,10 @@
 #include "types.h"
-extern u8 *UnitActor_GetUnit(u8 *o);
-extern void Unit_ResolveAnimationResource(u8 *o, s32 a, s32 b, u32 c);
-void UnitActor_ResolveAnimationResource(u8 *actor, s32 animationId, s32 b)
+#include "unit_actor.h"
+extern u32 UnitActor_GetUnit(UnitActor *actor);
+extern u32 Unit_ResolveAnimationResource(u32 unit, u32 animationId, s32 useAlternateResource, s32 overrideFlag11);
+u32 UnitActor_ResolveAnimationResource(UnitActor *actor, u32 animationId, s32 useAlternateResource)
 {
-    u32 f = (*(volatile u16 *)(actor + 0xda) & 0x100) != 0;
-    u8 *unit = UnitActor_GetUnit(actor);
-    Unit_ResolveAnimationResource(unit, animationId, b, f);
+    s32 hasFlag0x100 = (*(volatile u16 *)&actor->flags & 0x100) != 0;
+    u32 unit = UnitActor_GetUnit(actor);
+    return Unit_ResolveAnimationResource(unit, animationId, useAlternateResource, hasFlag0x100);
 }

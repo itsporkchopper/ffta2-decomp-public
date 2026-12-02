@@ -1,33 +1,33 @@
 #include "types.h"
+#include "efx_element.h"
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *p, s32 a);
+extern void EfxElementResource_RelocateSpriteCurves(EfxSpriteElementResource *p, s32 relocationDelta);
+extern void EfxElementResource_RelocateAndResolveReferences(EfxMeshElementResource *elementResource, s32 relocationDelta);
+extern void EfxElementResource_RelocateOrthographicComponentCurves(EfxOrthographicElementResource *p, s32 relocationDelta);
+extern void EfxElementResource_RelocateOamSpriteChannels(EfxOamSpriteElementResource *p, s32 a);
+extern void EfxElementResource_RelocateBg3Curves(EfxBg3ElementResource *p, s32 a);
+extern void EfxElementResource_RelocateHBlankWaveCurves(EfxHBlankElementResource *p, s32 a);
+extern void EfxElementResource_RelocateActorPaletteTransformCurves(EfxActorPaletteElementResource *p, s32 a);
+extern void EfxElementResource_RelocateSceneColorTransformCurves(EfxSceneColorElementResource *elementResource, s32 relocationDelta);
+extern void EfxElementResource_RelocateFogCurves(EfxFogElementResource *p, s32 a);
+extern void EfxElementResource_RelocatePositionHistoryChannels(EfxRibbonElementResource *p, s32 a);
+extern void EfxElementResource_RelocateDualScreen3DCurves(EfxDualScreen3DElementResource *p, s32 a);
 
-extern void EfxElementResource_RelocateBaseChannels(void *p, s32 a);
-extern void EfxElementResource_RelocateSpriteCurves(void *p, s32 a);
-extern void EfxElementResource_RelocateAndResolveReferences(void *p, s32 a);
-extern void EfxElementResource_RelocateOrthographicComponentCurves(void *p, s32 a);
-extern void EfxElementResource_RelocateOamSpriteChannels(void *p, s32 a);
-extern void EfxElementResource_RelocateBg3Curves(void *p, s32 a);
-extern void EfxElementResource_RelocateHBlankWaveCurves(void *p, s32 a);
-extern void EfxElementResource_RelocateActorPaletteTransformCurves(void *p, s32 a);
-extern void EfxElementResource_RelocateSceneColorTransformCurves(void *p, s32 a);
-extern void EfxElementResource_RelocateFogCurves(void *p, s32 a);
-extern void EfxElementResource_RelocatePositionHistoryChannels(void *p, s32 a);
-extern void EfxElementResource_RelocateDualScreen3DCurves(void *p, s32 a);
-
-void EfxElementResource_RelocateByKind(u8 *p, s32 a)
+void EfxElementResource_RelocateByKind(EfxElementResource *p, s32 relocationDelta)
 {
-    switch (p[0x44]) {
-    case 0: EfxElementResource_RelocateBaseChannels(p, a); break;
-    case 2: EfxElementResource_RelocateSpriteCurves(p, a); break;
-    case 5: EfxElementResource_RelocateAndResolveReferences(p, a); break;
-    case 0xa2: EfxElementResource_RelocateOrthographicComponentCurves(p, a); break;
-    case 13: EfxElementResource_RelocateOamSpriteChannels(p, a); break;
-    case 14: EfxElementResource_RelocateBg3Curves(p, a); break;
-    case 0xd2: EfxElementResource_RelocateHBlankWaveCurves(p, a); break;
-    case 0xd4: EfxElementResource_RelocateActorPaletteTransformCurves(p, a); break;
-    case 0xd5: EfxElementResource_RelocateSceneColorTransformCurves(p, a); break;
-    case 0xd6: EfxElementResource_RelocateFogCurves(p, a); break;
-    case 15: EfxElementResource_RelocatePositionHistoryChannels(p, a); break;
-    case 16: EfxElementResource_RelocateDualScreen3DCurves(p, a); break;
+    switch (p->kind) {
+    case EFX_ELEMENT_KIND_MOTION: EfxElementResource_RelocateBaseChannels(p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_SPRITE: EfxElementResource_RelocateSpriteCurves((EfxSpriteElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_MESH: EfxElementResource_RelocateAndResolveReferences((EfxMeshElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_ORTHOGRAPHIC: EfxElementResource_RelocateOrthographicComponentCurves((EfxOrthographicElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_OAM_SPRITE: EfxElementResource_RelocateOamSpriteChannels((EfxOamSpriteElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_BG3: EfxElementResource_RelocateBg3Curves((EfxBg3ElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_HBLANK_WAVE: EfxElementResource_RelocateHBlankWaveCurves((EfxHBlankElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_ACTOR_PALETTE: EfxElementResource_RelocateActorPaletteTransformCurves((EfxActorPaletteElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_SCENE_COLOR: EfxElementResource_RelocateSceneColorTransformCurves((EfxSceneColorElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_FOG: EfxElementResource_RelocateFogCurves((EfxFogElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_RIBBON: EfxElementResource_RelocatePositionHistoryChannels((EfxRibbonElementResource *)p, relocationDelta); break;
+    case EFX_ELEMENT_KIND_DUAL_SCREEN_3D: EfxElementResource_RelocateDualScreen3DCurves((EfxDualScreen3DElementResource *)p, relocationDelta); break;
     case 1: case 3: case 4: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
         break;
     }

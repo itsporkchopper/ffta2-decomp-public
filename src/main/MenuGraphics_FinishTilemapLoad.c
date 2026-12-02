@@ -1,40 +1,39 @@
-#include "types.h"
-typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10, f14; u8 *f18; s32 f1c; u32 f20; u32 a:1; u32 b:1; u32 c:1; } O;
-extern s32 FileEntry_IsDone(void);
-extern void FileEntry_Close(u32 h);
-extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern u32 Mem_AllocByCategory(u32 a, u32 b);
-extern u32 ResourceHeap_Alloc(u32 a, u32 n);
-extern u32 Mem_AllocSigned(u32 a, u32 n);
-extern void Mem_FreeAny(void *p);
-s32 MenuGraphics_FinishTilemapLoad(O *o)
+#include "menu_graphics_resource.h"
+#include "file_entry_slot.h"
+extern u32 FileEntry_IsDone(FileEntrySlot *entry);
+extern void FileEntry_Close(FileEntrySlot *slot);
+extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
+extern u32 Mem_AllocByCategory(u32 signedSize, u32 category);
+extern u32 ResourceHeap_Alloc(u32 heapId, u32 sizeBytes);
+extern u32 Mem_AllocSigned(u32 heapId, u32 signedSize);
+extern void Mem_FreeAny(void *ptr);
+s32 MenuGraphics_FinishTilemapLoad(MenuGraphicsTilemapResource *tilemap)
 {
-    u32 k;
-    if (o->f0 == 0) {
-        return 1;
-    }
-    if (FileEntry_IsDone() != 0) {
-        k = 5;
-        if (o->a) {
-            k = o->f20;
+    u32 heapId;
+    FileEntrySlot *fileEntry = (FileEntrySlot *)tilemap->fileHandle;
+    if (fileEntry == 0) return 1;
+    if (FileEntry_IsDone(fileEntry) != 0) {
+        heapId = 5;
+        if (tilemap->useHeapId) {
+            heapId = tilemap->heapId;
         }
-        FileEntry_Close(o->f0);
-        o->f0 = 0;
-        MI_CpuCopy8(o->f4, &o->f8, 4);
-        MI_CpuCopy8(o->f4 + 4, &o->fc, 4);
-        MI_CpuCopy8(o->f4 + 8, &o->f10, 4);
-        MI_CpuCopy8(o->f4 + 12, &o->f14, 4);
-        if (o->b == 1) {
-            o->f18 = (u8 *)Mem_AllocByCategory(o->f14, 0);
-        } else if (o->c == 1) {
-            o->f18 = (u8 *)ResourceHeap_Alloc(4, o->f14);
+        FileEntry_Close((FileEntrySlot *)tilemap->fileHandle);
+        tilemap->fileHandle = 0;
+        MI_CpuCopy8(tilemap->readBuffer, &tilemap->unk_08, 4);
+        MI_CpuCopy8(tilemap->readBuffer + 4, &tilemap->unk_0c, 4);
+        MI_CpuCopy8(tilemap->readBuffer + 8, &tilemap->unk_10, 4);
+        MI_CpuCopy8(tilemap->readBuffer + 12, &tilemap->tilemapByteCount, 4);
+        if (tilemap->allocByCategory == 1) {
+            tilemap->tilemapData = (u8 *)Mem_AllocByCategory(tilemap->tilemapByteCount, 0);
+        } else if (tilemap->allocFromResourceHeap == 1) {
+            tilemap->tilemapData = (u8 *)ResourceHeap_Alloc(4, tilemap->tilemapByteCount);
         } else {
-            o->f18 = (u8 *)Mem_AllocSigned(k, o->f14);
+            tilemap->tilemapData = (u8 *)Mem_AllocSigned(heapId, tilemap->tilemapByteCount);
         }
-        MI_CpuCopy8(o->f4 + 16, o->f18, o->f14);
-        o->f1c = -1;
-        Mem_FreeAny(o->f4);
-        o->f4 = 0;
+        MI_CpuCopy8(tilemap->readBuffer + 16, tilemap->tilemapData, tilemap->tilemapByteCount);
+        tilemap->screenOffset = -1;
+        Mem_FreeAny(tilemap->readBuffer);
+        tilemap->readBuffer = 0;
         return 1;
     }
     return 0;

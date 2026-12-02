@@ -1,69 +1,64 @@
-#include "types.h"
+#include "save_data.h"
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
-typedef struct U U;
+typedef struct UnitHandle UnitHandle;
 
-typedef struct {
-    u32 pad : 14;
-    s32 f : 1;
-} W;
+extern u32 Unit_GetProperty(UnitHandle *unit, u32 propertyId);
+extern s32 Unit_TestFlagSafe(UnitHandle *unit, u32 flagIndex);
+extern UnitHandle *BattleSlot_GetProperty(void *battleSlot, u32 propertyId);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 
-extern u32 Unit_GetProperty(U *u, u32 n);
-extern s32 Unit_TestFlagSafe(U *u, u32 n);
-extern U *BattleSlot_GetProperty(void *p, u32 n);
-extern u8 *BattleSlot_GetArray(void);
-extern W *SaveData_GetSecondaryBlockThunk(void);
-
-static inline BOOL z6(U *unit)
+static inline BOOL z6(UnitHandle *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-static inline BOOL nzb(u32 v)
+static inline BOOL nzb(u32 value)
 {
-    return v != 0;
+    return value != 0;
 }
 
-static inline BOOL tm(U *unit, u32 m)
+static inline BOOL tm(UnitHandle *unit, u32 flagMask)
 {
-    return (Unit_GetProperty(unit, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
-static inline BOOL nz4(U *unit)
+static inline BOOL nz4(UnitHandle *unit)
 {
     return Unit_GetProperty(unit, 4) != 0;
 }
 
-s32 Battle_CountUnitMatches(u32 arg, s32 a1, s32 a2, s32 a3)
+s32 Battle_CountUnitMatches(u32 matchMask, s32 excludeKoUnits, s32 excludeKoOrFlag0x9Or0xbUnits, s32 excludeFlag2Units)
 {
-    u32 m10;
-    u32 m1;
-    u32 m4;
-    u32 m2;
-    u32 m8;
-    u8 *battleSlot;
-    U *unit;
-    s32 cnt;
+    u32 matchMask0x10;
+    u32 matchMask0x1;
+    u32 matchMask0x4;
+    u32 matchMask0x2;
+    u32 matchMask0x8;
+    BattleSlot *battleSlot;
+    UnitHandle *unit;
+    s32 matchCount;
     s32 i;
     u32 r9;
     u32 r10;
     battleSlot = BattleSlot_GetArray();
-    m4 = arg & 4;
-    i = cnt = 0;
-    m8 = arg & 8;
-    m2 = arg & 2;
-    m1 = arg & 1;
-    m10 = arg & 0x10;
+    matchMask0x4 = matchMask & 4;
+    i = matchCount = 0;
+    matchMask0x8 = matchMask & 8;
+    matchMask0x2 = matchMask & 2;
+    matchMask0x1 = matchMask & 1;
+    matchMask0x10 = matchMask & 0x10;
     goto cond;
 body:
     unit = BattleSlot_GetProperty(battleSlot, 0x4a);
     if (z6(unit)) goto next;
     if (tm(unit, 0x40)) goto next;
-    if (a1 != 0) {
+    if (excludeKoUnits != 0) {
         if (Unit_TestFlagSafe(unit, 1)) goto next;
     }
-    if (a2 != 0) {
+    if (excludeKoOrFlag0x9Or0xbUnits != 0) {
         r10 = r9 = 1;
         if (!Unit_TestFlagSafe(unit, 1)) {
             if (!Unit_TestFlagSafe(unit, 9)) r10 = 0;
@@ -73,21 +68,21 @@ body:
         }
         if (nzb(r9)) goto next;
     }
-    if (a3 != 0) {
+    if (excludeFlag2Units != 0) {
         if (Unit_TestFlagSafe(unit, 2)) goto next;
     }
-    if (m8 != 0) {
+    if (matchMask0x8 != 0) {
         if (tm(unit, 1)) {
-            if (tm(unit, 2)) cnt++;
+            if (tm(unit, 2)) matchCount++;
         }
-    } else if (m2 != 0) {
-        if (tm(unit, 1)) cnt++;
+    } else if (matchMask0x2 != 0) {
+        if (tm(unit, 1)) matchCount++;
     }
-    if (m4 != 0) {
-        if (tm(unit, 4)) cnt++;
+    if (matchMask0x4 != 0) {
+        if (tm(unit, 4)) matchCount++;
     }
-    if (m1 != 0) {
-        if (SaveData_GetSecondaryBlockThunk()->f) {
+    if (matchMask0x1 != 0) {
+        if (SaveData_GetSecondaryBlockThunk()->controlFlags.bit14) {
             if (nz4(unit)) goto s10;
             {
             r9 = 0;
@@ -98,7 +93,7 @@ body:
             if (r10) {
                 if (!tm(unit, 0x20)) r9 = 1;
             }
-            if (r9 != 0) cnt++;
+            if (r9 != 0) matchCount++;
             }
         } else {
             {
@@ -110,22 +105,22 @@ body:
             if (r10) {
                 if (!tm(unit, 0x20)) r9 = 1;
             }
-            if (r9 != 0) cnt++;
+            if (r9 != 0) matchCount++;
             }
         }
     }
 s10:
-    if (m10 != 0) {
+    if (matchMask0x10 != 0) {
         r9 = 0;
         if (tm(unit, 0x20)) {
             if (tm(unit, 0x80)) r9 = 1;
         }
-        if (r9 != 0) cnt++;
+        if (r9 != 0) matchCount++;
     }
 next:
     i++;
-    battleSlot += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
-    return cnt;
+    return matchCount;
 }

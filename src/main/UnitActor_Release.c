@@ -1,89 +1,90 @@
 #include "types.h"
-typedef struct Nd { struct Nd *next; u32 f4, f8, fc; u8 *f10; } Nd;
-extern void *UnitActor_GetUnit(void *o);
-extern s32 Unit_UsesThreeByTwoFootprint(void *o);
-extern Nd *List_Remove(Nd *l, Nd *n);
-extern Nd *List_FindByKey(Nd *l, void *k);
-extern void SpriteAnim_Release(u32 a, void *b);
-extern void Mem_Free(void *p);
-extern void UnitActor_RemoveStatusIconEntryByUnit(void *p);
-extern void UnitActor_ReleasePaletteBuffer(void *o);
-extern void Task_Kill(u32 p);
-extern void Battle_CancelTileSearchRequest(u32 p);
-extern void MI_CpuFill8(void *a, s32 b, s32 c);
+#include "sprite_resource.h"
+#include "unit_actor.h"
+extern void *UnitActor_GetUnit(void *actor);
+extern s32 Unit_UsesThreeByTwoFootprint(void *unit);
+extern void *List_Remove(void *head, void *node);
+extern void *List_FindByKey(void *node, void *key);
+extern void SpriteAnim_Release(u32 manager, SpriteAnimation *animation);
+extern void Mem_Free(void *ptr);
+extern void UnitActor_RemoveStatusIconEntryByUnit(void *unitAddress);
+extern void UnitActor_ReleasePaletteBuffer(void *actor);
+extern void Task_Kill(u32 task);
+extern void Battle_CancelTileSearchRequest(u32 request);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void UnitActor_Release(u8 *a, u8 *o)
+void UnitActor_Release(UnitActorManager *actorManager, UnitActor *actor)
 {
-    Nd *n;
-    Nd *nx;
+    UnitActorAnimationCacheEntry *entry;
+    UnitActorAnimationCacheEntry *nextEntry;
     s32 i;
-    if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(o)) != 0) {
+    if (Unit_UsesThreeByTwoFootprint(UnitActor_GetUnit(actor)) != 0) {
         i = 0;
         goto c1;
     b1:
-        n = ((Nd **)(a + 0x25b4))[i];
+        entry = actorManager->projectionCacheHeads[i];
         goto c2;
     b2:
-        ((Nd **)(a + 0x25b4))[i] = List_Remove(((Nd **)(a + 0x25b4))[i], n);
-        SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
-        n->f10 = 0;
-        n->fc = 0;
-        n = ((Nd **)(a + 0x25b4))[i];
+        actorManager->projectionCacheHeads[i] = List_Remove(actorManager->projectionCacheHeads[i], entry);
+        SpriteAnim_Release(actorManager->spriteAnimManager, entry->animation);
+        entry->animation = 0;
+        entry->cacheKey = 0;
+        entry = actorManager->projectionCacheHeads[i];
     c2:
-        if (n != 0) goto b2;
+        if (entry != 0) goto b2;
         i++;
     c1:
         if (i < 5) goto b1;
-        Mem_Free(*(void **)(a + 0x25b0));
-        Mem_Free(*(void **)(a + 0x25ac));
-        *(u32 *)(a + 0x25ac) = 0;
-        *(u32 *)(a + 0x25b0) = 0;
-        *(u32 *)(a + 0x25a8) = 0;
+        Mem_Free(actorManager->projectionAnimationEntries);
+        Mem_Free(actorManager->projectionInstances);
+        actorManager->projectionInstances = 0;
+        actorManager->projectionAnimationEntries = 0;
+        actorManager->projectionActor = 0;
     }
-    UnitActor_RemoveStatusIconEntryByUnit(UnitActor_GetUnit(o));
-    UnitActor_ReleasePaletteBuffer(o);
-    *(Nd **)(a + 0x25a0) = List_Remove(*(Nd **)(a + 0x25a0), (Nd *)o);
-    n = *(Nd **)(o + 0x78);
+    UnitActor_RemoveStatusIconEntryByUnit(UnitActor_GetUnit(actor));
+    UnitActor_ReleasePaletteBuffer(actor);
+    actorManager->activeActorHead = List_Remove(actorManager->activeActorHead, actor);
+    entry = actor->animationCacheList0;
     goto c3;
 b3:
-    nx = n->next;
-    *(Nd **)(o + 0x78) = List_Remove(*(Nd **)(o + 0x78), n);
-    if (List_FindByKey(*(Nd **)(n->f10 + 0x150), o + 0x1c) != 0) {
-        *(Nd **)(n->f10 + 0x150) = List_Remove(*(Nd **)(n->f10 + 0x150), (Nd *)(o + 0x1c));
+    nextEntry = entry->next;
+    actor->animationCacheList0 = List_Remove(actor->animationCacheList0, entry);
+    if (List_FindByKey(entry->animation->instances, &actor->instanceNext) != 0) {
+        entry->animation->instances = List_Remove(entry->animation->instances, &actor->instanceNext);
     }
-    SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
-    n->f10 = 0;
-    n->fc = 0;
-    n = nx;
+    SpriteAnim_Release(actorManager->spriteAnimManager, entry->animation);
+    entry->animation = 0;
+    entry->cacheKey = 0;
+    entry = nextEntry;
 c3:
-    if (n != 0) goto b3;
-    if (*(u32 *)(o + 0xf0) != 0) {
-        Task_Kill(*(u32 *)(o + 0xf0));
-        *(u32 *)(o + 0xf0) = 0;
+    if (entry != 0) goto b3;
+    if (actor->task != 0) {
+        Task_Kill(actor->task);
+        actor->task = 0;
     }
-    n = *(Nd **)(o + 0x7c);
+    entry = actor->animationCacheList1;
     goto c4;
 b4:
-    nx = n->next;
-    *(Nd **)(o + 0x7c) = List_Remove(*(Nd **)(o + 0x7c), n);
-    if (List_FindByKey(*(Nd **)(n->f10 + 0x150), o + 0x1c) != 0) {
-        *(Nd **)(n->f10 + 0x150) = List_Remove(*(Nd **)(n->f10 + 0x150), (Nd *)(o + 0x1c));
+    nextEntry = entry->next;
+    actor->animationCacheList1 = List_Remove(actor->animationCacheList1, entry);
+    if (List_FindByKey(entry->animation->instances, &actor->instanceNext) != 0) {
+        entry->animation->instances = List_Remove(entry->animation->instances, &actor->instanceNext);
     }
-    SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
-    n->f10 = 0;
-    n->fc = 0;
-    n = nx;
+    SpriteAnim_Release(actorManager->spriteAnimManager, entry->animation);
+    entry->animation = 0;
+    entry->cacheKey = 0;
+    entry = nextEntry;
 c4:
-    if (n != 0) goto b4;
-    if (*(u32 *)(o + 0x88) != 0) Mem_Free(*(void **)(o + 0x88));
-    if (*(u32 *)(o + 0xc0) != 0) {
-        Battle_CancelTileSearchRequest(*(u32 *)(o + 0xc0));
-        Mem_Free(*(void **)(o + 0xc0));
+    if (entry != 0) goto b4;
+    if (actor->movementPath != 0) Mem_Free(actor->movementPath);
+    if (actor->tileSearchRequest != 0) {
+        Battle_CancelTileSearchRequest((u32)actor->tileSearchRequest);
+        Mem_Free(actor->tileSearchRequest);
     }
-    if (*(u32 *)(o + 0xe4) != 0) Mem_Free(*(void **)(o + 0xe4));
-    MI_CpuFill8(o, 0, 0xf8);
+    if (actor->paletteBuffer != 0) Mem_Free((void *)actor->paletteBuffer);
+    MI_CpuFill8(actor, 0, sizeof(UnitActor));
 }
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset

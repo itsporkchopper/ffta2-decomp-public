@@ -8,9 +8,12 @@
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
 # info/brief/lines/align), asmsrc.py, xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py, sweep.py, spill.py, blockmodel.py, alias.py, renumber.py (--help),
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
-# budgets of the docs every agent reads whole (tools/docbudget.sh). Writes only
+# budgets of the docs every agent reads whole (tools/docbudget.sh) and that the
+# source citations in docs/formats, docs/mechanics and the research docs still
+# resolve (tools/citecheck.py; --fix repoints moved ones). Writes only
 # under build/selftest/.
 cd "$(dirname "$0")/.." || exit 1
+if [ -f tools/fastpython.sh ]; then . tools/fastpython.sh; fi
 pys="$*"
 [ -n "$pys" ] || pys="/usr/bin/python3 python3"
 # Find the matched smoke-test function even after a naming pass.
@@ -42,6 +45,7 @@ for py in $pys; do
   run 0 "$py" -B -c 'import ast, sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]' tools/*.py
   mods=$(for f in tools/tests/test_*.py; do [ -e "$f" ] && basename "$f" .py | sed 's/^/tools.tests./'; done)
   [ -z "$mods" ] || run 0 "$py" -B -m unittest -q $mods
+  run 0 "$py" -B tools/native/tests/test_regflow.py
   run 0 sh -c "\"$py\" -B tools/match.py score $F | grep -qx 0"
   run 0 "$py" -B tools/match.py check $F
   run 0 "$py" -B tools/asmsrc.py --help
@@ -75,6 +79,7 @@ for py in $pys; do
   for tool in spill blockmodel alias renumber; do run 0 "$py" -B tools/$tool.py --help; done
   run 0 sh -c "\"$py\" -B tools/rename.py which func_02018940 | grep -q _fadd"
   run 2 "$py" -B tools/fix_undefined.py --help
+  run 0 "$py" -B tools/citecheck.py
   if [ $bad -eq 0 ]; then echo "ok [$py $v]"; else fail=1; fi
 done
 exit $fail

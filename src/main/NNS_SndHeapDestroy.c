@@ -1,8 +1,8 @@
 #include "types.h"
-extern void NNS_SndHeapClear(u32 *p);
+extern void NNS_SndHeapClear(u32 *heap);
 extern void NNS_FndDestroyFrmHeap(u32 a);
-void NNS_SndHeapDestroy(u32 *p)
+void NNS_SndHeapDestroy(u32 *heap)
 {
-    NNS_SndHeapClear(p);
-    NNS_FndDestroyFrmHeap(p[0]);
+    NNS_SndHeapClear(heap);
+    NNS_FndDestroyFrmHeap(heap[0]);
 }

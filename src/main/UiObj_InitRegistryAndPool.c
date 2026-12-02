@@ -2,8 +2,8 @@
 
 extern u8 gUiObjectRegistry[];
 extern struct { u32 pad; void *objectPool; } gUiObjectPoolAndSavedRenderCounters;
-extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
+extern void MI_CpuFill8(void *destination, s32 fillValue, u32 byteCount);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 size, s32 unusedParameter, s32 fromFront);
 
 void UiObj_InitRegistryAndPool(void)
 {

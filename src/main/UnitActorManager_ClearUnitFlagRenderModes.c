@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct N { struct N *next; u8 pad[0xd6]; u16 f; } N;
-void UnitActorManager_ClearUnitFlagRenderModes(u8 *p)
+#include "unit_actor.h"
+void UnitActorManager_ClearUnitFlagRenderModes(UnitActorManager *p)
 {
-    N *n = *(N **)(p + 0x25a0);
+    UnitActor *n = p->activeActorHead;
     goto cond;
 body:
-    n->f &= ~0x1800;
+    n->flags &= ~0x1800;
     n = n->next;
 cond:
     if (n != 0) goto body;

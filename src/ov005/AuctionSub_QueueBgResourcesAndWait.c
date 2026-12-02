@@ -1,27 +1,27 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(u32); } Obj;
-extern u8 *gAuctionSub;
-extern void MenuGraphics_QueueSubBgPalette(u8 *);
-extern void MenuGraphics_QueueSubBgCharacters(u8 *, u32);
-extern void MenuGraphics_QueueSubBgTilemap(u8 *, u32);
-extern int MenuGraphics_PollPaletteTransfer(u8 *);
-extern int MenuGraphics_PollCharacterTransfer(u8 *);
-extern int MenuGraphics_PollTilemapTransfer(u8 *);
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(u32); } AuctionSubTaskView;
+extern AuctionSubState *gAuctionSub;
+extern void MenuGraphics_QueueSubBgPalette(MenuGraphicsPaletteResource *);
+extern void MenuGraphics_QueueSubBgCharacters(MenuGraphicsCharacterResource *, u32);
+extern void MenuGraphics_QueueSubBgTilemap(MenuGraphicsTilemapResource *, u32);
+extern int MenuGraphics_PollPaletteTransfer(MenuGraphicsPaletteResource *);
+extern int MenuGraphics_PollCharacterTransfer(MenuGraphicsCharacterResource *);
+extern int MenuGraphics_PollTilemapTransfer(MenuGraphicsTilemapResource *);
 
-void AuctionSub_QueueBgResourcesAndWait(Obj *p)
+void AuctionSub_QueueBgResourcesAndWait(AuctionSubTaskView *task)
 {
-    MenuGraphics_QueueSubBgPalette(gAuctionSub + 0x48);
-    MenuGraphics_QueueSubBgCharacters(gAuctionSub + 0x90, 0);
-    MenuGraphics_QueueSubBgTilemap(gAuctionSub + 0xb4, 0);
-    MenuGraphics_QueueSubBgTilemap(gAuctionSub + 0xdc, 2);
+    MenuGraphics_QueueSubBgPalette(&gAuctionSub->bgPalette);
+    MenuGraphics_QueueSubBgCharacters(&gAuctionSub->bgCharacters, 0);
+    MenuGraphics_QueueSubBgTilemap(&gAuctionSub->bg0Tilemap, 0);
+    MenuGraphics_QueueSubBgTilemap(&gAuctionSub->bg2Tilemap, 2);
     for (;;) {
-        if (MenuGraphics_PollPaletteTransfer(gAuctionSub + 0x48)
-            && MenuGraphics_PollCharacterTransfer(gAuctionSub + 0x90)
-            && MenuGraphics_PollTilemapTransfer(gAuctionSub + 0xb4)
-            && MenuGraphics_PollTilemapTransfer(gAuctionSub + 0xdc)) {
+        if (MenuGraphics_PollPaletteTransfer(&gAuctionSub->bgPalette)
+            && MenuGraphics_PollCharacterTransfer(&gAuctionSub->bgCharacters)
+            && MenuGraphics_PollTilemapTransfer(&gAuctionSub->bg0Tilemap)
+            && MenuGraphics_PollTilemapTransfer(&gAuctionSub->bg2Tilemap)) {
             return;
         }
-        p->cb(1);
+        task->yieldCallback(1);
     }
 }

@@ -1,6 +1,6 @@
-#include "types.h"
-extern struct { s32 a, b; } gBattleScriptCounterTaskState;
-void BattleScriptNative_RunCounterTask(void)
+#include "task.h"
+extern struct { TaskRecord *task; u32 counter; } gBattleScriptCounterTaskState;
+void BattleScriptNative_RunCounterTask(TaskRecord *task)
 {
-    gBattleScriptCounterTaskState.b++;
+    gBattleScriptCounterTaskState.counter++;
 }

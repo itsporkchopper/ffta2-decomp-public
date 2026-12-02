@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u8 p[0x10]; u8 kind; u8 facing; u16 flags; u16 animationId; } AnimationCommandAccess;
-void UnitActor_QueueAnimationCacheCleanup(void *manager, AnimationCommandAccess *(*insertCommand)(void *, s32), s32 actor, u16 animationId, u8 facing)
+#include "unit_actor.h"
+void UnitActor_QueueAnimationCacheCleanup(void *manager, UnitActorCommand *(*insertCommand)(void *, s32), s32 actor, u16 animationId, u8 facing)
 {
-    AnimationCommandAccess *command = insertCommand(manager, actor);
-    command->kind = 2;
-    command->animationId = animationId;
-    command->flags = 1;
+    UnitActorCommand *command = insertCommand(manager, actor);
+    command->kind = UNIT_ACTOR_COMMAND_KIND_ANIMATION_CACHE_CLEANUP;
+    command->animation.animationId = animationId;
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
     command->facing = facing;
 }

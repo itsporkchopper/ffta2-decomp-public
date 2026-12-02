@@ -26,7 +26,7 @@ extern u32 gFndRootListInitialized;
 extern List gFndHeapRootList;
 extern void NNS_FndInitList(List *l, u16 offset);
 extern List *FndHeap_FindParentList(Node *n);
-extern void NNS_FndAppendListObject(List *l, Node *n);
+extern void NNS_FndAppendListObject(List *list, Node *n);
 
 static inline void setopt(Node *n, u16 opt)
 {

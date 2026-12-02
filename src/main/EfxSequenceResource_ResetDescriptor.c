@@ -1,17 +1,14 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-extern void EfxCommandResource_Release(void *, s32);
-extern void EfxSequenceResource_InitDescriptor(void *);
-
-void EfxSequenceResource_ResetDescriptor(void **descriptorWords, u8 resourceIndex)
+void EfxSequenceResource_ResetDescriptor(EfxSequenceResourceDescriptor *descriptor, s32 resourceIndex)
 {
     s32 i = 0;
     goto cond;
 body:
-    if (descriptorWords[i + 11] != 0) EfxCommandResource_Release(descriptorWords, i);
+    if (descriptor->commandResources[i] != 0) EfxCommandResource_Release(descriptor, i);
     i++;
 cond:
     if (i < 0x10) goto body;
-    EfxSequenceResource_InitDescriptor(descriptorWords);
-    *(u8 *)descriptorWords = resourceIndex;
+    EfxSequenceResource_InitDescriptor(descriptor);
+    descriptor->header.resourceIndex = resourceIndex;
 }

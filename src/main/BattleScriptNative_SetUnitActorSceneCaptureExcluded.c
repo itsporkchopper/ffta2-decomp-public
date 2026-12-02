@@ -1,17 +1,17 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "script_vm.h"
+extern BattleContext *Battle_GetContext(void);
 extern const char gBattleScriptNativeSetUnitActorSceneCaptureExcludedArgumentFormatStorage[];
-typedef struct { u8 pad[0xda]; u16 hda; } O;
-extern O *UnitActor_FindByUnit(void *, s32);
-s32 BattleScriptNative_SetUnitActorSceneCaptureExcluded(void *vm, u32 functionId)
+extern UnitActor *UnitActor_FindByUnit(void *, s32);
+s32 BattleScriptNative_SetUnitActorSceneCaptureExcluded(void *vmContext, u32 functionId)
 {
-    s32 a, b;
-    O *o;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeSetUnitActorSceneCaptureExcludedArgumentFormatStorage, &a, &b);
-    o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (o != 0) {
-        if (b != 0) o->hda |= 0x40; else o->hda &= ~0x40;
+    s32 unitKey, excluded;
+    UnitActor *actor;
+    ScriptVm_ReadArguments(vmContext, gBattleScriptNativeSetUnitActorSceneCaptureExcludedArgumentFormatStorage, &unitKey, &excluded);
+    actor = UnitActor_FindByUnit(&Battle_GetContext()->actorManager, unitKey);
+    if (actor != 0) {
+        if (excluded != 0) actor->flags |= 0x40; else actor->flags &= ~0x40;
     }
     return 2;
 }

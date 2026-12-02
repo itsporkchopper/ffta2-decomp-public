@@ -1,24 +1,24 @@
 #include "types.h"
 
-extern s32 FileEntry_IsDone(s32 p);
-extern void FileEntry_Close(s32 p);
+extern s32 FileEntry_IsDone(s32 entry);
+extern void FileEntry_Close(s32 slot);
 
-s32 FileEntry_PollAndCloseArray(s32 *a, s32 n)
+s32 FileEntry_PollAndCloseArray(s32 *fileEntryAddresses, s32 entryCount)
 {
-    s32 i = 0;
-    s32 r = 1;
+    s32 entryIndex = 0;
+    s32 allEntriesDone = 1;
     goto cond;
 body:
-    if (a[i] != 0) {
-        if (FileEntry_IsDone(a[i]) == 0) {
-            r = 0;
+    if (fileEntryAddresses[entryIndex] != 0) {
+        if (FileEntry_IsDone(fileEntryAddresses[entryIndex]) == 0) {
+            allEntriesDone = 0;
         } else {
-            FileEntry_Close(a[i]);
-            a[i] = 0;
+            FileEntry_Close(fileEntryAddresses[entryIndex]);
+            fileEntryAddresses[entryIndex] = 0;
         }
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < n) goto body;
-    return r;
+    if (entryIndex < entryCount) goto body;
+    return allEntriesDone;
 }

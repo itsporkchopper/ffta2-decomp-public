@@ -5,89 +5,89 @@ typedef struct {
     u8 pad[4];
     u8 f4;
     u8 f5;
-    s8 f6;
+    s8 slotIndex;
     s8 f7;
     D d;
-} E;
+} SaveDirectoryEntry;
 typedef struct {
     u8 pad0[4];
     s32 f4;
     u8 pad8[2];
-    s8 fa;
+    s8 rememberedSlotIndex;
     u8 padb[0x2c - 0xb];
-    E e[4];
-} Q;
-typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
+    SaveDirectoryEntry e[4];
+} SaveDirectoryBlock;
+typedef struct { u8 p[0xc]; void (*waitCallback)(s32); } SaveWriteTask;
 
-extern s32 SaveMenu_ProbeBackupCapacity(s32 a);
+extern s32 SaveMenu_ProbeBackupCapacity(s32 backupLockIdOut);
 extern s32 SaveMenu_GetRememberedSlotIndex(void);
-extern s32 SaveMenu_ReadDirectoryBlocks(void *self, void *p, s32 a);
-extern s32 SaveMenu_GetLatestDirectoryIndex(void *p);
-extern s32 SaveMenu_ValidateDirectoryBlock(Q *q, s32 *out);
-extern s32 SaveMenu_FindSlotPayloadIndex(Q *q, s32 a);
-extern s32 SaveMenu_ReadAndDecodeMainPayload(void *self, s32 a, void *b, s32 c);
-extern void BitArray_Set(void *p, s32 a, s32 b);
+extern s32 SaveMenu_ReadDirectoryBlocks(void *self, void *directoryBlocksOut, s32 backupLockIdAddress);
+extern s32 SaveMenu_GetLatestDirectoryIndex(void *directoryBlocks);
+extern s32 SaveMenu_ValidateDirectoryBlock(SaveDirectoryBlock *directoryBlock, s32 *out);
+extern s32 SaveMenu_FindSlotPayloadIndex(SaveDirectoryBlock *directoryBlock, s32 saveSlotIndex);
+extern s32 SaveMenu_ReadAndDecodeMainPayload(void *self, s32 idx, void *buf, s32 backupLockIdAddress);
+extern void BitArray_Set(void *bitArray, s32 i, s32 b);
 extern u32 Rand_NextU32(s32 a);
-extern s32 SaveMenu_FindFreePayloadIndex(Q *q);
-extern void Text_SetPrimaryArgument(s32 a);
-extern s32 SaveWrite_ShowMessageWindow(void *self, s32 a, s32 b);
-extern void SaveMenu_EncodeMainPayload(void *p, void *q);
-extern s32 SaveMenu_WriteEncodedMainPayload(void *self, s32 a, void *b, s32 c);
-extern s32 SaveMenu_WriteDirectoryBlock(void *self, Q *q, s32 a, s32 b);
-extern void Obj_CloseAndDestroy(void *self, s32 *h, s32 v);
-extern void SaveMenu_SetOperationStatus(s32 a);
+extern s32 SaveMenu_FindFreePayloadIndex(SaveDirectoryBlock *directoryBlock);
+extern void Text_SetPrimaryArgument(s32 primaryArgument);
+extern s32 SaveWrite_ShowMessageWindow(void *self, s32 messageId, s32 yPlacementOperand);
+extern void SaveMenu_EncodeMainPayload(void *encodedPayloadOut, void *src);
+extern s32 SaveMenu_WriteEncodedMainPayload(void *self, s32 idx, void *encodedPayload, s32 backupLockIdAddress);
+extern s32 SaveMenu_WriteDirectoryBlock(void *self, SaveDirectoryBlock *directoryBlock, s32 n, s32 backupLockIdAddress);
+extern void Obj_CloseAndDestroy(void *self, s32 *windowIdAddress, s32 flag);
+extern void SaveMenu_SetOperationStatus(s32 operationStatus);
 
 #pragma opt_propagation off
-s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
+s32 SaveWrite_WriteSlot(void *self, u8 *workBuffer, s32 backupLockIdAddress)
 {
     s32 t;
-    s32 h;
-    s32 n;
-    s32 idx;
-    s32 r4;
-    s32 r5;
-    Q *q;
-    u8 *r7;
-    E *ent;
-    s32 r11;
+    s32 messageWindow;
+    s32 freePayloadIndex;
+    s32 directoryIndex;
+    s32 rememberedSlotIndex;
+    s32 slotPayloadIndex;
+    SaveDirectoryBlock *directoryBlock;
+    u8 *mainPayload;
+    SaveDirectoryEntry *newEntry;
+    s32 entryOffset;
 
-    if (SaveMenu_ProbeBackupCapacity(arg) < 0) return 1;
-    r4 = SaveMenu_GetRememberedSlotIndex();
-    if (SaveMenu_ReadDirectoryBlocks(self, p, arg) == 1) return 1;
-    idx = SaveMenu_GetLatestDirectoryIndex(p);
-    q = &((Q *)p)[idx];
-    if (SaveMenu_ValidateDirectoryBlock(q, &t) == 0) return 1;
-    r5 = SaveMenu_FindSlotPayloadIndex(q, r4);
-    r7 = p + 0x35c0;
-    if (SaveMenu_ReadAndDecodeMainPayload(self, r5, r7, arg) == 1) return 1;
-    r7 += 8;
-    BitArray_Set(r7 + 0x2694, 0x38, 1);
-    r7[0x2797] = Rand_NextU32(0) % 20;
-    n = SaveMenu_FindFreePayloadIndex(q);
-    if (r5 >= 0) {
-        q->e[r5].f5 = 1;
+    if (SaveMenu_ProbeBackupCapacity(backupLockIdAddress) < 0) return 1;
+    rememberedSlotIndex = SaveMenu_GetRememberedSlotIndex();
+    if (SaveMenu_ReadDirectoryBlocks(self, workBuffer, backupLockIdAddress) == 1) return 1;
+    directoryIndex = SaveMenu_GetLatestDirectoryIndex(workBuffer);
+    directoryBlock = &((SaveDirectoryBlock *)workBuffer)[directoryIndex];
+    if (SaveMenu_ValidateDirectoryBlock(directoryBlock, &t) == 0) return 1;
+    slotPayloadIndex = SaveMenu_FindSlotPayloadIndex(directoryBlock, rememberedSlotIndex);
+    mainPayload = workBuffer + 0x35c0;
+    if (SaveMenu_ReadAndDecodeMainPayload(self, slotPayloadIndex, mainPayload, backupLockIdAddress) == 1) return 1;
+    mainPayload += 8;
+    BitArray_Set(mainPayload + 0x2694, 0x38, 1);
+    mainPayload[0x2797] = Rand_NextU32(0) % 20;
+    freePayloadIndex = SaveMenu_FindFreePayloadIndex(directoryBlock);
+    if (slotPayloadIndex >= 0) {
+        directoryBlock->e[slotPayloadIndex].f5 = 1;
     }
-    r11 = 0x2c * n;
-    ent = (E *)((u8 *)q->e + r11);
-    ent->f4 = 1;
-    ent->f5 = 0;
-    ent->f6 = r4;
-    ent->f7 = -1;
-    q->f4 += 1;
-    q->fa = r4;
-    Text_SetPrimaryArgument(r4 + 1);
-    h = SaveWrite_ShowMessageWindow(self, 0x90a5, 0x40);
-    *(D *)((u8 *)q + r11 + 0x34) = q->e[r5].d;
-    SaveMenu_EncodeMainPayload(p + 0x1b8, r7);
-    if (SaveMenu_WriteEncodedMainPayload(self, n, p + 0x1b8, arg) == 1) {
-        Obj_CloseAndDestroy(self, &h, 0);
+    entryOffset = 0x2c * freePayloadIndex;
+    newEntry = (SaveDirectoryEntry *)((u8 *)directoryBlock->e + entryOffset);
+    newEntry->f4 = 1;
+    newEntry->f5 = 0;
+    newEntry->slotIndex = rememberedSlotIndex;
+    newEntry->f7 = -1;
+    directoryBlock->f4 += 1;
+    directoryBlock->rememberedSlotIndex = rememberedSlotIndex;
+    Text_SetPrimaryArgument(rememberedSlotIndex + 1);
+    messageWindow = SaveWrite_ShowMessageWindow(self, 0x90a5, 0x40);
+    *(D *)((u8 *)directoryBlock + entryOffset + 0x34) = directoryBlock->e[slotPayloadIndex].d;
+    SaveMenu_EncodeMainPayload(workBuffer + 0x1b8, mainPayload);
+    if (SaveMenu_WriteEncodedMainPayload(self, freePayloadIndex, workBuffer + 0x1b8, backupLockIdAddress) == 1) {
+        Obj_CloseAndDestroy(self, &messageWindow, 0);
         return 1;
     }
-    if (SaveMenu_WriteDirectoryBlock(self, q, (idx + 1) & 1, arg) == 1) {
-        Obj_CloseAndDestroy(self, &h, 0);
+    if (SaveMenu_WriteDirectoryBlock(self, directoryBlock, (directoryIndex + 1) & 1, backupLockIdAddress) == 1) {
+        Obj_CloseAndDestroy(self, &messageWindow, 0);
         return 1;
     }
-    Obj_CloseAndDestroy(self, &h, 0);
+    Obj_CloseAndDestroy(self, &messageWindow, 0);
     SaveMenu_SetOperationStatus(0);
     return 0;
 }

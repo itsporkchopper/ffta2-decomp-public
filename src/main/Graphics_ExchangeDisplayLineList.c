@@ -1,8 +1,8 @@
 #include "types.h"
 
-u32 Graphics_ExchangeDisplayLineList(u32 *o, u32 v)
+u32 Graphics_ExchangeDisplayLineList(u32 *displayInstance, u32 lineList)
 {
-    u32 old = o[3];
-    o[3] = v;
+    u32 old = displayInstance[3];
+    displayInstance[3] = lineList;
     return old;
 }

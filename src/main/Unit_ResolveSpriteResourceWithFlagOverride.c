@@ -1,7 +1,7 @@
 #include "types.h"
-extern u32 Unit_GetProperty(u32 o, u32 m);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 extern s32 Unit_GetFlagSpriteResourceOverride(u32 v);
-extern u32 Unit_GetDataProperty(u32 o, s32 k);
+extern u32 Unit_GetDataProperty(u32 unit, s32 k);
 static inline BOOL has(u32 o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }

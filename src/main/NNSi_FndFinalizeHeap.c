@@ -8,7 +8,7 @@ typedef struct {
 } List;
 
 extern List *FndHeap_FindParentList(void *n);
-extern void NNS_FndRemoveListObject(List *l, void *n);
+extern void NNS_FndRemoveListObject(List *list, void *n);
 
 void NNSi_FndFinalizeHeap(void *n)
 {

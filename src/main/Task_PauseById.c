@@ -1,16 +1,13 @@
-#include "types.h"
-
-typedef struct T { s16 id; s8 st; s8 pad3; s8 pause; u8 pad5[0x0f]; struct T *next; } T;
-extern T *gTaskListHead;
+#include "task_scheduler.h"
 
 void Task_PauseById(s32 id)
 {
-    T *t = gTaskListHead;
+    TaskRecord *task = gTaskListHead;
     for (;;) {
-        if (t == 0) return;
-        if (t->id == id) {
-            t->pause = 1;
+        if (task == 0) return;
+        if (task->id == id) {
+            task->pause = 1;
         }
-        t = t->next;
+        task = task->next;
     }
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern struct { u8 pad[0x38]; s32 f38; } gItemInfoState;
+extern struct { u8 pad[0x38]; s32 fullRefreshRequested; } gItemInfoState;
 
 void ItemInfo_RequestRefresh(void)
 {
-    gItemInfoState.f38 = 1;
+    gItemInfoState.fullRefreshRequested = 1;
 }

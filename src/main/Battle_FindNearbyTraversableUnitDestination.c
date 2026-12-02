@@ -1,58 +1,73 @@
 #include "types.h"
-extern s32 UnitList_CollectUnits(s32 a, s32 b, void *c, s32 d);
-extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
-extern void *UnitList_FindAtTileExcept(void *arr, s32 n, s32 x, s32 y, void *o);
-extern s32 Unit_IsTileTraversable(void *o, s32 x, s32 y);
+extern s32 UnitList_CollectUnits(s32 mode, s32 selectionArgument, void *out, s32 max);
+extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
+extern void *UnitList_FindAtTileExcept(void *units, s32 n, s32 x, s32 y, void *skip);
+extern s32 Unit_IsTileTraversable(void *unit, s32 x, s32 y);
 extern void *Unit_FindAtTile(u32 x, u32 y);
 extern s32 abs(s32 x);
-extern const s8 gBattleNearbyDestinationTileOffsets[];
+typedef struct { s8 tileDeltaX, tileDeltaY; } NearbyTileOffset;
 
-void Battle_FindNearbyTraversableUnitDestination(void *p, void *o, u32 px, u32 py, u8 *outx, u8 *outy)
+const NearbyTileOffset gBattleNearbyDestinationTileOffsets[12] = {
+    {-2, 1},
+    {-2, 0},
+    {-2, -1},
+    {1, -2},
+    {0, -2},
+    {-1, -2},
+    {-3, 1},
+    {-3, 0},
+    {-3, -1},
+    {1, -3},
+    {0, -3},
+    {-1, -3},
+};
+
+void Battle_FindNearbyTraversableUnitDestination(void *actingUnit, void *relocatedUnit, u32 originTileX, u32 originTileY, u8 *destinationXOut, u8 *destinationYOut)
 {
-    u32 tmp[12];
-    s32 cnt;
-    s8 cx, cy;
-    s32 best;
+    u32 nonKoUnits[12];
+    s32 nonKoUnitCount;
+    s8 actingUnitTileX, actingUnitTileY;
+    s32 bestDistance;
     s32 j;
     u32 k;
-    const s8 *t;
-    s8 nx, ny;
-    s32 d;
+    const NearbyTileOffset *tileOffset;
+    s8 candidateTileX, candidateTileY;
+    s32 distance;
 
-    *outx = px;
-    *outy = py;
-    cnt = UnitList_CollectUnits(5, 0, tmp, 0xc);
-    cx = (u8)Unit_GetBattleSlotProperty(p, 0x2e);
-    cy = (u8)Unit_GetBattleSlotProperty(p, 0x2f);
-    best = 0xffff;
-    t = gBattleNearbyDestinationTileOffsets;
+    *destinationXOut = originTileX;
+    *destinationYOut = originTileY;
+    nonKoUnitCount = UnitList_CollectUnits(5, 0, nonKoUnits, 0xc);
+    actingUnitTileX = (u8)Unit_GetBattleSlotProperty(actingUnit, 0x2e);
+    actingUnitTileY = (u8)Unit_GetBattleSlotProperty(actingUnit, 0x2f);
+    bestDistance = 0xffff;
+    tileOffset = gBattleNearbyDestinationTileOffsets;
     j = 0;
     goto cj;
 bj:
     k = 0;
     goto ck;
 bk:
-    nx = (u8)(t[0] + cx);
-    ny = (u8)(t[1] + cy);
-    if (Unit_IsTileTraversable(o, nx, ny) == 0) goto nk;
-    if (UnitList_FindAtTileExcept(tmp, cnt, (u8)nx, (u8)ny, o) != 0) goto nk;
+    candidateTileX = (u8)(tileOffset->tileDeltaX + actingUnitTileX);
+    candidateTileY = (u8)(tileOffset->tileDeltaY + actingUnitTileY);
+    if (Unit_IsTileTraversable(relocatedUnit, candidateTileX, candidateTileY) == 0) goto nk;
+    if (UnitList_FindAtTileExcept(nonKoUnits, nonKoUnitCount, (u8)candidateTileX, (u8)candidateTileY, relocatedUnit) != 0) goto nk;
     {
-        void *q = Unit_FindAtTile(px, py);
-        if (q != 0 && q != o) goto nk;
+        void *originTileUnit = Unit_FindAtTile(originTileX, originTileY);
+        if (originTileUnit != 0 && originTileUnit != relocatedUnit) goto nk;
     }
-    d = abs(nx - px);
-    d += abs(ny - py);
-    if (best > d) {
-        best = d;
-        *outx = nx;
-        *outy = ny;
+    distance = abs(candidateTileX - originTileX);
+    distance += abs(candidateTileY - originTileY);
+    if (bestDistance > distance) {
+        bestDistance = distance;
+        *destinationXOut = candidateTileX;
+        *destinationYOut = candidateTileY;
     }
 nk:
     k++;
-    t += 2;
+    tileOffset++;
 ck:
     if (k < 6) goto bk;
-    if (*outx != px || *outy != py) return;
+    if (*destinationXOut != originTileX || *destinationYOut != originTileY) return;
     j++;
 cj:
     if (j < 2) goto bj;

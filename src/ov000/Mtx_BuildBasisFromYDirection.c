@@ -1,40 +1,40 @@
 #include "types.h"
-typedef struct { s32 x, y, z, w; } V4;
-typedef struct { V4 r[4]; } M44;
-extern void MTX_Identity44_(M44 *);
-extern void Vec3_NormalizeWithZeroW(V4 *);
-extern void Vec3_CrossProductFx32(V4 *, V4 *, V4 *);
+typedef struct { s32 x, y, z, w; } FxVector4;
+typedef struct { FxVector4 r[4]; } FxMatrix44;
+extern void MTX_Identity44_(FxMatrix44 *);
+extern void Vec3_NormalizeWithZeroW(FxVector4 *);
+extern void Vec3_CrossProductFx32(FxVector4 *, FxVector4 *, FxVector4 *);
 
-void Mtx_BuildBasisFromYDirection(M44 *out, V4 *bp, V4 *ap)
+void Mtx_BuildBasisFromYDirection(FxMatrix44 *out, FxVector4 *direction, FxVector4 *referenceVectorInOut)
 {
-    V4 t;
-    M44 m;
-    V4 c;
-    V4 b;
-    V4 a;
+    FxVector4 t;
+    FxMatrix44 basisMatrix;
+    FxVector4 crossVector;
+    FxVector4 normalizedDirection;
+    FxVector4 referenceVector;
 
-    a = *ap;
-    b = *bp;
-    MTX_Identity44_(&m);
-    if (bp->x == 0 && bp->y == 0 && bp->z == 0) {
+    referenceVector = *referenceVectorInOut;
+    normalizedDirection = *direction;
+    MTX_Identity44_(&basisMatrix);
+    if (direction->x == 0 && direction->y == 0 && direction->z == 0) {
         goto done;
     }
-    Vec3_NormalizeWithZeroW(&b);
-    Vec3_CrossProductFx32(&a, &b, &c);
-    if (c.x == 0 && c.y == 0 && c.z == 0) {
-        m.r[0].x = b.y;
-        m.r[1] = b;
-        m.r[2].z = b.y;
-        *ap = m.r[0];
+    Vec3_NormalizeWithZeroW(&normalizedDirection);
+    Vec3_CrossProductFx32(&referenceVector, &normalizedDirection, &crossVector);
+    if (crossVector.x == 0 && crossVector.y == 0 && crossVector.z == 0) {
+        basisMatrix.r[0].x = normalizedDirection.y;
+        basisMatrix.r[1] = normalizedDirection;
+        basisMatrix.r[2].z = normalizedDirection.y;
+        *referenceVectorInOut = basisMatrix.r[0];
     } else {
-        Vec3_NormalizeWithZeroW(&c);
-        Vec3_CrossProductFx32(&b, &c, &a);
-        t = a;
-        m.r[0] = t;
-        m.r[1] = b;
-        m.r[2] = c;
-        *ap = t;
+        Vec3_NormalizeWithZeroW(&crossVector);
+        Vec3_CrossProductFx32(&normalizedDirection, &crossVector, &referenceVector);
+        t = referenceVector;
+        basisMatrix.r[0] = t;
+        basisMatrix.r[1] = normalizedDirection;
+        basisMatrix.r[2] = crossVector;
+        *referenceVectorInOut = t;
     }
 done:
-    *out = m;
+    *out = basisMatrix;
 }

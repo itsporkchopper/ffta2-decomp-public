@@ -1,169 +1,155 @@
 #include "types.h"
+#include "efx_node.h"
 
-extern void Curve_EvaluateVector(void *out, void *in, s32 s);
-extern s32 Curve_EvaluateChannel(void *in, s32 s);
+extern s32 Curve_EvaluateChannel(void *channel, s32 x);
 extern void Vec3_AddTo(void *a, void *b);
-extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
-extern void Mtx_BuildBasisFromYDirection(void *a, void *b, void *c);
-extern void Mtx_BuildBasisFromXDirection(void *a, void *b, void *c);
+extern void Mtx_BuildFromRotation(void *rotationAngles, void *matrix, s32 rotationOrder);
+extern void Mtx_BuildBasisFromYDirection(void *out, void *b, void *referenceVectorInOut);
+extern void Mtx_BuildBasisFromXDirection(void *out, void *b, void *c);
 extern void Vec3_NormalizeWithZeroW(void *a);
-extern s32 Rand_NextBelow(s32 a);
-extern void Mtx_SetCurrent(void *a);
-extern void Mtx_TransformPoint(void *a, void *b);
-extern void Vec3_MultiplyFx32InPlace(void *a, s32 b);
+extern s32 Rand_NextBelow(s32 n);
+extern void Mtx_SetCurrent(void *source);
+extern void Mtx_TransformPoint(void *src, void *out);
+extern void Vec3_MultiplyFx32InPlace(void *a, s32 k);
 extern void MTX_Concat44(void *a, void *b, void *c);
-extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
-extern void EfxNodeResource_ApplyAttachmentTransform(void *o);
+extern void MTX_ScaleApply44(void *src, void *dst, s32 x, s32 y, s32 z);
+extern void EfxNodeResource_ApplyAttachmentTransform(EfxNode *node);
 
-typedef struct { u32 w[4]; } V16;
-typedef struct { u32 elements[16]; } EfxBoxEmissionTransformMatrix4x4;
-
-extern s32 Rand_NextBelowForEffects(s32 a);
-
-typedef struct {
-    u8 pad0[0x251]; u8 rotationOrder;
-    u8 pad1[0x264 - 0x252];
-    u8 f264_a : 2; u8 emissionRotationMode : 2; u8 boxPointSelectionMode : 2; u8 boxBasisMode : 2;
-    u8 f265_a : 5; u8 normalizeEmissionVectorBeforeScaling : 1; u8 verticalOriginMode : 2;
-} EfxBoxEmissionResourceView;
+extern s32 Rand_NextBelowForEffects(s32 n);
 
 typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 useInstanceRotationOffset : 1; } EfxBoxEmissionInstanceFlagView;
 extern EfxBoxEmissionInstanceFlagView *gEfxCurrentInstance;
 
-typedef struct {
-    EfxBoxEmissionTransformMatrix4x4 compositionMatrix;
-    EfxBoxEmissionTransformMatrix4x4 emissionTransformMatrix;
-    V16 emissionOffset;
-    V16 boxDimensions;
-    V16 boxScale;
-    s32 emissionVectorWorkspace[4];
-    V16 emissionRotationAngles;
-    V16 boxRotationAngles;
-} EfxBoxEmissionWorkspace;
-
-void EfxNode_EvaluateBoxEmission(u8 *node, s32 evaluationInputFx12)
+void EfxNode_EvaluateBoxEmission(EfxNode *node, s32 evaluationInputFx12)
 {
-    EfxBoxEmissionWorkspace workspace;
-    EfxBoxEmissionResourceView *nodeResource;
+    EfxElementVec4 boxRotationAngles;
+    EfxElementVec4 emissionRotationAngles;
+    s32 emissionVectorWorkspace[4];
+    EfxElementVec4 boxScale;
+    EfxElementVec4 boxDimensions;
+    EfxElementVec4 emissionOffset;
+    EfxElementMatrix emissionTransformMatrix;
+    EfxElementMatrix compositionMatrix;
+    EfxBoxNodeResource *nodeResource;
     s32 emissionVectorScaleFx12;
     s32 evaluationInputWhole;
-    nodeResource = *(EfxBoxEmissionResourceView **)(node + 0xec);
+    nodeResource = (EfxBoxNodeResource *)node->nodeResource;
     evaluationInputWhole = evaluationInputFx12 >> 12;
-    Curve_EvaluateVector(&workspace.emissionRotationAngles, (u8 *)nodeResource + 0xa4, evaluationInputWhole);
-    Curve_EvaluateVector(&workspace.boxDimensions, (u8 *)nodeResource + 0x27c, evaluationInputWhole);
-    Curve_EvaluateVector(&workspace.boxRotationAngles, (u8 *)nodeResource + 0x2b0, evaluationInputWhole);
+    emissionRotationAngles = Curve_EvaluateVector(&nodeResource->base.emissionRotation, evaluationInputWhole);
+    boxDimensions = Curve_EvaluateVector(&nodeResource->dimensions, evaluationInputWhole);
+    boxRotationAngles = Curve_EvaluateVector(&nodeResource->rotation, evaluationInputWhole);
     if (gEfxCurrentInstance->useInstanceRotationOffset) {
-        Vec3_AddTo(&workspace.emissionRotationAngles, (u8 *)gEfxCurrentInstance + 0x1a4);
+        Vec3_AddTo(&emissionRotationAngles, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
-    Curve_EvaluateVector(&workspace.boxScale, (u8 *)nodeResource + 0x2e4, evaluationInputWhole);
-    emissionVectorScaleFx12 = Curve_EvaluateChannel((u8 *)nodeResource + 0x60, evaluationInputWhole);
-    Mtx_BuildFromRotation(&workspace.boxRotationAngles, &workspace.emissionTransformMatrix, nodeResource->rotationOrder);
-    MTX_ScaleApply44(&workspace.emissionTransformMatrix, &workspace.emissionTransformMatrix, workspace.boxScale.w[0], workspace.boxScale.w[1], workspace.boxScale.w[2]);
-    if (nodeResource->boxBasisMode != 1 && nodeResource->boxBasisMode != 2 && nodeResource->boxBasisMode == 3) {
-        Mtx_BuildBasisFromYDirection(&workspace.compositionMatrix, node + 0x11c, node + 0x12c);
-        MTX_Concat44(&workspace.emissionTransformMatrix, &workspace.compositionMatrix, &workspace.emissionTransformMatrix);
+    boxScale = Curve_EvaluateVector(&nodeResource->scale, evaluationInputWhole);
+    emissionVectorScaleFx12 = Curve_EvaluateChannel(&nodeResource->base.emissionSpeed, evaluationInputWhole);
+    Mtx_BuildFromRotation(&boxRotationAngles, &emissionTransformMatrix, nodeResource->base.rotationOrder);
+    MTX_ScaleApply44(&emissionTransformMatrix, &emissionTransformMatrix, boxScale.x, boxScale.y, boxScale.z);
+    if (nodeResource->base.basisMode != 1 && nodeResource->base.basisMode != 2 && nodeResource->base.basisMode == 3) {
+        Mtx_BuildBasisFromYDirection(&compositionMatrix, &node->emissionDirection, &node->basisReference);
+        MTX_Concat44(&emissionTransformMatrix, &compositionMatrix, &emissionTransformMatrix);
     }
-    Mtx_SetCurrent(&workspace.emissionTransformMatrix);
-    switch (nodeResource->boxPointSelectionMode) {
+    Mtx_SetCurrent(&emissionTransformMatrix);
+    switch (nodeResource->base.samplingMode) {
     case 0:
-        workspace.emissionVectorWorkspace[0] = Rand_NextBelow(workspace.boxDimensions.w[0]) - (s32)workspace.boxDimensions.w[0] / 2;
-        workspace.emissionVectorWorkspace[1] = Rand_NextBelow(workspace.boxDimensions.w[1]);
-        workspace.emissionVectorWorkspace[2] = Rand_NextBelow(workspace.boxDimensions.w[2]) - (s32)workspace.boxDimensions.w[2] / 2;
+        emissionVectorWorkspace[0] = Rand_NextBelow(boxDimensions.x) - boxDimensions.x / 2;
+        emissionVectorWorkspace[1] = Rand_NextBelow(boxDimensions.y);
+        emissionVectorWorkspace[2] = Rand_NextBelow(boxDimensions.z) - boxDimensions.z / 2;
         break;
     case 1:
         switch (Rand_NextBelowForEffects(6)) {
         case 0:
-            workspace.emissionVectorWorkspace[0] = Rand_NextBelow(workspace.boxDimensions.w[0]);
-            workspace.emissionVectorWorkspace[1] = Rand_NextBelow(workspace.boxDimensions.w[1]);
-            workspace.emissionVectorWorkspace[2] = workspace.boxDimensions.w[2];
+            emissionVectorWorkspace[0] = Rand_NextBelow(boxDimensions.x);
+            emissionVectorWorkspace[1] = Rand_NextBelow(boxDimensions.y);
+            emissionVectorWorkspace[2] = boxDimensions.z;
             break;
         case 1:
-            workspace.emissionVectorWorkspace[0] = workspace.boxDimensions.w[0];
-            workspace.emissionVectorWorkspace[1] = Rand_NextBelow(workspace.boxDimensions.w[1]);
-            workspace.emissionVectorWorkspace[2] = Rand_NextBelow(workspace.boxDimensions.w[2]);
+            emissionVectorWorkspace[0] = boxDimensions.x;
+            emissionVectorWorkspace[1] = Rand_NextBelow(boxDimensions.y);
+            emissionVectorWorkspace[2] = Rand_NextBelow(boxDimensions.z);
             break;
         case 2:
-            workspace.emissionVectorWorkspace[0] = Rand_NextBelow(workspace.boxDimensions.w[0]);
-            workspace.emissionVectorWorkspace[1] = workspace.boxDimensions.w[1];
-            workspace.emissionVectorWorkspace[2] = Rand_NextBelow(workspace.boxDimensions.w[2]);
+            emissionVectorWorkspace[0] = Rand_NextBelow(boxDimensions.x);
+            emissionVectorWorkspace[1] = boxDimensions.y;
+            emissionVectorWorkspace[2] = Rand_NextBelow(boxDimensions.z);
             break;
         case 3:
-            workspace.emissionVectorWorkspace[0] = Rand_NextBelow(workspace.boxDimensions.w[0]);
-            workspace.emissionVectorWorkspace[1] = Rand_NextBelow(workspace.boxDimensions.w[1]);
-            workspace.emissionVectorWorkspace[2] = 0;
+            emissionVectorWorkspace[0] = Rand_NextBelow(boxDimensions.x);
+            emissionVectorWorkspace[1] = Rand_NextBelow(boxDimensions.y);
+            emissionVectorWorkspace[2] = 0;
             break;
         case 4:
-            workspace.emissionVectorWorkspace[0] = 0;
-            workspace.emissionVectorWorkspace[1] = Rand_NextBelow(workspace.boxDimensions.w[1]);
-            workspace.emissionVectorWorkspace[2] = Rand_NextBelow(workspace.boxDimensions.w[2]);
+            emissionVectorWorkspace[0] = 0;
+            emissionVectorWorkspace[1] = Rand_NextBelow(boxDimensions.y);
+            emissionVectorWorkspace[2] = Rand_NextBelow(boxDimensions.z);
             break;
         case 5:
-            workspace.emissionVectorWorkspace[0] = Rand_NextBelow(workspace.boxDimensions.w[0]);
-            workspace.emissionVectorWorkspace[1] = 0;
-            workspace.emissionVectorWorkspace[2] = Rand_NextBelow(workspace.boxDimensions.w[2]);
+            emissionVectorWorkspace[0] = Rand_NextBelow(boxDimensions.x);
+            emissionVectorWorkspace[1] = 0;
+            emissionVectorWorkspace[2] = Rand_NextBelow(boxDimensions.z);
             break;
         }
-        workspace.emissionVectorWorkspace[0] = workspace.emissionVectorWorkspace[0] - (s32)workspace.boxDimensions.w[0] / 2;
-        workspace.emissionVectorWorkspace[2] = workspace.emissionVectorWorkspace[2] - (s32)workspace.boxDimensions.w[2] / 2;
+        emissionVectorWorkspace[0] = emissionVectorWorkspace[0] - boxDimensions.x / 2;
+        emissionVectorWorkspace[2] = emissionVectorWorkspace[2] - boxDimensions.z / 2;
         break;
     case 2: {
         s32 cornerSelectionBits;
-        workspace.emissionVectorWorkspace[0] = 0;
-        workspace.emissionVectorWorkspace[1] = 0;
-        workspace.emissionVectorWorkspace[2] = 0;
+        emissionVectorWorkspace[0] = 0;
+        emissionVectorWorkspace[1] = 0;
+        emissionVectorWorkspace[2] = 0;
         cornerSelectionBits = Rand_NextBelowForEffects(8);
-        if (cornerSelectionBits & 1) workspace.emissionVectorWorkspace[0] = workspace.boxDimensions.w[0];
-        if (cornerSelectionBits & 2) workspace.emissionVectorWorkspace[1] = workspace.boxDimensions.w[1];
-        if (cornerSelectionBits & 4) workspace.emissionVectorWorkspace[2] = workspace.boxDimensions.w[2];
-        workspace.emissionVectorWorkspace[0] = workspace.emissionVectorWorkspace[0] - (s32)workspace.boxDimensions.w[0] / 2;
-        workspace.emissionVectorWorkspace[2] = workspace.emissionVectorWorkspace[2] - (s32)workspace.boxDimensions.w[2] / 2;
+        if (cornerSelectionBits & 1) emissionVectorWorkspace[0] = boxDimensions.x;
+        if (cornerSelectionBits & 2) emissionVectorWorkspace[1] = boxDimensions.y;
+        if (cornerSelectionBits & 4) emissionVectorWorkspace[2] = boxDimensions.z;
+        emissionVectorWorkspace[0] = emissionVectorWorkspace[0] - boxDimensions.x / 2;
+        emissionVectorWorkspace[2] = emissionVectorWorkspace[2] - boxDimensions.z / 2;
         break;
     }
     case 3:
         break;
     }
-    switch (nodeResource->verticalOriginMode) {
+    switch (nodeResource->base.verticalSamplingMode) {
     case 0:
-        workspace.emissionVectorWorkspace[1] = workspace.emissionVectorWorkspace[1] - (s32)workspace.boxDimensions.w[1] / 2;
+        emissionVectorWorkspace[1] = emissionVectorWorkspace[1] - boxDimensions.y / 2;
         break;
     case 1:
-        workspace.emissionVectorWorkspace[1] = workspace.emissionVectorWorkspace[1] - workspace.boxDimensions.w[1];
+        emissionVectorWorkspace[1] = emissionVectorWorkspace[1] - boxDimensions.y;
         break;
     case 2:
         break;
     }
-    Mtx_TransformPoint(workspace.emissionVectorWorkspace, node + 0x6c);
-    Curve_EvaluateVector(&workspace.emissionOffset, (u8 *)nodeResource + 0x70, evaluationInputWhole);
-    Vec3_AddTo(node + 0x6c, &workspace.emissionOffset);
-    switch (nodeResource->emissionRotationMode) {
+    Mtx_TransformPoint(emissionVectorWorkspace, &node->emissionPosition);
+    emissionOffset = Curve_EvaluateVector(&nodeResource->base.emissionPosition, evaluationInputWhole);
+    Vec3_AddTo(&node->emissionPosition, &emissionOffset);
+    switch (nodeResource->base.rotationMode) {
     case 0:
-        Mtx_BuildFromRotation(&workspace.emissionRotationAngles, &workspace.emissionTransformMatrix, nodeResource->rotationOrder);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &emissionTransformMatrix, nodeResource->base.rotationOrder);
         break;
     case 1:
-        Mtx_BuildFromRotation(&workspace.emissionRotationAngles, &workspace.compositionMatrix, nodeResource->rotationOrder);
-        MTX_Concat44(&workspace.compositionMatrix, &workspace.emissionTransformMatrix, &workspace.emissionTransformMatrix);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &compositionMatrix, nodeResource->base.rotationOrder);
+        MTX_Concat44(&compositionMatrix, &emissionTransformMatrix, &emissionTransformMatrix);
         break;
     case 2:
-        Vec3_NormalizeWithZeroW(node + 0x11c);
-        Mtx_BuildBasisFromXDirection(&workspace.compositionMatrix, node + 0x11c, node + 0x12c);
-        Mtx_BuildFromRotation(&workspace.emissionRotationAngles, &workspace.emissionTransformMatrix, (*(EfxBoxEmissionResourceView **)(node + 0xec))->rotationOrder);
-        MTX_Concat44(&workspace.emissionTransformMatrix, &workspace.compositionMatrix, &workspace.emissionTransformMatrix);
+        Vec3_NormalizeWithZeroW(&node->emissionDirection);
+        Mtx_BuildBasisFromXDirection(&compositionMatrix, &node->emissionDirection, &node->basisReference);
+        Mtx_BuildFromRotation(&emissionRotationAngles, &emissionTransformMatrix, node->nodeResource->rotationOrder);
+        MTX_Concat44(&emissionTransformMatrix, &compositionMatrix, &emissionTransformMatrix);
         break;
     }
-    *(EfxBoxEmissionTransformMatrix4x4 *)(node + 0x2c) = workspace.emissionTransformMatrix;
+    node->emissionMatrix = emissionTransformMatrix;
     EfxNodeResource_ApplyAttachmentTransform(node);
-    Mtx_SetCurrent(node + 0x2c);
-    if (nodeResource->normalizeEmissionVectorBeforeScaling) {
-        workspace.emissionVectorWorkspace[0] = 0x1000;
-        workspace.emissionVectorWorkspace[1] = 0;
-        workspace.emissionVectorWorkspace[2] = 0;
-        Mtx_TransformPoint(workspace.emissionVectorWorkspace, node + 0x7c);
-        Vec3_NormalizeWithZeroW(node + 0x7c);
-        Vec3_MultiplyFx32InPlace(node + 0x7c, emissionVectorScaleFx12);
+    Mtx_SetCurrent(&node->emissionMatrix);
+    if (nodeResource->base.normalizeEmissionVector) {
+        emissionVectorWorkspace[0] = 0x1000;
+        emissionVectorWorkspace[1] = 0;
+        emissionVectorWorkspace[2] = 0;
+        Mtx_TransformPoint(emissionVectorWorkspace, &node->positionDelta);
+        Vec3_NormalizeWithZeroW(&node->positionDelta);
+        Vec3_MultiplyFx32InPlace(&node->positionDelta, emissionVectorScaleFx12);
     } else {
-        workspace.emissionVectorWorkspace[0] = emissionVectorScaleFx12;
-        workspace.emissionVectorWorkspace[1] = 0;
-        workspace.emissionVectorWorkspace[2] = 0;
-        Mtx_TransformPoint(workspace.emissionVectorWorkspace, node + 0x7c);
+        emissionVectorWorkspace[0] = emissionVectorScaleFx12;
+        emissionVectorWorkspace[1] = 0;
+        emissionVectorWorkspace[2] = 0;
+        Mtx_TransformPoint(emissionVectorWorkspace, &node->positionDelta);
     }
 }

@@ -1,23 +1,23 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(u32); } Obj;
-extern u8 *gAuctionSub;
-extern int MenuGraphics_FinishResourceLoad(u8 *);
-extern int MenuGraphics_FinishCharacterLoad(u8 *);
-extern int MenuGraphics_FinishTilemapLoad(u8 *);
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(u32); } AuctionSubTaskView;
+extern AuctionSubState *gAuctionSub;
+extern int MenuGraphics_FinishResourceLoad(MenuGraphicsPaletteResource *);
+extern int MenuGraphics_FinishCharacterLoad(MenuGraphicsCharacterResource *);
+extern int MenuGraphics_FinishTilemapLoad(MenuGraphicsTilemapResource *);
 
-void AuctionSub_WaitForBgResourceLoads(Obj *p)
+void AuctionSub_WaitForBgResourceLoads(AuctionSubTaskView *task)
 {
     for (;;) {
-        if (MenuGraphics_FinishResourceLoad(gAuctionSub + 0x48)
-            && MenuGraphics_FinishResourceLoad(gAuctionSub + 0x6c)
-            && MenuGraphics_FinishCharacterLoad(gAuctionSub + 0x90)
-            && MenuGraphics_FinishTilemapLoad(gAuctionSub + 0xb4)
-            && MenuGraphics_FinishTilemapLoad(gAuctionSub + 0xdc)
-            && MenuGraphics_FinishTilemapLoad(gAuctionSub + 0x104)
-            && MenuGraphics_FinishTilemapLoad(gAuctionSub + 0x12c)) {
+        if (MenuGraphics_FinishResourceLoad(&gAuctionSub->bgPalette)
+            && MenuGraphics_FinishResourceLoad(&gAuctionSub->bgPaletteAlt)
+            && MenuGraphics_FinishCharacterLoad(&gAuctionSub->bgCharacters)
+            && MenuGraphics_FinishTilemapLoad(&gAuctionSub->bg0Tilemap)
+            && MenuGraphics_FinishTilemapLoad(&gAuctionSub->bg2Tilemap)
+            && MenuGraphics_FinishTilemapLoad(&gAuctionSub->bg2DetailTilemap)
+            && MenuGraphics_FinishTilemapLoad(&gAuctionSub->bg0TilemapAlt)) {
             return;
         }
-        p->cb(1);
+        task->yieldCallback(1);
     }
 }

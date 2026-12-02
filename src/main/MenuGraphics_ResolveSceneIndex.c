@@ -2,10 +2,10 @@
 
 extern s32 Scene_GetSubmode(void);
 
-s32 MenuGraphics_ResolveSceneIndex(s32 a)
+s32 MenuGraphics_ResolveSceneIndex(s32 sceneId)
 {
-    if (a != 2) {
-        return a;
+    if (sceneId != 2) {
+        return sceneId;
     }
     switch (Scene_GetSubmode()) {
     case 0: return 0xb;

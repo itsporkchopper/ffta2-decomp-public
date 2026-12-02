@@ -1,12 +1,12 @@
 #include "types.h"
 
-void GXx_SetMasterBrightness_(u16 *p, s32 v)
+void GXx_SetMasterBrightness_(u16 *brightnessRegister, s32 brightness)
 {
-    if (v == 0) {
-        *p = 0;
-    } else if (v > 0) {
-        *p = v | 0x4000;
+    if (brightness == 0) {
+        *brightnessRegister = 0;
+    } else if (brightness > 0) {
+        *brightnessRegister = brightness | 0x4000;
     } else {
-        *p = -v | 0x8000;
+        *brightnessRegister = -brightness | 0x8000;
     }
 }

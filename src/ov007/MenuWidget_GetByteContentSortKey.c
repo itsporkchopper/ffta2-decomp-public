@@ -1,32 +1,30 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u32 MenuWidget_GetTextContentOrder(u32 a);
-extern u32 MenuWidget_GetMessageImageOrder(u32 a);
-extern u8 *SystemData_GetMenuTextContentRecord(u32 a);
-extern u8 *SystemData_GetMenuMessageImageRecord(u32 a);
+extern u8 MenuWidget_GetTextContentOrder(u32 i);
+extern u8 MenuWidget_GetMessageImageOrder(u32 i);
 
-u32 MenuWidget_GetByteContentSortKey(u32 a, u32 b, u32 c)
+u32 MenuWidget_GetByteContentSortKey(u32 contentId, u32 presetCode, u32 sortMode)
 {
-    u32 r = 0;
-    switch (c) {
+    u32 sortKey = 0;
+    switch (sortMode) {
     case 1:
     case 2:
-        if (b == 0) {
-            r = MenuWidget_GetTextContentOrder(a);
+        if (presetCode == 0) {
+            sortKey = MenuWidget_GetTextContentOrder(contentId);
         } else {
-            r = MenuWidget_GetMessageImageOrder(a);
+            sortKey = MenuWidget_GetMessageImageOrder(contentId);
         }
-        if (c == 1) {
-            r = 0xff - r;
+        if (sortMode == 1) {
+            sortKey = 0xff - sortKey;
         }
         break;
     case 6:
-        if (b == 0) {
-            r = SystemData_GetMenuTextContentRecord(a)[0xb];
+        if (presetCode == 0) {
+            sortKey = SystemData_GetMenuTextContentRecord(contentId)->category;
         } else {
-            r = SystemData_GetMenuMessageImageRecord(a)[4];
+            sortKey = SystemData_GetMenuMessageImageRecord(contentId)->category;
         }
         break;
     }
-    return r;
+    return sortKey;
 }

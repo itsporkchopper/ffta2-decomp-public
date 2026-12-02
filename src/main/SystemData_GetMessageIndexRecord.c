@@ -1,10 +1,8 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetMessageIndexRecord(s32 idx)
+MessageIndexRecord *SystemData_GetMessageIndexRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(35);
+    MessageIndexRecord *t = SystemData_GetTable(SYSTEM_DATA_MESSAGE_INDEX);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetMessageIndexRecord(s32 idx)
     } else if (idx > 64) {
         idx = 64;
     }
-    return t + (idx) * 4;
+    return &t[idx];
 }

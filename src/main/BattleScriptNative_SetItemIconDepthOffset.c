@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetItemIconDepthOffsetArgumentFormat[];
 typedef struct { u8 pad[0x26]; u16 h26; } T;
 s32 BattleScriptNative_SetItemIconDepthOffset(void *vm, u32 functionId)

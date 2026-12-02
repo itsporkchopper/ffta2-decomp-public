@@ -2,56 +2,20 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #include "pad.h"
+#include "auction_state.h"
 
-typedef struct { u16 a, b; } AuctionProgressCounterPair;
-typedef struct { u8 low : 4; u8 bit4 : 1; } FlagA1;
-typedef struct { s32 indicatorTask; s32 pad[4]; s32 stopRequested; } AuctionBidderIndicatorTaskRecordView;
-typedef struct {
-    u8 pad0[0x34];
-    s32 bidderDisplayWindowId;
-    s32 blinkIndicatorWindowId;
-    u8 pad1[0x60 - 0x3c];
-    s32 progressCounter;
-    u8 pad2[0x68 - 0x64];
-    s32 selectedBidderSlot;
-    u8 pad3[0xcc - 0x6c];
-    s32 progressThresholdCount;
-    s32 progressThresholds[1];
-    u8 pad4[0x954 - 0xd4];
-    u8 *progressRecordTable;
-    u8 pad5[0x96d - 0x958];
-    s8 progressThresholdIndex;
-    s8 processedThresholdCount;
-    u8 bidderProgressActive;
-    u8 pad6[0x972 - 0x970];
-    s8 currentAreaIndex;
-    s8 areaCount;
-    u8 pad7[0x9ac - 0x974];
-    s32 listedTextObjectIds[16];
-    s32 listedTextObjectCount;
-    s32 f9f0;
-    AuctionProgressCounterPair progressCounterPairs[5];
-    u8 pad8[0xa58 - 0xa08];
-    AuctionBidderIndicatorTaskRecordView bidderIndicatorTaskRecords[32];
-    u8 pad9[0xd58 - 0xd58];
-    u8 pad10[0xd84 - 0xd58];
-    s32 rankEffectHandle;
-    u8 pad11[0xd8c - 0xd88];
-    s8 pendingAreaIds[5];
-    s8 assignmentAreaIds[5];
-} AuctionMainRuntimeAccess;
-typedef struct { u8 *mainGraphicsRequests; u32 auxGraphicsRequestsAddress; AuctionMainRuntimeAccess *runtime; } AuctionMainGlobalAccess;
+#include "save_data.h"
 typedef struct { s16 taskOrderId; s16 y; s32 p4; s32 p8; void (*yieldCallback)(s32); } AuctionMainTaskAccess;
 typedef struct { u8 pad[0x1c]; } T1;
 
-extern AuctionMainGlobalAccess gAuction;
+extern AuctionControl gAuction;
 extern s8 gAuctionSelectedAreaId;
 
-extern u8 *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void Auction_InitializeRuntimeResources(AuctionMainTaskAccess *);
 extern void Auction_CreateSpriteSystem(void);
 extern s32 Auction_IsSpriteSystemReady(void);
-extern u8 *SaveData_GetMainBlock(void);
+extern SaveMainBlock *SaveData_GetMainBlock(void);
 extern u8 *Task_Create(s32, void *, s32, s32);
 extern void Auction_ProcessBidderAnimationRequestsTask(void);
 extern void Auction_UploadMainGraphicsAndCreateText(AuctionMainTaskAccess *);
@@ -130,7 +94,7 @@ void Auction_Main(AuctionMainTaskAccess *task)
     u16 *progressCounters;
     u8 *bidderCountdownTask;
     s32 audioPlayer;
-    u8 *auctionRecord;
+    SaveAuctionState *auctionRecord;
     u32 touchFlags;
     u32 pressedKeys, heldKeys;
     s32 sequenceEffectHandle;
@@ -147,12 +111,12 @@ wa1:
     task->yieldCallback(i);
 wa:
     if (Auction_IsSpriteSystemReady() == 0) goto wa1;
-    progressCounters = &DD->progressCounterPairs[0].a;
+    progressCounters = &DD->progressCounterPairs[0].unk_00;
     {
         u32 remainingCounterPairs;
         AuctionProgressCounterPair *destinationCounterPairs;
         AuctionProgressCounterPair *savedCounterPairs;
-        savedCounterPairs = (AuctionProgressCounterPair *)(SaveData_GetMainBlock() + 0x1ec + 0x2800);
+        savedCounterPairs = (AuctionProgressCounterPair *)SaveData_GetMainBlock()->auction.progressCounters;
         destinationCounterPairs = (AuctionProgressCounterPair *)progressCounters;
         remainingCounterPairs = 5;
         do {
@@ -170,7 +134,7 @@ bs:
 cs:
     if (i < 5) goto bs;
 fs:
-    ((volatile AuctionMainGlobalAccess *)&gAuction)->runtime->areaCount = i;
+    ((volatile AuctionControl *)&gAuction)->runtime->areaCount = i;
     bidderAnimationTask = Task_Create(6, Auction_ProcessBidderAnimationRequestsTask, 0x1000, task->taskOrderId);
     Auction_UploadMainGraphicsAndCreateText(task);
     Auction_ReplaceRecordOrItemTextObject(gAuctionSelectedAreaId);
@@ -181,7 +145,7 @@ top:
     if (Auction_RunRecordChoiceLoop(task) != 0) goto end;
     DD->progressCounter = 0;
     DD->bidderDisplayWindowId = UiObj_Create(0, 0x7c, Auction_HandleBidderDisplayMessage, 0);
-    if (((FlagA1 *)(auctionRecord + 0xa1))->bit4 == 0) {
+    if ((((u32)auctionRecord->flagBytes[5] << 27) >> 31) == 0) {
         DD->blinkIndicatorWindowId = UiObj_Create(0, 0x80, Auction_HandleBlinkIndicatorMessage, 0);
     }
     Auction_InitializeBidderDisplaySprites(task);
@@ -259,7 +223,7 @@ loop:
     }
     Auction_HandleBidderSlotInput(pressedKeys, heldKeys);
     if (DD->progressThresholdIndex < DD->progressThresholdCount) {
-        s32 scheduledCounterValue = DD->progressThresholds[DD->progressThresholdIndex];
+        s32 scheduledCounterValue = DD->scaledProgressThresholds[DD->progressThresholdIndex];
         if (scheduledCounterValue >= 0 && DD->progressCounter == scheduledCounterValue) {
             Auction_ProcessBidderSlotSelections(progressCounters);
             Auction_UpdateRankMatchedBidderRequests(DD->progressThresholdIndex, progressCounters);
@@ -294,7 +258,7 @@ w5:
     }
     DD->progressCounter++;
     {
-        u8 *progressTableBase = (u8 *)DD->progressRecordTable;
+        u8 *progressTableBase = (u8 *)DD->groupRecords;
         s32 counterLimit = *(u16 *)(progressTableBase + gAuctionSelectedAreaId * 0x1c + 8);
         if (DD->progressCounter >= counterLimit) DD->progressCounter = counterLimit;
     }
@@ -307,9 +271,9 @@ w5:
     task->yieldCallback(1);
     goto loop;
 after:
-    if (DD->f9f0 == 0) {
+    if (DD->roundExitChoice == 0) {
         if (orderLimitReached == 0) {
-            u8 *progressRecord = DD->progressRecordTable + gAuctionSelectedAreaId * 0x1c;
+            u8 *progressRecord = DD->groupRecords + gAuctionSelectedAreaId * 0x1c;
             s32 counterLimit;
             for (;;) {
                 DD->progressCounter++;
@@ -330,7 +294,7 @@ c6:
         i = 0;
         goto c7;
 b7:
-        if (DD->bidderIndicatorTaskRecords[i].indicatorTask != 0) DD->bidderIndicatorTaskRecords[i].stopRequested = 1;
+        if (DD->indicators[i].task != 0) DD->indicators[i].stopRequested = 1;
         i++;
 c7:
         if (i < 0x20) goto b7;
@@ -378,15 +342,15 @@ w9:
         }
     }
     task->yieldCallback(1);
-    if (DD->f9f0 != 0) {
+    if (DD->roundExitChoice != 0) {
         Auction_RunBidderSequenceWithSpriteContexts(task, 0xabe7, DD->progressThresholdIndex);
-        DD->f9f0 = 0;
+        DD->roundExitChoice = 0;
         Auction_ResetAllBidderCountTransferStates();
     }
     i = 0;
     goto c10;
 b10:
-    if (DD->bidderIndicatorTaskRecords[i].indicatorTask != 0) DD->bidderIndicatorTaskRecords[i].stopRequested = 1;
+    if (DD->indicators[i].task != 0) DD->indicators[i].stopRequested = 1;
     i++;
 c10:
     if (i < 0x20) goto b10;

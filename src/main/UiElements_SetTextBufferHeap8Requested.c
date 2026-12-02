@@ -1,19 +1,12 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u8 pad[0x1c];
-    u32 pad0 : 3;
-    u32 flag : 1;
-    u32 rest : 28;
-} S;
-
-void UiElements_SetTextBufferHeap8Requested(S *s, s32 v)
+void UiElements_SetTextBufferHeap8Requested(UiElementStorage *storage, s32 requested)
 {
-    u32 x;
-    if (v != 0) {
-        x = 1;
+    u32 requestedBit;
+    if (requested != 0) {
+        requestedBit = 1;
     } else {
-        x = 0;
+        requestedBit = 0;
     }
-    s->flag = x;
+    storage->textBufferHeap8Requested = requestedBit;
 }

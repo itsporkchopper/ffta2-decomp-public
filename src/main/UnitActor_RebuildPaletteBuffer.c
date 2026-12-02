@@ -1,44 +1,35 @@
 #include "types.h"
+#include "unit_actor.h"
 
-extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
-extern void UnitActor_UpdatePaletteEffects(void *n, u32 x);
+extern void MI_CpuCopy8(u32 source, u32 destination, u32 byteCount);
+extern void UnitActor_UpdatePaletteEffects(void *actor, u32 tintStrength);
 
 typedef struct {
     u8 pad[0x6ad];
     u8 f0 : 1;
-    u8 fa : 1;
+    u8 paletteEffectsDisabled : 1;
     u8 f2 : 1;
-    u8 fb : 1;
+    u8 tintStrengthFull : 1;
 } ManagerPaletteFlagsAccess;
-
-typedef struct {
-    u8 pad[0xd8];
-    u16 d8;
-    u16 actorFlags;
-    u8 pad2[0xe4 - 0xdc];
-    u32 paletteBuffer;
-    u32 paletteSource;
-    u16 paletteByteCount;
-} ActorPaletteAccess;
 
 static inline BOOL nof(u8 *manager)
 {
-    return ((volatile ManagerPaletteFlagsAccess *)(manager + 0x2000))->fa == 0;
+    return ((volatile ManagerPaletteFlagsAccess *)(manager + 0x2000))->paletteEffectsDisabled == 0;
 }
 
-void UnitActor_RebuildPaletteBuffer(u8 *manager, ActorPaletteAccess *actor)
+void UnitActor_RebuildPaletteBuffer(u8 *manager, UnitActor *actor)
 {
-    u32 x;
-    if (nof(manager) || actor->d8 == 1) {
-        if ((actor->actorFlags & 0x2080) != 0 || actor->d8 == 1) {
-            x = ((ManagerPaletteFlagsAccess *)(manager + 0x2000))->fb ? 0x1f : 0;
-            MI_CpuCopy8(actor->paletteSource, actor->paletteBuffer, actor->paletteByteCount);
-            actor->actorFlags &= ~0x200;
-            UnitActor_UpdatePaletteEffects(actor, (u8)x);
+    u32 tintStrength;
+    if (nof(manager) || actor->paletteEffectMode == 1) {
+        if ((actor->flags & 0x2080) != 0 || actor->paletteEffectMode == 1) {
+            tintStrength = ((ManagerPaletteFlagsAccess *)(manager + 0x2000))->tintStrengthFull ? 0x1f : 0;
+            MI_CpuCopy8(actor->sourcePalette, actor->paletteBuffer, actor->paletteByteCount);
+            actor->flags &= ~0x200;
+            UnitActor_UpdatePaletteEffects(actor, (u8)tintStrength);
             return;
         }
-        MI_CpuCopy8(actor->paletteSource, actor->paletteBuffer, actor->paletteByteCount);
+        MI_CpuCopy8(actor->sourcePalette, actor->paletteBuffer, actor->paletteByteCount);
         return;
     }
-    MI_CpuCopy8(actor->paletteSource, actor->paletteBuffer, actor->paletteByteCount);
+    MI_CpuCopy8(actor->sourcePalette, actor->paletteBuffer, actor->paletteByteCount);
 }

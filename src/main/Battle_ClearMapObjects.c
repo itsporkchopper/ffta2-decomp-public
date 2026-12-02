@@ -1,8 +1,8 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern void BattleMapObject_ClearAllEntries(u8 *a);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern void BattleMapObject_ClearAllEntries(u8 *mapObjectContext);
 
 void Battle_ClearMapObjects(void)
 {
-    BattleMapObject_ClearAllEntries(Battle_GetContext() + 0x328 + 0xc400);
+    BattleMapObject_ClearAllEntries(Battle_GetContext()->mapObjectManager);
 }

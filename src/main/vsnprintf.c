@@ -7,7 +7,7 @@ typedef struct {
 } OutBuf;
 
 extern BOOL MslPrintf_WriteString(OutBuf *o, const void *src, u32 n);
-extern u32 MslPrintf_FormatOutput(void *cb, OutBuf *o, const char *fmt, void *ap);
+extern u32 MslPrintf_FormatOutput(void *writeProc, OutBuf *ctx, const char *fmt, void *arg);
 
 u32 vsnprintf(u8 *buf, u32 size, const char *fmt, void *ap)
 {

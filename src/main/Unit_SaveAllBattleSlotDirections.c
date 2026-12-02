@@ -1,15 +1,15 @@
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
 extern void Unit_SaveBattleSlotDirection();
 void Unit_SaveAllBattleSlotDirections(void)
 {
-    u8 *p = BattleSlot_GetArray();
+    BattleSlot *battleSlot = BattleSlot_GetArray();
     s32 i = 0;
     goto cond;
 body:
-    Unit_SaveBattleSlotDirection(p);
+    Unit_SaveBattleSlotDirection(battleSlot);
     i++;
-    p += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 }

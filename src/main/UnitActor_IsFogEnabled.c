@@ -1,11 +1,7 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct {
-    u8 pad[0xda];
-    u16 actorFlags;
-} ActorFlagsAccess;
-
-BOOL UnitActor_IsFogEnabled(ActorFlagsAccess *actor)
+BOOL UnitActor_IsFogEnabled(UnitActor *actor)
 {
-    return (actor->actorFlags & 0x10) != 0;
+    return (actor->flags & 0x10) != 0;
 }

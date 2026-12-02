@@ -1,14 +1,14 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern BOOL SpriteAnim_ArePaletteUpdatesEnabled(void *animation);
+extern BOOL SpriteAnim_ArePaletteUpdatesEnabled(SpriteAnimation *animation);
 
-BOOL SpriteAnim_SetPaletteUpdatesEnabled(u8 *animation, s32 enabled)
+BOOL SpriteAnim_SetPaletteUpdatesEnabled(SpriteAnimation *animation, s32 enabled)
 {
     BOOL previouslyEnabled = SpriteAnim_ArePaletteUpdatesEnabled(animation);
     if (enabled != 0) {
-        *(u32 *)(animation + 0x144) &= ~0x20000;
+        animation->flags &= ~SPRITE_ANIMATION_FLAG_NO_PALETTE_UPDATES;
     } else {
-        *(u32 *)(animation + 0x144) |= 0x20000;
+        animation->flags |= SPRITE_ANIMATION_FLAG_NO_PALETTE_UPDATES;
     }
     return previouslyEnabled;
 }

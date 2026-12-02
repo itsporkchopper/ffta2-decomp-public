@@ -1,13 +1,13 @@
 #include "types.h"
-extern void *UiObj_Create(s32 a, s32 b, void *c, void *d);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, s32 c, s32 d);
+extern void *UiObj_Create(s32 objectStorage, s32 size, void *handlerAddress, void *initMessage);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, s32 width, s32 height);
 extern void UiWindow_HandleMessageRequest(void);
 void *UiWindow_CreateMessageRequest(u32 arg)
 {
     struct { u32 a; u32 v; u32 c; } s;
-    void *r;
+    void *createdObject;
     s.v = arg;
-    r = UiObj_Create(0, 0xe4, UiWindow_HandleMessageRequest, &s);
-    UiObj_SetRect(r, 0, 0, 0x100, 0xc0);
-    return r;
+    createdObject = UiObj_Create(0, 0xe4, UiWindow_HandleMessageRequest, &s);
+    UiObj_SetRect(createdObject, 0, 0, 0x100, 0xc0);
+    return createdObject;
 }

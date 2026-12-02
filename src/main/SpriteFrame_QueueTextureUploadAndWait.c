@@ -1,6 +1,6 @@
 #include "types.h"
-extern void SpriteFrame_UploadTextureAndWait(void *a, void *b, void *c);
-void SpriteFrame_QueueTextureUploadAndWait(void *a, void *b, void *c)
+extern void SpriteFrame_UploadTextureAndWait(void *resource, void *textureAddress, void *task);
+void SpriteFrame_QueueTextureUploadAndWait(void *resource, void *textureAddress, void *task)
 {
-    SpriteFrame_UploadTextureAndWait(a, b, c);
+    SpriteFrame_UploadTextureAndWait(resource, textureAddress, task);
 }

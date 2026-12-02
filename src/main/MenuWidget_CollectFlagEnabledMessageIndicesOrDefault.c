@@ -1,8 +1,10 @@
 #include "types.h"
 
-extern u32 MenuWidget_CollectFlagEnabledMessageIndices(u8 *);
+extern u32 MenuWidget_CollectFlagEnabledMessageIndices(u8 *, u32 maxCountArg);
 
-void MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(u8 *a)
+u32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(u8 *messageIndices, u32 maxCountArg)
 {
-    if (MenuWidget_CollectFlagEnabledMessageIndices(a) == 0) *a = 1;
+    u32 count = MenuWidget_CollectFlagEnabledMessageIndices(messageIndices, maxCountArg);
+    if (count == 0) *messageIndices = count = 1;
+    return count;
 }

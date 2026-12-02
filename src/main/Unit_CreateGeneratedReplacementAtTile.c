@@ -1,4 +1,5 @@
-#include "types.h"
+#include "unit.h"
+#include "battle_slot.h"
 
 typedef struct {
     u8 templateId, unitType, secondaryAbilityGroupId, growthAdvanceCount;
@@ -8,15 +9,6 @@ typedef struct {
     u8 tileX, tileY, direction, creationMode, assignedSelector;
     u8 pad21[3];
 } ReplacementUnitPlacementConfigView;
-
-typedef struct {
-    u8 pad[4];
-    u16 f4;
-    u16 f6;
-    u8 assignedSelector;
-    u8 pad9[15];
-    u16 aiProgramIndex;
-} R;
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
@@ -35,7 +27,7 @@ void *Unit_CreateGeneratedReplacementAtTile(void *unit, u8 tileX, u8 tileY, u8 d
 {
     ReplacementUnitPlacementConfigView placementConfig;
     void *replacementUnit;
-    R *replacementBattleSlot;
+    BattleSlot *replacementBattleSlot;
     s32 transferAssignedSelector;
     MI_CpuFill8(&placementConfig, 0, 0x24);
     placementConfig.tileX = tileX;
@@ -54,15 +46,15 @@ void *Unit_CreateGeneratedReplacementAtTile(void *unit, u8 tileX, u8 tileY, u8 d
     }
     if (transferAssignedSelector != 0) {
         Unit_GetProperty(unit, 1);
-        placementConfig.assignedSelector = ((R *)unit)->assignedSelector;
-        ((R *)unit)->assignedSelector = 0;
+        placementConfig.assignedSelector = ((Unit *)unit)->assignedSelector;
+        ((Unit *)unit)->assignedSelector = 0;
     }
     replacementUnit = Unit_FindOrCreateAndPlaceFromConfig(&placementConfig);
     Unit_AssignNumber(replacementUnit);
     Unit_LearnPrimaryAbilities(replacementUnit, 0);
-    replacementBattleSlot = (R *)Unit_GetProperty(replacementUnit, 1);
-    replacementBattleSlot->f4 = Unit_GetProperty(replacementUnit, 0x1d);
-    replacementBattleSlot->f6 = 0;
+    replacementBattleSlot = (BattleSlot *)Unit_GetProperty(replacementUnit, 1);
+    replacementBattleSlot->unk_04 = Unit_GetProperty(replacementUnit, 0x1d);
+    replacementBattleSlot->unk_06 = 0;
     replacementBattleSlot->aiProgramIndex = 0xff;
     return replacementUnit;
 }

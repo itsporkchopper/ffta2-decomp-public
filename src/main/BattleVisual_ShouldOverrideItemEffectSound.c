@@ -1,10 +1,9 @@
-#include "types.h"
+#include "item_data.h"
 
-extern u16 *ItemData_GetRecord(void);
-
-s32 BattleVisual_ShouldOverrideItemEffectSound(void) {
-    switch (*ItemData_GetRecord()) {
-    case 0xf: case 0x10: case 0x11: case 0x13: case 0x18:
+s32 BattleVisual_ShouldOverrideItemEffectSound(s32 itemId) {
+    switch (ItemData_GetRecord(itemId)->type) {
+    case ITEM_TYPE_0F: case ITEM_TYPE_10: case ITEM_TYPE_11:
+    case ITEM_TYPE_13: case ITEM_TYPE_18:
         return 1;
     default:
         return 0;

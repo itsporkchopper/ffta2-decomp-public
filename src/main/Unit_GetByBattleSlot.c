@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 Battle_GetUnitBySlotIndex(s32 a);
+extern s32 Battle_GetUnitBySlotIndex(s32 slotNumber);
 
-s32 Unit_GetByBattleSlot(s32 a)
+s32 Unit_GetByBattleSlot(s32 battleSlot)
 {
-    if (a == -1) {
+    if (battleSlot == -1) {
         return 0;
     }
-    return Battle_GetUnitBySlotIndex(a);
+    return Battle_GetUnitBySlotIndex(battleSlot);
 }

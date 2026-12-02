@@ -5,7 +5,7 @@ typedef struct {
     u16 fc;
 } U;
 
-extern u32 Unit_GetProperty(U *u, u32 n);
+extern u32 Unit_GetProperty(U *unit, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 static inline BOOL tm40(U *unit)

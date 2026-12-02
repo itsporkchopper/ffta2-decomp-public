@@ -1,14 +1,22 @@
-#include "types.h"
-typedef struct { u32 a : 4; u32 b : 4; u32 c : 4; u32 d : 4; u32 e : 1; u32 f : 1; u32 g : 1; u32 h : 3; } W;
-typedef struct { u32 f0, f4, f8, fc, f10; } E;
-typedef struct { u8 p[0x1e0]; void *f1e0; } O;
-extern void *List_Remove(void *, E *);
-extern void BattleMapObject_SetAuxPlaybackEnabled(E *, u32, u32);
-extern W *BattleMapObject_GetTileData(E *);
-W *BattleMapObject_UnlinkEntry(O *o, E *e)
+#include "save_data.h"
+typedef struct BattleMapObjectUnlinkEntryView {
+    u32 unk_00;
+    u32 unk_04;
+    u32 useCount;
+    u32 tileData;
+    u32 unk_10;
+} BattleMapObjectUnlinkEntryView;
+typedef struct BattleMapObjectUnlinkContextView {
+    u8 unk_000[0x1e0];
+    void *entryListHead;
+} BattleMapObjectUnlinkContextView;
+extern void *List_Remove(void *, BattleMapObjectUnlinkEntryView *);
+extern void BattleMapObject_SetAuxPlaybackEnabled(BattleMapObjectUnlinkEntryView *, u32, u32);
+extern SaveMapObjectTileData *BattleMapObject_GetTileData(BattleMapObjectUnlinkEntryView *);
+SaveMapObjectTileData *BattleMapObject_UnlinkEntry(BattleMapObjectUnlinkContextView *mapObjectContext, BattleMapObjectUnlinkEntryView *mapObjectEntry)
 {
-    e->f8 = e->f8 - 1;
-    o->f1e0 = List_Remove(o->f1e0, e);
-    BattleMapObject_SetAuxPlaybackEnabled(e, 0, 0);
-    return BattleMapObject_GetTileData(e);
+    mapObjectEntry->useCount = mapObjectEntry->useCount - 1;
+    mapObjectContext->entryListHead = List_Remove(mapObjectContext->entryListHead, mapObjectEntry);
+    BattleMapObject_SetAuxPlaybackEnabled(mapObjectEntry, 0, 0);
+    return BattleMapObject_GetTileData(mapObjectEntry);
 }

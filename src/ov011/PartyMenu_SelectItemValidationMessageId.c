@@ -1,22 +1,20 @@
-#include "types.h"
-
-extern u8 *ItemData_GetRecord(s32);
+#include "item_data.h"
 
 u32 PartyMenu_SelectItemValidationMessageId(u32 flags, s32 x)
 {
     u32 r = 0xffff;
     if (flags & 0x100) {
-        switch (ItemData_GetRecord(x)[6]) {
-        case 2:
+        switch (ItemData_GetRecord(x)->equipLocation) {
+        case ITEM_LOCATION_02:
             r = 0xcb22;
             break;
-        case 3:
+        case ITEM_LOCATION_03:
             r = 0xcb23;
             break;
-        case 4:
+        case ITEM_LOCATION_04:
             r = 0xcb24;
             break;
-        case 5:
+        case ITEM_LOCATION_05:
             r = 0xcb25;
             break;
         default:

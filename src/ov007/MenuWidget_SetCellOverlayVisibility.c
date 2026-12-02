@@ -1,14 +1,13 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct F8 { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } F8;
-extern F8 *UiElement_FindById(u8 *p, u32 n);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
 
-void MenuWidget_SetCellOverlayVisibility(u8 *p, u32 v)
+void MenuWidget_SetCellOverlayVisibility(u8 *cellOverlay, u32 visible)
 {
-    F8 *r;
-    if (p == 0) {
+    UiElement *overlayElement;
+    if (cellOverlay == 0) {
         return;
     }
-    r = UiElement_FindById(p + 0x24, 0);
-    r->f = v;
+    overlayElement = UiElement_FindById(&((UiObj *)cellOverlay)->elementStorage, 0);
+    overlayElement->visible = visible;
 }

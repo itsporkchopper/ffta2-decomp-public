@@ -1,13 +1,14 @@
-#include "types.h"
+#include "battle_context.h"
+#include "unit_actor.h"
 typedef struct { u8 pad : 3; u8 f : 1; } F;
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
-u32 UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(u32 a, u8 *out)
+u32 UnitActor_GetPaletteEffectModeAndPreviewIntensityByUnit(u32 unit, u8 *out)
 {
-    u8 *r;
-    r = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a);
+    UnitActor *unitActor;
+    unitActor = (UnitActor *)UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
     *out = 0;
-    if (r == 0) return 0;
-    if (((F *)(Battle_GetContext() + 0xc465))->f) *out = 0x1f; else *out = 0;
-    return *(u16 *)(r + 0xd8);
+    if (unitActor == 0) return 0;
+    if (((F *)((u8 *)&Battle_GetContext()->actorManager.unk_26ad))->f) *out = 0x1f; else *out = 0;
+    return unitActor->paletteEffectMode;
 }

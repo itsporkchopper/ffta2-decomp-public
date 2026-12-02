@@ -5,14 +5,14 @@ typedef struct {
     u8 lo : 2;
     u8 mode : 2;
     u8 hi : 4;
-} O;
+} EfxAuxVectorCurveView;
 
 extern u8 *EfxAux_ReadVectorComponentTrack(void *, u8 *);
 
-u8 *EfxAux_ReadVectorCurve(O *o, u8 *src)
+u8 *EfxAux_ReadVectorCurve(EfxAuxVectorCurveView *curve, u8 *serializedCursor)
 {
-    o->mode = 2;
-    src = EfxAux_ReadVectorComponentTrack(o, src);
-    src = EfxAux_ReadVectorComponentTrack((u8 *)o + 0x10, src);
-    return EfxAux_ReadVectorComponentTrack((u8 *)o + 0x20, src);
+    curve->mode = 2;
+    serializedCursor = EfxAux_ReadVectorComponentTrack(curve, serializedCursor);
+    serializedCursor = EfxAux_ReadVectorComponentTrack((u8 *)curve + 0x10, serializedCursor);
+    return EfxAux_ReadVectorComponentTrack((u8 *)curve + 0x20, serializedCursor);
 }

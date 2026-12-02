@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "script_vm.h"
 extern s32 EventScript_GetSceneMode(void);
 s32 ScriptBuiltin_IsSceneModeTwo(void *vmContext, u32 functionId)
 {
-    S *self = vmContext;
-    self->f208 = EventScript_GetSceneMode() == 2;
+    ScriptVm *self = vmContext;
+    self->intResult = EventScript_GetSceneMode() == 2;
     return 2;
 }

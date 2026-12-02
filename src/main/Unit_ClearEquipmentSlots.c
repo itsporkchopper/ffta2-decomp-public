@@ -1,5 +1,5 @@
 #include "types.h"
-extern void Unit_ClearEquipmentSlot(void *o, u32 i, s32 v);
+extern void Unit_ClearEquipmentSlot(void *unit, u32 i, s32 flag);
 void Unit_ClearEquipmentSlots(void *unit)
 {
     s32 i;

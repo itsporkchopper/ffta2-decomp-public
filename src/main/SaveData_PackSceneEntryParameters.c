@@ -1,62 +1,41 @@
-#include "types.h"
-
-typedef struct { u32 a : 12; u32 b : 10; u32 c : 2; u32 d : 8; } DG;
-typedef struct {
-    u16 h[8];
-    DG g[4];
-    u8 b20;
-    u8 b21;
-    u8 b22;
-    u8 pad;
-} D;
-typedef struct { u16 a; u16 b; u8 c; u8 d; } SG;
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u8 pad[0x32];
-    SG g[4];
-    u8 pad2[0x12];
-    u8 b5e;
-    u8 pad3[3];
-    u8 b62;
-} S;
+#include "entry_data.h"
+#include "save_data.h"
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern S *SystemData_GetMenuEntryDefinition(u32);
-extern void MenuWidget_DecodeEntryResultValues(S *, void *, s32);
+extern void MenuWidget_DecodeEntryResultValues(MenuEntryDefinition *, void *, s32);
 extern s32 MenuWidget_HasEntryResultValues(void *);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void SaveData_PackSceneEntryParameters(D *d, S *s)
+void SaveData_PackSceneEntryParameters(SaveSceneEntryParameters *sceneEntryParameters, MenuEntryDefinition *entryDefinition)
 {
-    u8 tmp[0x20];
+    u8 entryResultValues[0x20];
     u16 i;
-    u8 cnt;
-    S *p;
+    u8 groupMemberCount;
+    MenuEntryDefinition *saveOperationsEntry;
     u16 t;
 
-    cnt = 0;
-    if (d == 0 || s == 0) {
+    groupMemberCount = 0;
+    if (sceneEntryParameters == 0 || entryDefinition == 0) {
         return;
     }
-    i = d->b22;
-    MI_CpuFill8(d, 0, 0x24);
-    d->b22 = i;
-    if (s->b1 == 0) {
-        p = s;
+    i = sceneEntryParameters->entryResultBonusSelector;
+    MI_CpuFill8(sceneEntryParameters, 0, 0x24);
+    sceneEntryParameters->entryResultBonusSelector = i;
+    if (entryDefinition->groupId == 0) {
+        saveOperationsEntry = entryDefinition;
     } else {
-        if (s->b62 != 0) {
-            d->b21 |= 8;
+        if (entryDefinition->unk_62 != 0) {
+            sceneEntryParameters->entryFlags |= 8;
         }
         i = 0;
         goto c1;
 b1:
-        p = SystemData_GetMenuEntryDefinition(i);
-        if (p->b1 == s->b1) {
-            d->h[cnt] = i;
-            cnt++;
-            if (cnt > 8) {
+        saveOperationsEntry = SystemData_GetMenuEntryDefinition(i);
+        if (saveOperationsEntry->groupId == entryDefinition->groupId) {
+            sceneEntryParameters->entryIds[groupMemberCount] = i;
+            groupMemberCount++;
+            if (groupMemberCount > 8) {
                 goto e1;
             }
         }
@@ -67,11 +46,11 @@ e1:
         i = 0;
         goto c2;
 b2:
-        if (SystemData_GetMenuEntryDefinition(d->h[i])->b0 != 5) {
+        if (SystemData_GetMenuEntryDefinition(sceneEntryParameters->entryIds[i])->entryKind != 5) {
             if (i != 0) {
-                t = d->h[0];
-                d->h[0] = d->h[i];
-                d->h[i] = t;
+                t = sceneEntryParameters->entryIds[0];
+                sceneEntryParameters->entryIds[0] = sceneEntryParameters->entryIds[i];
+                sceneEntryParameters->entryIds[i] = t;
             }
             goto e2;
         }
@@ -79,35 +58,35 @@ b2:
 c2:
         if (i < 8) goto b2;
 e2:
-        p = SystemData_GetMenuEntryDefinition(d->h[0]);
+        saveOperationsEntry = SystemData_GetMenuEntryDefinition(sceneEntryParameters->entryIds[0]);
     }
-    d->g[0].a = p->g[0].a;
-    d->g[0].b = p->g[0].b;
-    d->g[0].c = p->g[0].c;
-    d->g[0].d = p->g[0].d;
-    d->g[1].a = p->g[1].a;
-    d->g[1].b = p->g[1].b;
-    d->g[1].c = p->g[1].c;
-    d->g[1].d = p->g[1].d;
-    d->g[2].a = p->g[2].a;
-    d->g[2].b = p->g[2].b;
-    d->g[2].c = p->g[2].c;
-    d->g[2].d = p->g[2].d;
-    d->g[3].a = p->g[3].a;
-    d->g[3].b = p->g[3].b;
-    d->g[3].c = p->g[3].c;
-    d->g[3].d = p->g[3].d;
-    d->b20 = s->b5e;
-    MenuWidget_DecodeEntryResultValues(p, tmp, 1);
-    if (MenuWidget_HasEntryResultValues(tmp) == 0) {
-        d->b21 |= 1;
+    sceneEntryParameters->saveOperations[0].a = saveOperationsEntry->saveOperations[0].a;
+    sceneEntryParameters->saveOperations[0].b = saveOperationsEntry->saveOperations[0].b;
+    sceneEntryParameters->saveOperations[0].c = saveOperationsEntry->saveOperations[0].c;
+    sceneEntryParameters->saveOperations[0].d = saveOperationsEntry->saveOperations[0].d;
+    sceneEntryParameters->saveOperations[1].a = saveOperationsEntry->saveOperations[1].a;
+    sceneEntryParameters->saveOperations[1].b = saveOperationsEntry->saveOperations[1].b;
+    sceneEntryParameters->saveOperations[1].c = saveOperationsEntry->saveOperations[1].c;
+    sceneEntryParameters->saveOperations[1].d = saveOperationsEntry->saveOperations[1].d;
+    sceneEntryParameters->saveOperations[2].a = saveOperationsEntry->saveOperations[2].a;
+    sceneEntryParameters->saveOperations[2].b = saveOperationsEntry->saveOperations[2].b;
+    sceneEntryParameters->saveOperations[2].c = saveOperationsEntry->saveOperations[2].c;
+    sceneEntryParameters->saveOperations[2].d = saveOperationsEntry->saveOperations[2].d;
+    sceneEntryParameters->saveOperations[3].a = saveOperationsEntry->saveOperations[3].a;
+    sceneEntryParameters->saveOperations[3].b = saveOperationsEntry->saveOperations[3].b;
+    sceneEntryParameters->saveOperations[3].c = saveOperationsEntry->saveOperations[3].c;
+    sceneEntryParameters->saveOperations[3].d = saveOperationsEntry->saveOperations[3].d;
+    sceneEntryParameters->baseGrowthGain = entryDefinition->baseGrowthGain;
+    MenuWidget_DecodeEntryResultValues(saveOperationsEntry, entryResultValues, 1);
+    if (MenuWidget_HasEntryResultValues(entryResultValues) == 0) {
+        sceneEntryParameters->entryFlags |= 1;
     }
-    switch (s->b0) {
+    switch (entryDefinition->entryKind) {
     case 3:
-        d->b21 |= 2;
+        sceneEntryParameters->entryFlags |= 2;
         break;
     case 4:
-        d->b21 |= 4;
+        sceneEntryParameters->entryFlags |= 4;
         break;
     }
 }

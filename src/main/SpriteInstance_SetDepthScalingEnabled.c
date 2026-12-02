@@ -1,11 +1,10 @@
 #include "types.h"
+#include "sprite_instance.h"
 
-typedef struct { u8 pad[0x3f]; u8 f; } S;
-
-void SpriteInstance_SetDepthScalingEnabled(S *s, s32 v)
+void SpriteInstance_SetDepthScalingEnabled(SpriteInstance *spriteInstance, s32 enabled)
 {
-    s->f = s->f & ~1;
-    if (v == 0) {
-        s->f = s->f | 1;
+    spriteInstance->depthScalingFlags = spriteInstance->depthScalingFlags & ~1;
+    if (enabled == 0) {
+        spriteInstance->depthScalingFlags = spriteInstance->depthScalingFlags | 1;
     }
 }

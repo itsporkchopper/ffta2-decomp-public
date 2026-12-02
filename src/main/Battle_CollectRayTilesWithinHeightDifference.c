@@ -1,11 +1,11 @@
 #include "types.h"
+#include "map_projection.h"
 extern void Map_GetTileDimensions(u8 *widthTilesOut, u8 *heightTilesOut);
 extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
 extern s32 Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
 extern s32 Map_GetTileHeightForMovementProfile(s32 movementProfileAddress, void *tileInfo);
 extern s32 Unit_UsesThreeByThreeFootprint(s32 unit);
 extern BOOL Battle_IsTileInfoAllowedForCollection(void *tileInfo);
-extern s32 Map_GetSurfaceHeightAtWorldPosition(s32 worldX, s32 worldZ);
 extern s32 abs(s32 value);
 extern s32 Unit_FootprintContainsTile(s32 unit, s32 footprintOriginTileX, s32 footprintOriginTileY, s32 tileX, s32 tileY);
 #pragma opt_strength_reduction off

@@ -7,11 +7,11 @@ typedef struct TextRunDrawParameters {
 } TextRunDrawParameters;
 typedef struct UiInlineGraphicArguments { u32 graphicId; u32 x; u32 y; u32 z; u8 alpha; u8 pad; u16 color; } UiInlineGraphicArguments;
 
-extern s32 Text_IsControlCode(s32 c);
-extern s32 Text_ControlCodeEquals(s32 c, s32 k);
-extern u32 Text_GetControlArgument(u8 *p);
-extern void UiInlineGraphic_DrawQuad(UiInlineGraphicArguments *p);
-extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 v);
+extern s32 Text_IsControlCode(s32 encodedByte);
+extern s32 Text_ControlCodeEquals(s32 encodedByte, s32 k);
+extern u32 Text_GetControlArgument(u8 *encodedControl);
+extern void UiInlineGraphic_DrawQuad(UiInlineGraphicArguments *parameters);
+extern s32 EventMessage_GetTokenAdvance(u8 *encodedToken, s32 unused);
 extern u32 Text_GetGlyphPaletteAddress(void);
 
 #define W(a, v) (*(vu32 *)(a) = (v))

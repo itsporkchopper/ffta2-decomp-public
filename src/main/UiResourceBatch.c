@@ -17,7 +17,7 @@ void UiResourceBatch_InitPool(void)
     MI_CpuFill8(gUiResourceBatchPool, 0, 0x30);
 }
 
-extern void UiObj_SendReadyMessage(void *p, s32 a, s32 b);
+extern void UiObj_SendReadyMessage(void *receiver, s32 a, s32 b);
 
 void UiResourceBatch_NotifyComplete(UiResourceBatchView *batch)
 {

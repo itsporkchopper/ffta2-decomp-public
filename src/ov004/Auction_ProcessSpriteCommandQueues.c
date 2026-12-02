@@ -1,9 +1,7 @@
-#include "types.h"
-typedef struct Node Node;
-struct Node { Node *next; };
-extern void Auction_ProcessSpriteCommandQueue(u8 *a, Node *b);
-void Auction_ProcessSpriteCommandQueues(u8 *spriteSystem) {
-    Node *context = *(Node **)(spriteSystem + 0xa000 + 0x4d8);
+#include "auction_state.h"
+extern void Auction_ProcessSpriteCommandQueue(AuctionSpriteSystem *spriteSystem, AuctionSpriteContext *context);
+void Auction_ProcessSpriteCommandQueues(AuctionSpriteSystem *spriteSystem) {
+    AuctionSpriteContext *context = spriteSystem->contextList;
     goto cond;
 body:
     Auction_ProcessSpriteCommandQueue(spriteSystem, context);

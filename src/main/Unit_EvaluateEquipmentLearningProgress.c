@@ -1,13 +1,13 @@
-#include "types.h"
+#include "unit.h"
 typedef struct { u8 pad[6]; u8 f6; u8 pad2[5]; } ItemAbilityRowView;
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-extern s32 ItemAbility_BuildLearningRows(u8 *o, u32 h, u32 k, ItemAbilityRowView *buf);
-extern BOOL ItemAbility_EvaluateProgressIncrement(ItemAbilityRowView *e, u32 add, s32 flag);
-static inline BOOL z(u8 *unit) {
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+extern s32 ItemAbility_BuildLearningRows(Unit *unit, u32 itemId, u32 clearRowCount, ItemAbilityRowView *learningRowsOut);
+extern BOOL ItemAbility_EvaluateProgressIncrement(ItemAbilityRowView *row, u32 progressIncrement, s32 testOnly);
+static inline BOOL z(Unit *unit) {
     return Unit_GetProperty(unit, 6) == 0;
 }
 #pragma opt_strength_reduction off
-u32 Unit_EvaluateEquipmentLearningProgress(u8 *unit, s32 progressIncrement, s32 testOnly) {
+u32 Unit_EvaluateEquipmentLearningProgress(Unit *unit, s32 progressIncrement, s32 testOnly) {
     ItemAbilityRowView learningRows[3];
     s32 i;
     u32 itemId;
@@ -19,7 +19,7 @@ u32 Unit_EvaluateEquipmentLearningProgress(u8 *unit, s32 progressIncrement, s32 
     i = 0;
     goto ci;
 bi:
-    itemId = ((u16 *)(unit + 0x44))[i];
+    itemId = unit->equippedItemIds[i];
     if (itemId == 0) goto ni;
     rowCount = ItemAbility_BuildLearningRows(unit, itemId, 3, learningRows);
     j = 0;
@@ -36,6 +36,6 @@ ni:
     i++;
 ci:
     if (i < 5) goto bi;
-    if (completionResult != 0 && testOnly == 0) *(u16 *)(unit + 0xa) |= 0x2000;
+    if (completionResult != 0 && testOnly == 0) unit->flags |= 0x2000;
     return completionResult;
 }

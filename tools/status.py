@@ -3,7 +3,7 @@
 
     status.py
 
-Progress on main, main against origin/main (last fetch; nothing is
+Code and registered C data coverage on main, main against origin/main (last fetch; nothing is
 fetched), the landing lock and the last landing, agent branches with
 commits not yet on main, the batch queue (claim.py), unread messages per
 session (msg.py) and the matching
@@ -57,6 +57,10 @@ def main() -> int:
 
     prog = sh(sys.executable, "tools/progress.py", cwd=root).splitlines()
     print("progress (main checkout): " + (" ".join(prog[-1].split()[1:]) if prog else "?"))
+    from progress import data_coverage_lines
+
+    print("registered C data (main checkout, bytes):")
+    print("\n".join(data_coverage_lines(root / "config/usa/arm9")))
     print("main: " + sh(*git, "log", "-1", "--format=%h %cr: %s", "main"))
     lr = sh(*git, "rev-list", "--left-right", "--count", "main...origin/main").split()
     if len(lr) == 2:

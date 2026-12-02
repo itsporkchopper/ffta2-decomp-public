@@ -1,62 +1,54 @@
-#include "types.h"
+#include "ui_element.h"
 
 typedef struct {
-    u32 w0;
+    u32 textPointer;
     u32 w4;
     u32 w8;
-    u32 lo : 8;
-    s32 f8 : 1;
-    s32 f9 : 1;
-    s32 f10 : 1;
-    s32 f11 : 1;
-} Ent;
+    u32 learningPercent : 8;
+    s32 learningComplete : 1;
+    s32 selectionEnabled : 1;
+    s32 isCurrentUnitType : 1;
+    s32 learningProgressEnabled : 1;
+} PartyMenuUnitTypeRowAccess;
 
-typedef struct {
-    u32 w0;
-    u32 w4;
-    u32 pad8 : 22;
-    u32 f22 : 1;
-    u32 pad23 : 4;
-    u32 f27 : 1;
-} Flg;
 
 typedef struct {
     u8 pad0[0x7c];
-    u32 w7c;
+    u32 listChild;
     u8 pad80[0x218 - 0x80];
-    Ent *e218;
-} Self;
+    PartyMenuUnitTypeRowAccess *rows;
+} PartyMenuUnitTypeWindowAccess;
 
 extern void UiList_UpdateSelectedRowMarker(u32, s32, s32);
-extern Flg *UiElement_FindById(s32, s32);
-extern void UiText_SetString(Flg *, u32, s32);
-extern void UiText_SetColor(Flg *, s32);
+extern UiElement *UiElement_FindById(s32, s32);
+extern void UiText_SetString(UiElement *, u32, s32);
+extern void UiText_SetColor(UiElement *, s32);
 extern s32 UiColor_Get(s32);
-extern void UiElement_SetVisibleWithChildren(Flg *, u8);
-extern void UiElement_SetAssociatedImageWidthPercent(Flg *, u32);
+extern void UiElement_SetVisibleWithChildren(UiElement *, u8);
+extern void UiElement_SetAssociatedImageWidthPercent(UiElement *, u32);
 
-s32 PartyMenu_UpdateUnitTypeRow(Self *self, s32 p, s32 a, s32 idx) {
-    Ent *e = &self->e218[idx];
-    Flg *f;
-    s32 r6 = e->f11;
-    if (e->f8) {
-        r6 = 0;
+s32 PartyMenu_UpdateUnitTypeRow(PartyMenuUnitTypeWindowAccess *self, s32 rowElementStorage, s32 unused, s32 rowIndex) {
+    PartyMenuUnitTypeRowAccess *row = &self->rows[rowIndex];
+    UiElement *element;
+    s32 progressVisible = row->learningProgressEnabled;
+    if (row->learningComplete) {
+        progressVisible = 0;
     }
-    UiList_UpdateSelectedRowMarker(self->w7c, a, idx);
-    f = UiElement_FindById(p, 5);
-    UiText_SetString(f, e->w0, 0);
-    if (e->f10) {
-        UiText_SetColor(f, UiColor_Get(0x2a));
-        f->f27 = 0;
+    UiList_UpdateSelectedRowMarker(self->listChild, unused, rowIndex);
+    element = UiElement_FindById(rowElementStorage, 5);
+    UiText_SetString(element, row->textPointer, 0);
+    if (row->isCurrentUnitType) {
+        UiText_SetColor(element, UiColor_Get(0x2a));
+        element->dimmed = 0;
     } else {
-        UiText_SetColor(f, UiColor_Get(0));
-        f->f27 = !e->f9;
+        UiText_SetColor(element, UiColor_Get(0));
+        element->dimmed = !row->selectionEnabled;
     }
-    f = UiElement_FindById(p, 7);
-    UiElement_SetVisibleWithChildren(f, r6);
-    if (r6) {
-        UiElement_SetAssociatedImageWidthPercent(f, e->lo);
+    element = UiElement_FindById(rowElementStorage, 7);
+    UiElement_SetVisibleWithChildren(element, progressVisible);
+    if (progressVisible) {
+        UiElement_SetAssociatedImageWidthPercent(element, row->learningPercent);
     }
-    UiElement_FindById(p, 0xc)->f22 = e->f8;
+    UiElement_FindById(rowElementStorage, 0xc)->visible = row->learningComplete;
     return 1;
 }

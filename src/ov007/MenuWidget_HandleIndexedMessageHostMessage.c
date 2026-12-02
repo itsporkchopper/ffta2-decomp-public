@@ -1,27 +1,7 @@
-#include "types.h"
+#include "resource_load_descriptor.h"
+#include "menu_widget_kinds.h"
 
-typedef struct {
-    u8 pad0[0x78];
-    s32 c0 : 1;
-    s32 c1 : 1;
-    s32 c2 : 1;
-    s32 c3 : 1;
-    s32 c4 : 1;
-    s32 c5 : 1;
-    s32 c6 : 1;
-    s32 c7 : 1;
-    s32 crest : 24;
-    u8 b7c, b7d, b7e, b7f;
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-    s32 b4 : 1;
-    s32 brest : 27;
-    u8 variant, b85, selectedIndex, b87;
-    u8 indexOffsets[0xd0 - 0x88];
-    u32 indexWindow, messageWindow, closePending, resourceLoadGroup;
-} MenuWidgetIndexedMessageHostAccess;
+typedef MenuWidgetIndexedMessageHost MenuWidgetIndexedMessageHostAccess;
 
 typedef struct {
     u32 kind;
@@ -29,58 +9,57 @@ typedef struct {
     u32 outputAddress;
 } MenuWidgetIndexedMessageHostEvent;
 
-extern MenuWidgetIndexedMessageHostAccess *gMenuWidgetIndexedMessageHost;
-extern u8 gMenuWidgetMessageGroupLoadDescriptors[];
-extern u8 gMenuWidgetAlternateMessageGroupLoadDescriptors[];
-extern u32 MenuWidget_BuildMessageIndexOffsets(u32 sel, void *a, u32 b);
-extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
-extern void UiObj_SetRect(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c, u32 d, u32 e);
+MenuWidgetIndexedMessageHostAccess *gMenuWidgetIndexedMessageHost;
+extern const ResourceLoadDescriptor gMenuWidgetMessageGroupLoadDescriptors[2];
+extern const ResourceLoadDescriptor gMenuWidgetAlternateMessageGroupLoadDescriptors[2];
+extern u32 MenuWidget_BuildMessageIndexOffsets(u32 variant, void *indexOffsetsOut, u32 maximumIndexCount);
+extern void UiObj_SetRect(MenuWidgetIndexedMessageHostAccess *object, u32 x, u32 y, u32 width, u32 height);
 extern u32 Stub_ReturnZero(MenuWidgetIndexedMessageHostAccess *a, u32 b);
-extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *a);
-extern void UiWindow_DestroyRequest(u32 a);
-extern u32 MenuWidget_SubmitMessageIndexRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
-extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
-extern s32 UiWindow_IsRequestReadyToAdvance(u32 a);
-extern void UiSequence_RequestAdvance(u32 a);
-extern void UiTextPanel_HideById(u32 a);
-extern u32 UiWindow_PollAndDestroyCompletedRequest(u32 a);
-extern void UiObj_HideTree(MenuWidgetIndexedMessageHostAccess *a);
-extern void UiWindow_SetRequestMessageId(u32 a, u32 b);
-extern void UiObj_Destroy(MenuWidgetIndexedMessageHostAccess *a);
-extern void ResourceLoad_RequestDestroy(u32 a);
+extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *treeCursor);
+extern void UiWindow_DestroyRequest(u32 requestAddress);
+extern u32 MenuWidget_SubmitMessageIndexRequest(MenuWidgetIndexedMessageHostAccess *host, u32 mode, u32 choiceCount);
+extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *host, u32 mode, u32 messageId);
+extern s32 UiWindow_IsRequestReadyToAdvance(u32 requestAddress);
+extern void UiSequence_RequestAdvance(u32 requestAddress);
+extern void UiTextPanel_HideById(u32 panelId);
+extern u32 UiWindow_PollAndDestroyCompletedRequest(u32 requestAddress);
+extern void UiObj_HideTree(MenuWidgetIndexedMessageHostAccess *treeCursor);
+extern void UiWindow_SetRequestMessageId(u32 requestAddress, u32 messageId);
+extern void UiObj_Destroy(MenuWidgetIndexedMessageHostAccess *object);
+extern void ResourceLoad_RequestDestroy(u32 loadGroup);
 
 u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAccess *window, MenuWidgetIndexedMessageHostEvent *message)
 {
     switch (message->kind) {
     case 1: {
         u8 *initArgs = (u8 *)message->argument;
-        u8 *loadDescriptors;
-        u32 sz;
+        const ResourceLoadDescriptor *loadDescriptors;
+        u32 maximumIndexCount;
         u32 descriptorCount;
         gMenuWidgetIndexedMessageHost = window;
-        window->b7c = 0x12;
-        *(u32 *)((u8 *)window + 0x80) = 0;
-        window->b87 = 0;
+        window->widget.kind = MENU_WIDGET_KIND_INDEXED_MESSAGE_HOST;
+        window->widget.lifecycleWord = 0;
+        window->resultCode = 0;
         window->variant = initArgs[0];
-        window->b85 = 0;
+        window->indexCount = 0;
         window->selectedIndex = 0;
-        window->indexWindow = 0;
-        window->messageWindow = 0;
+        window->indexRequest = 0;
+        window->messageRequest = 0;
         window->closePending = 0;
         switch (window->variant) {
         case 0:
             loadDescriptors = gMenuWidgetMessageGroupLoadDescriptors;
-            sz = 0x41;
+            maximumIndexCount = 0x41;
             descriptorCount = 2;
             break;
         case 1:
             loadDescriptors = gMenuWidgetAlternateMessageGroupLoadDescriptors;
-            sz = 0x48;
+            maximumIndexCount = 0x48;
             descriptorCount = 2;
             break;
         }
-        window->b85 = MenuWidget_BuildMessageIndexOffsets(window->variant, window->indexOffsets, sz);
-        window->resourceLoadGroup = ResourceLoad_Start(loadDescriptors, descriptorCount, window);
+        window->indexCount = MenuWidget_BuildMessageIndexOffsets(window->variant, window->indexOffsets, maximumIndexCount);
+        window->resourceLoadGroup = ResourceLoad_Start((u32)loadDescriptors, descriptorCount, (u32)window);
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
         break;
     }
@@ -89,13 +68,13 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
         break;
     case 3: {
         u32 messageId;
-        window->b87 = 0;
-        if (window->indexWindow != 0) {
-            UiWindow_DestroyRequest(window->indexWindow);
+        window->resultCode = 0;
+        if (window->indexRequest != 0) {
+            UiWindow_DestroyRequest(window->indexRequest);
         }
-        window->indexWindow = MenuWidget_SubmitMessageIndexRequest(window, window->variant, window->b85);
-        if (window->messageWindow != 0) {
-            UiWindow_DestroyRequest(window->messageWindow);
+        window->indexRequest = MenuWidget_SubmitMessageIndexRequest(window, window->variant, window->indexCount);
+        if (window->messageRequest != 0) {
+            UiWindow_DestroyRequest(window->messageRequest);
         }
         messageId = window->indexOffsets[window->selectedIndex];
         switch (window->variant) {
@@ -106,66 +85,66 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
             messageId = (u16)(messageId + 0xa410);
             break;
         }
-        window->messageWindow = MenuWidget_CreateIndexedMessageRequest(window, window->variant, messageId);
+        window->messageRequest = MenuWidget_CreateIndexedMessageRequest(window, window->variant, messageId);
         if (window != 0) {
-            window->c7 = 0;
+            window->widget.object.dispatchSuppressed = 0;
         }
         break;
     }
     case 8:
-        if (!window->b0) {
-            u32 t = 1;
-            if (window->indexWindow != 0) {
-                if (UiWindow_IsRequestReadyToAdvance(window->indexWindow) == 0) {
-                    t = 0;
+        if (!window->widget.lifecycleFlags.ready) {
+            u32 allChildrenReady = 1;
+            if (window->indexRequest != 0) {
+                if (UiWindow_IsRequestReadyToAdvance(window->indexRequest) == 0) {
+                    allChildrenReady = 0;
                 }
             }
-            if (window->messageWindow != 0) {
-                if (UiWindow_IsRequestReadyToAdvance(window->messageWindow) == 0) {
-                    t = 0;
+            if (window->messageRequest != 0) {
+                if (UiWindow_IsRequestReadyToAdvance(window->messageRequest) == 0) {
+                    allChildrenReady = 0;
                 }
             }
-            window->b0 = t;
+            window->widget.lifecycleFlags.ready = allChildrenReady;
         }
-        if (window->b1) {
-            if (window->indexWindow != 0) {
-                UiSequence_RequestAdvance(window->indexWindow);
+        if (window->widget.lifecycleFlags.closeRequested) {
+            if (window->indexRequest != 0) {
+                UiSequence_RequestAdvance(window->indexRequest);
             }
-            if (window->messageWindow != 0) {
-                UiSequence_RequestAdvance(window->messageWindow);
+            if (window->messageRequest != 0) {
+                UiSequence_RequestAdvance(window->messageRequest);
                 UiTextPanel_HideById(0x20);
             }
-            window->b1 = 0;
+            window->widget.lifecycleFlags.closeRequested = 0;
             window->closePending = 1;
         } else if (window->closePending != 0) {
-            if (window->indexWindow != 0) {
-                window->indexWindow = UiWindow_PollAndDestroyCompletedRequest(window->indexWindow);
+            if (window->indexRequest != 0) {
+                window->indexRequest = UiWindow_PollAndDestroyCompletedRequest(window->indexRequest);
             }
-            if (window->messageWindow != 0) {
-                window->messageWindow = UiWindow_PollAndDestroyCompletedRequest(window->messageWindow);
+            if (window->messageRequest != 0) {
+                window->messageRequest = UiWindow_PollAndDestroyCompletedRequest(window->messageRequest);
             }
-            if (window->indexWindow == 0 && window->messageWindow == 0) {
+            if (window->indexRequest == 0 && window->messageRequest == 0) {
                 window->closePending = 0;
                 UiObj_HideTree(window);
             }
         }
         break;
     case 14: {
-        u16 *result = (u16 *)message->outputAddress;
+        u16 *choiceMessageIdOut = (u16 *)message->outputAddress;
         switch (window->variant) {
         case 0:
-            *result = 0x3a98;
+            *choiceMessageIdOut = 0x3a98;
             break;
         case 1:
-            *result = 0x36b0;
+            *choiceMessageIdOut = 0x36b0;
             break;
         }
-        *result = *result + window->indexOffsets[message->argument];
+        *choiceMessageIdOut = *choiceMessageIdOut + window->indexOffsets[message->argument];
         break;
     }
     case 15:
         window->selectedIndex = message->argument;
-        if (window->messageWindow != 0) {
+        if (window->messageRequest != 0) {
             u32 messageId = window->indexOffsets[window->selectedIndex];
             switch (window->variant) {
             case 0:
@@ -175,35 +154,35 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
                 messageId = (u16)(messageId + 0xa410);
                 break;
             }
-            UiWindow_SetRequestMessageId(window->messageWindow, messageId);
+            UiWindow_SetRequestMessageId(window->messageRequest, messageId);
         }
         break;
     case 17:
-        if (window->b87 == 0) {
-            window->b87 = 2;
+        if (window->resultCode == 0) {
+            window->resultCode = 2;
         }
         break;
     case 4:
         if (window != 0) {
-            window->c7 = 1;
+            window->widget.object.dispatchSuppressed = 1;
         }
         break;
     case 6:
-        window->b3 = 1;
-        if (window->b4) {
+        window->widget.lifecycleFlags.closed = 1;
+        if (window->widget.lifecycleFlags.destroyWhenClosed) {
             UiObj_Destroy(window);
-            window->b4 = 0;
+            window->widget.lifecycleFlags.destroyWhenClosed = 0;
         }
         break;
     case 2:
         gMenuWidgetIndexedMessageHost = 0;
-        if (window->indexWindow != 0) {
-            UiWindow_DestroyRequest(window->indexWindow);
-            window->indexWindow = 0;
+        if (window->indexRequest != 0) {
+            UiWindow_DestroyRequest(window->indexRequest);
+            window->indexRequest = 0;
         }
-        if (window->messageWindow != 0) {
-            UiWindow_DestroyRequest(window->messageWindow);
-            window->messageWindow = 0;
+        if (window->messageRequest != 0) {
+            UiWindow_DestroyRequest(window->messageRequest);
+            window->messageRequest = 0;
         }
         ResourceLoad_RequestDestroy(window->resourceLoadGroup);
         break;

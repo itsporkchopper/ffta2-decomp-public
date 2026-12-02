@@ -1,13 +1,12 @@
-#include "types.h"
+#include "efx_element.h"
 
 typedef struct { u8 rgba[4]; } EfxAuxPlaybackRgbaBytes;
-typedef struct { u32 x, y, z, d; } EfxAuxPlaybackVectorCarrier;
 
 typedef struct {
     u8 *entryColorCurves;
     s8 *playbackIndicesByColorEntry;
-    u8 *playbackRotationCurves;
-    u8 *playbackScaleCurves;
+    EfxCurveVector *playbackRotationCurves;
+    EfxCurveVector *playbackScaleCurves;
     u8 *playbackDepthSortCurves;
     u8 *playbackColorCurves;
     u8 pad18[0x24 - 0x18];
@@ -16,8 +15,8 @@ typedef struct {
     u8 pad26[2];
     u32 evaluationIndex;
     EfxAuxPlaybackRgbaBytes *modulatedColors;
-    EfxAuxPlaybackVectorCarrier *playbackRotations;
-    EfxAuxPlaybackVectorCarrier *playbackScales;
+    EfxElementVec4 *playbackRotations;
+    EfxElementVec4 *playbackScales;
     u32 *playbackDepthSortOffsets;
     u8 *playbackTransformMatrices;
     u8 pad40a[0x40 - 0x40];
@@ -25,7 +24,6 @@ typedef struct {
 } EfxAuxPlaybackCurveStateView;
 
 extern u32 Curve_EvaluateColorChannels(void *, u32);
-extern EfxAuxPlaybackVectorCarrier Curve_EvaluateVector(void *, u32);
 extern u32 Curve_EvaluateLinearIntegerChannel(void *, u32);
 extern void Mtx_BuildFromRotation(void *, void *, u32);
 extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
@@ -39,8 +37,8 @@ void EfxAux_UpdatePlaybackCurves(void *playbackListHead, EfxAuxPlaybackCurveStat
     EfxAuxPlaybackRgbaBytes entryColorSample;
     EfxAuxPlaybackRgbaBytes entryColorSampleCopy;
     EfxAuxPlaybackRgbaBytes playbackColorSampleCopy;
-    EfxAuxPlaybackVectorCarrier rotationSample;
-    EfxAuxPlaybackVectorCarrier scaleSample;
+    EfxElementVec4 rotationSample;
+    EfxElementVec4 scaleSample;
 
     if (playbackListHead == 0 || playbackState == 0) return;
     if (playbackState->playbackBuffersSuspended == 1) return;
@@ -71,14 +69,14 @@ c1:
     i = 0;
     goto c2;
 b2:
-    rotationSample = Curve_EvaluateVector(playbackState->playbackRotationCurves + i * 0x34, playbackState->evaluationIndex);
+    rotationSample = Curve_EvaluateVector(&playbackState->playbackRotationCurves[i], (s32)playbackState->evaluationIndex);
     playbackState->playbackRotations[i] = rotationSample;
-    scaleSample = Curve_EvaluateVector(playbackState->playbackScaleCurves + i * 0x34, playbackState->evaluationIndex);
+    scaleSample = Curve_EvaluateVector(&playbackState->playbackScaleCurves[i], (s32)playbackState->evaluationIndex);
     playbackState->playbackScales[i] = scaleSample;
     playbackState->playbackDepthSortOffsets[i] = Curve_EvaluateLinearIntegerChannel(playbackState->playbackDepthSortCurves + i * 16, playbackState->evaluationIndex);
     Mtx_BuildFromRotation(playbackState->playbackRotations + i, playbackState->playbackTransformMatrices + i * 64, 4);
     {
-        EfxAuxPlaybackVectorCarrier *scaleVector = playbackState->playbackScales + i;
+        EfxElementVec4 *scaleVector = playbackState->playbackScales + i;
         MTX_ScaleApply44(playbackState->playbackTransformMatrices + i * 64, playbackState->playbackTransformMatrices + i * 64, scaleVector->x, scaleVector->y, scaleVector->z);
     }
     i++;

@@ -1,12 +1,12 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern void BattleVisual_ReleaseDisplayResources(u8 *a);
-extern void Mem_Free(u8 *a);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern void BattleVisual_ReleaseDisplayResources(u8 *displayContext);
+extern void Mem_Free(u8 *ptr);
 
 void BattleVisual_ReleaseDisplayRuntime(void)
 {
-    if (*(u8 **)(Battle_GetContext() + 0xc000 + 0x924) == 0) return;
-    BattleVisual_ReleaseDisplayResources(*(u8 **)(Battle_GetContext() + 0xc000 + 0x924));
-    Mem_Free(*(u8 **)(Battle_GetContext() + 0xc000 + 0x924));
-    *(u8 **)(Battle_GetContext() + 0xc000 + 0x924) = 0;
+    if (Battle_GetContext()->displayRuntime == 0) return;
+    BattleVisual_ReleaseDisplayResources(Battle_GetContext()->displayRuntime);
+    Mem_Free(Battle_GetContext()->displayRuntime);
+    Battle_GetContext()->displayRuntime = 0;
 }

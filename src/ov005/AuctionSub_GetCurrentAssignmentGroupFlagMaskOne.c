@@ -1,9 +1,9 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
-extern void Auction_GetAssignmentGroupFlagMaskOne(u32);
+extern AuctionSubState *gAuctionSub;
+extern u32 Auction_GetAssignmentGroupFlagMaskOne(s32 assignmentGroupIndex);
 
-void AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void)
+s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void)
 {
-    Auction_GetAssignmentGroupFlagMaskOne(*(u32 *)(gAuctionSub + 0x3e8));
+    return Auction_GetAssignmentGroupFlagMaskOne(gAuctionSub->assignmentGroupIndex);
 }

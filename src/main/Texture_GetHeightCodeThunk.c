@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Texture_GetHeightCode(void);
+extern s32 Texture_GetHeightCode(s32 height);
 
-void Texture_GetHeightCodeThunk(void)
+s32 Texture_GetHeightCodeThunk(s32 height)
 {
-    Texture_GetHeightCode();
+    return Texture_GetHeightCode(height);
 }

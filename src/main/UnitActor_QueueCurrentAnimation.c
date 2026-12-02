@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void UnitActor_QueueBattleTaskPause(void *o, u32 a, u32 b);
-extern u32 UnitActor_IsAnimationLooping(u32 a);
-extern u32 UnitActor_IsAnimationPaused(u32 a);
-extern u32 UnitActor_GetAnimationId(u32 a);
-extern u32 UnitActor_GetDirection(u32 a);
-extern void UnitActor_QueueAnimation(void *o, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern void UnitActor_QueueBattleTaskPause(void *manager, u32 actor, u32 pause);
+extern u32 UnitActor_IsAnimationLooping(u32 actor);
+extern u32 UnitActor_IsAnimationPaused(u32 actor);
+extern u32 UnitActor_GetAnimationId(u32 actor);
+extern u32 UnitActor_GetDirection(u32 actor);
+extern void UnitActor_QueueAnimation(void *manager, u32 actor, u32 animationId, u32 facing, u32 flags, u32 forceCacheCleanup, u32 prepend);
 
 void UnitActor_QueueCurrentAnimation(void *manager, u32 actor)
 {

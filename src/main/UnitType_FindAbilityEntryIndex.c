@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
-extern s32 AbilityGroup_FindEntryIndexOrZero(s32 a, s32 b);
+extern s32 UnitData_GetProperty(s32 templateIndex, s32 unitTypeIndex, s32 propertyId);
+extern s32 AbilityGroup_FindEntryIndexOrZero(s32 abilityId, s32 abilityGroupId);
 
 s32 UnitType_FindAbilityEntryIndex(s32 abilityId, s32 unitType)
 {

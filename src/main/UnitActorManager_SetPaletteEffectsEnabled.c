@@ -1,32 +1,24 @@
 #include "types.h"
+#include "unit_actor.h"
 #pragma opt_common_subs off
 
-extern void UnitActor_UpdatePaletteEffects(void *n, u32 a);
-
-typedef struct N {
-    struct N *next;
-    u8 pad[0xda - 4];
-    u16 da;
-} N;
+extern void UnitActor_UpdatePaletteEffects(void *n, u32 tintStrength);
 
 typedef struct {
-    u8 pad[0x5a0+0x2000];
-    N *head;
-    u8 pad2[0x6ad - 0x5a4];
     u8 f0 : 1;
-    u8 fa : 1;
+    u8 paletteEffectsDisabled : 1;
     u8 f2 : 1;
     u8 fb : 1;
 } S;
 
-void UnitActorManager_SetPaletteEffectsEnabled(S *o, s32 v)
+void UnitActorManager_SetPaletteEffectsEnabled(UnitActorManager *actorManager, s32 enabled)
 {
     u32 x;
-    N *n;
-    u8 f = (v == 0);
-    o->fa = f;
-    if (o->fa) {
-        if (o->fb) {
+    UnitActor *n;
+    u8 paletteEffectsDisabled = (enabled == 0);
+    ((S *)&actorManager->unk_26ad)->paletteEffectsDisabled = paletteEffectsDisabled;
+    if (((S *)&actorManager->unk_26ad)->paletteEffectsDisabled) {
+        if (((S *)&actorManager->unk_26ad)->fb) {
             x = 0x1f;
         } else {
             x = 0;
@@ -35,10 +27,10 @@ void UnitActorManager_SetPaletteEffectsEnabled(S *o, s32 v)
     } else {
         x = 0;
     }
-    n = o->head;
+    n = actorManager->activeActorHead;
     goto cond;
 body:
-    n->da &= ~0x200;
+    n->flags &= ~0x200;
     UnitActor_UpdatePaletteEffects(n, x);
     n = n->next;
 cond:

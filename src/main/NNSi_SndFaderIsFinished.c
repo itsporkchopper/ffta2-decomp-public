@@ -1,6 +1,6 @@
 #include "types.h"
 
-BOOL NNSi_SndFaderIsFinished(s32 *p)
+BOOL NNSi_SndFaderIsFinished(s32 *fader)
 {
-    return p[2] >= p[3];
+    return fader[2] >= fader[3];
 }

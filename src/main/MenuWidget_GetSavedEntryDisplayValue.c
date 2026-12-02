@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *MenuWidget_GetSavedEntryRecord(u32 id);
-u32 MenuWidget_GetSavedEntryDisplayValue(u32 id)
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+u32 MenuWidget_GetSavedEntryDisplayValue(u32 entryId)
 {
-    return MenuWidget_GetSavedEntryRecord(id)[1];
+    return MenuWidget_GetSavedEntryRecord(entryId)->countdown;
 }

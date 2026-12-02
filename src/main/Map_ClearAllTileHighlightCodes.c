@@ -1,26 +1,26 @@
 #include "types.h"
-typedef struct { u8 p0[0x1a]; u16 f1a; } G;
+typedef struct { u8 p0[0x1a]; u16 highlightTileCount; } G;
 extern G *gMapControl;
 extern BOOL Map_GetTileDimensions();
 extern void Map_ClearTileHighlightCode();
 void Map_ClearAllTileHighlightCodes(void)
 {
-    u8 w, h;
-    u32 i, j;
-    if (Map_GetTileDimensions(&w, &h) == 0) return;
-    j = 0;
-    i = 0;
+    u8 widthTiles, heightTiles;
+    u32 tileX, tileY;
+    if (Map_GetTileDimensions(&widthTiles, &heightTiles) == 0) return;
+    tileY = 0;
+    tileX = 0;
     goto oc;
 ob:
-    i = 0;
+    tileX = 0;
     goto ic;
 ib:
-    Map_ClearTileHighlightCode(i, j);
-    i = (u8)(i + 1);
+    Map_ClearTileHighlightCode(tileX, tileY);
+    tileX = (u8)(tileX + 1);
 ic:
-    if (i < w) goto ib;
-    j = (u8)(j + 1);
+    if (tileX < widthTiles) goto ib;
+    tileY = (u8)(tileY + 1);
 oc:
-    if (j < h) goto ob;
-    gMapControl->f1a = 0;
+    if (tileY < heightTiles) goto ob;
+    gMapControl->highlightTileCount = 0;
 }

@@ -1,22 +1,22 @@
-#include "types.h"
+#include "battle_slot.h"
 extern u32 *Battle_GetUnitTable(void);
-extern s32 Unit_IsStateFlagOneClear(u32 o);
-extern u8 *Unit_GetProperty(u32 o, s32 k);
-extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
-u32 Battle_FindUnitCoveringTile(u32 x, u32 y, s32 chk)
+extern s32 Unit_IsKoStatusClear(u32 unit);
+extern BattleSlot *Unit_GetProperty(u32 unit, s32 propertyId);
+extern s32 Unit_FootprintContainsTile(u32 unit, u32 originX, u32 originY, u32 tileX, u32 tileY);
+u32 Battle_FindUnitCoveringTile(u32 x, u32 y, s32 requireKoStatusClear)
 {
     u32 *units = Battle_GetUnitTable();
-    s32 i = 0;
+    s32 unitIndex = 0;
     goto cond;
 body:
-    if (units[i] != 0) {
-        if (chk == 0 || Unit_IsStateFlagOneClear(units[i]) != 0) {
-            u8 *battleSlot = Unit_GetProperty(units[i], 1);
-            if (Unit_FootprintContainsTile(units[i], battleSlot[8], battleSlot[9], x, y)) return units[i];
+    if (units[unitIndex] != 0) {
+        if (requireKoStatusClear == 0 || Unit_IsKoStatusClear(units[unitIndex]) != 0) {
+            BattleSlot *battleSlot = Unit_GetProperty(units[unitIndex], 1);
+            if (Unit_FootprintContainsTile(units[unitIndex], battleSlot->tileX, battleSlot->tileY, x, y)) return units[unitIndex];
         }
     }
-    i++;
+    unitIndex++;
 cond:
-    if (i < 0x12) goto body;
+    if (unitIndex < 0x12) goto body;
     return 0;
 }

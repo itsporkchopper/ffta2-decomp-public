@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void Graphics_RequestSwapAndWaitForVBlankCount(u32 a);
+extern void Graphics_RequestSwapAndWaitForVBlankCount(u32 requestedVBlankCount);
 extern void GX_DispOn(void);
 
 void Graphics_EnableDisplays(void)

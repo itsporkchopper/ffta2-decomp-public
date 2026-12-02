@@ -1,101 +1,105 @@
-#include "types.h"
+#include "entry_data.h"
+#include "clan_pub.h"
 
-extern u8 *SystemData_GetMenuEntryDefinition(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void ClanPub_BuildEntryEvaluationThresholds(u8 *out, u32 id);
-extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 a, u32 id);
-extern u32 ClanPub_CalculateLeadSlotEvaluationRatio(u32 a, u32 id);
-extern u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 a);
-extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
-extern BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(u8 *r, u32 id);
-extern u8 ClanPub_GetMemberSlotEvaluationComparisonByte(u32 a);
-extern u8 ClanPub_CalculateMemberSlotEvaluationValue(u32 a, u32 id);
+extern void ClanPub_BuildEntryEvaluationThresholds(u16 *out, u32 entryId);
+extern u8 ClanPub_CalculateLeadSlotEvaluationValue(u32 unit, u32 entryId);
+extern u32 ClanPub_CalculateLeadSlotEvaluationRatio(u32 unit, u32 entryId);
+extern u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 unit);
+extern BOOL ClanPub_AreSlotThresholdsMet(ClanPubSlotEvaluation *slotEvaluation, u16 *thresholds);
+extern BOOL ClanPub_DoesLeadSlotMeetScaledEntryThreshold(ClanPubSlotEvaluation *leadSlotEvaluation, u32 entryId);
+extern u8 ClanPub_GetMemberSlotEvaluationComparisonByte(u32 unit);
+extern u8 ClanPub_CalculateMemberSlotEvaluationValue(u32 unit, u32 entryId);
 extern u32 _ffltu(u32 a);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
 extern u32 _fdiv(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u16 ClanPub_GetEntryEvaluationScale(u8 *a, u32 b);
-extern s32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
-extern u32 gClanPubSlotEvaluationWeights[];
-extern u8 gClanPubSlotEvaluationThresholds[];
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern u16 ClanPub_GetEntryEvaluationScale(MenuEntryDefinition *entryMetadata, u32 scaleColumn);
+extern s32 ClanPub_CalculateAdjustedGrowthStage(u32 unit, u32 entryId, s32 flag);
+const u8 gClanPubSlotEvaluationThresholds[12] = {
+    0, 3, 5, 7,
+    0, 2, 4, 6,
+    0, 1, 3, 5,
+};
+const u32 gClanPubSlotEvaluationWeights[4] = { 0x3f99999a, 0x3f800000, 0x3f4ccccd, 0x3f19999a };
 
 #pragma opt_strength_reduction off
-void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUnits, u32 countInput)
+void ClanPub_BuildEntrySlotEvaluations(ClanPubEntryEvaluation *evaluation, u32 entryId, u32 *slotUnits, u32 countInput)
 {
-    u8 *entryMetadata = SystemData_GetMenuEntryDefinition(entryId);
+    MenuEntryDefinition *entryMetadata = SystemData_GetMenuEntryDefinition(entryId);
     u32 weightedSumBits = 0;
     u8 contributorCount = 0;
-    u8 *slotEvaluation;
+    ClanPubSlotEvaluation *slotEvaluation;
     u32 thresholdRowAddress;
     s32 slotIndex;
-    s32 thresholdRowIndex, d, k, x, y, thresholdIndex;
-    BOOL a, b;
+    s32 thresholdRowIndex, differenceScore, k, scaledEntryThreshold, y, thresholdIndex;
+    BOOL thresholdsMet, scaledThresholdMet;
     if (countInput == 0) {
         return;
     }
-    MI_CpuFill8(evaluation, 0, 0x54);
-    ClanPub_BuildEntryEvaluationThresholds(evaluation + 0x4c, entryId);
-    *(u32 *)evaluation = slotUnits[0];
-    if (*(u32 *)evaluation != 0) {
-        evaluation[8] = ClanPub_CalculateLeadSlotEvaluationValue(*(u32 *)evaluation, entryId);
-        *(u32 *)(evaluation + 4) = ClanPub_CalculateLeadSlotEvaluationRatio(*(u32 *)evaluation, entryId);
-        evaluation[9] = ClanPub_GetLeadSlotEvaluationComparisonByte(*(u32 *)evaluation);
-        a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
-        b = ClanPub_DoesLeadSlotMeetScaledEntryThreshold(evaluation, entryId);
-        if (a != 0 && b != 0) {
-            evaluation[0xb] = 0;
-        } else if (a != 0 || b != 0) {
-            evaluation[0xb] = 1;
+    MI_CpuFill8(evaluation, 0, sizeof(ClanPubEntryEvaluation));
+    ClanPub_BuildEntryEvaluationThresholds(evaluation->thresholds, entryId);
+    evaluation->slots[0].unit = slotUnits[0];
+    if (evaluation->slots[0].unit != 0) {
+        evaluation->slots[0].evaluationValue = ClanPub_CalculateLeadSlotEvaluationValue(evaluation->slots[0].unit, entryId);
+        evaluation->slots[0].leadEvaluationRatio = ClanPub_CalculateLeadSlotEvaluationRatio(evaluation->slots[0].unit, entryId);
+        evaluation->slots[0].leadComparisonByte = ClanPub_GetLeadSlotEvaluationComparisonByte(evaluation->slots[0].unit);
+        thresholdsMet = ClanPub_AreSlotThresholdsMet(&evaluation->slots[0], evaluation->thresholds);
+        scaledThresholdMet = ClanPub_DoesLeadSlotMeetScaledEntryThreshold(&evaluation->slots[0], entryId);
+        if (thresholdsMet != 0 && scaledThresholdMet != 0) {
+            evaluation->slots[0].evaluationCode = 0;
+        } else if (thresholdsMet != 0 || scaledThresholdMet != 0) {
+            evaluation->slots[0].evaluationCode = 1;
         } else {
-            evaluation[0xb] = 2;
+            evaluation->slots[0].evaluationCode = 2;
         }
-        weightedSumBits = _fmul(_ffltu(evaluation[8]), gClanPubSlotEvaluationWeights[evaluation[0xb]]);
+        weightedSumBits = _fmul(_ffltu(evaluation->slots[0].evaluationValue), gClanPubSlotEvaluationWeights[evaluation->slots[0].evaluationCode]);
         contributorCount++;
     }
     slotIndex = 1;
     goto cond;
 body:
     {
-        slotEvaluation = evaluation + slotIndex * 12;
-        *(u32 *)slotEvaluation = slotUnits[slotIndex];
-        if (*(u32 *)slotEvaluation == 0) {
+        slotEvaluation = &evaluation->slots[slotIndex];
+        slotEvaluation->unit = slotUnits[slotIndex];
+        if (slotEvaluation->unit == 0) {
             goto next;
         }
-        slotEvaluation[0xa] = ClanPub_GetMemberSlotEvaluationComparisonByte(*(u32 *)slotEvaluation);
-        slotEvaluation[8] = ClanPub_CalculateMemberSlotEvaluationValue(*(u32 *)slotEvaluation, entryId);
-        slotEvaluation[0xb] = 1;
-        if (*(u32 *)evaluation == 0) {
+        slotEvaluation->memberComparisonByte = ClanPub_GetMemberSlotEvaluationComparisonByte(slotEvaluation->unit);
+        slotEvaluation->evaluationValue = ClanPub_CalculateMemberSlotEvaluationValue(slotEvaluation->unit, entryId);
+        slotEvaluation->evaluationCode = 1;
+        if (evaluation->slots[0].unit == 0) {
             goto next;
         }
-        thresholdRowIndex = evaluation[9] - slotEvaluation[0xa];
+        thresholdRowIndex = evaluation->slots[0].leadComparisonByte - slotEvaluation->memberComparisonByte;
         if (thresholdRowIndex < 0) {
             thresholdRowIndex = -thresholdRowIndex;
         }
-        k = Unit_GetProperty(*(u32 *)evaluation, 0x10);
+        k = Unit_GetProperty(evaluation->slots[0].unit, 0x10);
         thresholdRowIndex -= k / 2;
         if (thresholdRowIndex < 0) {
             thresholdRowIndex = 0;
         }
         if (thresholdRowIndex >= 3) {
-            slotEvaluation[0xb] = 3;
+            slotEvaluation->evaluationCode = 3;
         } else {
-            y = evaluation[8] - slotEvaluation[8];
+            y = evaluation->slots[0].evaluationValue - slotEvaluation->evaluationValue;
             if (y < 0) {
                 y = -y;
             }
-            d = y / 10;
-            x = entryMetadata[2] * ClanPub_GetEntryEvaluationScale(entryMetadata, 1) / 100;
-            y = ClanPub_CalculateAdjustedGrowthStage(*(u32 *)slotEvaluation, entryId, 0);
-            if (x - y > 0) {
-                d += x - y;
+            differenceScore = y / 10;
+            scaledEntryThreshold = entryMetadata->unk_02 * ClanPub_GetEntryEvaluationScale(entryMetadata, 1) / 100;
+            y = ClanPub_CalculateAdjustedGrowthStage(slotEvaluation->unit, entryId, 0);
+            if (scaledEntryThreshold - y > 0) {
+                differenceScore += scaledEntryThreshold - y;
             }
             thresholdRowAddress = (u32)gClanPubSlotEvaluationThresholds + thresholdRowIndex * 4;
             thresholdIndex = 3;
             goto wc;
 wb:
-            if (d > *(u8 *)(thresholdIndex + thresholdRowAddress)) {
+            if (differenceScore > *(u8 *)(thresholdIndex + thresholdRowAddress)) {
                 goto wd;
             }
             thresholdIndex--;
@@ -105,20 +109,20 @@ wd:
             if (thresholdIndex < 0) {
                 thresholdIndex = 0;
             }
-            slotEvaluation[0xb] = thresholdIndex;
+            slotEvaluation->evaluationCode = thresholdIndex;
         }
-        weightedSumBits = _fadd(weightedSumBits, _fmul(_ffltu(slotEvaluation[8]), gClanPubSlotEvaluationWeights[slotEvaluation[0xb]]));
+        weightedSumBits = _fadd(weightedSumBits, _fmul(_ffltu(slotEvaluation->evaluationValue), gClanPubSlotEvaluationWeights[slotEvaluation->evaluationCode]));
         contributorCount++;
     }
 next:
     slotIndex++;
 cond:
-    if (slotIndex < 6) goto body;
-    evaluation[0x48] = contributorCount;
-    evaluation[0x49] = entryMetadata[0x29];
+    if (slotIndex < CLAN_PUB_SLOT_COUNT) goto body;
+    evaluation->contributorCount = contributorCount;
+    evaluation->indicatorCount = entryMetadata->indicatorCount;
     if (contributorCount == 0) {
         return;
     }
-    *(u16 *)(evaluation + 0x4a) = _ffixu(_fdiv(weightedSumBits, _ffltu(contributorCount)));
+    evaluation->averageValue = _ffixu(_fdiv(weightedSumBits, _ffltu(contributorCount)));
 }
 #pragma opt_strength_reduction reset

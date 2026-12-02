@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 *head; u8 *tail; u16 count; u16 offset; } List;
 typedef struct { u8 *prev; u8 *next; } Link;
-extern void NNS_FndAppendListObject(List *l, u8 *obj);
-extern void NNS_FndPrependListObject(List *l, u8 *obj);
+extern void NNS_FndAppendListObject(List *list, u8 *obj);
+extern void NNS_FndPrependListObject(List *list, u8 *obj);
 void NNS_FndInsertListObject(List *list, u8 *target, u8 *obj)
 {
     Link *link; u8 *previousObject; u32 linkOffset;

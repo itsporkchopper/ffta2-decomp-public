@@ -1,43 +1,36 @@
-#include "types.h"
-
-typedef struct ClanPubEntrySlotView {
-    u16 id;
-    u8 pad2[2];
-    u8 nonzeroSlotCount;
-    u8 f5;
-    u8 pad6[2];
-    u32 slotValues[6];
-} ClanPubEntrySlotView;
+#include "clan_pub.h"
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern ClanPubEntrySlotView *ClanPub_GetSelectedEntry(u8 *a);
+extern ClanPubEntry *ClanPub_GetSelectedEntry(ClanPubWindow *window);
 
-u8 ClanPub_CopyEntrySlots(u8 *window, s32 entrySelector, u32 *dst, s32 requestedSlotCount)
+u8 ClanPub_CopyEntrySlots(ClanPubWindow *window, s32 entrySelector, u32 *dst, s32 requestedSlotCount)
 {
-    ClanPubEntrySlotView *entry;
+    ClanPubEntryPrefix *entry;
+    ClanPubEntry *selectedEntry;
     s32 slotIndex;
     if (window == 0) {
         return 0;
     }
-    if (entrySelector >= window[0x82]) {
+    if (entrySelector >= window->entryCount) {
         return 0;
     }
     MI_CpuFill8(dst, 0, requestedSlotCount * 4);
     if (entrySelector == -1) {
-        entry = (ClanPubEntrySlotView *)(window + 0xac);
+        entry = &window->workingEntry;
     } else {
-        entry = ClanPub_GetSelectedEntry(window);
-        if (entry == 0) {
+        selectedEntry = ClanPub_GetSelectedEntry(window);
+        if (selectedEntry == 0) {
             return 0;
         }
+        entry = &selectedEntry->prefix;
     }
     slotIndex = 0;
     goto cond;
 body:
-    if (slotIndex >= 6) {
+    if (slotIndex >= CLAN_PUB_SLOT_COUNT) {
         goto end;
     }
-    dst[slotIndex] = entry->slotValues[slotIndex];
+    dst[slotIndex] = entry->slotUnits[slotIndex];
     slotIndex++;
 cond:
     if (slotIndex < requestedSlotCount) goto body;

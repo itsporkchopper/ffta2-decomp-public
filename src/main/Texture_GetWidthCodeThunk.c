@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Texture_GetWidthCode(void);
+extern s32 Texture_GetWidthCode(s32 textureWidth);
 
-void Texture_GetWidthCodeThunk(void)
+s32 Texture_GetWidthCodeThunk(s32 textureWidth)
 {
-    Texture_GetWidthCode();
+    return Texture_GetWidthCode(textureWidth);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 gItemInfoIconCharOffsets[];
-extern u32 SubBgChar_AllocBytes(u32 a, u32 b);
+extern u32 SubBgChar_AllocBytes(u32 heapIndex, u32 sizeBytes);
 
 void ItemInfo_AllocateItemIconTiles(void)
 {
@@ -15,7 +15,7 @@ c:
     if (iconSlot < 7) goto b;
 }
 
-extern void SubBgChar_FreeAddress(u32 a, u32 b);
+extern void SubBgChar_FreeAddress(u32 heapIndex, u32 address);
 
 void ItemInfo_ReleaseItemIconTiles(void)
 {
@@ -31,7 +31,7 @@ c:
 }
 
 extern u8 gItemInfoIconClearTransferBuffer[];
-extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
+extern void SubBgChar_QueueTransfer(u32 bgIndex, void *source, u32 destination, u32 byteCount, u32 freeSource);
 
 void ItemInfo_ClearItemIcon(u32 iconSlot, u32 bgIndex)
 {
@@ -39,7 +39,7 @@ void ItemInfo_ClearItemIcon(u32 iconSlot, u32 bgIndex)
 }
 
 extern void ItemInfo_ClearItemIcon(u32 iconSlot, u32 bgIndex);
-extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *iconTextureOut);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *iconTextureOut, u32 itemId);
 extern void *Mem_AllocByCategory(u32 signedSize, u32 allocationCategory);
 extern void Graphics_ConvertIndexedImageToTiles(void *destinationTiles, void *sourcePixels, u32 destinationFormat, u32 sourceFormat, u32 widthPixels, u32 heightPixels, u32 paletteGroup);
 extern void SubBgChar_QueueTransfer(u32 bgIndex, void *sourceData, u32 destinationOffset, u32 byteCount, u32 releaseSource);
@@ -60,7 +60,7 @@ void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
         ItemInfo_ClearItemIcon(iconSlot, bgIndex);
         return;
     }
-    paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTexture);
+    paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTexture, itemId);
     tileData = Mem_AllocByCategory(0x80, 0);
     Graphics_ConvertIndexedImageToTiles(tileData, iconTexture, 0, 3, 0x10, 0x10, 0);
     SubBgChar_QueueTransfer(bgIndex, tileData, gItemInfoIconCharOffsets[iconSlot], 0x80, 1);

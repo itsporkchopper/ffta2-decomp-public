@@ -1,6 +1,6 @@
-#include "types.h"
-extern u16 *SaveData_GetEventState(void);
+#include "save_data.h"
+extern SaveEventState *SaveData_GetEventState(void);
 u16 EventScript_GetSavedEventState(void)
 {
-    return *SaveData_GetEventState();
+    return SaveData_GetEventState()->eventState;
 }

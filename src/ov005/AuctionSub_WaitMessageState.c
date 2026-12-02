@@ -1,16 +1,15 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
-typedef struct S { u8 pad[0x34]; void *p; } S;
-extern S *gAuctionSub;
+typedef struct AuctionSubTaskView { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionSubTaskView;
+extern AuctionSubState *gAuctionSub;
 extern void Text_SetWindowResumeRequest(s32);
 extern s32 Obj_GetStateById(void *);
 
-void AuctionSub_WaitMessageState(C *c, s32 a)
+void AuctionSub_WaitMessageState(AuctionSubTaskView *task, s32 targetState)
 {
     Text_SetWindowResumeRequest(1);
     for (;;) {
-        if (a == Obj_GetStateById(gAuctionSub->p)) return;
-        c->cb(1);
+        if (targetState == Obj_GetStateById(gAuctionSub->messageWindowId)) return;
+        task->yieldCallback(1);
     }
 }

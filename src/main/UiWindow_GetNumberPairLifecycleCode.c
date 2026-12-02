@@ -4,10 +4,10 @@ extern u8 *gUiWindows[];
 
 s32 UiWindow_GetNumberPairLifecycleCode(void)
 {
-    u8 *p = gUiWindows[10];
+    u8 *numberPairWindow = gUiWindows[10];
 
-    if (p == 0) return 0;
-    switch (p[0x7c]) {
+    if (numberPairWindow == 0) return 0;
+    switch (numberPairWindow[0x7c]) {
     case 0: return 1;
     case 1: return 3;
     case 2: return 4;

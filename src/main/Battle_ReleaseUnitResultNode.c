@@ -1,16 +1,15 @@
-#include "types.h"
-extern s32 List_ContainsNode(s32 a, s32 b);
-extern s32 List_Remove(s32 a, s32 b);
-extern void Mem_Free(s32 a);
-typedef struct { u8 pad[0x3c]; s32 f3c; s32 f40; s32 f44; } O;
-void Battle_ReleaseUnitResultNode(O *o, s32 k)
+#include "battle_action.h"
+extern s32 List_ContainsNode(void *listHead, void *node);
+extern void *List_Remove(void *listHead, void *node);
+extern void Mem_Free(void *ptr);
+void Battle_ReleaseUnitResultNode(BattleActionResult *actionResultNode, BattleUnitResult *unitResultNode)
 {
-    if (List_ContainsNode(o->f40, k) != 0) {
-        o->f40 = List_Remove(o->f40, k);
-    } else if (List_ContainsNode(o->f44, k) != 0) {
-        o->f44 = List_Remove(o->f44, k);
+    if (List_ContainsNode(actionResultNode->selfEffectUnitResults, unitResultNode) != 0) {
+        actionResultNode->selfEffectUnitResults = List_Remove(actionResultNode->selfEffectUnitResults, unitResultNode);
+    } else if (List_ContainsNode(actionResultNode->reactionUnitResults, unitResultNode) != 0) {
+        actionResultNode->reactionUnitResults = List_Remove(actionResultNode->reactionUnitResults, unitResultNode);
     } else {
-        o->f3c = List_Remove(o->f3c, k);
+        actionResultNode->primaryUnitResults = List_Remove(actionResultNode->primaryUnitResults, unitResultNode);
     }
-    Mem_Free(k);
+    Mem_Free(unitResultNode);
 }

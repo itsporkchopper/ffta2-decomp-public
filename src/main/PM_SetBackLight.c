@@ -4,13 +4,13 @@ extern u32 PM_SetBackLightAsync(u32, u32, void *, u32 *);
 extern void PMi_DummyCallback(u32, u32 *);
 extern void PMi_WaitBusy(void);
 
-u32 PM_SetBackLight(u32 a, u32 b)
+u32 PM_SetBackLight(u32 lightIndex, u32 enable)
 {
-    u32 r;
-    u32 s = PM_SetBackLightAsync(a, b, PMi_DummyCallback, &r);
-    if (s != 0) {
-        return s;
+    u32 result;
+    u32 status = PM_SetBackLightAsync(lightIndex, enable, PMi_DummyCallback, &result);
+    if (status != 0) {
+        return status;
     }
     PMi_WaitBusy();
-    return r;
+    return result;
 }

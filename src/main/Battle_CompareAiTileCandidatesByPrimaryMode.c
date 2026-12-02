@@ -1,11 +1,8 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x24]; u8 f24; u8 f25; } S;
+extern s32 Battle_CompareAiTileCandidatesByMode(UnitAiPositionCandidate *leftCandidate, UnitAiPositionCandidate *rightCandidate, u32 mode, UnitAiRuntime *aiContext);
 
-extern S *gBattleCurrentUnitAiRuntime;
-extern s32 Battle_CompareAiTileCandidatesByMode(void *a, void *b, u32 mode, S *s);
-
-s32 Battle_CompareAiTileCandidatesByPrimaryMode(void *a, void *b)
+s32 Battle_CompareAiTileCandidatesByPrimaryMode(UnitAiPositionCandidate *leftCandidate, UnitAiPositionCandidate *rightCandidate)
 {
-    return Battle_CompareAiTileCandidatesByMode(a, b, gBattleCurrentUnitAiRuntime->f24, gBattleCurrentUnitAiRuntime);
+    return Battle_CompareAiTileCandidatesByMode(leftCandidate, rightCandidate, gBattleCurrentUnitAiRuntime[0]->primarySortMode, gBattleCurrentUnitAiRuntime[0]);
 }

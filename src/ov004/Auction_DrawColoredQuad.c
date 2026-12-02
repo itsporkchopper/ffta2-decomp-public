@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { s32 xCoordinates[4]; s32 yCoordinates[4]; u16 colors[4]; } S;
+typedef struct { s32 xCoordinates[4]; s32 yCoordinates[4]; u16 colors[4]; } ColoredQuad;
 
-void Auction_DrawColoredQuad(S *quad, int depthRaw)
+void Auction_DrawColoredQuad(ColoredQuad *quad, int depthRaw)
 {
     int i;
     *(vu32 *)0x040004a8 = 0x20000000;

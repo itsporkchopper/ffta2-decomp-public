@@ -1,18 +1,18 @@
 #include "types.h"
 
-extern s32 FileEntry_Open(void);
-extern s32 FileEntry_GetSize(void);
+extern s32 FileEntry_Open(u32 pathAddress);
+extern s32 FileEntry_GetSize(s32 entry);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void FileEntry_ReadBlocking(s32, s32, s32);
 extern void FileEntry_Close(s32);
 
-s32 FileEntry_LoadAllocatedBlocking(void)
+s32 FileEntry_LoadAllocatedBlocking(u32 pathAddress)
 {
-    s32 a, v, r;
-    a = FileEntry_Open();
-    v = FileEntry_GetSize();
-    r = Mem_AllocFromHeap(0, v >= 0 ? v : -v, 5, 0);
-    FileEntry_ReadBlocking(a, r, v);
-    FileEntry_Close(a);
-    return r;
+    s32 fileEntryAddress, fileSizeBytes, destinationAddress;
+    fileEntryAddress = FileEntry_Open(pathAddress);
+    fileSizeBytes = FileEntry_GetSize(fileEntryAddress);
+    destinationAddress = Mem_AllocFromHeap(0, fileSizeBytes >= 0 ? fileSizeBytes : -fileSizeBytes, 5, 0);
+    FileEntry_ReadBlocking(fileEntryAddress, destinationAddress, fileSizeBytes);
+    FileEntry_Close(fileEntryAddress);
+    return destinationAddress;
 }

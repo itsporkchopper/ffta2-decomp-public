@@ -1,8 +1,9 @@
 #include "types.h"
+#include "sprite_instance.h"
 
-void SpriteInstance_UpdateFlags(u8 *instance, u32 clearMask, u32 setBits)
+void SpriteInstance_UpdateFlags(SpriteInstance *instance, u32 clearMask, u32 setBits)
 {
-    u32 *flagsPtr = (u32 *)(instance + 0x10);
+    u32 *flagsPtr = &instance->flags;
     u32 flags = *flagsPtr;
     flags &= ~clearMask;
     flags |= setBits;

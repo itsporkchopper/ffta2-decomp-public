@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 Unit_GetProperty(void *u, u32 n);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
 extern u8 *UnitRoster_GetArray(void);
 extern u8 *Unit_GetAuxiliaryFullRecordPool(void);
 extern u8 *Unit_GetCompactRecordPool(void);

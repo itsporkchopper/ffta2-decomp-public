@@ -1,17 +1,14 @@
-#include "types.h"
-
-typedef struct { void *p[0x18]; } G;
-extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
+#include "scene_runtime_tasks.h"
 
 s32 Scene_HasRuntimeTasks(void)
 {
-    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
+    SceneRuntimeTaskControl *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     s32 i = 0;
     goto cond;
 body:
-    if (g->p[i] != 0) return 1;
+    if (g->taskHandles[i] != 0) return 1;
     i++;
 cond:
-    if (i < 0x18) goto body;
+    if (i < SCENE_RUNTIME_TASK_COUNT) goto body;
     return 0;
 }

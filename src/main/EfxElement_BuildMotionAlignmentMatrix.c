@@ -1,9 +1,7 @@
 #include "types.h"
-typedef struct { u32 a, b, c, d; } V4;
-typedef struct { V4 a, b, c, d; } M;
-typedef struct { u8 pad[0x50]; V4 v50; V4 v60; } O;
-extern M EfxElement_BuildMotionAlignmentMatrixFromPositions(O *o, V4 *a, V4 *b);
-M EfxElement_BuildMotionAlignmentMatrix(O *o)
+#include "efx_element.h"
+extern EfxElementMatrix EfxElement_BuildMotionAlignmentMatrixFromPositions(EfxElement *element, EfxElementVec4 *previousPosition, EfxElementVec4 *currentPosition);
+EfxElementMatrix EfxElement_BuildMotionAlignmentMatrix(EfxElement *element)
 {
-    return EfxElement_BuildMotionAlignmentMatrixFromPositions(o, &o->v60, &o->v50);
+    return EfxElement_BuildMotionAlignmentMatrixFromPositions(element, &element->previousPosition, &element->currentPosition);
 }

@@ -1,10 +1,10 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern u32 MenuWidget_SelectGridEntryById(void *s, u32 id);
+extern u32 MenuWidget_SelectGridEntryById(MenuWidgetEntryGrid *grid, u32 entryId);
 
-u32 MenuWidget_TrySelectGridEntryById(u8 *s, u32 id)
+u32 MenuWidget_TrySelectGridEntryById(MenuWidgetEntryGrid *grid, u32 entryId)
 {
-    if (s == 0) return 0;
-    if (s[0x7c] != 10) return 0;
-    return MenuWidget_SelectGridEntryById(s, id);
+    if (grid == 0) return 0;
+    if (grid->widget.kind != MENU_WIDGET_KIND_ENTRY_GRID) return 0;
+    return MenuWidget_SelectGridEntryById(grid, entryId);
 }

@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct N {
-    struct N *f0;
+typedef struct PowerListNode {
+    struct PowerListNode *f0;
     u32 f4;
-    struct N *f8;
-} N;
+    struct PowerListNode *next;
+} PowerListNode;
 
-void PMi_PrependList(N **h, N *n)
+void PMi_PrependList(PowerListNode **listHead, PowerListNode *node)
 {
-    if (h != 0) {
-        n->f8 = *h;
-        *h = n;
+    if (listHead != 0) {
+        node->next = *listHead;
+        *listHead = node;
     }
 }

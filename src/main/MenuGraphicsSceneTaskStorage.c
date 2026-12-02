@@ -1,0 +1,7 @@
+#include "menu_graphics_scene_task.h"
+
+MenuGraphicsSceneTaskDescriptor gMenuGraphicsSceneTaskDescriptors[8];
+s32 gMenuGraphicsSceneTaskDescriptorIndices[0x15];
+TaskRecord *gMenuGraphicsSceneTaskHandle;
+u32 gMenuGraphicsSceneTaskIndex;
+s32 gMenuGraphicsSceneTaskRestartPending;

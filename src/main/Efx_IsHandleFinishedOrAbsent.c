@@ -1,9 +1,9 @@
 #include "types.h"
-extern u32 Efx_GetHandleStatus(void);
-BOOL Efx_IsHandleFinishedOrAbsent(u32 a)
+extern u32 Efx_GetHandleStatus(u32 handle);
+BOOL Efx_IsHandleFinishedOrAbsent(u32 handle)
 {
-    u32 r;
-    if (a == 0) return 1;
-    r = Efx_GetHandleStatus();
-    return r == 5 || r == 0;
+    u32 handleStatus;
+    if (handle == 0) return 1;
+    handleStatus = Efx_GetHandleStatus(handle);
+    return handleStatus == 5 || handleStatus == 0;
 }

@@ -32,7 +32,7 @@ typedef struct {
     u8 maxLineWidthByte;
     u8 pad[3];
     u32 encodedTextAddress;
-    u32 c;
+    u32 reserved;
     u32 d;
 } UiResourceDisplaySelectedMessageView;
 
@@ -44,7 +44,7 @@ typedef struct {
     u8 requestLifecycleState;
     s32 fa4;
     u32 fa8_0 : 6;
-    u32 fa8_6 : 1;
+    u32 displayStorageReleased : 1;
     u32 fa8_r : 25;
     void *textureAllocation;
     void *paletteAllocation;
@@ -66,15 +66,15 @@ extern void *Heap_AllocById(s32 heapId, s32 byteCount);
 extern s32 Graphics_CalculateDisplayPaletteBufferSize(void *nodeResource, void *entryResource);
 extern s32 Graphics_CalculateDisplayInstanceStorageSize(void *nodeResource, void *entryResource);
 extern s32 Text_GetLineListBufferSize(s32 entryCount);
-extern void *Mem_AllocFromHeap(s32 heapId, s32 byteCount, s32 c, s32 fromFront);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 byteCount, s32 unusedParameter, s32 fromFront);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 extern void Text_InitLineList(void *lineList, s32 entryCount, s32 taskHeapId);
 extern void Graphics_InitializeDisplayInstance(void *displayInstance, void *nodeResource, void *entryResource, void *textureAllocation, void *paletteAllocation);
 extern void Graphics_ExchangeDisplayLineList(void *displayInstance, void *lineList);
 extern void *Graphics_FindDisplayInstanceNode(void *displayInstance, s32 nodeId);
 extern void EventScript_ReadSelectedMessageRecord(UiResourceDisplaySelectedMessageView *messageRecord);
-extern void Text_SetLineListEntry(void *displayInstance, void *displayNode, u32 encodedTextAddress, u32 glyphBuildArgument, s32 e, s32 lineWidth);
-extern void Text_SetLineListEntryFromMessage(void *displayInstance, void *displayNode, s32 messageId, s32 d);
+extern void Text_SetLineListEntry(void *displayInstance, void *displayNode, u32 encodedTextAddress, u32 glyphBuildArgument, s32 glyphPaletteIndex, s32 lineWidth);
+extern void Text_SetLineListEntryFromMessage(void *displayInstance, void *displayNode, s32 messageId, s32 glyphPaletteIndex);
 extern UiResourceDisplayDrawTaskPrefixView *Task_Create(s32 heapId, void *taskCallback, s32 stackByteCount, s32 taskId);
 extern void UiWindow_DrawResourceRequestTask(void);
 
@@ -86,7 +86,7 @@ void UiWindow_InitializeResourceRequestDisplay(UiResourceDisplayInitializationWi
     s32 f = 0;
     s32 r7;
     s32 lineListByteCount;
-    s32 total;
+    s32 displayStorageByteCount;
     u8 *r8;
     s32 textEntryIndex;
     nodeResource = ResourceLoad_GetPayloadByIndex(window->resourceLoadObject, f);
@@ -106,9 +106,9 @@ void UiWindow_InitializeResourceRequestDisplay(UiResourceDisplayInitializationWi
         lineListByteCount = Text_GetLineListBufferSize(window->textEntryCount);
         f = 1;
     }
-    total = r7 + lineListByteCount;
-    r8 = Mem_AllocFromHeap(6, total >= 0 ? total : -total, 5, 1);
-    MI_CpuFill8(r8, 0, total);
+    displayStorageByteCount = r7 + lineListByteCount;
+    r8 = Mem_AllocFromHeap(6, displayStorageByteCount >= 0 ? displayStorageByteCount : -displayStorageByteCount, 5, 1);
+    MI_CpuFill8(r8, 0, displayStorageByteCount);
     window->displayInstance = (UiResourceDisplayInstanceControlPrefixView *)r8;
     window->textLineList = 0;
     if (f) {
@@ -126,7 +126,7 @@ void UiWindow_InitializeResourceRequestDisplay(UiResourceDisplayInitializationWi
             if (r8 != 0) {
                 if (window->textBindingsPrefix[textEntryIndex].messageId == 0xfffe) {
                     EventScript_ReadSelectedMessageRecord(&selectedMessage);
-                    Text_SetLineListEntry(window->displayInstance, r8, selectedMessage.encodedTextAddress, selectedMessage.c, 0, selectedMessage.maxLineWidthByte);
+                    Text_SetLineListEntry(window->displayInstance, r8, selectedMessage.encodedTextAddress, selectedMessage.reserved, 0, selectedMessage.maxLineWidthByte);
                 } else {
                     Text_SetLineListEntryFromMessage(window->displayInstance, r8, window->textBindingsPrefix[textEntryIndex].messageId, 0);
                 }
@@ -143,5 +143,5 @@ void UiWindow_InitializeResourceRequestDisplay(UiResourceDisplayInitializationWi
     window->drawTask->taskData = (u8 *)&window->textEntryCount;
     window->requestLifecycleState = 1;
     window->fa4 = window->fa4;
-    window->fa8_6 = 0;
+    window->displayStorageReleased = 0;
 }

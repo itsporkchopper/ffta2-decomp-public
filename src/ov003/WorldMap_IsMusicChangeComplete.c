@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *gWorldMap;
+#include "world_map_state.h"
+extern WorldMapState *gWorldMap;
 BOOL WorldMap_IsMusicChangeComplete(void)
 {
-    switch (*(u32 *)(gWorldMap + 0x1b8)) { default: return 0; case 0: return 1; }
+    switch (gWorldMap->musicChangeTask) { default: return 0; case 0: return 1; }
 }

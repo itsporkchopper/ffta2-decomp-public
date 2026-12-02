@@ -1,106 +1,106 @@
 #include "types.h"
 
 typedef struct {
-    u8 b0;
-    u8 b1;
+    u8 layoutResourceType;
+    u8 layoutAllocationHeapId;
     u16 pad2;
-    const void *f4;
-    u8 b8;
-    u8 b9;
+    const void *layoutResourceName;
+    u8 midiResourceType;
+    u8 midiAllocationHeapId;
     u16 padA;
-    u32 fc;
-} T;
+    u32 midiEntryId;
+} UiBattleClearLoadDescriptorPair;
 
 typedef struct {
     u8 pad[0xac];
-    s32 a : 1;
-    s32 b : 1;
+    s32 streamFadeOutPending : 1;
+    s32 streamDrainPending : 1;
     s32 rest : 30;
-    void *fb0;
-    u32 fb4;
+    void *resourceLoadRequest;
+    u32 displayVariantIndex;
     u8 padb8[0x190 - 0xb8];
-    T t;
+    UiBattleClearLoadDescriptorPair loadDescriptors;
 } O;
 
 typedef struct {
-    u32 f0;
-    void *f4;
+    u32 messageId;
+    void *sequenceArguments;
 } Msg;
 
-typedef struct { u32 pad[12]; void *f30; } G1;
+typedef struct { u32 pad[12]; void *battleClearSequenceWindow; } UiBattleClearSequenceRegistryView;
 
-extern G1 gUiWindows;
+extern UiBattleClearSequenceRegistryView gUiWindows;
 extern const u8 gUiWindowBattleClearLoadKeyStorage[];
 
-extern void UiWindow_ResetRequestState(void *o);
+extern void UiWindow_ResetRequestState(void *requestWindow);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void *ResourceLoad_Start(void *a, s32 b, void *c);
-extern void ResourceLoad_RequestDestroy(void *p);
+extern void *ResourceLoad_Start(void *descriptorAddress, s32 descriptorCount, void *receiver);
+extern void ResourceLoad_RequestDestroy(void *loadGroup);
 extern s32 EventAudio_IsStreamActive(void);
-extern void AudioStream_FadeVolumePercent(s32 a, s32 b);
-extern void UiWindow_BuildBattleClearSequence(void *o);
+extern void AudioStream_FadeVolumePercent(s32 stepCount, s32 targetPercent);
+extern void UiWindow_BuildBattleClearSequence(void *sequenceWindow);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void AudioStream_RequestDrain(void);
 extern s32 AudioStream_IsDrainComplete(void);
 extern void AudioStream_Stop(void);
-extern void UiSequence_ProcessCommands(void *o);
+extern void UiSequence_ProcessCommands(void *sequenceObject);
 extern void Battle_ResetMarkedRosterUnitState(void);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
-u32 UiWindow_HandleBattleClearSequenceMessage(O *o, Msg *m)
+u32 UiWindow_HandleBattleClearSequenceMessage(O *object, Msg *message)
 {
-    switch (m->f0) {
+    switch (message->messageId) {
     case 1:
-        UiWindow_ResetRequestState(o);
-        MI_CpuCopy8(m->f4, &o->fb4, 8);
-        o->t.b0 = 1;
-        o->t.b1 = 0xff;
-        o->t.f4 = gUiWindowBattleClearLoadKeyStorage;
+        UiWindow_ResetRequestState(object);
+        MI_CpuCopy8(message->sequenceArguments, &object->displayVariantIndex, 8);
+        object->loadDescriptors.layoutResourceType = 1;
+        object->loadDescriptors.layoutAllocationHeapId = 0xff;
+        object->loadDescriptors.layoutResourceName = gUiWindowBattleClearLoadKeyStorage;
         {
-            u32 v;
-            if (o->fb4 == 0) v = 0x31; else v = 0x32;
-            o->t.b8 = 8;
-            o->t.b9 = 0xff;
-            o->t.fc = v;
+            u32 midiEntryId;
+            if (object->displayVariantIndex == 0) midiEntryId = 0x31; else midiEntryId = 0x32;
+            object->loadDescriptors.midiResourceType = 8;
+            object->loadDescriptors.midiAllocationHeapId = 0xff;
+            object->loadDescriptors.midiEntryId = midiEntryId;
         }
-        o->fb0 = ResourceLoad_Start(&o->t, 2, o);
-        o->a = 0;
-        o->b = 0;
+        object->resourceLoadRequest = ResourceLoad_Start(&object->loadDescriptors, 2, object);
+        object->streamFadeOutPending = 0;
+        object->streamDrainPending = 0;
         if (EventAudio_IsStreamActive() != 0) {
             AudioStream_FadeVolumePercent(0x1e, 0);
-            o->a = -1;
+            object->streamFadeOutPending = -1;
         }
-        gUiWindows.f30 = o;
+        gUiWindows.battleClearSequenceWindow = object;
         break;
     case 7:
-        UiWindow_BuildBattleClearSequence(o);
+        UiWindow_BuildBattleClearSequence(object);
         break;
     case 8:
-        if (o->a != 0) {
+        if (object->streamFadeOutPending != 0) {
             if (AudioStream_GetVolumePercent() != 0) break;
-            o->a = 0;
+            object->streamFadeOutPending = 0;
             AudioStream_RequestDrain();
-            o->b = -1;
+            object->streamDrainPending = -1;
         }
-        if (o->b != 0) {
+        if (object->streamDrainPending != 0) {
             if (AudioStream_IsDrainComplete() == 0) break;
             AudioStream_Stop();
-            o->b = 0;
+            object->streamDrainPending = 0;
         }
-        UiSequence_ProcessCommands(o);
+        UiSequence_ProcessCommands(object);
         break;
     case 2:
-        if (o->fb0 != 0) {
-            ResourceLoad_RequestDestroy(o->fb0);
-            o->fb0 = 0;
+        if (object->resourceLoadRequest != 0) {
+            ResourceLoad_RequestDestroy(object->resourceLoadRequest);
+            object->resourceLoadRequest = 0;
         }
-        if (o->fb4 == 1) {
+        if (object->displayVariantIndex == 1) {
             Battle_ResetMarkedRosterUnitState();
         }
-        gUiWindows.f30 = 0;
+        gUiWindows.battleClearSequenceWindow = 0;
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }

@@ -1,32 +1,31 @@
-#include "event_script_opcode.h"
+#include "event_script_context.h"
 typedef struct {
-    u32 lo : 8;
-    u32 mid : 8;
-    u32 a : 2;
-    u32 f18 : 1;
+    u32 firstFrameIndex : 8;
+    u32 lastFrameIndex : 8;
+    u32 playbackState : 2;
+    u32 loopEnabled : 1;
     u32 pad1 : 1;
-    u32 f20 : 1;
-} W;
-extern void Map_SetTextureAnimationLoopEnabled(u32 a, u32 b);
-extern void Map_StartTextureAnimationRange(u32 a, s32 b, s32 c);
-extern W *Map_GetSavedAnimationStateByIndex(u32 a);
-extern s32 Map_IsTextureAnimationLooping(u32 a);
-extern s32 Map_IsTextureAnimationDoneOrMissing(u32 a);
+    u32 stateSaved : 1;
+} MapSavedTextureAnimationState;
+extern void Map_SetTextureAnimationLoopEnabled(u32 animationId, u32 loopEnabled);
+extern void Map_StartTextureAnimationRange(u32 animationId, s32 firstFrameIndex, s32 lastFrameIndex);
+extern MapSavedTextureAnimationState *Map_GetSavedAnimationStateByIndex(u32 i);
+extern s32 Map_IsTextureAnimationLooping(u32 animationId);
+extern s32 Map_IsTextureAnimationDoneOrMissing(u32 animationId);
 s32 EventScript_OpStartMapTextureAnimation(EventScriptContext *opcodeContext, u8 *command) {
-    u8 *self = (u8 *)opcodeContext;
     u32 id = command[2];
-    s32 b = (s8)command[3];
-    s32 c = (s8)command[4];
-    W *w;
+    s32 firstFrameIndex = (s8)command[3];
+    s32 lastFrameIndex = (s8)command[4];
+    MapSavedTextureAnimationState *savedState;
     Map_SetTextureAnimationLoopEnabled(id, command[5] != 0);
-    Map_StartTextureAnimationRange(id, b, c);
-    w = Map_GetSavedAnimationStateByIndex(id);
-    w->f18 = (command[5] != 0);
-    w->lo = b;
-    w->mid = c;
-    w->a = 1;
-    w->f20 = 1;
+    Map_StartTextureAnimationRange(id, firstFrameIndex, lastFrameIndex);
+    savedState = Map_GetSavedAnimationStateByIndex(id);
+    savedState->loopEnabled = (command[5] != 0);
+    savedState->firstFrameIndex = firstFrameIndex;
+    savedState->lastFrameIndex = lastFrameIndex;
+    savedState->playbackState = 1;
+    savedState->stateSaved = 1;
     if (Map_IsTextureAnimationLooping(id) != 0 || Map_IsTextureAnimationDoneOrMissing(id) != 0) return 0x10;
-    self[0xc] = id;
+    opcodeContext->waitByte = id;
     return 0x1b;
 }

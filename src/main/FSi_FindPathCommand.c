@@ -1,72 +1,73 @@
-#include "types.h"
-typedef struct { u32 a, b, c; } T;
-typedef struct { u32 a, b; } T8;
-typedef struct { u32 f0; u32 f4; u32 w8; u32 fc; u32 f10; u8 name[0x80]; } D;
-typedef struct { u8 pad0[0x20]; T t20; u32 w2c; T t30; u8 *path; u32 isdir; T *out; } F;
-extern s32 FSi_TranslateCommand(F *, u32);
+#include "fs_default_commands.h"
+typedef struct { u32 archive, ownIdAndIndex, position; } FsDirPosition;
+typedef struct { u32 archive, fileId; } FsArchiveFileId;
+typedef struct { u32 archive; u32 f4; u32 dirPosition; u32 isDirectory; u32 nameLength; u8 name[0x80]; } FsDirEntry;
+typedef struct { u8 pad0[0x20]; FsDirPosition dirPosition; u32 parentDirId; FsDirPosition requestedPosition; u8 *path; u32 isDirectory; FsDirPosition *out; } FsFileState;
+extern s32 FSi_TranslateCommand(FsFileState *, u32);
 extern s32 FSi_StrNICmp(u8 *, u8 *, u32);
-extern void FSi_SeekDirDirect(F *, u32);
-s32 FSi_FindPathCommand(F *f) {
-    D d;
-    u8 *path = f->path;
-    u32 isdir = f->isdir;
-    s32 n;
+extern void FSi_SeekDirDirect(FsFileState *, u32);
+s32 FSi_FindPathCommand(FSFile *request) {
+    FsFileState *file = (FsFileState *)request;
+    FsDirEntry entry;
+    u8 *path = file->path;
+    u32 isDirectory = file->isDirectory;
+    s32 nameLength;
     u32 k;
-    u32 term;
-    u32 c;
-    FSi_TranslateCommand(f, 2);
-    c = *path;
-    if (c != 0) {
+    u32 wantDirectory;
+    u32 firstChar;
+    FSi_TranslateCommand(file, 2);
+    firstChar = *path;
+    if (firstChar != 0) {
         do {
-            n = 0;
+            nameLength = 0;
             goto cond;
         body:
-            n++;
+            nameLength++;
         cond:
-            term = path[n];
+            wantDirectory = path[nameLength];
             k = 0;
-            if (term != 0 && term != 0x2f && term != 0x5c) k = 1;
+            if (wantDirectory != 0 && wantDirectory != 0x2f && wantDirectory != 0x5c) k = 1;
             if (k) goto body;
-            if (term == 0 && isdir == 0) {
+            if (wantDirectory == 0 && isDirectory == 0) {
             } else {
-                term = 1;
+                wantDirectory = 1;
             }
-            if (n == 0) return 1;
-            if (c == 0x2e) {
-                if (n == 1) {
+            if (nameLength == 0) return 1;
+            if (firstChar == 0x2e) {
+                if (nameLength == 1) {
                     path += 1;
                     goto next;
                 }
-                if ((n == 2) & (path[1] == 0x2e)) {
-                    if (*(u16 *)((u8 *)f + 0x24) != 0) FSi_SeekDirDirect(f, *(u32 *)((u8 *)f + 0x2c));
+                if ((nameLength == 2) & (path[1] == 0x2e)) {
+                    if (*(u16 *)((u8 *)file + 0x24) != 0) FSi_SeekDirDirect(file, *(u32 *)((u8 *)file + 0x2c));
                     path += 2;
                     goto next;
                 }
             }
-            if (n > 0x7f) return 1;
-            *(D **)((u8 *)f + 0x30) = &d;
-            *(u32 *)((u8 *)f + 0x34) = 0;
+            if (nameLength > 0x7f) return 1;
+            *(FsDirEntry **)((u8 *)file + 0x30) = &entry;
+            *(u32 *)((u8 *)file + 0x34) = 0;
             for (;;) {
-                if (FSi_TranslateCommand(f, 3) != 0) return 1;
-                if (term == d.fc && n == d.f10) {
-                    if (FSi_StrNICmp(path, d.name, n) == 0) break;
+                if (FSi_TranslateCommand(file, 3) != 0) return 1;
+                if (wantDirectory == entry.isDirectory && nameLength == entry.nameLength) {
+                    if (FSi_StrNICmp(path, entry.name, nameLength) == 0) break;
                 }
             }
-            if (term != 0) {
-                f->t30 = *(T *)&d;
-                path += n;
-                FSi_TranslateCommand(f, 2);
+            if (wantDirectory != 0) {
+                file->requestedPosition = *(FsDirPosition *)&entry;
+                path += nameLength;
+                FSi_TranslateCommand(file, 2);
             } else {
-                if (isdir != 0) return 1;
-                *(T8 *)f->out = *(T8 *)&d;
+                if (isDirectory != 0) return 1;
+                *(FsArchiveFileId *)file->out = *(FsArchiveFileId *)&entry;
                 return 0;
             }
         next:
             path += (*path != 0);
-            c = *path;
-        } while (c != 0);
+            firstChar = *path;
+        } while (firstChar != 0);
     }
-    if (isdir == 0) return 1;
-    *f->out = f->t20;
+    if (isDirectory == 0) return 1;
+    *file->out = file->dirPosition;
     return 0;
 }

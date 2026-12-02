@@ -1,10 +1,9 @@
 #include "types.h"
+#include "save_data.h"
+extern SaveAuctionState *Auction_GetSavedState(void);
 
-extern u8 *Auction_GetSavedState(void);
-
-void Auction_StoreRecordResultBidder(int a, u8 b)
+void Auction_StoreRecordResultBidder(int areaId, u8 bidderId)
 {
-    u8 *p = Auction_GetSavedState();
-    p += a;
-    p[0x14] = b;
+    SaveAuctionState *savedState = Auction_GetSavedState();
+    savedState->areaResultBidderIds[areaId] = bidderId;
 }

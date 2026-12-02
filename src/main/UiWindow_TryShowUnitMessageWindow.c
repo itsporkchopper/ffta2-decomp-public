@@ -30,9 +30,9 @@ typedef struct UiUnitMessageWindowPrefixView {
 } UiUnitMessageWindowPrefixView;
 
 typedef struct UiUnitMessageTransitionPairView { u8 b[16]; } UiUnitMessageTransitionPairView;
-
+struct Obj;
 extern UiUnitMessageTransitionPairView gUiWindowUnitFaceTextVariantZeroTransitionPreset[];
-extern UiUnitMessageWindowPrefixView *UiWindow_FindActiveSharedMessageWindow(void);
+extern struct Obj *UiWindow_FindActiveSharedMessageWindow(s32 sharedWindowId);
 extern UiUnitMessageWindowPrefixView *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 sharedWindowId);
 extern void UiWindow_HideAndOptionallyClearSharedMessageWindow(UiUnitMessageWindowPrefixView *window, s32 clearFaceAndText);
 extern s32 Unit_GetProperty(s32 unitAddress, s32 propertyId);
@@ -59,7 +59,7 @@ s32 UiWindow_TryShowUnitMessageWindow(s32 sharedWindowId, s32 unitAddress, UiUni
     volatile void *hideTransitionDescriptor = 0;
 
     if (unitAddress == 0) return 0;
-    messageWindow = UiWindow_FindActiveSharedMessageWindow();
+    messageWindow = (UiUnitMessageWindowPrefixView *)UiWindow_FindActiveSharedMessageWindow(sharedWindowId);
     if (options == 0 || (messageId = options->messageIdOverride) == 0) messageId = (u16)Unit_GetProperty(unitAddress, 9);
     if (options) extraImagesEnabled = options->extraImagesEnabled; else extraImagesEnabled = 0;
     if (options) textHalfIntensity = options->textHalfIntensity; else textHalfIntensity = 0;

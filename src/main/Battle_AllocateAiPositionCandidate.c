@@ -1,13 +1,11 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x1084]; u32 n; u32 e[1][2]; } L;
-
-u32 *Battle_AllocateAiPositionCandidate(L *l)
+UnitAiPositionCandidate *Battle_AllocateAiPositionCandidate(UnitAiRuntime *aiContext)
 {
-    u32 n = l->n;
-    if (n >= 0x200) {
+    u32 candidateIndex = aiContext->positionCandidateCount;
+    if (candidateIndex >= 0x200) {
         return 0;
     }
-    l->n = n + 1;
-    return l->e[n];
+    aiContext->positionCandidateCount = candidateIndex + 1;
+    return &aiContext->positionCandidates[candidateIndex];
 }

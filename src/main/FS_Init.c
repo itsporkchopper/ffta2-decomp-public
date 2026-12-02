@@ -3,10 +3,10 @@
 extern u32 gFsInitialized;
 extern void FSi_InitRom(u32);
 
-void FS_Init(u32 a)
+void FS_Init(u32 defaultDmaNo)
 {
     if (gFsInitialized == 0) {
         gFsInitialized = 1;
-        FSi_InitRom(a);
+        FSi_InitRom(defaultDmaNo);
     }
 }

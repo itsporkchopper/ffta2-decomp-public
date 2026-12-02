@@ -1,17 +1,18 @@
 #include "types.h"
-extern s32 Unit_GetProperty(s32 a, s32 b);
-extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
-extern s32 Ability_UsesMapObjectPlacementTargeting(s32 a);
-extern void MapCursor_SetMode(s32 a);
-static inline s32 chk(s32 a)
+#include "unit.h"
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 unit);
+extern s32 Ability_UsesMapObjectPlacementTargeting(s32 abilityId);
+extern void MapCursor_SetMode(s32 mode);
+static inline s32 chk(s32 unit)
 {
-    return (Unit_GetProperty(a, 8) & 1) != 0;
+    return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0;
 }
-void MapCursor_SetModeForAbility(s32 a, s32 b, s32 c)
+void MapCursor_SetModeForAbility(s32 inputPolicyUnit, s32 abilityId, s32 requestedMode)
 {
-    if (chk(a) && Battle_UsesAutomaticUnitCommandInput(a) != 0 && Ability_UsesMapObjectPlacementTargeting(b) != 0) {
+    if (chk(inputPolicyUnit) && Battle_UsesAutomaticUnitCommandInput(inputPolicyUnit) != 0 && Ability_UsesMapObjectPlacementTargeting(abilityId) != 0) {
         MapCursor_SetMode(0);
         return;
     }
-    MapCursor_SetMode(c);
+    MapCursor_SetMode(requestedMode);
 }

@@ -1,16 +1,16 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern BOOL UiWindow_IsRequestComplete(void);
-extern void UiWindow_DestroyRequest(u32 a);
+extern BOOL UiWindow_IsRequestComplete(u8 *requestAddress);
+extern void UiWindow_DestroyRequest(void *request);
 
-void MenuWidget_DestroyCompletedGridEntryMessageRequest(u8 *p)
+void MenuWidget_DestroyCompletedGridEntryMessageRequest(MenuWidgetEntryGrid *grid)
 {
-    if (*(u32 *)(p + 0x728) == 0) {
+    if (grid->entryMessageRequest == 0) {
         return;
     }
-    if (UiWindow_IsRequestComplete() == 0) {
+    if (UiWindow_IsRequestComplete(grid->entryMessageRequest) == 0) {
         return;
     }
-    UiWindow_DestroyRequest(*(u32 *)(p + 0x728));
-    *(u32 *)(p + 0x728) = 0;
+    UiWindow_DestroyRequest(grid->entryMessageRequest);
+    grid->entryMessageRequest = 0;
 }

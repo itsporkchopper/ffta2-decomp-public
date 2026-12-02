@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptSetDropItemWorldPositionArgumentFormat[];
 typedef struct { u8 pad[0x10]; u16 worldX, worldHeight, worldZ; } DropItemInstanceAccess;
 s32 BattleScriptNative_SetDropItemWorldPosition(void *vm, u32 functionId)

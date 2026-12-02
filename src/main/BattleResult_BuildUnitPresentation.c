@@ -1,4 +1,6 @@
-#include "types.h"
+#include "ability_data.h"
+#include "battle_context.h"
+#include "battle_action.h"
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -9,14 +11,11 @@ extern s32 BattleResult_UsesBasicAttackResourceRecovery(u32 abilityId, u32 weapo
 extern s16 BattleCalc_CallFunction(void *calculationContext, u32 programClassIndex, u32 functionIndex, const void *argumentFormat, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern void MI_CpuCopy8(void *source, void *destination, u32 byteCount);
 extern u32 BattleResult_GetOutcomeFlags(void *effectResults, s32 effectResultCount);
-typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
-extern CB *AbilityData_GetRecord(u32 abilityId);
 extern s32 Unit_GetDataProperty(u32 unit, u32 propertyId);
 extern s32 BattleScript_CallUnitPresentationFallbackHook(void *entryScriptContext, u32 sourceUnit, u32 presentationUnit, u32 abilityId);
 extern const u8 gBattleResultFirstValueChannelOperationArgumentFormat[];
 extern const u8 gBattleResultSecondValueChannelOperationArgumentFormat[];
 
-typedef struct { u8 valueChannel; u8 valueOperation; s16 valueMagnitude; } UnitPresentationValueEntry;
 typedef struct {
     u32 outcomeFlags;
     u32 hitChancePercent;
@@ -26,19 +25,8 @@ typedef struct {
     u32 w1c[3];
     struct { u32 pad0 : 4; u32 selfEffectRecord : 1; u32 pad5 : 5; u32 b10 : 1; u32 b11 : 1; } effectIndexAndFlags;
 } UnitPresentationEffectResultView;
-typedef struct { u16 valueEntryCount : 8; u16 hi : 8; } UnitPresentationValueCountBitsView;
-typedef struct {
-    u32 outcomeFlags;
-    u16 presentationFlags;
-    u16 weaponId;
-    u16 valueCountAndFlags;
-    u16 presentationAnimationId;
-    UnitPresentationValueEntry valueEntries[4];
-    u32 w1c[3];
-    u32 w28[3];
-} UnitPresentationPrefixView;
 
-void BattleResult_BuildUnitPresentation(u8 *battleContext, UnitPresentationPrefixView *presentationOut, UnitPresentationEffectResultView *effectResults, s32 effectResultCount, u16 resultAnimationId, u16 emptyResultAnimationId, u32 selfEffectPass, u32 secondaryPresentationPhase, u32 sourceUnit, u32 presentationUnit, u16 weaponItemId, u32 abilityId, u16 commandId, u32 stateChangeAndFollowupContext, u32 fallbackHookEnabled)
+void BattleResult_BuildUnitPresentation(BattleContext *battleContext, BattleUnitResultStep *presentationOut, UnitPresentationEffectResultView *effectResults, s32 effectResultCount, u16 resultAnimationId, u16 emptyResultAnimationId, u32 selfEffectPass, u32 secondaryPresentationPhase, u32 sourceUnit, u32 presentationUnit, u16 weaponItemId, u32 abilityId, u16 commandId, u32 stateChangeAndFollowupContext, u32 fallbackHookEnabled)
 {
     s32 effectResultIndex;
     s32 phaseSearchIndex;
@@ -48,7 +36,7 @@ void BattleResult_BuildUnitPresentation(u8 *battleContext, UnitPresentationPrefi
     s32 suppressResultAnimation = 0;
     UnitPresentationEffectResultView *effectResult;
     u32 aggregateOutcomeFlags;
-    CB *abilityRecord;
+    AbilityDataRecord *abilityRecord;
     s32 valueEntryIndex;
     u32 flagWordIndex;
 
@@ -96,33 +84,33 @@ body:
     }
     if (effectResult->outcomeFlags & 0x4000) presentationOut->presentationFlags |= 0x8000;
     if (effectResult->outcomeFlags & 0xc) {
-        presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueMagnitude = effectResult->effectValue;
-        if (effectResult->outcomeFlags & 1) presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueOperation = 1;
-        else presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueOperation = 2;
-        if ((effectResult->outcomeFlags & 4) && (effectResult->outcomeFlags & 8)) presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueChannel = 2;
-        else if (effectResult->outcomeFlags & 4) presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueChannel = 1;
-        else if (effectResult->outcomeFlags & 8) presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueChannel = 2;
-        valueEntryIndex = ((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount;
-        if (presentationOut->valueEntries[valueEntryIndex].valueMagnitude < 0) valueIsNegative = 1;
+        presentationOut->values[presentationOut->valueCount].valueMagnitude = effectResult->effectValue;
+        if (effectResult->outcomeFlags & 1) presentationOut->values[presentationOut->valueCount].valueOperation = 1;
+        else presentationOut->values[presentationOut->valueCount].valueOperation = 2;
+        if ((effectResult->outcomeFlags & 4) && (effectResult->outcomeFlags & 8)) presentationOut->values[presentationOut->valueCount].valueChannel = 2;
+        else if (effectResult->outcomeFlags & 4) presentationOut->values[presentationOut->valueCount].valueChannel = 1;
+        else if (effectResult->outcomeFlags & 8) presentationOut->values[presentationOut->valueCount].valueChannel = 2;
+        valueEntryIndex = presentationOut->valueCount;
+        if (presentationOut->values[valueEntryIndex].valueMagnitude < 0) valueIsNegative = 1;
         if (valueIsNegative != 0) {
-            switch (presentationOut->valueEntries[valueEntryIndex].valueOperation) {
-            case 1: presentationOut->valueEntries[valueEntryIndex].valueOperation = 2; break;
-            case 2: presentationOut->valueEntries[valueEntryIndex].valueOperation = 1; break;
+            switch (presentationOut->values[valueEntryIndex].valueOperation) {
+            case 1: presentationOut->values[valueEntryIndex].valueOperation = 2; break;
+            case 2: presentationOut->values[valueEntryIndex].valueOperation = 1; break;
             }
-            valueEntryIndex = ((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount;
-            presentationOut->valueEntries[valueEntryIndex].valueMagnitude = abs(presentationOut->valueEntries[valueEntryIndex].valueMagnitude);
+            valueEntryIndex = presentationOut->valueCount;
+            presentationOut->values[valueEntryIndex].valueMagnitude = abs(presentationOut->values[valueEntryIndex].valueMagnitude);
         }
         if (commandId == 0 && sourceUnit != 0 && BattleResult_UsesBasicAttackResourceRecovery(abilityId, weaponItemId) != 0) {
             if (effectResult->outcomeFlags & 4) {
-                BattleCalc_CallFunction(battleContext + 0x6c + 0xc400, 0, 0x11, gBattleResultFirstValueChannelOperationArgumentFormat, presentationUnit, sourceUnit, 0x31f, 0, abs(presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueMagnitude));
+                BattleCalc_CallFunction((u8 *)&battleContext->calcRuntime, 0, 0x11, gBattleResultFirstValueChannelOperationArgumentFormat, presentationUnit, sourceUnit, 0x31f, 0, abs(presentationOut->values[presentationOut->valueCount].valueMagnitude));
                 presentationOut->valueCountAndFlags |= 0x200;
             }
             if (effectResult->outcomeFlags & 8) {
-                BattleCalc_CallFunction(battleContext + 0x6c + 0xc400, 0, 0x12, gBattleResultSecondValueChannelOperationArgumentFormat, presentationUnit, sourceUnit, 0x31f, 0, abs(presentationOut->valueEntries[((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount].valueMagnitude));
+                BattleCalc_CallFunction((u8 *)&battleContext->calcRuntime, 0, 0x12, gBattleResultSecondValueChannelOperationArgumentFormat, presentationUnit, sourceUnit, 0x31f, 0, abs(presentationOut->values[presentationOut->valueCount].valueMagnitude));
                 presentationOut->valueCountAndFlags |= 0x200;
             }
         }
-        ((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount = ((UnitPresentationValueCountBitsView *)&presentationOut->valueCountAndFlags)->valueEntryCount + 1;
+        presentationOut->valueCount = presentationOut->valueCount + 1;
     }
     if (effectResult->outcomeFlags & 1) presentationOut->presentationFlags |= 2;
     if (effectResult->outcomeFlags & 2) presentationOut->presentationFlags |= 4;
@@ -132,20 +120,20 @@ body:
     if (effectResult->outcomeFlags & 0x800) presentationOut->presentationFlags |= 0x2000;
     if (effectResult->outcomeFlags & 0x20) presentationOut->presentationFlags |= 0x20;
     if (effectResultIndex == 0) {
-        MI_CpuCopy8(effectResult->w1c, presentationOut->w28, 0xc);
-        MI_CpuCopy8(effectResult->w10, presentationOut->w1c, 0xc);
+        MI_CpuCopy8(effectResult->w1c, presentationOut->unitFlagAdditionBits, 0xc);
+        MI_CpuCopy8(effectResult->w10, presentationOut->unitFlagRemovalBits, 0xc);
     } else {
         flagWordIndex = 0;
         goto m1;
     mb1:
-        presentationOut->w28[flagWordIndex] |= effectResult->w1c[flagWordIndex];
+        presentationOut->unitFlagAdditionBits[flagWordIndex] |= effectResult->w1c[flagWordIndex];
         flagWordIndex++;
     m1:
         if (flagWordIndex < 3) goto mb1;
         flagWordIndex = 0;
         goto m2;
     mb2:
-        presentationOut->w1c[flagWordIndex] |= effectResult->w10[flagWordIndex];
+        presentationOut->unitFlagRemovalBits[flagWordIndex] |= effectResult->w10[flagWordIndex];
         flagWordIndex++;
     m2:
         if (flagWordIndex < 3) goto mb2;
@@ -166,7 +154,7 @@ done:
                 presentationOut->presentationAnimationId = 0x18;
                 if (aggregateOutcomeFlags & 0x40) presentationOut->presentationAnimationId = 3;
             }
-            if (abilityRecord->b2 == 0) {
+            if (abilityRecord->flags.bits.flag02 == 0) {
                 if (Unit_GetDataProperty(presentationUnit, 0x8b) != 0) {
                     if (presentationOut->presentationAnimationId == 0x13) presentationOut->presentationAnimationId = 0x18;
                 }
@@ -187,8 +175,8 @@ done:
     presentationOut->presentationAnimationId = emptyResultAnimationId;
     if (flagB != 0) presentationOut->presentationAnimationId = 0x17;
     if (fallbackHookEnabled != 0) {
-        if (BattleScript_CallUnitPresentationFallbackHook(battleContext + 0x94 + 0xc400, sourceUnit, presentationUnit, abilityId) != 0) {
-            *(u32 *)(battleContext + 0xc930) |= 8;
+        if (BattleScript_CallUnitPresentationFallbackHook((u8 *)&battleContext->calcRuntime.lawRuntime, sourceUnit, presentationUnit, abilityId) != 0) {
+            battleContext->battleFlags |= 8;
         }
     }
 }

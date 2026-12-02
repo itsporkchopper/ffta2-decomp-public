@@ -1,17 +1,17 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct FsOverlayInfo {
     u8 pad0[8];
-    u32 f8;
+    u32 imageSize;
     u8 padc[0x10];
-    u32 low : 24;
-    u32 hi : 8;
-} O;
+    u32 compressedSize : 24;
+    u32 overlayFlags : 8;
+} FsOverlayInfo;
 
-u32 FSi_GetOverlayBinarySize(O *o)
+u32 FSi_GetOverlayBinarySize(FsOverlayInfo *overlayInfo)
 {
-    if (o->hi & 1) {
-        return o->low;
+    if (overlayInfo->overlayFlags & 1) {
+        return overlayInfo->compressedSize;
     }
-    return o->f8;
+    return overlayInfo->imageSize;
 }

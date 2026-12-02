@@ -1,29 +1,29 @@
 #include "types.h"
 
-typedef struct N {
+typedef struct PowerListNode {
     u32 f0;
     u32 f4;
-    struct N *f8;
-} N;
+    struct PowerListNode *next;
+} PowerListNode;
 
-void PMi_AppendList(N **h, N *n)
+void PMi_AppendList(PowerListNode **listHead, PowerListNode *node)
 {
-    N *p;
-    N *q;
-    if (h == 0) {
+    PowerListNode *tail;
+    PowerListNode *following;
+    if (listHead == 0) {
         return;
     }
-    p = *h;
-    if (p == 0) {
-        n->f8 = 0;
-        *h = n;
+    tail = *listHead;
+    if (tail == 0) {
+        node->next = 0;
+        *listHead = node;
         return;
     }
-    q = p->f8;
-    while (q != 0) {
-        p = q;
-        q = q->f8;
+    following = tail->next;
+    while (following != 0) {
+        tail = following;
+        following = following->next;
     }
-    n->f8 = q;
-    p->f8 = n;
+    node->next = following;
+    tail->next = node;
 }

@@ -1,20 +1,9 @@
-#include "types.h"
+#include "obj_window.h"
 
-typedef struct O {
-    u8 pad0[0x274];
-    u8 sub[4];
-    s16 h278;
-    u8 pad27a[2];
-    s32 f27c;
-    s32 f280;
-    u8 pad284[0x38c - 0x284];
-    u32 pad_b : 1;
-    u32 g1 : 1;
-} O;
-extern void Obj_BuildWindowTextPage(O *o, void *sub, s32 a, s32 b, s32 c, s32 d);
+extern void Obj_BuildWindowTextPage(ObjFramedWindow *window, ObjWindowTextState *pageState, s32 sourceText, s32 sourceByteCount, s32 initializeRemainingBuffer, s32 flag);
 
-void Obj_BuildNextFramedWindowTextPage(O *o)
+void Obj_BuildNextFramedWindowTextPage(ObjFramedWindow *window)
 {
-    s32 d = o->f280;
-    Obj_BuildWindowTextPage(o, o->sub, d, o->h278 - (d - o->f27c), 0, o->g1);
+    s32 nextPageCursor = window->text.nextPageCursor;
+    Obj_BuildWindowTextPage(window, &window->text, nextPageCursor, window->text.textByteCount - (nextPageCursor - window->text.textBuffer), 0, window->useHeap8ForGlyphUpload);
 }

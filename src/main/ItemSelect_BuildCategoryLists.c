@@ -4,8 +4,8 @@
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 
-typedef struct { u8 a, b; } Pr;
-typedef struct { Pr p[4]; } L;
+typedef struct { u8 a, b; } ItemSelectCategoryIdPair;
+typedef struct { ItemSelectCategoryIdPair p[4]; } ItemSelectCategoryOrder;
 
 typedef struct {
     u8 categoryId;
@@ -32,14 +32,14 @@ typedef struct {
     ItemSelectSavedCategorySelectionView categoryStates[1];
 } ItemSelectSavedCategoryStatePrefixView;
 
-extern const L gItemSelectCategoryOrder;
+extern const ItemSelectCategoryOrder gItemSelectCategoryOrder;
 extern u32 ItemSelect_CollectOwnedItemsByCategory(u32 categoryId, u16 *itemIdsOut, u32 maximumCount);
 extern void ItemMenu_SortItemIds(void *itemIds, u32 itemCount);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
 void ItemSelect_BuildCategoryLists(ItemSelectBuiltCategoryTablePrefixView *categoryListsOut, s32 unused, u16 *itemIdBuffer, u8 *itemFlagBuffer, ItemSelectSavedCategoryStatePrefixView *savedStateInput)
 {
-    L categoryOrder;
+    ItemSelectCategoryOrder categoryOrder;
     ItemSelectSavedCategoryStatePrefixView *savedSelectionState = savedStateInput;
     ItemSelectBuiltCategoryTablePrefixView *categoryLists = categoryListsOut;
     u32 categoryIndex;
@@ -141,3 +141,5 @@ c4:
 c3:
     if ((s32)categoryIndex < categoryLists->categoryCount) goto b3;
 }
+
+const ItemSelectCategoryOrder gItemSelectCategoryOrder = { { { 1, 2 }, { 3, 4 }, { 5, 6 }, { 7, 8 } } };

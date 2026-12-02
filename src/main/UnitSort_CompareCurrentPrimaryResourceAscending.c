@@ -1,11 +1,13 @@
-#include "types.h"
-extern u32 Unit_GetProperty(u32 v, u32 n);
-s32 UnitSort_CompareCurrentPrimaryResourceAscending(u32 *a, u32 *b)
+#include "battle_unit_sort_comparators.h"
+extern u32 Unit_GetProperty(u32 unit, u32 n);
+s32 UnitSort_CompareCurrentPrimaryResourceAscending(void *firstRecord, void *secondRecord)
 {
-    u32 y = *b;
-    u32 x = Unit_GetProperty(*a, 0x1d);
-    u32 z = Unit_GetProperty(y, 0x1d);
-    if (x < z) return -1;
-    if (x > z) return 1;
+    u32 *firstRecordWords = (u32 *)firstRecord;
+    u32 *secondRecordWords = (u32 *)secondRecord;
+    u32 secondUnit = *secondRecordWords;
+    u32 firstResource = Unit_GetProperty(*firstRecordWords, 0x1d);
+    u32 secondResource = Unit_GetProperty(secondUnit, 0x1d);
+    if (firstResource < secondResource) return -1;
+    if (firstResource > secondResource) return 1;
     return 0;
 }

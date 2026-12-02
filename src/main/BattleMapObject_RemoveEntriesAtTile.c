@@ -4,13 +4,13 @@ typedef struct { u32 f0, f4, f8, fc, f10; } E;
 extern E *BattleMapObject_FindFirstEntryAtTile(void *, u32, u32);
 extern W *BattleMapObject_UnlinkEntry(void *, E *);
 extern void BattleMapObject_TryClearTileData(W *);
-void BattleMapObject_RemoveEntriesAtTile(void *o, u32 b, u32 c)
+void BattleMapObject_RemoveEntriesAtTile(void *mapObjectContext, u32 tileX, u32 tileY)
 {
-    E *e = BattleMapObject_FindFirstEntryAtTile(o, b, c);
+    E *mapObjectEntry = BattleMapObject_FindFirstEntryAtTile(mapObjectContext, tileX, tileY);
     goto cond;
 body:
-    BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(o, e));
-    e = BattleMapObject_FindFirstEntryAtTile(o, b, c);
+    BattleMapObject_TryClearTileData(BattleMapObject_UnlinkEntry(mapObjectContext, mapObjectEntry));
+    mapObjectEntry = BattleMapObject_FindFirstEntryAtTile(mapObjectContext, tileX, tileY);
 cond:
-    if (e != 0) goto body;
+    if (mapObjectEntry != 0) goto body;
 }

@@ -1,21 +1,21 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 extern s32 EventScript_GetSceneMode(void);
 static inline BOOL chk(void) { return EventScript_GetSceneMode() == 0x10; }
-extern void UnitActor_GetRenderPositionByUnit(s32 a, s16 *b);
-extern s32 Unit_GetProperty(s32 a, s32 b);
-extern void BattleVisual_EnqueueUnitIndicator(u8 *a, s16 *b, u16 c, u8 d, u8 e, u8 f);
+extern void UnitActor_GetRenderPositionByUnit(s32 unit, s16 *renderPositionOut);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+extern void BattleVisual_EnqueueUnitIndicator(u8 *displayContext, s16 *positionWords, u16 numericValue, u8 indicatorKind, u8 animationVariantId, u8 displayKey);
 
-void BattleVisual_QueueUnitValueIndicator(s32 a, s32 b, s32 c, s32 d)
+void BattleVisual_QueueUnitValueIndicator(s32 unit, s32 value, s32 c, s32 d)
 {
-    s16 v[4];
-    u8 *g;
-    s32 fc, fd;
+    s16 positionWords[4];
+    BattleContext *battleContext;
+    s32 animationVariantId, indicatorKind;
     if (chk()) return;
-    UnitActor_GetRenderPositionByUnit(a, v);
-    v[1] -= 0x20;
-    fc = (c != 0) ? 1 : 0;
-    fd = (d != 0) ? 1 : 0;
-    g = Battle_GetContext();
-    BattleVisual_EnqueueUnitIndicator(*(u8 **)(g + 0xc000 + 0x924), v, b, fd, fc, Unit_GetProperty(a, 2));
+    UnitActor_GetRenderPositionByUnit(unit, positionWords);
+    positionWords[1] -= 0x20;
+    animationVariantId = (c != 0) ? 1 : 0;
+    indicatorKind = (d != 0) ? 1 : 0;
+    battleContext = Battle_GetContext();
+    BattleVisual_EnqueueUnitIndicator(battleContext->displayRuntime, positionWords, value, indicatorKind, animationVariantId, Unit_GetProperty(unit, 2));
 }

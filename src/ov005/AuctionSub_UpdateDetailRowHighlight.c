@@ -1,68 +1,59 @@
-#include "types.h"
+#include "auction_sub_state.h"
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-
-typedef struct G {
-    u8 pad0[0xb4];
-    u8 fb4[0x14];
-    u32 fc8;
-    void *fcc;
-    u8 padd0[0x3e8 - 0xd0];
-    s32 f3e8;
-} G;
-
-extern G *gAuctionSub;
-extern u8 *Auction_GetSavedState(void);
+#include "save_data.h"
+extern AuctionSubState *gAuctionSub;
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern s32 Auction_GetAssignedBidder(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void MenuGraphics_QueueSubBgTilemapUpdate(void *, s32);
 
-void AuctionSub_UpdateDetailRowHighlight(s32 sel, s32 flag)
+void AuctionSub_UpdateDetailRowHighlight(s32 selectedRow, s32 highlightEnabled)
 {
-    void *h;
+    void *tilemapData;
     s32 i;
-    s32 n;
-    G *g;
-    s32 v;
-    s32 r;
+    s32 row;
+    AuctionSubState *auctionSub;
+    s32 palette;
+    s32 flagMaskOne;
     s32 k;
-    u8 *d;
-    s32 c;
+    SaveAuctionState *savedState;
+    s32 lineupEntry;
 
-    g = gAuctionSub;
-    d = Auction_GetSavedState();
-    n = 0;
-    h = g->fcc;
-    r = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
+    auctionSub = gAuctionSub;
+    savedState = Auction_GetSavedState();
+    row = 0;
+    tilemapData = auctionSub->bg0Tilemap.tilemapData;
+    flagMaskOne = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
     i = 0;
     goto cond;
 body:
-    c = *(s8 *)(d + 0x74 + gAuctionSub->f3e8 * 5 + i);
-    if (c == 0) goto next;
-    v = 8;
-    if (r != 0) {
-        if (*(s8 *)((u8 *)gAuctionSub + i + 0x3d9) != 0) {
-            if (Auction_GetAssignedBidder(c) == 0x20) v = 9;
+    lineupEntry = *((s8 *)savedState->groupLineupAreaIds + gAuctionSub->assignmentGroupIndex * 5 + i);
+    if (lineupEntry == 0) goto next;
+    palette = 8;
+    if (flagMaskOne != 0) {
+        if (gAuctionSub->detailRowHighlighted[i] != 0) {
+            if (Auction_GetAssignedBidder(lineupEntry) == 0x20) palette = 9;
         }
     } else {
-        if (Auction_GetAssignedBidder(c) == 0x20) v = 9;
+        if (Auction_GetAssignedBidder(lineupEntry) == 0x20) palette = 9;
     }
-    AuctionSub_SetDetailRowPalette(h, n, v);
-    if (flag != 0) {
-        if (sel == i) {
-            AuctionSub_SetDetailRowPalette(h, n, 0xb);
+    AuctionSub_SetDetailRowPalette(tilemapData, row, palette);
+    if (highlightEnabled != 0) {
+        if (selectedRow == i) {
+            AuctionSub_SetDetailRowPalette(tilemapData, row, 0xb);
         }
     }
-    n++;
+    row++;
 next:
     i++;
 cond:
     if (i < 5) goto body;
-    if (g->fc8 == 0) {
-        MenuGraphics_QueueSubBgTilemap(g->fb4, 0);
+    if (auctionSub->bg0Tilemap.tilemapByteCount == 0) {
+        MenuGraphics_QueueSubBgTilemap(&auctionSub->bg0Tilemap, 0);
         return;
     }
-    MenuGraphics_QueueSubBgTilemapUpdate(g->fb4, 0);
+    MenuGraphics_QueueSubBgTilemapUpdate(&auctionSub->bg0Tilemap, 0);
 }

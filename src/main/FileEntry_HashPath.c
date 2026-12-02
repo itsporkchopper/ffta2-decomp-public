@@ -1,12 +1,12 @@
 #include "types.h"
 
-u32 FileEntry_HashPath(char *s, u32 mask)
+u32 FileEntry_HashPath(char *path, u32 mask)
 {
-    s32 h = *s++;
+    s32 hash = *path++;
     goto cond;
 body:
-    h = 37 * h + *s++;
+    hash = 37 * hash + *path++;
 cond:
-    if (*s != 0) goto body;
-    return h & (mask - 1);
+    if (*path != 0) goto body;
+    return hash & (mask - 1);
 }

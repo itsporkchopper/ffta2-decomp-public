@@ -1,19 +1,17 @@
-#include "types.h"
-typedef struct N { struct N *next; } N;
-extern struct { N *f0; u32 f4; N *f8; } gSndCommandState;
+#include "snd_command_state.h"
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 u32 SND_CountFreeCommand(void) {
-    u32 n;
-    u32 s;
-    N *p;
-    s = OS_DisableInterrupts();
-    n = 0;
-    p = gSndCommandState.f0;
-    while (p != 0) {
-        p = p->next;
-        n++;
+    u32 count;
+    u32 interruptState;
+    SndCommandSlot *command;
+    interruptState = OS_DisableInterrupts();
+    count = 0;
+    command = gSndCommandState.freeListHead;
+    while (command != 0) {
+        command = command->next;
+        count++;
     }
-    OS_RestoreInterrupts(s);
-    return n;
+    OS_RestoreInterrupts(interruptState);
+    return count;
 }

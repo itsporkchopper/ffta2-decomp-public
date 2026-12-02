@@ -6,14 +6,14 @@ typedef struct {
     s16 exp;
     u8 length;
     char text[36];
-} Dec;
+} DecimalAsciiView;
 
-void MslDecimal_RoundAsciiDigits(Dec *dec, s32 new_length)
+void MslDecimal_RoundAsciiDigits(DecimalAsciiView *dec, s32 new_length)
 {
-    char c;
-    char *p;
+    char digit;
+    char *digitCursor;
     s32 carry;
-    char *t;
+    char *text;
     s32 len;
 
     if (new_length < 0) {
@@ -27,30 +27,30 @@ zero:
     if (new_length >= len) {
         return;
     }
-    t = dec->text;
-    p = t + new_length + 1;
-    c = *--p - '0';
-    if (c == 5) {
-        char *q = t + len;
+    text = dec->text;
+    digitCursor = text + new_length + 1;
+    digit = *--digitCursor - '0';
+    if (digit == 5) {
+        char *tailCursor = text + len;
         do {
-            q--;
-        } while (q > p && *q == '0');
-        if (q == p) {
-            carry = p[-1] & 1;
+            tailCursor--;
+        } while (tailCursor > digitCursor && *tailCursor == '0');
+        if (tailCursor == digitCursor) {
+            carry = digitCursor[-1] & 1;
         } else {
             carry = 1;
         }
     } else {
-        carry = c > 5;
+        carry = digit > 5;
     }
     if (new_length != 0) {
         do {
-            c = *--p - '0' + carry;
-            carry = c > 9;
-            if (carry != 0 || c == 0) {
+            digit = *--digitCursor - '0' + carry;
+            carry = digit > 9;
+            if (carry != 0 || digit == 0) {
                 new_length--;
             } else {
-                *p = c + '0';
+                *digitCursor = digit + '0';
                 break;
             }
         } while (new_length != 0);

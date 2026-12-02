@@ -1,22 +1,21 @@
-#include "types.h"
+#include "task.h"
 
-extern void Task_Kill(void);
-extern void Scene_SetMenuTaskHandle(s32);
-extern void CharaMake_StateStep(void);
+extern void Scene_SetMenuTaskHandle(s32 menuTaskHandle);
+extern void CharaMake_StateStep(u32 *task);
 
-void CharaMake_RunTask(u8 *o)
+void CharaMake_RunTask(TaskRecord *task)
 {
-    switch (*(s32 *)(o + 8)) {
+    switch ((s32)task->context) {
     case 0:
-        *(s32 *)(o + 8) = 3;
+        task->context = (void *)3;
         break;
     case 1:
-        *(s32 *)(o + 8) = 2;
-        Task_Kill();
+        task->context = (void *)2;
+        Task_Kill(task);
         Scene_SetMenuTaskHandle(0);
         break;
     default:
-        CharaMake_StateStep();
+        CharaMake_StateStep((u32 *)task);
         break;
     }
 }

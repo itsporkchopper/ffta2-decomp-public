@@ -1,23 +1,19 @@
-#include "types.h"
+#include "efx_packed_resource.h"
+#include "efx_resource_relocation_scratch.h"
+#include "efx_node.h"
 
-typedef struct G { u8 **resourceTable; } G;
-typedef struct Sr { u16 resourceId; s8 kindSelector; u8 pad; u8 payload[1]; } Sr;
-extern G *gEfxCurrentNodeResourceTableSlot;
-extern u8 *gEfxResourceRelocationBaseScratch;
-extern u8 *EfxNodeResource_Allocate(u32 idx, u8 b, s32 size);
-extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
-extern void EfxNodeResource_RelocateByKind(u8 *a, u8 *b);
-extern void EfxNode_ReplaceResourcePointers(u8 *a, u8 *b);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
+extern void EfxNode_ReplaceResourcePointers(void *oldResource, void *newResource);
 
-u8 *EfxNodeResource_Copy(Sr *packedRecord, s32 payloadBytes)
+u8 *EfxNodeResource_Copy(EfxPackedResourceHeader *packedRecord, s32 payloadBytes)
 {
-    u8 *old = gEfxCurrentNodeResourceTableSlot->resourceTable[packedRecord->resourceId];
+    EfxNodeResource *oldResource = gEfxCurrentNodeResourceTableSlot->resources[packedRecord->resourceId];
     u8 *payload;
-    u8 *resource = EfxNodeResource_Allocate(packedRecord->resourceId, packedRecord->kindSelector, payloadBytes);
+    EfxNodeResource *resource = EfxNodeResource_Allocate(packedRecord->resourceId, (u8)packedRecord->kindSelector, payloadBytes);
     if (resource == 0) return 0;
-    MI_CpuCopy8(packedRecord->payload, resource, payloadBytes);
-    EfxNodeResource_RelocateByKind(resource, resource + (u32)gEfxResourceRelocationBaseScratch);
-    payload = packedRecord->payload;
-    if (old != 0) EfxNode_ReplaceResourcePointers(old, resource);
+    MI_CpuCopy8(packedRecord + 1, resource, payloadBytes);
+    EfxNodeResource_RelocateByKind(resource, (s32)((u32)resource + gEfxResourceRelocationBaseScratch.relocationBase));
+    payload = (u8 *)(packedRecord + 1);
+    if (oldResource != 0) EfxNode_ReplaceResourcePointers(oldResource, resource);
     return payload + payloadBytes;
 }

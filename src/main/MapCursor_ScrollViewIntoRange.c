@@ -1,6 +1,5 @@
-#include "types.h"
+#include "map_projection.h"
 extern void Map_GetViewPosition(s16 *x, s16 *y);
-extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern void Map_SetViewPosition(s32 x, s32 y);
 void MapCursor_ScrollViewIntoRange(u8 *cursor) {
     s16 viewX, viewY, projectedX, projectedY, projectedZ;

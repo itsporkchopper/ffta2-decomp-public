@@ -1,43 +1,43 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0;
+    u32 faceTextureHandle;
     u8 b4;
     u8 pad5[3];
-    s32 flag : 1;
+    s32 pending : 1;
     s32 rest : 31;
-} E;
+} UnitFaceTextureSlot;
 
 typedef struct {
     u8 pad[0x7c];
-    E e[2];
-} S;
+    UnitFaceTextureSlot slots[2];
+} UnitFaceTextureSlotTable;
 
 typedef struct {
     u8 pad[0x24];
-    S *f24;
-} G;
+    UnitFaceTextureSlotTable *faceTextureSlotTable;
+} UiWindowsFaceTextureView;
 
-extern G gUiWindows;
+extern UiWindowsFaceTextureView gUiWindows;
 
 #pragma opt_strength_reduction off
-s32 UiWindow_IsUnitFaceTexturePending(u32 id)
+s32 UiWindow_IsUnitFaceTexturePending(u32 faceTextureHandle)
 {
     s32 i;
-    E *e;
+    UnitFaceTextureSlot *slot;
 
-    if (gUiWindows.f24 == 0) {
+    if (gUiWindows.faceTextureSlotTable == 0) {
         return 0;
     }
-    if (id == 0) {
+    if (faceTextureHandle == 0) {
         return 0;
     }
     i = 0;
     goto c;
 b:
-    e = &gUiWindows.f24->e[i];
-    if (id == e->f0) {
-        return e->flag;
+    slot = &gUiWindows.faceTextureSlotTable->slots[i];
+    if (faceTextureHandle == slot->faceTextureHandle) {
+        return slot->pending;
     }
     i++;
 c:

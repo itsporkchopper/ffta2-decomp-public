@@ -1,87 +1,74 @@
-#include "types.h"
+#include "auction_data.h"
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#include "save_data.h"
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    u8 pad4[4];
-    u8 b8, b9, ba, bb;
-} E;
-
-typedef struct {
-    u8 pad0[0x74];
-    u8 tab[8][5];
-} G;
-
-extern G *Auction_GetSavedState(void);
-extern s32 Auction_TestMappedAssignmentGroupFlag(u32);
+extern SaveAuctionState *Auction_GetSavedState(void);
+extern u32 Auction_TestMappedAssignmentGroupFlag(u32 groupOrAssignmentSelector);
 extern u32 EventScript_GetSavedEventState(void);
 extern s32 Auction_GetAssignmentGroupIndex(u32);
-extern E *Auction_GetAssignmentGroupData(s32);
 extern s32 WorldMap_IsAreaEntryEnabled(s32);
 
-void WorldMap_RefreshAuctionLineup(u32 a0)
+void WorldMap_RefreshAuctionLineup(u32 assignmentSelector)
 {
-    u32 a = a0;
-    s32 sel;
-    E *e;
-    u32 n;
-    G *g;
+    u32 a = assignmentSelector;
+    s32 assignmentGroupIndex;
+    AuctionAssignmentGroupData *assignmentGroup;
+    u32 savedEventState;
+    SaveAuctionState *savedState;
     s32 i;
     s32 j;
     s32 z;
 
-    g = Auction_GetSavedState();
-    if (Auction_TestMappedAssignmentGroupFlag(a0) != 0) return;
-    n = EventScript_GetSavedEventState();
-    sel = Auction_GetAssignmentGroupIndex(a0);
+    savedState = Auction_GetSavedState();
+    if (Auction_TestMappedAssignmentGroupFlag(assignmentSelector) != 0) return;
+    savedEventState = EventScript_GetSavedEventState();
+    assignmentGroupIndex = Auction_GetAssignmentGroupIndex(assignmentSelector);
     i = 0;
     goto c4;
 b4:
     a = 0;
-    e = Auction_GetAssignmentGroupData(i);
-    if (i == sel) {
-        if (e->h2 != 0) {
-            if (n >= e->h2) a = 1;
+    assignmentGroup = Auction_GetAssignmentGroupData(i);
+    if (i == assignmentGroupIndex) {
+        if (assignmentGroup->minEventState != 0) {
+            if (savedEventState >= assignmentGroup->minEventState) a = 1;
         }
-        if (e->b1 != 0) {
-            if (WorldMap_IsAreaEntryEnabled(e->b1) != 0) a = 1;
+        if (assignmentGroup->requiredAreaId != 0) {
+            if (WorldMap_IsAreaEntryEnabled(assignmentGroup->requiredAreaId) != 0) a = 1;
         }
         if (a != 0) {
             z = 0;
             j = 0;
             goto c3;
         b3:
-            g->tab[i][j] = z;
+            savedState->groupLineupAreaIds[i][j] = z;
             j++;
         c3:
             if (j < 5) goto b3;
             a = 0;
-            if (e->b8 != 0) {
-                if (WorldMap_IsAreaEntryEnabled(e->b8) != 0) {
-                    g->tab[i][0] = e->b8;
+            if (assignmentGroup->linkedAreaIds[0] != 0) {
+                if (WorldMap_IsAreaEntryEnabled(assignmentGroup->linkedAreaIds[0]) != 0) {
+                    savedState->groupLineupAreaIds[i][0] = assignmentGroup->linkedAreaIds[0];
                     a++;
                 }
             }
-            if (e->b9 != 0) {
-                if (WorldMap_IsAreaEntryEnabled(e->b9) != 0) {
-                    g->tab[i][a] = e->b9;
+            if (assignmentGroup->linkedAreaIds[1] != 0) {
+                if (WorldMap_IsAreaEntryEnabled(assignmentGroup->linkedAreaIds[1]) != 0) {
+                    savedState->groupLineupAreaIds[i][a] = assignmentGroup->linkedAreaIds[1];
                     a++;
                 }
             }
-            if (e->ba != 0) {
-                if (WorldMap_IsAreaEntryEnabled(e->ba) != 0) {
-                    g->tab[i][a] = e->ba;
+            if (assignmentGroup->linkedAreaIds[2] != 0) {
+                if (WorldMap_IsAreaEntryEnabled(assignmentGroup->linkedAreaIds[2]) != 0) {
+                    savedState->groupLineupAreaIds[i][a] = assignmentGroup->linkedAreaIds[2];
                     a++;
                 }
             }
-            if (e->bb != 0) {
-                if (WorldMap_IsAreaEntryEnabled(e->bb) != 0) {
-                    g->tab[i][a] = e->bb;
+            if (assignmentGroup->linkedAreaIds[3] != 0) {
+                if (WorldMap_IsAreaEntryEnabled(assignmentGroup->linkedAreaIds[3]) != 0) {
+                    savedState->groupLineupAreaIds[i][a] = assignmentGroup->linkedAreaIds[3];
                 }
             }
         }

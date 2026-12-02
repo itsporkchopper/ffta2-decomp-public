@@ -1,37 +1,36 @@
-#include "types.h"
+#include "auction_state.h"
 #pragma opt_lifetimes off
 
-typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G gAuction[];
+extern AuctionControl gAuction;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void UiTexture_DrawTexturedQuad(u32 a, void *b, u32 c, s32 flag);
+extern void UiTexture_DrawTexturedQuad(u32 texture, void *drawParameters, u32 drawContext, s32 flag);
 
 typedef struct {
     u32 a;
-    u32 b;
-    u16 c, d, e, f, g, h, i, j, k;
-    u8 l, m, n, o;
-} S;
+    u32 depthValue;
+    u16 positionX, positionY, width, height, textureStartS, textureStartT, textureWidth, textureHeight, colorBgr555;
+    u8 polygonId, polygonAlpha, colorIntensity, paletteBankIndex;
+} UiTextureQuadDrawParameters;
 
-void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 p, s32 n)
+void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 depthOffset, s32 cellIndex)
 {
-    S s;
-    u32 r4;
-    if (*(u32 *)(gAuction[0].q + 0x4c) == 0) return;
-    r4 = *(u32 *)(self + 0x44);
-    MI_CpuFill8(&s, 0, 0x20);
-    s.m = 0x1f;
-    s.n = 0x1f;
-    s.k = 0x7fff;
-    s.l = 1;
-    s.h = 0x20;
-    s.g = (u32)n * 0x18;
-    s.i = 0x18;
-    s.j = 0x18;
-    s.e = 0x18;
-    s.f = 0x18;
-    s.c = x;
-    s.d = y;
-    s.b = p;
-    UiTexture_DrawTexturedQuad(*(u32 *)(gAuction[0].q + 0x4c), &s, r4, 1);
+    UiTextureQuadDrawParameters drawParameters;
+    u32 drawContext;
+    if (gAuction.runtime->textures[3] == 0) return;
+    drawContext = *(u32 *)(self + 0x44);
+    MI_CpuFill8(&drawParameters, 0, 0x20);
+    drawParameters.polygonAlpha = 0x1f;
+    drawParameters.colorIntensity = 0x1f;
+    drawParameters.colorBgr555 = 0x7fff;
+    drawParameters.polygonId = 1;
+    drawParameters.textureStartT = 0x20;
+    drawParameters.textureStartS = (u32)cellIndex * 0x18;
+    drawParameters.textureWidth = 0x18;
+    drawParameters.textureHeight = 0x18;
+    drawParameters.width = 0x18;
+    drawParameters.height = 0x18;
+    drawParameters.positionX = x;
+    drawParameters.positionY = y;
+    drawParameters.depthValue = depthOffset;
+    UiTexture_DrawTexturedQuad(gAuction.runtime->textures[3], &drawParameters, drawContext, 1);
 }

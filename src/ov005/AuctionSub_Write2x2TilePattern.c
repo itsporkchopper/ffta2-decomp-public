@@ -1,12 +1,12 @@
 #include "types.h"
 #pragma opt_common_subs off
 
-void AuctionSub_Write2x2TilePattern(u16 *buf, s32 a, s32 b, s32 n, s32 pal)
+void AuctionSub_Write2x2TilePattern(u16 *tilemap, s32 tileX, s32 tileY, s32 patternIndex, s32 paletteBank)
 {
-    s32 i = a + b * 32; s32 base = n * 4 + 0x300; u16 *p;
-    p = (u16 *)((u8 *)buf + i * 2);
-    *p = base | (pal << 12);
-    p[1] = (base + 1) | (pal << 12); p[32] = (base + 2) | (pal << 12); p[33] = (base + 3) | (pal << 12);
+    s32 entryIndex = tileX + tileY * 32; s32 baseTileIndex = patternIndex * 4 + 0x300; u16 *entries;
+    entries = (u16 *)((u8 *)tilemap + entryIndex * 2);
+    *entries = baseTileIndex | (paletteBank << 12);
+    entries[1] = (baseTileIndex + 1) | (paletteBank << 12); entries[32] = (baseTileIndex + 2) | (paletteBank << 12); entries[33] = (baseTileIndex + 3) | (paletteBank << 12);
 }
 
 #pragma opt_common_subs reset

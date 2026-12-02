@@ -1,9 +1,8 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
-u8 Unit_GetSavedBattleSlotDirection(u32 i)
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+u8 Unit_GetSavedBattleSlotDirection(u32 battleSlotIndex)
 {
-    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x1d8;
-    u8 *q = p + 0x1400;
-    if (i >= 0x12) i = 0x11;
-    return q[i];
+    u8 *directions = SaveData_GetSecondaryBlockThunk()->battleSlotDirections;
+    if (battleSlotIndex >= 0x12) battleSlotIndex = 0x11;
+    return directions[battleSlotIndex];
 }

@@ -1,21 +1,20 @@
-#include "types.h"
-typedef struct N { struct N *next; u8 pad[0xc]; s32 f10; s32 f14; } N;
-extern N *Battle_GetCurrentAiActionList(void *);
-extern void Battle_NormalizeAiActionCandidateScores(void *);
-extern s32 Battle_GetMaxAiActionScoreOrZero(void *);
-s32 Battle_PromoteAiActionCandidatesForUnit(void *a, s32 key, s32 flag)
+#include "battle_action.h"
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
+extern void Battle_NormalizeAiActionCandidateScores(UnitAiRuntime *aiContext);
+extern s32 Battle_GetMaxAiActionScoreOrZero(UnitAiRuntime *aiContext);
+s32 Battle_PromoteAiActionCandidatesForUnit(UnitAiRuntime *aiContext, s32 targetUnit, s32 normalizeScores)
 {
-    N *n; s32 m; s32 cnt = 0;
-    if (flag != 0) Battle_NormalizeAiActionCandidateScores(a);
-    m = Battle_GetMaxAiActionScoreOrZero(a); n = Battle_GetCurrentAiActionList(a)->next;
+    AiActionCandidate *actionCandidate; s32 maxScore; s32 promotedCandidateCount = 0;
+    if (normalizeScores != 0) Battle_NormalizeAiActionCandidateScores(aiContext);
+    maxScore = Battle_GetMaxAiActionScoreOrZero(aiContext); actionCandidate = Battle_GetCurrentAiActionList(aiContext)->head;
     goto cond;
 body:
-    if (n->f10 == key && n->f14 > 0) {
-        n->f14 = n->f14 + m + 1;
-        cnt++;
+    if (actionCandidate->targetUnit == targetUnit && actionCandidate->score > 0) {
+        actionCandidate->score = actionCandidate->score + maxScore + 1;
+        promotedCandidateCount++;
     }
-    n = n->next;
+    actionCandidate = actionCandidate->next;
 cond:
-    if (n != 0) goto body;
-    return cnt;
+    if (actionCandidate != 0) goto body;
+    return promotedCandidateCount;
 }

@@ -1,19 +1,20 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 
 #pragma opt_strength_reduction off
-void AuctionSub_DeactivateMatchingSprites(s32 a)
+void AuctionSub_DeactivateMatchingSprites(s32 spriteGroupId)
 {
     int i = 0;
     u8 z = 0;
     goto cond;
 body:
     {
-        u8 *e = (u8 *)(i * 10) + (u32)gAuctionSub;
+        /* the state block shifted by i sprite entries, so spriteEntries[0] is entry i */
+        AuctionSubState *e = (AuctionSubState *)((u8 *)(i * 10) + (u32)gAuctionSub);
         i++;
-        if (a == *(s16 *)(e + 0x1b8)) {
-            *(e + 0x1b0) = z;
+        if (spriteGroupId == e->spriteEntries[0].groupId) {
+            e->spriteEntries[0].active = z;
         }
     }
 cond:

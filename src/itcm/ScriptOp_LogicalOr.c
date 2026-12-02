@@ -1,13 +1,11 @@
-#include "types.h"
-typedef struct { u8 kind; s32 val; } Out;
-typedef union { s32 i; float f; } Val;
+#include "script_vm.h"
 
-void ScriptOp_LogicalOr(Out *o, int mode, volatile Val a, volatile Val b) {
+void ScriptOp_LogicalOr(ScriptVmOperand *o, int mode, volatile ScriptVmValue a, volatile ScriptVmValue b) {
     if (mode != 2) {
         o->kind = 0;
-        o->val = a.i || b.i;
+        o->value = a.i || b.i;
     } else {
         o->kind = 0;
-        o->val = a.f || b.f;
+        o->value = a.f || b.f;
     }
 }

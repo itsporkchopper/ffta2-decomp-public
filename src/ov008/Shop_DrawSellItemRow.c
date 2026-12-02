@@ -1,11 +1,11 @@
-#include "types.h"
+#include "item_data.h"
+#include "ui_list.h"
 
-typedef struct { u8 pad[0x9e]; s16 columnCount; u8 pad1[2]; s16 cursorColumn; s16 cursorRow; s16 scrollRow; s16 scrollColumn; } ShopSellRowListSelectionPrefixView;
 typedef struct { u32 a; u32 b; u32 flagsAndWeights; } ShopSellRowElementPrefixView;
 typedef struct { u32 a; u8 *shopRuntime; } ShopSellRowGlobalPrefixView;
 typedef struct {
     u8 pad[0x88];
-    ShopSellRowListSelectionPrefixView *itemList;
+    UiList *itemList;
     u8 pad1[4];
     u32 *rowIconBufferAddresses;
     u8 pad2[4];
@@ -16,13 +16,12 @@ typedef struct {
     u32 sellPriceElement;
     ShopSellRowElementPrefixView *itemNameTextElement;
     u32 iconImageElement;
-    ShopSellRowElementPrefixView *wb4;
-    ShopSellRowElementPrefixView *wb8;
-    ShopSellRowElementPrefixView *wbc;
+    ShopSellRowElementPrefixView *firstRankElement;
+    ShopSellRowElementPrefixView *secondRankElement;
+    ShopSellRowElementPrefixView *thirdRankElement;
     ShopSellRowElementPrefixView *wc0;
     u32 hc4;
 } ShopSellRowWindowPrefixView;
-typedef struct { u8 pad[5]; u8 b5; } ShopSellRowExtendedItemPrefixView;
 
 extern ShopSellRowGlobalPrefixView gShop;
 extern void UiElement_SetVisibleWithChildren(u32 element, u32 visible);
@@ -30,15 +29,14 @@ extern void UiText_SetMessage(ShopSellRowElementPrefixView *textElement, u32 mes
 extern u32 ItemMenu_CanSellItem(u32 itemId);
 extern u32 UiColor_Get(u32 colorIndex);
 extern void UiText_SetColor(ShopSellRowElementPrefixView *textElement, u32 packedColor);
-extern u32 Inventory_GetOwnedCount(u32 itemId);
+extern s32 Inventory_GetOwnedCount(u32 itemId);
 extern u32 ItemMenu_GetSellPrice(u32 itemId);
 extern void UiNumber_SetValue(u32 numberElement, u32 formatFlags, u32 value);
-extern ShopSellRowExtendedItemPrefixView *SystemData_GetExtendedItemRecord(u32 itemId);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u32 destinationAddress, u32 itemId);
 extern void UiImage_QueueTextureUpload(u32 imageElement, u32 uploadIndex, u32 sourceAddress, u32 byteCount);
 extern void UiImage_SetPaletteIndex(u32 imageElement, u32 paletteIndex);
 
-static inline s32 calc1(ShopSellRowListSelectionPrefixView *list)
+static inline s32 calc1(UiList *list)
 {
     if (list == 0) {
         return 0;
@@ -46,7 +44,7 @@ static inline s32 calc1(ShopSellRowListSelectionPrefixView *list)
     return list->columnCount * list->scrollRow + (list->scrollColumn + list->cursorColumn);
 }
 
-static inline s32 calc2(ShopSellRowListSelectionPrefixView *list)
+static inline s32 calc2(UiList *list)
 {
     if (list == 0) {
         return 0;
@@ -88,29 +86,29 @@ u32 Shop_DrawSellItemRow(ShopSellRowWindowPrefixView *rowWindow, u32 r1, u32 r2,
     UiElement_SetVisibleWithChildren(rowWindow->ownedCountElement, 1);
     UiNumber_SetValue(rowWindow->sellPriceElement, 0, sellPrice);
     UiNumber_SetValue(rowWindow->ownedCountElement, 0, ownedCountByte);
-    switch (SystemData_GetExtendedItemRecord(itemId)->b5) {
+    switch (SystemData_GetExtendedItemRecord(itemId)->unk_05) {
     case 0:
     case 1:
     case 2:
     default:
-        rowWindow->wb4->flagsAndWeights &= ~0x400000;
-        rowWindow->wb8->flagsAndWeights &= ~0x400000;
-        rowWindow->wbc->flagsAndWeights &= ~0x400000;
+        rowWindow->firstRankElement->flagsAndWeights &= ~0x400000;
+        rowWindow->secondRankElement->flagsAndWeights &= ~0x400000;
+        rowWindow->thirdRankElement->flagsAndWeights &= ~0x400000;
         break;
     case 3:
-        rowWindow->wb4->flagsAndWeights |= 0x400000;
-        rowWindow->wb8->flagsAndWeights &= ~0x400000;
-        rowWindow->wbc->flagsAndWeights &= ~0x400000;
+        rowWindow->firstRankElement->flagsAndWeights |= 0x400000;
+        rowWindow->secondRankElement->flagsAndWeights &= ~0x400000;
+        rowWindow->thirdRankElement->flagsAndWeights &= ~0x400000;
         break;
     case 4:
-        rowWindow->wb4->flagsAndWeights |= 0x400000;
-        rowWindow->wb8->flagsAndWeights |= 0x400000;
-        rowWindow->wbc->flagsAndWeights &= ~0x400000;
+        rowWindow->firstRankElement->flagsAndWeights |= 0x400000;
+        rowWindow->secondRankElement->flagsAndWeights |= 0x400000;
+        rowWindow->thirdRankElement->flagsAndWeights &= ~0x400000;
         break;
     case 5:
-        rowWindow->wb4->flagsAndWeights |= 0x400000;
-        rowWindow->wb8->flagsAndWeights |= 0x400000;
-        rowWindow->wbc->flagsAndWeights |= 0x400000;
+        rowWindow->firstRankElement->flagsAndWeights |= 0x400000;
+        rowWindow->secondRankElement->flagsAndWeights |= 0x400000;
+        rowWindow->thirdRankElement->flagsAndWeights |= 0x400000;
         break;
     }
     iconPaletteIndex = ItemIcon_CopyTextureAndGetPaletteIndex(rowWindow->rowIconBufferAddresses[visibleItemOffset], itemId);

@@ -1,41 +1,41 @@
 #include "types.h"
 
-typedef struct { void *a; u32 b; } S;
+typedef struct { void *archive; u32 fileId; } FsArchiveFileId;
 
-typedef struct F {
+typedef struct FsOverlayInfo {
     u8 pad0[4];
-    u32 f4;
-} F;
+    u32 ramAddress;
+} FsOverlayInfo;
 
-typedef struct B {
+typedef struct FsFileStorage {
     u32 f[18];
-} B;
+} FsFileStorage;
 
-extern void FS_InitFile(B *);
-extern S FS_GetOverlayFileID(F *);
-extern BOOL FS_OpenFileFast(B *, S);
-extern u32 FSi_GetOverlayBinarySize(F *);
-extern void FS_ClearOverlayImage(F *);
-extern s32 FS_ReadFile(B *, u32, u32);
-extern void FS_CloseFile(B *);
+extern void FS_InitFile(FsFileStorage *);
+extern FsArchiveFileId FS_GetOverlayFileID(FsOverlayInfo *);
+extern BOOL FS_OpenFileFast(FsFileStorage *, FsArchiveFileId);
+extern u32 FSi_GetOverlayBinarySize(FsOverlayInfo *);
+extern void FS_ClearOverlayImage(FsOverlayInfo *);
+extern s32 FS_ReadFile(FsFileStorage *, u32, u32);
+extern void FS_CloseFile(FsFileStorage *);
 
-BOOL FS_LoadOverlayFile(F *f)
+BOOL FS_LoadOverlayFile(FsOverlayInfo *overlayInfo)
 {
-    B b;
-    S s;
-    u32 n;
+    FsFileStorage file;
+    FsArchiveFileId archiveFileId;
+    u32 binarySize;
 
-    FS_InitFile(&b);
-    s = FS_GetOverlayFileID(f);
-    if (!FS_OpenFileFast(&b, s)) {
+    FS_InitFile(&file);
+    archiveFileId = FS_GetOverlayFileID(overlayInfo);
+    if (!FS_OpenFileFast(&file, archiveFileId)) {
         return 0;
     }
-    n = FSi_GetOverlayBinarySize(f);
-    FS_ClearOverlayImage(f);
-    if (n != FS_ReadFile(&b, f->f4, n)) {
-        FS_CloseFile(&b);
+    binarySize = FSi_GetOverlayBinarySize(overlayInfo);
+    FS_ClearOverlayImage(overlayInfo);
+    if (binarySize != FS_ReadFile(&file, overlayInfo->ramAddress, binarySize)) {
+        FS_CloseFile(&file);
         return 0;
     }
-    FS_CloseFile(&b);
+    FS_CloseFile(&file);
     return 1;
 }

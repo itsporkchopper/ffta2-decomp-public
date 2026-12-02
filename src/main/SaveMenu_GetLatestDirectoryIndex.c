@@ -2,12 +2,12 @@
 
 typedef struct {
     u8 pad0[4];
-    u32 f4;
+    u32 firstBlockCounter;
     u8 pad1[0xe0 - 8];
-    u32 fe0;
+    u32 secondBlockCounter;
 } O;
 
-s32 SaveMenu_GetLatestDirectoryIndex(O *o)
+s32 SaveMenu_GetLatestDirectoryIndex(O *directoryBlocks)
 {
-    return o->f4 <= o->fe0;
+    return directoryBlocks->firstBlockCounter <= directoryBlocks->secondBlockCounter;
 }

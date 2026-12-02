@@ -1,0 +1,3 @@
+#include "menu_graphics_position_load.h"
+
+MenuGraphicsPositionLoadState gMenuGraphicsSubResourcePositionLoadState;

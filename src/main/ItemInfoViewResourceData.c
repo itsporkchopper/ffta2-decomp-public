@@ -1,0 +1,17 @@
+#include "item_info_view_resources.h"
+
+// linker-alias: gItemInfoUnitTypeEquipmentPermissionBg2TilemapLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x28 .bss
+// linker-alias: gItemInfoUnitTypeEquipmentPermissionCharacterLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x50 .bss
+// linker-alias: gItemInfoUnitTypeEquipmentPermissionPaletteLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x74 .bss
+// linker-alias: gItemInfoFirstStatTilemapLoadPrefix gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x98 .bss
+// linker-alias: gItemInfoFirstStatTilemapLoadPayload gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0xb0 .bss
+// linker-alias: gItemInfoFirstStatTilemapScreenOffset gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0xb4 .bss
+// linker-alias: gItemInfoStatTilemapLoadArrayTail gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0xb8 .bss
+// linker-alias: gItemInfoSharedCharacterLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x3b8 .bss
+// linker-alias: gItemInfoSpriteLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x3dc .bss
+// linker-alias: gItemInfoSharedObjPaletteLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x404 .bss
+// linker-alias: gItemInfoBg0TilemapLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x428 .bss
+// linker-alias: gItemInfoBg2TilemapLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x450 .bss
+// linker-alias: gItemInfoBgCharacterLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x478 .bss
+// linker-alias: gItemInfoBgPaletteLoad gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad 0x49c .bss
+ItemInfoViewResourceStorage gItemInfoUnitTypeEquipmentPermissionBg0TilemapLoad;

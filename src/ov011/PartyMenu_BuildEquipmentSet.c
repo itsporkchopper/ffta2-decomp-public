@@ -1,14 +1,5 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad0[0x6c];
-    void **selectedEntryRecord;
-} PartyMenuEquipmentContextAccess;
-
-typedef struct {
-    u8 pad0[0x50];
-    u16 equipmentAbilityId;
-} PartyMenuEquipmentAbilityAccess;
+#include "unit.h"
+#include "party_menu.h"
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
@@ -17,20 +8,20 @@ extern s32 Unit_HasLearnedAbility(void *, s32);
 extern u16 PartyMenu_SelectRankedEquipmentCandidate(void *, u16 *, s32, s32, s32);
 
 #pragma opt_lifetimes off
-s32 PartyMenu_BuildEquipmentSet(PartyMenuEquipmentContextAccess *self, u16 *outEquipment) {
-    PartyMenuEquipmentAbilityAccess *unit;
+s32 PartyMenu_BuildEquipmentSet(PartyMenuContext *self, u16 *outEquipment) {
+    Unit *unit;
     s32 equipmentChanged;
     u16 savedEquipmentAbilityId;
     u16 equipmentItems[5];
     s32 i, k;
 
     equipmentChanged = 0;
-    unit = (PartyMenuEquipmentAbilityAccess *)*self->selectedEntryRecord;
+    unit = *(Unit **)self->selectedEntry;
     MI_CpuFill8(outEquipment, equipmentChanged, 10);
     MI_CpuFill8(equipmentItems, equipmentChanged, 10);
     savedEquipmentAbilityId = Unit_GetProperty(unit, 0x29);
     if (savedEquipmentAbilityId != 0) {
-        if (Unit_HasLearnedAbility(unit, savedEquipmentAbilityId) == 0) unit->equipmentAbilityId = 0;
+        if (Unit_HasLearnedAbility(unit, savedEquipmentAbilityId) == 0) unit->equippedPAbilityId = 0;
     }
     equipmentItems[0] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 0, 2, 0);
     if (equipmentItems[0] != 0) equipmentItems[1] = PartyMenu_SelectRankedEquipmentCandidate(unit, equipmentItems, 0, 2, 1);
@@ -47,7 +38,7 @@ b1:
     i++;
 c1:
     if (i < 5) goto b1;
-    unit->equipmentAbilityId = savedEquipmentAbilityId;
+    unit->equippedPAbilityId = savedEquipmentAbilityId;
     MI_CpuCopy8((void *)Unit_GetProperty(unit, 0x25), equipmentItems, 10);
     i = 0;
     goto c2;

@@ -2,45 +2,45 @@
 #include "types.h"
 
 typedef struct {
-    u8 b0;
-    u8 b1;
-    volatile u16 cnt;
-    u16 h4;
-    u16 idx;
-    u16 *arr;
-} S;
-extern s32 MenuWidget_GetHalfwordContentSortKey(u32 a, u32 b, u32 c);
+    u8 presetCode;
+    u8 selectionOffset;
+    volatile u16 valueCount;
+    u16 visibleColumnBaseIndex;
+    u16 selectedValueIndex;
+    u16 *values;
+} MenuWidgetPresetListSelectionRecord;
+extern s32 MenuWidget_GetHalfwordContentSortKey(u32 entryId, u32 presetCode, u32 sortMode);
 
 #pragma opt_strength_reduction off
-void MenuWidget_SortHalfwordContentList(S *s, u32 mode, u32 key)
+void MenuWidget_SortHalfwordContentList(MenuWidgetPresetListSelectionRecord *selectionRecord, u32 sortMode, u32 selectedValue)
 {
-    s32 x;
+    s32 sortKey;
     s32 n;
     s32 j;
-    u16 *a;
-    s32 z;
-    if (s == 0) {
+    u16 *values;
+    s32 zero;
+    if (selectionRecord == 0) {
         return;
     }
-    if (mode >= 7) {
+    if (sortMode >= 7) {
         return;
     }
-    if (mode == 0) {
+    if (sortMode == 0) {
         return;
     }
-    a = s->arr;
-    z = 0;
-    n = s->cnt - 1;
+    values = selectionRecord->values;
+    zero = 0;
+    n = selectionRecord->valueCount - 1;
     goto ocond;
 obody:
-    j = z;
+    j = zero;
     goto icond;
 ibody:
-    x = MenuWidget_GetHalfwordContentSortKey(a[j], s->b0, mode);
-    if (x > MenuWidget_GetHalfwordContentSortKey(a[j + 1], s->b0, mode)) {
-        u16 t = a[j];
-        a[j] = a[j + 1];
-        a[j + 1] = t;
+    sortKey = MenuWidget_GetHalfwordContentSortKey(values[j], selectionRecord->presetCode, sortMode);
+    if (sortKey > MenuWidget_GetHalfwordContentSortKey(values[j + 1], selectionRecord->presetCode, sortMode)) {
+        u16 t = values[j];
+        values[j] = values[j + 1];
+        values[j + 1] = t;
     }
     j++;
 icond:
@@ -49,19 +49,19 @@ icond:
 ocond:
     if (n >= 0) goto obody;
     n = 0;
-    s->idx = n;
-    if (key == 0xffff) {
+    selectionRecord->selectedValueIndex = n;
+    if (selectedValue == 0xffff) {
         return;
     }
     goto fcond;
 fbody:
-    if (key == a[n]) {
-        s->idx = n;
+    if (selectedValue == values[n]) {
+        selectionRecord->selectedValueIndex = n;
         return;
     }
     n++;
 fcond:
-    if (n < s->cnt) goto fbody;
+    if (n < selectionRecord->valueCount) goto fbody;
 }
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset

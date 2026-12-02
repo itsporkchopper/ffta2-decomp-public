@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { s16 a, b, c, d; } R;
-BOOL Map_IntersectsViewportRectangle(R *p, R *q)
+BOOL Map_IntersectsViewportRectangle(R *viewAndLayerOffset, R *bounds)
 {
-    s32 w = p->a - p->c;
-    s32 h = p->b - p->d;
-    if (q->c <= w) return 0;
-    if (q->d <= h) return 0;
-    if (q->a >= w + 0x100) return 0;
-    return q->b < h + 0xc0;
+    s32 viewportMinimumX = viewAndLayerOffset->a - viewAndLayerOffset->c;
+    s32 viewportMinimumY = viewAndLayerOffset->b - viewAndLayerOffset->d;
+    if (bounds->c <= viewportMinimumX) return 0;
+    if (bounds->d <= viewportMinimumY) return 0;
+    if (bounds->a >= viewportMinimumX + 0x100) return 0;
+    return bounds->b < viewportMinimumY + 0xc0;
 }

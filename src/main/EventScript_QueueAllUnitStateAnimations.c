@@ -1,23 +1,24 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *BattleSlot_GetArray(void);
+#include "battle_slot.h"
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern BattleSlot *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit();
-static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
-void EventScript_QueueAllUnitStateAnimations(u32 a)
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+void EventScript_QueueAllUnitStateAnimations(u32 stateAnimationMode)
 {
-    u8 *p;
-    u32 h;
+    BattleSlot *battleSlot;
+    u32 unit;
     s32 i;
-    p = BattleSlot_GetArray();
+    battleSlot = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:
-    h = BattleSlot_GetProperty(p, 0x4a);
-    if (!z6(h)) UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, h, a);
+    unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (!z6(unit)) UnitActor_QueueStateAnimationByUnit(&Battle_GetContext()->actorManager, unit, stateAnimationMode);
     i++;
-    p += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 }

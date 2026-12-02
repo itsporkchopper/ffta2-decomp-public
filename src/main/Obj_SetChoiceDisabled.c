@@ -1,13 +1,13 @@
-#include "types.h"
-extern u8 Obj_GetChoiceFlags(u8 *o, s32 i);
-extern void Obj_SetChoiceFlags(u8 *o, s32 i, u8 v);
-void Obj_SetChoiceDisabled(u8 *o, u32 i, s32 on)
+#include "obj_window.h"
+extern u8 Obj_GetChoiceFlags(ObjListWindow *listWindow, s32 i);
+extern void Obj_SetChoiceFlags(ObjListWindow *listWindow, s32 i, u8 choiceFlags);
+void Obj_SetChoiceDisabled(ObjListWindow *listWindow, u32 choiceIndex, s32 disabled)
 {
-    u8 v;
-    if (o[0x68c] <= i) {
-        i = (o[0x68c] - 1) & 0xff;
+    u8 choiceFlags;
+    if (listWindow->choiceCount <= choiceIndex) {
+        choiceIndex = (listWindow->choiceCount - 1) & 0xff;
     }
-    v = Obj_GetChoiceFlags(o, i);
-    if (on) v |= 1; else v &= ~1;
-    Obj_SetChoiceFlags(o, i, v);
+    choiceFlags = Obj_GetChoiceFlags(listWindow, choiceIndex);
+    if (disabled) choiceFlags |= 1; else choiceFlags &= ~1;
+    Obj_SetChoiceFlags(listWindow, choiceIndex, choiceFlags);
 }

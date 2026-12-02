@@ -2,20 +2,20 @@
 
 typedef struct {
     s32 p0, p4, p8;
-    void (*cb)(s32);
-} Arg;
+    void (*yieldCallback)(s32);
+} AuctionSoundTaskContextView;
 
 extern void Auction_PlaySound(s32);
 
-void Auction_PlayRoundEndSoundTask(Arg *arg)
+void Auction_PlayRoundEndSoundTask(AuctionSoundTaskContextView *taskContext)
 {
-    arg->cb(0x10);
+    taskContext->yieldCallback(0x10);
     Auction_PlaySound(0x801a);
-    arg->cb(0x10);
+    taskContext->yieldCallback(0x10);
     Auction_PlaySound(0x801a);
-    arg->cb(0x10);
+    taskContext->yieldCallback(0x10);
     Auction_PlaySound(0x801a);
     for (;;) {
-        arg->cb(1);
+        taskContext->yieldCallback(1);
     }
 }

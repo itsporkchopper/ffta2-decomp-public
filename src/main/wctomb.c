@@ -1,13 +1,6 @@
-#include "types.h"
+#include "msl_locale.h"
 
-typedef struct Ops {
-    u32 f0;
-    s32 (*conv)(void *, u32);
-} Ops;
-
-extern struct { u32 a; u32 b; Ops *ops; } gMslCurrentLocale;
-
-s32 wctomb(void *buf, u32 ch)
+s32 wctomb(char *destination, u16 character)
 {
-    return gMslCurrentLocale.ops->conv(buf, ch);
+    return gMslCurrentLocale.characterConversions->encodeWideCharacter(destination, character);
 }

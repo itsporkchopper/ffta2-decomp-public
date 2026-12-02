@@ -64,10 +64,10 @@ extern const u16 gUiWindowUnitFaceTextVariantOneTransitionTail[];
 
 extern UiTextPanelPositioningLayoutHeaderView *UiResource_FindLayoutById(void *layoutResourceAddress, u32 layoutId);
 extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
-extern s32 Msg_GetString(s32 messageId, s32 textAddressOut, s32 c);
+extern s32 Msg_GetString(s32 messageId, s32 textAddressOut, s32 out2);
 extern void Text_Copy(void *destination, s32 encodedTextAddress);
 extern void Text_ConcatFirstSegments(void *destination, void *firstSegmentText, s32 secondSegmentTextAddress);
-extern s32 Text_GetLineWidth(void *encodedText, s32 a);
+extern s32 Text_GetLineWidth(void *encodedText, s32 unused);
 
 void UiTextPanel_PositionForMessage(UiTextPanelPositioningWindowPrefixView *window, u8 verticalSlotIndex, UiTextPanelPositionedTextElementPrefixView *textElement)
 {

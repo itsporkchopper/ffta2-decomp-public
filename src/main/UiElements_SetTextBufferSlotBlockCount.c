@@ -1,6 +1,6 @@
-#include "types.h"
+#include "ui_element.h"
 
-void UiElements_SetTextBufferSlotBlockCount(u8 *p, u8 textBufferSlotBlockCount)
+void UiElements_SetTextBufferSlotBlockCount(UiElementStorage *storage, u8 textBufferSlotBlockCount)
 {
-    p[0x13] = textBufferSlotBlockCount;
+    storage->textBufferSlotBlockCount = textBufferSlotBlockCount;
 }

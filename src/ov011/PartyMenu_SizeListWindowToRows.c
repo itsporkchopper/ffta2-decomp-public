@@ -1,15 +1,4 @@
-#include "types.h"
-
-typedef struct PartyMenuSizingListAccess PartyMenuSizingListAccess;
-struct PartyMenuSizingListAccess {
-    u8 pad0[0x24];
-    u8 x24[0x7c - 0x24];
-    PartyMenuSizingListAccess *layoutChild;
-    u8 pad80[0xae - 0x80];
-    u16 hae;
-    u8 padb0[0xc4 - 0xb0];
-    u32 fl;
-};
+#include "party_menu.h"
 
 typedef struct {
     u8 pad0[0x88];
@@ -22,33 +11,22 @@ typedef struct {
     u32 w;
 } PartyMenuCompactTextRowAccess;
 
-typedef struct {
-    u8 pad0[0x20];
-    u16 width;
-    u16 height;
-    s16 *p24;
-    u8 pad28[0x7c - 0x28];
-    PartyMenuSizingListAccess *listChild;
-    u8 pad80[0x88 - 0x80];
-    u8 x88[0x218 - 0x88];
-    void *rowStorage;
-} PartyMenuListSizingWindowAccess;
-
 extern s32 Text_GetLineWidth(void *, s32);
-extern u8 *UiElement_FindById(void *, s32);
-extern s32 UiElement_GetLayoutRelativeX(void);
-extern s32 UiTextPanel_GetMinimumGroupY(s32);
+extern UiElement *UiElement_FindById(UiElementStorage *elementStorage, u32 elementId);
+extern s16 UiElement_GetLayoutRelativeX(UiElement *element);
+extern u32 UiTextPanel_GetMinimumGroupY(u32 horizontalGroupIndex);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void PartyMenu_SizeListWindowToRows(PartyMenuListSizingWindowAccess *self, s32 n, s32 elementId, s32 compactRows) {
+void PartyMenu_SizeListWindowToRows(PartyMenuListWindow *self, s32 rowCount, s32 elementId, s32 compactRows) {
     s32 i;
     s32 rowWidth = 0x58;
     s32 k;
     s16 x;
-    s32 *layoutOwnerWords;
+    UiElement *layoutElement;
+    UiElementStorage *layoutOwnerWords;
     u16 height;
     if (compactRows != 0) {
         rowWidth = 0x6c;
@@ -74,30 +52,31 @@ body:
         i++;
     }
 cond:
-    if (i < n) goto body;
+    if (i < rowCount) goto body;
     rowWidth += 8;
     rowWidth = (s16)rowWidth;
     {
-        PartyMenuSizingListAccess *list = self->listChild;
+        UiList *list = self->listChild;
         if (list != 0) {
-            list->fl = (list->fl & ~3) | 1;
-            list->hae = rowWidth;
+            list->scrollbarSideMode = 1;
+            list->scrollbarXOffset = rowWidth;
         }
     }
     {
-        PartyMenuSizingListAccess *layoutChild = self->listChild ? self->listChild->layoutChild : 0;
-        layoutOwnerWords = *(s32 **)(UiElement_FindById(layoutChild->x24, elementId) + 4);
+        UiObj *layoutChild = self->listChild ? self->listChild->renderObject : 0;
+        layoutElement = UiElement_FindById(&layoutChild->elementStorage, elementId);
+        layoutOwnerWords = layoutElement->storage;
     }
     {
-        s32 elementRelativeX = UiElement_GetLayoutRelativeX();
-        s32 layoutBaseX = *(s16 *)(*(u8 **)layoutOwnerWords + 4);
-        s32 referenceX = self->p24[2];
-        height = self->height;
+        s32 elementRelativeX = UiElement_GetLayoutRelativeX(layoutElement);
+        s32 layoutBaseX = layoutOwnerWords->layout->originX;
+        s32 referenceX = self->base.elementStorage.layout->originX;
+        height = self->base.heightBits;
         x = rowWidth + (s16)(layoutBaseX + elementRelativeX - referenceX);
     }
     {
         s32 bottomBoundary = UiTextPanel_GetMinimumGroupY(0);
-        UiObj_SetRect(self, (s16)(0x100 - x), (s16)(bottomBoundary - height - 1), self->width, height);
+        UiObj_SetRect(self, (s16)(0x100 - x), (s16)(bottomBoundary - height - 1), self->base.widthBits, height);
     }
-    UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->listChild, self->hitRects, 0xffff, 0);
 }

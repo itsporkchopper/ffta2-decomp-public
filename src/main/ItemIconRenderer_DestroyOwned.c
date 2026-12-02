@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct N { struct N *next; } N;
 typedef struct { u8 p[0x108]; N *instances; } O;
-extern void Mem_Free(void *p);
-extern void ItemIconRenderer_Destroy(void *p);
+extern void Mem_Free(void *ptr);
+extern void ItemIconRenderer_Destroy(void *renderer);
 void ItemIconRenderer_DestroyOwned(O *renderer)
 {
     N *instance = renderer->instances;

@@ -1,13 +1,6 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u8 pad[8];
-    u32 lo : 23;
-    u32 f : 1;
-    u32 g : 2;
-} O;
-
-void UiText_SetOffsetGlyphPassEnabled(O *o, BOOL v)
+void UiText_SetOffsetGlyphPassEnabled(UiTextElement *textElement, BOOL enabled)
 {
-    o->f = (v != 0);
+    textElement->header.offsetGlyphPassEnabled = (enabled != 0);
 }

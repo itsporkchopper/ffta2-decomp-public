@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetEventState(void);
+#include "save_data.h"
+extern SaveEventState *SaveData_GetEventState(void);
 u8 *EventScript_GetSavedResourceSelection(void)
 {
-    return SaveData_GetEventState() + 0x14;
+    return (u8 *)&SaveData_GetEventState()->entryDataSelection;
 }

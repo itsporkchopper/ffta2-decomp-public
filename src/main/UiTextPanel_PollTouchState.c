@@ -11,8 +11,8 @@ typedef struct UiTextPanelTouchAccess {
 } UiTextPanelTouchAccess;
 
 extern u32 Touch_GetFlags(UiTextPanelTouchAccess *o);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern s32 HitRects_FindAt(void *hitRects, s32 x, s32 y, s32 c);
 
 s32 UiTextPanel_PollTouchState(UiTextPanelTouchAccess *panel)
 {

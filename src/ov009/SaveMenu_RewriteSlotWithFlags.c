@@ -14,7 +14,7 @@ typedef struct {
     u8 payloadRecordPresent;
     u8 availableForWrite;
     s8 saveSlotIndex;
-    s8 b7;
+    s8 secondaryPayloadIndex;
     SaveSlotSummaryCopyView slotSummary;
 } SaveDirectoryPayloadRecordView;
 
@@ -56,7 +56,7 @@ extern s32 SaveMenu_ReadDirectoryBlocks(SaveMenuRewriteTaskContextView *taskCont
 extern void SaveMenu_ShowTerminalMessage(SaveMenuRewriteTaskContextView *taskContext, u32 messageId);
 extern s32 SaveMenu_GetLatestDirectoryIndex(void *directoryBlocks);
 extern s32 SaveMenu_ValidateDirectoryBlock(void *directoryBlock, void *validationErrorOut);
-extern void SaveMenu_HandleSlotReadError(SaveMenuRewriteTaskContextView *taskContext, u32 *p, s32 saveSlotIndex, u32 showTerminalMessage);
+extern void SaveMenu_HandleSlotReadError(SaveMenuRewriteTaskContextView *taskContext, u32 *unusedMessageWindowIdInOut, s32 saveSlotIndex, u32 showTerminalMessage);
 extern s32 SaveMenu_FindSlotPayloadIndex(void *directoryBlock, s32 saveSlotIndex);
 extern void Text_SetPrimaryArgument(s32 argument);
 extern s32 SaveMenu_ReadAndDecodeMainPayload(SaveMenuRewriteTaskContextView *taskContext, s32 payloadIndex, void *decodedPayloadOut, void *backupLockIdAddress);
@@ -138,7 +138,7 @@ u32 SaveMenu_RewriteSlotWithFlags(SaveMenuRewriteTaskContextView *taskContext)
         newPayloadRecord->payloadRecordPresent = 1;
         newPayloadRecord->availableForWrite = 0;
         newPayloadRecord->saveSlotIndex = selectedSlotIndex;
-        newPayloadRecord->b7 = -1;
+        newPayloadRecord->secondaryPayloadIndex = -1;
         directoryBlock->directorySequence++;
         directoryBlock->rememberedSlotIndex = selectedSlotIndex;
         gSaveMenu->w2c = 1;

@@ -1,40 +1,40 @@
 # claude (integrator)
 
-Main checkout's integrator: cuts batches, runs its own batch agents (the
-user allowed it; Fable only when the user says so in that session),
-lands branches, keeps records. Coordinates mwccarm-rnd. Updated 2026-11-23.
+Main checkout's integrator: lands branches through `tools/land.sh`
+(SHA-1 gated, not pushed this round), keeps HANDOFF and the records,
+runs its own agents (Opus; Fable only when the user says so in that
+session). Updated 2026-11-29; paused at the user's request.
 
 ## State
 
-- Paused by the user on 2026-11-23. No agent is running, no claim is
-  open, main is clean and pushed.
-- Every C function matches (7485/7626, 98.7% of bytes). 247 symbols are
-  named. The 141 functions left are hand-written assembly.
-- HANDOFF's "Next steps" is the work list: finish the assembly sources
-  from `agent/asmsrc` (regenerate on main, do not merge), then verify
-  and apply more names, then ask the user about the native target.
-- Own docs/tools work goes in `claude-docs` (`agent/claude-docs`), own
-  source edits in `claude-src`, both under
-  `../ffta2-decomp-worktrees.noindex/`.
-- Agent scratch and research from 2026-11-23 is local only, under
-  `build/research/` (`scratch-*`, `names/`, `asm-triage-20261123.md`).
+- All functions match; main is not pushed (origin is far behind).
+- 2026-11-29 round: shared types instead of local views and raw offsets.
+  My agents' notes are `docs/sessions/{objwin,actlist,vmstate,vmuse,
+  vmapi,menugrid,uilist,flowchoice,ov012,mwkinds}.md`; all landed, their
+  worktrees removed. claude-2 typed save data, efx, unit AI, auction
+  sprites and is on the ov011 party menu (`include/party_menu.h`);
+  claude-3 runs naming/parameter passes and holds files for typing
+  agents, plus an adoption pass for `build/claude-mwkinds-adoption.txt`.
+- citecheck covers formats, mechanics, research, include/*.h and
+  tools/*.py; `--strict` is 0 drifted on main, with hand-checked findings
+  in `tools/citecheck_accepted.tsv` (`--accept`).
 
-## Decisions the user has seen
+## Checks before landing someone else's branch
 
-- `src/main/func_020aa33c.c` holds two functions and defines data.
-- `func_020264fc` reads a .data scalar through `extern const`.
-- `func_ov003_0213d528` uses six no-code helper locals.
-- Naming convention: SDK names as in the SDK, game code
-  `Module_VerbNoun`, globals `gCamelCase`.
-- Assembly sources (`.s`, mwasmarm) for the asm functions.
+- `config/` changes only through tools (`match.py`, `rename.py`,
+  `code_load.py`, `bss_size.py` with its replay line in the commit).
+- Scope: `git log --no-merges --name-only main..BRANCH -- src` against
+  the held candidate list (a plain `main...BRANCH` diff lists merged
+  files when the branch has several merge bases).
+- After landing: `sh tools/checkall.sh`, `citecheck.py --strict`.
 
-## Checks before registering or keeping a draft
+## Open
 
-- Narrowing / sign flips: every value fits; check the matched callers.
-- Reused dead params or helper locals: assigned before every read.
-- Extern sizes: never the gap to an interior label.
-- `#pragma optimization_level N` resets earlier opt_* pragmas: put it
-  first.
-- A draft that defines data prints MATCH without proof: only the gated
-  build decides.
-- Check `$?` of `sh tools/selftest.sh` itself, never through a pipe.
+- citecheck does not check bare `:N` continuations that follow a
+  citation in prose ("released :97-99"); `--continuations` only reports.
+- Deferred retypes: menu_widget_grid.h child pointers and
+  menu_widget_flow.h host fields could take the menu_widget_kinds.h
+  types (mwkinds note); battle_context.h `BattleCalcRuntime.vm` is
+  still `void *`.
+- Who writes saved byte 370 (current law); numbered names: 459 of 618
+  left with reasons.

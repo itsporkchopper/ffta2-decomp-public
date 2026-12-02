@@ -3,9 +3,9 @@
 typedef struct ActorRenderCopyNodeAccess { struct ActorRenderCopyNodeAccess *next; u8 pad[0x68]; u32 unit; } ActorRenderCopyNodeAccess;
 typedef struct { ActorRenderCopyNodeAccess *renderCopies; } ActorRenderCopyListAccess;
 
-extern ActorRenderCopyNodeAccess *List_Remove(ActorRenderCopyNodeAccess *head, ActorRenderCopyNodeAccess *n);
-extern void UnitActor_SetPositionSourceByUnit(u32 a, u32 b);
-extern void Mem_Free(void *p);
+extern ActorRenderCopyNodeAccess *List_Remove(ActorRenderCopyNodeAccess *head, ActorRenderCopyNodeAccess *node);
+extern void UnitActor_SetPositionSourceByUnit(u32 unit, u32 positionSource);
+extern void Mem_Free(void *ptr);
 
 void BattleVisual_ClearActorRenderCopies(ActorRenderCopyListAccess *visualState)
 {

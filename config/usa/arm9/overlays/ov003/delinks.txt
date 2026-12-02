@@ -8,10 +8,6 @@ src/ov003/WorldMap_TestWorldRoutePointFlag.c:
     complete
     .text       start:0x0213c4d0 end:0x0213c4e0
 
-src/ov003/WorldMap_SetNodeSaveFlag4E0.c:
-    complete
-    .text       start:0x021337f4 end:0x0213380c
-
 src/ov003/WorldMap_ReleaseEffectSlot.c:
     complete
     .text       start:0x021371ec end:0x02137208
@@ -19,18 +15,6 @@ src/ov003/WorldMap_ReleaseEffectSlot.c:
 src/ov003/WorldMap_PlaySound.c:
     complete
     .text       start:0x02132fc0 end:0x02132fe8
-
-src/ov003/WorldMap_SetAreaInfoPanelVisible.c:
-    complete
-    .text       start:0x0213366c end:0x0213368c
-
-src/ov003/WorldMap_GetNodeSaveFlag4E0.c:
-    complete
-    .text       start:0x0213380c end:0x02133824
-
-src/ov003/WorldMap_SetMenuButtonVisible.c:
-    complete
-    .text       start:0x02133630 end:0x0213366c
 
 src/ov003/WorldMap_IsMenuButtonTouched.c:
     complete
@@ -51,10 +35,6 @@ src/ov003/WorldMap_FadeOutAndUnloadMusic.c:
 src/ov003/WorldMap_ResetMarkerToCurrentArea.c:
     complete
     .text       start:0x02137208 end:0x02137264
-
-src/ov003/WorldMap_RunMenu.c:
-    complete
-    .text       start:0x02133824 end:0x02133990
 
 src/ov003/WorldMap_LoadAndStartMusic.c:
     complete
@@ -208,21 +188,9 @@ src/ov003/WorldMap_AddTouchDirectionKeys.c:
     complete
     .text       start:0x0213e764 end:0x0213e87c
 
-src/ov003/WorldMap_HideAreaInfoPanel.c:
-    complete
-    .text       start:0x0213368c end:0x02133740
-
-src/ov003/WorldMap_SetNodeInfoPanelVisible.c:
-    complete
-    .text       start:0x02133740 end:0x02133760
-
 src/ov003/WorldMap_PrepareShipLineTravel.c:
     complete
     .text       start:0x0213e6a0 end:0x0213e764
-
-src/ov003/WorldMap_DestroyAreaLabel.c:
-    complete
-    .text       start:0x021337b4 end:0x021337f4
 
 src/ov003/WorldMap_RollAuctionRewards.c:
     complete
@@ -231,10 +199,6 @@ src/ov003/WorldMap_RollAuctionRewards.c:
 src/ov003/WorldMap_FaceMarkerTowardCursor.c:
     complete
     .text       start:0x02139cd8 end:0x02139d40
-
-src/ov003/WorldMap_GetDirectionSequence.c:
-    complete
-    .text       start:0x02139c14 end:0x02139cd8
 
 src/ov003/WorldMap_HandleCursorInput.c:
     complete
@@ -268,14 +232,6 @@ src/ov003/WorldMap_BuildAuctionBidderList.c:
     complete
     .text       start:0x0213add0 end:0x0213ae04
 
-src/ov003/WorldMap_RunSaveLoadOptionsMenu.c:
-    complete
-    .text       start:0x02132fe8 end:0x021332ec
-
-src/ov003/WorldMap_RunMainMenu.c:
-    complete
-    .text       start:0x021332ec end:0x02133630
-
 src/ov003/WorldMap_RefreshAuctionLineup.c:
     complete
     .text       start:0x021340cc end:0x02134248
@@ -307,10 +263,6 @@ src/ov003/WorldMap_HandleMapViewMessage.c:
 src/ov003/WorldMap_MoveCursorToArea.c:
     complete
     .text       start:0x02137264 end:0x021372b8
-
-src/ov003/WorldMap_DestroyNodeLabel.c:
-    complete
-    .text       start:0x02133760 end:0x021337b4
 
 src/ov003/WorldMap_ResetCursorToArea.c:
     complete
@@ -404,10 +356,6 @@ src/ov003/WorldMap_RunNodeMenu.c:
     complete
     .text       start:0x021344f0 end:0x02134a30
 
-src/ov003/WorldMap_LoadAreaMap.c:
-    complete
-    .text       start:0x02138fec end:0x02139924
-
 src/ov003/WorldMap_AssignAuctionBidders.c:
     complete
     .text       start:0x0213b054 end:0x0213b58c
@@ -427,10 +375,6 @@ src/ov003/WorldMap_ComputeCubicSpline.c:
 src/ov003/WorldMap_BuildAreaJumpList.c:
     complete
     .text       start:0x0213e018 end:0x0213e294
-
-src/ov003/WorldMap_Init.c:
-    complete
-    .text       start:0x02137820 end:0x02138524
 
 src/ov003/WorldMap_ResetAuctions.c:
     complete
@@ -466,3 +410,35 @@ src/ov003/WorldMap_RunAreaMap.c:
 src/ov003/WorldMap_TravelAreaRoute.c:
     complete
     .text       start:0x0213a300 end:0x0213a858
+
+src/ov003/WorldMapMenus.c:
+    complete
+    .text       start:0x02132fe8 end:0x02133990
+
+src/ov003/WorldMap_GetDirectionSequence.c:
+    complete
+    .text       start:0x02139c14 end:0x02139cd8
+    .data       start:0x0213ee0c end:0x0213ee2c
+
+src/ov003/WorldMap_LoadAreaMap.c:
+    complete
+    .text       start:0x02138fec end:0x02139924
+    .data       start:0x0213edb8 end:0x0213ee0c
+    .rodata     start:0x0213ec60 end:0x0213ecf8
+
+src/ov003/WorldMapAreaIndexTables.c:
+    complete
+    .data       start:0x0213ee2c end:0x0213ee5c
+
+src/ov003/WorldMapAreaFileSuffixes.c:
+    complete
+    .data       start:0x0213ed00 end:0x0213edb8
+
+src/ov003/WorldMapResourceNames.c:
+    complete
+    .data       start:0x0213ee5c end:0x0213f0a0
+
+src/ov003/WorldMap_Init.c:
+    complete
+    .text       start:0x02137820 end:0x02138524
+    .bss        start:0x0213f0a0 end:0x0213f0a4

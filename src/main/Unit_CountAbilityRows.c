@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 Unit_BuildAbilityRows(s32 n, void *out, void *w, void *f);
+extern s32 Unit_BuildAbilityRows(s32 n, void *out, void *unit, void *query);
 
 s32 Unit_CountAbilityRows(void *unit, void *query)
 {

@@ -1,66 +1,64 @@
-#include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+#include "task.h"
+#include "battle_context.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSelectUnitDirectionArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern s32 Unit_UsesFixedSpriteFacing(s32 a);
-extern s32 Battle_UsesAutomaticUnitCommandInput(s32 a);
-extern void Task_WaitForInputOrTimeout(u32 a, s32 b, s32 c, s32 d, s32 e);
-extern void Battle_SetUnitWindowSelectionFromUnit(s32 a, s32 b);
-extern void Sound_PlayMenuEffect(s32 a);
-extern void Battle_InitializeUnitAiRuntime(s32 a, u32 b, s32 c);
+extern BattleContext *Battle_GetContext(void);
+extern s32 Unit_UsesFixedSpriteFacing(s32 unit);
+extern s32 Battle_UsesAutomaticUnitCommandInput(s32 unit);
+extern void Battle_SetUnitWindowSelectionFromUnit(s32 unit, s32 requestUnitSelection);
+extern void Sound_PlayMenuEffect(s32 effectId);
+extern void Battle_InitializeUnitAiRuntime(s32 actingUnit, u32 waitContext, s32 controlFlags);
 extern s32 Battle_IsUnitAiScriptWorkerPending(void);
 extern void Battle_ReleaseUnitAiRuntime(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 Battle_RunUnitDirectionSelection(u8 *a, u8 *h, s32 b, s32 c, s32 d, u32 e);
-extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
-extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern s32 Battle_RunUnitDirectionSelection(u8 *actorManager, u8 *unitActor, s32 b, s32 cancelEnabled, s32 unitWindowSelectionEnabled, u32 taskContext);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *actorManager, s32 unit, s32 pauseAtFirstFrame);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *actorManager, s32 unit);
 #pragma opt_propagation off
 s32 ScriptBuiltin_SelectUnitDirection(void *vmContext, u32 functionId)
 {
-    S *self = vmContext;
-    s32 a, c, b, d;
-    u8 *h;
-    u8 *g;
+    ScriptVm *self = vmContext;
+    s32 unit, cancelEnabled, b, unitWindowSelectionEnabled;
+    u8 *unitActor;
+    BattleContext *battleContext;
     s32 t;
-    ScriptVm_ReadArguments(self, gScriptBuiltinSelectUnitDirectionArgumentFormat, &a, &b, &c, &d);
-    if (Unit_UsesFixedSpriteFacing(a) != 0) {
-        if (Battle_UsesAutomaticUnitCommandInput(a) != 0) {
-            u32 v = *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c);
+    ScriptVm_ReadArguments(self, gScriptBuiltinSelectUnitDirectionArgumentFormat, &unit, &b, &cancelEnabled, &unitWindowSelectionEnabled);
+    if (Unit_UsesFixedSpriteFacing(unit) != 0) {
+        if (Battle_UsesAutomaticUnitCommandInput(unit) != 0) {
+            u32 battleTask = (u32)Battle_GetContext()->task;
             t = 0;
-            Task_WaitForInputOrTimeout(v, 4, 1, 0xa9, t);
+            Task_WaitForInputOrTimeout((TaskRecord *)battleTask, 4, 1, 0xa9, (void *)t);
         }
         Battle_SetUnitWindowSelectionFromUnit(0, 0);
         Sound_PlayMenuEffect(1);
-        self->f208 = 1;
+        self->intResult = 1;
         return 2;
     }
-    if (Battle_UsesAutomaticUnitCommandInput(a) != 0) {
-        if (d != 0) Battle_SetUnitWindowSelectionFromUnit(a, 1);
-        if (*(u32 *)(Battle_GetContext() + 0xc000 + 0x92c) == 0) {
-            Battle_InitializeUnitAiRuntime(a, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c), 4);
+    if (Battle_UsesAutomaticUnitCommandInput(unit) != 0) {
+        if (unitWindowSelectionEnabled != 0) Battle_SetUnitWindowSelectionFromUnit(unit, 1);
+        if ((u32)Battle_GetContext()->actionCommandQueue == 0) {
+            Battle_InitializeUnitAiRuntime(unit, (u32)Battle_GetContext()->task, 4);
             t = 1;
         w:
             if (Battle_IsUnitAiScriptWorkerPending() != 0) {
-                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+                Battle_GetContext()->task->yield(t);
                 goto w;
             }
             Battle_ReleaseUnitAiRuntime();
         }
     }
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h != 0) {
-        g = Battle_GetContext();
-        self->f208 = Battle_RunUnitDirectionSelection(g + 0x1b8 + 0x9c00, h, b, c, d, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
-        if (self->f208 == 0) {
-            UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
+    unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor != 0) {
+        battleContext = Battle_GetContext();
+        self->intResult = Battle_RunUnitDirectionSelection((u8 *)&battleContext->actorManager, unitActor, b, cancelEnabled, unitWindowSelectionEnabled, (u32)Battle_GetContext()->task);
+        if (self->intResult == 0) {
+            UnitActor_QueueStateAnimationByUnit((u8 *)&Battle_GetContext()->actorManager, unit, 0);
             t = 1;
             goto c1;
         b1:
-            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            Battle_GetContext()->task->yield(t);
         c1:
-            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
+            if (UnitActor_IsQueueEmptyByUnit((u8 *)&Battle_GetContext()->actorManager, unit) == 0) goto b1;
         }
     }
     return 2;

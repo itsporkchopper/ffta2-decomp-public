@@ -1,13 +1,9 @@
-#include "types.h"
+#include "script_vm.h"
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-typedef struct {
-    u8 pad0[0x200]; s16 valueStackTop; u8 pad1[0x12]; s16 savedStackTop;
-    u8 pad2[0xb4]; s32 *valueStack;
-} S;
 
 extern s32 _d2f(double);
-void ScriptVm_PushArgumentsV(S *vm, const char *fmt, char **argumentCursor) {
+void ScriptVm_PushArgumentsV(ScriptVm *vm, const char *fmt, char **argumentCursor) {
     s32 arguments[32];
     s32 argumentCount, i, k;
     if (fmt == 0) return;

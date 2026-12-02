@@ -1,19 +1,11 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-extern s32 SpriteAnim_GetPaletteAddress(void *a);
+extern s32 SpriteAnim_GetPaletteAddress(SpriteAnimation *animation);
 
-typedef struct {
-    u8 pad[0x10];
-    void *f10;
-} Q;
-
-typedef struct {
-    u8 pad[0x74];
-    Q *f74;
-} O;
-
-s32 UnitActor_GetPaletteAddress(O *o)
+s32 UnitActor_GetPaletteAddress(UnitActor *actor)
 {
-    if (o->f74 == 0) return -1;
-    return SpriteAnim_GetPaletteAddress(o->f74->f10);
+    if (actor->animationEntry == 0) return -1;
+    return SpriteAnim_GetPaletteAddress(actor->animationEntry->animation);
 }

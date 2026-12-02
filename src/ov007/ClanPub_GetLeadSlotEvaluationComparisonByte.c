@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 ClanPub_GetUnitEvaluationComparisonValue(u32 a);
+extern s32 ClanPub_GetUnitEvaluationComparisonValue(u32 unit);
 
-u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 a)
+u8 ClanPub_GetLeadSlotEvaluationComparisonByte(u32 unit)
 {
-    return ClanPub_GetUnitEvaluationComparisonValue(a);
+    return ClanPub_GetUnitEvaluationComparisonValue(unit);
 }

@@ -1,19 +1,17 @@
-#include "types.h"
-typedef struct { u16 a; u16 b; } E;
-extern E *ItemData_GetRecord(u32 id);
-s32 Inventory_CompareItemEntriesBySortKeyAndId(u16 *x, u16 *y)
+#include "item_data.h"
+s32 Inventory_CompareItemEntriesBySortKeyAndId(u16 *leftEntry, u16 *rightEntry)
 {
-    u32 b;
-    u32 a;
-    s32 r;
-    a = *x;
-    b = *y;
-    r = 0;
-    if (a >= 1 && a <= 0x19b) {
-        E *p = ItemData_GetRecord(a);
-        E *q = ItemData_GetRecord(b);
-        r = p->b - q->b;
+    u32 rightItemId;
+    u32 leftItemId;
+    s32 comparison;
+    leftItemId = *leftEntry;
+    rightItemId = *rightEntry;
+    comparison = 0;
+    if (leftItemId >= 1 && leftItemId <= 0x19b) {
+        ItemDataRecord *leftRecord = ItemData_GetRecord(leftItemId);
+        ItemDataRecord *rightRecord = ItemData_GetRecord(rightItemId);
+        comparison = leftRecord->sortKey - rightRecord->sortKey;
     }
-    if (r == 0) r = a - b;
-    return r;
+    if (comparison == 0) comparison = leftItemId - rightItemId;
+    return comparison;
 }

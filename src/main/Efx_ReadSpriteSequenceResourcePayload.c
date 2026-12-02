@@ -1,44 +1,44 @@
 #include "types.h"
 
-typedef struct { u8 pad[8]; u8 a8, a9; u8 padb[6]; } E;
-typedef struct {
+typedef struct { u8 pad[8]; u8 entryKind, duration; u8 padb[6]; } EfxSpriteSequenceEntry;
+typedef struct EfxSpriteSequenceResource {
     u8 pad[0x10];
-    u16 n10, n12, n14;
-    u16 fl : 1;
-    E *p18;
-} N;
-extern void Efx_ClearSpriteSequenceResourcePayload(N *);
+    u16 entryCount, totalDuration, n14;
+    u16 borrowsPayloadData : 1;
+    EfxSpriteSequenceEntry *entries;
+} EfxSpriteSequenceResource;
+extern void Efx_ClearSpriteSequenceResourcePayload(EfxSpriteSequenceResource *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void *Mem_AllocByCategory(u32, u32);
 
 #pragma opt_strength_reduction off
-u8 *Efx_ReadSpriteSequenceResourcePayload(N *n, u8 *p) {
-    u32 sz;
+u8 *Efx_ReadSpriteSequenceResourcePayload(EfxSpriteSequenceResource *sequenceResource, u8 *payloadCursor) {
+    u32 entryTableByteCount;
     s32 i;
-    Efx_ClearSpriteSequenceResourcePayload(n);
-    MI_CpuCopy8(p, &n->n10, 2);
-    p += 2;
-    sz = n->n10 << 4;
-    if (n->fl != 0) {
-        n->p18 = (E *)p;
-        p += sz;
+    Efx_ClearSpriteSequenceResourcePayload(sequenceResource);
+    MI_CpuCopy8(payloadCursor, &sequenceResource->entryCount, 2);
+    payloadCursor += 2;
+    entryTableByteCount = sequenceResource->entryCount << 4;
+    if (sequenceResource->borrowsPayloadData != 0) {
+        sequenceResource->entries = (EfxSpriteSequenceEntry *)payloadCursor;
+        payloadCursor += entryTableByteCount;
     } else {
-        n->p18 = Mem_AllocByCategory(sz, 0);
-        MI_CpuCopy8(p, n->p18, sz);
-        p += sz;
+        sequenceResource->entries = Mem_AllocByCategory(entryTableByteCount, 0);
+        MI_CpuCopy8(payloadCursor, sequenceResource->entries, entryTableByteCount);
+        payloadCursor += entryTableByteCount;
     }
     i = 0;
     goto cond;
 body:
     {
-        E *e = &n->p18[i];
-        if (e->a8 == 0) {
-            n->n12 += e->a9;
-            if (i < 0x20) n->n14 += e->a9;
+        EfxSpriteSequenceEntry *entry = &sequenceResource->entries[i];
+        if (entry->entryKind == 0) {
+            sequenceResource->totalDuration += entry->duration;
+            if (i < 0x20) sequenceResource->n14 += entry->duration;
         }
     }
     i++;
 cond:
-    if (i < n->n10) goto body;
-    return p;
+    if (i < sequenceResource->entryCount) goto body;
+    return payloadCursor;
 }

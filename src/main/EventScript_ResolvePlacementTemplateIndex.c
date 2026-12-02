@@ -2,107 +2,107 @@
 
 typedef struct {
     u8 pad0;
-    u8 b1;
+    u8 unitType;
     u8 pad2[0x3a - 2];
     u8 p0 : 1;
     u8 f1 : 1;
-    u8 f2 : 1;
+    u8 skipBattlePlacement : 1;
     u8 pad3b[0x3c - 0x3b];
-} Q;
+} EventUnitCreationTemplateView;
 
-extern Q *ResourceLoad_GetEntryTemplateData(void);
-extern s32 EventScript_GetEntryDataHeaderValue(s32 a);
-extern s32 EventScript_IsUnitTypeExcludedFromRandomPlacement(s32 a);
+extern EventUnitCreationTemplateView *ResourceLoad_GetEntryTemplateData(void);
+extern s32 EventScript_GetEntryDataHeaderValue(s32 headerValueSelector);
+extern s32 EventScript_IsUnitTypeExcludedFromRandomPlacement(s32 unitType);
 extern u32 Rand_NextU32(s32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-u32 EventScript_ResolvePlacementTemplateIndex(u32 a)
+u32 EventScript_ResolvePlacementTemplateIndex(u32 templateSelector)
 {
-    Q *q;
-    s32 n;
+    EventUnitCreationTemplateView *entryTemplateData;
+    s32 templateCount;
     s32 i;
-    s32 k;
+    s32 eligibleIndex;
     u32 cnt;
-    Q *e;
+    EventUnitCreationTemplateView *eventTemplate;
 
-    q = ResourceLoad_GetEntryTemplateData();
-    n = EventScript_GetEntryDataHeaderValue(2);
-    if (a == 0x7f) goto c7f;
-    if (a != 0x80) goto end;
-    if (q == 0) { a = 0xff; goto end; }
-    a = 0xff;
+    entryTemplateData = ResourceLoad_GetEntryTemplateData();
+    templateCount = EventScript_GetEntryDataHeaderValue(2);
+    if (templateSelector == 0x7f) goto c7f;
+    if (templateSelector != 0x80) goto end;
+    if (entryTemplateData == 0) { templateSelector = 0xff; goto end; }
+    templateSelector = 0xff;
     cnt = 0;
     i = 0;
     goto cond1;
 body1:
-    e = q + i;
-    if (e->f1 == 0) {
-        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
+    eventTemplate = entryTemplateData + i;
+    if (eventTemplate->f1 == 0) {
+        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(eventTemplate->unitType) == 0) {
             cnt++;
         }
     }
     i++;
 cond1:
-    if (i < n) goto body1;
+    if (i < templateCount) goto body1;
     cnt = Rand_NextU32(0) % cnt;
-    k = 0;
+    eligibleIndex = 0;
     i = 0;
     goto cond2;
 body2:
-    e = q + i;
-    if (e->f1 == 0) {
-        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
-            if (k == cnt) {
-                a = (u8)i;
+    eventTemplate = entryTemplateData + i;
+    if (eventTemplate->f1 == 0) {
+        if (EventScript_IsUnitTypeExcludedFromRandomPlacement(eventTemplate->unitType) == 0) {
+            if (eligibleIndex == cnt) {
+                templateSelector = (u8)i;
                 goto end;
             }
-            k++;
+            eligibleIndex++;
         }
     }
     i++;
 cond2:
-    if (i < n) goto body2;
-    a = a;
+    if (i < templateCount) goto body2;
+    templateSelector = templateSelector;
     goto end;
 c7f:
-    if (q == 0) { a = 0xff; goto end; }
-    a = 0xff;
+    if (entryTemplateData == 0) { templateSelector = 0xff; goto end; }
+    templateSelector = 0xff;
     cnt = 0;
     i = 0;
     goto cond3;
 body3:
-    e = q + i;
-    if (e->f2 != 0) {
-        if (e->f1 == 0) {
-            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
+    eventTemplate = entryTemplateData + i;
+    if (eventTemplate->skipBattlePlacement != 0) {
+        if (eventTemplate->f1 == 0) {
+            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(eventTemplate->unitType) == 0) {
                 cnt++;
             }
         }
     }
     i++;
 cond3:
-    if (i < n) goto body3;
+    if (i < templateCount) goto body3;
     cnt = Rand_NextU32(0) % cnt;
-    k = 0;
+    eligibleIndex = 0;
     i = 0;
     goto cond4;
 body4:
-    e = q + i;
-    if (e->f2 != 0) {
-        if (e->f1 == 0) {
-            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(e->b1) == 0) {
-                if (k == cnt) {
-                    a = (u8)i;
+    eventTemplate = entryTemplateData + i;
+    if (eventTemplate->skipBattlePlacement != 0) {
+        if (eventTemplate->f1 == 0) {
+            if (EventScript_IsUnitTypeExcludedFromRandomPlacement(eventTemplate->unitType) == 0) {
+                if (eligibleIndex == cnt) {
+                    templateSelector = (u8)i;
                     goto end;
                 }
-                k++;
+                eligibleIndex++;
             }
         }
     }
     i++;
 cond4:
-    if (i < n) goto body4;
+    if (i < templateCount) goto body4;
 end:
-    return a;
+    return templateSelector;
 }

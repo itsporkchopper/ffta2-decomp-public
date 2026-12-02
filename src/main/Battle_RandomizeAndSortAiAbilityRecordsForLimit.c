@@ -1,24 +1,22 @@
-#include "types.h"
-
-typedef struct { u8 pad[8]; s32 f8; u8 pad2[0x10]; } E;
+#include "battle_action.h"
 
 extern s32 Rand_NextU16(void);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
 extern s32 Battle_CompareAiAbilityLimitPriority();
 
 #pragma opt_strength_reduction off
-s32 Battle_RandomizeAndSortAiAbilityRecordsForLimit(E *base, s32 n, s32 m)
+s32 Battle_RandomizeAndSortAiAbilityRecordsForLimit(UnitAiAbilityRecord *abilityRecords, s32 abilityCount, s32 candidateLimit)
 {
-    u8 buf[0x7c];
+    u8 sortWorkspace[0x7c];
     s32 i;
-    if (n <= m) return n;
+    if (abilityCount <= candidateLimit) return abilityCount;
     i = 0;
     goto cond;
 body:
-    base[i].f8 = Rand_NextU16();
+    abilityRecords[i].shuffleKey = Rand_NextU16();
     i++;
 cond:
-    if (i < n) goto body;
-    Array_SortRecordsWithWorkspace(buf, base, 0x1c, n, Battle_CompareAiAbilityLimitPriority);
-    return m;
+    if (i < abilityCount) goto body;
+    Array_SortRecordsWithWorkspace(sortWorkspace, abilityRecords, 0x1c, abilityCount, Battle_CompareAiAbilityLimitPriority);
+    return candidateLimit;
 }

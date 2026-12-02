@@ -1,7 +1,7 @@
-#include "types.h"
+#include "ui_sequence_request.h"
 
 typedef struct { u32 nodeResourcePathFormat; u32 entryResourcePathFormat; u8 textEntryCount; u8 pad9; u16 messageId; u16 nodeId; u8 pade[0xe]; void *requestOwner; } UiBattleStartDisplayRequestParametersView;
-typedef struct { u8 requestSlotIndex; void *createRequestCallback; s32 f8; u16 drawPriorityOffset; u8 be; u8 bf; void *requestParameters; } UiBattleStartCreateRequestCommandView;
+typedef struct { u8 requestSlotIndex; void *createRequestCallback; s32 inlineCreationParameterWord; u16 drawPriorityOffset; u8 displayControlByte; u8 bf; void *requestParameters; } UiBattleStartCreateRequestCommandView;
 typedef struct {
     s32 sizeMode; s32 verticalAnchorMode; s32 transitionMode; s32 frameStyle; s16 xPlacementOperand; s16 yPlacementOperand; u8 widthOperandPixels; u8 heightPixels; u8 pad16[2];
     s32 titleSelector; s32 revealDelayMode; u32 creationControlBits; u16 messageId; u8 pad26[2]; void *callbackHostAddress; u8 pad2c[8];
@@ -31,7 +31,6 @@ extern void UiSequence_AppendCommand(UiBattleStartTextSequenceWindowView *, s32,
 extern void UiObj_SetRect(UiBattleStartTextSequenceWindowView *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(UiBattleStartTextSequenceWindowView *);
 extern void UiWindow_CreateAndOpenResourceRequestDisplay(void);
-extern void UiWindow_CreateAndOpenMessageRequest(void);
 
 void UiWindow_BuildBattleStartTextSequence(UiBattleStartTextSequenceWindowView *sequenceWindow)
 {
@@ -49,9 +48,9 @@ void UiWindow_BuildBattleStartTextSequence(UiBattleStartTextSequenceWindowView *
     sequenceWindow->resourceRequestCommand.requestSlotIndex = 0;
     createRequestCommand = &sequenceWindow->resourceRequestCommand;
     createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenResourceRequestDisplay;
-    createRequestCommand->f8 = 0;
+    createRequestCommand->inlineCreationParameterWord = 0;
     createRequestCommand->drawPriorityOffset = 0;
-    createRequestCommand->be = 0x20;
+    createRequestCommand->displayControlByte = 0x20;
     createRequestCommand->bf = 0;
     createRequestCommand->requestParameters = displayRequestParameters;
     sequenceWindow->loopRequestSlotIndex = 0;
@@ -80,9 +79,9 @@ void UiWindow_BuildBattleStartTextSequence(UiBattleStartTextSequenceWindowView *
     sequenceWindow->messageRequestCommand.requestSlotIndex = 1;
     createRequestCommand = &sequenceWindow->messageRequestCommand;
     createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenMessageRequest;
-    createRequestCommand->f8 = 0;
+    createRequestCommand->inlineCreationParameterWord = 0;
     createRequestCommand->drawPriorityOffset = 0;
-    createRequestCommand->be = 0xff;
+    createRequestCommand->displayControlByte = 0xff;
     createRequestCommand->bf = 1;
     createRequestCommand->requestParameters = &sequenceWindow->messageRequestParameters;
     sequenceWindow->textTransitionSelector = 1;

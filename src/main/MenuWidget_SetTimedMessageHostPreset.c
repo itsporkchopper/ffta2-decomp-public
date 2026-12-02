@@ -1,42 +1,39 @@
-#include "types.h"
-typedef struct { u16 a, b, c, d; } Q;
-typedef struct { u8 b0; u8 pad1; Q q[2]; } E;
+#include "menu_widget_timed_message_preset.h"
 typedef struct {
     u8 pad0[0x7c];
     u8 state;
     u8 pad7d[7];
-    u8 f84;
-    u8 f85;
-    u16 f86;
-    u8 f88;
-    u8 f89;
-    Q q[2];
-} O;
-extern E gMenuWidgetTimedMessageHostPresets[];
+    u8 presetIndex;
+    u8 advanceReasonCode;
+    u16 elapsedUpdateCount;
+    u8 pageIndex;
+    u8 pageCount;
+    MenuWidgetTimedMessagePageCondition pageConditions[2];
+} MenuWidgetTimedMessageHostView;
 #pragma opt_strength_reduction off
-void MenuWidget_SetTimedMessageHostPreset(O *o, s32 idx)
+void MenuWidget_SetTimedMessageHostPreset(MenuWidgetTimedMessageHostView *host, s32 presetIndex)
 {
-    s32 i;
-    E *e;
-    Q *s;
-    Q *d;
-    if (o->state != 0) return;
-    e = &gMenuWidgetTimedMessageHostPresets[idx];
-    o->f84 = idx;
-    o->f89 = e->b0;
-    i = 0;
+    s32 pageIndex;
+    const MenuWidgetTimedMessagePreset *preset;
+    const MenuWidgetTimedMessagePageCondition *presetPage;
+    MenuWidgetTimedMessagePageCondition *hostPage;
+    if (host->state != 0) return;
+    preset = &gMenuWidgetTimedMessageHostPresets.hostPresets[presetIndex];
+    host->presetIndex = presetIndex;
+    host->pageCount = preset->pageCount;
+    pageIndex = 0;
     goto cond;
 body:
-    s = &e->q[i];
-    d = &o->q[i];
-    d->a = s->a;
-    i++;
-    d->b = s->b;
-    d->c = s->c;
-    d->d = s->d;
+    presetPage = &preset->pageConditions[pageIndex];
+    hostPage = &host->pageConditions[pageIndex];
+    hostPage->messageId = presetPage->messageId;
+    pageIndex++;
+    hostPage->timeoutUpdateCount = presetPage->timeoutUpdateCount;
+    hostPage->inputDelayUpdateCount = presetPage->inputDelayUpdateCount;
+    hostPage->advanceButtonMask = presetPage->advanceButtonMask;
 cond:
-    if (i < o->f89) goto body;
-    o->f85 = 0;
-    o->f86 = 0;
-    o->f88 = 0;
+    if (pageIndex < host->pageCount) goto body;
+    host->advanceReasonCode = 0;
+    host->elapsedUpdateCount = 0;
+    host->pageIndex = 0;
 }

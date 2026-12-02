@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void *UiObj_ReservePoolSlot(void);
-extern void *Mem_AllocFromHeap(s32 heapId, s32 byteCount, s32 c, s32 fromFront);
+extern void *Mem_AllocFromHeap(s32 heapId, s32 byteCount, s32 unusedParameter, s32 fromFront);
 extern void UiObj_InitRecord(void *object, u32 size, u32 handlerAddress, void *initMessage, u32 releaseStorage, u32 pooledRecord);
 
 void *UiObj_Create(void *objectStorage, u32 size, u32 handlerAddress, void *initMessage)

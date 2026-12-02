@@ -27,16 +27,16 @@ extern void OS_LoadContext(T *);
 
 void OSi_RescheduleThread(void)
 {
-    P *p;
+    P *threadInfo;
     T *prev;
     T *next;
 
     if (*(u32 *)((u8 *)&gOsThreadState + 4) != 0) {
         return;
     }
-    p = &gOsThreadInfo;
+    threadInfo = &gOsThreadInfo;
     if (gOsThreadState.f26 != 0 || OS_GetProcMode() == 0x12) {
-        p->f0 = 1;
+        threadInfo->f0 = 1;
         return;
     }
     prev = *gOsThreadState.cur;
@@ -50,8 +50,8 @@ void OSi_RescheduleThread(void)
     if (gOsThreadState.cb0 != 0) {
         gOsThreadState.cb0(prev, next);
     }
-    if (p->cb != 0) {
-        p->cb(prev, next);
+    if (threadInfo->cb != 0) {
+        threadInfo->cb(prev, next);
     }
     gOsThreadState.f28 = next;
     OS_LoadContext(next);

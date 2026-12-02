@@ -1,22 +1,20 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#include "types.h"
+#include "ability_data.h"
 
 typedef struct { u32 a, b; } UnitDataGroupMaskView;
-typedef struct { u16 lo; u16 hi; UnitDataGroupMaskView unitDataGroupMask; } AbilityGroupRecordView;
 
-extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
-extern s32 Unit_GetDataProperty(s32 a, s32 b);
-extern AbilityGroupRecordView *AbilityGroup_GetData(s32 i);
+extern s32 UnitData_GetProperty(s32 templateIndex, s32 unitTypeIndex, s32 propertyId);
+extern s32 Unit_GetDataProperty(s32 unit, s32 propertyId);
 extern void AbilityGroup_CopyUnitMask(void *src, UnitDataGroupMaskView *dst);
-extern s32 BitArray_Test(UnitDataGroupMaskView *p, s32 b);
-extern s32 UnitType_TestAbilityGroupCompatibility(s32 a, s32 b, s32 c);
+extern s32 BitArray_Test(UnitDataGroupMaskView *p, s32 i);
+extern s32 UnitType_TestAbilityGroupCompatibility(s32 unitDataGroupId, s32 templateId, s32 abilityGroupId);
 
 s32 AbilityEntry_TestUnitCompatibility(s32 unit, s32 unitDataGroupId, s32 templateId, s32 unitType, s32 entryIndex, s32 *outInDefaultGroup)
 {
     UnitDataGroupMaskView unitGroupMask;
     s32 targetEntryIndex;
-    AbilityGroupRecordView *groupRecord;
+    AbilityGroupData *groupRecord;
     s32 i;
     s32 flag;
     s32 defaultAbilityGroupId;
@@ -44,12 +42,12 @@ body:
         if (i == 0x5e) goto next;
     }
     groupRecord = AbilityGroup_GetData(i);
-    AbilityGroup_CopyUnitMask(&groupRecord->unitDataGroupMask, tp);
+    AbilityGroup_CopyUnitMask(groupRecord->groupMaskBytes, tp);
     if (BitArray_Test(tp, unitDataGroupId) == 0) goto next;
     if (flag != 0) {
         if (UnitType_TestAbilityGroupCompatibility(unitDataGroupId, templateId, (u8)i) == 0) goto next;
     }
-    j = groupRecord->lo;
+    j = groupRecord->firstEntryIndex;
     goto jcond;
 jbody:
     if (j == targetEntryIndex) {
@@ -62,7 +60,7 @@ jbody:
     }
     j++;
 jcond:
-    if (j <= ((volatile AbilityGroupRecordView *)groupRecord)->hi) goto jbody;
+    if (j <= ((volatile AbilityGroupData *)groupRecord)->lastEntryIndex) goto jbody;
 next:
     i++;
 cond:

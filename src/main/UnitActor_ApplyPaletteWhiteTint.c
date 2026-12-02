@@ -1,27 +1,18 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct ActorPaletteAccess {
-    u8 pad[0xd8];
-    u16 paletteEffectMode;
-    u16 actorFlags;
-    u8 padd[8];
-    void *paletteBuffer;
-    void *sourcePalette;
-    u16 paletteByteCount;
-} ActorPaletteAccess;
-
-extern void UnitActor_UpdatePaletteEffects(ActorPaletteAccess *, s32);
+extern void UnitActor_UpdatePaletteEffects(UnitActor *, s32);
 extern void Palette_AddTint(void *, void *, s32, void *, s32);
-extern void UnitActor_UpdatePaletteOverride(ActorPaletteAccess *);
+extern void UnitActor_UpdatePaletteOverride(UnitActor *);
 
-void UnitActor_ApplyPaletteWhiteTint(ActorPaletteAccess *actor, void *tintStrength)
+void UnitActor_ApplyPaletteWhiteTint(UnitActor *actor, void *tintStrength)
 {
-    void *sourcePalette = actor->sourcePalette;
+    void *sourcePalette = (void *)actor->sourcePalette;
     if (actor->paletteEffectMode == 1) {
-        actor->actorFlags &= ~0x200;
+        actor->flags &= ~0x200;
         UnitActor_UpdatePaletteEffects(actor, 0x1f);
-        sourcePalette = actor->paletteBuffer;
+        sourcePalette = (void *)actor->paletteBuffer;
     }
-    Palette_AddTint(actor->paletteBuffer, sourcePalette, 0x7fff, tintStrength, actor->paletteByteCount >> 1);
+    Palette_AddTint((void *)actor->paletteBuffer, sourcePalette, 0x7fff, tintStrength, actor->paletteByteCount >> 1);
     UnitActor_UpdatePaletteOverride(actor);
 }

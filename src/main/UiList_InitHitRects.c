@@ -1,24 +1,15 @@
-#include "types.h"
+#include "ui_list.h"
 
-typedef struct UiListHitRectView {
-    u8 pad[0x8c];
-    void *hitRects;
-    u8 pad2[0x34];
-    u32 pad0 : 12;
-    u32 flag : 1;
-    u32 rest : 19;
-} UiListHitRectView;
+extern void HitRects_Init(void *hitRects);
+extern void UiList_AddGridHitRects(UiList *list, void *hitRects, s32 elementId, s32 hitFlags);
+extern void UiList_AddScrollbarHitRects(UiList *list, void *hitRectList);
 
-extern void HitRects_Init(void *p);
-extern void UiList_AddGridHitRects(UiListHitRectView *w, void *p, s32 a, s32 b);
-extern void UiList_AddScrollbarHitRects(UiListHitRectView *w, void *p);
-
-void UiList_InitHitRects(UiListHitRectView *list, void *hitRects, s32 elementId, u32 b)
+void UiList_InitHitRects(UiList *list, u8 *hitRects, s32 elementId, u32 skipHitRectPopulation)
 {
     HitRects_Init(hitRects);
     list->hitRects = hitRects;
-    list->flag = b;
-    if (b != 0) {
+    list->skipHitRectPopulation = skipHitRectPopulation;
+    if (skipHitRectPopulation != 0) {
         return;
     }
     UiList_AddGridHitRects(list, hitRects, elementId, 1);

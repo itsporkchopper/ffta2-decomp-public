@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { u8 a, b, c; s8 d, e, f; } E;
+typedef struct { u8 key, tileX, tileY; s8 worldXOffset, worldHeightOffset, worldZOffset; } EfxAuxSavedPlaybackRecordView;
 
-extern E *EfxAux_GetSavedPlaybackRecordByIndex(s32);
+extern EfxAuxSavedPlaybackRecordView *EfxAux_GetSavedPlaybackRecordByIndex(s32);
 extern void EfxAux_CreateTilePositionedPlaybackNode(u8, u8, u8, s8, s32, s32);
 
 void EfxAux_UpdateSavedNodePositions(void)
@@ -11,8 +11,8 @@ void EfxAux_UpdateSavedNodePositions(void)
     goto cond;
 body:
     {
-        E *p = EfxAux_GetSavedPlaybackRecordByIndex(i);
-        if (p) EfxAux_CreateTilePositionedPlaybackNode(p->a, p->b, p->c, p->d, p->e, p->f);
+        EfxAuxSavedPlaybackRecordView *p = EfxAux_GetSavedPlaybackRecordByIndex(i);
+        if (p) EfxAux_CreateTilePositionedPlaybackNode(p->key, p->tileX, p->tileY, p->worldXOffset, p->worldHeightOffset, p->worldZOffset);
     }
     i++;
 cond:

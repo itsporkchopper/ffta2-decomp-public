@@ -1,8 +1,8 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern void UnitActorManager_RebuildPaletteEffects(u8 *a);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern void UnitActorManager_RebuildPaletteEffects(u8 *self);
 
 void Battle_RebuildActorPaletteEffects(void)
 {
-    UnitActorManager_RebuildPaletteEffects(Battle_GetContext() + 0x1b8 + 0x9c00);
+    UnitActorManager_RebuildPaletteEffects((u8 *)&Battle_GetContext()->actorManager);
 }

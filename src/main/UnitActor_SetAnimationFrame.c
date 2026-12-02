@@ -1,8 +1,10 @@
 #include "types.h"
-extern void SpriteAnim_SetFrame(u32);
-void UnitActor_SetAnimationFrame(u8 *actor)
+#include "sprite_resource.h"
+#include "unit_actor.h"
+extern void SpriteAnim_SetFrame(SpriteAnimation *animation, s32 commandIndex);
+void UnitActor_SetAnimationFrame(UnitActor *actor, s32 commandIndex)
 {
-    u8 *animationEntry = *(u8 **)(actor + 0x74);
-    if (animationEntry == 0) return;
-    SpriteAnim_SetFrame(*(u32 *)(animationEntry + 0x10));
+    UnitActorAnimationCacheEntry *entry = actor->animationEntry;
+    if (entry == 0) return;
+    SpriteAnim_SetFrame(entry->animation, commandIndex);
 }

@@ -4,8 +4,8 @@ typedef struct { u32 pad[10]; u32 f28_0 : 1; u32 f28_1 : 1; } UnitStepDelayAcces
 typedef struct { u8 pad[0x20]; u16 itemId; } UnitStepItemAccess;
 typedef struct { UnitStepItemAccess *unitStepState; u8 *unitSlots; s32 unitCount; u32 task; } UnitActionStepsAccess;
 typedef struct { u32 f0; u32 f4; UnitActionStepsAccess *steps; void (*cb)(u32); } UnitActionStepsTaskAccess;
-extern void BattleVisual_PresentUnitActionStep(UnitStepItemAccess *a, u32 b, u32 c, u32 d);
-extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
+extern void BattleVisual_PresentUnitActionStep(UnitStepItemAccess *visualState, u32 unitSlotIndex, u32 nextUnitSlot, u32 startIndex);
+extern s32 ItemData_IsTypeNineteenOrTwenty(u32 itemId);
 
 void BattleVisual_RunUnitActionStepsTask(UnitActionStepsTaskAccess *task)
 {

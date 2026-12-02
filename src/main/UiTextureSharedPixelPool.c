@@ -2,24 +2,24 @@
 
 #pragma push
 #pragma opt_loop_invariants off
-extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } gUiTextureSharedPixelPoolOffset;
+extern struct { s32 poolAddress; s32 f4; s32 f8; s32 slotCount; } gUiTextureSharedPixelPoolOffset;
 extern s32 gUiTextureSharedPixelPoolSlotsAndCount[];
-s32 UiTexture_ReserveSharedPixelPoolSlot(s32 a)
+s32 UiTexture_ReserveSharedPixelPoolSlot(s32 requestedBytes)
 {
-    s32 base; s32 i;
-    if (a > 0x2400) return -1;
-    base = gUiTextureSharedPixelPoolOffset.f0;
-    if (base != -1) {
+    s32 poolAddress; s32 i;
+    if (requestedBytes > 0x2400) return -1;
+    poolAddress = gUiTextureSharedPixelPoolOffset.poolAddress;
+    if (poolAddress != -1) {
         i = 0;
         goto cond;
 body:
         if (gUiTextureSharedPixelPoolSlotsAndCount[i] == -1) {
-            gUiTextureSharedPixelPoolSlotsAndCount[i] = base + i * 9 * 0x400;
+            gUiTextureSharedPixelPoolSlotsAndCount[i] = poolAddress + i * 9 * 0x400;
             return gUiTextureSharedPixelPoolSlotsAndCount[i];
         }
         i++;
 cond:
-        if (i < gUiTextureSharedPixelPoolOffset.fc) goto body;
+        if (i < gUiTextureSharedPixelPoolOffset.slotCount) goto body;
     }
     return -1;
 }
@@ -40,6 +40,6 @@ body:
     }
     i++;
 cond:
-    if (i < gUiTextureSharedPixelPoolOffset.fc) goto body;
+    if (i < gUiTextureSharedPixelPoolOffset.slotCount) goto body;
 }
 #pragma pop

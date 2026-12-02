@@ -1,13 +1,12 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptSetCurveRangeArgumentFormat[];
 typedef struct { u8 pad[0xc]; s8 curveEnd, curveStart; } CurveContextAccess;
-typedef struct { u8 pad[0x2d0]; CurveContextAccess *context; } BattleScriptVmAccess;
 s32 BattleScriptNative_SetCurveRange(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 start, count;
-    CurveContextAccess *context = vmView->context;
+    CurveContextAccess *context = vmView->clientContext;
     ScriptVm_ReadArguments(vmView, gBattleScriptSetCurveRangeArgumentFormat, &start, &count);
     context->curveStart = start;
     context->curveEnd = count + start;

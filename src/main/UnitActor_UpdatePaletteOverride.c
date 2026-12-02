@@ -1,22 +1,16 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct ActorPaletteAccess {
-    u8 pad[0xe4];
-    void *paletteBuffer;
-    u8 pade8[4];
-    u16 paletteByteCount;
-} ActorPaletteAccess;
-
-extern s32 UnitActor_ArePaletteUpdatesEnabled(ActorPaletteAccess *);
-extern void UnitActor_BindPaletteOverride(ActorPaletteAccess *);
-extern void *UnitActor_GetUnit(ActorPaletteAccess *);
+extern s32 UnitActor_ArePaletteUpdatesEnabled(UnitActor *);
+extern void UnitActor_BindPaletteOverride(UnitActor *);
+extern void *UnitActor_GetUnit(UnitActor *);
 extern void BattleEffect_RequestActorPaletteRefresh(void *, void *, u32);
 
-void UnitActor_UpdatePaletteOverride(ActorPaletteAccess *actor)
+void UnitActor_UpdatePaletteOverride(UnitActor *actor)
 {
     if (UnitActor_ArePaletteUpdatesEnabled(actor) != 0) {
         UnitActor_BindPaletteOverride(actor);
     } else {
-        BattleEffect_RequestActorPaletteRefresh(UnitActor_GetUnit(actor), actor->paletteBuffer, actor->paletteByteCount);
+        BattleEffect_RequestActorPaletteRefresh(UnitActor_GetUnit(actor), (void *)actor->paletteBuffer, actor->paletteByteCount);
     }
 }

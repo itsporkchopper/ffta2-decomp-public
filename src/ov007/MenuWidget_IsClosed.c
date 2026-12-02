@@ -1,13 +1,7 @@
-#include "types.h"
-typedef struct {
-    u8 pad[0x80];
-    s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-} O;
-s32 MenuWidget_IsClosed(O *o)
+#include "menu_widget_kinds.h"
+
+s32 MenuWidget_IsClosed(MenuWidgetObject *widget)
 {
-    if (o != 0) { return o->b3; }
+    if (widget != 0) { return widget->lifecycleFlags.closed; }
     return 1;
 }

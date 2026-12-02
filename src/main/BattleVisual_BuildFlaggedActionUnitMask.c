@@ -1,22 +1,21 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x1b]; u8 pad2 : 6; u8 f : 1; u8 pad3 : 1; } N;
-extern N *Battle_GetPrimaryActionUnitList(u32 a);
-extern N *Battle_GetNextActionUnitEntry(u32 a, N *b);
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(u32 actionResultNode);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(u32 actionResultNode, BattleUnitResult *unitResultNode);
 
-u32 BattleVisual_BuildFlaggedActionUnitMask(u32 list)
+u32 BattleVisual_BuildFlaggedActionUnitMask(u32 actionResultNode)
 {
-    u32 r = 0;
+    u32 flaggedUnitMask = 0;
     u32 i = 0;
-    N *n = Battle_GetPrimaryActionUnitList(list);
+    BattleUnitResult *unitResult = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto cond;
     body:
     {
-        if (n->f) r |= 1 << i;
-        n = Battle_GetNextActionUnitEntry(list, n);
+        if (unitResult->reflectionRequested) flaggedUnitMask |= 1 << i;
+        unitResult = Battle_GetNextActionUnitEntry(actionResultNode, unitResult);
         i++;
     }
     cond:
-    if (n != 0) goto body;
-    return r;
+    if (unitResult != 0) goto body;
+    return flaggedUnitMask;
 }

@@ -1,17 +1,17 @@
-#include "types.h"
+#include "save_data.h"
 extern u8 *SaveData_GetUnitRosterBase(void);
-s32 SaveData_AdjustChargeAmountClamped(s32 d)
+s32 SaveData_AdjustChargeAmountClamped(s32 chargeDelta)
 {
-    u8 *b = SaveData_GetUnitRosterBase();
-    s16 v = *(s16 *)(b + 0x25e0) + d;
-    s32 over = 0;
-    if (v > 9999) {
-        over = (s16)(v - 9999);
-        v = 9999;
-    } else if (v < 0) {
-        over = v;
-        v = 0;
+    u8 *unitRosterBase = SaveData_GetUnitRosterBase();
+    s16 newChargeAmount = (s16)SAVE_MAIN_BLOCK_FROM_ROSTER(unitRosterBase)->chargeAmount + chargeDelta;
+    s32 overflowAmount = 0;
+    if (newChargeAmount > 9999) {
+        overflowAmount = (s16)(newChargeAmount - 9999);
+        newChargeAmount = 9999;
+    } else if (newChargeAmount < 0) {
+        overflowAmount = newChargeAmount;
+        newChargeAmount = 0;
     }
-    *(s16 *)(b + 0x25e0) = v;
-    return over;
+    SAVE_MAIN_BLOCK_FROM_ROSTER(unitRosterBase)->chargeAmount = newChargeAmount;
+    return overflowAmount;
 }

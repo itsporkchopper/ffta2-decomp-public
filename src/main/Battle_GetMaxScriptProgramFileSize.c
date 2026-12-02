@@ -1,24 +1,23 @@
-#include "types.h"
+#include "file_entry_slot.h"
 extern u32 gBattleScriptProgramPathTable[];
-extern void File_OpenForRead(u32 a, s32 *b, s32 c);
-extern void FileEntry_Close(void);
-s32 Battle_GetMaxScriptProgramFileSize(s32 a)
+extern u32 File_OpenForRead(u32 path, u32 *sizeOut, u32 task);
+extern void FileEntry_Close(FileEntrySlot *entry);
+s32 Battle_GetMaxScriptProgramFileSize(s32 task)
 {
     u32 i;
-    s32 m;
-    u32 *p;
-    s32 v;
-    m = 0;
-    i = m;
-    p = gBattleScriptProgramPathTable;
+    s32 maxFileSize;
+    u32 *programPathEntry;
+    u32 fileSize;
+    maxFileSize = 0;
+    i = maxFileSize;
+    programPathEntry = gBattleScriptProgramPathTable;
     goto cond;
 body:
-    File_OpenForRead(*p, &v, a);
-    FileEntry_Close();
+    FileEntry_Close((FileEntrySlot *)File_OpenForRead(*programPathEntry, &fileSize, task));
     i++;
-    if (m < v) m = v;
-    p++;
+    if (maxFileSize < (s32)fileSize) maxFileSize = (s32)fileSize;
+    programPathEntry++;
 cond:
     if (i < 3) goto body;
-    return m;
+    return maxFileSize;
 }

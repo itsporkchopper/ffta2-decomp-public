@@ -1,63 +1,62 @@
-#include "types.h"
+#include "auction_data.h"
+#include "auction_sub_state.h"
 #pragma opt_propagation off
 
 typedef struct Q { u8 pad[8]; u32 a : 22; u32 f : 1; u32 b : 9; } Q;
 typedef struct Z { u8 pad[0xc]; s16 s; } Z;
 typedef struct R { Z *p; u8 pad[4]; u32 fl; u8 pad2[4]; s16 s10; } R;
-typedef struct H { u16 s[10]; } H;
-typedef struct G { u8 pad[0x3f4]; u32 v; } G;
-extern G *gAuctionSub;
-extern u8 *Auction_GetProgressCounterData(s32);
+#include "save_data.h"
+extern AuctionSubState *gAuctionSub;
 extern void *UiElement_FindById(void *, s32);
 extern void UiText_SetMessage(void *, u16, s32);
-extern H *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void UiNumber_SetValue(void *, s32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 
-s32 AuctionSub_DrawCounterRow(void *unused, void *w, void *unused2, u32 idx)
+s32 AuctionSub_DrawCounterRow(void *unused, void *elementStorage, void *unused2, u32 counterIndex)
 {
     s32 n;
-    u8 *t;
+    AuctionByteRow *counterData;
     Q *q;
     R *r;
-    H *h;
+    SaveAuctionState *savedState;
     s32 v;
-    s32 lim;
+    s32 counterLimit;
     Z *z;
-    t = Auction_GetProgressCounterData(0);
-    q = UiElement_FindById(w, 0);
-    UiText_SetMessage(q, idx + 0x1bd8, 0);
-    q->f = gAuctionSub->v;
+    counterData = Auction_GetProgressCounterData(0);
+    q = UiElement_FindById(elementStorage, 0);
+    UiText_SetMessage(q, counterIndex + 0x1bd8, 0);
+    q->f = gAuctionSub->counterLabelVisible;
     n = 0;
-    h = Auction_GetSavedState();
-    switch (idx) {
-    case 0: n = h->s[0]; break;
-    case 1: n = h->s[1]; break;
-    case 2: n = h->s[2]; break;
-    case 3: n = h->s[3]; break;
-    case 4: n = h->s[4]; break;
-    case 5: n = h->s[5]; break;
-    case 6: n = h->s[6]; break;
-    case 7: n = h->s[7]; break;
-    case 8: n = h->s[8]; break;
-    case 9: n = h->s[9]; break;
+    savedState = Auction_GetSavedState();
+    switch (counterIndex) {
+    case 0: n = savedState->progressCounters[0]; break;
+    case 1: n = savedState->progressCounters[1]; break;
+    case 2: n = savedState->progressCounters[2]; break;
+    case 3: n = savedState->progressCounters[3]; break;
+    case 4: n = savedState->progressCounters[4]; break;
+    case 5: n = savedState->progressCounters[5]; break;
+    case 6: n = savedState->progressCounters[6]; break;
+    case 7: n = savedState->progressCounters[7]; break;
+    case 8: n = savedState->progressCounters[8]; break;
+    case 9: n = savedState->progressCounters[9]; break;
     }
-    UiNumber_SetValue(UiElement_FindById(w, 1), 0, n);
-    r = UiElement_FindById(w, 0xb);
-    lim = t[idx * 4];
+    UiNumber_SetValue(UiElement_FindById(elementStorage, 1), 0, n);
+    r = UiElement_FindById(elementStorage, 0xb);
+    counterLimit = counterData[counterIndex].values[0];
     z = r->p;
     v = z->s;
-    if (n >= lim) {
+    if (n >= counterLimit) {
         n = 1;
     } else {
-        v = v * n / lim;
+        v = v * n / counterLimit;
         n = 0;
     }
     r->s10 = v;
     r->fl |= 0x20000000;
-    q = UiElement_FindById(w, 0xd);
+    q = UiElement_FindById(elementStorage, 0xd);
     q->f = n;
-    UiElement_SetVisibleWithChildren(UiElement_FindById(w, 0xf), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(elementStorage, 0xf), 0);
     return 1;
 }
 

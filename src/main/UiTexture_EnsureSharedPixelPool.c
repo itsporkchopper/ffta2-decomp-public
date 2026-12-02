@@ -1,16 +1,16 @@
 #include "types.h"
-extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } gUiTextureSharedPixelPoolOffset;
+extern struct { s32 poolAddress; s32 f4; s32 f8; s32 slotCount; } gUiTextureSharedPixelPoolOffset;
 extern s32 Scene_GetCurrentId(void);
-extern s32 Heap_AllocById(s32 a, s32 b);
+extern s32 Heap_AllocById(s32 heapIndex, s32 sizeBytes);
 void UiTexture_EnsureSharedPixelPool(void)
 {
-    s32 n;
-    s32 r;
-    if (Scene_GetCurrentId() == 2) n = 2; else n = 1;
-    if (gUiTextureSharedPixelPoolOffset.f0 != -1) return;
-    r = Heap_AllocById(1, n * 9 * 0x400);
-    gUiTextureSharedPixelPoolOffset.f0 = r;
+    s32 slotCount;
+    s32 poolAddress;
+    if (Scene_GetCurrentId() == 2) slotCount = 2; else slotCount = 1;
+    if (gUiTextureSharedPixelPoolOffset.poolAddress != -1) return;
+    poolAddress = Heap_AllocById(1, slotCount * 9 * 0x400);
+    gUiTextureSharedPixelPoolOffset.poolAddress = poolAddress;
     gUiTextureSharedPixelPoolOffset.f4 = -1;
     gUiTextureSharedPixelPoolOffset.f8 = -1;
-    gUiTextureSharedPixelPoolOffset.fc = n;
+    gUiTextureSharedPixelPoolOffset.slotCount = slotCount;
 }

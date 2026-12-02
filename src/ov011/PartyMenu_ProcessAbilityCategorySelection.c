@@ -1,77 +1,69 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u8 pad0[0x5ec];
-    u16 hec;
+    u16 viewCode;
     u8 pad5ee[0x5f4 - 0x5ee];
-    s32 w5f4;
-    s32 w5f8;
+    s32 selectedIndex;
+    s32 viewArgument1;
     u8 pad5fc[0x600 - 0x5fc];
-    u16 h600;
-} Q;
+    u16 returnViewCode;
+} PartyMenuContextView;
 
 typedef struct {
     u8 pad0[0x8c];
-    u16 h8c;
-    u16 h8e;
+    u16 abilityOrGroupId;
+    u16 abilityCategory;
     u8 pad90[0x94 - 0x90];
-} E;
+} PartyMenuAbilityCategoryEntryView;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-    s16 ha0;
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} O;
 
 typedef struct {
     u8 pad0[0x7c];
-    O *o;
+    UiList *listState;
     u8 pad80[0x84 - 0x80];
-    Q *q;
+    PartyMenuContextView *context;
     u8 pad88[0x212 - 0x88];
-    u16 h212;
+    u16 messageId;
     u8 pad214[0x218 - 0x214];
-    E *e218;
+    PartyMenuAbilityCategoryEntryView *rowStorage;
     u32 fl;
-} Self;
+} PartyMenuAbilityCategoryWindowView;
 
-extern void *PartyMenu_GetSelectedEntry(Self *);
+extern void *PartyMenu_GetSelectedEntry(PartyMenuAbilityCategoryWindowView *);
 extern u32 Unit_GetProperty(void *, s32);
 extern s32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
-extern void PartyMenu_OpenConfiguredMessageWindow(Self *);
-extern void PartyMenu_BeginLinkedWindowHide(Self *);
+extern void PartyMenu_OpenConfiguredMessageWindow(PartyMenuAbilityCategoryWindowView *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuAbilityCategoryWindowView *);
 extern void UiWindow_HideSharedMessageWindow(s32);
 
-s32 PartyMenu_ProcessAbilityCategorySelection(Self *self) {
-    E *e;
-    s32 t;
-    if (self->o == 0) {
-        t = 0;
+s32 PartyMenu_ProcessAbilityCategorySelection(PartyMenuAbilityCategoryWindowView *self) {
+    PartyMenuAbilityCategoryEntryView *row;
+    s32 selectedIndex;
+    if (self->listState == 0) {
+        selectedIndex = 0;
     } else {
-        t = self->o->ha8 + self->o->ha2 + self->o->h9e * (self->o->ha6 + self->o->ha4);
+        selectedIndex = self->listState->scrollColumn + self->listState->cursorColumn + self->listState->columnCount * (self->listState->scrollRow + self->listState->cursorRow);
     }
-    e = &self->e218[t];
-    if (self->o == 0) {
-        t = 0;
+    row = &self->rowStorage[selectedIndex];
+    if (self->listState == 0) {
+        selectedIndex = 0;
     } else {
-        t = self->o->ha8 + self->o->ha2 + self->o->h9e * (self->o->ha6 + self->o->ha4);
+        selectedIndex = self->listState->scrollColumn + self->listState->cursorColumn + self->listState->columnCount * (self->listState->scrollRow + self->listState->cursorRow);
     }
-    self->q->w5f4 = t;
-    if (self->q->hec == 5) {
-        switch (e->h8e) {
+    self->context->selectedIndex = selectedIndex;
+    if (self->context->viewCode == 5) {
+        switch (row->abilityCategory) {
         case 0x61:
-            self->q->w5f8 = Unit_GetProperty(PartyMenu_GetSelectedEntry(self), 0xb);
-            self->q->h600 = 0x11;
+            self->context->viewArgument1 = Unit_GetProperty(PartyMenu_GetSelectedEntry(self), 0xb);
+            self->context->returnViewCode = 0x11;
             self->fl &= ~0x200;
             self->fl &= ~0x400;
             if (SaveData_GetFlag(0x47) == 0) {
                 SaveData_SetFlag(0x47, 1);
-                self->h212 = 0xcb80;
+                self->messageId = 0xcb80;
                 PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
@@ -79,12 +71,12 @@ s32 PartyMenu_ProcessAbilityCategorySelection(Self *self) {
             UiWindow_HideSharedMessageWindow(0);
             return 0;
         case 0x63:
-            self->q->w5f8 = e->h8e;
-            self->q->h600 = 0x10;
+            self->context->viewArgument1 = row->abilityCategory;
+            self->context->returnViewCode = 0x10;
             self->fl &= ~0x400;
             if (SaveData_GetFlag(0x48) == 0) {
                 SaveData_SetFlag(0x48, 1);
-                self->h212 = 0xcb81;
+                self->messageId = 0xcb81;
                 PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
@@ -92,12 +84,12 @@ s32 PartyMenu_ProcessAbilityCategorySelection(Self *self) {
             UiWindow_HideSharedMessageWindow(0);
             return 0;
         case 0x64:
-            self->q->w5f8 = e->h8e;
-            self->q->h600 = 0x10;
+            self->context->viewArgument1 = row->abilityCategory;
+            self->context->returnViewCode = 0x10;
             self->fl &= ~0x400;
             if (SaveData_GetFlag(0x49) == 0) {
                 SaveData_SetFlag(0x49, 1);
-                self->h212 = 0xcb82;
+                self->messageId = 0xcb82;
                 PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
@@ -108,13 +100,13 @@ s32 PartyMenu_ProcessAbilityCategorySelection(Self *self) {
             return 1;
         }
     }
-    if (e->h8c == 0) {
-        if (e->h8e != 0x63 && e->h8e != 0x64) {
+    if (row->abilityOrGroupId == 0) {
+        if (row->abilityCategory != 0x63 && row->abilityCategory != 0x64) {
             goto ret1;
         }
     }
-    self->q->w5f8 = e->h8e;
-    self->q->h600 = 0xf;
+    self->context->viewArgument1 = row->abilityCategory;
+    self->context->returnViewCode = 0xf;
     self->fl &= ~0x400;
     PartyMenu_BeginLinkedWindowHide(self);
     UiWindow_HideSharedMessageWindow(0);

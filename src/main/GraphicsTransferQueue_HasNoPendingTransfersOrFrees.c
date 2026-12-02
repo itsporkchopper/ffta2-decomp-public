@@ -1,9 +1,9 @@
-#include "types.h"
-extern u8 *gGraphicsTransferState;
+#include "graphics_transfer_queue.h"
+
 BOOL GraphicsTransferQueue_HasNoPendingTransfersOrFrees(void)
 {
-    u8 *transferState = gGraphicsTransferState;
+    GraphicsTransferState *transferState = gGraphicsTransferState.state;
     if (transferState == 0) return 1;
-    if (transferState[0x807] == 0 && transferState[0x100f] == 0 && *(u16 *)(transferState + 0x1210) == 0) return 1;
+    if (transferState->normalRing.entryCount == 0 && transferState->priorityRing.entryCount == 0 && transferState->deferredFreeCount == 0) return 1;
     return 0;
 }

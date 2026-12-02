@@ -1,19 +1,19 @@
 #include "types.h"
-typedef struct { u8 id; u8 p[0x2b]; } E;
-typedef struct { u8 p0[0x3a]; u8 n; u8 p1[0x39]; E *e; } Q;
+typedef struct { u8 id; u8 p[0x2b]; } EnvironmentTextureElement;
+typedef struct { u8 p0[0x3a]; u8 elementCount; u8 p1[0x39]; EnvironmentTextureElement *elements; } EnvironmentContextView;
 
-E *Scene3D_FindEnvironmentElement(Q *q, u32 id)
+EnvironmentTextureElement *Scene3D_FindEnvironmentElement(EnvironmentContextView *environmentContext, u32 elementId)
 {
     s32 i;
-    E *e;
+    EnvironmentTextureElement *element;
     i = 0;
-    e = q->e;
+    element = environmentContext->elements;
     goto c;
 b:
-    if (e->id == id) { return e; }
+    if (element->id == elementId) { return element; }
     i++;
-    e++;
+    element++;
 c:
-    if (i < ((volatile Q *)q)->n) goto b;
+    if (i < ((volatile EnvironmentContextView *)environmentContext)->elementCount) goto b;
     return 0;
 }

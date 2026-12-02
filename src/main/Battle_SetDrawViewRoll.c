@@ -1,7 +1,7 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-void Battle_SetDrawViewRoll(u32 a)
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+void Battle_SetDrawViewRoll(u32 rollAngleIndex)
 {
     if (Battle_GetContext() == 0) return;
-    *(u32 *)(Battle_GetContext() + 0xc58c) = a;
+    Battle_GetContext()->drawViewRollAngleIndex = rollAngleIndex;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct S {
+typedef struct NnsArcStreamPlayerView {
     u8 pad0[0xe8];
     u8 sub[0x28];
     s32 f0 : 1;
@@ -18,37 +18,37 @@ typedef struct S {
     s32 w158;
     s32 w15c;
     u8 pad160[8];
-    void (*fn168)(struct S *);
+    void (*fn168)(struct NnsArcStreamPlayerView *);
     u32 w16c;
-    void (*fn170)(struct S *);
-} S;
+    void (*stopCallback)(struct NnsArcStreamPlayerView *);
+} NnsArcStreamPlayerView;
 
 
 extern struct { u32 w0; u8 *p; } gNnsArchiveStreamPrepareThreadLookupBase;
 extern u8 gNnsArchiveStreamThreadMutex[];
 extern void OS_LockMutex(void *a);
 extern void OS_UnlockMutex(void *a);
-extern void NNS_SndStrmStop(S *o);
-extern void NnsArcStream_ShutdownPlayer(S *o);
+extern void NNS_SndStrmStop(NnsArcStreamPlayerView *o);
+extern void NnsArcStream_ShutdownPlayer(NnsArcStreamPlayerView *o);
 
-void NnsArcStream_ForceStop(S *o)
+void NnsArcStream_ForceStop(NnsArcStreamPlayerView *player)
 {
-    u8 *g;
+    u8 *prepareThreadBase;
     OS_LockMutex(gNnsArchiveStreamThreadMutex);
-    g = gNnsArchiveStreamPrepareThreadLookupBase.p;
-    if (g != 0) {
-        OS_LockMutex(g + 0x4c8);
+    prepareThreadBase = gNnsArchiveStreamPrepareThreadLookupBase.p;
+    if (prepareThreadBase != 0) {
+        OS_LockMutex(prepareThreadBase + 0x4c8);
     }
-    if (o->f1) {
-        NNS_SndStrmStop(o);
+    if (player->f1) {
+        NNS_SndStrmStop(player);
     }
-    if (o->f0) {
-        o->fn170(o);
+    if (player->f0) {
+        player->stopCallback(player);
     }
-    NnsArcStream_ShutdownPlayer(o);
+    NnsArcStream_ShutdownPlayer(player);
     OS_UnlockMutex(gNnsArchiveStreamThreadMutex);
-    g = gNnsArchiveStreamPrepareThreadLookupBase.p;
-    if (g != 0) {
-        OS_UnlockMutex(g + 0x4c8);
+    prepareThreadBase = gNnsArchiveStreamPrepareThreadLookupBase.p;
+    if (prepareThreadBase != 0) {
+        OS_UnlockMutex(prepareThreadBase + 0x4c8);
     }
 }

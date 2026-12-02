@@ -1,77 +1,58 @@
-#include "types.h"
-
-typedef struct S S;
-struct S {
-    u8 pad[0x7c];
-    u8 mode;
-    u8 pad1[7];
-    u8 b84;
-    u8 pad2;
-    u16 h86;
-    u8 pad3[0x70c - 0x88];
-    void *c[5];
-    void *o720;
-    u8 pad4[0x72c - 0x724];
-    s32 g0 : 1;
-    s32 g1 : 1;
-    s32 g2 : 1;
-    s32 g3 : 1;
-    u32 p730;
-};
+#include "menu_widget_grid.h"
 
 extern u32 gMenuWidgetEntryGridDetailResourceNameStorage[];
-extern void UiTextPanel_HideById(u32 v);
-extern u32 ResourceLoad_GetFilePayloadByKey(u32 a, void *b);
-extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, s32 c);
-extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern void MenuWidget_RequestGridObjectTreeClose(void *s);
-extern void MenuWidget_SetIconGridInputSuppressed(void *o, u32 v);
-extern void *MenuWidget_CreateScrollIndicator(u32 a);
-extern void *MenuWidget_CreateItemIconTextList(u32 a, u32 b);
-extern void *MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
-extern void *MenuWidget_CreateOscillatingCellOverlay(u32 a);
-extern void *MenuWidget_CreateCellOverlay(u32 a);
-extern void MenuWidget_StartGridCellOverlayMove(void *s, s32 a, u32 b);
-extern void MenuWidget_SetOscillatingCellOverlayOrigin(void *o, s32 a, s32 b);
-extern void MenuWidget_SetCellOverlayOrigin(void *o, s32 a, s32 b);
+extern void UiTextPanel_HideById(u32 panelId);
+extern u32 ResourceLoad_GetFilePayloadByKey(u32 loadGroup, void *resourceKey);
+extern void UiTextPanel_SetGroupOffset(u32 groupIndex, u32 offsetX, s32 offsetY);
+extern void UiTextPanel_Show(u32 groupSelector, u32 panelId, u32 messageId, u32 verticalSlotIndex);
+extern void MenuWidget_RequestGridObjectTreeClose(MenuWidgetObject *object);
+extern void MenuWidget_SetIconGridInputSuppressed(MenuWidgetMaskedIconList *iconGrid, u32 suppressed);
+extern MenuWidgetObject *MenuWidget_CreateScrollIndicator(u32 layoutResource);
+extern MenuWidgetObject *MenuWidget_CreateItemIconTextList(u32 entryId, u32 layoutResource);
+extern MenuWidgetObject *MenuWidget_CreateTextPanelHost(u32 requestOperand, u32 visibilityValue, u32 layoutResource);
+extern MenuWidgetObject *MenuWidget_CreateOscillatingCellOverlay(u32 layoutResource);
+extern MenuWidgetObject *MenuWidget_CreateCellOverlay(u32 layoutResource);
+extern void MenuWidget_StartGridCellOverlayMove(MenuWidgetEntryGrid *grid, s32 cellIndex, u32 duration);
+extern void MenuWidget_SetOscillatingCellOverlayOrigin(MenuWidgetObject *cellOverlay, s32 originX, s32 originY);
+extern void MenuWidget_SetCellOverlayOrigin(MenuWidgetObject *cellOverlay, s32 originX, s32 originY);
 
-void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
+void MenuWidget_RequestGridDetailsHidden(MenuWidgetEntryGrid *grid, s32 hideDetails)
 {
-    u32 r;
+    u32 layoutResource;
     s32 x, y;
 
-    if (s == 0) return;
-    if (s->mode != 10) return;
-    if (flag != 0) {
-        if (s->g1) return;
-        if (s->g2) return;
+    if (grid == 0) return;
+    if (grid->widget.kind != MENU_WIDGET_KIND_ENTRY_GRID) return;
+    if (hideDetails != 0) {
+        if (grid->flowFlags.closingDetails) return;
+        if (grid->flowFlags.detailsHidden) return;
         UiTextPanel_HideById(0x71);
-        if (s->c[0] != 0) MenuWidget_RequestGridObjectTreeClose(s->c[0]);
-        if (s->c[1] != 0) MenuWidget_RequestGridObjectTreeClose(s->c[1]);
-        if (s->c[2] != 0) MenuWidget_RequestGridObjectTreeClose(s->c[2]);
-        if (s->c[3] != 0) MenuWidget_RequestGridObjectTreeClose(s->c[3]);
-        if (s->c[4] != 0) MenuWidget_RequestGridObjectTreeClose(s->c[4]);
-        MenuWidget_SetIconGridInputSuppressed(s->o720, 1);
-        s->b84 = 0;
-        s->g1 = 1;
+        if (grid->scrollIndicator != 0) MenuWidget_RequestGridObjectTreeClose(grid->scrollIndicator);
+        if (grid->itemIconTextList != 0) MenuWidget_RequestGridObjectTreeClose(grid->itemIconTextList);
+        if (grid->textPanelHost != 0) MenuWidget_RequestGridObjectTreeClose(grid->textPanelHost);
+        if (grid->oscillatingCellOverlay != 0) MenuWidget_RequestGridObjectTreeClose(grid->oscillatingCellOverlay);
+        if (grid->cellOverlay != 0) MenuWidget_RequestGridObjectTreeClose(grid->cellOverlay);
+        MenuWidget_SetIconGridInputSuppressed(grid->maskedIconList, 1);
+        grid->resultCode = 0;
+        grid->flowFlags.closingDetails = 1;
     } else {
-        if (!s->g2) return;
-        if (s->g3) return;
-        r = ResourceLoad_GetFilePayloadByKey(s->p730, gMenuWidgetEntryGridDetailResourceNameStorage);
+        if (!grid->flowFlags.detailsHidden) return;
+        if (grid->flowFlags.openingDetails) return;
+        layoutResource = ResourceLoad_GetFilePayloadByKey(grid->resourceLoadGroup, gMenuWidgetEntryGridDetailResourceNameStorage);
         UiTextPanel_SetGroupOffset(0, 0, -0x36);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 0x71, 0x23de, 1);
-        s->c[0] = MenuWidget_CreateScrollIndicator(r);
-        s->c[1] = MenuWidget_CreateItemIconTextList(s->h86, r);
-        s->c[2] = MenuWidget_CreateTextPanelHost(0x233b, s->h86 != 0xffff, r);
-        s->c[3] = MenuWidget_CreateOscillatingCellOverlay(r);
-        s->c[4] = MenuWidget_CreateCellOverlay(r);
-        MenuWidget_StartGridCellOverlayMove(s, *(s16 *)((u8 *)s + 0x704), 0);
-        x = (s16)-*(s16 *)((u8 *)s + 0x706);
-        y = (s16)-*(s16 *)((u8 *)s + 0x708);
-        MenuWidget_SetOscillatingCellOverlayOrigin(s->c[3], x, y);
-        MenuWidget_SetCellOverlayOrigin(s->c[4], x, y);
-        s->g2 = 0;
-        s->g3 = 1;
+        grid->scrollIndicator = MenuWidget_CreateScrollIndicator(layoutResource);
+        grid->itemIconTextList = MenuWidget_CreateItemIconTextList(grid->selectedEntryId, layoutResource);
+        grid->textPanelHost = MenuWidget_CreateTextPanelHost(0x233b, grid->selectedEntryId != 0xffff, layoutResource);
+        grid->oscillatingCellOverlay = MenuWidget_CreateOscillatingCellOverlay(layoutResource);
+        grid->cellOverlay = MenuWidget_CreateCellOverlay(layoutResource);
+        MenuWidget_StartGridCellOverlayMove(grid, grid->selectedCellIndex, 0);
+        x = (s16)-grid->scrollX;
+        y = (s16)-grid->scrollY;
+        MenuWidget_SetOscillatingCellOverlayOrigin(grid->oscillatingCellOverlay, x, y);
+        MenuWidget_SetCellOverlayOrigin(grid->cellOverlay, x, y);
+        grid->flowFlags.detailsHidden = 0;
+        grid->flowFlags.openingDetails = 1;
     }
 }

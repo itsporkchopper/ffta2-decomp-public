@@ -1,11 +1,9 @@
-#include "types.h"
-typedef struct { u16 itemType; u8 pad[6]; u16 spriteResourceId; } UnitActorActionItemVisualPrefixView;
-extern UnitActorActionItemVisualPrefixView *ItemData_GetRecord(s32 itemId);
+#include "item_data.h"
 extern u32 UnitActor_GetUnit(u32 actor);
 extern s32 Unit_GetFootprintAndRenderVariant(u32 unit);
 u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemId, s32 animationVariant, u16 *layerResourceIdOut, u16 *layerAnimationIdOut)
 {
-    UnitActorActionItemVisualPrefixView *itemRecord;
+    ItemDataRecord *itemRecord;
     *layerResourceIdOut = 0;
     *layerAnimationIdOut = 0;
     switch (animationSelector) {
@@ -19,13 +17,13 @@ u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemI
             }
         }
         itemRecord = ItemData_GetRecord(itemId);
-        *layerResourceIdOut = itemRecord->spriteResourceId;
+        *layerResourceIdOut = itemRecord->spriteId;
         switch (animationVariant) {
         case 0: *layerAnimationIdOut = 0; break;
         case 2: *layerAnimationIdOut = 2; break;
         default: *layerAnimationIdOut = 1; break;
         }
-        switch (itemRecord->itemType) {
+        switch (itemRecord->type) {
         case 14:
             switch (animationVariant) {
             case 0: return 0xb;
@@ -73,8 +71,8 @@ u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemI
         if (itemId == 0) return 0x44;
         *layerAnimationIdOut = 5;
         itemRecord = ItemData_GetRecord(itemId);
-        *layerResourceIdOut = itemRecord->spriteResourceId;
-        switch (itemRecord->itemType) {
+        *layerResourceIdOut = itemRecord->spriteId;
+        switch (itemRecord->type) {
         case 14:
             return 0x44;
         case 1: case 2: case 3: case 4: case 5:
@@ -97,13 +95,13 @@ u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemI
     case 0xfffc:
         if (itemId == 0) return 0x41;
         itemRecord = ItemData_GetRecord(itemId);
-        *layerResourceIdOut = itemRecord->spriteResourceId;
+        *layerResourceIdOut = itemRecord->spriteId;
         *layerAnimationIdOut = 4;
         return 0x41;
     case 0xfffb:
         if (itemId == 0) return 9;
         itemRecord = ItemData_GetRecord(itemId);
-        *layerResourceIdOut = itemRecord->spriteResourceId;
+        *layerResourceIdOut = itemRecord->spriteId;
         *layerAnimationIdOut = 3;
         return 9;
     case 0xfffa:
@@ -115,7 +113,7 @@ u32 UnitActor_ResolveActionAnimation(u32 actor, s32 animationSelector, s32 itemI
     case 0xfff9:
         if (itemId != 0) {
             itemRecord = ItemData_GetRecord(itemId);
-            *layerResourceIdOut = itemRecord->spriteResourceId;
+            *layerResourceIdOut = itemRecord->spriteId;
             *layerAnimationIdOut = 6;
         }
         return 0x32;

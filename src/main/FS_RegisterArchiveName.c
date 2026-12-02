@@ -1,56 +1,56 @@
 #include "types.h"
 
-typedef struct O {
-    u32 f0;
-    struct O *next;
-    struct O *prev;
+typedef struct FsArchiveState {
+    u32 packedName;
+    struct FsArchiveState *next;
+    struct FsArchiveState *prev;
     u32 fc;
     u8 pad10[0xc];
     u32 flags;
-} O;
+} FsArchiveState;
 
 typedef struct {
-    O *head;
-    O *tail;
+    FsArchiveState *head;
+    FsArchiveState *tail;
     u16 f8;
     u16 fa;
     u32 fc;
-} G;
+} FsArchiveList;
 
-extern G gFsArchiveState;
+extern FsArchiveList gFsArchiveState;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern s32 FS_FindArchive(u32, u32);
 extern u32 FSi_GetPackedName(u32, u32);
 
-BOOL FS_RegisterArchiveName(O *o, u32 a, u32 b)
+BOOL FS_RegisterArchiveName(FsArchiveState *archive, u32 name, u32 nameLength)
 {
-    BOOL r = 0;
-    u32 s = OS_DisableInterrupts();
+    BOOL registered = 0;
+    u32 irq = OS_DisableInterrupts();
 
-    if (FS_FindArchive(a, b) == 0) {
-        O *p = gFsArchiveState.head;
-        if (p == 0) {
-            gFsArchiveState.head = o;
-            gFsArchiveState.tail = o;
+    if (FS_FindArchive(name, nameLength) == 0) {
+        FsArchiveState *lastArchive = gFsArchiveState.head;
+        if (lastArchive == 0) {
+            gFsArchiveState.head = archive;
+            gFsArchiveState.tail = archive;
             gFsArchiveState.fc = 0;
             gFsArchiveState.fa = 0;
             gFsArchiveState.f8 = 0;
         } else {
-            O *n = p->next;
-            if (n != 0) {
+            FsArchiveState *nextArchive = lastArchive->next;
+            if (nextArchive != 0) {
                 do {
-                    p = n;
-                    n = n->next;
-                } while (n != 0);
+                    lastArchive = nextArchive;
+                    nextArchive = nextArchive->next;
+                } while (nextArchive != 0);
             }
-            p->next = o;
-            o->prev = p;
+            lastArchive->next = archive;
+            archive->prev = lastArchive;
         }
-        o->f0 = FSi_GetPackedName(a, b);
-        r = 1;
-        o->flags |= 1;
+        archive->packedName = FSi_GetPackedName(name, nameLength);
+        registered = 1;
+        archive->flags |= 1;
     }
-    OS_RestoreInterrupts(s);
-    return r;
+    OS_RestoreInterrupts(irq);
+    return registered;
 }

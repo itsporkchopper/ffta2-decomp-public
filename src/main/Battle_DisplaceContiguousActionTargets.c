@@ -1,85 +1,85 @@
-#include "types.h"
+#include "battle_action.h"
 
-extern u32 Battle_GetActionResultList(void *);
-extern u32 Battle_GetNextActionResultNode(void *, u32);
-extern u32 Battle_GetPrimaryActionUnitList(void *);
-extern u32 Battle_GetNextActionUnitEntry(void *, u32);
+extern BattleActionResult *Battle_GetActionResultList(BattleActionList *);
+extern BattleActionResult *Battle_GetNextActionResultNode(BattleActionList *, BattleActionResult *);
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(BattleActionResult *);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(BattleActionResult *, BattleUnitResult *);
 extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern s32 Battle_CollectContiguousUnitsAlongTileStep(void *, s32, s32 *, s32, s32, s32);
 extern s32 Battle_CompactAndSortDisplacementUnits(s32 *, s32, s32, s32);
-extern s32 Battle_ApplyUnitResultTileDisplacement(void *, void *, s32, s32, s32);
+extern s32 Battle_ApplyUnitResultTileDisplacement(void *, BattleUnitResult *, s32, s32, s32);
 extern void Battle_QueueUnitTileInteractions(void *, void *, s32);
 extern void Battle_CancelQueuedUnitStateChanges(void *, s32);
-extern u8 *Battle_AppendUnitResultNode(void *, s32, s32);
+extern BattleUnitResult *Battle_AppendUnitResultNode(BattleActionResult *, s32, s32);
 extern u8 *Unit_GetProperty(s32, s32);
 extern s32 Battle_ProcessQueuedUnitTileInteractions(void *, void *, void *, u32);
 
 #pragma opt_lifetimes off
-s32 Battle_DisplaceContiguousActionTargets(u8 *a, u8 *b, u8 *c, u32 d)
+s32 Battle_DisplaceContiguousActionTargets(u8 *battleContext, BattleActionList *resultListOwner, u8 *resultWorkContext, u32 previewMode)
 {
-    s32 k;
-    s32 n;
+    s32 displacementResult;
+    s32 primaryUnitResultCount;
     s32 i;
-    u32 q;
-    s32 m;
-    u8 *p;
-    u8 *e;
-    u8 pr[2];
-    s32 arr2[12];
-    u32 arr1[12];
+    BattleUnitResult *primaryUnitResultNode;
+    s32 displacedUnitCount;
+    BattleActionResult *lastActionResultNode;
+    BattleUnitResult *unitResultNode;
+    u8 tileDelta[2];
+    s32 displacedUnits[12];
+    BattleUnitResult *primaryUnitResultNodes[12];
 
-    p = (u8 *)Battle_GetActionResultList(b);
+    lastActionResultNode = Battle_GetActionResultList(resultListOwner);
     for (;;) {
-        if (Battle_GetNextActionResultNode(b, (u32)p) == 0) break;
-        p = (u8 *)Battle_GetNextActionResultNode(b, (u32)p);
+        if (Battle_GetNextActionResultNode(resultListOwner, lastActionResultNode) == 0) break;
+        lastActionResultNode = Battle_GetNextActionResultNode(resultListOwner, lastActionResultNode);
     }
-    n = 0;
-    q = Battle_GetPrimaryActionUnitList(p);
+    primaryUnitResultCount = 0;
+    primaryUnitResultNode = Battle_GetPrimaryActionUnitList(lastActionResultNode);
     goto c1;
 b1:
-    arr1[n] = q;
-    n++;
-    q = Battle_GetNextActionUnitEntry(p, q);
+    primaryUnitResultNodes[primaryUnitResultCount] = primaryUnitResultNode;
+    primaryUnitResultCount++;
+    primaryUnitResultNode = Battle_GetNextActionUnitEntry(lastActionResultNode, primaryUnitResultNode);
 c1:
-    if (n < 12 && q != 0) goto b1;
-    Dir_GetDelta(p[0x34], &pr[1], &pr[0]);
-    m = 0;
+    if (primaryUnitResultCount < 12 && primaryUnitResultNode != 0) goto b1;
+    Dir_GetDelta(lastActionResultNode->facingDirection, &tileDelta[1], &tileDelta[0]);
+    displacedUnitCount = 0;
     i = 0;
     goto c2;
 b2:
-    m += Battle_CollectContiguousUnitsAlongTileStep(a, *(s32 *)(arr1[i] + 0x10), &arr2[m], 12 - m, (s8)pr[1], (s8)pr[0]);
+    displacedUnitCount += Battle_CollectContiguousUnitsAlongTileStep(battleContext, primaryUnitResultNodes[i]->unit, &displacedUnits[displacedUnitCount], 12 - displacedUnitCount, (s8)tileDelta[1], (s8)tileDelta[0]);
     i++;
 c2:
-    if (i < n) goto b2;
-    m = Battle_CompactAndSortDisplacementUnits(arr2, m, *(s32 *)(p + 0x38), p[0x34]);
+    if (i < primaryUnitResultCount) goto b2;
+    displacedUnitCount = Battle_CompactAndSortDisplacementUnits(displacedUnits, displacedUnitCount, lastActionResultNode->actingUnit, lastActionResultNode->facingDirection);
     i = 0;
     goto c3;
 b3:
     {
-        e = (u8 *)arr1[i];
-        k = Battle_ApplyUnitResultTileDisplacement(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
-        Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
-        if (k != 0) Battle_CancelQueuedUnitStateChanges(c, *(s32 *)(e + 0x10));
+        unitResultNode = primaryUnitResultNodes[i];
+        displacementResult = Battle_ApplyUnitResultTileDisplacement(battleContext, unitResultNode, lastActionResultNode->actingUnit, (s8)tileDelta[1], (s8)tileDelta[0]);
+        Battle_QueueUnitTileInteractions(battleContext, resultWorkContext, unitResultNode->unit);
+        if (displacementResult != 0) Battle_CancelQueuedUnitStateChanges(resultWorkContext, unitResultNode->unit);
     }
     i++;
 c3:
-    if (i < n) goto b3;
+    if (i < primaryUnitResultCount) goto b3;
     i = 0;
     goto c4;
 b4:
     {
-        e = Battle_AppendUnitResultNode(p, 0, 0);
-        *(s32 *)(e + 0x10) = arr2[i];
-        e[0x1a] = (e[0x1a] & ~0xf) | 1;
-        k = Battle_ApplyUnitResultTileDisplacement(a, e, *(s32 *)(p + 0x38), (s8)pr[1], (s8)pr[0]);
-        Battle_QueueUnitTileInteractions(a, c, *(s32 *)(e + 0x10));
-        if (k != 0) Battle_CancelQueuedUnitStateChanges(c, arr2[i]);
+        unitResultNode = Battle_AppendUnitResultNode(lastActionResultNode, 0, 0);
+        unitResultNode->unit = displacedUnits[i];
+        unitResultNode->presentationCount = 1;
+        displacementResult = Battle_ApplyUnitResultTileDisplacement(battleContext, unitResultNode, lastActionResultNode->actingUnit, (s8)tileDelta[1], (s8)tileDelta[0]);
+        Battle_QueueUnitTileInteractions(battleContext, resultWorkContext, unitResultNode->unit);
+        if (displacementResult != 0) Battle_CancelQueuedUnitStateChanges(resultWorkContext, displacedUnits[i]);
     }
     i++;
 c4:
-    if (i < m) goto b4;
-    Unit_GetProperty(*(s32 *)(p + 0x38), 1)[8] += (s8)pr[1];
-    Unit_GetProperty(*(s32 *)(p + 0x38), 1)[9] += (s8)pr[0];
-    Battle_QueueUnitTileInteractions(a, c, *(s32 *)(p + 0x38));
-    return Battle_ProcessQueuedUnitTileInteractions(b, a, c, d);
+    if (i < displacedUnitCount) goto b4;
+    Unit_GetProperty(lastActionResultNode->actingUnit, 1)[8] += (s8)tileDelta[1];
+    Unit_GetProperty(lastActionResultNode->actingUnit, 1)[9] += (s8)tileDelta[0];
+    Battle_QueueUnitTileInteractions(battleContext, resultWorkContext, lastActionResultNode->actingUnit);
+    return Battle_ProcessQueuedUnitTileInteractions(resultListOwner, battleContext, resultWorkContext, previewMode);
 }

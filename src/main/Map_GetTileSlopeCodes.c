@@ -1,20 +1,20 @@
 #include "types.h"
-typedef struct { u8 p0[0xf4]; void *fF4; } G;
-typedef struct { u32 f0; u32 f4; } E;
+typedef struct { u8 p0[0xf4]; void *tileDataSection; } G;
+typedef struct { u32 f0; u32 tileFlags; } E;
 extern G *gMapControl;
 extern s32 Map_IsTileDataReady();
 extern E *Map_GetCell();
-BOOL Map_GetTileSlopeCodes(u8 *out, s32 a, s32 b)
+BOOL Map_GetTileSlopeCodes(u8 *slopeCodesOut, s32 tileX, s32 tileY)
 {
-    E *e;
+    E *mapCell;
     if (Map_IsTileDataReady() == 0) return 0;
-    e = Map_GetCell(gMapControl->fF4, a, b);
-    if (e == 0) return 0;
-    out[0] = 0;
-    if ((e->f4 & 0x40) == 0) return 0;
-    out[0] = 1;
-    if (e->f4 & 0x100) out[0] = 2;
-    out[1] = 0;
-    if (e->f4 & 0x80) out[1] = 3;
+    mapCell = Map_GetCell(gMapControl->tileDataSection, tileX, tileY);
+    if (mapCell == 0) return 0;
+    slopeCodesOut[0] = 0;
+    if ((mapCell->tileFlags & 0x40) == 0) return 0;
+    slopeCodesOut[0] = 1;
+    if (mapCell->tileFlags & 0x100) slopeCodesOut[0] = 2;
+    slopeCodesOut[1] = 0;
+    if (mapCell->tileFlags & 0x80) slopeCodesOut[1] = 3;
     return 1;
 }

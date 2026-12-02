@@ -1,22 +1,20 @@
-#include "types.h"
+#include "efx_element_resource.h"
 
-extern void Mem_FreeAny(void *p);
+extern void Mem_FreeAny(void *ptr);
 
-typedef struct { void **tab; } G;
-extern G *gEfxCurrentElementResourceTableSlot;
 
 void EfxElementResource_ClearTable(void)
 {
-    s32 i;
-    if (gEfxCurrentElementResourceTableSlot->tab == 0) return;
-    i = 1;
+    s32 resourceIndex;
+    if (gEfxCurrentElementResourceTableSlot->resources == 0) return;
+    resourceIndex = 1;
     goto cond;
 body:
-    if (gEfxCurrentElementResourceTableSlot->tab[i] != 0) {
-        Mem_FreeAny(gEfxCurrentElementResourceTableSlot->tab[i]);
-        gEfxCurrentElementResourceTableSlot->tab[i] = 0;
+    if (gEfxCurrentElementResourceTableSlot->resources[resourceIndex] != 0) {
+        Mem_FreeAny(gEfxCurrentElementResourceTableSlot->resources[resourceIndex]);
+        gEfxCurrentElementResourceTableSlot->resources[resourceIndex] = 0;
     }
-    i++;
+    resourceIndex++;
 cond:
-    if (i < 0x80) goto body;
+    if (resourceIndex < EFX_ELEMENT_RESOURCE_TABLE_SLOTS) goto body;
 }

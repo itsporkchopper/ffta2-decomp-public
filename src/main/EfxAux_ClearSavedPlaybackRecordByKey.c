@@ -1,17 +1,17 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 extern void MI_CpuFill8(void *, u32, u32);
-void EfxAux_ClearSavedPlaybackRecordByKey(u32 a) {
-    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x133c;
+void EfxAux_ClearSavedPlaybackRecordByKey(u32 key) {
+    SaveEfxPlaybackRecord *playbackRecord = SaveData_GetSecondaryBlockThunk()->efxPlaybackRecords;
     s32 i = 0;
     goto cond;
 body:
-    if (a == *p) {
-        MI_CpuFill8(p, 0, 8);
+    if (key == playbackRecord->key) {
+        MI_CpuFill8(playbackRecord, 0, 8);
         return;
     }
     i++;
-    p += 8;
+    playbackRecord++;
 cond:
     if (i < 10) goto body;
 }

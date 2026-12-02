@@ -1,35 +1,32 @@
-#include "types.h"
+#include "efx_element_resource.h"
 
-extern void Mem_FreeAny(void *p);
-extern void *Mem_AllocByCategory(s32 size, s32 a);
+extern void Mem_FreeAny(void *ptr);
+extern void *Mem_AllocByCategory(s32 size, s32 category);
 
-typedef struct { u8 pad[0x42]; u16 id; u8 kind; } O;
-typedef struct { O **tab; } G;
-extern G *gEfxCurrentElementResourceTableSlot;
 
-O *EfxElementResource_Allocate(s32 idx, s32 kind, s32 size)
+EfxElementResource *EfxElementResource_Allocate(s32 resourceIndex, s32 kindSelector, s32 payloadBytes)
 {
-    O *resource;
-    if (idx != 0) {
-        if (gEfxCurrentElementResourceTableSlot->tab[idx] != 0) {
-            Mem_FreeAny(gEfxCurrentElementResourceTableSlot->tab[idx]);
-            gEfxCurrentElementResourceTableSlot->tab[idx] = 0;
+    EfxElementResource *resource;
+    if (resourceIndex != 0) {
+        if (gEfxCurrentElementResourceTableSlot->resources[resourceIndex] != 0) {
+            Mem_FreeAny(gEfxCurrentElementResourceTableSlot->resources[resourceIndex]);
+            gEfxCurrentElementResourceTableSlot->resources[resourceIndex] = 0;
         }
     } else {
-        idx = 1;
+        resourceIndex = 1;
         goto cond;
 body:
-        if (gEfxCurrentElementResourceTableSlot->tab[idx] != 0) goto next;
+        if (gEfxCurrentElementResourceTableSlot->resources[resourceIndex] != 0) goto next;
     }
-    resource = Mem_AllocByCategory(size, 0);
+    resource = Mem_AllocByCategory(payloadBytes, 0);
     if (resource == 0) return 0;
-    resource->kind = kind;
-    resource->id = idx;
-    gEfxCurrentElementResourceTableSlot->tab[idx] = resource;
+    resource->kind = kindSelector;
+    resource->id = resourceIndex;
+    gEfxCurrentElementResourceTableSlot->resources[resourceIndex] = resource;
     return resource;
 next:
-    idx++;
+    resourceIndex++;
 cond:
-    if (idx < 0x80) goto body;
+    if (resourceIndex < EFX_ELEMENT_RESOURCE_TABLE_SLOTS) goto body;
     return 0;
 }

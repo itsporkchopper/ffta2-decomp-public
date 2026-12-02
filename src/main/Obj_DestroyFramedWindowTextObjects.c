@@ -1,17 +1,16 @@
-#include "types.h"
+#include "obj_window.h"
 
-typedef struct O { u8 pad0[0x300]; s16 pad300[0x54 / 2]; s16 ids[10]; s16 ids2[10]; } O;
-extern void TextObject_DestroyById(s32 id);
+extern void TextObject_DestroyById(s32 textObjectId);
 
 #pragma opt_lifetimes off
-void Obj_DestroyFramedWindowTextObjects(O *o)
+void Obj_DestroyFramedWindowTextObjects(ObjFramedWindow *window)
 {
     s32 i = 0;
     goto c1;
 b1:
-    if (o->ids[i] != -1) {
-        TextObject_DestroyById(o->ids[i]);
-        o->ids[i] = -1;
+    if (window->primaryLineTextObjectIds[i] != -1) {
+        TextObject_DestroyById(window->primaryLineTextObjectIds[i]);
+        window->primaryLineTextObjectIds[i] = -1;
     }
     i++;
 c1:
@@ -19,9 +18,9 @@ c1:
     i = 0;
     goto c2;
 b2:
-    if (o->ids2[i] != -1) {
-        TextObject_DestroyById(o->ids2[i]);
-        o->ids2[i] = -1;
+    if (window->secondaryLineTextObjectIds[i] != -1) {
+        TextObject_DestroyById(window->secondaryLineTextObjectIds[i]);
+        window->secondaryLineTextObjectIds[i] = -1;
     }
     i++;
 c2:

@@ -1,23 +1,23 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern s32 LineStepper_IsDone(u8 *p);
-extern void LineStepper_Step(u8 *p);
-extern void MenuWidget_ApplyOscillatingCellOverlayPosition(u8 *p);
+extern s32 LineStepper_IsDone(LineStepper *stepper);
+extern void LineStepper_Step(LineStepper *stepper);
+extern void MenuWidget_ApplyOscillatingCellOverlayPosition(MenuWidgetOscillatingCellOverlay *window);
 
-void MenuWidget_StepOscillatingCellOverlayPosition(u8 *p)
+void MenuWidget_StepOscillatingCellOverlayPosition(MenuWidgetOscillatingCellOverlay *cellOverlay)
 {
-    BOOL c = 0;
-    if (LineStepper_IsDone(p + 0x8c) == 0) {
-        LineStepper_Step(p + 0x8c);
-        c = 1;
-        *(s16 *)(p + 0x84) = *(s16 *)(p + 0x8c);
+    BOOL positionChanged = 0;
+    if (LineStepper_IsDone(&cellOverlay->motion.stepperX) == 0) {
+        LineStepper_Step(&cellOverlay->motion.stepperX);
+        positionChanged = 1;
+        cellOverlay->motion.positionX = cellOverlay->motion.stepperX.currentX;
     }
-    if (LineStepper_IsDone(p + 0xa2) == 0) {
-        LineStepper_Step(p + 0xa2);
-        c = 1;
-        *(s16 *)(p + 0x86) = *(s16 *)(p + 0xa2);
+    if (LineStepper_IsDone(&cellOverlay->motion.stepperY) == 0) {
+        LineStepper_Step(&cellOverlay->motion.stepperY);
+        positionChanged = 1;
+        cellOverlay->motion.positionY = cellOverlay->motion.stepperY.currentX;
     }
-    if (c != 0) {
-        MenuWidget_ApplyOscillatingCellOverlayPosition(p);
+    if (positionChanged != 0) {
+        MenuWidget_ApplyOscillatingCellOverlayPosition(cellOverlay);
     }
 }

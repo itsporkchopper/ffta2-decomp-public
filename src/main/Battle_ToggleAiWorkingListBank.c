@@ -1,9 +1,7 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x72]; u16 h72; } A;
-
-void Battle_ToggleAiWorkingListBank(A *a)
+void Battle_ToggleAiWorkingListBank(UnitAiRuntime *aiContext)
 {
-    a->h72 += 1;
-    a->h72 &= 1;
+    aiContext->workingListBank += 1;
+    aiContext->workingListBank &= 1;
 }

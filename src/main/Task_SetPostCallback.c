@@ -1,6 +1,6 @@
-#include "types.h"
+#include "task_scheduler.h"
 
-void Task_SetPostCallback(u8 *t, u32 v)
+void Task_SetPostCallback(TaskRecord *task, TaskCallback callback)
 {
-    *(u32 *)(t + 0x48) = v;
+    ((StackfulTaskRecord *)task)->postResumeCallback = callback;
 }

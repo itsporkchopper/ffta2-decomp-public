@@ -1,9 +1,9 @@
+#include "event_message_task.h"
 #include "types.h"
-extern struct { u32 pad[4]; void *p; } gEventMessageSegmentedTextPanelExitRequested;
-extern void UiTexture_ReleaseIfPresent(void *p);
+extern void UiTexture_ReleaseIfPresent(u32 texture);
 void EventScript_ReleaseChoiceFaceTexture(void)
 {
-    if (gEventMessageSegmentedTextPanelExitRequested.p == 0) return;
-    UiTexture_ReleaseIfPresent(gEventMessageSegmentedTextPanelExitRequested.p);
-    gEventMessageSegmentedTextPanelExitRequested.p = 0;
+    if (gEventMessageTaskState.choiceFaceTexture == 0) return;
+    UiTexture_ReleaseIfPresent((u32)gEventMessageTaskState.choiceFaceTexture);
+    gEventMessageTaskState.choiceFaceTexture = 0;
 }

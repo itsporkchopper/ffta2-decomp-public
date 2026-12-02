@@ -2,7 +2,7 @@
 
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern s32 WM_Initialize(void *a, void *f, s32 c);
+extern s32 WM_Initialize(void *workBuffer, void *callbackAddress, s32 dmaChannel);
 extern void WH_StateOutInitialize(void);
 extern u8 gWirelessWmWorkStorage[];
 

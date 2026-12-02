@@ -1,12 +1,6 @@
-#include "types.h"
+#include "ability_data.h"
 
-typedef struct {
-    u8 pad[10];
-    u8 conditionCode;
-} AbilityConditionView;
-
-extern AbilityConditionView *AbilityData_GetRecord(s32 id);
-extern u32 Map_GetMaskedTileFlags(void *a, void *b);
+extern u32 Map_GetMaskedTileFlags(void *tileX, void *tileY);
 
 BOOL Ability_CheckTileRequirement(void *unused, s32 abilityId, void *tileX, void *tileY)
 {

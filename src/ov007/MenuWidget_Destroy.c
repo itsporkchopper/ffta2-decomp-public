@@ -1,7 +1,7 @@
 #include "types.h"
-extern void UiObj_Destroy(void *o);
-void MenuWidget_Destroy(void *o)
+extern void UiObj_Destroy(void *object);
+void MenuWidget_Destroy(void *widget)
 {
-    if (o == 0) return;
-    UiObj_Destroy(o);
+    if (widget == 0) return;
+    UiObj_Destroy(widget);
 }

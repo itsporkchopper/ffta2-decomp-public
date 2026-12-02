@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern void *Unit_FindFreeRecord(u32 n);
-extern void Unit_InitRecord(void *u, u32 a);
-extern void Unit_RerollDuplicateName(void *u, u32 a);
-extern void Inventory_RegisterUnitEquipment(void *u, u32 a);
-extern void Unit_AssignNumber(void *u);
+extern void Unit_InitRecord(void *unit, u32 config);
+extern void Unit_RerollDuplicateName(void *unit, u32 includeBattleUnits);
+extern void Inventory_RegisterUnitEquipment(void *unit, u32 registerEquipment);
+extern void Unit_AssignNumber(void *unit);
 
 void *UnitRoster_CreateUnit(u32 config)
 {

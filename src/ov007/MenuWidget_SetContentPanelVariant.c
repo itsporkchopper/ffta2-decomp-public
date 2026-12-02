@@ -1,41 +1,27 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct O {
-    u32 pad[2];
-    u32 lo : 22;
-    u32 f : 1;
-    u32 hi : 9;
-    s16 s;
-    s16 t;
-} O;
-typedef struct P {
-    u32 pad[3];
-    s16 s;
-    s16 t;
-} P;
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void MenuWidget_ApplyImageStyle(UiElement *imageElement, u32 messageImageId);
 
-extern O *UiElement_FindById(void *a, u32 b);
-extern void MenuWidget_ApplyImageStyle(O *o, u32 v);
-
-void MenuWidget_SetContentPanelVariant(u8 *a, u32 b, u32 c)
+void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanel *contentPanel, u32 menuKind, u32 contentId)
 {
-    s32 f = 0;
-    O *o;
-    if (a == 0) {
+    s32 imageElementVisible = 0;
+    UiElement *imageElement;
+    if (contentPanel == 0) {
         return;
     }
-    a[0x84] = b;
-    *(u16 *)(a + 0x86) = c;
-    o = UiElement_FindById(a + 0x24, 0x51);
-    if (b == 7) {
-        MenuWidget_ApplyImageStyle(o, c);
-        f = 1;
+    contentPanel->menuKind = menuKind;
+    contentPanel->contentId = contentId;
+    imageElement = UiElement_FindById(&contentPanel->widget.object.elementStorage, 0x51);
+    if (menuKind == 7) {
+        MenuWidget_ApplyImageStyle(imageElement, contentId);
+        imageElementVisible = 1;
     }
-    o->f = f;
-    if (f != 0) {
-        P *p = (P *)UiElement_FindById(a + 0x24, 0x2f);
-        P *q = (P *)UiElement_FindById(a + 0x24, 0x52);
-        p->s = q->s;
-        p->t = q->t;
+    imageElement->visible = imageElementVisible;
+    if (imageElementVisible != 0) {
+        UiElement *repositionedElement = (UiElement *)UiElement_FindById(&contentPanel->widget.object.elementStorage, 0x2f);
+        UiElement *positionSourceElement = (UiElement *)UiElement_FindById(&contentPanel->widget.object.elementStorage, 0x52);
+        repositionedElement->x = positionSourceElement->x;
+        repositionedElement->y = positionSourceElement->y;
     }
 }

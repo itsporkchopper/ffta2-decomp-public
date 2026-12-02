@@ -6,9 +6,9 @@ extern void UiWindow_RequestDefaultNumericWindowClose(void);
 extern s32 UiWindow_GetDefaultNumericWindowState(void);
 extern void UiWindow_RequestComparisonNumberClose(void);
 extern s32 ItemMenu_IsEquipmentCostWindowClosed(void);
-extern void UiObj_RequestDestroy(void *p);
-extern void UiObj_HideTree(void *p);
-extern void Sound_PlayMenuEffect(s32 a);
+extern void UiObj_RequestDestroy(void *object);
+extern void UiObj_HideTree(void *treeCursor);
+extern void Sound_PlayMenuEffect(s32 effectId);
 
 void ItemMenu_DismissPanels(s32 playSound, s32 destroyPanels, C *task, void *categoryPanel, void *itemListPanel, void *helpPanel, void *auxiliaryPanel)
 {

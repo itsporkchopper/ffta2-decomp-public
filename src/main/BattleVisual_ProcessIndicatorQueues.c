@@ -1,6 +1,6 @@
 #pragma opt_lifetimes off
 #include "types.h"
-typedef struct BattleIndicatorQueueEntry { struct BattleIndicatorQueueEntry *next; u32 previousEntryAddress; u32 inUseCount; s32 indicatorKind; u8 f10, animationVariantId; u16 numericValue; s16 startDelayCountdown; u8 displayKey; u8 p17; u16 positionX, positionY, f1c; } BattleIndicatorQueueEntry;
+typedef struct BattleIndicatorQueueEntry { struct BattleIndicatorQueueEntry *next; u32 previousEntryAddress; u32 inUseCount; s32 indicatorKind; u8 indicatorKindByte, animationVariantId; u16 numericValue; s16 startDelayCountdown; u8 displayKey; u8 p17; u16 positionX, positionY, f1c; } BattleIndicatorQueueEntry;
 typedef struct ActiveIndicatorDisplayPrefixView { struct ActiveIndicatorDisplayPrefixView *next; u8 p[8]; s32 displayKind; u32 displayInstanceAddress; float animationTime; float animationEndTime; float animationTimeStep; } ActiveIndicatorDisplayPrefixView;
 typedef struct { u8 p[0x20]; s16 positionX, positionY, f24; u8 p26[0xa]; u8 displayKey; } NumericIndicatorPositionPrefixView;
 typedef struct { u8 p[0x6ac]; ActiveIndicatorDisplayPrefixView *activeDisplays; BattleIndicatorQueueEntry *numericIndicatorQueue; BattleIndicatorQueueEntry *resourceIndicatorQueue; u8 p2[0x26]; s16 resourceSpacingCountdown; } IndicatorQueueContextPrefixView;
@@ -34,7 +34,7 @@ b0:
     if (BattleVisual_FindUnusedDisplayInstanceSlot(displayContext) != 0) {
         if (BattleVisual_FindActiveNumericDisplayByKey(displayContext, queueEntry->displayKey) == 0) {
             BattleVisual_CalculateDisplayOverlapOffset(displayContext, &queueEntry->positionX, queueEntry->displayKey, overlapOffsetOut);
-            createdNumericDisplay = BattleVisual_CreateNumericDisplayInstance(displayContext, queueEntry->numericValue, (queueEntry->f10 == 1) ? one : zero, queueEntry->animationVariantId);
+            createdNumericDisplay = BattleVisual_CreateNumericDisplayInstance(displayContext, queueEntry->numericValue, (queueEntry->indicatorKindByte == 1) ? one : zero, queueEntry->animationVariantId);
             if (createdNumericDisplay != 0) {
                 createdNumericDisplay->displayKey = queueEntry->displayKey;
                 *(IndicatorPositionPairBits *)&createdNumericDisplay->positionX = *(IndicatorPositionPairBits *)&queueEntry->positionX;
@@ -61,7 +61,7 @@ b1:
             queueEntry->startDelayCountdown = queueEntry->startDelayCountdown - 1;
         } else if ((queueEntry->indicatorKind >= 2 && displayContext->resourceSpacingCountdown > 0)) {
         } else if (BattleVisual_FindActiveNegativeKindDisplayByKey(displayContext, queueEntry->displayKey) != 0) {
-        } else if (BattleVisual_CreatePositionedResourceDisplay(displayContext, queueEntry->f10, &queueEntry->positionX, queueEntry->displayKey) != 0) {
+        } else if (BattleVisual_CreatePositionedResourceDisplay(displayContext, queueEntry->indicatorKindByte, &queueEntry->positionX, queueEntry->displayKey) != 0) {
             queueEntry->inUseCount = zero;
             displayContext->resourceIndicatorQueue = List_Remove(displayContext->resourceIndicatorQueue, queueEntry);
             if (queueEntry->indicatorKind >= 2) {

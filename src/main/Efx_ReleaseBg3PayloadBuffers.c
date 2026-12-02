@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct O { u8 pad[0x10]; u32 f10, f14; u16 f18; u16 pad2; u32 f1c, f20, f24, f28, f2c; } O;
-extern void Mem_FreeAny(u32 p);
+typedef struct EfxBg3ResourceView { u8 pad[0x10]; u32 widthPixels, heightPixels; u16 screenFormatCode; u16 pad2; u32 screenDataByteCount, sourcePaletteAddress, modulatedPaletteAddress, palettedScreenDataAddress, screenDataAddress; } EfxBg3ResourceView;
+extern void Mem_FreeAny(u32 ptr);
 
-void Efx_ReleaseBg3PayloadBuffers(O *o)
+void Efx_ReleaseBg3PayloadBuffers(EfxBg3ResourceView *bg3Resource)
 {
-    if (o->f20 != 0) {
-        Mem_FreeAny(o->f20);
-        o->f20 = 0;
+    if (bg3Resource->sourcePaletteAddress != 0) {
+        Mem_FreeAny(bg3Resource->sourcePaletteAddress);
+        bg3Resource->sourcePaletteAddress = 0;
     }
-    if (o->f24 != 0) {
-        Mem_FreeAny(o->f24);
-        o->f24 = 0;
+    if (bg3Resource->modulatedPaletteAddress != 0) {
+        Mem_FreeAny(bg3Resource->modulatedPaletteAddress);
+        bg3Resource->modulatedPaletteAddress = 0;
     }
-    if (o->f28 != 0) {
-        Mem_FreeAny(o->f28);
-        o->f28 = 0;
+    if (bg3Resource->palettedScreenDataAddress != 0) {
+        Mem_FreeAny(bg3Resource->palettedScreenDataAddress);
+        bg3Resource->palettedScreenDataAddress = 0;
     }
-    if (o->f2c != 0) {
-        Mem_FreeAny(o->f2c);
-        o->f2c = 0;
+    if (bg3Resource->screenDataAddress != 0) {
+        Mem_FreeAny(bg3Resource->screenDataAddress);
+        bg3Resource->screenDataAddress = 0;
     }
-    o->f10 = 0;
-    o->f14 = 0;
-    o->f18 = 0;
-    o->f1c = 0;
+    bg3Resource->widthPixels = 0;
+    bg3Resource->heightPixels = 0;
+    bg3Resource->screenFormatCode = 0;
+    bg3Resource->screenDataByteCount = 0;
 }

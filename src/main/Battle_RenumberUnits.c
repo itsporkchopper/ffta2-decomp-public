@@ -1,16 +1,17 @@
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
-extern u8 *BattleSlot_GetProperty(u8 *o, u32 k);
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-static inline BOOL z(u8 *unit) {
+#include "unit.h"
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
+extern Unit *BattleSlot_GetProperty(BattleSlot *battleSlot, u32 propertyId);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+static inline BOOL z(Unit *unit) {
     return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(u8 *unit, u32 m) {
-    return (Unit_GetProperty(unit, 8) & m) != 0;
+static inline BOOL has(Unit *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 void Battle_RenumberUnits(void) {
-    u8 *battleSlot = BattleSlot_GetArray();
-    u8 *unit;
+    BattleSlot *battleSlot = BattleSlot_GetArray();
+    Unit *unit;
     s32 i;
     s32 nextAssignedNumber;
     nextAssignedNumber = 1;
@@ -20,14 +21,14 @@ body:
     unit = BattleSlot_GetProperty(battleSlot, 0x4a);
     if (z(unit)) goto next;
     if (has(unit, 1)) {
-        unit[9] = nextAssignedNumber;
+        unit->assignedNumber = nextAssignedNumber;
         nextAssignedNumber++;
         goto next;
     }
-    if (has(unit, 4)) unit[9] = 0;
+    if (has(unit, 4)) unit->assignedNumber = 0;
 next:
     i++;
-    battleSlot += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 }

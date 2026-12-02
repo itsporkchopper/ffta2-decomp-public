@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { s32 f0; s32 f4; s32 f8; } Cfg;
-typedef struct { s32 f0; s32 f4; s32 f8; } Msg;
-typedef struct { u8 pad[0x7c]; s32 f7c; u8 pad2[0x10]; s32 f90; } O;
-extern struct { s32 f0; O *f4; } gUiWindows;
+typedef struct { s32 cmd; s32 f4; s32 f8; } Cfg;
+typedef struct { s32 cmd; s32 f4; s32 f8; } Msg;
+typedef struct { u8 pad[0x7c]; s32 callbackHostAddress; u8 pad2[0x10]; s32 messageRequest; } O;
+extern struct { s32 f0; O *childRequestSequenceWindow; } gUiWindows;
 extern void UiWindow_ResetRequestState(O *);
 extern void UiWindow_BuildChildRequestSequence(O *, s32);
 extern void UiSequence_ProcessCommands(O *);
@@ -13,54 +13,54 @@ extern s32 UiSequence_GetCurrentCommandType(O *);
 extern void UiSequence_AdvanceCommand(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
-s32 UiWindow_HandleChildRequestSequenceMessage(O *self, Msg *m)
+s32 UiWindow_HandleChildRequestSequenceMessage(O *self, Msg *message)
 {
     Cfg ca;
     Cfg cb;
     Cfg cc;
-    s32 r;
+    s32 resultMessageId;
 
-    switch (m->f0) {
+    switch (message->cmd) {
     case 1:
-        gUiWindows.f4 = self;
+        gUiWindows.childRequestSequenceWindow = self;
         UiWindow_ResetRequestState(self);
-        self->f7c = m->f4;
-        UiWindow_BuildChildRequestSequence(self, m->f8);
+        self->callbackHostAddress = message->f4;
+        UiWindow_BuildChildRequestSequence(self, message->f8);
         break;
     case 8:
         UiSequence_ProcessCommands(self);
         break;
     case 0xe:
-        ca.f0 = 0xe;
-        ca.f4 = m->f4;
-        ca.f8 = m->f8;
-        return UiObj_CallHandler(self->f7c, &ca);
+        ca.cmd = 0xe;
+        ca.f4 = message->f4;
+        ca.f8 = message->f8;
+        return UiObj_CallHandler(self->callbackHostAddress, &ca);
     case 0xf:
-        cb.f0 = 0xf;
-        cb.f4 = m->f4;
-        cb.f8 = m->f8;
-        r = UiObj_CallHandler(self->f7c, &cb);
-        if (r != 0 && self->f90 != 0) {
-            UiWindow_SetRequestMessageId(self->f90, (u16)r);
+        cb.cmd = 0xf;
+        cb.f4 = message->f4;
+        cb.f8 = message->f8;
+        resultMessageId = UiObj_CallHandler(self->callbackHostAddress, &cb);
+        if (resultMessageId != 0 && self->messageRequest != 0) {
+            UiWindow_SetRequestMessageId(self->messageRequest, (u16)resultMessageId);
         }
         break;
     case 0x10:
     case 0x11:
         if (UiSequence_GetCurrentCommandType(self) == 4) {
-            if (((volatile Msg *)m)->f0 == 0x10) {
-                cc.f0 = 0x10;
+            if (((volatile Msg *)message)->cmd == 0x10) {
+                cc.cmd = 0x10;
             } else {
-                cc.f0 = 0x11;
+                cc.cmd = 0x11;
             }
-            cc.f4 = m->f4;
-            cc.f8 = m->f8;
-            if (UiObj_CallHandler(self->f7c, &cc) != 0) {
+            cc.f4 = message->f4;
+            cc.f8 = message->f8;
+            if (UiObj_CallHandler(self->callbackHostAddress, &cc) != 0) {
                 UiSequence_AdvanceCommand(self);
             }
         }
         break;
     case 2:
-        gUiWindows.f4 = 0;
+        gUiWindows.childRequestSequenceWindow = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);

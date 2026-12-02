@@ -1,7 +1,6 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
+extern AuctionControl gAuction;
 extern int Auction_GetBidderListCount(void);
 
 #pragma opt_strength_reduction off
@@ -13,15 +12,15 @@ void Auction_ApplyPendingBidderCountTransfers(void)
     goto c1;
 b1:
     {
-        u8 *row = gAuction.p + 0x114 + i * 0x118;
+        u8 *bidderEntry = (u8 *)&gAuction.runtime->bidders[i];
         j = 0;
         goto c2;
 b2:
         {
-            u8 *e = row + j * 16;
-            if (*(s8 *)(e + 0x18) != 0) {
-                *(s8 *)(e + 0x18) = z;
-                *(s8 *)(row + 0x12) = *(s8 *)(row + 0x12) + 1;
+            u8 *motionNode = bidderEntry + j * 16;
+            if (*(s8 *)(motionNode + 0x18) != 0) {
+                *(s8 *)(motionNode + 0x18) = z;
+                *(s8 *)(bidderEntry + 0x12) = *(s8 *)(bidderEntry + 0x12) + 1;
             }
         }
         j++;

@@ -1,46 +1,46 @@
 #include "types.h"
 #pragma opt_lifetimes off
-typedef struct N N;
-extern N *Battle_GetPrimaryActionUnitList(u32 a);
-extern N *Battle_GetNextActionUnitEntry(u32 a, N *n);
-extern u32 Battle_ResolveResultNodeIterationUnit(N *a, N *b, u32 c);
-extern s32 Battle_FindUnitSlot(u32 a);
-extern u32 Battle_GetUnitTableEntry(u32 a);
-extern s32 Battle_FindNextOccupiedUnitSlot(u32 a);
-s32 Battle_FindNextResultUnitSlot(u32 a, u32 b, u32 c)
+typedef struct UnitResultNodeView UnitResultNodeView;
+extern UnitResultNodeView *Battle_GetPrimaryActionUnitList(u32 actionResultNode);
+extern UnitResultNodeView *Battle_GetNextActionUnitEntry(u32 actionResultNode, UnitResultNodeView *unitResultNode);
+extern u32 Battle_ResolveResultNodeIterationUnit(UnitResultNodeView *scanNode, UnitResultNodeView *unitResultNode, u32 positionOverrideWorkspace);
+extern s32 Battle_FindUnitSlot(u32 unit);
+extern u32 Battle_GetUnitTableEntry(u32 i);
+extern s32 Battle_FindNextOccupiedUnitSlot(u32 i);
+s32 Battle_FindNextResultUnitSlot(u32 actionResultNode, u32 currentUnitSlot, u32 positionOverrideWorkspace)
 {
-    u32 v;
-    N *n;
-    N *p;
-    N *m;
-    u32 r;
-    if (a != 0) {
-        v = Battle_GetUnitTableEntry(b);
-        p = 0;
-        n = Battle_GetPrimaryActionUnitList(a);
+    u32 unitTableEntry;
+    UnitResultNodeView *unitResultNode;
+    UnitResultNodeView *previousResultNode;
+    UnitResultNodeView *followingResultNode;
+    u32 resolvedUnit;
+    if (actionResultNode != 0) {
+        unitTableEntry = Battle_GetUnitTableEntry(currentUnitSlot);
+        previousResultNode = 0;
+        unitResultNode = Battle_GetPrimaryActionUnitList(actionResultNode);
         goto cond;
     body:
-        r = Battle_ResolveResultNodeIterationUnit(p, n, c);
-        if (r != 0 && r == v) {
-            p = n;
-            m = Battle_GetNextActionUnitEntry(a, n);
+        resolvedUnit = Battle_ResolveResultNodeIterationUnit(previousResultNode, unitResultNode, positionOverrideWorkspace);
+        if (resolvedUnit != 0 && resolvedUnit == unitTableEntry) {
+            previousResultNode = unitResultNode;
+            followingResultNode = Battle_GetNextActionUnitEntry(actionResultNode, unitResultNode);
             goto cond2;
         body2:
-            r = Battle_ResolveResultNodeIterationUnit(p, m, c);
-            if (r != 0) {
-                return Battle_FindUnitSlot(r);
+            resolvedUnit = Battle_ResolveResultNodeIterationUnit(previousResultNode, followingResultNode, positionOverrideWorkspace);
+            if (resolvedUnit != 0) {
+                return Battle_FindUnitSlot(resolvedUnit);
             }
-            p = m;
-            m = Battle_GetNextActionUnitEntry(a, m);
+            previousResultNode = followingResultNode;
+            followingResultNode = Battle_GetNextActionUnitEntry(actionResultNode, followingResultNode);
         cond2:
-            if (m != 0) goto body2;
-            if (m == 0) return -1;
+            if (followingResultNode != 0) goto body2;
+            if (followingResultNode == 0) return -1;
         }
-        p = n;
-        n = Battle_GetNextActionUnitEntry(a, n);
+        previousResultNode = unitResultNode;
+        unitResultNode = Battle_GetNextActionUnitEntry(actionResultNode, unitResultNode);
     cond:
-        if (n != 0) goto body;
+        if (unitResultNode != 0) goto body;
         return -1;
     }
-    return Battle_FindNextOccupiedUnitSlot(b);
+    return Battle_FindNextOccupiedUnitSlot(currentUnitSlot);
 }

@@ -1,12 +1,4 @@
-#include "types.h"
-
-typedef struct {
-    u32 textureAddress, paletteAddress;
-    u8 textureFormat;
-    u8 textureWidthShift;
-    u8 textureHeightShift;
-    u8 pad;
-} EfxAuxSpriteTextureInfo;
+#include "efx_element_resource.h"
 
 typedef struct {
     u32 polygonMode;
@@ -44,16 +36,15 @@ typedef struct {
 } EfxAuxSpriteDrawParameterView;
 
 extern u8 gEfxScenePlaybackGateAndAuxAlphaStorage[];
-extern u8 *Efx_GetSpriteFrameByIndex(u32, u32);
+extern u8 *Efx_GetSpriteFrameByIndex(u32, u32, s32 frameIndexMode);
 extern u32 Graphics_AdvancePolygonId(void);
 extern void Color_MultiplyRgbaBytes(void *, void *, void *);
-extern void Efx_GetSpriteFrameTextureInfo(u32, void *, void *);
 extern void Graphics_QueueTexturedFourVertexPrimitive(void *, u32, void *, u16, void *, u32, u32, u32, u32, u32, u32, u32);
 
 #pragma opt_strength_reduction off
 void EfxAux_DrawSpriteFrame(u32 spriteResource, EfxAuxSpriteDrawParameterView *renderParameters, u32 frameIndexMode, u32 useTilePlaybackAlpha)
 {
-    EfxAuxSpriteTextureInfo textureInfo;
+    EfxComponentTextureDescriptor textureInfo;
     EfxAuxTexturedPrimitiveMaterialView primitiveMaterial;
     EfxAuxVertexPositionS16 vertexPositions[4];
     EfxAuxTextureCoordinateStrideView textureCoordinates[4];
@@ -62,23 +53,23 @@ void EfxAux_DrawSpriteFrame(u32 spriteResource, EfxAuxSpriteDrawParameterView *r
     u8 *frameRecord;
     u32 polygonId;
 
-    frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->frameIndex);
+    frameRecord = Efx_GetSpriteFrameByIndex(spriteResource, renderParameters->frameIndex, frameIndexMode);
     if (frameRecord == 0) return;
     polygonId = Graphics_AdvancePolygonId();
     Color_MultiplyRgbaBytes(&modulatedColor, frameRecord + 0x60, (u8 *)renderParameters + 0x3c);
     if (modulatedColor.a <= 1) return;
-    Efx_GetSpriteFrameTextureInfo(spriteResource, frameRecord, &textureInfo);
+    Efx_GetSpriteFrameTextureInfo((const void *)spriteResource, frameRecord, &textureInfo);
     primitiveMaterial.polygonMode = 0;
     primitiveMaterial.textureFormat = textureInfo.textureFormat;
     primitiveMaterial.f10 = 0;
-    primitiveMaterial.textureWidthCode = textureInfo.textureWidthShift - 3;
-    primitiveMaterial.textureHeightCode = textureInfo.textureHeightShift - 3;
+    primitiveMaterial.textureWidthCode = textureInfo.textureWidthExponent - 3;
+    primitiveMaterial.textureHeightCode = textureInfo.textureHeightExponent - 3;
     primitiveMaterial.f1c = 3;
     primitiveMaterial.f20 = 3;
     primitiveMaterial.f24 = 0;
-    primitiveMaterial.textureAddress = textureInfo.textureAddress;
+    primitiveMaterial.textureAddress = textureInfo.textureByteOffset;
     primitiveMaterial.paletteFormat = textureInfo.textureFormat;
-    primitiveMaterial.paletteAddress = textureInfo.paletteAddress;
+    primitiveMaterial.paletteAddress = textureInfo.paletteByteOffset;
     vertexIndex = 0;
     goto c1;
 b1:
@@ -88,14 +79,14 @@ b1:
     vertexIndex++;
 c1:
     if (vertexIndex < 4) goto b1;
-    textureCoordinates[0].textureU = *(u32 *)(frameRecord + 0x40) << textureInfo.textureWidthShift;
-    textureCoordinates[0].textureV = *(u32 *)(frameRecord + 0x44) << textureInfo.textureHeightShift;
-    textureCoordinates[1].textureU = *(u32 *)(frameRecord + 0x48) << textureInfo.textureWidthShift;
-    textureCoordinates[1].textureV = *(u32 *)(frameRecord + 0x4c) << textureInfo.textureHeightShift;
-    textureCoordinates[2].textureU = *(u32 *)(frameRecord + 0x50) << textureInfo.textureWidthShift;
-    textureCoordinates[2].textureV = *(u32 *)(frameRecord + 0x54) << textureInfo.textureHeightShift;
-    textureCoordinates[3].textureU = *(u32 *)(frameRecord + 0x58) << textureInfo.textureWidthShift;
-    textureCoordinates[3].textureV = *(u32 *)(frameRecord + 0x5c) << textureInfo.textureHeightShift;
+    textureCoordinates[0].textureU = *(u32 *)(frameRecord + 0x40) << textureInfo.textureWidthExponent;
+    textureCoordinates[0].textureV = *(u32 *)(frameRecord + 0x44) << textureInfo.textureHeightExponent;
+    textureCoordinates[1].textureU = *(u32 *)(frameRecord + 0x48) << textureInfo.textureWidthExponent;
+    textureCoordinates[1].textureV = *(u32 *)(frameRecord + 0x4c) << textureInfo.textureHeightExponent;
+    textureCoordinates[2].textureU = *(u32 *)(frameRecord + 0x50) << textureInfo.textureWidthExponent;
+    textureCoordinates[2].textureV = *(u32 *)(frameRecord + 0x54) << textureInfo.textureHeightExponent;
+    textureCoordinates[3].textureU = *(u32 *)(frameRecord + 0x58) << textureInfo.textureWidthExponent;
+    textureCoordinates[3].textureV = *(u32 *)(frameRecord + 0x5c) << textureInfo.textureHeightExponent;
     if (useTilePlaybackAlpha != 0) {
         primitiveMaterial.polygonAlpha = (modulatedColor.a * gEfxScenePlaybackGateAndAuxAlphaStorage[4]) >> 4;
     } else {

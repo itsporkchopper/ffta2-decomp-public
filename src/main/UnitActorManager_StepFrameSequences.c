@@ -1,13 +1,12 @@
-#include "types.h"
-typedef struct N { struct N *next; } N;
-extern void UnitActorManager_StepFrameSequenceEntry(u8 *, N *);
-void UnitActorManager_StepFrameSequences(u8 *a)
+#include "unit_actor.h"
+
+void UnitActorManager_StepFrameSequences(UnitActorFrameSequenceState *state)
 {
-    N *p = *(N **)(a + 0x70);
+    UnitActorFrameSequenceEntry *frameSequenceEntry = state->head;
     goto cond;
 body:
-    UnitActorManager_StepFrameSequenceEntry(a, p);
-    p = p->next;
+    UnitActorManager_StepFrameSequenceEntry(state, frameSequenceEntry);
+    frameSequenceEntry = frameSequenceEntry->next;
 cond:
-    if (p != 0) goto body;
+    if (frameSequenceEntry != 0) goto body;
 }

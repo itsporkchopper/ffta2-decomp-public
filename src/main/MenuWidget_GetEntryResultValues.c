@@ -1,11 +1,10 @@
-#include "types.h"
-extern void *SystemData_GetMenuEntryDefinition();
+#include "entry_data.h"
 extern void MenuWidget_DecodeEntryResultValues(void *, u32, u32);
-void MenuWidget_GetEntryResultValues(u32 a, u32 b, u32 c)
+void MenuWidget_GetEntryResultValues(u32 entryId, u32 resultValuesOut, u32 includeFourthResult)
 {
-    void *r = SystemData_GetMenuEntryDefinition();
-    if (r == 0 || b == 0) {
+    MenuEntryDefinition *entryDefinition = SystemData_GetMenuEntryDefinition(entryId);
+    if (entryDefinition == 0 || resultValuesOut == 0) {
         return;
     }
-    MenuWidget_DecodeEntryResultValues(r, b, c);
+    MenuWidget_DecodeEntryResultValues(entryDefinition, resultValuesOut, includeFourthResult);
 }

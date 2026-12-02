@@ -1,76 +1,89 @@
-#include "types.h"
-typedef struct { u8 pad[8]; u32 f8; } E;
-typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } P;
-typedef struct { u16 h[7]; } Tab;
-typedef struct { s32 k; u8 *p; u32 f8; } M;
-extern const u8 gEventMessageSegmentTextElementIds[];
-extern const u8 gEventMessageSegmentedTextPanelTransitionPreset[];
-extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
+#include "ui_object.h"
+#include "ui_transition_preset.h"
+typedef struct { u16 elementIds[7]; } SegmentTextElementIds;
+typedef struct { s32 messageId; u8 *creationArguments; u32 recordIndex; } SegmentedTextPanelMessage;
+typedef struct {
+    SegmentTextElementIds elementIds;
+    UiTransitionPreset transitions;
+    u16 reserved;
+} SegmentedTextPanelPresets;
+typedef char SegmentedTextPanelPresetsSizeCheck[(sizeof(SegmentedTextPanelPresets) == 32) ? 1 : -1];
+extern const SegmentedTextPanelPresets gEventMessageSegmentTextElementIds;
+extern const UiTransitionPreset gEventMessageSegmentedTextPanelTransitionPreset;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *storageArg, u32 resourceArg, s32 layoutId, void *parentObject);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 EventScript_GetMessageData(void);
 extern u32 EventScript_GetSecondaryResourceSection(void);
-extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
-extern E *UiElement_FindById(void *a, u32 b);
-extern void UiText_SetString(E *e, u32 a, u32 b);
-extern u32 Text_GetNextSegment(u32 a);
-extern void UiObj_ConfigureTransitions(void *o, const u8 *p);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ShowTree(void *o);
+extern void EventMessage_ReadRecord(u32 table, u32 unused, u32 recordIndex, void *recordOut);
+extern UiElement *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiText_SetString(UiElement *textElement, u32 text, u32 textAux);
+extern u32 Text_GetNextSegment(u32 encodedText);
+extern void UiObj_ConfigureTransitions(void *object, const u8 *descriptors);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ShowTree(void *treeCursor);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 #pragma opt_lifetimes off
-s32 EventMessage_HandleSegmentedTextPanelMessage(u8 *o, M *m)
+s32 EventMessage_HandleSegmentedTextPanelMessage(u8 *object, SegmentedTextPanelMessage *message)
 {
-    u32 buf[4];
-    Tab tab;
+    u32 textRecord[4];
+    SegmentTextElementIds segmentElementIds;
     s32 i;
-    u32 r7, r8;
-    P *p;
-    if (m->k == 1) {
-        u32 x = *(u32 *)(m->p + 0x10);
-        if (o == 0) p = 0;
-        else p = UiElements_BuildFromLayout(o + 0x24, x, 0, o);
-        tab = *(Tab *)gEventMessageSegmentTextElementIds;
-        MI_CpuFill8(buf, 0, 0x10);
+    u32 encodedText, textAux;
+    UiLayoutHeader *layoutRect;
+    if (message->messageId == 1) {
+        u32 layoutResource = *(u32 *)(message->creationArguments + 0x10);
+        if (object == 0) layoutRect = 0;
+        else layoutRect = UiElements_BuildFromLayout(&((UiObj *)object)->elementStorage, layoutResource, 0, object);
+        segmentElementIds = gEventMessageSegmentTextElementIds.elementIds;
+        MI_CpuFill8(textRecord, 0, 0x10);
         {
-            u32 a = EventScript_GetMessageData();
-            EventMessage_ReadRecord(a, EventScript_GetSecondaryResourceSection(), m->f8, buf);
+            u32 messageData = EventScript_GetMessageData();
+            EventMessage_ReadRecord(messageData, EventScript_GetSecondaryResourceSection(), message->recordIndex, textRecord);
         }
-        r7 = buf[1];
-        r8 = buf[2];
-        UiText_SetString(UiElement_FindById(o + 0x24, 0), r7, r8);
+        encodedText = textRecord[1];
+        textAux = textRecord[2];
+        UiText_SetString(UiElement_FindById(&((UiObj *)object)->elementStorage, 0), encodedText, textAux);
         i = 0;
         goto c1;
     b1:
         {
-            E *e = UiElement_FindById(o + 0x24, tab.h[i]);
-            e->f8 &= ~0x400000;
-            UiText_SetString(e, 0, 0);
+            UiElement *segmentElement = UiElement_FindById(&((UiObj *)object)->elementStorage, segmentElementIds.elementIds[i]);
+            segmentElement->flagsWord &= ~UI_ELEMENT_FLAG_VISIBLE;
+            UiText_SetString(segmentElement, 0, 0);
             i++;
         }
     c1:
         if (i < 7) goto b1;
-        if (r7 != 0) {
+        if (encodedText != 0) {
             i = 0;
             goto c2;
         b2:
             {
-                E *e;
-                r7 = Text_GetNextSegment(r7);
-                e = UiElement_FindById(o + 0x24, tab.h[i]);
-                if (r7 == 0) goto done;
-                e->f8 |= 0x400000;
-                UiText_SetString(e, r7, r8);
+                UiElement *segmentElement;
+                encodedText = Text_GetNextSegment(encodedText);
+                segmentElement = UiElement_FindById(&((UiObj *)object)->elementStorage, segmentElementIds.elementIds[i]);
+                if (encodedText == 0) goto done;
+                segmentElement->flagsWord |= UI_ELEMENT_FLAG_VISIBLE;
+                UiText_SetString(segmentElement, encodedText, textAux);
                 i++;
             }
         c2:
             if (i < 7) goto b2;
         }
     done:
-        UiObj_ConfigureTransitions(o, gEventMessageSegmentedTextPanelTransitionPreset);
-        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        UiObj_ShowTree(o);
+        UiObj_ConfigureTransitions(object, (const u8 *)&gEventMessageSegmentedTextPanelTransitionPreset);
+        UiObj_SetRect(object, layoutRect->originX, layoutRect->originY, layoutRect->width, layoutRect->height);
+        UiObj_ShowTree(object);
     } else {
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }
+
+// linker-alias: gEventMessageSegmentedTextPanelTransitionPreset gEventMessageSegmentTextElementIds 14 .rodata
+// linker-alias: gEventMessageSegmentedTextPanelTransitionPresetUnreferencedStorage gEventMessageSegmentTextElementIds 30 .rodata
+const SegmentedTextPanelPresets gEventMessageSegmentTextElementIds = {
+    { { 1, 2, 3, 4, 5, 6, 7 } },
+    { { { 16, 128, 0, 0, 0 }, { 16, 128, 0, 0, 0 } } },
+    0,
+};

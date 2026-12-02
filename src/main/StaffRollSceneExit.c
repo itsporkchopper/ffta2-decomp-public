@@ -1,11 +1,12 @@
 #include "types.h"
 
-extern u32 gStaffRollReturnToTitleStorage;
+u32 gStaffRollReturnToTitleStorage;
 extern char abs_0000000f[];
 extern void Overlay_LoadSlot(s32);
 extern void Overlay_UnloadCurrent(void);
-extern void Scene_RequestChange(s32);
-extern void StaffRoll_StateStep();
+extern void Scene_RequestChange(u32 sceneId);
+struct StaffRollTaskAccess;
+extern void StaffRoll_StateStep(struct StaffRollTaskAccess *task);
 void StaffRoll_RunScene(u8 *o)
 {
     switch (*(u32 *)(o + 8)) {
@@ -21,7 +22,7 @@ void StaffRoll_RunScene(u8 *o)
         gStaffRollReturnToTitleStorage = 0;
         return;
     default:
-        StaffRoll_StateStep();
+        StaffRoll_StateStep((struct StaffRollTaskAccess *)o);
         return;
     }
 }

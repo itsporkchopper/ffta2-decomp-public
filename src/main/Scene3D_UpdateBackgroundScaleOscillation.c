@@ -7,7 +7,7 @@ typedef struct {
 } Scene3DScaleOscillationMotionView;
 typedef struct { u8 pad[0x28]; Scene3DScaleOscillationMotionView *motionState; } Scene3DScaleOscillationElementPrefixView;
 
-extern const s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 extern s32 _s32_div_f(s32, s32);
 
 void Scene3D_UpdateBackgroundScaleOscillation(Scene3DScaleOscillationElementPrefixView *element)
@@ -18,7 +18,7 @@ void Scene3D_UpdateBackgroundScaleOscillation(Scene3DScaleOscillationElementPref
     s32 endpointDeltaFx12, endpointBFx12;
 
     phaseAngleIndex = _s32_div_f(motionState->scaleXPhaseCounter * 0xffff, motionState->scaleXPhasePeriod);
-    biasedSineFx12 = gFxSinCosFirstQuadrantView[(phaseAngleIndex >> 4) * 2];
+    biasedSineFx12 = gFxSinCosTable[(phaseAngleIndex >> 4) * 2];
     endpointBFx12 = motionState->oscillationScaleXEndpointBFx12;
     endpointDeltaFx12 = motionState->oscillationScaleXEndpointAFx12;
     biasedSineFx12 = (biasedSineFx12 + 0x1000);
@@ -27,7 +27,7 @@ void Scene3D_UpdateBackgroundScaleOscillation(Scene3DScaleOscillationElementPref
     motionState->oscillatingScaleXFx12 = endpointBFx12 + (endpointDeltaFx12 * interpolationWeightFx12) / 4096;
 
     phaseAngleIndex = _s32_div_f(motionState->scaleYPhaseCounter * 0xffff, motionState->scaleYPhasePeriod);
-    biasedSineFx12 = gFxSinCosFirstQuadrantView[(phaseAngleIndex >> 4) * 2];
+    biasedSineFx12 = gFxSinCosTable[(phaseAngleIndex >> 4) * 2];
     endpointBFx12 = motionState->oscillationScaleYEndpointBFx12;
     endpointDeltaFx12 = motionState->oscillationScaleYEndpointAFx12;
     biasedSineFx12 = (biasedSineFx12 + 0x1000);

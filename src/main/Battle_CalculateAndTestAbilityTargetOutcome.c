@@ -8,15 +8,15 @@ typedef struct {
     u32 f1 : 1;
     u32 selfEffectPass : 1;
     u32 allowEligibilityRetry : 1;
-    u32 f4 : 1;
+    u32 initialEligibilityAndHitChanceOverride : 1;
 } AiTargetOutcomeCalculationInputView;
 typedef struct { AiTargetOutcomeCalculationInputView calculationInput; u8 effectResultBuffer[0xb0]; } AiTargetOutcomeWorkspaceView;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 Battle_GetContext(void);
 extern u32 Battle_CalculateAbilityEffectResults(void *, AiTargetOutcomeCalculationInputView *);
-extern void BattleResult_IsAiTargetOutcomeAllowed(void *, u32);
-void Battle_CalculateAndTestAbilityTargetOutcome(u32 targetUnit, u32 sourceUnit, u16 abilityId)
+extern s32 BattleResult_IsAiTargetOutcomeAllowed(void *a, s32 b);
+s32 Battle_CalculateAndTestAbilityTargetOutcome(u32 targetUnit, u32 sourceUnit, u16 abilityId)
 {
     AiTargetOutcomeWorkspaceView calculationWorkspace;
     u32 targetTileY, targetTileX, sourceTileY, sourceTileX, battleContext;
@@ -32,7 +32,7 @@ void Battle_CalculateAndTestAbilityTargetOutcome(u32 targetUnit, u32 sourceUnit,
     calculationWorkspace.calculationInput.f1 = 0;
     calculationWorkspace.calculationInput.selfEffectPass = 0;
     calculationWorkspace.calculationInput.allowEligibilityRetry = 0;
-    calculationWorkspace.calculationInput.f4 = 0;
+    calculationWorkspace.calculationInput.initialEligibilityAndHitChanceOverride = 0;
     calculationWorkspace.calculationInput.battleContext = battleContext;
     calculationWorkspace.calculationInput.sourceUnit = sourceUnit;
     calculationWorkspace.calculationInput.targetUnit = targetUnit;
@@ -42,5 +42,5 @@ void Battle_CalculateAndTestAbilityTargetOutcome(u32 targetUnit, u32 sourceUnit,
     calculationWorkspace.calculationInput.targetTileY = targetTileY;
     calculationWorkspace.calculationInput.abilityId = abilityId;
     calculationWorkspace.calculationInput.reactionCheckAbilityId = abilityId;
-    BattleResult_IsAiTargetOutcomeAllowed(calculationWorkspace.effectResultBuffer, Battle_CalculateAbilityEffectResults(calculationWorkspace.effectResultBuffer, &calculationWorkspace.calculationInput));
+    return BattleResult_IsAiTargetOutcomeAllowed(calculationWorkspace.effectResultBuffer, Battle_CalculateAbilityEffectResults(calculationWorkspace.effectResultBuffer, &calculationWorkspace.calculationInput));
 }

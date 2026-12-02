@@ -1,18 +1,17 @@
-#include "types.h"
+#include "entry_data.h"
 
-extern u16 *SystemData_GetEntryResourceRecord(u32 id);
-extern void ResourceLoad_BeginEntryDataPairLoads(u32 v, u32 n);
+extern void ResourceLoad_BeginEntryDataPairLoads(u32 entryPairIndex, u32 n);
 
-u32 ClanPub_BeginEntryResourceLoads(u32 id)
+u32 ClanPub_BeginEntryResourceLoads(u32 entryId)
 {
-    u16 *p;
-    if (id >= 0x200) {
+    EntryResourceRecord *entryResource;
+    if (entryId >= 0x200) {
         return 0;
     }
-    p = SystemData_GetEntryResourceRecord(id);
-    if (*p == 0) {
+    entryResource = SystemData_GetEntryResourceRecord(entryId);
+    if (entryResource->resourceId == 0) {
         return 0;
     }
-    ResourceLoad_BeginEntryDataPairLoads(*p, 7);
+    ResourceLoad_BeginEntryDataPairLoads(entryResource->resourceId, 7);
     return 1;
 }

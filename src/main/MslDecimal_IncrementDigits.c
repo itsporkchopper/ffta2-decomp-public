@@ -12,21 +12,21 @@ typedef struct {
 
 void MslDecimal_IncrementDigits(decimal *d, s32 digits)
 {
-    u8 *b = d->sig.text + digits;
-    u8 c;
+    u8 *digitCursor = d->sig.text + digits;
+    u8 digit;
 
-    b--;
+    digitCursor--;
     for (;;) {
-        c = *b;
-        if (c < 9) {
-            *b = c + 1;
+        digit = *digitCursor;
+        if (digit < 9) {
+            *digitCursor = digit + 1;
             break;
         }
-        if (b == d->sig.text) {
-            *b = 1;
+        if (digitCursor == d->sig.text) {
+            *digitCursor = 1;
             d->exp++;
             break;
         }
-        *b-- = 0;
+        *digitCursor-- = 0;
     }
 }

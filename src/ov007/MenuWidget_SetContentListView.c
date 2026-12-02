@@ -1,8 +1,8 @@
-#include "types.h"
-extern void MenuWidget_RefreshContentListView(void *a);
-void MenuWidget_SetContentListView(u8 *a, u32 b) {
-    if (b < 4) {
-        a[0x87] = b;
-        MenuWidget_RefreshContentListView(a);
+#include "menu_widget_kinds.h"
+extern void MenuWidget_RefreshContentListView(MenuWidgetContentLists *window);
+void MenuWidget_SetContentListView(MenuWidgetContentLists *window, u32 viewIndex) {
+    if (viewIndex < MENU_WIDGET_CONTENT_VIEW_COUNT) {
+        window->viewIndex = viewIndex;
+        MenuWidget_RefreshContentListView(window);
     }
 }

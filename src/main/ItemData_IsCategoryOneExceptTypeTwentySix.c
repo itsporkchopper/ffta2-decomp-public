@@ -1,12 +1,12 @@
-#include "types.h"
-extern u8 *ItemData_GetRecord();
-u32 ItemData_IsCategoryOneExceptTypeTwentySix(u32 a)
+#include "item_data.h"
+
+u32 ItemData_IsCategoryOneExceptTypeTwentySix(u32 itemId)
 {
-    u8 *p;
-    if (a < 1 || a > 0x19b) return 0;
-    p = ItemData_GetRecord();
-    if (p[6] == 1) {
-        if (*(u16 *)p != 0x1a) return 1;
+    ItemDataRecord *itemData;
+    if (itemId < 1 || itemId > 0x19b) return 0;
+    itemData = ItemData_GetRecord(itemId);
+    if (itemData->equipLocation == ITEM_LOCATION_01) {
+        if (itemData->type != ITEM_TYPE_1A) return 1;
     }
     return 0;
 }

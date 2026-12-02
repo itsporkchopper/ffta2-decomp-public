@@ -2,12 +2,12 @@
 
 typedef struct {
     u8 pad[8];
-    u32 f8;
-} T;
+    u32 rootDisplayNode;
+} DisplayInstanceView;
 
-extern void Graphics_TraverseAnimatedDisplayNodes(void *a, void *b, u32 c, void *d, void *e, s32 f, s32 g, s32 h, s32 i, s32 j);
+extern void Graphics_TraverseAnimatedDisplayNodes(void *displayInstance, void *parentTransform, u32 displayNode, void *animationVariantId, void *animationTime, s32 inheritedAlpha, s32 defaultDrawCallback, s32 h, s32 i, s32 j);
 
-void Graphics_TraverseDisplayInstance(T *t, void *b, void *c, void *d, s32 e, s32 f, s32 g, s32 h)
+void Graphics_TraverseDisplayInstance(DisplayInstanceView *displayInstance, void *parentTransform, void *animationVariantId, void *animationTimeBits, s32 defaultDrawCallback, s32 f, s32 paletteTransfersEnabled, s32 drawDepthBias)
 {
-    Graphics_TraverseAnimatedDisplayNodes(t, b, t->f8, c, d, 0x1f, e, f, g, h);
+    Graphics_TraverseAnimatedDisplayNodes(displayInstance, parentTransform, displayInstance->rootDisplayNode, animationVariantId, animationTimeBits, 0x1f, defaultDrawCallback, f, paletteTransfersEnabled, drawDepthBias);
 }

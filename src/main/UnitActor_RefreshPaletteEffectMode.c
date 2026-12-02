@@ -1,39 +1,29 @@
-#include "types.h"
+#include "unit_data.h"
+#include "unit_actor.h"
 
-typedef struct ActorPaletteAccess {
-    u8 pad0[0xd8];
-    u16 paletteEffectMode;
-    u16 actorFlags;
-    u8 pad1[8];
-    void *paletteBuffer;
-    void *sourcePalette;
-    u16 paletteByteCount;
-} ActorPaletteAccess;
-
-extern void *UnitActor_GetUnit(ActorPaletteAccess *o);
-extern s32 Unit_TestFlag(void *a, s32 i);
-extern u8 *SystemData_GetUnitFlagRecord(s32 i);
+extern void *UnitActor_GetUnit(UnitActor *actor);
+extern s32 Unit_TestFlag(void *unit, s32 flagIndex);
 extern void MI_CpuCopy8();
-extern void UnitActor_BindPaletteOverride(ActorPaletteAccess *o);
+extern void UnitActor_BindPaletteOverride(UnitActor *actor);
 
-void UnitActor_RefreshPaletteEffectMode(ActorPaletteAccess *actor)
+void UnitActor_RefreshPaletteEffectMode(UnitActor *actor)
 {
-    s32 i = 0;
-    u8 *flagData;
-    actor->actorFlags &= ~0x200;
+    s32 flagIndex = 0;
+    UnitFlagRecord *flagData;
+    actor->flags &= ~0x200;
     actor->paletteEffectMode = 0;
     goto cond;
 body:
-    if (Unit_TestFlag(UnitActor_GetUnit(actor), i) != 0) {
-        flagData = SystemData_GetUnitFlagRecord(i);
-        if (flagData[1] != 0) {
-            actor->paletteEffectMode = flagData[1];
+    if (Unit_TestFlag(UnitActor_GetUnit(actor), flagIndex) != 0) {
+        flagData = SystemData_GetUnitFlagRecord(flagIndex);
+        if (flagData->paletteEffectMode != 0) {
+            actor->paletteEffectMode = flagData->paletteEffectMode;
             goto done;
         }
     }
-    i++;
+    flagIndex++;
 cond:
-    if (i < 0x49) goto body;
+    if (flagIndex < 0x49) goto body;
 done:
     if (actor->paletteBuffer != 0 && actor->sourcePalette != 0) {
         MI_CpuCopy8(actor->sourcePalette, actor->paletteBuffer, actor->paletteByteCount);

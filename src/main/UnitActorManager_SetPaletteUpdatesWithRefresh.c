@@ -1,22 +1,17 @@
 #include "types.h"
+#include "unit_actor.h"
 
 extern void UnitActor_SetPaletteUpdatesEnabled(void *n, u32 x);
-extern u32 UnitActor_GetSourcePalette(void *o, void *n, u32 *out);
-extern void UnitActor_RebuildPaletteBuffer(void *o, void *n);
+extern u32 UnitActor_GetSourcePalette(void *manager, void *n, u32 *out);
+extern void UnitActor_RebuildPaletteBuffer(void *manager, void *n);
 extern void UnitActor_BindPaletteOverrideThunk(void *n);
 
-typedef struct ActorListNodeAccess {
-    struct ActorListNodeAccess *next;
-    u8 pad[0xe8 - 4];
-    u32 sourcePalette;
-} ActorListNodeAccess;
-
-void UnitActorManager_SetPaletteUpdatesWithRefresh(u8 *manager, u32 enabled)
+void UnitActorManager_SetPaletteUpdatesWithRefresh(UnitActorManager *manager, u32 enabled)
 {
     u32 sourcePalette;
     u32 *sourcePaletteOut;
-    ActorListNodeAccess *actor;
-    actor = *(ActorListNodeAccess **)(manager + 0x25a0);
+    UnitActor *actor;
+    actor = manager->activeActorHead;
     sourcePaletteOut = &sourcePalette;
     goto cond;
 body:

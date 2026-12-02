@@ -4,14 +4,14 @@ extern void OS_GetMacAddress(u8 *p);
 
 u16 WM_GetDispersionBeaconPeriod(void)
 {
-    u8 buf[6];
+    u8 macAddress[6];
     u16 sum;
     s32 i;
 
-    OS_GetMacAddress(buf);
+    OS_GetMacAddress(macAddress);
     sum = i = 0;
     for (; i < 6; i++) {
-        sum = sum + buf[i];
+        sum = sum + macAddress[i];
     }
     sum = sum + *(u32 *)0x27ffc3c;
     sum = sum * 7;

@@ -1,6 +1,6 @@
-#include "types.h"
-extern s32 BitArray_Set(u8 *p, s32 a, s32 b);
-s32 BattleMenu_DisableEntry(u8 *p, s32 a)
+#include "battle_menu_choice.h"
+extern s32 BitArray_Set(u8 *bitArray, s32 i, s32 b);
+s32 BattleMenu_DisableEntry(BattleMenuChoiceHost *choiceHost, s32 choiceIndex)
 {
-    return BitArray_Set(p + 0x3c4 + 0x400, a, 1);
+    return BitArray_Set(choiceHost->disabledChoiceBits, choiceIndex, 1);
 }

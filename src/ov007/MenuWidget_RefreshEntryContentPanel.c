@@ -1,10 +1,10 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void MenuWidget_UpdateEntryPanelImages(u8 *a, s32 b);
-extern void MenuWidget_UpdateEntryPanelTextAndNumbers(u8 *a, s32 b);
+extern void MenuWidget_UpdateEntryPanelImages(MenuWidgetContentPanel *window, s32 displayFlag);
+extern void MenuWidget_UpdateEntryPanelTextAndNumbers(MenuWidgetContentPanel *window, s32 displayFlag);
 
-void MenuWidget_RefreshEntryContentPanel(u8 *a)
+void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanel *window)
 {
-    MenuWidget_UpdateEntryPanelImages(a, 1);
-    MenuWidget_UpdateEntryPanelTextAndNumbers(a, 1);
+    MenuWidget_UpdateEntryPanelImages(window, 1);
+    MenuWidget_UpdateEntryPanelTextAndNumbers(window, 1);
 }

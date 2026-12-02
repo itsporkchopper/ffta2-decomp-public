@@ -1,19 +1,17 @@
 #include "types.h"
 
-typedef struct E { s32 key, b; } E;
-typedef struct G { s32 f0, head, tail; E referenceRecords[0x20]; } G;
-extern G *gEfxCurrentNodeContext;
+#include "efx_node.h"
 
 void EfxNode_InitContext(void)
 {
-    s32 i = 0;
+    s32 referenceRecordIndex = 0;
     gEfxCurrentNodeContext->head = 0;
     gEfxCurrentNodeContext->tail = 0;
-    gEfxCurrentNodeContext->f0 = 0;
+    gEfxCurrentNodeContext->elapsedTicks = 0;
     goto c;
 b:
-    gEfxCurrentNodeContext->referenceRecords[i].key = -1;
-    i++;
+    gEfxCurrentNodeContext->transformKeyReferences[referenceRecordIndex].compoundKey = -1;
+    referenceRecordIndex++;
 c:
-    if (i < 0x20) goto b;
+    if (referenceRecordIndex < 0x20) goto b;
 }

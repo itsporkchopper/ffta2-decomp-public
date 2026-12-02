@@ -1,59 +1,56 @@
-#include "types.h"
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u8 pad[4]; } Ent;
-typedef struct { u8 pad[0xa]; u16 fa; } Obj;
-extern Ent gMenuGraphicsFirstUnitPreviewState[];
-extern struct { u8 pad[0x76e]; u8 f76e; } gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix;
-extern u32 Unit_GetProperty(Obj *, s32);
-extern u32 MenuGraphics_BeginUnitResourceRead(u32, u32 *, u32 *, s32);
+#include "menu_graphics_unit_strip_storage.h"
+#include "menu_graphics_unit_resource_io.h"
+#include "unit.h"
+extern u32 Unit_GetProperty(Unit *, s32);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern void MI_CpuCopy8(void *, u32, s32);
-static inline BOOL t1(Obj *a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
+static inline BOOL t1(Unit *unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-void MenuGraphics_BeginUnitBg2ImageLoad(Obj *a) {
-    u16 m[5][4];
+void MenuGraphics_BeginUnitBg2ImageLoad(Unit *unit) {
+    u16 screenEntries[5][4];
     s32 i;
-    s32 r;
-    s32 c;
-    s32 n;
-    if ((a->fa & 0x100) == 0) return;
-    if (t1(a)) return;
+    s32 row;
+    s32 column;
+    s32 tileNumber;
+    if ((unit->flags & 0x100) == 0) return;
+    if (t1(unit)) return;
     i = 0;
     goto cond;
 body:
     {
-        Ent *e = &gMenuGraphicsFirstUnitPreviewState[i];
-        if (e->f0 != 0) goto next;
-        e->f4 = (u32)a;
-        e->f0 = 3;
-        e->f18 = MenuGraphics_BeginUnitResourceRead(e->f4, &e->f10, &e->f14, 0);
-        e->f20 = 0x4a000;
-        e->f1c = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 0x280 + 0x20;
-        n = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 20;
-        r = 0;
+        MenuGraphicsUnitPreviewState *previewState = &gMenuGraphicsFirstUnitPreviewState[i];
+        if (previewState->state != 0) goto next;
+        previewState->unit = unit;
+        previewState->state = 3;
+        previewState->readBuffer = MenuGraphics_BeginUnitResourceRead(previewState->unit, &previewState->fileEntry, &previewState->readByteCount, 0);
+        previewState->overlayYFx12 = 0x4a000;
+        previewState->imageTransferByteOffset = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 0x280 + 0x20;
+        tileNumber = gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 20;
+        row = 0;
         goto rc;
     rb:
-        c = 0;
+        column = 0;
         goto cc;
     cb:
-        n++;
-        m[r][c] = n | ((i + 2) << 12);
-        c++;
+        tileNumber++;
+        screenEntries[row][column] = tileNumber | ((i + 2) << 12);
+        column++;
     cc:
-        if (c < 4) goto cb;
-        r++;
+        if (column < 4) goto cb;
+        row++;
     rc:
-        if (r < 5) goto rb;
-        MI_CpuCopy8(m[0], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0x81) * 2, 8);
-        MI_CpuCopy8(m[1], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xa1) * 2, 8);
-        MI_CpuCopy8(m[2], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xc1) * 2, 8);
-        MI_CpuCopy8(m[3], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0xe1) * 2, 8);
-        MI_CpuCopy8(m[4], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e * 5 + 0x101) * 2, 8);
-        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.f76e++;
+        if (row < 5) goto rb;
+        MI_CpuCopy8(screenEntries[0], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 5 + 0x81) * 2, 8);
+        MI_CpuCopy8(screenEntries[1], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 5 + 0xa1) * 2, 8);
+        MI_CpuCopy8(screenEntries[2], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 5 + 0xc1) * 2, 8);
+        MI_CpuCopy8(screenEntries[3], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 5 + 0xe1) * 2, 8);
+        MI_CpuCopy8(screenEntries[4], G2S_GetBG2ScrPtr() + (gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount * 5 + 0x101) * 2, 8);
+        gMenuGraphicsFirstUnitStripSlotUnitAndMotionPrefix.collected.counts.previewCount++;
         return;
     }
 next:
     i++;
 cond:
-    if (i < 6) goto body;
+    if (i < MENU_GRAPHICS_UNIT_PREVIEW_COUNT) goto body;
 }

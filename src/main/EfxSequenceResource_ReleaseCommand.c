@@ -1,8 +1,4 @@
-#include "types.h"
-
-typedef struct { u32 count; void *descriptors[128]; } TT;
-extern TT *gEfxCurrentSequenceResourceTable;
-extern void EfxCommandResource_Release(void *, s32);
+#include "efx_sequence_resource.h"
 
 void EfxSequenceResource_ReleaseCommand(s32 resourceIndex, s32 commandIndex)
 {

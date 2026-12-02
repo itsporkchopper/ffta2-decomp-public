@@ -1,18 +1,15 @@
-#include "types.h"
+#include "item_data.h"
 
-typedef struct { u8 pad[5]; u8 b5; } R;
-extern R *SystemData_GetExtendedItemRecord(u32 a);
-
-s32 ItemMenu_CompareItemRowIndicatorCodeAndId(u16 *a, u16 *b)
+s32 ItemMenu_CompareItemRowIndicatorCodeAndId(u16 *leftItemEntry, u16 *rightItemEntry)
 {
-    u32 x = *a;
-    u32 y = *b;
-    R *p = SystemData_GetExtendedItemRecord(x);
-    R *q = SystemData_GetExtendedItemRecord(y);
-    if (p == 0 || q == 0) return 0;
+    u32 leftItemId = *leftItemEntry;
+    u32 rightItemId = *rightItemEntry;
+    ExtendedItemRecord *leftRecord = SystemData_GetExtendedItemRecord(leftItemId);
+    ExtendedItemRecord *rightRecord = SystemData_GetExtendedItemRecord(rightItemId);
+    if (leftRecord == 0 || rightRecord == 0) return 0;
     {
-        s32 d = q->b5 - p->b5;
-        if (d == 0) d = x - y;
-        return d;
+        s32 rankDifference = rightRecord->unk_05 - leftRecord->unk_05;
+        if (rankDifference == 0) rankDifference = leftItemId - rightItemId;
+        return rankDifference;
     }
 }

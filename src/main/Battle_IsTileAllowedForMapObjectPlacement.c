@@ -1,8 +1,8 @@
 #include "types.h"
-extern s32 Map_GetTileInfo(void *out, s32 a, s32 b);
-extern BOOL Battle_IsTileInfoAllowedForMapObjectPlacement(void *p);
-BOOL Battle_IsTileAllowedForMapObjectPlacement(s32 a, s32 b) {
-    u8 buf[12];
-    if (Map_GetTileInfo(buf, a, b) == 0) return 0;
-    return Battle_IsTileInfoAllowedForMapObjectPlacement(buf);
+extern s32 Map_GetTileInfo(void *tileInfoOut, s32 tileX, s32 tileY);
+extern BOOL Battle_IsTileInfoAllowedForMapObjectPlacement(void *tileInfo);
+BOOL Battle_IsTileAllowedForMapObjectPlacement(s32 tileX, s32 tileY) {
+    u8 tileInfo[12];
+    if (Map_GetTileInfo(tileInfo, tileX, tileY) == 0) return 0;
+    return Battle_IsTileInfoAllowedForMapObjectPlacement(tileInfo);
 }

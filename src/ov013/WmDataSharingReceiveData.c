@@ -2,53 +2,53 @@
 
 typedef struct {
     u8 p0[0x808];
-    u16 f8;
+    u16 writeIndex;
     u8 pa[4];
-    u16 fe;
-    u16 f10;
+    u16 aidBitmap;
+    u16 dataLength;
     u8 p12[6];
-    u16 f18;
-} B;
+    u16 doubleMode;
+} DataSharingInfo;
 
-extern u32 WmGetSharedDataAddress(B *b, u32 v, u32 base, u32 n);
+extern u32 WmGetSharedDataAddress(DataSharingInfo *b, u32 v, u32 base, u32 n);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 extern void MIi_CpuClear16(s32 v, void *dst, u32 n);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 
 #pragma opt_common_subs off
-void WmDataSharingReceiveData(B *b, u32 s, void *q)
+void WmDataSharingReceiveData(DataSharingInfo *dataSharingInfo, u32 aid, void *stationData)
 {
-    u16 bit;
-    u32 fe;
-    s32 h;
-    void *r;
-    u32 old;
+    u16 aidBit;
+    u32 aidBitmap;
+    s32 setIndex;
+    void *destination;
+    u32 irq;
 
-    bit = 1 << s;
-    fe = b->fe;
-    if (!(fe & bit)) {
+    aidBit = 1 << aid;
+    aidBitmap = dataSharingInfo->aidBitmap;
+    if (!(aidBitmap & aidBit)) {
         return;
     }
-    h = b->f8;
-    if (!(*(u16 *)((u8 *)b + (h << 9)) & bit)) {
-        if (b->f18 != 1) {
+    setIndex = dataSharingInfo->writeIndex;
+    if (!(*(u16 *)((u8 *)dataSharingInfo + (setIndex << 9)) & aidBit)) {
+        if (dataSharingInfo->doubleMode != 1) {
             return;
         }
-        h = (h + 1) & 3;
-        if (!(*(u16 *)((u8 *)b + (h << 9)) & bit)) {
+        setIndex = (setIndex + 1) & 3;
+        if (!(*(u16 *)((u8 *)dataSharingInfo + (setIndex << 9)) & aidBit)) {
             return;
         }
     }
-    r = (void *)WmGetSharedDataAddress(b, fe, (u32)b + (h << 9) + 4, s);
-    if (q != 0) {
-        MIi_CpuCopy16(q, r, b->f10);
+    destination = (void *)WmGetSharedDataAddress(dataSharingInfo, aidBitmap, (u32)dataSharingInfo + (setIndex << 9) + 4, aid);
+    if (stationData != 0) {
+        MIi_CpuCopy16(stationData, destination, dataSharingInfo->dataLength);
     } else {
-        MIi_CpuClear16(0, r, b->f10);
+        MIi_CpuClear16(0, destination, dataSharingInfo->dataLength);
     }
-    old = OS_DisableInterrupts();
-    *(u16 *)((u8 *)b + (h << 9)) &= ~bit;
-    *(u16 *)((u8 *)b + 2 + (h << 9)) |= bit;
-    OS_RestoreInterrupts(old);
+    irq = OS_DisableInterrupts();
+    *(u16 *)((u8 *)dataSharingInfo + (setIndex << 9)) &= ~aidBit;
+    *(u16 *)((u8 *)dataSharingInfo + 2 + (setIndex << 9)) |= aidBit;
+    OS_RestoreInterrupts(irq);
 }
 #pragma opt_common_subs reset

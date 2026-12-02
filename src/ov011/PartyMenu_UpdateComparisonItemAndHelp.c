@@ -7,52 +7,52 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x8c];
-    u16 h8c;
-    u16 h8e;
+    u16 itemId;
+    u16 helpSelectionCode;
     u8 pad90[0x94 - 0x90];
-} E;
+} PartyMenuItemRowEntryView;
 
 typedef struct {
     u8 pad0[0x84];
     Q *q;
     u8 pad88[0x5ec - 0x88];
-    u16 hec;
-} Qx;
+    u16 viewCode;
+} PartyMenuContextPrefixView;
 
 typedef struct {
     u8 pad0[0x84];
-    Qx *q;
+    PartyMenuContextPrefixView *context;
     u8 pad88[0x218 - 0x88];
-    E *e218;
-} Self;
+    PartyMenuItemRowEntryView *rowStorage;
+} PartyMenuWindowPrefixView;
 
-extern void *PartyMenu_GetSelectedEntry(Self *);
+extern void *PartyMenu_GetSelectedEntry(PartyMenuWindowPrefixView *);
 extern void ItemInfo_SetComparisonItem(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 PartyMenu_ProcessHelpWindowRequest(void *, u16, s32, s32, s32);
 
-s32 PartyMenu_UpdateComparisonItemAndHelp(Self *self, u32 *msg) {
-    E *e;
-    s32 flag;
+s32 PartyMenu_UpdateComparisonItemAndHelp(PartyMenuWindowPrefixView *self, u32 *msg) {
+    PartyMenuItemRowEntryView *rowEntry;
+    s32 requestHelp;
     PartyMenu_GetSelectedEntry(self);
-    e = &self->e218[msg[2]];
-    flag = 1;
-    ItemInfo_SetComparisonItem(e->h8c);
-    if (self->q->hec == 3 || self->q->hec == 0x14) {
-        s32 b = 1;
-        if (e->h8c == 0) {
-            b = 0;
+    rowEntry = &self->rowStorage[msg[2]];
+    requestHelp = 1;
+    ItemInfo_SetComparisonItem(rowEntry->itemId);
+    if (self->context->viewCode == 3 || self->context->viewCode == 0x14) {
+        s32 normalBrightness = 1;
+        if (rowEntry->itemId == 0) {
+            normalBrightness = 0;
         }
-        UiTextPanel_SetNormalBrightnessById(0x22, b);
+        UiTextPanel_SetNormalBrightnessById(0x22, normalBrightness);
     }
     if (msg[1] != 0x8003) {
-        flag = 0;
+        requestHelp = 0;
     }
-    if (((Q *)self->q)->f0) {
+    if (((Q *)self->context)->f0) {
         if (HelpWindow_IsClosed() != 0) {
-            flag = 1;
+            requestHelp = 1;
         }
     }
-    return PartyMenu_ProcessHelpWindowRequest(self->q, e->h8e, 0, flag, 0);
+    return PartyMenu_ProcessHelpWindowRequest(self->context, rowEntry->helpSelectionCode, 0, requestHelp, 0);
 }

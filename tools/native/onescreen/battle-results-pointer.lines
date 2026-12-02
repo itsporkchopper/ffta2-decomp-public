@@ -1,0 +1,10 @@
+# fixture: battle
+# The quest movie's first battle won, cut at game count 34234: the EXP
+# cards are up (three units, EXP 60 and bonus). Click the sheet once it takes
+# input (the view presses A): the cards close and the flow moves on to the
+# loot. 02131ce8 7c = the growth flow's state (2 EXP cards, 3 gap, 4 loot).
+34234 keys 0
+34340 dumpref 02131ce8 7c 1 expect:02
+34345 pointer 320 180
+34347 pointer -
+34500 dumpref 02131ce8 7c 1 expect:04

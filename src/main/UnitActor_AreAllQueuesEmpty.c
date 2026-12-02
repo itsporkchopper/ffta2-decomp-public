@@ -1,13 +1,14 @@
 #include "types.h"
+#include "unit_actor.h"
 extern u32 UnitActor_IsQueueEmpty(u32 *);
-u32 UnitActor_AreAllQueuesEmpty(u8 *p)
+u32 UnitActor_AreAllQueuesEmpty(UnitActorManager *actorManager)
 {
-    u32 *n = *(u32 **)(p + 0x25a0);
+    UnitActor *actor = actorManager->activeActorHead;
     goto cond;
 body:
-    if (UnitActor_IsQueueEmpty(n) == 0) return 0;
-    n = (u32 *)n[0];
+    if (UnitActor_IsQueueEmpty((u32 *)actor) == 0) return 0;
+    actor = actor->next;
 cond:
-    if (n != 0) goto body;
+    if (actor != 0) goto body;
     return 1;
 }

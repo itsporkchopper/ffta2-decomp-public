@@ -4,7 +4,7 @@ typedef struct {
     s32 messageId, eventCode, eventValue;
 } UiControlMessageAccess;
 
-extern s32 UiObj_CallHandler(void *o, UiControlMessageAccess *v);
+extern s32 UiObj_CallHandler(void *object, UiControlMessageAccess *message);
 
 s32 UiObj_SendControlEvent(void *receiver, s32 eventCode, s32 eventValue)
 {

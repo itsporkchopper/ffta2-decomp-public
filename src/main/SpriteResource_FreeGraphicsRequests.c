@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct N { struct N *next; u8 pad[0x10]; u32 f14; } N;
-extern void FileEntry_Close(u32 h);
-extern void Mem_Free(void *p);
+extern void FileEntry_Close(u32 slot);
+extern void Mem_Free(void *ptr);
 void SpriteResource_FreeGraphicsRequests(N *p)
 {
     N *n;

@@ -3,9 +3,9 @@
 typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
 typedef struct L { u32 baseAddress; u32 sizeBytes; N *freeRegions; N *allocatedRegions; } L;
 
-extern N *Heap_FindFreeRegion(L *l, u32 s);
+extern N *Heap_FindFreeRegion(L *heap, u32 sizeBytes);
 extern N *Pool_AllocEntryThunk(u32 a, u32 b, u32 c);
-extern void Pool_FreeEntry(u32 a, N *n);
+extern void Pool_FreeEntry(u32 pool, N *n);
 extern void DList_Append(N *n, N **h);
 extern void DList_Remove(N *n, N **h);
 

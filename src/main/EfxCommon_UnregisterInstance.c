@@ -17,6 +17,7 @@ extern s32 gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 void EfxCommon_UnregisterInstance(s32 instanceAddress)
 {
     s32 entryIndex;
+    s32 destinationIndex;
     s32 *instanceAddressSlot;
 
     entryIndex = 0;
@@ -29,7 +30,8 @@ body:
     if (*instanceAddressSlot == instanceAddress) {
         goto cond2;
     body2:
-        gEfxCommonFirstHandleKey.handleEntries[entryIndex++] = gEfxCommonFirstHandleKey.handleEntries[entryIndex];
+        destinationIndex = entryIndex++;
+        gEfxCommonFirstHandleKey.handleEntries[destinationIndex] = gEfxCommonFirstHandleKey.handleEntries[entryIndex];
     cond2:
         if (entryIndex < 31) goto body2;
         gEfxCommonFirstHandleKey.handleEntries[31].handle = 0;

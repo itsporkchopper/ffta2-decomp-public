@@ -1,7 +1,10 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
+
 extern void Mem_FreeAny(void *);
-void EfxCommandResource_ReleaseEntry(u8 *resourceBytes, s32 entryIndex) {
-    if (((void **)(resourceBytes + 0x14))[entryIndex] == 0) return;
-    Mem_FreeAny(((void **)(resourceBytes + 0x14))[entryIndex]);
-    ((void **)(resourceBytes + 0x14))[entryIndex] = 0;
+
+void EfxCommandResource_ReleaseEntry(EfxCommandResource *resource, s32 entryIndex)
+{
+    if (resource->entries[entryIndex] == 0) return;
+    Mem_FreeAny(resource->entries[entryIndex]);
+    resource->entries[entryIndex] = 0;
 }

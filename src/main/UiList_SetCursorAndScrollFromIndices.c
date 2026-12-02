@@ -1,20 +1,9 @@
-#include "types.h"
+#include "ui_list.h"
 
-typedef struct UiListCursorAndScrollPrefixView {
-    u8 pad0[0x9c];
-    s16 rowCount;
-    s16 columnCount;
-    s16 itemCount;
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-} UiListCursorAndScrollPrefixView;
+extern u32 UiList_GetVisibleRowCount(UiList *listWidget);
+extern u32 UiList_GetVisibleColumnCount(UiList *listWidget);
 
-extern u32 UiList_GetVisibleRowCount(UiListCursorAndScrollPrefixView *listWidget);
-extern u32 UiList_GetVisibleColumnCount(UiListCursorAndScrollPrefixView *listWidget);
-
-s32 UiList_SetCursorAndScrollFromIndices(UiListCursorAndScrollPrefixView *listWidget, s32 firstVisibleIndex, s32 selectedIndex)
+s32 UiList_SetCursorAndScrollFromIndices(UiList *listWidget, s32 firstVisibleIndex, s32 selectedIndex)
 {
     s32 visibleRowCount = (s16)UiList_GetVisibleRowCount(listWidget);
     s32 visibleColumnCount = (s16)UiList_GetVisibleColumnCount(listWidget);

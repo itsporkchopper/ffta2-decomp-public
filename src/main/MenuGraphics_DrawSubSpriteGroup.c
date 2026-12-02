@@ -1,51 +1,48 @@
-#include "types.h"
-typedef struct { s16 x; s16 y; u8 f4; u8 f5; u8 f6; u8 f7; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 fd; u16 fe; } Ent;
-typedef struct { u8 n; u8 p[3]; Ent *tab; } Grp;
-typedef struct { u32 w; u16 h; u16 pad; } Out;
+#include "menu_graphics_resource.h"
+#include "sub_oam.h"
 extern u32 Oam_PackShapeAndSize(u32 a, u32 b);
 extern u32 Oam_PackTransformFlags(u32 a, u32 b, u32 c, u32 d);
-extern void MenuGraphics_AppendSubOamEntry(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void MenuGraphics_DrawSubSpriteGroup(Grp *g, s16 x, s16 y, s8 fl, u8 a, s8 b)
+void MenuGraphics_DrawSubSpriteGroup(MenuGraphicsSpriteList *spriteGroup, s16 x, s16 y, s8 affineIndex, u8 priority, s8 paletteOverride)
 {
     u32 i;
-    Out o;
-    Ent *e;
-    u32 v8;
-    u32 u9;
-    s32 X;
-    s32 Y;
-    u32 r;
-    u32 hh;
+    SubOamEntry oamEntry;
+    OamSpritePart *sprite;
+    u32 shapeAndSize;
+    u32 paletteIndex;
+    s32 oamX;
+    s32 oamY;
+    u32 transformFlags;
+    u32 baseAttribute2;
     i = 0;
     goto cond;
 body:
-    e = &g->tab[i];
-    v8 = Oam_PackShapeAndSize(e->fb, e->fc);
-    u9 = e->fd;
-    if (*(s8 *)&b != -1) u9 = *(s8 *)&b;
-    if (fl != -1) {
-        X = (s16)((u32)(s32)e->x + (u32)x);
-        Y = (s16)((u32)(s32)e->y + (u32)y);
-        if (Y > 0x100) goto next;
-        { u32 xx = ((u32)X << 23) >> 7; u32 ww = (Y & 0xff) | ((u32)fl << 25) | v8 | xx; u16 h2 = e->fe; o.w = ww | 0x100; o.h = h2 | (*(u8 *)&a << 10) | (u9 << 12); }
+    sprite = &spriteGroup->sprites[i];
+    shapeAndSize = Oam_PackShapeAndSize(sprite->shape, sprite->size);
+    paletteIndex = sprite->paletteIndex;
+    if (*(s8 *)&paletteOverride != -1) paletteIndex = *(s8 *)&paletteOverride;
+    if (affineIndex != -1) {
+        oamX = (s16)((u32)(s32)sprite->x + (u32)x);
+        oamY = (s16)((u32)(s32)sprite->y + (u32)y);
+        if (oamY > 0x100) goto next;
+        { u32 packedXBits = ((u32)oamX << 23) >> 7; u32 attributes01Bits = (oamY & 0xff) | ((u32)affineIndex << 25) | shapeAndSize | packedXBits; u16 h2 = sprite->baseAttribute2; oamEntry.packedAttributes01 = attributes01Bits | 0x100; oamEntry.attribute2 = h2 | (*(u8 *)&priority << 10) | (paletteIndex << 12); }
     } else {
-        r = Oam_PackTransformFlags(e->f4, e->f6, e->f7, e->f8);
-        X = (s16)((u32)(s32)e->x + (u32)x);
-        Y = (s16)((u32)(s32)e->y + (u32)y);
-        if (Y > 0x100) goto next;
-        hh = e->fe;
-        if (r == 0x100 || r == 0x300) {
-            o.w = r | (v8 | ((Y & 0xff) | 0x8000000) | (((u32)X << 23) >> 7));
+        transformFlags = Oam_PackTransformFlags(sprite->affineEnabled, sprite->horizontalFlip, sprite->verticalFlip, sprite->doubleSizeOrDisable);
+        oamX = (s16)((u32)(s32)sprite->x + (u32)x);
+        oamY = (s16)((u32)(s32)sprite->y + (u32)y);
+        if (oamY > 0x100) goto next;
+        baseAttribute2 = sprite->baseAttribute2;
+        if (transformFlags == 0x100 || transformFlags == 0x300) {
+            oamEntry.packedAttributes01 = transformFlags | (shapeAndSize | ((oamY & 0xff) | 0x8000000) | (((u32)oamX << 23) >> 7));
         } else {
-            o.w = r | (v8 | (Y & 0xff) | (((u32)X << 23) >> 7));
+            oamEntry.packedAttributes01 = transformFlags | (shapeAndSize | (oamY & 0xff) | (((u32)oamX << 23) >> 7));
         }
-        o.h = hh | (*(u8 *)&a << 10) | (u9 << 12);
+        oamEntry.attribute2 = baseAttribute2 | (*(u8 *)&priority << 10) | (paletteIndex << 12);
     }
-    MenuGraphics_AppendSubOamEntry(&o);
+    MenuGraphics_AppendSubOamEntry(&oamEntry);
 next:
     i++;
 cond:
-    if (i < g->n) goto body;
+    if (i < spriteGroup->spriteCount) goto body;
 }

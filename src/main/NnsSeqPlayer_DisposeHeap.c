@@ -1,15 +1,15 @@
 #include "types.h"
-typedef struct S { u8 pad[0x8]; u32 f8; u32 *fc; s32 f10; } S;
+typedef struct NnsSeqPlayerState { u8 pad[0x8]; u32 heap; u32 *fc; s32 playerIndex; } NnsSeqPlayerState;
 extern u8 gNnsPlayers[];
-extern void NNS_SndHeapDestroy(u32 a);
-extern void NNS_FndRemoveListObject(void *l, void *c);
-void NnsSeqPlayer_DisposeHeap(S *s)
+extern void NNS_SndHeapDestroy(u32 heap);
+extern void NNS_FndRemoveListObject(void *list, void *obj);
+void NnsSeqPlayer_DisposeHeap(NnsSeqPlayerState *state)
 {
-    if (s->f8 == 0) return;
-    NNS_SndHeapDestroy(s->f8);
-    if (s->fc != 0) {
-        s->fc[2] = 0;
+    if (state->heap == 0) return;
+    NNS_SndHeapDestroy(state->heap);
+    if (state->fc != 0) {
+        state->fc[2] = 0;
         return;
     }
-    NNS_FndRemoveListObject(gNnsPlayers + s->f10 * 0x24 + 0xc, s);
+    NNS_FndRemoveListObject(gNnsPlayers + state->playerIndex * 0x24 + 0xc, state);
 }

@@ -1,3 +1,2 @@
-#include "types.h"
-typedef struct { u8 pad[0x832]; u16 f; } O;
-void Obj_SetChoiceIndicatorsVisible(O *o, s32 v) { switch (v) { default: o->f = 1; break; case 0: o->f = 0; } }
+#include "obj_window.h"
+void Obj_SetChoiceIndicatorsVisible(ObjListWindow *listWindow, s32 visible) { switch (visible) { default: listWindow->choiceIndicatorsVisible = 1; break; case 0: listWindow->choiceIndicatorsVisible = 0; } }

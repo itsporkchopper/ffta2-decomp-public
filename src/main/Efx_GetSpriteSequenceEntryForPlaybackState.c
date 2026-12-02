@@ -1,57 +1,57 @@
 #include "types.h"
-
-typedef struct { u8 pad[8]; u8 a8, a9; u8 pada[2]; s16 c; u8 pade[2]; } E;
+#include "efx_element.h"
+typedef struct { u8 pad[8]; u8 entryKind, duration; u8 pada[2]; s16 jumpEntryIndex; u8 pade[2]; } EfxSpriteSequenceEntry;
 typedef struct {
     u8 pad[0x10];
-    u16 n10, n12, n14;
+    u16 entryCount, n12, n14;
     u16 fl : 1;
-    E *p18;
-} N;
+    EfxSpriteSequenceEntry *entries;
+} EfxSpriteSequenceResource;
 
-E *Efx_GetSpriteSequenceEntryForPlaybackState(N *n, u8 *st) {
-    s32 last;
-    s32 i;
-    s32 sum;
-    s32 lim;
-    i = st[0];
-    lim = st[1];
-    last = st[2];
+EfxSpriteSequenceEntry *Efx_GetSpriteSequenceEntryForPlaybackState(EfxSpriteSequenceResource *sequenceResource, EfxSpritePlaybackState *playbackState) {
+    s32 lastFrameEntryIndex;
+    s32 entryIndex;
+    s32 elapsedDuration;
+    s32 entryProgress;
+    entryIndex = playbackState->entryIndex;
+    entryProgress = playbackState->entryProgress;
+    lastFrameEntryIndex = playbackState->lastFrameEntryIndex;
 again:
-    sum = 0;
+    elapsedDuration = 0;
     goto cond;
 body:
     {
-        E *e = &n->p18[i];
-        switch (e->a8) {
+        EfxSpriteSequenceEntry *entry = &sequenceResource->entries[entryIndex];
+        switch (entry->entryKind) {
         case 0: {
-            s32 t = sum + e->a9;
-            if (t > lim) {
-                st[0] = i;
-                st[1] = lim - sum;
-                st[2] = last;
-                return e;
+            s32 entryEndTime = elapsedDuration + entry->duration;
+            if (entryEndTime > entryProgress) {
+                playbackState->entryIndex = entryIndex;
+                playbackState->entryProgress = entryProgress - elapsedDuration;
+                playbackState->lastFrameEntryIndex = lastFrameEntryIndex;
+                return entry;
             }
-            sum = t;
-            last = i;
+            elapsedDuration = entryEndTime;
+            lastFrameEntryIndex = entryIndex;
             break;
         }
         case 1:
-            if (i == e->c) {
-                st[0] = i;
-                st[2] = last;
-                return &n->p18[last];
+            if (entryIndex == entry->jumpEntryIndex) {
+                playbackState->entryIndex = entryIndex;
+                playbackState->lastFrameEntryIndex = lastFrameEntryIndex;
+                return &sequenceResource->entries[lastFrameEntryIndex];
             }
-            i = e->c - 1;
+            entryIndex = entry->jumpEntryIndex - 1;
             break;
         case 2:
-            switch (st[3]) {
+            switch (playbackState->endMode) {
             case 0:
-                st[0] = i;
-                st[2] = last;
-                return &n->p18[last];
+                playbackState->entryIndex = entryIndex;
+                playbackState->lastFrameEntryIndex = lastFrameEntryIndex;
+                return &sequenceResource->entries[lastFrameEntryIndex];
             case 1:
-                lim -= sum;
-                i = 0;
+                entryProgress -= elapsedDuration;
+                entryIndex = 0;
                 goto again;
             case 2:
                 return 0;
@@ -59,17 +59,17 @@ body:
             break;
         }
     }
-    i++;
+    entryIndex++;
 cond:
-    if (i < ((volatile N *)n)->n10) goto body;
-    switch (st[3]) {
+    if (entryIndex < ((volatile EfxSpriteSequenceResource *)sequenceResource)->entryCount) goto body;
+    switch (playbackState->endMode) {
     case 0:
-        st[0] = i;
-        st[2] = last;
-        return &n->p18[last];
+        playbackState->entryIndex = entryIndex;
+        playbackState->lastFrameEntryIndex = lastFrameEntryIndex;
+        return &sequenceResource->entries[lastFrameEntryIndex];
     case 1:
-        lim -= sum;
-        i = 0;
+        entryProgress -= elapsedDuration;
+        entryIndex = 0;
         goto again;
     case 2:
         return 0;
@@ -77,4 +77,3 @@ cond:
         return 0;
     }
 }
-

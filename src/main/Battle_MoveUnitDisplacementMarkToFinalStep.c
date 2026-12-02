@@ -1,23 +1,22 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-typedef struct { u8 pad[0x1a]; u8 n : 4; } H;
-void Battle_MoveUnitDisplacementMarkToFinalStep(H *o)
+void Battle_MoveUnitDisplacementMarkToFinalStep(BattleUnitResult *unitResultNode)
 {
     s32 i;
     s32 last;
-    s32 f;
-    i = f = 0;
-    last = o->n - 1;
+    s32 displacementMarkFound;
+    i = displacementMarkFound = 0;
+    last = unitResultNode->presentationCount - 1;
     goto cond;
 body:
-    if (*(u16 *)((u8 *)o + 0x64 + i * 0x38) & 0x400) f = 1;
-    *(u16 *)((u8 *)o + 0x64 + i * 0x38) &= ~0x400;
+    if (*(u16 *)((u8 *)&unitResultNode->steps[0].presentationFlags + i * 0x38) & 0x400) displacementMarkFound = 1;
+    *(u16 *)((u8 *)&unitResultNode->steps[0].presentationFlags + i * 0x38) &= ~0x400;
     i++;
 cond:
     if (i < last) goto body;
-    if (f != 0) {
-        *(u16 *)((u8 *)o + 0x64 + last * 0x38) |= 0x400;
+    if (displacementMarkFound != 0) {
+        unitResultNode->steps[last].presentationFlags |= 0x400;
     }
 }
 #pragma opt_strength_reduction reset

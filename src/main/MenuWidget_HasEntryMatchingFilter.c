@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 MenuWidget_CollectFilteredEntryIds(u32 a, u32 b, u32 c);
-BOOL MenuWidget_HasEntryMatchingFilter(u32 a)
+extern s32 MenuWidget_CollectFilteredEntryIds(u32 flags, u32 list, u32 limit);
+BOOL MenuWidget_HasEntryMatchingFilter(u32 filterFlags)
 {
-    return MenuWidget_CollectFilteredEntryIds(a, 0, 1) == 1;
+    return MenuWidget_CollectFilteredEntryIds(filterFlags, 0, 1) == 1;
 }

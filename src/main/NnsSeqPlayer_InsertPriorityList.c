@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct Ch { u8 pad[0x3d]; u8 f3d; } Ch;
+typedef struct NnsSeqPlayerState { u8 pad[0x3d]; u8 priority; } NnsSeqPlayerState;
 extern u8 gNnsSequencePriorityList[];
-extern Ch *NNS_FndGetNextListObject(void *l, Ch *c);
-extern void NNS_FndInsertListObject(void *l, Ch *at, Ch *c);
-void NnsSeqPlayer_InsertPriorityList(Ch *c)
+extern NnsSeqPlayerState *NNS_FndGetNextListObject(void *list, NnsSeqPlayerState *obj);
+extern void NNS_FndInsertListObject(void *list, NnsSeqPlayerState *target, NnsSeqPlayerState *obj);
+void NnsSeqPlayer_InsertPriorityList(NnsSeqPlayerState *state)
 {
-    Ch *p = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
-    while (p != 0) {
-        if (c->f3d < p->f3d) break;
-        p = NNS_FndGetNextListObject(gNnsSequencePriorityList, p);
+    NnsSeqPlayerState *cursor = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
+    while (cursor != 0) {
+        if (state->priority < cursor->priority) break;
+        cursor = NNS_FndGetNextListObject(gNnsSequencePriorityList, cursor);
     }
-    NNS_FndInsertListObject(gNnsSequencePriorityList, p, c);
+    NNS_FndInsertListObject(gNnsSequencePriorityList, cursor, state);
 }

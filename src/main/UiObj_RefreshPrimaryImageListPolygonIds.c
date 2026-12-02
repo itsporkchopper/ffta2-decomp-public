@@ -1,7 +1,7 @@
-#include "types.h"
-extern void *UiElement_FindById(void *p, u32 id);
-extern void UiElement_ApplyReferencedImageListAttributesThunk(void *p, s32 a, s32 b);
-void UiObj_RefreshPrimaryImageListPolygonIds(u8 *o)
+#include "ui_object.h"
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
+extern u32 UiElement_ApplyReferencedImageListAttributesThunk(UiCallbackElement *element, u32 attributeMode, u32 attributeValue);
+u32 UiObj_RefreshPrimaryImageListPolygonIds(u8 *object)
 {
-    UiElement_ApplyReferencedImageListAttributesThunk(UiElement_FindById(o + 0x24, 0), 0, 0);
+    return UiElement_ApplyReferencedImageListAttributesThunk(UiElement_FindById(&((UiObj *)object)->elementStorage, 0), 0, 0);
 }

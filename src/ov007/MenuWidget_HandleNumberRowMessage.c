@@ -1,115 +1,103 @@
-#include "types.h"
+#include "ui_transition_preset.h"
+#include "menu_widget_kinds.h"
 
-typedef struct Cfg { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } Cfg;
-typedef struct Obj {
-    u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
-    u16 f20;
-    u16 f22;
-    u8 pad24[0x7c - 0x24];
-    u8 f7c;
-    u8 pad7d[3];
-    u32 f80_0 : 1;
-    s32 f80_1 : 1;
-    u32 f80_2 : 1;
-    u32 f80_3 : 1;
-    s32 f80_4 : 1;
-} Obj;
-
-typedef struct Arr { u16 h[8]; } Arr;
 
 extern u8 gMenuWidgetResourceSource;
-extern Arr gMenuWidgetNumberRowTransitionStorage;
+extern const UiTransitionPreset gMenuWidgetNumberRowTransitionStorage;
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
-extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
-extern void HitRects_Init(void *a);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void HitRects_Add(void *a, void *b, u32 c);
-extern void UiObj_ConfigureTransitions(void *o, void *a);
-extern void UiObj_SetDrawPriority(void *o, u32 a);
-extern void UiObj_ShowTree(void *o);
-extern void HitRects_SetEnabled(void *a, u32 b);
-extern void HitRects_Register(void *a);
-extern void HitRects_Unregister(void *a);
-extern void UiObj_HideTree(void *o);
-extern void UiObj_Destroy(void *o);
-extern void *UiElement_FindById(void *a, u32 b);
+extern void *UiElements_BuildFromLayout(void *storageArg, void *resourceArg, u32 layoutId, void *parentObject);
+extern void HitRects_Init(void *hitRects);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void HitRects_Add(void *hitRects, void *rectangle, u32 hitFlags);
+extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
+extern void UiObj_SetDrawPriority(void *object, u32 drawPriority);
+extern void UiObj_ShowTree(void *treeCursor);
+extern void HitRects_SetEnabled(void *hitRects, u32 enabled);
+extern void HitRects_Register(void *hitRects);
+extern void HitRects_Unregister(void *hitRects);
+extern void UiObj_HideTree(void *treeCursor);
+extern void UiObj_Destroy(void *object);
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
 extern void UiNumber_UpdateDigitImages(void *, u32, u32, u32, u32);
 extern void MenuWidget_SetNumberRowValue(void *, u32);
 extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
+u32 MenuWidget_HandleNumberRowMessage(MenuWidgetNumberRow *object, u32 *message)
 {
-    switch (ev[0]) {
+    switch (message[0]) {
     case 1: {
-        Cfg *c;
-        u8 *d = (u8 *)ev[1];
-        void *v;
-        s32 box[4];
-        Arr arr;
-        o->f7c = 7;
+        UiLayoutHeader *layoutRect;
+        u8 *initArgs = (u8 *)message[1];
+        void *layoutResource;
+        s32 hitRect[4];
+        UiTransitionPreset transitions;
+        object->widget.kind = MENU_WIDGET_KIND_NUMBER_ROW;
         switch (gMenuWidgetResourceSource) {
         case 0:
-            v = MenuWidget_GetTimedEntryFlowLayoutResource();
+            layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
             break;
         case 1:
-            v = MenuWidget_GetGridContentFlowLayoutResource();
+            layoutResource = MenuWidget_GetGridContentFlowLayoutResource();
             break;
         case 2:
-            v = ClanPub_GetResource();
+            layoutResource = ClanPub_GetResource();
             break;
         default:
-            v = 0;
+            layoutResource = 0;
             break;
         }
-        if (o == 0) c = 0;
-        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 5, o);
-        *(u32 *)((u8 *)o + 0x80) = 0;
-        ((u8 *)o)[0x85] = d[1];
-        ((u8 *)o)[0x84] = d[0];
-        UiNumber_UpdateDigitImages(UiElement_FindById((u8 *)o + 0x24, 6), 0xc, 1, 0, ((u8 *)o)[0x84]);
-        MenuWidget_SetNumberRowValue(o, ((u8 *)o)[0x84]);
-        MenuWidget_UpdateNumberRowImage(o, ((u8 *)o)[0x85]);
-        UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
-        HitRects_Init((u8 *)o + 0x88);
-        box[0] = o->f1c;
-        box[1] = o->f1e;
-        box[2] = o->f1c + o->f20;
-        box[3] = o->f1e + o->f22;
-        HitRects_Add((u8 *)o + 0x88, box, 8);
-        arr = gMenuWidgetNumberRowTransitionStorage;
-        UiObj_ConfigureTransitions(o, &arr);
-        UiObj_SetDrawPriority(o, 0x62);
-        UiObj_ShowTree(o);
+        if (object == 0) layoutRect = 0;
+        else layoutRect = UiElements_BuildFromLayout(&object->widget.object.elementStorage, layoutResource, 5, object);
+        object->widget.lifecycleWord = 0;
+        object->imageOffset = initArgs[1];
+        object->value = initArgs[0];
+        UiNumber_UpdateDigitImages(UiElement_FindById(&object->widget.object.elementStorage, 6), 0xc, 1, 0, object->value);
+        MenuWidget_SetNumberRowValue(object, object->value);
+        MenuWidget_UpdateNumberRowImage(object, object->imageOffset);
+        UiObj_SetRect(object, layoutRect->originX, layoutRect->originY, layoutRect->width, layoutRect->height);
+        HitRects_Init(object->hitRects);
+        hitRect[0] = object->widget.object.x;
+        hitRect[1] = object->widget.object.y;
+        hitRect[2] = object->widget.object.x + object->widget.object.widthBits;
+        hitRect[3] = object->widget.object.y + object->widget.object.heightBits;
+        HitRects_Add(object->hitRects, hitRect, 8);
+        transitions = gMenuWidgetNumberRowTransitionStorage;
+        UiObj_ConfigureTransitions(object, &transitions);
+        UiObj_SetDrawPriority(object, 0x62);
+        UiObj_ShowTree(object);
         break;
     }
     case 5:
-        HitRects_SetEnabled((u8 *)o + 0x88, 1);
-        HitRects_Register((u8 *)o + 0x88);
-        o->f80_0 = 1;
+        HitRects_SetEnabled(object->hitRects, 1);
+        HitRects_Register(object->hitRects);
+        object->widget.lifecycleFlags.ready = 1;
         break;
     case 8:
-        if (o->f80_1) {
-            UiObj_HideTree(o);
-            o->f80_1 = 0;
+        if (object->widget.lifecycleFlags.closeRequested) {
+            UiObj_HideTree(object);
+            object->widget.lifecycleFlags.closeRequested = 0;
         }
         break;
     case 4:
-        HitRects_SetEnabled((u8 *)o + 0x88, 0);
-        HitRects_Unregister((u8 *)o + 0x88);
+        HitRects_SetEnabled(object->hitRects, 0);
+        HitRects_Unregister(object->hitRects);
         break;
     case 6:
-        o->f80_3 = 1;
-        if (o->f80_4) {
-            UiObj_Destroy(o);
+        object->widget.lifecycleFlags.closed = 1;
+        if (object->widget.lifecycleFlags.destroyWhenClosed) {
+            UiObj_Destroy(object);
         }
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(object, 0);
     }
     return 0;
 }
+
+const UiTransitionPreset gMenuWidgetNumberRowTransitionStorage = {{
+    { 8, -96, 0, 0, 0 },
+    { 8, -96, 0, 0, 0 },
+}};

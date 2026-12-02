@@ -14,14 +14,14 @@ extern void OSi_InsertLinkToQueue(void *, T *);
 extern void OSi_RescheduleThread(void);
 extern void OS_RestoreInterrupts(u32);
 
-void OS_SleepThread(void *q)
+void OS_SleepThread(void *n)
 {
     u32 s = OS_DisableInterrupts();
     T *t = *gOsThreadState.cur;
 
-    if (q != 0) {
-        t->q78 = q;
-        OSi_InsertLinkToQueue(q, t);
+    if (n != 0) {
+        t->q78 = n;
+        OSi_InsertLinkToQueue(n, t);
     }
     t->state = 0;
     OSi_RescheduleThread();

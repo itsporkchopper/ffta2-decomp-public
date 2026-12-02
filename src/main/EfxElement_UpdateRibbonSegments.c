@@ -1,10 +1,10 @@
 #include "types.h"
-extern u32 EfxElement_UpdateCommonState();
-extern void EfxElement_UpdatePositionHistoryAndChannels(u32);
-u32 EfxElement_UpdateRibbonSegments(u32 a)
+#include "efx_element.h"
+extern void EfxElement_UpdatePositionHistoryAndChannels(EfxRibbonElement *);
+s32 EfxElement_UpdateRibbonSegments(EfxRibbonElement *element, struct EfxNode *node, s32 evaluationIncrementFx12)
 {
-    u32 r = EfxElement_UpdateCommonState();
-    if (r == 0) return r;
-    EfxElement_UpdatePositionHistoryAndChannels(a);
-    return r;
+    s32 commonStateResult = EfxElement_UpdateCommonState(&element->base, node, evaluationIncrementFx12);
+    if (commonStateResult == 0) return commonStateResult;
+    EfxElement_UpdatePositionHistoryAndChannels(element);
+    return commonStateResult;
 }

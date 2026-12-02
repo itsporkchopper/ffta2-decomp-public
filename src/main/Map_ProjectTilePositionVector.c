@@ -1,9 +1,8 @@
-#include "types.h"
-extern void Map_TileToWorldPositionVector(s16 *, void *);
-extern void Map_ProjectWorldPositionVector(s16 *, s16 *);
-void Map_ProjectTilePositionVector(s16 *o, void *p)
+#include "map_projection.h"
+
+void Map_ProjectTilePositionVector(s16 projectedPosition[3], u8 tilePosition[3])
 {
-    s16 b[3];
-    Map_TileToWorldPositionVector(b, p);
-    Map_ProjectWorldPositionVector(o, b);
+    s16 worldPosition[3];
+    Map_TileToWorldPositionVector(worldPosition, tilePosition);
+    Map_ProjectWorldPositionVector(projectedPosition, worldPosition);
 }

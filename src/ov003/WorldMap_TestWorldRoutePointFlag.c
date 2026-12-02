@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void WorldMap_IsAreaEntryEnabled(s32);
+extern s32 WorldMap_IsAreaEntryEnabled(u32 areaId);
 
-void WorldMap_TestWorldRoutePointFlag(s32 a) {
-    WorldMap_IsAreaEntryEnabled(a + 1);
+s32 WorldMap_TestWorldRoutePointFlag(s32 routePointIndex) {
+    return WorldMap_IsAreaEntryEnabled((u32)routePointIndex + 1);
 }

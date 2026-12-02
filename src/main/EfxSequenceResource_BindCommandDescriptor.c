@@ -1,16 +1,14 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-typedef struct { u32 count; u8 *descriptors[128]; } TT;
-extern TT *gEfxCurrentSequenceResourceTable;
 extern void MI_CpuFill8(void *, s32, s32);
 
 u8 *EfxSequenceResource_BindCommandDescriptor(u8 *source, s32 sourceBytes)
 {
-    u8 *commandResource = source + 4;
+    EfxCommandResource *commandResource = (EfxCommandResource *)(source + 4);
     s32 entryCount;
-    *(u8 **)(gEfxCurrentSequenceResourceTable->descriptors[source[0]] + source[1] * 4 + 0x2c) = commandResource;
-    entryCount = commandResource[3];
+    gEfxCurrentSequenceResourceTable->descriptors[source[0]]->commandResources[source[1]] = commandResource;
+    entryCount = commandResource->header.entryLimit;
     if (entryCount == 0) entryCount = 0x10;
-    MI_CpuFill8(commandResource + 0x14, 0, entryCount * 4);
+    MI_CpuFill8(commandResource->entries, 0, entryCount * sizeof(*commandResource->entries));
     return source + sourceBytes;
 }

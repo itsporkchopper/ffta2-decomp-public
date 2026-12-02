@@ -1,11 +1,12 @@
 #include "types.h"
-extern void EfxElementResource_RelocateBaseChannels(void);
-extern void Curve_RelocateChannelTables(u8 *p, u32 a);
-u8 *EfxElementResource_RelocateHBlankWaveCurves(u8 *p, u32 a)
+#include "efx_element.h"
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *p, s32 a);
+extern void Curve_RelocateChannelTables(void *channel, s32 k);
+void *EfxElementResource_RelocateHBlankWaveCurves(EfxHBlankElementResource *p, s32 a)
 {
-    EfxElementResource_RelocateBaseChannels();
-    Curve_RelocateChannelTables(p + 0x50, a);
-    Curve_RelocateChannelTables(p + 0x60, a);
-    Curve_RelocateChannelTables(p + 0x70, a);
-    return p + 0x90;
+    EfxElementResource_RelocateBaseChannels(&p->base, a);
+    Curve_RelocateChannelTables(&p->waveAmplitude, a);
+    Curve_RelocateChannelTables(&p->scanlineFrequency, a);
+    Curve_RelocateChannelTables(&p->phaseStep, a);
+    return p + 1;
 }

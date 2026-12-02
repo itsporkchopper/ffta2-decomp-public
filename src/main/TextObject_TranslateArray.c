@@ -2,7 +2,7 @@
 
 typedef struct O { u8 pad0[0xa]; s16 x; s16 y; } O;
 
-void TextObject_TranslateArray(O **arr, s32 n, s32 dx, s32 dy)
+void TextObject_TranslateArray(O **arr, s32 n, s32 xDelta, s32 yDelta)
 {
     s32 i = 0;
     O *o;
@@ -10,8 +10,8 @@ void TextObject_TranslateArray(O **arr, s32 n, s32 dx, s32 dy)
 body:
     o = arr[i];
     if (o != 0) {
-        o->x += dx;
-        o->y += dy;
+        o->x += xDelta;
+        o->y += yDelta;
     }
     i++;
 cond:

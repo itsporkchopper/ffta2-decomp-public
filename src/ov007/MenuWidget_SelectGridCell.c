@@ -1,39 +1,39 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern void MenuWidget_PopulateItemIconTextList(u32 o, u32 id);
-extern void MenuWidget_SetTextPanelHostVisibility(u32 o, u32 v);
-extern u16 MenuWidget_ScrollGridSelectionIntoView(u8 *p, u32 a, u32 b);
-extern void MenuWidget_StartGridCellOverlayMove(u8 *p, s32 a, u32 b);
+extern void MenuWidget_PopulateItemIconTextList(MenuWidgetObject *window, u32 entryId);
+extern void MenuWidget_SetTextPanelHostVisibility(MenuWidgetObject *textPanelHost, u32 visible);
+extern u16 MenuWidget_ScrollGridSelectionIntoView(MenuWidgetEntryGrid *gridWindow, u32 animateScroll, u32 b);
+extern void MenuWidget_StartGridCellOverlayMove(MenuWidgetEntryGrid *grid, s32 cellIndex, u32 duration);
 
-BOOL MenuWidget_SelectGridCell(u8 *p, s32 idx, u32 c)
+BOOL MenuWidget_SelectGridCell(MenuWidgetEntryGrid *grid, s32 cellIndex, u32 c)
 {
-    u16 id;
-    u32 r;
-    if (p == 0) {
+    u16 entryId;
+    u32 moveDuration;
+    if (grid == 0) {
         return 0;
     }
-    if (idx < 0) {
+    if (cellIndex < 0) {
         return 0;
     }
-    if (idx >= 0x190) {
+    if (cellIndex >= MENU_WIDGET_ENTRY_GRID_CELL_COUNT) {
         return 0;
     }
-    id = *(u16 *)(p + 0x88 + idx * 4);
-    if (*(u32 *)(p + 0x710) != 0) {
-        MenuWidget_PopulateItemIconTextList(*(u32 *)(p + 0x710), id);
+    entryId = grid->cells[cellIndex].entryId;
+    if (grid->itemIconTextList != 0) {
+        MenuWidget_PopulateItemIconTextList(grid->itemIconTextList, entryId);
     }
-    if (*(u32 *)(p + 0x714) != 0) {
-        MenuWidget_SetTextPanelHostVisibility(*(u32 *)(p + 0x714), id != 0xffff);
+    if (grid->textPanelHost != 0) {
+        MenuWidget_SetTextPanelHostVisibility(grid->textPanelHost, entryId != 0xffff);
     }
-    r = MenuWidget_ScrollGridSelectionIntoView(p, 1, c);
-    if (r == 0) {
-        r = 4;
+    moveDuration = MenuWidget_ScrollGridSelectionIntoView(grid, 1, c);
+    if (moveDuration == 0) {
+        moveDuration = 4;
     }
-    MenuWidget_StartGridCellOverlayMove(p, idx, r);
-    *(u16 *)(p + 0x704) = idx;
-    if (id != 0xffff) {
-        *(u16 *)(p + 0x86) = id;
+    MenuWidget_StartGridCellOverlayMove(grid, cellIndex, moveDuration);
+    grid->selectedCellIndex = cellIndex;
+    if (entryId != 0xffff) {
+        grid->selectedEntryId = entryId;
     }
-    *(s32 *)(p + 0x6cc) = -1;
+    grid->touchStartCellIndex = -1;
     return 1;
 }

@@ -13,13 +13,13 @@ typedef struct {
 typedef struct { u16 id; u16 entryIndex; u32 y; } AbilityListRowView;
 typedef struct { u16 progressSum; u16 limitSum; } AbilityLearningTotals;
 
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern AbilityListRowView *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void Mem_Free(void *p);
+extern s32 Unit_GetProperty(s32 unit, s32 n);
+extern AbilityListRowView *Mem_AllocFromHeap(s32 heapId, s32 size, s32 unusedParameter, s32 fromFront);
+extern void Mem_Free(void *ptr);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_BuildAbilityRows(s32 a, void *p, s32 o, AbilityListQueryView *w);
-extern s32 Unit_HasResettableType(s32 o);
-extern u8 *Unit_GetAbilityProgressPointer(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
+extern s32 Unit_BuildAbilityRows(s32 rowCapacity, void *outputRows, s32 unit, AbilityListQueryView *query);
+extern s32 Unit_HasResettableType(s32 unit);
+extern u8 *Unit_GetAbilityProgressPointer(s32 unit, s32 abilityId, s32 x, s32 unitType, u32 *cnt, s32 z0, s32 z1);
 
 static inline BOOL z6(s32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 
@@ -32,7 +32,7 @@ s32 Unit_SummarizeAbilityGroupLearning(s32 unit, s32 abilityGroupId, AbilityLear
     u16 limitSum;
     u16 progressSum;
     AbilityListQueryView query;
-    u32 n;
+    u32 rowCount;
     s32 cnt;
     s32 unitType;
     u8 *progressByte;
@@ -50,7 +50,7 @@ s32 Unit_SummarizeAbilityGroupLearning(s32 unit, s32 abilityGroupId, AbilityLear
     query.e = 0;
     query.b = 0;
     query.abilityGroupId = abilityGroupId;
-    n = Unit_BuildAbilityRows(0x20, abilityRows, unit, &query);
+    rowCount = Unit_BuildAbilityRows(0x20, abilityRows, unit, &query);
     limitSum = 0;
     progressSum = 0;
     hits = 0;
@@ -87,7 +87,7 @@ body:
     }
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < rowCount) goto body;
     Mem_Free(abilityRows);
     if (out != 0) {
         out->limitSum = limitSum;

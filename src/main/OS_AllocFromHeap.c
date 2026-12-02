@@ -11,25 +11,25 @@ extern void OS_RestoreInterrupts(u32);
 extern B *OsHeap_ExtractCell(B *, B *);
 extern B *OsHeap_AddListFront(B *, B *);
 
-void *OS_AllocFromHeap(u32 idx, s32 hd, s32 size, u32 block)
+void *OS_AllocFromHeap(u32 arenaIndex, s32 heapIndex, s32 size, u32 block)
 {
-    A *a;
-    H *h;
+    A *arenaInfo;
+    H *heap;
     B *b;
-    u32 s;
-    u32 rem;
+    u32 savedInterrupts;
+    u32 remainingSize;
 
-    s = OS_DisableInterrupts();
-    a = gOsHeapInfoByArena[idx];
-    if (a == 0) {
-        OS_RestoreInterrupts(s);
+    savedInterrupts = OS_DisableInterrupts();
+    arenaInfo = gOsHeapInfoByArena[arenaIndex];
+    if (arenaInfo == 0) {
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
-    if (hd < 0) {
-        hd = a->def;
+    if (heapIndex < 0) {
+        heapIndex = arenaInfo->def;
     }
-    h = &a->heaps[hd];
-    b = h->free;
+    heap = &arenaInfo->heaps[heapIndex];
+    b = heap->free;
     size = (size + 0x3f) & ~0x1f;
     if (b != 0) {
         do {
@@ -40,16 +40,16 @@ void *OS_AllocFromHeap(u32 idx, s32 hd, s32 size, u32 block)
         } while (b != 0);
     }
     if (b == 0) {
-        OS_RestoreInterrupts(s);
+        OS_RestoreInterrupts(savedInterrupts);
         return 0;
     }
-    rem = b->size - size;
-    if (rem < 0x40) {
-        h->free = OsHeap_ExtractCell(h->free, b);
+    remainingSize = b->size - size;
+    if (remainingSize < 0x40) {
+        heap->free = OsHeap_ExtractCell(heap->free, b);
     } else {
         B *nb = (B *)((u8 *)b + size);
         b->size = size;
-        nb->size = rem;
+        nb->size = remainingSize;
         nb->p = b->p;
         nb->n = b->n;
         if (nb->n != 0) {
@@ -58,10 +58,10 @@ void *OS_AllocFromHeap(u32 idx, s32 hd, s32 size, u32 block)
         if (nb->p != 0) {
             nb->p->n = nb;
         } else {
-            h->free = nb;
+            heap->free = nb;
         }
     }
-    h->used = OsHeap_AddListFront(h->used, b);
-    OS_RestoreInterrupts(s);
+    heap->used = OsHeap_AddListFront(heap->used, b);
+    OS_RestoreInterrupts(savedInterrupts);
     return (u8 *)b + 0x20;
 }

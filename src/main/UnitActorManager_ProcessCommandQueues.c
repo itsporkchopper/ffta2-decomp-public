@@ -1,12 +1,13 @@
 #include "types.h"
+#include "unit_actor.h"
 extern void UnitActor_ProcessCommandQueue(u8 *, u32 *);
-void UnitActorManager_ProcessCommandQueues(u8 *p)
+void UnitActorManager_ProcessCommandQueues(UnitActorManager *actorManager)
 {
-    u32 *n = *(u32 **)(p + 0x25a0);
+    UnitActor *n = actorManager->activeActorHead;
     goto cond;
 body:
-    UnitActor_ProcessCommandQueue(p, n);
-    n = (u32 *)n[0];
+    UnitActor_ProcessCommandQueue((u8 *)actorManager, (u32 *)n);
+    n = n->next;
 cond:
     if (n != 0) goto body;
 }

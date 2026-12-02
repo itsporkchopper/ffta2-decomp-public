@@ -1,73 +1,71 @@
-#include "types.h"
+#include "battle_slot.h"
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-typedef struct PairedAiActionCandidatePrefixView { struct PairedAiActionCandidatePrefixView *next; u8 p0[0xc]; u32 targetUnit; u32 score; u32 evaluatedOutcomeFlags; u32 baselineOutcomeFlags; u32 candidateFlags; u16 abilityId; } PairedAiActionCandidatePrefixView;
-typedef struct { u32 unit; u16 abilityId; u16 pad; } PairedAiAbilityEntry;
+#include "battle_action.h"
 typedef struct { u8 tileX, tileY; } PairedAiTilePair;
 typedef struct { u32 selectionResult; u8 targetTileX, targetTileY, originTileX, originTileY, fallbackDestinationX, fallbackDestinationY, pa, pb; } PairedAiPositionSelectionResultView;
-typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c + 0x80]; } S;
-extern PairedAiActionCandidatePrefixView **Battle_GetCurrentAiActionList(u32 aiContext);
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
 extern s32 Ability_IsKindTen(u32 abilityId);
 extern u8 *Unit_GetProperty(u32 unit, s32 propertyId);
-extern void Battle_ToggleAiWorkingListBank(u8 *aiContext);
-extern u8 *Battle_GetCurrentAiAbilityList(u8 *aiContext);
-extern void List_RemoveAllAndUpdateHead(u8 *listHeadAddress);
+extern void Battle_ToggleAiWorkingListBank(UnitAiRuntime *aiContext);
+extern UnitAiAbilityList *Battle_GetCurrentAiAbilityList(UnitAiRuntime *aiContext);
+extern void List_RemoveAllAndUpdateHead(UnitAiAbilityList *listHeadAddress);
 extern void MI_CpuFill8(void *destination, s32 fillByte, s32 byteCount);
-extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 unit, u8 *recordsOut, s32 recordCapacity, s32 applyRestrictedAbilityFilter, s32 e, u16 *abilityEvaluationFlagsOut);
+extern s32 Battle_BuildUnitAiAbilityEvaluationRecords(u32 unit, UnitAiAbilityRecord *recordsOut, s32 recordCapacity, s32 applyRestrictedAbilityFilter, s32 addSearchNodeValueLimit, u16 *abilityEvaluationFlagsOut);
 extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
-extern s32 Battle_BuildFilteredAiAbilityList(u8 *aiContext, s32 filterOptions);
+extern s32 Battle_BuildFilteredAiAbilityList(UnitAiRuntime *aiContext, s32 filterOptions);
 extern s32 Unit_TestFlag(u32 unit, s32 flagIndex);
-extern s32 Battle_BuildAiActionCandidatesForUnits(u8 *aiContext, s32 targetFilterMask, s32 invertComparisonResult, s32 randomizeComparisonResult, u32 comparisonReferenceUnit);
-extern void Battle_ScoreAndSortAiActionCandidates(u8 *aiContext, s32 scoreModeAndFlags);
-extern s32 Battle_SelectAiActionAbilityAndPosition(u8 *aiContext, s32 primarySortMode, s32 secondarySortMode, s32 candidateLimit, u16 *abilityIdOut, u8 *targetTileOut, u8 *originOrFallbackTileOut);
-extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(u8 *aiContext, s32 abilityId, s32 targetUnit, s32 primarySortMode, s32 secondarySortMode, u8 *targetTileOut, u8 *originTileOut, u8 *currentOriginTile, u8 *fallbackDestinationTile);
-s32 Battle_SelectPairedAiAbilitiesAndPositions(u8 *aiContext, s32 scoreModeAndFlags, s32 primarySortMode, s32 secondarySortMode, u16 *firstAbilityIdOut, u16 *secondAbilityIdOut, u8 *firstTargetTileOut, u8 *firstOriginOrFallbackTileOut, u8 *secondTargetTileOut, u8 *secondCandidateLimitCarrier)
+extern s32 Battle_BuildAiActionCandidatesForUnits(UnitAiRuntime *aiContext, s32 targetFilterMask, s32 invertComparisonResult, s32 randomizeComparisonResult, u32 comparisonReferenceUnit);
+extern void Battle_ScoreAndSortAiActionCandidates(UnitAiRuntime *aiContext, s32 scoreModeAndFlags);
+extern s32 Battle_SelectAiActionAbilityAndPosition(UnitAiRuntime *aiContext, s32 primarySortMode, s32 secondarySortMode, s32 candidateLimit, u16 *abilityIdOut, u8 *targetTileOut, u8 *originOrFallbackTileOut);
+extern s32 Battle_SelectAiAbilityTargetPositionAndMarkFailure(UnitAiRuntime *aiContext, s32 abilityId, s32 targetUnit, s32 primarySortMode, s32 secondarySortMode, u8 *targetTileOut, u8 *originTileOut, u8 *currentOriginTile, u8 *fallbackDestinationTile);
+s32 Battle_SelectPairedAiAbilitiesAndPositions(UnitAiRuntime *aiContext, s32 scoreModeAndFlags, s32 primarySortMode, s32 secondarySortMode, u16 *firstAbilityIdOut, u16 *secondAbilityIdOut, u8 *firstTargetTileOut, u8 *firstOriginOrFallbackTileOut, u8 *secondTargetTileOut, u8 *secondCandidateLimitCarrier)
 {
-    PairedAiAbilityEntry *pairedAbilityEntries;
+    UnitAiPairedAbility *pairedAbilityEntries;
     s32 pairedSelectionResult;
-    u8 *originalUnitBattleSlot;
+    BattleSlot *originalUnitBattleSlot;
     PairedAiPositionSelectionResultView *positionResult;
     u8 savedOriginTile[2];
     s32 secondSelectionResult;
     u16 abilityEvaluationFlags;
     s32 pairedAbilityIndex;
     u32 savedAiControlFlags;
-    PairedAiAbilityEntry *pairedAbilityEntry;
+    UnitAiPairedAbility *pairedAbilityEntry;
     u32 originalActingUnit;
-    PairedAiActionCandidatePrefixView *actionCandidate;
-    PairedAiAbilityEntry *appendedPairedAbilityEntry;
+    AiActionCandidate *actionCandidate;
+    UnitAiPairedAbility *appendedPairedAbilityEntry;
     PairedAiPositionSelectionResultView positionResults[12];
     *firstAbilityIdOut = *secondAbilityIdOut = 0;
-    *(u16 *)(aiContext + 0x7a) = 0;
-    actionCandidate = *Battle_GetCurrentAiActionList((u32)aiContext);
+    aiContext->pairedAbilityCount = 0;
+    actionCandidate = Battle_GetCurrentAiActionList(aiContext)->head;
     goto c1;
 b1:
     if (Ability_IsKindTen(actionCandidate->abilityId) != 0) {
-        pairedAbilityIndex = (*(u16 *)(aiContext + 0x7a))++;
-        appendedPairedAbilityEntry = (PairedAiAbilityEntry *)(aiContext + 0x2088) + pairedAbilityIndex;
+        pairedAbilityIndex = (aiContext->pairedAbilityCount)++;
+        appendedPairedAbilityEntry = aiContext->pairedAbilities + pairedAbilityIndex;
         appendedPairedAbilityEntry->unit = actionCandidate->targetUnit;
         appendedPairedAbilityEntry->abilityId = actionCandidate->abilityId;
     }
     actionCandidate = actionCandidate->next;
 c1:
     if (actionCandidate != 0) goto b1;
-    savedOriginTile[0] = aiContext[4];
+    savedOriginTile[0] = aiContext->sourceTileX;
     pairedAbilityIndex = 0;
     pairedSelectionResult = 0;
 
-    savedOriginTile[1] = aiContext[5];
+    savedOriginTile[1] = aiContext->sourceTileY;
     goto c2;
 b2:
     positionResult = &positionResults[pairedAbilityIndex];
     positionResult->fallbackDestinationX = positionResult->fallbackDestinationY = 0xff;
-    pairedAbilityEntry = &((PairedAiAbilityEntry *)(aiContext + 0x2088))[pairedAbilityIndex];
+    pairedAbilityEntry = &aiContext->pairedAbilities[pairedAbilityIndex];
     positionResult->selectionResult = Battle_SelectAiAbilityTargetPositionAndMarkFailure(aiContext, pairedAbilityEntry->abilityId, pairedAbilityEntry->unit, primarySortMode, secondarySortMode, firstTargetTileOut ? &positionResult->targetTileX : 0, firstTargetTileOut ? &positionResult->originTileX : 0, savedOriginTile, &positionResult->fallbackDestinationX);
     pairedAbilityIndex++;
 c2:
-    if (pairedAbilityIndex < *(u16 *)(aiContext + 0x7a)) goto b2;
-    savedAiControlFlags = *(u32 *)(aiContext + 0x11008);
+    if (pairedAbilityIndex < aiContext->pairedAbilityCount) goto b2;
+    savedAiControlFlags = aiContext->controlFlags;
     if ((savedAiControlFlags & 1) == 0) {
         if (firstOriginOrFallbackTileOut == 0) goto r0;
         if ((savedAiControlFlags & 2) == 0) goto r0;
@@ -83,31 +81,31 @@ c2:
         }
         pairedAbilityIndex++;
     c3:
-        if (pairedAbilityIndex < *(u16 *)(aiContext + 0x7a)) goto b3;
+        if (pairedAbilityIndex < aiContext->pairedAbilityCount) goto b3;
     r0:
         return 0;
     }
-    *(u32 *)(aiContext + 0x11008) = 1;
-    originalActingUnit = *(u32 *)aiContext;
-    originalUnitBattleSlot = Unit_GetProperty(originalActingUnit, 1);
+    aiContext->controlFlags = 1;
+    originalActingUnit = aiContext->actingUnit;
+    originalUnitBattleSlot = (BattleSlot *)Unit_GetProperty(originalActingUnit, 1);
     Battle_ToggleAiWorkingListBank(aiContext);
-    pairedAbilityEntries = (PairedAiAbilityEntry *)(aiContext + 0x2088);
+    pairedAbilityEntries = aiContext->pairedAbilities;
     pairedAbilityIndex = 0;
     goto c4;
 b4:
     pairedAbilityEntry = &pairedAbilityEntries[pairedAbilityIndex];
     positionResult = &positionResults[pairedAbilityIndex];
     List_RemoveAllAndUpdateHead(Battle_GetCurrentAiAbilityList(aiContext));
-    MI_CpuFill8(Battle_GetCurrentAiActionList((u32)aiContext), 0, 0x6c08);
-    *(u16 *)(Battle_GetCurrentAiAbilityList(aiContext) + 6) = Battle_BuildUnitAiAbilityEvaluationRecords(pairedAbilityEntries[pairedAbilityIndex].unit, Battle_GetCurrentAiAbilityList(aiContext) + 8, 0x20, 1, 0, &abilityEvaluationFlags);
-    *(u32 *)aiContext = pairedAbilityEntries[pairedAbilityIndex].unit;
-    aiContext[4] = Unit_GetBattleSlotProperty(pairedAbilityEntries[pairedAbilityIndex].unit, 0x2e);
-    aiContext[5] = Unit_GetBattleSlotProperty(pairedAbilityEntries[pairedAbilityIndex].unit, 0x2f);
+    MI_CpuFill8(Battle_GetCurrentAiActionList(aiContext), 0, 0x6c08);
+    Battle_GetCurrentAiAbilityList(aiContext)->abilityRecordCount = Battle_BuildUnitAiAbilityEvaluationRecords(pairedAbilityEntries[pairedAbilityIndex].unit, Battle_GetCurrentAiAbilityList(aiContext)->records, 0x20, 1, 0, &abilityEvaluationFlags);
+    aiContext->actingUnit = pairedAbilityEntries[pairedAbilityIndex].unit;
+    aiContext->sourceTileX = Unit_GetBattleSlotProperty(pairedAbilityEntries[pairedAbilityIndex].unit, 0x2e);
+    aiContext->sourceTileY = Unit_GetBattleSlotProperty(pairedAbilityEntries[pairedAbilityIndex].unit, 0x2f);
     secondSelectionResult = 0;
     switch (positionResults[pairedAbilityIndex].selectionResult) {
     case 1:
-        originalUnitBattleSlot[8] = positionResult->originTileX;
-        originalUnitBattleSlot[9] = positionResult->originTileY;
+        originalUnitBattleSlot->tileX = positionResult->originTileX;
+        originalUnitBattleSlot->tileY = positionResult->originTileY;
     case 2:
         if (Battle_BuildFilteredAiAbilityList(aiContext, 0) <= 0) goto nx;
         if (Battle_BuildAiActionCandidatesForUnits(aiContext, 3, Unit_TestFlag(originalActingUnit, 0x1e), Unit_TestFlag(originalActingUnit, 0x1d), originalActingUnit) <= 0) goto nx;
@@ -130,16 +128,16 @@ b4:
 nx:
     pairedAbilityIndex++;
 c4:
-    if (pairedAbilityIndex < *(u16 *)(aiContext + 0x7a)) goto b4;
+    if (pairedAbilityIndex < aiContext->pairedAbilityCount) goto b4;
 done:
     Battle_ToggleAiWorkingListBank(aiContext);
-    originalUnitBattleSlot[8] = savedOriginTile[0];
-    originalUnitBattleSlot[9] = savedOriginTile[1];
-    *(u32 *)aiContext = originalActingUnit;
-    aiContext[4] = savedOriginTile[0];
-    aiContext[5] = savedOriginTile[1];
-    *(u32 *)(aiContext + 0x11008) = savedAiControlFlags;
-    if (pairedSelectionResult == 0 && firstOriginOrFallbackTileOut != 0 && (*(u32 *)(aiContext + 0x11008) & 2)) {
+    originalUnitBattleSlot->tileX = savedOriginTile[0];
+    originalUnitBattleSlot->tileY = savedOriginTile[1];
+    aiContext->actingUnit = originalActingUnit;
+    aiContext->sourceTileX = savedOriginTile[0];
+    aiContext->sourceTileY = savedOriginTile[1];
+    aiContext->controlFlags = savedAiControlFlags;
+    if (pairedSelectionResult == 0 && firstOriginOrFallbackTileOut != 0 && (aiContext->controlFlags & 2)) {
         pairedAbilityIndex = 0;
         goto c5;
     b5:
@@ -152,7 +150,7 @@ done:
         }
         pairedAbilityIndex++;
     c5:
-        if (pairedAbilityIndex < *(u16 *)(aiContext + 0x7a)) goto b5;
+        if (pairedAbilityIndex < aiContext->pairedAbilityCount) goto b5;
     }
     return pairedSelectionResult;
 }

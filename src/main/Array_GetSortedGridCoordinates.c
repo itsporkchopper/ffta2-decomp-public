@@ -1,13 +1,12 @@
-#include "types.h"
-typedef struct { u8 p[8]; u8 d; } O;
-extern u8 *Battle_GetAiTargetTileIndexList(void);
-u32 Array_GetSortedGridCoordinates(O *o, s32 i, u8 *r, u8 *q)
+#include "battle_action.h"
+extern UnitAiTileIndexList *Battle_GetAiTargetTileIndexList(UnitAiRuntime *aiContext);
+u32 Array_GetSortedGridCoordinates(UnitAiRuntime *aiContext, s32 i, u8 *tileXOut, u8 *tileYOut)
 {
-    u8 *t = Battle_GetAiTargetTileIndexList();
+    UnitAiTileIndexList *t = Battle_GetAiTargetTileIndexList(aiContext);
     s32 v;
-    if (i >= *(u16 *)(t + 0x800)) return 0;
-    v = ((u16 *)t)[i];
-    *q = v / o->d;
-    *r = v % o->d;
+    if (i >= t->tileCount) return 0;
+    v = t->tileIndices[i];
+    *tileYOut = v / aiContext->gridWidthTiles;
+    *tileXOut = v % aiContext->gridWidthTiles;
     return 1;
 }

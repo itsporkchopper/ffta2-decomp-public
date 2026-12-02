@@ -1,32 +1,57 @@
-#include "types.h"
-extern u16 *Battle_GetAiTargetTileIndexList(void);
+#include "battle_action.h"
+extern UnitAiTileIndexList *Battle_GetAiTargetTileIndexList(UnitAiRuntime *aiContext);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
-extern u32 gArrayGridIndexSortComparators[];
-u32 Array_SortGridIndicesByMode(u8 *o, u32 k, u32 nn)
+typedef s32 (*RecordComparator)(void *left, void *right);
+extern void Array_SortRecordsWithWorkspace(s32 *workspace, u8 *base, s32 recordSize, s32 recordCount, RecordComparator compare);
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceDescending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscending(void *left, void *right);
+extern s32 Array_CompareGridIndicesBySecondaryInfluenceDescending(void *left, void *right);
+extern s32 Array_CompareGridIndicesBySecondaryInfluenceAscending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference(void *left, void *right);
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceDescendingViaDifference(void *left, void *right);
+extern s32 Array_CompareGridIndicesByEvaluationDescending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByEvaluationAscending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByDistanceAscending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByDistanceDescending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByRandomKey(void *left, void *right);
+
+const RecordComparator gArrayGridIndexSortComparators[] = {
+    Array_CompareGridIndicesByPrimaryInfluenceDescending,
+    Array_CompareGridIndicesByPrimaryInfluenceAscending,
+    Array_CompareGridIndicesBySecondaryInfluenceDescending,
+    Array_CompareGridIndicesBySecondaryInfluenceAscending,
+    Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference,
+    Array_CompareGridIndicesByPrimaryInfluenceDescendingViaDifference,
+    Array_CompareGridIndicesByEvaluationDescending,
+    Array_CompareGridIndicesByEvaluationAscending,
+    Array_CompareGridIndicesByDistanceAscending,
+    Array_CompareGridIndicesByDistanceDescending,
+    Array_CompareGridIndicesByRandomKey,
+};
+u32 Array_SortGridIndicesByMode(UnitAiRuntime *aiContext, u32 sortMode, u32 rebuildList)
 {
-    u32 n = nn;
-    u8 tmp[0x64];
-    u16 *t = Battle_GetAiTargetTileIndexList();
+    u32 tileCount = rebuildList;
+    u8 sortWorkspace[0x64];
+    UnitAiTileIndexList *tileIndexList = Battle_GetAiTargetTileIndexList(aiContext);
     u32 i;
-    if (n == 0) {
-        n = t[0x400];
+    if (tileCount == 0) {
+        tileCount = tileIndexList->tileCount;
     } else {
-        n = (u16)(o[8] * o[9]);
-        MI_CpuFill8(t, 0xff, 0x800);
+        tileCount = (u16)(aiContext->gridWidthTiles * aiContext->gridHeightTiles);
+        MI_CpuFill8(tileIndexList->tileIndices, 0xff, 0x800);
         i = 0;
         goto c;
     b:
-        t[i] = i;
+        tileIndexList->tileIndices[i] = i;
         i = (u16)(i + 1);
     c:
-        if (i < n) goto b;
-        t[0x400] = n;
+        if (i < tileCount) goto b;
+        tileIndexList->tileCount = tileCount;
     }
-    if (k != 8 && k != 9) goto sk;
-    o[0x24] = o[4];
-    o[0x25] = o[5];
+    if (sortMode != 8 && sortMode != 9) goto sk;
+    aiContext->distanceOriginTileX = aiContext->sourceTileX;
+    aiContext->distanceOriginTileY = aiContext->sourceTileY;
 sk:
-    Array_SortRecordsWithWorkspace(tmp, t, 2, n, gArrayGridIndexSortComparators[k]);
-    return n;
+    Array_SortRecordsWithWorkspace((s32 *)sortWorkspace, (u8 *)tileIndexList->tileIndices, 2, tileCount, gArrayGridIndexSortComparators[sortMode]);
+    return tileCount;
 }

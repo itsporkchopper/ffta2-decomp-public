@@ -1,17 +1,15 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "event_path.h"
 #pragma opt_strength_reduction off
-extern u8 *EventPath_GetBuffer();
 extern void MI_CpuFill8();
-typedef struct { u8 a, endMarker, tileX, tileY; } E;
-u32 EventPath_CopyPoints(E *destination, u32 pathIndex, s32 reverseOrder)
+u32 EventPath_CopyPoints(EventPathPoint *destination, u32 pathIndex, s32 reverseOrder)
 {
-    E *source;
+    EventPathPoint *source;
     s32 i;
     s32 pointCount;
     s32 lastX;
     s32 lastY;
-    source = (E *)EventPath_GetBuffer(pathIndex);
+    source = EventPath_GetBuffer(pathIndex);
     MI_CpuFill8(destination, 0, 0x40);
     if (reverseOrder != 0) {
         pointCount = 0;
@@ -20,7 +18,7 @@ u32 EventPath_CopyPoints(E *destination, u32 pathIndex, s32 reverseOrder)
         i = pointCount;
         goto c1;
     b1:
-        if (source[i].endMarker == 0xff) {
+        if (source[i].opcode == 0xff) {
             pointCount = i;
             goto d1;
         }
@@ -32,27 +30,27 @@ u32 EventPath_CopyPoints(E *destination, u32 pathIndex, s32 reverseOrder)
         goto c2;
     b2:
         {
-            E *point = &source[pointCount - i - 1];
-            destination->tileX = point->tileX;
-            destination->tileY = point->tileY;
-            lastX = (s8)destination->tileX;
-            lastY = (s8)destination->tileY;
+            EventPathPoint *point = &source[pointCount - i - 1];
+            destination->destinationTileX = point->destinationTileX;
+            destination->destinationTileY = point->destinationTileY;
+            lastX = (s8)destination->destinationTileX;
+            lastY = (s8)destination->destinationTileY;
             destination++;
             i++;
         }
     c2:
         if (i < pointCount) goto b2;
-        destination->tileX = lastX;
-        destination->tileY = lastY;
-        destination->endMarker = 0xff;
+        destination->destinationTileX = lastX;
+        destination->destinationTileY = lastY;
+        destination->opcode = 0xff;
     } else {
         i = 0;
         goto c3;
     b3:
-        destination->tileX = source->tileX;
-        destination->tileY = source->tileY;
-        if (source->endMarker == 0xff) {
-            destination->endMarker = 0xff;
+        destination->destinationTileX = source->destinationTileX;
+        destination->destinationTileY = source->destinationTileY;
+        if (source->opcode == 0xff) {
+            destination->opcode = 0xff;
             goto end;
         }
         source++;

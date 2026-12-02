@@ -1,10 +1,10 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern void UnitActor_SetPositionCallback(void *, s32);
-void UnitActor_SetPositionCallbackByUnit(s32 a, s32 b)
+void UnitActor_SetPositionCallbackByUnit(s32 unit, s32 positionCallback)
 {
-    void *p = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (p == 0) return;
-    UnitActor_SetPositionCallback(p, b);
+    void *unitActor = UnitActor_FindByUnit(&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return;
+    UnitActor_SetPositionCallback(unitActor, positionCallback);
 }

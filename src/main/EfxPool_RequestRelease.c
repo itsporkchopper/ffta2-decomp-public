@@ -1,52 +1,25 @@
-#include "types.h"
+#include "efx_pool_entries.h"
 
-typedef struct H {
-    u32 slotIndex : 6;
-    u32 mid : 22;
-    u32 f : 4;
-} H;
+extern u32 EfxPool_TryReleaseEntry(EfxPoolEntry *);
 
-typedef struct N {
-    u32 handle;
-    u32 w4;
-    u32 instance;
-    u32 pad[2];
-    u16 h14;
-    u8 b16;
-    u8 b17;
-    struct N *next;
-    struct N *prev;
-    u32 pad2[2];
-} N;
-
-typedef struct {
-    N entries[16];
-    N *first;
-    N *last;
-    N *free;
-} G;
-
-extern G gEfxPoolEntryAndLoadStatePrefix;
-extern s32 EfxPool_TryReleaseEntry(N *);
-
-static inline N *find(u32 w)
+static inline EfxPoolEntry *find(u32 handle)
 {
-    N *n;
-    H *h = (H *)&w;
+    EfxPoolEntry *entry;
+    EfxPoolHandleBits *h = (EfxPoolHandleBits *)&handle;
     if (h->slotIndex >= 16) {
-        n = 0;
+        entry = 0;
     } else {
-        n = &gEfxPoolEntryAndLoadStatePrefix.entries[h->slotIndex];
-        if (n->handle != w) {
-            n = 0;
+        entry = &gEfxPoolEntryAndLoadStatePrefix.entries[h->slotIndex];
+        if (entry->handle.value != handle) {
+            entry = 0;
         }
     }
-    return n;
+    return entry;
 }
 
 u32 EfxPool_RequestRelease(u32 handle)
 {
-    N *entry;
+    EfxPoolEntry *entry;
 
     if (handle == 0) {
         return 0;
@@ -59,21 +32,21 @@ u32 EfxPool_RequestRelease(u32 handle)
         if (entry->prev != 0) {
             entry->prev->next = entry->next;
         } else {
-            gEfxPoolEntryAndLoadStatePrefix.first = entry->next;
+            gEfxPoolEntryAndLoadStatePrefix.activeHead = entry->next;
         }
         if (entry->next != 0) {
             entry->next->prev = entry->prev;
         } else {
-            gEfxPoolEntryAndLoadStatePrefix.last = entry->prev;
+            gEfxPoolEntryAndLoadStatePrefix.activeTail = entry->prev;
         }
         entry->prev = 0;
-        entry->next = gEfxPoolEntryAndLoadStatePrefix.free;
-        if (gEfxPoolEntryAndLoadStatePrefix.free != 0) {
-            gEfxPoolEntryAndLoadStatePrefix.free->prev = entry;
+        entry->next = gEfxPoolEntryAndLoadStatePrefix.freeHead;
+        if (gEfxPoolEntryAndLoadStatePrefix.freeHead != 0) {
+            gEfxPoolEntryAndLoadStatePrefix.freeHead->prev = entry;
         }
-        entry->handle &= 0xf000003f;
+        entry->handle.value &= 0xf000003f;
         entry->instance = 0;
-        gEfxPoolEntryAndLoadStatePrefix.free = entry;
+        gEfxPoolEntryAndLoadStatePrefix.freeHead = entry;
     }
     return 1;
 }

@@ -1,0 +1,9 @@
+#include "menu_graphics_sub_screen_menu_control.h"
+
+// linker-alias: gMenuGraphicsSubScreenMenuObjPaletteResource gMenuGraphicsSubScreenMenuSpriteResource 0x28 .bss
+// linker-alias: gMenuGraphicsSubScreenMenuBg2TilemapResource gMenuGraphicsSubScreenMenuSpriteResource 0x4c .bss
+// linker-alias: gMenuGraphicsSubScreenMenuBg0TilemapResource gMenuGraphicsSubScreenMenuSpriteResource 0x74 .bss
+// linker-alias: gMenuGraphicsSubScreenMenuBg0CharacterResource gMenuGraphicsSubScreenMenuSpriteResource 0x9c .bss
+// linker-alias: gMenuGraphicsSubScreenMenuBgPaletteResource gMenuGraphicsSubScreenMenuSpriteResource 0xc0 .bss
+// linker-alias: gMenuGraphicsSubScreenPositionAndSpacingPrefix gMenuGraphicsSubScreenMenuSpriteResource 0xe4 .bss
+MenuGraphicsSubScreenResourceStorage gMenuGraphicsSubScreenMenuSpriteResource;

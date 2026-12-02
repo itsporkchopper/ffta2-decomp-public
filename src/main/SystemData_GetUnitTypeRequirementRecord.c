@@ -1,10 +1,8 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetUnitTypeRequirementRecord(s32 idx)
+UnitTypeRequirementRecord *SystemData_GetUnitTypeRequirementRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(19);
+    UnitTypeRequirementRecord *t = SystemData_GetTable(SYSTEM_DATA_UNIT_TYPE_REQUIREMENT);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetUnitTypeRequirementRecord(s32 idx)
     } else if (idx > 65) {
         idx = 65;
     }
-    return t + (idx) * 12;
+    return &t[idx];
 }

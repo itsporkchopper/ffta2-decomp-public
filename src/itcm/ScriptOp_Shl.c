@@ -1,12 +1,10 @@
-#include "types.h"
-typedef struct { u8 kind; s32 val; } Out;
-typedef union { s32 i; float f; } Val;
-void ScriptOp_Shl(Out *o, int mode, volatile Val a, volatile Val b) {
+#include "script_vm.h"
+void ScriptOp_Shl(ScriptVmOperand *o, int mode, volatile ScriptVmValue a, volatile ScriptVmValue b) {
     if (mode != 2) {
         o->kind = 0;
-        o->val = a.i << b.i;
+        o->value = a.i << b.i;
     } else {
         o->kind = 1;
-        o->val = (s32)a.f << (s32)b.f;
+        o->value = (s32)a.f << (s32)b.f;
     }
 }

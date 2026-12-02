@@ -1,7 +1,6 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "efx_transform_attachment.h"
+#include "script_vm.h"
 extern const char gBattleScriptNativeSetSharedAttachmentOffsetArgumentFormat[];
-extern void EfxTransform_SetSharedAttachmentOffset(u32, s32, s32);
 s32 BattleScriptNative_SetSharedAttachmentOffset(void *vm, u32 functionId)
 {
     s32 y, z, x;

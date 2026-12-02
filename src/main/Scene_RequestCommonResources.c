@@ -1,8 +1,8 @@
 #include "event_script_scene_state.h"
 
-extern void Sound_UnloadCommonBanks(s32 a);
-extern void Sound_RequestCommonBanks(s32 a);
-extern void SystemData_LoadTable(s32 a, s32 b);
+extern void Sound_UnloadCommonBanks(s32 bankMask);
+extern void Sound_RequestCommonBanks(s32 bankMask);
+extern void SystemData_LoadTable(s32 idx, s32 b);
 
 s32 Scene_RequestCommonResources(void)
 {

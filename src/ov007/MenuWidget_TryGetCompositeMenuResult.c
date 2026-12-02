@@ -1,16 +1,16 @@
-#include "types.h"
-u32 MenuWidget_TryGetCompositeMenuResult(u8 *a, u8 *b)
+#include "menu_widget_kinds.h"
+u32 MenuWidget_TryGetCompositeMenuResult(MenuWidgetCompositeMenu *compositeMenu, u8 *resultOut)
 {
-    u8 v = a[0x85];
-    if (v == 0) return 0;
-    switch (v) {
+    u8 resultCode = compositeMenu->resultCode;
+    if (resultCode == 0) return 0;
+    switch (resultCode) {
     case 0:
         return 0;
     default:
         break;
     }
-    b[0] = v;
-    b[1] = a[0x84];
-    *(u16 *)(b + 2) = *(u16 *)(a + 0x86);
+    resultOut[0] = resultCode;
+    resultOut[1] = compositeMenu->menuKind;
+    *(u16 *)(resultOut + 2) = compositeMenu->contentId;
     return 1;
 }

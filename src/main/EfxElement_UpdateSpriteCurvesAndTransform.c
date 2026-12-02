@@ -1,6 +1,5 @@
 #include "types.h"
-typedef struct { u32 w[4]; } EfxSpriteCurveVectorCarrier;
-extern void Curve_EvaluateVector(void *vectorOut, void *vectorChannel, s32 evaluationIndex);
+#include "efx_element.h"
 extern s32 Curve_EvaluateLinearIntegerChannel(void *channel, s32 evaluationIndex);
 extern s32 Curve_EvaluateColorChannels(void *colorChannels, s32 evaluationIndex);
 extern void Vec3_AddTo(void *destination, void *addend);
@@ -11,73 +10,61 @@ extern void Mtx_SetCurrent(void *matrix);
 extern void Mtx_TransformPoint(void *sourcePoint, void *pointOut);
 extern void MTX_Concat44(void *leftMatrix, void *rightMatrix, void *matrixOut);
 extern void MTX_ScaleApply44(void *sourceMatrix, void *matrixOut, s32 scaleXFx12, s32 scaleYFx12, s32 scaleZFx12);
-extern void EfxNode_ProcessActivationSlots(s32 activationMode, void *elementState);
 
-typedef struct {
-    u8 p0[0x30]; u8 p30[0x48 - 0x30];
-    u8 rotationOrder; u8 f49_p : 2; u8 multiplyBaseScale : 1; u8 addBaseRotation : 1; u8 f49_x : 1; u8 f49_a : 3;
-    u8 f4a[4]; u8 usePositionOffsetCurve;
-} EfxSpriteCurveResourceFlagsView;
-
-typedef struct {
-    u8 p0[0x8]; u8 *transformMatrix; u8 p9[0x10 - 0xc]; u8 *elementResource;
-    u8 p14[0x28 - 0x14]; s32 evaluationIndex;
-} EfxSpriteCurveElementPrefixView;
-
-void EfxElement_UpdateSpriteCurvesAndTransform(u8 *element)
+void EfxElement_UpdateSpriteCurvesAndTransform(EfxSpriteElement *element)
 {
-    EfxSpriteCurveVectorCarrier positionOffsetSample, rotationSample, scaleSample;
-    u8 *elementResource = *(u8 **)(element + 0x10);
+    EfxElementVec4 positionOffsetSample, rotationSample, scaleSample;
+    EfxSpriteElementResource *elementResource = (EfxSpriteElementResource *)element->base.elementResource;
     s32 colorEvaluationIndex, c;
     volatile s32 evaluatedColorSnapshot;
-    if (*(u8 *)(elementResource + 0x4e) == 0) {
-        *(EfxSpriteCurveVectorCarrier *)(element + 0x238) = *(EfxSpriteCurveVectorCarrier *)(element + 0x40);
+    if (elementResource->base.usePositionCurve == 0) {
+        element->drawPosition = element->base.localPosition;
     } else {
-        Curve_EvaluateVector(&positionOffsetSample, elementResource + 0x13c, *(s32 *)(element + 0x28));
-        *(EfxSpriteCurveVectorCarrier *)(element + 0x238) = positionOffsetSample;
-        Vec3_AddTo(element + 0x238, element + 0x40);
+        positionOffsetSample = Curve_EvaluateVector(&elementResource->position, element->base.evaluationIndex);
+        element->drawPosition = positionOffsetSample;
+        Vec3_AddTo(&element->drawPosition, &element->base.localPosition);
     }
-    *(s32 *)(element + 0x24c) = Curve_EvaluateLinearIntegerChannel(elementResource + 0xfc, *(s32 *)(element + 0x28));
-    colorEvaluationIndex = *(s32 *)(element + 0x28) - *(u16 *)(element + 0x254);
+    element->drawSortDepthBias = Curve_EvaluateLinearIntegerChannel(&elementResource->drawSortDepthBias, element->base.evaluationIndex);
+    colorEvaluationIndex = element->base.evaluationIndex - element->colorCurveIndexOffset;
     if (colorEvaluationIndex < 0) colorEvaluationIndex = 0;
-    c = Curve_EvaluateColorChannels(elementResource + 0x50, colorEvaluationIndex);
-    *(s32 *)(element + 0x248) = c;
+    c = Curve_EvaluateColorChannels(&elementResource->color, colorEvaluationIndex);
+    element->color.rgba = c;
     evaluatedColorSnapshot = c;
-    if (*(s32 *)(element + 0x1d0) != 0x10101010) {
-        Color_MultiplyRgbaBytes(element + 0x248, element + 0x248, element + 0x1d0);
+    if (element->base.colorModulation.rgba != 0x10101010) {
+        Color_MultiplyRgbaBytes(&element->color, &element->color, &element->base.colorModulation);
     }
-    if (((EfxSpriteCurveResourceFlagsView *)elementResource)->f49_a != 0) {
-        c = Curve_EvaluateLinearIntegerChannel(elementResource + 0x30, *(s32 *)(element + 0x28));
+    if (elementResource->base.drawControlCode != 0) {
+        c = Curve_EvaluateLinearIntegerChannel(&elementResource->base.drawControlValue, element->base.evaluationIndex);
         if (c != 100) {
-            element[0x24b] = (element[0x24b] * c) / 100;
+            element->color.channels[3] = (element->color.channels[3] * c) / 100;
         }
     }
-    *(s32 *)(element + 0x1d4) = *(s32 *)(element + 0x248);
-    if ((((u32)*(u16 *)(elementResource + 0x12c) << 26) >> 31) == 0) {
-        Curve_EvaluateVector(&rotationSample, elementResource + 0x94, *(s32 *)(element + 0x28));
-        *(EfxSpriteCurveVectorCarrier *)(element + 0xf0) = rotationSample;
-        if (((EfxSpriteCurveResourceFlagsView *)elementResource)->addBaseRotation) {
-            Vec3_AddTo(element + 0xf0, element + 0xc0);
+    element->base.drawColor.rgba = element->color.rgba;
+    if (elementResource->alignRotationToMotion == 0) {
+        rotationSample = Curve_EvaluateVector(&elementResource->rotation, element->base.evaluationIndex);
+        element->base.rotation = rotationSample;
+        if (elementResource->base.addBaseRotation) {
+            Vec3_AddTo(&element->base.rotation, &element->base.baseRotation);
         }
     }
-    if (element[0x25d] == 1) {
-        s32 originalRotationZ = *(s32 *)(element + 0xf8); *(s32 *)(element + 0xf8) = -originalRotationZ; *(s32 *)(element + 0xf8) += 0xff; *(s32 *)(element + 0xf8) += 0x7f00;
+    if (element->textureXFlipEnabled == 1) {
+        s32 originalRotationZ = element->base.rotation.z; element->base.rotation.z = -originalRotationZ; element->base.rotation.z += 0xff; element->base.rotation.z += 0x7f00;
     }
-    Curve_EvaluateVector(&scaleSample, elementResource + 0xc8, *(s32 *)(element + 0x28));
-    *(EfxSpriteCurveVectorCarrier *)(element + 0x100) = scaleSample;
-    if (((EfxSpriteCurveResourceFlagsView *)elementResource)->multiplyBaseScale) {
-        Vec3_MultiplyComponentsFx32InPlace(element + 0x100, element + 0xe0);
+    scaleSample = Curve_EvaluateVector(&elementResource->scale, element->base.evaluationIndex);
+    element->base.scale = scaleSample;
+    if (elementResource->base.multiplyBaseScale) {
+        Vec3_MultiplyComponentsFx32InPlace(&element->base.scale, &element->base.baseScale);
     }
-    Mtx_BuildFromRotation(element + 0xf0, element + 0x1f8, elementResource[0x48]);
-    if (*(u8 **)(element + 8)) {
-        Mtx_SetCurrent(*(u8 **)(element + 8));
-        Mtx_TransformPoint(element + 0x238, element + 0x238);
-        MTX_Concat44(element + 0x1f8, *(u8 **)(element + 8) + 0x40, element + 0x1f8);
+    Mtx_BuildFromRotation(&element->base.rotation, &element->drawMatrix, elementResource->base.rotationOrder);
+    if (element->base.transformMatrix) {
+        Mtx_SetCurrent(element->base.transformMatrix);
+        Mtx_TransformPoint(&element->drawPosition, &element->drawPosition);
+        MTX_Concat44(&element->drawMatrix, element->base.transformMatrix + 0x40, &element->drawMatrix);
     }
-    MTX_ScaleApply44(element + 0x1f8, element + 0x1f8, *(s32 *)(element + 0x100), *(s32 *)(element + 0x104), *(s32 *)(element + 0x108));
-    *(EfxSpriteCurveVectorCarrier *)(element + 0x228) = *(EfxSpriteCurveVectorCarrier *)(element + 0x238);
-    *(s32 *)(element + 0x234) = 0x1000;
-    *(EfxSpriteCurveVectorCarrier *)(element + 0x60) = *(EfxSpriteCurveVectorCarrier *)(element + 0x50);
-    *(EfxSpriteCurveVectorCarrier *)(element + 0x50) = *(EfxSpriteCurveVectorCarrier *)(element + 0x238);
-    EfxNode_ProcessActivationSlots(2, element);
+    MTX_ScaleApply44(&element->drawMatrix, &element->drawMatrix, element->base.scale.x, element->base.scale.y, element->base.scale.z);
+    element->drawMatrix.rows[3] = element->drawPosition;
+    element->drawMatrix.rows[3].w = 0x1000;
+    element->base.previousPosition = element->base.currentPosition;
+    element->base.currentPosition = element->drawPosition;
+    EfxNode_ProcessActivationSlots(2, &element->base);
 }

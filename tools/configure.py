@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 from lcf_abs import source_aliases
+from mwcc_deps import ALWAYS, INCLUDE_INVENTORY, NAMESPACE
 
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
@@ -35,6 +36,8 @@ MWCC_VERSION = "2.0/sp1p5"
 MWCC_DIR = f"{TOOLS}/mwccarm/{MWCC_VERSION}"
 CC = f"{MWCC_DIR}/mwccarm.exe"
 OVERRIDES = "tools/compiler_overrides.txt"
+CC_WRAPPER = "tools/cc_cache.py"
+CC_DEPS = "tools/mwcc_deps.py"
 
 
 def compiler_overrides() -> dict[str, str]:
@@ -99,6 +102,11 @@ def include_dirs() -> list[str]:
         for root, subdirs, _ in os.walk(base):
             dirs += [str(Path(root) / d) for d in subdirs if d == "include"]
     return dirs
+
+
+def shell_literal(value: str) -> str:
+    """Quote an argument that passes through Ninja and then the shell."""
+    return shlex.quote(value).replace("$", "$$")
 
 
 def sources() -> list[Path]:
@@ -197,16 +205,20 @@ def main() -> int:
     cc_flags = CC_FLAGS.copy()
     if args.bugfix:
         cc_flags.append("-DBUGFIX=1")
-    n.var("cc_flags", " ".join(cc_flags) + " " + " ".join(f"-i {d}" for d in include_dirs()))
+    n.var("cc_flags", " ".join(cc_flags) + " " + " ".join(f"-i {shell_literal(d)}" for d in include_dirs()))
     n.var("cc", CC)
     cache = cc_cache_dir()
-    n.rule("mwcc", (f"{PYTHON} tools/cc_cache.py {shlex.quote(cache)} " if cache else "")
-           + f"{WIBO} $cc $cc_flags $extra_flags -c $in -o $out", description="mwcc $in")
+    n.rule("mwcc", f"{PYTHON} {CC_WRAPPER} --compile {NAMESPACE} {shell_literal(cache or '')} "
+           f"{WIBO} $cc $cc_flags $extra_flags -c $in -o $out",
+           description="mwcc $in", depfile="$out.d", deps="gcc")
+    n.rule("mwcc_namespace", f"{PYTHON} {CC_WRAPPER} --write-namespace $out",
+           description="scan MWCC include paths", restat="1")
     n.rule("mwasm", f"{WIBO} {MWCC_DIR}/mwasmarm.exe -proc arm5te $in -o $out",
            description="mwasm $in")
     n.rule("delink", f"{DSD} delink --config-path {CONFIG}", description="delink")
     n.rule("lcf", f"{DSD} lcf --config-path {CONFIG} && {PYTHON} tools/lcf_abs.py "
-                  f"{delinks['arm9_lcf_file']} {ABS_SYMS} {LCF_ALIASES}", description="lcf")
+                  f"{delinks['arm9_lcf_file']} {ABS_SYMS} {LCF_ALIASES} "
+                  f"{Path(CONFIG).with_name('delinks.txt')} {Path(CONFIG).with_name('overlays')}", description="lcf")
     n.rule("mwld", f"{WIBO} {LD} {' '.join(LD_FLAGS)} @{delinks['arm9_objects_file']} "
                    f"{delinks['arm9_lcf_file']} -o $out", description="link")
     n.rule("rom_config", f"{DSD} rom config --elf $in --config {CONFIG}", description="rom config")
@@ -214,10 +226,16 @@ def main() -> int:
            description="rom build")
     n.rule("check", f"{DSD} check modules --config-path {CONFIG} --fail && {PYTHON} tools/check.py $in",
            description="check")
-    n.rule("configure", f"{PYTHON} tools/configure.py" + (" --bugfix" if args.bugfix else ""),
-           generator="1", description="configure")
+    reconfigure = f"{PYTHON} tools/configure.py" + (" --bugfix" if args.bugfix else "")
+    if cache is None:
+        reconfigure = "FFTA2_NO_CC_CACHE=1 " + reconfigure
+    n.rule("configure", reconfigure, generator="1", description="configure")
 
-    n.build(["build.ninja"], "configure", implicit=["tools/configure.py", "tools/lcf_abs.py", OVERRIDES, *cfgs, *map(str, sources())])
+    n.build([ALWAYS], "phony")
+    n.build([NAMESPACE, INCLUDE_INVENTORY], "mwcc_namespace", inputs=[ALWAYS], implicit=[CC_WRAPPER, CC_DEPS])
+    n.build(["build.ninja"], "configure",
+            implicit=["tools/configure.py", "tools/lcf_abs.py", CC_DEPS, INCLUDE_INVENTORY,
+                      OVERRIDES, *cfgs, *map(str, sources())])
     n.build(delink_objs, "delink", inputs=cfgs, implicit=[f"{EXTRACT}/config.yaml", DSD])
     n.build([delinks["arm9_lcf_file"], delinks["arm9_objects_file"]], "lcf",
             inputs=config_files("delinks.txt"), implicit=[ABS_SYMS, LCF_ALIASES, "tools/lcf_abs.py"])
@@ -225,9 +243,8 @@ def main() -> int:
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
     built_sources = registered_sources(sources(), {f["name"] for f in delinks["files"]})
-    # Headers and the emulator/compiler binaries are inputs too, so an
-    # incremental build (land.sh reuses one tree) recompiles when they change.
-    headers = [str(h) for d in include_dirs() for h in sorted(Path(d).rglob("*.h"))]
+    # MWCC supplies per-object header dependencies. The namespace stamp
+    # handles additions and removals that can change how includes resolve.
     write_lcf_symbols(src for src in built_sources if f"{BUILD}/{src.with_suffix('.o')}" in wanted)
     overrides = compiler_overrides()
     for src in built_sources:
@@ -244,7 +261,7 @@ def main() -> int:
         if src.suffix == ".s":
             n.build([obj], "mwasm", inputs=[str(src)], implicit=[WIBO, f"{MWCC_DIR}/mwasmarm.exe"])
         else:
-            n.build([obj], "mwcc", inputs=[str(src)], implicit=[WIBO, cc, *headers],
+            n.build([obj], "mwcc", inputs=[str(src)], implicit=[WIBO, cc, CC_WRAPPER, CC_DEPS, NAMESPACE],
                     variables=variables or None)
 
     # A registered object whose source is gone has no rule. A fresh tree then

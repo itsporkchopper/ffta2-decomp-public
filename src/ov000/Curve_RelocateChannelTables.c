@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { s32 x, y, z, w; } V4;
+#include "efx_node.h"
 
-V4 *Curve_RelocateChannelTables(V4 *v, s32 k)
+EfxCurve *Curve_RelocateChannelTables(EfxCurve *channel, s32 relocationDelta)
 {
-    v->x = v->x + k;
-    v->y = v->y + k;
-    return v + 1;
+    channel->tables[0] = (EfxCurveKey *)((s32)channel->tables[0] + relocationDelta);
+    channel->tables[1] = (EfxCurveKey *)((s32)channel->tables[1] + relocationDelta);
+    return channel + 1;
 }

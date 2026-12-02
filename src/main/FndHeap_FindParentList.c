@@ -18,7 +18,7 @@ typedef struct Node {
 } Node;
 
 extern List gFndHeapRootList;
-extern Node *FndHeap_FindDeepestContainingHeap(List *l, u32 addr);
+extern Node *FndHeap_FindDeepestContainingHeap(List *heapList, u32 addr);
 
 List *FndHeap_FindParentList(u32 addr)
 {

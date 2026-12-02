@@ -1,66 +1,59 @@
-#include "types.h"
+#include "fs_rom_archive.h"
+
 #pragma opt_propagation off
 
-typedef struct { void *a; u32 b; } S;
+typedef struct { FsArchive *archive; u32 fileId; } FsArchiveFileId;
 
-typedef struct F {
+typedef struct FsOverlayInfo {
     u8 pad0[0x20];
-    u32 f20, f24, f28;
-} F;
+    u32 isArm7, fileTop, fileSize;
+} FsOverlayInfo;
 
-typedef struct B {
+typedef struct FsFileState {
     u8 pad0[0x24];
-    u32 f24, f28;
+    u32 fileTop, fileBottom;
     u8 pad2c[0x1c];
-} B;
+} FsFileState;
 
-typedef struct G {
-    u8 *f0;
-    u32 f4;
-} G;
+extern void MI_CpuCopy8(u8 *, FsOverlayInfo *, u32);
+extern void FS_InitFile(FsFileState *);
+extern void FS_CloseFile(FsFileState *);
+extern FsArchiveFileId FS_GetOverlayFileID(FsOverlayInfo *);
+extern BOOL FS_OpenFileFast(FsFileState *, FsArchiveFileId);
+extern BOOL FSi_LoadOverlayInfoCore(FsOverlayInfo *, u32, u32, u32, u32, u32, u32, u32);
 
-extern G gFsArm9OverlayTableRegion;
-extern G gFsArm7OverlayTableRegion;
-extern u8 gFsRomArchive[];
-extern void MI_CpuCopy8(u8 *, F *, u32);
-extern void FS_InitFile(B *);
-extern void FS_CloseFile(B *);
-extern S FS_GetOverlayFileID(F *);
-extern BOOL FS_OpenFileFast(B *, S);
-extern BOOL FSi_LoadOverlayInfoCore(F *, u32, u32, u8 *, u32, u32, u32, u32);
-
-BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
+BOOL FS_LoadOverlayInfo(FsOverlayInfo *overlayInfo, u32 isArm7, u32 overlayId)
 {
-    B b;
-    S s;
-    G *g;
-    u8 *base;
-    u32 off;
+    FsFileState file;
+    FsArchiveFileId archiveFileId;
+    FsOverlayTableRegion *tableRegion;
+    u8 *tableBase;
+    u32 entryOffset;
 
-    if (flag == 0) {
-        g = &gFsArm9OverlayTableRegion;
+    if (isArm7 == 0) {
+        tableRegion = &gFsArm9OverlayTableRegion;
     } else {
-        g = &gFsArm7OverlayTableRegion;
+        tableRegion = &gFsArm7OverlayTableRegion;
     }
-    base = g->f0;
-    if (base != 0) {
-        off = n << 5;
-        if (off >= g->f4) {
+    tableBase = tableRegion->tableAddress;
+    if (tableBase != 0) {
+        entryOffset = overlayId << 5;
+        if (entryOffset >= tableRegion->tableSize) {
             return 0;
         }
-        MI_CpuCopy8(base + off, f, 0x20);
-        f->f20 = flag;
-        FS_InitFile(&b);
-        s = FS_GetOverlayFileID(f);
-        if (!FS_OpenFileFast(&b, s)) {
+        MI_CpuCopy8(tableBase + entryOffset, overlayInfo, 0x20);
+        overlayInfo->isArm7 = isArm7;
+        FS_InitFile(&file);
+        archiveFileId = FS_GetOverlayFileID(overlayInfo);
+        if (!FS_OpenFileFast(&file, archiveFileId)) {
             return 0;
         }
-        f->f24 = b.f24;
-        f->f28 = b.f28 - b.f24;
-        FS_CloseFile(&b);
+        overlayInfo->fileTop = file.fileTop;
+        overlayInfo->fileSize = file.fileBottom - file.fileTop;
+        FS_CloseFile(&file);
         return 1;
     } else {
         u32 *p = (u32 *)0x027ffe50;
-        return FSi_LoadOverlayInfoCore(f, flag, n, gFsRomArchive, p[0], p[1], p[2], p[3]);
+        return FSi_LoadOverlayInfoCore(overlayInfo, isArm7, overlayId, (u32)&gFsRomArchive, p[0], p[1], p[2], p[3]);
     }
 }

@@ -1,14 +1,11 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct O { u8 pad[0x74]; N *f74; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
+extern void SpriteAnim_SetLayerPaused(SpriteAnimation *animation, s32 layerIndex, s32 paused);
 
-extern void SpriteAnim_SetLayerPaused(I *);
-
-void UnitActor_SetAnimationLayerPaused(O *o)
+void UnitActor_SetAnimationLayerPaused(UnitActor *actor, s32 layerIndex, s32 paused)
 {
-    if (o->f74 == 0) return;
-    SpriteAnim_SetLayerPaused(o->f74->p10);
+    if (actor->animationEntry == 0) return;
+    SpriteAnim_SetLayerPaused(actor->animationEntry->animation, layerIndex, paused);
 }

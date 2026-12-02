@@ -1,27 +1,13 @@
-#include "types.h"
-
-typedef struct P {
-    struct P *next;
-    u8 pad[0x3c - 4];
-} P;
-
-typedef struct {
-    u8 pad[0x5fa4];
-    P *activeAnimations;
-} SpriteAnimFrameLoadManagerPrefixView;
-
-typedef struct {
-    u32 w[0x11];
-} Ent;
+#include "sprite_resource.h"
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-void SpriteAnim_OnFrameGraphicsLoaded(u32 completedGraphicsRequest, SpriteAnimFrameLoadManagerPrefixView *manager)
+void SpriteAnim_OnFrameGraphicsLoaded(u32 completedGraphicsRequest, SpriteAnimManager *manager)
 {
     s32 layerByteOffset;
-    P *animation;
+    SpriteAnimation *animation;
     u32 zeroValue;
     s32 layerIndex;
     animation = manager->activeAnimations;
@@ -31,11 +17,11 @@ bo:
     layerIndex = zeroValue;
     goto ci;
 bi:
-    layerByteOffset = layerIndex * 0x44;
+    layerByteOffset = layerIndex * sizeof(SpriteAnimationLayer);
     layerIndex++;
-    if (completedGraphicsRequest == *(u32 *)((u8 *)animation + 0x3c + layerByteOffset)) *(u32 *)((u8 *)animation + 0x3c + layerByteOffset) = zeroValue;
+    if (completedGraphicsRequest == (u32)*(u8 **)((u8 *)&animation->layers->graphicsRequest + layerByteOffset)) *(u8 **)((u8 *)&animation->layers->graphicsRequest + layerByteOffset) = (u8 *)zeroValue;
 ci:
-    if (layerIndex < *(s16 *)((u8 *)animation + 0x140)) goto bi;
+    if (layerIndex < animation->layerCount) goto bi;
     animation = animation->next;
 co:
     if (animation != 0) goto bo;

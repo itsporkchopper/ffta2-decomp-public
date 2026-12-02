@@ -5,22 +5,22 @@ extern s32 G3X_GetMtxStackLevelPJ(u32 *);
 
 void G3X_ResetMtxStack(void)
 {
-    u32 b;
-    u32 a;
-    vu32 *p;
+    u32 positionVectorStackLevel;
+    u32 projectionStackLevel;
+    vu32 *matrixRegisters;
     *(vu32 *)0x4000600 |= 0x8000;
-    while (G3X_GetMtxStackLevelPV(&b) != 0) {
+    while (G3X_GetMtxStackLevelPV(&positionVectorStackLevel) != 0) {
     }
-    while (G3X_GetMtxStackLevelPJ(&a) != 0) {
+    while (G3X_GetMtxStackLevelPJ(&projectionStackLevel) != 0) {
     }
-    p = (vu32 *)0x4000440;
-    p[0] = 3;
-    p[5] = 0;
-    p[0] = 0;
-    if (a != 0) {
-        p[2] = a;
+    matrixRegisters = (vu32 *)0x4000440;
+    matrixRegisters[0] = 3;
+    matrixRegisters[5] = 0;
+    matrixRegisters[0] = 0;
+    if (projectionStackLevel != 0) {
+        matrixRegisters[2] = projectionStackLevel;
     }
-    p[0] = 2;
-    p[2] = b;
-    p[5] = 0;
+    matrixRegisters[0] = 2;
+    matrixRegisters[2] = positionVectorStackLevel;
+    matrixRegisters[5] = 0;
 }

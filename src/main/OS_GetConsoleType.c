@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 gOsConsoleTypeCache;
+u32 gOsConsoleTypeCache = 0xffffffff;
 
 u32 OS_GetConsoleType(void)
 {

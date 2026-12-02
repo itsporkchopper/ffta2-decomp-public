@@ -1,51 +1,50 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct { u32 pad : 14; s32 f : 1; } Fl;
 extern u8 EventScript_GetEntryDataHeaderValue(s32);
-extern u8 *BattleSlot_GetArray(void);
-extern Fl *SaveData_GetSecondaryBlockThunk(void);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 extern void *BattleSlot_GetProperty(void *, s32);
 extern u32 Unit_GetProperty(void *, s32);
 
-static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
-static inline BOOL t40(void *o) { return (Unit_GetProperty(o, 8) & 0x40) != 0; }
-static inline BOOL nz4(void *o) { return Unit_GetProperty(o, 4) != 0; }
-static inline BOOL t1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
-static inline BOOL t4(void *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
-static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL z6(void *unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline BOOL t40(void *unit) { return (Unit_GetProperty(unit, 8) & 0x40) != 0; }
+static inline BOOL nz4(void *unit) { return Unit_GetProperty(unit, 4) != 0; }
+static inline BOOL t1(void *unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_ENEMY_SIDE) != 0; }
+static inline BOOL t4(void *unit) { return (Unit_GetProperty(unit, 8) & UNIT_FLAG_GUEST) != 0; }
+static inline BOOL t20(void *unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
 
 u32 Battle_GetEntryUnitPlacementLimit(void)
 {
-    u32 r = EventScript_GetEntryDataHeaderValue(1) & 0xff;
-    u8 *p = BattleSlot_GetArray();
+    u32 placementLimit = EventScript_GetEntryDataHeaderValue(1) & 0xff;
+    BattleSlot *battleSlot = BattleSlot_GetArray();
     s32 i;
-    if (SaveData_GetSecondaryBlockThunk()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->controlFlags.bit14) {
         i = 0;
         goto cond;
     body:
         {
-            void *o = BattleSlot_GetProperty(p, 0x4a);
-            s32 a, b;
-            if (z6(o)) goto next;
-            if (t40(o)) goto next;
-            if (!nz4(o)) goto next;
-            a = 0;
-            b = 0;
-            if (!t1(o)) {
-                if (!t4(o)) b = 1;
+            void *unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+            s32 unitFlagsBits0And2And5Clear, unitFlagsBits0And2Clear;
+            if (z6(unit)) goto next;
+            if (t40(unit)) goto next;
+            if (!nz4(unit)) goto next;
+            unitFlagsBits0And2And5Clear = 0;
+            unitFlagsBits0And2Clear = 0;
+            if (!t1(unit)) {
+                if (!t4(unit)) unitFlagsBits0And2Clear = 1;
             }
-            if (b) {
-                if (!t20(o)) a = 1;
+            if (unitFlagsBits0And2Clear) {
+                if (!t20(unit)) unitFlagsBits0And2And5Clear = 1;
             }
-            if (a) {
-                if (r > 1) r = (r - 1) & 0xff;
+            if (unitFlagsBits0And2And5Clear) {
+                if (placementLimit > 1) placementLimit = (placementLimit - 1) & 0xff;
             }
         }
     next:
         i++;
-        p += 0x48;
+        battleSlot++;
     cond:
         if (i < 0x12) goto body;
     }
-    return r;
+    return placementLimit;
 }

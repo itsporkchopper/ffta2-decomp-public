@@ -1,9 +1,9 @@
-#include "types.h"
+#include "ui_list.h"
 
-u32 UiList_GetVisibleRowCount(u8 *o)
+u32 UiList_GetVisibleRowCount(UiList *list)
 {
-    if (o != 0) {
-        return *(u8 *)(*(u8 **)(o + 0x7c) + 0x34);
+    if (list != 0) {
+        return list->renderObject->elementStorage.cellRowCount;
     }
     return 0;
 }

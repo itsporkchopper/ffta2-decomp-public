@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { u8 pad[4]; u8 b4; } E;
+typedef struct { u8 pad[4]; u8 battleSlotIndexPlusOne; } EntryPlacementUnitPrefixView;
 
-s32 Battle_CompareEntryPlacementUnitsByBattleSlotIndex(E **a, E **b)
+s32 Battle_CompareEntryPlacementUnitsByBattleSlotIndex(EntryPlacementUnitPrefixView **leftUnitEntry, EntryPlacementUnitPrefixView **rightUnitEntry)
 {
-    return (*a)->b4 - (*b)->b4;
+    return (*leftUnitEntry)->battleSlotIndexPlusOne - (*rightUnitEntry)->battleSlotIndexPlusOne;
 }

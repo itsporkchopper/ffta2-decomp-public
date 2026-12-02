@@ -1,10 +1,10 @@
 #include "types.h"
-extern struct { u32 p; u32 f4; u32 f8; } gMenuWidgetDeferredCountdownEntryCount;
+extern struct { u32 p; u32 textContentListGate; u32 f8; } gMenuWidgetDeferredCountdownEntryCount;
 extern void MenuWidget_AssignEligibleTextContentOrder(u32);
-void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 x)
+void MenuWidget_AssignEligibleTextContentOrderIfListGateClear(u32 textContentId)
 {
-    if (gMenuWidgetDeferredCountdownEntryCount.f4 != 0) {
+    if (gMenuWidgetDeferredCountdownEntryCount.textContentListGate != 0) {
         return;
     }
-    MenuWidget_AssignEligibleTextContentOrder(x);
+    MenuWidget_AssignEligibleTextContentOrder(textContentId);
 }

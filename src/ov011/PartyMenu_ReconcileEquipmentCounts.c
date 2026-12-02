@@ -1,73 +1,66 @@
 #pragma opt_lifetimes off
-#include "types.h"
+#include "party_menu.h"
 
 typedef struct {
     s8 pad0[2];
-    s8 b2;
-} I;
+    s8 equippedCount;
+} InventoryEntry;
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-} Q;
+    u16 equippedItemIds[5];
+} PartyMenuEntryUnitView;
 
 typedef struct {
-    Q *q;
+    PartyMenuEntryUnitView *unit;
     u8 pad4[0x5c - 4];
-    u16 h5c[5];
-    u16 h66;
-} P;
+    u16 snapshotEquippedItemIds[5];
+    u16 changedSlotMask;
+} PartyMenuEntryAccess;
 
-typedef struct {
-    u8 pad0[8];
-    P *arr[1];
-    u8 pad0c[0x608 - 0xc];
-    s8 cnt;
-} Self;
-
-extern I *Inventory_FindEntry(u32);
+extern InventoryEntry *Inventory_FindEntry(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 
-void PartyMenu_ReconcileEquipmentCounts(Self *self) {
-    P *p;
-    Q *q;
+void PartyMenu_ReconcileEquipmentCounts(PartyMenuContext *self) {
+    PartyMenuEntryAccess *entry;
+    PartyMenuEntryUnitView *unit;
     s32 i;
     s32 j;
-    u16 g;
-    u16 h;
-    I *it;
+    u16 currentItemId;
+    u16 snapshotItemId;
+    InventoryEntry *inventoryEntry;
     i = 0;
     goto c1;
 b1:
-    p = self->arr[i];
-    q = p->q;
-    if (q != 0) {
+    entry = (PartyMenuEntryAccess *)self->entries[i];
+    unit = entry->unit;
+    if (unit != 0) {
         j = 0;
         goto c2;
     b2:
-        if (p->h66 & (u16)(1 << j)) {
-            h = p->h5c[j];
-            if (h >= 1 && h <= 0x19b) {
-                it = Inventory_FindEntry(h);
-                if (it->b2 > 0) {
-                    it->b2 = it->b2 - 1;
+        if (entry->changedSlotMask & (u16)(1 << j)) {
+            snapshotItemId = entry->snapshotEquippedItemIds[j];
+            if (snapshotItemId >= 1 && snapshotItemId <= 0x19b) {
+                inventoryEntry = Inventory_FindEntry(snapshotItemId);
+                if (inventoryEntry->equippedCount > 0) {
+                    inventoryEntry->equippedCount = inventoryEntry->equippedCount - 1;
                 }
             }
-            g = q->h44[j];
-            if (g >= 1 && g <= 0x19b) {
-                Inventory_AdjustQuantity(g, 1);
-                it = Inventory_FindEntry(g);
-                if (it->b2 < 0x63) {
-                    it->b2 = it->b2 + 1;
+            currentItemId = unit->equippedItemIds[j];
+            if (currentItemId >= 1 && currentItemId <= 0x19b) {
+                Inventory_AdjustQuantity(currentItemId, 1);
+                inventoryEntry = Inventory_FindEntry(currentItemId);
+                if (inventoryEntry->equippedCount < 0x63) {
+                    inventoryEntry->equippedCount = inventoryEntry->equippedCount + 1;
                 }
             }
         }
         j++;
     c2:
         if (j < 5) goto b2;
-        p->h66 = 0;
+        entry->changedSlotMask = 0;
     }
     i++;
 c1:
-    if (i < self->cnt) goto b1;
+    if (i < self->entryCount) goto b1;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void MATH_QSort(s32 a, s32 b, s32 c, void *cmp, s32 e);
-extern s32 Battle_CompareUnitOrderRecords(void *a, void *b);
+extern void MATH_QSort(s32 base, s32 elementCount, s32 elementSize, void *cmp, s32 workBuffer);
+extern s32 Battle_CompareUnitOrderRecords(void *left, void *right);
 
-void Battle_SortUnitOrderRecords(s32 a, s32 b)
+void Battle_SortUnitOrderRecords(s32 orderRecords, s32 recordCount)
 {
-    MATH_QSort(a, b, 0xc, Battle_CompareUnitOrderRecords, 0);
+    MATH_QSort(orderRecords, recordCount, 0xc, Battle_CompareUnitOrderRecords, 0);
 }

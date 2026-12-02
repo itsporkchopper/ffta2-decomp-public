@@ -18,7 +18,7 @@ typedef struct {
     u8 style;
     u8 pad;
     s16 digits;
-} Form;
+} DecimalForm;
 
 typedef struct {
     char sign;
@@ -26,11 +26,11 @@ typedef struct {
     s16 exp;
     u8 length;
     u8 text[34];
-} Dec;
+} Decimal;
 
-typedef struct { char b[6]; } B6;
-typedef struct { char b[5]; } B5;
-typedef struct { char b[4]; } B4;
+typedef struct { char b[6]; } CharArray6;
+typedef struct { char b[5]; } CharArray5;
+typedef struct { char b[4]; } CharArray4;
 
 extern const char gMslPrintfHexFloatZeroStorage[6];
 extern const char gMslPrintfNegativeUppercaseInfinityStorage[5];
@@ -42,133 +42,133 @@ extern const char gMslPrintfNegativeLowercaseNaNStorage[5];
 extern const char gMslPrintfUppercaseNaN[4];
 extern const char gMslPrintfLowercaseNaN[4];
 
-extern void __num2dec(Form *form, double x, Dec *dec);
+extern void __num2dec(DecimalForm *form, double x, Decimal *dec);
 extern double fabs(double x);
 extern char *MslPrintf_FormatLong(s32 num, char *buff, Fmt f);
 
 char *MslPrintf_FormatHexFloat(double x, char *buff, Fmt f)
 {
-    const B6 *sB6;
-    u8 sgn;
-    u8 *b;
-    u8 alt;
-    s32 conv;
-    char *p;
+    const CharArray6 *zeroText;
+    u8 signMode;
+    u8 *valueBytes;
+    u8 alternateForm;
+    s32 conversionChar;
+    char *textStart;
     s32 i;
     u32 c;
-    char *bp;
-    s32 n;
-    u8 t;
-    Fmt ef;
-    s32 bit;
-    Dec dec;
-    Form form;
-    const B5 *sB5;
-    s32 ex;
-    s32 prec;
-    const B4 *sB4;
-    char *bf;
-    double xc;
+    char *swapBytes;
+    s32 digitsLeft;
+    u8 digitChar;
+    Fmt exponentFormat;
+    s32 bitIndex;
+    Decimal decimalValue;
+    DecimalForm decimalForm;
+    const CharArray5 *negativeSpecialText;
+    s32 biasedExponent;
+    s32 precision;
+    const CharArray4 *positiveSpecialText;
+    char *bufferEnd;
+    double valueCopy;
 
-    xc = x;
-    bf = buff;
-    prec = f.prec;
-    conv = f.conv;
-    alt = f.alt;
-    sgn = f.sign;
-    if (prec > 509) {
+    valueCopy = x;
+    bufferEnd = buff;
+    precision = f.prec;
+    conversionChar = f.conv;
+    alternateForm = f.alt;
+    signMode = f.sign;
+    if (precision > 509) {
         return 0;
     }
-    form.style = 0;
-    form.digits = 0x20;
-    __num2dec(&form, xc, &dec);
+    decimalForm.style = 0;
+    decimalForm.digits = 0x20;
+    __num2dec(&decimalForm, valueCopy, &decimalValue);
 
     if (fabs(x) == 0.0) {
-        p = bf - 6;
-        sB6 = (const B6 *)gMslPrintfHexFloatZeroStorage;
-        *(B6 *)p = *sB6;
-        return p;
+        textStart = bufferEnd - 6;
+        zeroText = (const CharArray6 *)gMslPrintfHexFloatZeroStorage;
+        *(CharArray6 *)textStart = *zeroText;
+        return textStart;
     }
 
-    if (dec.text[0] == 'I') {
-        if (dec.sign) {
-            p = bf - 5;
-            if (conv == 'A') { sB5 = (const B5 *)gMslPrintfNegativeUppercaseInfinityStorage; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)gMslPrintfNegativeLowercaseInfinityStorage; *(B5 *)p = *sB5; }
+    if (decimalValue.text[0] == 'I') {
+        if (decimalValue.sign) {
+            textStart = bufferEnd - 5;
+            if (conversionChar == 'A') { negativeSpecialText = (const CharArray5 *)gMslPrintfNegativeUppercaseInfinityStorage; *(CharArray5 *)textStart = *negativeSpecialText; } else { negativeSpecialText = (const CharArray5 *)gMslPrintfNegativeLowercaseInfinityStorage; *(CharArray5 *)textStart = *negativeSpecialText; }
         } else {
-            p = bf - 4;
-            if (conv == 'A') { sB4 = (const B4 *)gMslPrintfUppercaseInfinity; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseInfinity; *(B4 *)p = *sB4; }
+            textStart = bufferEnd - 4;
+            if (conversionChar == 'A') { positiveSpecialText = (const CharArray4 *)gMslPrintfUppercaseInfinity; *(CharArray4 *)textStart = *positiveSpecialText; } else { positiveSpecialText = (const CharArray4 *)gMslPrintfLowercaseInfinity; *(CharArray4 *)textStart = *positiveSpecialText; }
         }
-        return p;
+        return textStart;
     }
-    if (dec.text[0] == 'N') {
-        if (dec.sign) {
-            p = bf - 5;
-            if (conv == 'A') { sB5 = (const B5 *)gMslPrintfNegativeUppercaseNaNStorage; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)gMslPrintfNegativeLowercaseNaNStorage; *(B5 *)p = *sB5; }
+    if (decimalValue.text[0] == 'N') {
+        if (decimalValue.sign) {
+            textStart = bufferEnd - 5;
+            if (conversionChar == 'A') { negativeSpecialText = (const CharArray5 *)gMslPrintfNegativeUppercaseNaNStorage; *(CharArray5 *)textStart = *negativeSpecialText; } else { negativeSpecialText = (const CharArray5 *)gMslPrintfNegativeLowercaseNaNStorage; *(CharArray5 *)textStart = *negativeSpecialText; }
         } else {
-            p = bf - 4;
-            if (conv == 'A') { sB4 = (const B4 *)gMslPrintfUppercaseNaN; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseNaN; *(B4 *)p = *sB4; }
+            textStart = bufferEnd - 4;
+            if (conversionChar == 'A') { positiveSpecialText = (const CharArray4 *)gMslPrintfUppercaseNaN; *(CharArray4 *)textStart = *positiveSpecialText; } else { positiveSpecialText = (const CharArray4 *)gMslPrintfLowercaseNaN; *(CharArray4 *)textStart = *positiveSpecialText; }
         }
-        return p;
+        return textStart;
     }
 
-    ef.just = 1;
-    ef.sign = 1;
-    ef.hasprec = 0;
-    ef.alt = 0;
-    ef.len = 0;
-    ef.width = 0;
-    ef.prec = 1;
-    ef.conv = 'd';
+    exponentFormat.just = 1;
+    exponentFormat.sign = 1;
+    exponentFormat.hasprec = 0;
+    exponentFormat.alt = 0;
+    exponentFormat.len = 0;
+    exponentFormat.width = 0;
+    exponentFormat.prec = 1;
+    exponentFormat.conv = 'd';
 
-    bp = (char *)&x;
+    swapBytes = (char *)&x;
     i = 0;
     do {
-        char tmp = bp[i];
-        bp[i] = bp[7 - i];
-        bp[7 - i] = tmp;
+        char swapTemp = swapBytes[i];
+        swapBytes[i] = swapBytes[7 - i];
+        swapBytes[7 - i] = swapTemp;
         i++;
     } while (i < 4);
-    ex = ((u32)((((u8 *)&x)[0] << 25) | (((u8 *)&x)[1] << 17)) >> 21) & 0x7ff;
-    p = MslPrintf_FormatLong(ex - 0x3ff, bf, ef);
-    if (conv == 'a') {
-        *--p = 'p';
+    biasedExponent = ((u32)((((u8 *)&x)[0] << 25) | (((u8 *)&x)[1] << 17)) >> 21) & 0x7ff;
+    textStart = MslPrintf_FormatLong(biasedExponent - 0x3ff, bufferEnd, exponentFormat);
+    if (conversionChar == 'a') {
+        *--textStart = 'p';
     } else {
-        *--p = 'P';
+        *--textStart = 'P';
     }
-    b = (u8 *)&x;
-    bit = prec * 4 + 11;
-    for (n = prec; n >= 1; n--) {
-        if (bit < 64) {
-            t = b[bit >> 3] >> (7 - (bit & 7));
-            if ((bit & ~7) != ((bit - 4) & ~7)) {
-                t |= (b[(bit >> 3) - 1] << 8) >> (7 - (bit & 7));
+    valueBytes = (u8 *)&x;
+    bitIndex = precision * 4 + 11;
+    for (digitsLeft = precision; digitsLeft >= 1; digitsLeft--) {
+        if (bitIndex < 64) {
+            digitChar = valueBytes[bitIndex >> 3] >> (7 - (bitIndex & 7));
+            if ((bitIndex & ~7) != ((bitIndex - 4) & ~7)) {
+                digitChar |= (valueBytes[(bitIndex >> 3) - 1] << 8) >> (7 - (bitIndex & 7));
             }
-            t &= 0xf;
-            if (t < 10) {
-                t += '0';
-            } else if (conv == 'a') {
-                t += 'a' - 10;
+            digitChar &= 0xf;
+            if (digitChar < 10) {
+                digitChar += '0';
+            } else if (conversionChar == 'a') {
+                digitChar += 'a' - 10;
             } else {
-                t += 'A' - 10;
+                digitChar += 'A' - 10;
             }
         } else {
-            t = '0';
+            digitChar = '0';
         }
-        *--p = t;
-        bit -= 4;
+        *--textStart = digitChar;
+        bitIndex -= 4;
     }
-    if (prec != 0 || alt != 0) {
-        *--p = '.';
+    if (precision != 0 || alternateForm != 0) {
+        *--textStart = '.';
     }
-    p[-1] = '1';
-    *(p -= 2) = (conv == 'a') ? 'x' : 'X';
-    *--p = '0';
-    if (dec.sign) {
-        *--p = '-';
-    } else if (sgn == 1) {
-        *--p = '+';
-    } else if (sgn == 2) {
-        *--p = ' ';
+    textStart[-1] = '1';
+    *(textStart -= 2) = (conversionChar == 'a') ? 'x' : 'X';
+    *--textStart = '0';
+    if (decimalValue.sign) {
+        *--textStart = '-';
+    } else if (signMode == 1) {
+        *--textStart = '+';
+    } else if (signMode == 2) {
+        *--textStart = ' ';
     }
-    return p;
+    return textStart;
 }

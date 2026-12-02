@@ -42,17 +42,17 @@ void Sound_LoadCommonBanks(u32 m) {
     gCommonSoundPlayers[k] = Sound_LoadCommonArchive(s, 1, k);
 }
 
-void Sound_RequestCommonBanks(u32 m) {
-    Sound_LoadCommonBanks(m);
+void Sound_RequestCommonBanks(u32 bankMask) {
+    Sound_LoadCommonBanks(bankMask);
 }
 
 extern u32 SndPlayer_FinishArchiveLoad(u32);
-u32 Sound_FinishCommonBankLoads(u32 m) {
+u32 Sound_FinishCommonBankLoads(u32 bankMask) {
     s32 i;
     i = 0;
     goto cond;
 body:
-    if ((m & (1 << i)) && gCommonSoundPlayers[i] != 0) {
+    if ((bankMask & (1 << i)) && gCommonSoundPlayers[i] != 0) {
         if (SndPlayer_FinishArchiveLoad(gCommonSoundPlayers[i]) == 0) {
             return 0;
         }
@@ -64,12 +64,12 @@ cond:
 }
 
 extern void SndPlayer_UnloadArchive(u32);
-void Sound_UnloadCommonBanks(u32 m) {
+void Sound_UnloadCommonBanks(u32 bankMask) {
     s32 i;
     i = 0;
     goto cond;
 body:
-    if ((m & (1 << i)) && gCommonSoundPlayers[i] != 0) {
+    if ((bankMask & (1 << i)) && gCommonSoundPlayers[i] != 0) {
         SndPlayer_UnloadArchive(gCommonSoundPlayers[i]);
         gCommonSoundPlayers[i] = 0;
     }
@@ -78,12 +78,12 @@ cond:
     if (i < 4) goto body;
 }
 
-u32 Sound_HasCommonBank(u32 m) {
+u32 Sound_HasCommonBank(u32 bankMask) {
     s32 i;
     i = 0;
     goto cond;
 body:
-    if ((m & (1 << i)) && gCommonSoundPlayers[i] != 0) {
+    if ((bankMask & (1 << i)) && gCommonSoundPlayers[i] != 0) {
         return 1;
     }
     i++;

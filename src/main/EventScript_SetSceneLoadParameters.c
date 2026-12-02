@@ -1,12 +1,12 @@
-#include "types.h"
+#include "save_data.h"
 
-extern u8 *SaveData_GetSceneLoadParameters(void);
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
 
-void EventScript_SetSceneLoadParameters(u8 mapEffectResourceId, u8 mapEffectSequenceRequest, u8 c, u8 d)
+void EventScript_SetSceneLoadParameters(u8 mapEffectResourceId, u8 mapEffectSequenceRequest, u8 paletteVariantSelector, u8 worldMapAreaId)
 {
-    u8 *sceneLoadParameters = SaveData_GetSceneLoadParameters();
-    sceneLoadParameters[5] = mapEffectResourceId;
-    sceneLoadParameters[7] = mapEffectSequenceRequest;
-    sceneLoadParameters[4] = c;
-    sceneLoadParameters[6] = d;
+    SaveSceneLoadParameters *sceneLoadParameters = SaveData_GetSceneLoadParameters();
+    sceneLoadParameters->mapEffectResourceId = mapEffectResourceId;
+    sceneLoadParameters->mapEffectSequenceRequest = mapEffectSequenceRequest;
+    sceneLoadParameters->paletteVariantSelector = paletteVariantSelector;
+    sceneLoadParameters->worldMapAreaId = worldMapAreaId;
 }

@@ -5,18 +5,18 @@ extern s32 SND_CountWaitingCommand(void);
 extern u32 SND_RecvCommandReply(u32);
 extern void SND_FlushCommand(u32);
 extern void SndCommand_RequestProcessing(void);
-u32 SND_AllocCommand(u32 n) {
+u32 SND_AllocCommand(u32 flags) {
     if (SndCommand_IsAvailable() == 0) return 0;
     {
-        u32 r = SndCommand_AllocFreePacket();
-        if (r != 0) return r;
+        u32 command = SndCommand_AllocFreePacket();
+        if (command != 0) return command;
     }
-    if ((n & 1) == 0) return 0;
+    if ((flags & 1) == 0) return 0;
     if (SND_CountWaitingCommand() > 0) {
         while (SND_RecvCommandReply(0) != 0) {}
         {
-            u32 r = SndCommand_AllocFreePacket();
-            if (r != 0) return r;
+            u32 command = SndCommand_AllocFreePacket();
+            if (command != 0) return command;
         }
         goto L;
     }

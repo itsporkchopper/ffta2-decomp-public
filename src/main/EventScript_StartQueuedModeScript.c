@@ -3,9 +3,9 @@ extern void EventScript_SetDefaultOriginSceneId();
 extern void EventScript_Enqueue();
 extern void PartyMenu_SetEntryMode();
 extern void EventScript_RequestQueueStart();
-void EventScript_StartQueuedModeScript(s32 a)
+void EventScript_StartQueuedModeScript(s32 mode)
 {
-    switch (a) {
+    switch (mode) {
     case 1: EventScript_SetDefaultOriginSceneId(4); EventScript_Enqueue(1); break;
     case 2: EventScript_SetDefaultOriginSceneId(5); EventScript_Enqueue(2); break;
     case 3: EventScript_SetDefaultOriginSceneId(6); EventScript_Enqueue(2); break;

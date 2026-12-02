@@ -1,21 +1,21 @@
 #include "types.h"
 
 typedef struct Buf {
-    u32 n;
-    u8 *p;
+    u32 remaining;
+    u8 *cursor;
 } Buf;
 
-void StdFormat_FillChar(Buf *b, u8 c, s32 len)
+void StdFormat_FillChar(Buf *buffer, u8 character, s32 len)
 {
     u32 i;
-    u32 n;
+    u32 fillCount;
     if (len <= 0) return;
     i = 0;
-    n = b->n;
-    if (n > len) n = len;
-    for (; i < n; i++) {
-        b->p[i] = c;
+    fillCount = buffer->remaining;
+    if (fillCount > len) fillCount = len;
+    for (; i < fillCount; i++) {
+        buffer->cursor[i] = character;
     }
-    b->n -= n;
-    b->p += len;
+    buffer->remaining -= fillCount;
+    buffer->cursor += len;
 }

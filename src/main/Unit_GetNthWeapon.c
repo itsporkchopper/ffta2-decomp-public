@@ -2,8 +2,8 @@
 #pragma opt_lifetimes off
 
 extern u32 Unit_IsTypeRange9DToA2(void *o);
-extern u16 *Unit_GetProperty(void *o, u32 k);
-extern u32 ItemData_IsWeapon(u32 a);
+extern u16 *Unit_GetProperty(void *unit, u32 k);
+extern u32 ItemData_IsWeapon(u32 itemId);
 
 u32 Unit_GetNthWeapon(void *o, s32 n)
 {

@@ -1,15 +1,12 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindowManager gObjManager;
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-struct Obj { u8 pad[0x270]; u32 fl; };
-void Obj_ClearCurrentById(s32 id)
+
+void Obj_ClearCurrentById(s32 objectId)
 {
-    Obj *o = Obj_FindById(id);
-    if (o == 0) return;
-    o->fl &= ~0x10;
-    if (o == gObjManager.cur) gObjManager.cur = 0;
+    ObjWindow *object = Obj_FindById(objectId);
+    if (object == 0) return;
+    object->controlFlags &= ~0x10;
+    if (object == gObjManager.currentObject) gObjManager.currentObject = 0;
 }

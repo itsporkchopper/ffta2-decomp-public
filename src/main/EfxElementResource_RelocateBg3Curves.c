@@ -1,20 +1,21 @@
+#include "efx_resource_node.h"
 #include "types.h"
+#include "efx_element.h"
 
-extern void EfxElementResource_RelocateBaseChannels(void);
-extern void Curve_RelocateColorTables(void *p, void *q);
-extern void Curve_RelocateVectorTables(void *p, void *q);
-extern void Curve_RelocateLinearChannelTables(void *p, void *q);
-extern void *Efx_FindResourceNodeByKeyParts(s32 a, s32 b, u32 c);
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *p, s32 a);
+extern void Curve_RelocateColorTables(void *colorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateVectorTables(void *vectorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateLinearChannelTables(void *channel, s32 k);
 
-void *EfxElementResource_RelocateBg3Curves(u8 *s, void *q)
+void *EfxElementResource_RelocateBg3Curves(EfxBg3ElementResource *s, s32 q)
 {
-    EfxElementResource_RelocateBaseChannels();
-    Curve_RelocateColorTables(s + 0x50, q);
-    Curve_RelocateVectorTables(s + 0x94, q);
-    Curve_RelocateVectorTables(s + 0xc8, q);
-    Curve_RelocateVectorTables(s + 0xfc, q);
-    Curve_RelocateLinearChannelTables(s + 0x130, q);
-    Curve_RelocateLinearChannelTables(s + 0x140, q);
-    *(void **)(s + 0x154) = Efx_FindResourceNodeByKeyParts(0, 0x5d, s[0x150]);
-    return s + 0x158;
+    EfxElementResource_RelocateBaseChannels(&s->base, q);
+    Curve_RelocateColorTables(&s->color, q);
+    Curve_RelocateVectorTables(&s->position, q);
+    Curve_RelocateVectorTables(&s->rotation, q);
+    Curve_RelocateVectorTables(&s->scale, q);
+    Curve_RelocateLinearChannelTables(&s->blendCoefficientA, q);
+    Curve_RelocateLinearChannelTables(&s->blendCoefficientB, q);
+    s->bg3Resource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x5d, s->bg3Number);
+    return s + 1;
 }

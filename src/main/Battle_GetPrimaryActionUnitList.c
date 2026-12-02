@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetPrimaryActionUnitList(u8 *a) { return *(u32 *)(a + 0x3c); }
+BattleUnitResult *Battle_GetPrimaryActionUnitList(BattleActionResult *actionResultNode) { return actionResultNode->primaryUnitResults; }

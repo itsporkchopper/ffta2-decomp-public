@@ -1,14 +1,13 @@
 #include "types.h"
+#include "unit_actor.h"
 
 extern void UnitActor_RefreshPaletteEffectMode(void *n);
 extern void UnitActor_RebuildPaletteBuffer(void *self, void *n);
 
-typedef struct ActorListNodeAccess { struct ActorListNodeAccess *next; } ActorListNodeAccess;
-
-void UnitActorManager_RebuildPaletteEffects(u8 *self)
+void UnitActorManager_RebuildPaletteEffects(UnitActorManager *self)
 {
-    ActorListNodeAccess *actor;
-    actor = *(ActorListNodeAccess **)(self + 0x25a0);
+    UnitActor *actor;
+    actor = self->activeActorHead;
     goto cond;
 body:
     UnitActor_RefreshPaletteEffectMode(actor);

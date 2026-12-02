@@ -1,0 +1,53 @@
+#ifndef PORT_GAMEPLAY_QOL_H
+#define PORT_GAMEPLAY_QOL_H
+
+#ifndef FFTA2_BUILD_FASTER_BATTLE_ANIMATIONS
+#define FFTA2_BUILD_FASTER_BATTLE_ANIMATIONS 0
+#endif
+#ifndef FFTA2_BUILD_FAST_TEXT
+#define FFTA2_BUILD_FAST_TEXT 0
+#endif
+#ifndef FFTA2_BUILD_SKIP_CUTSCENES
+#define FFTA2_BUILD_SKIP_CUTSCENES 0
+#endif
+#ifndef FFTA2_BUILD_REMEMBER_CURSOR
+#define FFTA2_BUILD_REMEMBER_CURSOR 0
+#endif
+
+void gameplay_install_player_initiative(void);
+void gameplay_install_limited_stock_protection(void);
+void gameplay_install_protect_ready_bazaar_loot(void);
+void gameplay_install_protect_rare_consumable_sales(void);
+void gameplay_install_protect_unlisted_equipment_sales(void);
+void gameplay_install_shop_consumable_top_up(void);
+void gameplay_install_double_ap(void);
+void gameplay_install_continue_ap_training(void);
+void gameplay_install_protect_dispatched_units(void);
+void gameplay_install_protect_training_units(void);
+void gameplay_install_longer_quest_deadlines(void);
+void gameplay_install_longer_quest_offers(void);
+void gameplay_install_shorter_quest_retries(void);
+void gameplay_install_preserve_optimize_abilities(void);
+void gameplay_install_optimize_for_ability_training(void);
+void gameplay_install_find_training_gear(void);
+void gameplay_install_swap_job_ability_sets(void);
+void gameplay_install_auto_advance_battle_banner(void);
+void gameplay_install_prioritize_unowned_auction_prizes(void);
+void gameplay_install_shorter_dispatches(void);
+void gameplay_install_suggest_dispatch_lead(void);
+void gameplay_install_accurate_dispatch_scoring(void);
+void gameplay_install_guard_friendly_basic_attacks(void);
+void gameplay_install_protect_last_rare_consumable(void);
+void gameplay_install_restore_target_cursor(void);
+void gameplay_install_snap_battle_cursor_to_unit(void);
+void gameplay_install_cycle_attack_targets(void);
+void gameplay_install_cycle_unplaced_deployment_units(void);
+void gameplay_install_face_nearest_enemy(void);
+void gameplay_install_faster_battle_animations(void);
+void gameplay_install_fast_text(void);
+void gameplay_install_skip_cutscenes(void);
+void gameplay_install_remember_cursor(void);
+void gameplay_install_remember_party_unit(void);
+int gameplay_cutscene_fast_forward_active(void);
+
+#endif

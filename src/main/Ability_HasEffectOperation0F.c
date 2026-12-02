@@ -1,11 +1,10 @@
-#include "types.h"
-typedef struct { u8 p0[0x11]; u8 a; u8 p1[3]; u8 b; u8 p2[3]; u8 c; u8 p3[3]; u8 d; } S;
-extern S *AbilityData_GetRecord(void);
-BOOL Ability_HasEffectOperation0F(void)
+#include "ability_data.h"
+
+BOOL Ability_HasEffectOperation0F(s32 abilityId)
 {
-    S *s = AbilityData_GetRecord();
-    if (s->a == 0xf) return 1;
-    if (s->b == 0xf) return 1;
-    if (s->c == 0xf) return 1;
-    return s->d == 0xf;
+    AbilityDataRecord *abilityData = AbilityData_GetRecord(abilityId);
+    if (abilityData->effects[0].operation == 0xf) return 1;
+    if (abilityData->effects[1].operation == 0xf) return 1;
+    if (abilityData->effects[2].operation == 0xf) return 1;
+    return abilityData->effects[3].operation == 0xf;
 }

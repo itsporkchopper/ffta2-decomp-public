@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetActionResultList(u8 *a) { return *(u32 *)(a + 0x14); }
+BattleActionResult *Battle_GetActionResultList(BattleActionList *resultListOwner) { return resultListOwner->actionResults; }

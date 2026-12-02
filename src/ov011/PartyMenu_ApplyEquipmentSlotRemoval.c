@@ -2,15 +2,15 @@
 
 typedef struct {
     u8 pad0[0x66];
-    u16 h66;
-} P6c;
+    u16 changedSlotMask;
+} PartyMenuEquipmentEntryAccess;
 
 typedef struct {
     u8 pad0[0x6c];
-    P6c *p6c;
+    PartyMenuEquipmentEntryAccess *selectedEntry;
     u8 pad70[0x5ec - 0x70];
-    u16 hec;
-} Q;
+    u16 viewCode;
+} PartyMenuEquipmentContextAccess;
 
 typedef struct {
     u8 pad0[0x44];
@@ -20,7 +20,7 @@ typedef struct {
 typedef struct Self Self;
 struct Self {
     u8 pad0[0x84];
-    Q *q;
+    PartyMenuEquipmentContextAccess *context;
     u8 pad88[0x1e8 - 0x88];
     void (*f1e8)(Self *);
     u8 pad1ec[0x21c - 0x1ec];
@@ -36,25 +36,25 @@ extern void PartyMenu_DispatchWindowCallback(Self *, u32 *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 
 void PartyMenu_ApplyEquipmentSlotRemoval(Self *self, u32 *msg) {
-    u16 buf[0x25];
-    Obj *obj = PartyMenu_GetSelectedEntry(self);
-    if (self->q->hec == 3) {
-        Unit_ClearEquipmentSlot(obj, (u8)msg[2], 1);
+    u16 wordsBeforeClear[0x25];
+    Obj *unit = PartyMenu_GetSelectedEntry(self);
+    if (self->context->viewCode == 3) {
+        Unit_ClearEquipmentSlot(unit, (u8)msg[2], 1);
     } else {
         s32 i;
-        MI_CpuCopy8(Unit_GetProperty(obj, 0x25), buf, 0x4a);
-        Unit_ClearEquipmentSlot(obj, (u8)msg[2], 0);
+        MI_CpuCopy8(Unit_GetProperty(unit, 0x25), wordsBeforeClear, 0x4a);
+        Unit_ClearEquipmentSlot(unit, (u8)msg[2], 0);
         i = 0;
         goto cond;
 body:
         {
-            u16 v = buf[i];
-            u16 old = obj->h44[i];
-            if (old != v) {
-                obj->h44[i] = v;
-                PartyMenu_ReleaseChangedEquipmentItem(self->q->p6c, (u8)i, 1);
-                self->q->p6c->h66 |= (u16)(1 << i);
-                obj->h44[i] = old;
+            u16 wordBeforeClear = wordsBeforeClear[i];
+            u16 old = unit->h44[i];
+            if (old != wordBeforeClear) {
+                unit->h44[i] = wordBeforeClear;
+                PartyMenu_ReleaseChangedEquipmentItem(self->context->selectedEntry, (u8)i, 1);
+                self->context->selectedEntry->changedSlotMask |= (u16)(1 << i);
+                unit->h44[i] = old;
             }
         }
         i++;

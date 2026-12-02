@@ -1,16 +1,13 @@
-#include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_action.h"
+#include "script_vm.h"
 
-typedef struct { s32 f0; s16 f4; } H;
-extern void *gBattleCurrentUnitAiRuntime;
-extern H *Battle_GetCurrentAiAbilityList(void *);
-extern s16 List_Count(s32);
+extern UnitAiAbilityList *Battle_GetCurrentAiAbilityList(UnitAiRuntime *aiContext);
+extern s16 List_Count(UnitAiAbilityRecord *node);
 s32 ScriptBuiltin_CountAiAbilities(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    H *h = Battle_GetCurrentAiAbilityList(gBattleCurrentUnitAiRuntime);
-    h->f4 = List_Count(h->f0);
-    vmView->f208 = h->f4;
+    ScriptVm *vmView = vmContext;
+    UnitAiAbilityList *h = Battle_GetCurrentAiAbilityList(gBattleCurrentUnitAiRuntime[0]);
+    h->linkedAbilityCount = List_Count(h->head);
+    vmView->intResult = h->linkedAbilityCount;
     return 2;
 }

@@ -1,46 +1,25 @@
-#include "types.h"
-typedef struct {
-    u8 pad[0x24];
-    u8 f24[0x63];
-    u8 viewIndex;
-    u8 pad2[0x1d6 - 0x88];
-    u8 view0ItemCount;
-    u8 pad3[0x2ec - 0x1d7];
-    u32 f0 : 1;
-    s32 f1 : 1;
-    u8 pad4[0x308 - 0x2f0];
-    u8 view2ItemCount;
-    u8 view3ItemCount;
-    u8 pad5[0x3e4 - 0x30a];
-    u8 *viewLists[4];
-    u8 viewVisibleRowCounts[4];
-} MenuWidgetActiveContentViewAccess;
-typedef struct {
-    u8 pad[0x98];
-    u16 f98;
-    u8 pad2[0x9e - 0x9a];
-    s16 columnCount;
-} MenuWidgetContentViewListAccess;
+#include "menu_widget_kinds.h"
+#include "ui_list.h"
 extern u16 gMenuWidgetContentViewElementIds[];
-extern void *UiElement_FindById(void *a, u32 b);
-extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void UiList_SetVisibleRowCount(void *a, u32 b);
-extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
-extern void UiList_SetScrollAndSelection(void *a, u32 b, u32 c, u32 d);
+extern void *UiElement_FindById(void *elementStorage, u32 elementId);
+extern void UiElement_SetVisibleWithChildren(void *element, u8 visible);
+extern void UiList_SetVisibleRowCount(void *list, u32 rowCount);
+extern void UiList_ConfigureGrid(void *list, s32 columnCount, u32 itemCount, u32 skipViewRefresh);
+extern void UiList_SetScrollAndSelection(void *listWidget, u32 firstVisibleIndex, u32 selectedIndex, u32 sendSelectionEvent);
 extern void MenuWidget_NoopContentViewUpdate(void *a, u32 b);
-extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
-extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
-extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
+extern void MenuWidget_UpdateEntryGroupDisplays(void *window, u32 displayFlag);
+extern void MenuWidget_UpdateEntryDetailMessages(void *contentWindow, u32 populateMessages);
+extern void MenuWidget_HideUnitPreviewsIfDisabled(void *window, u32 enabled);
 
-void MenuWidget_ConfigureActiveContentView(MenuWidgetActiveContentViewAccess *window) {
+void MenuWidget_ConfigureActiveContentView(MenuWidgetContentLists *window) {
     u32 viewIndex;
     u8 itemCount = 0;
-    MenuWidgetContentViewListAccess *viewList;
+    UiList *viewList;
     viewIndex = 0;
     goto cond;
 body:
     {
-        if (!(window->f1 && viewIndex == window->viewIndex)) {
+        if (!(window->viewFlags.contentViewEnabled && viewIndex == window->viewIndex)) {
         switch (viewIndex) {
         case 0:
             MenuWidget_NoopContentViewUpdate(window, 0);
@@ -55,49 +34,49 @@ body:
             MenuWidget_HideUnitPreviewsIfDisabled(window, 0);
             break;
         }
-        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, gMenuWidgetContentViewElementIds[viewIndex]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, gMenuWidgetContentViewElementIds[viewIndex]), 0);
         if (window->viewLists[viewIndex] != 0) {
-            ((MenuWidgetContentViewListAccess *)window->viewLists[viewIndex])->f98 = 0;
+            window->viewLists[viewIndex]->minimumRowCount = 0;
             UiList_SetVisibleRowCount(window->viewLists[viewIndex], 0);
         }
         }
     }
     viewIndex++;
 cond:
-    if (viewIndex < 4) goto body;
-    if (window->f1) {
+    if (viewIndex < MENU_WIDGET_CONTENT_VIEW_COUNT) goto body;
+    if (window->viewFlags.contentViewEnabled) {
         {
-            void *viewElement = UiElement_FindById((u8 *)window + 0x24, gMenuWidgetContentViewElementIds[window->viewIndex]);
-            u8 visible = window->f1 ? 1 : 0;
+            void *viewElement = UiElement_FindById(&window->object.elementStorage, gMenuWidgetContentViewElementIds[window->viewIndex]);
+            u8 visible = window->viewFlags.contentViewEnabled ? 1 : 0;
             UiElement_SetVisibleWithChildren(viewElement, visible);
         }
-        viewList = (MenuWidgetContentViewListAccess *)window->viewLists[window->viewIndex];
+        viewList = window->viewLists[window->viewIndex];
         if (viewList != 0) {
-            u32 visibleRowCount = window->f1 ? window->viewVisibleRowCounts[window->viewIndex] : 0;
-            viewList->f98 = visibleRowCount;
+            u32 visibleRowCount = window->viewFlags.contentViewEnabled ? window->viewVisibleRowCounts[window->viewIndex] : 0;
+            viewList->minimumRowCount = visibleRowCount;
             UiList_SetVisibleRowCount(viewList, visibleRowCount);
             switch (window->viewIndex) {
             case 0:
-                itemCount = window->view0ItemCount;
+                itemCount = window->stringSegmentCount;
                 break;
             case 1:
                 break;
             case 2:
-                itemCount = window->view2ItemCount;
+                itemCount = window->iconTextRowCount;
                 break;
             case 3:
-                itemCount = window->view3ItemCount;
+                itemCount = window->previewCount;
                 break;
             }
             UiList_ConfigureGrid(viewList, viewList->columnCount, itemCount, 0);
             UiList_SetScrollAndSelection(viewList, 0, 0, 0);
         }
     }
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x36), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x3c), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x47), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x4d), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x53), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x59), 0);
-    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)window + 0x24, 0x5f), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x36), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x3c), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x47), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x4d), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x53), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x59), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(&window->object.elementStorage, 0x5f), 0);
 }

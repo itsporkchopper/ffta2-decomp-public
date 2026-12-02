@@ -1,19 +1,10 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern void SpriteAnim_QueueTextureUploads(void *animation);
+extern void SpriteAnim_QueueTextureUploads(SpriteAnimation *animation);
 
-typedef struct SpriteAnimTextureUploadListLink {
-    struct SpriteAnimTextureUploadListLink *next;
-} SpriteAnimTextureUploadListLink;
-
-typedef struct {
-    u8 pad[0x5fa4];
-    SpriteAnimTextureUploadListLink *activeAnimations;
-} SpriteAnimTextureUploadManagerPrefixView;
-
-u32 SpriteAnim_QueueAllTextureUploads(SpriteAnimTextureUploadManagerPrefixView *manager)
+u32 SpriteAnim_QueueAllTextureUploads(SpriteAnimManager *manager)
 {
-    SpriteAnimTextureUploadListLink *animation = manager->activeAnimations;
+    SpriteAnimation *animation = manager->activeAnimations;
     goto c;
 b:
     SpriteAnim_QueueTextureUploads(animation);

@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { s32 m[16]; } M;
+typedef struct { s32 m[16]; } M44;
 
 #define T(j) ((s64)a0 * b->m[(j)] + (s64)a1 * b->m[4 + (j)] + (s64)a2 * b->m[8 + (j)] + (s64)a3 * b->m[12 + (j)])
 #define O(i, j) dst->m[(i) * 4 + (j)] = (s32)(T(j) >> 12)
@@ -9,10 +9,10 @@ typedef struct { s32 m[16]; } M;
 #define OB(i, j) dst->m[(i) * 4 + (j)] = (s32)(TB(j) >> 12)
 #define COL(j) c0 = b->m[(j)]; c1 = b->m[4 + (j)]; c2 = b->m[8 + (j)]; c3 = b->m[12 + (j)]
 
-void MTX_Concat44(M *a, M *b, M *r)
+void MTX_Concat44(M44 *a, M44 *b, M44 *r)
 {
-    M tmp;
-    M *dst;
+    M44 tmp;
+    M44 *dst;
     s32 a0, a1, a2, a3;
     s32 c0, c1, c2, c3;
 

@@ -1,73 +1,59 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-typedef struct { u8 pad0[0x18]; s32 a; s32 b; u32 flag; } B24;
-typedef struct { u8 pad0[0x1c]; s32 a; s32 pad; } B2;
-typedef struct { u8 pad0[0x1c]; s32 a; s32 b; u32 flag : 1; } B28;
-typedef struct {
-    u8 pad0[0x48];
-    B24 b0;
-    B24 b1;
-    B2 b2;
-    B28 b3;
-    B28 b4;
-    B28 b5;
-    B28 b6;
-} S;
-
-extern S *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 
 void AuctionSub_BeginBgResourceLoads(s32 x)
 {
-    B24 *p;
-    B2 *r;
-    B28 *q;
+    MenuGraphicsPaletteResource *p;
+    MenuGraphicsCharacterResource *r;
+    MenuGraphicsTilemapResource *q;
 
-    p = &gAuctionSub->b0;
+    p = &gAuctionSub->bgPalette;
     MI_CpuFill8(p, 0, 0x24);
-    p->a = -1;
-    p->b = 5;
-    p = &gAuctionSub->b1;
+    p->paletteOffset = -1;
+    p->heapId = 5;
+    p = &gAuctionSub->bgPaletteAlt;
     MI_CpuFill8(p, 0, 0x24);
-    p->a = -1;
-    p->b = 5;
-    gAuctionSub->b0.flag |= 1;
-    gAuctionSub->b0.b = x;
-    gAuctionSub->b1.flag |= 1;
-    gAuctionSub->b1.b = x;
-    r = &gAuctionSub->b2;
+    p->paletteOffset = -1;
+    p->heapId = 5;
+    gAuctionSub->bgPalette.flags |= 1;
+    gAuctionSub->bgPalette.heapId = x;
+    gAuctionSub->bgPaletteAlt.flags |= 1;
+    gAuctionSub->bgPaletteAlt.heapId = x;
+    r = &gAuctionSub->bgCharacters;
     MI_CpuFill8(r, 0, 0x24);
-    r->a = -1;
-    q = &gAuctionSub->b3;
+    r->characterOffset = -1;
+    q = &gAuctionSub->bg0Tilemap;
     MI_CpuFill8(q, 0, 0x28);
-    q->a = -1;
-    q->b = 5;
-    gAuctionSub->b3.flag = 1;
-    gAuctionSub->b3.b = x;
-    q = &gAuctionSub->b4;
+    q->screenOffset = -1;
+    q->heapId = 5;
+    gAuctionSub->bg0Tilemap.useHeapId = 1;
+    gAuctionSub->bg0Tilemap.heapId = x;
+    q = &gAuctionSub->bg2Tilemap;
     MI_CpuFill8(q, 0, 0x28);
-    q->a = -1;
-    q->b = 5;
-    gAuctionSub->b4.flag = 1;
-    gAuctionSub->b4.b = x;
-    q = &gAuctionSub->b5;
+    q->screenOffset = -1;
+    q->heapId = 5;
+    gAuctionSub->bg2Tilemap.useHeapId = 1;
+    gAuctionSub->bg2Tilemap.heapId = x;
+    q = &gAuctionSub->bg2DetailTilemap;
     MI_CpuFill8(q, 0, 0x28);
-    q->a = -1;
-    q->b = 5;
-    gAuctionSub->b5.flag = 1;
-    gAuctionSub->b5.b = x;
-    q = &gAuctionSub->b6;
+    q->screenOffset = -1;
+    q->heapId = 5;
+    gAuctionSub->bg2DetailTilemap.useHeapId = 1;
+    gAuctionSub->bg2DetailTilemap.heapId = x;
+    q = &gAuctionSub->bg0TilemapAlt;
     MI_CpuFill8(q, 0, 0x28);
-    q->a = -1;
-    q->b = 5;
-    gAuctionSub->b6.flag = 1;
-    gAuctionSub->b6.b = x;
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b0, 0x50, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b1, 0x57, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b2, 0x4f, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b3, 0x54, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b4, 0x55, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b5, 0x56, 2);
-    MenuGraphics_BeginResourceLoad(&gAuctionSub->b6, 0x53, 2);
+    q->screenOffset = -1;
+    q->heapId = 5;
+    gAuctionSub->bg0TilemapAlt.useHeapId = 1;
+    gAuctionSub->bg0TilemapAlt.heapId = x;
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bgPalette, 0x50, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bgPaletteAlt, 0x57, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bgCharacters, 0x4f, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bg0Tilemap, 0x54, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bg2Tilemap, 0x55, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bg2DetailTilemap, 0x56, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->bg0TilemapAlt, 0x53, 2);
 }

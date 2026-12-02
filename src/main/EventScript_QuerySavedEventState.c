@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void EventScript_GetSavedEventState();
+extern u16 EventScript_GetSavedEventState(void);
 
-void EventScript_QuerySavedEventState()
+u16 EventScript_QuerySavedEventState(void)
 {
-    EventScript_GetSavedEventState();
+    return EventScript_GetSavedEventState();
 }

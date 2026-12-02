@@ -1,0 +1,20 @@
+# Appended to shop-details at frame 4380 (row 3 of 7 selected).
+# Click row 0, click it again (A: quantity editor), click the cancel button.
+4400 dumpref 02132418 a08 2 expect:0703
+4410 pointer 100 80
+4412 pointer -
+4440 dumpref 02132418 a08 2 expect:0700
+4450 pointer 100 80
+4452 pointer -
+4500 dumpref 02132418 0 4 expect:02000000
+4510 pointer 610 352
+4512 pointer -
+4560 dumpref 02132418 0 4 expect:01000000
+# A long jump: click row 6 from row 0 in the restored list.
+4600 pointer 100 176
+4602 pointer -
+4700 dumpref 02132418 a08 2 expect:0706
+# Click the second category tab: the view steps the category there.
+4720 pointer 64 44
+4722 pointer -
+4800 dumpref 02132418 a10 4 expect:01000000

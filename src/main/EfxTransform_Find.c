@@ -1,24 +1,13 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct Node {
-    u8 pad0[0xe0];
-    u8 *resource;
-    u8 pad1[4];
-    struct Node *next;
-    u8 pad2[8];
-    u16 key;
-} Node;
-typedef struct { Node *head; } G;
-extern G *gEfxCurrentTransformList;
-
-Node *EfxTransform_Find(u32 key, u32 resourceIndex)
+EfxTransformAttachmentState *EfxTransform_Find(u32 key, u32 resourceId)
 {
-    Node *transform = gEfxCurrentTransformList->head;
+    EfxTransformAttachmentState *transform = gEfxCurrentTransformList->head;
     goto cond;
 body:
     {
-        Node *nextTransform = transform->next;
-        if (transform->key == key && *(u16 *)(transform->resource + 0x9c) == resourceIndex) return transform;
+        EfxTransformAttachmentState *nextTransform = transform->next;
+        if (transform->key == key && transform->resource->resourceId == resourceId) return transform;
         transform = nextTransform;
     }
 cond:

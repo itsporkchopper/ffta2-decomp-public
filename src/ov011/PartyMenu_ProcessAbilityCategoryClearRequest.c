@@ -1,14 +1,6 @@
 #include "types.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-    u8 pad9[2];
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} PartyMenuAbilityCategoryGridAccess;
 
 typedef struct {
     u8 pad0[0x5ec];
@@ -17,11 +9,11 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuAbilityCategoryGridAccess *listChild;
+    UiList *listChild;
     u8 pad80[4];
     PartyMenuAbilityCategoryContextAccess *context;
     u8 pad88[0x212 - 0x88];
-    u16 h212;
+    u16 messageId;
     u8 pad214[4];
     u8 *rowStorage;
 } PartyMenuAbilityCategoryClearAccess;
@@ -31,17 +23,17 @@ extern s32 Unit_PreviewEquipmentAbilityChange(u8 *, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void PartyMenu_ApplyAbilityCategoryClear(void *, s32);
 
-s32 PartyMenu_ProcessAbilityCategoryClearRequest(PartyMenuAbilityCategoryClearAccess *self, s32 n) {
-    PartyMenuAbilityCategoryGridAccess *listChild = self->listChild;
-    s32 idx;
+s32 PartyMenu_ProcessAbilityCategoryClearRequest(PartyMenuAbilityCategoryClearAccess *self, s32 message) {
+    UiList *listChild = self->listChild;
+    s32 selectedRowIndex;
     u8 *categoryRow;
     u8 *unit;
     if (listChild == 0) {
-        idx = 0;
+        selectedRowIndex = 0;
     } else {
-        idx = listChild->h9e * (listChild->ha6 + listChild->ha4) + (listChild->ha8 + listChild->ha2);
+        selectedRowIndex = listChild->columnCount * (listChild->scrollRow + listChild->cursorRow) + (listChild->scrollColumn + listChild->cursorColumn);
     }
-    categoryRow = self->rowStorage + idx * 0x94;
+    categoryRow = self->rowStorage + selectedRowIndex * 0x94;
     unit = PartyMenu_GetSelectedEntry(self);
     if (self->context->viewCode != 5) {
         return 0;
@@ -51,9 +43,9 @@ s32 PartyMenu_ProcessAbilityCategoryClearRequest(PartyMenuAbilityCategoryClearAc
         return 0;
     }
     if (*(u16 *)(categoryRow + 0x8e) == 0x64 && Unit_PreviewEquipmentAbilityChange(unit, 0) != 0) {
-        self->h212 = 0xcb26;
+        self->messageId = 0xcb26;
         return 1;
     }
-    PartyMenu_ApplyAbilityCategoryClear(self, n);
+    PartyMenu_ApplyAbilityCategoryClear(self, message);
     return 0;
 }

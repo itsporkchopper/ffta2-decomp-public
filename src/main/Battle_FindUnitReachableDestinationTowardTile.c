@@ -1,37 +1,37 @@
-#include "types.h"
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0xc0]; void *c0; } Q;
+extern BattleContext *Battle_GetContext(void);
+extern UnitActor *UnitActor_FindByUnit(u8 *actorManager, u32 unit);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern s32 BattleSlot_GetProperty(u32 battleSlot, u32 propertyId);
+extern void UnitActor_GetBattleSlotPosition(UnitActor *unitActor, u8 *tileXOut, u8 *tileYOut);
+extern s32 Battle_FindTileSearchDestinationAlongPath(void *tileSearchRequest, u32 x, u32 y, u8 *destinationXOut, u8 *destinationYOut, u16 searchNodeValueLimit);
+extern s32 Battle_IsActorTileAllowedBySearchAndObjects(UnitActor *unitActor, u32 tileX, u32 tileY, u16 searchNodeValueLimit);
 
-extern u8 *Battle_GetContext(void);
-extern Q *UnitActor_FindByUnit(u8 *p, u32 a);
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern s32 BattleSlot_GetProperty(u32 a, u32 b);
-extern void UnitActor_GetBattleSlotPosition(Q *q, u8 *d, u8 *e);
-extern s32 Battle_FindTileSearchDestinationAlongPath(void *c0, u32 b, u32 c, u8 *d, u8 *e, u16 n);
-extern s32 Battle_IsActorTileAllowedBySearchAndObjects(Q *q, u32 a, u32 b, u16 n);
-
-s32 Battle_FindUnitReachableDestinationTowardTile(u32 *a, u32 b, u32 c, u8 *d, u8 *e)
+s32 Battle_FindUnitReachableDestinationTowardTile(UnitAiRuntime *aiRuntime, u32 targetTileX, u32 targetTileY, u8 *destinationXOut, u8 *destinationYOut)
 {
-    s32 r;
-    Q *q;
-    s32 n;
-    q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, *a);
-    n = BattleSlot_GetProperty(Unit_GetProperty(*a, 1), 0x34);
-    r = 0;
-    if (q->c0 == 0) {
-        UnitActor_GetBattleSlotPosition(q, d, e);
-        r = 1;
+    s32 destinationFound;
+    UnitActor *unitActor;
+    s32 searchNodeValueLimit;
+    unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, aiRuntime->actingUnit);
+    searchNodeValueLimit = BattleSlot_GetProperty(Unit_GetProperty(aiRuntime->actingUnit, 1), 0x34);
+    destinationFound = 0;
+    if (unitActor->tileSearchRequest == 0) {
+        UnitActor_GetBattleSlotPosition(unitActor, destinationXOut, destinationYOut);
+        destinationFound = 1;
         goto done;
     }
     goto cond;
 body:
-    r = Battle_FindTileSearchDestinationAlongPath(q->c0, b, c, d, e, n);
-    if (r != 0 && Battle_IsActorTileAllowedBySearchAndObjects(q, d[0], e[0], n) != 0) {
+    destinationFound = Battle_FindTileSearchDestinationAlongPath(unitActor->tileSearchRequest, targetTileX, targetTileY, destinationXOut, destinationYOut, searchNodeValueLimit);
+    if (destinationFound != 0 && Battle_IsActorTileAllowedBySearchAndObjects(unitActor, destinationXOut[0], destinationYOut[0], searchNodeValueLimit) != 0) {
         goto done;
     }
-    n--;
+    searchNodeValueLimit--;
 cond:
-    if (n >= 0) goto body;
+    if (searchNodeValueLimit >= 0) goto body;
 done:
-    return r;
+    return destinationFound;
 }

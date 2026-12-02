@@ -1,19 +1,19 @@
 #include "types.h"
 
-typedef struct { s32 x, y, z; } V3;
-extern void VEC_Mag(V3 *);
+typedef struct { s32 x, y, z; } VecFx32;
+extern s32 VEC_Mag(VecFx32 *vector);
 
-void Vec3_CalculateMagnitude(V3 *p)
+s32 Vec3_CalculateMagnitude(VecFx32 *vector)
 {
-    V3 t;
-    s32 a;
-    s32 b;
-    s32 c;
-    a = p->x;
-    c = p->z;
-    b = p->y;
-    t.x = a;
-    t.y = b;
-    t.z = c;
-    VEC_Mag(&t);
+    VecFx32 vectorCopy;
+    s32 x;
+    s32 y;
+    s32 z;
+    x = vector->x;
+    z = vector->z;
+    y = vector->y;
+    vectorCopy.x = x;
+    vectorCopy.y = y;
+    vectorCopy.z = z;
+    return VEC_Mag(&vectorCopy);
 }

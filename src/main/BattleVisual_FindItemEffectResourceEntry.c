@@ -6,12 +6,12 @@ typedef struct { s32 entryCount; ItemEffectEntryAccess entries[1]; } ItemEffectT
 
 void *BattleVisual_FindItemEffectResourceEntry(u32 id, ItemEffectTableAccess *resourceTable)
 {
-    s32 i = 0;
+    s32 itemEffectEntryIndex = 0;
     goto cond;
 body:
-    if (id == resourceTable->entries[i].itemId) return &resourceTable->entries[i];
-    i++;
+    if (id == resourceTable->entries[itemEffectEntryIndex].itemId) return &resourceTable->entries[itemEffectEntryIndex];
+    itemEffectEntryIndex++;
 cond:
-    if (i < ((volatile ItemEffectTableAccess *)resourceTable)->entryCount) goto body;
+    if (itemEffectEntryIndex < ((volatile ItemEffectTableAccess *)resourceTable)->entryCount) goto body;
     return 0;
 }

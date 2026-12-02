@@ -1,0 +1,15 @@
+# fixture: clan-report
+# Appended to the clan-report fixture at frame 5250 (the grid, cell 0
+# selected). Click cell 1 (Right: the grid's selected cell, GRID+0x704 at
+# 0x021e81e4 in this run, becomes 1), click cell 0 (Left), click it again
+# (A: its sheet, flow state 0x13).
+5250 dump 021e81e4 2 expect:0000
+5260 pointer 60 56
+5262 pointer -
+5350 dump 021e81e4 2 expect:0100
+5360 pointer 40 56
+5362 pointer -
+5450 dump 021e81e4 2 expect:0000
+5460 pointer 40 56
+5462 pointer -
+5600 dumpref 02132400 7c 1 expect:13

@@ -1,12 +1,10 @@
-#include "types.h"
-typedef struct { u8 n; u8 pad[3]; u8 *sprites; } E;
-typedef struct { u32 f0; u8 *f4; u32 listCount; E *lists; u32 f10, textureByteCount; u8 *textureData; s32 textureOffset; u32 f20; u32 f24; } O;
-extern void *GraphicsHeap_ResolveVramAddress(u32 a, s32 b);
-extern void Heap_FreeById(u32 a, s32 *p);
+#include "menu_graphics_resource.h"
+extern void *GraphicsHeap_ResolveVramAddress(u32 heapIndex, s32 byteOffset);
+extern void Heap_FreeById(u32 heapIndex, s32 *address);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void ResourceHeap_Free(u32 a, void *p);
-extern void Mem_FreeThunk(u8 *p);
-void MenuGraphics_ReleaseSprites(O *spriteResource, s32 clearVram)
+extern void ResourceHeap_Free(u32 heapId, void *address);
+extern void Mem_FreeThunk(u8 *ptr);
+void MenuGraphics_ReleaseSprites(MenuGraphicsSpriteResource *spriteResource, s32 clearVram)
 {
     u32 listIndex;
     u32 byteCount;

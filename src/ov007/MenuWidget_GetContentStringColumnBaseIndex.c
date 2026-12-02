@@ -1,17 +1,17 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-u32 MenuWidget_GetContentStringColumnBaseIndex(u8 *a)
+u32 MenuWidget_GetContentStringColumnBaseIndex(MenuWidgetContentLists *window)
 {
     s16 *p;
-    if (a == 0) {
+    if (window == 0) {
         return 0;
     }
-    p = *(s16 **)(a + 0x3e4);
+    p = (s16 *)window->stringList;
     if (p == 0) {
         return 0;
     }
     if (p != 0) {
-        p = (s16 *)(p[0x9e / 2] * p[0xa6 / 2] + (p[0xa8 / 2] + p[0xa2 / 2]));
+        p = (s16 *)(((UiList *)p)->columnCount * ((UiList *)p)->scrollRow + (((UiList *)p)->scrollColumn + ((UiList *)p)->cursorColumn));
     }
     return (u8)(u32)p;
 }

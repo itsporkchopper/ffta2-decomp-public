@@ -1,17 +1,16 @@
 #include "types.h"
-typedef struct { s32 a, b, c, d; } V;
-typedef struct { u8 pad0[8]; void *transformMatrix; u8 pad1[0x34]; V localPosition; V currentPosition; u8 pad2[0x26c - 0x60]; s32 f26c; } O;
-extern void Vec3_AddTo(V *v, V *w);
-extern void Mtx_SetCurrent(void);
-extern void Mtx_TransformPoint(V *a, V *b);
-void EfxElement_RefreshTransformedPosition(O *element)
+#include "efx_element.h"
+extern void Vec3_AddTo(EfxElementVec4 *destination, EfxElementVec4 *addend);
+extern void Mtx_SetCurrent(void *source);
+extern void Mtx_TransformPoint(EfxElementVec4 *sourcePoint, EfxElementVec4 *pointOut);
+void EfxElement_RefreshTransformedPosition(EfxOrthographicElement *element)
 {
-    V transformedPosition = {0, 0, 0, 0};
-    Vec3_AddTo(&transformedPosition, (V *)((u8 *)element + 0x40));
-    if (element->transformMatrix != 0) {
-        Mtx_SetCurrent();
+    EfxElementVec4 transformedPosition = {0, 0, 0, 0};
+    Vec3_AddTo(&transformedPosition, &element->base.localPosition);
+    if (element->base.transformMatrix != 0) {
+        Mtx_SetCurrent(element->base.transformMatrix);
         Mtx_TransformPoint(&transformedPosition, &transformedPosition);
     }
-    element->currentPosition = transformedPosition;
-    element->f26c = 0x1000;
+    element->base.currentPosition = transformedPosition;
+    element->unk_26c = 0x1000;
 }

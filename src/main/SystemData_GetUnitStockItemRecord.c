@@ -1,10 +1,8 @@
-#include "types.h"
+#include "item_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetUnitStockItemRecord(s32 idx)
+UnitStockItemRecord *SystemData_GetUnitStockItemRecord(s32 idx)
 {
-    u8 *t = SystemData_GetTable(24);
+    UnitStockItemRecord *t = SystemData_GetTable(SYSTEM_DATA_UNIT_STOCK_ITEM);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetUnitStockItemRecord(s32 idx)
     } else if (idx > 120) {
         idx = 120;
     }
-    return t + (idx) * 8;
+    return &t[idx];
 }

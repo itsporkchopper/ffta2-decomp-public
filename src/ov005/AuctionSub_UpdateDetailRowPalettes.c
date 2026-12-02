@@ -1,44 +1,45 @@
-#include "types.h"
+#include "auction_sub_state.h"
+#include "save_data.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-extern u8 *gAuctionSub;
-extern u8 *Auction_GetSavedState(void);
+extern AuctionSubState *gAuctionSub;
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
-extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
+extern u32 Auction_TestMappedAssignmentGroupFlag(u32 groupOrAssignmentSelector);
 extern s32 Auction_GetAssignedBidder(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 
-void AuctionSub_UpdateDetailRowPalettes(s32 flag)
+void AuctionSub_UpdateDetailRowPalettes(s32 forceBidderCheck)
 {
     s32 i;
-    u8 *g;
-    void *buf;
-    s32 n;
-    s32 pal;
-    s32 x;
-    s32 w;
-    u8 *q;
-    s32 c;
-    u8 *r;
-    g = gAuctionSub;
-    q = Auction_GetSavedState();
-    n = 0;
-    buf = *(void **)(g + 0xcc);
-    w = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
-    i = n;
+    AuctionSubState *auctionSub;
+    void *tilemapData;
+    s32 row;
+    s32 palette;
+    s32 mappedGroupFlag;
+    s32 flagMaskOne;
+    SaveAuctionState *savedState;
+    s32 lineupEntry;
+    SaveAuctionState *lineupBase;
+    auctionSub = gAuctionSub;
+    savedState = Auction_GetSavedState();
+    row = 0;
+    tilemapData = auctionSub->bg0Tilemap.tilemapData;
+    flagMaskOne = AuctionSub_GetCurrentAssignmentGroupFlagMaskOne();
+    i = row;
     goto cond;
 body:
-    r = q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
-    c = *(s8 *)(r + 0x74 + i);
-    if (c != 0) {
-        pal = 8;
-        x = Auction_TestMappedAssignmentGroupFlag(c);
-        if (w == 0 || x != 0 || flag != 0) {
-            if (Auction_GetAssignedBidder(c) == 0x20) pal = 9;
+    lineupBase = (SaveAuctionState *)((u8 *)savedState + gAuctionSub->assignmentGroupIndex * 5);
+    lineupEntry = lineupBase->groupLineupAreaIds[0][i];
+    if (lineupEntry != 0) {
+        palette = 8;
+        mappedGroupFlag = Auction_TestMappedAssignmentGroupFlag(lineupEntry);
+        if (flagMaskOne == 0 || mappedGroupFlag != 0 || forceBidderCheck != 0) {
+            if (Auction_GetAssignedBidder(lineupEntry) == 0x20) palette = 9;
         }
-        AuctionSub_SetDetailRowPalette(buf, n, pal);
-        n++;
+        AuctionSub_SetDetailRowPalette(tilemapData, row, palette);
+        row++;
     }
     i++;
 cond:

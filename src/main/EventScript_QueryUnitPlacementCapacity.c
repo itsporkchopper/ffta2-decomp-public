@@ -1,8 +1,8 @@
 #include "types.h"
-extern s32 Battle_HasUnitPlacementCapacity(s32 a);
-s32 EventScript_QueryUnitPlacementCapacity(s32 a)
+extern s32 Battle_HasUnitPlacementCapacity(s32 placementCapacity);
+s32 EventScript_QueryUnitPlacementCapacity(s32 placementCapacity)
 {
-    s32 r = 0;
-    if (Battle_HasUnitPlacementCapacity((s16)a) != 0) r = 1;
-    return r;
+    s32 hasPlacementCapacity = 0;
+    if (Battle_HasUnitPlacementCapacity((s16)placementCapacity) != 0) hasPlacementCapacity = 1;
+    return hasPlacementCapacity;
 }

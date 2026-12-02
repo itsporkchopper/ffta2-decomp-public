@@ -11,22 +11,6 @@ src/ov000/Graphics_CompareCommandSortKeysAscending.c:
     complete
     .text       start:0x01ffad30 end:0x01ffad40
 
-src/ov000/Graphics_SortCommandLists.c:
-    complete
-    .text       start:0x01ffad40 end:0x01ffada4
-
-src/ov000/Graphics_AdvancePolygonId.c:
-    complete
-    .text       start:0x01ffcf68 end:0x01ffcf98
-
-src/ov000/Graphics_GetDepthScaledViewMatrix.c:
-    complete
-    .text       start:0x01ffd03c end:0x01ffd048
-
-src/ov000/Graphics_SetToonTableEntry.c:
-    complete
-    .text       start:0x01ffd048 end:0x01ffd05c
-
 src/ov000/Graphics_SetForcedPolygonFogEnabled.c:
     complete
     .text       start:0x01ffd05c end:0x01ffd06c
@@ -35,57 +19,13 @@ src/ov000/Mtx_BuildFromRotation.c:
     complete
     .text       start:0x01ffe028 end:0x01ffe0d8
 
-src/ov000/Rand_SeedLcg.c:
-    complete
-    .text       start:0x01ffe318 end:0x01ffe35c
-
 src/ov000/Vec3_MultiplyIntegerInPlace.c:
     complete
     .text       start:0x01ffe41c end:0x01ffe444
 
-src/ov000/Graphics_SetCurrentTransformWithPostMatrix.c:
-    complete
-    .text       start:0x01ffd23c end:0x01ffd268
-
-src/ov000/Mtx_SetCurrent.c:
-    complete
-    .text       start:0x01ffd224 end:0x01ffd23c
-
-src/ov000/Graphics_SetCurrentTransformMatrix.c:
-    complete
-    .text       start:0x01ffd284 end:0x01ffd29c
-
-src/ov000/Graphics_CopyCurrentTransformMatrix.c:
-    complete
-    .text       start:0x01ffd268 end:0x01ffd284
-
-src/ov000/Graphics_GetProjectionMatrix.c:
-    complete
-    .text       start:0x01ffcf98 end:0x01ffd03c
-
 src/ov000/Graphics_SetMapRelativeViewMatrix.c:
     complete
     .text       start:0x01ffd06c end:0x01ffd158
-
-src/ov000/Graphics_AppendCommandRecord.c:
-    complete
-    .text       start:0x01ffaecc end:0x01ffaf1c
-
-src/ov000/Graphics_AppendTypedCommandRecord.c:
-    complete
-    .text       start:0x01ffaf1c end:0x01ffaf78
-
-src/ov000/Graphics_ReleaseCommandContext.c:
-    complete
-    .text       start:0x01ffb324 end:0x01ffb390
-
-src/ov000/Graphics_SubmitAndResetCommands.c:
-    complete
-    .text       start:0x01ffb390 end:0x01ffb3ec
-
-src/ov000/Graphics_StoreNormalizedViewColumns.c:
-    complete
-    .text       start:0x01ffb3ec end:0x01ffb4cc
 
 src/ov000/Vec3_AddTo.c:
     complete
@@ -114,34 +54,6 @@ src/ov000/Curve_RelocateChannelTables.c:
 src/ov000/Curve_RelocateVectorTables.c:
     complete
     .text       start:0x01fff638 end:0x01fff668
-
-src/ov000/Graphics_GetNormalizedFirstColumn.c:
-    complete
-    .text       start:0x01ffb4cc end:0x01ffb4d8
-
-src/ov000/Graphics_GetNormalizedSecondColumn.c:
-    complete
-    .text       start:0x01ffb4d8 end:0x01ffb4e4
-
-src/ov000/Graphics_GetNormalizedThirdColumn.c:
-    complete
-    .text       start:0x01ffb4e4 end:0x01ffb4f0
-
-src/ov000/GraphicsTransferQueue_FreeDeferredSourcesTask.c:
-    complete
-    .text       start:0x01ffb4f0 end:0x01ffb4fc
-
-src/ov000/Graphics_GetBufferSwapPending.c:
-    complete
-    .text       start:0x01ffb4fc end:0x01ffb50c
-
-src/ov000/Graphics_SetBufferSwapPending.c:
-    complete
-    .text       start:0x01ffb50c end:0x01ffb51c
-
-src/ov000/Graphics_RequestBufferSwap.c:
-    complete
-    .text       start:0x01ffb51c end:0x01ffb53c
 
 src/ov000/Color_MultiplyRgbaBytes.c:
     complete
@@ -239,21 +151,9 @@ src/ov000/Vec3_NormalizeWithZeroW.c:
     complete
     .text       start:0x01ffe4d8 end:0x01ffe528
 
-src/ov000/Graphics_QueueSolidFourVertexPrimitive.c:
-    complete
-    .text       start:0x01ffc76c end:0x01ffcab4
-
 src/ov000/Curve_EvaluateTrack.c:
     complete
     .text       start:0x01fff070 end:0x01fff110
-
-src/ov000/Rand_NextBelowForEffects.c:
-    complete
-    .text       start:0x01ffe35c end:0x01ffe3bc
-
-src/ov000/Rand_NextBelow.c:
-    complete
-    .text       start:0x01ffe3bc end:0x01ffe41c
 
 src/ov000/Vec3_CrossProductFx32.c:
     complete
@@ -283,46 +183,34 @@ src/ov000/Mtx_BuildRotationZYX.c:
     complete
     .text       start:0x01ffd46c end:0x01ffd76c
 
-src/ov000/Graphics_SortAndSubmitCommandLists.c:
-    complete
-    .text       start:0x01ffada4 end:0x01ffaecc
-
-src/ov000/Graphics_InitializeCommandContext.c:
-    complete
-    .text       start:0x01ffaf78 end:0x01ffb324
-
-src/ov000/Graphics_QueueMapRelativeTexturedTriangle.c:
-    complete
-    .text       start:0x01ffc3f8 end:0x01ffc76c
-
-src/ov000/Graphics_QueueTexturedFourVertexPrimitive.c:
-    complete
-    .text       start:0x01ffcab4 end:0x01ffcf68
-
-src/ov000/Graphics_QueueOrthographicTexturedQuadWithRectExclusions.c:
-    complete
-    .text       start:0x01ffbfac end:0x01ffc3f8
-
 src/ov000/Graphics_SetProjectionOffsetViewMatrix.c:
     complete
     .text       start:0x01ffd158 end:0x01ffd224
-
-src/ov000/Graphics_QueueOrthographicTexturedQuad.c:
-    complete
-    .text       start:0x01ffbbf8 end:0x01ffbfac
 
 src/ov000/Vec3_EvaluateQuadraticBSplineFx32.c:
     complete
     .text       start:0x01ffe198 end:0x01ffe318
 
-src/ov000/Graphics_QueueVertexColoredTexturedQuad.c:
+src/ov000/GraphicsCommandViewVectors.c:
     complete
-    .text       start:0x01ffb53c end:0x01ffb8bc
+    .rodata     start:0x01fffd04 end:0x01fffd34
 
-src/ov000/Graphics_QueueTexturedQuadWithMatrix43.c:
+src/ov000/GraphicsQuadDepthOffsets.c:
     complete
-    .text       start:0x01ffb8bc end:0x01ffbbf8
+    .rodata     start:0x01fffd34 end:0x01fffd54
 
-src/ov000/Mtx_TransformPoint.c:
+src/ov000/GraphicsRelativeViewVectors.c:
     complete
-    .text       start:0x01ffd29c end:0x01ffd364
+    .rodata     start:0x01fffd54 end:0x01fffd84
+
+src/ov000/GraphicsCommandPrimitiveQueueRuntime.c:
+    complete
+    .text       start:0x01ffad40 end:0x01ffd05c
+
+src/ov000/CurrentTransformMatrixRuntime.c:
+    complete
+    .text       start:0x01ffd224 end:0x01ffd364
+
+src/ov000/RandLcgRuntime.c:
+    complete
+    .text       start:0x01ffe318 end:0x01ffe41c

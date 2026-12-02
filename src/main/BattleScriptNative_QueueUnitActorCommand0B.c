@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 extern const char gBattleScriptNativeQueueUnitActorCommand0BArgumentFormat[];
 extern void UnitActor_QueueCommand0BByUnit(s32, s32);
 s32 BattleScriptNative_QueueUnitActorCommand0B(void *vm, u32 functionId)

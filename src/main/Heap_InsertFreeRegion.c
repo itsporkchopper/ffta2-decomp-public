@@ -3,7 +3,7 @@
 typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
 typedef struct L { N *head; } L;
 
-extern void Pool_FreeEntry(void *p, N *n);
+extern void Pool_FreeEntry(void *pool, N *n);
 extern void DList_Remove(N *n, L *l);
 extern void DList_Append(N *n, L *l);
 

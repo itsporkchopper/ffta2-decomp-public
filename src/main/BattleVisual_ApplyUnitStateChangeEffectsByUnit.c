@@ -1,14 +1,14 @@
 #include "types.h"
-typedef struct { s32 f0; s32 f4; } L;
+typedef struct { s32 scaledAnimationSwitchRequested; s32 paletteDesaturationUpdateRequested; } StateChangeEffectFlags;
 extern void *Battle_GetContext(void);
-extern s32 BattleVisual_ApplyUnitStateChangeEffects(void *, s32, s32, s32, s32, s32, s32, s32, u16, s32, s32, L *);
+extern s32 BattleVisual_ApplyUnitStateChangeEffects(void *, s32, s32, s32, s32, s32, s32, s32, u16, s32, s32, StateChangeEffectFlags *);
 extern void UnitActor_QueuePaletteOverrideUpdateByUnit(s32);
 extern void UnitActor_QueueSoundEffectByUnit(s32, s32, s32);
-s32 BattleVisual_ApplyUnitStateChangeEffectsByUnit(s32 a, s32 b, s32 c, s32 d, s32 p4, s32 p5, s32 p6, u16 p7, s32 p8, s32 p9)
+s32 BattleVisual_ApplyUnitStateChangeEffectsByUnit(s32 unit, s32 referenceUnit, s32 unitFlagAdditionBits, s32 unitFlagRemovalBits, s32 stepFlags, s32 operationOutcomeFlags, s32 p6, u16 animationId, s32 p8, s32 createSingleTargetEffect)
 {
-    L l;
-    s32 r = BattleVisual_ApplyUnitStateChangeEffects(Battle_GetContext(), a, b, c, d, p4, p5, p6, p7, p8, p9, &l);
-    if (l.f4 != 0) UnitActor_QueuePaletteOverrideUpdateByUnit(a);
-    if (l.f0 != 0) UnitActor_QueueSoundEffectByUnit(a, 0x4f, 0x18);
-    return r;
+    StateChangeEffectFlags stateChangeFlags;
+    s32 fadeRequestIssued = BattleVisual_ApplyUnitStateChangeEffects(Battle_GetContext(), unit, referenceUnit, unitFlagAdditionBits, unitFlagRemovalBits, stepFlags, operationOutcomeFlags, p6, animationId, p8, createSingleTargetEffect, &stateChangeFlags);
+    if (stateChangeFlags.paletteDesaturationUpdateRequested != 0) UnitActor_QueuePaletteOverrideUpdateByUnit(unit);
+    if (stateChangeFlags.scaledAnimationSwitchRequested != 0) UnitActor_QueueSoundEffectByUnit(unit, 0x4f, 0x18);
+    return fadeRequestIssued;
 }

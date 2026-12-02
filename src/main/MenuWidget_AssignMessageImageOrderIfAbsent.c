@@ -1,23 +1,23 @@
 #include "types.h"
-extern u8 *MenuWidget_GetMessageImageOrderStorage(u32 id);
-s32 MenuWidget_AssignMessageImageOrderIfAbsent(u32 id)
+extern u8 *MenuWidget_GetMessageImageOrderStorage(u32 messageImageId);
+s32 MenuWidget_AssignMessageImageOrderIfAbsent(u32 messageImageId)
 {
     u32 i;
     u32 mx;
-    u8 *p;
+    u8 *messageImageOrderStorage;
     i = mx = 0;
     goto cond;
 body:
     {
-        u32 v = *MenuWidget_GetMessageImageOrderStorage((u16)i);
+        u32 order = *MenuWidget_GetMessageImageOrderStorage((u16)i);
         i++;
-        if (v > mx) mx = v;
+        if (order > mx) mx = order;
     }
 cond:
     if ((s32)i < 0x80) goto body;
     if (mx < 0xff) mx = (u8)(mx + 1);
-    p = MenuWidget_GetMessageImageOrderStorage(id);
-    if (*p != 0) return 0;
-    *p = mx;
+    messageImageOrderStorage = MenuWidget_GetMessageImageOrderStorage(messageImageId);
+    if (*messageImageOrderStorage != 0) return 0;
+    *messageImageOrderStorage = mx;
     return 1;
 }

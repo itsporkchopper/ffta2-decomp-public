@@ -1,10 +1,10 @@
 #include "types.h"
-extern s32 EfxElement_UpdateCommonState(void *o);
-extern void EfxElement_RefreshTransformedPosition(void *o);
-s32 EfxElement_UpdateWithTransformedPosition(void *o)
+#include "efx_element.h"
+extern void EfxElement_RefreshTransformedPosition(EfxOrthographicElement *element);
+s32 EfxElement_UpdateWithTransformedPosition(EfxOrthographicElement *element, struct EfxNode *node, s32 evaluationIncrementFx12)
 {
-    s32 r = EfxElement_UpdateCommonState(o);
-    if (r == 0) return r;
-    EfxElement_RefreshTransformedPosition(o);
-    return r;
+    s32 commonStateResult = EfxElement_UpdateCommonState(&element->base, node, evaluationIncrementFx12);
+    if (commonStateResult == 0) return commonStateResult;
+    EfxElement_RefreshTransformedPosition(element);
+    return commonStateResult;
 }

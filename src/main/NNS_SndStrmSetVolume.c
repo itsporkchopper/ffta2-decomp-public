@@ -1,18 +1,17 @@
-#include "types.h"
-typedef struct E { u32 a; u32 b; } E;
-typedef struct S { u8 pad[0x3c]; s32 f3c; s32 f40; s32 f44; s32 f48; u8 f4c[1]; } S;
-extern E gNnsStreamChannels[];
-extern u32 SND_CalcChannelVolume(s32 a);
+#include "nns_sound_stream_channels.h"
+
+typedef struct SndStreamView { u8 pad[0x3c]; s32 volume; s32 f40; s32 f44; s32 channelCount; u8 channelIndices[1]; } SndStreamView;
+extern u16 SND_CalcChannelVolume(s32 channelDecibels);
 extern void SND_SetChannelVolume(u32 a, u32 b, u32 c);
-void NNS_SndStrmSetVolume(S *s, s32 v)
+void NNS_SndStrmSetVolume(SndStreamView *stream, s32 volume)
 {
-    u32 ch;
+    u32 channelIndex;
     s32 i;
-    s->f3c = v;
-    for (i = 0; i < s->f48; i++) {
-        s32 r;
-        ch = s->f4c[i];
-        r = SND_CalcChannelVolume(s->f3c + gNnsStreamChannels[ch].b);
-        SND_SetChannelVolume(1 << ch, r & 0xff, r >> 8);
+    stream->volume = volume;
+    for (i = 0; i < stream->channelCount; i++) {
+        s32 channelVolume;
+        channelIndex = stream->channelIndices[i];
+        channelVolume = SND_CalcChannelVolume(stream->volume + gNnsStreamChannels[channelIndex].volumeOffset);
+        SND_SetChannelVolume(1 << channelIndex, channelVolume & 0xff, channelVolume >> 8);
     }
 }

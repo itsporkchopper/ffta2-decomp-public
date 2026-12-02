@@ -17,19 +17,19 @@ typedef struct {
     u32 active : 1;
     u32 ownsArchiveData : 1;
     u32 f6 : 1;
-} S;
+} SndPlayerView;
 
-extern S gSndPlayers[];
+extern SndPlayerView gSndPlayers[];
 
-extern S *SndPlayer_ResetVolume(u32);
+extern SndPlayerView *SndPlayer_ResetVolume(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void NNS_SndHandleInit(void *);
 
-S *SndPlayer_CopyArchiveView(u32 destinationSlot, u32 sourceSlot)
+SndPlayerView *SndPlayer_CopyArchiveView(u32 destinationSlot, u32 sourceSlot)
 {
-    S *sourcePlayer = SndPlayer_ResetVolume(sourceSlot);
-    S *destinationPlayer;
+    SndPlayerView *sourcePlayer = SndPlayer_ResetVolume(sourceSlot);
+    SndPlayerView *destinationPlayer;
     MI_CpuFill8(SndPlayer_ResetVolume(destinationSlot), 0, 0xc4);
     destinationPlayer = SndPlayer_ResetVolume(destinationSlot);
     destinationPlayer->reservedSlotCount = 1;

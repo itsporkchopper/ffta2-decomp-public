@@ -1,5 +1,5 @@
 #include "types.h"
-extern u16 Color_PulseTint(u16 c, s32 x);
+extern u16 Color_PulseTint(u16 sourceColor, s32 x);
 void Palette_PulseTint(u16 *dst, u16 *src, s32 colorCount, s32 tintColor)
 {
     s32 i = 0;

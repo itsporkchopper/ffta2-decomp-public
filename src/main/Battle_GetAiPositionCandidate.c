@@ -1,11 +1,9 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[0x1084]; s32 n; u32 e[1][2]; } L;
-
-u32 *Battle_GetAiPositionCandidate(L *l, s32 i)
+UnitAiPositionCandidate *Battle_GetAiPositionCandidate(UnitAiRuntime *aiRuntime, s32 candidateIndex)
 {
-    if (l->n <= i) {
+    if (aiRuntime->positionCandidateCount <= candidateIndex) {
         return 0;
     }
-    return l->e[i];
+    return &aiRuntime->positionCandidates[candidateIndex];
 }

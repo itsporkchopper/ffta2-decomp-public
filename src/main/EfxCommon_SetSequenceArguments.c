@@ -7,19 +7,19 @@ typedef struct {
 } X;
 
 typedef struct {
-    u32 f0;
+    u32 handle;
     u32 f4;
-    X *f8;
-} P;
+    X *instance;
+} EfxCommonHandleEntryView;
 
-extern P *EfxCommon_FindHandleEntry(u32);
+extern EfxCommonHandleEntryView *EfxCommon_FindHandleEntry(u32);
 
-void EfxCommon_SetSequenceArguments(u32 a, u8 b, u8 c)
+void EfxCommon_SetSequenceArguments(u32 handle, u8 b, u8 c)
 {
-    P *p = EfxCommon_FindHandleEntry(a);
+    EfxCommonHandleEntryView *entry = EfxCommon_FindHandleEntry(handle);
 
-    if (p != 0 && p->f8 != 0) {
-        p->f8->b21c = b;
-        p->f8->b21d = c;
+    if (entry != 0 && entry->instance != 0) {
+        entry->instance->b21c = b;
+        entry->instance->b21d = c;
     }
 }

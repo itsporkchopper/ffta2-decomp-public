@@ -1,29 +1,29 @@
 #include "types.h"
-typedef struct Nd { struct Nd *next; u32 f4, f8; u32 fc; u32 f10; } Nd;
-typedef struct { u8 pad[0x74]; Nd *f74; Nd *f78; Nd *f7c; } O;
-extern Nd *List_Remove(Nd *l, Nd *n);
-extern void UnitActorManager_ReleaseProjectionAnimationCacheEntries(void *a, u32 b);
-extern void SpriteAnim_Release(u32 a, u32 b);
-extern void MI_CpuFill8(void *a, s32 b, s32 c);
+#include "sprite_resource.h"
+#include "unit_actor.h"
+extern UnitActorAnimationCacheEntry *List_Remove(UnitActorAnimationCacheEntry *head, UnitActorAnimationCacheEntry *node);
+extern void UnitActorManager_ReleaseProjectionAnimationCacheEntries(UnitActorManager *actorManager, u32 animationId);
+extern void SpriteAnim_Release(u32 manager, SpriteAnimation *animation);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 
-s32 UnitActor_TryReleaseAnimationCacheForNonzeroMode(u8 *a, O *o)
+s32 UnitActor_TryReleaseAnimationCacheForNonzeroMode(UnitActorManager *actorManager, UnitActor *actor)
 {
-    Nd *n = o->f7c;
-    Nd *r;
+    UnitActorAnimationCacheEntry *entry = actor->animationCacheList1;
+    UnitActorAnimationCacheEntry *releasedEntry;
     goto c1;
 b1:
-    if (n == (Nd *)o->f74) return 0;
-    n = n->next;
+    if (entry == actor->animationEntry) return 0;
+    entry = entry->next;
 c1:
-    if (n != 0) goto b1;
+    if (entry != 0) goto b1;
     goto c2;
 b2:
-    r = o->f7c;
-    o->f7c = List_Remove(r, r);
-    if (*(O **)(a + 0x2000 + 0x5a8) == o) UnitActorManager_ReleaseProjectionAnimationCacheEntries(a, (u16)r->fc);
-    SpriteAnim_Release(*(u32 *)(a + 0x2000 + 0x5a4), r->f10);
-    MI_CpuFill8(r, 0, 0x14);
+    releasedEntry = actor->animationCacheList1;
+    actor->animationCacheList1 = List_Remove(releasedEntry, releasedEntry);
+    if (actorManager->projectionActor == actor) UnitActorManager_ReleaseProjectionAnimationCacheEntries(actorManager, (u16)releasedEntry->cacheKey);
+    SpriteAnim_Release(actorManager->spriteAnimManager, releasedEntry->animation);
+    MI_CpuFill8(releasedEntry, 0, sizeof(UnitActorAnimationCacheEntry));
 c2:
-    if (((volatile O *)o)->f7c != 0) goto b2;
+    if (((volatile UnitActor *)actor)->animationCacheList1 != 0) goto b2;
     return 1;
 }

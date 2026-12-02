@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 Unit_GetDataProperty(void *p, u32 n);
+extern u32 Unit_GetDataProperty(void *unit, u32 n);
 extern u32 Rand_NextU32(u32 n);
 
 u16 Unit_GenerateNameMessageId(void *unit)

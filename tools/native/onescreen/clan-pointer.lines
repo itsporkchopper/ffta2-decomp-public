@@ -1,0 +1,13 @@
+# fixture: clan-subs
+# Appended to the clan-subs fixture at frame 5150 (the clan menu, cursor on
+# Quest List). Click Clan Privileges (Down x5), click it again (A: the
+# list opens: MODEL row 5, flow kind 2), then the Back hint.
+5150 dumpref 02132400 7c 1 expect:04
+5160 pointer 60 120
+5162 pointer -
+5260 pointer 60 120
+5262 pointer -
+5360 dumpref 02132408 0 2 expect:0502
+5370 pointer 616 352
+5372 pointer -
+5480 dumpref 02132400 7c 1 expect:04

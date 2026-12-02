@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const void *, ...);
+#include "script_vm.h"
 extern void MapCursor_SetMode(u8);
 extern const u8 gScriptBuiltinSetMapCursorModeFromBooleanArgumentFormat[];
 s32 ScriptBuiltin_SetMapCursorModeFromBoolean(void *self, u32 functionId)

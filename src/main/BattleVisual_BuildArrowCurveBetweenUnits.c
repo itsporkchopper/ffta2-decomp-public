@@ -1,14 +1,13 @@
-#include "types.h"
+#include "battle_arrow_curve.h"
 
-extern void Unit_GetTilePosition(s32 a, u8 *p, u8 *q);
-extern s32 BattleVisual_BuildArrowCurveBetweenTiles(s32 a, s32 b, u32 c, u32 d, u32 e, u32 f, u32 g, s32 h);
+extern void Unit_GetTilePosition(s32 unit, u8 *tileXOut, u8 *tileYOut);
 
-s32 BattleVisual_BuildArrowCurveBetweenUnits(s32 a, s32 b, s32 c, s32 d)
+void BattleVisual_BuildArrowCurveBetweenUnits(s32 firstUnit, s32 secondUnit, BattleArrowCurve *curveOut, s32 d)
 {
-    u8 buf[4];
-    u8 *p = buf;
+    u8 tileCoordinates[4];
+    u8 *p = tileCoordinates;
 
-    Unit_GetTilePosition(a, &p[1], &p[0]);
-    Unit_GetTilePosition(b, &p[3], &p[2]);
-    return BattleVisual_BuildArrowCurveBetweenTiles(a, b, p[1], p[0], p[3], p[2], c, d);
+    Unit_GetTilePosition(firstUnit, &p[1], &p[0]);
+    Unit_GetTilePosition(secondUnit, &p[3], &p[2]);
+    BattleVisual_BuildArrowCurveBetweenTiles(firstUnit, secondUnit, p[1], p[0], p[3], p[2], curveOut, d);
 }

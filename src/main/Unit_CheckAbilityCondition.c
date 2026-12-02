@@ -1,21 +1,16 @@
-#include "types.h"
-
-typedef struct {
-    u8 pad[5];
-    u8 b5;
-} P;
+#include "save_data.h"
 
 extern s32 Unit_IsOnTileWithFlags(void *w, u32 v);
-extern P *SaveData_GetSceneLoadParameters(void *w);
-extern u32 Unit_GetProperty(void *w, s32 id);
-extern s32 Unit_TestFlagSafe(void *w, u32 v);
-extern u32 Battle_CountUnitsByDataGroup(u32 v);
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
+extern s32 Unit_TestFlagSafe(void *unit, u32 flagIndex);
+extern s32 Battle_CountUnitsByDataGroup(u32 unitDataGroupId, s32 applyAdditionalFlagFilter);
 
 s32 Unit_CheckAbilityCondition(void *unit, s32 conditionCode, s32 flag, s32 z)
 {
     u32 val = 0;
     s32 type = 0;
-    s32 r;
+    s32 result;
     u32 unitType;
 
     if (conditionCode == 0) {
@@ -41,37 +36,37 @@ s32 Unit_CheckAbilityCondition(void *unit, s32 conditionCode, s32 flag, s32 z)
         }
         break;
     }
-    r = 1;
+    result = 1;
     switch (type) {
     case 1:
         if (flag == 0) return 1;
         if (z != 0) return 1;
-        r = Unit_IsOnTileWithFlags(unit, val);
+        result = Unit_IsOnTileWithFlags(unit, val);
         break;
     case 2:
         {
-            P *p = SaveData_GetSceneLoadParameters(unit);
+            SaveSceneLoadParameters *sceneLoadParameters = SaveData_GetSceneLoadParameters();
             if (flag == 0) return 1;
-            r = (val == p->b5);
+            result = (val == sceneLoadParameters->mapEffectResourceId);
         }
         break;
     case 3:
         unitType = Unit_GetProperty(unit, 6) & 0xff;
-        r = (unitType == 0x9d);
-        if (r == 0) r = (unitType == 0x9e);
-        if (r == 0) r = (unitType == 0x9f);
-        if (r == 0) r = (unitType == 0xa0);
-        if (r == 0) r = (unitType == 0xa1);
-        if (r == 0) r = (unitType == 0xa2);
+        result = (unitType == 0x9d);
+        if (result == 0) result = (unitType == 0x9e);
+        if (result == 0) result = (unitType == 0x9f);
+        if (result == 0) result = (unitType == 0xa0);
+        if (result == 0) result = (unitType == 0xa1);
+        if (result == 0) result = (unitType == 0xa2);
         break;
     case 4:
         if (flag == 0) return 1;
-        r = Unit_TestFlagSafe(unit, val);
+        result = Unit_TestFlagSafe(unit, val);
         break;
     case 5:
         if (flag == 0) return 1;
-        r = Battle_CountUnitsByDataGroup((u8)(s8)val) >= 1;
+        result = (u32)Battle_CountUnitsByDataGroup((u8)(s8)val, 1) >= 1;
         break;
     }
-    return r;
+    return result;
 }

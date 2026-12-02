@@ -1,24 +1,9 @@
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#include "types.h"
-typedef struct {
-    u16 itemClassId;
-    u8 p2[4];
-    u8 equipmentCategory;
-    u8 p7[0x1d];
-    u8 b24_0 : 1;
-    u8 b24_1 : 1;
-    u8 b24_2 : 1;
-    u8 b24_3 : 1;
-    u8 b24_4 : 4;
-    u8 b25_0 : 5;
-    u8 usesClassPermissionOverride : 1;
-    u8 b25_6 : 2;
-} EquipmentCompatibilityItemPrefixView;
+#include "item_data.h"
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Unit_BuildEquipmentClassPermissionBits(u32, u32, void *);
-extern EquipmentCompatibilityItemPrefixView *ItemData_GetRecord(u32);
 extern u32 BitArray_Test(void *, u32);
 u32 Unit_CheckEquipmentForTemplateAndType(u32 templateId, u32 unitType, u32 classPermissionOverride, u32 equippedPAbilityId, u16 *equipmentItems, u32 checkMask, s8 checkSlotIndex)
 {
@@ -83,14 +68,14 @@ b4:
     if (checkMask & (1 << equipmentIndex)) checkFlags |= 2; else checkFlags &= ~2;
     if (v < 1 || v > 0x19b) goto n4;
     {
-        EquipmentCompatibilityItemPrefixView *itemRecord;
+        ItemDataRecord *itemRecord;
         u32 classPermissionAllowed;
         v = (u32)ItemData_GetRecord(v);
-        itemRecord = (EquipmentCompatibilityItemPrefixView *)v;
-        classPermissionAllowed = BitArray_Test(classPermissionBits, itemRecord->itemClassId);
-        if (itemRecord->usesClassPermissionOverride) classPermissionAllowed = classPermissionOverride;
+        itemRecord = (ItemDataRecord *)v;
+        classPermissionAllowed = BitArray_Test(classPermissionBits, itemRecord->type);
+        if (itemRecord->flags.bits.flag13) classPermissionAllowed = classPermissionOverride;
         if (classPermissionAllowed == 0) {
-            switch (itemRecord->itemClassId) {
+            switch (itemRecord->type) {
             case 0x1a:
                 if (equippedPAbilityId == 0x363) classPermissionAllowed = 1;
                 break;
@@ -104,36 +89,36 @@ b4:
             }
         }
         if (classPermissionAllowed == 0) return checkFlags | 4;
-        switch (itemRecord->equipmentCategory) {
+        switch (itemRecord->equipLocation) {
         case 1: {
             s32 capacityCost;
             s32 categoryOneState = equipmentCategoryState[1];
-            u32 s;
+            u32 flag00;
             s32 capacityUsed = categoryOneState & 0x1f;
             if (capacityUsed > 2) return checkFlags | 0x100;
-            s = itemRecord->b24_0;
+            flag00 = itemRecord->flags.bits.flag00;
             capacityCost = 1;
-            if (s) capacityCost = 2;
-            if (equippedPAbilityId != 0x35c && itemRecord->itemClassId != 0x1a) {
+            if (flag00) capacityCost = 2;
+            if (equippedPAbilityId != 0x35c && itemRecord->type != 0x1a) {
                 if (categoryOneState & 0x40) return checkFlags | 0x1000;
             }
             if (equippedPAbilityId == 0x35a) {
-                if (!itemRecord->b24_3) {
-                    if (s) return checkFlags | 0x2000;
+                if (!itemRecord->flags.bits.flag03) {
+                    if (flag00) return checkFlags | 0x2000;
                 }
                 capacityCost = 1;
             }
             if (equippedPAbilityId == 0x35b) {
-                if (!itemRecord->b24_2 && s == 0) return checkFlags | 0x4000;
+                if (!itemRecord->flags.bits.flag02 && flag00 == 0) return checkFlags | 0x4000;
                 capacityCost = 2;
             }
             if (equippedPAbilityId == 0x35c) {
-                if (capacityUsed >= 1 && itemRecord->itemClassId != 0x1a && (categoryOneState & 0x40)) {
-                    if (!(categoryOneState & 0x20) || !itemRecord->b24_1) return checkFlags | 0x8000;
+                if (capacityUsed >= 1 && itemRecord->type != 0x1a && (categoryOneState & 0x40)) {
+                    if (!(categoryOneState & 0x20) || !itemRecord->flags.bits.flag01) return checkFlags | 0x8000;
                 }
-                if (itemRecord->b24_1) equipmentCategoryState[1] |= 0x20;
+                if (itemRecord->flags.bits.flag01) equipmentCategoryState[1] |= 0x20;
             }
-            if (itemRecord->itemClassId == 0x1a) equipmentCategoryState[1] |= 0x80;
+            if (itemRecord->type == 0x1a) equipmentCategoryState[1] |= 0x80;
             else equipmentCategoryState[1] |= 0x40;
             equipmentCategoryState[1] += capacityCost;
             capacityUsed = equipmentCategoryState[1] & 0x1f;
@@ -147,8 +132,8 @@ b4:
         case 3:
         case 4:
         case 5:
-            if (equipmentCategoryState[itemRecord->equipmentCategory] != 0) return checkFlags | 0x100;
-            equipmentCategoryState[itemRecord->equipmentCategory]++;
+            if (equipmentCategoryState[itemRecord->equipLocation] != 0) return checkFlags | 0x100;
+            equipmentCategoryState[itemRecord->equipLocation]++;
             break;
         case 6:
             equipmentCategoryState[6]++;

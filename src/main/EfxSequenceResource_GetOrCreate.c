@@ -1,14 +1,10 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-typedef struct { u32 count; void *descriptors[128]; } TT;
-extern TT *gEfxCurrentSequenceResourceTable;
 extern void *Mem_AllocByCategory(s32, s32);
-extern void EfxSequenceResource_InitDescriptor(void *);
-extern void EfxSequenceResource_ResetDescriptor(void *, s32);
 
-void *EfxSequenceResource_GetOrCreate(s32 resourceIndex)
+EfxSequenceResourceDescriptor *EfxSequenceResource_GetOrCreate(s32 resourceIndex)
 {
-    void *descriptor;
+    EfxSequenceResourceDescriptor *descriptor;
     if (resourceIndex != 0) {
         descriptor = gEfxCurrentSequenceResourceTable->descriptors[resourceIndex];
         if (descriptor != 0) return descriptor;
@@ -19,7 +15,7 @@ void *EfxSequenceResource_GetOrCreate(s32 resourceIndex)
 body:
         if (gEfxCurrentSequenceResourceTable->descriptors[resourceIndex] == 0) {
 alloc:
-            descriptor = Mem_AllocByCategory(0x6c, 0);
+            descriptor = Mem_AllocByCategory(sizeof(*descriptor), 0);
             if (descriptor == 0) return 0;
             EfxSequenceResource_InitDescriptor(descriptor);
             EfxSequenceResource_ResetDescriptor(descriptor, resourceIndex);

@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { s32 x, y, z, w; } V4;
-extern V4 *Curve_RelocateChannelTables(V4 *, s32);
+#include "efx_node.h"
+extern EfxCurve *Curve_RelocateChannelTables(EfxCurve *, s32);
 
-V4 *Curve_RelocateVectorTables(V4 *v, s32 k)
+EfxCurveVector *Curve_RelocateVectorTables(EfxCurveVector *vectorCurveGroup, s32 relocationDelta)
 {
-    Curve_RelocateChannelTables(v, k);
-    Curve_RelocateChannelTables(v + 1, k);
-    Curve_RelocateChannelTables(v + 2, k);
-    return (V4 *)((u8 *)v + 0x34);
+    Curve_RelocateChannelTables(&vectorCurveGroup->components[0], relocationDelta);
+    Curve_RelocateChannelTables(&vectorCurveGroup->components[1], relocationDelta);
+    Curve_RelocateChannelTables(&vectorCurveGroup->components[2], relocationDelta);
+    return vectorCurveGroup + 1;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct BattleDisplayResourceEntryView { struct BattleDisplayResourceEntryView *next; s32 previousEntryAddress, referenceCount, resourceEntryIndex, textureHeapAddress; } BattleDisplayResourceEntryView;
-typedef struct { u8 pad[0x2e4]; struct { s32 a[0x100]; s32 paletteHeapAddress, entryPaletteHeapAddress; } x; } T;
+typedef struct { u8 pad[0x2e4]; struct { s32 a[0x100]; s32 paletteHeapAddress, entryPaletteHeapAddress; } paletteHeaps; } DisplayContextPaletteHeapsView;
 typedef struct { u8 pad[0x6ac]; s32 activeDisplayHeadAddress; s32 f6b0, f6b4; BattleDisplayResourceEntryView *resourceEntryHead; s32 loadedResourceAddresses[8]; s32 f6dc; s32 textureHeapAddress; s32 f6e4; s32 f6e8; } BattleDisplayResourceReleaseStateView;
 
 extern void BattleVisual_ReleaseActiveDisplayNode(BattleDisplayResourceReleaseStateView *displayContext, s32 activeDisplayAddress);
@@ -35,6 +35,6 @@ b3:
 c3:
     if (resourceIndex < 8) goto b3;
     Heap_FreeById(8, &displayContext->textureHeapAddress);
-    Heap_FreeById(9, &((T *)displayContext)->x.paletteHeapAddress);
-    Heap_FreeById(9, &((T *)displayContext)->x.entryPaletteHeapAddress);
+    Heap_FreeById(9, &((DisplayContextPaletteHeapsView *)displayContext)->paletteHeaps.paletteHeapAddress);
+    Heap_FreeById(9, &((DisplayContextPaletteHeapsView *)displayContext)->paletteHeaps.entryPaletteHeapAddress);
 }

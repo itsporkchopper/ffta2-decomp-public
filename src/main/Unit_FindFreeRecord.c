@@ -1,27 +1,22 @@
-#include "types.h"
+#include "unit.h"
 #pragma opt_lifetimes off
 
-typedef struct {
-    u8 p0[0xc];
-    u16 fc;
-} U;
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+extern Unit *UnitRoster_GetArray(void);
+extern Unit *Unit_GetAuxiliaryFullRecordPool(void);
+extern Unit *Unit_GetCompactRecordPool(void);
 
-extern u32 Unit_GetProperty(U *u, u32 n);
-extern U *UnitRoster_GetArray(void);
-extern U *Unit_GetAuxiliaryFullRecordPool(void);
-extern U *Unit_GetCompactRecordPool(void);
-
-static inline BOOL z6(U *unit)
+static inline BOOL z6(Unit *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-U *Unit_FindFreeRecord(s32 poolSelector)
+Unit *Unit_FindFreeRecord(s32 poolSelector)
 {
     s32 sel = poolSelector;
-    U *compactRecord = 0;
+    Unit *compactRecord = 0;
     s32 compactRecordCount;
-    U *longRecord = 0;
+    Unit *longRecord = 0;
     s32 recordCount = 0;
 
     switch (sel) {
@@ -45,7 +40,7 @@ U *Unit_FindFreeRecord(s32 poolSelector)
     b1:
         if (z6(compactRecord)) return compactRecord;
         sel++;
-        compactRecord = (U *)((u8 *)compactRecord + 0x14);
+        compactRecord = (Unit *)((u8 *)compactRecord + 0x14);
     c1:
         if (sel < recordCount) goto b1;
         longRecord = longRecord;
@@ -55,7 +50,7 @@ U *Unit_FindFreeRecord(s32 poolSelector)
     b2:
         if (z6(longRecord)) return longRecord;
         sel++;
-        longRecord = (U *)((u8 *)longRecord + 0x11c);
+        longRecord++;
     c2:
         if (sel < recordCount) goto b2;
     }

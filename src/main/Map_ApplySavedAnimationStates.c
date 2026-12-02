@@ -1,30 +1,30 @@
 #include "types.h"
-typedef struct { s32 a : 8; s32 b : 8; u32 c : 2; s32 d : 1; s32 e : 1; s32 f : 1; } W;
-extern W *Map_GetSavedAnimationStateByIndex(s32 i);
-extern void Map_SetQuadGroupVisible(u32 id, s32 v);
-extern void Map_ResetAndStopTextureAnimation(u32 id);
-extern void Map_SetTextureAnimationLoopEnabled(u32 id, s32 v);
-extern void Map_StartTextureAnimationRange(u32 id, s16 a, s16 b);
+typedef struct { s32 firstFrameIndex : 8; s32 lastFrameIndex : 8; u32 animationCommand : 2; s32 loopEnabled : 1; s32 quadGroupVisible : 1; s32 isSaved : 1; } SavedAnimationStateView;
+extern SavedAnimationStateView *Map_GetSavedAnimationStateByIndex(s32 i);
+extern void Map_SetQuadGroupVisible(u32 quadGroupIndex, s32 visible);
+extern void Map_ResetAndStopTextureAnimation(u32 animationId);
+extern void Map_SetTextureAnimationLoopEnabled(u32 animationId, s32 loopEnabled);
+extern void Map_StartTextureAnimationRange(u32 animationId, s16 firstFrameIndex, s16 lastFrameIndex);
 void Map_ApplySavedAnimationStates(void) {
-    W *w;
+    SavedAnimationStateView *savedState;
     s32 i;
-    u32 id;
-    u32 c;
+    u32 animationId;
+    u32 animationCommand;
     i = 0;
     goto cond;
 body:
-    w = Map_GetSavedAnimationStateByIndex(i);
-    if (!w->f) goto next;
-    id = (u8)i;
-    Map_SetQuadGroupVisible(id, w->e ? 1 : 0);
-    c = w->c;
-    if (c == 0) {
-        Map_ResetAndStopTextureAnimation(id);
+    savedState = Map_GetSavedAnimationStateByIndex(i);
+    if (!savedState->isSaved) goto next;
+    animationId = (u8)i;
+    Map_SetQuadGroupVisible(animationId, savedState->quadGroupVisible ? 1 : 0);
+    animationCommand = savedState->animationCommand;
+    if (animationCommand == 0) {
+        Map_ResetAndStopTextureAnimation(animationId);
         goto next;
     }
-    if (c != 1) goto next;
-    Map_SetTextureAnimationLoopEnabled(id, w->d ? 1 : 0);
-    Map_StartTextureAnimationRange(id, w->a, w->b);
+    if (animationCommand != 1) goto next;
+    Map_SetTextureAnimationLoopEnabled(animationId, savedState->loopEnabled ? 1 : 0);
+    Map_StartTextureAnimationRange(animationId, savedState->firstFrameIndex, savedState->lastFrameIndex);
 next:
     i++;
 cond:

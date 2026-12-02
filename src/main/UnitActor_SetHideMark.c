@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u8 p[0xda]; u16 fda; } A;
-void UnitActor_SetHideMark(A *a, s32 f)
+#include "unit_actor.h"
+void UnitActor_SetHideMark(UnitActor *unitActor, s32 hideMarked)
 {
-    if (f) a->fda |= 0x4000; else a->fda &= ~0x4000;
+    if (hideMarked) unitActor->flags |= 0x4000; else unitActor->flags &= ~0x4000;
 }

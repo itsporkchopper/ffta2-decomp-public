@@ -1,13 +1,13 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
 extern u32 Rand_NextU32(s32 a);
-extern void *UnitActor_FindByUnit(void *p, s32 a);
-extern u16 UnitActor_NextRandomU16(void *p);
-u16 UnitActor_NextRandomU16ByUnit(s32 a)
+extern void *UnitActor_FindByUnit(void *actorManager, s32 unit);
+extern u16 UnitActor_NextRandomU16(void *actor);
+u16 UnitActor_NextRandomU16ByUnit(s32 unit)
 {
-    void *h;
-    if (a == 0 || Battle_GetContext() == 0) return Rand_NextU32(0);
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a);
-    if (h == 0) return Rand_NextU32(0);
-    return UnitActor_NextRandomU16(h);
+    void *unitActor;
+    if (unit == 0 || Battle_GetContext() == 0) return Rand_NextU32(0);
+    unitActor = UnitActor_FindByUnit(&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return Rand_NextU32(0);
+    return UnitActor_NextRandomU16(unitActor);
 }

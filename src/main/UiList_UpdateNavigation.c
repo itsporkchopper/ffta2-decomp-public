@@ -1,36 +1,6 @@
-#include "types.h"
+#include "ui_list.h"
 
-typedef struct UiListNavigationView {
-    u8 pad0[0x8c];
-    u8 *hitRects;
-    u8 pad90[6];
-    s16 cellHeight;
-    u8 pad98[4];
-    s16 rowCount;
-    s16 columnCount;
-    s16 itemCount;
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-    s16 hasScrollableRows;
-    u8 padac[8];
-    u16 confirmKeyMask;
-    u16 cancelKeyMask;
-    u8 padb8[6];
-    u8 confirmTextPanelId;
-    u8 cancelTextPanelId;
-    u8 padc0[4];
-    s32 scrollbarSideMode : 2;
-    s32 c2 : 2;
-    s32 c4 : 3;
-    s32 scrollbarEnabled : 1;
-    u32 selectionChangedLatch : 1;
-    s32 b9 : 1;
-    s32 outsideTouchCancelEnabled : 1;
-    s32 outsideTouchPending : 1;
-} UiListNavigationView;
-typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 selectionChangedLatch : 1; } UiListSignedNavigationFlagAccess;
+typedef UiList UiListNavigationView;
 
 extern u32 UiList_GetVisibleRowCount(UiListNavigationView *listWidget);
 extern u32 UiList_GetVisibleColumnCount(UiListNavigationView *listWidget);
@@ -62,7 +32,7 @@ static inline s32 posB(UiListNavigationView *list)
 }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 navigationKeys, s32 flag, u16 touchInputBits)
+s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 navigationKeys, s32 heldKeys, u16 touchInputBits)
 {
     u8 touchYX[2];
     s32 visibleColumns;
@@ -92,7 +62,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     previousCursorColumn = list->cursorColumn;
     previousScrollRow = list->scrollRow;
     previousScrollColumn = list->scrollColumn;
-    if (flag != 0) goto L41c0;
+    if (heldKeys != 0) goto L41c0;
     if (list->hitRects == 0) goto L41c0;
     if (Touch_GetPos(&touchYX[1], &touchYX[0]) == 0) goto L41c0;
     if ((touchInputBits & 5) == 0) goto L3f0c;
@@ -103,7 +73,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 naviga
     }
     if ((touchInputBits & 4) != 0) {
         list->selectionChangedLatch = 0;
-        list->c2 = 0;
+        list->unk_c4_2 = 0;
         if (r6 != -1 || hitRectIndex != -1 || HitRects_HasOtherHitAt(list->hitRects, touchYX[1], touchYX[0]) != 0) {
             list->outsideTouchPending = 0;
         } else {
@@ -130,7 +100,7 @@ L3f0c:
     if ((touchInputBits & 2) == 0) goto L3fc4;
     t = HitRects_FindAt(list->hitRects, touchYX[1], touchYX[0], 1);
     if (t != -1) {
-        if (((UiListSignedNavigationFlagAccess *)list)->selectionChangedLatch == 0) {
+        if (list->selectionChangedLatch == 0) {
             *keyMask = list->confirmKeyMask;
         }
     } else {
@@ -146,7 +116,7 @@ L3f0c:
             }
         }
     }
-    list->c2 = 0;
+    list->unk_c4_2 = 0;
     list->selectionChangedLatch = 0;
     return 0;
 L3fc4:
@@ -191,13 +161,13 @@ L3fc4:
         s = touchYX[0] - hitRectTop;
         thumbBottomOffset = thumbCenterOffset + thumbHeight / 2;
         if (s > thumbBottomOffset) {
-            if ((list->c2 & 2) == 0) {
-                flag = 0x400;
+            if ((list->unk_c4_2 & 2) == 0) {
+                heldKeys = 0x400;
                 r6 = 2;
             }
         } else if (s < thumbCenterOffset - thumbHeight / 2) {
-            if ((list->c2 & 1) == 0) {
-                flag = 0x400;
+            if ((list->unk_c4_2 & 1) == 0) {
+                heldKeys = 0x400;
                 r6 = 1;
             }
         }
@@ -219,7 +189,7 @@ L3fc4:
 L41c0:
     if (list->itemCount <= 1) return changed;
     if (list->rowCount <= 1) goto L4520;
-    if ((flag & 0x400) != 0 && list->hasScrollableRows != 0) {
+    if ((heldKeys & 0x400) != 0 && list->hasScrollableRows != 0) {
         if ((navigationKeys & 0x40) != 0) {
             if (list->scrollRow > 0) {
                 list->scrollRow = list->scrollRow - visibleRows;

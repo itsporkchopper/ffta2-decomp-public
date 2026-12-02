@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 EfxPool_CreateInstanceFromHandle();
-s32 EfxPool_CreateInstanceFromHandleThunk(void)
+extern s32 EfxPool_CreateInstanceFromHandle(u32 handle);
+s32 EfxPool_CreateInstanceFromHandleThunk(u32 handle)
 {
-    return EfxPool_CreateInstanceFromHandle();
+    return EfxPool_CreateInstanceFromHandle(handle);
 }

@@ -1,10 +1,10 @@
-#include "types.h"
-void Map_ProjectWorldPositionVector(s16 *o, s16 *i)
+#include "map_projection.h"
+void Map_ProjectWorldPositionVector(s16 projectedPosition[3], s16 worldPosition[3])
 {
-    o[0] = (i[0] - i[2]) >> 1;
-    o[0] += 0x200;
-    o[1] = ((i[0] + i[2]) >> 2) - (i[1] >> 1);
-    o[1] += 0x100;
-    o[2] = i[0] + i[2];
-    o[2] += 0x80;
+    projectedPosition[0] = (worldPosition[0] - worldPosition[2]) >> 1;
+    projectedPosition[0] += 0x200;
+    projectedPosition[1] = ((worldPosition[0] + worldPosition[2]) >> 2) - (worldPosition[1] >> 1);
+    projectedPosition[1] += 0x100;
+    projectedPosition[2] = worldPosition[0] + worldPosition[2];
+    projectedPosition[2] += 0x80;
 }

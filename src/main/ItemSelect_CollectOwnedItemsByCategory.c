@@ -1,14 +1,12 @@
-#include "types.h"
+#include "item_data.h"
 
-typedef struct { u8 pad[4]; u8 categoryId; } ItemSelectExtendedItemCategoryAccess;
 extern s32 Inventory_GetOwnedCount(u32 itemId);
-extern ItemSelectExtendedItemCategoryAccess *SystemData_GetExtendedItemRecord(u32 itemId);
 
 u32 ItemSelect_CollectOwnedItemsByCategory(u32 categoryId, u16 *itemIdsOut, s32 maximumCount)
 {
     s32 itemOffset;
     u32 collectedCount;
-    ItemSelectExtendedItemCategoryAccess *itemRecord;
+    ExtendedItemRecord *itemRecord;
     itemOffset = collectedCount = 0;
     goto cond;
 body:
@@ -16,7 +14,7 @@ body:
     if (categoryId != 0xff) {
         itemRecord = SystemData_GetExtendedItemRecord(itemOffset + 0x1af);
         if (itemRecord == 0) goto next;
-        if (itemRecord->categoryId != categoryId) goto next;
+        if (itemRecord->unk_04 != categoryId) goto next;
     }
     if (itemIdsOut != 0 && maximumCount != 0) itemIdsOut[collectedCount] = itemOffset + 0x1af;
     collectedCount = (collectedCount + 1) & 0xff;

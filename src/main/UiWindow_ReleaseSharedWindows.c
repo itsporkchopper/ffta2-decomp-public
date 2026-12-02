@@ -3,7 +3,7 @@
 extern s32 gUiWindowSharedUnitFaceTextWindowsStorage[2][2];
 extern s32 gUiWindows[];
 extern void UiTexture_ReleaseSharedPixelPool(void);
-extern void UiObj_Destroy(s32 p);
+extern void UiObj_Destroy(s32 object);
 extern void UiTextPanel_ReleaseGroup(void);
 
 void UiWindow_ReleaseSharedWindows(void)

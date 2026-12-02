@@ -1,13 +1,12 @@
-#include "types.h"
-
-typedef struct { s32 z; u32 a; u32 b; } B;
+#include "name_entry.h"
+#include "ui_object_message_template.h"
 
 extern void NameEntry_HandleModeTextWindowMessage(void);
-extern u32 UiObj_Create(s32, s32, void *, void *);
+extern NameEntryPanelWindow *UiObj_Create(s32, s32, void *, void *);
 
-u32 NameEntry_CreateModeTextWindow(u32 a, u32 b) {
-    B s;
-    s.a = a;
-    s.b = b;
-    return UiObj_Create(0, 0x88, NameEntry_HandleModeTextWindowMessage, &s);
+NameEntryPanelWindow *NameEntry_CreateModeTextWindow(u32 nameEntryMode, u32 layoutResourceId) {
+    UiObjectMessageTemplate s;
+    s.argument0 = nameEntryMode;
+    s.argument1 = layoutResourceId;
+    return UiObj_Create(0, sizeof(NameEntryPanelWindow), NameEntry_HandleModeTextWindowMessage, &s);
 }

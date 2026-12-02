@@ -1,52 +1,35 @@
-#include "types.h"
+#include "ui_transition_preset.h"
+#include "menu_widget_kinds.h"
 
-typedef struct MenuWidgetLayoutRectView { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } MenuWidgetLayoutRectView;
-typedef struct MenuWidgetHitRegionWindowView {
-    u8 pad0[0x1c];
-    s16 x;
-    s16 y;
-    u16 width;
-    u16 height;
-    u8 pad24[0x7c - 0x24];
-    u8 f7c;
-    u8 pad7d[3];
-    u32 f80_0 : 1;
-    s32 f80_1 : 1;
-    u32 f80_2 : 1;
-    u32 f80_3 : 1;
-    s32 f80_4 : 1;
-} MenuWidgetHitRegionWindowView;
-
-typedef struct MenuWidgetTransitionStorage { u16 descriptorStorage[8]; } MenuWidgetTransitionStorage;
 
 extern u8 gMenuWidgetResourceSource;
-extern MenuWidgetTransitionStorage gMenuWidgetHitRegionTransitionStorage;
+extern const UiTransitionPreset gMenuWidgetHitRegionTransitionStorage;
 extern void *MenuWidget_GetTimedEntryFlowLayoutResource(void);
 extern void *MenuWidget_GetGridContentFlowLayoutResource(void);
 extern void *ClanPub_GetResource(void);
-extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
-extern void HitRects_Init(void *a);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void HitRects_Add(void *a, void *b, u32 c);
-extern void UiObj_ConfigureTransitions(void *o, void *a);
-extern void UiObj_SetDrawPriority(void *o, u32 a);
-extern void UiObj_ShowTree(void *o);
-extern void HitRects_SetEnabled(void *a, u32 b);
-extern void HitRects_Register(void *a);
-extern void HitRects_Unregister(void *a);
-extern void UiObj_HideTree(void *o);
-extern void UiObj_Destroy(void *o);
+extern void *UiElements_BuildFromLayout(void *storageArg, void *resourceArg, u32 layoutId, void *parentObject);
+extern void HitRects_Init(void *hitRects);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void HitRects_Add(void *hitRects, void *bounds, u32 hitFlags);
+extern void UiObj_ConfigureTransitions(void *object, void *descriptors);
+extern void UiObj_SetDrawPriority(void *object, u32 drawPriority);
+extern void UiObj_ShowTree(void *treeCursor);
+extern void HitRects_SetEnabled(void *hitRects, u32 enabled);
+extern void HitRects_Register(void *hitRects);
+extern void HitRects_Unregister(void *hitRects);
+extern void UiObj_HideTree(void *treeCursor);
+extern void UiObj_Destroy(void *object);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32 *message)
+u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegion *window, u32 *message)
 {
     switch (message[0]) {
     case 1: {
-        MenuWidgetLayoutRectView *layoutRect;
+        UiLayoutHeader *layoutRect;
         void *layoutResource;
         s32 hitRect[4];
-        MenuWidgetTransitionStorage transitions;
-        window->f7c = 8;
+        UiTransitionPreset transitions;
+        window->widget.kind = MENU_WIDGET_KIND_HIT_REGION;
         switch (gMenuWidgetResourceSource) {
         case 0:
             layoutResource = MenuWidget_GetTimedEntryFlowLayoutResource();
@@ -62,15 +45,15 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
             break;
         }
         if (window == 0) layoutRect = 0;
-        else layoutRect = UiElements_BuildFromLayout((u8 *)window + 0x24, layoutResource, 0xd, window);
-        *(u32 *)((u8 *)window + 0x80) = 0;
-        UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
-        HitRects_Init((u8 *)window + 0x84);
-        hitRect[0] = window->x;
-        hitRect[1] = window->y;
-        hitRect[2] = window->x + window->width;
-        hitRect[3] = window->y + window->height;
-        HitRects_Add((u8 *)window + 0x84, hitRect, 2);
+        else layoutRect = UiElements_BuildFromLayout(&window->widget.object.elementStorage, layoutResource, 0xd, window);
+        window->widget.lifecycleWord = 0;
+        UiObj_SetRect(window, layoutRect->originX, layoutRect->originY, layoutRect->width, layoutRect->height);
+        HitRects_Init(window->hitRects);
+        hitRect[0] = window->widget.object.x;
+        hitRect[1] = window->widget.object.y;
+        hitRect[2] = window->widget.object.x + window->widget.object.widthBits;
+        hitRect[3] = window->widget.object.y + window->widget.object.heightBits;
+        HitRects_Add(window->hitRects, hitRect, 2);
         transitions = gMenuWidgetHitRegionTransitionStorage;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_SetDrawPriority(window, 0x61);
@@ -78,23 +61,23 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
         break;
     }
     case 5:
-        HitRects_SetEnabled((u8 *)window + 0x84, 1);
-        HitRects_Register((u8 *)window + 0x84);
-        window->f80_0 = 1;
+        HitRects_SetEnabled(window->hitRects, 1);
+        HitRects_Register(window->hitRects);
+        window->widget.lifecycleFlags.ready = 1;
         break;
     case 8:
-        if (window->f80_1) {
+        if (window->widget.lifecycleFlags.closeRequested) {
             UiObj_HideTree(window);
-            window->f80_1 = 0;
+            window->widget.lifecycleFlags.closeRequested = 0;
         }
         break;
     case 4:
-        HitRects_SetEnabled((u8 *)window + 0x84, 0);
-        HitRects_Unregister((u8 *)window + 0x84);
+        HitRects_SetEnabled(window->hitRects, 0);
+        HitRects_Unregister(window->hitRects);
         break;
     case 6:
-        window->f80_3 = 1;
-        if (window->f80_4) {
+        window->widget.lifecycleFlags.closed = 1;
+        if (window->widget.lifecycleFlags.destroyWhenClosed) {
             UiObj_Destroy(window);
         }
         break;
@@ -103,3 +86,8 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
     }
     return 0;
 }
+
+const UiTransitionPreset gMenuWidgetHitRegionTransitionStorage = {{
+    { 8, -96, 0, 0, 0 },
+    { 8, -96, 0, 0, 0 },
+}};

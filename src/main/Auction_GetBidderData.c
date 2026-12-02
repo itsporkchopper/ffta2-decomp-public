@@ -1,11 +1,9 @@
-#include "types.h"
+#include "auction_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *Auction_GetBidderData(s32 idx)
+AuctionBidderData *Auction_GetBidderData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(28);
-    if (t == 0) {
+    AuctionBidderData *bidderRecords = SystemData_GetTable(SYSTEM_DATA_AUCTION_BIDDER);
+    if (bidderRecords == 0) {
         return 0;
     }
     if (idx < 0) {
@@ -13,5 +11,5 @@ u8 *Auction_GetBidderData(s32 idx)
     } else if (idx > 31) {
         idx = 31;
     }
-    return t + (idx) * 48;
+    return &bidderRecords[idx];
 }

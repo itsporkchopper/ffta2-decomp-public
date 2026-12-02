@@ -1,29 +1,28 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
+extern AuctionControl gAuction;
 
-typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f : 1; } Q;
-extern Q *Auction_GetSavedState(void);
+#include "save_data.h"
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void Obj_ShowMessageAndWaitForClose(void *, int, int, int, int, int, int);
-extern int Auction_StartBlinkSprite(int, int, int);
-extern void Auction_DeactivateBlinkSprite(int);
+extern AuctionBlinkSprite *Auction_StartBlinkSprite(s16 firstMetadataIndex, s16 secondMetadataIndex, u8 drawAttribute);
+extern void Auction_DeactivateBlinkSprite(u8 *spriteEntry);
 extern void UiObj_SetVisible(u32, int);
 
-void Auction_RunBlinkSpriteMessageSequence(void *a)
+void Auction_RunBlinkSpriteMessageSequence(void *task)
 {
-    int h1;
-    int h2;
+    AuctionBlinkSprite *firstBlinkSprite;
+    AuctionBlinkSprite *secondBlinkSprite;
 
-    if (Auction_GetSavedState()->f) return;
-    Obj_ShowMessageAndWaitForClose(a, 0xac46, 0x20, 0, 0x10, 0, 1);
-    h1 = Auction_StartBlinkSprite(0x20, 0x21, 0);
-    Obj_ShowMessageAndWaitForClose(a, 0xac47, 0x20, 0, 0x20, 0, 1);
-    Auction_DeactivateBlinkSprite(h1);
-    h2 = Auction_StartBlinkSprite(0x22, 0x23, 0);
-    Obj_ShowMessageAndWaitForClose(a, 0xac48, 0x20, 0, 0x20, 0, 1);
-    Auction_DeactivateBlinkSprite(h2);
-    UiObj_SetVisible(*(u32 *)(gAuction.p + 0x38), 1);
-    Obj_ShowMessageAndWaitForClose(a, 0xac49, 0x20, 0, 0x20, 0, 1);
-    UiObj_SetVisible(*(u32 *)(gAuction.p + 0x38), 0);
+    if (((u32)Auction_GetSavedState()->flagBytes[5] << 27) >> 31) return;
+    Obj_ShowMessageAndWaitForClose(task, 0xac46, 0x20, 0, 0x10, 0, 1);
+    firstBlinkSprite = Auction_StartBlinkSprite(0x20, 0x21, 0);
+    Obj_ShowMessageAndWaitForClose(task, 0xac47, 0x20, 0, 0x20, 0, 1);
+    Auction_DeactivateBlinkSprite((u8 *)firstBlinkSprite);
+    secondBlinkSprite = Auction_StartBlinkSprite(0x22, 0x23, 0);
+    Obj_ShowMessageAndWaitForClose(task, 0xac48, 0x20, 0, 0x20, 0, 1);
+    Auction_DeactivateBlinkSprite((u8 *)secondBlinkSprite);
+    UiObj_SetVisible(((u32)gAuction.runtime->blinkIndicatorWindowId), 1);
+    Obj_ShowMessageAndWaitForClose(task, 0xac49, 0x20, 0, 0x20, 0, 1);
+    UiObj_SetVisible(((u32)gAuction.runtime->blinkIndicatorWindowId), 0);
 }

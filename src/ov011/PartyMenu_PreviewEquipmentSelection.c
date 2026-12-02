@@ -10,7 +10,7 @@ typedef struct {
 typedef struct {
     PartyMenuBankedSlotAccess item[0x90];
     u8 idx[0x90];
-    s16 cnt;
+    s16 rowCount;
     s16 h992;
     s16 h994;
     s16 h996;
@@ -20,10 +20,10 @@ typedef struct {
     s8 activeBankIndex;
     s8 n;
     u8 equipmentSlot;
-    u8 b3;
+    u8 bankContentMode;
     u16 h4;
     s16 h6;
-    PartyMenuEquipmentBankAccess e[8];
+    PartyMenuEquipmentBankAccess banks[8];
 } PartyMenuBankedSelectionAccess;
 
 typedef struct {
@@ -38,10 +38,10 @@ extern void ItemInfo_PreviewEquipmentStats(void *);
 void PartyMenu_PreviewEquipmentSelection(PartyMenuEquipmentSelectionAccess *self, u16 previewItemId) {
     PartyMenuBankedSelectionAccess *listState = self->listState;
     u8 *unit = PartyMenu_GetSelectedEntry(self);
-    PartyMenuEquipmentBankAccess *bank = &self->listState->e[self->listState->activeBankIndex];
+    PartyMenuEquipmentBankAccess *bank = &self->listState->banks[self->listState->activeBankIndex];
     u16 equipmentIds[5];
     s32 i;
-    if (listState->b3 != 0) {
+    if (listState->bankContentMode != 0) {
         return;
     }
     MI_CpuCopy8(unit + 0x44, equipmentIds, 10);
@@ -49,7 +49,7 @@ void PartyMenu_PreviewEquipmentSelection(PartyMenuEquipmentSelectionAccess *self
     goto cond;
 body:
     if (i == listState->equipmentSlot) {
-        if (bank->cnt > 0) {
+        if (bank->rowCount > 0) {
             equipmentIds[i] = previewItemId;
         }
     }

@@ -1,5 +1,6 @@
 #include "types.h"
-u32 UnitActor_IsQueueEmpty(u8 *o)
+#include "unit_actor.h"
+u32 UnitActor_IsQueueEmpty(UnitActor *actor)
 {
-    return *(u32 *)(o + 0xc4) == 0;
+    return actor->commandHead == 0;
 }

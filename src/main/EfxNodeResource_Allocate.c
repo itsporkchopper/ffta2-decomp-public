@@ -1,37 +1,35 @@
 #include "types.h"
+#include "efx_node.h"
 
-typedef struct G { u8 **resourceTable; } G;
-typedef struct R { u8 pad[0x220]; u16 id; u8 kindSelector; } R;
-extern G *gEfxCurrentNodeResourceTableSlot;
-extern void Mem_FreeAny(u8 *v);
-extern R *Mem_AllocByCategory(s32 size, s32 z);
+extern void Mem_FreeAny(void *ptr);
+extern EfxNodeResource *Mem_AllocByCategory(s32 size, s32 z);
 
-R *EfxNodeResource_Allocate(u32 idx, u8 kindSelector, s32 size)
+EfxNodeResource *EfxNodeResource_Allocate(u32 resourceId, u8 kindSelector, s32 payloadBytes)
 {
-    R *resource;
-    G *tableState;
-    if (idx != 0) {
-        if (gEfxCurrentNodeResourceTableSlot->resourceTable[idx] != 0) {
-            Mem_FreeAny(gEfxCurrentNodeResourceTableSlot->resourceTable[idx]);
-            gEfxCurrentNodeResourceTableSlot->resourceTable[idx] = 0;
+    EfxNodeResource *resource;
+    EfxNodeResourceTableView *tableState;
+    if (resourceId != 0) {
+        if (gEfxCurrentNodeResourceTableSlot->resources[resourceId] != 0) {
+            Mem_FreeAny(gEfxCurrentNodeResourceTableSlot->resources[resourceId]);
+            gEfxCurrentNodeResourceTableSlot->resources[resourceId] = 0;
         }
         goto alloc;
     }
-    idx = 1;
+    resourceId = 1;
     tableState = gEfxCurrentNodeResourceTableSlot;
     goto c;
 b:
-    if (tableState->resourceTable[idx] != 0) goto inc;
+    if (tableState->resources[resourceId] != 0) goto inc;
 alloc:
-    resource = Mem_AllocByCategory(size, 0);
+    resource = Mem_AllocByCategory(payloadBytes, 0);
     if (resource == 0) return 0;
-    resource->kindSelector = kindSelector;
-    resource->id = idx;
-    gEfxCurrentNodeResourceTableSlot->resourceTable[idx] = (u8 *)resource;
+    resource->emitterKind = kindSelector;
+    resource->id = resourceId;
+    gEfxCurrentNodeResourceTableSlot->resources[resourceId] = resource;
     return resource;
 inc:
-    idx++;
+    resourceId++;
 c:
-    if ((s32)idx < 0x80) goto b;
+    if ((s32)resourceId < EFX_NODE_RESOURCE_TABLE_SLOTS) goto b;
     return 0;
 }

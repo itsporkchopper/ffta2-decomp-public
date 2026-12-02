@@ -1,9 +1,9 @@
-#include "types.h"
+#include "unit.h"
 
-extern void *Unit_GetProperty(u8 *p, s32 n);
-extern s32 Unit_AdvanceGrowthStage(u8 *p);
+extern void *Unit_GetProperty(Unit *unit, s32 propertyId);
+extern s32 Unit_AdvanceGrowthStage(Unit *unit);
 
-s32 Unit_AddGrowthProgress(u8 *unit, u32 progress)
+s32 Unit_AddGrowthProgress(Unit *unit, u32 progress)
 {
     if (unit != 0 && (s32)progress > 0) {
         progress = (progress + Unit_GetProperty(unit, 15));
@@ -18,7 +18,7 @@ s32 Unit_AddGrowthProgress(u8 *unit, u32 progress)
         if (progress > 99) goto body;
     fin:
         if (progress > 99) progress = 99;
-        unit[0x1b] = progress;
+        unit->experience = progress;
     }
     return 0;
 }

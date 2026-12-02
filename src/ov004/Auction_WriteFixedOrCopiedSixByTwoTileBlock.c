@@ -1,25 +1,25 @@
-#include "types.h"
+#include "auction_state.h"
 typedef struct { u8 pad[0x5a2]; u16 a; } M;
-extern u8 *gAuction;
+extern AuctionControl gAuction;
 #pragma opt_strength_reduction off
-void Auction_WriteFixedOrCopiedSixByTwoTileBlock(s32 flag) {
-    u8 *g = gAuction;
-    u16 *m;
-    m = *(u16 **)(g + 0x60);
-    if (flag != 0) { flag = 0; goto c2; }
-    flag = 0;
+void Auction_WriteFixedOrCopiedSixByTwoTileBlock(s32 copyExistingTiles) {
+    AuctionMainGraphics *auction = gAuction.mainGraphics;
+    u16 *tilemap;
+    tilemap = (u16 *)auction->bg0Tilemap.tilemapData;
+    if (copyExistingTiles != 0) { copyExistingTiles = 0; goto c2; }
+    copyExistingTiles = 0;
     goto c1;
 b1:
-    ((M *)(m + flag))->a = (flag + 0xb9) | 0x2000;
-    ((M *)(m + (flag + 0x20)))->a = (flag + 0xd9) | 0x2000;
-    flag++;
+    ((M *)(tilemap + copyExistingTiles))->a = (copyExistingTiles + 0xb9) | 0x2000;
+    ((M *)(tilemap + (copyExistingTiles + 0x20)))->a = (copyExistingTiles + 0xd9) | 0x2000;
+    copyExistingTiles++;
 c1:
-    if (flag < 6) goto b1;
+    if (copyExistingTiles < 6) goto b1;
     return;
 b2:
-    ((M *)(m + flag))->a = ((M *)(m + (flag - 10)))->a;
-    ((M *)(m + (flag + 0x20)))->a = ((M *)(m + (flag + 0x16)))->a;
-    flag++;
+    ((M *)(tilemap + copyExistingTiles))->a = ((M *)(tilemap + (copyExistingTiles - 10)))->a;
+    ((M *)(tilemap + (copyExistingTiles + 0x20)))->a = ((M *)(tilemap + (copyExistingTiles + 0x16)))->a;
+    copyExistingTiles++;
 c2:
-    if (flag < 6) goto b2;
+    if (copyExistingTiles < 6) goto b2;
 }

@@ -10,7 +10,7 @@ typedef struct MessageChoicePromptRecordView { u32 messageRecordWords[4]; } Mess
 extern void Msg_CopyRecord(u16 messageId, MessageChoicePromptRecordView *recordOut);
 extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
 extern u32 Obj_CreateMessageWindow(MessageChoicePromptParameters *windowParameters, MessageChoicePromptRecordView *messageRecord);
-extern void Obj_RequestOpenById(void);
+extern void Obj_RequestOpenById(s32 objectId);
 extern u32 Obj_GetStateById(u32 windowId);
 extern u32 Obj_GetChoiceIndexById(u32 windowId);
 extern void Obj_RequestCloseById(u32 windowId);
@@ -23,7 +23,7 @@ s32 Obj_RunMessageChoicePrompt(MessageChoicePromptTaskView *task, u16 messageId)
     MessageChoicePromptParameters windowParameters;
     u32 windowId;
     s32 choiceResult = 0;
-    s32 run = 1;
+    s32 keepRunning = 1;
     MI_CpuFill8(&messageRecord, 0, 0x10);
     Msg_CopyRecord(messageId, &messageRecord);
     MI_CpuFill8(&windowParameters, 0, 0x24);
@@ -39,7 +39,7 @@ s32 Obj_RunMessageChoicePrompt(MessageChoicePromptTaskView *task, u16 messageId)
     windowParameters.titleSelector = 0;
     windowParameters.yPlacementOperand = 0x20;
     windowId = Obj_CreateMessageWindow(&windowParameters, &messageRecord);
-    Obj_RequestOpenById();
+    Obj_RequestOpenById(windowId);
     goto cond;
 body:
     {
@@ -60,12 +60,12 @@ body:
             break;
         case 6:
             if (choiceResult != 0) return choiceResult;
-            run = 0;
+            keepRunning = 0;
             break;
         }
         task->yieldCallback(1);
     }
 cond:
-    if (run != 0) goto body;
+    if (keepRunning != 0) goto body;
     return 0;
 }

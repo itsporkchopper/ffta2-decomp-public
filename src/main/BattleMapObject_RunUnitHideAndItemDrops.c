@@ -1,24 +1,22 @@
 #pragma opt_loop_invariants off
-#include "types.h"
-typedef struct { u32 f0, f4, f8, fc; } D;
-typedef struct { void (*cb)(u32); } Dummy;
+#include "battle_context.h"
 typedef struct { u32 f0, f4, f8; void (*yieldCallback)(u32); } MapObjectHideYieldContextView;
-typedef struct { u32 unit; u8 pad[0x10]; u8 f14; u8 deferredHidePending; u8 pad2[0x1a]; } MapObjectHideInteractionRecordView;
+typedef struct { u32 unit; u8 pad[0x10]; u8 reraiseStatusSet; u8 deferredHidePending; u8 pad2[0x1a]; } MapObjectHideInteractionRecordView;
 #define F0 (ents[i].unit)
-#define F14 (ents[i].f14)
+#define F14 (ents[i].reraiseStatusSet)
 #define F15 (ents[i].f15)
 typedef struct { u8 p[0x10]; u16 itemId; u8 pad[0xa]; u8 notificationType; u8 pad2[3]; } MapObjectItemDropNotificationView;
 extern void DropItemRenderer_Init(void *);
-extern u32 Efx_RequestUnitHideSequenceResource(void);
+extern s32 Efx_RequestUnitHideSequenceResource(void);
 extern void Efx_WaitForHandleReadyOrAbsent(u32, MapObjectHideYieldContextView *);
 extern void EfxPool_CreateInstanceFromHandle(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
-extern s32 Unit_TestStateFlagOne(u32);
+extern s32 Unit_TestKoStatus(u32);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
 extern s32 Unit_CanTriggerEquipmentRecovery(u32);
 extern void BattleVisual_RunUnitHideOrEffectSequence(u32, u32, u32, MapObjectHideYieldContextView *);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern u32 BattleCalc_CallFunction(void *, u32, u32, void *, u32);
 extern void *gBattleMapObjectUnitDropQueryArgumentFormat;
 extern void *Mem_AllocHeap5(u32);
@@ -56,7 +54,7 @@ body:
     unitFlagTwoSet = 0;
     if (Unit_TestFlagSafe(F0, 2) != 0) unitFlagTwoSet = 1;
     if (Unit_TestFlagSafe(F0, 2) == 0) {
-        if (Unit_TestStateFlagOne(F0) == 0) goto next;
+        if (Unit_TestKoStatus(F0) == 0) goto next;
     }
     Unit_GetTilePosition(F0, &tileX, &tileY);
     if (flag == 0) {
@@ -66,7 +64,7 @@ body:
     } else {
         ents[(u32)i].deferredHidePending = chk(F0, 0x400) ? 1 : 0;
         deferredHideFlagPointer = &ents->deferredHidePending + (u32)i * sizeof(MapObjectHideInteractionRecordView);
-        if (ents[(u32)i].f14 != 0) *deferredHideFlagPointer = 0;
+        if (ents[(u32)i].reraiseStatusSet != 0) *deferredHideFlagPointer = 0;
         deferredHidePending |= *deferredHideFlagPointer;
     }
     if (*deferredHideFlagPointer != 0) goto next;
@@ -79,7 +77,7 @@ body:
     if (unitFlagTwoSet != 0 || F14 != 0) goto next;
     if (Unit_CanTriggerEquipmentRecovery(F0) != 0) goto next;
     {
-        u16 dropItemId = BattleCalc_CallFunction(Battle_GetContext() + 0x6c + 0xc400, 4, 0x4007, &gBattleMapObjectUnitDropQueryArgumentFormat, F0);
+        u16 dropItemId = BattleCalc_CallFunction(&Battle_GetContext()->calcRuntime, 4, 0x4007, &gBattleMapObjectUnitDropQueryArgumentFormat, F0);
         MapObjectItemDropNotificationView *dropNotification;
         if (dropItemId == 0) goto next;
         dropNotification = Mem_AllocHeap5(0x20);

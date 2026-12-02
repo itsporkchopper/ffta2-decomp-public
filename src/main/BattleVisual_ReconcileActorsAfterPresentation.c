@@ -1,15 +1,15 @@
+#include "menu_graphics_unit_strip_transition.h"
 #include "types.h"
+#include "unit_actor.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-typedef struct N { struct N *next; u8 pad[0xf0]; u8 f4; } N;
-typedef struct { u8 pad[0x25a0]; N *head; } S;
+typedef struct { u8 pad[0xc]; void (*wait)(s32); } TaskYieldPrefixView;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *UnitActor_GetUnit(N *);
+extern void *UnitActor_GetUnit(UnitActor *);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 Unit_TestStateFlagOne(void *);
+extern s32 Unit_TestKoStatus(void *);
 extern void Unit_ClearBattlePlacementState(void *);
-extern void UnitActor_Release(S *, N *);
+extern void UnitActor_Release(UnitActorManager *, UnitActor *);
 extern void Unit_SetFlag(void *, s32, s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
@@ -21,69 +21,68 @@ extern void MenuGraphics_RefreshUnitResourceAndStatusIcons(void *);
 extern s32 MenuGraphics_GetUnitStripState(void);
 extern void MenuGraphics_ClearUnitStripExitMarksForUnits(void *, s32);
 extern s32 MenuGraphics_PollUnitResourceReadsComplete(void);
-extern void UnitSelection_WaitUntilIdle(T *);
+extern void UnitSelection_WaitUntilIdle(TaskYieldPrefixView *);
 extern void Battle_BuildUnitOrder(void *, s32, s32, s32, void *, s32, s32);
-extern void MenuGraphics_StartUnitStripUnitListTransition(void *, s32, s32);
 extern void Unit_FinalizeBattleRemoval(void *);
 extern void Unit_RemoveFromBattle(void *);
 extern void MenuGraphics_ClearEligibleUnitStripExitMarks(void);
-static inline BOOL m(void *o, s32 k) { return (Unit_GetProperty(o, 8) & k) != 0; }
-void BattleVisual_ReconcileActorsAfterPresentation(S *s, s32 flag, T *t)
+static inline BOOL m(void *unit, s32 propertyMask) { return (Unit_GetProperty(unit, 8) & propertyMask) != 0; }
+void BattleVisual_ReconcileActorsAfterPresentation(UnitActorManager *actorManager, s32 flag, TaskYieldPrefixView *yieldContext)
 {
-    void *p[18];
-    u8 c[0x12];
-    u8 b[0x12];
-    u8 a[0x12];
+    u32 affectedUnits[18];
+    u8 unitKoStatus[0x12];
+    u8 unitReleased[0x12];
+    u8 unitRemoveFromBattle[0x12];
 /*D0*/
-    N *n;
-    N *next;
-    void *o;
+    UnitActor *actor;
+    UnitActor *next;
+    void *unit;
     s32 i;
     s32 j;
 /*D1*/
-    MI_CpuFill8(c, 0, 0x12);
-    MI_CpuFill8(b, 0, 0x12);
-    MI_CpuFill8(a, 0, 0x12);
-    n = s->head;
+    MI_CpuFill8(unitKoStatus, 0, 0x12);
+    MI_CpuFill8(unitReleased, 0, 0x12);
+    MI_CpuFill8(unitRemoveFromBattle, 0, 0x12);
+    actor = actorManager->activeActorHead;
     i = 0;
     goto cond;
 loop:
-    next = n->next;
-    o = UnitActor_GetUnit(n);
-    if (m(o, 0x20)) goto adv;
-    if (Unit_TestStateFlagOne(o) != 0 || (n->f4 & 1)) {
-        Unit_ClearBattlePlacementState(o);
-        if (m(o, 0x400) && flag == 0) goto c7c;
-        if (n->f4 & 1) {
-            if (!m(o, 1)) a[i] = 1;
+    next = actor->next;
+    unit = UnitActor_GetUnit(actor);
+    if (m(unit, 0x20)) goto adv;
+    if (Unit_TestKoStatus(unit) != 0 || (actor->unk_f4 & 1)) {
+        Unit_ClearBattlePlacementState(unit);
+        if (m(unit, 0x400) && flag == 0) goto c7c;
+        if (actor->unk_f4 & 1) {
+            if (!m(unit, 1)) unitRemoveFromBattle[i] = 1;
         }
-        UnitActor_Release(s, n);
-        c[i] = Unit_TestStateFlagOne(o);
-        b[i] = 1;
-        p[i] = o;
+        UnitActor_Release(actorManager, actor);
+        unitKoStatus[i] = Unit_TestKoStatus(unit);
+        unitReleased[i] = 1;
+        affectedUnits[i] = (u32)unit;
         i++;
-        Unit_SetFlag(o, 1, 1);
+        Unit_SetFlag(unit, 1, 1);
         goto adv;
 c7c:
-        UnitActor_SetVisibleByUnit(o, 1);
-        UnitActor_SetAlphaByUnit(o, 0x1f);
+        UnitActor_SetVisibleByUnit(unit, 1);
+        UnitActor_SetAlphaByUnit(unit, 0x1f);
         goto adv;
     }
-    if (Unit_IsEligibleForCurrentOrderSelection(o) != 0) goto adv;
-    if (MenuGraphics_IsUnitStripExitMarkedOrAbsent(o) != 0) goto adv;
-    b[i] = c[i] = 0;
-    p[i++] = o;
+    if (Unit_IsEligibleForCurrentOrderSelection(unit) != 0) goto adv;
+    if (MenuGraphics_IsUnitStripExitMarkedOrAbsent(unit) != 0) goto adv;
+    unitReleased[i] = unitKoStatus[i] = 0;
+    affectedUnits[i++] = (u32)unit;
 adv:
-    n = next;
+    actor = next;
 cond:
-    if (n != 0) goto loop;
+    if (actor != 0) goto loop;
     {
     j = flag = 0;
     goto jc1;
 jb1:
-    if (Unit_IsTypeRange9DToA2(p[j]) != 0) {
-        Unit_ResetTypeAndBaseProperties(p[j]);
-        MenuGraphics_RefreshUnitResourceAndStatusIcons(p[j]);
+    if (Unit_IsTypeRange9DToA2((void *)affectedUnits[j]) != 0) {
+        Unit_ResetTypeAndBaseProperties((void *)affectedUnits[j]);
+        MenuGraphics_RefreshUnitResourceAndStatusIcons((void *)affectedUnits[j]);
         flag = 1;
     }
     j++;
@@ -91,31 +90,31 @@ jc1:
     if (j < i) goto jb1;
     }
     if (flag != 0 && MenuGraphics_GetUnitStripState() != 0) {
-        MenuGraphics_ClearUnitStripExitMarksForUnits((u8 *)s + 0x2400 + 0x1c8, 0x18);
+        MenuGraphics_ClearUnitStripExitMarksForUnits(&actorManager->unk_25c8, 0x18);
         do {
-            t->f0c(1);
+            yieldContext->wait(1);
         } while (MenuGraphics_PollUnitResourceReadsComplete() == 0);
     }
-    UnitSelection_WaitUntilIdle(t);
-    Battle_BuildUnitOrder((u8 *)s + 0x2400 + 0x1c8, 0, 0x18, 0, p, i, *(u16 *)((u8 *)s + 0x2600 + 0xae));
+    UnitSelection_WaitUntilIdle(yieldContext);
+    Battle_BuildUnitOrder(&actorManager->unk_25c8, 0, 0x18, 0, affectedUnits, i, actorManager->unk_26ae);
     if (MenuGraphics_GetUnitStripState() != 0 && i != 0) {
-        MenuGraphics_StartUnitStripUnitListTransition(p, i & 0xff, 1);
+        MenuGraphics_StartUnitStripUnitListTransition(affectedUnits, i & 0xff, 1);
         do {
-            t->f0c(1);
+            yieldContext->wait(1);
         } while (MenuGraphics_GetUnitStripState() != 1);
     }
     {
     j = 0;
     goto jc2;
 jb2:
-    if (b[j] != 0) {
-        if (c[j] == 0) {
-            Unit_SetFlag(p[j], 1, 0);
+    if (unitReleased[j] != 0) {
+        if (unitKoStatus[j] == 0) {
+            Unit_SetFlag((void *)affectedUnits[j], 1, 0);
         }
-        Unit_FinalizeBattleRemoval(p[j]);
+        Unit_FinalizeBattleRemoval((void *)affectedUnits[j]);
     }
-    if (a[j] != 0) {
-        Unit_RemoveFromBattle(p[j]);
+    if (unitRemoveFromBattle[j] != 0) {
+        Unit_RemoveFromBattle((void *)affectedUnits[j]);
     }
     j++;
 jc2:

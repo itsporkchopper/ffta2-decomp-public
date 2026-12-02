@@ -1,10 +1,10 @@
-#include "types.h"
+#include "name_entry.h"
 
-extern void NameEntry_UpdateLayoutSelectorVisuals(u8 *);
+extern void NameEntry_UpdateLayoutSelectorVisuals(NameEntryLayoutSelectorWindow *);
 
-void NameEntry_SetLayoutSelectorFocus(u8 *layoutSelector, s32 layoutIndex)
+void NameEntry_SetLayoutSelectorFocus(NameEntryLayoutSelectorWindow *layoutSelector, s32 layoutIndex)
 {
-    if (layoutIndex >= 3) return;
-    *(s32 *)(layoutSelector + 0x88) = layoutIndex;
+    if (layoutIndex >= NAME_ENTRY_LAYOUT_COUNT) return;
+    layoutSelector->focusedLayoutIndex = layoutIndex;
     NameEntry_UpdateLayoutSelectorVisuals(layoutSelector);
 }

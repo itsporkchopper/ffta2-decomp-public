@@ -51,8 +51,8 @@ typedef struct {
 } UiMessageRequestChoiceCallback;
 
 typedef struct {
-    u8 x;
-    u8 y;
+    u8 touchY;
+    u8 touchX;
     u8 pad[2];
     UiMessageRequestChoiceCallback choiceCallback;
     u32 pad2;
@@ -60,22 +60,22 @@ typedef struct {
     u32 pad3;
 } UiMessageRequestCallbackWorkspace;
 
-extern void UiWindow_ResetRequestState(UiMessageRequestStateView *o);
+extern void UiWindow_ResetRequestState(UiMessageRequestStateView *requestWindow);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern s32 Obj_GetStateById(s32 h);
-extern s32 Obj_GetChoiceIndexById(s32 h);
-extern void UiObj_CallHandler(u32 a, void *r);
-extern void UiWindow_BeginMessageRequestClose(UiMessageRequestStateView *o);
-extern void UiWindow_FinalizeMessageRequest(UiMessageRequestStateView *o);
-extern void Obj_RequestCloseIfNeeded(s32 h);
-extern void Obj_RequestCloseById(s32 h);
-extern void Obj_DestroyById(s32 *h);
+extern s32 Obj_GetStateById(s32 windowId);
+extern s32 Obj_GetChoiceIndexById(s32 windowId);
+extern void UiObj_CallHandler(u32 object, void *message);
+extern void UiWindow_BeginMessageRequestClose(UiMessageRequestStateView *requestWindow);
+extern void UiWindow_FinalizeMessageRequest(UiMessageRequestStateView *requestWindow);
+extern void Obj_RequestCloseIfNeeded(s32 windowId);
+extern void Obj_RequestCloseById(s32 windowId);
+extern void Obj_DestroyById(s32 *objectIdInOut);
 extern s32 Touch_GetFlags(void);
-extern void UiWindow_SetRequestMessageId(UiMessageRequestStateView *o, u16 v);
-extern s32 UiWindow_IsRequestReadyToAdvance(UiMessageRequestStateView *o);
+extern void UiWindow_SetRequestMessageId(UiMessageRequestStateView *requestAddress, u16 newMessageId);
+extern s32 UiWindow_IsRequestReadyToAdvance(UiMessageRequestStateView *requestAddress);
 
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void UiSequence_RequestAdvance(UiMessageRequestStateView *o);
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern void UiSequence_RequestAdvance(UiMessageRequestStateView *requestAddress);
 
 s32 UiWindow_HandleMessageRequest(UiMessageRequestStateView *request, UiMessageRequestMessage *message)
 {
@@ -182,7 +182,7 @@ s32 UiWindow_HandleMessageRequest(UiMessageRequestStateView *request, UiMessageR
                     if (request->advanceFrameCount >= request->minimumAdvanceFrames) {
                         advanceInputMask = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {
-                            if (Touch_GetPos(&callbackWorkspace.y, &callbackWorkspace.x) != 0) {
+                            if (Touch_GetPos(&callbackWorkspace.touchX, &callbackWorkspace.touchY) != 0) {
                                 advanceInputMask = request->advanceButtonMask;
                             }
                         }

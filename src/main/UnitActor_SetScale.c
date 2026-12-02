@@ -1,22 +1,15 @@
 #include "types.h"
+#include "unit_actor.h"
 
-extern void *UnitActor_GetUnit(void *o);
-extern u32 Unit_UsesThreeByTwoFootprint(void *a);
+extern void *UnitActor_GetUnit(void *actor);
+extern u32 Unit_UsesThreeByTwoFootprint(void *unit);
 
-typedef struct {
-    u8 pad[0x4c];
-    u32 f4c;
-    u32 f50;
-    u8 pad2[0xf4 - 0x54];
-    u8 f4;
-} O;
-
-void UnitActor_SetScale(O *o, u32 a, u32 b)
+void UnitActor_SetScale(UnitActor *actor, u32 scale0, u32 scale1)
 {
-    void *t = UnitActor_GetUnit(o);
-    if (o->f4 & 0x10) return;
-    if (Unit_UsesThreeByTwoFootprint(t) == 0) {
-        o->f4c = a;
-        o->f50 = b;
+    void *unit = UnitActor_GetUnit(actor);
+    if (actor->unk_f4 & 0x10) return;
+    if (Unit_UsesThreeByTwoFootprint(unit) == 0) {
+        actor->scale0 = scale0;
+        actor->scale1 = scale1;
     }
 }

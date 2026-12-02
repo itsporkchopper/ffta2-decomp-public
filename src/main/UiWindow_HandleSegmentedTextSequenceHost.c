@@ -1,6 +1,6 @@
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#include "types.h"
+#include "resource_load_descriptor.h"
 typedef struct { u32 useVariantOneDescriptors : 1; u32 rest : 31; } UiSegmentedSequenceDescriptorVariantBitsView;
 typedef struct { s32 useVariantOneDescriptors : 1; s32 rest : 31; } UiSegmentedSequenceInitVariantBitsView;
 typedef struct { u16 menuEntryIndex; u16 menuEntryDefinitionIndex; u8 primaryFormatKind; u8 secondaryFormatKind; u8 pad6[2]; UiSegmentedSequenceInitVariantBitsView descriptorVariantFlags; } UiSegmentedSequenceEntryParametersView;
@@ -25,10 +25,9 @@ typedef struct {
     u32 textRequestAddress;
     u32 resourceLoadObjectAddress;
 } UiSegmentedSequenceHostStateView;
-extern u8 gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor[];
-extern u8 gUiWindowSegmentedTextLayoutLoadDescriptor[];
+extern const ResourceLoadDescriptor gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor[2];
+extern const ResourceLoadDescriptor gUiWindowSegmentedTextLayoutLoadDescriptor;
 extern u8 gUiWindowSegmentedTextLayoutKeyStorage[];
-extern u32 ResourceLoad_Start(void *loadDescriptors, s32 descriptorCount, void *completionReceiver);
 extern void UiWindow_OpenSegmentedSequenceMessage(UiSegmentedSequenceHostStateView *sequenceHost);
 extern void UiWindow_CreateSegmentedPageRequest(UiSegmentedSequenceHostStateView *pageHost, u32 layoutResourceAddress);
 extern u32 ResourceLoad_GetFilePayloadByKey(u32 resourceLoadObjectAddress, void *resourceKey);
@@ -46,11 +45,11 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(UiSegmentedSequenceHostStateView *s
 {
     UiSegmentedSequenceHostInitializationView *initialization;
     u32 z;
-    u32 fl;
+    u32 sequenceControlFlags;
     switch (message->messageId) {
     case 1:
         z = 0;
-        fl = z & ~4;
+        sequenceControlFlags = z & ~4;
         initialization = message->initialization;
         sequenceHost->textSequenceKind = initialization->textSequenceKind;
         sequenceHost->unitAddress = initialization->unitAddress;
@@ -60,7 +59,7 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(UiSegmentedSequenceHostStateView *s
         sequenceHost->secondaryFormatKind = initialization->entryParameters->secondaryFormatKind;
         sequenceHost->descriptorVariantFlags.useVariantOneDescriptors = initialization->entryParameters->descriptorVariantFlags.useVariantOneDescriptors;
         sequenceHost->textRequestAddress = z;
-        sequenceHost->sequenceControlFlags = fl;
+        sequenceHost->sequenceControlFlags = sequenceControlFlags;
         if (sequenceHost->textSequenceKind != 0) { if (sequenceHost->textSequenceKind != 2) { if (sequenceHost->textSequenceKind != 3) goto skip1; } }
         if (sequenceHost->secondaryFormatKind != 4) { if (sequenceHost->secondaryFormatKind != 5) { if (sequenceHost->secondaryFormatKind != 6) goto skip1; } }
         sequenceHost->sequenceControlFlags = (sequenceHost->sequenceControlFlags & ~1) | 1;
@@ -68,11 +67,11 @@ s32 UiWindow_HandleSegmentedTextSequenceHost(UiSegmentedSequenceHostStateView *s
         if (sequenceHost->textSequenceKind != 4) { if (sequenceHost->textSequenceKind != 5) { if (sequenceHost->textSequenceKind != 6) sequenceHost->sequenceControlFlags |= 4; } }
         sequenceHost->lifecyclePhase = 1;
         if (((s32)(sequenceHost->sequenceControlFlags << 31) >> 31) != 0) {
-            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, sequenceHost);
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start((u32)gUiWindowSegmentedSequenceSoundPlayerLoadDescriptor, 2, (u32)sequenceHost);
         } else if (((s32)(sequenceHost->sequenceControlFlags << 29) >> 31) != 0) {
-            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(gUiWindowSegmentedTextLayoutLoadDescriptor, 1, sequenceHost);
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start((u32)&gUiWindowSegmentedTextLayoutLoadDescriptor, 1, (u32)sequenceHost);
         } else {
-            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(0, 0, sequenceHost);
+            sequenceHost->resourceLoadObjectAddress = ResourceLoad_Start(0, 0, (u32)sequenceHost);
         }
         break;
     case 7:

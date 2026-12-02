@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u8 pad0[0x5ec];
@@ -9,23 +10,14 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x8c];
-    u16 h8c;
+    u16 abilityOrGroupId;
     u16 abilityCategory;
 } PartyMenuAbilityCategoryEntryAccess;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-    s16 ha0;
-    s16 ha2;
-    s16 ha4;
-    s16 ha6;
-    s16 ha8;
-} PartyMenuAbilityCategoryListAccess;
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuAbilityCategoryListAccess *listChild;
+    UiList *listChild;
     u8 pad80[0x84 - 0x80];
     PartyMenuAbilityHelpContextAccess *context;
     u8 pad88[0x218 - 0x88];
@@ -45,7 +37,7 @@ s32 PartyMenu_UpdateAbilityCategoryAndHelp(PartyMenuAbilityCategoryWindowAccess 
     if (self->listChild == 0) {
         rowIndex = 0;
     } else {
-        rowIndex = self->listChild->ha8 + self->listChild->ha2 + self->listChild->h9e * (self->listChild->ha6 + self->listChild->ha4);
+        rowIndex = self->listChild->scrollColumn + self->listChild->cursorColumn + self->listChild->columnCount * (self->listChild->scrollRow + self->listChild->cursorRow);
     }
     categoryEntry = (PartyMenuAbilityCategoryEntryAccess *)(self->rowStorage + rowIndex * 0x94);
     abilityCategory = categoryEntry->abilityCategory;
@@ -53,7 +45,7 @@ s32 PartyMenu_UpdateAbilityCategoryAndHelp(PartyMenuAbilityCategoryWindowAccess 
     ItemInfo_SetAbilityCategory(abilityCategory);
     if (self->context->viewCode == 5) {
         s32 normalBrightness = helpRequestGate;
-        if (categoryEntry->h8c == 0) {
+        if (categoryEntry->abilityOrGroupId == 0) {
             normalBrightness = 0;
         }
         if (abilityCategory == 0x60 || abilityCategory == 0x62) {

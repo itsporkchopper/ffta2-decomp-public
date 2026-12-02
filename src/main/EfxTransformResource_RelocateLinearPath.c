@@ -1,14 +1,12 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void EfxTransformResource_RelocateVectorCurves(void *self, s32 a);
-extern void Curve_RelocateChannelTables(void *p, s32 a);
-extern void Curve_RelocateAttachedPosition(void *p, s32 a);
+extern EfxCurve *Curve_RelocateChannelTables(EfxCurve *curve, s32 relocationDelta);
 
-void *EfxTransformResource_RelocateLinearPath(u8 *resource, s32 relocationBase)
+u8 *EfxTransformResource_RelocateLinearPath(EfxLinearPathResourcePrefix *resource, s32 relocationDelta)
 {
-    EfxTransformResource_RelocateVectorCurves(resource, relocationBase);
-    Curve_RelocateChannelTables(resource + 0xac, relocationBase);
-    Curve_RelocateAttachedPosition(resource + 0xbc, relocationBase);
-    Curve_RelocateAttachedPosition(resource + 0x140, relocationBase);
-    return resource + 0x1c4;
+    EfxTransformResource_RelocateVectorCurves(&resource->base, relocationDelta);
+    Curve_RelocateChannelTables(&resource->weight, relocationDelta);
+    Curve_RelocateAttachedPosition(&resource->firstAttachment, relocationDelta);
+    Curve_RelocateAttachedPosition(&resource->secondAttachment, relocationDelta);
+    return (u8 *)(resource + 1);
 }

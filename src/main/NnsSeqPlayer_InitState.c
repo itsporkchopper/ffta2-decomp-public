@@ -2,7 +2,7 @@
 
 typedef struct {
     u8 pad0[0x1c];
-    u8 f1c[0x10];
+    u8 fader[0x10];
     u8 pad2c;
     u8 f2d;
     u8 f2e;
@@ -13,20 +13,20 @@ typedef struct {
     u16 f3e;
     u8 f40;
     u8 f41;
-} Ch;
+} NnsSeqPlayerState;
 
-extern void NNSi_SndFaderInit(void *p);
-extern void NNSi_SndFaderSet(void *p, u32 a, u32 b);
+extern void NNSi_SndFaderInit(void *fader);
+extern void NNSi_SndFaderSet(void *fader, u32 targetValue, u32 durationFrames);
 
-void NnsSeqPlayer_InitState(Ch *c)
+void NnsSeqPlayer_InitState(NnsSeqPlayerState *state)
 {
-    c->f2e = 0;
-    c->f2d = 0;
-    c->f2f = 0;
-    c->f34 = 0;
-    c->f3e = 0;
-    c->f40 = 0x7f;
-    c->f41 = 0x7f;
-    NNSi_SndFaderInit(c->f1c);
-    NNSi_SndFaderSet(c->f1c, 0x7f00, 1);
+    state->f2e = 0;
+    state->f2d = 0;
+    state->f2f = 0;
+    state->f34 = 0;
+    state->f3e = 0;
+    state->f40 = 0x7f;
+    state->f41 = 0x7f;
+    NNSi_SndFaderInit(state->fader);
+    NNSi_SndFaderSet(state->fader, 0x7f00, 1);
 }

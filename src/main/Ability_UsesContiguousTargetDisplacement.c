@@ -1,5 +1,5 @@
 #include "types.h"
-BOOL Ability_UsesContiguousTargetDisplacement(u32 a)
+BOOL Ability_UsesContiguousTargetDisplacement(u32 abilityId)
 {
-    return a == 0x27b;
+    return abilityId == 0x27b;
 }

@@ -1,47 +1,27 @@
-#include "types.h"
+#include "ui_list.h"
 
-typedef struct UiListInputView {
-    u8 pad0[0x7c];
-    u8 *rowRenderObject;
-    u8 pad1[0x1e];
-    s16 columnCount;
-    s16 itemCount;
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-    u8 pad2[0x0a];
-    u16 confirmKeyMask;
-    u16 cancelKeyMask;
-    u8 pad3[0x0c];
-    s32 b0 : 4;
-    s32 b4 : 1;
-    s32 b5 : 1;
-    s32 rest : 26;
-} UiListInputView;
-
-extern s32 UiList_UpdateNavigation(UiListInputView *listWidget, u16 *keyMask, s32 navigationKeys, s32 b, u16 touchInputBits);
-extern s32 UiList_UpdateScrollOffset(UiListInputView *listWidget, s32 a, s32 b);
+extern s32 UiList_UpdateNavigation(UiList *listWidget, u16 *keyMask, s32 navigationKeys, s32 flag, u16 touchInputBits);
+extern s32 UiList_UpdateScrollOffset(UiList *listWidget, s32 a, s32 b);
 extern void UiElements_ClearTextUploadMarks(void *elementStorage);
-extern s32 UiList_SendIndexedControlEvent(UiListInputView *listWidget, s32 eventCode);
-extern void UiList_PlayActionSound(UiListInputView *listWidget, s32 actionCode);
+extern s32 UiList_SendIndexedControlEvent(UiList *listWidget, s32 eventCode);
+extern void UiList_PlayActionSound(UiList *listWidget, s32 actionCode);
 
-s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 navigationKeys, s32 b, u16 touchInputBits)
+s32 UiList_HandleInput(UiList *list, u16 keyMask, s32 navigationKeys, s32 b, u16 touchInputBits)
 {
     s32 itemIndex;
     s32 itemLimit;
-    u8 *rowRenderObject;
+    UiObj *renderObject;
 
     if (list == 0) {
         return 1;
     }
-    if (!list->b4 || !list->b5) {
+    if (!list->hitTestEnabled || !list->inputEnabled) {
         return 1;
     }
     if (UiList_UpdateNavigation(list, &keyMask, navigationKeys, b, touchInputBits) != 0) {
         s32 offsetChanged = UiList_UpdateScrollOffset(list, 0, 0);
-        if (offsetChanged != 0 && list != 0 && (rowRenderObject = list->rowRenderObject) != 0) {
-            UiElements_ClearTextUploadMarks(rowRenderObject + 0x24);
+        if (offsetChanged != 0 && list != 0 && (renderObject = list->renderObject) != 0) {
+            UiElements_ClearTextUploadMarks(&renderObject->elementStorage);
         }
         UiList_SendIndexedControlEvent(list, 0x8000);
         UiList_PlayActionSound(list, 3);

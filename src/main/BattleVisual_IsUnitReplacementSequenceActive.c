@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 Efx_IsHandleSequenceTagOneActive();
-s32 BattleVisual_IsUnitReplacementSequenceActive(void)
+extern u32 Efx_IsHandleSequenceTagOneActive(u32 handle);
+s32 BattleVisual_IsUnitReplacementSequenceActive(u32 handle)
 {
-    return Efx_IsHandleSequenceTagOneActive();
+    return Efx_IsHandleSequenceTagOneActive(handle);
 }

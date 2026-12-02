@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u8 p[0x18]; u8 f18; } L;
-extern void MenuWidget_BuildEntryGroupSummary(void *, L *);
+typedef struct { u8 p[0x18]; u8 resultCode; } MenuWidgetEntryGroupSummaryView;
+extern void MenuWidget_BuildEntryGroupSummary(void *, MenuWidgetEntryGroupSummaryView *);
 extern s32 MenuWidget_MarkRepresentativeEntryGroupFlagged(void *);
-s32 MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3(void *a)
+s32 MenuWidget_MarkRepresentativeEntryGroupFlaggedIfSummaryState2Or3(void *entryId)
 {
-    L l;
-    MenuWidget_BuildEntryGroupSummary(a, &l);
-    switch (l.f18) { case 2: case 3: return MenuWidget_MarkRepresentativeEntryGroupFlagged(a); } return 0;}
+    MenuWidgetEntryGroupSummaryView groupSummary;
+    MenuWidget_BuildEntryGroupSummary(entryId, &groupSummary);
+    switch (groupSummary.resultCode) { case 2: case 3: return MenuWidget_MarkRepresentativeEntryGroupFlagged(entryId); } return 0;}

@@ -1,10 +1,9 @@
 #include "types.h"
-typedef struct { u8 p[0xc]; u32 f : 1; } H;
-extern H *Map_FindTextureAnimationById();
-BOOL Map_PauseTextureAnimation(s32 a)
+#include "map_texture_animation.h"
+BOOL Map_PauseTextureAnimation(s32 animationId)
 {
-    H *h = Map_FindTextureAnimationById(a);
-    if (h == 0) return 0;
-    h->f = 1;
+    MapTextureAnimation *animationState = Map_FindTextureAnimationById(animationId);
+    if (animationState == 0) return 0;
+    animationState->paused = -1;
     return 1;
 }

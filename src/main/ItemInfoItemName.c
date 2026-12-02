@@ -3,8 +3,8 @@
 s32 gItemInfoItemNameObjectId = -1;
 s32 gItemInfoItemNameCleanupObjectId = -1;
 
-extern void Obj_DestroyById(void *p);
-extern void ItemInfo_ClearItemIcon(s32 a, s32 b);
+extern void Obj_DestroyById(void *objectIdInOut);
+extern void ItemInfo_ClearItemIcon(s32 iconSlot, s32 bgIndex);
 
 void ItemInfo_ClearItemName(void)
 {

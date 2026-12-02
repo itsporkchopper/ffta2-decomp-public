@@ -1,6 +1,7 @@
+#include "wireless_wh_system_state.h"
 #include "types.h"
 
-extern s32 sSysState;
+u32 sSysState;
 
 void WH_ChangeSysState(s32 a)
 {

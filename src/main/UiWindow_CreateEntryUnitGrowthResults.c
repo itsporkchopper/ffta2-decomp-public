@@ -1,7 +1,8 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#include "types.h"
-typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
+#include "unit.h"
+#include "battle_slot.h"
+typedef struct { s32 hideBonusDisplay : 1; s32 rest : 31; } Fs;
 typedef struct { u32 maximumBonusSelected : 1; u32 hideBonusDisplay : 1; u32 rest : 30; } UiEntryGrowthResultParameterFlags;
 typedef struct {
     u32 unit;
@@ -14,8 +15,6 @@ typedef struct {
     UiEntryGrowthResultParameterFlags resultFlags;
     u32 layoutDataAddress;
 } UiEntryUnitGrowthResultParameters;
-typedef struct { u8 pad[4]; u8 battleSlotIndexPlusOne; } UiEntryGrowthUnitSlotPrefixView;
-typedef struct { u8 pad[0xc]; u8 growthBonusScalePercent; u8 pad2[0xf]; u8 baseGrowthBonus; } UiEntryGrowthBonusSlotPrefixView;
 typedef struct {
     u8 pad[0x1c];
     s16 rectX;
@@ -31,7 +30,7 @@ typedef struct {
     u8 baseGrowthGain;
     u8 unitResultCount;
     u8 pad87[5];
-    Fs f8c;
+    Fs controlFlags;
     u8 pad90[4];
     UiEntryGrowthResultRectPrefixView *unitResultChildren[6];
     u32 layoutDataAddress;
@@ -39,7 +38,7 @@ typedef struct {
 extern void MI_CpuFill8(void *destination, u32 fillByte, u32 byteCount);
 extern s32 UnitList_CollectUnits(s32 collectionMode, s32 selectionArgument, void *unitsOut, s32 requestedUnitLimit);
 extern u32 UiWindow_CalculateEntryUnitGrowthGain(u32 baseGrowthGain, u32 unit, u32 resultCode, s32 d);
-extern UiEntryGrowthBonusSlotPrefixView *Unit_GetProperty(void *unit, u32 propertyId);
+extern BattleSlot *Unit_GetProperty(void *unit, u32 propertyId);
 extern u16 UiWindow_CalculateEntryUnitGrowthBonus(u32 growthGain, void *battleSlot);
 extern s32 SaveData_GetByteVariable(u32 variableId);
 extern void SaveData_SetByteVariable(u32 variableId, u32 value);
@@ -54,7 +53,7 @@ void UiWindow_CreateEntryUnitGrowthResults(UiEntryGrowthResultsBuildWindowPrefix
     u32 entryUnits[6];
     u32 bonusSelectionUnits[6];
     u32 battleSlotIndexPlusOne;
-    UiEntryGrowthBonusSlotPrefixView *battleSlot;
+    BattleSlot *battleSlot;
     UiEntryGrowthResultRectPrefixView *resultChild;
     u32 unit;
     u32 maximumSelectedBonus;
@@ -76,16 +75,16 @@ b1:
     resultParameters->unitResultCount = window->unitResultCount;
     resultParameters->unitResultIndex = unitResultIndex;
     resultParameters->resultCode = window->resultCode;
-    resultParameters->resultFlags.hideBonusDisplay = window->f8c.b0;
+    resultParameters->resultFlags.hideBonusDisplay = window->controlFlags.hideBonusDisplay;
     resultParameters->layoutDataAddress = window->layoutDataAddress;
-    resultParameters->growthGain = UiWindow_CalculateEntryUnitGrowthGain(window->baseGrowthGain, unit, window->resultCode, window->f8c.b0);
+    resultParameters->growthGain = UiWindow_CalculateEntryUnitGrowthGain(window->baseGrowthGain, unit, window->resultCode, window->controlFlags.hideBonusDisplay);
     battleSlot = Unit_GetProperty((void *)unit, 1);
     if (battleSlot != 0) {
         resultParameters->growthBonus = UiWindow_CalculateEntryUnitGrowthBonus(resultParameters->growthGain, battleSlot);
-        battleSlot->baseGrowthBonus = 0;
-        battleSlot->growthBonusScalePercent = 0;
+        battleSlot->entryGrowthBonusBase = 0;
+        battleSlot->slotPercent = 0;
     }
-    if (fl8(unit) && (battleSlotIndexPlusOne = ((UiEntryGrowthUnitSlotPrefixView *)unit)->battleSlotIndexPlusOne) != 0) {
+    if (fl8(unit) && (battleSlotIndexPlusOne = ((Unit *)unit)->battleSlotNumber) != 0) {
         resultParameters->growthBonus = resultParameters->growthBonus + SaveData_GetByteVariable((u16)(battleSlotIndexPlusOne + 0x194));
     }
     bonusSelectionIndex = 0;

@@ -1,9 +1,9 @@
-#include "types.h"
+#include "unit.h"
+#include "battle_context.h"
 
-typedef struct { u8 pad[0xa]; u16 h; } O;
 extern s32 ResourceLoad_GetEntryDataHeader(void);
 extern u32 EventScript_GetEntryDataHeaderValue(s32);
-extern u8 *UnitRoster_GetArray(void);
+extern Unit *UnitRoster_GetArray(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(void *, s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
@@ -13,80 +13,80 @@ extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
 extern s32 ResourceLoad_GetEntryPlacementTileCount(void);
 extern s32 Battle_FindUnitAtTile(u32, u32);
 extern void Unit_PlaceInBattle(void *, u32, u32, u32);
-extern u8 *Battle_GetContext(void);
+extern BattleContext *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *, void *);
 
-static inline BOOL t800(void *o) { return (Unit_GetProperty(o, 8) & 0x800) != 0; }
+static inline BOOL t800(void *unit) { return (Unit_GetProperty(unit, 8) & 0x800) != 0; }
 
 #pragma opt_lifetimes off
 s32 Battle_PlaceFlaggedRosterUnitsAtEntryTiles(void)
 {
-    u8 buf[0x64];
-    void *arr[12];
-    u8 pr[2];
-    s32 res;
-    s32 c;
-    u32 key;
-    u8 *q;
+    u8 sortWorkspace[0x64];
+    void *flaggedUnits[12];
+    u8 placementTile[2];
+    s32 placedAnyUnit;
+    s32 entryDataHeader;
+    u32 placementDirection;
+    Unit *unit;
     s32 i;
     s32 k;
-    s32 n;
-    s32 found;
-    c = ResourceLoad_GetEntryDataHeader();
-    n = 0;
-    res = 0;
-    if (c == 0) {
-        return n;
+    s32 flaggedUnitCount;
+    s32 freeTileFound;
+    entryDataHeader = ResourceLoad_GetEntryDataHeader();
+    flaggedUnitCount = 0;
+    placedAnyUnit = 0;
+    if (entryDataHeader == 0) {
+        return flaggedUnitCount;
     }
-    key = EventScript_GetEntryDataHeaderValue(0) & 0xff;
-    q = UnitRoster_GetArray();
-    MI_CpuFill8(arr, 0, 0x30);
+    placementDirection = EventScript_GetEntryDataHeaderValue(0) & 0xff;
+    unit = UnitRoster_GetArray();
+    MI_CpuFill8(flaggedUnits, 0, 0x30);
     i = 0;
     goto c1;
 b1:
-    if (t800(q)) {
-        arr[n] = q;
-        n++;
+    if (t800(unit)) {
+        flaggedUnits[flaggedUnitCount] = unit;
+        flaggedUnitCount++;
     }
     i++;
-    q += 0x11c;
+    unit++;
 c1:
     if (i < 0x18) goto b1;
-    Array_SortRecordsWithWorkspace(buf, arr, 4, n, (void *)Battle_CompareEntryPlacementUnitsByBattleSlotIndex);
+    Array_SortRecordsWithWorkspace(sortWorkspace, flaggedUnits, 4, flaggedUnitCount, (void *)Battle_CompareEntryPlacementUnitsByBattleSlotIndex);
     i = 0;
     goto c2;
 b2:
-    q = arr[i];
-    ((O *)q)->h &= ~0x800;
-    *(q + 4) = 0;
-    BitArray_Set(Unit_GetProperty(q, 0x27), 1, 0);
-    found = 0;
+    unit = flaggedUnits[i];
+    unit->flags &= ~0x800;
+    unit->battleSlotNumber = 0;
+    BitArray_Set(Unit_GetProperty(unit, 0x27), 1, 0);
+    freeTileFound = 0;
     k = 0;
-    pr[1] = 0;
-    pr[0] = 0;
+    placementTile[1] = 0;
+    placementTile[0] = 0;
     goto c3;
 b3:
-    ResourceLoad_GetEntryPlacementTile(k, &pr[1], &pr[0]);
-    if (Battle_FindUnitAtTile(pr[1], pr[0]) == 0) {
-        found = 1;
+    ResourceLoad_GetEntryPlacementTile(k, &placementTile[1], &placementTile[0]);
+    if (Battle_FindUnitAtTile(placementTile[1], placementTile[0]) == 0) {
+        freeTileFound = 1;
         goto after;
     }
     k++;
 c3:
     if (k < ResourceLoad_GetEntryPlacementTileCount()) goto b3;
 after:
-    if (found != 0) {
-        u32 a = Unit_GetProperty(q, 0x1d);
-        u32 b = Unit_GetProperty(q, 0x1e);
-        if (a < (b >> 2)) {
-            BitArray_Set(Unit_GetProperty(q, 0x27), 3, 1);
+    if (freeTileFound != 0) {
+        u32 currentPrimaryResource = Unit_GetProperty(unit, 0x1d);
+        u32 maximumPrimaryResource = Unit_GetProperty(unit, 0x1e);
+        if (currentPrimaryResource < (maximumPrimaryResource >> 2)) {
+            BitArray_Set(Unit_GetProperty(unit, 0x27), 3, 1);
         }
-        Unit_PlaceInBattle(q, pr[1], pr[0], key);
-        UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, q);
-        res = 1;
+        Unit_PlaceInBattle(unit, placementTile[1], placementTile[0], placementDirection);
+        UnitActor_GetOrCreateDefault((u8 *)&Battle_GetContext()->actorManager, unit);
+        placedAnyUnit = 1;
     }
     i++;
 c2:
-    if (i < n) goto b2;
-    return res;
+    if (i < flaggedUnitCount) goto b2;
+    return placedAnyUnit;
 }

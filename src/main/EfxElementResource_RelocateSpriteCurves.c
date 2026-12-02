@@ -1,24 +1,25 @@
+#include "efx_resource_node.h"
 #include "types.h"
+#include "efx_element.h"
 
 extern void *EfxElementResource_RelocateBaseChannels(void *p, s32 a);
-extern void Curve_RelocateColorTables(void *p, s32 a);
-extern void Curve_RelocateVectorTables(void *p, s32 a);
-extern void Curve_RelocateLinearChannelTables(void *p, s32 a);
-extern void *Efx_FindResourceNodeByKeyParts(s32 a, s32 b, s32 c);
+extern void Curve_RelocateColorTables(void *colorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateVectorTables(void *vectorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateLinearChannelTables(void *channel, s32 k);
 
-void *EfxElementResource_RelocateSpriteCurves(u8 *p, s32 a)
+void *EfxElementResource_RelocateSpriteCurves(EfxSpriteElementResource *p, s32 relocationDelta)
 {
-    EfxElementResource_RelocateBaseChannels(p, a);
-    Curve_RelocateColorTables(p + 0x50, a);
-    Curve_RelocateVectorTables(p + 0x94, a);
-    Curve_RelocateVectorTables(p + 0xc8, a);
-    Curve_RelocateLinearChannelTables(p + 0xfc, a);
-    Curve_RelocateLinearChannelTables(p + 0x11c, a);
-    *(void **)(p + 0x134) = Efx_FindResourceNodeByKeyParts(0, 0x50, p[0x130]);
-    *(void **)(p + 0x138) = Efx_FindResourceNodeByKeyParts(0, 0x51, p[0x131]);
-    if (p[0x4e] == 0) {
-    } else if (p[0x4e] == 1) {
-        Curve_RelocateVectorTables(p + 0x13c, a);
+    EfxElementResource_RelocateBaseChannels(&p->base, relocationDelta);
+    Curve_RelocateColorTables(&p->color, relocationDelta);
+    Curve_RelocateVectorTables(&p->rotation, relocationDelta);
+    Curve_RelocateVectorTables(&p->scale, relocationDelta);
+    Curve_RelocateLinearChannelTables(&p->drawSortDepthBias, relocationDelta);
+    Curve_RelocateLinearChannelTables(&p->unk_11c, relocationDelta);
+    p->spriteResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x50, p->spriteNumber);
+    p->spriteSequenceResource = (u8 *)Efx_FindResourceNodeByKeyParts(0, 0x51, p->spriteSequenceNumber);
+    if (p->base.usePositionCurve == 0) {
+    } else if (p->base.usePositionCurve == 1) {
+        Curve_RelocateVectorTables(&p->position, relocationDelta);
     }
-    return p + 0x174;
+    return p + 1;
 }

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "unit_actor.h"
 typedef struct { s32 x, y, z; } FxVector3;
 extern void *UnitActor_GetUnit(void *actor);
 extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
@@ -28,12 +28,8 @@ extern void BattleVisual_QueueUnitIndicatorAtPosition(s32 indicatorKind, void *r
 extern void Mem_Free(void *allocation);
 extern void *List_Remove(void *head, void *node);
 
-typedef struct { u8 p[0x12]; u16 flags; } CommandFlagsAccess;
-typedef struct {
-    u8 p0[0x30]; s16 worldX, worldHeight, worldZ; u8 p1[6]; u16 projectedX, projectedY, projectedDepth; u8 p2[0xc4 - 0x42]; CommandFlagsAccess *commandHead; u8 p3[0xf4 - 0xc8]; u8 ff4;
-} ActorDisplacementAccess;
 typedef struct { u16 projectedX, projectedY, projectedDepth; } DisplacementSavedRenderPositionHalfwords;
-typedef struct { void *manager; ActorDisplacementAccess *actor; s8 targetTileX; s8 targetTileY; s16 m; void (*callback)(void *, void *, void *); void *callbackContext; } DisplacementContext;
+typedef struct { void *manager; UnitActor *actor; s8 targetTileX; s8 targetTileY; s16 indicatorValue; void (*callback)(void *, void *, void *); void *callbackContext; } DisplacementContext;
 typedef struct { u8 p[0xc]; void (*yield)(s32); } TaskYieldAccess;
 
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
@@ -59,7 +55,7 @@ void UnitActor_RunDisplacementTask(TaskYieldAccess *task)
     s32 currentHeight;
 
 
-    context->actor->ff4 |= 0x80;
+    context->actor->unk_f4 |= 0x80;
     movementSurfaceParametersAddress = Unit_GetBattleSlotProperty(UnitActor_GetUnit(context->actor), 0x45);
     UnitActor_GetTilePosition(context->actor, &startTileX, &startTileY);
     r4 = Dir_FromDelta((s8)(context->targetTileX - startTileX), (s8)(context->targetTileY - startTileY));
@@ -101,12 +97,12 @@ lc:
         goto end;
     }
     {
-        ActorDisplacementAccess *actor = context->actor;
+        UnitActor *actor = context->actor;
         r7 = 0;
-        *(DisplacementSavedRenderPositionHalfwords *)savedRenderPosition = *(DisplacementSavedRenderPositionHalfwords *)&actor->projectedX;
+        *(DisplacementSavedRenderPositionHalfwords *)savedRenderPosition = *(DisplacementSavedRenderPositionHalfwords *)&actor->unk_3c;
     }
     r8 = context->actor->worldHeight << 12;
-    if (context->m < 0) {
+    if (context->indicatorValue < 0) {
         r9 = r8 - (surfaceHeight << 12);
         Sound_PlayBattleEffect(Unit_GetDataProperty(UnitActor_GetUnit(context->actor), 0x7d));
 l1:
@@ -128,7 +124,7 @@ l1:
         }
         goto end;
     }
-    if (context->m == 0 && *(u8 *)movementSurfaceParametersAddress == 2) goto special;
+    if (context->indicatorValue == 0 && *(u8 *)movementSurfaceParametersAddress == 2) goto special;
     r4 = 1;
 l2:
     currentHeight = r8 >> 12;
@@ -140,7 +136,7 @@ l2:
         goto l2;
     }
     context->actor->worldHeight = Map_GetMovementSurfaceHeight(context->actor->worldX, context->actor->worldZ, (void *)movementSurfaceParametersAddress);
-    r4 = context->m;
+    r4 = context->indicatorValue;
     if (r4 == 0 && context->callback == 0) goto ac00;
     if (context->callback == 0) BattleVisual_QueueUnitValueIndicator(UnitActor_GetUnit(context->actor), r4, 0, 0);
     UnitActor_SetAnimationPaused(context->actor, 0);
@@ -195,7 +191,7 @@ w3:
 end:
     if (context->callback != 0) context->callback(UnitActor_GetUnit(context->actor), context->callbackContext, task);
     context->actor->worldHeight = Map_GetMovementSurfaceHeight(context->actor->worldX, context->actor->worldZ, (void *)movementSurfaceParametersAddress);
-    if (context->m < 0) {
+    if (context->indicatorValue < 0) {
         UnitActor_SetVisible(context->actor, 0);
         BattleVisual_QueueUnitIndicatorAtPosition(0xe, savedRenderPosition, Unit_GetProperty(UnitActor_GetUnit(context->actor), 2) & 0xff);
     }
@@ -204,6 +200,6 @@ end:
         if (UnitActor_IsWaitingForTask(context->actor) == 0) { task->yield(r4); goto w4; }
     context->actor->commandHead->flags = 0;
     context->actor->commandHead = List_Remove(context->actor->commandHead, context->actor->commandHead);
-    context->actor->ff4 &= ~0x80;
+    context->actor->unk_f4 &= ~0x80;
     Mem_Free(context);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u32 FrmHeap_AllocateHead(u32 h, u32 size, s32 align);
-extern u32 FrmHeap_AllocateTail(u32 h, u32 size, s32 align);
+extern u32 FrmHeap_AllocateHead(u32 frameHeapHead, u32 size, s32 align);
+extern u32 FrmHeap_AllocateTail(u32 frameHeapHead, u32 size, s32 align);
 
 u32 NNS_FndAllocFromFrmHeapEx(u32 heap, u32 sizeBytes, s32 alignment)
 {

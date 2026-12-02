@@ -1,0 +1,33 @@
+# Appended to the travel fixture at frame 3050 (world map, cursor on the first area).
+# Click the second area in the shortcut list (R once), then the first area's shape on the
+# map (L), then the shape again (A: the area view).
+3050 pointer 60 72
+3052 pointer -
+3150 dumpref 0213f0a0 100 2 expect:0200
+3160 pointer 308 240
+3162 pointer -
+3260 dumpref 0213f0a0 100 2 expect:0100
+3270 pointer 308 240
+3272 pointer -
+3700 dumpref 0213f0a0 839c 4 expect:01000000
+# In the area: click a node on the area picture (the cursor steps there).
+4200 pointer 306 226
+4202 pointer -
+4400 dumpref 0213f0a0 106 2 expect:0200
+# Back to the first area, open the main menu from its hint, pick the clan row.
+4410 pointer 60 72
+4412 pointer -
+4520 dumpref 0213f0a0 106 2 expect:0100
+4530 write 0212d714 7201
+4540 pointer 560 352
+4542 pointer -
+4640 dumpref 021299f0 c 4 expect:02000000
+4650 pointer 320 180
+4652 pointer -
+# The clan menu: its choice list is up; click the loot row, then it again (opens it).
+5100 dumpref 02132400 7c 1 expect:04
+5110 pointer 60 104
+5112 pointer -
+5200 pointer 60 104
+5202 pointer -
+5300 dumpref 02132408 1 1 expect:01

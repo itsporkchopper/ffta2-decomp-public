@@ -2,9 +2,9 @@
 
 typedef struct U U;
 
-extern u32 Unit_GetProperty(U *u, u32 n);
+extern u32 Unit_GetProperty(U *unit, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u16 Unit_CalculateDerivedProperty(U *u, u16 *arr, s32 kind);
+extern u16 Unit_CalculateDerivedProperty(U *unit, u16 *arr, s32 kind);
 
 static inline BOOL z6(U *unit)
 {

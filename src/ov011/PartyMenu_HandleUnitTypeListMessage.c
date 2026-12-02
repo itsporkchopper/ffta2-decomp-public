@@ -1,13 +1,9 @@
 #pragma opt_propagation off
 #include "pad.h"
+#include "ui_list.h"
 
 struct PartyMenuUnitTypeWindowAccess;
 
-typedef struct {
-    u8 pad0[0xc4];
-    u32 pad : 5;
-    u32 f5 : 1;
-} PartyMenuUnitTypeListAccess;
 
 typedef struct {
     u32 w0;
@@ -23,7 +19,7 @@ typedef struct {
 
 typedef struct PartyMenuUnitTypeWindowAccess {
     u8 pad0[0x7c];
-    PartyMenuUnitTypeListAccess *listChild;
+    UiList *listChild;
     u32 w80;
     PartyMenuUnitTypeContextAccess *context;
     u8 x88[0x1dc - 0x88];
@@ -111,7 +107,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
         s32 listInputGate;
         listInputGate = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (listInputGate = 0, 1);
         if (self->listChild != 0) {
-            self->listChild->f5 = listInputGate;
+            self->listChild->inputEnabled = listInputGate;
         }
         if (self->hitTestResumeGate != 0) {
             if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {

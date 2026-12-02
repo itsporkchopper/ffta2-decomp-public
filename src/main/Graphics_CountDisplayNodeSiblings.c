@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct N { u8 pad[0x2c]; struct N *next; } N;
-s32 Graphics_CountDisplayNodeSiblings(N *n)
+typedef struct DisplayInstanceNode { u8 pad[0x2c]; struct DisplayInstanceNode *next; } DisplayInstanceNode;
+s32 Graphics_CountDisplayNodeSiblings(DisplayInstanceNode *node)
 {
-    s32 c = 0;
+    s32 siblingCount = 0;
     goto cond;
 body:
-    n = n->next;
-    c++;
+    node = node->next;
+    siblingCount++;
 cond:
-    if (n != 0) goto body;
-    return c;
+    if (node != 0) goto body;
+    return siblingCount;
 }

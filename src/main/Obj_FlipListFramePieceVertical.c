@@ -1,22 +1,20 @@
-#include "types.h"
-typedef struct { u8 pad[8]; s32 w8, wc, w10, w14, w18, w1c, w20, w24; } E;
-typedef struct { u8 pad[0x18]; E e[1]; } O;
+#include "obj_window.h"
 
-void Obj_FlipListFramePieceVertical(O *o, s32 i)
+void Obj_FlipListFramePieceVertical(ObjListWindow *listWindow, s32 framePieceIndex)
 {
-    E *e = &o->e[i];
-    s32 t;
-    t = e->w18;
-    e->w18 = e->w1c;
-    e->w1c = t;
-    t = e->w20;
-    e->w20 = e->w24;
-    e->w24 = t;
-    e->w18 -= 0x1000;
-    e->w24 -= 0x1000;
-    if (i != 3 && i != 4 && i != 5) goto go;
+    ObjWindowFramePiece *framePiece = &listWindow->base.framePieces[framePieceIndex];
+    s32 swapTemp;
+    swapTemp = framePiece->textureV[0];
+    framePiece->textureV[0] = framePiece->textureV[1];
+    framePiece->textureV[1] = swapTemp;
+    swapTemp = framePiece->textureV[2];
+    framePiece->textureV[2] = framePiece->textureV[3];
+    framePiece->textureV[3] = swapTemp;
+    framePiece->textureV[0] -= 0x1000;
+    framePiece->textureV[3] -= 0x1000;
+    if (framePieceIndex != 3 && framePieceIndex != 4 && framePieceIndex != 5) goto go;
     return;
 go:
-    e->w1c -= 0x1000;
-    e->w20 -= 0x1000;
+    framePiece->textureV[1] -= 0x1000;
+    framePiece->textureV[2] -= 0x1000;
 }

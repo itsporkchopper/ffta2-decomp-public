@@ -7,16 +7,16 @@ extern void CTRDGi_ChangeLatestAccessCycle(S *);
 extern void CTRDGi_RestoreAccessCycle(S *);
 extern void CTRDGi_UnlockByProcessor(u32, S *);
 BOOL CTRDG_IsExisting(void) {
-    S s2;
-    S s1;
-    u32 r = 1;
+    S lockState;
+    S accessCycleState;
+    u32 result = 1;
     Hdr *h = (Hdr *)0x027ffc30;
     u8 *rom;
     u32 c;
     if (h->f0 == 0xffff) return 0;
     if (h->b == 1) return 0;
-    CTRDGi_LockByProcessor(gCtrdgAccessEnabled.f6, &s2);
-    CTRDGi_ChangeLatestAccessCycle(&s1);
+    CTRDGi_LockByProcessor(gCtrdgAccessEnabled.f6, &lockState);
+    CTRDGi_ChangeLatestAccessCycle(&accessCycleState);
     rom = (u8 *)0x8000000;
     c = rom[0xb2];
     if (c == 0x96) {
@@ -27,10 +27,10 @@ BOOL CTRDG_IsExisting(void) {
     }
     if (h->f8 != *(u32 *)(rom + 0xac) && h->a != 0) {
 fail:
-        r = 0;
+        result = 0;
         h->b = 1;
     }
-    CTRDGi_RestoreAccessCycle(&s1);
-    CTRDGi_UnlockByProcessor(gCtrdgAccessEnabled.f6, &s2);
-    return r;
+    CTRDGi_RestoreAccessCycle(&accessCycleState);
+    CTRDGi_UnlockByProcessor(gCtrdgAccessEnabled.f6, &lockState);
+    return result;
 }

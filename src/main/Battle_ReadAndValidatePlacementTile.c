@@ -1,44 +1,44 @@
 #include "types.h"
 
-extern u32 EventScript_GetEntryDataHeaderValue(s32 c);
-extern s32 Battle_FindUnitAtTile(u32 a, u32 b);
-extern s32 Map_IsTileCellValid(u32 a, u32 b);
-extern u32 Map_GetMaskedTileFlags(u32 a, u32 b);
+extern u32 EventScript_GetEntryDataHeaderValue(s32 headerValueSelector);
+extern s32 Battle_FindUnitAtTile(u32 tileX, u32 tileY);
+extern s32 Map_IsTileCellValid(u32 tileX, u32 tileY);
+extern u32 Map_GetMaskedTileFlags(u32 tileX, u32 tileY);
 
 
-s32 Battle_ReadAndValidatePlacementTile(s32 c, u8 *a, u8 *b)
+s32 Battle_ReadAndValidatePlacementTile(s32 headerFieldIndex, u8 *tileXOut, u8 *tileYOut)
 {
-    s32 v;
-    u8 lo;
-    u8 hi;
-    u32 f;
+    s32 packedTile;
+    u8 tileX;
+    u8 tileY;
+    u32 tileFlags;
 
-    if (c < 4) {
-        c = 4;
-    } else if (c > 7) {
-        c = 7;
+    if (headerFieldIndex < 4) {
+        headerFieldIndex = 4;
+    } else if (headerFieldIndex > 7) {
+        headerFieldIndex = 7;
     }
-    v = (u16)EventScript_GetEntryDataHeaderValue(c);
-    hi = (s32)v >> 8;
-    lo = v;
-    if (a != 0) {
-        *a = lo;
+    packedTile = (u16)EventScript_GetEntryDataHeaderValue(headerFieldIndex);
+    tileY = (s32)packedTile >> 8;
+    tileX = packedTile;
+    if (tileXOut != 0) {
+        *tileXOut = tileX;
     }
-    if (b != 0) {
-        *b = hi;
+    if (tileYOut != 0) {
+        *tileYOut = tileY;
     }
 
-    if (lo == 0xff || hi == 0xff) {
+    if (tileX == 0xff || tileY == 0xff) {
         return 0;
     }
-    if (Battle_FindUnitAtTile(lo, hi) != 0) {
+    if (Battle_FindUnitAtTile(tileX, tileY) != 0) {
         return 0;
     }
-    if (Map_IsTileCellValid(lo, hi) == 0) {
+    if (Map_IsTileCellValid(tileX, tileY) == 0) {
         return 0;
     }
-    f = Map_GetMaskedTileFlags(lo, hi);
-    if ((f & 8) != 0 || (f & 4) != 0 || (f & 2) != 0 || (f & 0x200) != 0) {
+    tileFlags = Map_GetMaskedTileFlags(tileX, tileY);
+    if ((tileFlags & 8) != 0 || (tileFlags & 4) != 0 || (tileFlags & 2) != 0 || (tileFlags & 0x200) != 0) {
         return 0;
     }
     return 1;

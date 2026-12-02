@@ -1,7 +1,7 @@
 #include "types.h"
-extern u32 Unit_GetBattleSlotProperty(u32 a, s32 b);
-extern void *UnitActor_GetOrCreate(void *a, u32 b, s32 c, u32 d, s32 e);
-void *UnitActor_GetOrCreateDefault(void *a, u32 b)
+extern u32 Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
+extern void *UnitActor_GetOrCreate(void *actorManager, u32 unit, s32 initialAnimationId, u32 initialFacing, s32 animationControlFlags);
+void *UnitActor_GetOrCreateDefault(void *actorManager, u32 unit)
 {
-    return UnitActor_GetOrCreate(a, b, 0xff, Unit_GetBattleSlotProperty(b, 0x30) & 0xff, 0x104);
+    return UnitActor_GetOrCreate(actorManager, unit, 0xff, Unit_GetBattleSlotProperty(unit, 0x30) & 0xff, 0x104);
 }

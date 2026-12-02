@@ -1,18 +1,18 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-u8 *AuctionSub_FindInactiveSpriteEntry(void)
+AuctionSubSpriteEntry *AuctionSub_FindInactiveSpriteEntry(void)
 {
     int i;
     i = 0;
     goto cond;
 body:
-    if (*(s8 *)(gAuctionSub + 0x1b0 + i * 10) == 0) {
-        return gAuctionSub + 0x1b0 + i * 10;
+    if (gAuctionSub->spriteEntries[i].active == 0) {
+        return &gAuctionSub->spriteEntries[i];
     }
     i++;
 cond:

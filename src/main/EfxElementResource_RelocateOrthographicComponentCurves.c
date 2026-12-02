@@ -1,31 +1,29 @@
 #include "types.h"
+#include "efx_element.h"
 
-extern void *EfxElementResource_RelocateBaseChannels(void *p, s32 a);
-extern void Curve_RelocateColorTables(void *p, s32 a);
-extern void Curve_RelocateVectorTables(void *p, s32 a);
-extern void Curve_RelocateChannelTables(void *p, s32 a);
-extern void EfxElementResource_RelocateComponentBlock(void *p, s32 a);
+extern void *EfxElementResource_RelocateBaseChannels(EfxElementResource *p, s32 a);
+extern void Curve_RelocateColorTables(void *colorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateVectorTables(void *vectorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateChannelTables(void *channel, s32 k);
+extern void EfxElementResource_RelocateComponentBlock(void *self, s32 relocationDelta);
 
 #pragma opt_strength_reduction off
-void *EfxElementResource_RelocateOrthographicComponentCurves(u8 *p, s32 a)
+void *EfxElementResource_RelocateOrthographicComponentCurves(EfxOrthographicElementResource *p, s32 relocationDelta)
 {
     s32 i;
-    EfxElementResource_RelocateBaseChannels(p, a);
-    Curve_RelocateColorTables(p + 0x50, a);
+    EfxElementResource_RelocateBaseChannels(&p->base, relocationDelta);
+    Curve_RelocateColorTables(&p->color, relocationDelta);
     i = 0;
     goto cond;
 body:
-    {
-        s32 k = i * 0x34;
-        Curve_RelocateVectorTables(p + 0x94 + k, a);
-        Curve_RelocateChannelTables(p + 0xfc + i * 0x10, a);
-        Curve_RelocateVectorTables(p + 0x11c + k, a);
-        Curve_RelocateVectorTables(p + 0x184 + k, a);
-        EfxElementResource_RelocateComponentBlock(p + 0x1ec + i * 0xd8, a);
-    }
+    Curve_RelocateVectorTables(&p->quadPosition[i], relocationDelta);
+    Curve_RelocateChannelTables(&p->quadRotation[i], relocationDelta);
+    Curve_RelocateVectorTables(&p->quadScale[i], relocationDelta);
+    Curve_RelocateVectorTables(&p->textureScale[i], relocationDelta);
+    EfxElementResource_RelocateComponentBlock(&p->components[i], relocationDelta);
     i++;
 cond:
-    if (i < 2) goto body;
-    return p + 0x3b0;
+    if (i < EFX_ORTHOGRAPHIC_ELEMENT_COMPONENT_COUNT) goto body;
+    return p + 1;
 }
 #pragma opt_strength_reduction reset

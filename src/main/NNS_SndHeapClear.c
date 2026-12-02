@@ -1,16 +1,16 @@
 #include "types.h"
-typedef struct C { u8 p0[8]; u32 sizeBytes; void (*callback)(void *, u32, u32, u32); u32 data1; u32 data2; } C;
-typedef struct S { u32 frameHeap; u8 sectionList[1]; } S;
-extern void *NNS_FndGetPrevListObject(void *l, void *c);
-extern void NNS_FndRemoveListObject(void *l, void *c);
-extern void NNS_FndFreeToFrmHeap(u32 a, u32 b);
+typedef struct SoundHeapBlock { u8 p0[8]; u32 sizeBytes; void (*callback)(void *, u32, u32, u32); u32 data1; u32 data2; } SoundHeapBlock;
+typedef struct SoundHeapView { u32 frameHeap; u8 sectionList[1]; } SoundHeapView;
+extern void *NNS_FndGetPrevListObject(void *l, void *obj);
+extern void NNS_FndRemoveListObject(void *list, void *obj);
+extern void NNS_FndFreeToFrmHeap(u32 heap, u32 mode);
 extern void NnsSoundHeap_SynchronizeDisposal(void);
-extern void NnsSoundHeap_CreateSection(S *s);
-void NNS_SndHeapClear(S *heap)
+extern void NnsSoundHeap_CreateSection(SoundHeapView *heap);
+void NNS_SndHeapClear(SoundHeapView *heap)
 {
     void *section;
     u32 calledCallback;
-    C *block;
+    SoundHeapBlock *block;
     calledCallback = 0;
     section = NNS_FndGetPrevListObject(heap->sectionList, 0);
     while (section != 0) {

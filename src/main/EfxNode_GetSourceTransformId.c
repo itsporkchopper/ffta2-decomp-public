@@ -1,22 +1,21 @@
 #include "types.h"
 
-typedef struct B { u8 pad[0x223]; u8 k; } B;
-typedef struct A { u8 pad[0xc]; B *nodeResource; } A;
+#include "efx_node.h"
 
-u32 EfxNode_GetSourceTransformId(u8 *node)
+u32 EfxNode_GetSourceTransformId(EfxNode *node)
 {
-    A *sourceObject = *(A **)(node + 0x104);
-    B *nodeResource;
+    EfxElement *sourceObject = node->sourceElement;
+    EfxNodeResource *nodeResource;
     if (sourceObject == 0) return 0;
-    nodeResource = sourceObject->nodeResource;
+    nodeResource = (EfxNodeResource *)sourceObject->nodeResource;
     if (nodeResource == 0) return 0;
-    switch (nodeResource->k) {
+    switch (nodeResource->transformBindingMode) {
     case 0:
     case 1:
         return 0;
     case 7:
-        return *(u16 *)((u8 *)sourceObject + 0x1e4);
+        return sourceObject->transformResourceId;
     default:
-        return *(u16 *)((u8 *)nodeResource + 0x226);
+        return nodeResource->transformResourceId;
     }
 }

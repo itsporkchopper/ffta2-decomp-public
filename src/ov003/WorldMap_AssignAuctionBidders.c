@@ -1,24 +1,21 @@
-#include "types.h"
+#include "auction_data.h"
+#include "world_map_state.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-typedef struct WorldMapAuctionAssignmentSaveAccess { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } WorldMapAuctionAssignmentSaveAccess;
-typedef struct WorldMapBidderSlotWeightsAccess { u8 pad[0xd]; u8 slotWeights[20]; } WorldMapBidderSlotWeightsAccess;
-extern u8 *gWorldMap;
+#include "save_data.h"
+extern WorldMapState *gWorldMap;
 extern u8 gAuctionFirstBidderId[];
-extern WorldMapAuctionAssignmentSaveAccess *Auction_GetSavedState(void);
-extern u8 *Auction_GetAssignmentGroupData(u32 a);
-extern u8 *Auction_GetAssignmentCountWeights(u32 a);
-extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
-extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
+extern SaveAuctionState *Auction_GetSavedState(void);
+extern void WorldMap_BuildAuctionBidderList(s32 unused, s32 groupIndex, u32 groupSelector);
 extern s32 Auction_GetBidderListCount(void);
 extern u32 Rand_NextU32(u32 a);
-extern void Auction_SetAssignedBidder(s32 a, u32 b);
-extern u32 Auction_GetAssignmentGroupIndex(u32 a);
-extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 a);
-extern s32 Auction_GetAssignedBidder(u32 a);
-extern void SaveData_SetFlag(u32 a, u32 b);
+extern void Auction_SetAssignedBidder(s32 assignmentSlot, u32 bidderId);
+extern u32 Auction_GetAssignmentGroupIndex(u32 groupOrAssignmentSelector);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 groupIndex);
+extern s32 Auction_GetAssignedBidder(u32 assignmentSlot);
+extern void SaveData_SetFlag(u32 flagIndex, u32 flagValue);
 
 void WorldMap_AssignAuctionBidders(void)
 {
@@ -28,44 +25,44 @@ void WorldMap_AssignAuctionBidders(void)
     s32 candidateIndex;
     u32 bidderId;
     s32 t;
-    WorldMapBidderSlotWeightsAccess *bidderWeights;
+    AuctionBidderData *bidderWeights;
     u8 *groupFlags;
-    s32 neg;
-    u8 *row;
+    s32 unselectedBidderId;
+    u8 *lineupRow;
     s32 j;
     s32 selectedBidderId;
-    WorldMapAuctionAssignmentSaveAccess *auctionSave;
+    SaveAuctionState *auctionSave;
     s32 i;
     auctionSave = Auction_GetSavedState();
     i = 0;
     goto icond;
 ibody:
     j = 0;
-    neg = -1;
+    unselectedBidderId = -1;
     goto jcond;
 jbody:
-    row = (u8 *)auctionSave + i * 5;
-    assignmentSlot = (s8)(row + j)[0x74];
+    lineupRow = (u8 *)auctionSave->groupLineupAreaIds[i];
+    assignmentSlot = (s8)lineupRow[j];
     if (assignmentSlot == 0) goto inext;
-    switch (Auction_GetAssignmentGroupData(i)[0]) {
+    switch (Auction_GetAssignmentGroupData(i)->areaId) {
     case 2:
-        if (auctionSave->f1 != 0) goto jnext;
+        if ((((u32)auctionSave->flagBytes[0] << 30) >> 31) != 0) goto jnext;
         break;
     case 5:
-        if (auctionSave->f2 != 0) goto jnext;
+        if ((((u32)auctionSave->flagBytes[0] << 29) >> 31) != 0) goto jnext;
         break;
     case 9:
-        if (auctionSave->f3 != 0) goto jnext;
+        if ((((u32)auctionSave->flagBytes[0] << 28) >> 31) != 0) goto jnext;
         break;
     case 10:
-        if (auctionSave->f4 != 0) goto jnext;
+        if ((((u32)auctionSave->flagBytes[0] << 27) >> 31) != 0) goto jnext;
         break;
     case 0x11:
-        if (auctionSave->f5 == 0) break;
+        if ((((u32)auctionSave->flagBytes[0] << 26) >> 31) == 0) break;
         goto jnext;
     }
-    selectedBidderId = neg;
-    WorldMap_BuildAuctionBidderList(assignmentSlot, i, Auction_GetAssignmentGroupData(i)[0]);
+    selectedBidderId = unselectedBidderId;
+    WorldMap_BuildAuctionBidderList(assignmentSlot, i, Auction_GetAssignmentGroupData(i)->areaId);
     passIndex = 0;
     goto pcond;
 pbody:
@@ -77,7 +74,7 @@ sbody:
         selectedBidderId = bidderId;
         goto sdone;
     }
-    selectionWeight = Auction_GetAssignmentCountWeights(*(gWorldMap + bidderId + 0x888a))[1];
+    selectionWeight = Auction_GetAssignmentCountWeights(gWorldMap->bidderAssignmentCounts[bidderId])->values[1];
     bidderWeights = Auction_GetBidderData(bidderId);
     switch (assignmentSlot) {
     case 1: selectionWeight += bidderWeights->slotWeights[0]; break;
@@ -129,7 +126,7 @@ icond:
     j = 0;
     goto c1;
 b1:
-    groupFlags = (u8 *)auctionSave + 0x6c;
+    groupFlags = auctionSave->groupFlags;
     t = groupFlags[j];
     if (t & 2) groupFlags[j] = t | 1;
     j++;
@@ -161,7 +158,7 @@ c1:
     j = 0;
     goto c2;
 b2:
-    groupFlags = (u8 *)auctionSave + 0x6c;
+    groupFlags = auctionSave->groupFlags;
     t = groupFlags[j];
     if (t & 2) groupFlags[j] = t & ~1;
     j++;

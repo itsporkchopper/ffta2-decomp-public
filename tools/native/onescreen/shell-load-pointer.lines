@@ -1,0 +1,18 @@
+# Appended to the shell-load fixture at frame 1160: the load menu, slot 1
+# (occupied) selected, slot 2 empty. gSaveMenu +0x20 selected slot,
+# +0x2c an operation (the load) in progress.
+1160 dumpref 02134e6c 20 4 expect:00000000
+# Click slot 2: the view steps the cursor there.
+1170 pointer 190 226
+1172 pointer -
+1200 dumpref 02134e6c 20 4 expect:01000000
+# Click slot 1, then click it again: A, the load confirm prompt.
+1210 pointer 190 148
+1212 pointer -
+1240 dumpref 02134e6c 20 4 expect:00000000
+1250 pointer 190 148
+1252 pointer -
+# Click the load choice in the prompt: the cursor is stepped there and confirmed.
+1290 pointer 310 172
+1292 pointer -
+1320 dumpref 02134e6c 2c 4 expect:01000000

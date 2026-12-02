@@ -1,7 +1,7 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSetUnitStripScrollingEnabledArgumentFormatStorage[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void MenuGraphics_SetUnitStripScrollingEnabled(s32 a);
+extern void MenuGraphics_SetUnitStripScrollingEnabled(s32 enabled);
 s32 ScriptBuiltin_SetUnitStripScrollingEnabled(void *self, u32 functionId)
 {
     s32 a;

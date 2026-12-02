@@ -36,13 +36,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from match import ROOT, module_dirs  # noqa: E402
+from match import ROOT, data_kind_size, module_dirs  # noqa: E402
 
 SYM_RE = re.compile(r"^(\S+) kind:(\w+)(?:\(([^)]*)\))? addr:0x([0-9a-f]+)")
 REL_RE = re.compile(r"^from:0x([0-9a-f]+) kind:(\w+)(?:\([^)]*\))? to:0x([0-9a-f]+)"
                     r"(?: add:(-?0x[0-9a-f]+|-?\d+))? module:(\S+)")
-DATA_TYPE_RE = re.compile(r"(byte|short|word)(?:\[(0x[0-9a-fA-F]+|[0-9]+)\])?")
-DATA_WIDTHS = {"byte": 1, "short": 2, "word": 4}
 LAST_SIZE = 0x100000   # assumed extent of a module's last unsized symbol
 ANON_RE = re.compile(r"^(func|data)_(ov\d+_)?[0-9a-f]{8}$")
 
@@ -103,11 +101,9 @@ def parse_symbols(text: str, module: str) -> list[Sym]:
         name, kind, attrs, addr = m.group(1), m.group(2), m.group(3) or "", int(m.group(4), 16)
         sm = re.search(r"size=0x([0-9a-f]+)", attrs)
         size = int(sm.group(1), 16) if sm else None
-        data = DATA_TYPE_RE.fullmatch(attrs) if kind == "data" else None
-        if data:
-            element, length = data.groups()
-            count = int(length, 16 if length.startswith("0x") else 10) if length else 1
-            size = DATA_WIDTHS[element] * count
+        typed_size = data_kind_size(attrs) if kind == "data" else None
+        if typed_size is not None:
+            size = typed_size
         out.append(Sym(name, kind, module, addr, size if size is not None else 0,
                        "thumb" in attrs.split(","), size is not None))
     return out

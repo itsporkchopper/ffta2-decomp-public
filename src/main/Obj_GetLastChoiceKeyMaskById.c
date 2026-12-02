@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *Obj_FindById(s32 id);
-u16 Obj_GetLastChoiceKeyMaskById(s32 id)
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
+u16 Obj_GetLastChoiceKeyMaskById(s32 objectId)
 {
-    return *(u16 *)(Obj_FindById(id) + 0x830);
+    return ((ObjListWindow *)Obj_FindById(objectId))->lastChoiceKeyMask;
 }

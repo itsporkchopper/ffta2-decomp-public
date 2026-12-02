@@ -5,31 +5,31 @@ typedef struct {
 } Vec;
 
 extern void VEC_Normalize(Vec *src, Vec *dst);
-extern void VEC_CrossProduct(Vec *a, Vec *b, Vec *dst);
-extern s32 VEC_DotProduct(Vec *a, Vec *b);
+extern void VEC_CrossProduct(Vec *firstVector, Vec *secondVector, Vec *dst);
+extern s32 VEC_DotProduct(Vec *firstVector, Vec *secondVector);
 
-void MTX_LookAt(Vec *pos, Vec *up, Vec *target, s32 *dst) {
-    Vec v;
-    Vec m;
-    Vec w;
+void MTX_LookAt(Vec *eyePosition, Vec *upVector, Vec *targetPosition, s32 *viewMatrixOut) {
+    Vec viewBackward;
+    Vec viewRight;
+    Vec viewUp;
 
-    v.x = pos->x - target->x;
-    v.y = pos->y - target->y;
-    v.z = pos->z - target->z;
-    VEC_Normalize(&v, &v);
-    VEC_CrossProduct(up, &v, &m);
-    VEC_Normalize(&m, &m);
-    VEC_CrossProduct(&v, &m, &w);
-    dst[0] = m.x;
-    dst[1] = w.x;
-    dst[2] = v.x;
-    dst[3] = m.y;
-    dst[4] = w.y;
-    dst[5] = v.y;
-    dst[6] = m.z;
-    dst[7] = w.z;
-    dst[8] = v.z;
-    dst[9] = -VEC_DotProduct(pos, &m);
-    dst[10] = -VEC_DotProduct(pos, &w);
-    dst[11] = -VEC_DotProduct(pos, &v);
+    viewBackward.x = eyePosition->x - targetPosition->x;
+    viewBackward.y = eyePosition->y - targetPosition->y;
+    viewBackward.z = eyePosition->z - targetPosition->z;
+    VEC_Normalize(&viewBackward, &viewBackward);
+    VEC_CrossProduct(upVector, &viewBackward, &viewRight);
+    VEC_Normalize(&viewRight, &viewRight);
+    VEC_CrossProduct(&viewBackward, &viewRight, &viewUp);
+    viewMatrixOut[0] = viewRight.x;
+    viewMatrixOut[1] = viewUp.x;
+    viewMatrixOut[2] = viewBackward.x;
+    viewMatrixOut[3] = viewRight.y;
+    viewMatrixOut[4] = viewUp.y;
+    viewMatrixOut[5] = viewBackward.y;
+    viewMatrixOut[6] = viewRight.z;
+    viewMatrixOut[7] = viewUp.z;
+    viewMatrixOut[8] = viewBackward.z;
+    viewMatrixOut[9] = -VEC_DotProduct(eyePosition, &viewRight);
+    viewMatrixOut[10] = -VEC_DotProduct(eyePosition, &viewUp);
+    viewMatrixOut[11] = -VEC_DotProduct(eyePosition, &viewBackward);
 }

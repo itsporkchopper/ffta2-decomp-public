@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u32 w0;
@@ -8,7 +9,7 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x7c];
-    u8 *rec;
+    UiList *rec;
     u8 pad80[0x1fe - 0x80];
     s16 cnt;
     u8 pad200[0x218 - 0x200];
@@ -41,7 +42,7 @@ body:
     i++;
 cond:
     if (i < self->cnt) goto body;
-    UiList_ConfigureGrid(self->rec, *(s16 *)(self->rec + 0x9e), (u16)n, 0);
+    UiList_ConfigureGrid(self->rec, self->rec->columnCount, (u16)n, 0);
     UiList_SetScrollAndSelection(self->rec, 0, 0, 0);
     PartyMenu_SizeListWindowToRows(self, n, 5, 1);
     return n;

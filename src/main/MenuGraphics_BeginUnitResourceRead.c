@@ -1,65 +1,64 @@
-#include "types.h"
-typedef struct { u8 pad[0x2f2]; u8 f2f2 : 1; u8 pad2[0x2f4 - 0x2f3]; } B;
-typedef struct { u8 e[0x90]; B b[0x18]; } G;
-extern G *gMenuGraphicsUnitResourceState;
+#include "menu_graphics_unit_resource_io.h"
+#include "menu_graphics_unit_resource.h"
+
 extern char gMenuGraphicsSubDisplayTransitionOffsetX[];
 extern char gAtlPakPath[];
 extern char abs_00000101[];
 extern char abs_00000102[];
 extern char abs_00000103[];
-extern u32 Unit_GetProperty(void *o, u32 b);
-extern s32 Unit_TestFlagSafe(void *o, u32 b);
-extern s32 Unit_GetDataProperty(void *o, u32 b);
-extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *o);
-extern void FileEntry_Close(void *p);
-extern void *FileEntry_OpenPacked(void *a, void *b, s32 c, s32 d);
-extern u32 FileEntry_GetSize(void);
-extern s32 Mem_AllocSigned(s32 a, s32 b);
-extern void FileEntry_StartRead(void *a, s32 b, s32 c);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
+extern s32 Unit_TestFlagSafe(void *unit, u32 flagIndex);
+extern s32 Unit_GetDataProperty(void *unit, u32 propertyId);
+extern u32 MenuGraphics_FindUnitResourceBufferIndex(void *unit);
+extern void FileEntry_Close(void *slot);
+extern void *FileEntry_OpenPacked(void *packedIndex, void *archivePathAddress, s32 entryIndex, s32 queuePartition);
+extern u32 FileEntry_GetSize(FileEntrySlot *entry);
+extern s32 Mem_AllocSigned(s32 heapId, s32 signedSize);
+extern void FileEntry_StartRead(void *entry, s32 destinationAddress, s32 byteCount);
 static inline s32 f80(void *o) { return (Unit_GetProperty(o, 8) & 0x80) != 0; }
 static inline s32 f1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
-s32 MenuGraphics_BeginUnitResourceRead(void *o, void **hp, s32 *szp, s32 a3)
+u8 *MenuGraphics_BeginUnitResourceRead(void *unit, FileEntrySlot **fileEntryInOut, u32 *readByteCountOut, u8 *readBuffer)
 {
-    s32 r4;
-    if (!f80(o)) return 0;
-    if (f1(o)) {
-        r4 = Unit_GetDataProperty(o, 0xb4);
+    s32 archiveEntryIndex;
+    if (!f80(unit)) return 0;
+    if (f1(unit)) {
+        archiveEntryIndex = Unit_GetDataProperty(unit, 0xb4);
     } else {
-        r4 = Unit_GetDataProperty(o, 0xb3);
+        archiveEntryIndex = Unit_GetDataProperty(unit, 0xb3);
     }
-    if (r4 != 0) r4--;
-    if (Unit_TestFlagSafe(o, 2) != 0) {
-        switch (Unit_GetProperty(o, 6)) {
-        case 0x68: r4 = 0xfe; break;
-        case 0x69: r4 = 0xff; break;
-        case 0x6a: r4 = (s32)abs_00000101; break;
-        case 0x6b: r4 = (s32)abs_00000102; break;
-        case 0x6c: r4 = (s32)abs_00000103; break;
-        case 0x6d: r4 = 0x104; break;
+    if (archiveEntryIndex != 0) archiveEntryIndex--;
+    if (Unit_TestFlagSafe(unit, 2) != 0) {
+        switch (Unit_GetProperty(unit, 6)) {
+        case 0x68: archiveEntryIndex = 0xfe; break;
+        case 0x69: archiveEntryIndex = 0xff; break;
+        case 0x6a: archiveEntryIndex = (s32)abs_00000101; break;
+        case 0x6b: archiveEntryIndex = (s32)abs_00000102; break;
+        case 0x6c: archiveEntryIndex = (s32)abs_00000103; break;
+        case 0x6d: archiveEntryIndex = 0x104; break;
         }
-    } else if (Unit_TestFlagSafe(o, 0xb) != 0) {
-        r4 = f1(o) ? 0xfa : 0xf9;
-    } else if (Unit_TestFlagSafe(o, 0xe) != 0) {
-        if (Unit_GetDataProperty(o, 0x7e) == 0) {
-            r4 = 0xfc;
-        } else if (Unit_GetDataProperty(o, 0x7e) == 1) {
-            r4 = 0xfd;
+    } else if (Unit_TestFlagSafe(unit, 0xb) != 0) {
+        archiveEntryIndex = f1(unit) ? 0xfa : 0xf9;
+    } else if (Unit_TestFlagSafe(unit, 0xe) != 0) {
+        if (Unit_GetDataProperty(unit, 0x7e) == 0) {
+            archiveEntryIndex = 0xfc;
+        } else if (Unit_GetDataProperty(unit, 0x7e) == 1) {
+            archiveEntryIndex = 0xfd;
         }
     }
-    if (Unit_TestFlagSafe(o, 3) != 0) {
-        gMenuGraphicsUnitResourceState->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 1;
+    if (Unit_TestFlagSafe(unit, 3) != 0) {
+        gMenuGraphicsUnitResourceState->resources.unitResourceEntries[MenuGraphics_FindUnitResourceBufferIndex(unit)].resourceFlags.bits.useAlternateImage = 1;
     } else {
-        gMenuGraphicsUnitResourceState->b[MenuGraphics_FindUnitResourceBufferIndex(o)].f2f2 = 0;
+        gMenuGraphicsUnitResourceState->resources.unitResourceEntries[MenuGraphics_FindUnitResourceBufferIndex(unit)].resourceFlags.bits.useAlternateImage = 0;
     }
-    if (*hp != 0) {
-        FileEntry_Close(*hp);
-        *hp = 0;
+    if (*fileEntryInOut != 0) {
+        FileEntry_Close(*fileEntryInOut);
+        *fileEntryInOut = 0;
     }
-    *hp = FileEntry_OpenPacked(*(void **)(gMenuGraphicsSubDisplayTransitionOffsetX + 8), gAtlPakPath, r4, 1);
-    *szp = FileEntry_GetSize();
-    if (a3 == 0) {
-        a3 = Mem_AllocSigned(5, *szp);
+    *fileEntryInOut = FileEntry_OpenPacked(*(void **)(gMenuGraphicsSubDisplayTransitionOffsetX + 8), gAtlPakPath, archiveEntryIndex, 1);
+    *readByteCountOut = FileEntry_GetSize(*fileEntryInOut);
+    if (readBuffer == 0) {
+        readBuffer = (u8 *)Mem_AllocSigned(5, *readByteCountOut);
     }
-    FileEntry_StartRead(*hp, a3, *szp);
-    return a3;
+    FileEntry_StartRead(*fileEntryInOut, (s32)readBuffer, *readByteCountOut);
+    return readBuffer;
 }

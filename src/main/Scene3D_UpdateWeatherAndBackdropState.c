@@ -1,12 +1,11 @@
-#include "types.h"
+#include "scene3d_environment_selection.h"
+#include "os_printf.h"
 
 typedef struct { s32 wrappingMotionEnabled : 1; s32 scaleOscillationEnabled : 1; } Scene3DWeatherElementMotionFlags;
-typedef struct { u8 p[2]; u16 weatherCommandResourceId; u16 backdropCommandResourceId; u16 h6; } Scene3DWeatherBackdropSelectionRecordView;
 typedef struct { Scene3DWeatherElementMotionFlags motionFlags; } Scene3DWeatherMotionFlagsPrefixView;
 typedef struct { u8 p[0x28]; Scene3DWeatherMotionFlagsPrefixView *motionState; } Scene3DWeatherElementMotionAccessView;
-typedef struct { u8 p[0xc]; Scene3DWeatherBackdropSelectionRecordView selectionRecords[1]; } Scene3DWeatherBackdropTablePrefixView;
 typedef struct {
-    Scene3DWeatherBackdropTablePrefixView *selectionTable;
+    Scene3DEnvironmentSelectionTable *selectionTable;
     u8 p4[0x36];
     u8 elementCount;
     u8 p3b[9];
@@ -24,7 +23,6 @@ extern Scene3DWeatherBackdropUpdateContextView *gScene3DEnvironmentContextPointe
 extern const char gWeatherBinFileNameFmt[];
 extern const char gBackdropBinFileNameFmt[];
 extern s32 Scene3D_HasMapEnvironmentContext(void);
-extern void OS_SPrintf(u8 *, const char *);
 extern void *Map_QueueBackgroundReadByName(u8 *);
 extern s32 Map_PollPendingFileLoadsComplete(void);
 extern s32 Scene3D_PollWeatherAndBackdropLoads(Scene3DWeatherBackdropUpdateContextView *);
@@ -37,7 +35,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
 {
     u8 fileNameBuffer[0x40];
     Scene3DWeatherBackdropUpdateContextView *environmentContext;
-    Scene3DWeatherBackdropSelectionRecordView *selectionRecord;
+    Scene3DEnvironmentSelectionRecord *selectionRecord;
     s32 weatherRequestSatisfied, backdropRequestSatisfied;
     s32 elementIndex;
     Scene3DWeatherElementMotionAccessView *element;
@@ -50,11 +48,11 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
     switch (environmentContext->environmentState) {
     case 1:
         weatherRequestSatisfied = 0;
-        selectionRecord = &environmentContext->selectionTable->selectionRecords[environmentContext->selectionRecordIndex];
+        selectionRecord = &environmentContext->selectionTable->entries[environmentContext->selectionRecordIndex];
         backdropRequestSatisfied = 0;
         if (selectionRecord->weatherCommandResourceId != 0xffff) {
             if (environmentContext->weatherCommandData == 0) {
-                OS_SPrintf(fileNameBuffer, gWeatherBinFileNameFmt);
+                OS_SPrintf((char *)fileNameBuffer, gWeatherBinFileNameFmt, selectionRecord->weatherCommandResourceId);
                 gScene3DEnvironmentContextPointerStorage->weatherCommandData = Map_QueueBackgroundReadByName(fileNameBuffer);
             }
             environmentContext = gScene3DEnvironmentContextPointerStorage;
@@ -66,7 +64,7 @@ void Scene3D_UpdateWeatherAndBackdropState(void)
         }
         if (selectionRecord->backdropCommandResourceId != 0xffff) {
             if (environmentContext->backdropCommandData == 0) {
-                OS_SPrintf(fileNameBuffer, gBackdropBinFileNameFmt);
+                OS_SPrintf((char *)fileNameBuffer, gBackdropBinFileNameFmt, selectionRecord->backdropCommandResourceId);
                 gScene3DEnvironmentContextPointerStorage->backdropCommandData = Map_QueueBackgroundReadByName(fileNameBuffer);
             }
             environmentContext = gScene3DEnvironmentContextPointerStorage;

@@ -1,13 +1,12 @@
-#include "types.h"
-typedef struct { u8 p0[0xb]; u8 b; u8 p1[0x14]; u32 lo:19; u32 f:1; } S;
-extern S *AbilityData_GetRecord(void);
-BOOL Ability_SkipsTargetTileOccupantRequirement(void)
+#include "ability_data.h"
+
+BOOL Ability_SkipsTargetTileOccupantRequirement(s32 abilityId)
 {
-    S *s = AbilityData_GetRecord();
-    u32 v;
-    if (s->f) goto yes;
-    v = s->b;
-    if (v != 2 && v != 1 && v != 6 && v != 0x10 && v != 0x11 && v != 5 && v != 9 && v != 10 && v != 11 && v != 15 && v != 4) goto no;
+    AbilityDataRecord *abilityData = AbilityData_GetRecord(abilityId);
+    u32 areaKind;
+    if (abilityData->flags.bits.flag19) goto yes;
+    areaKind = abilityData->areaKind;
+    if (areaKind != 2 && areaKind != 1 && areaKind != 6 && areaKind != 0x10 && areaKind != 0x11 && areaKind != 5 && areaKind != 9 && areaKind != 10 && areaKind != 11 && areaKind != 15 && areaKind != 4) goto no;
 yes:
     return 1;
 no:

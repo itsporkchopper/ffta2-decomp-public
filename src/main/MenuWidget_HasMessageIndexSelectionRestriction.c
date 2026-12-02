@@ -1,11 +1,8 @@
-#include "types.h"
+#include "entry_data.h"
 
-typedef struct { u16 f0; u16 f2; } R;
-extern R *SystemData_GetMessageIndexRecord(void);
-
-s32 MenuWidget_HasMessageIndexSelectionRestriction(u32 a)
+s32 MenuWidget_HasMessageIndexSelectionRestriction(u32 messageIndex)
 {
-    if (a >= 0x41) return 0;
-    if (SystemData_GetMessageIndexRecord()->f0 != 0) return 1;
+    if (messageIndex >= 0x41) return 0;
+    if (SystemData_GetMessageIndexRecord(messageIndex)->selectionRestriction != 0) return 1;
     return 0;
 }

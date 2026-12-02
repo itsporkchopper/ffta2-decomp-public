@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *ItemData_GetRecord();
-BOOL ItemData_UsesDelayedMovementTransitionEffect(void)
+#include "item_data.h"
+
+BOOL ItemData_UsesDelayedMovementTransitionEffect(s32 itemId)
 {
-    return ItemData_GetRecord()[0x12] == 0x44;
+    return ItemData_GetRecord(itemId)->unk_12 == 0x44;
 }

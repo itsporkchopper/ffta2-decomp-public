@@ -5,18 +5,18 @@ extern s32 *Battle_GetUnitTable(void);
 void Battle_RemoveUnitPointer(s32 unit)
 {
     s32 *battleUnits = Battle_GetUnitTable();
-    s32 i;
+    s32 battleUnitIndex;
     if (unit == 0) {
         return;
     }
-    i = 0;
+    battleUnitIndex = 0;
     goto cond;
 body:
-    if (unit == battleUnits[i]) {
-            battleUnits[i] = 0;
+    if (unit == battleUnits[battleUnitIndex]) {
+            battleUnits[battleUnitIndex] = 0;
             return;
         }
-    i++;
+    battleUnitIndex++;
 cond:
-    if (i < 18) goto body;
+    if (battleUnitIndex < 18) goto body;
 }

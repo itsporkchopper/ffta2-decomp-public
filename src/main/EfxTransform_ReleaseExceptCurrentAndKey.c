@@ -1,36 +1,33 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Mem_FreeAny(void *p);
+extern void Mem_FreeAny(void *ptr);
 
-typedef struct Node {
-    u8 pad0[0xe4];
-    struct Node *prev;
-    struct Node *next;
-    u8 pad1[8];
-    u8 h;
-} Node;
-typedef struct { Node *first; Node *last; } G;
-typedef struct { u8 pad[0x1fc]; u32 v; } H;
-extern G *gEfxCurrentTransformList;
-extern H *gEfxCurrentInstance;
+typedef struct {
+    u8 pad[0x1fc];
+    u32 firstTimedCommandSerial;
+} EfxTransformReleaseInstanceView;
 
-void EfxTransform_ReleaseExceptCurrentAndKey(u16 a)
+extern EfxTransformReleaseInstanceView *gEfxCurrentInstance;
+
+void EfxTransform_ReleaseExceptCurrentAndKey(s32 serial)
 {
-    u16 t = a;
-    u8 b = *(u8 *)&t;
-    Node *n = gEfxCurrentTransformList->first;
-    Node *next;
+    u16 serialLowHalfword = serial;
+    u8 retainedKeyLowByte = *(u8 *)&serialLowHalfword;
+    EfxTransformAttachmentState *transform = gEfxCurrentTransformList->head;
+    EfxTransformAttachmentState *nextTransform;
+    u8 keyLowByte;
     goto cond;
 body:
-    next = n->next;
-    if (n->h != gEfxCurrentInstance->v && n->h != b) {
-        if (n->prev != 0) n->prev->next = next;
-        else gEfxCurrentTransformList->first = next;
-        if (next != 0) next->prev = n->prev;
-        else gEfxCurrentTransformList->last = n->prev;
-        Mem_FreeAny(n);
+    nextTransform = transform->next;
+    keyLowByte = *(const u8 *)&transform->key;
+    if (keyLowByte != gEfxCurrentInstance->firstTimedCommandSerial && keyLowByte != retainedKeyLowByte) {
+        if (transform->prev != 0) transform->prev->next = nextTransform;
+        else gEfxCurrentTransformList->head = nextTransform;
+        if (nextTransform != 0) nextTransform->prev = transform->prev;
+        else gEfxCurrentTransformList->tail = transform->prev;
+        Mem_FreeAny(transform);
     }
-    n = next;
+    transform = nextTransform;
 cond:
-    if (n != 0) goto body;
+    if (transform != 0) goto body;
 }

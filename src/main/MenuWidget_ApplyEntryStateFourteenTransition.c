@@ -1,8 +1,8 @@
 #include "types.h"
-extern void MenuWidget_GetSavedEntryRecord();
+extern void MenuWidget_GetSavedEntryRecord(u32 entryId);
 extern void MenuWidget_TransitionEntryState(u32, s32, s32);
-void MenuWidget_ApplyEntryStateFourteenTransition(u32 x)
+void MenuWidget_ApplyEntryStateFourteenTransition(u32 entryId)
 {
-    MenuWidget_GetSavedEntryRecord();
-    MenuWidget_TransitionEntryState(x, 0xe, 0);
+    MenuWidget_GetSavedEntryRecord(entryId);
+    MenuWidget_TransitionEntryState(entryId, 0xe, 0);
 }

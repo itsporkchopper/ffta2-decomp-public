@@ -1,14 +1,10 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct {
-    u8 pad[0xf4];
-    u8 f4;
-} O;
-
-void UnitActor_SetAlphaLocked(O *o, u32 v)
+void UnitActor_SetAlphaLocked(UnitActor *actor, u32 locked)
 {
-    o->f4 &= ~4;
-    if (v != 0) {
-        o->f4 |= 4;
+    actor->unk_f4 &= ~4;
+    if (locked != 0) {
+        actor->unk_f4 |= 4;
     }
 }

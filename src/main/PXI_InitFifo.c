@@ -1,6 +1,6 @@
-#include "types.h"
+#include "pxi_fifo_callbacks.h"
 extern u16 gPxiFifoInitialized;
-extern u32 FifoRecvCallbackTable[];
+PxiFifoReceiveCallback FifoRecvCallbackTable[PXI_FIFO_TAG_COUNT];
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_ResetRequestIrqMask(u32);
@@ -18,7 +18,7 @@ void PXI_InitFifo(void) {
         s32 syncRounds;
         gPxiFifoInitialized = 1;
         *(u32 *)(systemWork + 0x388) = 0;
-        for (i = 0; i < 32; i++) FifoRecvCallbackTable[i] = 0;
+        for (i = 0; i < PXI_FIFO_TAG_COUNT; i++) FifoRecvCallbackTable[i] = 0;
         *(vu16 *)0x4000184 = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
         OS_SetIrqFunction(0x40000, PXIi_HandlerRecvFifoNotEmpty);

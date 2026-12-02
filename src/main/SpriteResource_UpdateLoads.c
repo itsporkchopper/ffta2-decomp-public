@@ -1,4 +1,4 @@
-#include "types.h"
+#include "sprite_resource.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -26,7 +26,7 @@ static inline BOOL fl(u32 resourceKey)
 extern u8 gUnitSstPakPath[];
 extern u8 gUnitCgPakPath[];
 extern s32 FileEntry_HasFreeSlot(void);
-extern u32 FileEntry_OpenPacked(u32 archiveIndex, void *archivePath, u32 entryIndex, s32 d);
+extern u32 FileEntry_OpenPacked(u32 archiveIndex, void *archivePath, u32 entryIndex, s32 queuePartition);
 extern u32 FileEntry_GetSize(u32 fileEntry);
 extern void FileEntry_StartRead(u32 fileEntry, void *destination, u32 byteCount);
 extern void FileEntry_StartReadRange(u32 fileEntry, void *destination, u32 fileOffsetBytes, u32 byteCount);

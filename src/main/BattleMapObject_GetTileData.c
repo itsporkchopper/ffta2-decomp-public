@@ -1,3 +1,3 @@
-#include "types.h"
-typedef struct { u32 f0, f4, f8, fc; } E;
-u32 BattleMapObject_GetTileData(E *e) { return e->fc; }
+#include "save_data.h"
+typedef struct { u32 f0, f4, f8; SaveMapObjectTileData *tileData; } E;
+SaveMapObjectTileData *BattleMapObject_GetTileData(E *mapObjectEntry) { return mapObjectEntry->tileData; }

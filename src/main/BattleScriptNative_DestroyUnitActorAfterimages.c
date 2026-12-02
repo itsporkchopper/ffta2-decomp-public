@@ -1,17 +1,15 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
+#include "unit_actor_afterimage.h"
 extern const char gBattleScriptDestroyUnitActorAfterimagesArgumentFormat[];
-extern void *List_FindByKey(void *, s32);
-extern void *List_Remove(void *, void *);
-extern void UnitActorAfterimage_Destroy(void *);
-typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
-typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
+extern UnitActorAfterimage *List_FindByKey(UnitActorAfterimage *, s32);
+extern UnitActorAfterimage *List_Remove(UnitActorAfterimage *, UnitActorAfterimage *);
 s32 BattleScriptNative_DestroyUnitActorAfterimages(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 unit;
-    void *afterimages;
-    AfterimageContextAccess *context = vmView->context;
+    UnitActorAfterimage *afterimages;
+    BattleScriptAfterimageContext *context = vmView->clientContext;
     ScriptVm_ReadArguments(vmView, gBattleScriptDestroyUnitActorAfterimagesArgumentFormat, &unit);
     afterimages = List_FindByKey(context->afterimages, unit);
     context->afterimages = List_Remove(context->afterimages, afterimages);

@@ -1,10 +1,10 @@
-#include "types.h"
+#include "auction_state.h"
 
-extern u8 *gAuction;
+extern AuctionControl gAuction;
 extern void MenuGraphics_QueueSubBgTilemapUpdate(void *, int);
 
 void Auction_QueueMainTilemaps(void)
 {
-    MenuGraphics_QueueSubBgTilemapUpdate(gAuction + 0x48, 0);
-    MenuGraphics_QueueSubBgTilemapUpdate(gAuction + 0x70, 2);
+    MenuGraphics_QueueSubBgTilemapUpdate(&gAuction.mainGraphics->bg0Tilemap, 0);
+    MenuGraphics_QueueSubBgTilemapUpdate(&gAuction.mainGraphics->bg2Tilemap, 2);
 }

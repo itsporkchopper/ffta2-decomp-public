@@ -41,13 +41,13 @@ u8 *Graphics_BuildDisplayInstanceTree(u8 *storageCursor, u32 nodeResourceAddress
     DisplayTreeResourceNodePrefixView *keyframeCursor;
     DisplayTreeResourceNodePrefixView *variantKeyframe;
     DisplayTreeRuntimeNodeView *previousSibling;
-    u32 m;
+    u32 paletteBufferSize;
     DisplayTreeRuntimeNodeView *displayNode;
     previousSibling = 0;
     rootKeyframe = Graphics_GetDisplayResourceNode(nodeResourceAddress, resourceNodeIndex);
     goto ec;
 eb:
-    m = 0;
+    paletteBufferSize = 0;
     if (!rootKeyframe->skipPaletteBufferAllocation) {
         keyframeCursor = rootKeyframe;
         goto pc;
@@ -58,7 +58,7 @@ eb:
         if (variantKeyframe->paletteEffectMode != 0) {
             u8 *displayEntry = Graphics_GetDisplayResourceEntry(entryResourceAddress, variantKeyframe->displayEntryIndex);
             if (displayEntry != 0) {
-                if (m < *displayEntry) m = *displayEntry;
+                if (paletteBufferSize < *displayEntry) paletteBufferSize = *displayEntry;
             }
         }
         variantKeyframe = Graphics_GetDisplayResourceNode(nodeResourceAddress, variantKeyframe->nextVariantKeyframeIndex);
@@ -68,18 +68,18 @@ eb:
     pc:
         if (keyframeCursor != 0) goto pb;
     }
-    m <<= 1;
+    paletteBufferSize <<= 1;
     displayNode = (DisplayTreeRuntimeNodeView *)storageCursor;
     MI_CpuFill8(storageCursor, 0, 0x3c);
     displayNode->resourceNodeIndex = resourceNodeIndex;
-    if (m == 0) {
+    if (paletteBufferSize == 0) {
         storageCursor += 0x3c;
     } else {
         u8 *paletteBufferStart = storageCursor + 0x3c;
         displayNode->paletteBufferAddress = (u32)paletteBufferStart;
         displayNode->paletteUploadDestination = paletteDestinationCursor;
-        storageCursor = paletteBufferStart + m;
-        paletteDestinationCursor += m;
+        storageCursor = paletteBufferStart + paletteBufferSize;
+        paletteDestinationCursor += paletteBufferSize;
     }
     displayNode->rootAnimationKeyframe = rootKeyframe;
     displayNode->alphaControlBits = 1;

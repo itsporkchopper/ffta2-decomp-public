@@ -1,14 +1,11 @@
+#include "menu_widget_list_preset.h"
 #include "types.h"
 
-typedef struct {
-    u8 f[10];
-} E;
-extern E gMenuWidgetListPresetRecordCountBase[];
 
-u32 MenuWidget_GetTextChoiceCount(u32 i)
+u32 MenuWidget_GetTextChoiceCount(u32 presetIndex)
 {
-    if (i >= 6) {
+    if (presetIndex >= 6) {
         return 0;
     }
-    return gMenuWidgetListPresetRecordCountBase[i].f[0];
+    return gMenuWidgetListPresetVisibleRowCountBase[presetIndex].recordCount;
 }

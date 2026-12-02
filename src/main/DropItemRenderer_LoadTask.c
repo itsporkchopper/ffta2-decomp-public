@@ -6,8 +6,8 @@ extern u8 gBattleNaBinDropItemPath[];
 extern void Mem_AllocHeap5Tail(void);
 extern void DropItemRenderer_DrawTask(void);
 extern Q *File_ReadWithAllocator(void *, s32 *, void *, void *);
-extern s32 SpriteFrame_GetRuntimeSize(void);
-extern s32 Mem_AllocHeap5(void);
+extern u32 SpriteFrame_GetRuntimeSize(void *resource);
+extern s32 Mem_AllocHeap5(s32 signedSize);
 extern s32 TextureHeap_Alloc(s32);
 extern s32 PaletteHeap_Alloc(s32);
 extern void SpriteFrame_InitRuntime(s32, Q *, s32, s32);
@@ -32,8 +32,7 @@ void DropItemRenderer_LoadTask(A *task)
         *(s32 *)(renderer + 0xe0) = -1;
         return;
     }
-    SpriteFrame_GetRuntimeSize();
-    frameRuntime = Mem_AllocHeap5();
+    frameRuntime = Mem_AllocHeap5(SpriteFrame_GetRuntimeSize(resource));
     x = TextureHeap_Alloc(resource->textureSizeBlocks16 << 4);
     paletteAddress = PaletteHeap_Alloc(resource->paletteSizeBlocks16 << 4);
     SpriteFrame_InitRuntime(frameRuntime, resource, x, paletteAddress);

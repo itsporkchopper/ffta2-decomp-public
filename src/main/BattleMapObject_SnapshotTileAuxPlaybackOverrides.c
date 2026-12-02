@@ -1,24 +1,18 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct {
-    u32 pad : 17;
-    u32 b17 : 1;
-    u32 b18 : 1;
-} W;
-
-extern W *BattleMapObject_GetActiveTileDataByIndex(s32 i);
+extern SaveMapObjectTileData *BattleMapObject_GetActiveTileDataByIndex(s32 i);
 
 void BattleMapObject_SnapshotTileAuxPlaybackOverrides(void)
 {
     s32 i;
-    W *w;
+    SaveMapObjectTileData *tileData;
 
     i = 0;
     goto cond;
 body:
-    w = BattleMapObject_GetActiveTileDataByIndex(i);
-    if (w != 0) {
-        w->b18 = w->b17;
+    tileData = BattleMapObject_GetActiveTileDataByIndex(i);
+    if (tileData != 0) {
+        tileData->auxPlaybackOverrideSnapshot = tileData->auxPlaybackOverride;
     }
     i++;
 cond:

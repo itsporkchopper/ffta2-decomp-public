@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct { s32 y; s32 m; s32 d; } Date;
-s32 RTC_GetDayOfWeek(Date *dt) {
-    s32 y = dt->y + 2000;
-    s32 m = dt->m - 2;
-    s32 d = dt->d;
-    s32 c;
-    s32 yy;
+typedef struct { s32 year; s32 month; s32 day; } Date;
+s32 RTC_GetDayOfWeek(Date *date) {
+    s32 fullYear = date->year + 2000;
+    s32 shiftedMonth = date->month - 2;
+    s32 dayOfMonth = date->day;
+    s32 century;
+    s32 yearInCentury;
     s32 w;
-    if (m < 1) {
-        y--;
-        m += 12;
+    if (shiftedMonth < 1) {
+        fullYear--;
+        shiftedMonth += 12;
     }
-    c = y / 100;
-    yy = y % 100;
-    w = d + (m * 26 - 2) / 10 + yy + yy / 4 + c / 4 + c * 5;
+    century = fullYear / 100;
+    yearInCentury = fullYear % 100;
+    w = dayOfMonth + (shiftedMonth * 26 - 2) / 10 + yearInCentury + yearInCentury / 4 + century / 4 + century * 5;
     return w % 7;
 }

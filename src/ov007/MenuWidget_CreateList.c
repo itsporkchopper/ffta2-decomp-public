@@ -1,18 +1,18 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 extern void MenuWidget_HandleListMessage();
-extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
 
-typedef struct { u8 a; u8 b; u32 c; } MenuWidgetListInitStorage;
+typedef struct { u8 presetIndex; u8 cancelTextPanelId; u32 selectionRecord; } MenuWidgetListInitStorage;
 typedef struct { u32 x; void *initArgs; u32 y; } MenuWidgetCreateMessageStorage;
 
-u32 MenuWidget_CreateList(u8 a, u8 b, u32 c)
+MenuWidgetList *MenuWidget_CreateList(u8 textPanelId, u8 presetIndex, u32 selectionRecord)
 {
     MenuWidgetListInitStorage initStorage;
     MenuWidgetCreateMessageStorage createMessage;
-    initStorage.a = b;
-    initStorage.b = a;
-    initStorage.c = c;
+    initStorage.presetIndex = presetIndex;
+    initStorage.cancelTextPanelId = textPanelId;
+    initStorage.selectionRecord = selectionRecord;
     createMessage.initArgs = &initStorage;
-    return UiObj_Create(0, 0x1dc, MenuWidget_HandleListMessage, &createMessage);
+    return UiObj_Create(0, sizeof(MenuWidgetList), MenuWidget_HandleListMessage, &createMessage);
 }

@@ -1,0 +1,10 @@
+# fixture: pub
+# frames: 52000
+# Appended to the pub fixture (the quest movie's pub, game counts) at count
+# 47100: the pub menu drawn but not yet taking input (it does from about
+# 47130). Click Quest Roster then: the click waits for the menu
+# (textwin.c OPENING_GRACE) and opens the list (flow state 9).
+47100 dumpref 02131b7c 7c 1 expect:06
+47100 pointer 50 64
+47102 pointer -
+47240 dumpref 02131b7c 7c 1 expect:09

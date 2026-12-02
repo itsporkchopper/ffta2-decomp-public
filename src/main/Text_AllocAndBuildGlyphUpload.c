@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern s32 Text_CountExpandedUnits(void);
-extern s32 Heap_AllocById(s32 a, s32 b);
-extern void Text_BuildGlyphUpload(s32 r, s32 a, s32 c, s32 z);
+extern s32 Text_CountExpandedUnits(u8 *text);
+extern s32 Heap_AllocById(s32 heapIndex, s32 sizeBytes);
+extern u8 *Text_BuildGlyphUpload(s32 destination, s32 text, s32 unused, s32 z);
 
-void Text_AllocAndBuildGlyphUpload(s32 a, s32 *out, s32 c, s32 d)
+u8 *Text_AllocAndBuildGlyphUpload(s32 encodedText, s32 *out, s32 glyphBuildArgument, s32 heapIndex)
 {
-    s32 n = Text_CountExpandedUnits();
-    Text_BuildGlyphUpload(*out = Heap_AllocById(d, n << 6), a, c, 0);
+    s32 expandedUnitCount = Text_CountExpandedUnits(encodedText);
+    return Text_BuildGlyphUpload(*out = Heap_AllocById(heapIndex, expandedUnitCount << 6), encodedText, glyphBuildArgument, 0);
 }

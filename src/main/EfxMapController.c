@@ -3,12 +3,12 @@
 extern void EfxMap_RequestReleaseThunk(u32 handle);
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u8 c;
+    u32 mapEffectResourceId;
+    u32 effectHandle;
+    u8 lastSequenceSelector;
     u8 pad[3];
     u32 d;
-    u32 e;
+    u32 rectangleCutoutBuffer;
 } G;
 
 G gEfxMapController;
@@ -16,12 +16,12 @@ G gEfxMapController;
 extern void ResourceHeap_InitExternalRegion(u32);
 extern u32 EfxMap_CreateLoadRequest(u32);
 
-void EfxMapController_InitializeLoad(u32 a, u32 b)
+void EfxMapController_InitializeLoad(u32 mapEffectResourceId, u32 externalRegionAddress)
 {
-    gEfxMapController.a = a;
-    ResourceHeap_InitExternalRegion(b);
-    gEfxMapController.b = EfxMap_CreateLoadRequest(gEfxMapController.a);
-    gEfxMapController.c = 0;
+    gEfxMapController.mapEffectResourceId = mapEffectResourceId;
+    ResourceHeap_InitExternalRegion(externalRegionAddress);
+    gEfxMapController.effectHandle = EfxMap_CreateLoadRequest(gEfxMapController.mapEffectResourceId);
+    gEfxMapController.lastSequenceSelector = 0;
     gEfxMapController.d = 0;
 }
 
@@ -31,19 +31,19 @@ extern void Mem_FreeThunk(u32);
 
 void EfxMapController_ReleaseResources(void)
 {
-    if (gEfxMapController.a == 0 || gEfxMapController.b == 0) {
+    if (gEfxMapController.mapEffectResourceId == 0 || gEfxMapController.effectHandle == 0) {
         return;
     }
-    EfxMap_RequestReleaseThunk(gEfxMapController.b);
+    EfxMap_RequestReleaseThunk(gEfxMapController.effectHandle);
     ResourceHeap_ClearExternalRegion();
-    gEfxMapController.b = 0;
-    gEfxMapController.c = 0;
+    gEfxMapController.effectHandle = 0;
+    gEfxMapController.lastSequenceSelector = 0;
     Map_SetRectangleCutoutsEnabled(0);
-    if (gEfxMapController.e == 0) {
+    if (gEfxMapController.rectangleCutoutBuffer == 0) {
         return;
     }
-    Mem_FreeThunk(gEfxMapController.e);
-    gEfxMapController.e = 0;
+    Mem_FreeThunk(gEfxMapController.rectangleCutoutBuffer);
+    gEfxMapController.rectangleCutoutBuffer = 0;
 }
 
 extern u32 EfxMapController_GetStatus(void);
@@ -55,55 +55,55 @@ extern void MI_CpuFill8(u32, u32, u32);
 
 s32 EfxMapController_CreateInstance(void)
 {
-    s32 r = 0;
+    s32 instanceHandle = 0;
 
-    if (gEfxMapController.b != 0) {
+    if (gEfxMapController.effectHandle != 0) {
         if (EfxMapController_GetStatus() == 3) {
-            return r;
+            return instanceHandle;
         }
-        gEfxMapController.c = 0;
-        r = EfxMap_CreateInstance(0, 0, 0, gEfxMapController.b);
+        gEfxMapController.lastSequenceSelector = 0;
+        instanceHandle = EfxMap_CreateInstance(0, 0, 0, gEfxMapController.effectHandle);
     }
     Map_SetRectangleCutoutsEnabled(1);
     if (Map_HasActiveRectangleCutouts() != 0 && Map_GetRectangleCutoutCount() != 0) {
-        gEfxMapController.e = Mem_AllocSigned(3, Map_GetRectangleCutoutCount() << 3);
-        MI_CpuFill8(gEfxMapController.e, 0, Map_GetRectangleCutoutCount() << 3);
+        gEfxMapController.rectangleCutoutBuffer = Mem_AllocSigned(3, Map_GetRectangleCutoutCount() << 3);
+        MI_CpuFill8(gEfxMapController.rectangleCutoutBuffer, 0, Map_GetRectangleCutoutCount() << 3);
     }
-    return r;
+    return instanceHandle;
 }
 
 extern s32 EfxMap_StartSequence(u32 handle, s32 sequenceSelector);
 
-void EfxMapController_LoadAndStartSequenceTask(G *g)
+void EfxMapController_LoadAndStartSequenceTask(G *task)
 {
-    gEfxMapController.b = EfxMap_CreateLoadRequest(gEfxMapController.a);
+    gEfxMapController.effectHandle = EfxMap_CreateLoadRequest(gEfxMapController.mapEffectResourceId);
     goto cond;
 body:
-    ((void (*)(u32))g->d)(1);
+    ((void (*)(u32))task->d)(1);
 cond:
     if (EfxMapController_GetStatus() != 2) goto body;
-    if (EfxMap_CreateInstance(0, 0, 0, gEfxMapController.b) != 0) {
-        EfxMap_StartSequence(gEfxMapController.b, gEfxMapController.c);
+    if (EfxMap_CreateInstance(0, 0, 0, gEfxMapController.effectHandle) != 0) {
+        EfxMap_StartSequence(gEfxMapController.effectHandle, gEfxMapController.lastSequenceSelector);
     }
 }
 
 extern void Task_Create(u32, void *, u32, u32);
 extern s32 EfxMap_StartSequence(u32 handle, s32 sequenceSelector);
 
-u32 EfxMapController_RequestSequence(u32 cmd)
+u32 EfxMapController_RequestSequence(u32 sequenceSelector)
 {
-    if (cmd == 0) {
+    if (sequenceSelector == 0) {
         return 0;
     }
-    if (gEfxMapController.b != 0) {
+    if (gEfxMapController.effectHandle != 0) {
         if (EfxMapController_GetStatus() == 0) {
             Task_Create(4, EfxMapController_LoadAndStartSequenceTask, 0x800, 0xad);
             return 1;
         }
-        if (cmd != 10) {
-            gEfxMapController.c = cmd;
+        if (sequenceSelector != 10) {
+            gEfxMapController.lastSequenceSelector = sequenceSelector;
         }
-        return EfxMap_StartSequence(gEfxMapController.b, cmd);
+        return EfxMap_StartSequence(gEfxMapController.effectHandle, sequenceSelector);
     }
     return 0;
 }
@@ -112,27 +112,27 @@ extern u32 EfxMap_GetHandleStatus(u32);
 
 u32 EfxMapController_GetStatus(void)
 {
-    return EfxMap_GetHandleStatus(gEfxMapController.b);
+    return EfxMap_GetHandleStatus(gEfxMapController.effectHandle);
 }
 
 extern u32 EfxMapController_RequestSequence(u32);
 
-void EfxMapController_InterruptOrRestoreSequence(u32 a, u32 b)
+void EfxMapController_InterruptOrRestoreSequence(u32 interrupt, u32 b)
 {
-    gEfxMapController.d = a;
-    if (a != 0) {
+    gEfxMapController.d = interrupt;
+    if (interrupt != 0) {
         if (b != 0) {
             EfxMapController_RequestSequence(10);
         } else {
-            EfxMap_RequestReleaseThunk(gEfxMapController.b);
+            EfxMap_RequestReleaseThunk(gEfxMapController.effectHandle);
         }
     } else {
-        EfxMapController_RequestSequence(gEfxMapController.c);
+        EfxMapController_RequestSequence(gEfxMapController.lastSequenceSelector);
     }
 }
 
 
 u32 EfxMapController_GetRectangleCutoutBuffer(void)
 {
-    return gEfxMapController.e;
+    return gEfxMapController.rectangleCutoutBuffer;
 }

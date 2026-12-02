@@ -1,18 +1,19 @@
-#include "types.h"
-typedef struct { u8 commandIndex, b, c, entryCount; u32 pad[4]; u32 entries[16]; } S;
-void EfxCommandResource_Init(S *resource) {
-    s32 i, entryCount;
-    resource->commandIndex = 0;
-    resource->b = 0;
-    resource->c = 0;
-    resource->entryCount = 0x10;
-    entryCount = resource->entryCount;
+#include "efx_sequence_resource.h"
+
+void EfxCommandResource_Init(EfxCommandResource *resource)
+{
+    s32 resourceEntryIndex, entryCount;
+    resource->header.commandIndex = 0;
+    resource->header.transformSetupMode = 0;
+    resource->header.transformResourceIdCount = 0;
+    resource->header.entryLimit = 0x10;
+    entryCount = resource->header.entryLimit;
     if (entryCount == 0) entryCount = 0x10;
-    i = 0;
+    resourceEntryIndex = 0;
     goto cond;
 body:
-    resource->entries[i] = 0;
-    i++;
+    resource->entries[resourceEntryIndex] = 0;
+    resourceEntryIndex++;
 cond:
-    if (i < entryCount) goto body;
+    if (resourceEntryIndex < entryCount) goto body;
 }

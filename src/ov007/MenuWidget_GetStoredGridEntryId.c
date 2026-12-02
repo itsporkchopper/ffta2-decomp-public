@@ -1,8 +1,8 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-u32 MenuWidget_GetStoredGridEntryId(u8 *s)
+u32 MenuWidget_GetStoredGridEntryId(MenuWidgetEntryGrid *grid)
 {
-    if (s == 0) return 0xffff;
-    if (s[0x7c] != 10) return 0xffff;
-    return *(u16 *)(s + 0x86);
+    if (grid == 0) return 0xffff;
+    if (grid->widget.kind != MENU_WIDGET_KIND_ENTRY_GRID) return 0xffff;
+    return grid->selectedEntryId;
 }

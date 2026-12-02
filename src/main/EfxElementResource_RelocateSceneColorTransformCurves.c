@@ -1,12 +1,13 @@
 #include "types.h"
-extern void EfxElementResource_RelocateBaseChannels(u8 *o, s32 t);
-extern void Curve_RelocateColorTables(u8 *p, s32 t);
-extern void Curve_RelocateVectorTables(u8 *p, s32 t);
-u8 *EfxElementResource_RelocateSceneColorTransformCurves(u8 *o, s32 t)
+#include "efx_element.h"
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *o, s32 t);
+extern void Curve_RelocateColorTables(void *colorCurveGroup, s32 relocationDelta);
+extern void Curve_RelocateVectorTables(void *vectorCurveGroup, s32 relocationDelta);
+u8 *EfxElementResource_RelocateSceneColorTransformCurves(EfxSceneColorElementResource *elementResource, s32 relocationDelta)
 {
-    EfxElementResource_RelocateBaseChannels(o, t);
-    Curve_RelocateColorTables(o + 0x50, t);
-    Curve_RelocateVectorTables(o + 0x94, t);
-    Curve_RelocateVectorTables(o + 0xc8, t);
-    return o + 0x104;
+    EfxElementResource_RelocateBaseChannels(&elementResource->base, relocationDelta);
+    Curve_RelocateColorTables(&elementResource->color, relocationDelta);
+    Curve_RelocateVectorTables(&elementResource->sceneOffset, relocationDelta);
+    Curve_RelocateVectorTables(&elementResource->sceneRoll, relocationDelta);
+    return (u8 *)(elementResource + 1);
 }

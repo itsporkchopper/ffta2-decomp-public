@@ -9,4 +9,4 @@ gStaffRollLaterPageTimingThresholdsAndStopSentinelUnreferencedData kind:data(any
 gStaffRollBackTextureName kind:data(any) addr:0x02133640
 gStaffRollInitialTextureName kind:data(any) addr:0x0213364c
 gStaffRollTextureNameFormat kind:data(any) addr:0x02133658
-gStaffRoll kind:bss addr:0x02133680
+gStaffRoll kind:bss(size=0x10) addr:0x02133680

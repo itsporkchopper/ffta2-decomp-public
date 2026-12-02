@@ -1,26 +1,26 @@
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-#include "types.h"
+#include "auction_data.h"
+#include "auction_sub_state.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
-typedef struct { u8 pad[8]; void *arg; } Task;
-typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionSubTaskView;
+typedef struct { u8 pad[8]; void *rowState; } RowSpriteTaskView;
+#include "save_data.h"
 
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 extern s8 gAuctionOutcomeSequencePending;
 extern u8 gAuctionBidderResultFlags[];
-extern u8 *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void AuctionSub_RebuildDetailDisplay(s32, s32, s32);
-extern s32 AuctionSub_PrepareInfoWindowsAndMessage(u8 *, s32, s32);
-extern void AuctionSub_WaitWindowText(O *);
-extern void AuctionSub_WaitKeyOrTouch(O *);
+extern void *AuctionSub_PrepareInfoWindowsAndMessage(AuctionSubState *, s32, s32);
+extern void AuctionSub_WaitWindowText(AuctionSubTaskView *);
+extern void AuctionSub_WaitKeyOrTouch(AuctionSubTaskView *);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void Auction_SetAssignedBidder(s32, u32);
-extern Task *Task_Create(s32, void *, s32, s32);
+extern RowSpriteTaskView *Task_Create(s32, void *, s32, s32);
 extern void AuctionSub_RunRowSpriteSequenceTask(void);
 extern void AuctionSub_UpdateDetailRowHighlight(s32, s32);
 extern void AuctionSub_CopyIndexedTransferBlock(s32);
-extern u8 *Auction_GetAssignmentGroupData(s32);
 extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern s32 EventAudio_StopPlayer(s32);
@@ -34,7 +34,7 @@ extern void Text_SetPrimaryArgument(s32);
 extern void Text_SetSecondaryArgument(s32);
 extern s32 Text_LoadInlineItemIcon(u16, s32);
 extern void Inventory_AdjustQuantity(u16, s32);
-extern void Obj_ShowMessageAndWaitForClose(O *, s32, s32, s32, s32, s32, s32);
+extern void Obj_ShowMessageAndWaitForClose(AuctionSubTaskView *, s32, s32, s32, s32, s32, s32);
 extern void Text_ReleaseInlineItemIconResources(s32);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
@@ -46,33 +46,33 @@ extern s32 AuctionSub_CreateThreeChoiceWindow(s32);
 extern s32 Obj_GetStateById(s32);
 
 /* p8 and k are overwritten before use; their slots preserve allocation. */
-s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
+s32 AuctionSub_RunPendingOutcomeSequence(AuctionSubTaskView *task, s32 initialChoice, SaveAuctionState *savedState, s32 transferBlockIndex)
 {
-    s32 s1c[2];
-    u8 v18;
-    s32 cnt;
+    s32 rowSpriteState[2];
+    u8 bidderId;
+    s32 linkedAreaCount;
     s32 x10 = 0;
-    s32 r11;
+    s32 bidder0x20RowCount;
     s32 i, r4, r5;
     u8 *p;
-    Task *t;
+    RowSpriteTaskView *createdTask;
 
     if (gAuctionOutcomeSequencePending == 0) return 0;
     gAuctionOutcomeSequencePending = 0;
-    if (*(s32 *)(gAuctionSub + 0x15c) != 0) {
-        *(s32 *)(gAuctionSub + 0x15c) = x10;
-        AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
+    if (gAuctionSub->detailMode != 0) {
+        gAuctionSub->detailMode = x10;
+        AuctionSub_RebuildDetailDisplay(gAuctionSub->detailMode, 1, x10);
     }
-    *(s32 *)(gAuctionSub + 0x34) = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, 0xac24, 0);
-    AuctionSub_WaitWindowText(obj);
-    AuctionSub_WaitKeyOrTouch(obj);
-    p8 = Auction_GetSavedState();
-    r11 = 0;
+    gAuctionSub->messageWindowId = AuctionSub_PrepareInfoWindowsAndMessage(gAuctionSub, 0xac24, 0);
+    AuctionSub_WaitWindowText(task);
+    AuctionSub_WaitKeyOrTouch(task);
+    savedState = Auction_GetSavedState();
+    bidder0x20RowCount = 0;
     if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
         i = 0;
         goto c1;
         b1:
-        gAuctionSub[0x3d4 + i] = 1;
+        gAuctionSub->detailRowMarked[i] = 1;
         i++;
         c1:
         if (i < 5) goto b1;
@@ -80,7 +80,7 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     i = 0;
     goto c2;
     b2:
-    gAuctionSub[0x3d9 + i] = 0;
+    gAuctionSub->detailRowHighlighted[i] = 0;
     i++;
     c2:
     if (i < 5) goto b2;
@@ -88,188 +88,188 @@ s32 AuctionSub_RunPendingOutcomeSequence(O *obj, s32 a1, u8 *p8, s32 k)
     goto unit_cond;
 unit_body:
     {
-        s32 id = ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i];
-        if (id != 0) {
-            v18 = p8[id + 0x14];
-            Auction_SetAssignedBidder(id, v18);
-            s1c[0] = 0;
-            s1c[1] = i;
-            t = Task_Create(6, AuctionSub_RunRowSpriteSequenceTask, 0x1000, *(s16 *)obj);
-            t->arg = s1c;
+        s32 lineupEntry = ((s8 (*)[5])savedState->groupLineupAreaIds)[gAuctionSub->assignmentGroupIndex][i];
+        if (lineupEntry != 0) {
+            bidderId = savedState->areaResultBidderIds[lineupEntry];
+            Auction_SetAssignedBidder(lineupEntry, bidderId);
+            rowSpriteState[0] = 0;
+            rowSpriteState[1] = i;
+            createdTask = Task_Create(6, AuctionSub_RunRowSpriteSequenceTask, 0x1000, *(s16 *)task);
+            createdTask->rowState = rowSpriteState;
             AuctionSub_UpdateDetailRowHighlight(i, 1);
-            k = 0;
+            transferBlockIndex = 0;
             for (;;) {
-                AuctionSub_CopyIndexedTransferBlock(k & 0xf);
-                if (s1c[0] != 0) break;
-                obj->cb(1);
-                if (s1c[0] != 0) break;
-                obj->cb(1);
-                k++;
-                if (k > 0xf) k = 0xf;
+                AuctionSub_CopyIndexedTransferBlock(transferBlockIndex & 0xf);
+                if (rowSpriteState[0] != 0) break;
+                task->yieldCallback(1);
+                if (rowSpriteState[0] != 0) break;
+                task->yieldCallback(1);
+                transferBlockIndex++;
+                if (transferBlockIndex > 0xf) transferBlockIndex = 0xf;
             }
             AuctionSub_UpdateDetailRowHighlight(i, 0);
-            gAuctionSub[0x3d4 + i] = 0;
-            AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 0, 1);
-            gAuctionSub[0x3d9 + i] = 1;
-            if (v18 == 0x20) r11++;
+            gAuctionSub->detailRowMarked[i] = 0;
+            AuctionSub_RebuildDetailDisplay(gAuctionSub->detailMode, 0, 1);
+            gAuctionSub->detailRowHighlighted[i] = 1;
+            if (bidderId == 0x20) bidder0x20RowCount++;
         }
     }
     i++;
 unit_cond:
     if (i < 5) goto unit_body;
-    p = Auction_GetAssignmentGroupData(*(s32 *)(gAuctionSub + 0x3e8));
-    cnt = 0;
-    if (p[8] != 0) cnt++;
-    if (p[9] != 0) cnt++;
-    if (p[10] != 0) cnt++;
-    if (p[11] != 0) cnt++;
-    if (cnt == r11) {
+    p = (u8 *)Auction_GetAssignmentGroupData(gAuctionSub->assignmentGroupIndex);
+    linkedAreaCount = 0;
+    if (((AuctionAssignmentGroupData *)p)->linkedAreaIds[0] != 0) linkedAreaCount++;
+    if (((AuctionAssignmentGroupData *)p)->linkedAreaIds[1] != 0) linkedAreaCount++;
+    if (((AuctionAssignmentGroupData *)p)->linkedAreaIds[2] != 0) linkedAreaCount++;
+    if (((AuctionAssignmentGroupData *)p)->linkedAreaIds[3] != 0) linkedAreaCount++;
+    if (linkedAreaCount == bidder0x20RowCount) {
         SndPlayer_FadeVolume(EventAudio_GetPlayer(0), 0x1e, 0);
-        obj->cb(0x1e);
-        w0: if (EventAudio_StopPlayer(0) == 0) { obj->cb(1); goto w0; }
+        task->yieldCallback(0x1e);
+        w0: if (EventAudio_StopPlayer(0) == 0) { task->yieldCallback(1); goto w0; }
         EventAudio_UnloadPlayer(0);
         r4 = EventAudio_LoadMidi(0x25);
         EventAudio_SetPlayer(0, r4);
-        w1: if (SndPlayer_FinishArchiveLoad(r4) == 0) { obj->cb(1); goto w1; }
+        w1: if (SndPlayer_FinishArchiveLoad(r4) == 0) { task->yieldCallback(1); goto w1; }
         SndPlayer_FadeVolume(r4, 0, 0x64);
         SndPlayer_Start(r4, 0);
-        obj->cb(0xf0);
-        w2: if (EventAudio_StopPlayer(0) == 0) { obj->cb(1); goto w2; }
+        task->yieldCallback(0xf0);
+        w2: if (EventAudio_StopPlayer(0) == 0) { task->yieldCallback(1); goto w2; }
         EventAudio_UnloadPlayer(0);
         r4 = EventAudio_LoadMidi(0x29);
         EventAudio_SetPlayer(0, r4);
-        w3: if (SndPlayer_FinishArchiveLoad(r4) == 0) { obj->cb(1); goto w3; }
-        obj->cb(0x1e);
+        w3: if (SndPlayer_FinishArchiveLoad(r4) == 0) { task->yieldCallback(1); goto w3; }
+        task->yieldCallback(0x1e);
         SndPlayer_FadeVolume(r4, 0, 0x64);
         SndPlayer_Start(r4, 0);
     } else {
-        obj->cb(0x3c);
+        task->yieldCallback(0x3c);
     }
     i = 0;
     goto c3;
     b3:
-    gAuctionSub[0x3d4 + i] = 0;
+    gAuctionSub->detailRowMarked[i] = 0;
     i++;
     c3:
     if (i < 5) goto b3;
     if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
-        s32 n = 0;
+        s32 resultFlagCount = 0;
         i = 0;
         goto reward_count_cond;
 reward_count_body:
-        if (gAuctionBidderResultFlags[i] != 0) n++;
+        if (gAuctionBidderResultFlags[i] != 0) resultFlagCount++;
         i++;
 reward_count_cond:
         if (i < 4) goto reward_count_body;
-        if (n == 0) {
+        if (resultFlagCount == 0) {
             AuctionSub_SetWindowText(0xac26, 0);
-            AuctionSub_WaitWindowText(obj);
-            AuctionSub_WaitKeyOrTouch(obj);
+            AuctionSub_WaitWindowText(task);
+            AuctionSub_WaitKeyOrTouch(task);
         } else {
-            s32 h;
+            s32 itemId;
             AuctionSub_SetWindowText(0xac34, 0);
-            AuctionSub_WaitWindowText(obj);
-            AuctionSub_WaitKeyOrTouch(obj);
+            AuctionSub_WaitWindowText(task);
+            AuctionSub_WaitKeyOrTouch(task);
             i = 0;
             goto reward_cond;
 reward_body:
             if (gAuctionBidderResultFlags[i] != 0) {
-                    h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i] * 2 + 0x2c);
-                    Text_SetPrimaryArgument(h);
+                    itemId = savedState->areaLotItemIds[((s8 (*)[5])savedState->groupLineupAreaIds)[gAuctionSub->assignmentGroupIndex][i]];
+                    Text_SetPrimaryArgument(itemId);
                     Text_SetSecondaryArgument(1);
                     goto reward_wait_cond;
 reward_wait_body:
-                    obj->cb(1);
+                    task->yieldCallback(1);
 reward_wait_cond:
-                    if (Text_LoadInlineItemIcon(h, 0) == 0) goto reward_wait_body;
-                    Inventory_AdjustQuantity(h, 1);
-                    Obj_ShowMessageAndWaitForClose(obj, 0xac35, 0x58, 0, 0, 0, 0);
+                    if (Text_LoadInlineItemIcon(itemId, 0) == 0) goto reward_wait_body;
+                    Inventory_AdjustQuantity(itemId, 1);
+                    Obj_ShowMessageAndWaitForClose(task, 0xac35, 0x58, 0, 0, 0, 0);
                     Text_ReleaseInlineItemIconResources(0);
             }
             i++;
 reward_cond:
             if (i < 4) goto reward_body;
-            if (cnt == r11) {
-                h = *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c);
-                Text_SetPrimaryArgument(h);
+            if (linkedAreaCount == bidder0x20RowCount) {
+                itemId = savedState->groupRewardItemIds[gAuctionSub->assignmentGroupIndex];
+                Text_SetPrimaryArgument(itemId);
                 goto bonus_wait_cond;
 bonus_wait_body:
-                obj->cb(1);
+                task->yieldCallback(1);
 bonus_wait_cond:
-                if (Text_LoadInlineItemIcon(h, 0) == 0) goto bonus_wait_body;
-                Inventory_AdjustQuantity(h, 1);
-                Obj_ShowMessageAndWaitForClose(obj, 0xac36, 0x58, 0, 0, 0, 0);
+                if (Text_LoadInlineItemIcon(itemId, 0) == 0) goto bonus_wait_body;
+                Inventory_AdjustQuantity(itemId, 1);
+                Obj_ShowMessageAndWaitForClose(task, 0xac36, 0x58, 0, 0, 0, 0);
                 Text_ReleaseInlineItemIconResources(0);
             }
         }
     } else {
-        s32 id = 0xac26;
-        if (r11 != 0) {
-            if (cnt == r11) {
-                if (!((Bits *)(p8 + 0x9f))->b4) {
-                    id += 8;
+        s32 messageId = 0xac26;
+        if (bidder0x20RowCount != 0) {
+            if (linkedAreaCount == bidder0x20RowCount) {
+                if (!(((u32)savedState->flagBytes[3] << 27) >> 31)) {
+                    messageId += 8;
                 } else {
-                    p = p8 + 0x6c;
-                    id += 4;
+                    p = savedState->groupFlags;
+                    messageId += 4;
                     x10 = 1;
-                    p[*(s32 *)(gAuctionSub + 0x3e8)] |= 2;
+                    p[gAuctionSub->assignmentGroupIndex] |= 2;
                 }
             } else {
-                if (r11 == 1) id += 1;
-                if (r11 == 2) id = 0xac28;
-                if (r11 == 3) id = 0xac29;
+                if (bidder0x20RowCount == 1) messageId += 1;
+                if (bidder0x20RowCount == 2) messageId = 0xac28;
+                if (bidder0x20RowCount == 3) messageId = 0xac29;
             }
         }
-        AuctionSub_SetWindowText(id, 0);
-        AuctionSub_WaitWindowText(obj);
-        AuctionSub_WaitKeyOrTouch(obj);
-        if (((Bits *)(p8 + 0x9f))->b4 && r11 == cnt) {
+        AuctionSub_SetWindowText(messageId, 0);
+        AuctionSub_WaitWindowText(task);
+        AuctionSub_WaitKeyOrTouch(task);
+        if ((((u32)savedState->flagBytes[3] << 27) >> 31) && bidder0x20RowCount == linkedAreaCount) {
             AuctionSub_SetWindowText(0xac2b, 0);
-            AuctionSub_WaitWindowText(obj);
-            AuctionSub_WaitKeyOrTouch(obj);
+            AuctionSub_WaitWindowText(task);
+            AuctionSub_WaitKeyOrTouch(task);
             AuctionSub_SetWindowText(0xac2c, 0);
-            AuctionSub_WaitWindowText(obj);
-            AuctionSub_WaitKeyOrTouch(obj);
-            if (!((Bits *)(p8 + 0xa1))->b6) {
-                p8[0xa1] |= 0x40;
+            AuctionSub_WaitWindowText(task);
+            AuctionSub_WaitKeyOrTouch(task);
+            if (!(((u32)savedState->flagBytes[5] << 25) >> 31)) {
+                savedState->flagBytes[5] |= 0x40;
                 AuctionSub_SetWindowText(0xac4e, 0);
-                AuctionSub_WaitWindowText(obj);
-                AuctionSub_WaitKeyOrTouch(obj);
+                AuctionSub_WaitWindowText(task);
+                AuctionSub_WaitKeyOrTouch(task);
                 AuctionSub_SetWindowText(0xac4f, 0);
-                AuctionSub_WaitWindowText(obj);
-                AuctionSub_WaitKeyOrTouch(obj);
+                AuctionSub_WaitWindowText(task);
+                AuctionSub_WaitKeyOrTouch(task);
             }
         }
     }
-    if (!((Bits *)(p8 + 0xa1))->b5) {
-        p8[0xa1] |= 0x20;
+    if (!(((u32)savedState->flagBytes[5] << 26) >> 31)) {
+        savedState->flagBytes[5] |= 0x20;
         AuctionSub_SetWindowText(0xac4a, 0);
-        AuctionSub_WaitWindowText(obj);
-        AuctionSub_WaitKeyOrTouch(obj);
+        AuctionSub_WaitWindowText(task);
+        AuctionSub_WaitKeyOrTouch(task);
         AuctionSub_SetWindowText(0xac4b, 0);
-        AuctionSub_WaitWindowText(obj);
-        AuctionSub_WaitKeyOrTouch(obj);
+        AuctionSub_WaitWindowText(task);
+        AuctionSub_WaitKeyOrTouch(task);
     }
     AuctionSub_SetWindowText(0xac2d, 0);
-    AuctionSub_WaitWindowText(obj);
-    AuctionSub_WaitKeyOrTouch(obj);
+    AuctionSub_WaitWindowText(task);
+    AuctionSub_WaitKeyOrTouch(task);
     r4 = SaveData_GetByteVariable(0x16);
     switch (r4) {
-    case 2: p8[0x9c] |= 2; break;
-    case 5: p8[0x9c] |= 4; break;
-    case 9: p8[0x9c] |= 8; break;
-    case 10: p8[0x9c] |= 0x10; break;
-    case 0x11: p8[0x9c] |= 0x20; break;
+    case 2: savedState->flagBytes[0] |= 2; break;
+    case 5: savedState->flagBytes[0] |= 4; break;
+    case 9: savedState->flagBytes[0] |= 8; break;
+    case 10: savedState->flagBytes[0] |= 0x10; break;
+    case 0x11: savedState->flagBytes[0] |= 0x20; break;
     }
     if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne()) {
         i = 0;
         goto c4;
         b4:
-        gAuctionSub[0x3d4 + i] = 1;
+        gAuctionSub->detailRowMarked[i] = 1;
         i++;
         c4:
         if (i < 5) goto b4;
-        AuctionSub_RebuildDetailDisplay(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
+        AuctionSub_RebuildDetailDisplay(gAuctionSub->detailMode, 1, 0);
     }
     r5 = 0;
     switch (r4) {
@@ -338,7 +338,7 @@ bonus_wait_cond:
         }
         break;
     }
-    r5 = AuctionSub_CreateThreeChoiceWindow(a1);
-    w4: if (Obj_GetStateById(r5) != 3) { obj->cb(1); goto w4; }
+    r5 = AuctionSub_CreateThreeChoiceWindow(initialChoice);
+    w4: if (Obj_GetStateById(r5) != 3) { task->yieldCallback(1); goto w4; }
     return r5;
 }

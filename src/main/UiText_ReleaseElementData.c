@@ -1,10 +1,11 @@
-#include "types.h"
-typedef struct { u8 pad[0x14]; u16 uploadMark; u16 bufferHeapSelector; s32 bufferAddress; u32 f1c; u32 text; u8 pad2[3]; u8 f27; } UiTextReleaseAccess;
+#include "ui_element.h"
+
 extern void Heap_FreeById(u32, s32 *);
-void UiText_ReleaseElementData(UiTextReleaseAccess *textElement)
+
+void UiText_ReleaseElementData(UiTextElement *textElement)
 {
     if (textElement->bufferAddress != -1) {
-        if (!(textElement->f27 & 1)) {
+        if (!(textElement->textFlags & UI_TEXT_FLAG_BUFFER_NOT_OWNED)) {
             u32 heapId = 1;
             if (textElement->bufferHeapSelector != 0) {
                 heapId = 8;
@@ -16,5 +17,5 @@ void UiText_ReleaseElementData(UiTextReleaseAccess *textElement)
     textElement->bufferHeapSelector = 0;
     textElement->uploadMark = 0;
     textElement->text = 0;
-    textElement->f1c = 0;
+    textElement->unk_1c = 0;
 }

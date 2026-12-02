@@ -1,104 +1,93 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#include "types.h"
+#include "party_menu.h"
 
 typedef struct {
-    u32 w0;
+    u32 unit;
     u8 pad4[0x6e - 4];
-    u8 b6e;
-    u8 b6f;
+    u8 tileX;
+    u8 tileY;
     u8 pad70[0x70 - 0x70];
-} P;
-
-typedef struct {
-    u8 pad0[4];
-    P *p4;
-    P *arr[25];
-    P *p6c;
-    u8 pad70[0x607 - 0x70];
-    s8 cnt;
-    u8 pad608;
-    u8 b609;
-} Self;
+} PartyMenuGroupedUnitEntryView;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern void MenuUnitSprite_UpdateWorldPositionFromTile(P *);
+extern void MenuUnitSprite_UpdateWorldPositionFromTile(PartyMenuGroupedUnitEntryView *);
 extern void MapCursor_SetMode(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 
-void PartyMenu_RepackUnitGridEntries(Self *self) {
-    u32 buf[24];
-    P *p;
+void PartyMenu_RepackUnitGridEntries(PartyMenuContext *self) {
+    u32 unitBuffer[24];
+    PartyMenuGroupedUnitEntryView *entry;
     s32 j;
-    s32 r4;
-    s32 r5;
-    s32 r6;
-    u8 row;
-    u8 col;
-    u32 w;
-    r6 = 0;
-    MI_CpuFill8(buf, 0, 0x60);
-    r4 = 0;
+    s32 slotIndex;
+    s32 packedEntryCount;
+    s32 unitCount;
+    u8 slotTileX;
+    u8 slotTileY;
+    u32 unit;
+    unitCount = 0;
+    MI_CpuFill8(unitBuffer, 0, 0x60);
+    slotIndex = 0;
     goto c1;
 b1:
     {
-        row = r4 % 6;
-        col = (r4 / 6) * 2 + 2;
+        slotTileX = slotIndex % 6;
+        slotTileY = (slotIndex / 6) * 2 + 2;
         j = 0;
         goto c2;
     b2:
-        p = &self->p4[j];
-        w = p->w0;
-        if (w != 0) {
-            if (p->b6e == row && p->b6f == col) {
-                buf[r6] = w;
-                r6++;
+        entry = &((PartyMenuGroupedUnitEntryView *)self->entryStorage)[j];
+        unit = entry->unit;
+        if (unit != 0) {
+            if (entry->tileX == slotTileX && entry->tileY == slotTileY) {
+                unitBuffer[unitCount] = unit;
+                unitCount++;
                 goto d2;
             }
         }
         j++;
     c2:
-        if (j < ((volatile Self *)self)->cnt) goto b2;
+        if (j < ((volatile PartyMenuContext *)self)->entryRecordCount) goto b2;
     d2:;
     }
-    r4++;
+    slotIndex++;
 c1:
-    if (r4 < 24) goto b1;
-    MI_CpuFill8(&self->arr[0], 0, 0x64);
-    r5 = 0;
-    r4 = r5;
+    if (slotIndex < 24) goto b1;
+    MI_CpuFill8(&self->entries[0], 0, 0x64);
+    packedEntryCount = 0;
+    slotIndex = packedEntryCount;
     goto c3;
 b3:
     j = 0;
-    p = self->p4;
+    entry = (PartyMenuGroupedUnitEntryView *)self->entryStorage;
     goto c4;
 b4:
-    w = p->w0;
+    unit = entry->unit;
     j++;
-    if (w == buf[r4]) {
-        self->arr[r5] = p;
-        r5++;
+    if (unit == unitBuffer[slotIndex]) {
+        self->entries[packedEntryCount] = (struct PartyMenuUnitEntry *)entry;
+        packedEntryCount++;
     }
-    p++;
+    entry++;
 c4:
-    if (j < self->cnt) goto b4;
-    r4++;
+    if (j < self->entryRecordCount) goto b4;
+    slotIndex++;
 c3:
-    if (r4 < r6) goto b3;
-    r4 = 0;
+    if (slotIndex < unitCount) goto b3;
+    slotIndex = 0;
     goto c5;
 b5:
-    p = self->arr[r4];
-    p->b6e = r4 % 6;
-    p->b6f = (r4 / 6) * 2 + 2;
-    MenuUnitSprite_UpdateWorldPositionFromTile(p);
-    if (self->p6c == p) {
-        self->b609 = r4;
+    entry = (PartyMenuGroupedUnitEntryView *)self->entries[slotIndex];
+    entry->tileX = slotIndex % 6;
+    entry->tileY = (slotIndex / 6) * 2 + 2;
+    MenuUnitSprite_UpdateWorldPositionFromTile(entry);
+    if ((PartyMenuGroupedUnitEntryView *)self->selectedEntry == entry) {
+        self->selectedEntryIndex = slotIndex;
     }
-    r4++;
+    slotIndex++;
 c5:
-    if (r4 < r5) goto b5;
+    if (slotIndex < packedEntryCount) goto b5;
     MapCursor_SetMode(4);
-    MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
+    MapCursor_SetTilePosition(((PartyMenuGroupedUnitEntryView *)self->selectedEntry)->tileX, ((PartyMenuGroupedUnitEntryView *)self->selectedEntry)->tileY);
 }

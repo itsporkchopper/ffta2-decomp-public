@@ -1,10 +1,8 @@
-#include "types.h"
+#include "ability_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *SystemData_GetReactionAbilityFlagConstraints(s32 idx)
+SystemDataBitRecord *SystemData_GetReactionAbilityFlagConstraints(s32 idx)
 {
-    u8 *t = SystemData_GetTable(20);
+    SystemDataBitRecord *t = SystemData_GetTable(SYSTEM_DATA_BIT_RECORD);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +11,5 @@ u8 *SystemData_GetReactionAbilityFlagConstraints(s32 idx)
     } else if (idx > 850) {
         idx = 850;
     }
-    return t + (idx - 642) * 20;
+    return &t[idx - 642];
 }

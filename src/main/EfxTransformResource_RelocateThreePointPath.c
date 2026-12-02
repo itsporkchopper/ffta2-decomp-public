@@ -1,16 +1,13 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void EfxTransformResource_RelocateVectorCurves(void *self, s32 a);
-extern void Curve_RelocateAttachedPosition(void *p, s32 a);
-extern void EfxTransformResource_RelocateControlPointCurves(void *p, s32 a);
-extern void Curve_RelocateChannelTables(void *p, s32 a);
+extern EfxCurve *Curve_RelocateChannelTables(EfxCurve *curve, s32 relocationDelta);
 
-void *EfxTransformResource_RelocateThreePointPath(u8 *resource, s32 relocationBase)
+u8 *EfxTransformResource_RelocateThreePointPath(EfxThreePointPathResourcePrefix *resource, s32 relocationDelta)
 {
-    EfxTransformResource_RelocateVectorCurves(resource, relocationBase);
-    Curve_RelocateAttachedPosition(resource + 0xac, relocationBase);
-    Curve_RelocateAttachedPosition(resource + 0x130, relocationBase);
-    EfxTransformResource_RelocateControlPointCurves(resource + 0x1b4, relocationBase);
-    Curve_RelocateChannelTables(resource + 0x234, relocationBase);
-    return resource + 0x244;
+    EfxTransformResource_RelocateVectorCurves(&resource->attachments.base, relocationDelta);
+    Curve_RelocateAttachedPosition(&resource->attachments.firstAttachment, relocationDelta);
+    Curve_RelocateAttachedPosition(&resource->attachments.secondAttachment, relocationDelta);
+    EfxTransformResource_RelocateControlPointCurves(&resource->controlPoint, relocationDelta);
+    Curve_RelocateChannelTables(&resource->pathParameter, relocationDelta);
+    return (u8 *)(resource + 1);
 }

@@ -1,8 +1,7 @@
-#include "types.h"
-typedef struct { u8 pad[0x5fb0]; s32 palettePool; } SpriteAnimPaletteRangePoolPrefixView;
-extern void RangePool_Free(s32 pool);
-void SpriteAnim_FreePaletteRange(SpriteAnimPaletteRangePoolPrefixView *manager)
+#include "sprite_resource.h"
+extern void RangePool_Free(s32 pool, u32 rangeStart);
+void SpriteAnim_FreePaletteRange(SpriteAnimManager *manager, u32 rangeStart)
 {
     if (manager->palettePool == 0) return;
-    RangePool_Free(manager->palettePool);
+    RangePool_Free(manager->palettePool, rangeStart);
 }

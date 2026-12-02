@@ -33,11 +33,11 @@ typedef struct {
     Ob drawParams;
     u8 transform[0x30];
 } L;
-extern void Sprite_ApplyDrawTransform(void *out, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern void Sprite_ApplyDrawTransform(void *out, s32 screenX, s32 screenY, s32 drawZ, s32 scaleX, s32 scaleY, s32 flags, s32 rotation);
 extern s32 Texture_GetWidthCode(s32 a);
-extern s32 Texture_GetHeightCode(s32 a);
+extern s32 Texture_GetHeightCode(s32 height);
 extern s32 Graphics_AdvancePolygonId(void);
-extern void Graphics_QueueTexturedQuadWithMatrix43(void *a, void *b, void *c, void *d, void *e, s32 f);
+extern void Graphics_QueueTexturedQuadWithMatrix43(void *material, void *transformMatrix43, void *vertexPositions, void *vertexColors, void *textureCoordinatesFx12, s32 polygonId);
 void ItemIconRenderer_DrawInstance(P *resource, E *instance)
 {
     L drawState;

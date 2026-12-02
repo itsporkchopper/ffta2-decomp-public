@@ -22,27 +22,27 @@ typedef struct {
 extern S gSndPlayers[];
 
 typedef struct {
-    u8 b0;
+    u8 tileInfoValid;
     u8 b1;
     u8 pad[2];
-    u32 fl;
-    u8 b8;
+    u32 tileFlags;
+    u8 slopeHeightDelta;
 } P;
 
-static inline s32 is2(P *p)
+static inline s32 is2(P *movementProfile)
 {
-    return ((volatile P *)p)->b1 == 2;
+    return ((volatile P *)movementProfile)->b1 == 2;
 }
 
-s32 Map_GetTileHeightForMovementProfile(P *a, P *b)
+s32 Map_GetTileHeightForMovementProfile(P *movementProfile, P *tileInfo)
 {
-    s32 r = b->b1;
-    if (is2(a) != 0 && (b->fl & 2)) {
-        r -= 1;
+    s32 height = tileInfo->b1;
+    if (is2(movementProfile) != 0 && (tileInfo->tileFlags & 2)) {
+        height -= 1;
     }
-    r <<= 4;
-    if (b->fl & 0x40) {
-        r -= (b->b8 << 4) >> 1;
+    height <<= 4;
+    if (tileInfo->tileFlags & 0x40) {
+        height -= (tileInfo->slopeHeightDelta << 4) >> 1;
     }
-    return r;
+    return height;
 }

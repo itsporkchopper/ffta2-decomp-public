@@ -1,18 +1,13 @@
-#include "types.h"
-typedef struct Obj Obj;
-typedef struct { Obj *head; u16 n; } List;
-typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G gObjManager;
-extern Obj *Obj_FindById(s32 id);
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
 
-struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x288 - 0x10]; s32 f288; };
-s32 Obj_GetMessageTextStateById(s32 id)
+s32 Obj_GetMessageTextStateById(s32 objectId)
 {
-    Obj *o = Obj_FindById(id);
-    if (o != 0) {
-        switch (o->type) {
-        case 0: return o->f288;
-        case 1: return o->f288;
+    ObjTextWindow *object = (ObjTextWindow *)Obj_FindById(objectId);
+    if (object != 0) {
+        switch (object->base.kind) {
+        case 0: return object->text.state;
+        case 1: return object->text.state;
         default: break;
         }
     }

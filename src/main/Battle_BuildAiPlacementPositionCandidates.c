@@ -1,60 +1,58 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u32 f0; u8 pad4[4]; u8 w; u8 h; u8 pad[0x1084 - 0xa]; s32 n; } S;
-typedef struct { u8 f[8]; } E;
-typedef struct { u8 x, y; } Pr;
+typedef struct { u8 x, y; } BytePair;
 
-extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 Battle_CheckAbilityPlacementTile(u32 a, u32 b, u8 x, u8 y);
-extern u8 *Battle_GetAiGridCellRecord(S *s, u8 x, u8 y);
-extern E *Battle_AllocateAiPositionCandidate(S *s);
+extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
+extern s32 Battle_CheckAbilityPlacementTile(u32 unit, u32 abilityId, u8 x, u8 y);
+extern UnitAiGridCell *Battle_GetAiGridCellRecord(UnitAiRuntime *aiContext, u8 x, u8 y);
+extern UnitAiPositionCandidate *Battle_AllocateAiPositionCandidate(UnitAiRuntime *aiContext);
 extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-s32 Battle_BuildAiPlacementPositionCandidates(S *s, u32 b, u32 c)
+s32 Battle_BuildAiPlacementPositionCandidates(UnitAiRuntime *aiContext, u32 abilityId, u32 targetUnit)
 {
-    E *e;
-    u8 *q;
-    u8 jj;
+    UnitAiPositionCandidate *positionCandidate;
+    UnitAiGridCell *gridCellRecord;
+    u8 tileY;
     s32 i;
-    u8 ux;
-    u8 uy;
+    u8 targetTileX;
+    u8 targetTileY;
     s32 j;
-    ux = Unit_GetBattleSlotProperty(c, 0x2e);
-    uy = Unit_GetBattleSlotProperty(c, 0x2f);
-    s->n = 0;
+    targetTileX = Unit_GetBattleSlotProperty(targetUnit, 0x2e);
+    targetTileY = Unit_GetBattleSlotProperty(targetUnit, 0x2f);
+    aiContext->positionCandidateCount = 0;
     j = 0;
     goto jc;
 jb:
-    jj = j;
+    tileY = j;
     i = 0;
     goto ic;
 ib:
     {
-        if (Battle_CheckAbilityPlacementTile(s->f0, b, (u8)i, jj) == 0) {
+        if (Battle_CheckAbilityPlacementTile(aiContext->actingUnit, abilityId, (u8)i, tileY) == 0) {
             goto next;
         }
-        q = Battle_GetAiGridCellRecord(s, (u8)i, jj);
-        e = Battle_AllocateAiPositionCandidate(s);
-        if (e == 0) {
-            return s->n;
+        gridCellRecord = Battle_GetAiGridCellRecord(aiContext, (u8)i, tileY);
+        positionCandidate = Battle_AllocateAiPositionCandidate(aiContext);
+        if (positionCandidate == 0) {
+            return aiContext->positionCandidateCount;
         }
-        *(Pr *)(e->f + 4) = *(Pr *)q;
-        *(Pr *)(e->f + 6) = *(Pr *)(q + 2);
-        e->f[7] = Rand_NextU32(0);
-        e->f[0] = i;
-        e->f[1] = jj;
-        e->f[2] = ux;
-        e->f[3] = uy;
-        e->f[6] = 0xff - q[0];
+        *(BytePair *)&positionCandidate->primaryInfluence = *(BytePair *)&gridCellRecord->primaryInfluence;
+        *(BytePair *)&positionCandidate->score = *(BytePair *)&gridCellRecord->targetTileScore;
+        positionCandidate->randomKey = Rand_NextU32(0);
+        positionCandidate->originTileX = i;
+        positionCandidate->originTileY = tileY;
+        positionCandidate->targetTileX = targetTileX;
+        positionCandidate->targetTileY = targetTileY;
+        positionCandidate->score = 0xff - gridCellRecord->primaryInfluence;
     }
 next:
     i++;
 ic:
-    if (i < s->w) goto ib;
+    if (i < aiContext->gridWidthTiles) goto ib;
     j++;
 jc:
-    if (j < s->h) goto jb;
-    return s->n;
+    if (j < aiContext->gridHeightTiles) goto jb;
+    return aiContext->positionCandidateCount;
 }

@@ -1,22 +1,19 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct { u8 pad[0x74]; N *f74; u8 pad2[0x60]; u16 fda; } O;
+extern u32 UnitActor_CollectFirstLayerAnimationEvents(s16 *, UnitActor *);
 
-extern u32 UnitActor_CollectFirstLayerAnimationEvents(s16 *, O *);
-
-u32 UnitActor_HasFirstLayerEvent9(O *o)
+u32 UnitActor_HasFirstLayerEvent9(UnitActor *actor)
 {
-    s16 buf[16];
+    s16 eventValues[16];
     s32 i;
-    s32 n = UnitActor_CollectFirstLayerAnimationEvents(buf, o);
+    s32 eventCount = UnitActor_CollectFirstLayerAnimationEvents(eventValues, actor);
     i = 0;
     goto cond;
 body:
-    if (buf[i] == 9) return 1;
+    if (eventValues[i] == 9) return 1;
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < eventCount) goto body;
     return 0;
 }

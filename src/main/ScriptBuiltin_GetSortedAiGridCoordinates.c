@@ -1,16 +1,15 @@
-#include "types.h"
+#include "script_vm.h"
 extern u8 gScriptBuiltinGetSortedAiGridCoordinatesArgumentFormat[];
-extern u8 *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p, u32 *q, u32 **r);
-extern u32 Array_GetSortedGridCoordinates(u8 *g, u32 a, u8 *b, u8 *c);
+#include "battle_action.h"
+extern u32 Array_GetSortedGridCoordinates(UnitAiRuntime *aiContext, u32 i, u8 *tileXOut, u8 *tileYOut);
 s32 ScriptBuiltin_GetSortedAiGridCoordinates(void *vmContext, u32 functionId)
 {
-    u8 *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     u32 *p, *q;
     u32 v;
     u8 b5, b4;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinGetSortedAiGridCoordinatesArgumentFormat, &v, (u32 *)&p, &q);
-    *(u32 *)(vmView + 0x208) = Array_GetSortedGridCoordinates(gBattleCurrentUnitAiRuntime, v, &b5, &b4);
+    vmView->intResult = Array_GetSortedGridCoordinates(gBattleCurrentUnitAiRuntime[0], v, &b5, &b4);
     *p = b5;
     *q = b4;
     return 2;

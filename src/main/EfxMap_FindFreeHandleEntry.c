@@ -1,29 +1,29 @@
 #include "types.h"
 
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u32 d;
-    u32 e;
-    u32 f;
+    u32 handle;
+    u32 resourceId;
+    u32 resourceGroup;
+    u32 instance;
+    u32 loadRequest;
+    u32 resourceFileSize;
     u32 g;
-} E;
+} EfxMapEntryView;
 
-extern E gEfxMapHandleEntries[8];
+extern EfxMapEntryView gEfxMapHandleEntries[8];
 
 #pragma opt_strength_reduction off
-E *EfxMap_FindFreeHandleEntry(void)
+EfxMapEntryView *EfxMap_FindFreeHandleEntry(void)
 {
-    s32 i = 0;
+    s32 handleEntryIndex = 0;
 
     goto cond;
 body:
-    if (gEfxMapHandleEntries[i].a == 0) {
-        return &gEfxMapHandleEntries[i];
+    if (gEfxMapHandleEntries[handleEntryIndex].handle == 0) {
+        return &gEfxMapHandleEntries[handleEntryIndex];
     }
-    i++;
+    handleEntryIndex++;
 cond:
-    if (i < 8) goto body;
+    if (handleEntryIndex < 8) goto body;
     return 0;
 }

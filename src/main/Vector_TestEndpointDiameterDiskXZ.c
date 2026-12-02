@@ -1,6 +1,6 @@
 #include "types.h"
-extern void VEC_Subtract(void *a, s32 b, void *out);
-extern s32 VEC_DotProduct(void *a, void *b);
+extern void VEC_Subtract(void *firstVector, s32 secondVector, void *out);
+extern s32 VEC_DotProduct(void *firstVector, void *secondVector);
 typedef struct { s32 x, y, z; } FxVector3;
 BOOL Vector_TestEndpointDiameterDiskXZ(void *endpointA, void *endpointB, s32 pointAddress)
 {

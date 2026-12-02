@@ -2,67 +2,67 @@
 
 #pragma opt_lifetimes off
 
-typedef struct O {
+typedef struct UnitOrderRecord {
     u32 id;
-    s16 h4;
-    u8 b6, b7, b8, b9, ba;
+    s16 readiness;
+    u8 b6, b7, flag18Counter, b9, isCurrentUnit;
     u8 pad[1];
-} O;
+} UnitOrderRecord;
 
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Battle_BuildUnitOrderRecords(O *o, s32 a, s32 b, s32 c);
-extern void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f);
-extern void Battle_ConsumeUnitOrderReadiness(O *o, s32 c);
-extern void Unit_SetFlagCounter(u32 id, s32 a, s32 b);
-extern void Battle_ClearUnitReadiness(u32 id);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern s32 Battle_BuildUnitOrderRecords(UnitOrderRecord *out, s32 unused, s32 excludedUnits, s32 excludedUnitCount);
+extern void Battle_AdvanceUnitOrderUntilReady(UnitOrderRecord *orderRecords, s32 recordCount, s32 storeReadiness);
+extern void Battle_ConsumeUnitOrderReadiness(UnitOrderRecord *orderRecord, s32 readinessCost);
+extern void Unit_SetFlagCounter(u32 id, s32 flagIndex, s32 counterValue);
+extern void Battle_ClearUnitReadiness(u32 unit);
 
-void Battle_BuildUnitOrder(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 p6, s32 p7)
+void Battle_BuildUnitOrder(s32 *orderedUnitsOut, s32 turnOffset, s32 outputCount, s32 applyToUnits, s32 excludedUnits, s32 excludedUnitCount, s32 firstReadinessCost)
 {
-    O buf[18];
-    s32 n, c, i, a;
+    UnitOrderRecord orderRecords[18];
+    s32 recordCount, readinessCost, i, storeReadiness;
 
-    MI_CpuFill8(buf, 0, 0xd8);
-    n = Battle_BuildUnitOrderRecords(buf, 1, p5, p6);
-    if (n == 0) {
-        MI_CpuFill8(out, 0, nout * 4);
+    MI_CpuFill8(orderRecords, 0, 0xd8);
+    recordCount = Battle_BuildUnitOrderRecords(orderRecords, 1, excludedUnits, excludedUnitCount);
+    if (recordCount == 0) {
+        MI_CpuFill8(orderedUnitsOut, 0, outputCount * 4);
         return;
     }
-    a = flag;
-    c = p7;
+    storeReadiness = applyToUnits;
+    readinessCost = firstReadinessCost;
     i = 0;
     goto cond1;
 body1:
-    Battle_AdvanceUnitOrderUntilReady(buf, n, a);
-    Battle_ConsumeUnitOrderReadiness(buf, c);
-    c = 0x32;
-    a = 0;
+    Battle_AdvanceUnitOrderUntilReady(orderRecords, recordCount, storeReadiness);
+    Battle_ConsumeUnitOrderReadiness(orderRecords, readinessCost);
+    readinessCost = 0x32;
+    storeReadiness = 0;
     i++;
 cond1:
-    if (i < iters) goto body1;
+    if (i < turnOffset) goto body1;
     i = 0;
     goto cond2;
 body2:
-    if (iters < 0) {
-        out[i] = 0;
+    if (turnOffset < 0) {
+        orderedUnitsOut[i] = 0;
         goto inci;
     }
-    Battle_AdvanceUnitOrderUntilReady(buf, n, a);
-    Battle_ConsumeUnitOrderReadiness(buf, c);
-    a = 0;
-    if (buf[0].b8 != 0) {
-        buf[0].b8--;
-        if (flag != 0) Unit_SetFlagCounter(buf[0].id, 0x18, buf[0].b8);
+    Battle_AdvanceUnitOrderUntilReady(orderRecords, recordCount, storeReadiness);
+    Battle_ConsumeUnitOrderReadiness(orderRecords, readinessCost);
+    storeReadiness = 0;
+    if (orderRecords[0].flag18Counter != 0) {
+        orderRecords[0].flag18Counter--;
+        if (applyToUnits != 0) Unit_SetFlagCounter(orderRecords[0].id, 0x18, orderRecords[0].flag18Counter);
     }
-    if (buf[0].b8 != 0) {
-        buf[0].h4 = 0;
-        if (flag != 0) Battle_ClearUnitReadiness(buf[0].id);
+    if (orderRecords[0].flag18Counter != 0) {
+        orderRecords[0].readiness = 0;
+        if (applyToUnits != 0) Battle_ClearUnitReadiness(orderRecords[0].id);
     } else {
-        c = 0x32;
-        out[i] = buf[0].id;
+        readinessCost = 0x32;
+        orderedUnitsOut[i] = orderRecords[0].id;
 inci:
         i++;
     }
-    iters++;
+    turnOffset++;
 cond2:
-    if (i < nout) goto body2;
+    if (i < outputCount) goto body2;
 }

@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *Obj_FindById(s32 id);
-void Obj_SetCancelKeyMaskById(s32 id, u16 v)
+#include "obj_window.h"
+extern ObjWindow *Obj_FindById(s32 objectId);
+void Obj_SetCancelKeyMaskById(s32 objectId, u16 cancelKeyMask)
 {
-    *(u16 *)(Obj_FindById(id) + 0x82e) = v;
+    ((ObjListWindow *)Obj_FindById(objectId))->cancelButtonMask = cancelKeyMask;
 }

@@ -1,16 +1,16 @@
 #include "types.h"
 
-extern s32 MenuWidget_GetObjectCloseFlag(void *a);
-extern void MenuWidget_DestroyObjectIfPresent(void *a);
+extern s32 MenuWidget_GetObjectCloseFlag(void *object);
+extern void MenuWidget_DestroyObjectIfPresent(void *object);
 
-void *MenuWidget_DestroyObjectWhenClosed(void *a)
+void *MenuWidget_DestroyObjectWhenClosed(void *object)
 {
-    if (a == 0) {
+    if (object == 0) {
         return 0;
     }
-    if (MenuWidget_GetObjectCloseFlag(a) == 0) {
-        return a;
+    if (MenuWidget_GetObjectCloseFlag(object) == 0) {
+        return object;
     }
-    MenuWidget_DestroyObjectIfPresent(a);
+    MenuWidget_DestroyObjectIfPresent(object);
     return 0;
 }

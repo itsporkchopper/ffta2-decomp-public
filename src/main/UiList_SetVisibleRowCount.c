@@ -1,14 +1,14 @@
-#include "types.h"
+#include "ui_list.h"
 
-extern u32 UiList_GetVisibleRowCount(u8 *listWidget);
-extern void UiObj_SetRect(u8 *object, s32 x, s32 y, u32 width, u32 height);
-extern void UiElements_RebuildTextBuffers(u8 *elementStorage);
+extern u32 UiList_GetVisibleRowCount(UiList *list);
+extern void UiObj_SetRect(UiList *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiElements_RebuildTextBuffers(void *elementStorage);
 
-void UiList_SetVisibleRowCount(u8 *list, s32 rowCount)
+void UiList_SetVisibleRowCount(UiList *list, s32 rowCount)
 {
     u32 previousRows;
     s32 minimumRows;
-    u8 *rowRenderObject;
+    UiObj *renderObject;
     if (list == 0) {
         return;
     }
@@ -16,17 +16,17 @@ void UiList_SetVisibleRowCount(u8 *list, s32 rowCount)
     if (previousRows == rowCount) {
         return;
     }
-    minimumRows = *(s16 *)(list + 0x98);
+    minimumRows = list->minimumRowCount;
     if (minimumRows > rowCount) {
         rowCount = minimumRows;
     }
     if (previousRows == rowCount) {
         return;
     }
-    UiObj_SetRect(list, *(s16 *)(list + 0x1c), *(s16 *)(list + 0x1e), *(u16 *)(list + 0x20), (u16)(*(s16 *)(list + 0x96) * rowCount));
-    *(u8 *)(*(u8 **)(list + 0x7c) + 0x34) = rowCount;
-    rowRenderObject = *(u8 **)(list + 0x7c);
-    if (rowRenderObject != 0) {
-        UiElements_RebuildTextBuffers(rowRenderObject + 0x24);
+    UiObj_SetRect(list, list->object.x, list->object.y, list->object.widthBits, (u16)(list->cellHeight * rowCount));
+    list->renderObject->elementStorage.cellRowCount = rowCount;
+    renderObject = list->renderObject;
+    if (renderObject != 0) {
+        UiElements_RebuildTextBuffers(&renderObject->elementStorage);
     }
 }

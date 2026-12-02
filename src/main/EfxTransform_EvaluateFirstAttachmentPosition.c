@@ -1,16 +1,8 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void EfxTransform_EvaluateAttachedPathFirstPosition(void *self, s32 msg);
-extern void EfxTransform_EvaluateLinearPathFirstPosition(void *self, s32 msg);
-extern void EfxTransform_EvaluateThreePointPathFirstPosition(void *self, s32 msg);
-extern void EfxTransform_EvaluateFourPointPathFirstPosition(void *self, s32 msg);
-
-typedef struct { u8 pad[0x9e]; u8 mode; } M;
-typedef struct { u8 pad[0xe0]; M *resource; } S;
-
-void EfxTransform_EvaluateFirstAttachmentPosition(S *transform, s32 positionOut)
+void EfxTransform_EvaluateFirstAttachmentPosition(EfxTransformAttachmentState *transform, EfxElementVec4 *positionOut)
 {
-    switch (transform->resource->mode) {
+    switch (transform->resource->pathKind) {
     case 0:
         EfxTransform_EvaluateAttachedPathFirstPosition(transform, positionOut);
         break;

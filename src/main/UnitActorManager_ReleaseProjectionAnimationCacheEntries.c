@@ -1,31 +1,32 @@
 #include "types.h"
-typedef struct Nd { struct Nd *next; u32 f4, f8, fc, f10; } Nd;
-extern u32 UnitActorManager_ResolveProjectionAnimationId(u32 a, s32 b);
-extern Nd *List_FindByKey(Nd *l, u32 k);
-extern Nd *List_Remove(Nd *l, Nd *n);
-extern void SpriteAnim_Release(u32 a, u32 b);
+#include "sprite_resource.h"
+#include "unit_actor.h"
+extern u32 UnitActorManager_ResolveProjectionAnimationId(u32 animationId, s32 projectionIndex);
+extern UnitActorAnimationCacheEntry *List_FindByKey(UnitActorAnimationCacheEntry *node, u32 k);
+extern UnitActorAnimationCacheEntry *List_Remove(UnitActorAnimationCacheEntry *l, UnitActorAnimationCacheEntry *n);
+extern void SpriteAnim_Release(u32 manager, SpriteAnimation *animation);
 extern void MI_CpuFill8(void *a, s32 b, s32 c);
-extern const u16 gUnitActorProjectionSpriteResourceIds[];
+#include "unit_projection_footprint_tables.h"
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-void UnitActorManager_ReleaseProjectionAnimationCacheEntries(u8 *a, u32 x)
+void UnitActorManager_ReleaseProjectionAnimationCacheEntries(UnitActorManager *actorManager, u32 animationId)
 {
     s32 i;
-    const u16 *w;
-    if (*(u32 *)(a + 0x25a8) == 0) return;
+    const u16 *projectionResourceIds;
+    if (actorManager->projectionActor == 0) return;
     i = 0;
-    w = gUnitActorProjectionSpriteResourceIds;
+    projectionResourceIds = gUnitActorProjectionSpriteResourceIds.projectionSpriteResourceIds;
     goto cond;
 body:
-    if (*(Nd **)(a + i * 4 + 0x25b4) != 0) {
-        Nd *n = List_FindByKey(*(Nd **)(a + i * 4 + 0x25b4), UnitActorManager_ResolveProjectionAnimationId(x, i) | (w[i] << 16));
-        u32 *tab = *(u32 **)(a + 0x25b0);
-        if ((Nd *)tab[i] == n) tab[i] = 0;
-        if (n != 0) {
-            *(Nd **)(a + i * 4 + 0x25b4) = List_Remove(*(Nd **)(a + i * 4 + 0x25b4), n);
-            SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
-            MI_CpuFill8(n, 0, 0x14);
+    if (actorManager->projectionCacheHeads[i] != 0) {
+        UnitActorAnimationCacheEntry *entry = List_FindByKey(actorManager->projectionCacheHeads[i], UnitActorManager_ResolveProjectionAnimationId(animationId, i) | (projectionResourceIds[i] << 16));
+        UnitActorAnimationCacheEntry **boundEntries = actorManager->projectionAnimationEntries;
+        if (boundEntries[i] == entry) boundEntries[i] = 0;
+        if (entry != 0) {
+            actorManager->projectionCacheHeads[i] = List_Remove(actorManager->projectionCacheHeads[i], entry);
+            SpriteAnim_Release(actorManager->spriteAnimManager, entry->animation);
+            MI_CpuFill8(entry, 0, sizeof(UnitActorAnimationCacheEntry));
         }
     }
     i++;

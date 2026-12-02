@@ -1,14 +1,15 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *AuctionSub_FindInactiveSpriteEntry(void);
+extern AuctionSubSpriteEntry *AuctionSub_FindInactiveSpriteEntry(void);
 
-void AuctionSub_QueueSprite(s16 a, s16 b, s16 c, u8 d, s32 e)
+AuctionSubSpriteEntry *AuctionSub_QueueSprite(s32 metadataIndex, s32 x, s32 y, s32 priority, s32 spriteGroupId)
 {
-    u8 *p = AuctionSub_FindInactiveSpriteEntry();
-    *p = 1;
-    *(s16 *)(p + 2) = b;
-    *(s16 *)(p + 4) = c;
-    *(s16 *)(p + 6) = a;
-    *(p + 1) = d;
-    *(s16 *)(p + 8) = e;
+    AuctionSubSpriteEntry *p = AuctionSub_FindInactiveSpriteEntry();
+    p->active = 1;
+    p->x = x;
+    p->y = y;
+    p->metadataIndex = metadataIndex;
+    p->priority = priority;
+    p->groupId = spriteGroupId;
+    return p;
 }

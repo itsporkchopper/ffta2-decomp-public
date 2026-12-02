@@ -2,29 +2,29 @@
 #pragma opt_loop_invariants off
 #include "types.h"
 
-typedef struct { u8 b0; u8 pad; u16 h2; u32 w4; } T;
+typedef struct { u8 playableSeqCount; u8 pad; u16 allocatableChannels; u32 heapSize; } PlayerInfoRecord;
 
 extern void NNS_SndArcGetCurrent(void);
-extern T *NNS_SndArcGetPlayerInfo(u32 i);
-extern void NNS_SndPlayerSetPlayableSeqCount(u32 i, u32 v);
-extern void NNS_SndPlayerSetAllocatableChannel(u32 i, u32 v);
-extern u32 NNS_SndPlayerCreateHeap(u32 i, u32 a, u32 b);
+extern PlayerInfoRecord *NNS_SndArcGetPlayerInfo(u32 i);
+extern void NNS_SndPlayerSetPlayableSeqCount(u32 i, u32 playableSeqCount);
+extern void NNS_SndPlayerSetAllocatableChannel(u32 i, u32 allocatableChannels);
+extern u32 NNS_SndPlayerCreateHeap(u32 i, u32 heap, u32 size);
 
 
-u32 NNS_SndArcPlayerSetup(u32 a)
+u32 NNS_SndArcPlayerSetup(u32 heap)
 {
     s32 i;
-    T *p;
+    PlayerInfoRecord *playerInfo;
     s32 j;
     NNS_SndArcGetCurrent();
     for (i = 0; i < 0x20; i++) {
-        p = NNS_SndArcGetPlayerInfo(i);
-        if (p != 0) {
-            NNS_SndPlayerSetPlayableSeqCount(i, p->b0);
-            NNS_SndPlayerSetAllocatableChannel(i, p->h2);
-            if (p->w4 != 0 && a != 0) {
-                for (j = 0; j < p->b0; j++) {
-                    if (NNS_SndPlayerCreateHeap(i, a, p->w4) == 0) {
+        playerInfo = NNS_SndArcGetPlayerInfo(i);
+        if (playerInfo != 0) {
+            NNS_SndPlayerSetPlayableSeqCount(i, playerInfo->playableSeqCount);
+            NNS_SndPlayerSetAllocatableChannel(i, playerInfo->allocatableChannels);
+            if (playerInfo->heapSize != 0 && heap != 0) {
+                for (j = 0; j < playerInfo->playableSeqCount; j++) {
+                    if (NNS_SndPlayerCreateHeap(i, heap, playerInfo->heapSize) == 0) {
                         return 0;
                     }
                 }

@@ -1,17 +1,17 @@
 #include "types.h"
 typedef struct { u32 pad[2]; u32 f8, fc; } N;
-typedef struct { u32 pad[2]; u32 startAddress, sizeBytes; } R;
+typedef struct { u32 pad[2]; u32 startAddress, sizeBytes; } TextureHeapRegion;
 extern struct { N *textureHeap; N *paletteHeap; } gGraphicsHeapRuntimeState;
 extern u8 gHeapEntryPools[];
 extern N *Heap_FindRegionByAddress(N *, u32);
-extern R *Pool_AllocEntryThunk(void *, u32, u32);
-extern void Heap_InsertFreeRegion(R *, void *, void *);
+extern TextureHeapRegion *Pool_AllocEntryThunk(void *, u32, u32);
+extern void Heap_InsertFreeRegion(TextureHeapRegion *, void *, void *);
 extern void DList_Remove(N *, void *);
 extern void Pool_FreeEntry(void *, N *);
 u32 TextureHeap_Free(N *address) {
     N *heap = gGraphicsHeapRuntimeState.textureHeap;
     N *allocatedRegion = Heap_FindRegionByAddress(address, heap->fc);
-    R *freeRegion;
+    TextureHeapRegion *freeRegion;
     if (allocatedRegion == 0) {
         return 0;
     }

@@ -1,42 +1,41 @@
-#include "types.h"
-typedef struct { u8 pad[0xc0]; void *f0c0; } H;
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "unit_actor_movement.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern H *UnitActor_FindByUnit(u8 *a, s32 b);
+extern BattleContext *Battle_GetContext(void);
+extern UnitActor *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
 extern s32 ScriptBuiltin_EnsureUnitTileSearchRequest(void *, u32);
-extern s32 Battle_IsTileSearchRequestQueued(void *p);
+extern s32 Battle_IsTileSearchRequestQueued(void *request);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void Battle_BuildTileSearchPath(void *h, void *buf, s32 a, s32 b);
-extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern void UnitActor_AnnotateMovementPath(H *h, void *buf, s32 a, s32 b, s32 c);
-extern void UnitActor_RunMovementWithCameraTracking(u8 *a, H *h, void *buf, s32 d, void *v);
-s32 ScriptBuiltin_MoveUnitAlongTileSearchPath(void *self, u32 functionId)
+extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
+extern void UnitActor_AnnotateMovementPath(UnitActor *actor, u8 *movementCommands, s32 currentTileX, s32 currentTileY, s32 useUnitDataMovementMode);
+extern void UnitActor_RunMovementWithCameraTracking(u8 *actorManager, UnitActor *actor, u8 *movementCommands, s32 movementStepIncrement, void *waitContext);
+s32 ScriptBuiltin_MoveUnitAlongTileSearchPath(void *vm, u32 functionId)
 {
-    s32 a, b, c, d;
-    u8 buf[0x100];
-    H *h;
+    s32 unit, destinationTileX, destinationTileY, movementStepIncrement;
+    UnitActorMovementCommand movementCommands[64];
+    UnitActor *unitActor;
     s32 t;
-    u8 *g;
-    ScriptVm_ReadArguments(self, gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat, &a, &b, &c, &d);
-    h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h != 0) {
-        if (h->f0c0 == 0) {
-            ScriptBuiltin_EnsureUnitTileSearchRequest(self, 0x108);
+    BattleContext *battleContext;
+    ScriptVm_ReadArguments(vm, gScriptBuiltinMoveUnitAlongTileSearchPathArgumentFormat, &unit, &destinationTileX, &destinationTileY, &movementStepIncrement);
+    unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor != 0) {
+        if (unitActor->tileSearchRequest == 0) {
+            ScriptBuiltin_EnsureUnitTileSearchRequest(vm, 0x108);
             t = 1;
         w:
-            if (Battle_IsTileSearchRequestQueued(h->f0c0) != 0) {
-                ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            if (Battle_IsTileSearchRequestQueued(unitActor->tileSearchRequest) != 0) {
+                Battle_GetContext()->task->yield(t);
                 goto w;
             }
         }
-        MI_CpuFill8(buf, 0, 0x100);
-        Battle_BuildTileSearchPath(h->f0c0, buf, (u8)b, (u8)c);
-        t = Unit_GetBattleSlotProperty(a, 0x2e);
-        UnitActor_AnnotateMovementPath(h, buf, (u8)t, (u8)Unit_GetBattleSlotProperty(a, 0x2f), 0);
-        g = Battle_GetContext();
-        UnitActor_RunMovementWithCameraTracking(g + 0x1b8 + 0x9c00, h, buf, d, *(void **)(Battle_GetContext() + 0xc000 + 0x90c));
+        MI_CpuFill8(&movementCommands, 0, sizeof(movementCommands));
+        Battle_BuildTileSearchPath(unitActor->tileSearchRequest, movementCommands, (u8)destinationTileX, (u8)destinationTileY);
+        t = Unit_GetBattleSlotProperty(unit, 0x2e);
+        UnitActor_AnnotateMovementPath(unitActor, (u8 *)&movementCommands, (u8)t, (u8)Unit_GetBattleSlotProperty(unit, 0x2f), 0);
+        battleContext = Battle_GetContext();
+        UnitActor_RunMovementWithCameraTracking((u8 *)&battleContext->actorManager, unitActor, (u8 *)&movementCommands, movementStepIncrement, (void *)Battle_GetContext()->task);
     }
     return 2;
 }

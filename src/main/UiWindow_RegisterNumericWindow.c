@@ -1,5 +1,5 @@
 #include "types.h"
 extern u32 gResourceLoadBufferLoadingMask[];
-void UiWindow_RegisterNumericWindow(s32 a, u32 b) {
-    if (a == 3) gResourceLoadBufferLoadingMask[2] = b; else gResourceLoadBufferLoadingMask[1] = b;
+void UiWindow_RegisterNumericWindow(s32 displayType, u32 numericWindow) {
+    if (displayType == 3) gResourceLoadBufferLoadingMask[2] = numericWindow; else gResourceLoadBufferLoadingMask[1] = numericWindow;
 }

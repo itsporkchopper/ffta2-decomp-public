@@ -1,43 +1,43 @@
 #pragma opt_common_subs off
-#include "types.h"
-typedef struct { s16 a; s16 b; u32 c; u32 d; u32 e; u8 pad[0x140]; u8 f150; u8 p1; s16 f152; u8 p2[8]; u8 g : 1; u8 h : 1; u8 p3[3]; } W;
-typedef struct { u8 p0[0xa]; s16 a; s16 b; u8 p1[2]; u32 c; u8 p2[8]; u32 d; u8 f20 : 1; } S;
-extern u8 *Obj_FindById(s32 id);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void TextObject_DestroyThunk(void *p);
-extern void *TextObject_CreateFromParametersThunk(W *w);
-extern void Obj_RefreshListGlyphUploads(u8 *o);
-void Obj_ReplaceListRowTextById(s32 id, u32 idx, u32 e, s32 flag)
+#include "obj_window.h"
+typedef struct { s16 positionX; s16 positionY; u32 positionZ; u32 revealDelay; u32 textOrFormattedValue; u8 pad[0x140]; u8 polygonAlpha; u8 p1; s16 vertexColor; u8 p2[8]; u8 visible : 1; u8 initialTextBufferOwned : 1; u8 p3[3]; } ListRowTextParametersView;
+typedef struct { u8 p0[0xa]; s16 positionX; s16 positionY; u8 p1[2]; u32 positionZ; u8 p2[8]; u32 revealDelay; u8 visible : 1; } ListRowTextObjectView;
+extern ObjWindow *Obj_FindById(s32 objectId);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern void TextObject_DestroyThunk(void *textObject);
+extern void *TextObject_CreateFromParametersThunk(ListRowTextParametersView *parameters);
+extern void Obj_RefreshListGlyphUploads(ObjListWindow *listWindow);
+void Obj_ReplaceListRowTextById(s32 objectId, u32 rowIndex, u32 rowText, s32 replaceSecondaryText)
 {
-    u8 *o;
-    W w;
-    S *s;
-    o = Obj_FindById(id);
-    MI_CpuFill8(&w, 0, 0x160);
-    w.g = 1;
-    w.f150 = 0x1f;
-    w.f152 = 0x7fff;
-    if (idx >= o[0x68c]) idx = 0;
-    if (flag) {
-        s = *(S **)(o + idx * 4 + 0x474);
-        w.a = s->a;
-        w.b = s->b;
-        w.c = s->c;
-        w.d = s->d;
-        w.e = e;
-        w.g = s->f20;
-        w.h = 0;
-        TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x474));
-        *(void **)(o + idx * 4 + 0x474) = TextObject_CreateFromParametersThunk(&w);
+    ObjListWindow *listWindow;
+    ListRowTextParametersView textParameters;
+    ListRowTextObjectView *oldTextObject;
+    listWindow = (ObjListWindow *)Obj_FindById(objectId);
+    MI_CpuFill8(&textParameters, 0, 0x160);
+    textParameters.visible = 1;
+    textParameters.polygonAlpha = 0x1f;
+    textParameters.vertexColor = 0x7fff;
+    if (rowIndex >= listWindow->choiceCount) rowIndex = 0;
+    if (replaceSecondaryText) {
+        oldTextObject = (ListRowTextObjectView *)listWindow->secondaryRowTextObjects[rowIndex];
+        textParameters.positionX = oldTextObject->positionX;
+        textParameters.positionY = oldTextObject->positionY;
+        textParameters.positionZ = oldTextObject->positionZ;
+        textParameters.revealDelay = oldTextObject->revealDelay;
+        textParameters.textOrFormattedValue = rowText;
+        textParameters.visible = oldTextObject->visible;
+        textParameters.initialTextBufferOwned = 0;
+        TextObject_DestroyThunk(listWindow->secondaryRowTextObjects[rowIndex]);
+        listWindow->secondaryRowTextObjects[rowIndex] = TextObject_CreateFromParametersThunk(&textParameters);
     } else {
-        s = *(S **)(o + idx * 4 + 0x274);
-        w.a = s->a;
-        w.b = s->b;
-        w.c = s->c;
-        w.e = e;
-        w.h = 0;
-        TextObject_DestroyThunk(*(void **)(o + idx * 4 + 0x274));
-        *(void **)(o + idx * 4 + 0x274) = TextObject_CreateFromParametersThunk(&w);
+        oldTextObject = (ListRowTextObjectView *)listWindow->primaryRowTextObjects[rowIndex];
+        textParameters.positionX = oldTextObject->positionX;
+        textParameters.positionY = oldTextObject->positionY;
+        textParameters.positionZ = oldTextObject->positionZ;
+        textParameters.textOrFormattedValue = rowText;
+        textParameters.initialTextBufferOwned = 0;
+        TextObject_DestroyThunk(listWindow->primaryRowTextObjects[rowIndex]);
+        listWindow->primaryRowTextObjects[rowIndex] = TextObject_CreateFromParametersThunk(&textParameters);
     }
-    Obj_RefreshListGlyphUploads(o);
+    Obj_RefreshListGlyphUploads(listWindow);
 }

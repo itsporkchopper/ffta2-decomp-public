@@ -1,9 +1,9 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
-extern void MenuGraphics_ReleaseSubBgTilemap(u8 *, u32, u32);
+extern AuctionSubState *gAuctionSub;
+extern void MenuGraphics_ReleaseSubBgTilemap(MenuGraphicsTilemapResource *, u32, u32);
 
-void AuctionSub_ReleaseSubBg0Tilemap(u32 a)
+void AuctionSub_ReleaseSubBg0Tilemap(u32 clearVram)
 {
-    MenuGraphics_ReleaseSubBgTilemap(gAuctionSub + 0x12c, 0, a);
+    MenuGraphics_ReleaseSubBgTilemap(&gAuctionSub->bg0TilemapAlt, 0, clearVram);
 }

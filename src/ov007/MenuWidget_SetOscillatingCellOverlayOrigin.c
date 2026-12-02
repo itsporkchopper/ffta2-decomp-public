@@ -1,13 +1,13 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void MenuWidget_ApplyOscillatingCellOverlayPosition(u8 *p);
+extern void MenuWidget_ApplyOscillatingCellOverlayPosition(MenuWidgetOscillatingCellOverlay *cellOverlay);
 
-void MenuWidget_SetOscillatingCellOverlayOrigin(u8 *p, s16 a, s16 b)
+void MenuWidget_SetOscillatingCellOverlayOrigin(MenuWidgetOscillatingCellOverlay *cellOverlay, s16 originX, s16 originY)
 {
-    if (p == 0) {
+    if (cellOverlay == 0) {
         return;
     }
-    *(s16 *)(p + 0x88) = a;
-    *(s16 *)(p + 0x8a) = b;
-    MenuWidget_ApplyOscillatingCellOverlayPosition(p);
+    cellOverlay->motion.originX = originX;
+    cellOverlay->motion.originY = originY;
+    MenuWidget_ApplyOscillatingCellOverlayPosition(cellOverlay);
 }

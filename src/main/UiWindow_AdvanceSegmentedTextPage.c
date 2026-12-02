@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { s32 b0 : 1; s32 b1 : 1; } UiSegmentedPageAdvanceControlBitsView;
+typedef struct { s32 finalPageEffect : 1; s32 b1 : 1; } UiSegmentedPageAdvanceControlBitsView;
 typedef struct {
     u8 pad0[0x84];
     u16 menuEntryIndex;
@@ -32,7 +32,7 @@ u32 UiWindow_AdvanceSegmentedTextPage(UiSegmentedPageAdvanceHostPrefixView *page
     pageHost->automaticAdvancePollThreshold = 0;
     pageHost->minimumAdvancePollCount = 0x14;
     pageHost->advanceButtonMask = 3;
-    if (pageHost->sequenceControlFlags.b0 != 0 && pageHost->pageIndex == pageHost->pageCount - 1) {
+    if (pageHost->sequenceControlFlags.finalPageEffect != 0 && pageHost->pageIndex == pageHost->pageCount - 1) {
         SndPlayer_Start(ResourceLoad_GetPayloadByIndex(pageHost->resourceLoadObjectAddress, 0)
 , 0);
         MenuWidget_ApplyEntryStateFourteenTransition(pageHost->menuEntryIndex);

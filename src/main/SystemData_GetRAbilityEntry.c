@@ -1,10 +1,15 @@
-#include "types.h"
-extern u32 *SystemData_GetTable(s32 n);
-u32 *SystemData_GetRAbilityEntry(s32 i)
+#include "ability_data.h"
+
+SPAbilityEntry *SystemData_GetRAbilityEntry(s32 idx)
 {
-    u32 *t = SystemData_GetTable(6);
-    if (t == 0) return 0;
-    if (i < 0x336) i = 0x336;
-    else if (i > 0x336 + 0x1c) i = 0x336 + 0x1c;
-    return &t[i - 0x336];
+    SPAbilityEntry *t = SystemData_GetTable(SYSTEM_DATA_R_ABILITY);
+    if (t == 0) {
+        return 0;
+    }
+    if (idx < 822) {
+        idx = 822;
+    } else if (idx > 850) {
+        idx = 850;
+    }
+    return &t[idx - 822];
 }

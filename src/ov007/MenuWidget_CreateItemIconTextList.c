@@ -1,13 +1,13 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-extern s32 MenuWidget_HandleItemIconTextListMessage(u8 *a, u32 *b);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
+extern s32 MenuWidget_HandleItemIconTextListMessage(MenuWidgetItemIconTextList *list, u32 *message);
 
-void MenuWidget_CreateItemIconTextList(u16 a, u32 b)
+MenuWidgetItemIconTextList *MenuWidget_CreateItemIconTextList(u16 entryId, u32 layoutResource)
 {
-    struct { u16 a; u32 b; u32 d; void *e; u32 f; } s;
-    s.a = a;
-    s.b = b;
-    s.e = &s;
-    UiObj_Create(0, 0xb4, MenuWidget_HandleItemIconTextListMessage, &s.d);
+    struct { u16 entryId; u32 layoutResource; u32 d; void *initArgs; u32 f; } initStorage;
+    initStorage.entryId = entryId;
+    initStorage.layoutResource = layoutResource;
+    initStorage.initArgs = &initStorage;
+    return UiObj_Create(0, sizeof(MenuWidgetItemIconTextList), MenuWidget_HandleItemIconTextListMessage, &initStorage.d);
 }

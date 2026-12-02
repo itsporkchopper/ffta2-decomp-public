@@ -1,175 +1,168 @@
+#include "menu_graphics_unit_strip_transition.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#include "types.h"
-typedef struct {
-    u8 pad[8]; u8 *f8; u8 pad2; u8 fd; u8 pad3[2];
-    u32 f10; u32 f14; u8 pad4[4]; u32 f1c;
-    s16 e0; u8 e0pad[0x14];
-    s16 e1; u8 e1pad[0x14];
-    u8 f4c, f4d, f4e, f4f;
-} O;
-typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern u32 EventScript_QueueUnitAnimation(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
-extern u32 Efx_RequestUnitTransitionResource();
-extern s32 Efx_GetHandleStatus(u32 a);
-extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
-extern u32 Unit_GetProperty(u8 *h, u32 a);
-extern void EfxPool_CreateInstanceWithInitialData(u32 a, void *b, u32 c);
-extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
-extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
-extern void *Battle_GetContext(void);
-extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
-extern s32 EventScript_GetUnitAppearanceValue(u8 *h, u32 a);
-extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void LineStepper_Step(void *p);
-extern s32 LineStepper_IsDone(void *p);
-extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
-extern void UnitActor_SetWorldPositionByUnit(u8 *h, s32 a, s32 b, s32 c);
-extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
+#include "unit.h"
+#include "battle_context.h"
+#include "event_script_task.h"
+extern u32 EventScript_QueueUnitAnimation(Unit *unit, u32 animationId, u32 direction, u32 looping, u32 forceLayerPalettes, u32 skipTrailingWait);
+extern u32 EventScript_QueueUnitTurn(Unit *unit, u32 direction);
+extern s32 Efx_RequestUnitTransitionResource(void);
+extern s32 Efx_GetHandleStatus(u32 handle);
+extern s32 Efx_IsHandleSequenceActive(u32 handle, u32 selector);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+extern void EfxPool_CreateInstanceWithInitialData(u32 handle, void *initialData, u32 initialDataSize);
+extern void EfxPool_StartSequenceThunk(u32 handle, u32 sequenceSelector);
+extern void EventScript_SetUnitOpacityEnabled(Unit *unit, u32 opacityEnabled, u32 useAlphaFactor);
+extern BattleContext *Battle_GetContext(void);
+extern s32 UnitActor_IsQueueEmptyByUnit(void *actorManager, u32 unit);
+extern s32 EventScript_GetUnitAppearanceValue(Unit *unit, u32 appearanceKind);
+extern void LineStepper_Init(void *stepper, s32 startX, s32 startY, s32 endX, s32 endY);
+extern void LineStepper_Step(void *stepper);
+extern s32 LineStepper_IsDone(void *stepper);
+extern void UnitActor_GetWorldPositionByUnit(Unit *unit, s16 *worldXOut, s16 *worldHeightOut, s16 *worldZOut);
+extern void UnitActor_SetWorldPositionByUnit(Unit *unit, s32 worldX, s32 worldHeight, s32 worldZ);
+extern void EventScript_SetUnitAppearance(Unit *unit, u32 appearanceKind, u32 appearanceValue);
 extern s32 Battle_AreResourceAndActorQueuesEmpty(void);
 extern s32 MenuGraphics_GetUnitStripState(void);
-extern void BitArray_Set(u32 a, u32 b, u32 c);
-extern void Battle_RebuildUnitOrderByMode(u32 a);
-extern void MenuGraphics_StartUnitStripUnitListTransition(void *a, u32 b, u32 c);
-extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
-extern void SaveData_SetByteVariable(u32 a, u32 b);
-extern s32 Unit_TestFlagSafe(u8 *h, u32 a);
-extern void Unit_RemoveFromBattleWithActor(u8 *h);
-extern void EventScript_FinalizeTaskContext(S *s);
-static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
-void EventScript_UpdateUnitRemovalTask(S *s)
+extern void BitArray_Set(u32 bitArray, u32 bitIndex, u32 bitValue);
+extern void Battle_RebuildUnitOrderByMode(u32 rebuildMode);
+extern u32 Unit_GetBattleSlotProperty(Unit *unit, u32 propertyId);
+extern void SaveData_SetByteVariable(u32 variableIndex, u32 value);
+extern s32 Unit_TestFlagSafe(Unit *unit, u32 flagIndex);
+extern void Unit_RemoveFromBattleWithActor(Unit *unit);
+static inline u32 chk(Unit *unit, u32 flagMask) { return (Unit_GetProperty(unit, 8) & flagMask) != 0; }
+void EventScript_UpdateUnitRemovalTask(TaskRecord *task)
 {
-    O *o = s->o;
-    u8 *h;
-    s32 p, q;
-    u32 f, t, k;
-    struct { u8 c; u8 pad; s16 z; s16 y; s16 x; } L;
-    if (o == 0) return;
-    switch (o->fd) {
+    EventScriptTaskContext *removalContext = task->context;
+    Unit *unit;
+    s32 axisStart, axisEnd;
+    u32 unitFlagsBit6Clear, unitFlagsBit6Set, restoreKoFlag;
+    struct { u8 unitSlotIndexPlusOne; u8 pad; s16 z; s16 y; s16 x; } worldPositionBuffer;
+    if (removalContext == 0) return;
+    switch (removalContext->state) {
     case 0:
-        h = o->f8;
-        if (o->f4f != 0) {
-            o->f10 = EventScript_QueueUnitAnimation(h, 0, o->f4c, 0, 0, 0);
-            o->fd = 4;
-            o->f4e = 1;
+        unit = (Unit *)removalContext->unit;
+        if (removalContext->unitRemoval.useTransitionEfx != 0) {
+            removalContext->unitRemoval.queuedAnimationUnit = EventScript_QueueUnitAnimation(unit, 0, removalContext->unitRemoval.direction, 0, 0, 0);
+            removalContext->state = 4;
+            removalContext->unitRemoval.stateAfterAnimation = 1;
             return;
         }
-        o->f10 = EventScript_QueueUnitTurn(h, o->f4c);
-        if (o->f10 == 0) {
-            if (o->f4d == 0) { o->fd = 9; return; }
-            o->fd = 6;
+        removalContext->unitRemoval.queuedAnimationUnit = EventScript_QueueUnitTurn(unit, removalContext->unitRemoval.direction);
+        if (removalContext->unitRemoval.queuedAnimationUnit == 0) {
+            if (removalContext->unitRemoval.moveDistance == 0) { removalContext->state = 9; return; }
+            removalContext->state = 6;
             return;
         }
-        o->fd = 4;
-        o->f4e = 6;
+        removalContext->state = 4;
+        removalContext->unitRemoval.stateAfterAnimation = 6;
         break;
     case 1:
-        o->f1c = Efx_RequestUnitTransitionResource();
-        o->fd = 2;
+        removalContext->unitRemoval.transitionEfxHandle = Efx_RequestUnitTransitionResource();
+        removalContext->state = 2;
         break;
     case 2: {
-        if (Efx_GetHandleStatus(o->f1c) != 2) return;
-        L.c = Unit_GetProperty(o->f8, 2);
-        EfxPool_CreateInstanceWithInitialData(o->f1c, &L.c, 1);
-        EfxPool_StartSequenceThunk(o->f1c, 3);
-        o->fd = 3;
+        if (Efx_GetHandleStatus(removalContext->unitRemoval.transitionEfxHandle) != 2) return;
+        worldPositionBuffer.unitSlotIndexPlusOne = Unit_GetProperty((Unit *)removalContext->unit, 2);
+        EfxPool_CreateInstanceWithInitialData(removalContext->unitRemoval.transitionEfxHandle, &worldPositionBuffer.unitSlotIndexPlusOne, 1);
+        EfxPool_StartSequenceThunk(removalContext->unitRemoval.transitionEfxHandle, 3);
+        removalContext->state = 3;
         break;
     }
     case 3: {
-        h = o->f8;
-        if (Efx_IsHandleSequenceActive(o->f1c, 3) != 0) return;
-        EventScript_SetUnitOpacityEnabled(h, 0, 0);
-        o->fd = 9;
+        unit = (Unit *)removalContext->unit;
+        if (Efx_IsHandleSequenceActive(removalContext->unitRemoval.transitionEfxHandle, 3) != 0) return;
+        EventScript_SetUnitOpacityEnabled(unit, 0, 0);
+        removalContext->state = 9;
         break;
     }
     case 4: {
-        u32 r = o->f10;
-        if (r == 0) {
-            o->fd = o->f4e;
+        u32 queuedAnimationUnit = removalContext->unitRemoval.queuedAnimationUnit;
+        if (queuedAnimationUnit == 0) {
+            removalContext->state = removalContext->unitRemoval.stateAfterAnimation;
             return;
         }
-        if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, r) == 0) return;
-        o->f10 = 0;
-        o->fd = o->f4e;
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)&Battle_GetContext()->actorManager, queuedAnimationUnit) == 0) return;
+        removalContext->unitRemoval.queuedAnimationUnit = 0;
+        removalContext->state = removalContext->unitRemoval.stateAfterAnimation;
         break;
     }
     case 6:
-        h = o->f8;
-        o->f10 = EventScript_QueueUnitAnimation(h, 1, o->f4c, 1, 0, 0);
-        o->fd = 4;
-        o->f4e = 5;
+        unit = (Unit *)removalContext->unit;
+        removalContext->unitRemoval.queuedAnimationUnit = EventScript_QueueUnitAnimation(unit, 1, removalContext->unitRemoval.direction, 1, 0, 0);
+        removalContext->state = 4;
+        removalContext->unitRemoval.stateAfterAnimation = 5;
         break;
     case 5: {
-        h = o->f8;
-        LineStepper_Init(&o->e1, EventScript_GetUnitAppearanceValue(h, 0), 0, 0, 0x10);
-        p = 0;
-        q = 0;
-        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
-        switch (o->f4c) {
-        case 0: p = L.z; q = (s16)(p + o->f4d); break;
-        case 2: p = L.x; q = (s16)(p + o->f4d); break;
-        case 3: p = L.z; q = (s16)(p - o->f4d); break;
-        case 1: p = L.x; q = (s16)(p - o->f4d); break;
+        unit = (Unit *)removalContext->unit;
+        LineStepper_Init(&removalContext->unitRemoval.appearanceStepper, EventScript_GetUnitAppearanceValue(unit, 0), 0, 0, 0x10);
+        axisStart = 0;
+        axisEnd = 0;
+        UnitActor_GetWorldPositionByUnit(unit, &worldPositionBuffer.x, &worldPositionBuffer.y, &worldPositionBuffer.z);
+        switch (removalContext->unitRemoval.direction) {
+        case 0: axisStart = worldPositionBuffer.z; axisEnd = (s16)(axisStart + removalContext->unitRemoval.moveDistance); break;
+        case 2: axisStart = worldPositionBuffer.x; axisEnd = (s16)(axisStart + removalContext->unitRemoval.moveDistance); break;
+        case 3: axisStart = worldPositionBuffer.z; axisEnd = (s16)(axisStart - removalContext->unitRemoval.moveDistance); break;
+        case 1: axisStart = worldPositionBuffer.x; axisEnd = (s16)(axisStart - removalContext->unitRemoval.moveDistance); break;
         }
-        LineStepper_Init(&o->e0, p, 0, q, 0x10);
-        o->fd = 7;
+        LineStepper_Init(&removalContext->unitRemoval.axisStepper, axisStart, 0, axisEnd, 0x10);
+        removalContext->state = 7;
         break;
     }
     case 7: {
-        h = o->f8;
-        LineStepper_Step(&o->e1);
-        EventScript_SetUnitAppearance(h, 0, o->e1 & 0xff);
-        LineStepper_Step(&o->e0);
-        UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
-        switch (o->f4c) {
-        case 0: L.z = o->e0; break;
-        case 2: L.x = o->e0; break;
-        case 3: L.z = o->e0; break;
-        case 1: L.x = o->e0; break;
+        unit = (Unit *)removalContext->unit;
+        LineStepper_Step(&removalContext->unitRemoval.appearanceStepper);
+        EventScript_SetUnitAppearance(unit, 0, removalContext->unitRemoval.appearanceStepper.currentX & 0xff);
+        LineStepper_Step(&removalContext->unitRemoval.axisStepper);
+        UnitActor_GetWorldPositionByUnit(unit, &worldPositionBuffer.x, &worldPositionBuffer.y, &worldPositionBuffer.z);
+        switch (removalContext->unitRemoval.direction) {
+        case 0: worldPositionBuffer.z = removalContext->unitRemoval.axisStepper.currentX; break;
+        case 2: worldPositionBuffer.x = removalContext->unitRemoval.axisStepper.currentX; break;
+        case 3: worldPositionBuffer.z = removalContext->unitRemoval.axisStepper.currentX; break;
+        case 1: worldPositionBuffer.x = removalContext->unitRemoval.axisStepper.currentX; break;
         }
-        UnitActor_SetWorldPositionByUnit(h, L.x, L.y, L.z);
-        if (LineStepper_IsDone(&o->e1) == 0) return;
-        if (LineStepper_IsDone(&o->e0) != 0) o->fd = 9;
+        UnitActor_SetWorldPositionByUnit(unit, worldPositionBuffer.x, worldPositionBuffer.y, worldPositionBuffer.z);
+        if (LineStepper_IsDone(&removalContext->unitRemoval.appearanceStepper) == 0) return;
+        if (LineStepper_IsDone(&removalContext->unitRemoval.axisStepper) != 0) removalContext->state = 9;
         break;
     }
     case 9: {
-        h = o->f8;
-        f = 1;
+        unit = (Unit *)removalContext->unit;
+        unitFlagsBit6Clear = 1;
         if (Battle_AreResourceAndActorQueuesEmpty() == 0) return;
-        t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
-        if (t != 0) f = 0;
-        if (f != 0 && MenuGraphics_GetUnitStripState() == 1) {
-            BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
+        unitFlagsBit6Set = (Unit_GetProperty(unit, 8) & 0x40) ? unitFlagsBit6Clear : 0;
+        if (unitFlagsBit6Set != 0) unitFlagsBit6Clear = 0;
+        if (unitFlagsBit6Clear != 0 && MenuGraphics_GetUnitStripState() == 1) {
+            BitArray_Set(Unit_GetProperty(unit, 0x27), 1, 1);
             Battle_RebuildUnitOrderByMode(0);
-            o->f14 = (u32)h;
-            if (chk(h, 0x800)) MenuGraphics_StartUnitStripUnitListTransition(&o->f14, 1, 0);
-            else MenuGraphics_StartUnitStripUnitListTransition(&o->f14, 1, 1);
-            o->fd = 8;
+            removalContext->unitRemoval.stripTransitionUnit = (u32)unit;
+            if (chk(unit, 0x800)) MenuGraphics_StartUnitStripUnitListTransition(&removalContext->unitRemoval.stripTransitionUnit, 1, 0);
+            else MenuGraphics_StartUnitStripUnitListTransition(&removalContext->unitRemoval.stripTransitionUnit, 1, 1);
+            removalContext->state = 8;
         } else {
-            o->fd = 10;
+            removalContext->state = 10;
         }
         break;
     }
     case 8:
-        if (MenuGraphics_GetUnitStripState() == 1) o->fd = 10;
+        if (MenuGraphics_GetUnitStripState() == 1) removalContext->state = 10;
         break;
     case 10: {
-        h = o->f8;
-        k = 0;
-        if (chk(h, 0x800)) {
-            if (h[4] != 0) {
-                u16 id = h[4] + 0x194;
-                SaveData_SetByteVariable(id, Unit_GetBattleSlotProperty(h, 0x3b) & 0xff);
+        unit = (Unit *)removalContext->unit;
+        restoreKoFlag = 0;
+        if (chk(unit, 0x800)) {
+            if (unit->battleSlotNumber != 0) {
+                u16 variableIndex = unit->battleSlotNumber + 0x194;
+                SaveData_SetByteVariable(variableIndex, Unit_GetBattleSlotProperty(unit, 0x3b) & 0xff);
             }
-            if (Unit_TestFlagSafe(h, 1) != 0) {
-                BitArray_Set(Unit_GetProperty(h, 0x27), 1, 0);
-                k = 1;
+            if (Unit_TestFlagSafe(unit, 1) != 0) {
+                BitArray_Set(Unit_GetProperty(unit, 0x27), 1, 0);
+                restoreKoFlag = 1;
             }
         }
-        Unit_RemoveFromBattleWithActor(h);
-        if (k != 0) BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
-        EventScript_FinalizeTaskContext(s);
+        Unit_RemoveFromBattleWithActor(unit);
+        if (restoreKoFlag != 0) BitArray_Set(Unit_GetProperty(unit, 0x27), 1, 1);
+        EventScript_FinalizeTaskContext(task);
         break;
     }
     }

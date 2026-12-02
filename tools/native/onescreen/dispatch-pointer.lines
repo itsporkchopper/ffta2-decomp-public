@@ -1,0 +1,9 @@
+# fixture: dispatch
+# Appended to the dispatch fixture at frame 8100 (the formation, the strip
+# on Hiero). Click Ransem's row in the candidate list (R presses move the
+# strip until he is selected: the strip's centre unit 0x021305d0 is his
+# record 0x0212b590).
+8100 dumpref 02142960 7c 1 expect:03
+8110 pointer 500 170
+8112 pointer -
+8300 dump 021305d0 4 expect:90b51202

@@ -1,4 +1,4 @@
-#include "types.h"
+#include "unit_data.h"
 
 typedef struct Bits {
     u8 b0 : 1;
@@ -11,12 +11,11 @@ typedef struct Bits {
     u8 b7 : 1;
 } Bits;
 
-extern u8 *UnitTemplate_GetData(u8 *templateIndex);
-extern u8 *UnitType_GetData(u8 *unitTypeIndex);
 
 u32 UnitData_GetProperty(u8 *templateIndex, u8 *unitTypeIndex, s32 propertyId)
 {
-    u8 *dataRecord;
+    UnitTemplateData *templateData;
+    UnitTypeData *typeData;
 
     if (propertyId < 0x4c) {
         propertyId = 0x4c;
@@ -24,45 +23,45 @@ u32 UnitData_GetProperty(u8 *templateIndex, u8 *unitTypeIndex, s32 propertyId)
         propertyId = 0xb5;
     }
     if (templateIndex != 0) {
-        dataRecord = UnitTemplate_GetData(templateIndex);
-        if (dataRecord == 0) {
+        templateData = UnitTemplate_GetData((s32)templateIndex);
+        if (templateData == 0) {
             return 0;
         }
         switch (propertyId) {
         case 0x59:
-            return dataRecord[1];
+            return templateData->unk_01;
         case 0x4f:
-            return *(u16 *)(dataRecord + 2);
+            return templateData->unk_02;
         case 0x50:
-            return *(u16 *)(dataRecord + 4);
+            return templateData->unk_04;
         case 0x51:
-            return *(u16 *)(dataRecord + 2);
+            return templateData->unk_02;
         case 0x52:
-            return *(u16 *)(dataRecord + 4);
+            return templateData->unk_04;
         case 0x53:
-            return *(u16 *)(dataRecord + 6);
+            return templateData->unk_06;
         case 0x54:
-            return *(u16 *)(dataRecord + 8);
+            return templateData->unk_08;
         case 0x55:
-            return *(u16 *)(dataRecord + 0xa);
+            return templateData->unk_0a;
         case 0x56:
-            return *(u16 *)(dataRecord + 0xc);
+            return templateData->unk_0c;
         case 0x57:
-            return dataRecord[0xe];
+            return templateData->unk_0e;
         case 0x58:
-            return dataRecord[0xf];
+            return templateData->unk_0f;
         case 0x7d:
-            return dataRecord[0x13];
+            return templateData->unk_13;
         case 0xb3:
-            return dataRecord[0x18];
+            return templateData->unk_18;
         case 0xb4:
-            return dataRecord[0x19];
+            return templateData->unk_19;
         case 0xb5:
-            return dataRecord[0];
+            return templateData->unk_00;
         }
     }
-    dataRecord = UnitType_GetData(unitTypeIndex);
-    if (dataRecord == 0) {
+    typeData = UnitType_GetData((s32)unitTypeIndex);
+    if (typeData == 0) {
         return 0;
     }
     switch (propertyId - 0x4d) {
@@ -73,209 +72,209 @@ u32 UnitData_GetProperty(u8 *templateIndex, u8 *unitTypeIndex, s32 propertyId)
     case 12:
         return 0;
     case 2:
-        return *(u16 *)(dataRecord + 0x0);
+        return typeData->unk_00;
     case 3:
-        return *(u16 *)(dataRecord + 0x2);
+        return typeData->unk_02;
     case 4:
-        return *(u16 *)(dataRecord + 0x0);
+        return typeData->unk_00;
     case 5:
-        return *(u16 *)(dataRecord + 0x2);
+        return typeData->unk_02;
     case 6:
-        return *(u16 *)(dataRecord + 0x4);
+        return typeData->unk_04;
     case 7:
-        return *(u16 *)(dataRecord + 0x6);
+        return typeData->unk_06;
     case 8:
-        return *(u16 *)(dataRecord + 0x8);
+        return typeData->unk_08;
     case 9:
-        return *(u16 *)(dataRecord + 0xa);
+        return typeData->unk_0a;
     case 10:
-        return *(u8 *)(dataRecord + 0xc);
+        return typeData->unk_0c;
     case 11:
-        return *(u8 *)(dataRecord + 0xd);
+        return typeData->unk_0d;
     case 13:
-        return *(u8 *)(dataRecord + 0xe);
+        return typeData->unk_0e;
     case 14:
-        return *(u8 *)(dataRecord + 0xf);
+        return typeData->unk_0f;
     case 15:
-        return *(u8 *)(dataRecord + 0x10);
+        return typeData->unk_10;
     case 16:
-        return *(u8 *)(dataRecord + 0x11);
+        return typeData->unk_11;
     case 17:
-        return *(u8 *)(dataRecord + 0x12);
+        return typeData->unk_12;
     case 18:
-        return *(u8 *)(dataRecord + 0x13);
+        return typeData->unk_13;
     case 19:
-        return *(u8 *)(dataRecord + 0x14);
+        return typeData->unk_14;
     case 20:
-        return *(u8 *)(dataRecord + 0x15);
+        return typeData->unk_15;
     case 21:
-        return *(u8 *)(dataRecord + 0x16);
+        return typeData->unk_16;
     case 22:
-        return *(u8 *)(dataRecord + 0x17);
+        return typeData->unk_17;
     case 23:
-        return *(u8 *)(dataRecord + 0x18);
+        return typeData->unk_18;
     case 24:
-        return *(u8 *)(dataRecord + 0x19);
+        return typeData->unk_19;
     case 25:
-        return *(u8 *)(dataRecord + 0x1a);
+        return typeData->unk_1a;
     case 26:
-        return *(u8 *)(dataRecord + 0x1b);
+        return typeData->unk_1b;
     case 27:
-        return *(u8 *)(dataRecord + 0x1c);
+        return typeData->unk_1c;
     case 28:
-        return *(u8 *)(dataRecord + 0x1d);
+        return typeData->unk_1d;
     case 29:
-        return *(u8 *)(dataRecord + 0x1e);
+        return typeData->unk_1e;
     case 30:
-        return *(u8 *)(dataRecord + 0x1f);
+        return typeData->unk_1f;
     case 31:
-        return *(u8 *)(dataRecord + 0x20);
+        return typeData->unk_20;
     case 32:
-        return *(u8 *)(dataRecord + 0x21);
+        return typeData->elementResistance[0];
     case 33:
-        return *(u8 *)(dataRecord + 0x22);
+        return typeData->elementResistance[1];
     case 34:
-        return *(u8 *)(dataRecord + 0x23);
+        return typeData->elementResistance[2];
     case 35:
-        return *(u8 *)(dataRecord + 0x24);
+        return typeData->elementResistance[3];
     case 36:
-        return *(u8 *)(dataRecord + 0x25);
+        return typeData->elementResistance[4];
     case 37:
-        return *(u8 *)(dataRecord + 0x26);
+        return typeData->elementResistance[5];
     case 38:
-        return *(u8 *)(dataRecord + 0x27);
+        return typeData->elementResistance[6];
     case 39:
-        return *(u8 *)(dataRecord + 0x28);
+        return typeData->elementResistance[7];
     case 40:
-        return *(u8 *)(dataRecord + 0x29);
+        return typeData->unk_29;
     case 41:
-        return *(u8 *)(dataRecord + 0x2a);
+        return typeData->unk_2a;
     case 42:
-        return *(u8 *)(dataRecord + 0x2b);
+        return typeData->unk_2b;
     case 43:
-        return *(u8 *)(dataRecord + 0x2c);
+        return typeData->unk_2c;
     case 44:
-        return *(u8 *)(dataRecord + 0x2d);
+        return typeData->unk_2d;
     case 45:
-        return *(u8 *)(dataRecord + 0x2e);
+        return typeData->abilityGroupId;
     case 46:
-        return *(u8 *)(dataRecord + 0x2f);
+        return typeData->unk_2f;
     case 47:
-        return *(u8 *)(dataRecord + 0x30);
+        return typeData->unk_30;
     case 48:
-        return *(u8 *)(dataRecord + 0x31);
+        return typeData->unk_31;
     case 102:
-        return *(u8 *)(dataRecord + 0x3f);
+        return typeData->unk_3f;
     case 103:
-        return *(u8 *)(dataRecord + 0x40);
+        return typeData->unk_40;
     case 49:
-        return *(u8 *)(dataRecord + 0x32);
+        return typeData->unk_32;
     case 50:
-        return *(u8 *)(dataRecord + 0x33);
+        return typeData->unk_33;
     case 51:
-        return *(u8 *)(dataRecord + 0x34);
+        return typeData->unk_34;
     case 52:
-        return *(s8 *)(dataRecord + 0x35);
+        return typeData->unk_35[0];
     case 53:
-        return *(s8 *)(dataRecord + 0x36);
+        return typeData->unk_35[1];
     case 54:
-        return *(s8 *)(dataRecord + 0x37);
+        return typeData->unk_35[2];
     case 55:
-        return *(s8 *)(dataRecord + 0x38);
+        return typeData->unk_35[3];
     case 56:
-        return *(s8 *)(dataRecord + 0x39);
+        return typeData->unk_35[4];
     case 57:
-        return *(s8 *)(dataRecord + 0x3a);
+        return typeData->unk_35[5];
     case 104:
-        return *(u8 *)(dataRecord + 0x3e);
+        return typeData->unk_3e;
     case 58:
-        return *(u8 *)(dataRecord + 0x41);
+        return typeData->requirementIndex;
     case 59:
-        return ((Bits *)(dataRecord + 0x42))->b0;
+        return ((Bits *)&typeData->typeFlags)->b0;
     case 60:
-        return ((Bits *)(dataRecord + 0x42))->b1;
+        return ((Bits *)&typeData->typeFlags)->b1;
     case 61:
-        return ((Bits *)(dataRecord + 0x42))->b2;
+        return ((Bits *)&typeData->typeFlags)->b2;
     case 62:
-        return ((Bits *)(dataRecord + 0x42))->b3;
+        return ((Bits *)&typeData->typeFlags)->b3;
     case 63:
-        return ((Bits *)(dataRecord + 0x42))->b4;
+        return ((Bits *)&typeData->typeFlags)->b4;
     case 64:
-        return ((Bits *)(dataRecord + 0x42))->b5;
+        return ((Bits *)&typeData->typeFlags)->b5;
     case 65:
-        return ((Bits *)(dataRecord + 0x42))->b6;
+        return ((Bits *)&typeData->typeFlags)->b6;
     case 66:
-        return ((Bits *)(dataRecord + 0x42))->b7;
+        return ((Bits *)&typeData->typeFlags)->b7;
     case 67:
-        return ((Bits *)(dataRecord + 0x43))->b1;
+        return ((Bits *)&typeData->equipMask[0])->b1;
     case 68:
-        return ((Bits *)(dataRecord + 0x43))->b2;
+        return ((Bits *)&typeData->equipMask[0])->b2;
     case 69:
-        return ((Bits *)(dataRecord + 0x43))->b3;
+        return ((Bits *)&typeData->equipMask[0])->b3;
     case 70:
-        return ((Bits *)(dataRecord + 0x43))->b4;
+        return ((Bits *)&typeData->equipMask[0])->b4;
     case 71:
-        return ((Bits *)(dataRecord + 0x43))->b5;
+        return ((Bits *)&typeData->equipMask[0])->b5;
     case 72:
-        return ((Bits *)(dataRecord + 0x43))->b6;
+        return ((Bits *)&typeData->equipMask[0])->b6;
     case 73:
-        return ((Bits *)(dataRecord + 0x43))->b7;
+        return ((Bits *)&typeData->equipMask[0])->b7;
     case 74:
-        return ((Bits *)(dataRecord + 0x44))->b0;
+        return ((Bits *)&typeData->equipMask[1])->b0;
     case 75:
-        return ((Bits *)(dataRecord + 0x44))->b1;
+        return ((Bits *)&typeData->equipMask[1])->b1;
     case 76:
-        return ((Bits *)(dataRecord + 0x44))->b2;
+        return ((Bits *)&typeData->equipMask[1])->b2;
     case 77:
-        return ((Bits *)(dataRecord + 0x44))->b3;
+        return ((Bits *)&typeData->equipMask[1])->b3;
     case 78:
-        return ((Bits *)(dataRecord + 0x44))->b4;
+        return ((Bits *)&typeData->equipMask[1])->b4;
     case 79:
-        return ((Bits *)(dataRecord + 0x44))->b5;
+        return ((Bits *)&typeData->equipMask[1])->b5;
     case 80:
-        return ((Bits *)(dataRecord + 0x44))->b6;
+        return ((Bits *)&typeData->equipMask[1])->b6;
     case 81:
-        return ((Bits *)(dataRecord + 0x44))->b7;
+        return ((Bits *)&typeData->equipMask[1])->b7;
     case 82:
-        return ((Bits *)(dataRecord + 0x45))->b0;
+        return ((Bits *)&typeData->equipMask[2])->b0;
     case 83:
-        return ((Bits *)(dataRecord + 0x45))->b1;
+        return ((Bits *)&typeData->equipMask[2])->b1;
     case 84:
-        return ((Bits *)(dataRecord + 0x45))->b2;
+        return ((Bits *)&typeData->equipMask[2])->b2;
     case 85:
-        return ((Bits *)(dataRecord + 0x45))->b3;
+        return ((Bits *)&typeData->equipMask[2])->b3;
     case 86:
-        return ((Bits *)(dataRecord + 0x45))->b4;
+        return ((Bits *)&typeData->equipMask[2])->b4;
     case 87:
-        return ((Bits *)(dataRecord + 0x45))->b5;
+        return ((Bits *)&typeData->equipMask[2])->b5;
     case 88:
-        return ((Bits *)(dataRecord + 0x45))->b6;
+        return ((Bits *)&typeData->equipMask[2])->b6;
     case 89:
-        return ((Bits *)(dataRecord + 0x45))->b7;
+        return ((Bits *)&typeData->equipMask[2])->b7;
     case 90:
-        return ((Bits *)(dataRecord + 0x46))->b0;
+        return ((Bits *)&typeData->equipMask[3])->b0;
     case 91:
-        return ((Bits *)(dataRecord + 0x46))->b1;
+        return ((Bits *)&typeData->equipMask[3])->b1;
     case 92:
-        return ((Bits *)(dataRecord + 0x46))->b2;
+        return ((Bits *)&typeData->equipMask[3])->b2;
     case 93:
-        return ((Bits *)(dataRecord + 0x46))->b3;
+        return ((Bits *)&typeData->equipMask[3])->b3;
     case 94:
-        return ((Bits *)(dataRecord + 0x46))->b4;
+        return ((Bits *)&typeData->equipMask[3])->b4;
     case 95:
-        return ((Bits *)(dataRecord + 0x46))->b5;
+        return ((Bits *)&typeData->equipMask[3])->b5;
     case 96:
-        return ((Bits *)(dataRecord + 0x46))->b6;
+        return ((Bits *)&typeData->equipMask[3])->b6;
     case 97:
-        return ((Bits *)(dataRecord + 0x46))->b7;
+        return ((Bits *)&typeData->equipMask[3])->b7;
     case 98:
-        return ((Bits *)(dataRecord + 0x47))->b0;
+        return ((Bits *)&typeData->equipMask[4])->b0;
     case 99:
-        return ((Bits *)(dataRecord + 0x47))->b1;
+        return ((Bits *)&typeData->equipMask[4])->b1;
     case 100:
-        return ((Bits *)(dataRecord + 0x47))->b2;
+        return ((Bits *)&typeData->equipMask[4])->b2;
     case 101:
-        return ((Bits *)(dataRecord + 0x47))->b3;
+        return ((Bits *)&typeData->equipMask[4])->b3;
     }
     return 0;
 }

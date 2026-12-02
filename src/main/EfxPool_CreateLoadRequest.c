@@ -1,41 +1,13 @@
-#include "types.h"
+#include "efx_pool_entries.h"
 
-typedef struct EfxPoolLoadRequestEntryView {
-    u32 slotIndex : 6;
-    u32 handleGeneration : 22;
-    u32 handleType : 4;
-    u32 resourceGroup;
-    u32 pad8[3];
-    u16 resourceId;
-    u8 state : 4;
-    u8 hi16 : 4;
-    u8 pad17;
-    struct EfxPoolLoadRequestEntryView *next;
-    struct EfxPoolLoadRequestEntryView *prev;
-    u8 sequenceResourceIndex;
-    u8 pad21[3];
-    u32 resourceKind;
-} EfxPoolLoadRequestEntryView;
-
-typedef struct {
-    EfxPoolLoadRequestEntryView entries[16];
-    EfxPoolLoadRequestEntryView *activeHead;
-    EfxPoolLoadRequestEntryView *activeTail;
-    EfxPoolLoadRequestEntryView *freeHead;
-    u32 handleGenerationCounter;
-    u8 resourceLoadActive;
-    u8 b291;
-} EfxPoolLoadRequestStateView;
-
-extern EfxPoolLoadRequestStateView gEfxPoolEntryAndLoadStatePrefix;
 extern u16 gEfxPoolResourceHeapOverrideIds[];
-extern s32 EfxPool_BeginResourceLoad(EfxPoolLoadRequestEntryView *);
+extern u32 EfxPool_BeginResourceLoad(EfxPoolEntry *);
 extern void ResourceHeap_EnsureAllocatedRegion(void);
 
 u32 EfxPool_CreateLoadRequest(u32 resourceKind, u16 resourceId, u32 sequenceResourceIndex)
 {
-    EfxPoolLoadRequestEntryView *entry;
-    EfxPoolLoadRequestEntryView *nextFreeEntry;
+    EfxPoolEntry *entry;
+    EfxPoolEntry *nextFreeEntry;
     s32 heapOverrideResourceIndex;
     u32 v;
 
@@ -56,7 +28,7 @@ u32 EfxPool_CreateLoadRequest(u32 resourceKind, u16 resourceId, u32 sequenceReso
         entry->next = 0;
         v = gEfxPoolEntryAndLoadStatePrefix.handleGenerationCounter + 1;
         gEfxPoolEntryAndLoadStatePrefix.handleGenerationCounter = v;
-        entry->handleGeneration = v;
+        entry->handle.bits.generation = v;
         entry->resourceId = resourceId;
         entry->resourceGroup = 0;
         entry->state = 0;
@@ -79,7 +51,7 @@ u32 EfxPool_CreateLoadRequest(u32 resourceKind, u16 resourceId, u32 sequenceReso
         if (EfxPool_BeginResourceLoad(entry) == 0) {
             entry->state = 0;
         } else {
-            return *(u32 *)entry;
+            return entry->handle.value;
         }
     }
     return 0;

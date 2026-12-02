@@ -1,6 +1,6 @@
 #include "types.h"
-extern void WorldMap_IsMusicChangeComplete(void);
-void WorldMap_IsMusicChangeCompleteThunk(void)
+extern BOOL WorldMap_IsMusicChangeComplete(void);
+BOOL WorldMap_IsMusicChangeCompleteThunk(void)
 {
-    WorldMap_IsMusicChangeComplete();
+    return WorldMap_IsMusicChangeComplete();
 }

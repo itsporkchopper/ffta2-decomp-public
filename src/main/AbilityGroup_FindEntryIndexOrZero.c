@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 AbilityGroup_FindEntryIndex(s32 a, s32 b);
+extern s32 AbilityGroup_FindEntryIndex(s32 abilityGroupId, s32 abilityId);
 
 s32 AbilityGroup_FindEntryIndexOrZero(s32 abilityId, s32 abilityGroupId)
 {

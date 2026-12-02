@@ -1,8 +1,6 @@
-#include "types.h"
-
-extern s32 gSceneRuntimeTaskAndSharedTextureControlStorage[];
+#include "scene_runtime_tasks.h"
 
 s32 Scene_GetMenuTaskHandle(void)
 {
-    return gSceneRuntimeTaskAndSharedTextureControlStorage[0x11];
+    return (s32)gSceneRuntimeTaskAndSharedTextureControlStorage.taskHandles[SCENE_TASK_MENU_HANDLE];
 }

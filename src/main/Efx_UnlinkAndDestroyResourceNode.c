@@ -1,22 +1,20 @@
-typedef struct N { struct N *next; struct N *prev; } N;
-typedef struct { N *head; N *tail; } G;
-extern G *gEfxCurrentResourceNodeListPointerStorage;
-extern void Efx_DestroyResourceNode(N *);
+#include "efx_resource_node.h"
 
-void Efx_UnlinkAndDestroyResourceNode(N *node) {
-    G *g = gEfxCurrentResourceNodeListPointerStorage;
-    N *n = g->head;
+void Efx_UnlinkAndDestroyResourceNode(EfxResourceNode *node)
+{
+    EfxResourceNodeList *nodeList = gEfxCurrentResourceNodeListPointerStorage;
+    EfxResourceNode *listNode = nodeList->head;
     goto cond;
 body:
-    if (n == node) {
+    if (listNode == node) {
         if (node->prev != 0) node->prev->next = node->next;
-        else g->head = node->next;
+        else nodeList->head = node->next;
         if (node->next != 0) node->next->prev = node->prev;
         else gEfxCurrentResourceNodeListPointerStorage->tail = node->prev;
         Efx_DestroyResourceNode(node);
         return;
     }
-    n = n->next;
+    listNode = listNode->next;
 cond:
-    if (n != 0) goto body;
+    if (listNode != 0) goto body;
 }

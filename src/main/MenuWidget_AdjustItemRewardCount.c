@@ -1,14 +1,14 @@
 #include "types.h"
 extern s32 SaveData_GetByteVariable(s32);
 extern void SaveData_SetByteVariable(s32, u32);
-void MenuWidget_AdjustItemRewardCount(s32 d)
+void MenuWidget_AdjustItemRewardCount(s32 countDelta)
 {
-    s32 v = SaveData_GetByteVariable(0xe);
-    v += d;
-    if (v < 0) {
-        v = 0;
-    } else if (v > 3) {
-        v = 3;
+    s32 itemRewardCount = SaveData_GetByteVariable(0xe);
+    itemRewardCount += countDelta;
+    if (itemRewardCount < 0) {
+        itemRewardCount = 0;
+    } else if (itemRewardCount > 3) {
+        itemRewardCount = 3;
     }
-    SaveData_SetByteVariable(0xe, v & 0xff);
+    SaveData_SetByteVariable(0xe, itemRewardCount & 0xff);
 }

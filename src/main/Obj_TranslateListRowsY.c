@@ -1,16 +1,10 @@
-#include "types.h"
+#include "obj_window.h"
 
-extern void TextObject_TranslateArray(void *a, u32 b, s32 c, s32 d);
+extern void TextObject_TranslateArray(void *arr, u32 n, s32 xDelta, s32 yDelta);
 
-typedef struct {
-    u8 pad[0x274];
-    u8 a[0x400];
-    u8 pad2[0x18];
-    u8 f68c;
-} S;
 
-void Obj_TranslateListRowsY(S *s, s32 d)
+void Obj_TranslateListRowsY(ObjListWindow *listWindow, s32 deltaY)
 {
-    TextObject_TranslateArray(&s->a[0], s->f68c, 0, d);
-    TextObject_TranslateArray((u8 *)s + 0x474, s->f68c, 0, d);
+    TextObject_TranslateArray(listWindow->primaryRowTextObjects, listWindow->choiceCount, 0, deltaY);
+    TextObject_TranslateArray(listWindow->secondaryRowTextObjects, listWindow->choiceCount, 0, deltaY);
 }

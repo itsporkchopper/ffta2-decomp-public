@@ -1,26 +1,21 @@
-#include "types.h"
-typedef struct { s16 x, y; } Pt;
-typedef struct { u16 n; u16 p2; Pt pt[1]; } A;
-typedef struct { u8 p0[6]; s16 h6, h8; u8 pa[8]; s16 h12, h14; u8 p16[8]; s16 h1e, h20; u8 p22[8]; s16 h2a, h2c; u8 p2e[14]; } E;
-typedef struct { u8 pad[8]; u16 n; u16 p; E e[1]; } M;
-void Map_ApplyTextureAnimationCoordinates(A *a, u32 i, M *m)
+#include "map_texture_animation.h"
+
+void Map_ApplyTextureAnimationCoordinates(MapTextureAnimationRecord *animationRecord, u32 frameIndex, MapLayerQuadSection *quadSection)
 {
-    E *e;
-    s32 dx, dy, xv;
-    Pt *p, *q;
-    if (a->n >= m->n) return;
-    p = a->pt;
-    q = p + i;
-    e = &m->e[a->n];
-    dx = e->h1e - e->h6;
-    dy = e->h20 - e->h8;
-#define X *(s16 *)((u8 *)p + i * 4)
-    e->h6 = X;
-    e->h8 = q->y;
-    e->h12 = X;
-    e->h14 = q->y + dy;
-    xv = X; e->h1e = xv + dx;
-    e->h20 = q->y + dy;
-    xv = X; e->h2a = xv + dx;
-    e->h2c = q->y;
+    MapLayerQuad *quad;
+    s32 textureWidth, textureHeight;
+    MapTextureAnimationFrame *frame;
+    if (animationRecord->quadIndex >= quadSection->quadCount) return;
+    frame = &animationRecord->frames[frameIndex];
+    quad = &quadSection->quads[animationRecord->quadIndex];
+    textureWidth = quad->vertices[2].textureU - quad->vertices[0].textureU;
+    textureHeight = quad->vertices[2].textureV - quad->vertices[0].textureV;
+    quad->vertices[0].textureU = frame->u;
+    quad->vertices[0].textureV = frame->v;
+    quad->vertices[1].textureU = frame->u;
+    quad->vertices[1].textureV = frame->v + textureHeight;
+    quad->vertices[2].textureU = frame->u + textureWidth;
+    quad->vertices[2].textureV = frame->v + textureHeight;
+    quad->vertices[3].textureU = frame->u + textureWidth;
+    quad->vertices[3].textureV = frame->v;
 }

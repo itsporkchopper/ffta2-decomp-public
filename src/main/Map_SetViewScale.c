@@ -1,15 +1,15 @@
 #include "types.h"
-typedef struct { u32 p0[3]; u32 f0c; u8 p1[0x20]; s32 f30; } G;
+typedef struct { u32 p0[3]; u32 stateFlags; u8 p1[0x20]; s32 viewScaleFx12; } G;
 extern G *gMapControl;
 extern s32 Map_IsInitialized();
-BOOL Map_SetViewScale(s32 a)
+BOOL Map_SetViewScale(s32 viewScale)
 {
     if (Map_IsInitialized() == 0) return 0;
-    if (gMapControl->f30 != a) {
-        if (gMapControl->f30 < 0x1000) {
-            if (a >= 0x1000) gMapControl->f0c |= 0x80;
+    if (gMapControl->viewScaleFx12 != viewScale) {
+        if (gMapControl->viewScaleFx12 < 0x1000) {
+            if (viewScale >= 0x1000) gMapControl->stateFlags |= 0x80;
         }
-        gMapControl->f30 = a;
+        gMapControl->viewScaleFx12 = viewScale;
     }
     return 1;
 }

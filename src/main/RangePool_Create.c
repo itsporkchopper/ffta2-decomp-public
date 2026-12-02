@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u32 rangeStart; u32 rangeEnd; u32 entryCount; } S;
+typedef struct { u32 rangeStart; u32 rangeEnd; u32 entryCount; } RangePool;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-S *RangePool_Create(u32 rangeStart, u32 rangeEnd, u32 entryCount, void *(*alloc)(u32))
+RangePool *RangePool_Create(u32 rangeStart, u32 rangeEnd, u32 entryCount, void *(*alloc)(u32))
 {
-    S *pool;
+    RangePool *pool;
     u32 extraEntryBytes;
     if (rangeStart - rangeEnd == 0) return 0;
     extraEntryBytes = (entryCount - 1) * 0x18;

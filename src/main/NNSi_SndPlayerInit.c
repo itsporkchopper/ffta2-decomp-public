@@ -4,7 +4,7 @@ typedef struct {
     u8 pad0[0x2c];
     u8 f2c;
     u8 pad2d[0xf];
-    u8 f3c;
+    u8 playerNo;
     u8 pad3d[7];
 } Ch;
 
@@ -26,22 +26,22 @@ extern void NNS_FndAppendListObject(void *list, void *node);
 void NNSi_SndPlayerInit(void)
 {
     s32 i;
-    Ch *c;
-    E *e;
+    Ch *seqPlayer;
+    E *player;
     NNS_FndInitList(gNnsSequencePriorityList, 0x14);
     NNS_FndInitList(gNnsSequenceFreeList, 0x14);
-    c = gNnsSequencePlayers;
-    for (i = 0; i < 16; i++, c++) {
-        c->f2c = 0;
-        c->f3c = i;
-        NNS_FndAppendListObject(gNnsSequenceFreeList, c);
+    seqPlayer = gNnsSequencePlayers;
+    for (i = 0; i < 16; i++, seqPlayer++) {
+        seqPlayer->f2c = 0;
+        seqPlayer->playerNo = i;
+        NNS_FndAppendListObject(gNnsSequenceFreeList, seqPlayer);
     }
-    e = gNnsPlayers;
-    for (i = 0; i < 32; i++, e++) {
-        NNS_FndInitList(e, 0xc);
-        NNS_FndInitList((u8 *)e + 0xc, 0);
-        e->f20 = 0x7f;
-        e->f18 = 1;
-        e->f1c = 0;
+    player = gNnsPlayers;
+    for (i = 0; i < 32; i++, player++) {
+        NNS_FndInitList(player, 0xc);
+        NNS_FndInitList((u8 *)player + 0xc, 0);
+        player->f20 = 0x7f;
+        player->f18 = 1;
+        player->f1c = 0;
     }
 }

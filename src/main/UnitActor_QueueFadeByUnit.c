@@ -1,11 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void UnitActor_QueueFade(u8 *a0, u8 *a1, s32 a2, s32 a3);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern void UnitActor_QueueFade(u8 *manager, u8 *actor, s32 stepCount, s32 fadeOut);
 
-void UnitActor_QueueFadeByUnit(s32 a, s32 b, s32 c)
+void UnitActor_QueueFadeByUnit(s32 unit, s32 stepCount, s32 fadeOut)
 {
-    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (h == 0) return;
-    UnitActor_QueueFade(Battle_GetContext() + 0x1b8 + 0x9c00, h, b, c);
+    u8 *unitActor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    if (unitActor == 0) return;
+    UnitActor_QueueFade((u8 *)&Battle_GetContext()->actorManager, unitActor, stepCount, fadeOut);
 }

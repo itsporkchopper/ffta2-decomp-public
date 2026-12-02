@@ -1,29 +1,29 @@
-#include "types.h"
+#include "world_map_state.h"
 
-extern u8 *gWorldMap;
+extern WorldMapState *gWorldMap;
 extern const s8 gWorldMapAreaPointIndices[];
 extern s32 EventScript_GetWorldMapShipLineTravelMode(void);
-extern s32 WorldMap_IsAreaEntryEnabled(s32 a);
-extern void Text_InitMessageInput(u16 a, void *b);
-extern u16 TextObject_CreateWithGlyphUpload(void *a);
+extern s32 WorldMap_IsAreaEntryEnabled(s32 n);
+extern void Text_InitMessageInput(u16 messageId, void *input);
+extern u16 TextObject_CreateWithGlyphUpload(void *textParameters);
 
 #pragma opt_propagation off
 void WorldMap_CreateCursorAreaLabel(void)
 {
     u8 labelInput[0x160];
-    u8 *worldMap;
+    WorldMapState *worldMap;
     u8 *pointData;
     s32 areaId;
     s32 pointIndex;
     s32 pointByteOffset;
     u8 *pointBytes;
     s16 *areaPoint;
-    if (*(s16 *)(gWorldMap + 0x837c) != -1) return;
+    if (gWorldMap->areaLabelTextObjectId != -1) return;
     if (EventScript_GetWorldMapShipLineTravelMode() != 0) return;
-    if (WorldMap_IsAreaEntryEnabled(*(s16 *)(gWorldMap + 0x100)) == 0) return;
+    if (WorldMap_IsAreaEntryEnabled(gWorldMap->cursorAreaId) == 0) return;
     worldMap = gWorldMap;
-    pointData = *(u8 **)(worldMap + 0xd8);
-    areaId = *(s16 *)(worldMap + 0x100);
+    pointData = worldMap->worldPointData;
+    areaId = worldMap->cursorAreaId;
     pointIndex = gWorldMapAreaPointIndices[areaId];
     pointBytes = pointData + 8;
     pointByteOffset = pointIndex * 4;
@@ -32,7 +32,7 @@ void WorldMap_CreateCursorAreaLabel(void)
     *(s16 *)(labelInput + 0) = 0;
     *(s16 *)(labelInput + 2) = 0;
     *(s32 *)(labelInput + 0x154) = 1;
-    *(u16 *)(gWorldMap + 0x837c) = TextObject_CreateWithGlyphUpload(labelInput);
-    *(s32 *)(gWorldMap + 0x8380) = *(s16 *)(pointBytes + pointByteOffset);
-    *(s32 *)(gWorldMap + 0x8384) = areaPoint[1];
+    gWorldMap->areaLabelTextObjectId = TextObject_CreateWithGlyphUpload(labelInput);
+    gWorldMap->areaLabelX = *(s16 *)(pointBytes + pointByteOffset);
+    gWorldMap->areaLabelY = areaPoint[1];
 }

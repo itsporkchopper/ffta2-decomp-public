@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct N { struct N *next; u8 p[0x10]; float f14; float f18; float f1c; } N;
-typedef struct { u8 p[0x6ac]; N *f6ac; } G;
-extern void BattleVisual_ReleaseActiveDisplayNode(G *, N *);
+typedef struct ActiveIndicatorDisplayPrefixView { struct ActiveIndicatorDisplayPrefixView *next; u8 p[0x10]; float animationTime; float animationEndTime; float animationTimeStep; } ActiveIndicatorDisplayPrefixView;
+typedef struct { u8 p[0x6ac]; ActiveIndicatorDisplayPrefixView *activeDisplays; } G;
+extern void BattleVisual_ReleaseActiveDisplayNode(G *, ActiveIndicatorDisplayPrefixView *);
 extern void BattleVisual_ProcessIndicatorQueues(G *);
-void BattleVisual_UpdateActiveDisplaysAndIndicatorQueues(G *g)
+void BattleVisual_UpdateActiveDisplaysAndIndicatorQueues(G *displayContext)
 {
-    N *n = g->f6ac;
+    ActiveIndicatorDisplayPrefixView *activeDisplay = displayContext->activeDisplays;
     goto cond;
 body:
-    if (n->f14 < n->f18) n->f14 = n->f14 + n->f1c;
-    else BattleVisual_ReleaseActiveDisplayNode(g, n);
-    n = n->next;
+    if (activeDisplay->animationTime < activeDisplay->animationEndTime) activeDisplay->animationTime = activeDisplay->animationTime + activeDisplay->animationTimeStep;
+    else BattleVisual_ReleaseActiveDisplayNode(displayContext, activeDisplay);
+    activeDisplay = activeDisplay->next;
 cond:
-    if (n != 0) goto body;
-    BattleVisual_ProcessIndicatorQueues(g);
+    if (activeDisplay != 0) goto body;
+    BattleVisual_ProcessIndicatorQueues(displayContext);
 }

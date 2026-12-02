@@ -1,40 +1,34 @@
 #include "types.h"
 #pragma opt_loop_invariants off
 
-typedef struct { s32 x, y; } Pt;
-typedef struct {
-    Pt *p0;
-    Pt *p4;
-    u16 lim[2];
-    u8 n[2];
-} Curve;
+#include "efx_node.h"
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 
-s32 Curve_EvaluateTrack(Curve *c, s32 x, s32 sel) {
-    Pt *p;
-    s32 px, py, i, cx, cy;
-    s32 lim;
-    if (sel == 0) p = c->p0; else p = c->p4;
-    lim = c->lim[sel];
-    if (lim != 0 && x > lim) {
-        x = FX_ModS32(x, lim);
+s32 Curve_EvaluateTrack(EfxCurve *curve, s32 x, s32 trackSelector) {
+    EfxCurveKey *keys;
+    s32 prevX, prevY, i, curX, curY;
+    s32 wrapLimit;
+    if (trackSelector == 0) keys = curve->tables[0]; else keys = curve->tables[1];
+    wrapLimit = curve->loopLengths[trackSelector];
+    if (wrapLimit != 0 && x > wrapLimit) {
+        x = FX_ModS32(x, wrapLimit);
     }
-    i = cy = 0;
+    i = curY = 0;
     goto cond;
 body:
-    cx = p->x;
-    cy = p->y;
-    p++;
-    if (cx == x) return cy;
-    if (cx > x) {
-        cx = cx - px;
-        return py + FX_DivS32((cy - py) * (x - px), cx);
+    curX = keys->key;
+    curY = keys->value;
+    keys++;
+    if (curX == x) return curY;
+    if (curX > x) {
+        curX = curX - prevX;
+        return prevY + FX_DivS32((curY - prevY) * (x - prevX), curX);
     }
-    px = cx;
-    py = cy;
+    prevX = curX;
+    prevY = curY;
     i++;
 cond:
-    if (i < ((volatile Curve *)c)->n[sel]) goto body;
-    return cy;
+    if (i < ((volatile EfxCurve *)curve)->keyCounts[trackSelector]) goto body;
+    return curY;
 }

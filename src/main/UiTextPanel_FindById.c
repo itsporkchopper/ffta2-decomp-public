@@ -1,30 +1,30 @@
 #include "types.h"
 
-typedef struct Obj {
+typedef struct UiTextPanelIdView {
     u8 pad0[0x7c];
-    s32 f7c;
-} Obj;
+    s32 panelId;
+} UiTextPanelIdView;
 
-typedef struct Gl {
+typedef struct UiWindowsGlobalView {
     u8 pad[0x14];
-    u8 *f14;
-} Gl;
+    u8 *panelContext;
+} UiWindowsGlobalView;
 
-extern Gl gUiWindows;
-extern s32 UiTextPanel_IsInUse(Obj *o);
+extern UiWindowsGlobalView gUiWindows;
+extern s32 UiTextPanel_IsInUse(UiTextPanelIdView *panel);
 
-Obj *UiTextPanel_FindById(s32 a)
+UiTextPanelIdView *UiTextPanel_FindById(s32 panelId)
 {
     s32 i;
-    Obj *o;
+    UiTextPanelIdView *panel;
 
-    if (gUiWindows.f14 == 0) return 0;
+    if (gUiWindows.panelContext == 0) return 0;
     i = 0;
     goto cond;
 body:
-    o = ((Obj **)(gUiWindows.f14 + 0x8c))[i];
-    if (UiTextPanel_IsInUse(o) != 0) {
-        if (o->f7c == a) return o;
+    panel = ((UiTextPanelIdView **)(gUiWindows.panelContext + 0x8c))[i];
+    if (UiTextPanel_IsInUse(panel) != 0) {
+        if (panel->panelId == panelId) return panel;
     }
     i++;
 cond:

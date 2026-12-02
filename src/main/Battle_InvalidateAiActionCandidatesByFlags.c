@@ -1,24 +1,16 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct N {
-    struct N *next;
-    u8 pad[0x10];
-    s32 f14;
-    u32 f18;
-} N;
-typedef struct { u8 pad[4]; s16 h4; } H;
-
-extern H *Battle_GetCurrentAiActionList(void *);
-extern void Rand_GenerateScaledSignedOffsetPair(N *, s32 *, s32 *);
+extern AiActionList *Battle_GetCurrentAiActionList(UnitAiRuntime *aiContext);
+extern void Rand_GenerateScaledSignedOffsetPair(AiActionCandidate *candidate, s32 *primaryValueRollOut, s32 *secondaryValueRollOut);
 
 #pragma opt_lifetimes off
-s32 Battle_InvalidateAiActionCandidatesByFlags(void *a, u32 pfl)
+s32 Battle_InvalidateAiActionCandidatesByFlags(UnitAiRuntime *aiContext, u32 filterFlags)
 {
     u32 f40, fl, f2, f8, f4, f1;
-    s32 vx, vy;
-    N *n;
-    Battle_GetCurrentAiActionList(a);
-    fl = pfl;
+    s32 rolledPrimaryValue, rolledSecondaryValue;
+    AiActionCandidate *candidate;
+    Battle_GetCurrentAiActionList(aiContext);
+    fl = filterFlags;
     f4 = fl & 4;
     f8 = fl & 8;
     f1 = fl & 1;
@@ -27,22 +19,22 @@ s32 Battle_InvalidateAiActionCandidatesByFlags(void *a, u32 pfl)
     fl &= 0x10;
     goto cond;
 body:
-    Rand_GenerateScaledSignedOffsetPair(n, &vx, &vy);
+    Rand_GenerateScaledSignedOffsetPair(candidate, &rolledPrimaryValue, &rolledSecondaryValue);
     if (f1 != 0) {
-        if (f4 != 0 && vx < 0) goto next;
-        if (f8 != 0 && vy < 0) goto next;
+        if (f4 != 0 && rolledPrimaryValue < 0) goto next;
+        if (f8 != 0 && rolledSecondaryValue < 0) goto next;
     }
     if (f2 != 0) {
-        if (f4 != 0 && vx > 0) goto next;
-        if (f8 != 0 && vy > 0) goto next;
+        if (f4 != 0 && rolledPrimaryValue > 0) goto next;
+        if (f8 != 0 && rolledSecondaryValue > 0) goto next;
     }
-    if ((n->f18 & 0x40) != 0 && fl != 0) goto next;
-    if ((n->f18 & 0x80) != 0 && fl != 0) goto next;
-    if ((n->f18 & 0x20) != 0 && f40 == 0) goto next;
-    n->f14 = -1;
+    if ((candidate->evaluatedOutcomeFlags & 0x40) != 0 && fl != 0) goto next;
+    if ((candidate->evaluatedOutcomeFlags & 0x80) != 0 && fl != 0) goto next;
+    if ((candidate->evaluatedOutcomeFlags & 0x20) != 0 && f40 == 0) goto next;
+    candidate->score = -1;
 next:
-    n = n->next;
+    candidate = candidate->next;
 cond:
-    if (n != 0) goto body;
-    return Battle_GetCurrentAiActionList(a)->h4;
+    if (candidate != 0) goto body;
+    return Battle_GetCurrentAiActionList(aiContext)->linkedCandidateCount;
 }

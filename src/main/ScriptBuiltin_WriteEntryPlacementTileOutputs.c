@@ -1,6 +1,6 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinWriteEntryPlacementTileOutputsArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
 extern void ResourceLoad_GetEntryPlacementTile(s32, u8 *, u8 *);
 void ScriptBuiltin_WriteEntryPlacementTileOutputs(void *s)

@@ -1,28 +1,27 @@
+#include "task_scheduler.h"
+
 #include "pad.h"
-typedef struct { u8 p[0xc]; void (*f)(u32); } O;
-typedef struct { u16 a; u16 b; s32 c; u32 d; } W;
 
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 HitRects_FindAt(s32 a, u32 b, u32 c, u32 d);
-extern void Task_Resume(u32 a);
-void Task_ResumeAfterInputOrTimeout(O *o)
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern s32 HitRects_FindAt(s32 hitRects, u32 x, u32 y, u32 d);
+void Task_ResumeAfterInputOrTimeout(TaskRecord *task)
 {
-    W *w = *(W **)((u8 *)o + 8);
-    u32 r;
+    TaskInputWaitState *waitState = task->context;
+    u32 pressedKeys;
     u16 i = 0;
-    u8 x, y;
+    u8 touchX, touchY;
     goto cond;
 body:
-    o->f(1);
-    r = Pad_GetPressed();
-    if (r == 0 && w->c != 0 && (Touch_GetFlags() & 2) && Touch_GetPos(&x, &y) != 0) {
-        if (HitRects_FindAt(w->c, x, y, 0x10) >= 0) r = w->b;
+    task->yieldCallback(1);
+    pressedKeys = Pad_GetPressed();
+    if (pressedKeys == 0 && waitState->hitRects != 0 && (Touch_GetFlags() & 2) && Touch_GetPos(&touchX, &touchY) != 0) {
+        if (HitRects_FindAt((s32)waitState->hitRects, touchX, touchY, 0x10) >= 0) pressedKeys = waitState->buttonMask;
     }
-    if (r & w->b) goto done;
+    if (pressedKeys & waitState->buttonMask) goto done;
     i++;
 cond:
-    if (i < w->a) goto body;
+    if (i < waitState->timeoutFrames) goto body;
 done:
-    Task_Resume(w->d);
+    Task_Resume(waitState->waitingTask);
 }

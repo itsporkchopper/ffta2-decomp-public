@@ -1,8 +1,8 @@
-#include "types.h"
-extern u32 Unit_GetProperty(void *a, s32 b);
-void Unit_SetSecondBattleRelationPartner(void *o, void *p)
+#include "battle_slot.h"
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
+void Unit_SetSecondBattleRelationPartner(void *unit, void *partnerUnit)
 {
-    u8 v;
-    if (p == 0) v = 0; else v = Unit_GetProperty(p, 2);
-    ((u8 *)Unit_GetProperty(o, 1))[0x22] = v;
+    u8 partnerSlotNumber;
+    if (partnerUnit == 0) partnerSlotNumber = 0; else partnerSlotNumber = Unit_GetProperty(partnerUnit, 2);
+    ((BattleSlot *)Unit_GetProperty(unit, 1))->secondRelationPartner = partnerSlotNumber;
 }

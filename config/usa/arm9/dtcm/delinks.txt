@@ -1,2 +1,34 @@
     .data       start:0x027e0000 end:0x027e0060 kind:data align:32
     .bss        start:0x027e0060 end:0x027e1380 kind:bss align:32
+
+src/dtcm/CallbackQueueThreadStacks.c:
+    complete
+    .bss        start:0x027e0068 end:0x027e1068
+
+src/dtcm/OsIrqHandlerTable.c:
+    complete
+    .data       start:0x027e0000 end:0x027e0058
+
+src/dtcm/GraphicsSubmissionControl.c:
+    complete
+    .data       start:0x027e0058 end:0x027e0060
+
+src/dtcm/OsIrqWaitQueue.c:
+    complete
+    .bss        start:0x027e0060 end:0x027e0068
+
+src/dtcm/GraphicsCommandStorage.c:
+    complete
+    .bss        start:0x027e1068 end:0x027e12d0
+
+src/dtcm/RandLcgStorage.c:
+    complete
+    .bss        start:0x027e12d0 end:0x027e12e8
+
+src/dtcm/CurrentTransformMatrixStorage.c:
+    complete
+    .bss        start:0x027e12e8 end:0x027e1368
+
+src/dtcm/EfxResourceRelocationScratch.c:
+    complete
+    .bss        start:0x027e1368 end:0x027e1380

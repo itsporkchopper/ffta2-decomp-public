@@ -1,8 +1,8 @@
-#include "types.h"
+#include "save_data.h"
 
-extern u8 *SaveData_GetSceneLoadParameters(void);
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
 
 void EventScript_SetSelectedMapId(u16 mapId)
 {
-    *(u16 *)(SaveData_GetSceneLoadParameters() + 0xa) = mapId;
+    SaveData_GetSceneLoadParameters()->selectedMapId = mapId;
 }

@@ -1,9 +1,9 @@
-#include "types.h"
-extern u16 *ItemData_GetRecord();
-BOOL ItemData_IsTypeFifteenOrSixteen(void)
+#include "item_data.h"
+
+BOOL ItemData_IsTypeFifteenOrSixteen(s32 itemId)
 {
-    u16 v = *ItemData_GetRecord();
+    u16 v = ItemData_GetRecord(itemId)->type;
     s32 f = 1;
-    if (v != 0xf && v != 0x10) f = 0;
+    if (v != ITEM_TYPE_0F && v != ITEM_TYPE_10) f = 0;
     return f != 0;
 }

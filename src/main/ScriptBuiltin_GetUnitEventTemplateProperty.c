@@ -1,12 +1,11 @@
 #include "script_vm_native.h"
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "script_vm.h"
 extern const char gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Unit_GetEventTemplateProperty(s32, s32);
 s32 ScriptBuiltin_GetUnitEventTemplateProperty(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 b, a;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinGetUnitEventTemplatePropertyArgumentFormat, &a, &b);
     switch (b) {
@@ -22,6 +21,6 @@ s32 ScriptBuiltin_GetUnitEventTemplateProperty(void *vmContext, u32 functionId)
     case 9: b = 9; break;
     default: b = 0; break;
     }
-    vmView->f208 = Unit_GetEventTemplateProperty(a, b);
+    vmView->intResult = Unit_GetEventTemplateProperty(a, b);
     return 2;
 }

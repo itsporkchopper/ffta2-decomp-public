@@ -1,23 +1,19 @@
-#include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_action.h"
+#include "script_vm.h"
 
-typedef struct { s32 f0; } H;
 extern const char gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat[];
-extern void *gBattleCurrentUnitAiRuntime;
-extern H *Battle_GetCurrentAiAbilityList(void *);
-extern s32 List_FindByKey(s32, s32);
-extern void List_RemoveAndUpdateHead(H *, s32);
+extern UnitAiAbilityList *Battle_GetCurrentAiAbilityList(UnitAiRuntime *aiContext);
+extern UnitAiAbilityRecord *List_FindByKey(UnitAiAbilityRecord *node, s32 key);
+extern void List_RemoveAndUpdateHead(UnitAiAbilityList *, UnitAiAbilityRecord *);
 s32 ScriptBuiltin_RemoveAiAbilityByKey(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
-    void *g = gBattleCurrentUnitAiRuntime;
-    s32 a;
-    H *h;
-    s32 r;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat, &a);
-    h = Battle_GetCurrentAiAbilityList(g);
-    r = List_FindByKey(h->f0, a);
-    if (r != 0) List_RemoveAndUpdateHead(h, r);
+    UnitAiRuntime *battleCurrentUnitAiRuntime = gBattleCurrentUnitAiRuntime[0];
+    s32 key;
+    UnitAiAbilityList *abilityList;
+    UnitAiAbilityRecord *foundNode;
+    ScriptVm_ReadArguments(vmContext, gScriptBuiltinRemoveAiAbilityByKeyArgumentFormat, &key);
+    abilityList = Battle_GetCurrentAiAbilityList(battleCurrentUnitAiRuntime);
+    foundNode = List_FindByKey(abilityList->head, key);
+    if (foundNode != 0) List_RemoveAndUpdateHead(abilityList, foundNode);
     return 2;
 }

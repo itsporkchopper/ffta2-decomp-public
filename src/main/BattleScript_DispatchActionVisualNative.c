@@ -1,20 +1,8 @@
-#include "types.h"
+#include "battle_action.h"
+#include "battle_context.h"
 
 typedef struct { u32 f28_0 : 1; u32 itemAnimationModeEnabled : 1; u32 f28_2 : 1; u32 f28_3 : 1; u32 f28_4 : 1; u32 animationCompletionReportRequested : 1; u32 animationCompletionReported : 1; u32 f28_7 : 1; u32 unitValueIndicatorsSuppressed : 1; u32 unitFadeSuppressed : 1; } ActionVisualFlagsAccess;
-typedef struct { u8 pad[0x2c]; u16 presentationControlFlags; } ActionFlagAccess;
 typedef struct { u8 pad[4]; u16 animationId; } ActionAnimationAccess;
-typedef struct { ActionAnimationAccess *f8; } Dummy;
-typedef struct {
-    u32 f0;
-    u32 pad4;
-    ActionFlagAccess *f8;
-    u16 h0c;
-    u8 pad0e;
-    u8 pad0f[0x2];
-} Pd;
-typedef struct { u8 pad[0x2e]; u16 itemId; u8 pad30[4]; u8 animationDirection; u8 b35; u8 pad36[2]; u32 unit; } ActionUnitAccess;
-typedef struct { u8 pad[0x64]; u16 stepFlags; u16 itemId; } UnitStepItemAccess;
-typedef struct { u32 f0; u32 f4; } G;
 typedef struct {
     u32 renderCopies;
     u32 pad4;
@@ -28,36 +16,35 @@ typedef struct {
     u8 pad26[2];
     ActionVisualFlagsAccess presentationFlags;
 } UnitActionStepStateAccess;
-typedef struct { ActionUnitAccess *actionContext; u8 pad[0x118]; u32 itemEffectTable; u8 pad2[0x100]; UnitActionStepStateAccess *unitStepState; } ActionScriptOwnerAccess;
+typedef struct { BattleActionResult *actionContext; u8 pad[0x118]; u32 itemEffectTable; u8 pad2[0x100]; UnitActionStepStateAccess *unitStepState; } ActionScriptOwnerAccess;
 typedef struct ActionScriptTaskAccess { u32 f0; u32 f4; ActionScriptOwnerAccess *visualOwner; void (*yield)(u32); } ActionScriptTaskAccess;
-typedef struct { ActionScriptTaskAccess *task; u8 pad4[4]; ActionFlagAccess *actionContext; u8 padc[2]; u8 unitStepAttemptNibble : 4; u8 hi : 4; u8 pad0f[0x101]; u32 effectHandle; } ActionScriptContextAccess;
-typedef struct { u8 pad[8]; u8 pad2[0x200]; u32 nativeResult; u8 pad3[0xc4]; ActionScriptContextAccess *scriptContext; } ActionScriptVmAccess;
+typedef struct { ActionScriptTaskAccess *task; u8 pad4[4]; BattleActionResult *actionContext; u8 padc[2]; u8 unitStepAttemptNibble : 4; u8 hi : 4; u8 pad0f[0x101]; u32 effectHandle; } ActionScriptContextAccess;
+#include "script_vm.h"
 
-extern const char gBattleScriptPresentUnitActionStepArgumentFormat[], gBattleScriptSetActionStepIndexArgumentFormat[], gBattleScriptStartItemEffectSequenceArgumentFormat[], gBattleScriptActionVisualFlagFiveArgumentFormat[], gBattleScriptTestActionUnitStepFlagsArgumentFormat[], gBattleScriptActionVisualFlagEightArgumentFormat[], gBattleScriptActionVisualFlagNineArgumentFormat[];
-extern s32 ScriptVm_ReadArguments();
-extern u8 *Battle_GetContext(void);
+extern const char gBattleScriptPresentUnitActionStepArgumentFormat[], gBattleScriptSetActionStepIndexArgumentFormat[], gBattleScriptStartItemEffectSequenceArgumentFormat[], gBattleScriptRequestAnimationCompletionReportArgumentFormat[], gBattleScriptTestActionUnitStepFlagsArgumentFormat[], gBattleScriptSetUnitValueIndicatorsEnabledArgumentFormat[], gBattleScriptSetUnitFadeEnabledArgumentFormat[];
+extern BattleContext *Battle_GetContext(void);
 extern void BattleVisual_PresentUnitActionStep(UnitActionStepStateAccess *visualState, u32 unitSlotIndex, u32 nextUnitSlot, u32 startIndex);
 extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
-extern u32 BattleVisual_FindActionUnitAtTileNative(ActionScriptVmAccess *scriptVm, ActionUnitAccess *actionContext);
+extern u32 BattleVisual_FindActionUnitAtTileNative(ScriptVm *scriptVm, BattleActionResult *actionContext);
 extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 itemEffectTable);
-extern u32 Battle_GetPrimaryActionUnitList(ActionUnitAccess *actionContext);
-extern UnitStepItemAccess *Battle_GetActionUnitEntryByIndex(ActionFlagAccess *actionContext, u32 linkIndex);
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(BattleActionResult *actionContext);
+extern BattleUnitResult *Battle_GetActionUnitEntryByIndex(BattleActionResult *actionContext, u32 linkIndex);
 extern u32 *BattleVisual_FindItemEffectResourceEntry(u32 itemId, u32 itemEffectTable);
-extern s32 ItemData_IsTypeSeventeen(u32 a);
-extern s32 ItemData_IsTypeFifteenOrSixteen(u32 a);
-extern s32 ItemData_IsTypeNineteenOrTwenty(u32 a);
-extern s32 ItemData_IsTypeTwentyFour(u32 a);
-extern s32 ItemData_IsNoneOrTypeFourteen(u32 a);
+extern s32 ItemData_IsTypeSeventeen(u32 itemId);
+extern s32 ItemData_IsTypeFifteenOrSixteen(u32 itemId);
+extern s32 ItemData_IsTypeNineteenOrTwenty(u32 itemId);
+extern s32 ItemData_IsTypeTwentyFour(u32 itemId);
+extern s32 ItemData_IsNoneOrTypeFourteen(u32 x);
 extern void EfxPool_StartMappedSequenceWithInitialData(u32 effectHandle, u32 sequenceMapIndex, u32 unitSlotIndex, u8 *initialData, u32 initialDataBytes, u32 spriteTextureXFlip);
 extern void UnitActor_QueueAnimationByUnit(u32 unit, u32 animationId, u32 facing, u32 animationFlags, u32 forceCacheCleanup);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *actorManager, u32 unit);
-extern s32 BattleScript_DispatchNative(ActionScriptVmAccess *scriptVm, u32 nativeOpcode);
+extern ScriptVmNativeFunction BattleScript_DispatchNative;
 
-s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 nativeOpcode)
+s32 BattleScript_DispatchActionVisualNative(ScriptVm *scriptVm, u32 nativeOpcode)
 {
     ActionScriptOwnerAccess *visualOwner;
     ActionScriptContextAccess *scriptContext;
-    scriptContext = scriptVm->scriptContext;
+    scriptContext = scriptVm->clientContext;
     visualOwner = scriptContext->task->visualOwner;
     switch (nativeOpcode) {
     case 0x72d: goto L72d;
@@ -90,38 +77,38 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 
         return 2;
     }
     L771:;
-        scriptVm->nativeResult = (scriptContext->actionContext->presentationControlFlags & 8) != 0;
+        scriptVm->intResult = (scriptContext->actionContext->actionResultFlags & 8) != 0;
         return 2;
     L76f:;
         if (scriptContext->effectHandle == 0) {
-            scriptVm->nativeResult = BattleVisual_IsItemEffectSequenceWaitComplete(visualOwner->itemEffectTable);
+            scriptVm->intResult = BattleVisual_IsItemEffectSequenceWaitComplete(visualOwner->itemEffectTable);
             return 2;
         }
         goto Ldef;
     L772:; {
-        u32 v = visualOwner->actionContext->b35;
+        u32 presentationMode = visualOwner->actionContext->actionPresentationMode;
         u32 f = 1;
-        if (v != 8 && v != 1) f = 0;
-        scriptVm->nativeResult = f;
+        if (presentationMode != 8 && presentationMode != 1) f = 0;
+        scriptVm->intResult = f;
         return 2;
     }
     L72d:;
-        scriptVm->nativeResult = BattleVisual_FindActionUnitAtTileNative(scriptVm, visualOwner->actionContext);
-        if (scriptVm->nativeResult != 0) return 2;
+        scriptVm->intResult = BattleVisual_FindActionUnitAtTileNative(scriptVm, visualOwner->actionContext);
+        if (scriptVm->intResult != 0) return 2;
         goto Ldef;
     L773:; {
         s32 stepIndex;
         ScriptVm_ReadArguments(scriptVm, gBattleScriptSetActionStepIndexArgumentFormat, &stepIndex);
         visualOwner->unitStepState->stepIndex = stepIndex;
         if (stepIndex != 0) {
-            UnitStepItemAccess *unitLink = (UnitStepItemAccess *)Battle_GetPrimaryActionUnitList(visualOwner->actionContext);
+            BattleUnitResult *unitLink = Battle_GetPrimaryActionUnitList(visualOwner->actionContext);
             if (unitLink == 0) {
-                visualOwner->unitStepState->itemId = visualOwner->actionContext->itemId;
+                visualOwner->unitStepState->itemId = visualOwner->actionContext->primaryWeaponId;
             } else {
-                visualOwner->unitStepState->itemId = ((UnitStepItemAccess *)((u8 *)unitLink + stepIndex * 0x38))->itemId;
+                visualOwner->unitStepState->itemId = unitLink->steps[stepIndex].weaponId;
             }
         } else {
-            visualOwner->unitStepState->itemId = visualOwner->actionContext->itemId;
+            visualOwner->unitStepState->itemId = visualOwner->actionContext->primaryWeaponId;
         }
         return 2;
     }
@@ -152,18 +139,18 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 
     {
         UnitActionStepStateAccess *visualState = visualOwner->unitStepState;
         u32 animationId = visualState->preparedResources->animationId;
-        ActionUnitAccess *actionContext;
+        BattleActionResult *actionContext;
         u32 animationFlags;
         switch (animationId < 0xff) {
         default:
             actionContext = visualOwner->actionContext;
             if (visualState->presentationFlags.itemAnimationModeEnabled && visualState->itemId != 0) animationFlags = 0x40; else animationFlags = 0;
-            UnitActor_QueueAnimationByUnit(actionContext->unit, animationId, actionContext->animationDirection, (u8)animationFlags, 0);
+            UnitActor_QueueAnimationByUnit(actionContext->actingUnit, animationId, actionContext->facingDirection, (u8)animationFlags, 0);
             goto wt;
             body:
             scriptContext->task->yield(1);
             wt:
-            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, visualOwner->actionContext->unit) == 0) goto body;
+            if (UnitActor_IsQueueEmptyByUnit((u8 *)&Battle_GetContext()->actorManager, visualOwner->actionContext->actingUnit) == 0) goto body;
             break;
         case 0:
             break;
@@ -172,25 +159,25 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 
     }
     L775:; {
         s32 completionReportRequestValue;
-        ScriptVm_ReadArguments(scriptVm, gBattleScriptActionVisualFlagFiveArgumentFormat, &completionReportRequestValue);
+        ScriptVm_ReadArguments(scriptVm, gBattleScriptRequestAnimationCompletionReportArgumentFormat, &completionReportRequestValue);
         visualOwner->unitStepState->presentationFlags.animationCompletionReportRequested = completionReportRequestValue;
         visualOwner->unitStepState->presentationFlags.animationCompletionReported = 0;
         return 2;
     }
     L776:;
-        scriptVm->nativeResult = visualOwner->unitStepState->presentationFlags.animationCompletionReported;
+        scriptVm->intResult = visualOwner->unitStepState->presentationFlags.animationCompletionReported;
         return 2;
     L777:; {
         s32 linkIndex, stepIndex;
-        UnitStepItemAccess *unitLink;
+        BattleUnitResult *unitLink;
         ScriptVm_ReadArguments(scriptVm, gBattleScriptTestActionUnitStepFlagsArgumentFormat, &linkIndex, &stepIndex);
         unitLink = Battle_GetActionUnitEntryByIndex(scriptContext->actionContext, linkIndex);
         if (unitLink == 0) {
-            scriptVm->nativeResult = 0;
+            scriptVm->intResult = 0;
         } else {
-            scriptVm->nativeResult = 0;
-            if (((UnitStepItemAccess *)((u8 *)unitLink + stepIndex * 0x38))->stepFlags & 6) {
-                scriptVm->nativeResult = 1;
+            scriptVm->intResult = 0;
+            if (unitLink->steps[stepIndex].presentationFlags & 6) {
+                scriptVm->intResult = 1;
                 goto Ldef;
             }
         }
@@ -198,13 +185,13 @@ s32 BattleScript_DispatchActionVisualNative(ActionScriptVmAccess *scriptVm, u32 
     }
     L787:; {
         s32 unitValueIndicatorsEnabled;
-        ScriptVm_ReadArguments(scriptVm, gBattleScriptActionVisualFlagEightArgumentFormat, &unitValueIndicatorsEnabled);
+        ScriptVm_ReadArguments(scriptVm, gBattleScriptSetUnitValueIndicatorsEnabledArgumentFormat, &unitValueIndicatorsEnabled);
         visualOwner->unitStepState->presentationFlags.unitValueIndicatorsSuppressed = (unitValueIndicatorsEnabled == 0);
         return 2;
     }
     L78e:; {
         s32 unitFadeEnabled;
-        ScriptVm_ReadArguments(scriptVm, gBattleScriptActionVisualFlagNineArgumentFormat, &unitFadeEnabled);
+        ScriptVm_ReadArguments(scriptVm, gBattleScriptSetUnitFadeEnabledArgumentFormat, &unitFadeEnabled);
         visualOwner->unitStepState->presentationFlags.unitFadeSuppressed = (unitFadeEnabled == 0);
         return 2;
     }

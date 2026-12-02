@@ -1,20 +1,14 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
-extern void EfxCommand_GetEntryBody(void *, void *);
-extern void EfxCommand_GetKindOneEntryBody(void *, void *);
-extern void EfxCommand_GetKindTwoEntryBody(void *, void *);
-
-void EfxCommand_GetEntryBodyByKind(u8 *p, void *q)
+u32 EfxCommand_GetEntryBodyByKind(EfxCommandEntryPrefix *entry, u32 relocationAddress)
 {
-    switch (p[1]) {
+    switch (entry->kind) {
     case 0:
-        EfxCommand_GetEntryBody(p, q);
-        return;
+        return EfxCommand_GetEntryBody(entry, relocationAddress);
     case 1:
-        EfxCommand_GetKindOneEntryBody(p, q);
-        return;
+        return EfxCommand_GetKindOneEntryBody(entry, relocationAddress);
     case 2:
-        EfxCommand_GetKindTwoEntryBody(p, q);
-        return;
+        return EfxCommand_GetTimedEventEntryBody(entry, relocationAddress);
     }
+    return (u32)entry;
 }

@@ -1,21 +1,13 @@
-#include "types.h"
+#include "efx_resource_group.h"
 
-typedef struct { u8 pad[1]; u8 f1; } O;
-extern struct { u8 pad[3]; u8 flag : 1; u8 pad2[0x244]; void *f248; } *gEfxCurrentResourceGroup;
 extern void Mem_FreeAny(void *);
-extern void EfxSequenceResource_Release(s32);
-extern void EfxSequenceResource_InitTable(void);
-
-typedef struct { u8 pad[0x2c]; O *commandResources[16]; } E;
-typedef struct { u32 count; E *descriptors[128]; } TT;
-extern TT *gEfxCurrentSequenceResourceTable;
 
 void EfxSequenceResource_ClearTable(void)
 {
     s32 i = 0;
     s32 j;
-    E *descriptor;
-    if (gEfxCurrentResourceGroup->flag) {
+    EfxSequenceResourceDescriptor *descriptor;
+    if (gEfxCurrentResourceGroup->usesBoundResourceBlocks) {
         goto c1;
 b1:
         descriptor = gEfxCurrentSequenceResourceTable->descriptors[i];
@@ -24,8 +16,8 @@ b1:
             goto c2;
 b2:
             {
-                O *commandResource = descriptor->commandResources[j];
-                if (commandResource && commandResource->f1 == 0) Mem_FreeAny(commandResource);
+                EfxCommandResource *commandResource = descriptor->commandResources[j];
+                if (commandResource && commandResource->header.transformSetupMode == 0) Mem_FreeAny(commandResource);
             }
             j++;
 c2:
@@ -34,9 +26,9 @@ c2:
         i++;
 c1:
         if (i < 0x80) goto b1;
-        if (gEfxCurrentResourceGroup->f248) {
-            Mem_FreeAny(gEfxCurrentResourceGroup->f248);
-            gEfxCurrentResourceGroup->f248 = 0;
+        if (gEfxCurrentResourceGroup->packedSequenceBlock) {
+            Mem_FreeAny(gEfxCurrentResourceGroup->packedSequenceBlock);
+            gEfxCurrentResourceGroup->packedSequenceBlock = 0;
         }
     } else {
         goto c3;

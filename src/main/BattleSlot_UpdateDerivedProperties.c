@@ -1,75 +1,67 @@
-#include "types.h"
+#include "battle_slot.h"
 
-typedef struct U U;
+typedef struct UnitRecord UnitRecord;
 
-typedef struct {
-    u8 p0[0xf];
-    u8 ff;
-    u16 f10;
-    u8 p12[0x44 - 0x12];
-    u8 f44, f45, f46, f47;
-} BattleSlotDerivedView;
+extern u32 Unit_GetProperty(UnitRecord *unit, u32 propertyId);
+extern UnitRecord *BattleSlot_GetProperty(void *battleSlot, u32 propertyId);
+extern s32 Unit_TestFlagSafe(UnitRecord *unit, u32 flagIndex);
+extern u16 Unit_CalculateDerivedProperty(UnitRecord *unit, u16 *equipmentOverride, s32 kind);
+extern u32 SaveData_GetByteVariable(u32 variableIndex);
 
-extern u32 Unit_GetProperty(U *u, u32 n);
-extern U *BattleSlot_GetProperty(void *p, u32 n);
-extern s32 Unit_TestFlagSafe(U *u, u32 n);
-extern u16 Unit_CalculateDerivedProperty(U *u, u16 *arr, s32 kind);
-extern u32 SaveData_GetByteVariable(u32 n);
-
-static inline BOOL z6(U *unit)
+static inline BOOL z6(UnitRecord *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-static inline BOOL tm(U *unit, u32 flagMask)
+static inline BOOL tm(UnitRecord *unit, u32 flagMask)
 {
     return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
-void BattleSlot_UpdateDerivedProperties(BattleSlotDerivedView *battleSlot)
+void BattleSlot_UpdateDerivedProperties(BattleSlot *battleSlot)
 {
-    U *unit;
-    u32 a;
-    u32 b;
-    u32 r7;
-    u32 r8;
-    u32 r9;
-    u32 r10;
+    UnitRecord *unit;
+    u32 stepHeightLimit;
+    u32 baseMovementCostLimit;
+    u32 movementCostLimit;
+    u32 movementCostLimitBonusEligible;
+    u32 unitFlagsBits0And2And5Clear;
+    u32 unitFlagsBits0And2Clear;
 
     unit = BattleSlot_GetProperty(battleSlot, 0x4a);
     if (z6(unit)) return;
     if (tm(unit, 0x40)) return;
-    battleSlot->f44 = Unit_CalculateDerivedProperty(unit, 0, 0x5b);
-    if (Unit_TestFlagSafe(unit, 0xb) != 0) battleSlot->f44 = 1;
-    battleSlot->f45 = Unit_CalculateDerivedProperty(unit, 0, 0x5c);
-    a = (u8)Unit_CalculateDerivedProperty(unit, 0, 0x5e);
-    b = (u8)Unit_CalculateDerivedProperty(unit, 0, 0x5d);
-    r7 = b;
+    battleSlot->derivedMovementMode = Unit_CalculateDerivedProperty(unit, 0, 0x5b);
+    if (Unit_TestFlagSafe(unit, 0xb) != 0) battleSlot->derivedMovementMode = 1;
+    battleSlot->derivedProperty49 = Unit_CalculateDerivedProperty(unit, 0, 0x5c);
+    stepHeightLimit = (u8)Unit_CalculateDerivedProperty(unit, 0, 0x5e);
+    baseMovementCostLimit = (u8)Unit_CalculateDerivedProperty(unit, 0, 0x5d);
+    movementCostLimit = baseMovementCostLimit;
     if (Unit_TestFlagSafe(unit, 0x37) != 0) {
-        a = (u8)(a + 1);
-        r7 = (u8)(r7 + 1);
+        stepHeightLimit = (u8)(stepHeightLimit + 1);
+        movementCostLimit = (u8)(movementCostLimit + 1);
     }
-    r9 = 0;
-    r8 = 1;
-    r10 = 0;
+    unitFlagsBits0And2And5Clear = 0;
+    movementCostLimitBonusEligible = 1;
+    unitFlagsBits0And2Clear = 0;
     if (!tm(unit, 1)) {
-        if (!tm(unit, 4)) r10 = 1;
+        if (!tm(unit, 4)) unitFlagsBits0And2Clear = 1;
     }
-    if (r10) {
-        if (!tm(unit, 0x20)) r9 = 1;
+    if (unitFlagsBits0And2Clear) {
+        if (!tm(unit, 0x20)) unitFlagsBits0And2And5Clear = 1;
     }
-    if (r9 == 0) {
-        if (Unit_GetProperty(unit, 4) != 2) r8 = 0;
+    if (unitFlagsBits0And2And5Clear == 0) {
+        if (Unit_GetProperty(unit, 4) != 2) movementCostLimitBonusEligible = 0;
     }
-    if (r8) {
+    if (movementCostLimitBonusEligible) {
         if (SaveData_GetByteVariable(0x171) == 0x15) {
-            r7 = (u8)(r7 + 1);
+            movementCostLimit = (u8)(movementCostLimit + 1);
         } else if (SaveData_GetByteVariable(0x171) == 0x16) {
-            r7 = (u8)(r7 + 2);
+            movementCostLimit = (u8)(movementCostLimit + 2);
         }
     }
-    battleSlot->f46 = a;
-    battleSlot->f47 = a + 1;
-    battleSlot->ff = r7;
-    battleSlot->f10 = Unit_CalculateDerivedProperty(unit, 0, 0x11);
+    battleSlot->derivedStepHeightLimit = stepHeightLimit;
+    battleSlot->derivedStepHeightLimitPlusOne = stepHeightLimit + 1;
+    battleSlot->derivedMovementCostLimit = movementCostLimit;
+    battleSlot->derivedReadinessIncrement = Unit_CalculateDerivedProperty(unit, 0, 0x11);
 }

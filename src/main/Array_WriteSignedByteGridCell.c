@@ -1,13 +1,11 @@
-#include "types.h"
+#include "battle_action.h"
 
-typedef struct { u8 pad[8]; u8 w; } M;
-
-void Array_WriteSignedByteGridCell(M *m, s8 *buf, u32 x, u32 y, s8 v, u32 add)
+void Array_WriteSignedByteGridCell(UnitAiRuntime *aiContext, s8 *buf, u32 x, u32 y, s8 value, u32 add)
 {
     if (add) {
-        u16 i = m->w * y + x;
-        buf[i] += v;
+        u16 i = aiContext->gridWidthTiles * y + x;
+        buf[i] += value;
     } else {
-        buf[(u16)(m->w * y + x)] = v;
+        buf[(u16)(aiContext->gridWidthTiles * y + x)] = value;
     }
 }

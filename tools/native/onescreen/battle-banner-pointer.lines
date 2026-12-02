@@ -1,0 +1,13 @@
+# fixture: battle
+# The quest movie's second battle, cut at game count 53527 (the movie's A
+# dropped): the objective banner waits for A (the sequence at its command
+# 6). Click anywhere (the view presses A): the banner sequence ends (its
+# slot clears some 75 frames later, after its closing transition; with no
+# input it waits).
+# 02131684 = gUiWindows[16], the start banner sequence (0 when gone);
+# its +0xa2 = the current command index.
+53527 keys 0
+53530 dumpref 02131684 a2 1 expect:06
+53535 pointer 320 240
+53537 pointer -
+53700 dump 02131684 4 expect:00000000

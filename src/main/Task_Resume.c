@@ -1,6 +1,6 @@
-#include "types.h"
+#include "task.h"
 
-void Task_Resume(u8 *t)
+void Task_Resume(TaskRecord *task)
 {
-    t[4] = 0;
+    task->pause = 0;
 }

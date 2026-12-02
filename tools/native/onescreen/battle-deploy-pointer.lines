@@ -1,0 +1,16 @@
+# fixture: battle
+# The quest movie's second battle, the party pick, cut at game count 55545:
+# the tutorial line closed, the button panels up, the strip on Hiero
+# (roster 2 of 6, the hero placed). Click the third roster picture (the
+# view presses L, once the strip is idle each time, until Dakote is
+# selected), then the Begin Battle hint (X): the Proceed prompt opens.
+# 021305d0 = the strip's centre slot unit; 021299f0 c = the current Obj
+# window's kind (1 framed: the prompt).
+55545 keys 0
+55550 dump 021305d0 4 expect:3cb21202
+55555 pointer 500 35
+55557 pointer -
+55700 dump 021305d0 4 expect:58b31202
+55710 pointer 520 352
+55712 pointer -
+55780 dumpref 021299f0 c 4 expect:01000000

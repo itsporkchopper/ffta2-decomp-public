@@ -1,20 +1,9 @@
-#include "types.h"
-typedef struct A {
-    void (*handler)(u32);
-    u32 arg;
-    u32 pad[1];
-    u32 fireLo, fireHi;
-    struct A *prev;
-    struct A *next;
-    u32 periodLo, periodHi;
-    u32 startLo, startHi;
-} A;
+#include "os_alarm.h"
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern u64 OS_GetTick(void);
-extern void OSi_InsertAlarm(A *, u64);
 extern void OS_Terminate(void);
-void OS_SetAlarm(A *alarm, u64 delayTicks, void (*handler)(u32), u32 arg) {
+void OS_SetAlarm(OsAlarm *alarm, u64 delayTicks, OsAlarmHandler handler, void *argument) {
     u32 savedInterrupts;
     if (alarm == 0 || alarm->handler != 0) {
         OS_Terminate();
@@ -23,7 +12,7 @@ void OS_SetAlarm(A *alarm, u64 delayTicks, void (*handler)(u32), u32 arg) {
     alarm->periodLo = 0;
     alarm->periodHi = 0;
     alarm->handler = handler;
-    alarm->arg = arg;
+    alarm->argument = argument;
     OSi_InsertAlarm(alarm, delayTicks + OS_GetTick());
     OS_RestoreInterrupts(savedInterrupts);
 }

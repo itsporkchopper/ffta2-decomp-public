@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { u32 a[3]; void (*yieldCallback)(int); } S;
+typedef struct { u32 a[3]; void (*yieldCallback)(int); } ItemIconTaskContextView;
 extern int ItemIcon_GetBankIndex(int);
 extern int Text_LoadInlineItemIcon(int, int);
 
-int Auction_LoadItemIconAndGetBankIndex(S *task, int itemId)
+int Auction_LoadItemIconAndGetBankIndex(ItemIconTaskContextView *task, int itemId)
 {
     int bankIndex = -1;
     if (itemId != 0) {

@@ -1,15 +1,13 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
 
 extern const char gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat[];
-extern void *gBattleCurrentUnitAiRuntime;
+#include "battle_action.h"
 extern void Battle_InvalidateAiActionCandidatesByFlags(void *, s32);
 s32 ScriptBuiltin_InvalidateAiActionCandidatesByFlags(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
     s32 a;
-    ScriptVm_ReadArguments(vmView, gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat, &a);
-    Battle_InvalidateAiActionCandidatesByFlags(gBattleCurrentUnitAiRuntime, a);
+    ScriptVm_ReadArguments(vmContext, gScriptBuiltinInvalidateAiActionCandidatesByFlagsArgumentFormat, &a);
+    Battle_InvalidateAiActionCandidatesByFlags(gBattleCurrentUnitAiRuntime[0], a);
     return 2;
 }

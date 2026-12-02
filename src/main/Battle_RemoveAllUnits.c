@@ -1,22 +1,22 @@
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
 extern void Unit_RemoveFromBattleWithActor();
-static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
 void Battle_RemoveAllUnits(void)
 {
-    u8 *p;
-    u32 h;
+    BattleSlot *battleSlot;
+    u32 unit;
     s32 i;
-    p = BattleSlot_GetArray();
+    battleSlot = BattleSlot_GetArray();
     i = 0;
     goto cond;
 body:
-    h = BattleSlot_GetProperty(p, 0x4a);
-    if (!z6(h)) Unit_RemoveFromBattleWithActor(h);
+    unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (!z6(unit)) Unit_RemoveFromBattleWithActor(unit);
     i++;
-    p += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 }

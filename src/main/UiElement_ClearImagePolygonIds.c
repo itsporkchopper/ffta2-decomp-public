@@ -1,26 +1,23 @@
-#include "types.h"
-typedef struct { u32 id : 8; u32 p1 : 11; u32 kind : 3; u32 b22 : 1; u32 p2 : 4; u32 b27 : 1; } UiElementKindAccessBits;
-typedef struct { u32 pad[2]; UiElementKindAccessBits fl; } UiPolygonElementAccess;
-typedef struct { u8 pad[4]; u8 elementIndex; } UiElementIndexDescriptorAccess;
-typedef struct { u32 pad; UiPolygonElementAccess **elements; } UiElementArrayAccess;
-typedef struct { UiElementIndexDescriptorAccess *descriptor; UiElementArrayAccess *owner; UiElementKindAccessBits fl; u8 pad[0x12]; u16 recordSpan; } UiPolygonSpanAccess;
-extern void UiImage_ClearPolygonId(UiPolygonElementAccess *);
-void UiElement_ClearImagePolygonIds(UiPolygonSpanAccess *element)
+#include "ui_element.h"
+
+extern void UiImage_ClearPolygonId(UiElement *);
+
+void UiElement_ClearImagePolygonIds(UiCallbackElement *element)
 {
-    UiElementArrayAccess *storage = element->owner;
+    UiElementStorage *storage = element->header.storage;
     s32 associatedElementIndex;
     s32 firstAssociatedElementIndex;
-    firstAssociatedElementIndex = element->descriptor->elementIndex + 1;
+    firstAssociatedElementIndex = element->header.descriptor->elementIndex + 1;
     associatedElementIndex = firstAssociatedElementIndex;
     goto c;
 b:
     {
-        UiPolygonElementAccess *image = storage->elements[associatedElementIndex];
-        if (image->fl.kind == 2) {
+        UiElement *image = storage->elements[associatedElementIndex];
+        if (image->kind == UI_ELEMENT_KIND_IMAGE) {
             UiImage_ClearPolygonId(image);
         }
     }
     associatedElementIndex++;
 c:
-    if (associatedElementIndex < firstAssociatedElementIndex + element->recordSpan) goto b;
+    if (associatedElementIndex < firstAssociatedElementIndex + element->associatedRecordSpan) goto b;
 }

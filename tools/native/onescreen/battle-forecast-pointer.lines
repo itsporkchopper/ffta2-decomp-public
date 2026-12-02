@@ -1,0 +1,13 @@
+# fixture: battle
+# The quest movie's first battle, cut at game count 21040: a spell by the second
+# party unit on the first enemy, the forecast up (99%, 27). Click the confirm
+# button in the forecast (the view presses A): the spell lands. 02131664 7c =
+# the forecast's phase (4 shown, 6 hidden); 02129aa4 34 = the enemy's HP
+# (battle slot 1's unit).
+21040 keys 0
+21045 dumpref 02129aa4 34 2 expect:1c01
+21046 dumpref 02131664 7c 1 expect:04
+21055 pointer 285 318
+21057 pointer -
+21110 dumpref 02131664 7c 1 expect:06
+21700 dumpref 02129aa4 34 2 expect:0101

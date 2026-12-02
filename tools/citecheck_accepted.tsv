@@ -1,0 +1,12 @@
+# citecheck --strict findings checked by hand: doc, citation, sha1 of the cited lines
+docs/formats/efx.md	Curve_RelocateColorTables.c:6-10	2845448e83108e2b67aea919d2e1ef56451eb447
+docs/formats/font.md	Text_LoadFontGlyphImages.c:12-17	9f297049260a6de9bb36fb1cb3522d3feb82843d
+docs/formats/map.md	Map_StepTextureAnimation.c:26	bce48dbd01239616ef891f45959cfa1dae57e24b
+docs/mechanics/clan-privileges.md	SaveData_AdjustBoundedIntCounter.c:6-15	078eed6f39d798502b11b9ec80df8f08ba78228e
+docs/mechanics/clan-privileges.md	SaveData_SetCounterAdjustmentRecordId.c:5-9	f6b753ae843d034f55a06e19c78625911e5d9b77
+docs/mechanics/loot.md	Battle_AppendUnitStateChangeRecord.c:17-27	3d01f6af2034e5891a6a67a0282e67393425a70a
+docs/research/spcalc.md	BattleCalc_RunSpCalcProgram.c:8-12	4c8a685751b6964aa5b4230920bfd2ca2e6f7aba
+include/save_data.h	SaveData_SetCounterAdjustmentRecordId.c:9	81128cb52d45534e2514e0e5af45e655e8d93839
+tools/ffta2map.py	Map_StepTextureAnimation.c:26	bce48dbd01239616ef891f45959cfa1dae57e24b
+tools/ffta2map.py	Map_StartTextureAnimationRange.c:25	bce48dbd01239616ef891f45959cfa1dae57e24b
+include/sprite_instance.h	SpriteAnim_DetachInstance.c:7	cbfdb4092dada4a31df0fdaa062d34526fa7de05

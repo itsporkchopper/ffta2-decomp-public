@@ -47,20 +47,20 @@ typedef struct {
     u32 a;
 } Req2;
 
-extern void UiWindow_ResetRequestState(UiChoiceRequestStateView *o);
+extern void UiWindow_ResetRequestState(UiChoiceRequestStateView *requestWindow);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern s32 Obj_GetStateById(s32 h);
-extern void Obj_SetCurrentById(s32 h);
-extern s32 Obj_GetChoiceIndexById(s32 h);
-extern void UiObj_CallHandler(u32 a, void *r);
-extern void UiWindow_BeginChoiceRequestClose(UiChoiceRequestStateView *o);
-extern void UiWindow_FinalizeChoiceRequest(UiChoiceRequestStateView *o);
-extern void Obj_RequestCloseIfNeeded(s32 h);
-extern void Obj_RequestCloseById(s32 h);
-extern void Obj_DestroyById(s32 *h);
+extern s32 Obj_GetStateById(s32 windowId);
+extern void Obj_SetCurrentById(s32 objectId);
+extern s32 Obj_GetChoiceIndexById(s32 windowId);
+extern void UiObj_CallHandler(u32 object, void *message);
+extern void UiWindow_BeginChoiceRequestClose(UiChoiceRequestStateView *requestWindow);
+extern void UiWindow_FinalizeChoiceRequest(UiChoiceRequestStateView *requestWindow);
+extern void Obj_RequestCloseIfNeeded(s32 windowId);
+extern void Obj_RequestCloseById(s32 windowId);
+extern void Obj_DestroyById(s32 *objectIdInOut);
 extern s32 Touch_GetFlags(void);
-extern s32 UiTextPanel_GetTouchStateById(s32 v);
-extern void Sound_PlayMenuEffect(s32 v);
+extern s32 UiTextPanel_GetTouchStateById(s32 panelId);
+extern void Sound_PlayMenuEffect(s32 effectId);
 
 s32 UiWindow_HandleChoiceRequest(UiChoiceRequestStateView *request, UiChoiceRequestMessage *message)
 {

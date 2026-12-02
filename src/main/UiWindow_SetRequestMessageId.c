@@ -1,34 +1,34 @@
 #include "types.h"
 typedef struct {
     u8 pad[0x80];
-    u8 b80;
+    u8 requestKind;
     u8 pad2[0xa3 - 0x81];
-    u8 ba3;
+    u8 requestLifecycleState;
     u8 pad3[0xac - 0xa4];
-    u16 hac;
+    u16 messageId;
     u8 pad4[0xdc - 0xae];
-    s32 wdc;
-} O;
-extern void Obj_ClearWindowTextById(s32 w);
-extern void Msg_CopyRecord(u32 id, void *buf);
-extern void Obj_SetWindowTextById(s32 w, void *buf);
-void UiWindow_SetRequestMessageId(O *o, u32 id)
+    s32 messageWindowId;
+} UiMessageRequestWindowView;
+extern void Obj_ClearWindowTextById(s32 objectId);
+extern void Msg_CopyRecord(u32 messageId, void *buf);
+extern void Obj_SetWindowTextById(s32 objectId, void *buf);
+void UiWindow_SetRequestMessageId(UiMessageRequestWindowView *requestAddress, u32 newMessageId)
 {
-    u8 buf[16];
-    if (o == 0) {
+    u8 messageRecord[16];
+    if (requestAddress == 0) {
         return;
     }
-    if (o->b80 != 0x82) {
+    if (requestAddress->requestKind != 0x82) {
         return;
     }
-    if (o->ba3 != 0 && o->wdc != -1) {
-        if (o->hac != 0xffff) {
-            Obj_ClearWindowTextById(o->wdc);
+    if (requestAddress->requestLifecycleState != 0 && requestAddress->messageWindowId != -1) {
+        if (requestAddress->messageId != 0xffff) {
+            Obj_ClearWindowTextById(requestAddress->messageWindowId);
         }
-        if (id != 0xffff) {
-            Msg_CopyRecord(id, buf);
-            Obj_SetWindowTextById(o->wdc, buf);
+        if (newMessageId != 0xffff) {
+            Msg_CopyRecord(newMessageId, messageRecord);
+            Obj_SetWindowTextById(requestAddress->messageWindowId, messageRecord);
         }
     }
-    o->hac = id;
+    requestAddress->messageId = newMessageId;
 }

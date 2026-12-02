@@ -1,17 +1,16 @@
+#include "auction_sub_window_presets.h"
 #include "pad.h"
+#include "ui_object.h"
+#include "auction_sub_state.h"
+#include "ui_list.h"
 
 typedef struct AuctionCounterListMessagePrefixView { s32 messageId; s32 controlCode; } AuctionCounterListMessagePrefixView;
-typedef struct AuctionCounterListStatePrefixView { u8 pad[0xb9]; u8 confirmSoundId; u8 pad2; s8 navigationSoundId; u8 pad3[8]; s32 b4 : 4; s32 hitTestEnabled : 1; s32 b6 : 1; s32 b7 : 26; } AuctionCounterListStatePrefixView;
-typedef struct AuctionCounterListLayoutHeaderView { u8 p0[4]; s16 xOrigin; s16 yOrigin; u16 width; u16 height; } AuctionCounterListLayoutHeaderView;
-typedef struct AuctionCounterListWindowPrefixView { u8 pad[0x7c]; AuctionCounterListStatePrefixView *listState; } AuctionCounterListWindowPrefixView;
-typedef struct AuctionCounterListContextPrefixView { u8 pad0[0x38]; s32 layoutResource; u8 pad1[0x3ee - 0x3c]; u8 counterWindowState; } AuctionCounterListContextPrefixView;
+typedef struct AuctionCounterListWindowPrefixView { u8 pad[0x7c]; UiList *listState; } AuctionCounterListWindowPrefixView;
 typedef struct Pair { u16 a,b; } Pair;
-typedef struct AuctionCounterTransitionStorageView { Pair transitionDescriptorStorage[4]; } AuctionCounterTransitionStorageView;
-extern AuctionCounterListContextPrefixView *gAuctionSub;
-extern AuctionCounterTransitionStorageView gAuctionSubCounterListTransitionPreset;
-extern AuctionCounterListLayoutHeaderView *UiElements_BuildFromLayout(void *, s32, s32, void *);
+extern AuctionSubState *gAuctionSub;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
-extern u8 *UiElement_FindById(void *, s32);
+extern UiElement *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -41,25 +40,25 @@ hi:
     goto Ldef;
 L1:
     {
-        AuctionCounterListLayoutHeaderView *layoutHeader;
-        AuctionCounterTransitionStorageView transitions;
+        UiLayoutHeader *layoutHeader;
+        UiTransitionPreset transitions;
         s32 layoutResource;
-        AuctionCounterListContextPrefixView *auctionContext = gAuctionSub;
+        AuctionSubState *auctionContext = gAuctionSub;
         layoutResource = auctionContext->layoutResource;
         if (counterWindow == 0) {
             layoutHeader = 0;
         } else {
-            layoutHeader = UiElements_BuildFromLayout((u8 *)counterWindow + 0x24, layoutResource, 6, counterWindow);
+            layoutHeader = UiElements_BuildFromLayout(&((UiObj *)counterWindow)->elementStorage, layoutResource, 6, counterWindow);
         }
-        UiObj_SetRect(counterWindow, layoutHeader->xOrigin, layoutHeader->yOrigin, layoutHeader->width, layoutHeader->height);
-        counterWindow->listState = *(AuctionCounterListStatePrefixView **)(UiElement_FindById((u8 *)counterWindow + 0x24, 0x15) + 0x14);
+        UiObj_SetRect(counterWindow, layoutHeader->originX, layoutHeader->originY, layoutHeader->width, layoutHeader->height);
+        counterWindow->listState = ((UiChildListElement *)UiElement_FindById(&((UiObj *)counterWindow)->elementStorage, 0x15))->childList;
         UiList_SetItemDrawCallback(counterWindow->listState, AuctionSub_DrawCounterRow);
         if (counterWindow->listState != 0) counterWindow->listState->navigationSoundId = -1;
         if (counterWindow->listState != 0) counterWindow->listState->confirmSoundId = 4;
         {
             u32 transitionPairCount=4;
-            Pair *transitionPairDestination = transitions.transitionDescriptorStorage;
-            const Pair *transitionPairSource = gAuctionSubCounterListTransitionPreset.transitionDescriptorStorage;
+            Pair *transitionPairDestination = (Pair *)transitions.slots;
+            const Pair *transitionPairSource = (const Pair *)gAuctionSubCounterListTransitionPreset.slots;
             do { *transitionPairDestination = *transitionPairSource; transitionPairSource++; transitionPairDestination++; } while (--transitionPairCount != 0);
         }
         UiObj_ConfigureTransitions(counterWindow, &transitions);
@@ -76,7 +75,7 @@ L12:
         u32 effectivePressedKeys = Pad_GetPressed();
         u32 touchInputBits = Touch_GetFlags();
         u32 repeatKeys;
-        if (counterWindow->listState->hitTestEnabled && counterWindow->listState->b6 && (touchInputBits & 2)) {
+        if (counterWindow->listState->hitTestEnabled && counterWindow->listState->inputEnabled && (touchInputBits & 2)) {
             if (UiTextPanel_GetTouchStateById(0x81) == 3) effectivePressedKeys = 2;
         }
         repeatKeys = Pad_GetRepeat();

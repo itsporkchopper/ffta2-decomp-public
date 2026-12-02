@@ -1,36 +1,28 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct {
-    u8 pad[0x80];
-    u32 b0 : 1;
-    u32 b1 : 1;
-    s32 b2 : 1;
-    s32 b3 : 1;
-} S;
-extern void UiSequence_RequestAdvance(u32 a);
+extern void UiSequence_RequestAdvance(u32 requestAddress);
 
-void MenuWidget_RequestIndexedMessageHostClose(u8 *a)
+void MenuWidget_RequestIndexedMessageHostClose(MenuWidgetIndexedMessageHost *host)
 {
-    S *s = (S *)a;
-    if (a == 0) {
+    if (host == 0) {
         return;
     }
-    if (s->b2) {
+    if (host->widget.lifecycleFlags.closing) {
         return;
     }
-    if (s->b3) {
+    if (host->widget.lifecycleFlags.closed) {
         return;
     }
-    if (a[0x7c] == 0) {
-        a[0x87] = 0;
-        if (*(u32 *)(a + 0xd0) != 0) {
-            UiSequence_RequestAdvance(*(u32 *)(a + 0xd0));
+    if (host->widget.kind == 0) {
+        host->resultCode = 0;
+        if (host->indexRequest != 0) {
+            UiSequence_RequestAdvance(host->indexRequest);
         }
-        if (*(u32 *)(a + 0xd4) != 0) {
-            UiSequence_RequestAdvance(*(u32 *)(a + 0xd4));
+        if (host->messageRequest != 0) {
+            UiSequence_RequestAdvance(host->messageRequest);
         }
     }
-    s->b0 = 0;
-    s->b1 = 1;
-    s->b2 = 1;
+    host->widget.lifecycleFlags.ready = 0;
+    host->widget.lifecycleFlags.closeRequested = 1;
+    host->widget.lifecycleFlags.closing = 1;
 }

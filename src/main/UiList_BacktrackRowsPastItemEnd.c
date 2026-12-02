@@ -1,16 +1,6 @@
-#include "types.h"
+#include "ui_list.h"
 
-typedef struct UiListRowBacktrackPrefixView {
-    u8 pad0[0x9e];
-    s16 columnCount;
-    s16 itemCount;
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-} UiListRowBacktrackPrefixView;
-
-s32 UiList_BacktrackRowsPastItemEnd(UiListRowBacktrackPrefixView *listWidget, s32 changed)
+s32 UiList_BacktrackRowsPastItemEnd(UiList *listWidget, s32 changed)
 {
     s32 selectedIndex;
     s32 itemCount;

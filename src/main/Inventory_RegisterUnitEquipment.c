@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-typedef struct { u16 id; s8 equippedCount; s8 ownedCount; } InventoryEntry;
-extern InventoryEntry *Inventory_FindEntry(u32);
+#include "save_data.h"
+extern SaveInventoryEntry *Inventory_FindEntry(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 void Inventory_RegisterUnitEquipment(u8 *unit, s32 registerEquipment)
 {
@@ -10,11 +10,11 @@ void Inventory_RegisterUnitEquipment(u8 *unit, s32 registerEquipment)
     i = 0;
     goto c;
 b:  {
-        u32 id = *(u16 *)(unit + i * 2 + 0x44);
-        if (id >= 1 && id <= 0x19b && registerEquipment != 0) {
-            InventoryEntry *entry;
-            Inventory_AdjustQuantity(id, 1);
-            entry = Inventory_FindEntry(id);
+        u32 itemId = *(u16 *)(unit + i * 2 + 0x44);
+        if (itemId >= 1 && itemId <= 0x19b && registerEquipment != 0) {
+            SaveInventoryEntry *entry;
+            Inventory_AdjustQuantity(itemId, 1);
+            entry = Inventory_FindEntry(itemId);
             if (entry->equippedCount < 99) entry->equippedCount = entry->equippedCount + 1;
         }
     }

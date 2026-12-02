@@ -1,18 +1,14 @@
-#include "types.h"
-
-typedef struct { u32 count; u8 *descriptors[128]; } TT;
-extern TT *gEfxCurrentSequenceResourceTable;
-extern void EfxSequenceResource_UpdateLastSelector(void *, s32);
+#include "efx_sequence_resource.h"
 
 u8 *EfxSequenceResource_BindDescriptor(u8 *source)
 {
     u32 resourceIndex = source[1];
-    u8 *descriptor = source + 4;
+    EfxSequenceResourceDescriptor *descriptor = (EfxSequenceResourceDescriptor *)(source + 4);
     s32 i = 0;
-    descriptor[0] = resourceIndex;
+    descriptor->header.resourceIndex = resourceIndex;
     goto cond;
 body:
-    ((u32 *)descriptor)[i + 11] = 0;
+    descriptor->commandResources[i] = 0;
     i++;
 cond:
     if (i < 0x10) goto body;

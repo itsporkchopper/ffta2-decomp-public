@@ -1,33 +1,34 @@
-#include "types.h"
+#include "ui_object.h"
 #pragma opt_lifetimes off
 
-typedef struct F {
-    u8 pad0[8];
-    u32 flags;
-} F;
-
-typedef struct G {
+typedef struct WorldMapMiniRuntimeStateView {
     u8 pad[0x50];
-    u8 b50;
-    u8 b51;
-    u8 b52;
-    u8 b53;
-} G;
+    u8 defaultPaletteBank;
+    u8 selectedPaletteBank;
+    u8 alternatePaletteBank;
+    u8 selectedAlternatePaletteBank;
+} WorldMapMiniRuntimeStateView;
 
-typedef struct B5 {
-    u8 b[5];
-} B5;
+typedef struct AreaElementColorSelectors {
+    u8 colorIndices[5];
+} AreaElementColorSelectors;
 
-typedef struct W {
-    u8 pad[0x9c];
-    u8 f9c : 1;
-} W;
+typedef struct {
+    AreaElementColorSelectors selectors;
+    u8 reserved[3];
+    u32 unreferencedWords[2];
+} WorldMapMiniAreaElementColorStorage;
 
-extern G *gWorldMapMiniRuntimeState;
+typedef char WorldMapMiniAreaElementColorStorageSizeCheck
+    [(sizeof(WorldMapMiniAreaElementColorStorage) == 16) ? 1 : -1];
+
+#include "save_data.h"
+
+extern WorldMapMiniRuntimeStateView *gWorldMapMiniRuntimeState;
 extern s8 gAuctionSelectedAreaId;
-extern B5 gWorldMapMiniAreaElementColorSelectors;
-extern F *UiElement_FindById(void *, u32);
-extern F *UiElement_GetFollowingElement(void *, s32);
+extern const WorldMapMiniAreaElementColorStorage gWorldMapMiniAreaElementColorSelectors;
+extern UiElement *UiElement_FindById(void *, u32);
+extern UiElement *UiElement_GetFollowingElement(void *, s32);
 extern s32 Auction_GetAssignmentGroupIndex(s32);
 extern s32 Auction_GetAssignmentGroupFlagMaskOne(s32);
 extern s32 Auction_GetAssignedBidder(s32);
@@ -35,59 +36,66 @@ extern void UiElement_SetColor(void *, u32);
 extern void UiImage_SetPaletteBank(void *, u32);
 extern u32 UiImage_GetDescriptorTextureRectIndex(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
-extern W *Auction_GetSavedState(void);
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern s32 WorldMap_IsAreaEntryEnabled(s32);
 extern s32 Auction_TestMappedAssignmentGroupFlag(s32);
 
-void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
+void WorldMapMini_UpdateAreaElementVisuals(s32 areaId, u8 *uiObject, u32 colorSelectorIndex)
 {
-    B5 buf = gWorldMapMiniAreaElementColorSelectors;
+    AreaElementColorSelectors colorSelectors = gWorldMapMiniAreaElementColorSelectors.selectors;
     //DECL
-    F *t;
-    s32 y;
-    u32 c;
-    W *w;
-    s32 im;
-    s32 x;
+    UiElement *element;
+    s32 assignedBidder;
+    u32 paletteBank;
+    SaveAuctionState *savedState;
+    s32 followingIndex;
+    s32 flagMaskOne;
     //ENDDECL
-    if (id == 0) {
+    if (areaId == 0) {
         return;
     }
-    t = UiElement_FindById(obj + 0x24, 0);
-    im = (s32)((u32)id - 1);
-    t = UiElement_GetFollowingElement(t, im);
-    x = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(id));
-    y = Auction_GetAssignedBidder(id);
-    if (y == 0x20 || x != 0) {
-        if (gAuctionSelectedAreaId == id) {
-            c = gWorldMapMiniRuntimeState->b53;
+    element = UiElement_FindById(&((UiObj *)uiObject)->elementStorage, 0);
+    followingIndex = (s32)((u32)areaId - 1);
+    element = UiElement_GetFollowingElement(element, followingIndex);
+    flagMaskOne = Auction_GetAssignmentGroupFlagMaskOne(Auction_GetAssignmentGroupIndex(areaId));
+    assignedBidder = Auction_GetAssignedBidder(areaId);
+    if (assignedBidder == 0x20 || flagMaskOne != 0) {
+        if (gAuctionSelectedAreaId == areaId) {
+            paletteBank = gWorldMapMiniRuntimeState->selectedAlternatePaletteBank;
         } else {
-            c = gWorldMapMiniRuntimeState->b52;
+            paletteBank = gWorldMapMiniRuntimeState->alternatePaletteBank;
         }
     } else {
-        if (gAuctionSelectedAreaId == id) {
-            c = gWorldMapMiniRuntimeState->b51;
+        if (gAuctionSelectedAreaId == areaId) {
+            paletteBank = gWorldMapMiniRuntimeState->selectedPaletteBank;
         } else {
-            c = gWorldMapMiniRuntimeState->b50;
+            paletteBank = gWorldMapMiniRuntimeState->defaultPaletteBank;
         }
     }
-    UiElement_SetColor(t, buf.b[k]);
-    UiImage_SetPaletteBank(t, c);
-    t = UiElement_GetFollowingElement(UiElement_FindById(obj + 0x24, 0x14), im);
-    if (y == 0x20 || x != 0) {
-        t->flags |= 0x400000;
-        UiImage_SetTextureRectIndex(t, UiImage_GetDescriptorTextureRectIndex(t));
+    UiElement_SetColor(element, colorSelectors.colorIndices[colorSelectorIndex]);
+    UiImage_SetPaletteBank(element, paletteBank);
+    element = UiElement_GetFollowingElement(UiElement_FindById(&((UiObj *)uiObject)->elementStorage, 0x14), followingIndex);
+    if (assignedBidder == 0x20 || flagMaskOne != 0) {
+        element->flagsWord |= UI_ELEMENT_FLAG_VISIBLE;
+        UiImage_SetTextureRectIndex(element, UiImage_GetDescriptorTextureRectIndex(element));
     }
-    w = Auction_GetSavedState();
-    if (WorldMap_IsAreaEntryEnabled(id) == 0) {
+    savedState = Auction_GetSavedState();
+    if (WorldMap_IsAreaEntryEnabled(areaId) == 0) {
         return;
     }
-    if (w->f9c == 0) {
+    if ((u32)(savedState->flagBytes[0] << 31) >> 31 == 0) {
         return;
     }
-    if (Auction_TestMappedAssignmentGroupFlag(id) != 0) {
+    if (Auction_TestMappedAssignmentGroupFlag(areaId) != 0) {
         return;
     }
-    t->flags |= 0x400000;
-    UiImage_SetTextureRectIndex(t, 0x39);
+    element->flagsWord |= UI_ELEMENT_FLAG_VISIBLE;
+    UiImage_SetTextureRectIndex(element, 0x39);
 }
+
+// linker-alias: gWorldMapMiniAreaElementColorSelectorsUnreferencedData gWorldMapMiniAreaElementColorSelectors 5 .rodata
+const WorldMapMiniAreaElementColorStorage gWorldMapMiniAreaElementColorSelectors = {
+    {{ 27, 28, 29, 30, 31 }},
+    { 0, 0, 0 },
+    { 2, 13 },
+};

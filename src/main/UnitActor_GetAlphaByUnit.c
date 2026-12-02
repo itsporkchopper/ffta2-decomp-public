@@ -1,10 +1,11 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
+#include "battle_context.h"
+#include "unit_actor.h"
+extern BattleContext *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
 
 u32 UnitActor_GetAlphaByUnit(u32 unit)
 {
-    u8 *actor = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, unit);
+    UnitActor *actor = (UnitActor *)UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
     if (actor == 0) return 0;
-    return actor[0x5a];
+    return actor->alpha;
 }

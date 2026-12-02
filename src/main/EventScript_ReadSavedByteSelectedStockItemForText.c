@@ -1,11 +1,11 @@
 #include "types.h"
-extern s32 SaveData_GetByteVariable(s32 a);
-extern s32 Unit_GetStockRecordItemAtIndex(s32 a, s32 b);
-extern void Text_SetPrimaryArgument(void);
+extern s32 SaveData_GetByteVariable(s32 variableIndex);
+extern s32 Unit_GetStockRecordItemAtIndex(s32 stockRecordId, s32 itemSlot);
+extern void Text_SetPrimaryArgument(u32 primaryArgument);
 s32 EventScript_ReadSavedByteSelectedStockItemForText(void)
 {
-    s32 v = 0x14 - SaveData_GetByteVariable(3);
-    s32 r = Unit_GetStockRecordItemAtIndex(v / 4 + 0x74, v & 3);
-    Text_SetPrimaryArgument();
-    return r;
+    s32 stockItemIndex = 0x14 - SaveData_GetByteVariable(3);
+    s32 itemId = Unit_GetStockRecordItemAtIndex(stockItemIndex / 4 + 0x74, stockItemIndex & 3);
+    Text_SetPrimaryArgument(itemId);
+    return itemId;
 }

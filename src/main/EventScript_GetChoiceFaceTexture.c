@@ -1,6 +1,6 @@
+#include "event_message_task.h"
 #include "types.h"
-extern struct { u32 pad[4]; void *choiceFaceTexture; } gEventMessageSegmentedTextPanelExitRequested;
-void *EventScript_GetChoiceFaceTexture(void)
+UiTextureCacheEntry *EventScript_GetChoiceFaceTexture(void)
 {
-    return gEventMessageSegmentedTextPanelExitRequested.choiceFaceTexture;
+    return gEventMessageTaskState.choiceFaceTexture;
 }

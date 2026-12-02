@@ -1,14 +1,6 @@
 #include "types.h"
+#include "ui_list.h"
 
-typedef struct {
-    u8 pad[0x9e];
-    s16 columnCount;
-    u8 pad2[2];
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-} ItemSelectListCursorPrefixView;
 
 typedef struct {
     u8 pad[0x8a];
@@ -16,12 +8,12 @@ typedef struct {
     u8 pad2[4];
     u16 *itemIds;
     u8 pad3[0x1e8 - 0x94];
-    ItemSelectListCursorPrefixView *listWidget;
+    UiList *listWidget;
 } ItemSelectSelectedItemPanelAccess;
 
 u32 ItemSelect_GetSelectedItem(ItemSelectSelectedItemPanelAccess *listPanel)
 {
-    ItemSelectListCursorPrefixView *listWidget;
+    UiList *listWidget;
     s32 selectedIndex;
 
     if (listPanel == 0) return 0;

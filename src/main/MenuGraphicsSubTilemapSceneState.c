@@ -1,0 +1,10 @@
+#include "menu_graphics_sub_tilemap_scene_storage.h"
+
+// linker-alias: gMenuGraphicsSubBgPaletteCycleUploadBuffer gMenuGraphicsSubTilemapSceneControl 0x14 .bss
+// linker-alias: gMenuGraphicsSubPaletteLowerBoundVisitCount gMenuGraphicsSubTilemapSceneControl 0x32 .bss
+// linker-alias: gMenuGraphicsSubSpriteAnimationTick gMenuGraphicsSubTilemapSceneControl 0x33 .bss
+// linker-alias: gMenuGraphicsSubPaletteUpdateCount gMenuGraphicsSubTilemapSceneControl 0x34 .bss
+// linker-alias: gMenuGraphicsSubBgPaletteCycleColors gMenuGraphicsSubTilemapLoadComplete 0x4 .bss
+// linker-alias: gMenuGraphicsSubBgPaletteCycleRepeatColors gMenuGraphicsSubTilemapLoadComplete 0x22 .bss
+MenuGraphicsSubTilemapPaletteCycleStorage gMenuGraphicsSubTilemapLoadComplete;
+MenuGraphicsSubTilemapSceneStorage gMenuGraphicsSubTilemapSceneControl;

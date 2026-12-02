@@ -1,16 +1,14 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "script_vm.h"
+#include "unit_actor_afterimage.h"
 extern const char gBattleScriptUpdateUnitActorAfterimagesArgumentFormat[];
-extern void *List_FindByKey(void *, s32);
-extern void UnitActorAfterimage_Update(void *);
-typedef struct { u8 pad[0x11c]; void *afterimages; } AfterimageContextAccess;
-typedef struct { u8 pad[0x2d0]; AfterimageContextAccess *context; } BattleScriptVmAccess;
+extern UnitActorAfterimage *List_FindByKey(UnitActorAfterimage *, s32);
 s32 BattleScriptNative_UpdateUnitActorAfterimages(void *vmContext, u32 functionId)
 {
-    BattleScriptVmAccess *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 unit, mode;
-    AfterimageContextAccess *context = vmView->context;
-    void *afterimages;
+    BattleScriptAfterimageContext *context = vmView->clientContext;
+    UnitActorAfterimage *afterimages;
     ScriptVm_ReadArguments(vmView, gBattleScriptUpdateUnitActorAfterimagesArgumentFormat, &unit, &mode);
     afterimages = List_FindByKey(context->afterimages, unit);
     if (mode == 0) UnitActorAfterimage_Update(afterimages);

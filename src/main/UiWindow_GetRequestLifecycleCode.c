@@ -1,13 +1,13 @@
 #include "types.h"
 
-typedef struct { u8 p0[0xa3]; u8 fa3; } O;
+typedef struct { u8 p0[0xa3]; u8 requestLifecycleState; } UiRequestWindowStatePrefixView;
 
-s32 UiWindow_GetRequestLifecycleCode(O *o, s32 a)
+s32 UiWindow_GetRequestLifecycleCode(UiRequestWindowStatePrefixView *requestWindow, s32 a)
 {
-    if (o == 0) {
+    if (requestWindow == 0) {
         return 0;
     }
-    switch (o->fa3) {
+    switch (requestWindow->requestLifecycleState) {
     case 0:
         return 1;
     case 1:

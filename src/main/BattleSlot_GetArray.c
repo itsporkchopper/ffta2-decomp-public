@@ -1,5 +1,5 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlock(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlock(void);
 u8 *BattleSlot_GetArray(void) {
-    return SaveData_GetSecondaryBlock() + 0x4;
+    return (u8 *)SaveData_GetSecondaryBlock()->battleSlots;
 }

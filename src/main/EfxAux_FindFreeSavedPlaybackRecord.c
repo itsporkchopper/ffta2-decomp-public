@@ -1,14 +1,14 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlockThunk(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
 u8 *EfxAux_FindFreeSavedPlaybackRecord(void) {
     s32 i;
-    u8 *p = SaveData_GetSecondaryBlockThunk() + 0x133c;
+    SaveEfxPlaybackRecord *playbackRecord = SaveData_GetSecondaryBlockThunk()->efxPlaybackRecords;
     i = 0;
     goto cond;
 body:
-    if (*p == 0) return p;
+    if (playbackRecord->key == 0) return (u8 *)playbackRecord;
     i++;
-    p += 8;
+    playbackRecord++;
 cond:
     if (i < 10) goto body;
     return 0;

@@ -1,6 +1,6 @@
 #include "types.h"
-extern void WorldMap_SetAreaTextureVisible(void);
-void WorldMap_SetAreaTextureVisibleThunk(void)
+extern void WorldMap_SetAreaTextureVisible(int visible);
+void WorldMap_SetAreaTextureVisibleThunk(int visible)
 {
-    WorldMap_SetAreaTextureVisible();
+    WorldMap_SetAreaTextureVisible(visible);
 }

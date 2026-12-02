@@ -1,4 +1,5 @@
-#include "types.h"
+#include "scene3d_environment_command.h"
+#include "os_printf.h"
 
 typedef struct { s32 weatherTextureReadPending : 1; s32 weatherTextureRequestPending : 1; } Scene3DEnvironmentTextureLoadFlags;
 typedef struct {
@@ -12,17 +13,15 @@ typedef struct {
     u8 p74[0xc];
     u32 weatherCommandDataAddress;
     u32 backdropCommandDataAddress;
-    u8 weatherCommandReader[8];
-    u8 backdropCommandReader[8];
+    Scene3DCommandReader weatherCommandReader;
+    Scene3DCommandReader backdropCommandReader;
 } Scene3DWeatherBackdropLoadContextView;
 
 extern const char gScene3DWeatherTextureNameFormatStorage[];
 extern s32 Map_PollPendingFileLoadsComplete(void);
-extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *UiTexture_CreateFromTextureData(void *, u8 *, s32);
 extern s32 UiTexture_IsLoadRequestInactive(void *);
 extern void Mem_Free(void *);
-extern u32 Scene3D_ProcessEnvironmentCommandStream(Scene3DWeatherBackdropLoadContextView *, u32, void *);
 
 u32 Scene3D_PollWeatherAndBackdropLoads(Scene3DWeatherBackdropLoadContextView *environmentContext)
 {
@@ -32,7 +31,7 @@ u32 Scene3D_PollWeatherAndBackdropLoads(Scene3DWeatherBackdropLoadContextView *e
 
     if (environmentContext->textureLoadFlags.weatherTextureReadPending) {
         if (Map_PollPendingFileLoadsComplete() != 0) {
-            OS_SPrintf(textureNameBuffer, gScene3DWeatherTextureNameFormatStorage, environmentContext->weatherTextureResourceId);
+            OS_SPrintf((char *)textureNameBuffer, gScene3DWeatherTextureNameFormatStorage, environmentContext->weatherTextureResourceId);
             environmentContext->weatherTexture = UiTexture_CreateFromTextureData(environmentContext->weatherTextureDataBuffer, textureNameBuffer, 4);
             environmentContext->textureLoadFlags.weatherTextureReadPending = 0;
             environmentContext->textureLoadFlags.weatherTextureRequestPending = 1;
@@ -51,10 +50,14 @@ u32 Scene3D_PollWeatherAndBackdropLoads(Scene3DWeatherBackdropLoadContextView *e
         environmentContext->textureLoadFlags.weatherTextureRequestPending = 0;
     }
     if (environmentContext->weatherCommandDataAddress != 0) {
-        weatherCommandsComplete = Scene3D_ProcessEnvironmentCommandStream(environmentContext, environmentContext->weatherCommandDataAddress, environmentContext->weatherCommandReader);
+        weatherCommandsComplete = Scene3D_ProcessEnvironmentCommandStream(
+            (EnvironmentCommandContextPrefix *)environmentContext,
+            environmentContext->weatherCommandDataAddress, &environmentContext->weatherCommandReader);
     }
     if (environmentContext->backdropCommandDataAddress != 0) {
-        backdropCommandsComplete = Scene3D_ProcessEnvironmentCommandStream(environmentContext, environmentContext->backdropCommandDataAddress, environmentContext->backdropCommandReader);
+        backdropCommandsComplete = Scene3D_ProcessEnvironmentCommandStream(
+            (EnvironmentCommandContextPrefix *)environmentContext,
+            environmentContext->backdropCommandDataAddress, &environmentContext->backdropCommandReader);
     }
     return weatherCommandsComplete != 0 && backdropCommandsComplete != 0;
 }

@@ -1,17 +1,17 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct { u8 b0; u8 b1; } S;
+/* EventScript_GetSceneLoadParameters returns &SaveSceneLoadParameters.paletteVariantSelector, base + 4. */
 
-extern S *EventScript_GetSceneLoadParameters(void);
+extern u8 *EventScript_GetSceneLoadParameters(void);
 extern void Map_RequestUnload(void);
 extern void EfxMapController_ReleaseResources(void);
 extern void EventScript_FreeStateBuffer(void);
 
 void EventScript_BeginMapUnload(void)
 {
-    S *s = EventScript_GetSceneLoadParameters();
+    u8 *sceneLoadParameters = EventScript_GetSceneLoadParameters();
     Map_RequestUnload();
-    if (s->b1 == 0) {
+    if (((SaveSceneLoadParameters *)(sceneLoadParameters - 4))->mapEffectResourceId == 0) {
         return;
     }
     EfxMapController_ReleaseResources();

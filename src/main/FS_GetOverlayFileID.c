@@ -1,14 +1,13 @@
-#include "types.h"
+#include "fs_rom_archive.h"
 
-typedef struct { void *a; u32 b; } S;
-typedef struct { u8 pad[0x18]; u32 f18; } B;
+typedef struct { FsArchive *archive; u32 fileId; } FsArchiveFileId;
+typedef struct { u8 pad[0x18]; u32 fileId; } FsOverlayInfo;
 
-extern u8 gFsRomArchive[];
 
-S FS_GetOverlayFileID(B *b)
+FsArchiveFileId FS_GetOverlayFileID(FsOverlayInfo *overlayInfo)
 {
-    S s;
-    s.a = gFsRomArchive;
-    s.b = b->f18;
-    return s;
+    FsArchiveFileId archiveFileId;
+    archiveFileId.archive = &gFsRomArchive;
+    archiveFileId.fileId = overlayInfo->fileId;
+    return archiveFileId;
 }

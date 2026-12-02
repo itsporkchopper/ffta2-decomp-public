@@ -5,22 +5,22 @@ typedef struct N {
     struct N *prev;
 } N;
 
-s32 List_ContainsNode(N *a, N *b)
+s32 List_ContainsNode(N *listHead, N *node)
 {
     N *p;
-    if (a == 0) {
+    if (listHead == 0) {
         return 0;
     }
-    p = a;
+    p = listHead;
     while (p != 0) {
-        if (p == b) {
+        if (p == node) {
             return 1;
         }
         p = p->next;
     }
-    p = a->prev;
+    p = listHead->prev;
     while (p != 0) {
-        if (p == b) {
+        if (p == node) {
             return 1;
         }
         p = p->prev;

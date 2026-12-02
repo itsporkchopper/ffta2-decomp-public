@@ -1,17 +1,17 @@
 #include "types.h"
 
-extern void TransferQueue_Push(s32, s32, s32, s32);
+extern s32 TransferQueue_Push(u32 transferKind, u32 destination, u32 sourceBuffer, u32 byteCount);
 
 #pragma opt_common_subs off
-s32 TransferQueue_QueueNextChunk(s32 a, s32 b, s32 c, u32 n, u32 *done)
+s32 TransferQueue_QueueNextChunk(u32 transferKind, u32 destination, u32 sourceBuffer, u32 totalByteCount, u32 *transferByteOffset)
 {
-    u32 chunk;
-    if (n == 0) return 1;
-    chunk = n - *done;
-    if (chunk >= 0x40000) chunk = 0x40000;
-    TransferQueue_Push(a, b + *done, c + *done, chunk);
-    *done += chunk;
-    if (*done < n) return 0;
+    u32 chunkByteCount;
+    if (totalByteCount == 0) return 1;
+    chunkByteCount = totalByteCount - *transferByteOffset;
+    if (chunkByteCount >= 0x40000) chunkByteCount = 0x40000;
+    TransferQueue_Push(transferKind, destination + *transferByteOffset, sourceBuffer + *transferByteOffset, chunkByteCount);
+    *transferByteOffset += chunkByteCount;
+    if (*transferByteOffset < totalByteCount) return 0;
     return 1;
 }
 #pragma opt_common_subs reset

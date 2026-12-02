@@ -23,13 +23,13 @@ extern S gSndPlayers[];
 
 void Math_TransformVec4F32(float *result, float *matrix, float *vector)
 {
-    float v0, v1, v2, v3;
-    v3 = vector[3];
-    v0 = vector[0];
-    v1 = vector[1];
-    v2 = vector[2];
-    result[0] = v3 * matrix[12] + (v2 * matrix[8] + (v0 * matrix[0] + v1 * matrix[4]));
-    result[1] = v3 * matrix[13] + (v2 * matrix[9] + (v0 * matrix[1] + v1 * matrix[5]));
-    result[2] = v3 * matrix[14] + (v2 * matrix[10] + (v0 * matrix[2] + v1 * matrix[6]));
-    result[3] = v3 * matrix[15] + (v2 * matrix[11] + (v0 * matrix[3] + v1 * matrix[7]));
+    float vectorX, vectorY, vectorZ, vectorW;
+    vectorW = vector[3];
+    vectorX = vector[0];
+    vectorY = vector[1];
+    vectorZ = vector[2];
+    result[0] = vectorW * matrix[12] + (vectorZ * matrix[8] + (vectorX * matrix[0] + vectorY * matrix[4]));
+    result[1] = vectorW * matrix[13] + (vectorZ * matrix[9] + (vectorX * matrix[1] + vectorY * matrix[5]));
+    result[2] = vectorW * matrix[14] + (vectorZ * matrix[10] + (vectorX * matrix[2] + vectorY * matrix[6]));
+    result[3] = vectorW * matrix[15] + (vectorZ * matrix[11] + (vectorX * matrix[3] + vectorY * matrix[7]));
 }

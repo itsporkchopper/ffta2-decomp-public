@@ -1,12 +1,11 @@
-#include "types.h"
+#include "efx_sequence_resource.h"
 
 extern void *Mem_AllocByCategory(s32, s32);
-typedef struct { u8 pad[0x2c]; void *commandResources[16]; } O;
-extern void EfxCommandResource_Init(void);
-extern void EfxCommandResource_Reset(void *, s32);
 
-void *EfxCommandResource_GetOrCreate(O *descriptor, s32 commandIndex)
+EfxCommandResource *EfxCommandResource_GetOrCreate(EfxSequenceResourceDescriptor *descriptor, s32 commandIndex)
 {
+    EfxCommandResource *resource;
+
     if (commandIndex != 0) {
         if (descriptor->commandResources[commandIndex] != 0) return descriptor->commandResources[commandIndex];
         goto alloc;
@@ -16,9 +15,10 @@ void *EfxCommandResource_GetOrCreate(O *descriptor, s32 commandIndex)
 body:
         if (descriptor->commandResources[commandIndex] == 0) {
 alloc:
-            descriptor->commandResources[commandIndex] = Mem_AllocByCategory(0x54, 0);
-            if (descriptor->commandResources[commandIndex] == 0) return 0;
-            EfxCommandResource_Init();
+            resource = Mem_AllocByCategory(0x54, 0);
+            descriptor->commandResources[commandIndex] = resource;
+            if (resource == 0) return 0;
+            EfxCommandResource_Init(resource);
             EfxCommandResource_Reset(descriptor->commandResources[commandIndex], commandIndex);
             return descriptor->commandResources[commandIndex];
         }

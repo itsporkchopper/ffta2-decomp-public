@@ -1,0 +1,46 @@
+# Definitions every game source is preprocessed with (tools/native/references/preprocess.py).
+# The game's own C runtime (MSL) and main take khdays_ds_ names, so the host's
+# libc/libm keep theirs: one process, one memcpy each (tools/native/functions.py
+# maps the DS names to these).
+__call_static_initializers=khdays_ds___call_static_initializers
+__fpclassifyd=khdays_ds___fpclassifyd
+__ieee754_acos=khdays_ds___ieee754_acos
+__ieee754_atan2=khdays_ds___ieee754_atan2
+__ieee754_fmod=khdays_ds___ieee754_fmod
+__ieee754_pow=khdays_ds___ieee754_pow
+__mbtowc_noconv=khdays_ds___mbtowc_noconv
+__msl_generic_count_bits64=khdays_ds___msl_generic_count_bits64
+__num2dec=khdays_ds___num2dec
+__signbitd=khdays_ds___signbitd
+__str2dec=khdays_ds___str2dec
+__wctomb_noconv=khdays_ds___wctomb_noconv
+abs=khdays_ds_abs
+acos=khdays_ds_acos
+atan=khdays_ds_atan
+atan2=khdays_ds_atan2
+ceil=khdays_ds_ceil
+copysign=khdays_ds_copysign
+fabs=khdays_ds_fabs
+floor=khdays_ds_floor
+fmod=khdays_ds_fmod
+frexp=khdays_ds_frexp
+ldexp=khdays_ds_ldexp
+main=khdays_ds_main
+memchr=khdays_ds_memchr
+memcpy=khdays_ds_memcpy
+memset=khdays_ds_memset
+memmove=khdays_ds_memmove
+pow=khdays_ds_pow
+rand=khdays_ds_rand
+scalbn=khdays_ds_scalbn
+sprintf=khdays_ds_sprintf
+strcat=khdays_ds_strcat
+strchr=khdays_ds_strchr
+strcmp=khdays_ds_strcmp
+strcpy=khdays_ds_strcpy
+strlen=khdays_ds_strlen
+strncpy=khdays_ds_strncpy
+strstr=khdays_ds_strstr
+vsnprintf=khdays_ds_vsnprintf
+wcstombs=khdays_ds_wcstombs
+wctomb=khdays_ds_wctomb

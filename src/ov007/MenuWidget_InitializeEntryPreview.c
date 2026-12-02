@@ -1,31 +1,25 @@
-#include "types.h"
-typedef struct {
-    u16 id;
-    u8 messageOffset, indicatorCount, unitCount, b5;
-    u16 pad6;
-    u32 units[1];
-} MenuWidgetEntryPreviewAccess;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 MenuWidget_GetEntryMessageOffset(u32 a);
-extern u8 *SystemData_GetMenuEntryDefinition(u32 a);
-extern u32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 a);
-extern void MenuWidget_ReadEntryPreviewSummaryByte(u32 a, u8 *b);
-extern u8 UnitList_CollectUnits(u32 a, u32 b, u32 *c, u32 d);
-extern u32 Unit_GetProperty(u32 a, u32 b);
+#include "entry_data.h"
+#include "menu_widget_kinds.h"
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u8 MenuWidget_GetEntryMessageOffset(u32 entryId);
+extern u32 MenuWidget_IsEntryInStatesSevenEightOrTwelve(u32 entryId);
+extern void MenuWidget_ReadEntryPreviewSummaryByte(u32 entryId, u8 *summaryOut);
+extern u8 UnitList_CollectUnits(u32 mode, u32 selectionArgument, u32 *out, u32 max);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 
-void MenuWidget_InitializeEntryPreview(MenuWidgetEntryPreviewAccess *preview, u16 entryId)
+void MenuWidget_InitializeEntryPreview(MenuWidgetContentPreviewEntry *preview, u16 entryId)
 {
-    struct { u8 lo : 3; u8 m : 2; u8 hi : 3; } st;
+    struct { u8 lo : 3; u8 m : 2; u8 hi : 3; } evaluationSummary;
     u32 propertyBitSet;
     s32 unitIndex;
     if (entryId == 0) return;
     MI_CpuFill8(preview, 0, 0x20);
-    preview->id = entryId;
+    preview->entryId = entryId;
     preview->messageOffset = MenuWidget_GetEntryMessageOffset(entryId);
-    preview->indicatorCount = SystemData_GetMenuEntryDefinition(entryId)[0x29];
+    preview->indicatorCount = SystemData_GetMenuEntryDefinition(entryId)->indicatorCount;
     if (MenuWidget_IsEntryInStatesSevenEightOrTwelve(entryId) == 0) return;
-    MenuWidget_ReadEntryPreviewSummaryByte(entryId, (u8 *)&st);
-    preview->b5 = st.m;
+    MenuWidget_ReadEntryPreviewSummaryByte(entryId, (u8 *)&evaluationSummary);
+    preview->animationVariant = evaluationSummary.m;
     preview->unitCount = UnitList_CollectUnits(1, entryId, preview->units, 6);
     unitIndex = 0;
     goto cond;

@@ -1,40 +1,38 @@
-#include "types.h"
+#include "menu_widget_grid.h"
+extern BOOL MenuWidget_IsGridScrollInProgress(MenuWidgetEntryGrid *grid);
 
-typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
-extern BOOL MenuWidget_IsGridScrollInProgress(u8 *p);
-
-BOOL MenuWidget_CanProcessGridInput(u8 *p)
+BOOL MenuWidget_CanProcessGridInput(MenuWidgetEntryGrid *grid)
 {
-    Fl *a;
-    Fl *b;
-    if (p == 0) {
+    MenuWidgetLifecycleFlags *lifecycleFlags;
+    MenuWidgetEntryGridFlowFlags *flowFlags;
+    if (grid == 0) {
         return 0;
     }
-    a = (Fl *)(p + 0x80);
-    if (a->f0 == 0) {
+    lifecycleFlags = &grid->widget.lifecycleFlags;
+    if (lifecycleFlags->ready == 0) {
         return 0;
     }
-    if (a->f1) {
+    if (lifecycleFlags->closeRequested) {
         return 0;
     }
-    if (a->f2) {
+    if (lifecycleFlags->closing) {
         return 0;
     }
-    b = (Fl *)(p + 0x72c);
-    if (b->f1) {
+    flowFlags = &grid->flowFlags;
+    if (flowFlags->closingDetails) {
         return 0;
     }
-    if (b->f3) {
+    if (flowFlags->openingDetails) {
         return 0;
     }
-    if (b->f0) {
+    if (flowFlags->closingChildren) {
         return 0;
     }
-    if (MenuWidget_IsGridScrollInProgress(p)) {
+    if (MenuWidget_IsGridScrollInProgress(grid)) {
         return 0;
     }
-    if (p[0x85]) {
+    if (grid->scrollDelayCounter) {
         return 0;
     }
-    return *(u32 *)(p + 0x728) == 0;
+    return grid->entryMessageRequest == 0;
 }

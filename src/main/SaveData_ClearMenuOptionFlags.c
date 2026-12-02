@@ -1,9 +1,9 @@
-#include "types.h"
-extern u32 *SaveData_GetMenuOptionFlags(void);
+#include "save_data.h"
+extern SaveMenuOptionFlags *SaveData_GetMenuOptionFlags(void);
 void SaveData_ClearMenuOptionFlags(void) {
     SaveData_GetMenuOptionFlags();
-    *SaveData_GetMenuOptionFlags() &= ~1;
-    *SaveData_GetMenuOptionFlags() &= ~2;
-    *SaveData_GetMenuOptionFlags() &= ~4;
-    *SaveData_GetMenuOptionFlags() &= ~0x10;
+    SaveData_GetMenuOptionFlags()->alternateDirectionKeyMapping = 0;
+    SaveData_GetMenuOptionFlags()->textRevealDelay = 0;
+    SaveData_GetMenuOptionFlags()->hideDisallowedEquipmentCandidates = 0;
+    SaveData_GetMenuOptionFlags()->showAbilityHelpMessage = 0;
 }

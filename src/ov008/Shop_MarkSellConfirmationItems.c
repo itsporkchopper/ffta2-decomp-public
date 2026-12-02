@@ -1,4 +1,4 @@
-#include "types.h"
+#include "item_data.h"
 
 typedef struct {
     u8 pad[0x1b8];
@@ -7,7 +7,6 @@ typedef struct {
 typedef struct { u32 a; P *p; } G;
 extern G gShop;
 extern u32 ItemMenu_GetItemListingFlag(u32 i);
-extern u16 *ItemRecipe_GetData(u32 i);
 
 static inline void setb(u8 *b, u32 id)
 {
@@ -18,15 +17,15 @@ static inline void setb(u8 *b, u32 id)
 void Shop_MarkSellConfirmationItems(void)
 {
     u16 i;
-    u16 *r;
+    ItemRecipeData *recipe;
     i = 0;
     goto cond;
 body:
     if (ItemMenu_GetItemListingFlag(i) == 0) {
-        r = ItemRecipe_GetData(i);
-        if (r[0] != 0) setb(gShop.p->bits, r[0]);
-        if (r[1] != 0) setb(gShop.p->bits, r[1]);
-        if (r[2] != 0) setb(gShop.p->bits, r[2]);
+        recipe = ItemRecipe_GetData(i);
+        if (recipe->ingredientIds[0] != 0) setb(gShop.p->bits, recipe->ingredientIds[0]);
+        if (recipe->ingredientIds[1] != 0) setb(gShop.p->bits, recipe->ingredientIds[1]);
+        if (recipe->ingredientIds[2] != 0) setb(gShop.p->bits, recipe->ingredientIds[2]);
     }
     i++;
 cond:

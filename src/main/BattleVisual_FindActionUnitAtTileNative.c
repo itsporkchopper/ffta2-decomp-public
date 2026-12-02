@@ -1,31 +1,32 @@
-#include "types.h"
+#include "battle_action.h"
+#include "battle_context.h"
+#include "script_vm.h"
 
 extern const char gBattleVisualFindActionUnitAtTileArgumentFormat[];
-extern s32 ScriptVm_ReadArguments();
-extern u8 *Battle_GetContext(void);
-extern u32 Battle_GetPrimaryActionUnitList(u32 a);
-extern u32 *Battle_GetNextActionUnitEntry(u32 a, u32 *b);
-extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
-extern void UnitActor_GetEffectiveTilePosition(u32 a, u8 *b, u8 *c);
+extern BattleContext *Battle_GetContext(void);
+extern BattleUnitResult *Battle_GetPrimaryActionUnitList(BattleActionResult *actionResultNode);
+extern BattleUnitResult *Battle_GetNextActionUnitEntry(BattleActionResult *actionResultNode, BattleUnitResult *unitResultNode);
+extern u32 UnitActor_FindByUnit(u8 *actorManager, u32 unit);
+extern void UnitActor_GetEffectiveTilePosition(u32 actor, u8 *tileXOut, u8 *tileYOut);
 
-u32 BattleVisual_FindActionUnitAtTileNative(u32 self, u32 list)
+u32 BattleVisual_FindActionUnitAtTileNative(ScriptVm *vmContext, BattleActionResult *actionResultNode)
 {
-    u8 c, d;
-    s32 x, y;
-    u32 *p;
-    ScriptVm_ReadArguments(self, gBattleVisualFindActionUnitAtTileArgumentFormat, &x, &y);
-    p = (u32 *)Battle_GetPrimaryActionUnitList(list);
+    u8 tileX, tileY;
+    s32 targetTileX, targetTileY;
+    BattleUnitResult *unitResultNode;
+    ScriptVm_ReadArguments(vmContext, gBattleVisualFindActionUnitAtTileArgumentFormat, &targetTileX, &targetTileY);
+    unitResultNode = Battle_GetPrimaryActionUnitList(actionResultNode);
     goto cond;
     body:
     {
-        u32 r = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, p[4]);
-        if (r != 0) {
-            UnitActor_GetEffectiveTilePosition(r, &c, &d);
-            if (c == x && d == y) return p[4];
+        u32 actor = UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unitResultNode->unit);
+        if (actor != 0) {
+            UnitActor_GetEffectiveTilePosition(actor, &tileX, &tileY);
+            if (tileX == targetTileX && tileY == targetTileY) return unitResultNode->unit;
         }
-        p = Battle_GetNextActionUnitEntry(list, p);
+        unitResultNode = Battle_GetNextActionUnitEntry(actionResultNode, unitResultNode);
     }
     cond:
-    if (p != 0) goto body;
+    if (unitResultNode != 0) goto body;
     return 0;
 }

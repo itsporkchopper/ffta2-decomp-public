@@ -1,15 +1,15 @@
 #include "types.h"
 
 typedef struct Buf {
-    u32 n;
-    u8 *p;
+    u32 remaining;
+    u8 *cursor;
 } Buf;
 
-void StdFormat_PutChar(Buf *b, u8 c)
+void StdFormat_PutChar(Buf *buffer, u8 character)
 {
-    if (b->n != 0) {
-        *b->p = c;
-        b->n--;
+    if (buffer->remaining != 0) {
+        *buffer->cursor = character;
+        buffer->remaining--;
     }
-    b->p++;
+    buffer->cursor++;
 }

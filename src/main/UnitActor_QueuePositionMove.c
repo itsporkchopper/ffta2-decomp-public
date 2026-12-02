@@ -1,37 +1,29 @@
 #include "types.h"
-
-typedef struct TaskCommandAccess {
-    u8 pad[0x10];
-    u8 kind;
-    u8 facing;
-    u16 flags;
-    void *callback;
-    void *context;
-} TaskCommandAccess;
+#include "unit_actor.h"
 
 typedef struct PositionMoveContext {
     u16 destinationX;
     u16 destinationZ;
     s32 progressStep;
-    s32 f8;
+    s32 mode;
     void *actor;
 } PositionMoveContext;
 
-extern TaskCommandAccess *UnitActor_EnqueueCommand(void *, void *);
+extern UnitActorCommand *UnitActor_EnqueueCommand(void *, void *);
 extern u8 UnitActor_GetDirection(void *);
 extern PositionMoveContext *Mem_AllocHeap5(u32);
 extern void UnitActor_RunPositionMoveTask(void);
 
-void UnitActor_QueuePositionMove(void *manager, void *actor, u16 destinationX, u16 destinationZ, s32 duration, u8 f)
+void UnitActor_QueuePositionMove(void *manager, void *actor, u16 destinationX, u16 destinationZ, s32 duration, u8 mode)
 {
-    TaskCommandAccess *command = UnitActor_EnqueueCommand(manager, actor);
+    UnitActorCommand *command = UnitActor_EnqueueCommand(manager, actor);
     PositionMoveContext *context;
     float stepWithRoundingBias;
-    command->kind = 6;
-    command->flags = 1;
+    command->kind = UNIT_ACTOR_COMMAND_KIND_START_TASK;
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
     command->facing = UnitActor_GetDirection(actor);
-    command->callback = UnitActor_RunPositionMoveTask;
-    context = command->context = Mem_AllocHeap5(0x10);
+    command->task.callback = UnitActor_RunPositionMoveTask;
+    context = command->task.context = Mem_AllocHeap5(0x10);
     context->actor = actor;
     context->destinationX = destinationX;
     context->destinationZ = destinationZ;
@@ -41,8 +33,8 @@ void UnitActor_QueuePositionMove(void *manager, void *actor, u16 destinationX, u
         stepWithRoundingBias = 4096.0f * (1.0f / (float)duration) - 0.5f;
     }
     context->progressStep = (s32)stepWithRoundingBias;
-    context->f8 = f;
+    context->mode = mode;
     command = UnitActor_EnqueueCommand(manager, actor);
-    command->kind = 7;
-    command->flags = 1;
+    command->kind = UNIT_ACTOR_COMMAND_KIND_WAIT_TASK;
+    command->flags = UNIT_ACTOR_COMMAND_FLAG_IN_USE;
 }

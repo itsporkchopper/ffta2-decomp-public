@@ -1,15 +1,15 @@
 #include "types.h"
-typedef struct { u8 a : 4; u8 b : 3; u8 c : 1; } S;
-extern S *MenuWidget_GetSavedEntryRecord();
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
 extern void MenuWidget_TransitionEntryState(u32, s32, s32);
-void MenuWidget_AdvanceEntryResultPresentationState(u32 x)
+void MenuWidget_AdvanceEntryResultPresentationState(u32 entryId)
 {
-    switch (MenuWidget_GetSavedEntryRecord()->a) {
+    switch (MenuWidget_GetSavedEntryRecord(entryId)->state) {
     case 5:
-        MenuWidget_TransitionEntryState(x, 6, 0);
+        MenuWidget_TransitionEntryState(entryId, 6, 0);
         break;
     case 10:
-        MenuWidget_TransitionEntryState(x, 11, 0);
+        MenuWidget_TransitionEntryState(entryId, 11, 0);
         break;
     }
 }

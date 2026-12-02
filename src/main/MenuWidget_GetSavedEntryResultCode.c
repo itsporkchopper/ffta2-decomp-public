@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u8 a : 4; u8 b : 3; u8 c : 1; } S;
-extern S *MenuWidget_GetSavedEntryRecord();
-u32 MenuWidget_GetSavedEntryResultCode(void)
+#include "entry_state.h"
+extern MenuWidgetSavedEntryRecord *MenuWidget_GetSavedEntryRecord(u32 entryId);
+u32 MenuWidget_GetSavedEntryResultCode(u32 entryId)
 {
-    return MenuWidget_GetSavedEntryRecord()->b;
+    return MenuWidget_GetSavedEntryRecord(entryId)->resultCode;
 }

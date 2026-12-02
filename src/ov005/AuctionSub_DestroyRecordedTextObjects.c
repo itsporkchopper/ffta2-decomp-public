@@ -1,30 +1,30 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
-extern u8 *gAuctionSub;
+extern AuctionSubState *gAuctionSub;
 extern void Obj_DestroyById(void *);
 
 #pragma opt_strength_reduction off
-void AuctionSub_DestroyRecordedTextObjects(s32 a)
+void AuctionSub_DestroyRecordedTextObjects(s32 destroyAll)
 {
     int i;
-    if (a != 0) {
+    if (destroyAll != 0) {
         i = 0;
         goto c1;
     b1:
-        Obj_DestroyById(gAuctionSub + 0x390 + i * 4);
+        Obj_DestroyById(&gAuctionSub->recordedTextObjectIds[i]);
         i++;
     c1:
-        if (i < *(s32 *)(gAuctionSub + 0x3d0)) goto b1;
-        *(s32 *)(gAuctionSub + 0x3d0) = 0;
+        if (i < gAuctionSub->recordedTextObjectCount) goto b1;
+        gAuctionSub->recordedTextObjectCount = 0;
     } else {
         i = 2;
         goto c2;
     b2:
-        Obj_DestroyById(gAuctionSub + 0x390 + i * 4);
+        Obj_DestroyById(&gAuctionSub->recordedTextObjectIds[i]);
         i++;
     c2:
-        if (i < *(s32 *)(gAuctionSub + 0x3d0)) goto b2;
-        *(s32 *)(gAuctionSub + 0x3d0) = 2;
+        if (i < gAuctionSub->recordedTextObjectCount) goto b2;
+        gAuctionSub->recordedTextObjectCount = 2;
     }
 }
 #pragma opt_strength_reduction reset

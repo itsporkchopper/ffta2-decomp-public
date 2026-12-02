@@ -1,50 +1,50 @@
-#include "types.h"
+#include "auction_sub_state.h"
 
 typedef struct {
-    u32 f0;
-    u16 h4;
+    u32 placementMode;
+    u16 verticalOffset;
     u16 pad6;
-    u32 f8;
-    u32 fc;
-    u8 b10;
+    u32 faceTextureEnabled;
+    u32 revealDelayMode;
+    u8 requestedWidth;
     u8 pad11[3];
-    u32 f14 : 1;
+    u32 textAdvanceInputSuppressed : 1;
 } Req;
-
-extern u8 *gAuctionSub;
-extern u8 *Auction_GetSavedState(void);
+#include "save_data.h"
+extern AuctionSubState *gAuctionSub;
+extern SaveAuctionState *Auction_GetSavedState(void);
 extern void *UiObj_Create(u32, u32, void *, u32);
 extern s32 AuctionSub_GetCurrentAssignmentGroupFlagMaskOne(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_CopyRecord(u16, void *);
-extern void Obj_CreateSideSlidingMessageWindow(void *, void *);
+extern s32 Obj_CreateSideSlidingMessageWindow(void *, void *);
 extern s32 AuctionSub_HandleChargeAmountWindowMessage(void);
 extern s32 AuctionSub_HandleItemPreviewMessage(void);
 extern s32 AuctionSub_HandleAvailableBalanceWindowMessage(void);
 
-void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
+s32 AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 messageId, s32 revealDelayMode)
 {
-    u8 buf[0x10];
-    Req r;
+    u8 messageRecord[0x10];
+    Req windowParameters;
 
     Auction_GetSavedState();
-    if (*(u32 *)(gAuctionSub + 0x3c) == 0) {
-        *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, AuctionSub_HandleChargeAmountWindowMessage, 0);
+    if (gAuctionSub->chargeAmountWindow == 0) {
+        gAuctionSub->chargeAmountWindow = UiObj_Create(0, 0x7c, AuctionSub_HandleChargeAmountWindowMessage, 0);
     }
     if (AuctionSub_GetCurrentAssignmentGroupFlagMaskOne() != 0) {
-        *(void **)(gAuctionSub + 0x40) = UiObj_Create(0, 0x7c, AuctionSub_HandleItemPreviewMessage, 0);
+        gAuctionSub->itemPreviewWindow = UiObj_Create(0, 0x7c, AuctionSub_HandleItemPreviewMessage, 0);
     }
-    if (*(u32 *)(gAuctionSub + 0x44) == 0) {
-        *(void **)(gAuctionSub + 0x44) = UiObj_Create(0, 0x7c, AuctionSub_HandleAvailableBalanceWindowMessage, 0);
+    if (gAuctionSub->availableBalanceWindow == 0) {
+        gAuctionSub->availableBalanceWindow = UiObj_Create(0, 0x7c, AuctionSub_HandleAvailableBalanceWindowMessage, 0);
     }
-    MI_CpuFill8(&r, 0, 0x18);
-    r.fc = 0;
-    r.h4 = 0x12;
-    r.f14 = 1;
-    r.f0 = 1;
-    r.f8 = 1;
-    r.fc = b ? 1 : 0;
-    r.b10 = 0xf8;
-    Msg_CopyRecord(a, buf);
-    Obj_CreateSideSlidingMessageWindow(&r, buf);
+    MI_CpuFill8(&windowParameters, 0, 0x18);
+    windowParameters.revealDelayMode = 0;
+    windowParameters.verticalOffset = 0x12;
+    windowParameters.textAdvanceInputSuppressed = 1;
+    windowParameters.placementMode = 1;
+    windowParameters.faceTextureEnabled = 1;
+    windowParameters.revealDelayMode = revealDelayMode ? 1 : 0;
+    windowParameters.requestedWidth = 0xf8;
+    Msg_CopyRecord(messageId, messageRecord);
+    return Obj_CreateSideSlidingMessageWindow(&windowParameters, messageRecord);
 }

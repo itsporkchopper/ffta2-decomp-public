@@ -1,15 +1,15 @@
 #include "types.h"
-typedef struct N { struct N *next; struct N *prev; u32 f8; u32 fc; u32 rangeStart; u32 size; } N;
-typedef struct { u32 rangeStart; u32 rangeEnd; u32 entryCount; N *allocations; } S;
-extern N *RangePool_FindFreeEntry(S *s);
-s32 RangePool_AllocFromEnd(S *pool, u32 size)
+typedef struct RangePoolAllocation { struct RangePoolAllocation *next; struct RangePoolAllocation *prev; u32 f8; u32 fc; u32 rangeStart; u32 size; } RangePoolAllocation;
+typedef struct { u32 rangeStart; u32 rangeEnd; u32 entryCount; RangePoolAllocation *allocations; } RangePool;
+extern RangePoolAllocation *RangePool_FindFreeEntry(RangePool *pool);
+s32 RangePool_AllocFromEnd(RangePool *pool, u32 size)
 {
-    N *freeEntry;
-    N *allocation;
+    RangePoolAllocation *freeEntry;
+    RangePoolAllocation *allocation;
     u32 allocationStart;
     u32 gap;
     u32 gapEnd;
-    N *tailAllocation;
+    RangePoolAllocation *tailAllocation;
     freeEntry = RangePool_FindFreeEntry(pool);
     if (freeEntry == 0) return -1;
     tailAllocation = pool->allocations;

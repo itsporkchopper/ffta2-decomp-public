@@ -1,23 +1,23 @@
 #include "types.h"
-typedef struct { s32 a; s32 b; } E;
-typedef struct { u8 pad[0xc]; u16 fc; u16 fe; u8 pad2[0x2c]; E e[8]; } O;
-extern void UiTexture_ReleasePaletteAddress(E *, u32);
-extern void UiTexture_AllocateAndQueuePaletteUpload(E *, u32, s32);
-void UiTexture_ReplacePaletteFromMemory(O *o, s32 i, s32 v, s32 n) {
-    E *e;
-    if (o == 0) {
+typedef struct { s32 a; s32 sourceAddress; } UiTexturePaletteEntryView;
+typedef struct { u8 pad[0xc]; u16 flags; u16 storageSelector; u8 pad2[0x2c]; UiTexturePaletteEntryView palettes[8]; } UiTexturePaletteOwnerView;
+extern void UiTexture_ReleasePaletteAddress(UiTexturePaletteEntryView *, u32);
+extern void UiTexture_AllocateAndQueuePaletteUpload(UiTexturePaletteEntryView *, u32, s32);
+void UiTexture_ReplacePaletteFromMemory(UiTexturePaletteOwnerView *texture, s32 paletteIndex, s32 paletteSourceAddress, s32 paletteByteCount) {
+    UiTexturePaletteEntryView *paletteEntry;
+    if (texture == 0) {
         return;
     }
-    if (i < 0) {
-        i = 0;
-    } else if (i > 7) {
-        i = 7;
+    if (paletteIndex < 0) {
+        paletteIndex = 0;
+    } else if (paletteIndex > 7) {
+        paletteIndex = 7;
     }
-    if ((o->fc & 0x28) != 0 && i == 0) {
+    if ((texture->flags & 0x28) != 0 && paletteIndex == 0) {
         return;
     }
-    e = &o->e[i];
-    e->b = v;
-    UiTexture_ReleasePaletteAddress(e, o->fe);
-    UiTexture_AllocateAndQueuePaletteUpload(e, o->fe, n);
+    paletteEntry = &texture->palettes[paletteIndex];
+    paletteEntry->sourceAddress = paletteSourceAddress;
+    UiTexture_ReleasePaletteAddress(paletteEntry, texture->storageSelector);
+    UiTexture_AllocateAndQueuePaletteUpload(paletteEntry, texture->storageSelector, paletteByteCount);
 }

@@ -1,30 +1,30 @@
 #include "types.h"
-extern u8 *Unit_GetBattleSlotProperty(u32 o, s32 k);
-s32 Battle_CompareUnitsForDefaultFreeTilePlacement(u32 *a, u32 *b)
+extern u8 *Unit_GetBattleSlotProperty(u32 unit, s32 propertyId);
+s32 Battle_CompareUnitsForDefaultFreeTilePlacement(u32 *left, u32 *right)
 {
-    u32 x = *a;
-    u32 y = *b;
-    u8 *p, *q;
-    s32 u, v;
-    if (x == y) return 0;
-    if (x == 0) return 1;
-    if (y == 0) return -1;
-    p = Unit_GetBattleSlotProperty(x, 0x45);
-    q = Unit_GetBattleSlotProperty(y, 0x45);
-    v = q[1];
-    u = p[1];
-    if (u == v) return 0;
-    if (u != 0 && u != 1) goto a;
+    u32 leftUnit = *left;
+    u32 rightUnit = *right;
+    u8 *leftMovementProfile, *rightMovementProfile;
+    s32 leftMovementMode, rightMovementMode;
+    if (leftUnit == rightUnit) return 0;
+    if (leftUnit == 0) return 1;
+    if (rightUnit == 0) return -1;
+    leftMovementProfile = Unit_GetBattleSlotProperty(leftUnit, 0x45);
+    rightMovementProfile = Unit_GetBattleSlotProperty(rightUnit, 0x45);
+    rightMovementMode = rightMovementProfile[1];
+    leftMovementMode = leftMovementProfile[1];
+    if (leftMovementMode == rightMovementMode) return 0;
+    if (leftMovementMode != 0 && leftMovementMode != 1) goto a;
     return -1;
 a:
-    if (v != 0 && v != 1) goto b;
+    if (rightMovementMode != 0 && rightMovementMode != 1) goto b;
     return -1;
 b:
-    if (u == 2) return -1;
-    if (v == 2) return 1;
-    if (u == 3) return -1;
-    if (v == 3) return 1;
-    if (u == 4) return -1;
-    if (v == 4) return 1;
+    if (leftMovementMode == 2) return -1;
+    if (rightMovementMode == 2) return 1;
+    if (leftMovementMode == 3) return -1;
+    if (rightMovementMode == 3) return 1;
+    if (leftMovementMode == 4) return -1;
+    if (rightMovementMode == 4) return 1;
     return 0;
 }

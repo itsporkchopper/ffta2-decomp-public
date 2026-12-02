@@ -1,4 +1,3 @@
-#include "event_script_opcode.h"
+#include "event_script_context.h"
 s32 EventScript_OpWaitFramesU8(EventScriptContext *opcodeContext, u8 *command) {
-    u32 *scriptView = (u32 *)opcodeContext;
-    scriptView[2] = command[2]; return 0x12; }
+    opcodeContext->waitValue = command[2]; return 0x12; }

@@ -1,23 +1,13 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-extern void SpriteAnim_Update(void *manager, void *animation);
+extern void SpriteAnim_Update(SpriteAnimManager *manager, SpriteAnimation *animation);
 extern void *List_Remove(void *listHead, void *node);
 extern void *List_Append(void *listHead, void *node);
 
-typedef struct SpriteAnimUpdateListLink {
-    struct SpriteAnimUpdateListLink *next;
-} SpriteAnimUpdateListLink;
-
-typedef struct {
-    u8 pad[0x5fa4];
-    SpriteAnimUpdateListLink *activeAnimations;
-    u32 fa8;
-} SpriteAnimUpdateListManagerPrefixView;
-
-void SpriteAnim_UpdateAll(SpriteAnimUpdateListManagerPrefixView *manager)
+void SpriteAnim_UpdateAll(SpriteAnimManager *manager)
 {
-    SpriteAnimUpdateListLink *animation;
-    if (manager->fa8 & 1) return;
+    SpriteAnimation *animation;
+    if (manager->managerFlags & 1) return;
     animation = manager->activeAnimations;
     goto c;
 b:

@@ -1,5 +1,5 @@
 #include "types.h"
 extern void SNDi_SetPlayerParam(u32, u32, u32, u32);
-void SND_SetPlayerChannelPriority(u32 a, u32 b) {
-    SNDi_SetPlayerParam(a, 4, b, 1);
+void SND_SetPlayerChannelPriority(u32 playerId, u32 channelPriority) {
+    SNDi_SetPlayerParam(playerId, 4, channelPriority, 1);
 }

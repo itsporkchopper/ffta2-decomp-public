@@ -2,7 +2,7 @@
 extern u32 Unit_GetBattleSlotProperty(void *unit, s32 propertyId);
 extern s32 Unit_UsesThreeByTwoFootprint(void *unit);
 extern s32 Unit_UsesThreeByThreeFootprint(void *unit);
-extern s32 Unit_IsType89(void *unit);
+extern s32 Unit_IsNeukhiaCore(void *unit);
 extern const s8 gUnitSixTileFootprintOffsets[];
 extern const s8 gUnitNineTileFootprintOffsets[];
 extern const s8 gUnitThreeTileFootprintOffsets[];
@@ -56,7 +56,7 @@ s32 Unit_GetFootprintTiles(u8 *tileCoordinatesOut, void *unit, u32 anchorTileX, 
         }
         return 9;
     }
-    if (Unit_IsType89(unit) != 0) {
+    if (Unit_IsNeukhiaCore(unit) != 0) {
         if (tileCoordinatesOut != 0) {
             tileCoordinatesOut[0] = anchorTileX;
             tileCoordinatesOut[1] = anchorTileY;

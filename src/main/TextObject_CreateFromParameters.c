@@ -100,7 +100,7 @@ extern s32 Text_GetControlCode(u32 encodedByte);
 extern u8 *Text_ResolveSubstitution(s32 substitutionId, s32 z);
 extern s32 EventMessage_GetTokenAdvance(u8 *encodedToken, s32 z);
 extern TextObjectInlineGraphicSlot *TextObject_AllocInlineGraphicSlot(TextObjectCreationRecord *textObject);
-extern s32 Text_GetInlineGraphicWidth(u32 inlineGraphicId);
+extern u8 Text_GetInlineGraphicWidth(s32 inlineGraphicId);
 extern s32 Text_AreFirstLinesEqual(u8 *firstText, u8 *secondText);
 extern void Mem_FreeThunk(u8 *allocation);
 extern s32 Text_GetSizeWithTerminator(u8 *encodedText);

@@ -1,26 +1,25 @@
-#include "types.h"
-typedef struct { u8 pad[0x85]; u8 b85; u16 h86[3]; } O;
+#include "item_data.h"
+typedef struct { u8 pad[0x85]; u8 rewardCount; u16 rewardItemIds[3]; } UiItemRewardListView;
 extern const u16 gUiWindowItemRewardSelectionThresholds[];
 extern const u16 gUiWindowItemRewardCounterVariableIds[];
 extern u32 EventScript_GetSavedEventState(void);
 extern u32 MenuWidget_GetItemRewardCount(void);
-extern u32 SaveData_GetByteVariable(u32 a);
-extern void SaveData_SetByteVariable(u32 a, u8 b);
+extern u32 SaveData_GetByteVariable(u32 variableIndex);
+extern void SaveData_SetByteVariable(u32 variableIndex, u8 value);
 extern u32 Rand_NextU32(u32 a);
-extern u16 *MenuWidget_GetItemRewardSelectionRecord(u32 a);
-extern void Inventory_AdjustQuantity(u32 a, u32 b);
+extern void Inventory_AdjustQuantity(u32 itemId, u32 quantityDelta);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void UiWindow_SelectAndRequestItemRewards(O *o)
+void UiWindow_SelectAndRequestItemRewards(UiItemRewardListView *listWindow)
 {
     u32 i;
-    u32 n;
-    u32 id;
-    u32 v;
-    u16 *p;
-    u32 w;
-    u16 x;
+    u32 selectionRecordCount;
+    u32 counterVariableIndex;
+    u32 selectionIndex;
+    ItemRewardSelectionRecord *rewardSelection;
+    u32 itemRewardCount;
+    u16 itemId;
     i = 0;
     goto c1;
 b1:
@@ -29,29 +28,29 @@ b1:
 c1:
     if (i < 4) goto b1;
 e1:
-    n = ((i + 1) * 10) & 0xff;
-    w = MenuWidget_GetItemRewardCount();
-    o->b85 = w;
-    if ((w & 0xff) > 3) o->b85 = 3;
+    selectionRecordCount = ((i + 1) * 10) & 0xff;
+    itemRewardCount = MenuWidget_GetItemRewardCount();
+    listWindow->rewardCount = itemRewardCount;
+    if ((itemRewardCount & 0xff) > 3) listWindow->rewardCount = 3;
     i = 0;
     goto c2;
 b2:
-    id = gUiWindowItemRewardCounterVariableIds[i];
-    v = SaveData_GetByteVariable(id);
-    if ((s32)v >= (s32)n) {
-        v = (Rand_NextU32(0) >> 16) % n;
+    counterVariableIndex = gUiWindowItemRewardCounterVariableIds[i];
+    selectionIndex = SaveData_GetByteVariable(counterVariableIndex);
+    if ((s32)selectionIndex >= (s32)selectionRecordCount) {
+        selectionIndex = (Rand_NextU32(0) >> 16) % selectionRecordCount;
     } else {
-        SaveData_SetByteVariable(id, v + 1);
+        SaveData_SetByteVariable(counterVariableIndex, selectionIndex + 1);
     }
-    p = MenuWidget_GetItemRewardSelectionRecord(v);
+    rewardSelection = MenuWidget_GetItemRewardSelectionRecord(selectionIndex);
     switch (i) {
-    case 0: x = p[0]; break;
-    case 1: x = p[1]; break;
-    default: x = p[2]; break;
+    case 0: itemId = rewardSelection->itemIds[0]; break;
+    case 1: itemId = rewardSelection->itemIds[1]; break;
+    default: itemId = rewardSelection->itemIds[2]; break;
     }
-    o->h86[i] = x;
-    Inventory_AdjustQuantity(x, 1);
+    listWindow->rewardItemIds[i] = itemId;
+    Inventory_AdjustQuantity(itemId, 1);
     i++;
 c2:
-    if ((s32)i < (s32)o->b85) goto b2;
+    if ((s32)i < (s32)listWindow->rewardCount) goto b2;
 }

@@ -1,0 +1,31 @@
+# A template in motion: values come from the host, positions from the tick.
+#   kit_compose ROM motion.kit out.png 0 2 75 2 name=Adelle gil=1840
+image 0 0 area 1 w=640 h=360 mode=cover
+dim 0 0 640 360 alpha=$(lerp(0, 14, tick, 20))
+
+# a window that slides in from the left edge of the 16:9 canvas
+origin $(back(-240, 16, tick, 28)) 40
+frame 0 0 220 132 style=framed title=2
+text 12 22 196 16 "${name|Luso}" ink=9
+label 12 44 196 16 "Gil" "$(lerp(0, ${gil|1200}, tick - 28, 40))"
+gauge 12 66 196 8 $(lerp(0, 72, tick - 28, 40)) 100 #58c048 #283020
+list 8 80 204 48 style=plain selected=$(loop(step(tick, 24), 2)) noscroll
+  row "Buy"
+  row "Sell"
+origin 0 0
+
+# a message window rising from the bottom edge, its text revealed by the tick
+messagebox 120 $(ease(360, 280, tick - 20, 20)) 400 72 "The caravan leaves at dawn. Stock up while you can." reveal=$(max(0, tick - 40)) face=1
+
+# units walking in from the right edge and a cursor that bobs
+sprite $(lerp(680, 500, tick, 90)) 250 8 1 direction=2
+sprite $(lerp(720, 540, tick, 90)) 262 8 1 direction=2 palette=1
+cursor $(260 + ping(tick, 32, 4)) 100
+
+# a banner across the whole canvas for the first second and a half
+clip 0 $(if(tick < 90, 0, 360)) 640 360
+display 0 0 Battle_Start_1 fit=cover tick=$(min(tick, 89))
+clip off
+hints 0 340 640 20 device=xbox
+  hint A "Confirm"
+  hint B "Back"

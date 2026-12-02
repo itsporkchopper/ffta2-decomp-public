@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct N { struct N *next; u32 pad[3]; u32 id; } N;
+typedef struct UnitFollowupAction { struct UnitFollowupAction *next; u32 pad[3]; u32 reactingUnit; } UnitFollowupAction;
 
-N *Battle_FindNextFollowupActionForSameUnit(N *a)
+UnitFollowupAction *Battle_FindNextFollowupActionForSameUnit(UnitFollowupAction *followupAction)
 {
-    N *p = a->next;
+    UnitFollowupAction *nextFollowupAction = followupAction->next;
     goto cond;
 body:
-    if (p->id == a->id) return p;
-    p = p->next;
+    if (nextFollowupAction->reactingUnit == followupAction->reactingUnit) return nextFollowupAction;
+    nextFollowupAction = nextFollowupAction->next;
 cond:
-    if (p != 0) goto body;
+    if (nextFollowupAction != 0) goto body;
     return 0;
 }

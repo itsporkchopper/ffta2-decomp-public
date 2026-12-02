@@ -10,13 +10,13 @@ typedef struct {
     u32 f2c;
 } H;
 
-extern void NNSi_FndInitHeapHead(H *h, u32 sig, void *p, u32 a, u32 b);
+extern void NNSi_FndInitHeapHead(H *heapHead, u32 sig, void *heapStart, u32 heapEnd, u32 options);
 
-H *FrmHeap_Init(H *h, u32 a, u32 b)
+H *FrmHeap_Init(H *start, u32 heapEnd, u32 b)
 {
-    NNSi_FndInitHeapHead(h, 0x46524d48, (u8 *)h + 0x30, a, b);
-    h->f24 = h->f18;
-    h->f28 = h->f1c;
-    h->f2c = 0;
-    return h;
+    NNSi_FndInitHeapHead(start, 0x46524d48, (u8 *)start + 0x30, heapEnd, b);
+    start->f24 = start->f18;
+    start->f28 = start->f1c;
+    start->f2c = 0;
+    return start;
 }

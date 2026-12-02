@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetNextActionResultNode(u8 *a, u32 *b) { return b[0]; }
+BattleActionResult *Battle_GetNextActionResultNode(BattleActionList *resultListOwner, BattleActionResult *actionResultNode) { return actionResultNode->next; }

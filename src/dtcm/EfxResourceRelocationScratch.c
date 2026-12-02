@@ -1,0 +1,4 @@
+#include "efx_resource_relocation_scratch.h"
+
+// linker-alias: gEfxResourceRelocationBaseScratchUnreferencedStorage gEfxResourceRelocationBaseScratch 0x4 .bss
+EfxRelocationScratch gEfxResourceRelocationBaseScratch;

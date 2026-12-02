@@ -1,22 +1,22 @@
 #include "types.h"
 
-typedef struct F { u8 f0 : 1; u8 f1 : 1; u8 rest : 6; } F;
-extern u8 *Auction_GetSavedState(void);
-extern u32 Auction_GetAssignmentGroupIndex(u32 a);
-extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 a);
-extern void SaveData_SetByteVariable(u32 a, u32 b);
-extern void SaveData_SetFlag(u32 a, u32 b);
+#include "save_data.h"
+extern SaveAuctionState *Auction_GetSavedState(void);
+extern u32 Auction_GetAssignmentGroupIndex(u32 groupOrAssignmentSelector);
+extern s32 Auction_GetAssignmentGroupFlagMaskOne(u32 i);
+extern void SaveData_SetByteVariable(u32 a, u32 value);
+extern void SaveData_SetFlag(u32 flagIndex, u32 flagValue);
 
 void WorldMap_ResetAuctionPhaseFlags(void)
 {
     u8 *groupFlags;
     s32 n;
     s32 i;
-    u8 *auctionSave = Auction_GetSavedState();
+    SaveAuctionState *auctionSave = Auction_GetSavedState();
     i = 0;
     goto cond;
 body:
-    groupFlags = auctionSave + 0x6c;
+    groupFlags = auctionSave->groupFlags;
     if (groupFlags[i] & 2) {
         groupFlags[i] &= ~2;
         groupFlags[i] |= 1;

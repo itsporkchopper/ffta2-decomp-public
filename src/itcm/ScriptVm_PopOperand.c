@@ -1,13 +1,6 @@
-#include "types.h"
+#include "script_vm.h"
 
-typedef struct { u32 a; u32 b; } Entry;
-typedef struct {
-    Entry stack[0x40];
-    u8 pad[0x16];
-    s16 sp;
-} Ctx;
-
-void ScriptVm_PopOperand(Entry *out, Ctx *c) {
-    c->sp--;
-    *out = c->stack[c->sp];
+void ScriptVm_PopOperand(ScriptVmOperand *operand, ScriptVm *vm) {
+    vm->operandDepth--;
+    *operand = vm->operands[vm->operandDepth];
 }

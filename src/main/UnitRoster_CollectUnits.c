@@ -1,44 +1,44 @@
-#include "types.h"
-extern u8 *UnitRoster_GetArray(void);
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-extern u32 Unit_TestFlagSafe(u8 *o, u32 k);
-extern s32 Unit_CompareAssignedNumbers(u32 *a, u32 *b);
+#include "unit.h"
+extern Unit *UnitRoster_GetArray(void);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+extern u32 Unit_TestFlagSafe(Unit *unit, u32 flagIndex);
+extern s32 Unit_CompareAssignedNumbers(u32 *leftEntry, u32 *rightEntry);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(u32 *, u32 *));
-static inline BOOL z(u8 *unit) {
+extern void Array_SortRecordsWithWorkspace(void *workspace, void *base, s32 recordSize, s32 recordCount, s32 (*compare)(u32 *, u32 *));
+static inline BOOL z(Unit *unit) {
     return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL nz4(u8 *unit) {
+static inline BOOL nz4(Unit *unit) {
     return Unit_GetProperty(unit, 4) != 0;
 }
-static inline BOOL has(u8 *unit, u32 m) {
-    return (Unit_GetProperty(unit, 8) & m) != 0;
+static inline BOOL has(Unit *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 UnitRoster_CollectUnits(u32 *out, s32 max, s32 mode) {
+s32 UnitRoster_CollectUnits(u32 *unitsOut, s32 max, s32 mode) {
     u32 sortableUnits[24];
     u8 sortScratch[100];
-    u8 *unit;
+    Unit *unit;
     s32 i;
-    s32 n;
-    s32 a;
-    s32 b;
+    s32 unitCount;
+    s32 unitFlagsBits0And2And5Clear;
+    s32 unitFlagsBits0And2Clear;
     unit = UnitRoster_GetArray();
-    n = 0;
+    unitCount = 0;
     i = 0;
     goto cond;
 body:
     if (z(unit)) goto next;
-    a = 0;
-    b = 0;
+    unitFlagsBits0And2And5Clear = 0;
+    unitFlagsBits0And2Clear = 0;
     if (!has(unit, 1)) {
-        if (!has(unit, 4)) b = 1;
+        if (!has(unit, 4)) unitFlagsBits0And2Clear = 1;
     }
-    if (b != 0) {
-        if (!has(unit, 0x20)) a = 1;
+    if (unitFlagsBits0And2Clear != 0) {
+        if (!has(unit, 0x20)) unitFlagsBits0And2And5Clear = 1;
     }
-    if (a == 0) goto next;
+    if (unitFlagsBits0And2And5Clear == 0) goto next;
     if (mode == 0) {
         if (has(unit, 0x200)) goto next;
         if (Unit_TestFlagSafe(unit, 1) != 0) goto next;
@@ -46,38 +46,38 @@ body:
         if (nz4(unit)) goto next;
         if (has(unit, 0x200)) goto next;
     }
-    if (out != 0) out[n] = (u32)unit;
-    n++;
-    if (n > max) {
-        n = max;
+    if (unitsOut != 0) unitsOut[unitCount] = (u32)unit;
+    unitCount++;
+    if (unitCount > max) {
+        unitCount = max;
         goto end;
     }
 next:
     i++;
-    unit += 0x11c;
+    unit++;
 cond:
     if (i < max) goto body;
 end:
-    if (out != 0 && mode != 1) {
-        if (n > 2) {
+    if (unitsOut != 0 && mode != 1) {
+        if (unitCount > 2) {
             MI_CpuFill8(sortableUnits, 0, 0x60);
-            if (n > 0x18) n = 0x18;
+            if (unitCount > 0x18) unitCount = 0x18;
             i = 0;
             goto c1;
 b1:
-            sortableUnits[i] = out[i];
+            sortableUnits[i] = unitsOut[i];
             i++;
 c1:
-            if (i < n) goto b1;
-            Array_SortRecordsWithWorkspace(sortScratch, sortableUnits, 4, n, Unit_CompareAssignedNumbers);
+            if (i < unitCount) goto b1;
+            Array_SortRecordsWithWorkspace(sortScratch, sortableUnits, 4, unitCount, Unit_CompareAssignedNumbers);
             i = 0;
             goto c2;
 b2:
-            out[i] = sortableUnits[i];
+            unitsOut[i] = sortableUnits[i];
             i++;
 c2:
-            if (i < n) goto b2;
+            if (i < unitCount) goto b2;
         }
     }
-    return n;
+    return unitCount;
 }

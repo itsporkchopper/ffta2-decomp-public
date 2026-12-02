@@ -1,26 +1,24 @@
-#include "types.h"
+#include "scene_runtime_tasks.h"
 
-typedef struct { void *p[0x18]; } G;
-extern G gSceneRuntimeTaskAndSharedTextureControlStorage;
 extern void Task_Pause(void *);
 
 void Scene_PauseRuntimeTaskSubset(s32 m)
 {
-    G *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
+    SceneRuntimeTaskControl *g = &gSceneRuntimeTaskAndSharedTextureControlStorage;
     if (m == 0) {
-    if (g->p[8] != 0) Task_Pause(g->p[8]);
-    if (g->p[10] != 0) Task_Pause(g->p[10]);
+    if (g->taskHandles[SCENE_TASK_MAP_DRAW_SCREEN_LAYERS] != 0) Task_Pause(g->taskHandles[SCENE_TASK_MAP_DRAW_SCREEN_LAYERS]);
+    if (g->taskHandles[SCENE_TASK_DRAW_UI] != 0) Task_Pause(g->taskHandles[SCENE_TASK_DRAW_UI]);
     } else if (m == 1) {
-    if (g->p[0] != 0) Task_Pause(g->p[0]);
-    if (g->p[1] != 0) Task_Pause(g->p[1]);
-    if (g->p[2] != 0) Task_Pause(g->p[2]);
-    if (g->p[3] != 0) Task_Pause(g->p[3]);
-    if (g->p[4] != 0) Task_Pause(g->p[4]);
-    if (g->p[5] != 0) Task_Pause(g->p[5]);
-    if (g->p[7] != 0) Task_Pause(g->p[7]);
-    if (g->p[8] != 0) Task_Pause(g->p[8]);
-    if (g->p[10] != 0) Task_Pause(g->p[10]);
-    if (g->p[15] != 0) Task_Pause(g->p[15]);
-    if (g->p[16] != 0) Task_Pause(g->p[16]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_UPDATE] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_UPDATE]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_SCRIPT] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_SCRIPT]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_DRAW] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_DRAW]);
+    if (g->taskHandles[SCENE_TASK_BATTLE_BACKGROUND_WORKERS] != 0) Task_Pause(g->taskHandles[SCENE_TASK_BATTLE_BACKGROUND_WORKERS]);
+    if (g->taskHandles[SCENE_TASK_MAP_UPDATE] != 0) Task_Pause(g->taskHandles[SCENE_TASK_MAP_UPDATE]);
+    if (g->taskHandles[SCENE_TASK_MAP_PROJECTION] != 0) Task_Pause(g->taskHandles[SCENE_TASK_MAP_PROJECTION]);
+    if (g->taskHandles[SCENE_TASK_MAP_DRAW] != 0) Task_Pause(g->taskHandles[SCENE_TASK_MAP_DRAW]);
+    if (g->taskHandles[SCENE_TASK_MAP_DRAW_SCREEN_LAYERS] != 0) Task_Pause(g->taskHandles[SCENE_TASK_MAP_DRAW_SCREEN_LAYERS]);
+    if (g->taskHandles[SCENE_TASK_DRAW_UI] != 0) Task_Pause(g->taskHandles[SCENE_TASK_DRAW_UI]);
+    if (g->taskHandles[SCENE_TASK_UPDATE_MAP_CURSOR] != 0) Task_Pause(g->taskHandles[SCENE_TASK_UPDATE_MAP_CURSOR]);
+    if (g->taskHandles[SCENE_TASK_DRAW_MAP_CURSOR] != 0) Task_Pause(g->taskHandles[SCENE_TASK_DRAW_MAP_CURSOR]);
     }
 }

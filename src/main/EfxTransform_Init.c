@@ -1,11 +1,10 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct O { u8 pad[0xf7]; u8 f7; u8 f8; } O;
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *destination, u32 value, u32 byteCount);
 
-void EfxTransform_Init(O *transform, u8 a, u8 b)
+void EfxTransform_Init(EfxTransformAttachmentState *transform, u8 attachmentTileX, u8 attachmentTileY)
 {
     MI_CpuFill8(transform, 0, 0xfc);
-    transform->f7 = a;
-    transform->f8 = b;
+    transform->attachmentTileX = attachmentTileX;
+    transform->attachmentTileY = attachmentTileY;
 }

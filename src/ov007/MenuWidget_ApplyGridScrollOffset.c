@@ -1,27 +1,27 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-extern void MenuWidget_SetMaskedIconListScrollOffset(u32 maskedIconList);
-extern void MenuWidget_SetListHostScrollOffset(u32 listHost, s32 offsetX, s32 offsetY);
-extern void MenuWidget_SetScrollIndicatorVisibility(u32 scrollIndicator, u32 indicatorIndex, u32 visible);
-extern void MenuWidget_SetOscillatingCellOverlayOrigin(u32 cellOverlay, s32 originX, s32 originY);
-extern void MenuWidget_SetCellOverlayOrigin(u32 cellOverlay, s32 originX, s32 originY);
+extern void MenuWidget_SetMaskedIconListScrollOffset(MenuWidgetMaskedIconList *maskedIconList, s32 offsetX, s32 offsetY);
+extern void MenuWidget_SetListHostScrollOffset(MenuWidgetObject *listHost, s32 offsetX, s32 offsetY);
+extern void MenuWidget_SetScrollIndicatorVisibility(MenuWidgetObject *scrollIndicator, u32 indicatorIndex, u32 visible);
+extern void MenuWidget_SetOscillatingCellOverlayOrigin(MenuWidgetObject *cellOverlay, s32 originX, s32 originY);
+extern void MenuWidget_SetCellOverlayOrigin(MenuWidgetObject *cellOverlay, s32 originX, s32 originY);
 
-void MenuWidget_ApplyGridScrollOffset(u8 *grid, s32 offsetX, s32 offsetY)
+void MenuWidget_ApplyGridScrollOffset(MenuWidgetEntryGrid *grid, s32 offsetX, s32 offsetY)
 {
     s32 scrollX;
     s32 scrollY;
-    MenuWidget_SetMaskedIconListScrollOffset(*(u32 *)(grid + 0x720));
-    MenuWidget_SetListHostScrollOffset(*(u32 *)(grid + 0x724), offsetX, offsetY);
+    MenuWidget_SetMaskedIconListScrollOffset(grid->maskedIconList, offsetX, offsetY);
+    MenuWidget_SetListHostScrollOffset(grid->listHost, offsetX, offsetY);
     scrollX = -offsetX;
     scrollY = -offsetY;
-    MenuWidget_SetScrollIndicatorVisibility(*(u32 *)(grid + 0x70c), 0, scrollX > *(s16 *)(grid + 0x6d0));
-    MenuWidget_SetScrollIndicatorVisibility(*(u32 *)(grid + 0x70c), 1, scrollX < *(s16 *)(grid + 0x6d4));
-    MenuWidget_SetScrollIndicatorVisibility(*(u32 *)(grid + 0x70c), 2, scrollY > *(s16 *)(grid + 0x6d2));
-    MenuWidget_SetScrollIndicatorVisibility(*(u32 *)(grid + 0x70c), 3, scrollY < *(s16 *)(grid + 0x6d6));
-    *(s16 *)(grid + 0x706) = scrollX;
-    *(s16 *)(grid + 0x708) = scrollY;
-    if (*(u32 *)(grid + 0x720) != 0 && *(u32 *)(grid + 0x718) != 0) {
-        MenuWidget_SetOscillatingCellOverlayOrigin(*(u32 *)(grid + 0x718), offsetX, offsetY);
-        MenuWidget_SetCellOverlayOrigin(*(u32 *)(grid + 0x71c), offsetX, offsetY);
+    MenuWidget_SetScrollIndicatorVisibility(grid->scrollIndicator, 0, scrollX > grid->scrollMinX);
+    MenuWidget_SetScrollIndicatorVisibility(grid->scrollIndicator, 1, scrollX < grid->scrollMaxX);
+    MenuWidget_SetScrollIndicatorVisibility(grid->scrollIndicator, 2, scrollY > grid->scrollMinY);
+    MenuWidget_SetScrollIndicatorVisibility(grid->scrollIndicator, 3, scrollY < grid->scrollMaxY);
+    grid->scrollX = scrollX;
+    grid->scrollY = scrollY;
+    if (grid->maskedIconList != 0 && grid->oscillatingCellOverlay != 0) {
+        MenuWidget_SetOscillatingCellOverlayOrigin(grid->oscillatingCellOverlay, offsetX, offsetY);
+        MenuWidget_SetCellOverlayOrigin(grid->cellOverlay, offsetX, offsetY);
     }
 }

@@ -1,11 +1,11 @@
+#include "efx_resource_node.h"
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #include "types.h"
-typedef struct { u8 p0[0x10]; u8 *frameRecords; u8 *textureResourceIds; u32 *textureResourceAddresses; u16 frameRecordCount; u8 textureResourceCount; u8 f1f; u32 logicalFrameCount; } EfxSpritePayloadReadView;
+typedef struct EfxSpritePayloadReadView { u8 p0[0x10]; u8 *frameRecords; u8 *textureResourceIds; u32 *textureResourceAddresses; u16 frameRecordCount; u8 textureResourceCount; u8 f1f; u32 logicalFrameCount; } EfxSpritePayloadReadView;
 extern void Efx_ReleaseSpriteResourcePayload();
 extern void MI_CpuCopy8();
 extern u8 *Mem_AllocByCategory();
-extern u32 Efx_FindResourceNodeByKeyParts();
 u8 *Efx_ReadSpriteResourcePayload(EfxSpritePayloadReadView *spriteResource, u8 *payload) {
     u8 *payloadCursor;
     s32 tableIndex, textureResourceCount, j;
@@ -37,7 +37,7 @@ c1:
     tableIndex = 0;
     goto c2;
 b2:
-    spriteResource->textureResourceAddresses[tableIndex] = Efx_FindResourceNodeByKeyParts(0, 0x52, spriteResource->textureResourceIds[tableIndex]);
+    spriteResource->textureResourceAddresses[tableIndex] = (u32)Efx_FindResourceNodeByKeyParts(0, 0x52, spriteResource->textureResourceIds[tableIndex]);
     tableIndex++;
 c2:
     if (tableIndex < spriteResource->textureResourceCount) goto b2;

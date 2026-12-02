@@ -1,17 +1,14 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Mem_FreeAny(void *p);
-
-typedef struct { u8 *head; u32 tail; } G;
-extern G *gEfxCurrentTransformList;
+extern void Mem_FreeAny(void *ptr);
 
 void EfxTransform_ReleaseAll(void)
 {
-    u8 *transform = gEfxCurrentTransformList->head;
-    u8 *nextTransform;
+    EfxTransformAttachmentState *transform = gEfxCurrentTransformList->head;
+    EfxTransformAttachmentState *nextTransform;
     goto cond;
 body:
-    nextTransform = *(u8 **)(transform + 0xe8);
+    nextTransform = transform->next;
     Mem_FreeAny(transform);
     transform = nextTransform;
 cond:

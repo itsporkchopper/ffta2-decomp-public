@@ -1,8 +1,8 @@
-#include "types.h"
+#include "unit.h"
 
-extern u32 Unit_GetProperty(void *u, u32 n);
-extern u8 *Unit_GetAuxiliaryFullRecordPool(void);
-extern void *UnitRoster_FindByProperty(u32 a, void *u);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
+extern Unit *Unit_GetAuxiliaryFullRecordPool(void);
+extern void *UnitRoster_FindByProperty(u32 propertySelector, void *propertyValue);
 
 static inline BOOL z6(void *unit)
 {
@@ -11,7 +11,7 @@ static inline BOOL z6(void *unit)
 
 void *Unit_FindByTemplate(void *templateId)
 {
-    u8 *unitCursor;
+    Unit *unitCursor;
     s32 i;
 
     if (templateId == 0) return 0;
@@ -23,7 +23,7 @@ body:
         if (templateId == (void *)Unit_GetProperty(unitCursor, 4)) return unitCursor;
     }
     i++;
-    unitCursor += 0x11c;
+    unitCursor++;
 cond:
     if (i < 0xc) goto body;
     return UnitRoster_FindByProperty(4, templateId);

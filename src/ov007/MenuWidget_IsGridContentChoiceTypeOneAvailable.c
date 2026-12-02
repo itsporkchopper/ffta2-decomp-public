@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 MenuWidget_HasEntryMatchingFilter(u32 v);
+extern u32 MenuWidget_HasEntryMatchingFilter(u32 filterFlags);
 
 u32 MenuWidget_IsGridContentChoiceTypeOneAvailable(void)
 {

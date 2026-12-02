@@ -1,29 +1,29 @@
-#include "types.h"
+#include "battle_context.h"
 
 #pragma opt_strength_reduction off
 
-extern s32 abs(s32 v);
-extern u8 *Battle_GetContext(void);
+extern s32 abs(s32 x);
+extern BattleContext *Battle_GetContext(void);
 
-void Battle_CopyCachedUnitOrder(s32 *out, s32 start, s32 n)
+void Battle_CopyCachedUnitOrder(s32 *unitsOut, s32 startIndex, s32 unitCount)
 {
     s32 i = 0;
-    s32 cnt;
-    if (start < 0) {
-        cnt = abs(start);
+    s32 leadingZeroCount;
+    if (startIndex < 0) {
+        leadingZeroCount = abs(startIndex);
         goto c0;
 b0:
-        out[i] = 0;
+        unitsOut[i] = 0;
         i++;
 c0:
-        if (i < cnt) goto b0;
+        if (i < leadingZeroCount) goto b0;
     }
-    if (start < 0) start = 0;
+    if (startIndex < 0) startIndex = 0;
     goto cond;
 body:
-    out[i] = *(s32 *)(Battle_GetContext() + start * 4 + 0xc380);
-    start++;
+    unitsOut[i] = Battle_GetContext()->actorManager.unitOrder[startIndex];
+    startIndex++;
     i++;
 cond:
-    if (i < n && start < 0x18) goto body;
+    if (i < unitCount && startIndex < 0x18) goto body;
 }

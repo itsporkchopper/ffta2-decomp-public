@@ -1,9 +1,9 @@
-#include "types.h"
+#include "battle_context.h"
 extern u32 List_Remove(u32, u32);
-void Battle_RemoveFirstActionCommand(u8 *self)
+void Battle_RemoveFirstActionCommand(BattleContext *battleContext)
 {
-    u8 *p = *(u8 **)(self + 0xc92c);
-    if (p == 0) return;
-    p[0x1b] = 0;
-    *(u32 *)(self + 0xc92c) = List_Remove(*(u32 *)(self + 0xc92c), *(u32 *)(self + 0xc92c));
+    BattleActionCommand *actionCommand = battleContext->actionCommandQueue;
+    if (actionCommand == 0) return;
+    actionCommand->flags = 0;
+    battleContext->actionCommandQueue = (BattleActionCommand *)List_Remove((u32)battleContext->actionCommandQueue, (u32)battleContext->actionCommandQueue);
 }

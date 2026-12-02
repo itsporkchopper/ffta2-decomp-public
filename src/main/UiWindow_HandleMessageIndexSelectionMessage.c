@@ -1,19 +1,19 @@
-#include "types.h"
+#include "resource_load_descriptor.h"
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 
-typedef struct { u32 applyGroupRestrictions : 1; } B1;
-typedef struct { s32 applyGroupRestrictions : 1; } B2;
+typedef struct { u32 applyGroupRestrictions : 1; } UiMessageIndexSelectionFlags;
+typedef struct { s32 applyGroupRestrictions : 1; } UiMessageIndexSelectionSignedFlags;
 typedef struct { u8 childRequestIndex, delayFrames; } UiMessageIndexChildSequenceStep;
 typedef struct { u8 stepCount; UiMessageIndexChildSequenceStep openSteps[3]; UiMessageIndexChildSequenceStep closeSteps[3]; } UiMessageIndexChildSequenceSpec;
 typedef struct {
-    s32 f0; s32 f4; s32 f8; s32 fc; s16 xPosition; s16 yPosition; u8 b14; u8 b15; u8 pad16[2];
-    s32 f18; s32 f1c; u32 f20;
+    s32 sizeMode; s32 verticalAnchorMode; s32 transitionMode; s32 frameStyle; s16 xPosition; s16 yPosition; u8 widthOperandPixels; u8 heightPixels; u8 pad16[2];
+    s32 titleSelector; s32 revealDelayMode; u32 creationControlBits;
 } UiMessageIndexTextWindowParameters;
 typedef struct {
-    u8 pad0[4]; s32 f4; s32 f8; u8 padc[4]; s32 f10; s16 xPosition; s16 yPosition; s16 h18; u8 b1a; u8 b1b;
-    u8 pad1c[4]; u32 f20; s32 f24; u8 pad28[0x20]; u32 f48;
+    u8 pad0[4]; s32 widthCalculationMode; s32 transitionMode; u8 padc[4]; s32 frameStyle; s16 xPosition; s16 yPosition; s16 widthOperandPixels; u8 visibleRowCount; u8 initialChoiceIndex;
+    u8 pad1c[4]; u32 primaryTitleSelector; s32 secondaryTitleSelector; u8 pad28[0x20]; u32 listWindowFlags;
 } UiMessageIndexChoiceWindowParameters;
 typedef struct {
     u8 pad0[0x7c];
@@ -23,15 +23,15 @@ typedef struct {
     u8 messageIndexCount;
     u8 messageIndexStorage[0x44];
     s32 exitDelayFrames;
-    u32 fc8;
+    u32 selectionFlags;
     s32 childSequenceHost;
     s32 confirmationRequest;
     s32 resourceLoadRequest;
 } UiMessageIndexSelectionWindowView;
-typedef struct { s32 messageId; s32 f4; s32 f8; } UiMessageIndexSelectionMessage;
+typedef struct { s32 messageId; s32 argument; s32 f8; } UiMessageIndexSelectionMessage;
 
-extern struct { u8 pad[0x38]; UiMessageIndexSelectionWindowView *f38; } gUiWindows;
-extern const char gUiWindowMessageIndexSelectionLoadDescriptors[];
+extern struct { u8 pad[0x38]; UiMessageIndexSelectionWindowView *messageIndexSelectionWindow; } gUiWindows;
+extern const ResourceLoadDescriptor gUiWindowMessageIndexSelectionLoadDescriptors[4];
 extern const u8 gUiWindowMessageIndexSelectionRestrictedIndicesStorage[];
 extern const u16 gUiWindowMessageIndexSelectionRestrictedSceneResourceEntryIdsStorage[];
 extern char abs_000007cd[];
@@ -39,9 +39,8 @@ extern char abs_00000171[];
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 MenuWidget_PassesMessageIndexSelectionGroupGate(void);
 extern s32 SaveData_GetFlag(s32);
-extern s32 ResourceLoad_Start(const char *, s32, UiMessageIndexSelectionWindowView *);
 extern void UiObj_SetRect(UiMessageIndexSelectionWindowView *, s32, s32, s32, s32);
-extern s32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(void *, s32);
+extern u32 MenuWidget_CollectFlagEnabledMessageIndicesOrDefault(u8 *messageIndices, u32 maxCountArg);
 extern s32 UiWindow_CreateChildRequestSequenceHost(UiMessageIndexSelectionWindowView *, UiMessageIndexChildSequenceSpec *);
 extern void UiObj_ShowTree(UiMessageIndexSelectionWindowView *);
 extern void ResourceLoad_RequestDestroy(s32);
@@ -50,7 +49,7 @@ extern void UiWindow_UpdateMessageIndexSelectionSequence(UiMessageIndexSelection
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 UiWindow_CalculateConsecutiveMessageWidth(u32, s32);
 extern s32 MenuWidget_HasMessageIndexSelectionRestriction(s32);
-extern s32 EventScript_GetSceneResourceEntryId(void);
+extern u16 EventScript_GetSceneResourceEntryId(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetSelectedMessageIndex(s32);
 extern void MenuWidget_SetEntryResultBonusSelector(s32);
@@ -65,20 +64,20 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
 {
     switch (message->messageId) {
     case 1:
-        MI_CpuCopy8(message->f4, (u8 *)window + 0xd8, 8);
+        MI_CpuCopy8(message->argument, (u8 *)window + 0xd8, 8);
         window->flowState = 0;
         window->lifecyclePhase = 0;
-        window->fc8 = 0;
+        window->selectionFlags = 0;
         window->confirmationRequest = 0;
         if (MenuWidget_PassesMessageIndexSelectionGroupGate() == 0) {
-            ((B1 *)&window->fc8)->applyGroupRestrictions = 1;
+            ((UiMessageIndexSelectionFlags *)&window->selectionFlags)->applyGroupRestrictions = 1;
         }
         if (SaveData_GetFlag((s32)abs_000007cd) != 0) {
-            ((B1 *)&window->fc8)->applyGroupRestrictions = 1;
+            ((UiMessageIndexSelectionFlags *)&window->selectionFlags)->applyGroupRestrictions = 1;
         }
-        window->resourceLoadRequest = ResourceLoad_Start(gUiWindowMessageIndexSelectionLoadDescriptors, 4, window);
+        window->resourceLoadRequest = (s32)ResourceLoad_Start((u32)gUiWindowMessageIndexSelectionLoadDescriptors, 4, (u32)window);
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
-        gUiWindows.f38 = window;
+        gUiWindows.messageIndexSelectionWindow = window;
         break;
     case 7:
         if (window->lifecyclePhase == 0) {
@@ -120,73 +119,73 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
         }
         break;
     case 0x12:
-        switch (message->f4) {
+        switch (message->argument) {
         case 0: {
             UiMessageIndexTextWindowParameters *promptTextParameters = (UiMessageIndexTextWindowParameters *)message->f8;
             MI_CpuFill8(promptTextParameters, 0, 0x24);
-            promptTextParameters->f0 = 1;
-            promptTextParameters->f4 = 0;
-            promptTextParameters->f8 = 0;
-            promptTextParameters->fc = 0;
-            promptTextParameters->f18 = 0;
-            promptTextParameters->f1c = 1;
-            promptTextParameters->f20 |= 8;
+            promptTextParameters->sizeMode = 1;
+            promptTextParameters->verticalAnchorMode = 0;
+            promptTextParameters->transitionMode = 0;
+            promptTextParameters->frameStyle = 0;
+            promptTextParameters->titleSelector = 0;
+            promptTextParameters->revealDelayMode = 1;
+            promptTextParameters->creationControlBits |= 8;
             promptTextParameters->xPosition = 0x7fff;
             promptTextParameters->yPosition = 0x7fff;
-            promptTextParameters->f4 = 0;
-            promptTextParameters->f8 = 1;
-            promptTextParameters->f0 = 2;
-            promptTextParameters->b14 = 0xc8;
-            promptTextParameters->b15 = 0x18;
+            promptTextParameters->verticalAnchorMode = 0;
+            promptTextParameters->transitionMode = 1;
+            promptTextParameters->sizeMode = 2;
+            promptTextParameters->widthOperandPixels = 0xc8;
+            promptTextParameters->heightPixels = 0x18;
             promptTextParameters->yPosition = 3;
-            promptTextParameters->f20 |= 6;
+            promptTextParameters->creationControlBits |= 6;
             return 0x909a;
         }
         case 1: {
             UiMessageIndexChoiceWindowParameters *choiceWindowParameters = (UiMessageIndexChoiceWindowParameters *)message->f8;
-            s32 v;
+            s32 listWidthPixels;
             s32 three;
             s32 z;
             s32 two;
             MI_CpuFill8(choiceWindowParameters, 0, 0x4c);
             z = 0;
-            choiceWindowParameters->f20 = z;
+            choiceWindowParameters->primaryTitleSelector = z;
             three = 3;
-            choiceWindowParameters->f24 = z;
+            choiceWindowParameters->secondaryTitleSelector = z;
             two = 2;
-            choiceWindowParameters->f4 = three;
-            choiceWindowParameters->f8 = three;
-            v = 0x90;
-            choiceWindowParameters->f10 = two;
-            choiceWindowParameters->h18 = v;
-            choiceWindowParameters->xPosition = (0x100 - v) / 2;
+            choiceWindowParameters->widthCalculationMode = three;
+            choiceWindowParameters->transitionMode = three;
+            listWidthPixels = 0x90;
+            choiceWindowParameters->frameStyle = two;
+            choiceWindowParameters->widthOperandPixels = listWidthPixels;
+            choiceWindowParameters->xPosition = (0x100 - listWidthPixels) / 2;
             choiceWindowParameters->yPosition = three + 0x18;
             choiceWindowParameters->yPosition = choiceWindowParameters->yPosition + 1;
-            choiceWindowParameters->b1a = 6;
-            choiceWindowParameters->b1b = z;
-            choiceWindowParameters->f48 |= 0xc;
+            choiceWindowParameters->visibleRowCount = 6;
+            choiceWindowParameters->initialChoiceIndex = z;
+            choiceWindowParameters->listWindowFlags |= 0xc;
             return window->messageIndexCount;
         }
         case 2: {
             UiMessageIndexTextWindowParameters *detailTextParameters = (UiMessageIndexTextWindowParameters *)message->f8;
             MI_CpuFill8(detailTextParameters, 0, 0x24);
-            detailTextParameters->f0 = 1;
-            detailTextParameters->f4 = 0;
-            detailTextParameters->f8 = 0;
-            detailTextParameters->fc = 0;
-            detailTextParameters->f18 = 0;
-            detailTextParameters->f1c = 1;
-            detailTextParameters->f20 |= 8;
+            detailTextParameters->sizeMode = 1;
+            detailTextParameters->verticalAnchorMode = 0;
+            detailTextParameters->transitionMode = 0;
+            detailTextParameters->frameStyle = 0;
+            detailTextParameters->titleSelector = 0;
+            detailTextParameters->revealDelayMode = 1;
+            detailTextParameters->creationControlBits |= 8;
             detailTextParameters->xPosition = 0x7fff;
             detailTextParameters->yPosition = 0x7fff;
-            detailTextParameters->f8 = 1;
-            detailTextParameters->f4 = 2;
-            detailTextParameters->f0 = 0;
-            detailTextParameters->b14 = UiWindow_CalculateConsecutiveMessageWidth(0xa7f8, 0x41);
-            if (detailTextParameters->b14 < 0xfc) detailTextParameters->b14 = 0xfc;
-            detailTextParameters->b15 = 0x38;
+            detailTextParameters->transitionMode = 1;
+            detailTextParameters->verticalAnchorMode = 2;
+            detailTextParameters->sizeMode = 0;
+            detailTextParameters->widthOperandPixels = UiWindow_CalculateConsecutiveMessageWidth(0xa7f8, 0x41);
+            if (detailTextParameters->widthOperandPixels < 0xfc) detailTextParameters->widthOperandPixels = 0xfc;
+            detailTextParameters->heightPixels = 0x38;
             detailTextParameters->yPosition = -4;
-            detailTextParameters->f20 |= 2;
+            detailTextParameters->creationControlBits |= 2;
             return window->messageIndexStorage[0] + 0xa7f8;
         }
         }
@@ -194,16 +193,16 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
     case 0xe: {
         s32 *choiceRowResult = (s32 *)message->f8;
         u32 i;
-        *(u16 *)choiceRowResult = window->messageIndexStorage[message->f4] + 0x3a98;
-        if (((B2 *)&window->fc8)->applyGroupRestrictions != 0) {
-            if (MenuWidget_HasMessageIndexSelectionRestriction(window->messageIndexStorage[message->f4]) != 0) {
+        *(u16 *)choiceRowResult = window->messageIndexStorage[message->argument] + 0x3a98;
+        if (((UiMessageIndexSelectionSignedFlags *)&window->selectionFlags)->applyGroupRestrictions != 0) {
+            if (MenuWidget_HasMessageIndexSelectionRestriction(window->messageIndexStorage[message->argument]) != 0) {
                 choiceRowResult[1] = 1;
             }
         }
         i = 0;
         goto c1;
     b1:
-        if (gUiWindowMessageIndexSelectionRestrictedIndicesStorage[i] == window->messageIndexStorage[message->f4]) goto e1;
+        if (gUiWindowMessageIndexSelectionRestrictedIndicesStorage[i] == window->messageIndexStorage[message->argument]) goto e1;
         i++;
     c1:
         if (i < 3) goto b1;
@@ -219,11 +218,11 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
         break;
     }
     case 0xf:
-        return window->messageIndexStorage[message->f4] + 0xa7f8;
+        return window->messageIndexStorage[message->argument] + 0xa7f8;
     case 0x10:
         if (window->confirmationRequest != 0) {
             if (window->selectedMessageIndex == 0) break;
-            if (message->f4 == 0) {
+            if (message->argument == 0) {
                 SaveData_SetByteVariable((s32)abs_00000171, window->selectedMessageIndex);
                 SaveData_SetSelectedMessageIndex(window->selectedMessageIndex);
                 MenuWidget_SetEntryResultBonusSelector(window->selectedMessageIndex);
@@ -241,7 +240,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
                 showSelectionConfirmation = 0;
                 window->selectedMessageIndex = showSelectionConfirmation;
             } else {
-                window->selectedMessageIndex = window->messageIndexStorage[message->f4];
+                window->selectedMessageIndex = window->messageIndexStorage[message->argument];
             }
             UiWindow_OpenMessageIndexSelectionPrompt(window, window->selectedMessageIndex, showSelectionConfirmation);
             window->flowState = 2;
@@ -255,7 +254,7 @@ s32 UiWindow_HandleMessageIndexSelectionMessage(UiMessageIndexSelectionWindowVie
         }
         return 0;
     case 2:
-        gUiWindows.f38 = 0;
+        gUiWindows.messageIndexSelectionWindow = 0;
         break;
     default:
         return Stub_ReturnZero(window, 0);

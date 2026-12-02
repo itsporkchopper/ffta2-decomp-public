@@ -1,6 +1,6 @@
 #include "types.h"
 
-void UiSequence_RequestAdvance(u8 *o)
+void UiSequence_RequestAdvance(u8 *requestAddress)
 {
-    if (o != 0) *(u32 *)(o + 0xa8) |= 2;
+    if (requestAddress != 0) *(u32 *)(requestAddress + 0xa8) |= 2;
 }

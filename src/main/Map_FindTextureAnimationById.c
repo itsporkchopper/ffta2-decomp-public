@@ -1,36 +1,35 @@
-#include "types.h"
-typedef struct { u8 *p; u8 pad[12]; } E;
-typedef struct { u8 pad0[8]; u8 n; } H;
+#include "map_texture_animation.h"
+typedef struct { u8 pad0[8]; u8 animationCount; } TextureAnimationSectionPrefixView;
 typedef struct {
     u8 pad[0xc];
     s32 pad2 : 4;
-    s32 fl : 1;
+    s32 textureAnimationUpdatesEnabled : 1;
     s32 rest : 27;
     u8 pad3[0xf0];
-    H *h100;
+    TextureAnimationSectionPrefixView *textureAnimationSection;
     u8 pad4[8];
-    E *e10c;
-} G;
-extern G *gMapControl;
+    MapTextureAnimation *textureAnimationStates;
+} MapControlTextureAnimationPrefixView;
+extern MapControlTextureAnimationPrefixView *gMapControl;
 extern s32 Map_IsLoaded(u32);
-E *Map_FindTextureAnimationById(u32 id)
+MapTextureAnimation *Map_FindTextureAnimationById(u32 animationId)
 {
-    G *g;
+    MapControlTextureAnimationPrefixView *mapControl;
     u8 i;
-    H *h;
-    E *e;
-    if (Map_IsLoaded(id) == 0) return 0;
-    g = gMapControl;
-    if (g->fl == 0) return 0;
-    h = g->h100;
-    if (h == 0) return 0;
+    TextureAnimationSectionPrefixView *animationSection;
+    MapTextureAnimation *animationState;
+    if (Map_IsLoaded(animationId) == 0) return 0;
+    mapControl = gMapControl;
+    if (mapControl->textureAnimationUpdatesEnabled == 0) return 0;
+    animationSection = mapControl->textureAnimationSection;
+    if (animationSection == 0) return 0;
     i = 0;
     goto cond;
 body:
-    e = g->e10c + i;
-    if (*e->p == id) return e;
+    animationState = mapControl->textureAnimationStates + i;
+    if (animationState->definition->id == animationId) return animationState;
     i++;
 cond:
-    if (i < ((volatile H *)g->h100)->n) goto body;
+    if (i < ((volatile TextureAnimationSectionPrefixView *)mapControl->textureAnimationSection)->animationCount) goto body;
     return 0;
 }

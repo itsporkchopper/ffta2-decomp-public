@@ -1,16 +1,15 @@
-#include "types.h"
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
+#include "battle_context.h"
+#include "script_vm.h"
 extern const char gBattleScriptSetUnsortedSpritePositionCallbackFlagArgumentFormat[];
-typedef struct { u8 pad[0x9d94]; u32 f; } G;
-extern G *Battle_GetContext(void);
-s32 BattleScriptNative_SetUnsortedSpritePositionCallbackFlag(void *vm, u32 functionId)
+extern BattleContext *Battle_GetContext(void);
+s32 BattleScriptNative_SetUnsortedSpritePositionCallbackFlag(void *vmContext, u32 functionId)
 {
     s32 a;
-    ScriptVm_ReadArguments(vm, gBattleScriptSetUnsortedSpritePositionCallbackFlagArgumentFormat, &a);
+    ScriptVm_ReadArguments(vmContext, gBattleScriptSetUnsortedSpritePositionCallbackFlagArgumentFormat, &a);
     if (a != 0) {
-        Battle_GetContext()->f &= ~2;
+        Battle_GetContext()->spriteAnimManager.managerFlags &= ~2;
     } else {
-        Battle_GetContext()->f |= 2;
+        Battle_GetContext()->spriteAnimManager.managerFlags |= 2;
     }
     return 2;
 }

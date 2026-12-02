@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
 extern u32 Battle_GetUnitBySlotIndex(u8);
 u32 Unit_GetReciprocalFlagRelationPartner(u32 a)
 {

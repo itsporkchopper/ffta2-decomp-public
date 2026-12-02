@@ -1,14 +1,13 @@
 #include "types.h"
-typedef struct { u8 pad[0x208]; s32 f208; } S;
+#include "script_vm.h"
 extern const char gScriptBuiltinBuildScoredAiTargetTileListArgumentFormat[];
-extern S *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 Battle_BuildScoredAiTargetTileList(void *, s32, s32, s32);
+#include "battle_action.h"
+extern s32 Battle_BuildScoredAiTargetTileList(UnitAiRuntime *, s32, s32, s32);
 s32 ScriptBuiltin_BuildScoredAiTargetTileList(void *vmContext, u32 functionId)
 {
-    S *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     s32 a, b, c;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinBuildScoredAiTargetTileListArgumentFormat, &a, &b, &c);
-    vmView->f208 = Battle_BuildScoredAiTargetTileList(gBattleCurrentUnitAiRuntime, a, (u16)b, c);
+    vmView->intResult = Battle_BuildScoredAiTargetTileList(gBattleCurrentUnitAiRuntime[0], a, (u16)b, c);
     return 2;
 }

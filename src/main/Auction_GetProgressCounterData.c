@@ -1,11 +1,9 @@
-#include "types.h"
+#include "auction_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *Auction_GetProgressCounterData(s32 idx)
+AuctionByteRow *Auction_GetProgressCounterData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(29);
-    if (t == 0) {
+    AuctionByteRow *progressCounterRows = SystemData_GetTable(SYSTEM_DATA_AUCTION_PROGRESS_COUNTER);
+    if (progressCounterRows == 0) {
         return 0;
     }
     if (idx < 0) {
@@ -13,5 +11,5 @@ u8 *Auction_GetProgressCounterData(s32 idx)
     } else if (idx > 9) {
         idx = 9;
     }
-    return t + (idx) * 4;
+    return &progressCounterRows[idx];
 }

@@ -1,34 +1,30 @@
-#include "types.h"
+#include "entry_data.h"
+#include "menu_widget_display_presets.h"
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
-typedef struct {
-    u8 a, b, c;
-} E;
-extern E gMenuWidgetImageStyleMappings[];
-extern u8 *SystemData_GetMenuMessageImageRecord(u32 a);
-extern void UiImage_SetTextureRectIndex(u32 a, u32 b);
-extern void UiImage_SetPaletteIndex(u32 a, u32 b);
+extern void UiImage_SetTextureRectIndex(u32 imageElement, u32 textureRectIndex);
+extern void UiImage_SetPaletteIndex(u32 imageElement, u32 paletteIndex);
 
-void MenuWidget_ApplyImageStyle(u32 a, u32 b, u32 i)
+void MenuWidget_ApplyImageStyle(u32 imageElement, u32 messageImageId, u32 i)
 {
-    E *t;
-    u8 *p;
-    p = SystemData_GetMenuMessageImageRecord(b);
-    if (p == 0) {
+    const MenuWidgetImageStyleMapping *styleMappings;
+    MenuMessageImageRecord *messageImage;
+    messageImage = SystemData_GetMenuMessageImageRecord(messageImageId);
+    if (messageImage == 0) {
         return;
     }
     i = 0;
-    t = gMenuWidgetImageStyleMappings;
+    styleMappings = gMenuWidgetImageStyleMappings;
     goto cond;
 body:
     {
-        E *e = &t[i];
-        if (p[4] == e->a) {
-            UiImage_SetTextureRectIndex(a, e->b);
-            UiImage_SetPaletteIndex(a, e->c);
+        const MenuWidgetImageStyleMapping *styleMapping = &styleMappings[i];
+        if (messageImage->category == styleMapping->category) {
+            UiImage_SetTextureRectIndex(imageElement, styleMapping->textureRectIndex);
+            UiImage_SetPaletteIndex(imageElement, styleMapping->paletteIndex);
         }
     }
     i++;

@@ -1,6 +1,7 @@
-#include "types.h"
-extern void Curve_EvaluateAttachedPositionCore(u8 *a, u8 *b, u8 *c, u32 d);
-void Curve_EvaluateAttachedPosition(u8 *a, u8 *b, u8 *c, u32 d)
+#include "efx_transform_attachment.h"
+
+s32 Curve_EvaluateAttachedPosition(CurveAttachmentDescriptor *descriptor, EfxTransformAttachmentState *transform,
+    EfxAttachmentPositionCache *cache, EfxElementVec4 *positionOut)
 {
-    Curve_EvaluateAttachedPositionCore(a, b, c, d);
+    return Curve_EvaluateAttachedPositionCore(descriptor, transform, cache, positionOut);
 }

@@ -1,11 +1,11 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-void SpriteAnim_SetFogEnabled(u8 *animation, s32 enabled)
+void SpriteAnim_SetFogEnabled(SpriteAnimation *animation, s32 enabled)
 {
-    u32 *animationFlags = (u32 *)(animation + 0x144);
+    u32 *animationFlags = &animation->flags;
     if (enabled != 0) {
-        *animationFlags |= 0x40000;
+        *animationFlags |= SPRITE_ANIMATION_FLAG_FOG;
     } else {
-        *animationFlags &= ~0x40000;
+        *animationFlags &= ~SPRITE_ANIMATION_FLAG_FOG;
     }
 }

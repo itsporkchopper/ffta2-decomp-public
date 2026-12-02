@@ -1,0 +1,62 @@
+#ifndef FFTA2_SYSTEM_DATA_H
+#define FFTA2_SYSTEM_DATA_H
+
+#include "types.h"
+#include "assert_size.h"
+
+/*
+ * SystemData tables: file N of system/rom/sysdata.pak (index
+ * system/rom/sysdata_rom.idx), loaded whole into gSystemDataTables[N].
+ * Layouts, strides and counts: docs/formats/system-data.md.
+ */
+
+enum SystemDataTableId {
+    SYSTEM_DATA_UNIT_TEMPLATE = 0,
+    SYSTEM_DATA_UNIT_TYPE = 1,
+    SYSTEM_DATA_ABILITY_GROUP = 2,
+    SYSTEM_DATA_ABILITY_ENTRY = 3,
+    SYSTEM_DATA_ABILITY = 4,
+    SYSTEM_DATA_ABILITY_VISUAL = 5,
+    SYSTEM_DATA_R_ABILITY = 6,
+    SYSTEM_DATA_P_ABILITY = 7,
+    SYSTEM_DATA_WORLD_MAP_AREA_NODE_RANGE = 8,
+    SYSTEM_DATA_WORLD_MAP_NODE = 9,
+    SYSTEM_DATA_ENTRY_RESOURCE = 10,
+    SYSTEM_DATA_MENU_ENTRY = 11,
+    SYSTEM_DATA_ADJUSTMENT = 12,
+    SYSTEM_DATA_MENU_TEXT_CONTENT = 13,
+    SYSTEM_DATA_MENU_MESSAGE_IMAGE = 14,
+    SYSTEM_DATA_ENTRY_GRID_CELL = 15,
+    SYSTEM_DATA_ITEM = 16,
+    SYSTEM_DATA_SHOP_ITEM = 17,
+    SYSTEM_DATA_EXTENDED_ITEM = 18,
+    SYSTEM_DATA_UNIT_TYPE_REQUIREMENT = 19,
+    SYSTEM_DATA_BIT_RECORD = 20,
+    SYSTEM_DATA_UNIT_FLAG = 21,
+    SYSTEM_DATA_UNIT_STOCK_ITEM = 24,
+    SYSTEM_DATA_SHOP_RECIPE_GROUP = 25,
+    SYSTEM_DATA_ITEM_RECIPE = 26,
+    SYSTEM_DATA_AUCTION_GROUP = 27,
+    SYSTEM_DATA_AUCTION_BIDDER = 28,
+    SYSTEM_DATA_AUCTION_PROGRESS_COUNTER = 29,
+    SYSTEM_DATA_AUCTION_ASSIGNMENT_COUNT_WEIGHTS = 30,
+    SYSTEM_DATA_AUCTION_ACTION_CHOICE = 31,
+    SYSTEM_DATA_AUCTION_ASSIGNMENT_GROUP = 32,
+    SYSTEM_DATA_AUCTION_AREA_REWARD = 33,
+    SYSTEM_DATA_AUCTION_REWARD = 34,
+    SYSTEM_DATA_MESSAGE_INDEX = 35,
+    SYSTEM_DATA_JOB_LABEL = 36,
+    SYSTEM_DATA_UNIT_EVALUATION_COMPARISON = 37,
+    SYSTEM_DATA_CHARA_MAKE_CHOICE_RESULT = 44,
+    SYSTEM_DATA_ITEM_REWARD_SELECTION = 45,
+    SYSTEM_DATA_TABLE_COUNT = 46
+};
+
+void SystemData_LoadInitialTables(void);
+void SystemData_LoadTable(u32 idx, s32 heapMode);
+void SystemData_FreeTable(u32 idx);
+/* NULL while the table is unloaded or its load is still pending. */
+void *SystemData_GetTable(u32 idx);
+BOOL SystemData_PollLoads(void);
+
+#endif

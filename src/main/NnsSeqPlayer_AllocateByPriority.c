@@ -1,21 +1,21 @@
 #include "types.h"
-typedef struct Ch { u8 pad[0x3d]; u8 f3d; } Ch;
+typedef struct NnsSeqPlayerState { u8 pad[0x3d]; u8 priority; } NnsSeqPlayerState;
 extern u8 gNnsSequenceFreeList[];
 extern u8 gNnsSequencePriorityList[];
-extern Ch *NNS_FndGetNextListObject(void *l, Ch *c);
-extern void NNS_FndRemoveListObject(void *l, Ch *c);
-extern void NnsSeqPlayer_InsertPriorityList(Ch *c);
-extern void NnsSeqPlayer_ForceStopSequence(Ch *c);
-Ch *NnsSeqPlayer_AllocateByPriority(s32 pri)
+extern NnsSeqPlayerState *NNS_FndGetNextListObject(void *list, NnsSeqPlayerState *obj);
+extern void NNS_FndRemoveListObject(void *list, NnsSeqPlayerState *obj);
+extern void NnsSeqPlayer_InsertPriorityList(NnsSeqPlayerState *c);
+extern void NnsSeqPlayer_ForceStopSequence(NnsSeqPlayerState *c);
+NnsSeqPlayerState *NnsSeqPlayer_AllocateByPriority(s32 priority)
 {
-    Ch *c = NNS_FndGetNextListObject(gNnsSequenceFreeList, 0);
-    if (c == 0) {
-        c = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
-        if (pri < c->f3d) return 0;
-        NnsSeqPlayer_ForceStopSequence(c);
+    NnsSeqPlayerState *state = NNS_FndGetNextListObject(gNnsSequenceFreeList, 0);
+    if (state == 0) {
+        state = NNS_FndGetNextListObject(gNnsSequencePriorityList, 0);
+        if (priority < state->priority) return 0;
+        NnsSeqPlayer_ForceStopSequence(state);
     }
-    NNS_FndRemoveListObject(gNnsSequenceFreeList, c);
-    c->f3d = pri;
-    NnsSeqPlayer_InsertPriorityList(c);
-    return c;
+    NNS_FndRemoveListObject(gNnsSequenceFreeList, state);
+    state->priority = priority;
+    NnsSeqPlayer_InsertPriorityList(state);
+    return state;
 }

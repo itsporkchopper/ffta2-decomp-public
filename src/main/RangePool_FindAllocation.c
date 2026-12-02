@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct N { struct N *next; u8 p[0xc]; u32 rangeStart; } N;
-typedef struct { u8 p[0xc]; N *allocations; } S;
-N *RangePool_FindAllocation(S *pool, u32 rangeStart)
+typedef struct RangePoolAllocation { struct RangePoolAllocation *next; u8 p[0xc]; u32 rangeStart; } RangePoolAllocation;
+typedef struct { u8 p[0xc]; RangePoolAllocation *allocations; } RangePool;
+RangePoolAllocation *RangePool_FindAllocation(RangePool *pool, u32 rangeStart)
 {
-    N *allocation = pool->allocations;
+    RangePoolAllocation *allocation = pool->allocations;
     goto cond;
 body:
     if (allocation->rangeStart == rangeStart) return allocation;

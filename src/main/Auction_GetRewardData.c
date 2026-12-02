@@ -1,11 +1,9 @@
-#include "types.h"
+#include "auction_data.h"
 
-extern u8 *SystemData_GetTable(u32 id);
-
-u8 *Auction_GetRewardData(s32 idx)
+AuctionRewardTable *Auction_GetRewardData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(34);
-    if (t == 0) {
+    AuctionRewardTable *rewardTables = SystemData_GetTable(SYSTEM_DATA_AUCTION_REWARD);
+    if (rewardTables == 0) {
         return 0;
     }
     if (idx < 0) {
@@ -13,5 +11,5 @@ u8 *Auction_GetRewardData(s32 idx)
     } else if (idx > 7) {
         idx = 7;
     }
-    return t + (idx) * 32;
+    return &rewardTables[idx];
 }

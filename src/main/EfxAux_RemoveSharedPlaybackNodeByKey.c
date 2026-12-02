@@ -1,35 +1,35 @@
 #include "types.h"
 
-typedef struct Node {
+typedef struct EfxAuxTilePlaybackNodeView {
     u32 f0;
-    struct Node *next;
-    u32 f8;
-    u16 fc;
-} Node;
+    struct EfxAuxTilePlaybackNodeView *next;
+    u32 playbackSelector;
+    u16 nodeKey;
+} EfxAuxTilePlaybackNodeView;
 
-extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } gEfxAuxSharedPlaybackHeadAndResource;
+extern struct { u32 p0; u32 p4; EfxAuxTilePlaybackNodeView *p8; u32 pc; } gEfxAuxSharedPlaybackHeadAndResource;
 extern u8 gEfxAuxTilePlaybackHeadAndResource[];
-extern void DList_Remove(Node *, u8 *);
-extern void Mem_FreeAny(Node *);
+extern void DList_Remove(EfxAuxTilePlaybackNodeView *, u8 *);
+extern void Mem_FreeAny(EfxAuxTilePlaybackNodeView *);
 extern void EfxAux_ReleaseTilePlaybackListAndBuffers(void);
 
 void EfxAux_RemoveSharedPlaybackNodeByKey(u32 key)
 {
-    Node *n;
-    Node *nx;
+    EfxAuxTilePlaybackNodeView *node;
+    EfxAuxTilePlaybackNodeView *nextNode;
 
-    n = gEfxAuxSharedPlaybackHeadAndResource.p8;
+    node = gEfxAuxSharedPlaybackHeadAndResource.p8;
     goto c;
 b:
-    nx = n->next;
-    if (n->fc == key) {
-        DList_Remove(n, gEfxAuxTilePlaybackHeadAndResource);
-        Mem_FreeAny(n);
+    nextNode = node->next;
+    if (node->nodeKey == key) {
+        DList_Remove(node, gEfxAuxTilePlaybackHeadAndResource);
+        Mem_FreeAny(node);
         goto e;
     }
-    n = nx;
+    node = nextNode;
 c:
-    if (n != 0) goto b;
+    if (node != 0) goto b;
 e:
     if (gEfxAuxSharedPlaybackHeadAndResource.p8 != 0) return;
     EfxAux_ReleaseTilePlaybackListAndBuffers();

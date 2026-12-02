@@ -1,16 +1,16 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0, f4, f8, fc, f10, f14, f18, f1c;
-} O;
+    u32 prev, next, archive, flags, command, f14, f18, f1c;
+} FsFileState;
 
-void FS_InitFile(O *o)
+void FS_InitFile(FsFileState *file)
 {
-    o->f0 = 0;
-    o->f4 = 0;
-    o->f1c = 0;
-    o->f18 = 0;
-    o->f8 = 0;
-    o->f10 = 0xe;
-    o->fc = 0;
+    file->prev = 0;
+    file->next = 0;
+    file->f1c = 0;
+    file->f18 = 0;
+    file->archive = 0;
+    file->command = 0xe;
+    file->flags = 0;
 }

@@ -1,18 +1,15 @@
-#include "types.h"
+#include "menu_widget_grid.h"
 
-typedef struct E { u16 id; u8 m; u8 lo : 4; } E;
-typedef struct S { u8 pad[0x88]; E e[400]; } S;
-
-s32 MenuWidget_FindEntryGridCellIndex(S *s, u32 id)
+s32 MenuWidget_FindEntryGridCellIndex(MenuWidgetEntryGrid *grid, u32 entryId)
 {
     s32 i;
-    if (s == 0) return -1;
+    if (grid == 0) return -1;
     i = 0;
     goto cond;
 body:
-    if (id == s->e[i].id) return i;
+    if (entryId == grid->cells[i].entryId) return i;
     i++;
 cond:
-    if (i < 400) goto body;
+    if (i < MENU_WIDGET_ENTRY_GRID_CELL_COUNT) goto body;
     return -1;
 }

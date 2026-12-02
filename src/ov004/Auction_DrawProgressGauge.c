@@ -1,7 +1,7 @@
-#include "types.h"
+#include "auction_state.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-extern u8 *gAuction[];
+extern AuctionControl gAuction;
 extern s32 _s32_div_f(s32 dividend, s32 divisor);
 extern u16 UiColor_Get(u32 colorIndex);
 extern void Auction_BlendPackedColors(u16 *firstColors, u16 *secondColors, u16 *colorsOut, s32 secondColorWeightQ8, s32 byteCount);
@@ -20,23 +20,23 @@ void Auction_DrawProgressGauge(u8 *window)
     u16 gaugeColorBgr555, endColorBgr555, startColorBgr555;
     AuctionProgressGaugeQuadParameters drawParameters;
     s32 gaugeWidth, gaugeX, r6, thresholdIntervalSpan;
-    u8 *auctionRuntime;
+    AuctionRuntime *auctionRuntime;
     s32 progressThresholdIndex;
 
-    auctionRuntime = gAuction[2];
-    if (*(u32 *)(auctionRuntime + 0x50) == 0) return;
-    r6 = *(s32 *)(auctionRuntime + 0x60);
-    gaugeWidth = _s32_div_f((s32)((u32)r6 * 0xd1), *(s32 *)(auctionRuntime + 0x64));
+    auctionRuntime = gAuction.runtime;
+    if (auctionRuntime->textures[4] == 0) return;
+    r6 = auctionRuntime->progressCounter;
+    gaugeWidth = _s32_div_f((s32)((u32)r6 * 0xd1), auctionRuntime->roundLength);
     if (gaugeWidth == 0) return;
-    auctionRuntime = gAuction[2];
+    auctionRuntime = gAuction.runtime;
     if (gaugeWidth > 0xd1) gaugeWidth = 0xd1;
-    progressThresholdIndex = *(s8 *)(auctionRuntime + 0x96d);
-    gaugeX = *(s32 *)(auctionRuntime + 0x9a4);
+    progressThresholdIndex = auctionRuntime->progressThresholdIndex;
+    gaugeX = auctionRuntime->gaugeX;
     if (progressThresholdIndex == 0) {
-        thresholdIntervalSpan = *(s32 *)(auctionRuntime + 0xf0);
+        thresholdIntervalSpan = auctionRuntime->roundTickThresholds[0];
     } else {
-        s32 previousThreshold = *(s32 *)(auctionRuntime + (progressThresholdIndex - 1) * 4 + 0xf0);
-        s32 currentThreshold = *(s32 *)(auctionRuntime + progressThresholdIndex * 4 + 0xf0);
+        s32 previousThreshold = auctionRuntime->roundTickThresholds[progressThresholdIndex - 1];
+        s32 currentThreshold = auctionRuntime->roundTickThresholds[progressThresholdIndex];
         r6 = (s32)((u32)r6 - (u32)previousThreshold);
         thresholdIntervalSpan = (s32)((u32)currentThreshold - (u32)previousThreshold);
     }
@@ -48,7 +48,7 @@ void Auction_DrawProgressGauge(u8 *window)
     MI_CpuFill8(&drawParameters, 0, 0x20);
     {
         u16 one;
-        s32 m;
+        s32 fullIntensity;
         s32 textureStartS;
         s32 textureStartT;
         s32 depthValue;
@@ -57,17 +57,17 @@ void Auction_DrawProgressGauge(u8 *window)
         u16 quadColorBgr555;
         s32 quadY;
         textureStartS = 10;
-        m = 0x1f;
+        fullIntensity = 0x1f;
         quadWidth = gaugeWidth + 1;
         drawParameters.textureStartS = textureStartS;
         quadHeight = (u32)r6 * 2 + 4;
-        drawParameters.polygonAlpha = m;
+        drawParameters.polygonAlpha = fullIntensity;
         quadY = 0xb5u - (u32)r6;
         textureStartT = 5;
         depthValue = 0;
         drawParameters.textureStartT = textureStartT;
         one = 1;
-        drawParameters.colorIntensity = m;
+        drawParameters.colorIntensity = fullIntensity;
         drawParameters.width = quadWidth;
         quadColorBgr555 = gaugeColorBgr555;
         drawParameters.textureWidth = one;
@@ -79,5 +79,5 @@ void Auction_DrawProgressGauge(u8 *window)
         drawParameters.polygonId = one;
         drawParameters.colorBgr555 = quadColorBgr555;
     }
-    UiTexture_DrawTexturedQuad(*(u32 *)(gAuction[2] + 0x50), &drawParameters, *(u32 *)(window + 0x44), 1);
+    UiTexture_DrawTexturedQuad(gAuction.runtime->textures[4], &drawParameters, *(u32 *)(window + 0x44), 1);
 }

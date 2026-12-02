@@ -1,46 +1,46 @@
 #include "types.h"
 
-typedef struct { u32 f0; u32 f4; u8 b8; u8 pad9; u16 ha; u16 hc; u8 pade[0xe]; void *f1c; } Ar;
-typedef struct { u8 b0; void *f4; s32 f8; u16 hc; u8 be; u8 bf; Ar *f10; } E;
+typedef struct { u32 nodeResourcePathFormatAddress; u32 entryResourcePathFormatAddress; u8 textEntryCount; u8 pad9; u16 messageId; u16 nodeId; u8 pade[0xe]; void *requestOwner; } UiEntryTitleDisplayRequestParametersView;
+typedef struct { u8 requestSlotIndex; void *createRequestCallback; s32 inlineCreationParameterWord; u16 drawPriorityOffset; u8 displayControlByte; u8 bf; UiEntryTitleDisplayRequestParametersView *requestCreationData; } UiEntryTitleCreateRequestCommandView;
 typedef struct {
     u8 pad[0xb4];
-    s32 fb4;
+    s32 sceneResourceEntryId;
     u8 pad2[0xc0];
-    E e;
-    Ar ar;
-} O;
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; } D;
-extern D gUiWindowSharedTextChoiceAndSequenceStorage;
+    UiEntryTitleCreateRequestCommandView resourceRequestCommand;
+    UiEntryTitleDisplayRequestParametersView displayRequestParameters;
+} UiEntryTitleSequenceWindowView;
+typedef struct { u32 f0; u32 f4; u32 nodeResourcePathFormatAddress; u32 entryResourcePathFormatAddress; } UiEntryTitleResourceFormatsPrefixView;
+extern UiEntryTitleResourceFormatsPrefixView gUiWindowSharedTextChoiceAndSequenceStorage;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void UiSequence_SetCommandBuffer(O *, void *, s32);
-extern void UiSequence_AppendCommand(O *, s32, void *);
-extern void UiObj_SetRect(O *, s32, s32, s32, s32);
-extern void UiObj_ShowTree(O *);
+extern void UiSequence_SetCommandBuffer(UiEntryTitleSequenceWindowView *, void *, s32);
+extern void UiSequence_AppendCommand(UiEntryTitleSequenceWindowView *, s32, void *);
+extern void UiObj_SetRect(UiEntryTitleSequenceWindowView *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(UiEntryTitleSequenceWindowView *);
 extern void UiWindow_CreateAndOpenResourceRequestDisplay(void);
 
-void UiWindow_BuildEntryTitleSequence(O *o)
+void UiWindow_BuildEntryTitleSequence(UiEntryTitleSequenceWindowView *sequenceWindow)
 {
-    Ar *a = &o->ar;
-    E *e;
-    MI_CpuFill8(a, 0, 0x20);
-    a->f0 = gUiWindowSharedTextChoiceAndSequenceStorage.f8;
-    a->f4 = gUiWindowSharedTextChoiceAndSequenceStorage.fc;
-    a->b8 = 1;
-    a->ha = o->fb4 + 0x1770;
-    a->hc = 0x1b;
-    a->f1c = o;
-    o->e.b0 = 0;
-    e = &o->e;
-    e->f4 = UiWindow_CreateAndOpenResourceRequestDisplay;
-    e->f8 = 0;
-    e->hc = 0;
-    e->be = 0x20;
-    e->bf = 0;
-    e->f10 = a;
-    UiSequence_SetCommandBuffer(o, (u8 *)o + 0xb8, 0x18);
-    UiSequence_AppendCommand(o, 0xb, &o->e);
-    UiSequence_AppendCommand(o, 0xd, 0);
-    UiSequence_AppendCommand(o, 0xa, 0);
-    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-    UiObj_ShowTree(o);
+    UiEntryTitleDisplayRequestParametersView *displayRequestParameters = &sequenceWindow->displayRequestParameters;
+    UiEntryTitleCreateRequestCommandView *createRequestCommand;
+    MI_CpuFill8(displayRequestParameters, 0, 0x20);
+    displayRequestParameters->nodeResourcePathFormatAddress = gUiWindowSharedTextChoiceAndSequenceStorage.nodeResourcePathFormatAddress;
+    displayRequestParameters->entryResourcePathFormatAddress = gUiWindowSharedTextChoiceAndSequenceStorage.entryResourcePathFormatAddress;
+    displayRequestParameters->textEntryCount = 1;
+    displayRequestParameters->messageId = sequenceWindow->sceneResourceEntryId + 0x1770;
+    displayRequestParameters->nodeId = 0x1b;
+    displayRequestParameters->requestOwner = sequenceWindow;
+    sequenceWindow->resourceRequestCommand.requestSlotIndex = 0;
+    createRequestCommand = &sequenceWindow->resourceRequestCommand;
+    createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenResourceRequestDisplay;
+    createRequestCommand->inlineCreationParameterWord = 0;
+    createRequestCommand->drawPriorityOffset = 0;
+    createRequestCommand->displayControlByte = 0x20;
+    createRequestCommand->bf = 0;
+    createRequestCommand->requestCreationData = displayRequestParameters;
+    UiSequence_SetCommandBuffer(sequenceWindow, (u8 *)sequenceWindow + 0xb8, 0x18);
+    UiSequence_AppendCommand(sequenceWindow, 0xb, &sequenceWindow->resourceRequestCommand);
+    UiSequence_AppendCommand(sequenceWindow, 0xd, 0);
+    UiSequence_AppendCommand(sequenceWindow, 0xa, 0);
+    UiObj_SetRect(sequenceWindow, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(sequenceWindow);
 }

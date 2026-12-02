@@ -1,16 +1,16 @@
 #include "types.h"
-typedef struct { u8 p[7]; s8 n; s16 q[6]; } Q;
-extern Q *SaveData_GetEventState(void);
+#include "save_data.h"
+extern SaveEventState *SaveData_GetEventState(void);
 void EventScript_PopQueuedScript(void)
 {
-    Q *q = SaveData_GetEventState();
+    SaveEventState *savedEventState = SaveData_GetEventState();
     s32 i = 0;
     goto c;
 b:
-    q->q[i] = q->q[i + 1];
+    savedEventState->queuedScriptIds[i] = savedEventState->queuedScriptIds[i + 1];
     i++;
 c:
-    if (i < q->n - 1) goto b;
-    q->n = q->n - 1;
-    q->q[q->n] = 0;
+    if (i < savedEventState->queueCount - 1) goto b;
+    savedEventState->queueCount = savedEventState->queueCount - 1;
+    savedEventState->queuedScriptIds[savedEventState->queueCount] = 0;
 }

@@ -1,11 +1,11 @@
-#include "types.h"
+#include "scene3d_environment_command.h"
+
 typedef struct { s32 weatherTextureReadPending : 1; } Scene3DCommandStreamTextureReadFlagView;
 typedef struct { u8 p[0x40]; Scene3DCommandStreamTextureReadFlagView textureReadFlags; } Scene3DCommandStreamContextPrefixView;
-extern void Scene3D_InitEnvironmentCommandReader();
-extern u32 Scene3D_ExecuteEnvironmentCommand(Scene3DCommandStreamContextPrefixView *environmentContext, void *commandReader);
-u32 Scene3D_ProcessEnvironmentCommandStream(Scene3DCommandStreamContextPrefixView *environmentContext, u32 commandDataAddress, u32 *commandReader)
+
+u32 Scene3D_ProcessEnvironmentCommandStream(EnvironmentCommandContextPrefix *environmentContext, u32 commandDataAddress, Scene3DCommandReader *commandReader)
 {
-    if (*commandReader == 0) {
+    if (commandReader->commandDataAddress == 0) {
         Scene3D_InitEnvironmentCommandReader(commandReader, commandDataAddress);
     }
     do {

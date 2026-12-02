@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 nodeResourcePathFormatAddress; u32 entryResourcePathFormatAddress; u8 textEntryCount; u8 pad9; u16 messageId; u16 nodeId; u8 pade[0xe]; void *requestOwner; } UiBattleStartDisplayRequestParametersView;
-typedef struct { u8 requestSlotIndex; void *createRequestCallback; s32 f8; u16 drawPriorityOffset; u8 displayControlByte; u8 bf; UiBattleStartDisplayRequestParametersView *requestParameters; } UiBattleStartCreateRequestCommandView;
+typedef struct { u8 requestSlotIndex; void *createRequestCallback; s32 inlineCreationParameterWord; u16 drawPriorityOffset; u8 displayControlByte; u8 bf; UiBattleStartDisplayRequestParametersView *requestParameters; } UiBattleStartCreateRequestCommandView;
 typedef struct {
     u8 pad[0xb4];
     u8 pad2[0xc8];
@@ -37,7 +37,7 @@ void UiWindow_BuildBattleStartBannerSequence(UiBattleStartBannerSequenceWindowVi
     displayRequestParameters->requestOwner = sequenceWindow;
     sequenceWindow->resourceRequestCommand.requestSlotIndex = 0;
     createRequestCommand->createRequestCallback = UiWindow_CreateAndOpenResourceRequestDisplay;
-    createRequestCommand->f8 = 0;
+    createRequestCommand->inlineCreationParameterWord = 0;
     createRequestCommand->drawPriorityOffset = 0;
     createRequestCommand->displayControlByte = 0x20;
     createRequestCommand->bf = 0;

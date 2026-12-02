@@ -1,6 +1,6 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-BOOL SpriteAnim_ArePaletteUpdatesEnabled(u8 *o)
+BOOL SpriteAnim_ArePaletteUpdatesEnabled(SpriteAnimation *animation)
 {
-    return (*(u32 *)(o + 0x144) & 0x20000) == 0;
+    return (animation->flags & SPRITE_ANIMATION_FLAG_NO_PALETTE_UPDATES) == 0;
 }

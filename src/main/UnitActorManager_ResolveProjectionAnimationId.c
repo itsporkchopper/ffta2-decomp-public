@@ -1,13 +1,13 @@
 #include "types.h"
 
-u32 UnitActorManager_ResolveProjectionAnimationId(u32 a, u32 b)
+u32 UnitActorManager_ResolveProjectionAnimationId(u32 animationId, u32 projectionIndex)
 {
-    if (a != 1) return a;
-    switch (b) {
+    if (animationId != 1) return animationId;
+    switch (projectionIndex) {
     case 2:
         return 0x23;
     case 4:
         return 0x24;
     }
-    return a;
+    return animationId;
 }

@@ -1,14 +1,12 @@
 #include "types.h"
 
-typedef struct L { struct L *prev; struct L *next; u8 pad[8]; s32 compoundKey; } L;
-typedef struct G { L *f0; L *head; L *tail; } G;
-extern G *gEfxCurrentNodeContext;
-extern void EfxNode_Release(L *l);
+#include "efx_node.h"
+extern void EfxNode_Release(EfxNode *node);
 
 void EfxNode_ReleaseBySerial(s32 serial)
 {
-    L *node = gEfxCurrentNodeContext->head;
-    L *nextNode;
+    EfxNode *node = gEfxCurrentNodeContext->head;
+    EfxNode *nextNode;
     goto c;
 b:
     nextNode = node->next;

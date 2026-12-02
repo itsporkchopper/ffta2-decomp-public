@@ -1,29 +1,29 @@
-#include "types.h"
+#include "efx_resource_node.h"
 
-typedef struct {
-    u32 f0, f4, f8;
-    s16 fc;
-    s8 fe, ff;
-    u8 f10;
+typedef struct EfxOamSpriteResourceView {
+    u32 nextResourceAddress, previousResourceAddress, f8;
+    s16 resourceKeyId;
+    s8 resourceKind, resourceId;
+    u8 frameCount;
     u8 pad[3];
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    s32 f20;
-} S;
+    u32 frames;
+    u32 graphicsByteCount;
+    u32 graphicsStagingBuffer;
+    s32 graphicsDestinationAddress;
+} EfxOamSpriteResourceView;
 
-extern void Efx_ReleaseOamSpriteResourcePayload(S *s);
+extern void Efx_ReleaseOamSpriteResourcePayload(EfxOamSpriteResourceView *resource);
 
-void Efx_InitializeOamSpriteResourceDescriptor(S *s, S *src)
+void Efx_InitializeOamSpriteResourceDescriptor(EfxOamSpriteResourceView *oamSpriteResource, EfxResourceKey *resourceKey)
 {
-    s->f0 = 0;
-    s->f4 = 0;
-    s->f8 = 0;
-    s->fc = *(s16 *)src;
-    s->fe = ((s8 *)src)[2];
-    s->ff = ((s8 *)src)[3];
-    s->f14 = 0;
-    s->f1c = 0;
-    s->f20 = -1;
-    Efx_ReleaseOamSpriteResourcePayload(s);
+    oamSpriteResource->nextResourceAddress = 0;
+    oamSpriteResource->previousResourceAddress = 0;
+    oamSpriteResource->f8 = 0;
+    oamSpriteResource->resourceKeyId = resourceKey->resourceKeyId;
+    oamSpriteResource->resourceKind = resourceKey->resourceKind;
+    oamSpriteResource->resourceId = resourceKey->resourceId;
+    oamSpriteResource->frames = 0;
+    oamSpriteResource->graphicsStagingBuffer = 0;
+    oamSpriteResource->graphicsDestinationAddress = -1;
+    Efx_ReleaseOamSpriteResourcePayload(oamSpriteResource);
 }

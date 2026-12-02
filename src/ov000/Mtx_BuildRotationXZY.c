@@ -9,42 +9,42 @@ static inline s32 fxw(s64 a, s64 b)
 {
     return (s32)((a * b + 0x800) >> 12);
 }
-extern s16 gFxSinCosFirstQuadrantView[];
+extern const s16 gFxSinCosTable[];
 
-s32 *Mtx_BuildRotationXZY(u32 *ang, s32 *m)
+s32 *Mtx_BuildRotationXZY(u32 *angles, s32 *matrix)
 {
-    s32 sA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2];
-    s32 sB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2];
-    s32 sC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2];
-    s32 cA = gFxSinCosFirstQuadrantView[((u16)ang[0] >> 4) * 2 + 1];
-    s32 cB = gFxSinCosFirstQuadrantView[((u16)ang[1] >> 4) * 2 + 1];
-    s32 cC = gFxSinCosFirstQuadrantView[((u16)ang[2] >> 4) * 2 + 1];
+    s32 sinAngle0 = gFxSinCosTable[((u16)angles[0] >> 4) * 2];
+    s32 sinAngle1 = gFxSinCosTable[((u16)angles[1] >> 4) * 2];
+    s32 sinAngle2 = gFxSinCosTable[((u16)angles[2] >> 4) * 2];
+    s32 cosAngle0 = gFxSinCosTable[((u16)angles[0] >> 4) * 2 + 1];
+    s32 cosAngle1 = gFxSinCosTable[((u16)angles[1] >> 4) * 2 + 1];
+    s32 cosAngle2 = gFxSinCosTable[((u16)angles[2] >> 4) * 2 + 1];
     s32 P, T, n, q;
     s32 zero = 0;
-    m[0] = fxm(cB, cC);
-    m[1] = sC;
-    n = fxm(sB, cC);
-    m[2] = -n;
-    P = fxm(sC, cA);
-    m[3] = zero;
-    q = fxm(sA, sB);
+    matrix[0] = fxm(cosAngle1, cosAngle2);
+    matrix[1] = sinAngle2;
+    n = fxm(sinAngle1, cosAngle2);
+    matrix[2] = -n;
+    P = fxm(sinAngle2, cosAngle0);
+    matrix[3] = zero;
+    q = fxm(sinAngle0, sinAngle1);
     {
-        s64 cCw = cC, sBw = sB, cAw = cA, sCw = sC, sAw = sA, cBw = cB, Pw = P;
-        m[4] = q - fxw(Pw, cBw);
-        m[5] = fxw(cAw, cCw);
-        m[6] = fxw(Pw, sBw) + fxw(sAw, cBw);
-        m[7] = zero;
+        s64 cCw = cosAngle2, sBw = sinAngle1, cAw = cosAngle0, sCw = sinAngle2, sAw = sinAngle0, cBw = cosAngle1, Pw = P;
+        matrix[4] = q - fxw(Pw, cBw);
+        matrix[5] = fxw(cAw, cCw);
+        matrix[6] = fxw(Pw, sBw) + fxw(sAw, cBw);
+        matrix[7] = zero;
         T = fxw(sAw, sCw);
-        m[8] = fxw(T, cBw) + fxw(sBw, cAw);
+        matrix[8] = fxw(T, cBw) + fxw(sBw, cAw);
         n = fxw(sAw, cCw);
-        m[9] = -n;
+        matrix[9] = -n;
         q = fxw(cAw, cBw);
-        m[10] = q - fxw(T, sBw);
-        m[11] = zero;
-        m[12] = zero;
-        m[13] = zero;
-        m[14] = 0;
-        m[15] = 0x1000;
+        matrix[10] = q - fxw(T, sBw);
+        matrix[11] = zero;
+        matrix[12] = zero;
+        matrix[13] = zero;
+        matrix[14] = 0;
+        matrix[15] = 0x1000;
     }
-    return m;
+    return matrix;
 }

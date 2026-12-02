@@ -1,21 +1,20 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_propagation off
-typedef struct { u8 a, b, c, d; } E;
-typedef struct { u8 pad[0x1100c]; E e[1]; } G;
-extern G *gBattleCurrentUnitAiRuntime;
-extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference(u16 *a, u16 *b);
-extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscending(u16 *a, u16 *b);
-extern s32 Array_CompareGridIndicesByRandomKey(u16 *a, u16 *b);
-s32 Array_CompareGridIndicesByEvaluationDescending(u16 *a, u16 *b)
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference(void *left, void *right);
+extern s32 Array_CompareGridIndicesByPrimaryInfluenceAscending(void *left, void *right);
+extern s32 Array_CompareGridIndicesByRandomKey(void *left, void *right);
+s32 Array_CompareGridIndicesByEvaluationDescending(void *left, void *right)
 {
-    E *pa = &gBattleCurrentUnitAiRuntime->e[*a];
-    E *pb = &gBattleCurrentUnitAiRuntime->e[*b];
-    s32 r;
-    if (pa->c > pb->c) return -1;
-    if (pa->c < pb->c) return 1;
-    r = Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference(a, b);
-    if (r != 0) return r;
-    r = Array_CompareGridIndicesByPrimaryInfluenceAscending(a, b);
-    if (r != 0) return r;
-    return Array_CompareGridIndicesByRandomKey(a, b);
+    u16 *leftIndexPtr = left;
+    u16 *rightIndexPtr = right;
+    UnitAiGridCell *leftRecord = &gBattleCurrentUnitAiRuntime[0]->gridCells[*leftIndexPtr];
+    UnitAiGridCell *rightRecord = &gBattleCurrentUnitAiRuntime[0]->gridCells[*rightIndexPtr];
+    s32 tieBreakResult;
+    if (leftRecord->targetTileScore > rightRecord->targetTileScore) return -1;
+    if (leftRecord->targetTileScore < rightRecord->targetTileScore) return 1;
+    tieBreakResult = Array_CompareGridIndicesByPrimaryInfluenceAscendingViaDifference(leftIndexPtr, rightIndexPtr);
+    if (tieBreakResult != 0) return tieBreakResult;
+    tieBreakResult = Array_CompareGridIndicesByPrimaryInfluenceAscending(leftIndexPtr, rightIndexPtr);
+    if (tieBreakResult != 0) return tieBreakResult;
+    return Array_CompareGridIndicesByRandomKey(leftIndexPtr, rightIndexPtr);
 }

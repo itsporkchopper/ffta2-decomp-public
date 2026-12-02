@@ -5,24 +5,24 @@
 extern void Msg_GetString(u32, s32 *, s32 *);
 extern u32 Msg_MeasureMaxLineWidth(u32, s32);
 
-u8 UiWindow_CalculateConsecutiveMessageWidth(u16 id, s32 n)
+u8 UiWindow_CalculateConsecutiveMessageWidth(u16 firstMessageId, s32 messageCount)
 {
     s32 i;
-    u32 mx;
+    u32 maxLineWidth;
     s32 a, b;
-    u32 v;
+    u32 lineWidth;
 
-    i = mx = 0;
+    i = maxLineWidth = 0;
     goto cond;
 body:
-    Msg_GetString(id, &a, &b);
-    v = Msg_MeasureMaxLineWidth(id, b);
-    if (v > mx) mx = v;
+    Msg_GetString(firstMessageId, &a, &b);
+    lineWidth = Msg_MeasureMaxLineWidth(firstMessageId, b);
+    if (lineWidth > maxLineWidth) maxLineWidth = lineWidth;
     i++;
-    id = id + 1;
+    firstMessageId = firstMessageId + 1;
 cond:
-    if (i < n) goto body;
-    mx = (u16)(mx + 12);
-    if (mx > 0xff) mx = 0xff;
-    return mx;
+    if (i < messageCount) goto body;
+    maxLineWidth = (u16)(maxLineWidth + 12);
+    if (maxLineWidth > 0xff) maxLineWidth = 0xff;
+    return maxLineWidth;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void ItemMenu_ReleaseListResources(u32 a, s32 b);
+extern void ItemMenu_ReleaseListResources(u32 task, s32 b);
 extern void ItemMenu_ResetEquipmentItemState(void);
 extern void Overlay_UnloadCurrent(void);
-extern void EventScript_StartQueuedModeScript(s32 a);
+extern void EventScript_StartQueuedModeScript(s32 mode);
 
 void Shop_ExitToQueuedSceneScript(u8 *self)
 {

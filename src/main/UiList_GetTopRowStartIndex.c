@@ -1,6 +1,6 @@
-#include "types.h"
+#include "ui_list.h"
 
-s32 UiList_GetTopRowStartIndex(u8 *o)
+s32 UiList_GetTopRowStartIndex(UiList *list)
 {
-    return *(s16 *)(o + 0x9e) * *(s16 *)(o + 0xa6);
+    return list->columnCount * list->scrollRow;
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 Unit_GetProperty(void *w, s32 k);
-extern s32 Unit_GetBattleSlotProperty(void *w, s32 k);
-extern s32 Unit_GetEventTemplateProperty(void *w, s32 k);
+extern u32 Unit_GetProperty(void *unit, s32 k);
+extern s32 Unit_GetBattleSlotProperty(void *unit, s32 k);
+extern s32 Unit_GetEventTemplateProperty(void *unit, s32 k);
 extern u16 Ability_GetInventoryItemId(s32 n);
 
 static inline BOOL isz(void *unit)

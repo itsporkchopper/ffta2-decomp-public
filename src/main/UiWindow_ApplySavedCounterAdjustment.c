@@ -1,63 +1,63 @@
-#include "types.h"
+#include "save_data.h"
 
 extern u8 *SaveData_GetUnitRosterBase(void);
-extern void SaveData_AdjustByteCounterZero(s32 v);
-extern void SaveData_AdjustByteCounterOne(s32 v);
-extern void SaveData_AdjustByteCounterTwo(s32 v);
-extern void SaveData_AdjustByteCounterThree(s32 v);
+extern void SaveData_AdjustByteCounterZero(s32 counterDelta);
+extern void SaveData_AdjustByteCounterOne(s32 counterDelta);
+extern void SaveData_AdjustByteCounterTwo(s32 counterDelta);
+extern void SaveData_AdjustByteCounterThree(s32 counterDelta);
 
-void UiWindow_ApplySavedCounterAdjustment(u8 *self, u32 idx)
+void UiWindow_ApplySavedCounterAdjustment(u8 *adjustmentRecord, u32 counterIndex)
 {
-    u8 a;
-    u8 b;
-    s32 r;
-    u32 v;
+    u8 adjustMode;
+    u8 operand;
+    s32 counterDelta;
+    u32 currentCounterValue;
 
-    switch (idx) {
+    switch (counterIndex) {
     case 0:
-        a = self[0xb];
-        b = self[0xc];
-        v = SaveData_GetUnitRosterBase()[0x25e4];
+        adjustMode = adjustmentRecord[0xb];
+        operand = adjustmentRecord[0xc];
+        currentCounterValue = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[0];
         break;
     case 1:
-        a = self[0xd];
-        b = self[0xe];
-        v = SaveData_GetUnitRosterBase()[0x25e5];
+        adjustMode = adjustmentRecord[0xd];
+        operand = adjustmentRecord[0xe];
+        currentCounterValue = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[1];
         break;
     case 2:
-        a = self[0xf];
-        b = self[0x10];
-        v = SaveData_GetUnitRosterBase()[0x25e6];
+        adjustMode = adjustmentRecord[0xf];
+        operand = adjustmentRecord[0x10];
+        currentCounterValue = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[2];
         break;
     case 3:
-        a = self[0x11];
-        b = self[0x12];
-        v = SaveData_GetUnitRosterBase()[0x25e7];
+        adjustMode = adjustmentRecord[0x11];
+        operand = adjustmentRecord[0x12];
+        currentCounterValue = SAVE_MAIN_BLOCK_FROM_ROSTER(SaveData_GetUnitRosterBase())->byteCounters[3];
         break;
     }
-    switch (a) {
+    switch (adjustMode) {
     case 0:
-        r = b - v;
+        counterDelta = operand - currentCounterValue;
         break;
     case 1:
-        r = b;
+        counterDelta = operand;
         break;
     case 2:
-        r = -b;
+        counterDelta = -operand;
         break;
     }
-    switch (idx) {
+    switch (counterIndex) {
     case 0:
-        SaveData_AdjustByteCounterZero(r);
+        SaveData_AdjustByteCounterZero(counterDelta);
         break;
     case 1:
-        SaveData_AdjustByteCounterOne(r);
+        SaveData_AdjustByteCounterOne(counterDelta);
         break;
     case 2:
-        SaveData_AdjustByteCounterTwo(r);
+        SaveData_AdjustByteCounterTwo(counterDelta);
         break;
     case 3:
-        SaveData_AdjustByteCounterThree(r);
+        SaveData_AdjustByteCounterThree(counterDelta);
         break;
     }
 }

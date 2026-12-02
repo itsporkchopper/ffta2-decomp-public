@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetMainBlock(void);
+#include "save_data.h"
+extern SaveMainBlock *SaveData_GetMainBlock(void);
 u8 *UnitRoster_GetArray(void)
 {
-    return SaveData_GetMainBlock() + 0x80;
+    return (u8 *)SaveData_GetMainBlock()->roster;
 }

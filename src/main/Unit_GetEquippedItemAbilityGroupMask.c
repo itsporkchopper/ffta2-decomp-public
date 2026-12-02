@@ -1,27 +1,27 @@
-#include "types.h"
-extern u32 Unit_GetProperty(u8 *o, u32 m);
-extern u8 *ItemData_GetRecord(u32 h);
-static inline BOOL z(u8 *o) {
-    return Unit_GetProperty(o, 6) == 0;
+#include "item_data.h"
+#include "unit.h"
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+static inline BOOL z(Unit *unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(u8 *o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(Unit *unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 #pragma opt_strength_reduction off
-u32 Unit_GetEquippedItemAbilityGroupMask(u8 *o) {
+u32 Unit_GetEquippedItemAbilityGroupMask(Unit *unit) {
     s32 i;
     u32 mask;
-    u32 h;
-    u32 v;
+    u32 itemId;
+    u32 itemValue12;
     mask = 0;
-    if (z(o) || has(o, 0x20)) return 0;
+    if (z(unit) || has(unit, 0x20)) return 0;
     i = 0;
     goto cond;
 body:
-    h = ((u16 *)(o + 0x44))[i];
-    if (h != 0) {
-        v = ItemData_GetRecord(h)[0x12];
-        if (v >= 0x45 && v <= 0x51) mask |= (u16)(1 << (v - 0x45));
+    itemId = unit->equippedItemIds[i];
+    if (itemId != 0) {
+        itemValue12 = ItemData_GetRecord(itemId)->unk_12;
+        if (itemValue12 >= 0x45 && itemValue12 <= 0x51) mask |= (u16)(1 << (itemValue12 - 0x45));
     }
     i++;
 cond:

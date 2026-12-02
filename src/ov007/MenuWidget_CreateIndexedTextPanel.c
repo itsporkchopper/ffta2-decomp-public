@@ -1,16 +1,16 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 extern void MenuWidget_HandleIndexedTextPanelMessage();
-extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
 
-typedef struct { u8 a; } A;
-typedef struct { u32 x; void *p; u32 y; } B;
+typedef struct { u8 viewId; } MenuWidgetIndexedTextPanelInitArgs;
+typedef struct { u32 x; void *initArgs; u32 y; } MenuWidgetIndexedTextPanelCreateMessage;
 
-u32 MenuWidget_CreateIndexedTextPanel(u8 a)
+MenuWidgetIndexedTextPanel *MenuWidget_CreateIndexedTextPanel(u8 viewId)
 {
-    A s;
-    B t;
-    s.a = a;
-    t.p = &s;
-    return UiObj_Create(0, 0x88, MenuWidget_HandleIndexedTextPanelMessage, &t);
+    MenuWidgetIndexedTextPanelInitArgs initArgs;
+    MenuWidgetIndexedTextPanelCreateMessage createMessage;
+    initArgs.viewId = viewId;
+    createMessage.initArgs = &initArgs;
+    return UiObj_Create(0, sizeof(MenuWidgetIndexedTextPanel), MenuWidget_HandleIndexedTextPanelMessage, &createMessage);
 }

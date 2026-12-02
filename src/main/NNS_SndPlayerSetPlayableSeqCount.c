@@ -1,14 +1,14 @@
 #include "types.h"
 
 typedef struct {
-    u32 f0;
+    u32 playableSeqCount;
     u32 f4;
     u8 pad[0x1c];
-} E;
+} PlayerEntry;
 
-extern E gNnsPlayerPlayableSequenceCountView[];
+extern PlayerEntry gNnsPlayerPlayableSequenceCountView[];
 
-void NNS_SndPlayerSetPlayableSeqCount(u32 i, u32 v)
+void NNS_SndPlayerSetPlayableSeqCount(u32 playerIndex, u32 playableSeqCount)
 {
-    gNnsPlayerPlayableSequenceCountView[i].f0 = (u16)v;
+    gNnsPlayerPlayableSequenceCountView[playerIndex].playableSeqCount = (u16)playableSeqCount;
 }

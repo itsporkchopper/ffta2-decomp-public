@@ -1,6 +1,8 @@
 #include "types.h"
 
-extern const double gMslSignedZeros[2];
+const double gMslSignedZeros[2] = {
+    0.0, -0.0,
+};
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))

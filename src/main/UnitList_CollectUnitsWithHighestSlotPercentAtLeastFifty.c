@@ -1,56 +1,56 @@
-#include "types.h"
-extern u8 *BattleSlot_GetArray(void);
-extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
-extern u32 Unit_GetProperty(u32 o, u32 m);
-extern s32 Unit_GetBattleSlotProperty(u32 o, u32 k);
+#include "battle_slot.h"
+extern BattleSlot *BattleSlot_GetArray(void);
+extern u32 BattleSlot_GetProperty(BattleSlot *battleSlot, u32 propertyId);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
+extern s32 Unit_GetBattleSlotProperty(u32 unit, u32 propertyId);
 extern void MI_CpuFill8(void *, u32, u32);
-static inline BOOL z(u32 o) {
-    return Unit_GetProperty(o, 6) == 0;
+static inline BOOL z(u32 unit) {
+    return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(u32 o, u32 m) {
-    return (Unit_GetProperty(o, 8) & m) != 0;
+static inline BOOL has(u32 unit, u32 flagMask) {
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 UnitList_CollectUnitsWithHighestSlotPercentAtLeastFifty(u32 *out, s32 max) {
-    u32 arr[12];
-    s32 f;
-    u8 *p;
-    u32 o;
-    s32 n;
-    s32 n2;
+s32 UnitList_CollectUnitsWithHighestSlotPercentAtLeastFifty(u32 *unitsOut, s32 max) {
+    u32 candidateUnits[12];
+    s32 unitFlagsBits0And2And5Clear;
+    BattleSlot *battleSlot;
+    u32 unit;
+    s32 candidateCount;
+    s32 unitCount;
     s32 i;
-    s32 best;
-    s32 b;
-    p = BattleSlot_GetArray();
-    n = 0;
-    n2 = 0;
-    best = -1;
-    MI_CpuFill8(arr, 0, 0x30);
+    s32 highestSlotPercent;
+    s32 unitFlagsBits0And2Clear;
+    battleSlot = BattleSlot_GetArray();
+    candidateCount = 0;
+    unitCount = 0;
+    highestSlotPercent = -1;
+    MI_CpuFill8(candidateUnits, 0, 0x30);
     if (max > 12) max = 12;
     i = 0;
     goto cond;
 body:
-    o = BattleSlot_GetProperty(p, 0x4a);
-    if (z(o)) goto next;
-    f = 0;
-    b = 0;
-    if (!has(o, 1)) {
-        if (!has(o, 4)) b = 1;
+    unit = BattleSlot_GetProperty(battleSlot, 0x4a);
+    if (z(unit)) goto next;
+    unitFlagsBits0And2And5Clear = 0;
+    unitFlagsBits0And2Clear = 0;
+    if (!has(unit, 1)) {
+        if (!has(unit, 4)) unitFlagsBits0And2Clear = 1;
     }
-    if (b != 0) {
-        if (!has(o, 0x20)) f = 1;
+    if (unitFlagsBits0And2Clear != 0) {
+        if (!has(unit, 0x20)) unitFlagsBits0And2And5Clear = 1;
     }
-    if (f == 0) goto next;
-    arr[n] = o;
-    n++;
-    if (n > 12) {
-        n = max;
+    if (unitFlagsBits0And2And5Clear == 0) goto next;
+    candidateUnits[candidateCount] = unit;
+    candidateCount++;
+    if (candidateCount > 12) {
+        candidateCount = max;
         goto end;
     }
 next:
     i++;
-    p += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
 end:
@@ -58,28 +58,28 @@ end:
     goto c1;
 b1:
     {
-        s32 v = Unit_GetBattleSlotProperty(arr[i], 0x35);
-        if (best < v) best = v;
+        s32 slotPercent = Unit_GetBattleSlotProperty(candidateUnits[i], 0x35);
+        if (highestSlotPercent < slotPercent) highestSlotPercent = slotPercent;
     }
     i++;
 c1:
-    if (i < n) goto b1;
-    if (best < 0x32) goto done;
+    if (i < candidateCount) goto b1;
+    if (highestSlotPercent < 0x32) goto done;
     i = 0;
     goto c2;
 b2:
-    o = arr[i];
-    if (Unit_GetBattleSlotProperty(o, 0x35) < best) goto n2;
-    if (out != 0) out[n2] = o;
-    n2++;
-    if (n2 > max) {
-        n2 = max;
+    unit = candidateUnits[i];
+    if (Unit_GetBattleSlotProperty(unit, 0x35) < highestSlotPercent) goto n2;
+    if (unitsOut != 0) unitsOut[unitCount] = unit;
+    unitCount++;
+    if (unitCount > max) {
+        unitCount = max;
         goto done;
     }
 n2:
     i++;
 c2:
-    if (i < n) goto b2;
+    if (i < candidateCount) goto b2;
 done:
-    return n2;
+    return unitCount;
 }

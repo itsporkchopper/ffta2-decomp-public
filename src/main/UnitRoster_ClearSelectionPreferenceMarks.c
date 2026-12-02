@@ -1,23 +1,22 @@
-#include "types.h"
-typedef struct { u8 pad[0xa]; u16 h : 1; u16 selectionPreferenceMarked : 1; } RosterSelectionPreferencePrefixView;
-extern RosterSelectionPreferencePrefixView *UnitRoster_GetArray(void);
-extern u32 Unit_GetProperty(RosterSelectionPreferencePrefixView *unit, u32 propertyId);
-static inline BOOL z(RosterSelectionPreferencePrefixView *unit) {
+#include "unit.h"
+extern Unit *UnitRoster_GetArray(void);
+extern u32 Unit_GetProperty(Unit *unit, u32 propertyId);
+static inline BOOL z(Unit *unit) {
     return Unit_GetProperty(unit, 6) == 0;
 }
-static inline BOOL has(RosterSelectionPreferencePrefixView *unit, u32 propertyMask) {
+static inline BOOL has(Unit *unit, u32 propertyMask) {
     return (Unit_GetProperty(unit, 8) & propertyMask) != 0;
 }
 void UnitRoster_ClearSelectionPreferenceMarks(void) {
-    RosterSelectionPreferencePrefixView *rosterUnit = UnitRoster_GetArray();
+    Unit *rosterUnit = UnitRoster_GetArray();
     s32 rosterIndex = 0;
     goto cond;
 body:
     if (z(rosterUnit)) goto next;
-    if (!has(rosterUnit, 0x200)) rosterUnit->selectionPreferenceMarked = 0;
+    if (!has(rosterUnit, 0x200)) rosterUnit->flags &= ~0x2;
 next:
     rosterIndex++;
-    rosterUnit = (RosterSelectionPreferencePrefixView *)((u8 *)rosterUnit + 0x11c);
+    rosterUnit++;
 cond:
     if (rosterIndex < 0x18) goto body;
 }

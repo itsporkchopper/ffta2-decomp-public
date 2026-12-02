@@ -1,25 +1,16 @@
-#include "types.h"
+#include "ui_object.h"
 
-typedef struct {
-    u8 pad[0x78];
-    u32 p0 : 10;
-    u32 busy : 1;
-    s32 id : 8;
-    u32 rest : 13;
-    u8 pad2[0x44];
-} UiObjectPoolSlotAccess;
+extern struct { u32 pad; UiObjPoolSlot *objectPool; } gUiObjectPoolAndSavedRenderCounters;
 
-extern struct { u32 pad; UiObjectPoolSlotAccess *objectPool; } gUiObjectPoolAndSavedRenderCounters;
-
-UiObjectPoolSlotAccess *UiObj_ReservePoolSlot(void)
+UiObjPoolSlot *UiObj_ReservePoolSlot(void)
 {
-    UiObjectPoolSlotAccess *slot = gUiObjectPoolAndSavedRenderCounters.objectPool;
+    UiObjPoolSlot *slot = gUiObjectPoolAndSavedRenderCounters.objectPool;
     s32 poolSlotIndex = 0;
     goto cond;
 body:
-    if (slot->busy == 0 && slot->id == 0) {
+    if (slot->object.pooledSlotInUse == 0 && slot->object.poolSlotIdSigned == 0) {
         poolSlotIndex++;
-        slot->id = poolSlotIndex;
+        slot->object.poolSlotIdSigned = poolSlotIndex;
         return slot;
     }
     poolSlotIndex++;

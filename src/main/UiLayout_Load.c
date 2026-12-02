@@ -1,6 +1,6 @@
 #include "types.h"
-extern void UiDsl_RequestLoad(u32 a, u32 b, u32 c);
-void UiLayout_Load(u32 a, u32 b)
+extern s32 UiDsl_RequestLoad(u32 context, u32 resourceName, u32 c);
+s32 UiLayout_Load(u32 resourceName, u32 allocationMode)
 {
-    UiDsl_RequestLoad(0, a, b);
+    return UiDsl_RequestLoad(0, resourceName, allocationMode);
 }

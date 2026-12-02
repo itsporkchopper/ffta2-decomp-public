@@ -15,12 +15,12 @@ typedef struct {
     u32 f20;
     u32 f24;
     u32 f28;
-} G;
+} ItemMenuControlAccess;
 
-extern G gItemMenuControlStateStorage;
+extern ItemMenuControlAccess gItemMenuControlStateStorage;
 
-extern u32 SaveData_GetByteVariable(s32 a);
-extern s32 Auction_GetEffectiveAssignmentCode(u32 a);
+extern u32 SaveData_GetByteVariable(s32 variableIndex);
+extern s32 Auction_GetEffectiveAssignmentCode(u32 areaId);
 
 BOOL ItemMenu_IsAuctionPriceAdjustmentActive(void)
 {

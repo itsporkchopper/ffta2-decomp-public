@@ -1,23 +1,21 @@
 #include "types.h"
 
-typedef struct E { s32 id; s8 contextIndex; u8 releasePending : 1; u8 pad : 7; s16 cnt; } E;
-typedef struct G { s32 f0, f4, f8; E referenceRecords[0x20]; } G;
-extern G *gEfxCurrentNodeContext;
+#include "efx_node.h"
 
-void EfxNode_AddTransformKeyReference(s32 id, s32 contextIndex)
+void EfxNode_AddTransformKeyReference(s32 compoundKey, s32 contextIndex)
 {
-    E *referenceRecord = gEfxCurrentNodeContext->referenceRecords;
+    EfxTransformKeyReference *referenceRecord = gEfxCurrentNodeContext->transformKeyReferences;
     s32 i = 0;
     goto c;
 bd:
-    if (referenceRecord->id == id && referenceRecord->contextIndex == contextIndex) {
-        referenceRecord->cnt++;
+    if (referenceRecord->compoundKey == compoundKey && referenceRecord->attachmentIndex == contextIndex) {
+        referenceRecord->referenceCount++;
         return;
     }
-    if (referenceRecord->id == -1) {
-        referenceRecord->id = id;
-        referenceRecord->contextIndex = contextIndex;
-        referenceRecord->cnt = 1;
+    if (referenceRecord->compoundKey == -1) {
+        referenceRecord->compoundKey = compoundKey;
+        referenceRecord->attachmentIndex = contextIndex;
+        referenceRecord->referenceCount = 1;
         referenceRecord->releasePending = 0;
         return;
     }

@@ -1,4 +1,6 @@
-#include "types.h"
+#include "party_menu.h"
+
+struct PartyMenuPreviewControlEvent;
 
 extern void PartyMenu_HandleUnitEntryOverlayMessage(void);
 extern void PartyMenu_HandleUnitRecordActionMessage(void);
@@ -21,7 +23,7 @@ extern void PartyMenu_UpdateAbilityCategoryRow(void);
 extern void PartyMenu_BuildUnitFlagRows(void);
 extern void PartyMenu_UpdateUnitFlagSelectionHelp(void);
 extern void PartyMenu_UpdateUnitFlagRow(void);
-extern void PartyMenu_HandleListMessage(void);
+extern s32 PartyMenu_HandleListMessage(PartyMenuListWindow *, u32 *);
 extern void PartyMenu_RefreshItemLearningPreview(void);
 extern void PartyMenu_UpdateItemLearningHelp(void);
 extern void PartyMenu_UpdateItemLearningRow(void);
@@ -32,7 +34,7 @@ extern void PartyMenu_ProcessAbilitySlotConfirmation(void);
 extern void PartyMenu_ProcessAbilitySlotSelection(void);
 extern void PartyMenu_UpdateAbilityListRow(void);
 extern void PartyMenu_UpdateAlternateAbilityListRow(void);
-extern void PartyMenu_HandlePreviewListMessage(void);
+extern s32 PartyMenu_HandlePreviewListMessage(PartyMenuListWindow *, struct PartyMenuPreviewControlEvent *);
 extern void PartyMenu_PrepareBankedItemListWindow(void);
 extern void PartyMenu_UpdateBankedItemSelectionPreview(void);
 extern void PartyMenu_ProcessBankedItemConfirmation(void);
@@ -60,81 +62,32 @@ extern void PartyMenu_ClearBankTabLabel(void);
 extern void PartyMenu_ClearItemNameLabel(void);
 
 typedef struct {
-    u32 partyMenuContextAddress;
-    u16 layoutId;
-    u16 listElementId;
-    u16 transitionPresetIndex;
-    u8 ba;
-    u8 bb;
-    u32 layoutResourceAddress;
-    void *prepareCallback;
-    void *cleanupCallback;
-    void *selectionOrHelpCallback;
-    void *confirmationCallback;
-    void *unitCycleRefreshCallback;
-    void *auxiliaryActionCallback;
-    void *windowResultCallback;
-    void *rowDrawCallback;
-} PartyMenuChildWindowConfig;
-
-typedef struct {
     s32 a;
-    PartyMenuChildWindowConfig *configuration;
+    PartyMenuWindowConfig *configuration;
     s32 b;
 } PartyMenuChildCreationMessage;
 
-typedef struct PartyMenuChildLinkAccessView {
-    u8 pad0[0x1cc];
-    struct PartyMenuChildLinkAccessView *bankedItemHelpPanel;
-    struct PartyMenuChildLinkAccessView *bankTabsPanel;
-    struct PartyMenuChildLinkAccessView *bankedItemListWindow;
-} PartyMenuChildLinkAccessView;
-
-typedef struct {
-    u8 pad0[0x78];
-    u32 listLayoutResourceAddress;
-    u32 bankedLayoutResourceAddress;
-    u32 w80;
-    u32 w84;
-    PartyMenuChildLinkAccessView *equipmentSlotListWindow;
-    PartyMenuChildLinkAccessView *abilityCategoryWindow;
-    PartyMenuChildLinkAccessView *unitFlagWindow;
-    PartyMenuChildLinkAccessView *unitRecordActionWindow;
-    PartyMenuChildLinkAccessView *unitSortAndReorderWindow;
-    PartyMenuChildLinkAccessView *unitTypeWindow;
-    PartyMenuChildLinkAccessView *itemLearningPreviewWindow;
-    PartyMenuChildLinkAccessView *bankedItemListWindow;
-    PartyMenuChildLinkAccessView *bankTabsPanel;
-    PartyMenuChildLinkAccessView *bankedItemHelpPanel;
-    PartyMenuChildLinkAccessView *wb0;
-    PartyMenuChildLinkAccessView *abilityListWindow;
-    PartyMenuChildLinkAccessView *abilityGroupListWindow;
-    PartyMenuChildLinkAccessView *alternateAbilityListWindow;
-    PartyMenuChildLinkAccessView *equipmentWindow;
-    PartyMenuChildLinkAccessView *unitEntryOverlayWindow;
-} PartyMenuChildWindowOwnerPrefixView;
-
 extern s32 PartyMenu_GetEntryMode(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern PartyMenuChildLinkAccessView *UiObj_Create(s32, s32, void *, PartyMenuChildCreationMessage *);
+extern void *UiObj_Create(s32, s32, void *, PartyMenuChildCreationMessage *);
 
-void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
-    PartyMenuChildWindowConfig windowConfiguration;
+void PartyMenu_CreateChildWindows(PartyMenuContext *self) {
+    PartyMenuWindowConfig windowConfiguration;
     PartyMenuChildCreationMessage creationMessage;
-    PartyMenuChildLinkAccessView *bankedItemListWindow;
-    PartyMenuChildLinkAccessView *bankedItemHelpPanel;
-    PartyMenuChildLinkAccessView *bankTabsPanel;
+    PartyMenuListWindow *bankedItemListWindow;
+    PartyMenuListWindow *bankedItemHelpPanel;
+    PartyMenuListWindow *bankTabsPanel;
     creationMessage.a = 0;
     creationMessage.b = 0;
     creationMessage.configuration = &windowConfiguration;
     if (PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 0;
         windowConfiguration.listElementId = 0xc;
         windowConfiguration.transitionPresetIndex = 0;
-        windowConfiguration.ba = 1;
+        windowConfiguration.outsideTouchCancelEnabled = 1;
         windowConfiguration.prepareCallback = PartyMenu_PrepareEquipmentComparisonList;
         windowConfiguration.selectionOrHelpCallback = PartyMenu_UpdateComparisonItemAndHelp;
         windowConfiguration.rowDrawCallback = PartyMenu_UpdateEquipmentSlotRow;
@@ -145,11 +98,11 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
         self->equipmentSlotListWindow = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &creationMessage);
     }
     MI_CpuFill8(&windowConfiguration, 0, 0x30);
-    windowConfiguration.partyMenuContextAddress = (u32)self;
+    windowConfiguration.context = self;
     windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
     windowConfiguration.layoutId = 0x10;
     windowConfiguration.listElementId = 0xb;
-    windowConfiguration.ba = 1;
+    windowConfiguration.outsideTouchCancelEnabled = 1;
     windowConfiguration.transitionPresetIndex = 0;
     windowConfiguration.prepareCallback = PartyMenu_RefreshItemLearningPreview;
     windowConfiguration.cleanupCallback = PartyMenu_ClearItemNameLabel;
@@ -158,7 +111,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     self->itemLearningPreviewWindow = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &creationMessage);
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4 || PartyMenu_GetEntryMode() == 7) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->bankedLayoutResourceAddress;
         windowConfiguration.layoutId = 0x11;
         windowConfiguration.listElementId = 0xb;
@@ -171,7 +124,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
         self->bankedItemListWindow = UiObj_Create(0, 0x220, PartyMenu_HandleBankedListMessage, &creationMessage);
         bankedItemListWindow = self->bankedItemListWindow;
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->bankedLayoutResourceAddress;
         windowConfiguration.layoutId = 0x13;
         windowConfiguration.listElementId = 0xffff;
@@ -181,14 +134,14 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
         self->bankedItemHelpPanel = UiObj_Create(0, 0x220, PartyMenu_HandleBankedPanelMessage, &creationMessage);
         bankedItemHelpPanel = self->bankedItemHelpPanel;
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->bankedLayoutResourceAddress;
         windowConfiguration.layoutId = 0x10;
         windowConfiguration.listElementId = 0xffff;
         windowConfiguration.transitionPresetIndex = 2;
         windowConfiguration.prepareCallback = PartyMenu_InitializeBankTabsPanel;
         windowConfiguration.cleanupCallback = PartyMenu_ClearBankTabLabel;
-        windowConfiguration.bb = 1;
+        windowConfiguration.storageHitRectsEnabled = 1;
         bankTabsPanel = UiObj_Create(0, 0x220, PartyMenu_HandleBankedPanelMessage, &creationMessage);
         self->bankTabsPanel = bankTabsPanel;
         bankedItemListWindow->bankedItemHelpPanel = bankedItemHelpPanel;
@@ -198,11 +151,11 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() != 5 && PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 2;
         windowConfiguration.listElementId = 0xb;
-        windowConfiguration.ba = 1;
+        windowConfiguration.outsideTouchCancelEnabled = 1;
         windowConfiguration.prepareCallback = PartyMenu_PrepareAbilityCategoryWindow;
         windowConfiguration.selectionOrHelpCallback = PartyMenu_UpdateAbilityCategoryAndHelp;
         windowConfiguration.rowDrawCallback = PartyMenu_UpdateAbilityCategoryRow;
@@ -215,7 +168,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() != 5 && PartyMenu_GetEntryMode() != 7) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 9;
         windowConfiguration.listElementId = 0xb;
@@ -230,7 +183,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 0x12;
         windowConfiguration.listElementId = 0xc;
@@ -245,7 +198,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 0x12;
         windowConfiguration.listElementId = 0xc;
@@ -259,11 +212,11 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() == 3 || PartyMenu_GetEntryMode() == 6) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 0xe;
         windowConfiguration.listElementId = 0xb;
-        windowConfiguration.ba = 1;
+        windowConfiguration.outsideTouchCancelEnabled = 1;
         windowConfiguration.transitionPresetIndex = 0;
         windowConfiguration.prepareCallback = PartyMenu_InitializeUnitFlagListWindow;
         windowConfiguration.selectionOrHelpCallback = PartyMenu_UpdateUnitFlagSelectionHelp;
@@ -273,12 +226,12 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
     }
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
         MI_CpuFill8(&windowConfiguration, 0, 0x30);
-        windowConfiguration.partyMenuContextAddress = (u32)self;
+        windowConfiguration.context = self;
         windowConfiguration.layoutResourceAddress = self->listLayoutResourceAddress;
         windowConfiguration.layoutId = 0xb;
         windowConfiguration.listElementId = 0xb;
         windowConfiguration.transitionPresetIndex = 0;
-        windowConfiguration.ba = 1;
+        windowConfiguration.outsideTouchCancelEnabled = 1;
         windowConfiguration.prepareCallback = PartyMenu_InitializeUnitTypeListWindow;
         windowConfiguration.selectionOrHelpCallback = PartyMenu_UpdateComparisonStatsAndHelp;
         windowConfiguration.rowDrawCallback = PartyMenu_UpdateUnitTypeRow;
@@ -290,7 +243,7 @@ void PartyMenu_CreateChildWindows(PartyMenuChildWindowOwnerPrefixView *self) {
         self->unitRecordActionWindow = UiObj_Create(0, 0x98, PartyMenu_HandleUnitRecordActionMessage, &creationMessage);
     }
     if (PartyMenu_GetEntryMode() == 0 || PartyMenu_GetEntryMode() == 4) {
-        self->unitSortAndReorderWindow = UiObj_Create(0, 0x5a4, PartyMenu_HandleUnitSortAndReorderMessage, &creationMessage);
+        self->unitSortWindow = UiObj_Create(0, 0x5a4, PartyMenu_HandleUnitSortAndReorderMessage, &creationMessage);
     }
     if (PartyMenu_GetEntryMode() == 5) {
         self->equipmentWindow = UiObj_Create(0, 0xa0, PartyMenu_HandleEquipmentMessage, &creationMessage);

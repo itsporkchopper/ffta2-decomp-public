@@ -1,4 +1,5 @@
-#include "types.h"
+#include "battle_slot.h"
+#include "battle_context.h"
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -14,20 +15,19 @@ typedef struct {
     u32 previewMode : 1;
     u32 b : 1;
     u32 selfEffectPass : 1;
-    u32 d : 1;
-    u32 e : 1;
+    u32 retryEligibilityWithClearedUnitFlags : 1;
+    u32 initialEligibilityAndHitChanceOverride : 1;
 } AbilityTargetPreviewCalculationInputs;
 typedef struct { u32 pad : 10; u32 b10 : 1; u32 pad2 : 1; u32 negatePreviewValue : 1; } AbilityTargetPreviewEffectMetadataView;
 typedef struct { u32 outcomeFlags; s32 hitChancePercent; s32 effectValue; u8 pad[0x1c]; AbilityTargetPreviewEffectMetadataView metadata; } AbilityTargetPreviewEffectResultView;
-typedef struct { u8 pad[8]; u8 tileX; u8 tileY; } AbilityTargetPreviewSourceSlotPositionView;
 extern void Unit_GetTilePosition(s32 unit, u8 *tileXOut, u8 *tileYOut);
-extern AbilityTargetPreviewSourceSlotPositionView *Unit_GetProperty(s32 unit, s32 propertyId);
+extern BattleSlot *Unit_GetProperty(s32 unit, s32 propertyId);
 extern s32 UnitActor_FindByUnit(void *actorManager, s32 unit);
 extern s32 Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
-extern void Battle_ConfigureAbilityCalculationFlags(void *battleContext, s32 actingUnit, s32 b, s32 c, s32 d, u16 abilityId);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void Battle_ConfigureAbilityCalculationFlags(void *battleContext, s32 actingUnit, s32 b, s32 c, s32 fallbackAttackMode, u16 abilityId);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
 extern s32 Battle_CalculateAbilityEffectResults(void *effectResultsOut, void *calculationInputs);
-s32 Battle_CalculateAbilityTargetPreview(u8 *battleContext, u16 abilityId, s32 actingUnit, s32 targetUnit, s16 *previewPercentOut, s16 *previewValueOut, u8 fallbackTargetTileX, u8 fallbackTargetTileY, s32 footprintModeActive, s32 effectResultBufferAddress, s32 effectResultClearCount)
+s32 Battle_CalculateAbilityTargetPreview(BattleContext *battleContext, u16 abilityId, s32 actingUnit, s32 targetUnit, s16 *previewPercentOut, s16 *previewValueOut, u8 fallbackTargetTileX, u8 fallbackTargetTileY, s32 footprintModeActive, s32 effectResultBufferAddress, s32 effectResultClearCount)
 {
     u8 targetAndSourceTileBytes[4];
     AbilityTargetPreviewCalculationInputs firstPassInputs;
@@ -40,7 +40,7 @@ s32 Battle_CalculateAbilityTargetPreview(u8 *battleContext, u16 abilityId, s32 a
     u8 secondPassTargetTileY;
     s32 hitChanceCandidate;
     AbilityTargetPreviewEffectResultView *firstPassResult;
-    AbilityTargetPreviewSourceSlotPositionView *sourceBattleSlot;
+    BattleSlot *sourceBattleSlot;
     u8 firstPassTargetTileY;
     u8 firstPassSourceTileX;
     u8 secondPassSourceTileX;
@@ -60,7 +60,7 @@ s32 Battle_CalculateAbilityTargetPreview(u8 *battleContext, u16 abilityId, s32 a
     }
     Unit_GetTilePosition(actingUnit, &targetAndSourceTileBytes[3], &targetAndSourceTileBytes[2]);
     sourceBattleSlot = Unit_GetProperty(actingUnit, 1);
-    if (UnitActor_FindByUnit(battleContext + 0x1b8 + 0x9c00, targetUnit) != 0) {
+    if (UnitActor_FindByUnit(&battleContext->actorManager, targetUnit) != 0) {
         Unit_GetTilePosition(targetUnit, &targetAndSourceTileBytes[1], &targetAndSourceTileBytes[0]);
     } else {
         targetAndSourceTileBytes[1] = fallbackTargetTileX;
@@ -90,9 +90,9 @@ s32 Battle_CalculateAbilityTargetPreview(u8 *battleContext, u16 abilityId, s32 a
     firstPassInputs.previewMode = 1;
     firstPassInputs.b = (footprintModeActive == 0);
     firstPassInputs.selfEffectPass = 0;
-    firstPassInputs.d = 0;
+    firstPassInputs.retryEligibilityWithClearedUnitFlags = 0;
     firstPassInputs.reactionCheckAbilityId = abilityId;
-    firstPassInputs.e = 0;
+    firstPassInputs.initialEligibilityAndHitChanceOverride = 0;
     effectResultCount = Battle_CalculateAbilityEffectResults((void *)effectResultBufferAddress, &firstPassInputs);
     *previewPercentOut = 0;
     effectResultIndex = 0;
@@ -149,8 +149,8 @@ c3: if (effectResultIndex < effectResultCount) goto b3;
     secondPassInputs.previewMode = 1;
     secondPassInputs.b = 0;
     secondPassInputs.selfEffectPass = 0;
-    secondPassInputs.d = 0;
-    secondPassInputs.e = 0;
+    secondPassInputs.retryEligibilityWithClearedUnitFlags = 0;
+    secondPassInputs.initialEligibilityAndHitChanceOverride = 0;
     effectResultCount = Battle_CalculateAbilityEffectResults((void *)effectResultBufferAddress, &secondPassInputs);
     effectResultIndex = 0;
     goto c4;

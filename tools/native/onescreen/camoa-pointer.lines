@@ -1,0 +1,12 @@
+# fixture: camoa
+# Appended to the camoa fixture at frame 5450 (Camoa's pub, the rumor list,
+# cursor on the first rumor). Click the third rumor (Down x2: the selected
+# record's row, DATA+0xc+0x404+6), click it again (A: its sheet, flow
+# state 0xc).
+5450 dumpref 02131b80 416 2 expect:0000
+5460 pointer 100 123
+5462 pointer -
+5560 dumpref 02131b80 416 2 expect:0200
+5570 pointer 100 123
+5572 pointer -
+5700 dumpref 02131b7c 7c 1 expect:0c

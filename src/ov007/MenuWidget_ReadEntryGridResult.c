@@ -1,51 +1,36 @@
-#include "types.h"
+#include "menu_widget_grid.h"
+typedef struct MenuWidgetGridSelectionResult { u8 resultCode; u8 contentCode; u16 entryId; } MenuWidgetGridSelectionResult;
 
-typedef struct E { u16 id; u8 m; u8 lo : 4; } E;
-typedef struct S {
-    u8 pad[0x84];
-    u8 b84;
-    u8 pad1[3];
-    E e[400];
-    u8 pad2[0x704 - 0x88 - 1600];
-    s16 idx;
-    u8 pad3[0x72c - 0x706];
-    s32 f0 : 1;
-    s32 f1 : 1;
-    s32 f2 : 1;
-    s32 f3 : 1;
-} S;
-typedef struct R { u8 a; u8 b; u16 c; } R;
-
-u32 MenuWidget_ReadEntryGridResult(S *s, R *out)
+u32 MenuWidget_ReadEntryGridResult(MenuWidgetEntryGrid *grid, MenuWidgetGridSelectionResult *out)
 {
-    u8 b;
-    if (out != 0) out->a = 0;
-    if (s->f2) {
-        if (out != 0) out->a = 4;
+    u8 resultCode;
+    if (out != 0) out->resultCode = 0;
+    if (grid->flowFlags.detailsHidden) {
+        if (out != 0) out->resultCode = 4;
         return 1;
     }
-    if (s->f1) {
-        if (out != 0) out->a = 3;
+    if (grid->flowFlags.closingDetails) {
+        if (out != 0) out->resultCode = 3;
         return 0;
     }
-    if (s->f3) {
-        if (out != 0) out->a = 5;
+    if (grid->flowFlags.openingDetails) {
+        if (out != 0) out->resultCode = 5;
         return 0;
     }
-    b = s->b84;
-    if (b == 0) return 0;
-    switch (b) {
+    resultCode = grid->resultCode;
+    if (resultCode == 0) return 0;
+    switch (resultCode) {
     case 0:
         return 0;
     default:
         break;
     }
     if (out != 0) {
-        E *e;
-        out->a = b;
-        e = &s->e[s->idx];
-        out->c = e->id;
-        out->b = e->lo;
+        MenuWidgetEntryGridCell *selectedCell;
+        out->resultCode = resultCode;
+        selectedCell = &grid->cells[grid->selectedCellIndex];
+        out->entryId = selectedCell->entryId;
+        out->contentCode = selectedCell->displayCode;
     }
     return 1;
 }

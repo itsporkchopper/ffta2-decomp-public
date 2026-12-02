@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern double __ieee754_fmod(double);
+extern double __ieee754_fmod(double, double);
 
-double fmod(double x)
+double fmod(double x, double y)
 {
-    return __ieee754_fmod(x);
+    return __ieee754_fmod(x, y);
 }

@@ -1,19 +1,19 @@
 #include "types.h"
 
-typedef struct { u16 f0; u16 pad; s32 chan; } G;
+typedef struct { u16 f0; u16 pad; s32 chan; } GxDisplayState;
 
-extern G gGxDisplayState;
+extern GxDisplayState gGxDisplayState;
 extern u16 gGxSavedDisplayMode[];
 
-void GX_SetGraphicsMode(u32 a, u32 b, u32 c)
+void GX_SetGraphicsMode(u32 displayMode, u32 bgMode, u32 bg0Is3d)
 {
     u32 f = gGxDisplayState.f0;
-    u32 d = *(volatile u32 *)0x04000000;
-    gGxSavedDisplayMode[0] = a;
+    u32 displayControl = *(volatile u32 *)0x04000000;
+    gGxSavedDisplayMode[0] = displayMode;
     if (f == 0) {
-        a = 0;
+        displayMode = 0;
     }
-    *(volatile u32 *)0x04000000 = b | ((d & 0xfff0fff0) | (a << 16)) | (c << 3);
+    *(volatile u32 *)0x04000000 = bgMode | ((displayControl & 0xfff0fff0) | (displayMode << 16)) | (bg0Is3d << 3);
     if (gGxSavedDisplayMode[0] == 0) {
         gGxDisplayState.f0 = 0;
     }

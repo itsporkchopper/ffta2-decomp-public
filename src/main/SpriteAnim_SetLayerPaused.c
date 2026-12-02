@@ -1,12 +1,10 @@
-#include "types.h"
+#include "sprite_resource.h"
 
-typedef struct { u8 b[0x44]; } E;
-
-void SpriteAnim_SetLayerPaused(u8 *animation, s32 layerIndex, s32 paused)
+void SpriteAnim_SetLayerPaused(SpriteAnimation *animation, s32 layerIndex, s32 paused)
 {
     if (paused != 0) {
-        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) |= 1;
+        animation->layers[layerIndex].layerFlags |= SPRITE_ANIMATION_LAYER_FLAG_PAUSED;
     } else {
-        *(u16 *)(&((E *)(animation + 0x66))[layerIndex]) &= ~1;
+        animation->layers[layerIndex].layerFlags &= ~SPRITE_ANIMATION_LAYER_FLAG_PAUSED;
     }
 }

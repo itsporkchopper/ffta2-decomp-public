@@ -8,13 +8,13 @@ extern void Msg_LoadGroup();
 extern void HelpWindow_InitializeState(void);
 extern void UnitActor_ResetStatusIconState(void);
 extern void Graphics_ConfigureFullscreenOverlay();
-void Scene_InitializeUiResources(s32 r4)
+void Scene_InitializeUiResources(s32 uiResourceMode)
 {
-    Text_SelectFontPaletteForScene(r4);
+    Text_SelectFontPaletteForScene(uiResourceMode);
     Bg_EnableAllSubScroll();
     TextObject_InitListsAndInlineIconState();
     Obj_InitializeListStorage();
-    switch (r4) {
+    switch (uiResourceMode) {
     case 9:
         Msg_LoadGroup(8, 0x34, 1);
     case 7:
@@ -55,11 +55,11 @@ void Scene_InitializeUiResources(s32 r4)
         break;
     case 4: case 5: case 6:
         Msg_LoadGroup(8, 4, 1); Msg_LoadGroup(8, 0xd, 1); Msg_LoadGroup(8, 5, 1); Msg_LoadGroup(8, 7, 1);
-        if (r4 == 5) {
+        if (uiResourceMode == 5) {
             Msg_LoadGroup(8, 0x2c, 1); Msg_LoadGroup(8, 0x10, 1); Msg_LoadGroup(8, 0xb, 1); Msg_LoadGroup(8, 0x36, 1);
-        } else if (r4 == 6) {
+        } else if (uiResourceMode == 6) {
             Msg_LoadGroup(8, 0x10, 1); Msg_LoadGroup(8, 0xb, 1); Msg_LoadGroup(8, 0x36, 1);
-        } else if (r4 == 4) {
+        } else if (uiResourceMode == 4) {
             Msg_LoadGroup(8, 0x2c, 1); Msg_LoadGroup(8, 0x23, 1);
             Msg_LoadGroup(6, 0x20, 1);
             Msg_LoadGroup(6, 0x21, 1);

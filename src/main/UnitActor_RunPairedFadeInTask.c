@@ -1,31 +1,10 @@
-#include "types.h"
+#include "unit_actor.h"
 #pragma opt_common_subs off
-
-typedef struct CommandFlagsAccess {
-    u8 pad[0x12];
-    u16 flags;
-} CommandFlagsAccess;
-
-typedef struct SecondaryActorPositionAccess {
-    u8 pad[0x30];
-    s16 worldX;
-    s16 worldHeight;
-    s16 worldZ;
-    u8 pad2[0xc4 - 0x36];
-    CommandFlagsAccess *commandHead;
-} SecondaryActorPositionAccess;
-
-typedef struct ReferenceActorPositionAccess {
-    u8 pad[0x30];
-    s16 worldX;
-    s16 worldHeight;
-    s16 worldZ;
-} ReferenceActorPositionAccess;
 
 typedef struct PairedFadeContext {
     void *manager;
-    ReferenceActorPositionAccess *referenceActor;
-    SecondaryActorPositionAccess *secondaryActor;
+    UnitActor *referenceActor;
+    UnitActor *secondaryActor;
     u8 fc[6];
     u8 facing;
 } PairedFadeContext;
@@ -43,12 +22,12 @@ typedef struct ActorPositionTriple {
 
 
 extern void Dir_GetDelta(u8, s8 *, s8 *);
-extern void UnitActor_SetVisible(SecondaryActorPositionAccess *, s32);
-extern s32 UnitActor_SwitchAnimation(void *, SecondaryActorPositionAccess *, s32, u8, s32, s32, s32);
-extern void UnitActor_GetTilePosition(ReferenceActorPositionAccess *, u8 *, u8 *);
-extern void *UnitActor_GetUnit(SecondaryActorPositionAccess *);
-extern s16 Unit_GetMovementTileHeight(void *, u8, u8);
-extern void UnitActor_SetAlpha(SecondaryActorPositionAccess *, u8);
+extern void UnitActor_SetVisible(UnitActor *, s32);
+extern s32 UnitActor_SwitchAnimation(void *, UnitActor *, s32, u8, s32, s32, s32);
+extern void UnitActor_GetTilePosition(UnitActor *, u8 *, u8 *);
+extern void *UnitActor_GetUnit(UnitActor *);
+extern s32 Unit_GetMovementTileHeight(void *unit, s32 tileX, s32 tileY);
+extern void UnitActor_SetAlpha(UnitActor *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 

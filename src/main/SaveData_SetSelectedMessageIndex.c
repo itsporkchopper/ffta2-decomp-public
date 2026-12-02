@@ -1,6 +1,6 @@
-#include "types.h"
-extern u8 *SaveData_GetMetadata(void);
-void SaveData_SetSelectedMessageIndex(u8 v)
+#include "save_data.h"
+extern SaveMetadata *SaveData_GetMetadata(void);
+void SaveData_SetSelectedMessageIndex(u8 messageIndex)
 {
-    SaveData_GetMetadata()[0x44] = v;
+    SaveData_GetMetadata()->selectedMessageIndex = messageIndex;
 }

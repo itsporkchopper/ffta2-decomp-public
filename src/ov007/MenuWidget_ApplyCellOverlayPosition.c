@@ -1,10 +1,10 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-void MenuWidget_ApplyCellOverlayPosition(u8 *window)
+void MenuWidget_ApplyCellOverlayPosition(MenuWidgetCellOverlay *window)
 {
     if (window == 0) {
         return;
     }
-    *(s16 *)(window + 0x1c) = *(s16 *)(window + 0x84) + *(s16 *)(window + 0x88);
-    *(s16 *)(window + 0x1e) = *(s16 *)(window + 0x86) + *(s16 *)(window + 0x8a);
+    window->widget.object.x = window->motion.positionX + window->motion.originX;
+    window->widget.object.y = window->motion.positionY + window->motion.originY;
 }

@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u8 pad[0x7c]; u8 st; } P;
-typedef struct { u32 pad[6]; P *f18; P *f1c; P *f20; } G;
-extern G gUiWindows;
+typedef struct { u8 pad[0x7c]; u8 lifecyclePhase; } UiFixedPointValueWindowPrefixView;
+typedef struct { u32 pad[6]; UiFixedPointValueWindowPrefixView *fixedPointValueWindow; UiFixedPointValueWindowPrefixView *f1c; UiFixedPointValueWindowPrefixView *f20; } UiWindowsRegistryPrefixView;
+extern UiWindowsRegistryPrefixView gUiWindows;
 u32 UiWindow_GetFixedPointValueState(void)
 {
-    P *p = gUiWindows.f18;
-    if (p != 0) return p->st;
+    UiFixedPointValueWindowPrefixView *fixedPointValueWindow = gUiWindows.fixedPointValueWindow;
+    if (fixedPointValueWindow != 0) return fixedPointValueWindow->lifecyclePhase;
     return 0;
 }

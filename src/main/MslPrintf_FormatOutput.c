@@ -16,7 +16,7 @@ typedef struct Fmt {
 typedef BOOL (*WriteProc)(void *, const char *, u32);
 
 extern char *strchr(const char *s, int c);
-extern u32 strlen(const char *s);
+extern u32 strlen(const char *buf);
 extern char *MslPrintf_ParseFormat(char *fmt, char **arg, Fmt *out);
 extern char *MslPrintf_FormatLongLong(s64 num, char *buff, Fmt f);
 extern char *MslPrintf_FormatLong(s32 num, char *buff, Fmt f);
@@ -29,7 +29,7 @@ extern const char gMslPrintfNarrowEmptyStorage[];
 
 #define VA32(ap) (*(s32 *)((ap += 4) - 4))
 
-s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
+s32 MslPrintf_FormatOutput(WriteProc writeProc, void *ctx, const char *format_ptr, char *arg)
 {
     s32 chars_written = 0;
     s32 n;
@@ -51,14 +51,14 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
         if (curr_format == 0) {
             num_chars = strlen(format_ptr);
             chars_written = (s32)((u32)chars_written + (u32)num_chars);
-            if (num_chars != 0 && !cb(ctx, format_ptr, num_chars)) {
+            if (num_chars != 0 && !writeProc(ctx, format_ptr, num_chars)) {
                 return -1;
             }
             break;
         }
         num_chars = curr_format - format_ptr;
         chars_written = (s32)((u32)chars_written + (u32)num_chars);
-        if (num_chars != 0 && !cb(ctx, format_ptr, num_chars)) {
+        if (num_chars != 0 && !writeProc(ctx, format_ptr, num_chars)) {
             return -1;
         }
         format_ptr = MslPrintf_ParseFormat(curr_format, &arg, &format);
@@ -270,7 +270,7 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
         conversion_error:
             n = strlen(curr_format);
             if (n != 0) {
-                if (!cb(ctx, curr_format, n)) {
+                if (!writeProc(ctx, curr_format, n)) {
                     return -1;
                 }
             }
@@ -281,7 +281,7 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
         if (format.just != 0) {
             fill_char = (format.just == 2) ? '0' : ' ';
             if ((*buff_ptr == '+' || *buff_ptr == '-' || *buff_ptr == ' ') && fill_char == '0') {
-                if (!cb(ctx, buff_ptr, 1)) {
+                if (!writeProc(ctx, buff_ptr, 1)) {
                     return -1;
                 }
                 buff_ptr++;
@@ -289,7 +289,7 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
             }
             if (n < format.width) {
                 do {
-                    if (!cb(ctx, &fill_char, 1)) {
+                    if (!writeProc(ctx, &fill_char, 1)) {
                         return -1;
                     }
                     n++;
@@ -297,14 +297,14 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
             }
         }
         if (num_chars != 0) {
-            if (!cb(ctx, buff_ptr, num_chars)) {
+            if (!writeProc(ctx, buff_ptr, num_chars)) {
                 return -1;
             }
         }
         if (format.just == 0 && n < format.width) {
             do {
                 pad = ' ';
-                if (!cb(ctx, &pad, 1)) {
+                if (!writeProc(ctx, &pad, 1)) {
                     return -1;
                 }
                 n++;

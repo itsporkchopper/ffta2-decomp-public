@@ -1,22 +1,17 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct {
-    u32 pad : 16;
-    u32 f : 1;
-} W;
+extern SaveMapObjectTileData *BattleMapObject_GetTileDataRecordPool(void);
 
-extern W *BattleMapObject_GetTileDataRecordPool(void);
-
-W *BattleMapObject_GetActiveTileDataByIndex(s32 i)
+SaveMapObjectTileData *BattleMapObject_GetActiveTileDataByIndex(s32 recordIndex)
 {
-    W *p;
+    SaveMapObjectTileData *tileDataRecordPool;
 
-    p = BattleMapObject_GetTileDataRecordPool();
-    if (i < 0) {
-        i = 0;
-    } else if (i > 0x17) {
-        i = 0x17;
+    tileDataRecordPool = BattleMapObject_GetTileDataRecordPool();
+    if (recordIndex < 0) {
+        recordIndex = 0;
+    } else if (recordIndex > 0x17) {
+        recordIndex = 0x17;
     }
-    if (p[i].f == 0) return 0;
-    return &p[i];
+    if (tileDataRecordPool[recordIndex].isAllocated == 0) return 0;
+    return &tileDataRecordPool[recordIndex];
 }

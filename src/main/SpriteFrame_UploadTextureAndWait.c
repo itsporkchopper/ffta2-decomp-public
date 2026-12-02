@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
-extern u32 SpriteFrame_QueueTextureUpload(u32 a, u32 b);
-extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u32 b);
-void SpriteFrame_UploadTextureAndWait(u32 a, u32 b, O *o)
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } TaskView;
+extern u32 SpriteFrame_QueueTextureUpload(u32 resource, u32 textureAddress);
+extern s32 GraphicsTransferQueue_ContainsTransfer(u32 sourceBuffer, u32 destination);
+void SpriteFrame_UploadTextureAndWait(u32 resource, u32 textureAddress, TaskView *task)
 {
-    u32 r;
+    u32 textureData;
     goto c1;
 b1:
-    o->cb(1);
+    task->yieldCallback(1);
 c1:
-    r = SpriteFrame_QueueTextureUpload(a, b);
-    if (r == 0) goto b1;
+    textureData = SpriteFrame_QueueTextureUpload(resource, textureAddress);
+    if (textureData == 0) goto b1;
     do {
-        o->cb(1);
-    } while (GraphicsTransferQueue_ContainsTransfer(r, b) != 0);
+        task->yieldCallback(1);
+    } while (GraphicsTransferQueue_ContainsTransfer(textureData, textureAddress) != 0);
 }

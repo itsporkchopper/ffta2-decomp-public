@@ -6,6 +6,7 @@ tools/bin/
 .DS_Store
 *.nds
 *.sav
+*.sav.state
 *.dsv
 *.srm
 *.o

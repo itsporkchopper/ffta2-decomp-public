@@ -1,0 +1,15 @@
+# fixture: between
+# Appended to the between fixture (the quest movie, game counts) at count
+# 36480: the map tutorial's message over Targ Wood waits for A (physical
+# frame 40260; gEventScriptState.queuePhase 0x0212ef06 is 3 while the
+# script runs). A click anywhere on the picture advances it, as a tap
+# does; three clicks at the movie's own A interval finish the script
+# (queue phase 0, as the movie reaches at count 36555).
+36480 dump 0212ef06 1 expect:03
+36482 pointer 320 200
+36484 pointer -
+36514 pointer 320 200
+36516 pointer -
+36546 pointer 320 200
+36548 pointer -
+36620 dump 0212ef06 1 expect:00

@@ -1,70 +1,63 @@
-#include "types.h"
+#include "task_scheduler.h"
 
-typedef struct T {
-    s16 id; s8 st; s8 type; s8 pause; u8 f5; u8 f6; u8 pad7;
-    u32 f8; u32 fc; void (*f10)(struct T *); struct T *next; u32 f18;
-    u8 ctx[0x28];
-    void (*f44)(struct T *); void (*f48)(struct T *); s32 f4c;
-} T;
-extern T *gTaskListHead;
-extern T *gCurrentTask;
-extern s32 Task_SwitchResumeContext(void *a, void *b);
-extern void Mem_Free(T *t);
+extern void Mem_Free(TaskRecord *ptr);
 
 #pragma opt_lifetimes off
 void Task_RunAll(void)
 {
-    u8 buf[0x28];
-    T *next;
-    T *prev;
-    s32 run;
-    T *t;
-    t = gTaskListHead;
+    TaskResumeContext schedulerContext;
+    TaskRecord *next;
+    TaskRecord *prev;
+    s32 shouldRun;
+    TaskRecord *task;
+    task = gTaskListHead;
     goto c1;
 b1:
-    run = 1;
-    if (t->st != 0) run = 0;
-    if (t->pause != 0) run = 0;
-    if (run == 0) goto nx;
-    switch (t->type) {
+    shouldRun = 1;
+    if (task->taskState != 0) shouldRun = 0;
+    if (task->pause != 0) shouldRun = 0;
+    if (shouldRun == 0) goto nx;
+    switch (task->type) {
     case 0:
-        gCurrentTask = t;
-        t->f10(t);
+        gCurrentTask = task;
+        task->directEntryPoint(task);
         break;
-    case 1:
-        t->f4c--;
-        if (t->f4c > 0) break;
-        gCurrentTask = t;
-        if (t->f44 != 0) t->f44(t);
-        t->f4c = Task_SwitchResumeContext(buf, t->ctx);
-        if (t->f4c <= 0) t->st = 1;
-        if (t->f48 != 0) t->f48(t);
+    case 1: {
+        StackfulTaskRecord *stackfulTask = (StackfulTaskRecord *)task;
+        stackfulTask->resumeDelayFrames--;
+        if (stackfulTask->resumeDelayFrames > 0) break;
+        gCurrentTask = task;
+        if (stackfulTask->preResumeCallback != 0) stackfulTask->preResumeCallback(task);
+        stackfulTask->resumeDelayFrames = Task_SwitchResumeContext(&schedulerContext, &stackfulTask->resumeContext);
+        if (stackfulTask->resumeDelayFrames <= 0) task->taskState = 1;
+        if (stackfulTask->postResumeCallback != 0) stackfulTask->postResumeCallback(task);
         break;
     }
+    }
 nx:
-    t = t->next;
+    task = task->next;
 c1:
-    if (t != 0) goto b1;
+    if (task != 0) goto b1;
     prev = 0;
-    t = gTaskListHead;
+    task = gTaskListHead;
     gCurrentTask = 0;
     goto c2;
 b2:
-    if (t->st == 1) {
-        if (t == gTaskListHead) {
-            next = t->next;
+    if (task->taskState == 1) {
+        if (task == gTaskListHead) {
+            next = task->next;
             prev = 0;
             gTaskListHead = next;
         } else {
-            prev->next = t->next;
-            next = t->next;
+            prev->next = task->next;
+            next = task->next;
         }
-        Mem_Free(t);
+        Mem_Free(task);
     } else {
-        next = t->next;
-        prev = t;
+        next = task->next;
+        prev = task;
     }
-    t = next;
+    task = next;
 c2:
-    if (t != 0) goto b2;
+    if (task != 0) goto b2;
 }

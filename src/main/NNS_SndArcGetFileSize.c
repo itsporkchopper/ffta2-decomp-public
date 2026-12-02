@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct E { u32 a[4]; } E;
-typedef struct T { u8 pad[8]; u32 n; E e[1]; } T;
-typedef struct H { u8 pad[0x84]; T *f84; } H;
-extern H *gNnsCurrentSoundArchive;
-u32 NNS_SndArcGetFileSize(u32 idx)
+typedef struct SoundArchiveFileEntry { u32 a[4]; } SoundArchiveFileEntry;
+typedef struct SoundArchiveFileTable { u8 pad[8]; u32 entryCount; SoundArchiveFileEntry entries[1]; } SoundArchiveFileTable;
+typedef struct SoundArchiveView { u8 pad[0x84]; SoundArchiveFileTable *fileTable; } SoundArchiveView;
+extern SoundArchiveView *gNnsCurrentSoundArchive;
+u32 NNS_SndArcGetFileSize(u32 fileIndex)
 {
-    T *t = gNnsCurrentSoundArchive->f84;
-    if (idx >= t->n) return 0;
-    return t->e[idx].a[1];
+    SoundArchiveFileTable *fileTable = gNnsCurrentSoundArchive->fileTable;
+    if (fileIndex >= fileTable->entryCount) return 0;
+    return fileTable->entries[fileIndex].a[1];
 }

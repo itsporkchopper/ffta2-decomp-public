@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u8 pad[8]; s32 state; } S;
+typedef struct { u8 pad[8]; s32 state; } EventSceneTaskView;
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_SetReadChunkSize(s32);
 extern s32 EventAudio_IsStreamActive(void);
@@ -17,9 +17,9 @@ extern u16 EventScript_GetPendingSceneRequest(void);
 extern void Scene_RequestChange(u16);
 extern void MenuGraphics_SetSceneTaskIndex(s32);
 
-void EventScript_RunScene(S *s)
+void EventScript_RunScene(EventSceneTaskView *task)
 {
-    switch (s->state) {
+    switch (task->state) {
     case 0:
         if (FileEntry_AreAllDone() == 0) return;
         if (EventAudio_IsStreamActive() == 0) {
@@ -30,29 +30,29 @@ void EventScript_RunScene(S *s)
         EventScript_InitializeSceneResources();
         EventScript_CreateQueueTask(0x82);
         EventScript_SetSceneTransitionState(0);
-        s->state = 1;
+        task->state = 1;
         return;
     case 1:
         if (Scene_PollSharedResourceLoads() == 0) return;
         EventScript_StartSceneQueue();
-        s->state = 2;
+        task->state = 2;
         return;
     case 2:
-        s->state = EventScript_ProcessSceneTransition();
+        task->state = EventScript_ProcessSceneTransition();
         return;
     case 3:
-        if (MenuGraphics_PollShutdownAfterFade() != 0) s->state = 4;
+        if (MenuGraphics_PollShutdownAfterFade() != 0) task->state = 4;
         return;
     case 4:
         EventScript_ReleaseSceneResources();
         EventScript_DestroyQueueTask();
-        s->state = 5;
+        task->state = 5;
         return;
     case 5: {
-        u32 v = EventScript_GetPendingSceneRequest();
-        Scene_RequestChange(v & 0x7fff);
-        if (v & 0x8000) MenuGraphics_SetSceneTaskIndex(0x14);
-        s->state = 6;
+        u32 pendingSceneRequest = EventScript_GetPendingSceneRequest();
+        Scene_RequestChange(pendingSceneRequest & 0x7fff);
+        if (pendingSceneRequest & 0x8000) MenuGraphics_SetSceneTaskIndex(0x14);
+        task->state = 6;
         return;
     }
     case 6:

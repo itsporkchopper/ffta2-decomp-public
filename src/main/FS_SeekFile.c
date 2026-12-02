@@ -1,33 +1,33 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct FsFileView {
     u8 pad0[0x24];
-    s32 f24;
-    s32 f28;
-    s32 f2c;
-} O;
+    s32 fileTop;
+    s32 fileBottom;
+    s32 filePosition;
+} FsFileView;
 
-BOOL FS_SeekFile(O *o, s32 p, s32 mode)
+BOOL FS_SeekFile(FsFileView *file, s32 position, s32 mode)
 {
     switch (mode) {
     case 0:
-        p += o->f24;
+        position += file->fileTop;
         break;
     case 1:
-        p += o->f2c;
+        position += file->filePosition;
         break;
     case 2:
-        p += o->f28;
+        position += file->fileBottom;
         break;
     default:
         return 0;
     }
-    if (p < o->f24) {
-        p = o->f24;
+    if (position < file->fileTop) {
+        position = file->fileTop;
     }
-    if (p > o->f28) {
-        p = o->f28;
+    if (position > file->fileBottom) {
+        position = file->fileBottom;
     }
-    o->f2c = p;
+    file->filePosition = position;
     return 1;
 }

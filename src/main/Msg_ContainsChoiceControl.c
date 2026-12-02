@@ -5,13 +5,13 @@ extern s32 Msg_GetString(s32, u8 **, s32);
 extern s32 Text_ControlCodeEquals(s32, s32);
 extern s32 Text_IsControlCode(s32);
 
-s32 Msg_ContainsChoiceControl(s32 id)
+s32 Msg_ContainsChoiceControl(s32 messageId)
 {
     u8 *s;
     u32 i;
     u32 n;
-    n = Msg_GetEncodedByteLength(id);
-    Msg_GetString(id, &s, 0);
+    n = Msg_GetEncodedByteLength(messageId);
+    Msg_GetString(messageId, &s, 0);
     i = 0;
     goto cond;
 body:

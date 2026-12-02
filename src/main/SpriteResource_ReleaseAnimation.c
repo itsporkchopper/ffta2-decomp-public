@@ -1,23 +1,19 @@
-#include "types.h"
+#include "sprite_resource.h"
 #pragma opt_lifetimes off
 typedef struct { u8 opcode; u8 pad[6]; u8 graphicsId; u8 pad2[8]; } SpriteFrameCommandView;
-typedef struct { s16 commandCount; s16 pad; SpriteFrameCommandView t[1]; } SpriteAnimationCommandTableView;
+typedef struct { s16 commandCount; s16 pad; SpriteFrameCommandView commands[1]; } SpriteAnimationCommandTableView;
 typedef struct SpriteResourceNodeView { struct SpriteResourceNodeView *next; u8 pad[4]; s32 refCount; u32 entryKey; void *payloadData; void *f14; struct SpriteResourceNodeView *graphicsRequests; } SpriteResourceNodeView;
 #define R SpriteResourceNodeView
 #define L SpriteResourceNodeView
 typedef struct {
     u8 pad[8]; s32 refCount; u32 animationKey; SpriteAnimationCommandTableView *commandData; R *paletteEntry; R *frameTableEntry; u16 resourceId; u16 pad3; u32 resourceFlags;
 } SpriteAnimationEntryView;
-typedef struct {
-    u8 pad[0x3dc0];
-    void *animationEntries; void *graphicsEntries; void *frameTableEntries; void *paletteEntries; void *pendingLoads;
-} SpriteResourceCacheView;
-extern void Mem_Free(void *p);
-extern void FileEntry_Close(void *p);
-extern void *List_Remove(void *l, void *n);
-extern L *List_FindByKey(void *l, u32 k);
+extern void Mem_Free(void *ptr);
+extern void FileEntry_Close(void *slot);
+extern void *List_Remove(void *head, void *node);
+extern L *List_FindByKey(void *node, u32 key);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-void SpriteResource_ReleaseAnimation(SpriteResourceCacheView *cache, SpriteAnimationEntryView *animationEntry)
+void SpriteResource_ReleaseAnimation(SpriteResourceCache *cache, SpriteAnimationEntryView *animationEntry)
 {
     s32 i;
     SpriteFrameCommandView *command;

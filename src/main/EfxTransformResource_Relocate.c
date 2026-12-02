@@ -1,25 +1,19 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct O { u8 pad[0x9e]; u8 kind; } O;
-extern void EfxTransformResource_RelocateAttachedPath(O *o, u32 b);
-extern void EfxTransformResource_RelocateLinearPath(O *o, u32 b);
-extern void EfxTransformResource_RelocateThreePointPath(O *o, u32 b);
-extern void EfxTransformResource_RelocateFourPointPath(O *o, u32 b);
-
-void EfxTransformResource_Relocate(O *resource, u32 relocationBase)
+void EfxTransformResource_Relocate(EfxTransformResourcePrefix *resource, s32 relocationDelta)
 {
-    switch (resource->kind) {
+    switch (resource->pathKind) {
     case 0:
-        EfxTransformResource_RelocateAttachedPath(resource, relocationBase);
+        EfxTransformResource_RelocateAttachedPath((EfxAttachedPathResource *)resource, relocationDelta);
         break;
     case 1:
-        EfxTransformResource_RelocateLinearPath(resource, relocationBase);
+        EfxTransformResource_RelocateLinearPath((EfxLinearPathResourcePrefix *)resource, relocationDelta);
         break;
     case 2:
-        EfxTransformResource_RelocateThreePointPath(resource, relocationBase);
+        EfxTransformResource_RelocateThreePointPath((EfxThreePointPathResourcePrefix *)resource, relocationDelta);
         break;
     case 3:
-        EfxTransformResource_RelocateFourPointPath(resource, relocationBase);
+        EfxTransformResource_RelocateFourPointPath((EfxFourPointPathResourcePrefix *)resource, relocationDelta);
         break;
     }
 }

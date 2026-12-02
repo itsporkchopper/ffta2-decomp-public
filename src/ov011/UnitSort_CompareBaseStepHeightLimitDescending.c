@@ -1,14 +1,15 @@
-#include "types.h"
+#include "party_menu_unit_sort.h"
 
 extern s32 Unit_CalculateDerivedProperty(s32, s32, s32);
-extern s32 UnitSort_CompareAssignedNumbers(s32 *, s32 *);
 
-s32 UnitSort_CompareBaseStepHeightLimitDescending(s32 *a, s32 *b) {
-    s32 x = *b;
-    s32 q = Unit_CalculateDerivedProperty(*a, 0, 0x5e);
-    s32 d = Unit_CalculateDerivedProperty(x, 0, 0x5e) - q;
-    if (d != 0) {
-        return d;
+s32 UnitSort_CompareBaseStepHeightLimitDescending(void *firstEntry, void *secondEntry) {
+    s32 *firstEntryWords = (s32 *)firstEntry;
+    s32 *secondEntryWords = (s32 *)secondEntry;
+    s32 secondUnit = *secondEntryWords;
+    s32 firstUnitValue = Unit_CalculateDerivedProperty(*firstEntryWords, 0, 0x5e);
+    s32 valueDifference = Unit_CalculateDerivedProperty(secondUnit, 0, 0x5e) - firstUnitValue;
+    if (valueDifference != 0) {
+        return valueDifference;
     }
-    return UnitSort_CompareAssignedNumbers(a, b);
+    return UnitSort_CompareAssignedNumbers(firstEntryWords, secondEntryWords);
 }

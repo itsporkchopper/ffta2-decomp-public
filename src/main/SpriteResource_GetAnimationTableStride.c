@@ -1,5 +1,5 @@
 #include "types.h"
-s32 SpriteResource_GetAnimationTableStride(s16 *p)
+s32 SpriteResource_GetAnimationTableStride(s16 *animationTable)
 {
-    return p[1] + 1;
+    return animationTable[1] + 1;
 }

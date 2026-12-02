@@ -8,16 +8,17 @@ extern void UiWindow_ResetRequestState(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 ResourceLoad_Start(const char *, s32, O *);
 extern void UiWindow_BuildEntryTitleSequence(O *);
-extern void UiSequence_ProcessCommands(void);
+struct UiSequenceObjectPrefix;
+extern u32 UiSequence_ProcessCommands(struct UiSequenceObjectPrefix *sequenceObject);
 extern void ResourceLoad_RequestDestroy(s32);
 extern s32 Stub_ReturnZero(O *, s32);
 
-s32 UiWindow_HandleEntryTitleSequenceMessage(O *self, Msg *m)
+s32 UiWindow_HandleEntryTitleSequenceMessage(O *self, Msg *message)
 {
-    switch (m->f0) {
+    switch (message->f0) {
     case 1:
         UiWindow_ResetRequestState(self);
-        MI_CpuCopy8(m->f4, (u8 *)self + 0xb0, 8);
+        MI_CpuCopy8(message->f4, (u8 *)self + 0xb0, 8);
         self->fac = ResourceLoad_Start(gUiWindowEntryTitleSequenceLoadDescriptor, 1, self);
         gUiWindows.f0 = self;
         break;
@@ -25,7 +26,7 @@ s32 UiWindow_HandleEntryTitleSequenceMessage(O *self, Msg *m)
         UiWindow_BuildEntryTitleSequence(self);
         break;
     case 8:
-        UiSequence_ProcessCommands();
+        UiSequence_ProcessCommands((struct UiSequenceObjectPrefix *)self);
         break;
     case 2:
         if (self->fac != 0) {

@@ -1,0 +1,19 @@
+# Reviewed overrides for tools/native/abi_repairs.py (it merges these over
+# what the ROM evidence proposes). Columns: CALLER CALLEE ORDINAL ACTION REASON
+# ACTION: plain (no repair, no trap: the value does not matter), entry:I,J,
+# prev-r0, global:NAME (the word that global holds, as the caller left it in
+# the register), deref:I+OFF (the word at the caller's parameter I plus OFF),
+# trap.
+OSi_CountUpTick	OSi_EnterTimerCallback	1	plain	OSi_CountUpTick is the timer IRQ handler (OSi_SetTimer's callback); the IRQ dispatcher ignores a handler's result
+MenuGraphics_AcquireUnitResourceSlot	MenuGraphics_FindOrEvictUnitResourceSlot	1	const:2624,1312	the call is reached only after the loop's three passes (ip 0..2): r0 = mul ip, #0x520 from the last pass = 0xa40, r1 = mov #0x520 before the loop, written only on the returning path (0x020a59c8 MenuGraphics_AcquireUnitResourceSlot)
+Auction_RunBidderSequenceWithSpriteContexts	Auction_CreateBidderSpriteContexts	1	plain	r1 is scratch from bl Auction_ResetBidderSchedulingState at .L_02139120 (then mov r0,r5; bl), no provable value; callee C assigns i = 1 before any read of i (Auction_CreateBidderSpriteContexts.c), so the parameter is never read
+Battle_BuildAiAbilityTargetPositionCandidates	Battle_BuildAiSelfTargetPositionCandidates	1	plain	r3 is scratch from bl Ability_UsesSelfCenteredTargeting (.L_020c5eb8) before mvn r2,#0; bl; callee C assigns gridTileX = 0 (line 61) and = (u8)(ij % gridWidth) (line 113) before every read
+Battle_BuildAiAbilityTargetPositionCandidates	Battle_BuildAiSelfTargetPositionCandidates	2	plain	r3 is scratch from bl Ability_UsesDiamondTargetingExceptAdjacentCase (.L_020c5ef8) before .L_020c5f20 mvn r2,#0; bl; callee never reads gridTileX before assigning it (lines 61, 113)
+Battle_GetPreferredUnitFacingDirection	Battle_GetDirectionTowardNearestFilteredUnitOrRandom	1	plain	callee C assigns best = 0x400 before any read; the early-return path (Unit_TestFlag 0x1d) never reads it
+Battle_GetPreferredUnitFacingDirection	Battle_GetDirectionTowardNearestFilteredUnitOrRandom	2	plain	callee C assigns best = 0x400 before any read; the early-return path never reads it
+Battle_GetPreferredUnitFacingDirection	Battle_GetDirectionTowardNearestFilteredUnitOrRandom	3	plain	callee C assigns best = 0x400 before any read; the early-return path never reads it
+Battle_RunUnitDirectionSelection	Battle_GetDirectionTowardNearestFilteredUnitOrRandom	1	plain	r3 is scratch from bl UnitActor_GetUnit just before; callee C assigns best = 0x400 before any read
+MenuWidget_DrawIndexedMessageImageRow	MenuWidget_ApplyImageStyle	1	plain	r2 = ldr r2,[r0,#8]; orr r2,r2,#0x400000 (element 0x16's flags word | 0x400000), not a supported action; callee C sets i = 0 before any read and its early return never reads i
+MenuWidget_SetContentPanelVariant	MenuWidget_ApplyImageStyle	1	plain	r2 is scratch from bl UiElement_FindById just before (mov r6,r0; cmp r8,#7; bne; mov r1,r7; bl); callee C sets i = 0 before any read
+UnitActorManager_StepActorMovement	UnitActorManager_UpdateMovementAvoidanceOffsets	1	plain	r2, r3 are scratch from bl EventScript_IsQueueActive just before (cmp; bne; mov r0,r6; mov r1,r5; bl); callee C sets avoidanceResult = 1 first and otherActor = actorManager->activeActorHead before any read
+BattleVisual_ApplyDisplacementStepVisuals	Mem_Free	1	plain	the result is never read: the function is only a displacement callback, which src/main/UnitActor_RunDisplacementTask.c:192 calls as void (src/main/BattleVisual_PresentUnitActionStep.c:161 passes it)

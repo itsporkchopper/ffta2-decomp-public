@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { u16 h; u8 b2; u8 pad[5]; } S8;
-extern void Battle_SetUnitWindowSelection(s32 d, s32 b, s32 idx, void *p);
-extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 Unit_GetProperty(s32 a, s32 b);
-void Battle_SetUnitWindowSelectionFromUnit(s32 d, s32 b)
+typedef struct { u16 messageIdOverride; u8 textAlignmentMode; u8 pad[5]; } UnitWindowSelectionDescriptorView;
+extern void Battle_SetUnitWindowSelection(s32 unit, s32 requestUnitSelection, s32 windowIndex, void *selectionDescriptor);
+extern void MI_CpuFill8(void *destination, s32 fillValue, s32 byteCount);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
+void Battle_SetUnitWindowSelectionFromUnit(s32 unit, s32 requestUnitSelection)
 {
-    S8 s;
-    if (d == 0) {
-        Battle_SetUnitWindowSelection(d, b, 0, 0);
+    UnitWindowSelectionDescriptorView windowSelectionDescriptor;
+    if (unit == 0) {
+        Battle_SetUnitWindowSelection(unit, requestUnitSelection, 0, 0);
         return;
     }
-    MI_CpuFill8(&s, 0, 8);
-    s.b2 = 2;
-    s.h = Unit_GetProperty(d, 9);
-    Battle_SetUnitWindowSelection(d, b, 0, &s);
+    MI_CpuFill8(&windowSelectionDescriptor, 0, 8);
+    windowSelectionDescriptor.textAlignmentMode = 2;
+    windowSelectionDescriptor.messageIdOverride = Unit_GetProperty(unit, 9);
+    Battle_SetUnitWindowSelection(unit, requestUnitSelection, 0, &windowSelectionDescriptor);
 }

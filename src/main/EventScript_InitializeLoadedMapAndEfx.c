@@ -1,19 +1,19 @@
-#include "types.h"
+#include "save_data.h"
 
-typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } S;
+/* EventScript_GetSceneLoadParameters returns &SaveSceneLoadParameters.paletteVariantSelector, base + 4. */
 
-extern S *EventScript_GetSceneLoadParameters(void);
+extern u8 *EventScript_GetSceneLoadParameters(void);
 extern void EfxMapController_CreateInstance(void);
-extern void EfxMapController_RequestSequence(s32 a);
+extern void EfxMapController_RequestSequence(s32 cmd);
 extern void Battle_SetUnusedMapGraphicsRangeBounds(void);
 extern void MapCursor_InitForCurrentMap(void);
 
 void EventScript_InitializeLoadedMapAndEfx(void)
 {
-    S *s = EventScript_GetSceneLoadParameters();
-    if (s->b1 != 0) {
+    u8 *sceneLoadParameters = EventScript_GetSceneLoadParameters();
+    if (((SaveSceneLoadParameters *)(sceneLoadParameters - 4))->mapEffectResourceId != 0) {
         EfxMapController_CreateInstance();
-        EfxMapController_RequestSequence(s->b3);
+        EfxMapController_RequestSequence(((SaveSceneLoadParameters *)(sceneLoadParameters - 4))->mapEffectSequenceRequest);
     }
     Battle_SetUnusedMapGraphicsRangeBounds();
     MapCursor_InitForCurrentMap();

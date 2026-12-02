@@ -1,6 +1,5 @@
-#include "types.h"
-extern u32 gEventScriptState[];
-u32 EventAudio_GetPlayer(u32 i)
+#include "event_script_runtime_state.h"
+u32 EventAudio_GetPlayer(u32 playerIndex)
 {
-    return gEventScriptState[i];
+    return gEventScriptState.audioPlayerAddresses[playerIndex];
 }

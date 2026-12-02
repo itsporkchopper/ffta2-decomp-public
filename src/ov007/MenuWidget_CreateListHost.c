@@ -1,23 +1,23 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
-typedef struct { s32 f0 : 1; s32 f1 : 1; } Fl;
-typedef struct { u32 a; Fl fl; } A;
-typedef struct { u32 x; void *p; u32 y; } B;
+typedef struct { s32 skipShowTransition : 1; s32 skipHideTransition : 1; } MenuWidgetListHostTransitionFlags;
+typedef struct { u32 layoutResource; MenuWidgetListHostTransitionFlags transitionFlags; } MenuWidgetListHostInitStorage;
+typedef struct { u32 x; void *initArgs; u32 y; } MenuWidgetCreateMessageStorage;
 
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern void *UiObj_Create(u32 objectStorage, u32 size, void *handlerAddress, void *initMessage);
 extern void MenuWidget_HandleListHostMessage();
 
-u32 MenuWidget_CreateListHost(u32 a, Fl *e)
+MenuWidgetListHost *MenuWidget_CreateListHost(u32 layoutResource, MenuWidgetListHostTransitionFlags *transitionFlags)
 {
-    B t;
-    A s;
-    MI_CpuFill8(&s, 0, 8);
-    s.a = a;
-    if (e != 0) {
-        s.fl.f0 = e->f0;
-        s.fl.f1 = e->f1;
+    MenuWidgetCreateMessageStorage createMessage;
+    MenuWidgetListHostInitStorage initStorage;
+    MI_CpuFill8(&initStorage, 0, 8);
+    initStorage.layoutResource = layoutResource;
+    if (transitionFlags != 0) {
+        initStorage.transitionFlags.skipShowTransition = transitionFlags->skipShowTransition;
+        initStorage.transitionFlags.skipHideTransition = transitionFlags->skipHideTransition;
     }
-    t.p = &s;
-    return UiObj_Create(0, 0x9c, MenuWidget_HandleListHostMessage, &t);
+    createMessage.initArgs = &initStorage;
+    return UiObj_Create(0, sizeof(MenuWidgetListHost), MenuWidget_HandleListHostMessage, &createMessage);
 }

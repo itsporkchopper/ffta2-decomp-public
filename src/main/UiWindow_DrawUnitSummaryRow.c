@@ -1,45 +1,39 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct Obj {
+typedef struct UiUnitSummaryWindowPrefixView {
     u8 pad0[0x80];
-    s32 f80;
-} Obj;
-
-typedef struct Ent {
-    u8 pad0[8];
-    u32 f8_0 : 27;
-    u32 f8_27 : 1;
-} Ent;
+    s32 unit;
+} UiUnitSummaryWindowPrefixView;
 
 extern s32 gTextEntryDetailSubstitutionValue;
 
-extern Ent *UiElement_FindById(void *p, s32 n);
-extern void UiText_SetMessage(Ent *e, u32 a, s32 z);
-extern s32 UiWindow_GetUnitSummaryRowItemAndFlag(Obj *o, u32 idx, s32 *out);
-extern s32 Unit_GetProperty(s32 a, s32 b);
+extern UiElement *UiElement_FindById(void *elementStorage, s32 n);
+extern void UiText_SetMessage(UiElement *e, u32 a, s32 z);
+extern s32 UiWindow_GetUnitSummaryRowItemAndFlag(UiUnitSummaryWindowPrefixView *summaryWindow, u32 idx, s32 *out);
+extern s32 Unit_GetProperty(s32 unit, s32 propertyId);
 
-s32 UiWindow_DrawUnitSummaryRow(Obj *o, void *p, s32 unused, u32 id)
+s32 UiWindow_DrawUnitSummaryRow(UiUnitSummaryWindowPrefixView *summaryWindow, void *elementStorage, s32 unused, u32 rowIndex)
 {
-    s32 flag;
-    Ent *e;
-    s32 r;
-    u32 n;
+    s32 rowFlag;
+    UiElement *textElement;
+    s32 itemId;
+    u32 messageId;
 
-    e = UiElement_FindById(p, 2);
-    UiText_SetMessage(e, (u16)(id + 0x23b7), 0);
-    r = UiWindow_GetUnitSummaryRowItemAndFlag(o, id, &flag);
-    e->f8_27 = (flag != 0);
-    e = UiElement_FindById(p, 3);
-    n = 0x23bd;
-    if (Unit_GetProperty(o->f80, 6) != 0x80 && r != 0xffff) {
-        if (id == 5) {
-            n = n + 1;
-            gTextEntryDetailSubstitutionValue = r;
+    textElement = UiElement_FindById(elementStorage, 2);
+    UiText_SetMessage(textElement, (u16)(rowIndex + 0x23b7), 0);
+    itemId = UiWindow_GetUnitSummaryRowItemAndFlag(summaryWindow, rowIndex, &rowFlag);
+    textElement->dimmed = (rowFlag != 0);
+    textElement = UiElement_FindById(elementStorage, 3);
+    messageId = 0x23bd;
+    if (Unit_GetProperty(summaryWindow->unit, 6) != 0x80 && itemId != 0xffff) {
+        if (rowIndex == 5) {
+            messageId = messageId + 1;
+            gTextEntryDetailSubstitutionValue = itemId;
         } else {
-            n = (u16)(r + 0x2af8);
+            messageId = (u16)(itemId + 0x2af8);
         }
     }
-    UiText_SetMessage(e, n, 0);
-    e->f8_27 = (flag != 0);
+    UiText_SetMessage(textElement, messageId, 0);
+    textElement->dimmed = (rowFlag != 0);
     return 1;
 }

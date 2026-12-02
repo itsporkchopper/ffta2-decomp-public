@@ -1,25 +1,24 @@
-#include "types.h"
+#include "battle_action.h"
 #pragma opt_strength_reduction off
 
-typedef struct { void *p; u32 b; u32 c; } E;
-typedef struct { s32 n; E e[1]; } L;
-typedef struct { u8 pad0[0x10]; u8 b10; u8 b11; u8 pad1[0x34 - 0x12]; u8 b34; } S;
+typedef struct { void *effectHandle; u32 b; u32 c; } ItemEffectResourceEntry;
+typedef struct { s32 entryCount; ItemEffectResourceEntry entries[1]; } ItemEffectResourceList;
 
-extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 a);
-extern void EfxPool_CreateInstanceFromArguments(void *a, void *cb, u32 z, u32 b, u32 c, u32 x);
+extern void EfxPool_ApplyDirectionFlags(u32 *out, u32 direction);
+extern void EfxPool_CreateInstanceFromArguments(void *handle, void *attachmentSignalCallbackAddress, u32 z, u32 cameraFocusTileX, u32 cameraFocusTileY, u32 x);
 extern s32 BattleVisual_ItemEffectNoOpCallback(void);
 
-s32 BattleVisual_CreateItemEffectInstances(S *s, L *l)
+s32 BattleVisual_CreateItemEffectInstances(BattleActionResult *actionContext, ItemEffectResourceList *itemEffectResources)
 {
-    u32 x = 0;
+    u32 directionFlags = 0;
     s32 i;
-    EfxPool_ApplyDirectionFlags(&x, s->b34);
+    EfxPool_ApplyDirectionFlags(&directionFlags, actionContext->facingDirection);
     i = 0;
     goto cond;
 body:
-    EfxPool_CreateInstanceFromArguments(l->e[i].p, BattleVisual_ItemEffectNoOpCallback, 0, s->b10, s->b11, x);
+    EfxPool_CreateInstanceFromArguments(itemEffectResources->entries[i].effectHandle, BattleVisual_ItemEffectNoOpCallback, 0, actionContext->descriptor.targetTileX, actionContext->descriptor.targetTileY, directionFlags);
     i++;
 cond:
-    if (i < l->n) goto body;
+    if (i < itemEffectResources->entryCount) goto body;
     return -1;
 }

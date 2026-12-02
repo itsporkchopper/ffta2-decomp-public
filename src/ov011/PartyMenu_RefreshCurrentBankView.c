@@ -1,4 +1,5 @@
 #include "types.h"
+#include "ui_list.h"
 
 typedef struct {
     u16 *p;
@@ -10,48 +11,44 @@ typedef struct {
 typedef struct {
     Item item[0x90];
     u8 idx[0x90];
-    s16 cnt;
-    s16 h992;
-    s16 h994;
-    s16 h996;
-} Ent;
+    s16 rowCount;
+    s16 reorderSourceEntryIndex;
+    s16 firstVisibleIndex;
+    s16 selectedIndex;
+} PartyMenuBankedItemBank;
 
 typedef struct {
-    s8 cur;
+    s8 activeBankIndex;
     s8 n;
-    u8 b2;
+    u8 equipmentSlotIndex;
     u8 b3;
     u16 h4;
     s16 h6;
-    Ent e[8];
-} Tab;
+    PartyMenuBankedItemBank banks[8];
+} PartyMenuBankedItemStateAccess;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 h9e;
-} Map;
 
 typedef struct {
     u8 pad0[0x7c];
-    Map *map;
+    UiList *listChild;
     u8 pad80[0x1d0 - 0x80];
-    void *w1d0;
+    void *bankTabsPanel;
     u8 pad1d4[0x218 - 0x1d4];
-    Tab *tab;
-} Self;
+    PartyMenuBankedItemStateAccess *bankedItemState;
+} PartyMenuBankedListWindowAccess;
 
 extern void PartyMenu_LayoutBankTabs(void *, s32, s32);
 extern void UiList_ConfigureGrid(void *, s32, s32, s32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
-extern void PartyMenu_UpdateVisibleBankItemIcons(Self *);
+extern void PartyMenu_UpdateVisibleBankItemIcons(PartyMenuBankedListWindowAccess *);
 
-void PartyMenu_RefreshCurrentBankView(Self *self) {
-    Tab *t = self->tab;
-    Ent *e = &t->e[t->cur];
-    Map *m;
-    PartyMenu_LayoutBankTabs(self->w1d0, t->cur, 0);
-    m = self->map;
-    UiList_ConfigureGrid(m, m->h9e, e->cnt, 0);
-    UiList_SetScrollAndSelection(self->map, e->h994, e->h996, 1);
+void PartyMenu_RefreshCurrentBankView(PartyMenuBankedListWindowAccess *self) {
+    PartyMenuBankedItemStateAccess *bankedItemState = self->bankedItemState;
+    PartyMenuBankedItemBank *activeBank = &bankedItemState->banks[bankedItemState->activeBankIndex];
+    UiList *listChild;
+    PartyMenu_LayoutBankTabs(self->bankTabsPanel, bankedItemState->activeBankIndex, 0);
+    listChild = self->listChild;
+    UiList_ConfigureGrid(listChild, listChild->columnCount, activeBank->rowCount, 0);
+    UiList_SetScrollAndSelection(self->listChild, activeBank->firstVisibleIndex, activeBank->selectedIndex, 1);
     PartyMenu_UpdateVisibleBankItemIcons(self);
 }

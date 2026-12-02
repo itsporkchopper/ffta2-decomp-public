@@ -1,75 +1,56 @@
-#include "types.h"
+#include "save_data.h"
 #pragma opt_propagation off
 
-typedef struct {
-    void *battleSlot;
-    u8 battleSlotIndexPlusOne;
-    u8 p5[3];
-    u8 f8;
-    u8 p9;
-    u16 fa;
-    u8 pc[0x28 - 0xc];
-    u8 f28[12];
-    u16 f34;
-    u16 f36;
-    u16 f38;
-} UnitBattleRemovalView;
-
-typedef struct {
-    u32 pad : 9;
-    s32 f : 1;
-} W;
-
-extern u32 Unit_GetProperty(void *u, u32 n);
-extern s32 Unit_TestFlagSafe(void *u, u32 n);
-extern W *SaveData_GetSecondaryBlockThunk(void);
-extern void Battle_RemoveUnitPointer(UnitBattleRemovalView *a);
-extern void Unit_ClearBattleRelations(UnitBattleRemovalView *a);
-extern void Unit_ClearAdjacentTileFlagCodes(UnitBattleRemovalView *a);
-extern void BattleSlot_ClearRecord(void *t);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern u32 Unit_GetProperty(void *unit, u32 propertyId);
+extern s32 Unit_TestFlagSafe(void *unit, u32 flagIndex);
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlockThunk(void);
+extern void Battle_RemoveUnitPointer(Unit *unit);
+extern void Unit_ClearBattleRelations(Unit *unit);
+extern void Unit_ClearAdjacentTileFlagCodes(Unit *unit);
+extern void BattleSlot_ClearRecord(void *battleSlot);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
 extern s32 EventScript_GetSceneCheckResult(void);
-extern void Unit_ClearRecord(UnitBattleRemovalView *a);
+extern void Unit_ClearRecord(Unit *unit);
 
 static inline BOOL nzb(u32 v)
 {
     return v != 0;
 }
 
-static inline BOOL tm(void *u, u32 m)
+static inline BOOL tm(void *unit, u32 flagMask)
 {
-    return (Unit_GetProperty(u, 8) & m) != 0;
+    return (Unit_GetProperty(unit, 8) & flagMask) != 0;
 }
 
-void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
+void Unit_RemoveFromBattle(Unit *unit)
 {
     void *battleSlot;
-    u32 savedBattleSlotIndexPlusOne;
-    u32 x;
+    u32 savedBattleSlotNumber;
+    u32 requiredUnitFlagsSet;
     u32 r6;
     u32 r7;
 
     if (unit == 0) return;
     battleSlot = (void *)Unit_GetProperty(unit, 1);
-    if (SaveData_GetSecondaryBlockThunk()->f) {
+    if (SaveData_GetSecondaryBlockThunk()->controlFlags.preserveSavedState) {
         Battle_RemoveUnitPointer(unit);
         return;
     }
     Unit_ClearBattleRelations(unit);
-    x = 0;
+    requiredUnitFlagsSet = 0;
     if (tm(unit, 0x20)) {
-        if (tm(unit, 0x1000)) x = 1;
+        if (tm(unit, 0x1000)) requiredUnitFlagsSet = 1;
     }
-    if (x) Unit_ClearAdjacentTileFlagCodes(unit);
+    if (requiredUnitFlagsSet) Unit_ClearAdjacentTileFlagCodes(unit);
     if (battleSlot != 0) {
         BattleSlot_ClearRecord(battleSlot);
         unit->battleSlot = 0;
     }
-    savedBattleSlotIndexPlusOne = unit->battleSlotIndexPlusOne;
+    savedBattleSlotNumber = unit->battleSlotNumber;
     r6 = 0;
-    unit->battleSlotIndexPlusOne = 0;
-    unit->f8 = 0;
-    unit->fa &= ~0x508;
+    unit->battleSlotNumber = 0;
+    unit->assignedSelector = 0;
+    unit->flags &= ~0x508;
     r7 = r6;
     if (!tm(unit, 1)) {
         if (!tm(unit, 4)) r7 = 1;
@@ -79,7 +60,7 @@ void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
     }
     if (r6) {
         if (!tm(unit, 0x10)) {
-            if (EventScript_GetSceneCheckResult() == 2) unit->fa &= ~0x800;
+            if (EventScript_GetSceneCheckResult() == 2) unit->flags &= ~0x800;
             if (tm(unit, 0x800)) {
                 r7 = r6 = 1;
                 if (!Unit_TestFlagSafe(unit, 1)) {
@@ -88,13 +69,13 @@ void Unit_RemoveFromBattle(UnitBattleRemovalView *unit)
                 if (!r7) {
                     if (!Unit_TestFlagSafe(unit, 0xb)) r6 = 0;
                 }
-                if (nzb(r6)) unit->f34 = 1;
-                unit->battleSlotIndexPlusOne = savedBattleSlotIndexPlusOne;
+                if (nzb(r6)) unit->currentPrimaryResource = 1;
+                unit->battleSlotNumber = savedBattleSlotNumber;
             } else {
-                unit->f34 = unit->f36;
-                unit->f38 = 0;
+                unit->currentPrimaryResource = unit->maximumPrimaryResource;
+                unit->currentSecondaryResource = 0;
             }
-            MI_CpuFill8(unit->f28, 0, 12);
+            MI_CpuFill8(unit->flagBits, 0, 12);
         }
     }
     Battle_RemoveUnitPointer(unit);

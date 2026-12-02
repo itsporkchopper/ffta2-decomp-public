@@ -1,3 +1,3 @@
-#include "types.h"
+#include "battle_action.h"
 
-u32 Battle_GetActionNotificationList(u8 *a) { return *(u32 *)(a + 0x18); }
+void *Battle_GetActionNotificationList(BattleActionList *resultListOwner) { return resultListOwner->notifications; }

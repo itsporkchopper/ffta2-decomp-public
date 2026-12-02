@@ -1,34 +1,34 @@
-#include "types.h"
+#include "battle_slot.h"
 
-extern u8 *BattleSlot_GetArray(void);
-extern u32 BattleSlot_GetProperty(void *r, s32 id);
-extern u32 Unit_GetProperty(void *w, s32 id);
+extern BattleSlot *BattleSlot_GetArray(void);
+extern u32 BattleSlot_GetProperty(void *battleSlot, s32 propertyId);
+extern u32 Unit_GetProperty(void *unit, s32 propertyId);
 
 static inline BOOL isz(void *unit)
 {
     return Unit_GetProperty(unit, 6) == 0;
 }
 
-u8 *BattleSlot_FindByUnitSelector(s32 id)
+BattleSlot *BattleSlot_FindByUnitSelector(s32 selector)
 {
-    u8 *slotCursor = BattleSlot_GetArray();
+    BattleSlot *battleSlot = BattleSlot_GetArray();
     void *unit;
     s32 i;
 
-    if (id < 0xc0 || id > 0xd1) {
-        return slotCursor;
+    if (selector < 0xc0 || selector > 0xd1) {
+        return battleSlot;
     }
     i = 0;
     goto cond;
 body:
-    unit = (void *)BattleSlot_GetProperty(slotCursor, 0x4a);
+    unit = (void *)BattleSlot_GetProperty(battleSlot, 0x4a);
     if (!isz(unit)) {
-        if (id == Unit_GetProperty(unit, 3)) {
-            return slotCursor;
+        if (selector == Unit_GetProperty(unit, 3)) {
+            return battleSlot;
         }
     }
     i++;
-    slotCursor += 0x48;
+    battleSlot++;
 cond:
     if (i < 0x12) goto body;
     return 0;

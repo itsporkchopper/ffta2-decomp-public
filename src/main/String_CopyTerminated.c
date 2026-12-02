@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u32 strlen(char *s);
-extern void strncpy(char *d, char *s, u32 n);
+extern u32 strlen(char *buf);
+extern void strncpy(char *dst, char *src, u32 n);
 
 void String_CopyTerminated(char *dst, char *src, u32 size)
 {

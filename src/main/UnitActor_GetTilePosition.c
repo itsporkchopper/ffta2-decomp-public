@@ -1,6 +1,7 @@
 #include "types.h"
-void UnitActor_GetTilePosition(u8 *o, u8 *a, u8 *b)
+#include "unit_actor.h"
+void UnitActor_GetTilePosition(UnitActor *actor, u8 *tileXOut, u8 *tileYOut)
 {
-    *a = *(s16 *)(o + 0x30) / 32;
-    *b = *(s16 *)(o + 0x34) / 32;
+    *tileXOut = actor->worldX / 32;
+    *tileYOut = actor->worldZ / 32;
 }

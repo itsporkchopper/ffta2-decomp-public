@@ -1,8 +1,8 @@
 #include "types.h"
-extern u32 Graphics_BuildDisplayInstanceTree(u32 a, u32 b, u32 c, u32 d, u32 e, u32 *f);
-void Graphics_BuildDisplayInstanceNodes(u32 *o, u32 x)
+extern u32 Graphics_BuildDisplayInstanceTree(u32 storageCursor, u32 nodeResourceAddress, u32 entryResourceAddress, u32 resourceNodeIndex, u32 initialPaletteDestination, u32 *paletteDestinationEndOut);
+void Graphics_BuildDisplayInstanceNodes(u32 *displayInstance, u32 initialPaletteDestination)
 {
-    u32 t;
-    o[2] = (u32)(o + 8);
-    Graphics_BuildDisplayInstanceTree(o[2], o[1], o[0], 0, x, &t);
+    u32 paletteDestinationEnd;
+    displayInstance[2] = (u32)(displayInstance + 8);
+    Graphics_BuildDisplayInstanceTree(displayInstance[2], displayInstance[1], displayInstance[0], 0, initialPaletteDestination, &paletteDestinationEnd);
 }

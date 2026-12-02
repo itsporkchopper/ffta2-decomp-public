@@ -1,46 +1,42 @@
-#include "types.h"
+#include "name_entry_input_presets.h"
 
-typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } NameEntryLayout0WindowView;
-typedef struct { u16 descriptorStorage[8]; } NameEntryTransitionStorage;
+extern UiLayoutHeader *UiElements_BuildFromLayout(void *, u32, u32, void *);
+extern void UiObj_SetRect(NameEntryPanelWindow *, s32, s32, s32, s32);
+extern void UiObj_ConfigureTransitions(NameEntryPanelWindow *, UiTransitionPreset *);
+extern void UiObj_ShowTree(NameEntryPanelWindow *);
+extern void UiObj_HideTree(NameEntryPanelWindow *);
+extern void UiObj_Destroy(NameEntryPanelWindow *);
+extern s32 Stub_ReturnZero(NameEntryPanelWindow *, s32);
 
-extern NameEntryTransitionStorage gNameEntryLayout0WindowTransitionPreset;
-extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
-extern void UiObj_SetRect(NameEntryLayout0WindowView *, s32, s32, s32, s32);
-extern void UiObj_ConfigureTransitions(NameEntryLayout0WindowView *, NameEntryTransitionStorage *);
-extern void UiObj_ShowTree(NameEntryLayout0WindowView *);
-extern void UiObj_HideTree(NameEntryLayout0WindowView *);
-extern void UiObj_Destroy(NameEntryLayout0WindowView *);
-extern s32 Stub_ReturnZero(NameEntryLayout0WindowView *, s32);
-
-s32 NameEntry_HandleLayout0WindowMessage(NameEntryLayout0WindowView *self, u32 *msg) {
+s32 NameEntry_HandleLayout0WindowMessage(NameEntryPanelWindow *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
-        u8 *layoutRect;
-        NameEntryTransitionStorage transitions;
+        UiLayoutHeader *layoutRect;
+        UiTransitionPreset transitions;
         u32 layoutResourceId;
-        *((u8 *)self + 0x84) = msg[1];
+        self->nameEntryMode = msg[1];
         layoutResourceId = msg[2];
-        layoutRect = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, layoutResourceId, 0, (u8 *)self) : 0;
-        *(u32 *)((u8 *)self + 0x80) = 0;
-        UiObj_SetRect(self, *(s16 *)(layoutRect + 4), *(s16 *)(layoutRect + 6), *(u16 *)(layoutRect + 8), *(u16 *)(layoutRect + 0xa));
+        layoutRect = self ? UiElements_BuildFromLayout(&self->header.object.elementStorage, layoutResourceId, 0, self) : 0;
+        self->header.lifecycleWord = 0;
+        UiObj_SetRect(self, layoutRect->originX, layoutRect->originY, layoutRect->width, layoutRect->height);
         transitions = gNameEntryLayout0WindowTransitionPreset;
         UiObj_ConfigureTransitions(self, &transitions);
         UiObj_ShowTree(self);
-        if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;
+        if (self != 0) self->header.object.renderDepthBase = 0x55f0;
         break;
     }
     case 5:
-        self->b0 = 1;
+        self->header.lifecycle.ready = 1;
         break;
     case 8:
-        if (self->b1) {
+        if (self->header.lifecycle.closeRequested) {
             UiObj_HideTree(self);
-            self->b1 = 0;
+            self->header.lifecycle.closeRequested = 0;
         }
         break;
     case 6:
-        self->b3 = 1;
-        if (self->b4) UiObj_Destroy(self);
+        self->header.lifecycle.closed = 1;
+        if (self->header.lifecycle.destroyWhenClosed) UiObj_Destroy(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

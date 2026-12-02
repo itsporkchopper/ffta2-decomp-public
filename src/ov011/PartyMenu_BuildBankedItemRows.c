@@ -1,4 +1,5 @@
-#include "types.h"
+#include "save_data.h"
+#include "ui_list.h"
 
 typedef struct {
     u16 *inventoryEntry;
@@ -29,19 +30,10 @@ typedef struct {
     s32 restoreRememberedItemSelection : 1;
 } PartyMenuBankedItemBuildStateAccessView;
 
-typedef struct {
-    u8 pad0[0x9e];
-    s16 columnCount;
-    u8 pada0[2];
-    s16 cursorColumn;
-    s16 cursorRow;
-    s16 scrollRow;
-    s16 scrollColumn;
-} PartyMenuBankedItemBuildListSelectionPrefixView;
 
 typedef struct {
     u8 pad0[0x7c];
-    PartyMenuBankedItemBuildListSelectionPrefixView *listWidget;
+    UiList *listWidget;
     u8 pad80[0x204 - 0x80];
     s32 equipmentSlotIndex;
     s32 initialItemIdOverride;
@@ -52,16 +44,11 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedItemBuildWindowPrefixView *);
 extern s32 Inventory_CountOwnedEquipmentEntries(void);
-extern s32 Inventory_CountOwnedCategorySevenEntries(void);
+extern s32 Inventory_CountOwnedConsumableEntries(void);
 extern u16 *Inventory_GetOwnedEntryByOrdinal(s32);
 extern s32 ItemMenu_GetItemCategory(u32);
 extern u32 Unit_CheckEquipmentCandidate(void *, void *, u32, u32 *);
-typedef struct {
-    u32 pad : 2;
-    u32 hideDisallowedEquipmentCandidates : 1;
-} PartyMenuBankedCandidateFilterOptionBits;
-
-extern PartyMenuBankedCandidateFilterOptionBits *SaveData_GetMenuOptionFlags(void);
+extern SaveMenuOptionFlags *SaveData_GetMenuOptionFlags(void);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void UiList_SetScrollAndSelection(void *, s32, s32, s32);
@@ -81,7 +68,7 @@ void PartyMenu_BuildBankedItemRows(PartyMenuBankedItemBuildWindowPrefixView *win
     u32 candidateAllowed;
     u16 preferredItemId;
     s32 unselectedBankIndex;
-    ownedEntryCount = Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedCategorySevenEntries();
+    ownedEntryCount = Inventory_CountOwnedEquipmentEntries() + Inventory_CountOwnedConsumableEntries();
     equipmentCheckFlags = 0;
     i = 0;
     bankedItemState->equipmentSlotIndex = window->equipmentSlotIndex;
@@ -167,7 +154,7 @@ b5:
         itemRow = &bank->rows[bank->rowOrder[i]];
         if (itemRow->inventoryEntry != 0 && *itemRow->inventoryEntry == preferredItemId) {
             s32 flattenedListIndex;
-            PartyMenuBankedItemBuildListSelectionPrefixView *listWidget;
+            UiList *listWidget;
             bankedItemState->activeBankIndex = j;
             window->initialSelectedRowIndex = i;
             UiList_SetScrollAndSelection(window->listWidget, 0, i, 0);

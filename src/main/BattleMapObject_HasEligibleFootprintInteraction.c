@@ -6,30 +6,30 @@ extern Q *BattleMapObject_FindFirstEntryAtTile(void *, u32, u32);
 extern Q *BattleMapObject_FindNextEntryAtTile(void *, u32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 BattleMapObject_HasEligibleFootprintInteraction(void *o, void *a, void *b, void *c)
+s32 BattleMapObject_HasEligibleFootprintInteraction(void *mapObjectContext, void *anchorTileX, void *anchorTileY, void *unit)
 {
-    u8 buf[20];
-    u8 *p1;
-    u8 *p;
-    s32 n;
+    u8 footprintTiles[20];
+    u8 *footprintTileYs;
+    u8 *footprintTileXs;
+    s32 footprintTileCount;
     s32 i;
-    Q *q;
-    if (BattleMapObject_PassesUnitInteractionFilter(c) == 0) return 0;
-    n = Unit_GetFootprintTiles(buf, c, a, b);
+    Q *mapObjectEntry;
+    if (BattleMapObject_PassesUnitInteractionFilter(unit) == 0) return 0;
+    footprintTileCount = Unit_GetFootprintTiles(footprintTiles, unit, anchorTileX, anchorTileY);
     i = 0;
-    p = buf;
-    p1 = buf + 1;
+    footprintTileXs = footprintTiles;
+    footprintTileYs = footprintTiles + 1;
     goto cond;
 body:
-    q = BattleMapObject_FindFirstEntryAtTile(o, p[i * 2], p1[i * 2]);
+    mapObjectEntry = BattleMapObject_FindFirstEntryAtTile(mapObjectContext, footprintTileXs[i * 2], footprintTileYs[i * 2]);
     goto test;
 inner:
-    if (q->f12 == 0) return 1;
-    q = BattleMapObject_FindNextEntryAtTile(q, p[i * 2], p1[i * 2]);
+    if (mapObjectEntry->f12 == 0) return 1;
+    mapObjectEntry = BattleMapObject_FindNextEntryAtTile(mapObjectEntry, footprintTileXs[i * 2], footprintTileYs[i * 2]);
 test:
-    if (q != 0) goto inner;
+    if (mapObjectEntry != 0) goto inner;
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < footprintTileCount) goto body;
     return 0;
 }

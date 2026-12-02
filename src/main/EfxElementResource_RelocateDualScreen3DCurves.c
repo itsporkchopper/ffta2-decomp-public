@@ -1,18 +1,19 @@
 #include "types.h"
-extern u8 *EfxElementResource_RelocateBaseChannels(u8 *, u32);
-extern void Curve_RelocateColorTables(void *, u32);
-extern void Curve_RelocateVectorTables(void *, u32);
-extern void Curve_RelocateLinearChannelTables(void *, u32);
-u8 *EfxElementResource_RelocateDualScreen3DCurves(u8 *o, u32 a)
+#include "efx_element.h"
+extern void EfxElementResource_RelocateBaseChannels(EfxElementResource *, s32);
+extern void Curve_RelocateColorTables(void *, s32);
+extern void Curve_RelocateVectorTables(void *, s32);
+extern void Curve_RelocateLinearChannelTables(void *, s32);
+void *EfxElementResource_RelocateDualScreen3DCurves(EfxDualScreen3DElementResource *o, s32 a)
 {
-    EfxElementResource_RelocateBaseChannels(o, a);
-    Curve_RelocateColorTables(o + 0x50, a);
-    Curve_RelocateVectorTables(o + 0x94, a);
-    Curve_RelocateVectorTables(o + 0xc8, a);
-    Curve_RelocateLinearChannelTables(o + 0xfc, a);
-    Curve_RelocateVectorTables(o + 0x10c, a);
-    Curve_RelocateLinearChannelTables(o + 0x140, a);
-    Curve_RelocateLinearChannelTables(o + 0x150, a);
-    Curve_RelocateColorTables(o + 0x160, a);
-    return o + 0x1a8;
+    EfxElementResource_RelocateBaseChannels(&o->base, a);
+    Curve_RelocateColorTables(&o->color, a);
+    Curve_RelocateVectorTables(&o->rotation, a);
+    Curve_RelocateVectorTables(&o->scale, a);
+    Curve_RelocateLinearChannelTables(&o->depthSortOffset, a);
+    Curve_RelocateVectorTables(&o->translation, a);
+    Curve_RelocateLinearChannelTables(&o->captureBlendCoefficientA, a);
+    Curve_RelocateLinearChannelTables(&o->captureBlendCoefficientB, a);
+    Curve_RelocateColorTables(&o->clearColor, a);
+    return o + 1;
 }

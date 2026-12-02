@@ -1,8 +1,8 @@
-#include "types.h"
+#include "save_data.h"
 
-extern u8 *SaveData_GetSceneLoadParameters(void);
+extern SaveSceneLoadParameters *SaveData_GetSceneLoadParameters(void);
 
 u8 *EventScript_GetSceneLoadParameters(void)
 {
-    return SaveData_GetSceneLoadParameters() + 4;
+    return &SaveData_GetSceneLoadParameters()->paletteVariantSelector;
 }

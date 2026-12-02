@@ -1,23 +1,23 @@
 #include "types.h"
 typedef struct { u8 p0[0x10]; u8 f10[8]; } X;
-typedef struct { u8 p0[0x1a]; u16 f1a; } G;
-typedef struct { u8 n : 4; } E;
-extern G *gMapControl;
+typedef struct { u8 p0[0x1a]; u16 highlightTileCount; } MapHighlightStatePrefixView;
+typedef struct { u8 highlightCode : 4; } MapHighlightCodeCellView;
+extern MapHighlightStatePrefixView *gMapControl;
 extern s32 Map_IsLoaded();
-extern E *Map_GetTileByteGridCell();
-void Map_SetTileHighlightCode(s32 a, s32 b, u8 c)
+extern MapHighlightCodeCellView *Map_GetTileByteGridCell();
+void Map_SetTileHighlightCode(s32 tileX, s32 tileY, u8 highlightCode)
 {
-    E *e;
-    s32 n;
+    MapHighlightCodeCellView *codeCell;
+    s32 currentCode;
     if (Map_IsLoaded() == 0) return;
-    e = Map_GetTileByteGridCell((u8 *)gMapControl + 0x10, a, b);
-    if (e == 0) return;
-    n = e->n;
-    if (n == c) return;
-    if (n == 0) {
-        gMapControl->f1a++;
-    } else if (c == 0) {
-        gMapControl->f1a--;
+    codeCell = Map_GetTileByteGridCell((u8 *)gMapControl + 0x10, tileX, tileY);
+    if (codeCell == 0) return;
+    currentCode = codeCell->highlightCode;
+    if (currentCode == highlightCode) return;
+    if (currentCode == 0) {
+        gMapControl->highlightTileCount++;
+    } else if (highlightCode == 0) {
+        gMapControl->highlightTileCount--;
     }
-    e->n = c;
+    codeCell->highlightCode = highlightCode;
 }

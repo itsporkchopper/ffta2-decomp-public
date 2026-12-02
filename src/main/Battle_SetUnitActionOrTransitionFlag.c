@@ -1,8 +1,7 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-typedef struct { u8 b : 1; } B;
-void Battle_SetUnitActionOrTransitionFlag(u32 v)
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+void Battle_SetUnitActionOrTransitionFlag(u32 x)
 {
-    u8 *p = Battle_GetContext();
-    ((B *)(p + 0xc458))->b = (u8)v;
+    BattleContext *battleContext = Battle_GetContext();
+    battleContext->actorManager.frameSequenceState.unitActionOrTransitionFlag = (u8)x;
 }

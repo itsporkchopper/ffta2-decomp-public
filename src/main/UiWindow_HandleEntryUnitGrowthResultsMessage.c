@@ -1,9 +1,9 @@
 #include "pad.h"
 #pragma opt_propagation off
-typedef struct { u32 b0 : 1; u32 closeProcessingActive : 1; u32 rest : 30; } Fu;
-typedef struct { s32 b0 : 1; s32 rest : 31; } Fs;
-typedef struct { u16 entryId; u16 optionalEntryResourceKey; u8 resultCode; u8 baseGrowthGain; u8 pad[2]; Fs f8; u32 layoutDataAddress; } UiEntryUnitGrowthResultsInitView;
-typedef struct { s32 type; UiEntryUnitGrowthResultsInitView *p; u32 id; } UiEntryUnitGrowthResultsMessage;
+typedef struct { u32 clearsEntryUnitAssignments : 1; u32 closeProcessingActive : 1; u32 rest : 30; } UiEntryUnitGrowthResultsWindowFlags;
+typedef struct { s32 clearsEntryUnitAssignments : 1; s32 rest : 31; } UiEntryUnitGrowthResultsInitFlags;
+typedef struct { u16 entryId; u16 optionalEntryResourceKey; u8 resultCode; u8 baseGrowthGain; u8 pad[2]; UiEntryUnitGrowthResultsInitFlags initFlags; u32 layoutDataAddress; } UiEntryUnitGrowthResultsInitView;
+typedef struct { s32 type; UiEntryUnitGrowthResultsInitView *initialization; u32 id; } UiEntryUnitGrowthResultsMessage;
 typedef struct UiEntryUnitGrowthResultsWindowView {
     u8 pad[0x7c];
     u8 lifecyclePhase;
@@ -16,32 +16,32 @@ typedef struct UiEntryUnitGrowthResultsWindowView {
     u8 soundPlayerResourceKey;
     u16 inputAndCloseDelayFrames;
     u16 saturatingUpdateCount;
-    Fu f8c;
+    UiEntryUnitGrowthResultsWindowFlags windowFlags;
     struct UiEntryUnitGrowthResultsWindowView *layoutChild;
     struct UiEntryUnitGrowthResultsWindowView *unitResultChildren[6];
     u32 layoutDataAddress;
     u32 resourceLoadRequest;
 } UiEntryUnitGrowthResultsWindowView;
-typedef struct { u8 resourceKind; u8 b; u32 resourceKey; } UiEntryGrowthResourceLoadDescriptor;
-extern u32 MenuWidget_GetSavedEntryResultCode(u32 a);
-extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 ResourceLoad_Start(void *s, u32 n, void *o);
-extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void UiObj_ShowTree(void *o);
-extern void *ResourceLoad_GetSoundPlayerByKey(u32 a, u32 b);
-extern void SndPlayer_Start(void *a, u32 b);
-extern UiEntryUnitGrowthResultsWindowView *UiWindow_CreateEntryResultsLayoutChild(u32 a);
-extern void UiWindow_CreateEntryUnitGrowthResults(UiEntryUnitGrowthResultsWindowView *o);
-extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 a);
-extern UiEntryUnitGrowthResultsWindowView *UiObj_DestroyIfClosed(UiEntryUnitGrowthResultsWindowView *o);
-extern void UiObj_HideTree(void *o);
+typedef struct { u8 resourceKind; u8 allocationHeapId; u32 resourceKey; } UiEntryGrowthResourceLoadDescriptor;
+extern u32 MenuWidget_GetSavedEntryResultCode(u32 entryId);
+extern void MI_CpuFill8(void *destination, u32 fillValue, u32 byteCount);
+extern u32 ResourceLoad_Start(void *descriptorAddress, u32 descriptorCount, void *receiver);
+extern void UiObj_SetRect(void *object, s32 x, s32 y, u32 width, u32 height);
+extern void UiObj_ShowTree(void *treeCursor);
+extern void *ResourceLoad_GetSoundPlayerByKey(u32 group, u32 key);
+extern void SndPlayer_Start(void *player, u32 sequenceId);
+extern UiEntryUnitGrowthResultsWindowView *UiWindow_CreateEntryResultsLayoutChild(u32 layoutResourceAddress);
+extern void UiWindow_CreateEntryUnitGrowthResults(UiEntryUnitGrowthResultsWindowView *window);
+extern void MenuWidget_ClearEntryUnitAssignmentsThunk(u32 entryId);
+extern UiEntryUnitGrowthResultsWindowView *UiObj_DestroyIfClosed(UiEntryUnitGrowthResultsWindowView *object);
+extern void UiObj_HideTree(void *treeCursor);
 
 extern u32 Touch_GetFlags(void);
-extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
-extern u32 UiObj_RefreshPrimaryImageListPolygonIds(UiEntryUnitGrowthResultsWindowView *o);
-extern void UiObj_RefreshImageListPolygonIds(UiEntryUnitGrowthResultsWindowView *o, u32 a);
-extern void ResourceLoad_RequestDestroy(u32 a);
+extern s32 Touch_GetPos(u8 *touchXOut, u8 *touchYOut);
+extern void SndPlayer_FadeVolume(void *player, u32 fadeStepCount, u32 targetVolumePercent);
+extern u32 UiObj_RefreshPrimaryImageListPolygonIds(UiEntryUnitGrowthResultsWindowView *object);
+extern void UiObj_RefreshImageListPolygonIds(UiEntryUnitGrowthResultsWindowView *object, u32 polygonId);
+extern void ResourceLoad_RequestDestroy(u32 loadGroup);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowView *window, UiEntryUnitGrowthResultsMessage *message)
 {
@@ -55,15 +55,15 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowV
     s32 unitResultIndex;
     switch (message->type) {
     case 1:
-        initialization = message->p;
-        *(u32 *)&window->f8c = 0;
+        initialization = message->initialization;
+        *(u32 *)&window->windowFlags = 0;
         window->entryId = initialization->entryId;
         window->optionalEntryResourceKey = initialization->optionalEntryResourceKey;
         v = initialization->resultCode;
         if (v == 0) v = MenuWidget_GetSavedEntryResultCode(window->entryId);
         window->resultCode = v;
         window->baseGrowthGain = initialization->baseGrowthGain;
-        window->f8c.b0 = initialization->f8.b0;
+        window->windowFlags.clearsEntryUnitAssignments = initialization->initFlags.clearsEntryUnitAssignments;
         window->layoutDataAddress = initialization->layoutDataAddress;
         window->saturatingUpdateCount = 0;
         window->inputAndCloseDelayFrames = 0x38;
@@ -83,13 +83,13 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowV
         window->soundPlayerResourceKey = v;
         soundPlayerResourceKey = ((volatile UiEntryUnitGrowthResultsWindowView *)window)->soundPlayerResourceKey;
         loadDescriptors[0].resourceKind = 8;
-        loadDescriptors[0].b = 0xff;
+        loadDescriptors[0].allocationHeapId = 0xff;
         loadDescriptors[0].resourceKey = soundPlayerResourceKey;
         optionalEntryResourceKey = window->optionalEntryResourceKey;
         n++;
         if (optionalEntryResourceKey != 0) {
             loadDescriptors[1].resourceKind = 0xd;
-            loadDescriptors[1].b = 0xff;
+            loadDescriptors[1].allocationHeapId = 0xff;
             loadDescriptors[1].resourceKey = optionalEntryResourceKey;
             n++;
         }
@@ -106,12 +106,12 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowV
         window->lifecyclePhase = 3;
         break;
     case 5:
-        if (((s32)(*(u32 *)&window->f8c << 31) >> 31) != 0) MenuWidget_ClearEntryUnitAssignmentsThunk(window->entryId);
+        if (((s32)(*(u32 *)&window->windowFlags << 31) >> 31) != 0) MenuWidget_ClearEntryUnitAssignmentsThunk(window->entryId);
         window->lifecyclePhase = 4;
         break;
     case 8:
         if (window->saturatingUpdateCount < 0x96) window->saturatingUpdateCount++;
-        if (((s32)(*(u32 *)&window->f8c << 30) >> 31) == 0) break;
+        if (((s32)(*(u32 *)&window->windowFlags << 30) >> 31) == 0) break;
         if (window->inputAndCloseDelayFrames != 0) window->inputAndCloseDelayFrames--;
         window->layoutChild = UiObj_DestroyIfClosed(window->layoutChild);
         if (window->layoutChild != 0) break;
@@ -125,7 +125,7 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowV
         if (a < window->unitResultCount) goto b1;
     d1:
         if (window->inputAndCloseDelayFrames == 0 && a == window->unitResultCount) {
-            *(u32 *)&window->f8c &= ~2;
+            *(u32 *)&window->windowFlags &= ~2;
             UiObj_HideTree(window);
         }
         break;
@@ -170,7 +170,7 @@ s32 UiWindow_HandleEntryUnitGrowthResultsMessage(UiEntryUnitGrowthResultsWindowV
             childWindow->lifecyclePhase = 5;
             UiObj_HideTree(childWindow);
         }
-        *(u32 *)&window->f8c |= 2;
+        *(u32 *)&window->windowFlags |= 2;
         SndPlayer_FadeVolume(ResourceLoad_GetSoundPlayerByKey(window->resourceLoadRequest, window->soundPlayerResourceKey), 0x1e, 0);
         window->inputAndCloseDelayFrames = 0x1e;
         window->lifecyclePhase = 5;

@@ -10,56 +10,56 @@ extern void MI_Copy36B(const M33 *src, M33 *dst);
 
 s32 MTX_Inverse33(const M33 *src, M33 *dst) {
     M33 tmp;
-    M33 *p;
-    s32 c0, c1, c2;
-    s32 det;
-    s32 inv;
-    s32 k1, k2, k3, k4, k5, k6;
-    s32 a0, a1, a2, a3, a4, a5, a6, a7, a8;
+    M33 *resultMatrix;
+    s32 det00, det10, det20;
+    s32 determinant;
+    s32 inverseDeterminant;
+    s32 term, inverseTerm02, inverseTerm11, inverseTerm12, inverseTerm21, inverseTerm22;
+    s32 srcM00, srcM01, srcM02, srcM10, srcM11, srcM12, srcM20, srcM21, srcM22;
 
     if (src == dst) {
-        p = &tmp;
+        resultMatrix = &tmp;
     } else {
-        p = dst;
+        resultMatrix = dst;
     }
-    a5 = src->m[5];
-    a6 = src->m[6];
-    a3 = src->m[3];
-    a8 = src->m[8];
-    a4 = src->m[4];
-    a7 = src->m[7];
-    c0 = ((s64)a4 * a8 - (s64)a5 * a7 + 0x800) >> 12;
-    a2 = src->m[2];
-    a0 = src->m[0];
-    a1 = src->m[1];
-    c2 = ((s64)a3 * a7 - (s64)a4 * a6 + 0x800) >> 12;
-    c1 = ((s64)a3 * a8 - (s64)a5 * a6 + 0x800) >> 12;
-    det = ((s64)a0 * c0 - (s64)a1 * c1 + (s64)a2 * c2 + 0x800) >> 12;
-    if (det == 0) {
+    srcM12 = src->m[5];
+    srcM20 = src->m[6];
+    srcM10 = src->m[3];
+    srcM22 = src->m[8];
+    srcM11 = src->m[4];
+    srcM21 = src->m[7];
+    det00 = ((s64)srcM11 * srcM22 - (s64)srcM12 * srcM21 + 0x800) >> 12;
+    srcM02 = src->m[2];
+    srcM00 = src->m[0];
+    srcM01 = src->m[1];
+    det20 = ((s64)srcM10 * srcM21 - (s64)srcM11 * srcM20 + 0x800) >> 12;
+    det10 = ((s64)srcM10 * srcM22 - (s64)srcM12 * srcM20 + 0x800) >> 12;
+    determinant = ((s64)srcM00 * det00 - (s64)srcM01 * det10 + (s64)srcM02 * det20 + 0x800) >> 12;
+    if (determinant == 0) {
         return -1;
     }
-    FX_InvAsync(det);
-    k1 = ((s64)src->m[1] * src->m[8] - (s64)src->m[7] * src->m[2]) >> 12;
-    k2 = ((s64)src->m[1] * src->m[5] - (s64)src->m[4] * src->m[2]) >> 12;
-    k3 = ((s64)src->m[0] * src->m[8] - (s64)src->m[6] * src->m[2]) >> 12;
-    k4 = ((s64)src->m[0] * src->m[5] - (s64)src->m[3] * src->m[2]) >> 12;
-    inv = FX_GetDivResult();
-    p->m[0] = ((s64)inv * c0) >> 12;
-    k1 = ((s64)inv * k1) >> 12;
-    p->m[1] = -k1;
-    p->m[2] = ((s64)inv * k2) >> 12;
-    k1 = ((s64)inv * c1) >> 12;
-    p->m[3] = -k1;
-    p->m[4] = ((s64)inv * k3) >> 12;
-    k1 = ((s64)inv * k4) >> 12;
-    p->m[5] = -k1;
-    p->m[6] = ((s64)inv * c2) >> 12;
-    k5 = ((s64)src->m[0] * src->m[7] - (s64)src->m[6] * src->m[1]) >> 12;
-    k1 = ((s64)inv * k5) >> 12;
-    p->m[7] = -k1;
-    k6 = ((s64)src->m[0] * src->m[4] - (s64)src->m[3] * src->m[1]) >> 12;
-    p->m[8] = ((s64)inv * k6) >> 12;
-    if (p == &tmp) {
+    FX_InvAsync(determinant);
+    term = ((s64)src->m[1] * src->m[8] - (s64)src->m[7] * src->m[2]) >> 12;
+    inverseTerm02 = ((s64)src->m[1] * src->m[5] - (s64)src->m[4] * src->m[2]) >> 12;
+    inverseTerm11 = ((s64)src->m[0] * src->m[8] - (s64)src->m[6] * src->m[2]) >> 12;
+    inverseTerm12 = ((s64)src->m[0] * src->m[5] - (s64)src->m[3] * src->m[2]) >> 12;
+    inverseDeterminant = FX_GetDivResult();
+    resultMatrix->m[0] = ((s64)inverseDeterminant * det00) >> 12;
+    term = ((s64)inverseDeterminant * term) >> 12;
+    resultMatrix->m[1] = -term;
+    resultMatrix->m[2] = ((s64)inverseDeterminant * inverseTerm02) >> 12;
+    term = ((s64)inverseDeterminant * det10) >> 12;
+    resultMatrix->m[3] = -term;
+    resultMatrix->m[4] = ((s64)inverseDeterminant * inverseTerm11) >> 12;
+    term = ((s64)inverseDeterminant * inverseTerm12) >> 12;
+    resultMatrix->m[5] = -term;
+    resultMatrix->m[6] = ((s64)inverseDeterminant * det20) >> 12;
+    inverseTerm21 = ((s64)src->m[0] * src->m[7] - (s64)src->m[6] * src->m[1]) >> 12;
+    term = ((s64)inverseDeterminant * inverseTerm21) >> 12;
+    resultMatrix->m[7] = -term;
+    inverseTerm22 = ((s64)src->m[0] * src->m[4] - (s64)src->m[3] * src->m[1]) >> 12;
+    resultMatrix->m[8] = ((s64)inverseDeterminant * inverseTerm22) >> 12;
+    if (resultMatrix == &tmp) {
         MI_Copy36B(&tmp, dst);
     }
     return 0;

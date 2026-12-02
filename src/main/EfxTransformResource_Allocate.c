@@ -1,15 +1,12 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern void Mem_FreeAny(void *p);
-extern u8 *Mem_AllocByCategory(s32 a, s32 b);
+extern void Mem_FreeAny(void *ptr);
+extern u8 *Mem_AllocByCategory(s32 signedSize, s32 category);
 
-typedef struct { u8 **resources; } G;
-extern G *gEfxCurrentTransformResourceTableSlot;
-
-u8 *EfxTransformResource_Allocate(s32 resourceIndex, u8 kind, s32 sizeBytes)
+EfxTransformResourcePrefix *EfxTransformResource_Allocate(s32 resourceIndex, u8 pathKind, s32 sizeBytes)
 {
-    u8 *resource;
-    G *tableState;
+    EfxTransformResourcePrefix *resource;
+    EfxTransformResourceTableView *tableState;
     if (resourceIndex != 0) {
         if (gEfxCurrentTransformResourceTableSlot->resources[resourceIndex] != 0) {
             Mem_FreeAny(gEfxCurrentTransformResourceTableSlot->resources[resourceIndex]);
@@ -23,16 +20,16 @@ u8 *EfxTransformResource_Allocate(s32 resourceIndex, u8 kind, s32 sizeBytes)
     body:
         if (tableState->resources[resourceIndex] != 0) goto inc;
     alloc:
-        resource = Mem_AllocByCategory(sizeBytes, 0);
+        resource = (EfxTransformResourcePrefix *)Mem_AllocByCategory(sizeBytes, 0);
         if (resource == 0) return 0;
-        resource[0x9e] = kind;
-        *(u16 *)(resource + 0x9c) = resourceIndex;
+        resource->pathKind = pathKind;
+        resource->resourceId = resourceIndex;
         gEfxCurrentTransformResourceTableSlot->resources[resourceIndex] = resource;
         return resource;
     inc:
         resourceIndex++;
     cond:
-        if (resourceIndex < 0x20) goto body;
+        if (resourceIndex < EFX_TRANSFORM_RESOURCE_COUNT) goto body;
         return 0;
     }
 }

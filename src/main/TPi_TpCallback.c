@@ -1,70 +1,70 @@
 #include "types.h"
 
-typedef struct { u16 a, b; } Pt;
+typedef struct { u16 a, b; } TouchPanelRawWords;
 
 typedef struct {
     u32 x : 12;
     u32 y : 12;
-    u32 t : 1;
-    u32 v : 2;
-} B;
+    u32 contact : 1;
+    u32 validity : 2;
+} TouchPanelRawBits;
 
 typedef union {
-    Pt p;
-    B b;
-} U;
+    TouchPanelRawWords p;
+    TouchPanelRawBits b;
+} TouchPanelRawSample;
 
 typedef struct {
-    u16 x, y, t, v;
-} E;
+    u16 x, y, contact, validity;
+} TouchPanelSample;
 
 typedef struct {
-    u16 f0;
+    u16 initialized;
     u16 pad2;
-    void (*cb)(u32, u32, u32);
-    u16 f8, fa, fc, fe;
-    u16 f10;
+    void (*callback)(u32, u32, u32);
+    u16 rawX, rawY, rawContact, rawValidity;
+    u16 sampleRingIndex;
     u16 pad12;
-    E *f14;
-    u16 f18;
+    TouchPanelSample *sampleRing;
+    u16 sampleRingCapacity;
     u8 pad1a[0x1c];
-    u16 f36, f38, f3a;
-} T;
+    u16 f36, requestErrorFlags, busyRequestFlags;
+} TouchPanelSdkState;
 
-extern T gTouchPanelSdkState;
+extern TouchPanelSdkState gTouchPanelSdkState;
 extern void OS_Terminate(void);
 
 void TPi_TpCallback(u32 tag, u32 data, u32 err)
 {
     u16 d = data;
     u32 cmd = (u32)((d & 0x7f00) << 8) >> 16;
-    u32 v;
-    U u1;
-    U u2;
+    u32 resultCode;
+    TouchPanelRawSample ringRawSample;
+    TouchPanelRawSample latestRawSample;
     if (err != 0) {
-        gTouchPanelSdkState.f38 |= 1 << cmd;
-        if (gTouchPanelSdkState.cb != 0) {
-            gTouchPanelSdkState.cb(cmd, 4, 0);
+        gTouchPanelSdkState.requestErrorFlags |= 1 << cmd;
+        if (gTouchPanelSdkState.callback != 0) {
+            gTouchPanelSdkState.callback(cmd, 4, 0);
         }
         return;
     }
     if (cmd == 0x10) {
-        u16 i;
-        E *e;
+        u16 ringIndex;
+        TouchPanelSample *ringEntry;
         u32 x, y, t, w;
-        gTouchPanelSdkState.f10++;
-        if (gTouchPanelSdkState.f10 >= gTouchPanelSdkState.f18) {
-            gTouchPanelSdkState.f10 = 0;
+        gTouchPanelSdkState.sampleRingIndex++;
+        if (gTouchPanelSdkState.sampleRingIndex >= gTouchPanelSdkState.sampleRingCapacity) {
+            gTouchPanelSdkState.sampleRingIndex = 0;
         }
-        u1.p = *(Pt *)0x27fffaa;
-        i = gTouchPanelSdkState.f10;
-        e = &gTouchPanelSdkState.f14[i];
-        e->x = u1.b.x;
-        e->y = u1.b.y;
-        e->t = (u8)u1.b.t;
-        e->v = (u8)u1.b.v;
-        if (gTouchPanelSdkState.cb != 0) {
-            gTouchPanelSdkState.cb(cmd, 0, gTouchPanelSdkState.f10 & 0xff);
+        ringRawSample.p = *(TouchPanelRawWords *)0x27fffaa;
+        ringIndex = gTouchPanelSdkState.sampleRingIndex;
+        ringEntry = &gTouchPanelSdkState.sampleRing[ringIndex];
+        ringEntry->x = ringRawSample.b.x;
+        ringEntry->y = ringRawSample.b.y;
+        ringEntry->contact = (u8)ringRawSample.b.contact;
+        ringEntry->validity = (u8)ringRawSample.b.validity;
+        if (gTouchPanelSdkState.callback != 0) {
+            gTouchPanelSdkState.callback(cmd, 0, gTouchPanelSdkState.sampleRingIndex & 0xff);
         }
         return;
     }
@@ -75,11 +75,11 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err)
     case 0:
         switch (cmd) {
         case 0:
-            u2.p = *(Pt *)0x27fffaa;
-            gTouchPanelSdkState.f8 = u2.b.x;
-            gTouchPanelSdkState.fa = u2.b.y;
-            gTouchPanelSdkState.fc = (u8)u2.b.t;
-            gTouchPanelSdkState.fe = (u8)u2.b.v;
+            latestRawSample.p = *(TouchPanelRawWords *)0x27fffaa;
+            gTouchPanelSdkState.rawX = latestRawSample.b.x;
+            gTouchPanelSdkState.rawY = latestRawSample.b.y;
+            gTouchPanelSdkState.rawContact = (u8)latestRawSample.b.contact;
+            gTouchPanelSdkState.rawValidity = (u8)latestRawSample.b.validity;
             gTouchPanelSdkState.f36 = 0;
             break;
         case 1:
@@ -89,27 +89,27 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err)
             gTouchPanelSdkState.f36 = 0;
             break;
         }
-        gTouchPanelSdkState.f3a &= ~(1 << cmd);
-        if (gTouchPanelSdkState.cb != 0) {
-            gTouchPanelSdkState.cb(cmd, 0, 0);
+        gTouchPanelSdkState.busyRequestFlags &= ~(1 << cmd);
+        if (gTouchPanelSdkState.callback != 0) {
+            gTouchPanelSdkState.callback(cmd, 0, 0);
         }
         return;
     case 4:
-        v = 3;
+        resultCode = 3;
         break;
     case 2:
-        v = 1;
+        resultCode = 1;
         break;
     case 3:
-        v = 2;
+        resultCode = 2;
         break;
     default:
         goto def;
     }
-    gTouchPanelSdkState.f38 |= 1 << cmd;
-    gTouchPanelSdkState.f3a &= ~(1 << cmd);
-    if (gTouchPanelSdkState.cb != 0) {
-        gTouchPanelSdkState.cb(cmd, (u8)v, 0);
+    gTouchPanelSdkState.requestErrorFlags |= 1 << cmd;
+    gTouchPanelSdkState.busyRequestFlags &= ~(1 << cmd);
+    if (gTouchPanelSdkState.callback != 0) {
+        gTouchPanelSdkState.callback(cmd, (u8)resultCode, 0);
     }
     return;
 def:

@@ -2,63 +2,63 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #include "types.h"
-typedef struct { u16 a, b; } E;
-extern E *Inventory_GetEntryArrayForItem(u32 id, s32 *n);
-void Inventory_MoveEntryToEntryPosition(E *a, E *b)
+#include "save_data.h"
+extern SaveInventoryEntry *Inventory_GetEntryArrayForItem(u32 itemId, s32 *n);
+void Inventory_MoveEntryToEntryPosition(SaveInventoryEntry *targetEntry, SaveInventoryEntry *movedEntry)
 {
-    E s;
-    s32 n;
+    SaveInventoryEntry movedEntryCopy;
+    s32 entryCount;
     s32 i;
-    E *q;
-    s32 i1;
-    s32 i2;
-    E *p;
-    if (a == 0 || b == 0) return;
-    p = Inventory_GetEntryArrayForItem(a->a, &n);
-    i1 = -1;
-    i2 = i1;
-    q = p;
+    SaveInventoryEntry *scanEntry;
+    s32 movedIndex;
+    s32 targetIndex;
+    SaveInventoryEntry *groupEntries;
+    if (targetEntry == 0 || movedEntry == 0) return;
+    groupEntries = Inventory_GetEntryArrayForItem(targetEntry->itemId, &entryCount);
+    movedIndex = -1;
+    targetIndex = movedIndex;
+    scanEntry = groupEntries;
     i = 0;
     goto c0;
 b0:
     {
-        u32 id = q->a;
-        if (id == b->a) i1 = i;
-        if (id == a->a) i2 = i;
-        q++;
+        u32 id = scanEntry->itemId;
+        if (id == movedEntry->itemId) movedIndex = i;
+        if (id == targetEntry->itemId) targetIndex = i;
+        scanEntry++;
         i++;
     }
 c0:
-    if (i < n) goto b0;
-    if (i1 < 0 || i2 < 0) return;
-    if (i1 == i2) return;
-    if (i1 < i2) {
-        i = i1;
-        s = *b;
+    if (i < entryCount) goto b0;
+    if (movedIndex < 0 || targetIndex < 0) return;
+    if (movedIndex == targetIndex) return;
+    if (movedIndex < targetIndex) {
+        i = movedIndex;
+        movedEntryCopy = *movedEntry;
         goto c1;
     b1:
         {
-            u32 off = (u32)i * 4;
-            E *to = (E *)((u8 *)p + off);
-            *to = to[1];
+            u32 byteOffset = (u32)i * 4;
+            SaveInventoryEntry *destinationEntry = (SaveInventoryEntry *)((u8 *)groupEntries + byteOffset);
+            *destinationEntry = destinationEntry[1];
         }
         i++;
     c1:
-        if (i < i2) goto b1;
-        p[i2] = s;
+        if (i < targetIndex) goto b1;
+        groupEntries[targetIndex] = movedEntryCopy;
     } else {
-        i = i1;
-        s = *b;
+        i = movedIndex;
+        movedEntryCopy = *movedEntry;
         goto c2;
     b2:
         {
-            u32 off = (u32)i * 4;
-            E *to = (E *)((u8 *)p + off);
-            *to = to[-1];
+            u32 byteOffset = (u32)i * 4;
+            SaveInventoryEntry *destinationEntry = (SaveInventoryEntry *)((u8 *)groupEntries + byteOffset);
+            *destinationEntry = destinationEntry[-1];
         }
         i--;
     c2:
-        if (i > i2) goto b2;
-        p[i2] = s;
+        if (i > targetIndex) goto b2;
+        groupEntries[targetIndex] = movedEntryCopy;
     }
 }

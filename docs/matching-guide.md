@@ -212,11 +212,11 @@ research/mwccarm-optimization-level.md.
   (`if (a == 0 || (a = a->f) == 0)`) or later temp (`id = f();`). The
   reverse also occurs: a fresh loop counter, a param copy declared last
   (`th = thr`).
-- When the ROM colours a local like a param, add an unused param and use
-  it as that local (func_0202d890, func_02064f50, func_ov008_02134fe0).
-  First verify every use is assigned first on every path and the
-  prologue overwrites the incoming register unread (func_ov005_02137bdc);
-  a live undefined incoming value is not an equivalent rewrite.
+- Check callee types before keeping a dead param. Signed time in
+  `Curve_EvaluateVector` lets `EfxNode_EvaluatePointTableEmission` use a
+  local selector. If a dead param is still needed (func_02064f50,
+  func_ov008_02134fe0), verify C and the ROM overwrite it before every
+  read (func_ov005_02137bdc).
 - Spellings that recoloured: `g = (u8 *)za;` merges za into g;
   `nxt = cur; if (...) nxt = ...;`;
   `t->f14 = c ? (void *)fnA : (void *)fnB;`; `void *p = &glob;
@@ -532,8 +532,9 @@ research/mwccarm-optimization-level.md.
   comparing `pa->X` with `pb->X`, file-level propagation off.
 - Data the original unit defines with an initialiser is addressed as
   section base + offset through one pool word per section, with
-  per-variable aliases: no extern reproduces it. src/main/func_020aa33c.c
-  defines its unit's data (integrator only; batch-log 1195).
+  per-variable aliases: no extern does it.
+  MenuGraphics_UpdateSubDisplayTransitionState.c defines its unit's
+  data (integrator only; batch-log 1195).
 - Volatile reads: `volatile G *` stops reuse of a cached global pointer;
   `((void *volatile *)p)[0]` for `ldr r2,[r0]; cmp; ldrne r0,[r0]`;
   `((volatile T *)o)->flags` in a static inline BOOL helper.

@@ -1,11 +1,6 @@
-#include "types.h"
+#include "ui_element.h"
 
-typedef struct {
-    u8 pad[0x24];
-    u16 h24;
-} O;
-
-void UiText_SetColor(O *o, u16 color)
+void UiText_SetColor(UiTextElement *textElement, u16 color)
 {
-    o->h24 = color;
+    textElement->color = color;
 }

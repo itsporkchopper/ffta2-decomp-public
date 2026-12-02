@@ -1,17 +1,15 @@
-#include "types.h"
-
-typedef struct { u8 pad[5]; u8 f5_0 : 6; u8 f5_6 : 1; } MenuCompositeInputMessageImageRecordView;
+#include "entry_data.h"
+#include "menu_widget_kinds.h"
 
 extern u8 gMenuWidgetResourceSource;
 extern u32 MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount(void);
 extern u32 MenuWidget_IsEntryDispatchAllowed(u32);
 extern u32 MenuWidget_IsEntryCancellationAllowed(u32, u32);
-extern MenuCompositeInputMessageImageRecordView *SystemData_GetMenuMessageImageRecord(u32);
 
-u32 MenuWidget_ResolveCompositeInputAction(u8 *compositeMenu, u32 isConfirmInput)
+u32 MenuWidget_ResolveCompositeInputAction(MenuWidgetCompositeMenu *compositeMenu, u32 isConfirmInput)
 {
-    MenuCompositeInputMessageImageRecordView *messageImageRecord;
-    switch (compositeMenu[0x84]) {
+    MenuMessageImageRecord *messageImageRecord;
+    switch (compositeMenu->menuKind) {
     case 0:
         if (gMenuWidgetResourceSource == 0) {
             return 0;
@@ -26,11 +24,11 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *compositeMenu, u32 isConfirmInput
         if (isConfirmInput == 0) {
             return 0x12;
         }
-        if (compositeMenu[0xd0] != 0) {
+        if (compositeMenu->entryDeficitCode != 0) {
             return 0x11;
         }
         if (MenuWidget_GetTypeOneAndTwoStateFilteredEntryCount() < 0xf) {
-            if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(compositeMenu + 0x86)) != 0) {
+            if (MenuWidget_IsEntryDispatchAllowed(compositeMenu->contentId) != 0) {
                 return 2;
             }
             return 3;
@@ -46,15 +44,15 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *compositeMenu, u32 isConfirmInput
             return 0x12;
         }
         if (gMenuWidgetResourceSource == 0) {
-            if (MenuWidget_IsEntryCancellationAllowed(*(u16 *)(compositeMenu + 0x86), 1) == 0) {
+            if (MenuWidget_IsEntryCancellationAllowed(compositeMenu->contentId, 1) == 0) {
                 return 6;
             }
-            if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(compositeMenu + 0x86)) != 0) {
+            if (MenuWidget_IsEntryDispatchAllowed(compositeMenu->contentId) != 0) {
                 return 4;
             }
             return 5;
         }
-        if (MenuWidget_IsEntryDispatchAllowed(*(u16 *)(compositeMenu + 0x86)) != 0) {
+        if (MenuWidget_IsEntryDispatchAllowed(compositeMenu->contentId) != 0) {
             return 7;
         }
         return 8;
@@ -63,7 +61,7 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *compositeMenu, u32 isConfirmInput
             return 0x12;
         }
         if (gMenuWidgetResourceSource == 0) {
-            if (MenuWidget_IsEntryCancellationAllowed(*(u16 *)(compositeMenu + 0x86), 1) != 0) {
+            if (MenuWidget_IsEntryCancellationAllowed(compositeMenu->contentId, 1) != 0) {
                 return 5;
             }
             break;
@@ -71,11 +69,11 @@ u32 MenuWidget_ResolveCompositeInputAction(u8 *compositeMenu, u32 isConfirmInput
         return 9;
     case 7:
         if (gMenuWidgetResourceSource == 0) {
-            messageImageRecord = SystemData_GetMenuMessageImageRecord(*(u16 *)(compositeMenu + 0x86));
+            messageImageRecord = SystemData_GetMenuMessageImageRecord(compositeMenu->contentId);
             if (messageImageRecord == 0) {
                 return 0x12;
             }
-            if (messageImageRecord->f5_6) {
+            if (messageImageRecord->flags.keepsDoneState) {
                 return 1;
             }
             if (isConfirmInput != 0) {

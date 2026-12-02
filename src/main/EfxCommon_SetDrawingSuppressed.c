@@ -2,38 +2,38 @@
 #pragma opt_strength_reduction off
 
 typedef struct {
-    s32 a;
+    s32 handle;
     s32 pad;
     s32 b;
     s32 pad2;
-} E;
+} EfxCommonHandleEntryView;
 
 typedef struct {
     u8 pad[0x228];
     u32 lo : 7;
-    u32 flag : 1;
+    u32 drawingSuppressed : 1;
 } X;
 
 extern struct {
-    E e[32];
+    EfxCommonHandleEntryView e[32];
     s32 n;
 } gEfxCommonFirstHandleKey;
 extern X *gEfxCommonFirstInstanceAndFollowingEntriesStorage[][4];
 
-void EfxCommon_SetDrawingSuppressed(s32 key, s32 on)
+void EfxCommon_SetDrawingSuppressed(s32 handle, s32 suppress)
 {
     s32 i;
-    X *x;
+    X *instance;
 
     i = 0;
     goto cond;
 body:
-    if (key == gEfxCommonFirstHandleKey.e[i].a) {
-        x = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
-        if (on == 0) {
-            x->flag = 0;
+    if (handle == gEfxCommonFirstHandleKey.e[i].handle) {
+        instance = gEfxCommonFirstInstanceAndFollowingEntriesStorage[i][0];
+        if (suppress == 0) {
+            instance->drawingSuppressed = 0;
         } else {
-            x->flag = 1;
+            instance->drawingSuppressed = 1;
         }
         return;
     }

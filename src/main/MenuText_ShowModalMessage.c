@@ -6,11 +6,11 @@ extern void UiObj_SetHitTestEnabled(u32, u32);
 extern s32 Obj_GetStateById(u32);
 extern void Obj_DestroyById(u32 *);
 
-void MenuText_ShowModalMessage(S *task, u32 parentWidget, u32 messageId, u32 d, s8 e, u32 f)
+void MenuText_ShowModalMessage(S *task, u32 parentWidget, u32 messageId, u32 d, s8 soundControl, u32 titleSelector)
 {
     volatile u32 messageObjectId;
     s32 t;
-    messageObjectId = MenuText_OpenMessageWindow(messageId, d, e, f);
+    messageObjectId = MenuText_OpenMessageWindow(messageId, d, soundControl, titleSelector);
     if (parentWidget != 0) UiObj_SetHitTestEnabled(parentWidget, 0);
     t = 1;
     goto cond;

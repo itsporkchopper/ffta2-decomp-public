@@ -12,10 +12,10 @@ typedef struct {
     u8 *next;
 } Link;
 
-u8 *NNS_FndGetNextListObject(List *l, u8 *obj)
+u8 *NNS_FndGetNextListObject(List *list, u8 *obj)
 {
     if (obj == 0) {
-        return l->head;
+        return list->head;
     }
-    return ((Link *)(obj + l->offset))->next;
+    return ((Link *)(obj + list->offset))->next;
 }

@@ -3,9 +3,9 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { u8 pad[0x10]; s16 worldX, worldHeight, worldZ; u8 pad2[0x0e]; s32 scaleX, scaleY; u16 pad2c; u8 alpha; u8 pad2f; s32 animationTask; void *renderer; } S;
 typedef struct { u8 pad[8]; S *instance; void (*wait)(s32); } O;
-extern void Curve_EvaluatePointF32(V4 *out, V4 *pts, s32 n, float t);
-extern void Sound_PlayBattleEffect(s32 a);
-extern void DropItemRenderer_ReleaseInstance(void *a, S *s);
+extern void Curve_EvaluatePointF32(V4 *out, V4 *pts, s32 n, float parameter);
+extern void Sound_PlayBattleEffect(s32 soundId);
+extern void DropItemRenderer_ReleaseInstance(void *renderer, S *instance);
 void DropItemRenderer_RunBounceTask(O *task)
 {
     S *instance = task->instance;

@@ -1,8 +1,7 @@
-#include "types.h"
+#include "world_map_state.h"
 
-typedef struct G { u8 pad[0x254]; u32 effectSlots[32]; } G;
-extern G *gWorldMap;
-extern void WorldMap_ReleaseEffectSlot(u32 p);
+extern WorldMapState *gWorldMap;
+extern void WorldMap_ReleaseEffectSlot(u32 slot);
 
 void WorldMap_ReleaseListedEffects(void)
 {
@@ -10,10 +9,10 @@ void WorldMap_ReleaseListedEffects(void)
     u32 z = 0;
     goto cond;
 body:
-    WorldMap_ReleaseEffectSlot(gWorldMap->effectSlots[effectIndex]);
-    gWorldMap->effectSlots[effectIndex] = z;
+    WorldMap_ReleaseEffectSlot(gWorldMap->listedEffectSlots[effectIndex]);
+    gWorldMap->listedEffectSlots[effectIndex] = z;
     effectIndex++;
 cond:
-    if (effectIndex < *(s32 *)((u8 *)gWorldMap + 0x2d4)) goto body;
-    *(s32 *)((u8 *)gWorldMap + 0x2d4) = 0;
+    if (effectIndex < gWorldMap->listedEffectCount) goto body;
+    gWorldMap->listedEffectCount = 0;
 }

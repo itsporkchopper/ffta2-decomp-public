@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { u16 inited; u16 pad; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u32 f24; } G0200;
+typedef struct { u16 inited; u16 pad; u32 requestLock; u32 completionCallback; u32 primaryRequestBuffer; u32 secondaryRequestBufferAddress; u32 callbackArgument; u32 requestSequence; u32 requestStep; u32 interruptCallback; u32 commonResult; } G0200;
 extern G0200 gRtcInitializedFlag;
 extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(u32, u32);
@@ -9,11 +9,11 @@ void RTC_Init(void) {
     
     if (gRtcInitializedFlag.inited != 0) return;
     gRtcInitializedFlag.inited = 1;
-    gRtcInitializedFlag.f4 = 0;
-    gRtcInitializedFlag.f8 = 0;
-    gRtcInitializedFlag.f20 = 0;
-    gRtcInitializedFlag.fc = 0;
-    gRtcInitializedFlag.f10 = 0;
+    gRtcInitializedFlag.requestLock = 0;
+    gRtcInitializedFlag.completionCallback = 0;
+    gRtcInitializedFlag.interruptCallback = 0;
+    gRtcInitializedFlag.primaryRequestBuffer = 0;
+    gRtcInitializedFlag.secondaryRequestBufferAddress = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(5, 1) == 0) {}
     PXI_SetFifoRecvCallback(5, RtcCommonCallback);

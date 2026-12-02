@@ -1,19 +1,19 @@
-#include "types.h"
+#include "ui_object.h"
 
 extern const u16 gUiWindowUnitSummaryImageElementIdsStorage[];
-extern s32 UiElement_FindById(void *p, s32 n);
+extern UiElement *UiElement_FindById(UiElementStorage *elementStorage, u32 elementId);
 extern s32 Graphics_AdvancePolygonId(void);
-extern void UiElement_ApplyReferencedImageListAttributesThunk(s32 a, s32 b, s32 c);
+extern u32 UiElement_ApplyReferencedImageListAttributesThunk(UiCallbackElement *element, u32 attributeMode, u32 attributeValue);
 
 void UiWindow_RefreshUnitSummaryImageAttributes(u8 *self)
 {
     u32 i = 0;
-    s32 h;
+    UiCallbackElement *element;
 
     goto cond;
 body:
-    h = UiElement_FindById(self + 0x24, gUiWindowUnitSummaryImageElementIdsStorage[i]);
-    UiElement_ApplyReferencedImageListAttributesThunk(h, 2, Graphics_AdvancePolygonId());
+    element = (UiCallbackElement *)UiElement_FindById(&((UiObj *)self)->elementStorage, gUiWindowUnitSummaryImageElementIdsStorage[i]);
+    UiElement_ApplyReferencedImageListAttributesThunk(element, 2, Graphics_AdvancePolygonId());
     i++;
 cond:
     if (i < 5) goto body;

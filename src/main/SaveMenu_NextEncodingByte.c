@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { u8 a, b; } G;
+typedef struct { u8 a, encodingSeed; } G;
 extern G gSystemAgbCartridgeCompatibilityFlag;
 
 u8 SaveMenu_NextEncodingByte(void)
 {
-    gSystemAgbCartridgeCompatibilityFlag.b = gSystemAgbCartridgeCompatibilityFlag.b * 5 + 1;
-    return gSystemAgbCartridgeCompatibilityFlag.b;
+    gSystemAgbCartridgeCompatibilityFlag.encodingSeed = gSystemAgbCartridgeCompatibilityFlag.encodingSeed * 5 + 1;
+    return gSystemAgbCartridgeCompatibilityFlag.encodingSeed;
 }

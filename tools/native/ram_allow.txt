@@ -1,0 +1,17 @@
+# Groups of main RAM that differ between the native build and melonDS by
+# design (tools/native/checkpoint_ram.py). FNMATCH-PATTERN<TAB>reason.
+?0238????	the ARM7 binary and its work RAM (0x02380000-0x023fefff): the port has no ARM7 code, its services are native
+?0239????	the ARM7 binary and its work RAM
+?023[a-e]????	the ARM7 binary and its work RAM
+?023f[0-e]???	the ARM7 binary and its work RAM
+gOs*Thread	OSThread records: the saved CPU context and stack pointers are the DS's; the native keeps them in host contexts
+*Thread	OSThread records of the game's threads (saved CPU context, as above)
+*ThreadStack	DS thread stacks: native code runs on host stacks
+gCardCommonAndThreadStack	holds the card thread's DS stack (as above)
+gTaskContextSwitchPair	task coroutine contexts (DS register sets; native tasks switch host contexts)
+gOsTickState	the OS tick count: timer cycles, which native code does not spend
+gSaveDataPlayTimeClockStorage	play time, read from the OS tick (as above)
+gPowerPreSleepCallbacks	PM state's VBlank count at its last LCD power change (the native's boot spends fewer VBlanks)
+gCtrdgTaskThreadWork	the CTRDG task thread's OSThread and stack (DS registers and stack, as for the other threads)
+gCrtAutoloadSectionTableEndAnchor	the tail of the CTRDG task thread's DS stack, which runs into this symbol's span
+gSndSharedWorkBuffer	the ARM7 sound driver's shared work: the channel status needs its sequencer (Phase 4); the player status and command tag are modelled

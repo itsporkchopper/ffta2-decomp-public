@@ -3,7 +3,7 @@
 extern u32 gUiWindowSharedStatusLayoutResource;
 extern u32 gUiWindowSharedHelpLayoutResource;
 extern void UiWindow_ReleaseSharedWindows(s32 a);
-extern void UiResource_FreeLoadedData(u32 a);
+extern void UiResource_FreeLoadedData(u32 resourceData);
 extern void Scene_ReleaseSharedWindowTextures(void);
 extern void Battle_ReleaseCurrentActionList(void);
 

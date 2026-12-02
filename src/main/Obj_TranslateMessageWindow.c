@@ -1,25 +1,24 @@
-#include "types.h"
+#include "obj_window.h"
 
-typedef struct O { u8 pad0[0x10]; s16 x; s16 y; u8 pad14[0x300 - 0x14]; s16 pad300[0x54 / 2]; s16 ids[3]; } O;
 extern void TextObject_TranslateIdArray(s16 *ids, s32 n, s32 dx, s32 dy);
 
-void Obj_TranslateMessageWindow(O *o, s32 dx, s32 dy)
+void Obj_TranslateMessageWindow(ObjMessageWindow *window, s32 deltaX, s32 deltaY)
 {
-    s16 buf[3];
-    u8 n = 0;
+    s16 activeTextObjectIds[3];
+    u8 activeTextObjectCount = 0;
     s32 i = 0;
-    o->x += dx;
-    o->y += dy;
+    window->base.x += deltaX;
+    window->base.y += deltaY;
     goto cond;
 body:
     {
-        s16 v = o->ids[i];
-        if (v != -1) {
-            buf[n++] = v;
+        s16 textObjectId = window->lineTextObjectIds[i];
+        if (textObjectId != -1) {
+            activeTextObjectIds[activeTextObjectCount++] = textObjectId;
         }
     }
     i++;
 cond:
     if (i < 3) goto body;
-    TextObject_TranslateIdArray(buf, n, dx, dy);
+    TextObject_TranslateIdArray(activeTextObjectIds, activeTextObjectCount, deltaX, deltaY);
 }

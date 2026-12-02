@@ -1,13 +1,12 @@
-#include "types.h"
+#include "script_vm.h"
+#include "battle_action.h"
 extern u8 gScriptBuiltinGetListedAiUnitArgumentFormat[];
-extern u8 *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p);
-extern u32 UnitList_GetFilteredBattleUnitAtIndex(u8 *g, u32 a);
+extern u32 UnitList_GetFilteredBattleUnitAtIndex(UnitAiRuntime *listContext, u32 i);
 s32 ScriptBuiltin_GetListedAiUnit(void *vmContext, u32 functionId)
 {
-    u8 *vmView = vmContext;
+    ScriptVm *vmView = vmContext;
     u32 x;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinGetListedAiUnitArgumentFormat, &x);
-    *(u32 *)(vmView + 0x208) = UnitList_GetFilteredBattleUnitAtIndex(gBattleCurrentUnitAiRuntime, x);
+    vmView->intResult = UnitList_GetFilteredBattleUnitAtIndex(gBattleCurrentUnitAiRuntime[0], x);
     return 2;
 }

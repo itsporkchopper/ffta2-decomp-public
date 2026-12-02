@@ -1,17 +1,15 @@
-#include "types.h"
-typedef struct { u8 used; u8 p1[3]; u32 key; u32 f8; u32 fc; } E16;
-extern E16 *gMenuGraphicsUnitResourceState;
-s32 MenuGraphics_IsUnitResourceKeyReserved(u32 k)
+#include "menu_graphics_unit_resource.h"
+s32 MenuGraphics_IsUnitResourceKeyReserved(u32 unitKey)
 {
-    E16 *t;
+    MenuGraphicsUnitTransferSlot *transferSlots;
     u8 i;
     i = 0;
-    t = gMenuGraphicsUnitResourceState;
+    transferSlots = gMenuGraphicsUnitResourceState->resources.transferSlots;
     goto cond;
 body:
-    if (t[i].used == 1 && t[i].key == k) return 1;
+    if (transferSlots[i].reserved == 1 && (u32)transferSlots[i].unitKey == unitKey) return 1;
     i++;
 cond:
-    if (i < 9) goto body;
+    if (i < MENU_GRAPHICS_UNIT_TRANSFER_SLOT_COUNT) goto body;
     return 0;
 }

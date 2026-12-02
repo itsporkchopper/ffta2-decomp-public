@@ -1,8 +1,9 @@
-#include "types.h"
+#include "menu_widget_kinds.h"
 
 extern void MI_CpuFill8(void *, int, int);
-extern void UiObj_Create(int, int, void *, void *);
-extern void MenuWidget_HandleContentListsMessage(void);
+extern void *UiObj_Create(void *objectStorage, u32 size, u32 handlerAddress, void *initMessage);
+struct MenuWidgetContentListsEvent;
+extern u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentLists *window, struct MenuWidgetContentListsEvent *message);
 
 typedef struct {
     u8 contentMode;
@@ -15,7 +16,7 @@ typedef struct {
     u8 pad12[0xe];
 } MenuWidgetPresetContentInitStorage;
 
-void MenuWidget_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex)
+MenuWidgetContentLists *MenuWidget_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex)
 {
     struct { u32 x; MenuWidgetPresetContentInitStorage *initArgs; u32 y; } createMessage;
     MenuWidgetPresetContentInitStorage initStorage;
@@ -26,5 +27,5 @@ void MenuWidget_CreatePresetContentLists(u16 contentId, u8 initialPreviewIndex)
     initStorage.contentId = contentId;
     initStorage.initialPreviewIndex = initialPreviewIndex;
     createMessage.initArgs = &initStorage;
-    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &createMessage);
+    return UiObj_Create(0, sizeof(MenuWidgetContentLists), (u32)MenuWidget_HandleContentListsMessage, &createMessage);
 }

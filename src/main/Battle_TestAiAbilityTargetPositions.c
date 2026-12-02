@@ -1,61 +1,60 @@
-#include "types.h"
+#include "ability_data.h"
+#include "battle_context.h"
 
-typedef struct { void *p; } A;
-typedef struct { u8 pad[0x20]; u32 f20; } K;
-typedef u8 P2[2];
+#include "battle_action.h"
+typedef u8 TilePair[2];
 
-extern K *AbilityData_GetRecord(s32);
-extern void *Unit_GetNthWeapon(void *, s32);
+extern void *Unit_GetNthWeapon(u32, s32);
 extern s32 Unit_GetFootprintTiles(void *, s32, s32, s32);
-extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(A *, void *, s32, s32, s32, s32, s32);
-extern u32 Unit_GetBattleSlotProperty(void *, s32);
-extern u8 *Battle_GetContext(void);
-extern void *UnitActor_FindByUnit(void *, void *);
-extern s32 Battle_BuildAbilityTileList(void *, void *, void *, s32, s32, s32, s32, s32, s32);
+extern s32 Battle_CollectAiAbilityTilesForUnitFootprint(UnitAiRuntime *, void *, s32, s32, s32, s32, s32);
+extern u32 Unit_GetBattleSlotProperty(u32, s32);
+extern BattleContext *Battle_GetContext(void);
+extern void *UnitActor_FindByUnit(void *, u32);
+extern s32 Battle_BuildAbilityTileList(void *, u32, void *, s32, s32, s32, s32, s32, s32);
 extern s32 Battle_IsActorTileAllowedBySearchAndObjects(void *, u32, u32, u32);
 
 #pragma opt_lifetimes off
-s32 Battle_TestAiAbilityTargetPositions(A *a, s32 b, s32 c, s32 d, s32 e)
+s32 Battle_TestAiAbilityTargetPositions(UnitAiRuntime *aiContext, s32 targetUnit, s32 targetTileX, s32 targetTileY, s32 abilityId)
 {
-    s32 cnt;
+    s32 candidateTileCount;
     s32 j;
-    K *k;
-    void *t;
-    P2 *p;
-    s32 n;
-    u32 h;
+    AbilityDataRecord *abilityData;
+    void *weaponItemId;
+    TilePair *targetTiles;
+    s32 targetTileCount;
+    u32 searchNodeValueLimit;
     s32 i;
-    P2 *q;
-    void *w;
+    TilePair *candidateActorTiles;
+    void *actingUnitActor;
     u32 x;
     u32 y;
-    k = AbilityData_GetRecord(e);
-    p = (P2 *)((u8 *)a + 8 + 0x10000);
-    t = Unit_GetNthWeapon(a->p, 0);
-    if (((k->f20 << 30) >> 31) != 0) {
-        n = Unit_GetFootprintTiles(p, b, c, d);
+    abilityData = AbilityData_GetRecord(abilityId);
+    targetTiles = (TilePair *)aiContext->tileWorkspace;
+    weaponItemId = Unit_GetNthWeapon(aiContext->actingUnit, 0);
+    if (((abilityData->flags.word << 30) >> 31) != 0) {
+        targetTileCount = Unit_GetFootprintTiles(targetTiles, targetUnit, targetTileX, targetTileY);
     } else {
-        n = Battle_CollectAiAbilityTilesForUnitFootprint(a, p, 0x200, b, e, c, d);
+        targetTileCount = Battle_CollectAiAbilityTilesForUnitFootprint(aiContext, targetTiles, 0x200, targetUnit, abilityId, targetTileX, targetTileY);
     }
-    if (n == 0) return 0;
-    q = p + n;
-    h = (u16)Unit_GetBattleSlotProperty(a->p, 0x34);
-    w = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a->p);
+    if (targetTileCount == 0) return 0;
+    candidateActorTiles = targetTiles + targetTileCount;
+    searchNodeValueLimit = (u16)Unit_GetBattleSlotProperty(aiContext->actingUnit, 0x34);
+    actingUnitActor = UnitActor_FindByUnit(&Battle_GetContext()->actorManager, aiContext->actingUnit);
     i = 0;
     goto icond;
 ibody:
-    y = p[i][1];
-    x = p[i][0];
-    cnt = Battle_BuildAbilityTileList(q, a->p, t, e, 0x10, x, y, (s8)x, (s8)y);
+    y = targetTiles[i][1];
+    x = targetTiles[i][0];
+    candidateTileCount = Battle_BuildAbilityTileList(candidateActorTiles, aiContext->actingUnit, weaponItemId, abilityId, 0x10, x, y, (s8)x, (s8)y);
     j = 0;
     goto jcond;
 jbody:
-    if (Battle_IsActorTileAllowedBySearchAndObjects(w, q[i][0], q[i][1], h) != 0) return 1;
+    if (Battle_IsActorTileAllowedBySearchAndObjects(actingUnitActor, candidateActorTiles[i][0], candidateActorTiles[i][1], searchNodeValueLimit) != 0) return 1;
     j++;
 jcond:
-    if (j < cnt) goto jbody;
+    if (j < candidateTileCount) goto jbody;
     i++;
 icond:
-    if (i < n) goto ibody;
+    if (i < targetTileCount) goto ibody;
     return 0;
 }

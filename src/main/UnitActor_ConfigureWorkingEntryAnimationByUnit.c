@@ -1,31 +1,31 @@
-#include "types.h"
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 UnitActor_GetAnimationId(void);
-extern s32 MenuWidget_GetUnitPreviewAnimationId(s32 a);
+#include "battle_context.h"
+extern BattleContext *Battle_GetContext(void);
+extern u32 UnitActor_FindByUnit(u8 *actorManager, u32 unit);
+extern u16 UnitActor_GetAnimationId(UnitActor *actor);
+extern s32 MenuWidget_GetUnitPreviewAnimationId(s32 variant);
 extern s32 Unit_IsTypeRange9DToA2(s32 a);
 extern s32 UnitActor_GetWorkingEntryAnimationId(s32 a, s32 b);
-extern void UnitActor_QueueAnimationByUnit(s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void UnitActor_SetAnimationLooping(u8 *a, s32 b);
-extern void UnitActor_PruneAnimationCaches(u8 *a, u8 *b, s32 c);
+extern void UnitActor_QueueAnimationByUnit(s32 unit, s32 animationId, s32 facing, s32 flags, s32 forceCacheCleanup);
+extern void UnitActor_SetAnimationLooping(UnitActor *actor, s32 looping);
+extern s32 UnitActor_PruneAnimationCaches(UnitActorManager *actorManager, UnitActor *actor, u32 animationId);
 
-void UnitActor_ConfigureWorkingEntryAnimationByUnit(s32 a, s32 b, s32 c, s32 d)
+void UnitActor_ConfigureWorkingEntryAnimationByUnit(s32 unit, s32 b, s32 previewAnimationEnabled, s32 d)
 {
-    u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    s32 cur, want;
-    if (h == 0) return;
-    cur = UnitActor_GetAnimationId();
-    if (c != 0) {
+    UnitActor *unitActor = (UnitActor *)UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, unit);
+    s32 currentAnimationId, want;
+    if (unitActor == 0) return;
+    currentAnimationId = UnitActor_GetAnimationId(unitActor);
+    if (previewAnimationEnabled != 0) {
         want = MenuWidget_GetUnitPreviewAnimationId(b);
     } else {
-        want = UnitActor_GetWorkingEntryAnimationId(b, Unit_IsTypeRange9DToA2(a));
+        want = UnitActor_GetWorkingEntryAnimationId(b, Unit_IsTypeRange9DToA2(unit));
     }
-    if (cur != want) {
-        u8 f = (c != 0) ? 4 : 0;
-        UnitActor_QueueAnimationByUnit(a, want, 0, f, d);
+    if (currentAnimationId != want) {
+        u8 f = (previewAnimationEnabled != 0) ? 4 : 0;
+        UnitActor_QueueAnimationByUnit(unit, want, 0, f, d);
         return;
     }
-    UnitActor_SetAnimationLooping(h, c != 0);
+    UnitActor_SetAnimationLooping(unitActor, previewAnimationEnabled != 0);
     if (d == 0) return;
-    UnitActor_PruneAnimationCaches(Battle_GetContext() + 0x1b8 + 0x9c00, h, cur);
+    UnitActor_PruneAnimationCaches(&Battle_GetContext()->actorManager, unitActor, currentAnimationId);
 }

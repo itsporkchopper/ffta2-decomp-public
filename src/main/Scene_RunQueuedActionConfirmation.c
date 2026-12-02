@@ -2,7 +2,7 @@
 
 typedef struct T { u8 pad[0xc]; void (*f0c)(u32); } T;
 
-extern s32 Obj_RunMessageChoicePrompt(T *t, u32 a);
+extern s32 Obj_RunMessageChoicePrompt(T *task, u32 messageId);
 extern void EventScript_ClearQueueAndProcessSceneAction(void);
 
 s32 Scene_RunQueuedActionConfirmation(T *t)

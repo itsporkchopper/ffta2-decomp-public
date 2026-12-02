@@ -1,10 +1,8 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-extern s32 Curve_EvaluateAttachedPosition(void *a, void *b, void *c, s32 d);
-
-typedef struct { u8 pad[0xe0]; u8 *resource; } S;
-
-s32 EfxTransform_EvaluateLinearPathSecondPosition(S *transform, s32 positionOut)
+s32 EfxTransform_EvaluateLinearPathSecondPosition(EfxTransformAttachmentState *transform, EfxElementVec4 *positionOut)
 {
-    return Curve_EvaluateAttachedPosition(transform->resource + 0x140, transform, (u8 *)transform + 0x148, positionOut);
+    EfxLinearPathResourcePrefix *resource = (EfxLinearPathResourcePrefix *)transform->resource;
+
+    return Curve_EvaluateAttachedPosition(&resource->secondAttachment, transform, &((EfxTwoAttachmentTransformState *)transform)->secondAttachment, positionOut);
 }

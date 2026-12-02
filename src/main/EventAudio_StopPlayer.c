@@ -1,11 +1,11 @@
-#include "types.h"
+#include "snd_player.h"
 
-extern s32 EventAudio_GetPlayer(s32);
-extern void SndPlayer_Stop(void);
+extern u32 EventAudio_GetPlayer(u32 playerIndex);
 
-s32 EventAudio_StopPlayer(s32 a)
+s32 EventAudio_StopPlayer(s32 playerIndex)
 {
-    if (EventAudio_GetPlayer(a) == 0) return 0;
-    SndPlayer_Stop();
+    SndPlayer *player = (SndPlayer *)EventAudio_GetPlayer(playerIndex);
+    if (player == 0) return 0;
+    SndPlayer_Stop(player);
     return 1;
 }

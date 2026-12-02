@@ -1,64 +1,62 @@
-#include "types.h"
-typedef struct { u8 pad[8]; u8 f8; u8 f9; } T;
-typedef struct { u8 pad[0x208]; s32 f208; } S;
-typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
+#include "battle_slot.h"
+#include "battle_context.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinPlaceOrRepositionUnitArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern T *Unit_GetProperty(s32 a, s32 b);
-extern void Unit_SetBattleDirectionIfAllowed(s32 a, s32 b);
-extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 a);
-extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
-extern void Unit_PlaceInBattle(s32 a, s32 b, s32 c, s32 d);
-extern void *UnitActor_GetOrCreateDefault(u8 *p, s32 a);
-extern void UnitActor_SetAlpha(void *p, s32 a);
+extern BattleContext *Battle_GetContext(void);
+extern u8 *UnitActor_FindByUnit(u8 *actorManager, s32 unit);
+extern BattleSlot *Unit_GetProperty(s32 unit, s32 propertyId);
+extern void Unit_SetBattleDirectionIfAllowed(s32 unit, s32 direction);
+extern void UnitActor_SyncBattleSlotDirectionAndPlacement(s32 unit);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *actorManager, s32 unit);
+extern void Unit_PlaceInBattle(s32 unit, s32 tileX, s32 tileY, s32 direction);
+extern void *UnitActor_GetOrCreateDefault(u8 *actorManager, s32 unit);
+extern void UnitActor_SetAlpha(void *actor, s32 alpha);
 s32 ScriptBuiltin_PlaceOrRepositionUnit(void *vmContext, u32 functionId)
 {
-    S *self = vmContext;
-    s32 a, b, c, d, e, f;
+    ScriptVm *self = vmContext;
+    s32 unit, tileX, tileY, direction, finalAlpha, alphaStep;
     s32 id;
-    void *p;
-    s32 n, t;
-    T *tt;
-    ScriptVm_ReadArguments(self, gScriptBuiltinPlaceOrRepositionUnitArgumentFormat, &a, &b, &c, &d, &e, &f);
-    id = a;
+    void *actor;
+    s32 alpha, t;
+    BattleSlot *battleSlot;
+    ScriptVm_ReadArguments(self, gScriptBuiltinPlaceOrRepositionUnitArgumentFormat, &unit, &tileX, &tileY, &direction, &finalAlpha, &alphaStep);
+    id = unit;
     if (id == 0) {
-        self->f208 = 0;
+        self->intResult = 0;
         goto out;
     }
-    if (UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id) != 0) {
-        tt = Unit_GetProperty(a, 1);
-        tt->f8 = b;
-        tt->f9 = c;
-        Unit_SetBattleDirectionIfAllowed(a, (u8)d);
-        UnitActor_SyncBattleSlotDirectionAndPlacement(a);
+    if (UnitActor_FindByUnit((u8 *)&Battle_GetContext()->actorManager, id) != 0) {
+        battleSlot = Unit_GetProperty(unit, 1);
+        battleSlot->tileX = tileX;
+        battleSlot->tileY = tileY;
+        Unit_SetBattleDirectionIfAllowed(unit, (u8)direction);
+        UnitActor_SyncBattleSlotDirectionAndPlacement(unit);
         t = 1;
     w1:
-        if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) {
-            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)&Battle_GetContext()->actorManager, unit) == 0) {
+            Battle_GetContext()->task->yield(t);
             goto w1;
         }
     } else {
-        Unit_PlaceInBattle(a, (u8)b, (u8)c, (u8)d);
-        p = UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-        UnitActor_SetAlpha(p, 1);
+        Unit_PlaceInBattle(unit, (u8)tileX, (u8)tileY, (u8)direction);
+        actor = UnitActor_GetOrCreateDefault((u8 *)&Battle_GetContext()->actorManager, unit);
+        UnitActor_SetAlpha(actor, 1);
         t = 1;
     w2:
-        if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0 || *(u32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0) {
-            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+        if (UnitActor_IsQueueEmptyByUnit((u8 *)&Battle_GetContext()->actorManager, unit) == 0 || (u32)Battle_GetContext()->spriteResourceCache.pendingLoads != 0) {
+            Battle_GetContext()->task->yield(t);
             goto w2;
         }
-        n = t = 1;
+        alpha = t = 1;
         for (;;) {
-            n += f;
-            if (e <= n) break;
-            UnitActor_SetAlpha(p, (u8)n);
-            ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
+            alpha += alphaStep;
+            if (finalAlpha <= alpha) break;
+            UnitActor_SetAlpha(actor, (u8)alpha);
+            Battle_GetContext()->task->yield(t);
         }
-        UnitActor_SetAlpha(p, (u8)e);
+        UnitActor_SetAlpha(actor, (u8)finalAlpha);
     }
-    self->f208 = 1;
+    self->intResult = 1;
 out:
     return 2;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void AudioStream_DecodeImaSamples(u8 *src, s16 *dst, s32 n, s32 *st);
+extern void AudioStream_DecodeImaSamples(u8 *src, s16 *dst, s32 n, s32 *decoderState);
 
 void AudioStream_DecodeStereoImaChunk(u8 *compressedData, s16 *firstPcmOut, s16 *secondPcmOut, s32 *firstDecoderState, s32 *secondDecoderState)
 {

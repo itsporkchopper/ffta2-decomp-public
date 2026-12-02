@@ -3,15 +3,15 @@
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; u8 pad1[0x16]; u8 f20_0 : 1; } N;
 extern N *gTextObjectLists;
 
-void TextObject_SetVisibleById(s32 id, u8 v)
+void TextObject_SetVisibleById(s32 textObjectId, u8 visible)
 {
     N *n;
-    if (id == -1) return;
+    if (textObjectId == -1) return;
     n = gTextObjectLists;
     goto cond;
 body:
-    if (id == n->id) {
-        n->f20_0 = v;
+    if (textObjectId == n->id) {
+        n->f20_0 = visible;
         return;
     }
     n = n->next;

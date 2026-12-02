@@ -1,5 +1,5 @@
-#include "types.h"
-extern u8 *SaveData_GetSecondaryBlock(void);
+#include "save_data.h"
+extern SaveSecondaryBlock *SaveData_GetSecondaryBlock(void);
 u8 *Unit_GetAuxiliaryFullRecordPool(void) {
-    return SaveData_GetSecondaryBlock() + 0x514;
+    return (u8 *)SaveData_GetSecondaryBlock()->auxiliaryUnits;
 }

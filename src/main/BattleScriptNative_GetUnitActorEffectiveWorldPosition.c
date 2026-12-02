@@ -1,20 +1,20 @@
-#include "types.h"
-typedef struct { u8 pad[0x14]; u16 worldX, worldHeight, worldZ; } L;
-typedef struct { u8 pad[0x70]; L *positionSource; } O;
+#include "battle_context.h"
+#include "unit_actor.h"
+#include "script_vm.h"
+typedef struct { u8 pad[0x14]; u16 worldX, worldHeight, worldZ; } PositionSourceView;
 extern const char gBattleScriptNativeGetUnitActorEffectiveWorldPositionArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern u8 *Battle_GetContext(void);
-extern O *UnitActor_FindByUnit(void *, s32);
-extern void UnitActor_GetWorldPosition(O *, s16 *, s16 *, s16 *);
+extern BattleContext *Battle_GetContext(void);
+extern UnitActor *UnitActor_FindByUnit(void *, s32);
+extern void UnitActor_GetWorldPosition(UnitActor *, s16 *, s16 *, s16 *);
 #pragma opt_propagation off
-s32 BattleScriptNative_GetUnitActorEffectiveWorldPosition(void *vm, u32 functionId)
+s32 BattleScriptNative_GetUnitActorEffectiveWorldPosition(void *vmContext, u32 functionId)
 {
     s32 unit, *worldXOut, *worldHeightOut, *worldZOut;
     s16 worldPosition[3];
-    O *actor;
-    L *positionSource;
-    ScriptVm_ReadArguments(vm, gBattleScriptNativeGetUnitActorEffectiveWorldPositionArgumentFormat, &unit, &worldXOut, &worldHeightOut, &worldZOut);
-    actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
+    UnitActor *actor;
+    PositionSourceView *positionSource;
+    ScriptVm_ReadArguments(vmContext, gBattleScriptNativeGetUnitActorEffectiveWorldPositionArgumentFormat, &unit, &worldXOut, &worldHeightOut, &worldZOut);
+    actor = UnitActor_FindByUnit(&Battle_GetContext()->actorManager, unit);
     positionSource = actor->positionSource;
     if (positionSource == 0) {
         UnitActor_GetWorldPosition(actor, &worldPosition[0], &worldPosition[1], &worldPosition[2]);

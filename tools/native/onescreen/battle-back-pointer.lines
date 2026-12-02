@@ -1,0 +1,10 @@
+# fixture: battle
+# As battle-forecast-pointer.lines, but click the back button (the view presses B):
+# the forecast hides and the target is untouched. 02131664 7c = the forecast's
+# phase; 02129aa4 34 = the target's HP.
+21040 keys 0
+21046 dumpref 02131664 7c 1 expect:04
+21055 pointer 350 318
+21057 pointer -
+21110 dumpref 02131664 7c 1 expect:06
+21300 dumpref 02129aa4 34 2 expect:1c01

@@ -1,13 +1,13 @@
 #include "types.h"
+#include "script_vm.h"
 extern u8 gScriptBuiltinQueueAiUnitTurnArgumentFormat[];
-extern u8 *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(u32 a, u8 *fmt, u32 *p);
-extern void Battle_QueueAiUnitTurn(u8 *g, u32 a);
+#include "battle_action.h"
+extern void Battle_QueueAiUnitTurn(UnitAiRuntime *aiContext, u32 direction);
 s32 ScriptBuiltin_QueueAiUnitTurn(void *vmContext, u32 functionId)
 {
-    u32 vmView = (u32)vmContext;
+    ScriptVm *vmView = vmContext;
     u32 x;
     ScriptVm_ReadArguments(vmView, gScriptBuiltinQueueAiUnitTurnArgumentFormat, &x);
-    Battle_QueueAiUnitTurn(gBattleCurrentUnitAiRuntime, (u8)x);
+    Battle_QueueAiUnitTurn(gBattleCurrentUnitAiRuntime[0], (u8)x);
     return 2;
 }

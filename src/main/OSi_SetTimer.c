@@ -1,15 +1,14 @@
-#include "types.h"
-typedef struct { u32 pad[3]; u64 fire; } A;
+#include "os_alarm.h"
 extern u64 OS_GetTick(void);
 extern void OSi_EnterTimerCallback(u32, void *, u32);
 extern void OS_EnableIrqMask(u32);
 extern void OSi_AlarmHandler(void);
-void OSi_SetTimer(A *a) {
+void OSi_SetTimer(OsAlarm *alarm) {
     s64 d;
     u16 v;
     u64 now = OS_GetTick();
     *(vu16 *)0x04000106 = 0;
-    d = a->fire - now;
+    d = alarm->fireTick - now;
     OSi_EnterTimerCallback(1, OSi_AlarmHandler, 0);
     if (d < 0) {
         v = 0xfffe;

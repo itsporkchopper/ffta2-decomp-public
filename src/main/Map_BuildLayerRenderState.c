@@ -1,19 +1,20 @@
-#include "types.h"
+#include "map_layer_render_state.h"
+
 typedef struct { u8 p[0xac]; s32 polygonMode; u8 red, green, blue; } MapLayerRenderSourcePrefixView;
-typedef struct { u8 transformMatrixBytes[0x24]; s32 translationX, translationY, translationZ; u16 vertexColorBgr555; } MapLayerRenderStatePrefixView;
-extern void MTX_Identity33_(void);
+extern void MTX_Identity33_(void *matrix);
 extern void MTX_Scale33_(void *, s32, s32, s32);
 extern u16 Color_PackAlphaModulatedBgr555(void *);
-void Map_BuildLayerRenderState(MapLayerRenderStatePrefixView *renderStateOut, MapLayerRenderSourcePrefixView *layer)
+void Map_BuildLayerRenderState(MapLayerRenderState *renderStateOut, void *layerContext)
 {
-    MTX_Identity33_();
-    MTX_Scale33_(renderStateOut, 0x1000, 0x1000, 0x80000);
-    renderStateOut->translationX = 0;
-    renderStateOut->translationY = 0;
-    renderStateOut->translationZ = 0;
+    MapLayerRenderSourcePrefixView *layer = layerContext;
+    MTX_Identity33_(renderStateOut->transformMatrix);
+    MTX_Scale33_(renderStateOut->transformMatrix, 0x1000, 0x1000, 0x80000);
+    renderStateOut->translation.x = 0;
+    renderStateOut->translation.y = 0;
+    renderStateOut->translation.z = 0;
     if (layer->polygonMode == 0) {
-        renderStateOut->vertexColorBgr555 = Color_PackAlphaModulatedBgr555(&layer->red);
+        renderStateOut->packedVertexColor = Color_PackAlphaModulatedBgr555(&layer->red);
         return;
     }
-    renderStateOut->vertexColorBgr555 = layer->red | (layer->green << 5) | (layer->blue << 10);
+    renderStateOut->packedVertexColor = layer->red | (layer->green << 5) | (layer->blue << 10);
 }

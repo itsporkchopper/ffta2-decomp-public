@@ -1,13 +1,11 @@
-#include "types.h"
+#include "battle_slot.h"
 
-typedef struct { u8 pad[0x18]; u16 h18; u8 pad2[0x23]; u8 b3d; u8 b3e; } P;
+extern BattleSlot *Unit_GetProperty(void *, s32);
 
-extern P *Unit_GetProperty(void *, s32);
-
-void Battle_ResetUnitAiProgramOverride(void *a)
+void Battle_ResetUnitAiProgramOverride(void *unit)
 {
-    P *p = Unit_GetProperty(a, 1);
-    p->b3d = 0;
-    p->b3e = 0;
-    p->h18 = 0xff;
+    BattleSlot *battleSlot = Unit_GetProperty(unit, 1);
+    battleSlot->recordedOutcomeBytes[1] = 0;
+    battleSlot->recordedOutcomeBytes[2] = 0;
+    battleSlot->aiProgramIndex = 0xff;
 }

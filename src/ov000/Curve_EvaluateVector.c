@@ -1,119 +1,103 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-typedef struct {
-    u8 pad[0x10];
-} Cv;
-
-typedef struct {
-    Cv c[3];
-    u8 f0 : 1;
-    u8 f1 : 1;
-    u8 f2 : 2;
-    u8 b31;
-    u8 b32;
-} O;
-
-typedef struct {
-    s32 v[4];
-} V4;
-
-extern s32 Curve_EvaluateTrack(void *, s32, s32);
-extern s32 Curve_ApplyRandomVariation(void *, s32, s32);
-extern s32 Curve_ApplySampledVariation(void *, s32, s32, s32);
-extern s32 Curve_EvaluateChannel(void *, s32);
+#include "efx_node.h"
+extern s32 Curve_EvaluateTrack(EfxCurve *, s32, s32);
+extern s32 Curve_ApplyRandomVariation(EfxCurve *, s32, s32);
+extern s32 Curve_ApplySampledVariation(EfxCurve *, s32, s32, s32);
+extern s32 Curve_EvaluateChannel(EfxCurve *, s32);
 extern s32 Rand_NextBelow(s32);
 
-V4 Curve_EvaluateVector(O *o, s32 arg)
+EfxElementVec4 Curve_EvaluateVector(EfxCurveVector *vectorCurveGroup, s32 arg)
 {
-    V4 r;
-    s32 a, b, k;
+    EfxElementVec4 vectorSample;
+    s32 a, variationLimit, sharedVariationSample;
 
-    if (o->f2 == 0) {
-        r.v[0] = r.v[1] = r.v[2] = 0;
-        return r;
+    if (vectorCurveGroup->valueMode == 0) {
+        vectorSample.x = vectorSample.y = vectorSample.z = 0;
+        return vectorSample;
     }
-    if (o->f2 == 1) {
-        r.v[0] = r.v[1] = r.v[2] = 0x1000;
-        return r;
+    if (vectorCurveGroup->valueMode == 1) {
+        vectorSample.x = vectorSample.y = vectorSample.z = 0x1000;
+        return vectorSample;
     }
-    if (o->f0 != 0 || o->f1 != 0) {
-        if (o->f0 != 0 && o->f1 != 0 && o->b31 == 0 && o->b32 == 0) {
-            a = Curve_EvaluateTrack(o, arg, 0);
-            b = Curve_EvaluateTrack(o, arg, 1);
-            r.v[0] = r.v[1] = r.v[2] = Curve_ApplyRandomVariation(o, a, b);
+    if (vectorCurveGroup->shareBase != 0 || vectorCurveGroup->shareVariation != 0) {
+        if (vectorCurveGroup->shareBase != 0 && vectorCurveGroup->shareVariation != 0 && vectorCurveGroup->baseGrouping == 0 && vectorCurveGroup->variationGrouping == 0) {
+            a = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
+            variationLimit = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1);
+            vectorSample.x = vectorSample.y = vectorSample.z = Curve_ApplyRandomVariation(&vectorCurveGroup->components[0], a, variationLimit);
             goto done;
         }
-        if (o->f0 != 0) {
-            switch (o->b31) {
+        if (vectorCurveGroup->shareBase != 0) {
+            switch (vectorCurveGroup->baseGrouping) {
             case 0:
-                r.v[0] = r.v[1] = r.v[2] = Curve_EvaluateTrack(o, arg, 0);
+                vectorSample.x = vectorSample.y = vectorSample.z = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
                 break;
             case 1:
-                r.v[0] = r.v[1] = Curve_EvaluateTrack(o, arg, 0);
-                r.v[2] = Curve_EvaluateTrack(&o->c[2], arg, 0);
+                vectorSample.x = vectorSample.y = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
+                vectorSample.z = Curve_EvaluateTrack(&vectorCurveGroup->components[2], arg, 0);
                 break;
             case 2:
-                r.v[0] = r.v[2] = Curve_EvaluateTrack(o, arg, 0);
-                r.v[1] = Curve_EvaluateTrack(&o->c[1], arg, 0);
+                vectorSample.x = vectorSample.z = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
+                vectorSample.y = Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 0);
                 break;
             case 3:
-                r.v[1] = r.v[2] = Curve_EvaluateTrack(&o->c[1], arg, 0);
-                r.v[0] = Curve_EvaluateTrack(o, arg, 0);
+                vectorSample.y = vectorSample.z = Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 0);
+                vectorSample.x = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
                 break;
             }
         } else {
-            r.v[0] = Curve_EvaluateTrack(o, arg, 0);
-            r.v[1] = Curve_EvaluateTrack(&o->c[1], arg, 0);
-            r.v[2] = Curve_EvaluateTrack(&o->c[2], arg, 0);
+            vectorSample.x = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 0);
+            vectorSample.y = Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 0);
+            vectorSample.z = Curve_EvaluateTrack(&vectorCurveGroup->components[2], arg, 0);
         }
-        if (o->f1 != 0) {
-            switch (o->b32) {
+        if (vectorCurveGroup->shareVariation != 0) {
+            switch (vectorCurveGroup->variationGrouping) {
             case 0:
-                a = Curve_EvaluateTrack(o, arg, 1);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1);
                 if (a == 0) arg = 0; else arg = Rand_NextBelow(a);
-                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, arg);
-                r.v[1] = Curve_ApplySampledVariation(o, r.v[1], a, arg);
-                r.v[2] = Curve_ApplySampledVariation(o, r.v[2], a, arg);
+                vectorSample.x = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.x, a, arg);
+                vectorSample.y = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.y, a, arg);
+                vectorSample.z = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.z, a, arg);
                 break;
             case 1:
-                a = Curve_EvaluateTrack(o, arg, 1);
-                if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, k);
-                r.v[1] = Curve_ApplySampledVariation(o, r.v[1], a, k);
-                a = Curve_EvaluateTrack(&o->c[2], arg, 1);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1);
+                if (a == 0) sharedVariationSample = 0; else sharedVariationSample = Rand_NextBelow(a);
+                vectorSample.x = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.x, a, sharedVariationSample);
+                vectorSample.y = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.y, a, sharedVariationSample);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[2], arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
-                r.v[2] = Curve_ApplyRandomVariation(&o->c[2], r.v[2], a);
+                vectorSample.z = Curve_ApplyRandomVariation(&vectorCurveGroup->components[2], vectorSample.z, a);
                 break;
             case 2:
-                a = Curve_EvaluateTrack(o, arg, 1);
-                if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, k);
-                r.v[2] = Curve_ApplySampledVariation(o, r.v[2], a, k);
-                a = Curve_EvaluateTrack(&o->c[1], arg, 1);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1);
+                if (a == 0) sharedVariationSample = 0; else sharedVariationSample = Rand_NextBelow(a);
+                vectorSample.x = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.x, a, sharedVariationSample);
+                vectorSample.z = Curve_ApplySampledVariation(&vectorCurveGroup->components[0], vectorSample.z, a, sharedVariationSample);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
-                r.v[1] = Curve_ApplyRandomVariation(&o->c[1], r.v[1], a);
+                vectorSample.y = Curve_ApplyRandomVariation(&vectorCurveGroup->components[1], vectorSample.y, a);
                 break;
             case 3:
-                a = Curve_EvaluateTrack(&o->c[1], arg, 1);
-                if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[1] = Curve_ApplySampledVariation(&o->c[1], r.v[1], a, k);
-                r.v[2] = Curve_ApplySampledVariation(&o->c[1], r.v[2], a, k);
-                a = Curve_EvaluateTrack(o, arg, 1);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 1);
+                if (a == 0) sharedVariationSample = 0; else sharedVariationSample = Rand_NextBelow(a);
+                vectorSample.y = Curve_ApplySampledVariation(&vectorCurveGroup->components[1], vectorSample.y, a, sharedVariationSample);
+                vectorSample.z = Curve_ApplySampledVariation(&vectorCurveGroup->components[1], vectorSample.z, a, sharedVariationSample);
+                a = Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
-                r.v[0] = Curve_ApplyRandomVariation(o, r.v[0], a);
+                vectorSample.x = Curve_ApplyRandomVariation(&vectorCurveGroup->components[0], vectorSample.x, a);
                 break;
             }
         } else {
-            r.v[0] = Curve_ApplyRandomVariation(o, r.v[0], Curve_EvaluateTrack(o, arg, 1));
-            r.v[1] = Curve_ApplyRandomVariation(&o->c[1], r.v[1], Curve_EvaluateTrack(&o->c[1], arg, 1));
-            r.v[2] = Curve_ApplyRandomVariation(&o->c[2], r.v[2], Curve_EvaluateTrack(&o->c[2], arg, 1));
+            vectorSample.x = Curve_ApplyRandomVariation(&vectorCurveGroup->components[0], vectorSample.x, Curve_EvaluateTrack(&vectorCurveGroup->components[0], arg, 1));
+            vectorSample.y = Curve_ApplyRandomVariation(&vectorCurveGroup->components[1], vectorSample.y, Curve_EvaluateTrack(&vectorCurveGroup->components[1], arg, 1));
+            vectorSample.z = Curve_ApplyRandomVariation(&vectorCurveGroup->components[2], vectorSample.z, Curve_EvaluateTrack(&vectorCurveGroup->components[2], arg, 1));
         }
     done:;
     } else {
-        r.v[0] = Curve_EvaluateChannel(&o->c[0], arg);
-        r.v[1] = Curve_EvaluateChannel(&o->c[1], arg);
-        r.v[2] = Curve_EvaluateChannel(&o->c[2], arg);
+        vectorSample.x = Curve_EvaluateChannel(&vectorCurveGroup->components[0], arg);
+        vectorSample.y = Curve_EvaluateChannel(&vectorCurveGroup->components[1], arg);
+        vectorSample.z = Curve_EvaluateChannel(&vectorCurveGroup->components[2], arg);
     }
-    return r;
+    return vectorSample;
 }

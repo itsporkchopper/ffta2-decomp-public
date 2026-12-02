@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } V3;
 
-void Vec3_SubtractInPlace(V3 *a, V3 *b)
+void Vec3_SubtractInPlace(V3 *vectorInOut, V3 *subtrahend)
 {
-    a->x = a->x - b->x;
-    a->y = a->y - b->y;
-    a->z = a->z - b->z;
+    vectorInOut->x = vectorInOut->x - subtrahend->x;
+    vectorInOut->y = vectorInOut->y - subtrahend->y;
+    vectorInOut->z = vectorInOut->z - subtrahend->z;
 }

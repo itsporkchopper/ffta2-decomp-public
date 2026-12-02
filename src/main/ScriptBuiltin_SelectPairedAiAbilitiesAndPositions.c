@@ -1,13 +1,10 @@
-#include "types.h"
-typedef struct { u8 pad[0x208]; s32 selectionResult; } ScriptPairedAiResultContextPrefixView;
-typedef struct { u16 pad0[5]; u16 pad : 4; u16 f4 : 1; } X;
+#include "battle_action.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinSelectPairedAiAbilitiesAndPositionsArgumentFormat[];
-extern ScriptPairedAiResultContextPrefixView *gBattleCurrentUnitAiRuntime;
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 Battle_SelectPairedAiAbilitiesAndPositions(void *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
+extern s32 Battle_SelectPairedAiAbilitiesAndPositions(UnitAiRuntime *, s32, s32, s32, u16 *, u16 *, u8 *, u8 *, u8 *, s32);
 s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(void *vmContext, u32 functionId)
 {
-    ScriptPairedAiResultContextPrefixView *scriptContext = vmContext;
+    ScriptVm *scriptContext = vmContext;
     s32 primarySortMode, secondarySortMode, secondCandidateLimit, scoreModeAndFlags;
     s32 *firstAbilityIdOut, *firstTargetTileXOut, *firstTargetTileYOut, *firstOriginOrFallbackTileXOut, *firstOriginOrFallbackTileYOut, *secondAbilityIdOut, *secondTargetTileXOut, *secondTargetTileYOut;
     u16 firstAbilityId;
@@ -20,8 +17,8 @@ s32 ScriptBuiltin_SelectPairedAiAbilitiesAndPositions(void *vmContext, u32 funct
     firstTargetTileOut = firstTargetTileXOut == 0 ? 0 : firstTargetTile;
     firstOriginOrFallbackTileOut = firstOriginOrFallbackTileXOut == 0 ? 0 : firstOriginOrFallbackTile;
     secondTargetTileOut = secondTargetTileXOut == 0 ? 0 : secondTargetTile;
-    ((X *)gBattleCurrentUnitAiRuntime)->f4 = 1;
-    scriptContext->selectionResult = Battle_SelectPairedAiAbilitiesAndPositions(gBattleCurrentUnitAiRuntime, scoreModeAndFlags, primarySortMode, secondarySortMode, &firstAbilityId, &secondAbilityId, firstTargetTileOut, firstOriginOrFallbackTileOut, secondTargetTileOut, secondCandidateLimit);
+    gBattleCurrentUnitAiRuntime[0]->pairedAbilitySelection = 1;
+    scriptContext->intResult = Battle_SelectPairedAiAbilitiesAndPositions(gBattleCurrentUnitAiRuntime[0], scoreModeAndFlags, primarySortMode, secondarySortMode, &firstAbilityId, &secondAbilityId, firstTargetTileOut, firstOriginOrFallbackTileOut, secondTargetTileOut, secondCandidateLimit);
     *firstAbilityIdOut = firstAbilityId;
     *secondAbilityIdOut = secondAbilityId;
     if (firstTargetTileOut != 0) {

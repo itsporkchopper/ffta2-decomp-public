@@ -1,30 +1,26 @@
-#include "types.h"
+#include "efx_transform_attachment.h"
 
-typedef struct EfxFilteredNodeTransformResourceView { u8 pad[0x223]; u8 attachmentTransformMode; u8 pad2[2]; u16 transformResourceId; } EfxFilteredNodeTransformResourceView;
-typedef struct EfxFilteredAttachedPathResourceView { u8 pad[0x9e]; u8 pathKind; u8 pad2[0xe8 - 0x9f]; u8 attachmentKind; } EfxFilteredAttachedPathResourceView;
-typedef struct EfxFilteredTransformResourcePointerView { u8 pad[0xe0]; EfxFilteredAttachedPathResourceView *resource; } EfxFilteredTransformResourcePointerView;
-typedef struct EfxFilteredElementKindPrefixView { u8 pad[0x44]; u8 elementKind; } EfxFilteredElementKindPrefixView;
-typedef struct EfxFilteredNodeAccessView { struct EfxFilteredNodeAccessView *prev; struct EfxFilteredNodeAccessView *next; u8 pad[8]; s32 compoundKey; u8 pad2[0xec - 0x14]; EfxFilteredNodeTransformResourceView *nodeResource; EfxFilteredElementKindPrefixView *elementResource; } EfxFilteredNodeAccessView;
-typedef struct EfxFilteredNodeContextListView { s32 f0; EfxFilteredNodeAccessView *head; EfxFilteredNodeAccessView *tail; } EfxFilteredNodeContextListView;
-extern EfxFilteredNodeContextListView *gEfxCurrentNodeContext;
-extern EfxFilteredNodeAccessView *gEfxCurrentNode;
-extern EfxFilteredTransformResourcePointerView *EfxTransform_Find(s32 compoundKey, s32 transformResourceId);
-extern void EfxNode_UpdateElementsFixedStep(EfxFilteredNodeAccessView *node);
+#include "efx_node.h"
+extern void EfxNode_UpdateElementsFixedStep(EfxNode *node);
 
 void EfxNode_UpdateFilteredTransformElementsFixedStep(void)
 {
-    EfxFilteredNodeAccessView *node = gEfxCurrentNodeContext->head;
-    EfxFilteredNodeAccessView *nextNode;
-    EfxFilteredTransformResourcePointerView *transform;
-    EfxFilteredAttachedPathResourceView *transformResource;
+    EfxNode *node = gEfxCurrentNodeContext->head;
+    EfxNode *nextNode;
+    EfxTransformAttachmentState *transform;
+    EfxTransformResourcePrefix *transformResource;
     goto c;
 b:
     nextNode = node->next;
-    if (node->nodeResource->attachmentTransformMode == 2) {
+    if (node->nodeResource->transformBindingMode == 2) {
         transform = EfxTransform_Find(node->compoundKey, node->nodeResource->transformResourceId);
         if (transform != 0) {
+            EfxAttachedPathResource *attachedResource;
             transformResource = transform->resource;
-            if (transformResource->pathKind == 0 && (transformResource->attachmentKind == 0xb || transformResource->attachmentKind == 0x12) && node->elementResource->elementKind == 0x40) {
+            attachedResource = (EfxAttachedPathResource *)transformResource;
+            if (transformResource->pathKind == 0
+                    && (attachedResource->attachment.attachmentKind == 0xb || attachedResource->attachment.attachmentKind == 0x12)
+                    && node->elementResource->kind == 0x40) {
                 gEfxCurrentNode = node;
                 EfxNode_UpdateElementsFixedStep(node);
             }

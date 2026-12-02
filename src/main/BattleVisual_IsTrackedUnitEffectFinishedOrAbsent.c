@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 Efx_IsHandleFinishedOrAbsent(u32 a);
+extern s32 Efx_IsHandleFinishedOrAbsent(u32 effectHandle);
 
-s32 BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(u32 a)
+s32 BattleVisual_IsTrackedUnitEffectFinishedOrAbsent(u32 effectHandle)
 {
-    return Efx_IsHandleFinishedOrAbsent(a);
+    return Efx_IsHandleFinishedOrAbsent(effectHandle);
 }

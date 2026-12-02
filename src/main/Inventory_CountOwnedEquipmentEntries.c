@@ -1,22 +1,22 @@
 #include "types.h"
 #pragma opt_loop_invariants off
-typedef struct { u16 id; u8 pad; s8 n; } E;
-extern E *Inventory_GetEntryArrayForItem(u32 a, s32 *n);
+#include "save_data.h"
+extern SaveInventoryEntry *Inventory_GetEntryArrayForItem(u32 itemId, s32 *n);
 s32 Inventory_CountOwnedEquipmentEntries(void)
 {
-    s32 n;
-    E *p = Inventory_GetEntryArrayForItem(0, &n);
+    s32 entryCount;
+    SaveInventoryEntry *entry = Inventory_GetEntryArrayForItem(0, &entryCount);
     s32 i;
-    s32 c;
-    i = c = 0;
+    s32 ownedEntryCount;
+    i = ownedEntryCount = 0;
     goto cond;
 body:
-    if (p->id != 0) {
-        if (p->n > 0) c++;
+    if (entry->itemId != 0) {
+        if (entry->ownedCount > 0) ownedEntryCount++;
     }
     i++;
-    p++;
+    entry++;
 cond:
-    if (i < n) goto body;
-    return c;
+    if (i < entryCount) goto body;
+    return ownedEntryCount;
 }

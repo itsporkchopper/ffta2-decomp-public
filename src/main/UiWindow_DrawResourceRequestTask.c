@@ -2,43 +2,43 @@
 
 typedef struct {
     u8 p0[0x14];
-    s32 f14_0 : 1;
+    s32 closeRequested : 1;
     s32 f14_r : 31;
-    u32 f18;
+    u32 elapsedTimeBits;
     u8 p1[0xc];
-    u32 f28;
-} I;
+    u32 displayInstance;
+} UiResourceDisplayDrawDataView;
 
 typedef struct {
     u8 p0[8];
-    I *f8;
-} O;
+    UiResourceDisplayDrawDataView *taskData;
+} UiResourceDisplayDrawTaskView;
 
 typedef struct {
     u8 p0[0x24];
-    s32 x;
-    s32 y;
+    s32 translationX;
+    s32 translationY;
     u32 pad;
-} S;
+} UiResourceDisplayTransformMatrix43View;
 
-extern void Map_GetViewPosition(s16 *a, s16 *b);
-extern void MTX_Identity43_(S *s);
-extern void MTX_Scale43_(S *s, s32 a, s32 b, s32 c);
-extern void Graphics_DrawDisplayInstance(u32 a, S *s, s32 b, u32 c, s32 d, s32 e);
+extern void Map_GetViewPosition(s16 *viewXOut, s16 *viewYOut);
+extern void MTX_Identity43_(UiResourceDisplayTransformMatrix43View *matrixOut);
+extern void MTX_Scale43_(UiResourceDisplayTransformMatrix43View *matrixOut, s32 scaleXFx12, s32 scaleYFx12, s32 scaleZFx12);
+extern void Graphics_DrawDisplayInstance(u32 displayInstance, UiResourceDisplayTransformMatrix43View *parentTransform, s32 animationVariantId, u32 animationTimeBits, s32 paletteTransfersEnabled, s32 drawDepthBias);
 
-void UiWindow_DrawResourceRequestTask(O *o)
+void UiWindow_DrawResourceRequestTask(UiResourceDisplayDrawTaskView *task)
 {
-    S s;
-    s16 y;
-    s16 x;
-    I *i = o->f8;
-    if (i->f14_0) {
+    UiResourceDisplayTransformMatrix43View transformMatrix;
+    s16 viewX;
+    s16 viewY;
+    UiResourceDisplayDrawDataView *drawData = task->taskData;
+    if (drawData->closeRequested) {
         return;
     }
-    Map_GetViewPosition(&y, &x);
-    MTX_Identity43_(&s);
-    MTX_Scale43_(&s, 0x1000, 0x1000, 0x80000);
-    s.x = y + 0x80;
-    s.y = x + 0x60;
-    Graphics_DrawDisplayInstance(i->f28, &s, 0, i->f18, 1, 0x7f800);
+    Map_GetViewPosition(&viewX, &viewY);
+    MTX_Identity43_(&transformMatrix);
+    MTX_Scale43_(&transformMatrix, 0x1000, 0x1000, 0x80000);
+    transformMatrix.translationX = viewX + 0x80;
+    transformMatrix.translationY = viewY + 0x60;
+    Graphics_DrawDisplayInstance(drawData->displayInstance, &transformMatrix, 0, drawData->elapsedTimeBits, 1, 0x7f800);
 }

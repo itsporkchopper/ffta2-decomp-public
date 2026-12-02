@@ -1,11 +1,10 @@
-#include "types.h"
+#include "clan_pub.h"
 
-typedef struct ClanPubUnitSlotAccess { u32 unit; u32 b; u32 c; } ClanPubUnitSlotAccess;
-extern u32 Unit_GetProperty(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 extern u32 _u32_div_f(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-u8 ClanPub_CalculateAverageSlotGrowthStage(ClanPubUnitSlotAccess *slots)
+u8 ClanPub_CalculateAverageSlotGrowthStage(ClanPubEntryEvaluation *evaluation)
 {
     u32 growthStageSum;
     u8 nonzeroSlotCount;
@@ -13,13 +12,13 @@ u8 ClanPub_CalculateAverageSlotGrowthStage(ClanPubUnitSlotAccess *slots)
     slotIndex = growthStageSum = nonzeroSlotCount = 0;
     goto cond;
 body:
-    if (slots[slotIndex].unit != 0) {
-        growthStageSum += Unit_GetProperty(slots[slotIndex].unit, 0xe);
+    if (evaluation->slots[slotIndex].unit != 0) {
+        growthStageSum += Unit_GetProperty(evaluation->slots[slotIndex].unit, 0xe);
         nonzeroSlotCount++;
     }
     slotIndex++;
 cond:
-    if (slotIndex < 6) goto body;
+    if (slotIndex < CLAN_PUB_SLOT_COUNT) goto body;
     return _u32_div_f(growthStageSum, nonzeroSlotCount);
 }
 #pragma opt_strength_reduction reset

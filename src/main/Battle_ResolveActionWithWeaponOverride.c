@@ -1,46 +1,29 @@
-#include "types.h"
-
-typedef struct C {
-    u16 h0;
-    u16 b0 : 1;
-    u16 b1 : 1;
-    u16 b2 : 1;
-    u16 b3 : 1;
-    u16 b4 : 1;
-    u16 b5 : 1;
-    u16 b6 : 1;
-    u16 b7 : 1;
-    u16 b8 : 1;
-    u16 b9 : 1;
-    u16 b10 : 1;
-    u16 b11 : 1;
-    u16 b12 : 1;
-} C;
+#include "battle_action.h"
 
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void Unit_ClearEquippedWeapons(void *);
-extern s32 Battle_ResolveActionResults(void *, void *, void *, void *, u8, u8, u16, u32, u32, u32, u32, u32, u32, u32);
-extern u32 Battle_GetActionResultList(void *);
-extern u32 Battle_GetNextActionResultNode(void *, u32);
-extern void Battle_DeferSuccessorsOfMarkedUnitResults(u32);
+extern s32 Battle_ResolveActionResults(BattleActionList *, void *, BattleActionDescriptor *, void *, u8, u8, u16, u32, u32, u32, u32, u32, u32, u32);
+extern BattleActionResult *Battle_GetActionResultList(BattleActionList *);
+extern BattleActionResult *Battle_GetNextActionResultNode(BattleActionList *, BattleActionResult *);
+extern void Battle_DeferSuccessorsOfMarkedUnitResults(BattleActionResult *);
 
-s32 Battle_ResolveActionWithWeaponOverride(void *a, void *b, C *c, u8 *d, u8 e, u8 f, u16 g, u32 h, u32 i, u32 j, u32 k, u32 l, u32 m, u32 n)
+s32 Battle_ResolveActionWithWeaponOverride(BattleActionList *resultListOwner, void *battleContext, BattleActionDescriptor *actionDescriptor, u8 *initiatingUnit, u8 sourceTileX, u8 sourceTileY, u16 reactionAbilityId, u32 previewMode, u32 resultWorkContext, u32 j, u32 firstTargetOverrideEnabled, u32 l, u32 effectValueScaleFx12, u32 fallbackAttackMode)
 {
-    u8 buf[10];
-    s32 r;
-    u32 p;
-    MI_CpuCopy8(d + 0x44, buf, 10);
-    if (c->b12) Unit_ClearEquippedWeapons(d);
-    r = Battle_ResolveActionResults(a, b, c, d, e, f, g, h, i, j, k, l, m, n);
-    if (c->b12) MI_CpuCopy8(buf, d + 0x44, 10);
-    p = Battle_GetActionResultList(a);
-    if (p != 0) {
+    u8 savedEquippedItems[10];
+    s32 resolutionStatusFlags;
+    BattleActionResult *resultNode;
+    MI_CpuCopy8(initiatingUnit + 0x44, savedEquippedItems, 10);
+    if (actionDescriptor->equippedWeaponsCleared) Unit_ClearEquippedWeapons(initiatingUnit);
+    resolutionStatusFlags = Battle_ResolveActionResults(resultListOwner, battleContext, actionDescriptor, initiatingUnit, sourceTileX, sourceTileY, reactionAbilityId, previewMode, resultWorkContext, j, firstTargetOverrideEnabled, l, effectValueScaleFx12, fallbackAttackMode);
+    if (actionDescriptor->equippedWeaponsCleared) MI_CpuCopy8(savedEquippedItems, initiatingUnit + 0x44, 10);
+    resultNode = Battle_GetActionResultList(resultListOwner);
+    if (resultNode != 0) {
         goto cond;
     body:
-        p = Battle_GetNextActionResultNode(a, p);
+        resultNode = Battle_GetNextActionResultNode(resultListOwner, resultNode);
     cond:
-        if (Battle_GetNextActionResultNode(a, p) != 0) goto body;
-        Battle_DeferSuccessorsOfMarkedUnitResults(p);
+        if (Battle_GetNextActionResultNode(resultListOwner, resultNode) != 0) goto body;
+        Battle_DeferSuccessorsOfMarkedUnitResults(resultNode);
     }
-    return r;
+    return resolutionStatusFlags;
 }

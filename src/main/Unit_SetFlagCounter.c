@@ -1,11 +1,10 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u8 *SystemData_GetUnitFlagRecord(s32 a);
-extern u8 *Unit_GetBattleSlotProperty(s32 a, s32 b);
+extern u8 *Unit_GetBattleSlotProperty(s32 unit, s32 propertyId);
 
-void Unit_SetFlagCounter(s32 a, s32 b, u8 c)
+void Unit_SetFlagCounter(s32 a, s32 flagIndex, u8 counterValue)
 {
-    u8 *t = SystemData_GetUnitFlagRecord(b);
+    UnitFlagRecord *unitFlags = SystemData_GetUnitFlagRecord(flagIndex);
     u8 *p = Unit_GetBattleSlotProperty(a, 0x40);
-    p[t[7]] = c;
+    p[unitFlags->counterIndex] = counterValue;
 }

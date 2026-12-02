@@ -1,6 +1,6 @@
-#include "types.h"
+#include "task_scheduler.h"
 
-void Task_SetPreCallback(u8 *t, u32 v)
+void Task_SetPreCallback(TaskRecord *task, TaskCallback callback)
 {
-    *(u32 *)(t + 0x44) = v;
+    ((StackfulTaskRecord *)task)->preResumeCallback = callback;
 }

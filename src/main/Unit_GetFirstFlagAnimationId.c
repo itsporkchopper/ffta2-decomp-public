@@ -1,6 +1,4 @@
-#include "types.h"
-typedef struct { u8 p[4]; u16 a; } S;
-extern S *SystemData_GetUnitFlagRecord(s32 i);
+#include "unit_data.h"
 extern BOOL BitArray_Test(u32 a, s32 i);
 #pragma opt_propagation off
 u32 Unit_GetFirstFlagAnimationId(u32 v, s32 *out)
@@ -14,13 +12,13 @@ u32 Unit_GetFirstFlagAnimationId(u32 v, s32 *out)
         goto cond;
 body:
         if (BitArray_Test(v, i) != 0) {
-            S *s = SystemData_GetUnitFlagRecord(i);
+            UnitFlagRecord *unitFlags = SystemData_GetUnitFlagRecord(i);
             u32 ok;
-            if (s == 0) goto end;
-            ok = (s->a < 0xff) ? one : zero;
+            if (unitFlags == 0) goto end;
+            ok = (unitFlags->animationId < 0xff) ? one : zero;
             if (ok) {
                 *out = i;
-                return s->a;
+                return unitFlags->animationId;
             }
         }
         i++;

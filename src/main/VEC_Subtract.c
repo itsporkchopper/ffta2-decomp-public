@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct { s32 x, y, z; } V;
+typedef struct { s32 x, y, z; } VecFx32;
 
-void VEC_Subtract(V *a, V *b, V *r)
+void VEC_Subtract(VecFx32 *firstVector, VecFx32 *secondVector, VecFx32 *differenceOut)
 {
-    r->x = a->x - b->x;
-    r->y = a->y - b->y;
-    r->z = a->z - b->z;
+    differenceOut->x = firstVector->x - secondVector->x;
+    differenceOut->y = firstVector->y - secondVector->y;
+    differenceOut->z = firstVector->z - secondVector->z;
 }

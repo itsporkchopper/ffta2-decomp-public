@@ -1,6 +1,4 @@
-#include "types.h"
-typedef struct { u8 p[2]; u16 a; } S;
-extern S *SystemData_GetUnitFlagRecord(s32 i);
+#include "unit_data.h"
 extern BOOL BitArray_Test(u32 a, s32 i);
 u32 Unit_GetFlagSpriteResourceOverride(u32 v)
 {
@@ -10,9 +8,9 @@ u32 Unit_GetFlagSpriteResourceOverride(u32 v)
         goto cond;
 body:
         if (BitArray_Test(v, i) != 0) {
-            S *s = SystemData_GetUnitFlagRecord(i);
-            if (s == 0) goto end;
-            if (s->a != 0) return s->a;
+            UnitFlagRecord *unitFlags = SystemData_GetUnitFlagRecord(i);
+            if (unitFlags == 0) goto end;
+            if (unitFlags->spriteResourceOverride != 0) return unitFlags->spriteResourceOverride;
         }
         i++;
 cond:

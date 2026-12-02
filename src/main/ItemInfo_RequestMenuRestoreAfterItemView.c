@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void MenuTransition_Start(s32 a, s32 b);
+extern void MenuTransition_Start(s32 transitionMode, s32 task);
 
 void ItemInfo_RequestMenuRestoreAfterItemView(void)
 {

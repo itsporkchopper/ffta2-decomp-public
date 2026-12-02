@@ -1,14 +1,14 @@
-#include "types.h"
+#include "sprite_resource.h"
+#include "sprite_instance.h"
 
-typedef struct SpriteAnimPositionListNodeView { struct SpriteAnimPositionListNodeView *next; } SpriteAnimPositionListNodeView;
-extern void SpriteInstance_UpdateProjectedPosition(void *animation, void *instance, s32 c);
+extern void SpriteInstance_UpdateProjectedPosition(SpriteAnimation *animation, void *instance, s32 c);
 
-void SpriteAnim_UpdateInstancePositions(u8 *animation, s32 c)
+void SpriteAnim_UpdateInstancePositions(SpriteAnimation *animation, s32 positionUpdateArgument)
 {
-    SpriteAnimPositionListNodeView *instance = *(SpriteAnimPositionListNodeView **)(animation + 0x150);
+    SpriteInstance *instance = animation->instances;
     goto cond;
 body:
-    SpriteInstance_UpdateProjectedPosition(animation, instance, c);
+    SpriteInstance_UpdateProjectedPosition(animation, instance, positionUpdateArgument);
     instance = instance->next;
 cond:
     if (instance != 0) goto body;

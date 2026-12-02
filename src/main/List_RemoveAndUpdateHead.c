@@ -1,8 +1,9 @@
 #include "types.h"
 
-extern void *List_Remove(void *);
+typedef struct N ListNode;
+extern ListNode *List_Remove(ListNode *head, ListNode *node);
 
-void List_RemoveAndUpdateHead(void **p)
+void List_RemoveAndUpdateHead(ListNode **head, ListNode *node)
 {
-    *p = List_Remove(*p);
+    *head = List_Remove(*head, node);
 }

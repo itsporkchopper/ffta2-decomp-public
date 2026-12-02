@@ -1,12 +1,13 @@
-#include "types.h"
+#include "ui_sequence_request.h"
 
-typedef struct { u8 pad[4]; s32 f4; } T;
-extern s32 UiWindow_CreateChoiceRequest(s32);
-extern void UiWindow_OpenRequest(void);
+struct UiRequestOpenStatePrefixView;
 
-s32 UiWindow_CreateAndOpenChoiceRequest(T *t)
+extern u32 UiWindow_CreateChoiceRequest(u32 requestCreationData);
+extern void UiWindow_OpenRequest(struct UiRequestOpenStatePrefixView *request);
+
+u32 UiWindow_CreateAndOpenChoiceRequest(UiSequenceCreationArguments *arguments)
 {
-    s32 r = UiWindow_CreateChoiceRequest(t->f4);
-    UiWindow_OpenRequest();
-    return r;
+    u32 requestHandle = UiWindow_CreateChoiceRequest(arguments->requestCreationData);
+    UiWindow_OpenRequest((struct UiRequestOpenStatePrefixView *)requestHandle);
+    return requestHandle;
 }

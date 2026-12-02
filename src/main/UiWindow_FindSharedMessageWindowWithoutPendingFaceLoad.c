@@ -14,13 +14,13 @@ typedef struct Obj {
 
 extern Obj *gUiWindowSharedUnitFaceTextWindowsStorage[][2];
 
-Obj *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 id)
+Obj *UiWindow_FindSharedMessageWindowWithoutPendingFaceLoad(s32 sharedWindowId)
 {
     s32 i;
     s32 k;
 
-    if (id >= 2) id = 0;
-    switch (id) { default: k = 1; break; case 0: k = 0; }
+    if (sharedWindowId >= 2) sharedWindowId = 0;
+    switch (sharedWindowId) { default: k = 1; break; case 0: k = 0; }
     i = 0;
     goto cond;
 body:

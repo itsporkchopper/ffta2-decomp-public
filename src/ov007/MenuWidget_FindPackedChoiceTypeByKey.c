@@ -1,22 +1,22 @@
 #include "types.h"
 
-u32 MenuWidget_FindPackedChoiceTypeByKey(u8 *p, u32 k)
+u32 MenuWidget_FindPackedChoiceTypeByKey(u8 *choiceTable, u32 choiceKey)
 {
     u8 i;
-    if (k >= 6) {
+    if (choiceKey >= 6) {
         return 6;
     }
     i = 0;
     goto cond;
 body:
     {
-        u8 *q = p + i * 6;
-        if (k == q[3]) {
+        u8 *q = choiceTable + i * 6;
+        if (choiceKey == q[3]) {
             return (u32)(q[2] << 24) >> 25;
         }
     }
     i++;
 cond:
-    if (i < *(volatile u8 *)p) goto body;
+    if (i < *(volatile u8 *)choiceTable) goto body;
     return 6;
 }

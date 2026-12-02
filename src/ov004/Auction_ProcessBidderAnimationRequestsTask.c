@@ -1,22 +1,13 @@
-#include "types.h"
+#include "auction_state.h"
 
-typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G gAuction;
-typedef struct { u32 pad[3]; void (*yieldCallback)(int); } A;
-typedef struct {
-    u16 currentAnimationId;
-    u16 requestedAnimationId;
-    u8 c;
-    u8 d;
-    u16 pad;
-    s32 contextHandle;
-} E;
+extern AuctionControl gAuction;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } AuctionTaskYieldView;
 
 extern int Auction_GetBidderListCount(void);
-extern void Auction_QueueSpriteAnimationCommand(s32, int, int, int, int);
+extern void Auction_QueueSpriteAnimationCommand(AuctionSpriteContext *, int, int, int, int);
 
 #pragma opt_strength_reduction off
-void Auction_ProcessBidderAnimationRequestsTask(A *task)
+void Auction_ProcessBidderAnimationRequestsTask(AuctionTaskYieldView *task)
 {
     int i;
 
@@ -25,7 +16,7 @@ void Auction_ProcessBidderAnimationRequestsTask(A *task)
         goto cond;
 body:
         {
-            E *spriteState = (E *)(gAuction.p + 0xa10) + i;
+            AuctionBidderSpriteState *spriteState = gAuction.runtime->spriteStates + i;
             if (spriteState->contextHandle != 0 && spriteState->requestedAnimationId != spriteState->currentAnimationId) {
                 spriteState->currentAnimationId = spriteState->requestedAnimationId;
                 Auction_QueueSpriteAnimationCommand(spriteState->contextHandle, spriteState->currentAnimationId, 2, 0, 1);

@@ -1,66 +1,66 @@
 #include "types.h"
 
-typedef struct N {
-    struct N *next;
+typedef struct FsDestructorNode {
+    struct FsDestructorNode *next;
     void (*fn)(u32);
     u32 arg;
-} N;
+} FsDestructorNode;
 
 typedef struct {
     u8 pad0[4];
-    u32 f4;
-    u32 f8;
-    u32 fc;
-} O;
+    u32 ramAddress;
+    u32 imageSize;
+    u32 bssSize;
+} FsOverlayInfo;
 
 typedef struct {
-    N *head;
-} G;
+    FsDestructorNode *head;
+} FsDestructorChain;
 
-extern G gMslDestructorChain;
+extern FsDestructorChain gMslDestructorChain;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 
-void FS_EndOverlay(O *o)
+void FS_EndOverlay(FsOverlayInfo *overlayInfo)
 {
     for (;;) {
-        N *r4 = 0;
-        N *r5 = 0;
-        u32 r6 = o->f4;
-        u32 r7 = r6 + (o->f8 + o->fc);
-        u32 s = OS_DisableInterrupts();
-        N *ip = 0;
-        N *lr = gMslDestructorChain.head;
-        N *r8 = lr;
+        FsDestructorNode *r4 = 0;
+        FsDestructorNode *r5 = 0;
+        u32 rangeStart = overlayInfo->ramAddress;
+        u32 rangeEnd = rangeStart + (overlayInfo->imageSize + overlayInfo->bssSize);
+        u32 irq = OS_DisableInterrupts();
+        FsDestructorNode *previousKept = 0;
+        FsDestructorNode *chainHead = gMslDestructorChain.head;
+        FsDestructorNode *node = chainHead;
 
-        while (r8 != 0) {
-            N *r9;
-            u32 r10;
-            u32 r3;
-            r10 = r8->arg;
-            r9 = r8->next;
-            r3 = (u32)r8->fn;
-            if ((r10 == 0 && r3 >= r6 && r3 < r7) || (r10 >= r6 && r10 < r7)) {
+        while (node != 0) {
+            FsDestructorNode *nextNode;
+            u32 nodeArg;
+            u32 nodeFn;
+            nodeArg = node->arg;
+            nextNode = node->next;
+            nodeFn = (u32)node->fn;
+            if ((nodeArg == 0 && nodeFn >= rangeStart && nodeFn < rangeEnd) || (nodeArg >= rangeStart && nodeArg < rangeEnd)) {
                 if (r5 != 0) {
-                    r5->next = r8;
+                    r5->next = node;
                 } else {
-                    r4 = r8;
+                    r4 = node;
                 }
-                if (lr == r8) {
-                    gMslDestructorChain.head = r9;
-                    lr = r9;
+                if (chainHead == node) {
+                    gMslDestructorChain.head = nextNode;
+                    chainHead = nextNode;
                 }
-                r8->next = 0;
-                r5 = r8;
-                if (ip != 0) {
-                    ip->next = r9;
+                node->next = 0;
+                r5 = node;
+                if (previousKept != 0) {
+                    previousKept->next = nextNode;
                 }
             } else {
-                ip = r8;
+                previousKept = node;
             }
-            r8 = r9;
+            node = nextNode;
         }
-        OS_RestoreInterrupts(s);
+        OS_RestoreInterrupts(irq);
         if (r4 == 0) {
             return;
         }

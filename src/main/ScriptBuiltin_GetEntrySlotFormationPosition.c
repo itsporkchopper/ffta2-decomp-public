@@ -1,6 +1,6 @@
 #include "types.h"
+#include "script_vm.h"
 extern const char gScriptBuiltinGetEntrySlotFormationPositionArgumentFormat[];
-extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Battle_GetEntrySlotFormationPosition(s32, u8 *, u8 *);
 s32 ScriptBuiltin_GetEntrySlotFormationPosition(void *vm, u32 functionId)
 {

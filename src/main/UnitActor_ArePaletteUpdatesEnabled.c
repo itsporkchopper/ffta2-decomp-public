@@ -1,11 +1,7 @@
 #include "types.h"
+#include "unit_actor.h"
 
-typedef struct {
-    u8 pad[0xda];
-    u16 da;
-} O;
-
-BOOL UnitActor_ArePaletteUpdatesEnabled(O *o)
+BOOL UnitActor_ArePaletteUpdatesEnabled(UnitActor *actor)
 {
-    return (o->da & 8) == 0;
+    return (actor->flags & 8) == 0;
 }

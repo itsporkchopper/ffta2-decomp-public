@@ -1,31 +1,30 @@
-#include "types.h"
+#include "unit_data.h"
 
-extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u8 *SystemData_GetUnitEvaluationComparisonRow(u32 v);
+extern u32 Unit_GetProperty(u32 unit, u32 propertyId);
 
-s32 ClanPub_GetUnitEvaluationComparisonValue(u32 a)
+s32 ClanPub_GetUnitEvaluationComparisonValue(u32 unit)
 {
-    u32 r;
-    u8 *p;
-    s32 v;
-    if (a == 0) {
+    u32 rowAndColumnCode;
+    UnitEvaluationComparisonRow *comparisonRow;
+    s32 rawComparisonValue;
+    if (unit == 0) {
         return 0;
     }
-    r = Unit_GetProperty(a, 9);
-    p = SystemData_GetUnitEvaluationComparisonRow(r >> 2);
-    switch (r & 3) {
+    rowAndColumnCode = Unit_GetProperty(unit, 9);
+    comparisonRow = SystemData_GetUnitEvaluationComparisonRow(rowAndColumnCode >> 2);
+    switch (rowAndColumnCode & 3) {
     case 0:
-        v = p[0];
+        rawComparisonValue = comparisonRow->values[0];
         break;
     case 1:
-        v = p[1];
+        rawComparisonValue = comparisonRow->values[1];
         break;
     case 2:
-        v = p[2];
+        rawComparisonValue = comparisonRow->values[2];
         break;
     default:
-        v = p[3];
+        rawComparisonValue = comparisonRow->values[3];
         break;
     }
-    return v % 10 + 1;
+    return rawComparisonValue % 10 + 1;
 }

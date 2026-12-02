@@ -1,5 +1,5 @@
 #include "types.h"
-extern void ScriptVm_ReadArguments(void *, const void *, ...);
+#include "script_vm.h"
 extern void Map_GetCursorTile(u8 *, u8 *);
 extern const u8 gScriptBuiltinGetMapCursorTilePositionArgumentFormat[];
 s32 ScriptBuiltin_GetMapCursorTilePosition(void *self, u32 functionId)

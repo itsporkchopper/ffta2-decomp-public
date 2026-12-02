@@ -1,0 +1,11 @@
+# fixture: battle
+# The quest movie's first battle, cut at game count 18796: the first party
+# unit has chosen Move and the map cursor picks its tile (Cancel panel up).
+# Click the battlefield left of the cursor (the view taps the DS pixel under
+# the click; the game steps the cursor toward a tap): tile 3,8 to 2,8.
+# 0212f01a = the map cursor's tile x, pad, y (gMapCursorCoreState +6/+8).
+18796 keys 0
+18810 dump 0212f01a 3 expect:030008
+18815 pointer 200 200
+18817 pointer -
+18860 dump 0212f01a 3 expect:020008

@@ -1,5 +1,5 @@
-#include "types.h"
+#include "task_scheduler.h"
 
-void Task_NoopCallback(void)
+void Task_NoopCallback(s32 delayFrames)
 {
 }

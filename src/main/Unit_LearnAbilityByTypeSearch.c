@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 Unit_GetProperty(s32 o, s32 n);
-extern s32 UnitType_FindForAbility(u8 a, u8 b, s32 c);
-extern void Unit_LearnAbility(s32 a, u16 b, s32 c, s32 d);
+extern s32 Unit_GetProperty(s32 unit, s32 n);
+extern s32 UnitType_FindForAbility(u8 unitDataGroupId, u8 templateId, s32 abilityId);
+extern void Unit_LearnAbility(s32 unit, u16 k, s32 abilityId, s32 kind);
 
 void Unit_LearnAbilityByTypeSearch(s32 unit, s32 abilityId)
 {

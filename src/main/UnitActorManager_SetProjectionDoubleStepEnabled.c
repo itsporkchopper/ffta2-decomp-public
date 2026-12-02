@@ -1,23 +1,20 @@
 #include "types.h"
+#include "sprite_resource.h"
+#include "unit_actor.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct O { u8 pad[0x74]; N *f74; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
+extern void UnitActor_SetDoubleAnimationStepEnabled(UnitActor *, u32);
 
-extern void UnitActor_SetDoubleAnimationStepEnabled(O *, u32);
-
-void UnitActorManager_SetProjectionDoubleStepEnabled(W *w, O *o, u32 v)
+void UnitActorManager_SetProjectionDoubleStepEnabled(UnitActorManager *actorManager, UnitActor *actor, u32 enabled)
 {
     s32 i;
-    UnitActor_SetDoubleAnimationStepEnabled(o, v);
+    UnitActor_SetDoubleAnimationStepEnabled(actor, enabled);
     i = 0;
     goto cond;
 body:
-    if (w->f5b0[i] != 0) {
-        w->f5b0[i]->p10->f144 &= ~0x4000000;
-        if (v != 0) {
-            w->f5b0[i]->p10->f144 |= 0x4000000;
+    if (actorManager->projectionAnimationEntries[i] != 0) {
+        actorManager->projectionAnimationEntries[i]->animation->flags &= ~SPRITE_ANIMATION_FLAG_DOUBLE_STEP;
+        if (enabled != 0) {
+            actorManager->projectionAnimationEntries[i]->animation->flags |= SPRITE_ANIMATION_FLAG_DOUBLE_STEP;
         }
     }
     i++;

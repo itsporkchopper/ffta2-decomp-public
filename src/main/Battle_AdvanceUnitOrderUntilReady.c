@@ -2,50 +2,50 @@
 
 #pragma opt_strength_reduction off
 
-typedef struct O {
+typedef struct UnitOrderRecord {
     u32 id;
-    s16 h4;
-    u8 b6, b7, b8, b9, ba;
+    s16 readiness;
+    u8 b6, b7, b8, b9, isCurrentUnit;
     u8 pad[1];
-} O;
+} UnitOrderRecord;
 
-extern void Battle_SortUnitOrderRecords(O *o, s32 n);
-extern s32 Battle_IsUnitOrderEntryReady(O *o);
-extern void Battle_AdvanceUnitOrderReadiness(O *o, s32 f);
+extern void Battle_SortUnitOrderRecords(UnitOrderRecord *orderRecords, s32 n);
+extern s32 Battle_IsUnitOrderEntryReady(UnitOrderRecord *orderRecord);
+extern void Battle_AdvanceUnitOrderReadiness(UnitOrderRecord *orderRecord, s32 writeUnitReadiness);
 
-void Battle_AdvanceUnitOrderUntilReady(O *o, s32 n, s32 f)
+void Battle_AdvanceUnitOrderUntilReady(UnitOrderRecord *orderRecords, s32 recordCount, s32 writeUnitReadiness)
 {
-    s32 i, k, j;
+    s32 i, noOtherEntryReady, j;
 
     for (;;) {
-        Battle_SortUnitOrderRecords(o, n);
-        if (Battle_IsUnitOrderEntryReady(o) != 0) {
-            if (o->ba != 0) {
-                o->ba = 0;
+        Battle_SortUnitOrderRecords(orderRecords, recordCount);
+        if (Battle_IsUnitOrderEntryReady(orderRecords) != 0) {
+            if (orderRecords->isCurrentUnit != 0) {
+                orderRecords->isCurrentUnit = 0;
                 return;
             }
-            if (o->b9 != 0) o->b9 = 0;
+            if (orderRecords->b9 != 0) orderRecords->b9 = 0;
             return;
         }
-        k = 1;
+        noOtherEntryReady = 1;
         i = 1;
         goto c1;
 b1:
-        if (Battle_IsUnitOrderEntryReady(&o[i]) != 0) {
-            k = 0;
+        if (Battle_IsUnitOrderEntryReady(&orderRecords[i]) != 0) {
+            noOtherEntryReady = 0;
             goto e1;
         }
         i++;
 c1:
-        if (i < n) goto b1;
+        if (i < recordCount) goto b1;
 e1:
-        if (k == 0) continue;
+        if (noOtherEntryReady == 0) continue;
         j = 0;
         goto c2;
 b2:
-        Battle_AdvanceUnitOrderReadiness(&o[j], f);
+        Battle_AdvanceUnitOrderReadiness(&orderRecords[j], writeUnitReadiness);
         j++;
 c2:
-        if (j < n) goto b2;
+        if (j < recordCount) goto b2;
     }
 }

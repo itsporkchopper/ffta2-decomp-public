@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct { u8 p0[0xf4]; void *fF4; } G;
+typedef struct { u8 p0[0xf4]; void *tileDataSection; } G;
 typedef struct { u32 f0; u32 f4; } E;
 extern G *gMapControl;
 extern s32 Map_IsTileDataReady();
 extern E *Map_GetCell();
-void Map_SetSavedTileHighBit(s32 a, s32 b)
+void Map_SetSavedTileHighBit(s32 tileX, s32 tileY)
 {
-    E *e;
+    E *mapCell;
     if (Map_IsTileDataReady() == 0) return;
-    e = Map_GetCell(gMapControl->fF4, a, b);
-    if (e != 0) e->f4 |= 0x20000000;
+    mapCell = Map_GetCell(gMapControl->tileDataSection, tileX, tileY);
+    if (mapCell != 0) mapCell->f4 |= 0x20000000;
 }

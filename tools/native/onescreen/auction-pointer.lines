@@ -1,0 +1,56 @@
+# fixture: auction
+# Appended to the auction fixture at frame 6150 (the lot choice, Take
+# Part selected). Click Take Part, click the round's windows through
+# the tutorial, then in the bidding click the 2-token chip, Pass and
+# Retire.
+6150 dumpref 0213e0d0 96f 1 expect:00
+6160 pointer 150 96
+6162 pointer -
+6260 pointer 100 100
+6262 pointer -
+6320 pointer 100 100
+6322 pointer -
+6380 pointer 100 100
+6382 pointer -
+6440 pointer 100 100
+6442 pointer -
+6500 pointer 100 100
+6502 pointer -
+6560 pointer 100 100
+6562 pointer -
+6620 pointer 100 100
+6622 pointer -
+6680 pointer 100 100
+6682 pointer -
+6740 pointer 100 100
+6742 pointer -
+6800 pointer 100 100
+6802 pointer -
+6860 pointer 100 100
+6862 pointer -
+6920 pointer 100 100
+6922 pointer -
+6980 pointer 100 100
+6982 pointer -
+7040 pointer 100 100
+7042 pointer -
+7100 pointer 100 100
+7102 pointer -
+7160 pointer 100 100
+7162 pointer -
+7220 pointer 100 100
+7222 pointer -
+7280 pointer 100 100
+7282 pointer -
+7340 pointer 100 100
+7342 pointer -
+7600 dumpref 0213e0d0 96f 1 expect:01
+7640 pointer 410 260
+7642 pointer -
+7646 dumpref 0213e0d0 68 4 expect:01000000
+7680 pointer 400 308
+7682 pointer -
+7686 dumpref 0213e0d0 68 4 expect:04000000
+7720 pointer 540 308
+7722 pointer -
+7790 dumpref 0213e0d0 9a0 4 expect:01000000

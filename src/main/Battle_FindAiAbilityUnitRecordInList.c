@@ -1,20 +1,17 @@
-#include "types.h"
-
-typedef struct { void *head; u16 h4; s16 n; } A;
+#include "battle_action.h"
 
 #pragma opt_strength_reduction off
-void *Battle_FindAiAbilityUnitRecordInList(A *a, u32 h, s32 v)
+AiActionCandidate *Battle_FindAiAbilityUnitRecordInList(AiActionList *actionList, u32 abilityId, s32 targetUnit)
 {
     s32 i = 0;
-    s32 o, w;
+    s32 recordTargetUnit;
     goto cond;
 body:
-    o = i * 0x48;
-    if (h == *(u16 *)((u8 *)a + o + 0x2c) && (w = *(s32 *)((u8 *)a + o + 0x18), w == v))
-        return (u8 *)a + 8 + o;
+    if (abilityId == actionList->candidates[i].abilityId && (recordTargetUnit = actionList->candidates[i].targetUnit, recordTargetUnit == targetUnit))
+        return &actionList->candidates[i];
     i++;
 cond:
-    if (i < ((volatile A *)a)->n) goto body;
+    if (i < ((volatile AiActionList *)actionList)->candidateRecordCount) goto body;
     return 0;
 }
 #pragma opt_strength_reduction reset

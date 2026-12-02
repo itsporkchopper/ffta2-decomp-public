@@ -1,19 +1,19 @@
 #include "types.h"
-typedef struct { u8 p[0x6c]; u8 f6c; u8 p2[0x80 - 0x6d]; } E;
-typedef struct { u8 p0[0x10]; E *e; u8 p1[0x1c-0x14]; u16 n; u8 p2[2]; s32 f20; } O;
+typedef struct { u8 p[0x6c]; u8 frameRecordFlags; u8 p2[0x80 - 0x6d]; } EfxSpriteFrameRecord;
+typedef struct { u8 p0[0x10]; EfxSpriteFrameRecord *frameRecords; u8 p1[0x1c-0x14]; u16 frameRecordCount; u8 p2[2]; s32 logicalFrameCount; } EfxSpriteResource;
 extern s32 FX_ModS32();
-E *Efx_GetSpriteFrameByIndex(O *o, s32 idx, s32 mode) {
-    s32 cnt = 0;
+EfxSpriteFrameRecord *Efx_GetSpriteFrameByIndex(EfxSpriteResource *spriteResource, s32 frameIndex, s32 frameIndexMode) {
+    s32 logicalFrameIndex = 0;
     s32 i;
-    switch (mode) {
+    switch (frameIndexMode) {
     case 0:
-        if (idx >= o->f20) idx = o->f20 - 1;
+        if (frameIndex >= spriteResource->logicalFrameCount) frameIndex = spriteResource->logicalFrameCount - 1;
         break;
     case 1:
-        if (idx >= o->f20) idx = FX_ModS32(idx, o->f20);
+        if (frameIndex >= spriteResource->logicalFrameCount) frameIndex = FX_ModS32(frameIndex, spriteResource->logicalFrameCount);
         break;
     case 2:
-        if (idx > o->n) return 0;
+        if (frameIndex > spriteResource->frameRecordCount) return 0;
         break;
     default:
         goto fin;
@@ -21,13 +21,13 @@ E *Efx_GetSpriteFrameByIndex(O *o, s32 idx, s32 mode) {
     i = 0;
     goto cond;
 body:
-    if (o->e[i].f6c & 1) {
-        if (cnt == idx) return &o->e[i];
-        cnt++;
+    if (spriteResource->frameRecords[i].frameRecordFlags & 1) {
+        if (logicalFrameIndex == frameIndex) return &spriteResource->frameRecords[i];
+        logicalFrameIndex++;
     }
     i++;
 cond:
-    if (i < ((volatile O *)o)->n) goto body;
+    if (i < ((volatile EfxSpriteResource *)spriteResource)->frameRecordCount) goto body;
     return 0;
 fin:
     return 0;

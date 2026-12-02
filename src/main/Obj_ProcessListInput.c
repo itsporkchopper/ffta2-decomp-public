@@ -1,56 +1,18 @@
-#include "types.h"
+#include "obj_window.h"
 #pragma opt_lifetimes off
 
-typedef u32 (*ListInputCallback)(void);
-typedef struct { s32 a; u8 pad[0x10]; } E;
-typedef struct {
-    u8 pad0[0x19c];
-    u8 *hitRectStorage;
-    u32 pad1a0;
-    s32 listStatusCode;
-    u8 pad1a8[0x270 - 0x1a8];
-    u32 w0 : 4;
-    u32 isCurrent : 1;
-    u32 w5 : 4;
-    u32 confirmationSoundsSuppressed : 1;
-    u32 cancellationSoundSuppressed : 1;
-    u8 pad274[0x688 - 0x274];
-    s32 scrollPixelsRemaining;
-    u8 choiceCount;
-    u8 visibleChoiceRowCount;
-    u8 selectedChoice;
-    u8 selectionRowWithinView;
-    s32 rowScrollState;
-    u8 pad694[4];
-    u8 scrollbarEnabled;
-    u8 scrollbarTrackHeight;
-    u8 pad69a[0x79c - 0x69a];
-    u8 a79c[0x84];
-    ListInputCallback heldInputCallback;
-    ListInputCallback pressedInputCallback;
-    ListInputCallback repeatInputCallback;
-    u16 confirmButtonMask;
-    u16 cancelButtonMask;
-    u16 lastChoiceKeyMask;
-    u8 pad832[0x900 - 0x832];
-    s16 touchSelectionRow;
-    s16 touchConfirmationRow;
-    u8 b904[2];
-    u8 outsideTouchPending;
-    u8 outsideTouchCancelDisabled;
-} ListWindowInputView;
 
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 HitRects_FindAt(u8 *, u32, u32, u32);
-extern s32 HitRects_HasOtherHitAt(u8 *, u32, u32);
-extern s32 HitRects_FindFilteredIndexAt(u8 *, u32, u32, u32);
+extern s32 HitRects_FindAt(s32, u32, u32, u32);
+extern s32 HitRects_HasOtherHitAt(s32, u32, u32);
+extern s32 HitRects_FindFilteredIndexAt(s32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void Obj_TranslateListRowsY(ListWindowInputView *, s32);
-extern void Obj_RefreshListGlyphUploads(ListWindowInputView *);
+extern void Obj_TranslateListRowsY(ObjListWindow *, s32);
+extern void Obj_RefreshListGlyphUploads(ObjListWindow *);
 extern s32 _s32_div_f(s32, s32);
 
-void Obj_ProcessListInput(ListWindowInputView *window)
+void Obj_ProcessListInput(ObjListWindow *window)
 {
     /* decls */
     s16 scrollReferenceChoiceIndex;
@@ -59,7 +21,7 @@ void Obj_ProcessListInput(ListWindowInputView *window)
     s32 thumbTrackHeight;
     u32 effectiveHeldButtons;
     s32 touchHitIndex;
-    ListWindowInputView *listWindow = window;
+    ObjListWindow *listWindow = window;
     u32 effectivePressedButtons;
     u8 previousSelectionRowWithinView;
     s32 firstVisibleChoiceIndex;
@@ -70,7 +32,7 @@ void Obj_ProcessListInput(ListWindowInputView *window)
     s32 r0;
     u8 touchCoordinatesYX[2];
     s32 thumbHeight;
-    u8 *scrollbarHitStorage;
+    s32 scrollbarHitStorage;
     s32 choiceCount;
     u8 firstVisibleChoiceIndexByte;
     u32 touchFlags;
@@ -78,7 +40,7 @@ void Obj_ProcessListInput(ListWindowInputView *window)
     s32 thumbCenterOffset;
 
     /* enddecls */
-    listWindow->listStatusCode = 3;
+    listWindow->base.statusCode = 3;
     switch (listWindow->rowScrollState) {
     case 0:
         goto top;
@@ -90,34 +52,34 @@ void Obj_ProcessListInput(ListWindowInputView *window)
         return;
     }
 top:
-    if (listWindow->isCurrent == 0) return;
+    if (listWindow->base.isCurrent == 0) return;
     effectivePressedButtons = listWindow->pressedInputCallback();
     touchFlags = Touch_GetFlags();
-    if (listWindow->hitRectStorage != 0) {
+    if (listWindow->base.hitRectStorage != 0) {
         if (Touch_GetPos(&touchCoordinatesYX[1], &touchCoordinatesYX[0]) != 0) {
             if (touchFlags & 5) {
-                touchHitIndex = HitRects_FindAt(listWindow->hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
-                controlHitIndex = HitRects_FindAt(listWindow->hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 2);
+                touchHitIndex = HitRects_FindAt(listWindow->base.hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
+                controlHitIndex = HitRects_FindAt(listWindow->base.hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 2);
                 if (touchHitIndex != -1) {
                     listWindow->touchSelectionRow = touchHitIndex;
                     listWindow->outsideTouchPending = 0;
                 }
                 if (touchFlags & 4) {
-                    if (touchHitIndex != -1 || controlHitIndex != -1 || HitRects_HasOtherHitAt(listWindow->hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0]) != 0) {
+                    if (touchHitIndex != -1 || controlHitIndex != -1 || HitRects_HasOtherHitAt(listWindow->base.hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0]) != 0) {
                         listWindow->outsideTouchPending = 0;
                     } else {
                         listWindow->outsideTouchPending = 1;
                     }
                 }
                 if (listWindow->selectionRowWithinView != listWindow->touchSelectionRow) {
-                    if (listWindow->selectionRowWithinView > listWindow->touchSelectionRow) listWindow->listStatusCode = 0xa;
-                    else listWindow->listStatusCode = 0xb;
+                    if (listWindow->selectionRowWithinView > listWindow->touchSelectionRow) listWindow->base.statusCode = 0xa;
+                    else listWindow->base.statusCode = 0xb;
                     listWindow->touchConfirmationRow = -1;
                     effectivePressedButtons = 0;
                     Sound_PlayMenuEffect(8);
                 }
             } else if (touchFlags & 2) {
-                r0 = HitRects_FindAt(listWindow->hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
+                r0 = HitRects_FindAt(listWindow->base.hitRectStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 1);
                 if (r0 == -1) {
                     if (listWindow->outsideTouchPending != 0) {
                         if (listWindow->outsideTouchCancelDisabled == 0) {
@@ -138,22 +100,22 @@ top:
     }
     if (effectivePressedButtons & listWindow->confirmButtonMask) {
         listWindow->lastChoiceKeyMask = effectivePressedButtons;
-        if (listWindow->a79c[listWindow->selectedChoice] & 1) {
-            listWindow->listStatusCode = 8;
-            if (listWindow->confirmationSoundsSuppressed) return;
+        if (listWindow->rowFlags[listWindow->selectedChoice] & 1) {
+            listWindow->base.statusCode = 8;
+            if (listWindow->base.confirmationSoundsSuppressed) return;
             Sound_PlayMenuEffect(0xa);
             return;
         } else {
-            listWindow->listStatusCode = 7;
-            if (listWindow->confirmationSoundsSuppressed) return;
+            listWindow->base.statusCode = 7;
+            if (listWindow->base.confirmationSoundsSuppressed) return;
             Sound_PlayMenuEffect(1);
             return;
         }
     }
     if (effectivePressedButtons & listWindow->cancelButtonMask) {
         listWindow->lastChoiceKeyMask = effectivePressedButtons;
-        listWindow->listStatusCode = 9;
-        if (listWindow->cancellationSoundSuppressed) return;
+        listWindow->base.statusCode = 9;
+        if (listWindow->base.cancellationSoundSuppressed) return;
         Sound_PlayMenuEffect(4);
         return;
     }
@@ -161,7 +123,7 @@ top:
     if (listWindow->heldInputCallback != 0) {
         effectiveHeldButtons = listWindow->heldInputCallback();
         if (listWindow->scrollbarEnabled != 0 && (touchFlags & 0xc) && Touch_GetPos(&touchCoordinatesYX[1], &touchCoordinatesYX[0]) != 0) {
-            scrollbarHitStorage = listWindow->hitRectStorage;
+            scrollbarHitStorage = listWindow->base.hitRectStorage;
             touchHitIndex = HitRects_FindFilteredIndexAt(scrollbarHitStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 2);
             controlHitIndex = HitRects_FindAt(scrollbarHitStorage, touchCoordinatesYX[1], touchCoordinatesYX[0], 6);
             if (touchHitIndex != -1) listWindow->outsideTouchPending = 0;
@@ -220,7 +182,7 @@ top:
                 scrollReferenceChoiceIndex = scrollReferenceChoiceIndex + (listWindow->visibleChoiceRowCount - 1);
                 listWindow->selectionRowWithinView = listWindow->visibleChoiceRowCount - 1;
             }
-            if (r0 != 0) listWindow->listStatusCode = 0xa;
+            if (r0 != 0) listWindow->base.statusCode = 0xa;
         } else if (effectiveRepeatButtons & 0x80) {
             visibleRowCount = listWindow->visibleChoiceRowCount;
             choiceCountByte = listWindow->choiceCount;
@@ -239,7 +201,7 @@ top:
                 listWindow->selectionRowWithinView = r0;
                 r0 = 2;
             }
-            if (r0 != 0) listWindow->listStatusCode = 0xb;
+            if (r0 != 0) listWindow->base.statusCode = 0xb;
         }
         if (r0 == 0) return;
         if ((u32)r0 > 1) {
@@ -264,7 +226,7 @@ top:
             }
             listWindow->touchSelectionRow = listWindow->selectionRowWithinView;
             listWindow->touchConfirmationRow = listWindow->touchSelectionRow;
-            listWindow->listStatusCode = 0xa;
+            listWindow->base.statusCode = 0xa;
             return;
         }
         if ((effectivePressedButtons & 0x40) == 0) return;
@@ -278,7 +240,7 @@ top:
         Obj_RefreshListGlyphUploads(listWindow);
         listWindow->touchSelectionRow = listWindow->selectionRowWithinView;
         listWindow->touchConfirmationRow = listWindow->touchSelectionRow;
-        listWindow->listStatusCode = 0xa;
+        listWindow->base.statusCode = 0xa;
         return;
     }
     if (effectiveRepeatButtons & 0x80) {
@@ -294,7 +256,7 @@ top:
             }
             listWindow->touchSelectionRow = listWindow->selectionRowWithinView;
             listWindow->touchConfirmationRow = listWindow->touchSelectionRow;
-            listWindow->listStatusCode = 0xb;
+            listWindow->base.statusCode = 0xb;
             return;
         }
         if ((effectivePressedButtons & 0x80) == 0) return;
@@ -307,14 +269,14 @@ top:
         Obj_RefreshListGlyphUploads(listWindow);
         listWindow->touchSelectionRow = listWindow->selectionRowWithinView;
         listWindow->touchConfirmationRow = listWindow->touchSelectionRow;
-        listWindow->listStatusCode = 0xb;
+        listWindow->base.statusCode = 0xb;
         return;
     }
     if (effectiveRepeatButtons & 0x20) {
-        listWindow->listStatusCode = 0xc;
+        listWindow->base.statusCode = 0xc;
         return;
     }
-    if (effectiveRepeatButtons & 0x10) listWindow->listStatusCode = 0xd;
+    if (effectiveRepeatButtons & 0x10) listWindow->base.statusCode = 0xd;
     return;
 c1:
     Obj_TranslateListRowsY(listWindow, -4);

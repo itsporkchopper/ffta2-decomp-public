@@ -1,26 +1,18 @@
-#include "types.h"
+#include "map_projection.h"
+#include "party_menu.h"
 
-typedef struct {
-    u8 pad0[0x6c];
-    u8 *p6c;
-    u8 pad70[0x620 - 0x70];
-    s32 f0 : 10;
-    s32 f10 : 1;
-} Self;
-
-extern u32 Map_GetTileHeight(u32, u32);
-extern void Map_ProjectTilePosition(s16 *, s16 *, s16 *, u32, u32, u32);
+extern u8 Map_GetTileHeight(s32 tileX, s32 tileY);
 extern void EventScript_MoveMapView(s32, s32, u8, u8);
 
-void PartyMenu_MoveMapViewForLayout(Self *self, s32 mode) {
+void PartyMenu_MoveMapViewForLayout(PartyMenuContext *self, s32 mode) {
     s16 x;
     s16 y;
     s16 z;
-    u32 r6;
-    u32 r7;
-    r6 = self->p6c[0x6e];
-    r7 = self->p6c[0x6f];
-    Map_ProjectTilePosition(&x, &y, &z, r6, Map_GetTileHeight(r6, r7), r7);
+    u32 tileX;
+    u32 tileY;
+    tileX = ((u8 *)self->selectedEntry)[0x6e];
+    tileY = ((u8 *)self->selectedEntry)[0x6f];
+    Map_ProjectTilePosition(&x, &y, &z, tileX, Map_GetTileHeight(tileX, tileY), tileY);
     switch (mode) {
     case 0:
         x -= 0x80;
@@ -44,8 +36,8 @@ void PartyMenu_MoveMapViewForLayout(Self *self, s32 mode) {
         u32 fl;
         u32 sz;
         sz = mode == 3 ? 0x18 : 0xc;
-        switch (self->f10) { default: fl = 0; break; case 0: fl = 1; }
+        switch (self->flags.initialMapViewMovePending) { default: fl = 0; break; case 0: fl = 1; }
         EventScript_MoveMapView(x, y, fl, sz);
     }
-    self->f10 = 0;
+    self->flags.initialMapViewMovePending = 0;
 }
